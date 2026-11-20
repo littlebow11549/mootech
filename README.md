@@ -46,6 +46,13 @@ ADMIN_PASSWORD='請改成強密碼' npm start
 
 - `index.html`：設計規格（畫面截圖與說明、操作流程、權限規則、資料模型、API、欄位驗證、安全需求、視覺規範、待確認事項）
 - `prototype.html`：可操作原型（資料只存在瀏覽器，帳號 `admin / admin1234`、`demo / demo1234`）
-- `screens/`：各畫面截圖
+- `assets/images/`：帶專案前綴編號的各畫面截圖
 
 要給一個公開網址：在 GitHub repo 的 Settings → Pages 把 Source 設為「GitHub Actions」，合併到 `main` 後 `.github/workflows/pages.yml` 會自動部署，網址為 `https://<org>.github.io/<repo>/`。
+
+## 素材管理
+
+- [跨 repo 素材目錄與製作標準](docs/ASSET_STANDARD.md)
+- [素材編號、用途與規格清單](docs/ASSETS.md)
+- 檢查：`python3 tools/assets.py check`；更新清單：`python3 tools/assets.py catalog`。
+- 新功能製作清單：`python3 tools/assets.py brief --name 功能英文名稱`，有既有玩法範本時優先沿用範本。
