@@ -91,3 +91,22 @@
 - 稀有度在色盲模擬下仍分得出來（框的繁複度＋文字標籤）？
 - 點擊區 ≥ 44px、主操作 ≥ 56px，且共用輔助按鈕可見尺寸仍是 36px？
 - UI 沒有回彈、旋轉、震動；震動只在舞台？
+
+## 活動音效與背景音樂：重用 `sound.js`，不要重寫（2026-12-13 補）
+
+來源：MDN〈Autoplay guide for media and Web Audio APIs〉、W3C〈Understanding SC 1.4.2 Audio
+Control〉，2026-12-13 讀取；repo 做法讀自 `event/shared/unbox-3d/js/sound.js`。
+
+- **現行做法已涵蓋瀏覽器規則，新活動直接重用**（`unbox-3d`、`lucky_wheel`、`christmas_star`、
+  `survival_spin` 各有一份 `sound.js`）：第一次 `pointerdown`／`keydown` 才建立／恢復
+  `AudioContext`（MDN：在使用者輸入事件之外對 `AudioContext` 呼叫 `start()` 受自動播放規則限制；
+  帶有音軌且未靜音的媒體會被阻擋）；iOS 靜音鍵會連 Web Audio 一起靜音，所以第一次操作時播一段
+  無聲 `<audio>` 解除（`sound.js:7,47`）；背景音樂用 `<audio loop>` 而不是整段解碼
+  （`sound.js:184`）；分頁隱藏即暫停（`sound.js:208`）；開封與揭曉期間壓低音量（`duck`，
+  `sound.js:215`）；開關存 `localStorage`，預設開啟、只有存了 `off` 才關（`sound.js:16`）。
+- **WCAG 1.4.2（A）**：自動播放超過 3 秒的音訊，要有暫停／停止機制，或獨立於系統音量的音量控制；
+  調低系統音量不算。所以有背景音樂的活動頁，**音效開關要在首屏可見、可用鍵盤操作、有
+  `aria-pressed` 與會隨狀態改變的 `aria-label`**（`event/shared/unbox-3d/js/app.js:852-853`
+  已是這樣）。開關可見尺寸沿用共用 36px 輔助按鈕，不另畫。
+- 新活動不要在載入時直接 `play()` 賭它會成功；被拒絕（`NotAllowedError`）要安靜吞掉，等第一次
+  操作再開，不要跳錯誤、也不要用罪惡感文案催使用者開聲音（第十七層）。

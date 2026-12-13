@@ -60,3 +60,30 @@
 或小數慣例。做視覺調整時如果連帶看到數字格式，**不要順手「修正」成自己覺得對的格式**
 ——这跟 CLAUDE.md 驗收標準「內容逐字保留，不做任何順手改寫」是同一條界線，格式差異
 可能是刻意設計，不確定就跟使用者確認，不要自己決定改掉。
+
+## CJK／泰文排版的 CSS（2026-12-13 補）
+
+> 來源：Chrome〈Introducing four new international features in CSS〉（2023 年文章，其中的
+> 支援狀態已過時，只取概念）＋ 2026-12-13 讀取的 MDN `text-autospace`、`text-spacing-trim`、
+> `word-break` 頁面（狀態以 MDN 為準）。泰文行高那條來自論壇與 Mozilla bug 討論的經驗值，
+> 不是規格。
+
+- **`lang` 要跟著語系走**：瀏覽器靠它選 CJK 字形與換行規則（Chrome 文章：`word-break:
+  auto-phrase` 必須有 `lang="ja"`）。v6 站的 `i18n.js:739` 會在切語系時更新 `<html lang>`
+  （`zh-Hant`／`en`／`ko`／`th`）；活動頁與其他版本要自己確認，沒標就不要假設字形對。
+- **`text-autospace`**：MDN 標 Baseline 2025 newly available（2025 年 11 月起主流瀏覽器可用），
+  初始值 `normal`＝中文與拉丁字母／數字之間**預設就會多一點間距**。影響：同一句中英混排在新舊
+  瀏覽器寬度不同，固定寬度的按鈕或 pixel-diff 基準圖可能差幾 px——看到這種差異先查是不是它，
+  不要當成跑版。需要與舊截圖逐像素一致時才對該元件加 `text-autospace: no-autospace`，並說明原因。
+- **`text-spacing-trim`**（連續全形標點的空白修剪）：MDN 標 Limited availability，**不要依賴它
+  撐版面**；不支援時連續標點的空白會偏大，驗收只看不爆版、不換行難看。
+- **`word-break`**：`keep-all` 依 MDN 定義是「CJK 文字不在字中斷行」。韓文有空格，標題／按鈕用它
+  可避免拆字；**中文、日文沒有空格，用 `keep-all` 幾乎沒有斷點、長句會溢出**（依定義推得，
+  未實測），只用在刻意不換行的短標籤。`auto-phrase` MDN 標實驗性、Chrome 只支援日文，本站四語
+  （zh／en／ko／th）不要用。
+- **長獎品名、無空格字串**：容器是 flex／grid 子項時要 `min-width: 0` 再配 `overflow-wrap:
+  anywhere`，否則最小內容寬度仍會撐破欄位；一律用本頁最長語言的真實獎品名驗收（第五層）。
+- **泰文**：聲調符號與上標母音會超出一般行高，`line-height` 太小又有 `overflow: hidden`（按鈕、
+  徽章、跑馬燈）會被裁掉。論壇經驗值是 ≥ 1.6，但**以實際渲染最長泰文驗收為準**，不要只套數字。
+  repo 現況：`:lang(th)` 只出現在 `event/20261118_blind_box/assets/css/theme.css` 的兩處規則，
+  泰文行高沒有統一處理。W3C 有〈Thai Layout Requirements〉規格說明（本次未逐節讀）。
