@@ -2326,8 +2326,8 @@
       "path": "assets/3d/textures/card_pack_3D004_pack-front-1.webp",
       "previousPath": "assets/img/3d/pack-front-1.webp",
       "purpose": "3D 卡包貼圖：pack-front-1",
-      "bytes": 140944,
-      "sha256": "55896327cca73d540abb1912aa6f55d04ab79c2d2b283f1d58130b26aa4c92d6",
+      "bytes": 127712,
+      "sha256": "ed3418569f41d7f7e76d1133a55b04b9a17e866562024008cca3da1091a283aa",
       "width": 512,
       "height": 768,
       "frames": 1,
@@ -2394,8 +2394,8 @@
       "path": "assets/3d/textures/card_pack_3D008_secret-pack.webp",
       "previousPath": "assets/img/3d/secret-pack.webp",
       "purpose": "3D 卡包貼圖：secret-pack",
-      "bytes": 125780,
-      "sha256": "5fe89d082f273c793a13a0b366b2c382922ca163ca56950abad51e5a71e04d99",
+      "bytes": 125176,
+      "sha256": "48cdeba8cc5bf8c74b6bf3eaf506eab435e49c8f1d414bc7e40088234010e8b7",
       "width": 512,
       "height": 768,
       "frames": 1,
@@ -5973,7 +5973,7 @@
       "category": "3d",
       "path": "source/3d/card_pack_SRC001_3d",
       "purpose": "可編輯原稿／製作來源：3d",
-      "files": 4
+      "files": 5
     },
     {
       "event": "20261118_card_pack",

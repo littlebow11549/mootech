@@ -100,7 +100,7 @@
 
 | 分類 | 原稿包 | 用途 | 檔案數 |
 |---|---|---|---|
-| 3D 物件與貼圖 | [source/3d/card_pack_SRC001_3d](../source/3d/card_pack_SRC001_3d) | 可編輯原稿／製作來源：3d | 4 |
+| 3D 物件與貼圖 | [source/3d/card_pack_SRC001_3d](../source/3d/card_pack_SRC001_3d) | 可編輯原稿／製作來源：3d | 5 |
 | 音效 | [source/sounds/card_pack_SRC001_audio](../source/sounds/card_pack_SRC001_audio) | 可編輯原稿／製作來源：audio | 1 |
 | 圖片 | [source/images/card_pack_SRC001_character](../source/images/card_pack_SRC001_character) | 可編輯原稿／製作來源：character | 3 |
 | 圖片 | [source/images/card_pack_SRC002_loading](../source/images/card_pack_SRC002_loading) | 可編輯原稿／製作來源：loading | 1 |
