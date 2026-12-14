@@ -1,6 +1,6 @@
 # A4 遊戲卡封面 12 張（直式 3:4）
 
-- 狀態：**已交付**
+- 狀態：**部分退回**（01、03、07、08 題材不採用，以 `_v2` 重繪；其餘 8 張已收件）
 - 負責：GPT（2026-12-14，A2～A8）
 - 依據：[v7 中央工單](../modules/v7-redesign/README.md)（熱門遊戲版面記憶點「直式票券卡」、鎖定事項「遊戲縮圖是從 v6 複製的佔位圖」）；交付規則見 [GPT 接手指南](../GPT_TAKEOVER.md)
 
@@ -21,14 +21,14 @@
 
 | # | 主題（建議，原創，不含文字） | 原稿 `v7/source/images/games/` | 正式 `v7/site/assets/images/games/` | 替換佔位檔 |
 |---|---|---|---|---|
-| 01 | 盤繞的東方金龍，龍頭朝左上 | IMG1247 `cms_v7_IMG1247_game-cover-01.png` | IMG1235 `cms_v7_IMG1235_game-cover-01.webp` | `v7/site/assets/mock/game-01.webp` |
+| 01 | ~~已退回~~ **_v2：皇冠與權杖，冠上鑲切面寶石** | IMG1247 `cms_v7_IMG1247_game-cover-01.png` | IMG1235 `cms_v7_IMG1235_game-cover-01.webp` | `v7/site/assets/mock/game-01.webp` |
 | 02 | 正面獅頭，鬃毛為放射雕刻線 | IMG1248 `…_game-cover-02.png` | IMG1236 `…_game-cover-02.webp` | `…/mock/game-02.webp` |
-| 03 | 展翅鳳凰，尾羽呈波浪帶 | IMG1249 `…_game-cover-03.png` | IMG1237 `…_game-cover-03.webp` | `…/mock/game-03.webp` |
+| 03 | ~~已退回~~ **_v2：切面鑽石懸浮在雕刻台座上** | IMG1249 `…_game-cover-03.png` | IMG1237 `…_game-cover-03.webp` | `…/mock/game-03.webp` |
 | 04 | 滿帆的古帆船破浪 | IMG1250 `…_game-cover-04.png` | IMG1238 `…_game-cover-04.webp` | `…/mock/game-04.webp` |
 | 05 | 聖甲蟲托著太陽圓盤，背景金字塔剪影 | IMG1251 `…_game-cover-05.png` | IMG1239 `…_game-cover-05.webp` | `…/mock/game-05.webp` |
 | 06 | 半開的寶箱，金幣溢出 | IMG1252 `…_game-cover-06.png` | IMG1240 `…_game-cover-06.webp` | `…/mock/game-06.webp` |
-| 07 | 兩條錦鯉繞成圓 | IMG1253 `…_game-cover-07.png` | IMG1241 `…_game-cover-07.webp` | `…/mock/game-07.webp` |
-| 08 | 躍起的老虎側身 | IMG1254 `…_game-cover-08.png` | IMG1242 `…_game-cover-08.webp` | `…/mock/game-08.webp` |
+| 07 | ~~已退回~~ **_v2：打開的古典機械懷錶，露出齒輪** | IMG1253 `…_game-cover-07.png` | IMG1241 `…_game-cover-07.webp` | `…/mock/game-07.webp` |
+| 08 | ~~已退回~~ **_v2：水晶球置於雕花金色底座** | IMG1254 `…_game-cover-08.png` | IMG1242 `…_game-cover-08.webp` | `…/mock/game-08.webp` |
 | 09 | 櫻桃、檸檬、葡萄的水果靜物 | IMG1255 `…_game-cover-09.png` | IMG1243 `…_game-cover-09.webp` | `…/mock/game-09.webp` |
 | 10 | 輪盤俯視（格子只有雕紋，沒有數字） | IMG1256 `…_game-cover-10.png` | IMG1244 `…_game-cover-10.webp` | `…/mock/game-10.webp` |
 | 11 | 扇開的撲克牌只露花色紋＋一疊籌碼（籌碼無數字） | IMG1257 `…_game-cover-11.png` | IMG1245 `…_game-cover-11.webp` | `…/mock/game-11.webp` |
