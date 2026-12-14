@@ -55,8 +55,6 @@ img { display: block; max-width: 100%; }
 .nav .tag.new { background: var(--gold); color: var(--gold-ink); }
 .nav .thumb { width: 22px; height: 22px; border-radius: 6px; object-fit: cover; flex: none; }
 .side-foot { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
-.rg { font-size: 12px; color: var(--text-dim); padding: 0 10px; }
-.rg a { color: var(--text-mid); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ── top bar ── */
 .main { min-width: 0; }
