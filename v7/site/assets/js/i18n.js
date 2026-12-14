@@ -41,6 +41,8 @@
     'ui.skip': { zh: '跳到主要內容', en: 'Skip to content', ko: '본문으로 건너뛰기', th: 'ข้ามไปยังเนื้อหาหลัก' },
     'ui.close': { zh: '關閉', en: 'Close', ko: '닫기', th: 'ปิด' },
     'ui.viewAll': { zh: '查看全部', en: 'View all', ko: '전체 보기', th: 'ดูทั้งหมด' },
+    'rail.myEvents': { zh: '我的活動', en: 'My events', ko: '내 이벤트', th: 'กิจกรรมของฉัน' },
+    'rail.label': { zh: '活動與即時資訊', en: 'Events and live updates', ko: '이벤트 및 실시간 소식', th: 'กิจกรรมและอัปเดตสด' },
     'ui.play': { zh: '開始遊戲', en: 'Play', ko: '게임 시작', th: 'เริ่มเล่น' },
     'ui.fav': { zh: '加入收藏', en: 'Add to favourites', ko: '즐겨찾기 추가', th: 'เพิ่มในรายการโปรด' },
     'ui.unfav': { zh: '取消收藏', en: 'Remove from favourites', ko: '즐겨찾기 해제', th: 'นำออกจากรายการโปรด' },

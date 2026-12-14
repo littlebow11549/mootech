@@ -232,6 +232,23 @@
       it('account.html', 'nav.me', 'user', ME_PAGES.indexOf(page) >= 0) + '</nav>';
   }
 
+  function rail() {
+    var vip = '<section class="rail-card"><div class="flex items-center gap-3"><img src="' + IMG + 'vip/cms_v7_IMG1261_vip-tier-3.webp" alt="" width="48" height="48" loading="lazy" class="size-12" />' +
+      '<div class="min-w-0 flex-1"><h2 class="mb-0">' + tx('vip.title') + '</h2><div class="bar my-2"><i style="width:64%"></i></div></div></div>' +
+      '<p class="num m-0 text-xs text-text-dim">' + tx('vip.next') + '</p></section>';
+    var evs = '<section class="rail-card"><h2>' + tx('rail.myEvents') + '<a class="text-xs font-bold text-text-mid hover:text-text" href="events.html">' + tx('ui.viewAll') + '</a></h2><ul class="rail-list">' +
+      EVENTS.map(function (e) {
+        return '<li><a href="' + e.href + '"><img src="../../event/' + e.img + '" alt="" width="36" height="36" loading="lazy" /><span class="min-w-0 flex-1"><b data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b><small class="num font-bold text-gold-hi">' + txn(e.left[0], e.left[1]) + '</small></span></a></li>';
+      }).join('') +
+      '<li><a href="check-in.html"><span class="grid size-9 flex-none place-items-center rounded-md bg-bg-3 text-gold">' + icon('cal', 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="nav.Check-in">' + esc(t('nav.Check-in')) + '</b><small>' + tx('checkin.streak') + '</small></span></a></li></ul></section>';
+    var wins = '<section class="rail-card"><h2>' + tx('home.bigWins') + '<span class="inline-flex items-center gap-1.5 text-xs font-bold text-live"><i class="size-2 rounded-full bg-live"></i>' + tx('home.realtime') + '</span></h2><ul class="rail-list">' +
+      WINS.map(function (w) {
+        var g = gameById(w.g);
+        return '<li><div><img src="' + cover(g) + '" alt="" width="36" height="36" loading="lazy" /><span class="min-w-0 flex-1"><b>' + esc(g.name) + '</b><small>' + w.p + ' · ×' + w.x + '</small></span><span class="num text-[13px] font-extrabold text-win">' + w.pay + '</span></div></li>';
+      }).join('') + '</ul></section>';
+    return vip + evs + wins;
+  }
+
   function renderShell() {
     var side = $('#v7-sidebar');
     if (side) side.innerHTML = sidebarInner('sb');
@@ -241,6 +258,18 @@
     if (foot) foot.innerHTML = footer();
     var tb = $('#v7-tabbar');
     if (tb) tb.innerHTML = tabbar();
+    var main = $('#main');
+    if (main && foot && main.parentNode === foot.parentNode) {
+      var r = $('#v7-rail');
+      if (!r) {
+        r = document.createElement('aside');
+        r.id = 'v7-rail';
+        main.parentNode.classList.add('v7-col');
+        main.parentNode.insertBefore(r, foot);
+      }
+      r.setAttribute('aria-label', t('rail.label'));
+      r.innerHTML = rail();
+    }
   }
 
   /* ── dialog 共用 ── */
