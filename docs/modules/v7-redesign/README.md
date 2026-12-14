@@ -28,7 +28,7 @@ v7 的記憶點：**「午夜琥珀」**——深墨藍底、琥珀金為唯一�
 | M6 | 會員中心 | ② | M1、M2 | `v7/site/account.html` | 未登入導向登入；VIP 進度、餘額、快捷入口、近期紀錄 | 已做（佔位資料） |
 | M7 | 四語系 | ⑤ 內容多語 | M3–M6 | `v7/site/assets/js/i18n.js`（`data-i18n` 方案 A） | zh／en／ko／th 切換無殘留、泰文長字不截斷 | 已做 |
 | M8 | 美術需求單（交 GPT） | ④ 美術 | 本文件、`docs/GPT_TAKEOVER.md` | `docs/art-requests/v7-*.md` | 每張寫明尺寸、透明、安全區、交付路徑；程式先用佔位圖 | 已開單 A1–A8（`docs/art-requests/`），等 GPT 交付 |
-| M9 | 建置、入口、驗收 | 中央＋⑥ 品質驗收 | M1–M8 | `vite.config.js`／`publish.mjs` entry、根目錄 `index.html` 入口、截圖 | `npm run build`；⑥ 以截圖重驗 4 頁 × 2 寬度 × 2 登入狀態 × 語系抽查 | 等 ⑥ 重驗 |
+| M9 | 建置、入口、驗收 | 中央＋⑥ 品質驗收 | M1–M8 | `vite.config.js`／`publish.mjs` entry、根目錄 `index.html` 入口、截圖 | `npm run build`；⑥ 以截圖重驗 4 頁 × 2 寬度 × 2 登入狀態 × 語系抽查 | ⑥ 三輪後 PASS（e84f5b7a、81542718） |
 
 順序：M1 → M8 開單（不等交付）→ M2 → M3–M6 → M7 → M9。
 
