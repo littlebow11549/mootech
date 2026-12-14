@@ -1,5 +1,7 @@
 # v7 改版：統整 v2／v3／v6 的新版面（中央工單）
 
+> 接手後續工作請讀 [TAKEOVER.md](TAKEOVER.md)。
+
 ## 使用者原話（2026-12-14）
 
 > 統整v2 v3 v6 的設計 / 重新設計一個新版面 / 設計時分成幾個模塊去運行 / 並建立交接檔案給gpt來生成美術相關圖 / 中央 就是核心 / 然後以分部門的方式來規劃新版面的設計
@@ -62,7 +64,7 @@ v7 的記憶點：**「午夜琥珀」**——深墨藍底、琥珀金為唯一�
 - CSS 內的鈔紋 SVG 由 `vite.config.js` 的 `assetsInlineLimit` 內嵌（獨立雜湊檔會 404）；其他版本 CSS 沒有 `url()`，建置輸出不變。
 - 佔位圖與程式產生的鈔紋已登錄 `ASSET_MANIFEST.json`（IMG1153–IMG1171），`tools/assets.py check` PASS。
 - 中央對 ④ 回報的決定：
-  1. 原稿目錄 `v7/source/` 目前沒有檔案；GPT 交付前要先改 `scripts/stage-pages.py` 排除它，否則不合併。
+  1. 原稿目錄 `v7/source/` 已由 `scripts/stage-pages.py` 排除，不會發布（`9b310141`）。
   2. 翡翠 skin 下點陣美術維持金色，第一輪接受。
   3. 編號 IMG1201–IMG1299 保留給需求單。
   4. 前綴 `cms_v7` 照用。

@@ -1,3 +1,4 @@
+> v7 後續接手先讀 [docs/modules/v7-redesign/TAKEOVER.md](docs/modules/v7-redesign/TAKEOVER.md)。
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
