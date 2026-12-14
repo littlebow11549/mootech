@@ -97,6 +97,8 @@ python3 tools/build-en.py
 
 ## 工作紀錄／下一步
 
+**2026-12-14｜部門技能前查**　先讀[共同工單與技能檢查](MODULAR_WORKFLOW.md#skill-check)，再按第 7 節選用本案指引。中央統籌、文件維護與品質複核依序處理。此次只整理開工入口和分工文件，依現有規格核對差異、連結、技能對應及工單欄位，未變更程式、素材或發布設定，未做產品實機驗收。下一張工單從技能前查開始。基準 `claude/inspiring-hypatia-rpjq0j@5e3d9ebe4a`，本次文件提交見本檔 Git 紀錄。
+
 - 2026-12-14／Claude：新增 `docs/DEPARTMENTS.md` 部門分工制度（中央核心＋①設計系統②版面頁面③互動動效④美術⑤內容多語⑥品質驗收），CLAUDE.md、AGENTS.md 加入必守說明；四個 repo 同步。純規則文件，未改 runtime。
 
 - 2026-11-20：素材整理基準 [commit a02ac85](https://github.com/mootech-asia/mootech_website/commit/a02ac85c92277ff04ebe46997640c2297d4aff00)；分支 `claude/inspiring-hypatia-rpjq0j`。這是程式／素材基準，不是本文件未來的最新版本號。
