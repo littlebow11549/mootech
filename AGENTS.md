@@ -1,5 +1,7 @@
 # Repository instructions
 
+**每次接單先讀**　[共用分工、技能前查與本案對照](MODULAR_WORKFLOW.md#skill-check) · [最新交接](HANDOFF.md)。進入部門先查技能並記錄選用決定，再製作或複核。小修和返工同樣適用。
+
 Read and follow `docs/ASSET_STANDARD.md` before adding, moving, replacing, or removing any art/media. Use `ASSET_MANIFEST.json` and `docs/ASSETS.md` for IDs, purposes and specifications; run `python3 tools/assets.py check`. Respect recorded public/runtime path contracts and existing deployment roots; do not create fake assets or empty media directories.
 
 Before starting work, read `HANDOFF.md` for project status, branch/deployment contracts, and Codex/Claude collaboration. Update its work log, validation evidence, blockers, and next steps at the end of each task.
