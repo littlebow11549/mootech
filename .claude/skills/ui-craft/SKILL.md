@@ -1,14 +1,14 @@
 ---
 name: ui-craft
-description: "在本 repo 新增或修改任何頁面的視覺呈現時使用——排版、間距、顏色、陰影、視覺層級、版面構成/變化性(不對稱分欄/留白集中/鏡子測試)、動效/轉場時長、hover微互動/scroll動效、換膚 skin 色板、無障礙(ARIA/鍵盤操作)、表單設計、多語言排版(韓文/泰文字長撐版面)、投注/交易記錄這類資料表格、新寫錯誤訊息/空狀態/通知文案、loading/骨架載入畫面、響應式斷點與流體字級(clamp/container query/觸控熱區)、感知效能與圖片字型載入(LCP/CLS/首屏圖別lazy)、儲值提款註冊這類金融頁的信任感與安全信號、深色主題深度與博弈視覺語言、3D 設計(CSS 3D 翻面傾斜/Three.js 場景/重用 unbox-3d 引擎/WebGL fallback)、質感提升(grain 顆粒/分層陰影光感/金屬光澤/避免廉價平面感)、v1.5~v3 轉 Tailwind 時挑值怎麼挑，或是被要求「這個畫面看起來很業餘/雜亂/沒重點/廉價/普通/卡頓/每個區塊都長一樣」時的診斷與修正。Triggers include: 'UI 看起來不對', '幫這個頁面/元件做設計', '視覺層級', '視覺排列/版面構成', '變化性不夠/每頁都一樣', '間距/圓角/陰影怎麼抓', '這個組件看起來很普通/AI 感很重', '動效/轉場怎麼做', '互動能力/手勢/hover效果', '無障礙/ARIA/鍵盤操作', '表單怎麼設計/驗證', '多語言版面會不會爆/文字被裁切', '記錄表格/table 怎麼設計', '錯誤訊息/空狀態文案怎麼寫', 'loading/skeleton 載入畫面怎麼做', 'improve this UI', 'visual hierarchy', 'layout composition', 'design tokens', 'diagnose UI', 'motion/transition', 'micro-interaction', 'accessibility', 'form validation', 'i18n layout', 'data table', 'ux writing', 'error message copy', 'skeleton loading', 'loading state', 'responsive', 'fluid typography', 'clamp', 'breakpoint', 'container query', 'touch target', 'performance', 'LCP', 'CLS', 'image loading', 'lazy load', 'font loading', 'fintech trust', 'payment form', 'deposit/withdrawal UX', 'security signal', 'dark theme', 'dark mode depth', 'casino/game UI', '3D', '3D 設計', '3d card/卡片翻面', 'CSS 3D transform', 'three.js/webgl', 'unbox/拆卡包/盲盒 3D', '質感', '質感提升', 'premium/texture', 'grain/noise 顆粒', '金屬光澤/metallic', '看起來很廉價/很平', '設計要有突破/新意', '設計能力迭代', '手機視口/100vh/dvh/svh/安全區/safe-area/鍵盤蓋住按鈕', 'CJK 排版/泰文被裁切/text-autospace/word-break', 'WCAG 2.2/拖曳替代/焦點被遮住/autocomplete', '活動音效/背景音樂/自動播放', '進場退場動畫/@starting-style', 'scroll-driven/view transition', '彈簧 easing/linear()', 'reduced motion', 'text-wrap/文字排版', '活動 UI 美術/遊戲 UI', '簽名形狀/視覺語言', '9-slice 框', '稀有度/色盲', 'game UI', 'HUD', '操縱性設計/dark pattern', '誘導使用者/confirmshaming', '負責任博弈/responsible gambling', '視覺動線/F-pattern', 'OKLCH 色階', '彈窗/dialog/背景跟著捲', '輪播/carousel', 'tab', 'toast 通知', '下拉/tooltip', '可橫向捲動提示', 'hover/active 狀態色推導', '對比/APCA', 'awwwards/godly 靈感', '21st.dev/aceternity/magicui 元件', 'shadertoy', 'three.js 效能', '跑馬燈/數字跳動/掃光/慶祝粒子', '元件授權'。整合三十一份公開來源（第1~11項為公開 Claude skill，部分檔案照搬；第12~31項為 Utopia／Google web.dev／Material／MDN／Smashing／Chrome modern-web-guidance／遊戲 UI 業界文章／CHI 學術論文／deceptive.design／GambleAware 與 BIT 政策研究／CSS Color 4 規格／Evil Martians／Nielsen Norman Group 等公開官方文件、學術研究或口碑實務文，只取通用原則改寫、不照搬檔案、不宣稱授權），並針對本 repo「每個版本已有完整 token 系統、不得發明新任意值」與「內容逐字保留」的鐵則做了覆寫。第14項金融信任感、第15項博弈視覺語言、第21項負責任博弈查無權威統一來源，已標為自身綜合或多來源互相印證；第16項 3D 以本 repo 既有 unbox-3d 引擎為「既有優先」對象。"
+description: "在本 repo 新增或修改任何頁面的視覺呈現時使用——排版、間距、顏色、陰影、視覺層級、版面構成/變化性(不對稱分欄/留白集中/鏡子測試)、動效/轉場時長、hover微互動/scroll動效、換膚 skin 色板、無障礙(ARIA/鍵盤操作)、表單設計、多語言排版(韓文/泰文字長撐版面)、投注/交易記錄這類資料表格、新寫錯誤訊息/空狀態/通知文案、loading/骨架載入畫面、響應式斷點與流體字級(clamp/container query/觸控熱區)、感知效能與圖片字型載入(LCP/CLS/首屏圖別lazy)、儲值提款註冊這類金融頁的信任感與安全信號、深色主題深度與博弈視覺語言、3D 設計(CSS 3D 翻面傾斜/Three.js 場景/重用 unbox-3d 引擎/WebGL fallback)、質感提升(grain 顆粒/分層陰影光感/金屬光澤/避免廉價平面感)、v1.5~v3 轉 Tailwind 時挑值怎麼挑，或是被要求「這個畫面看起來很業餘/雜亂/沒重點/廉價/普通/卡頓/每個區塊都長一樣」時的診斷與修正。Triggers include: 'UI 看起來不對', '幫這個頁面/元件做設計', '視覺層級', '視覺排列/版面構成', '變化性不夠/每頁都一樣', '間距/圓角/陰影怎麼抓', '這個組件看起來很普通/AI 感很重', '動效/轉場怎麼做', '互動能力/手勢/hover效果', '無障礙/ARIA/鍵盤操作', '表單怎麼設計/驗證', '多語言版面會不會爆/文字被裁切', '記錄表格/table 怎麼設計', '錯誤訊息/空狀態文案怎麼寫', 'loading/skeleton 載入畫面怎麼做', 'improve this UI', 'visual hierarchy', 'layout composition', 'design tokens', 'diagnose UI', 'motion/transition', 'micro-interaction', 'accessibility', 'form validation', 'i18n layout', 'data table', 'ux writing', 'error message copy', 'skeleton loading', 'loading state', 'responsive', 'fluid typography', 'clamp', 'breakpoint', 'container query', 'touch target', 'performance', 'LCP', 'CLS', 'image loading', 'lazy load', 'font loading', 'fintech trust', 'payment form', 'deposit/withdrawal UX', 'security signal', 'dark theme', 'dark mode depth', 'casino/game UI', '3D', '3D 設計', '3d card/卡片翻面', 'CSS 3D transform', 'three.js/webgl', 'unbox/拆卡包/盲盒 3D', '質感', '質感提升', 'premium/texture', 'grain/noise 顆粒', '金屬光澤/metallic', '看起來很廉價/很平', '設計要有突破/新意', '設計能力迭代', '手機視口/100vh/dvh/svh/安全區/safe-area/鍵盤蓋住按鈕', 'CJK 排版/泰文被裁切/text-autospace/word-break', 'WCAG 2.2/拖曳替代/焦點被遮住/autocomplete', '活動音效/背景音樂/自動播放', '進場退場動畫/@starting-style', 'scroll-driven/view transition', '彈簧 easing/linear()', 'reduced motion', 'text-wrap/文字排版', '活動 UI 美術/遊戲 UI', '簽名形狀/視覺語言', '9-slice 框', '稀有度/色盲', 'game UI', 'HUD', '操縱性設計/dark pattern', '誘導使用者/confirmshaming', '負責任博弈/responsible gambling', '視覺動線/F-pattern', 'OKLCH 色階', '彈窗/dialog/背景跟著捲', '輪播/carousel', 'tab', 'toast 通知', '下拉/tooltip', '可橫向捲動提示', 'hover/active 狀態色推導', '對比/APCA', 'awwwards/godly 靈感', '21st.dev/aceternity/magicui 元件', 'shadertoy', 'three.js 效能', '跑馬燈/數字跳動/掃光/慶祝粒子', '元件授權', 'image-set/CSS 背景多格式', 'content-visibility', 'INP/點擊卡頓/long task', '字型換字跳版/font-size-adjust', '圖示/icon/mask'。整合三十二份公開來源（第1~11項為公開 Claude skill，部分檔案照搬；第12~32項為 Utopia／Google web.dev／Material／MDN／Smashing／Chrome modern-web-guidance／遊戲 UI 業界文章／CHI 學術論文／deceptive.design／GambleAware 與 BIT 政策研究／CSS Color 4 規格／Evil Martians／Nielsen Norman Group 等公開官方文件、學術研究或口碑實務文，只取通用原則改寫、不照搬檔案、不宣稱授權），並針對本 repo「每個版本已有完整 token 系統、不得發明新任意值」與「內容逐字保留」的鐵則做了覆寫。第14項金融信任感、第15項博弈視覺語言、第21項負責任博弈查無權威統一來源，已標為自身綜合或多來源互相印證；第16項 3D 以本 repo 既有 unbox-3d 引擎為「既有優先」對象。"
 ---
 
 # UI 製作與視覺突破技能
 
 ## 來源與改編說明
 
-這份技能整合三十一個外部來源，都是上網搜尋找到、口碑良好的公開分享。
-**第 1~11 項是公開的 Claude skill（多為 MIT/Apache，部分檔案照搬）；第 12~31 項
+這份技能整合三十二個外部來源，都是上網搜尋找到、口碑良好的公開分享。
+**第 1~11 項是公開的 Claude skill（多為 MIT/Apache，部分檔案照搬）；第 12~32 項
 是公開的官方文件／方法論／學術研究／口碑實務文（Utopia、Google web.dev、Google
 Material、MDN、Smashing Magazine、Chrome modern-web-guidance、遊戲 UI 業界文章、
 CHI 學術論文、deceptive.design、GambleAware／BIT 政策研究、CSS Color 4 規格、
@@ -235,6 +235,15 @@ Evil Martians、Nielsen Norman Group 等），不是 skill 檔案，只取跟框
     ＋[MDN：Autoplay guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay)）**——
     2026-12-13 直接讀取。`references/game-ui-art.md` 末段：repo 的 `sound.js` 已涵蓋瀏覽器規則，
     新活動重用它，並要有首屏可見的音效開關。
+
+32. **素材交付與執行效能（[GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)
+    2026-12 npm 版，Apache-2.0）**——取 `deliver-optimized-decorative-images`、
+    `resolution-optimized-pseudo-elements`、`defer-rendering-heavy-content`、`lazy-load-video-and-audio`、
+    `break-up-long-tasks`、`identify-inp-causes`、`visually-stable-font-fallbacks`、`ui-atoms/icons`、
+    `respect-os-text-scale` 節錄改寫進 `references/asset-runtime-performance.md`，把 CLAUDE.md 鐵則 10
+    「美術交付包含效能」落成具體做法：CSS 背景美術 `image-set()` 多格式、首屏以下 `content-visibility`、
+    INP 分段量測與讓出主執行緒、`font-size-adjust` 防換字跳版、圖示技術選擇與對齊。**覆寫**：各版本既有
+    圖示做法先沿用；`text-scale` meta 屬版面決策要先問。
 
 ## 第一層：基本功（不能先跳過）——覆寫原技能的「自建 scale」前提
 
@@ -693,6 +702,19 @@ CLAUDE.md 主題美術鐵則說「要什麼」，這層說「怎麼做」，見 
 - **活動音效**（`references/game-ui-art.md` 末段）：重用 `sound.js`；有背景音樂的活動，音效開關要在首屏
   可見、可鍵盤操作。
 
+## 第二十三層：素材交付、執行效能與圖示
+
+美術套上頁面之後的效能與圖示，見 `references/asset-runtime-performance.md`：
+
+- CSS 背景／偽元素美術用 `image-set()`（AVIF → WebP → PNG，舊寫法 fallback 放前面）；**可能是 LCP 的
+  大圖不要只放 CSS 背景**，改 `<img>`／`<picture>` 或 preload。新格式檔照素材標準登錄並記容量。
+- 首屏以下的大區塊 `content-visibility: auto`＋`contain-intrinsic-size`；首屏內不要用。
+- 點擊卡頓先用 Performance 錄、分清輸入延遲／處理時間／呈現延遲；長迴圈讓出主執行緒（`scheduler.yield`
+  ＋`setTimeout` fallback）；先讀後寫避免強制同步版面；按鈕先給按下回饋。
+- web 字型加 `font-size-adjust: from-font`，封鎖字型後四語不換行不位移。
+- 圖示：先沿用版本既有做法；單色用 mask＋`currentColor`、不用 filter 上色；對比 ≥3:1；flex 裡
+  `flex: none`；只有圖示的按鈕要有四語名稱；mask 圖示加 `forced-color-adjust: none`。
+
 ## 驗收時的自我檢查
 
 - 記憶點是否真的體現在畫面上，還是只停留在描述？互換/瞇眼/記憶點/token 四個測試
@@ -747,6 +769,9 @@ CLAUDE.md 主題美術鐵則說「要什麼」，這層說「怎麼做」，見 
   `oklch()`？對比用 WCAG 2.x 量實際渲染色？
 - 外部參考：取的是具體技法不是外觀？沒有 React／GSAP／Lenis 程式碼進 repo？移植程式碼的
   授權可商用並記來源？3D 靜止時有停止渲染？
+- 素材與效能：CSS 背景美術有 `image-set()`、LCP 圖沒有只放 CSS？首屏以下大區塊有
+  `content-visibility`＋估計高度？點擊卡頓量過並分段？封鎖字型後版面不跳？圖示對比 ≥3:1、
+  icon-only 按鈕有名稱？
 - Hard rules 七條有沒有踩到任何一條？
 - 操縱性設計：倒數/剩餘次數/機率/優惠條件是真實資料還是裝飾性假急迫感？
   「取消/退出」類操作有沒有刻意比「加入」類更繞？拒絕選項文案有沒有罪惡感
