@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>熱門遊戲｜Bet100</title>
+  <title data-i18n-title="nav.hot">熱門遊戲｜Bet100</title>
   <meta name="theme-color" content="#0B0F19" />
   <script>try{if(localStorage.getItem('v7.skin')==='jade')document.documentElement.setAttribute('data-skin','jade');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
   <link rel="stylesheet" href="assets/css/tailwind.css" />
 </head>
 <body>
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-on-gold">Skip to content</a>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-on-gold" data-i18n="ui.skip">跳到主要內容</a>
   <aside id="v7-sidebar" class="fixed inset-y-0 left-0 z-30 hidden w-(--sidebar-w) overflow-y-auto border-r border-line bg-ink-0 lg:block"></aside>
   <div class="flex min-h-svh flex-col pb-[calc(var(--dock-h)+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-(--sidebar-w)">
     <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-ink-1"></header>
@@ -29,7 +29,7 @@
         </div>
         <form data-game-search-form role="search" class="relative sm:ml-auto sm:w-72">
           <svg class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input data-game-search type="search" data-i18n-placeholder="ui.search" placeholder="搜尋遊戲" data-i18n-aria="ui.search" aria-label="搜尋遊戲" class="h-11 w-full rounded-md border border-line bg-ink-0 pl-9 pr-3 text-text placeholder:text-text-dim focus:border-gold focus:outline-none" />
+          <input data-game-search type="search" data-i18n-placeholder="ui.search" placeholder="搜尋遊戲" data-i18n-aria="ui.search" aria-label="搜尋遊戲" class="h-11 w-full rounded-md border border-line bg-ink-0 pl-9 pr-3 text-text placeholder:text-text-dim focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold-deep" />
         </form>
       </div>
 

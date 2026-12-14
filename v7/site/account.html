@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>會員中心｜Bet100</title>
+  <title data-i18n-title="nav.account">會員中心｜Bet100</title>
   <meta name="theme-color" content="#0B0F19" />
   <script>try{if(localStorage.getItem('v7.skin')==='jade')document.documentElement.setAttribute('data-skin','jade');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
   <link rel="stylesheet" href="assets/css/tailwind.css" />
 </head>
 <body>
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-on-gold">Skip to content</a>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-on-gold" data-i18n="ui.skip">跳到主要內容</a>
   <aside id="v7-sidebar" class="fixed inset-y-0 left-0 z-30 hidden w-(--sidebar-w) overflow-y-auto border-r border-line bg-ink-0 lg:block"></aside>
   <div class="flex min-h-svh flex-col pb-[calc(var(--dock-h)+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-(--sidebar-w)">
     <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-ink-1"></header>
@@ -25,7 +25,7 @@
       <div data-auth-content hidden class="flex flex-col gap-8">
         <section class="grid gap-5 lg:grid-cols-[auto_1fr]" aria-labelledby="acct-title">
           <div class="tkt-lift">
-            <div class="tkt foil-edge guilloche flex flex-col items-center gap-4 overflow-hidden rounded-lg px-8 py-8 lg:w-80" style="--tkt-y: 74%; --foil-fill: var(--ink-2); --g-size: 420px; --g-inset: -70px auto auto -50px; --g-opacity: .18">
+            <div class="tkt foil-edge guilloche flex flex-col items-center gap-4 overflow-hidden rounded-lg px-8 py-8 lg:w-80" style="--tkt-y: 74%; --foil-fill: var(--ink-2); --g-size: 300px; --g-inset: -66px auto auto calc(50% - 150px); --g-opacity: .2">
               <div class="dial grid size-44 place-items-center" style="--p: 62" role="img" data-i18n-aria="acct.progressAria" aria-label="等級進度 62%">
                 <div class="text-center"><p class="font-display text-5xl font-bold tabular-nums text-gold-hi">62<span class="text-2xl">%</span></p>
                 <p class="text-xs text-text-mid" data-i18n="acct.progressMeta">第 27 天，03:26</p></div>

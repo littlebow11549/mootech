@@ -89,7 +89,7 @@
   ];
 
   function logo() {
-    return '<a href="index.html" class="inline-flex items-baseline gap-0.5 font-display text-2xl font-bold tracking-tight">' +
+    return '<a href="index.html" class="inline-flex min-h-11 items-center gap-0.5 font-display text-2xl font-bold tracking-tight">' +
       '<span class="foil-text">Bet</span><span class="text-text">100</span></a>';
   }
 
@@ -101,8 +101,8 @@
         '<span class="block font-display text-sm font-bold tabular-nums text-gold-hi">' + USER.balance + '</span></span></a>';
     }
     return '<div class="flex gap-2' + (compact ? '' : ' w-full') + '">' +
-      '<button type="button" data-open-login class="' + (compact ? '' : 'flex-1 ') + 'min-h-11 rounded-md border border-line-hi px-4 text-sm font-semibold text-text hover:border-gold" data-i18n="auth.login">' + t('auth.login') + '</button>' +
-      '<button type="button" data-open-login class="' + (compact ? '' : 'flex-1 ') + 'min-h-11 rounded-md bg-gold px-4 text-sm font-bold text-on-gold hover:bg-gold-hi" data-i18n="auth.register">' + t('auth.register') + '</button></div>';
+      '<button type="button" data-open-login class="' + (compact ? '' : 'flex-1 ') + 'min-h-11 whitespace-nowrap rounded-md border border-line-hi px-3 text-sm font-semibold text-text hover:border-gold sm:px-4" data-i18n="auth.login">' + t('auth.login') + '</button>' +
+      '<button type="button" data-open-login class="' + (compact ? 'hidden sm:block ' : 'flex-1 ') + 'min-h-11 whitespace-nowrap rounded-md bg-gold px-4 text-sm font-bold text-on-gold hover:bg-gold-hi" data-i18n="auth.register">' + t('auth.register') + '</button></div>';
   }
 
   function compactAuth() {
@@ -167,7 +167,7 @@
         '<div class="lg:hidden">' + logo() + '</div>' +
         '<form action="hot-games.html" class="relative hidden max-w-sm flex-1 lg:block" role="search">' +
         '<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-dim">' + icon('search', 'size-4') + '</span>' +
-        '<input name="q" type="search" data-i18n-placeholder="ui.search" placeholder="' + esc(t('ui.search')) + '" data-i18n-aria="ui.search" aria-label="' + esc(t('ui.search')) + '" class="h-11 w-full rounded-md border border-line bg-ink-1 pl-9 pr-3 text-text placeholder:text-text-dim focus:border-gold focus:outline-none" /></form>' +
+        '<input name="q" type="search" value="' + esc(new URLSearchParams(location.search).get('q') || '') + '" data-i18n-placeholder="ui.search" placeholder="' + esc(t('ui.search')) + '" data-i18n-aria="ui.search" aria-label="' + esc(t('ui.search')) + '" class="h-11 w-full rounded-md border border-line bg-ink-1 pl-9 pr-3 text-text placeholder:text-text-dim focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold-deep" /></form>' +
         '<div class="ml-auto lg:hidden" data-auth-slot-compact>' + compactAuth() + '</div></div>';
     }
 
@@ -177,7 +177,7 @@
         '<div class="wave-band h-6" aria-hidden="true"></div>' +
         '<div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 lg:px-8">' +
         '<div class="flex flex-wrap items-center justify-between gap-4">' + logo() +
-        '<a href="../../index.html" class="text-sm text-text-mid underline decoration-line-hi underline-offset-4 hover:text-gold-hi" data-i18n="footer.hub">' + t('footer.hub') + '</a></div>' +
+        '<a href="../../index.html" class="inline-flex min-h-11 items-center text-sm text-text-mid underline decoration-line-hi underline-offset-4 hover:text-gold-hi" data-i18n="footer.hub">' + t('footer.hub') + '</a></div>' +
         '<p class="flex items-start gap-2 text-sm text-text-mid"><span class="mt-0.5 rounded-sm border border-alert px-1 text-[11px] font-bold leading-4 text-alert">18+</span><span data-i18n="footer.rg">' + t('footer.rg') + '</span></p>' +
         '<p class="text-xs text-text-dim" data-i18n="footer.copy">' + t('footer.copy') + '</p></div>';
     }
@@ -241,7 +241,7 @@
 
   function field(id, key, type, ac) {
     return '<div class="mb-4"><label for="' + id + '" class="mb-1.5 block text-sm font-semibold" data-i18n="' + key + '">' + t(key) + '</label>' +
-      '<input id="' + id + '" type="' + type + '" autocomplete="' + ac + '" aria-describedby="' + id + '-err" class="h-12 w-full rounded-md border border-line-hi bg-ink-0 px-3 text-text focus:border-gold focus:outline-none aria-[invalid=true]:border-alert" />' +
+      '<input id="' + id + '" type="' + type + '" autocomplete="' + ac + '" aria-describedby="' + id + '-err" class="h-12 w-full rounded-md border border-line-hi bg-ink-0 px-3 text-text focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold-deep aria-[invalid=true]:border-alert" />' +
       '<p id="' + id + '-err" class="mt-1 min-h-5 text-sm text-alert"></p></div>';
   }
   function validate(form, id, errKey) {
@@ -257,6 +257,8 @@
     renderShell();
     I.apply();
     pageInit(true);
+    var target = $('[data-auth-content]:not([hidden]) h1, [data-auth-gate]:not([hidden]) h1') || $('#main');
+    if (target) { if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1'); target.focus(); }
   }
 
   /* ── toast（popover，不搶焦點） ── */
@@ -303,8 +305,8 @@
         if (i >= 0) list.splice(i, 1); else list.push(id);
         save('v7.favs', JSON.stringify(list));
         if (rerender) rerender(); else f.outerHTML = $('[data-fav="' + id + '"]', wrapHTML(gameTicket(GAMES.filter(function (g) { return g.id === id; })[0]))).outerHTML;
-        var again = $('[data-fav="' + id + '"]', root);
-        if (again) again.focus();
+        var again = $('[data-fav="' + id + '"]', root) || $('[data-empty-title]');
+        if (again && !again.closest('[hidden]')) again.focus();
         return;
       }
       if (e.target.closest('[data-play]')) toast(t('hot.mockPlay'));
@@ -376,7 +378,14 @@
       draw();
       if (!again) {
         bindGameEvents(rail, draw);
-        $$('[data-rail-step]').forEach(function (b) {
+        var steps = $$('[data-rail-step]');
+        var syncSteps = function () {
+          var max = rail.scrollWidth - rail.clientWidth - 2;
+          steps.forEach(function (b) { b.disabled = Number(b.getAttribute('data-rail-step')) < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max; });
+        };
+        rail.addEventListener('scroll', syncSteps, { passive: true });
+        syncSteps();
+        steps.forEach(function (b) {
           b.addEventListener('click', function () { rail.scrollBy({ left: Number(b.getAttribute('data-rail-step')) * rail.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
         });
       }
@@ -460,8 +469,10 @@
     { id: 'trc20', label: 'USDT-TRC20' },
     { id: 'erc20', label: 'USDT-ERC20' }
   ];
-  function initDeposit(again) {
-    if (!gate() || again) return;
+  var depositReady = false;
+  function initDeposit() {
+    if (!gate() || depositReady) return;
+    depositReady = true;
     var form = $('[data-dep-form]');
     var amt = $('#dep-amount');
     $('[data-methods]').innerHTML = METHODS.map(function (m, i) {
@@ -527,9 +538,11 @@
       '<button type="button" data-close autofocus class="min-h-12 flex-1 rounded-md border border-line-hi font-semibold" data-i18n="dep.back">' + t('dep.back') + '</button>' +
       '<button type="button" data-send class="min-h-12 flex-1 rounded-md bg-gold font-bold text-on-gold hover:bg-gold-hi disabled:opacity-60" data-i18n="dep.send">' + t('dep.send') + '</button></div></div>');
     var send = $('[data-send]', d);
+    d.oncancel = function (e) { if (send.disabled) e.preventDefault(); };
     send.addEventListener('click', function () {
       if (send.disabled) return;
       send.disabled = true;
+      $('[data-close]', d).disabled = true;
       send.setAttribute('data-i18n', 'dep.sending');
       send.textContent = t('dep.sending');
       setTimeout(function () {

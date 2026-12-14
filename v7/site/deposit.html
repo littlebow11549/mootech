@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>儲值｜Bet100</title>
+  <title data-i18n-title="dep.title">儲值｜Bet100</title>
   <meta name="theme-color" content="#0B0F19" />
   <script>try{if(localStorage.getItem('v7.skin')==='jade')document.documentElement.setAttribute('data-skin','jade');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
   <link rel="stylesheet" href="assets/css/tailwind.css" />
 </head>
 <body>
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-on-gold">Skip to content</a>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-on-gold" data-i18n="ui.skip">跳到主要內容</a>
   <aside id="v7-sidebar" class="fixed inset-y-0 left-0 z-30 hidden w-(--sidebar-w) overflow-y-auto border-r border-line bg-ink-0 lg:block"></aside>
   <div class="flex min-h-svh flex-col pb-[calc(var(--dock-h)+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-(--sidebar-w)">
     <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-ink-1"></header>
@@ -37,7 +37,7 @@
                   <label for="dep-amount" class="mb-1.5 block text-sm font-semibold" data-i18n="dep.amount">儲值金額</label>
                   <div class="relative">
                     <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-display text-xl text-gold">₩</span>
-                    <input id="dep-amount" inputmode="numeric" autocomplete="off" aria-describedby="dep-limits dep-amount-err" class="h-14 w-full rounded-md border border-line-hi bg-ink-0 pl-10 pr-4 font-display text-2xl font-bold tabular-nums text-text focus:border-gold focus:outline-none aria-[invalid=true]:border-alert" />
+                    <input id="dep-amount" inputmode="numeric" autocomplete="off" aria-describedby="dep-limits dep-amount-err" class="h-14 w-full rounded-md border border-line-hi bg-ink-0 pl-10 pr-4 font-display text-2xl font-bold tabular-nums text-text focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold-deep aria-[invalid=true]:border-alert" />
                   </div>
                   <p id="dep-amount-err" class="mt-1 min-h-5 text-sm text-alert"></p>
                   <div class="mt-2 flex flex-wrap gap-2">

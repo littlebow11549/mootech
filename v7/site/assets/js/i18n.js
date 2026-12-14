@@ -41,6 +41,7 @@
     'ui.skin': { zh: '換膚', en: 'Theme', ko: '테마', th: 'ธีม' },
     'skin.amber': { zh: '琥珀', en: 'Amber', ko: '앰버', th: 'อำพัน' },
     'skin.jade': { zh: '翡翠', en: 'Jade', ko: '비취', th: 'หยก' },
+    'ui.skip': { zh: '跳到主要內容', en: 'Skip to content', ko: '본문으로 건너뛰기', th: 'ข้ามไปยังเนื้อหาหลัก' },
     'ui.close': { zh: '關閉', en: 'Close', ko: '닫기', th: 'ปิด' },
     'ui.pause': { zh: '暫停跑馬燈', en: 'Pause ticker', ko: '티커 일시정지', th: 'หยุดแถบข่าว' },
     'ui.resume': { zh: '繼續跑馬燈', en: 'Resume ticker', ko: '티커 재생', th: 'เล่นแถบข่าวต่อ' },
@@ -159,6 +160,8 @@
   function apply(root) {
     root = root || document;
     document.documentElement.lang = HTML_LANG[current()];
+    var title = document.querySelector('title[data-i18n-title]');
+    if (title) document.title = t(title.getAttribute('data-i18n-title')) + '｜' + t('brand.name');
     root.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     root.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder'))); });
     root.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });

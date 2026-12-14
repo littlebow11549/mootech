@@ -49,6 +49,12 @@
     min-height: 100svh;
   }
   :lang(th) body, body:lang(th) { line-height: 1.7; }
+  :lang(th) [class*="tracking-"] { letter-spacing: 0 !important; }
+  :lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
+  html { scroll-padding-top: calc(var(--header-h) + 8px); }
+  @media (max-width: 1023.98px) {
+    html { scroll-padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 16px); }
+  }
   h1, h2, h3 { text-wrap: balance; margin: 0; }
   p { text-wrap: pretty; margin: 0; }
   a { color: inherit; text-decoration: none; }
