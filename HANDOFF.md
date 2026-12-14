@@ -1,3 +1,5 @@
+> GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
+
 # cms_system — Codex／Claude 交接
 
 ## 2026-12-14｜全 repo 共用模塊式開發方式
