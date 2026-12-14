@@ -1,7 +1,7 @@
 # A4 遊戲卡封面 12 張（直式 3:4）
 
-- 狀態：**待認領**
-- 負責：—
+- 狀態：**已交付**
+- 負責：GPT（2026-12-14，A2～A8）
 - 依據：[v7 中央工單](../modules/v7-redesign/README.md)（熱門遊戲版面記憶點「直式票券卡」、鎖定事項「遊戲縮圖是從 v6 複製的佔位圖」）；交付規則見 [GPT 接手指南](../GPT_TAKEOVER.md)
 
 ## 用途與出現頁面
@@ -94,4 +94,62 @@ saturated background, full-frame pattern, frame border, ticket notches drawn in 
 
 | 日期 | 交付檔 | 分支／commit | 自檢 | 未驗證 | 收件結果 |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| 2026-12-14 | IMG1247～IMG1258（12 份） | `art/v7-a2-a8-20261214` / `a88075d` | 尺寸、縮圖與交付檢查見下 | 遊戲列表、首頁、收藏按鈕、卡面撕開與四語長標題 | 待④收件 |
+
+### 2026-12-14 原稿交付與自檢
+
+總監終審核可 12 種主題，焦點位於卡片上方。
+
+總監以龍與帆船核可琥珀金與墨藍；12 張按主體輪廓分辨。已從中央裁 1024×1365，檢查 160 px 縮圖。下方三成保留紙面。
+
+ImageGen 分別繪製 12 個透明凹版主體，再在 1024×1536 原稿各自配置裁切安全區、局部交織曲線與墨紙底。
+
+| 原稿 | PNG 像素 | 原稿 bytes | WebP 試編碼（寬×高、bytes） |
+|---|---|---:|---|
+| `cms_v7_IMG1247_game-cover-01.png` | 1024×1536 | 2,639,581 | 480×640、38,332 |
+| `cms_v7_IMG1248_game-cover-02.png` | 1024×1536 | 2,729,931 | 480×640、38,304 |
+| `cms_v7_IMG1249_game-cover-03.png` | 1024×1536 | 2,655,366 | 480×640、34,958 |
+| `cms_v7_IMG1250_game-cover-04.png` | 1024×1536 | 2,627,715 | 480×640、33,472 |
+| `cms_v7_IMG1251_game-cover-05.png` | 1024×1536 | 2,596,983 | 480×640、29,820 |
+| `cms_v7_IMG1252_game-cover-06.png` | 1024×1536 | 2,688,696 | 480×640、37,020 |
+| `cms_v7_IMG1253_game-cover-07.png` | 1024×1536 | 2,622,440 | 480×640、32,982 |
+| `cms_v7_IMG1254_game-cover-08.png` | 1024×1536 | 2,459,544 | 480×640、22,182 |
+| `cms_v7_IMG1255_game-cover-09.png` | 1024×1536 | 2,663,135 | 480×640、32,878 |
+| `cms_v7_IMG1256_game-cover-10.png` | 1024×1536 | 2,699,626 | 480×640、34,968 |
+| `cms_v7_IMG1257_game-cover-11.png` | 1024×1536 | 2,724,557 | 480×640、34,238 |
+| `cms_v7_IMG1258_game-cover-12.png` | 1024×1536 | 2,637,838 | 480×640、37,506 |
+
+- 原稿位置：`v7/source/images/games/`。已核對檔名、數量、尺寸與透明需求。 已讀回 RGB、不透明，裁切後的主體與文字位置已檢視。
+- 已檢視規格中的禁止項目。試檔供品質檢查，正式編碼、素材登錄及套頁由收件與整合部門處理。
+- 未驗證：遊戲列表、首頁、收藏按鈕、卡面撕開與四語長標題；未發布。
+
+**ImageGen 採用提示詞**（將下表主體代入 SUBJECT，個別修稿另列）。
+
+```text
+Midnight banknote style. Deep ink-navy heavy cotton paper (#0B0F19 to #202A44) with
+hot-stamped amber gold foil (#E3AE4A, highlights #F5D488, shadows #9C6B1C).
+Intaglio engraving lines and guilloche security patterns like a premium banknote or
+theatre ticket. Single key light from the upper left: highlights on top and left edges,
+soft contact shadow to the lower right. Matte paper grain, crisp foil edges, print craftsmanship.
+
+An ORIGINAL fine-art engraved illustration for a collectible game ticket. Heroic single vignette, strong distinct silhouette, selective antique amber gold areas rising out of ink-blue shadows and etched chiaroscuro. Engraving with visible hatchwork in broad shadow masses. Restrained guilloche detail integrated with the figure, NOT a coin, plaque, circular frame, rectangular tile, or separate jewelry object. A distinctive edition of intaglio illustrations. No background scene, backdrop, border, or frame; composition isolated for printing on dark paper.
+Subject: <SUBJECT>. Square 1024×1024 RGBA single isolated subject, fully transparent background and transparent corners. Entire subject fits comfortably within the canvas with a small clear margin all around. No floor, no letters, no inscriptions, no decorative perimeter, no casting off the frame.
+Negative: neon, glow, bloom, lens flare, glassmorphism, frosted glass, purple gradient, rainbow
+gradient, cyberpunk HUD, text, letters, numbers, typography, logo, brand mark, watermark,
+signature, currency symbol, real person, celebrity, photo portrait, real bank or casino
+emblem, payment brand, QR code, security seal, certification badge, flat clipart,
+cartoon sticker, chrome plastic, lowres, blurry, jpeg artifacts
+```
+
+- IMG1247 — a coiled long East Asian dragon, head turning to UPPER LEFT, sweeping S-shaped body in negative space with long whiskers and antlers
+- IMG1248 — a frontal proud lion head, radiating layered engraved mane, a calm face and dark cutouts in the mane
+- IMG1249 — a phoenix opening long pointed wings, flame-shaped tail feathers form one sweeping wave band
+- IMG1250 — a three-masted old sailing ship with full sails heeling above a cresting engraved ocean wave, asymmetrical broad silhouette
+- IMG1251 — a winged scarab beetle lifting a plain sun disk, tiny low contrast silhouettes of pyramids behind it
+- IMG1252 — a half-open engraved treasure chest, overflowing with round tokens, dramatic diagonal lid
+- IMG1253 — two koi carp circling in opposing directions around a round unfilled opening, distinct heads and tails
+- IMG1254 — a single leaping tiger, side profile, airborne stretched long from lower-left to upper-right; conspicuous deep ink stripes
+- IMG1255 — a harvest still life of a pair of stemmed cherries, a cut lemon and a bunch of grapes, engraving distinguishes textures
+- IMG1256 — top view of an ornate roulette wheel with three-dimensional spindle, pockets with simple etched decoration only. NO digits, no letters around ring, no numerals ever. Silhouette one substantial circular wheel
+- IMG1257 — a fan of three playing cards decorated ONLY with large suit pips, no indices or letters, next to a short stack of unnumbered game chips
+- IMG1258 — an underwater vignette of a school of small fish swirling around a prominent starfish and sculptural branching coral, asymmetrical rising reef

@@ -15,14 +15,14 @@
 
 | 單號 | 需求單 | 出現頁面 | 原稿張數 | 狀態 | 負責 | 正式交付路徑 |
 |---|---|---|---|---|---|---|
-| A1 | [首頁主視覺](v7-a1-home-hero.md) | 首頁 | 2（桌機、手機） | 待認領 | — | `v7/site/assets/images/hero/` |
-| A2 | [guilloché 紋樣組](v7-a2-guilloche-patterns.md) | 首頁、會員中心、票根邊緣 | 3 | 待認領 | — | `v7/site/assets/images/pattern/` |
-| A3 | [首頁快捷圖示 8 個](v7-a3-quick-icons.md) | 首頁快捷列 | 8 | 待認領 | — | `v7/site/assets/images/icons/` |
-| A4 | [遊戲卡封面 12 張](v7-a4-game-covers.md) | 首頁、熱門遊戲 | 12 | 待認領 | — | `v7/site/assets/images/games/` |
-| A5 | [VIP 等級徽章 5 階](v7-a5-vip-badges.md) | 會員中心 | 5 | 待認領 | — | `v7/site/assets/images/vip/` |
-| A6 | [儲值方式圖示 4 個](v7-a6-payment-icons.md) | 儲值 | 4 | 待認領 | — | `v7/site/assets/images/payment/` |
-| A7 | [空狀態插圖 2 張](v7-a7-empty-states.md) | 熱門遊戲、會員中心 | 2 | 待認領 | — | `v7/site/assets/images/empty/` |
-| A8 | [CTA 票根橫幅底圖 2 張](v7-a8-cta-ticket-banners.md) | 首頁 | 2 | 待認領 | — | `v7/site/assets/images/banner/` |
+| A1 | [首頁主視覺](v7-a1-home-hero.md) | 首頁 | 2（桌機、手機） | 已交付 | GPT（2026-12-14，A1） | `v7/site/assets/images/hero/` |
+| A2 | [guilloché 紋樣組](v7-a2-guilloche-patterns.md) | 首頁、會員中心、票根邊緣 | 3 | 已交付 | GPT（2026-12-14） | `v7/site/assets/images/pattern/` |
+| A3 | [首頁快捷圖示 8 個](v7-a3-quick-icons.md) | 首頁快捷列 | 8 | 已交付 | GPT（2026-12-14） | `v7/site/assets/images/icons/` |
+| A4 | [遊戲卡封面 12 張](v7-a4-game-covers.md) | 首頁、熱門遊戲 | 12 | 已交付 | GPT（2026-12-14） | `v7/site/assets/images/games/` |
+| A5 | [VIP 等級徽章 5 階](v7-a5-vip-badges.md) | 會員中心 | 5 | 已交付 | GPT（2026-12-14） | `v7/site/assets/images/vip/` |
+| A6 | [儲值方式圖示 4 個](v7-a6-payment-icons.md) | 儲值 | 4 | 已交付 | GPT（2026-12-14） | `v7/site/assets/images/payment/` |
+| A7 | [空狀態插圖 2 張](v7-a7-empty-states.md) | 熱門遊戲、會員中心 | 2 | 已交付 | GPT（2026-12-14） | `v7/site/assets/images/empty/` |
+| A8 | [CTA 票根橫幅底圖 2 張](v7-a8-cta-ticket-banners.md) | 首頁 | 2 | 已交付 | GPT（2026-12-14） | `v7/site/assets/images/banner/` |
 
 建議認領順序（依 MODULAR_WORKFLOW 先做決定第一眼的全局視覺）：A1、A2 → A8、A4 → A3、A6、A5 → A7。A3 與 A6 同為燙金雕刻圖示，建議同一對話一起做以保持線寬與受光一致。
 

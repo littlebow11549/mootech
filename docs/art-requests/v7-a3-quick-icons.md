@@ -1,7 +1,7 @@
 # A3 首頁快捷圖示 8 個（燙金雕刻）
 
-- 狀態：**待認領**
-- 負責：—
+- 狀態：**已交付**
+- 負責：GPT（2026-12-14，A2～A8）
 - 依據：[v7 中央工單](../modules/v7-redesign/README.md)（v6 保留項「首屏下的圖示快捷列」、視覺語言四項）；交付規則見 [GPT 接手指南](../GPT_TAKEOVER.md)
 - 建議與 [A6 儲值方式圖示](v7-a6-payment-icons.md) 同一對話製作，線寬、受光、材質一致。
 
@@ -90,4 +90,54 @@ multiple objects, cropped edges, white halo
 
 | 日期 | 交付檔 | 分支／commit | 自檢 | 未驗證 | 收件結果 |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| 2026-12-14 | IMG1227～IMG1234（8 份） | `art/v7-a2-a8-20261214` / `a88075d` | 尺寸、縮圖與交付檢查見下 | 首頁 360／390／1440 四語標籤與按鈕 | 待④收件 |
+
+### 2026-12-14 原稿交付與自檢
+
+總監終審核可 8 種入口剪影。
+
+火焰與銀行立面定調金屬浮雕厚度。以深墨底並排檢視 8 種輪廓，48 px 可辨識。
+
+ImageGen 逐件生成透明主體，依可見輪廓留邊，ImageMagick 以原始比例縮放、定位到 1024×1024。
+
+| 原稿 | PNG 像素 | 原稿 bytes | WebP 試編碼（寬×高、bytes） |
+|---|---|---:|---|
+| `cms_v7_IMG1227_icon-hot.png` | 1024×1024 | 871,919 | 96×96、3,010 ／ 192×192、7,632 |
+| `cms_v7_IMG1228_icon-slots.png` | 1024×1024 | 1,064,665 | 96×96、2,586 ／ 192×192、6,956 |
+| `cms_v7_IMG1229_icon-live.png` | 1024×1024 | 1,383,644 | 96×96、3,368 ／ 192×192、9,348 |
+| `cms_v7_IMG1230_icon-sports.png` | 1024×1024 | 1,426,238 | 96×96、3,210 ／ 192×192、9,240 |
+| `cms_v7_IMG1231_icon-fishing.png` | 1024×1024 | 843,961 | 96×96、3,826 ／ 192×192、10,100 |
+| `cms_v7_IMG1232_icon-mini.png` | 1024×1024 | 1,280,186 | 96×96、3,090 ／ 192×192、8,582 |
+| `cms_v7_IMG1233_icon-promo.png` | 1024×1024 | 1,396,265 | 96×96、3,416 ／ 192×192、9,506 |
+| `cms_v7_IMG1234_icon-event.png` | 1024×1024 | 784,236 | 96×96、2,716 ／ 192×192、6,424 |
+
+- 原稿位置：`v7/source/images/icons/`。已核對檔名、數量、尺寸與透明需求。 已讀回 RGBA，透明邊界在畫布內。
+- 已檢視規格中的禁止項目。試檔供品質檢查，正式編碼、素材登錄及套頁由收件與整合部門處理。
+- 未驗證：首頁 360／390／1440 四語標籤與按鈕；未發布。
+
+**ImageGen 採用提示詞**（將下表主體代入 SUBJECT，個別修稿另列）。
+
+```text
+Midnight banknote style. Deep ink-navy heavy cotton paper (#0B0F19 to #202A44) with
+hot-stamped amber gold foil (#E3AE4A, highlights #F5D488, shadows #9C6B1C).
+Intaglio engraving lines and guilloche security patterns like a premium banknote or
+theatre ticket. Single key light from the upper left: highlights on top and left edges,
+soft contact shadow to the lower right. Matte paper grain, crisp foil edges, print craftsmanship.
+
+A single thick hot-stamped pictorial relief cut out in amber gold with deep ink engraving channels. Chunky primary shape and clean negative spaces read like a premium cast miniature at 40px. Restrained fine foil hairlines, strong upper-left bevel, lower right dark bronze bevel. No base plate, frame or square tile.
+Subject: <SUBJECT>. Square 1024×1024 RGBA single isolated subject, fully transparent background and transparent corners. Entire subject fits comfortably within the canvas with a small clear margin all around. No floor, no letters, no inscriptions, no decorative perimeter, no casting off the frame.
+Negative: neon, glow, bloom, lens flare, glassmorphism, frosted glass, purple gradient, rainbow
+gradient, cyberpunk HUD, text, letters, numbers, typography, logo, brand mark, watermark,
+signature, currency symbol, real person, celebrity, photo portrait, real bank or casino
+emblem, payment brand, QR code, security seal, certification badge, flat clipart,
+cartoon sticker, chrome plastic, lowres, blurry, jpeg artifacts
+```
+
+- IMG1227 — a carved three-tongued flame. Three boldly tapering lobes above a single broad base, one open navy cutout
+- IMG1228 — three slot reel drums side by side, wide ivory-gold strips with exactly one carved cherry, bell, and star respectively. No 7, no UI, no cabinet
+- IMG1229 — two fanned playing cards, one bears one oversized spade pip and the other one heart pip, no ranks or corner indices
+- IMG1230 — a classic soccer ball with deeply engraved dark pentagonal inlays
+- IMG1231 — a single swimming fish with a curved tail in front of one ornamental three-tined fishing fork, both fit in a cohesive diagonal silhouette
+- IMG1232 — a pair of chunky dice viewed at an angle, with only simple circular pips on three visible faces
+- IMG1233 — a single cubic gift box tied with a large folded ribbon bow
+- IMG1234 — a bold five-point award star with exactly two broad ribbon tails hanging below it

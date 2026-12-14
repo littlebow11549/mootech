@@ -1,7 +1,7 @@
 # A7 空狀態插圖 2 張（搜尋無結果、尚無紀錄）
 
-- 狀態：**待認領**
-- 負責：—
+- 狀態：**已交付**
+- 負責：GPT（2026-12-14，A2～A8）
 - 依據：[v7 中央工單](../modules/v7-redesign/README.md)（M4「搜尋無結果有空狀態」、M6「近期紀錄」）；交付規則見 [GPT 接手指南](../GPT_TAKEOVER.md)
 
 ## 用途與出現頁面
@@ -80,4 +80,43 @@ exclamation mark, red color, question mark, error icon, cluttered objects, brigh
 
 | 日期 | 交付檔 | 分支／commit | 自檢 | 未驗證 | 收件結果 |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| 2026-12-14 | IMG1279～IMG1280（2 份） | `art/v7-a2-a8-20261214` / `a88075d` | 尺寸、縮圖與交付檢查見下 | 搜尋無結果與會員空紀錄的實際入口、四語說明及按鈕 | 待④收件 |
+
+### 2026-12-14 原稿交付與自檢
+
+總監終審核可。120 px 下可分辨兩種物件；撕口屬細節，仍需搭配 DOM 說明。
+
+搜尋以放大鏡覆在空白票根上，紀錄以翻開的存根簿表示。二稿補上撕口與五層殘存票根，於 120 px 墨色底檢視。
+
+ImageGen 逐件生成透明插圖，按可見輪廓置中，保留鏡框、紙邊與陰影。
+
+| 原稿 | PNG 像素 | 原稿 bytes | WebP 試編碼（寬×高、bytes） |
+|---|---|---:|---|
+| `cms_v7_IMG1279_empty-search.png` | 1024×1024 | 712,919 | 400×400、16,442 |
+| `cms_v7_IMG1280_empty-records.png` | 1024×1024 | 472,909 | 400×400、8,960 |
+
+- 原稿位置：`v7/source/images/empty/`。已核對檔名、數量、尺寸與透明需求。 已讀回 RGBA，透明邊界在畫布內。
+- 已檢視規格中的禁止項目。試檔供品質檢查，正式編碼、素材登錄及套頁由收件與整合部門處理。
+- 未驗證：搜尋無結果與會員空紀錄的實際入口、四語說明及按鈕；未發布。
+
+**ImageGen 採用提示詞**（將下表主體代入 SUBJECT，個別修稿另列）。
+
+```text
+Midnight banknote style. Deep ink-navy heavy cotton paper (#0B0F19 to #202A44) with
+hot-stamped amber gold foil (#E3AE4A, highlights #F5D488, shadows #9C6B1C).
+Intaglio engraving lines and guilloche security patterns like a premium banknote or
+theatre ticket. Single key light from the upper left: highlights on top and left edges,
+soft contact shadow to the lower right. Matte paper grain, crisp foil edges, print craftsmanship.
+
+Quiet low-key small product still life in 18-degree slightly top-down view, ink-navy thick cotton paper and subtle gold ONLY along edges and frame. Short lower-right shadow. Soft patina, precise perforations, dark quiet broad shapes. Keep low visual weight, no additional props.
+Subject: <SUBJECT>. Square 1024×1024 RGBA single isolated subject, fully transparent background and transparent corners. Entire subject fits comfortably within the canvas with a small clear margin all around. No floor, no letters, no inscriptions, no decorative perimeter, no casting off the frame.
+Negative: neon, glow, bloom, lens flare, glassmorphism, frosted glass, purple gradient, rainbow
+gradient, cyberpunk HUD, text, letters, numbers, typography, logo, brand mark, watermark,
+signature, currency symbol, real person, celebrity, photo portrait, real bank or casino
+emblem, payment brand, QR code, security seal, certification badge, flat clipart,
+cartoon sticker, chrome plastic, lowres, blurry, jpeg artifacts
+```
+
+- IMG1279 — a SINGLE blank ink-navy theatre ticket with semicircular notches and perforated stub line, tilted on the horizontal axis, a brass-rimmed magnifying glass resting diagonally across it, quiet matte blank fibre visible through the lens
+- IMG1280 — an OPEN ticket-stub book with every ticket torn out. Only short orderly rows of perforated TORN STUB ROOTS remain under the binding, much empty backing paper, visibly different from a full notebook
+  - 修訂：make the OPEN BOOK visibly side-bound like a ticket ledger. Seen from above at 18 degrees. An obvious spine runs VERTICALLY down its middle. On the left inner cover, show a FAN of 5 short residual narrow paper stubs in layered ink-blue shades. Each stub ends in an unmistakable sawtooth torn edge with a row of empty punched half-holes, as if the broad tickets had been torn away. Light ink-blue rims along the torn stubs so they stand apart from the dark backing at 120px. The right backing leaf is blank. Wide horizontal silhouette, not a case or a wallet. Keep gold very restricted.
