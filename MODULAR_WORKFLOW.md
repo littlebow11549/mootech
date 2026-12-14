@@ -19,7 +19,7 @@
 
 **部門是工作角色，不一定是另開的代理**：
 - repo 有 `.claude/agents/` 且該 repo 規則允許時，中央可以把部門分派給代理，同時最多 3 個。
-- repo 規則禁止分派 subagent 時（例如 cms_system），部門就是同一對話裡依序扮演的角色。
+- 不分派時（小任務、或該 repo 規則另有限制），部門就是同一對話裡依序扮演的角色。
 - GPT 與 Codex 無法呼叫 Claude 的代理，一律依序扮演：一次一個部門，做完並寫下自檢結果，再換下一個角色。
 - 無論哪種方式，每個角色的產出都要留下紀錄，不能省略角色直接宣稱完成。
 
@@ -95,7 +95,7 @@
 ## 7. 本 repo 對照：mootech-asia/cms_system（CMS 與活動頁）
 
 - **部門制度**：本 repo 已有 [docs/DEPARTMENTS.md](docs/DEPARTMENTS.md) 的「中央＋六部門」（①設計系統 ②版面頁面 ③互動動效 ④美術 ⑤內容多語 ⑥品質驗收），就是本文件 §1 在本 repo 的具體版本，照它拆單與分工。⑥ 品質驗收部擔任本文件的「品質複核」。
-- **不分派 subagent**：依 `CLAUDE.md` 鐵則 2，部門與總監都是同一對話內依序扮演的角色；只有使用者在該次對話明確要求時才分派。
+- **可分派 subagent**：依 `CLAUDE.md` 鐵則 2（使用者 2026-12-14 推翻原禁令），部門可分派給 subagent，同時最多 3 個，各用獨立 worktree；總監與 ⑥ 驗收仍須獨立於製作部門。
 - **總監**：凡新設計（活動主題、主視覺、元件造型、吉祥物動畫、介面美術），在 ⑥ 驗收與送使用者之前，由中央以總監角色依 §4 審核。視覺方向依據：`CLAUDE.md`「主題美術與設計品質鐵則」、[docs/EVENT_THEME_RESKIN.md](docs/EVENT_THEME_RESKIN.md)、該活動的 `event/<活動>/docs/`；人物動畫另依 `.claude/skills/character-motion-rabbit/SKILL.md`。
 - **確認期**：新活動、換主題或改版時，中央先用 §2 的選擇題確認方向；已定案的條件（共用配置鎖定、輔助按鈕、`EVENT_THEME_RESKIN.md` 的對照）不重問。修 bug 和小改動可以直接拆單。
 - **閘門**：`scripts/pre-report-check.sh` 全部 PASS、`python3 tools/assets.py check`、`scripts/event-assets.py check`；Tailwind 版改完要 `npm run build`；回報用 `CLAUDE.md` 的回報前檢查表。
