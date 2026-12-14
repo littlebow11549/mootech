@@ -93,7 +93,7 @@ ADMIN_PASSWORD／DATA_DIR／PORT 等設定見 README；不要把實際密碼寫�
 
 ## 工作紀錄／下一步
 
-- 2026-12-14／Claude：新增 `docs/DEPARTMENTS.md` 部門分工制度（中央核心＋①設計系統②版面頁面③互動功能④美術⑤內容多語⑥品質驗收），CLAUDE.md、AGENTS.md 加入必守說明；四個 repo 同步。純規則文件，未改 runtime。
+- 2026-12-14／Claude：新增 `docs/DEPARTMENTS.md` 部門分工制度（中央核心＋①設計系統②版面頁面③互動動效④美術⑤內容多語⑥品質驗收），CLAUDE.md、AGENTS.md 加入必守說明；四個 repo 同步。純規則文件，未改 runtime。
 
 - 2026-11-20：素材整理基準 [commit 41fcb55](https://github.com/mootech-asia/Informatica-Administrator/commit/41fcb55ebc80151beb4e6f8116aa89345d0e906d)；分支 `main`。這是程式／素材基準，不是本文件未來的最新版本號。
 - 本 repo 層級登錄 13 項素材；[素材 CI](https://github.com/mootech-asia/Informatica-Administrator/actions/runs/44700784436) 已通過。
