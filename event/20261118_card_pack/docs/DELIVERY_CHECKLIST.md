@@ -149,13 +149,13 @@ footer-deco 與前版 UI 圖片留存交付紀錄；目前頁面由各主題 CSS
 | ☑ | C72 | panel-frame | 768×768 | `assets/images/ui/card_pack_IMG021_panel-frame.webp` | afcb737 | ☐ | P1 |
 | ☑ | C73 | star-glint | 192×192 | `assets/effects/card_pack_VFX004_star-glint.webp` | afcb737 | ☐ | P1 |
 | ☑ | C74 | tool-medallion | 160×160 | `assets/images/ui/card_pack_IMG024_tool-medallion.webp` | afcb737 | ☐ | P1 |
-| ☑ | C75 | pack-contents-refined-original | （人工） | `source/3d/card_pack_SRC001_3d/pack-contents-refined-original.png` | 2042b08 | ☐ | P1 |
+| ☑ | C75 | pack-contents-refined-original | （人工） | `source/3d/card_pack_SRC001_3d/pack-contents-refined-original.png` | afcb737 | ☐ | P1 |
 | ☑ | C76 | pack-crimp-refined-original | （人工） | `source/3d/card_pack_SRC001_3d/pack-crimp-refined-original.png` | afcb737 | ☐ | P1 |
 | ☐ | C77 | bgm-score | 已淘汰（暫緩：歷史見 Git 00789f8） | `git:00789f8` | | ☐ | P1 |
 | ☐ | C78 | bgm | 已淘汰（暫緩：歷史見 Git 00789f8） | `git:00789f8` | | ☐ | P1 |
 | ☐ | C79 | loudness | 已淘汰（暫緩：歷史見 Git 00789f8） | `git:00789f8` | | ☐ | P1 |
 | ☐ | C80 | soundfont-copyright | 已淘汰（暫緩：歷史見 Git 00789f8） | `git:00789f8` | | ☐ | P1 |
-| ☑ | C81 | reward-back-refined-original | （人工） | `source/images/card_pack_SRC003_reveal/reward-back-refined-original.png` | 2042b08 | ☐ | P1 |
+| ☑ | C81 | reward-back-refined-original | （人工） | `source/images/card_pack_SRC003_reveal/reward-back-refined-original.png` | afcb737 | ☐ | P1 |
 | ☑ | C82 | panel-frame-refined-original | （人工） | `source/images/card_pack_SRC007_ui/panel-frame-refined-original.png` | afcb737 | ☐ | P1 |
 | ☑ | C83 | period-badge-refined-original | （人工） | `source/images/card_pack_SRC007_ui/period-badge-refined-original.png` | afcb737 | ☐ | P1 |
 | ☑ | C84 | star-glint-refined-original | （人工） | `source/images/card_pack_SRC007_ui/star-glint-refined-original.png` | afcb737 | ☐ | P1 |
