@@ -181,26 +181,26 @@ button, input { font: inherit; }
     calc(var(--h) * 0.5) calc(var(--h) + 2px) calc(var(--h) + 3px) var(--contact);
 }
 .key__cap > * { position: relative; }
-/* 斜向光澤：懸停時掃過鍵面 */
+/* 懸停：鍵面上緣受光變亮（光源左上），不做斜向掃光 */
 .key__cap::after {
   content: "";
   position: absolute;
-  inset: -30% -20%;
+  inset: 0;
   z-index: -1;
-  background: linear-gradient(105deg, transparent 38%, var(--tx-hl-sheen) 50%, transparent 62%);
+  border-radius: inherit;
+  background: linear-gradient(160deg, var(--tx-hl-sheen) 0%, transparent 45%);
   opacity: 0;
-  transform: translateX(-60%);
-  transition: transform 280ms var(--tx-out), opacity 200ms var(--tx-out);
+  transition: opacity 160ms var(--tx-out);
   pointer-events: none;
 }
 .key svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (hover: hover) {
   .key:hover:not(:disabled):not([aria-pressed="true"]):not(:active) { --h: calc(var(--skirt) + 1px); }
-  .key:hover:not(:disabled) .key__cap::after { opacity: 1; transform: translateX(60%); }
+  .key:hover:not(:disabled):not(:active) .key__cap::after { opacity: 1; }
 }
 .key.is-hover { --h: calc(var(--skirt) + 1px); }
-.key.is-hover .key__cap::after { opacity: 1; transform: translateX(10%); }
+.key.is-hover .key__cap::after { opacity: 1; }
 
 .key:active:not(:disabled),
 .key.is-pressed {
@@ -773,6 +773,7 @@ main { padding-bottom: 72px; }
   gap: 10px;
   align-items: center;
 }
+.matrix__row--head [data-i18n="s.default"] { grid-column-start: 2; }
 .matrix__row--head span {
   font-size: 12px;
   font-weight: 700;
