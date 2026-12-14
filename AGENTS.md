@@ -8,7 +8,7 @@ Read and follow `CLAUDE.md` before changing this repository. Its instructions ap
 
 For every character or mascot animation task, read and follow `.claude/skills/character-motion-rabbit/SKILL.md`. Respect the current event’s production method. For Christmas Star anticipation, follow the user’s December 7 direction to use the original Rabbit whole-pose bidirectional optical-flow process. Use the verified Rabbit source for its historical workflow; do not substitute detached limb rigs or static-image micro-motion and claim the same process. Record native pose count separately from interpolated output frames.
 
-Department work may be delegated to subagents per `MODULAR_WORKFLOW.md` (at most 3 at a time; the central role still integrates and independently verifies). The former no-delegation rule was overturned by the user on 2026-12-14.
+Department work may be delegated to subagents per `MODULAR_WORKFLOW.md` (dispatch in stages, never all departments at once, to avoid burning tokens; at most 3 at a time; the central role still integrates and independently verifies). The former no-delegation rule was overturned by the user on 2026-12-14.
 
 Read and follow `docs/ASSET_STANDARD.md` before adding, moving, replacing, or removing any art/media. Use `ASSET_MANIFEST.json` and `docs/ASSETS.md` for IDs, purposes and specifications; run `python3 tools/assets.py check`. Respect recorded public/runtime path contracts and existing deployment roots; do not create fake assets or empty media directories.
 
