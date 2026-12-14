@@ -104,4 +104,25 @@ hands, busy background in the text area, centered symmetrical poster layout
 
 | 日期 | 交付檔 | 分支／commit | 自檢 | 未驗證 | 收件結果 |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| 2026-12-14 | IMG1203 桌機代表樣，1536×1024 不透明 PNG | `art/v7-a1-hero-20261214` / `e95fd74` | 16:9 中央裁切、720×405 實看、文字區亮度通過 | 手機構圖、四語套頁、獨立 QA | 待中央審方向 |
+
+
+### 2026-12-14 桌機代表樣自檢（指南 §6）
+
+- PASS（像素、透明、命名與路徑）：`v7/source/images/hero/cms_v7_IMG1203_hero-desktop.png`，1536×1024、RGB、不透明，2,229,219 bytes。
+- PASS（文字與標誌、人物與認證）：目視原稿與縮圖，只有票根、金幣與花飾。
+- PASS（受光、色系）：票根左上緣與金幣上緣受光，接觸陰影落在右下。墨藍紙面與琥珀金箔，背景盲壓花飾低對比。
+- PASS（安全區）：上下各裁去 80 px 後，主體仍完整。試輸出的右側 40% 無物件或高光，RGB 加權亮度最大 9.23/255（ink-2 為 31.89/255）。
+- PASS（桌機縮圖）：在 720×405 看得出前票兩端缺口、直列打孔、重疊紙邊與金幣厚度。1440×810 WebP 試編碼（quality 82）為 117,258 bytes；試檔只供檢查，正式輸出待收件。
+- PASS（變更範圍）：此單只交桌機原稿並更新交接文件。原稿尚待 ④ 登錄，`tools/assets.py check` 已列出未登錄 IMG1203；稀疏 checkout 另列出未取出的既有媒體，未做整庫完整性驗收。
+- 待驗（組圖一致、手機縮圖與套頁）：手機構圖待中央確認桌機方向。現行首頁的主視覺 figure 只在桌機顯示，標題與 CTA 在另一區；② 接圖時需核對手機入口與四語安全區。尚待 ⑥ 獨立重驗。
+- 需要中央決定：是否採此代表樣延伸 A1 手機構圖。
+
+**ImageGen 採用提示詞**（相對需求單草稿，明訂長票比例與打孔位置，最後依第二稿將票幣群收回主體區）：
+
+```text
+Midnight banknote style. Deep ink-navy heavy cotton paper (#0B0F19 to #202A44) with hot-stamped amber gold foil (#E3AE4A, highlights #F5D488, shadows #9C6B1C). Intaglio engraving lines and guilloche security patterns like a premium banknote or theatre ticket. Single key light from the upper left: highlights on top and left edges, soft contact shadow to the lower right. Matte paper grain, crisp foil edges, print craftsmanship.
+
+Produce one landscape 1536×1024 opaque 3:2 photographic still life, an art-directed macro product photograph of a bespoke paper edition. Camera in elevated three-quarter view. The entire still life is composed INSIDE the LEFT 54% of the canvas, with its visual center at 30% horizontally and 52% vertically. The right 40% must be absolutely calm nearly black midnight-navy matte paper, only barely perceptible grain, no props, no ornaments, no highlights. Keep upper and lower 80px free of important details. Keep generous clearance around the ENTIRE group: all props inside x=80..830 and y=180..845 on the 1536×1024 canvas. Leave dark open paper below the coins. On the left, a fan of FIVE classic WIDE LANDSCAPE admission ticket stubs, each approximately 2.6 times wider than tall, with a narrow detachable coupon at the RIGHT END. They are clearly oblong paper tickets, lightly fanned across the table, not upright tall cards. Each ticket has two obvious opposed semicircular die-cut notches in its long edges, one on top and one on bottom, both aligned at 76% of ticket width, connected by a vertical line of actual punched holes. Five distinct overlapping silhouettes. Fine linked engine-turned wave bands follow the silhouettes and visibly dip into the notches. Frontmost face has an abstract engine-turned oval mandorla composed of pure interwoven guilloche loops, not a botanical flower; leave a quiet clear area separating the mandorla from the stub. The pale champagne gilded deckle edge catches raking light. SIX thick amber-gold tokens with milled sides and engraved rosette faces in the foreground, including two leaning upright, quiet rich gold and realistic contact shadows. Behind, an oversized ghost impression of a guilloche rosette blind-stamped into the background, very low contrast, restricted to the left side. Absolutely no extraneous props. Negative: neon, glow, bloom, lens flare, glassmorphism, frosted glass, purple gradient, rainbow gradient, cyberpunk HUD, text, letters, numbers, typography, logo, brand mark, watermark, signature, currency symbol, real person, celebrity, photo portrait, real bank or casino emblem, payment brand, QR code, security seal, certification badge, flat clipart, cartoon sticker, chrome plastic, lowres, blurry, jpeg artifacts, casino chips with numbers, playing card letters, slot machine, dollar sign, euro sign, yen sign, bitcoin symbol, banknote portrait, face, hands, busy background in the text area, centered symmetrical poster layout.
+Composition correction to the attached sample: pull the camera BACK noticeably, reduce the physical footprint of this entire ticket-and-coin group by about one fifth, maintaining its center at x=450px, y=520px. The right edge of the nearest ticket must land at x=800px, just beyond the midpoint of the 1536px canvas, so there is a broad strip of quiet paper even BEFORE the right-side type area. Leave the right 45% uninterrupted dark paper, below #182036 brightness. Retain the aligned perforation, the crisp indented foil edge, and the same set of six rosette tokens. Native 1536×1024 landscape output.
+```
