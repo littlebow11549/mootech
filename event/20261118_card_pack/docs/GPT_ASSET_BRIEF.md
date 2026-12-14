@@ -19,6 +19,7 @@ STYLE LOCK — apply to every image in this conversation:
   nebula gradients of deep space navy (#0D0B2E), nebula violet (#5B2A86), neon magenta (#D94FD8), star cyan (#3FD8FF),
   star gold (#FFD36B) and holographic white. Glowing, luminous and BRIGHT — not horror, not cold mechanical sci-fi.
 - One consistent light source: soft key light from the upper front-left.
+- Keep the area between the foil crimp and the rabbit ears free of company emblems, wordmarks and their glow on every wrapper, including secret editions and small packs in product compositions.
 - NO text, letters, numbers or logos anywhere unless the item explicitly asks for a title. NO Chinese characters.
 - NO ground shadows (the program adds them). Flat textures stay flat: no perspective, no shadow.
 ```

@@ -33,7 +33,7 @@ window.EVENT_CONFIG = {
     vip: 'assets/images/mall/card_pack_IMG028_mall-vip.webp'
   },
   images: {
-    secretPack: 'assets/3d/textures/card_pack_3D008_secret-pack.webp?v=20261118-vortex1',
+    secretPack: 'assets/3d/textures/card_pack_3D008_secret-pack.webp?v=20261214-seal2',
     secretSide: 'assets/3d/textures/card_pack_3D009_secret-side.webp?v=20261118-vortex1',
     secretBack: 'assets/images/reveal/card_pack_IMG005_secret-back.webp?v=20261118-vortex1',
     secretFront: 'assets/images/reveal/card_pack_IMG006_secret-front.webp?v=20261118-vortex1',
@@ -67,7 +67,7 @@ window.EVENT_CONFIG = {
     rotateHint: 'assets/images/icons/card_pack_IMG001_icon-rotate.svg?v=20261118-refine2',
     tapHint: 'assets/images/icons/card_pack_IMG002_icon-tap.svg?v=20261118-refine2',
     /* 20 個完整卡包共用環形軌道，正面設計依序重複；側封邊保留原材質色。 */
-    packFront: ['assets/3d/textures/card_pack_3D004_pack-front-1.webp?v=20261118-refine2', 'assets/3d/textures/card_pack_3D005_pack-front-2.webp?v=20261118-refine2', 'assets/3d/textures/card_pack_3D006_pack-front-3.webp?v=20261119-palette1'],
+    packFront: ['assets/3d/textures/card_pack_3D004_pack-front-1.webp?v=20261214-seal2', 'assets/3d/textures/card_pack_3D005_pack-front-2.webp?v=20261118-refine2', 'assets/3d/textures/card_pack_3D006_pack-front-3.webp?v=20261119-palette1'],
     packSide: 'assets/3d/textures/card_pack_3D007_pack-side.webp?v=20261118-vortex1',
     packBack: 'assets/3d/textures/card_pack_3D001_pack-back.webp?v=20261118-refine2',
     packCrimp: 'assets/3d/textures/card_pack_3D003_pack-crimp.webp?v=20261118-refine2',
