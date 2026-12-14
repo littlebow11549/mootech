@@ -17,8 +17,8 @@
 
 | 提交 | # | 項目 | 尺寸 | 交付路徑 | commit | 審核 | 優先 |
 |---|---|---|---|---|---|---|---|
-| ☑ | C01 | 兔比宇宙兔女郎設定圖（四視圖、比例、表情 ×4、材質、色票） | 2400×1350 | `source/images/card_pack_SRC001_character/cosmic-bunny-sheet.png` | afcb737 | ☐ | P0 |
-| ☑ | C02 | 角色說明（服裝構成、色碼） | （人工） | `source/images/card_pack_SRC001_character/README.md` | afcb737 | ☐ | P0 |
+| ☑ | C01 | 兔比宇宙兔女郎設定圖（四視圖、比例、表情 ×4、材質、色票） | 2400×1350 | `source/images/card_pack_SRC001_character/cosmic-bunny-sheet.png` | 729c697 | ☐ | P0 |
+| ☑ | C02 | 角色說明（服裝構成、色碼） | （人工） | `source/images/card_pack_SRC001_character/README.md` | 729c697 | ☐ | P0 |
 
 ## A. 靜態圖（30）
 
