@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title data-i18n-title="nav.Check-in">每日簽到｜Bet100</title>
+  <meta name="theme-color" content="#0A0E16" />
+  <script>try{if(localStorage.getItem('v7.skin')==='jade')document.documentElement.setAttribute('data-skin','jade');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-gold-ink" data-i18n="ui.skip">跳到主要內容</a>
+  <div class="min-h-svh dt:grid dt:grid-cols-[var(--sidebar-w)_minmax(0,1fr)] dt:bg-[linear-gradient(90deg,var(--bg-1)_var(--sidebar-w),var(--bg-0)_var(--sidebar-w))]">
+    <aside id="v7-sidebar" class="sticky top-0 hidden h-svh overflow-y-auto border-r border-line bg-bg-1 px-3 pb-6 pt-4 [scrollbar-width:thin] dt:block"></aside>
+    <div class="flex min-w-0 flex-col">
+      <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-bg-0/90 backdrop-blur-md"></header>
+      <main id="main" tabindex="-1" class="mx-auto w-full max-w-360 flex-1 px-3 pb-24 pt-4 dt:pb-10 dt:pt-6 dt:px-6 grid content-start ">
+        <section data-auth-gate hidden class="mx-auto mt-6 w-full max-w-md rounded-lg border border-line bg-bg-1 p-8 text-center">
+          <span class="mx-auto grid size-12 place-items-center rounded-full bg-bg-3 text-gold"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <h1 class="mt-4 text-xl font-extrabold" data-i18n="auth.gateTitle">登入後才能使用這一頁</h1>
+          <p class="mt-2 text-sm text-text-mid" data-i18n="auth.gateBody">儲值與會員資料只對已登入的會員顯示。</p>
+          <button type="button" data-open-login class="btn btn-gold btn-lg mt-6 w-full" data-i18n="auth.login">登入</button>
+        </section>
+        <div data-auth-content hidden class="grid grid-cols-[minmax(0,1fr)] gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1 class="text-2xl font-extrabold" data-i18n="nav.Check-in">每日簽到</h1>
+            <a class="btn btn-ghost btn-sm" href="events.html"><svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span data-i18n="events.all">全部活動</span></a>
+          </div>
+          <div data-checkin-root class="grid grid-cols-[minmax(0,1fr)] gap-4"></div>
+        </div>
+      </main>
+      <footer id="v7-footer" class="pb-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))] dt:pb-0"></footer>
+    </div>
+  </div>
+  <div id="v7-tabbar" class="fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))] border-t border-line bg-bg-1 pb-[env(safe-area-inset-bottom)] dt:hidden"></div>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

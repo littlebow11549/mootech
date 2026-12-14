@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title data-i18n-title="nav.CardPack">宇宙神奇魔幻卡包｜Bet100</title>
+  <meta name="theme-color" content="#0A0E16" />
+  <script>try{if(localStorage.getItem('v7.skin')==='jade')document.documentElement.setAttribute('data-skin','jade');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-gold-ink" data-i18n="ui.skip">跳到主要內容</a>
+  <div class="min-h-svh dt:grid dt:grid-cols-[var(--sidebar-w)_minmax(0,1fr)] dt:bg-[linear-gradient(90deg,var(--bg-1)_var(--sidebar-w),var(--bg-0)_var(--sidebar-w))]">
+    <aside id="v7-sidebar" class="sticky top-0 hidden h-svh overflow-y-auto border-r border-line bg-bg-1 px-3 pb-6 pt-4 [scrollbar-width:thin] dt:block"></aside>
+    <div class="flex min-w-0 flex-col">
+      <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-bg-0/90 backdrop-blur-md"></header>
+      <main id="main" tabindex="-1" class="mx-auto w-full max-w-360 flex-1 px-3 pb-4 pt-3 dt:pt-4 dt:px-6 grid content-start gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex min-w-0 items-center gap-2.5"><img src="../../event/20261118_card_pack/assets/images/share/card_pack_IMG010_share-preview.jpg" alt="" width="32" height="32" class="size-8 shrink-0 rounded-md object-cover" /><h1 class="truncate text-lg font-extrabold" data-i18n="nav.CardPack">宇宙神奇魔幻卡包</h1></div>
+          <a class="btn btn-ghost btn-sm shrink-0" href="events.html"><svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span data-i18n="events.all">全部活動</span></a>
+        </div>
+        <div class="-mx-3 dt:mx-0">
+          <iframe id="luckyWheelFrame" class="mx-auto block w-full max-w-120 border-0" data-src="../../event/20261118_card_pack/index.html" title="Magic Card Pack" allow="clipboard-write; web-share; autoplay"></iframe>
+        </div>
+      </main>
+      <footer id="v7-footer" class="pb-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))] dt:pb-0"></footer>
+    </div>
+  </div>
+  <div id="v7-tabbar" class="fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))] border-t border-line bg-bg-1 pb-[env(safe-area-inset-bottom)] dt:hidden"></div>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

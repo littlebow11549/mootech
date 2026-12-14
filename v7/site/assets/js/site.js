@@ -39,7 +39,7 @@
     { id: 'l04', name: 'Dream Gaming', mock: 'live-04', cat: 'live' },
     { id: 'l05', name: 'Sexy Gaming', mock: 'live-05', cat: 'live' }
   ];
-  function cover(g) { return g.mock ? 'assets/mock/' + g.mock + '.webp' : IMG + 'games/cms_v7_IMG' + (1234 + Number(g.n)) + '_game-cover-' + g.n + '.webp'; }
+  function cover(g) { return g.img ? g.img : g.mock ? 'assets/mock/' + g.mock + '.webp' : IMG + 'games/cms_v7_IMG' + (1234 + Number(g.n)) + '_game-cover-' + g.n + '.webp'; }
   function gameById(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
 
   var EVENTS = [
@@ -115,7 +115,7 @@
     { id: 'sport', key: 'grp.sport', items: [
       { href: 'sport.html', key: 'nav.sportBet', img: ic('1217_icon-sports-96'), tag: ['tag-live', '32'] }
     ] },
-    { id: 'event', key: 'grp.event', items: EVENTS.map(function (e) { return { href: e.href, key: e.key, ico: 'star', tag: e.badge === 'new' ? ['tag-new', 'NEW'] : null }; })
+    { id: 'event', key: 'grp.event', items: EVENTS.map(function (e) { return { href: e.href, key: e.key, thumb: '../../event/' + e.img, tag: e.badge === 'new' ? ['tag-new', 'NEW'] : null }; })
       .concat([{ href: 'check-in.html', key: 'nav.Check-in', ico: 'cal' }]) },
     { id: 'promo', key: 'grp.promo', items: [
       { href: 'promotion.html', key: 'cat.promo', img: ic('1223_icon-promo-96') },
@@ -134,7 +134,8 @@
       { href: 'referral.html', key: 'nav.Referral', ico: 'friends' }
     ] }
   ];
-  var ALIAS = { 'change-password.html': 'security.html', 'withdrawal-detail.html': 'withdrawal-record.html', 'deposit.html': '', 'withdrawal.html': '' };
+  var ALIAS = { 'change-password.html': 'security.html', 'withdrawal-detail.html': 'withdrawal-record.html', 'deposit.html': '', 'withdrawal.html': '', 'events.html': '' };
+  var EVENT_PAGES = ['events.html', 'check-in.html'].concat(EVENTS.map(function (e) { return e.href; }));
   var navPage = ALIAS.hasOwnProperty(page) ? ALIAS[page] : page;
   var ME_PAGES = ['account.html', 'betting-record.html', 'deposit-record.html', 'withdrawal-record.html', 'withdrawal-detail.html', 'mall-record.html', 'profit-loss.html', 'account-record.html', 'personal-info.html', 'security.html', 'change-password.html', 'referral.html', 'withdrawal.html'];
 
@@ -157,7 +158,8 @@
 
   function navItem(it) {
     var on = it.href === navPage;
-    var lead = it.img ? '<img src="' + it.img + '" alt="" width="22" height="22" loading="lazy" />' : '<span class="ico">' + icon(it.ico) + '</span>';
+    var lead = it.thumb ? '<img class="thumb" src="' + it.thumb + '" alt="" width="22" height="22" loading="lazy" />'
+      : it.img ? '<img src="' + it.img + '" alt="" width="22" height="22" loading="lazy" />' : '<span class="ico">' + icon(it.ico) + '</span>';
     return '<a class="nav-link" href="' + it.href + '"' + (on ? ' aria-current="page"' : '') + '>' + lead +
       '<span class="min-w-0 truncate" data-i18n="' + it.key + '">' + esc(t(it.key)) + '</span>' +
       (it.tag ? '<span class="tag ' + it.tag[0] + '">' + it.tag[1] + '</span>' : '') + '</a>';
@@ -225,9 +227,9 @@
     }
     return '<nav class="grid h-full grid-cols-5" data-i18n-aria="nav.quick" aria-label="' + esc(t('nav.quick')) + '">' +
       it('index.html', 'nav.lobby', 'home', page === 'index.html') +
-      it('sport.html', 'cat.sport', 'sport', false) +
+      it('sport.html', 'cat.sport', 'sport', page === 'sport.html') +
       '<a class="tab-item tab-dep" href="deposit.html"' + (page === 'deposit.html' ? ' aria-current="page"' : '') + '><span class="c">' + icon('down', 'size-[22px]') + '</span>' + tx('nav.deposit') + '</a>' +
-      it('events.html', 'cat.event', 'gift', false) +
+      it('events.html', 'cat.event', 'gift', EVENT_PAGES.indexOf(page) >= 0) +
       it('account.html', 'nav.me', 'user', ME_PAGES.indexOf(page) >= 0) + '</nav>';
   }
 
@@ -369,15 +371,18 @@
   /* ── 遊戲卡 ── */
   function gameCard(g, eager) {
     var fav = favs().indexOf(g.id) >= 0;
-    var sub = g.mock ? tx('cat.live') : 'Bet100 Originals';
+    var sub = g.sub ? tx(g.sub) : g.mock ? tx('cat.live') : 'Bet100 Originals';
+    var name = g.key ? tx(g.key) : esc(g.name);
+    var badge = g.tag ? '<span class="tag ml-0 absolute left-2 top-2 ' + GAME_TAGS[g.tag][1] + '" data-i18n="' + GAME_TAGS[g.tag][0] + '">' + esc(t(GAME_TAGS[g.tag][0])) + '</span>' : '';
     return '<article class="game" data-game="' + g.id + '">' +
       '<img src="' + cover(g) + '" alt="" width="480" height="640"' + (eager ? '' : ' loading="lazy"') + ' />' +
-      (g.rtp ? '<span class="game-rtp num absolute left-2 top-2 rounded-sm px-1.5 text-[10px] font-extrabold text-win">RTP ' + g.rtp + '%</span>' : '') +
+      badge + (g.rtp ? '<span class="game-rtp num absolute left-2 top-2 rounded-sm px-1.5 text-[10px] font-extrabold text-win">RTP ' + g.rtp + '%</span>' : '') +
       '<button type="button" data-fav="' + g.id + '" aria-pressed="' + fav + '" data-i18n-aria="' + (fav ? 'ui.unfav' : 'ui.fav') + '" aria-label="' + esc(t(fav ? 'ui.unfav' : 'ui.fav')) + '" class="absolute right-0 top-0 z-[1] grid size-11 place-items-center">' +
       '<span class="game-rtp grid size-8 place-items-center rounded-full ' + (fav ? 'text-gold-hi' : 'text-text') + '"><svg class="size-4" viewBox="0 0 24 24" fill="' + (fav ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">' + ICON.star + '</svg></span></button>' +
       '<div class="game-play"><button type="button" data-play="' + g.id + '" class="btn btn-gold btn-sm">' + icon('play', 'size-3.5') + tx('ui.play') + '</button></div>' +
-      '<div class="game-info"><h3 class="truncate text-[13px] font-bold">' + esc(g.name) + '</h3><p class="truncate text-[11px] text-text-dim">' + sub + '</p></div></article>';
+      '<div class="game-info"><h3 class="truncate text-[13px] font-bold">' + name + '</h3><p class="truncate text-[11px] text-text-dim">' + sub + '</p></div></article>';
   }
+  var GAME_TAGS = { h: ['game.tagHot', 'tag-live'], n: ['game.tagNew', 'tag-new'], e: ['game.tagExclusive', 'tag-win'] };
   function bindGames(root, redraw) {
     root.addEventListener('click', function (e) {
       var f = e.target.closest('[data-fav]');
@@ -394,6 +399,15 @@
       }
       if (e.target.closest('[data-play]')) toast(t('hot.mockPlay'));
     });
+  }
+
+  function eventCard(e) {
+    var badge = e.badge ? '<span class="tag absolute left-2 top-2 ml-0 ' + (e.badge === 'new' ? 'tag-new' : 'tag-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '';
+    return '<a class="lift relative block overflow-hidden rounded-lg border border-line bg-bg-2" href="' + e.href + '">' + badge +
+      '<img src="../../event/' + e.img + '" alt="" width="1200" height="630" loading="lazy" class="aspect-[4/3] w-full object-cover" />' +
+      '<div class="px-3 pb-3 pt-2.5"><b class="block truncate" data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b>' +
+      '<div class="mt-1 flex items-center justify-between gap-2 text-xs text-text-dim"><span class="num font-extrabold text-gold-hi">' + txn(e.left[0], e.left[1]) + '</span>' +
+      (e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing')) + '</div></div></a>';
   }
 
   /* ── 首頁 ── */
@@ -429,14 +443,7 @@
     }
     var ev = $('[data-events]');
     if (ev && !again) {
-      ev.innerHTML = EVENTS.map(function (e) {
-        var badge = e.badge ? '<span class="tag absolute left-2 top-2 ml-0 ' + (e.badge === 'new' ? 'tag-new' : 'tag-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '';
-        return '<a class="lift relative block overflow-hidden rounded-lg border border-line bg-bg-2" href="' + e.href + '">' + badge +
-          '<img src="../../event/' + e.img + '" alt="" width="1200" height="630" loading="lazy" class="aspect-[4/3] w-full object-cover" />' +
-          '<div class="px-3 pb-3 pt-2.5"><b class="block truncate" data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b>' +
-          '<div class="mt-1 flex items-center justify-between gap-2 text-xs text-text-dim"><span class="num font-extrabold text-gold-hi">' + txn(e.left[0], e.left[1]) + '</span>' +
-          (e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing')) + '</div></div></a>';
-      }).join('');
+      ev.innerHTML = EVENTS.map(eventCard).join('');
     }
     var rail = $('[data-hot-rail]');
     if (rail) {
@@ -1083,6 +1090,10 @@
     document.addEventListener('v7:locale', function () { drawTypeFilter(); draw(); var p = $('[data-rec-err]', root); if (p.textContent) setErr('record.errRange'); });
     drawTypeFilter();
     draw();
+    if (cfg.views && location.hash === '#draw') {
+      var di = views.map(function (v) { return v.tab; }).indexOf('record.drawRecord');
+      if (di > 0) selectView(di);
+    }
   }
 
   var recReady = false;
@@ -1180,6 +1191,437 @@
     if (root) renderRecords(root, REC.friends);
   }
 
+  /* ── 遊戲分類頁（老虎機／真人／捕魚／小遊戲）：名單與標籤沿用 v6，封面用 v7 允許的佔位圖 ── */
+  var COVER_OK = ['02', '04', '05', '06', '09', '10', '11', '12'];
+  var LISTS = {
+    'slot.html': { sub: 'cat.slot', tags: { 0: 'e', 5: 'h', 12: 'n', 21: 'h', 33: 'h', 36: 'n', 40: 'e', 44: 'h' },
+      names: "Sugar Rush 9000|Golden Hex|Crown of Aether|Diamond Vortex|Phoenix Reels|Emperor's Fortune|Frost Bandit|Inferno Strike|Arctic Drift|Jade Serpent|Solar Flare Deluxe|Midnight Panther|Celestial Gates|Thunder Bison|Royal Falcon|Crimson Vault|Mystic Lotus|Star Voyager|Dragon's Hoard|Lucky Cascade|Neon Samurai|Shadow Wolf|Golden Pharaoh|Storm Rider|Velvet Fortune|Iron Titan|Moonlight Reels|Blaze Runner|Silver Lynx|Eternal Jackpot|Mystic Throne|Silver Dragon|Molten Phoenix|Mystic Warrior|Neon Galaxy|Savage Phoenix|Mystic Fortune|Enchanted Fury|Wild Warrior|Vivid Bounty|Fierce Gems|Vivid Vault|Diamond Voyage|Royal Oracle|Golden Gems|Radiant Blaze|Twilight Empire|Silver Kingdom|Storm Reels|Diamond Oracle",
+      img: function (i) { var n = COVER_OK[i % COVER_OK.length]; return IMG + 'games/cms_v7_IMG' + (1234 + Number(n)) + '_game-cover-' + n + '.webp'; } },
+    'live.html': { sub: 'cat.live', tags: { 0: 'h', 1: 'e', 9: 'h', 17: 'n', 33: 'h', 36: 'n', 40: 'e', 44: 'h' },
+      names: "Lightning Roulette|Crazy Time Live|Speed Baccarat|Immersive Roulette|Blackjack Party|Dragon Tiger Live|Sic Bo Deluxe|Baccarat Squeeze|Mega Wheel|Football Studio|Casino Hold'em Live|Andar Bahar|Teen Patti Live|Auto Roulette|Speed Blackjack|VIP Baccarat|Dream Catcher|Monopoly Live|Side Bet City|Lightning Dice|Infinite Blackjack|Free Bet Blackjack|Salon Privé Baccarat|No Commission Baccarat|Power Blackjack|Fan Tan|Bac Bo|Craps Live|Mega Ball|Gonzo's Treasure Hunt|Silver Fury|Emerald Riches|Royal Blaze|Wild Legends|Wild Harvest|Radiant Odyssey|Blazing Fortune|Astral Vault|Savage Fury|Cursed Galaxy|Shadow Throne|Frozen Vault|Frozen Eclipse|Ancient Serpent|Cosmic Riches|Shadow Dragon|Shadow Warrior|Frozen Dynasty|Crimson Gems|Turbo Galaxy",
+      img: function (i) { return 'assets/mock/live-0' + [1, 2, 4, 5][i % 4] + '.webp'; } },
+    'fish.html': { sub: 'cat.fish', tags: { 0: 'h', 6: 'e', 14: 'h', 22: 'n', 33: 'h', 36: 'n', 40: 'e', 44: 'h' },
+      names: 'fish.deepSeaHunter|fish.goldenReef|fish.stormTide|fish.beastOnslaught|fish.coralTreasure|fish.abyssOverlord|fish.poseidonsWrath|fish.frozenFishingGround|fish.lavaEruption|fish.polarWhaleHunt|fish.dragonPalaceTreasure|fish.midnightHarbor|fish.electricShoal|fish.goldenSharkBay|fish.deepSeaTyrant|fish.tidalStrike|fish.rainbowCoral|fish.giantWaveAssault|fish.deepSeaMystery|fish.volcanoFishingGround|fish.glacierBeast|fish.mythicSeaMonster|fish.turboFishing|fish.goldenWaters|fish.deepSeaTreasure|fish.stormFisherman|fish.cosmicFishingGround|fish.tornadoStorm|fish.deepBlueHuntingGround|fish.ultimateFishingKing|Mega Hunter|Royal Master|Mega Party|Thunder Storm|Ocean Legend|Deep Sea Party|Royal King|Royal Storm|Thunder War|Golden Party|Dragon Empire|Ocean War|Mega Legend|Ocean Party|Deep Sea Storm|Royal Party|Dragon King|Dragon Master|Deep Sea King|Thunder Empire',
+      img: function (i) { return 'assets/mock/fish-0' + (i % 8 + 1) + '.svg'; } },
+    'mini-games.html': { sub: 'cat.mini', tags: { 0: 'h', 3: 'e', 11: 'n', 20: 'h', 33: 'h', 36: 'n', 40: 'e', 44: 'h' },
+      names: 'Crash 100|Mines|Plinko|Dice Duel|Tower Climb|Hi-Lo Rush|Wheel of Fate|Coin Flip Royale|Balloon Pop|Rocket Dash|Lucky Ladder|Keno Blitz|Aviator Sprint|Chicken Cross|Limbo Drop|Golden Cups|Speed Wheel|Mystery Box|Fruit Slice|Dragon Tower|Cash Cascade|Spin & Win|Number Rush|Treasure Dig|Bomb Squad|Fast Track|Card Flip Frenzy|Sky Jump|Loot Crate|Turbo Dice|Ancient Oracle|Cursed Kingdom|Storm Serpent|Crimson Carnival|Neon Frontier|Radiant Bounty|Storm Riches|Sacred Tiger|Frozen Vault|Electric Galaxy|Astral Phoenix|Lucky Fortune|Blazing Warrior|Vivid Tiger|Hidden Kingdom|Sacred Oracle|Emerald Dynasty|Enchanted Kingdom|Hidden Throne|Astral Warrior',
+      img: function (i) { var n = COVER_OK[(i + 3) % COVER_OK.length]; return IMG + 'games/cms_v7_IMG' + (1234 + Number(n)) + '_game-cover-' + n + '.webp'; } }
+  };
+  var PAGE_SIZE = 20;
+  function initListing(again) {
+    var cfg = LISTS[page];
+    var grid = $('[data-list-grid]');
+    if (!cfg || !grid) return;
+    var prefix = page.replace('.html', '');
+    var games = cfg.list || (cfg.list = cfg.names.split('|').map(function (n, i) {
+      var isKey = /^[a-z]+\.[A-Za-z]+$/.test(n);
+      return { id: prefix + '-' + i, name: isKey ? '' : n, key: isKey ? n : '', img: cfg.img(i), sub: cfg.sub, tag: cfg.tags[i] || '' };
+    }));
+    var state = window.__v7list || (window.__v7list = { tag: 'all', q: '', fav: false, limit: PAGE_SIZE });
+    var input = $('[data-list-search]');
+    function label(g) { return g.key ? t(g.key) : g.name; }
+    function draw() {
+      var q = state.q.trim().toLowerCase();
+      var fl = favs();
+      var matched = games.filter(function (g) {
+        return (state.tag === 'all' || g.tag === state.tag) && (!state.fav || fl.indexOf(g.id) >= 0) &&
+          (!q || label(g).toLowerCase().indexOf(q) >= 0);
+      });
+      var shown = q ? matched : matched.slice(0, state.limit);
+      $$('[data-list-tag]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-list-tag') === state.tag)); });
+      $('[data-fav-only]').setAttribute('aria-pressed', String(state.fav));
+      var cnt = $('[data-count]');
+      cnt.setAttribute('data-i18n-n', matched.length);
+      cnt.textContent = t('hot.count', { n: matched.length });
+      grid.hidden = !matched.length;
+      $('[data-empty]').hidden = !!matched.length;
+      grid.innerHTML = shown.map(function (g, i) { return gameCard(g, i < 4); }).join('');
+      var more = $('[data-list-more]');
+      more.hidden = !!q || matched.length <= state.limit;
+      if (!matched.length) {
+        var favMode = state.fav && !q;
+        $('[data-empty-title]').textContent = favMode ? t('hot.favEmpty') : t('hot.emptyTitle', { q: state.q });
+        $('[data-empty-body]').textContent = favMode ? t('hot.favEmptyBody') : t('hot.emptyBody');
+        $('[data-clear]').hidden = favMode;
+      }
+    }
+    draw();
+    if (again) return;
+    $$('[data-list-tag]').forEach(function (b) { b.addEventListener('click', function () { state.tag = b.getAttribute('data-list-tag'); state.limit = PAGE_SIZE; draw(); }); });
+    $('[data-fav-only]').addEventListener('click', function () { state.fav = !state.fav; state.limit = PAGE_SIZE; draw(); });
+    input.addEventListener('input', function () { state.q = input.value; draw(); });
+    $('[data-list-search-form]').addEventListener('submit', function (e) { e.preventDefault(); state.q = input.value; draw(); });
+    $('[data-clear]').addEventListener('click', function () { state.q = ''; input.value = ''; state.tag = 'all'; draw(); input.focus(); });
+    $('[data-list-more]').addEventListener('click', function () {
+      var first = state.limit;
+      state.limit += PAGE_SIZE;
+      draw();
+      var next = grid.children[first];
+      var b = next && next.querySelector('[data-play]');
+      if (b) b.focus(); else $('[data-list-more]').focus();
+    });
+    bindGames(grid, draw);
+    document.addEventListener('v7:locale', draw);
+  }
+
+  /* ── 體育：運動項目＋聯賽頁籤、搜尋、賠率表、投注單；賽事與賠率沿用 v6 ── */
+  var SPORTS = [['all', 'sport.all'], ['football', 'sport.football'], ['tennis', 'sport.tennis'], ['basketball', 'sport.basketball'], ['baseball', 'sport.baseball'], ['american-football', 'sport.americanFootball'], ['ice-hockey', 'sport.iceHockey'], ['boxing', 'sport.boxing'], ['esports', 'sport.esports'], ['volleyball', 'sport.volleyball'], ['ufc', 'sport.ufc']];
+  var FIXTURES = [
+    ['football', 'league.premierLeague', "67'", 'team.manchesterUnited', 'team.liverpool', '1', '2', ['2.35', '3.10', '2.80']],
+    ['football', 'league.premierLeague', '08/06 20:00', 'team.manchesterCity', 'team.chelsea', '', '', ['1.85', '3.60', '4.20']],
+    ['football', 'league.laLiga', '08/07 03:00', 'team.realMadrid', 'team.barcelona', '', '', ['2.10', '3.40', '3.30']],
+    ['football', 'league.bundesliga', '08/07 01:30', 'team.bayernMunich', 'team.borussiaDortmund', '', '', ['1.55', '4.20', '5.50']],
+    ['football', 'league.serieA', "23'", 'team.acMilan', 'team.interMilan', '0', '0', ['2.60', '3.20', '2.55']],
+    ['football', 'league.ligue1', '08/06 22:00', 'team.psg', 'team.lyon', '', '', ['1.40', '4.80', '6.50']],
+    ['football', 'league.championsLeague', '08/08 03:00', 'team.realMadrid', 'team.manchesterCity', '', '', ['2.90', '3.50', '2.30']],
+    ['basketball', 'NBA', '3Q 08:12', 'team.lakers', 'team.warriors', '88', '82', ['1.75', '2.05']],
+    ['basketball', 'NBA', '08/06 19:30', 'team.celtics', 'team.heat', '', '', ['1.30', '3.40']],
+    ['basketball', 'NBA', '08/07 08:00', 'team.bucks', 'team.sixers', '', '', ['1.90', '1.90']],
+    ['baseball', 'MLB', '08/06 07:05', 'team.yankees', 'team.redSox', '', '', ['1.65', '2.25']],
+    ['baseball', 'league.cpbl', '08/06 18:35', 'team.ctbcBrothers', 'team.uniLions', '', '', ['1.95', '1.85']],
+    ['baseball', 'league.npb', '08/06 17:00', 'team.yomiuriGiants', 'team.hanshinTigers', '', '', ['1.75', '2.05']],
+    ['tennis', 'league.atp', '08/07 14:00', 'team.rogerFederer', 'team.rafaelNadal', '', '', ['2.20', '1.65']],
+    ['tennis', 'league.wta', '08/07 16:00', 'team.naomiOsaka', 'team.mariaSharapova', '', '', ['1.50', '2.55']],
+    ['esports', 'league.lol', 'Game 2', 'T1', 'GenG', '1', '0', ['1.60', '2.30']],
+    ['esports', 'league.csgo', '08/06 21:00', 'Vitality', 'NAVI', '', '', ['1.45', '2.70']],
+    ['esports', 'league.dota2', '08/07 20:00', 'Team Spirit', 'OG', '', '', ['1.70', '2.10']],
+    ['american-football', 'NFL', '08/08 07:00', 'team.hawks', 'team.giants', '', '', ['1.35', '3.20']],
+    ['ice-hockey', 'NHL', '08/07 09:00', 'team.mapleLeafs', 'team.blackhawks', '', '', ['1.80', '2.00']]
+  ].map(function (r, i) { return { i: i, sp: r[0], lg: r[1], when: r[2], live: r[5] !== '', h: r[3], a: r[4], hs: r[5], as: r[6], o: r[7].length === 3 ? r[7] : [r[7][0], '—', r[7][1]] }; });
+  function isKey(v) { return /^[a-z]+\.[A-Za-z0-9]+$/.test(v); }
+  function lbl(v) { return isKey(v) ? tx(v) : esc(v); }
+  function plain(v) { return isKey(v) ? t(v) : v; }
+  var sportState = { sp: 'all', lg: '', q: '', picks: {} };
+  function initSport(again) {
+    var body = $('[data-fixtures]');
+    if (!body) return;
+    var st = sportState;
+    var sides = ['sport.homeWin', 'sport.draw', 'sport.awayWin'];
+    function inSport(m) { return st.sp === 'all' || m.sp === st.sp; }
+    function drawTabs() {
+      $('[data-sports]').innerHTML = SPORTS.map(function (s) {
+        var n = FIXTURES.filter(function (m) { return s[0] === 'all' || m.sp === s[0]; }).length;
+        return '<button type="button" class="pill shrink-0" data-sp="' + s[0] + '" aria-pressed="' + (st.sp === s[0]) + '">' + tx(s[1]) + '<span class="num text-[11px] opacity-70">' + n + '</span></button>';
+      }).join('');
+      var leagues = [];
+      FIXTURES.forEach(function (m) { if (inSport(m) && leagues.indexOf(m.lg) < 0) leagues.push(m.lg); });
+      if (st.lg && leagues.indexOf(st.lg) < 0) st.lg = '';
+      var lt = $('[data-leagues]');
+      lt.hidden = leagues.length < 2;
+      lt.innerHTML = '<button type="button" class="pill shrink-0" data-lg="" aria-pressed="' + (!st.lg) + '">' + tx('sport.allLeagues') + '</button>' +
+        leagues.map(function (l) { return '<button type="button" class="pill shrink-0" data-lg="' + esc(l) + '" aria-pressed="' + (st.lg === l) + '">' + lbl(l) + '</button>'; }).join('');
+    }
+    function rows() {
+      var q = st.q.trim().toLowerCase();
+      return FIXTURES.filter(function (m) {
+        if (!inSport(m) || (st.lg && m.lg !== st.lg)) return false;
+        if (!q) return true;
+        return [m.lg, m.h, m.a].some(function (v) { return plain(v).toLowerCase().indexOf(q) >= 0 || v.toLowerCase().indexOf(q) >= 0; });
+      });
+    }
+    function status(m) {
+      return m.live ? '<span class="inline-flex items-center gap-1.5 font-black text-live"><span class="pulse" aria-hidden="true"></span>LIVE ' + esc(m.when) + '</span>' : '<span class="num text-text-mid">' + esc(m.when) + '</span>';
+    }
+    function drawTable() {
+      var list = rows();
+      var cnt = $('[data-count]');
+      cnt.setAttribute('data-i18n-n', list.length);
+      cnt.textContent = t('sport.matchCount', { n: list.length });
+      $('[data-fixtures-empty]').hidden = !!list.length;
+      $('[data-fixtures-wrap]').hidden = !list.length;
+      body.innerHTML = list.map(function (m) {
+        var team = function (n, s) { return '<span class="flex items-center justify-between gap-3"><span class="truncate font-bold">' + lbl(n) + '</span>' + (s !== '' ? '<b class="num text-gold-hi">' + esc(s) + '</b>' : '') + '</span>'; };
+        return '<tr><th scope="row" class="w-full min-w-40 max-w-64 text-left font-normal"><span class="mb-1 flex flex-wrap items-center gap-x-2 text-[11px] text-text-dim">' + lbl(m.lg) + '<span class="dt:hidden">' + status(m) + '</span></span>' +
+          team(m.h, m.hs) + team(m.a, m.as) + '</th>' +
+          '<td class="max-dt:hidden">' + status(m) + '</td>' +
+          m.o.map(function (o, j) {
+            var dis = o === '—';
+            var on = st.picks[m.i] === j;
+            return '<td class="r px-1 dt:px-2"><button type="button" class="odd w-13 dt:w-18" data-pick="' + m.i + '-' + j + '" aria-pressed="' + on + '"' + (dis ? ' disabled' : '') +
+              ' aria-label="' + esc(plain(m.h) + ' vs ' + plain(m.a) + ' · ' + t(sides[j]) + ' ' + o) + '"><b class="num text-sm">' + o + '</b></button></td>';
+          }).join('') + '</tr>';
+      }).join('');
+      drawSlip();
+    }
+    function drawSlip() {
+      var keys = Object.keys(st.picks);
+      var slip = $('[data-slip]');
+      slip.setAttribute('data-count', keys.length);
+      var combined = keys.reduce(function (a, k) { return a * Number(FIXTURES[k].o[st.picks[k]]); }, 1);
+      $('[data-slip-count]').textContent = t('sport.slipCount', { n: keys.length });
+      $('[data-slip-count]').setAttribute('data-i18n-n', keys.length);
+      $('[data-slip-odds]').textContent = keys.length ? combined.toFixed(2) : '—';
+      $('[data-slip-empty]').hidden = !!keys.length;
+      $('[data-slip-list]').innerHTML = keys.map(function (k) {
+        var m = FIXTURES[k], j = st.picks[k];
+        return '<li class="flex items-center gap-2 border-t border-line py-2 first:border-t-0"><div class="min-w-0 flex-1"><p class="truncate text-[11px] text-text-dim">' + lbl(m.lg) + '</p>' +
+          '<p class="truncate text-[13px] font-bold">' + lbl(m.h) + ' vs ' + lbl(m.a) + '</p><p class="text-xs text-text-mid">' + tx(sides[j]) + ' <b class="num text-gold-hi">' + m.o[j] + '</b></p></div>' +
+          '<button type="button" class="icon-btn size-9 border-0 bg-transparent" data-unpick="' + k + '" data-i18n-aria="sport.remove" aria-label="' + esc(t('sport.remove')) + '">' + icon('x', 'size-4') + '</button></li>';
+      }).join('');
+      $$('[data-slip-action]').forEach(function (b) { b.disabled = !keys.length; });
+    }
+    function drawAll() { drawTabs(); drawTable(); }
+    drawAll();
+    if (again) return;
+    var main = $('#main');
+    main.addEventListener('click', function (e) {
+      var sp = e.target.closest('[data-sp]');
+      if (sp) { st.sp = sp.getAttribute('data-sp'); st.lg = ''; drawAll(); $('[data-sp="' + st.sp + '"]').focus(); return; }
+      var lg = e.target.closest('[data-lg]');
+      if (lg) { st.lg = lg.getAttribute('data-lg'); drawAll(); $('[data-lg="' + st.lg + '"]').focus(); return; }
+      var pk = e.target.closest('[data-pick]');
+      if (pk && !pk.disabled) {
+        var p = pk.getAttribute('data-pick').split('-');
+        var i = Number(p[0]), j = Number(p[1]);
+        if (st.picks[i] === j) delete st.picks[i]; else st.picks[i] = j;
+        drawTable();
+        var nb = $('[data-pick="' + i + '-' + j + '"]');
+        if (nb) nb.focus();
+        return;
+      }
+      var un = e.target.closest('[data-unpick]');
+      if (un) { delete st.picks[un.getAttribute('data-unpick')]; drawTable(); var first = $('[data-unpick]') || $('[data-slip] h2'); if (first) first.focus(); return; }
+      if (e.target.closest('[data-slip-clear]')) { st.picks = {}; drawTable(); return; }
+      if (e.target.closest('[data-slip-bet]')) toast(t('ui.mockAction'));
+    });
+    var input = $('[data-sport-search]');
+    input.addEventListener('input', function () { st.q = input.value; drawTable(); });
+    $('[data-sport-search-form]').addEventListener('submit', function (e) { e.preventDefault(); st.q = input.value; drawTable(); });
+    document.addEventListener('v7:locale', drawAll);
+  }
+
+  /* ── 活動總覽 ── */
+  function initEvents(again) {
+    var grid = $('[data-event-grid]');
+    if (!grid || again) return;
+    grid.innerHTML = EVENTS.map(eventCard).join('');
+  }
+
+  /* ── 活動頁：沿用 v6 以 H5 寬 iframe 嵌入 event/，語系帶 ?lang=（活動只有 en／ko／th），高度填滿視窗 ── */
+  function initEventFrame(again) {
+    var frame = document.getElementById('luckyWheelFrame');
+    if (!frame || again) return;
+    var base = frame.getAttribute('data-src');
+    function lang() { var l = I.current(); return l === 'ko' || l === 'th' ? l : 'en'; }
+    function load() {
+      try { if (frame.contentWindow && frame.contentWindow.EventI18n && frame.getAttribute('src')) { frame.contentWindow.EventI18n.applyLocale(); } } catch (e) { /* 跨來源時改用重新載入 */ }
+      var target = new URL(base, location.href);
+      target.searchParams.set('lang', lang());
+      if (frame.getAttribute('src') !== target.href) frame.setAttribute('src', target.href);
+    }
+    function fit() {
+      var tb = document.getElementById('v7-tabbar');
+      var bottom = tb && tb.offsetHeight && getComputedStyle(tb).display !== 'none' ? tb.offsetHeight : 0;
+      var top = frame.getBoundingClientRect().top + window.pageYOffset;
+      frame.style.height = Math.max(520, window.innerHeight - top - bottom - 12) + 'px';
+    }
+    load();
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    document.addEventListener('v7:locale', load);
+  }
+
+  /* ── 每日簽到：月曆＋統計＋本月紀錄；示範歷史相對今天產生，登入後進頁自動簽到（沿用 v6） ── */
+  var CI_MISSED = [9, 24, 31, 32, 33];
+  function ciKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function ciAdd(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function ciReward(s) { var c = ((s - 1) % 7) + 1; return c === 7 ? 100 : c * 10; }
+  var ciReady = false;
+  function initCheckin() {
+    var root = $('[data-checkin-root]');
+    if (!root || !gate() || ciReady) return;
+    ciReady = true;
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var todayKey = ciKey(today);
+    var checked = {};
+    for (var i = 1; i <= 45; i++) if (CI_MISSED.indexOf(i) < 0) checked[ciKey(ciAdd(today, -i))] = true;
+    var added = loadJSON('v7.checkin', []);
+    added.forEach(function (k) { checked[k] = true; });
+    if (!checked[todayKey]) { checked[todayKey] = true; added.push(todayKey); save('v7.checkin', JSON.stringify(added)); }
+    var view = { y: today.getFullYear(), m: today.getMonth() };
+    function entries() {
+      var by = {};
+      Object.keys(checked).sort().forEach(function (k, idx) {
+        var p = k.split('-');
+        var d = new Date(+p[0], +p[1] - 1, +p[2]);
+        var prev = by[ciKey(ciAdd(d, -1))];
+        var streak = prev ? prev.streak + 1 : 1;
+        by[k] = { key: k, date: d, streak: streak, reward: ciReward(streak), reset: streak === 1 && idx > 0 };
+      });
+      return by;
+    }
+    function render() {
+      var loc = { zh: 'zh-Hant', en: 'en', ko: 'ko', th: 'th' }[I.current()] + '-u-ca-gregory';
+      var by = entries();
+      var keys = Object.keys(by);
+      var total = keys.reduce(function (a, k) { return a + by[k].reward; }, 0);
+      var cur = by[todayKey] || by[ciKey(ciAdd(today, -1))];
+      function stat(k, valKey, n, hi) {
+        return '<div class="rounded-lg border border-line bg-bg-1 p-4' + (hi ? ' jackpot' : '') + '"><p class="text-xs font-bold text-text-mid">' + tx(k) + '</p>' +
+          '<p class="num mt-1 text-2xl font-black ' + (hi ? 'text-gold-hi' : 'text-text') + '">' + txn(valKey, n) + '</p></div>';
+      }
+      var month = new Intl.DateTimeFormat(loc, { year: 'numeric', month: 'long' }).format(new Date(view.y, view.m, 1));
+      var wdf = new Intl.DateTimeFormat(loc, { weekday: 'short' });
+      var wd = '';
+      for (var w = 0; w < 7; w++) wd += '<div class="py-1 text-center text-[11px] font-bold text-text-dim">' + esc(wdf.format(new Date(2023, 0, 1 + w))) + '</div>';
+      var first = new Date(view.y, view.m, 1);
+      var days = new Date(view.y, view.m + 1, 0).getDate();
+      var cells = '';
+      for (var b = 0; b < first.getDay(); b++) cells += '<div></div>';
+      for (var d = 1; d <= days; d++) {
+        var k = ciKey(new Date(view.y, view.m, d));
+        var isToday = k === todayKey;
+        var done = !!checked[k];
+        cells += '<div class="relative grid min-h-14 content-start rounded-md border p-1.5 dt:min-h-18 ' + (isToday ? 'border-gold bg-bg-2' : done ? 'border-win-line bg-win-bg' : 'border-line bg-bg-0') + '">' +
+          '<span class="num text-[11px] font-bold ' + (isToday ? 'text-gold-hi' : 'text-text-mid') + '">' + d + '</span>' +
+          (done ? '<span class="mt-1 grid justify-items-center gap-0.5 text-win" role="img" data-i18n-aria="checkin.stampLabel" aria-label="' + esc(t('checkin.stampLabel')) + '">' + icon('check', 'size-4 dt:size-5') +
+            '<small class="text-[10px] font-extrabold max-dt:hidden">' + tx('checkin.stamp') + '</small></span>' : '') + '</div>';
+      }
+      var mk = keys.filter(function (k) { var e = by[k]; return e.date.getFullYear() === view.y && e.date.getMonth() === view.m; }).sort().reverse();
+      var rowsHtml = mk.map(function (k) {
+        var e = by[k];
+        var remark = e.reset ? tx('checkin.remarkReset') : (((e.streak - 1) % 7) + 1 === 7 ? tx('checkin.remarkBonus') : txn('checkin.remarkStreak', e.streak));
+        return '<tr><th scope="row" class="text-left font-semibold"><span class="num">' + k + '</span></th><td>' + tx('checkin.tierUnranked') + '</td><td class="r">' + txn('checkin.points', e.reward) + '</td><td class="wrap">' + remark + '</td></tr>';
+      }).join('');
+      var head = ['checkin.colDate', 'checkin.colLevel', 'checkin.colReward', 'checkin.colRemark'].map(function (h, i) { return '<th scope="col"' + (i === 2 ? ' class="r"' : '') + '>' + tx(h) + '</th>'; }).join('');
+      var nav = function (dir) {
+        var key = dir < 0 ? 'checkin.prevMonth' : 'checkin.nextMonth';
+        return '<button type="button" class="icon-btn" data-ci-nav="' + dir + '" data-i18n-aria="' + key + '" aria-label="' + esc(t(key)) + '">' + icon(dir < 0 ? 'left' : 'right', 'size-4') + '</button>';
+      };
+      root.innerHTML =
+        '<div class="grid grid-cols-[minmax(0,1fr)] gap-3 min-[560px]:grid-cols-3">' +
+        stat('checkin.curStreak', 'checkin.days', cur ? cur.streak : 0, true) + stat('checkin.totalDays', 'checkin.days', keys.length) + stat('checkin.totalRewards', 'checkin.points', fmt(total)) + '</div>' +
+        '<section class="rounded-lg border border-line bg-bg-1 p-3 dt:p-5" aria-labelledby="ci-month">' +
+        '<div class="mb-3 flex items-center justify-between gap-3">' + nav(-1) + '<h2 id="ci-month" class="text-base font-extrabold" aria-live="polite">' + esc(month) + '</h2>' + nav(1) + '</div>' +
+        '<div class="grid grid-cols-7 gap-1 dt:gap-2">' + wd + cells + '</div>' +
+        '<p class="mt-3 text-xs text-text-mid">' + tx('checkin.rule') + '</p></section>' +
+        '<section aria-labelledby="ci-rec"><h2 id="ci-rec" class="mb-2 text-base font-extrabold">' + tx('checkin.records') + ' · ' + esc(month) + '</h2>' +
+        (rowsHtml ? '<div class="rec-wrap" tabindex="0" role="region" aria-labelledby="ci-rec"><table class="rec"><thead><tr>' + head + '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>'
+          : '<p class="rounded-lg border border-dashed border-line-hi bg-bg-1 px-4 py-8 text-center text-sm text-text-mid">' + tx('checkin.noRecords') + '</p>') + '</section>';
+    }
+    root.addEventListener('click', function (e) {
+      var nv = e.target.closest('[data-ci-nav]');
+      if (!nv) return;
+      var dir = Number(nv.getAttribute('data-ci-nav'));
+      view.m += dir;
+      if (view.m < 0) { view.m = 11; view.y--; }
+      if (view.m > 11) { view.m = 0; view.y++; }
+      render();
+      $('[data-ci-nav="' + dir + '"]', root).focus();
+    });
+    document.addEventListener('v7:locale', render);
+    render();
+  }
+
+  /* ── 優惠活動：文案沿用 v6（12 項），分類頁籤可篩選；細則以 dialog 顯示 ── */
+  var PROMOS = [
+    { n: 1, tag: 'promo.tagLimited', cat: 'deposit', img: '12', href: 'deposit.html' },
+    { n: 2, tag: 'promo.tagDaily', cat: '', img: '02', href: 'check-in.html' },
+    { n: 3, tag: 'promo.tagLive', cat: 'rebate', img: 'live-01', href: 'live.html' },
+    { n: 4, tag: 'promo.tagSlot', cat: 'rebate', img: '05', href: 'slot.html' },
+    { n: 5, tag: 'promo.tagSport', cat: '', img: '06', href: 'sport.html' },
+    { n: 6, tag: 'promo.tagFish', cat: '', img: '04', href: 'fish.html' },
+    { n: 7, tag: 'promo.tagMini', cat: '', img: '09', href: 'mini-games.html' },
+    { n: 8, tag: 'promo.tagReferral', cat: '', img: '11', href: 'referral.html' },
+    { n: 9, tag: 'promo.tagVip', cat: 'vip', img: '10', href: 'account.html' },
+    { n: 10, tag: 'promo.tagCrypto', cat: 'deposit', img: '09', href: 'deposit.html' },
+    { n: 11, tag: 'promo.tagWeekend', cat: '', img: '10', href: 'slot.html' },
+    { n: 12, tag: 'promo.tagLottery', cat: '', img: '11', href: 'mall.html' }
+  ];
+  function promoImg(p) { return /^live/.test(p.img) ? 'assets/mock/' + p.img + '.webp' : IMG + 'games/cms_v7_IMG' + (1234 + Number(p.img)) + '_game-cover-' + p.img + '.webp'; }
+  var promoCat = 'all';
+  function initPromo(again) {
+    var list = $('[data-promos]');
+    if (!list) return;
+    function draw() {
+      var shown = PROMOS.filter(function (p) { return promoCat === 'all' || p.cat === promoCat; });
+      $$('[data-promo-cat]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-promo-cat') === promoCat)); });
+      var cnt = $('[data-count]');
+      cnt.setAttribute('data-i18n-n', shown.length);
+      cnt.textContent = t('promo.count', { n: shown.length });
+      list.innerHTML = shown.map(function (p, i) {
+        return '<article class="lift grid grid-cols-[96px_minmax(0,1fr)] overflow-hidden rounded-lg border border-line bg-bg-1 dt:grid-cols-[128px_minmax(0,1fr)]">' +
+          '<div class="relative bg-bg-2"><img src="' + promoImg(p) + '" alt="" width="480" height="640"' + (i < 4 ? '' : ' loading="lazy"') + ' class="size-full object-cover" />' +
+          '<span class="tag absolute left-2 top-2 ml-0 tag-new">' + tx(p.tag) + '</span></div>' +
+          '<div class="flex min-w-0 flex-col p-3 dt:p-4"><h3 class="text-[15px] font-extrabold leading-snug">' + tx('promo.title' + p.n) + '</h3>' +
+          '<p class="mt-1 line-clamp-2 text-[13px] text-text-mid">' + tx('promo.desc' + p.n) + '</p>' +
+          '<div class="mt-auto flex flex-wrap items-center gap-2 pt-3"><a class="btn btn-gold btn-sm" href="' + p.href + '">' + tx('promo.join') + '</a>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-promo-terms="' + p.n + '" aria-haspopup="dialog">' + tx('promo.terms') + '</button></div></div></article>';
+      }).join('');
+      $('[data-promo-empty]').hidden = !!shown.length;
+    }
+    draw();
+    if (again) return;
+    $$('[data-promo-cat]').forEach(function (b) { b.addEventListener('click', function () { promoCat = b.getAttribute('data-promo-cat'); draw(); }); });
+    list.addEventListener('click', function (e) {
+      var tb = e.target.closest('[data-promo-terms]');
+      if (!tb) return;
+      var p = PROMOS[Number(tb.getAttribute('data-promo-terms')) - 1];
+      var d = dialog('v7-promo', 'm-auto w-[min(480px,calc(100vw-32px))] overflow-hidden rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
+        '<img src="' + promoImg(p) + '" alt="" width="480" height="640" class="aspect-[16/7] w-full object-cover" />' +
+        '<div class="p-5"><div class="flex items-start justify-between gap-3"><div><span class="tag ml-0 tag-new">' + tx(p.tag) + '</span>' +
+        '<h2 class="mt-2 text-lg font-extrabold">' + tx('promo.title' + p.n) + '</h2></div>' + closeBtn('-mr-2 -mt-1') + '</div>' +
+        '<p class="mt-2 text-sm text-text-mid">' + tx('promo.desc' + p.n) + '</p>' +
+        '<div class="mt-5 grid grid-cols-2 gap-3"><button type="button" data-close class="btn btn-ghost btn-lg">' + tx('ui.close') + '</button><a class="btn btn-gold btn-lg" href="' + p.href + '">' + tx('promo.join') + '</a></div></div>');
+      d.showModal();
+    });
+    document.addEventListener('v7:locale', draw);
+  }
+
+  /* ── 商城：活動切換、方案圖、馬上抽連結由 event/shared/mall-products.js 處理；這裡只做獎項清單 dialog ── */
+  var MALL_RARITY = { common: 'border-line text-text-mid', rare: 'border-win-line text-win', epic: 'border-gold-deep text-gold-hi', legendary: 'border-gold bg-gold text-gold-ink' };
+  function initMall(again) {
+    var btn = $('[data-mall-prizes]');
+    if (!btn || again) return;
+    btn.addEventListener('click', function () {
+      var src = document.querySelector('script[data-mall-prize-source]');
+      var cfg = window.EVENT_CONFIG && window.EVENT_CONFIG.defaultContent;
+      var loc = I.current();
+      var prizes = ((cfg && cfg.prizes) || []).filter(function (p) { return p && p.type !== 'empty' && !p.isLose; });
+      var items = prizes.map(function (p) {
+        var img = p.icon && src ? new URL(p.icon, new URL('../../', src.src)).href : '';
+        var rk = MALL_RARITY[p.rarity] ? p.rarity : '';
+        var name = (p.name && (p.name[loc] || p.name.en)) || '';
+        return '<li class="grid grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-3 rounded-md border border-line bg-bg-2 px-3 py-2.5">' +
+          '<span class="grid size-11 place-items-center rounded-md bg-bg-0">' + (img ? '<img src="' + esc(img) + '" alt="" width="30" height="30" loading="lazy" class="size-[30px] object-contain" />' : '') + '</span>' +
+          '<span class="min-w-0 text-sm font-bold [overflow-wrap:anywhere]">' + esc(name) + '</span>' +
+          (rk ? '<span class="whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-bold ' + MALL_RARITY[rk] + '" data-rarity="' + rk + '">' + tx('mall.rarity.' + rk) + '</span>' : '') + '</li>';
+      }).join('');
+      var d = dialog('v7-prizes', 'm-auto max-h-[min(640px,calc(100svh-32px))] w-[min(440px,calc(100vw-32px))] overflow-y-auto rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
+        '<div class="p-5" data-mall-prize-modal><div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-lg font-extrabold">' + tx('mall.prizeList') + '</h2>' + closeBtn('-mr-2') + '</div>' +
+        (items ? '<ul class="m-0 grid list-none gap-2 p-0" data-mall-prize-list>' + items + '</ul>' : '<p class="text-center text-text-mid">' + tx('mall.prizeEmpty') + '</p>') + '</div>');
+      d.showModal();
+    });
+  }
+
+  /* ── 關於我們：頁籤（?tab= 可直接開指定分頁）＋FAQ 原生 details ── */
+  function initAbout(again) {
+    var tabs = $$('[data-about-tab]');
+    if (!tabs.length || again) return;
+    function activate(name, focus) {
+      tabs.forEach(function (b) {
+        var on = b.getAttribute('data-about-tab') === name;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        if (on && focus) b.focus();
+      });
+      $$('[data-about-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-about-panel') !== name; });
+    }
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { activate(b.getAttribute('data-about-tab')); });
+      b.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+        if (n == null) return;
+        e.preventDefault();
+        activate(tabs[(n + tabs.length) % tabs.length].getAttribute('data-about-tab'), true);
+      });
+    });
+    var wanted = new URLSearchParams(location.search).get('tab');
+    if (wanted && tabs.some(function (b) { return b.getAttribute('data-about-tab') === wanted; })) activate(wanted);
+  }
+
   /* ── 全域事件 ── */
   function pageInit(again) {
     if (page === 'index.html') initHome(again);
@@ -1191,6 +1633,14 @@
     else if (page === 'change-password.html') initChangePassword(again);
     else if (page === 'referral.html') initReferral(again);
     else if (page === 'security.html') gate();
+    else if (LISTS[page]) initListing(again);
+    else if (page === 'sport.html') initSport(again);
+    else if (page === 'events.html') initEvents(again);
+    else if (page === 'check-in.html') initCheckin(again);
+    else if (page === 'promotion.html') initPromo(again);
+    else if (page === 'mall.html') initMall(again);
+    else if (page === 'about.html') initAbout(again);
+    else if (document.getElementById('luckyWheelFrame')) initEventFrame(again);
     else if ($('[data-records]')) initRecords(again);
   }
 
