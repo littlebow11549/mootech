@@ -1,6 +1,6 @@
 # A6 儲值方式圖示 4 個（通用圖示）
 
-- 狀態：**製作中**
+- 狀態：**已交付**
 - 負責：GPT（2026-12-14，A2～A8）
 - 依據：[v7 中央工單](../modules/v7-redesign/README.md)（M5 儲值）；交付規則見 [GPT 接手指南](../GPT_TAKEOVER.md)
 - 建議與 [A3 快捷圖示](v7-a3-quick-icons.md) 同一對話製作，線寬、受光、材質一致。
@@ -79,4 +79,46 @@ security badge, smartphone screen UI
 
 | 日期 | 交付檔 | 分支／commit | 自檢 | 未驗證 | 收件結果 |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| 2026-12-14 | IMG1273～IMG1276（4 份） | `art/v7-a2-a8-20261214` / `a88075d` | 尺寸、縮圖與交付檢查見下 | 儲值頁選取與確認狀態、四語版面 | 待④收件 |
+
+### 2026-12-14 原稿交付與自檢
+
+總監終審核可。24 px 細雕紋較弱，確認票根保留方式文字。
+
+四種方式以輪廓區分，與 A3 共用暗金側面和左上高光。檢視 40 px 選項與 24 px 確認票根。
+
+ImageGen 逐件生成透明主體，依有效 alpha 邊界留邊並縮放到原稿。
+
+| 原稿 | PNG 像素 | 原稿 bytes | WebP 試編碼（寬×高、bytes） |
+|---|---|---:|---|
+| `cms_v7_IMG1273_pay-bank.png` | 1024×1024 | 1,169,177 | 128×128、5,512 |
+| `cms_v7_IMG1274_pay-ewallet.png` | 1024×1024 | 1,531,364 | 128×128、5,112 |
+| `cms_v7_IMG1275_pay-crypto.png` | 1024×1024 | 1,003,080 | 128×128、5,664 |
+| `cms_v7_IMG1276_pay-card.png` | 1024×1024 | 1,118,779 | 128×128、4,084 |
+
+- 原稿位置：`v7/source/images/payment/`。已核對檔名、數量、尺寸與透明需求。 已讀回 RGBA，透明邊界在畫布內。
+- 已檢視規格中的禁止項目。試檔供品質檢查，正式編碼、素材登錄及套頁由收件與整合部門處理。
+- 未驗證：儲值頁選取與確認狀態、四語版面；未發布。
+
+**ImageGen 採用提示詞**（將下表主體代入 SUBJECT，個別修稿另列）。
+
+```text
+Midnight banknote style. Deep ink-navy heavy cotton paper (#0B0F19 to #202A44) with
+hot-stamped amber gold foil (#E3AE4A, highlights #F5D488, shadows #9C6B1C).
+Intaglio engraving lines and guilloche security patterns like a premium banknote or
+theatre ticket. Single key light from the upper left: highlights on top and left edges,
+soft contact shadow to the lower right. Matte paper grain, crisp foil edges, print craftsmanship.
+
+One cast amber-gold payment icon with deep dark ink engraving channels. Broad simple planes, dark recessed linework, chunky premium relief, strong upper-left bevel, lower-right bronze edge. Must read at 24px. No base plate, no badge or frame.
+Subject: <SUBJECT>. Square 1024×1024 RGBA single isolated subject, fully transparent background and transparent corners. Entire subject fits comfortably within the canvas with a small clear margin all around. No floor, no letters, no inscriptions, no decorative perimeter, no casting off the frame.
+Negative: neon, glow, bloom, lens flare, glassmorphism, frosted glass, purple gradient, rainbow
+gradient, cyberpunk HUD, text, letters, numbers, typography, logo, brand mark, watermark,
+signature, currency symbol, real person, celebrity, photo portrait, real bank or casino
+emblem, payment brand, QR code, security seal, certification badge, flat clipart,
+cartoon sticker, chrome plastic, lowres, blurry, jpeg artifacts
+```
+
+- IMG1273 — a classical generic bank facade with triangular pediment, four columns with clear gaps, and three steps
+- IMG1274 — a folded dark leather wallet with gold rim, one blank card edge visible, simple short clasp
+- IMG1275 — three independent hexagonal blocks connected with chain links into a triangle, a small blank engraved circular aperture in the center. No cryptocurrency logos or currency signs
+- IMG1276 — a tilted blank prepaid card with a large scratched-away panel revealing engraved wave lines; uncluttered single silhouette, no writing, no chip or magstripe

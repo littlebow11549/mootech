@@ -1,6 +1,6 @@
 # A8 CTA 票根橫幅底圖 2 張（最新優惠、立即儲值）
 
-- 狀態：**製作中**
+- 狀態：**已交付**
 - 負責：GPT（2026-12-14，A2～A8）
 - 依據：[v7 中央工單](../modules/v7-redesign/README.md)（v6 保留項「雙 CTA 橫幅（最新優惠／立即儲值）」、簽名形狀「票根」）；交付規則見 [GPT 接手指南](../GPT_TAKEOVER.md)
 
@@ -106,4 +106,42 @@ objects in the stub area
 
 | 日期 | 交付檔 | 分支／commit | 自檢 | 未驗證 | 收件結果 |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| 2026-12-14 | IMG1283～IMG1284（2 份） | `art/v7-a2-a8-20261214` / `a88075d` | 尺寸、縮圖與交付檢查見下 | 正式缺口補金邊、CSS 與孔位對齊、四語標題與按鈕 | 待④收件 |
+
+### 2026-12-14 原稿交付與自檢
+
+總監終審核可。328 px 可區分禮盒與硬幣，④ 正式輸出仍須補缺口金邊。
+
+禮盒與儲值幣採同一張票面的座標。中央裁出 1536×576 後按 1200×450 幾何試切上下缺口及 21 個打孔；在 328 px 檢視物件與按鈕空間。
+
+ImageGen 各繪禮盒與金幣；原稿以精確座標合成墨紙、靠左波帶、存根玫瑰與有預留斷口的金框。原稿不透明，孔洞留給正式輸出。
+
+| 原稿 | PNG 像素 | 原稿 bytes | WebP 試編碼（寬×高、bytes） |
+|---|---|---:|---|
+| `cms_v7_IMG1283_cta-promo.png` | 1536×1024 | 2,327,869 | 1200×450、25,858 |
+| `cms_v7_IMG1284_cta-deposit.png` | 1536×1024 | 2,324,893 | 1200×450、24,128 |
+
+- 原稿位置：`v7/source/images/banner/`。已核對檔名、數量、尺寸與透明需求。 已讀回 RGB、不透明，裁切後的主體與文字位置已檢視。 文字區 sRGB 加權亮度最大值為 39.97／39.97（ink-3 約 41.8）。
+- 已檢視規格中的禁止項目。試檔供品質檢查，正式編碼、素材登錄及套頁由收件與整合部門處理。
+- 未驗證：正式缺口補金邊、CSS 與孔位對齊、四語標題與按鈕；未發布。
+
+**ImageGen 採用提示詞**（將下表主體代入 SUBJECT，個別修稿另列）。
+
+```text
+Midnight banknote style. Deep ink-navy heavy cotton paper (#0B0F19 to #202A44) with
+hot-stamped amber gold foil (#E3AE4A, highlights #F5D488, shadows #9C6B1C).
+Intaglio engraving lines and guilloche security patterns like a premium banknote or
+theatre ticket. Single key light from the upper left: highlights on top and left edges,
+soft contact shadow to the lower right. Matte paper grain, crisp foil edges, print craftsmanship.
+
+One tight sculptural still life designed for the small illustration zone of a banknote-style theatre ticket. Three quarter camera, editorial product photography. Restrained amber foil, finely etched material, dark shadows and carefully modelled relief. Transparent surrounding area, short lower right shadow, no ticket banner or background.
+Subject: <SUBJECT>. Square 1024×1024 RGBA single isolated subject, fully transparent background and transparent corners. Entire subject fits comfortably within the canvas with a small clear margin all around. No floor, no letters, no inscriptions, no decorative perimeter, no casting off the frame.
+Negative: neon, glow, bloom, lens flare, glassmorphism, frosted glass, purple gradient, rainbow
+gradient, cyberpunk HUD, text, letters, numbers, typography, logo, brand mark, watermark,
+signature, currency symbol, real person, celebrity, photo portrait, real bank or casino
+emblem, payment brand, QR code, security seal, certification badge, flat clipart,
+cartoon sticker, chrome plastic, lowres, blurry, jpeg artifacts
+```
+
+- IMG1283 — one ink-navy gift box wrapped in amber-gold ribbon with a satin bow, and three small fanned blank coupon tickets beside the gift. Compact, nearly square silhouette. No writing or signs
+- IMG1284 — a leaning stack of six thick gold coins with finely milled edges and one upright coin engraved with a simple geometric guilloche rosette, no denomination or other marks
