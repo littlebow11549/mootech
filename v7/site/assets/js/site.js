@@ -217,7 +217,6 @@
       '<a class="inline-flex min-h-8 items-center hover:text-text" href="security.html">' + tx('sidebar.security') + '</a>' +
       '<button type="button" data-cs class="inline-flex min-h-8 items-center border-0 bg-transparent p-0 hover:text-text">' + tx('notice.liveChat') + '</button>' +
       '<a class="inline-flex min-h-8 items-center hover:text-text" href="../../index.html">' + tx('footer.hub') + '</a></nav>' +
-      '<p class="flex items-center gap-2"><span class="rounded-sm border border-loss px-1 text-[11px] font-bold text-loss">18+</span>' + tx('footer.rg') + '</p>' +
       '<p>' + tx('footer.copy') + '</p></div>';
   }
 

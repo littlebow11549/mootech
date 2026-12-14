@@ -6,7 +6,7 @@ const events = [
   ['20261111_lucky_wheel', 'lucky-wheel'], ['20261111_survival_spin', 'survival-spin'],
   ['20261118_card_pack', 'card-pack'], ['20261118_blind_box', 'blind-box']
 ];
-const sites = ['v1.5/site', 'v2/site', 'v2/site-mobile', 'v3/site', 'v3/site-mobile', 'v4/site', 'v5/site', 'v6/site'];
+const sites = ['v1.5/site', 'v2/site', 'v2/site-mobile', 'v3/site', 'v3/site-mobile', 'v4/site', 'v5/site', 'v6/site', 'v7/site'];
 const labels = { en: 'Shop Now', ko: '상점에서 구매', th: 'ซื้อที่ร้านค้า' };
 const accessibleLabels = { en: 'Shop Now', ko: '상점에서 구매', th: 'ซื้อที่ร้านค้า' };
 const screenshots = process.env.CHECK_OUTPUT || '/tmp/event-shop';

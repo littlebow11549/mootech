@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const base=process.env.CHECK_BASE||'http://127.0.0.1:8900';
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{
-const sites=['v1.5/site','v2/site','v2/site-mobile','v3/site','v3/site-mobile','v4/site','v5/site','v6/site'];
+const sites=['v1.5/site','v2/site','v2/site-mobile','v3/site','v3/site-mobile','v4/site','v5/site','v6/site','v7/site'];
 const routes=sites.flatMap(s=>['lucky-wheel','survival-spin','card-pack','blind-box'].map(e=>s+'/'+e+'.html'));
 for(let i=0;i<routes.length;i+=2)await Promise.all(routes.slice(i,i+2).map(async route=>{
 const p=await b.newPage({ignoreHTTPSErrors:true,viewport:{width:390,height:844}});
