@@ -22,11 +22,15 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     cssCodeSplit: true,
+    // CSS 內 url() 引用的 SVG（v7 鈔紋 mask）直接內嵌：publish.mjs 只複製 css，
+    // 輸出成獨立雜湊檔會在靜態頁 404。
+    assetsInlineLimit: (file) => (file.endsWith('.svg') ? true : undefined),
     rollupOptions: {
       input: {
         v4: resolve(__dirname, 'src/v4/theme.css'),
         v5: resolve(__dirname, 'src/v5/theme.css'),
         v6: resolve(__dirname, 'src/v6/theme.css'),
+        v7: resolve(__dirname, 'src/v7/theme.css'),
         'v2-mobile': resolve(__dirname, 'src/v2-mobile/theme.css'),
         'v15-site': resolve(__dirname, 'src/v1.5/theme.css'),
         'v2-site': resolve(__dirname, 'src/v2/theme.css'),

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>首頁｜Bet100</title>
+  <meta name="theme-color" content="#0B0F19" />
+  <script>try{if(localStorage.getItem('v7.skin')==='jade')document.documentElement.setAttribute('data-skin','jade');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-on-gold">Skip to content</a>
+  <aside id="v7-sidebar" class="fixed inset-y-0 left-0 z-30 hidden w-(--sidebar-w) overflow-y-auto border-r border-line bg-ink-0 lg:block"></aside>
+  <div class="flex min-h-svh flex-col pb-[calc(var(--dock-h)+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-(--sidebar-w)">
+    <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-ink-1"></header>
+    <main id="main" tabindex="-1" class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-4 pb-12 pt-6 lg:px-8 lg:pt-8">
+      <section class="grid gap-5 lg:grid-cols-[1.2fr_1fr]" aria-labelledby="hero-title">
+        <div class="tkt-lift">
+          <div class="tkt foil-edge guilloche flex h-full flex-col overflow-hidden rounded-lg" style="--tkt-y: 56%; --foil-fill: var(--ink-2); --g-size: min(560px, 120vw); --g-inset: -38% -24% auto auto; --g-opacity: .2">
+            <div class="flex flex-1 flex-col justify-end gap-2 px-6 pb-6 pt-8 sm:px-8">
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-text-mid" data-i18n="home.payoutLabel">近期最高派彩</p>
+              <p class="font-display text-[clamp(2rem,1rem+5vw,4.25rem)] font-bold leading-none tracking-tight text-gold-hi"><span class="mr-2 text-[0.55em] text-gold">₩</span><span class="odo" data-odo="49,308,719.43">49,308,719.43</span></p>
+              <p class="text-sm text-text-mid"><span class="font-semibold text-text">Golden Pharaoh</span> · ID 85·····05</p>
+            </div>
+            <div class="perf h-0" style="--tkt-y: 0"></div>
+            <div class="flex flex-col gap-4 bg-ink-1/60 px-6 py-6 sm:px-8">
+              <h1 id="hero-title" class="font-display text-[clamp(1.5rem,1.1rem+1.6vw,2.25rem)] font-bold leading-tight" data-i18n="home.heroTitle">今晚的好運，寫在這張票上</h1>
+              <p class="text-text-mid" data-i18n="home.heroSub">新會員首存加碼 50%，儲值後即可開始遊戲。</p>
+              <div class="flex flex-wrap gap-3">
+                <a href="deposit.html" class="inline-flex min-h-12 items-center gap-2 rounded-md bg-gold px-6 font-bold text-on-gold hover:bg-gold-hi"><svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H14.5"/></svg><span data-i18n="home.depositNow">立即儲值</span></a>
+                <a href="hot-games.html" class="inline-flex min-h-12 items-center rounded-md border border-line-hi px-6 font-semibold hover:border-gold" data-i18n="home.browseHot">看熱門遊戲</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figure class="relative m-0 hidden min-h-80 overflow-hidden rounded-lg border border-line bg-ink-2 lg:block">
+          <img src="assets/mock/hero-1.webp" alt="" width="1532" height="335" fetchpriority="high" class="absolute inset-0 size-full object-cover object-[70%_50%]" />
+          <div class="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-ink-1 to-transparent" aria-hidden="true"></div>
+        </figure>
+      </section>
+
+      <section class="-mt-4 flex items-center gap-3 rounded-md border border-line bg-ink-0 py-2 pl-4 pr-2" aria-labelledby="winners-title">
+        <h2 id="winners-title" class="shrink-0 text-xs font-bold uppercase tracking-widest text-verdigris" data-i18n="home.winners">最新中獎</h2>
+        <div class="marquee min-w-0 flex-1" data-marquee><div class="marquee-track"></div></div>
+        <button type="button" data-marquee-toggle aria-pressed="false" data-i18n-aria="ui.pause" aria-label="暫停跑馬燈" class="grid size-11 shrink-0 place-items-center rounded-md text-text-mid hover:text-text"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+      </section>
+
+      <nav aria-labelledby="quick-title">
+        <h2 id="quick-title" class="sr-only" data-i18n="home.quick">快速前往</h2>
+        <ul class="m-0 grid list-none grid-cols-4 gap-x-2 gap-y-3 p-0 sm:grid-cols-8">
+          <li><a href="hot-games.html" class="group flex min-h-24 flex-col items-center gap-2 rounded-md p-1"><span class="grid size-14 place-items-center rounded-full border border-line bg-ink-2 text-gold group-hover:border-gold"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.5 3 2.5 3 0-3-1-5 0-8z"/></svg></span><span class="text-center text-xs font-semibold leading-tight text-text" data-i18n="cat.hot">熱門</span></a></li>
+          <li><a href="hot-games.html?cat=slot" class="group flex min-h-24 flex-col items-center gap-2 rounded-md p-1"><span class="grid size-14 place-items-center rounded-full border border-line bg-ink-2 text-gold group-hover:border-gold"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14"/><path d="M5.5 12h1.5M11.25 12h1.5M17 12h1.5"/></svg></span><span class="text-center text-xs font-semibold leading-tight text-text" data-i18n="cat.slot">老虎機</span></a></li>
+          <li><a href="hot-games.html?cat=live" class="group flex min-h-24 flex-col items-center gap-2 rounded-md p-1"><span class="grid size-14 place-items-center rounded-full border border-line bg-ink-2 text-gold group-hover:border-gold"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/></svg></span><span class="text-center text-xs font-semibold leading-tight text-text" data-i18n="cat.live">真人娛樂</span></a></li>
+          <li><a href="deposit.html" class="group flex min-h-24 flex-col items-center gap-2 rounded-md p-1"><span class="grid size-14 place-items-center rounded-full border border-line bg-ink-2 text-gold group-hover:border-gold"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H14.5"/></svg></span><span class="text-center text-xs font-semibold leading-tight text-text" data-i18n="nav.deposit">儲值</span></a></li>
+          <li><a href="account.html" class="group flex min-h-24 flex-col items-center gap-2 rounded-md p-1"><span class="grid size-14 place-items-center rounded-full border border-line bg-ink-2 text-gold group-hover:border-gold"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="text-center text-xs font-semibold leading-tight text-text" data-i18n="nav.account">會員中心</span></a></li>
+          <li class="flex min-h-24 flex-col items-center gap-2 p-1" aria-disabled="true"><span class="grid size-14 place-items-center rounded-full border border-line bg-ink-2 text-text-dim"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/></svg></span><span class="text-center text-xs font-semibold leading-tight text-text-dim" data-i18n="cat.sport">體育</span><span class="text-[10px] text-text-dim" data-i18n="nav.laterShort">即將開放</span></li>
+          <li class="flex min-h-24 flex-col items-center gap-2 p-1" aria-disabled="true"><span class="grid size-14 place-items-center rounded-full border border-line bg-ink-2 text-text-dim"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-4 7-5 11-4 3 .8 5 2.5 6 4-1 1.5-3 3.2-6 4-4 1-8 0-11-4z"/><path d="M3 12 1 9M3 12l-2 3"/></svg></span><span class="text-center text-xs font-semibold leading-tight text-text-dim" data-i18n="cat.fish">捕魚達人</span><span class="text-[10px] text-text-dim" data-i18n="nav.laterShort">即將開放</span></li>
+          <li class="flex min-h-24 flex-col items-center gap-2 p-1" aria-disabled="true"><span class="grid size-14 place-items-center rounded-full border border-line bg-ink-2 text-text-dim"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 1 6-1.5S14 5 12 9z"/></svg></span><span class="text-center text-xs font-semibold leading-tight text-text-dim" data-i18n="cat.promo">優惠活動</span><span class="text-[10px] text-text-dim" data-i18n="nav.laterShort">即將開放</span></li>
+        </ul>
+      </nav>
+
+      <section class="grid gap-4 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr]">
+        <div class="tkt-lift md:col-span-2 lg:col-span-1">
+          <div data-reward class="tkt foil-edge guilloche h-full overflow-hidden rounded-lg p-6" style="--tkt-y: 50%; --foil-fill: var(--ink-2); --g-size: 320px; --g-inset: -90px -90px auto auto; --g-opacity: .12"></div>
+        </div>
+        <a href="hot-games.html" class="tkt-lift group block">
+          <div class="tkt relative flex h-full min-h-40 flex-col justify-end overflow-hidden rounded-lg bg-ink-3 p-6" style="--tkt-y: 30%">
+            <span class="wave-field absolute inset-0" aria-hidden="true"></span>
+            <span class="relative mb-auto inline-flex w-fit items-center gap-1.5 rounded-sm border border-gold-deep px-2 py-0.5 text-xs font-semibold text-gold-hi"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 1 6-1.5S14 5 12 9z"/></svg><span data-i18n="cat.promo">優惠活動</span></span>
+            <div class="relative mt-6"><h2 class="font-display text-xl font-bold" data-i18n="home.offerTitle">最新優惠</h2>
+            <p class="mt-1 text-sm text-text-mid" data-i18n="home.offerBody">週三存款贈10%・週末返水5%</p></div>
+          </div>
+        </a>
+        <a href="deposit.html" class="tkt-lift group block">
+          <div class="tkt flex h-full min-h-40 flex-col justify-between overflow-hidden rounded-lg bg-gold p-6 text-on-gold" style="--tkt-y: 30%">
+            <span class="coin -mt-1 mb-6 grid size-12 place-items-center"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H14.5"/></svg></span>
+            <div><h2 class="font-display text-xl font-bold" data-i18n="home.depositTitle">首存加碼</h2>
+            <p class="mt-1 text-sm" data-i18n="home.depositBody">最低 ₩ 10,000 起，四種方式即時入帳。</p></div>
+          </div>
+        </a>
+      </section>
+
+      <section aria-labelledby="hot-title">
+        <div class="mb-4 flex items-end justify-between gap-4">
+          <h2 id="hot-title" class="font-display text-2xl font-bold" data-i18n="home.hotTitle">本週熱門</h2>
+          <div class="flex items-center gap-1">
+            <a href="hot-games.html" class="mr-2 text-sm font-semibold text-gold-hi underline-offset-4 hover:underline" data-i18n="ui.viewAll">查看全部</a>
+            <button type="button" data-rail-step="-1" data-i18n-aria="ui.prev" aria-label="上一組" class="hidden size-11 place-items-center rounded-md border border-line text-text-mid hover:border-gold hover:text-text sm:grid"><svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button type="button" data-rail-step="1" data-i18n-aria="ui.next" aria-label="下一組" class="hidden size-11 place-items-center rounded-md border border-line text-text-mid hover:border-gold hover:text-text sm:grid"><svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div data-hot-rail class="rail -mx-4 flex gap-4 overflow-x-auto px-4 pb-4 pt-1 lg:-mx-8 lg:px-8"></div>
+      </section>
+
+      <div class="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
+        <section aria-labelledby="top-title">
+          <h2 id="top-title" class="mb-3 font-display text-2xl font-bold" data-i18n="home.topWins">高額派彩榜</h2>
+          <table class="w-full table-fixed border-collapse text-sm">
+            <thead><tr class="text-left text-xs uppercase tracking-wider text-text-mid">
+              <th scope="col" class="w-8 pb-2 font-semibold">#</th>
+              <th scope="col" class="pb-2 font-semibold" data-i18n="col.game">遊戲</th>
+              <th scope="col" class="hidden w-32 pb-2 font-semibold sm:table-cell" data-i18n="col.player">玩家</th>
+              <th scope="col" class="w-36 pb-2 text-right font-semibold" data-i18n="col.amount">派彩金額</th>
+            </tr></thead>
+            <tbody data-top-wins></tbody>
+          </table>
+        </section>
+        <section aria-labelledby="prov-title">
+          <h2 id="prov-title" class="mb-3 font-display text-2xl font-bold" data-i18n="home.providers">合作廠商</h2>
+          <ul data-providers class="m-0 flex list-none flex-wrap gap-2 p-0"></ul>
+        </section>
+      </div>
+    </main>
+    <footer id="v7-footer" class="border-t border-line bg-ink-0"></footer>
+  </div>
+  <div id="v7-dock" class="fixed inset-x-0 bottom-0 z-30 h-[calc(var(--dock-h)+env(safe-area-inset-bottom))] border-t border-line bg-ink-0 pb-[env(safe-area-inset-bottom)] lg:hidden"></div>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

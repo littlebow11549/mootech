@@ -2,6 +2,17 @@
 
 # cms_system — Codex／Claude 交接
 
+## 2026-12-14｜v7 第一輪：統整 v2／v3／v6 的新版面（中央＋部門）
+
+- 工單與視覺語言：`docs/modules/v7-redesign/README.md`（記憶點「午夜鈔紋」：票根、金幣、燙金、guilloché）。
+- ① token／換膚：`v7/site/assets/css/tokens.css`（琥珀、翡翠）、`components.css`、`src/v7/theme.css`；`vite.config.js` 加 v7 entry 與 SVG 內嵌，`scripts/publish.mjs` 加 v7。
+- ②③⑤：`v7/site/{index,hot-games,deposit,account}.html`、`assets/js/site.js`、`assets/js/i18n.js`（zh／en／ko／th）；根目錄 `index.html` 加 v7 入口。示意資料沿用 v6。
+- ④ 美術：subagent 交付 `docs/GPT_TAKEOVER.md`、`docs/art-requests/`（A1–A8，待 GPT 認領）；佔位圖與鈔紋登錄 `ASSET_MANIFEST.json`。
+- `scripts/stage-pages.py` 排除 `vN/source/`（GPT 原稿不進 Pages）。
+- 佔位功能：登入、儲值送出、收藏只寫 localStorage；提款、體育等標「即將開放」；開始遊戲只顯示提示。
+- 自檢：390／1440 截圖四頁、29 項互動腳本 PASS、console 0。⑥ 獨立重驗結果見下一筆或 commit。
+- 下一步：GPT 交付 A1–A8 後由 ④ 收件替換佔位；其餘頁面下一輪；是否做 v7 studio 待使用者決定。
+
 ## 2026-12-14｜全 repo 共用模塊式開發方式
 
 - 新增 `MODULAR_WORKFLOW.md`（四個 repo 共用：中央、模塊部門、總監、品質複核、四個時期、閘門）；最後一節對照本 repo：沿用 `docs/DEPARTMENTS.md` 六部門。

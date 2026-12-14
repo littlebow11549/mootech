@@ -18,6 +18,7 @@ const DEST_BY_ENTRY = {
   v4: 'v4/site/assets/css',
   v5: 'v5/site/assets/css',
   v6: 'v6/site/assets/css',
+  v7: 'v7/site/assets/css',
   'v2-mobile': 'v2/site-mobile/assets/css',
   'v15-site': 'v1.5/site/assets/css',
   'v2-site': 'v2/site/assets/css',

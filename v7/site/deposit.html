@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>儲值｜Bet100</title>
+  <meta name="theme-color" content="#0B0F19" />
+  <script>try{if(localStorage.getItem('v7.skin')==='jade')document.documentElement.setAttribute('data-skin','jade');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-on-gold">Skip to content</a>
+  <aside id="v7-sidebar" class="fixed inset-y-0 left-0 z-30 hidden w-(--sidebar-w) overflow-y-auto border-r border-line bg-ink-0 lg:block"></aside>
+  <div class="flex min-h-svh flex-col pb-[calc(var(--dock-h)+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-(--sidebar-w)">
+    <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-ink-1"></header>
+    <main id="main" tabindex="-1" class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-4 pb-12 pt-6 lg:px-8 lg:pt-8">
+      <section data-auth-gate hidden class="tkt-lift mx-auto w-full max-w-md">
+        <div class="tkt foil-edge guilloche overflow-hidden rounded-lg p-8 text-center" style="--tkt-y: 50%; --foil-fill: var(--ink-2); --g-size: 380px; --g-inset: -120px auto auto -120px; --g-opacity: .1">
+          <svg class="mx-auto size-10 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <h1 class="mt-4 font-display text-2xl font-bold" data-i18n="auth.gateTitle">登入後才能使用這一頁</h1>
+          <p class="mt-2 text-sm text-text-mid" data-i18n="auth.gateBody">儲值與會員資料只對已登入的會員顯示。</p>
+          <button type="button" data-open-login class="mt-6 min-h-12 w-full rounded-md bg-gold font-bold text-on-gold hover:bg-gold-hi" data-i18n="auth.login">登入</button>
+        </div>
+      </section>
+      <div data-auth-content hidden class="grid gap-8 lg:grid-cols-[1fr_300px]">
+        <div>
+          <h1 class="mb-6 font-display text-[clamp(2rem,1.4rem+2.4vw,3rem)] font-bold leading-none" data-i18n="dep.title">儲值</h1>
+          <form data-dep-form novalidate class="tkt-lift">
+            <div class="tkt foil-edge overflow-hidden rounded-lg" style="--tkt-y: calc(100% - 92px); --foil-fill: var(--ink-2)">
+              <div class="flex flex-col gap-8 p-6 sm:p-8">
+                <fieldset class="m-0 border-0 p-0">
+                  <legend class="contents"><h2 class="mb-3 flex items-center gap-3 font-display text-lg font-bold"><span class="grid size-7 place-items-center rounded-full border border-gold-deep text-sm text-gold tabular-nums">1</span><span data-i18n="dep.step1">選擇方式</span></h2></legend>
+                  <div data-methods class="grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+                </fieldset>
+                <div>
+                  <h2 class="mb-3 flex items-center gap-3 font-display text-lg font-bold"><span class="grid size-7 place-items-center rounded-full border border-gold-deep text-sm text-gold tabular-nums">2</span><span data-i18n="dep.step2">輸入金額</span></h2>
+                  <label for="dep-amount" class="mb-1.5 block text-sm font-semibold" data-i18n="dep.amount">儲值金額</label>
+                  <div class="relative">
+                    <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-display text-xl text-gold">₩</span>
+                    <input id="dep-amount" inputmode="numeric" autocomplete="off" aria-describedby="dep-limits dep-amount-err" class="h-14 w-full rounded-md border border-line-hi bg-ink-0 pl-10 pr-4 font-display text-2xl font-bold tabular-nums text-text focus:border-gold focus:outline-none aria-[invalid=true]:border-alert" />
+                  </div>
+                  <p id="dep-amount-err" class="mt-1 min-h-5 text-sm text-alert"></p>
+                  <div class="mt-2 flex flex-wrap gap-2">
+                    <button type="button" data-chip="10,000" aria-pressed="false" class="min-h-11 rounded-full border border-line px-4 font-display text-sm font-bold tabular-nums text-text-mid hover:border-gold aria-pressed:border-gold aria-pressed:bg-ink-3 aria-pressed:text-gold-hi">10,000</button>
+                    <button type="button" data-chip="50,000" aria-pressed="false" class="min-h-11 rounded-full border border-line px-4 font-display text-sm font-bold tabular-nums text-text-mid hover:border-gold aria-pressed:border-gold aria-pressed:bg-ink-3 aria-pressed:text-gold-hi">50,000</button>
+                    <button type="button" data-chip="100,000" aria-pressed="false" class="min-h-11 rounded-full border border-line px-4 font-display text-sm font-bold tabular-nums text-text-mid hover:border-gold aria-pressed:border-gold aria-pressed:bg-ink-3 aria-pressed:text-gold-hi">100,000</button>
+                    <button type="button" data-chip="500,000" aria-pressed="false" class="min-h-11 rounded-full border border-line px-4 font-display text-sm font-bold tabular-nums text-text-mid hover:border-gold aria-pressed:border-gold aria-pressed:bg-ink-3 aria-pressed:text-gold-hi">500,000</button>
+                    <button type="button" data-chip="1,000,000" aria-pressed="false" class="min-h-11 rounded-full border border-line px-4 font-display text-sm font-bold tabular-nums text-text-mid hover:border-gold aria-pressed:border-gold aria-pressed:bg-ink-3 aria-pressed:text-gold-hi">1,000,000</button>
+                  </div>
+                  <p id="dep-limits" class="mt-3 text-xs text-text-dim" data-i18n="dep.limits">最低金額：₩ 10,000；最高金額：₩ 9,000,000</p>
+                </div>
+                <fieldset class="m-0 border-0 p-0">
+                  <legend class="contents"><h2 class="mb-3 flex items-center gap-3 font-display text-lg font-bold"><span class="grid size-7 place-items-center rounded-full border border-gold-deep text-sm text-gold tabular-nums">3</span><span data-i18n="dep.step3">選擇優惠</span></h2></legend>
+                  <div class="flex flex-col gap-2">
+                    <label class="flex min-h-12 cursor-pointer items-start gap-3 rounded-md border border-line bg-ink-1 p-3 text-sm has-checked:border-gold"><input type="radio" name="offer" value="first50" checked class="mt-0.5 size-4 accent-(--gold)" /><span data-i18n="dep.offerFirst">新會員首存加碼 50%（不適用於 Evolution Gaming、Pragmatic Play 真人遊戲）</span></label>
+                    <label class="flex min-h-12 cursor-pointer items-start gap-3 rounded-md border border-line bg-ink-1 p-3 text-sm has-checked:border-gold"><input type="radio" name="offer" value="none" class="mt-0.5 size-4 accent-(--gold)" /><span data-i18n="dep.offerNone">不使用優惠</span></label>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="perf flex h-[92px] items-center px-6 sm:px-8" style="--tkt-y: 0">
+                <button type="submit" class="min-h-14 w-full rounded-md bg-gold text-lg font-bold text-on-gold hover:bg-gold-hi" data-i18n="dep.submit">確認儲值</button>
+              </div>
+            </div>
+          </form>
+
+          <section data-dep-done hidden class="tkt-lift">
+            <div class="tkt foil-edge guilloche overflow-hidden rounded-lg p-8 text-center" style="--tkt-y: 50%; --foil-fill: var(--ink-2); --g-size: 420px; --g-inset: -160px auto auto -140px; --g-opacity: .14">
+              <span class="mx-auto grid size-14 place-items-center rounded-full bg-verdigris text-verdigris-ink"><svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+              <h2 tabindex="-1" class="mt-4 font-display text-2xl font-bold" data-i18n="dep.doneTitle">儲值單已送出</h2>
+              <p data-done-amount class="mt-2 font-display text-3xl font-bold tabular-nums text-gold-hi"></p>
+              <p class="mx-auto mt-3 max-w-sm text-sm text-text-mid" data-i18n="dep.doneBody">預覽站不會真的扣款或入帳；正式站會在這裡顯示處理狀態。</p>
+              <button type="button" data-dep-again class="mt-6 min-h-12 rounded-md border border-line-hi px-6 font-semibold hover:border-gold" data-i18n="dep.again">再儲值一筆</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="flex flex-col gap-4 lg:pt-16">
+          <div class="rounded-lg border border-line bg-ink-2 p-5">
+            <p class="text-xs text-text-dim" data-i18n="wallet.balance">目前餘額</p>
+            <p class="mt-1 font-display text-2xl font-bold tabular-nums text-gold-hi">₩1,000,000,000</p>
+          </div>
+          <div class="rounded-lg border border-line p-5 text-sm text-text-mid">
+            <p class="flex items-center gap-2 font-semibold text-text"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/></svg><span data-i18n="acct.bankAccount">銀行帳戶</span></p>
+            <p class="mt-2 tabular-nums">**** **** **** 1234</p>
+            <p data-i18n="acct.kookmin">國民銀行</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <footer id="v7-footer" class="border-t border-line bg-ink-0"></footer>
+  </div>
+  <div id="v7-dock" class="fixed inset-x-0 bottom-0 z-30 h-[calc(var(--dock-h)+env(safe-area-inset-bottom))] border-t border-line bg-ink-0 pb-[env(safe-area-inset-bottom)] lg:hidden"></div>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+/* v7「午夜鈔紋」raw token。src/v7/theme.css 的 @theme 以 --color-* 對應到這裡；
+   換膚只覆寫 :root[data-skin=...]，頁面不得寫任意色碼。 */
+:root {
+  --ink-0: #0B0F19;
+  --ink-1: #111727;
+  --ink-2: #182036;
+  --ink-3: #202A44;
+  --line: #2B3757;
+  --line-hi: #3C4B73;
+
+  --gold: #E3AE4A;
+  --gold-hi: #F5D488;
+  --gold-deep: #9C6B1C;
+  --on-gold: #1B1204;
+
+  --verdigris: #43C2A4;
+  --verdigris-ink: #06231C;
+  --alert: #EF6470;
+
+  --text: #EEF1F7;
+  --text-mid: #A6B0C6;
+  --text-dim: #8590A8;
+
+  --shadow-cast: 0 18px 40px -18px #000000CC;
+  --shadow-contact: 0 2px 0 #00000066;
+
+  --notch: 11px;
+  --header-h: 64px;
+  --sidebar-w: 248px;
+  --dock-h: 68px;
+}
+
+:root[data-skin="jade"] {
+  --gold: #4FC79A;
+  --gold-hi: #A9EBCF;
+  --gold-deep: #1E7A58;
+  --on-gold: #04170F;
+  --verdigris: #E3AE4A;
+  --verdigris-ink: #1B1204;
+}

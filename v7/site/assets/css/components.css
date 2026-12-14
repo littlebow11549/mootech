@@ -1,0 +1,167 @@
+/* v7 共用元件：票根、燙金邊、鈔紋、里程錶數字、錶盤、金幣。
+   只引用 tokens.css 的變數；版面與間距在 HTML 以 Tailwind utility 處理。 */
+
+/* ── 票根：兩側半圓缺口。--tkt-y 為缺口中心高度（預設置中）。
+   mask 會裁掉外陰影，所以浮起感用外層 .tkt-lift 的 drop-shadow。 */
+.tkt {
+  --tkt-y: 50%;
+  position: relative;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 var(--tkt-y), #0000 calc(var(--notch) - 0.5px), #000 var(--notch)),
+    radial-gradient(circle var(--notch) at 100% var(--tkt-y), #0000 calc(var(--notch) - 0.5px), #000 var(--notch));
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle var(--notch) at 0 var(--tkt-y), #0000 calc(var(--notch) - 0.5px), #000 var(--notch)),
+    radial-gradient(circle var(--notch) at 100% var(--tkt-y), #0000 calc(var(--notch) - 0.5px), #000 var(--notch));
+  mask-composite: intersect;
+}
+.tkt-lift { filter: drop-shadow(0 14px 22px #00000080) drop-shadow(0 2px 0 #00000066); }
+
+/* 打孔線：橫向（.perf）或直向（.perf-v），只是虛線點，不是邊框。 */
+.perf, .perf-v { position: relative; }
+.perf::after, .perf-v::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.perf::after {
+  left: calc(var(--notch) + 6px);
+  right: calc(var(--notch) + 6px);
+  top: var(--tkt-y, 50%);
+  height: 2px;
+  background: radial-gradient(circle, var(--line-hi) 1px, #0000 1.5px) 0 0 / 8px 2px repeat-x;
+}
+.perf-v::after {
+  top: 14px;
+  bottom: 14px;
+  left: var(--perf-x, 70%);
+  width: 2px;
+  background: radial-gradient(circle, var(--line-hi) 1px, #0000 1.5px) 0 0 / 2px 8px repeat-y;
+}
+
+/* 燙金邊：1px 漸層邊，高光在左上（光源方向）。 */
+.foil-edge {
+  border: 1px solid #0000;
+  background:
+    linear-gradient(var(--foil-fill, var(--ink-2)), var(--foil-fill, var(--ink-2))) padding-box,
+    linear-gradient(135deg, var(--gold-hi), var(--gold-deep) 38%, var(--gold) 62%, var(--gold-deep)) border-box;
+}
+.foil-text {
+  background: linear-gradient(165deg, var(--gold-hi) 8%, var(--gold) 46%, var(--gold-deep) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #0000;
+}
+@media (forced-colors: active) {
+  .foil-text { color: CanvasText; background: none; }
+}
+
+/* 鈔紋：單色線稿 SVG 以 mask 上色，只放在裝飾層，不疊在正文與數字下方的可讀區。 */
+.guilloche { position: relative; isolation: isolate; }
+.guilloche::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--g-inset, -20% -10% auto auto);
+  width: var(--g-size, 520px);
+  aspect-ratio: 1;
+  background: var(--g-color, var(--gold));
+  opacity: var(--g-opacity, 0.16);
+  -webkit-mask: url("../images/v7-pattern-rosette.svg") center / contain no-repeat;
+  mask: url("../images/v7-pattern-rosette.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+/* 波浪帶：預設一條橫帶；.wave-field 鋪滿整張卡當底紋（鈔票底紋的密度）。 */
+.wave-band, .wave-field {
+  background: var(--wave-color, var(--gold));
+  opacity: var(--wave-opacity, 0.35);
+  -webkit-mask: url("../images/v7-pattern-wave.svg") 0 50% / auto 100% repeat-x;
+  mask: url("../images/v7-pattern-wave.svg") 0 50% / auto 100% repeat-x;
+  pointer-events: none;
+}
+.wave-field {
+  -webkit-mask-size: 180px 60px;
+  mask-size: 180px 60px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  opacity: var(--wave-opacity, 0.14);
+}
+
+/* 里程錶數字：每位一欄，JS 設 --d（0–9）。reduced-motion 直接停在終值。 */
+.odo { display: inline-flex; font-variant-numeric: tabular-nums; line-height: 1; }
+.odo-col { display: inline-block; height: 1em; overflow: hidden; }
+.odo-strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--d, 0) * -1em));
+  transition: transform 1.6s cubic-bezier(0.23, 1, 0.32, 1);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.odo-strip > span { height: 1em; }
+@media (prefers-reduced-motion: reduce) {
+  .odo-strip { transition: none; }
+}
+
+/* 錶盤：conic 進度環，--p 為 0–100。 */
+.dial {
+  --p: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--ink-1) 78%, #0000 79% 100%),
+    conic-gradient(from -90deg, var(--gold-hi), var(--gold) calc(var(--p) * 1%), var(--ink-3) 0);
+}
+
+/* 金幣：手機底部列中央的儲值主行動，左上高光。 */
+.coin {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, var(--gold-hi), var(--gold) 45%, var(--gold-deep) 100%);
+  box-shadow: inset 0 0 0 3px var(--gold-deep), inset 0 0 0 5px var(--gold-hi), 0 8px 18px -6px #000000B3;
+  color: var(--on-gold);
+}
+
+/* 遊戲票券：hover／focus 時整張上浮 2px、封面放大 1.03、出現遊玩鈕；只動 transform／opacity。 */
+.gtk { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.gtk-art img { transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1); }
+.gtk-play { opacity: 0; transform: translateY(6px); transition: opacity 160ms ease-out, transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) {
+  .gtk:hover { transform: translateY(-2px); }
+  .gtk:hover .gtk-art img { transform: scale(1.03); }
+  .gtk:hover .gtk-play { opacity: 1; transform: none; }
+}
+.gtk:focus-within .gtk-play { opacity: 1; transform: none; }
+@media (hover: none) { .gtk-play { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .gtk, .gtk-art img, .gtk-play { transition: opacity 160ms ease-out; }
+  .gtk:hover, .gtk:hover .gtk-art img { transform: none; }
+}
+
+/* 跑馬燈：純 CSS 位移，暫停鈕切 [data-paused]；reduced-motion 改可橫向捲動。 */
+.marquee { overflow: hidden; -webkit-mask: linear-gradient(90deg, #0000, #000 6%, #000 94%, #0000); mask: linear-gradient(90deg, #0000, #000 6%, #000 94%, #0000); }
+.marquee-track { display: flex; width: max-content; animation: v7-marquee 48s linear infinite; }
+.marquee[data-paused] .marquee-track { animation-play-state: paused; }
+@keyframes v7-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+}
+
+/* 橫向捲動列的「還有更多」提示。 */
+.rail { scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; }
+
+/* <dialog>：進退場用 @starting-style，背景不捲動。 */
+dialog.v7-dialog {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition: opacity 200ms ease-out, transform 240ms cubic-bezier(0.23, 1, 0.32, 1), overlay 240ms allow-discrete, display 240ms allow-discrete;
+  overscroll-behavior: contain;
+}
+dialog.v7-dialog[open] { opacity: 1; transform: none; }
+@starting-style { dialog.v7-dialog[open] { opacity: 0; transform: translateY(12px) scale(0.98); } }
+dialog.v7-dialog::backdrop { background: #05070DB3; }
+@media (prefers-reduced-motion: reduce) {
+  dialog.v7-dialog { transform: none; transition: opacity 160ms ease-out, overlay 160ms allow-discrete, display 160ms allow-discrete; }
+}

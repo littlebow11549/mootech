@@ -11,5 +11,7 @@ for raw in subprocess.check_output(['git','ls-files','-z'],cwd=root).split(b'\0'
  size=p.stat().st_size
  if len(rel.parts)>2 and rel.parts[0]=='event' and any(part in {'source','alternatives','tools'} for part in rel.parts[2:-1]):
   excluded+=size;continue
+ if len(rel.parts)>2 and rel.parts[0].startswith('v') and rel.parts[1]=='source':
+  excluded+=size;continue
  target=dest/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,target);kept+=size;count+=1
 print(json.dumps({'files':count,'stagedBytes':kept,'excludedEventOriginalBytes':excluded}))
