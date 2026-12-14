@@ -19,7 +19,7 @@
 | A1 | [首頁主視覺](v7-a1-home-hero.md) | 首頁 | 2（桌機、手機） | 已收件（④ 2026-12-14） | GPT（2026-12-14，A1） | `v7/site/assets/images/hero/` |
 | A2 | [guilloché 紋樣組](v7-a2-guilloche-patterns.md) | 首頁、會員中心、票根邊緣 | 3 | 已收件（④ 2026-12-14） | GPT（2026-12-14） | `v7/site/assets/images/pattern/` |
 | A3 | [首頁快捷圖示 8 個](v7-a3-quick-icons.md) | 首頁快捷列 | 8 | 已收件（④ 2026-12-14） | GPT（2026-12-14） | `v7/site/assets/images/icons/` |
-| A4 | [遊戲卡封面 12 張](v7-a4-game-covers.md) | 首頁、熱門遊戲 | 12 | 部分退回（01／03／07／08 待 _v2） | GPT（2026-12-14） | `v7/site/assets/images/games/` |
+| A4 | [遊戲卡封面 12 張](v7-a4-game-covers.md) | 首頁、熱門遊戲 | 12 | 由 A9 取代（01／03／07／08 不再做 _v2） | GPT（2026-12-14） | `v7/site/assets/images/games/` |
 | A5 | [VIP 等級徽章 5 階](v7-a5-vip-badges.md) | 會員中心 | 5 | 已收件（④ 2026-12-14） | GPT（2026-12-14） | `v7/site/assets/images/vip/` |
 | A6 | [儲值方式圖示 4 個](v7-a6-payment-icons.md) | 儲值 | 4 | 已收件（④ 2026-12-14） | GPT（2026-12-14） | `v7/site/assets/images/payment/` |
 | A7 | [空狀態插圖 2 張](v7-a7-empty-states.md) | 熱門遊戲、會員中心 | 2 | 已收件（④ 2026-12-14） | GPT（2026-12-14） | `v7/site/assets/images/empty/` |
@@ -53,6 +53,16 @@
 - `tools/assets.py check` 會把**未登錄的媒體檔**與**狀態不是 delivered 的登錄**都判失敗，所以不能先登錄待製作槽位；收件時原稿與正式檔一起登錄（原稿 `usage: source`、正式檔 `usage: runtime`）。
 - 原稿在 GPT 的交付分支上尚未登錄時，該分支的 `tools/assets.py check` 會失敗；這是預期狀態，收件登錄後才合併。
 - 收件流程：核對尺寸／透明／命名 → 依需求單裁切與壓縮輸出正式檔（記錄壓縮前後容量）→ 登錄清單、`python3 tools/assets.py check` → 交 ② 換掉佔位圖 → 中央總監審 → ⑥ 在 360／390／1440 重驗。
+
+## v7 第二輪（兔比全站吉祥物，方向 A 深色產品型）
+
+依據：v7 方向 A 首頁設計稿 `v7/site/lab/app/`；角色依據 [`brand/moo-rabbit/`](../../brand/moo-rabbit/README.md)。編號預留 **IMG1301～IMG1399**，本單使用 IMG1301～IMG1366。
+
+| 單號 | 需求單 | 出現頁面 | 原稿張數 | 狀態 | 負責 | 正式交付路徑 |
+|---|---|---|---|---|---|---|
+| A9 | [兔比：遊戲封面、分類圖示、功能圖示、空狀態](v7-a9-tubi-mascot-icons.md) | 首頁、遊戲列表、商城、簽到、VIP、推薦、各紀錄頁 | 29（先交代表樣 5 張） | 待認領 | — | `v7/site/assets/images/{games,icons,empty}/` |
+
+A9 取代 A4 封面（含退回的 01／03／07／08 `_v2`，不再另做）、A3 在 48 px 以上的用途、A7 空狀態；32 px 以下的小圖示仍用 A3 物件圖示或線條圖示。
 
 ## 待中央決定
 
