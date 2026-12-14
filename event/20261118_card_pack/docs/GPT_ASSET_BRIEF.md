@@ -29,7 +29,7 @@ STYLE LOCK — apply to every image in this conversation:
 附上官方兔比參考（`brand/moo-rabbit/`）與現有 3D 形象截圖，再貼：
 ```
 Character turnaround sheet, 2400x1350, clean light background. The official Moo Rabbit mascot (keep its face, ears, fur,
-chibi proportions and signature accessories exactly as in the reference) in a new COSMIC STAGE HOST outfit: a short cape or
+chibi proportions and signature accessories; use a plain navy vest without company lettering or emblem) in a new COSMIC STAGE HOST outfit: a short cape or
 tailcoat with a nebula gradient, a glowing nebula-coloured bow tie, a star hair clip on one ear, holographic gloves, holding
 a fan of glowing cards. Wholesome, family-friendly, cute and confident; NOT sexualised — no leotard/bodysuit, no fishnets,
 no emphasis on body curves, and NOT the classic magazine bunny costume (no black satin corset + white collar + cuffs +

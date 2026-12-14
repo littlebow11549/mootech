@@ -14,7 +14,7 @@
 
 ## 使用方式
 
-1. 開新對話，**附上 `reference/` 的四張三視圖（`bear-view-1`～`4`）＋相關貼圖＋ `mootech-logo-mark.png`**（無法上傳時用 `source/images/lucky_wheel_SRC005_reference/README.md` 的公開連結），再貼上第 2 節「共通風格」。
+1. 開新對話，**附上 `reference/` 的四張三視圖（`bear-view-1`～`4`）＋相關貼圖（兔比服裝參照素面設定圖）**（無法上傳時用 `source/images/lucky_wheel_SRC005_reference/README.md` 的公開連結），再貼上第 2 節「共通風格」。
 2. **依優先級製作**（見 `docs/DESIGN_TASKS.md`「製作優先級」）：先做第 5 節的 P0 全局視覺 → P1 → P2 靜態圖；第 3 節角色設定圖與第 4 節動態屬於 P3，放最後慢慢打磨（可先交靜態假圖）。
 3. 每次生成只做一項；不滿意就在同一對話要求修改，保持角色一致。
 4. 產出檔名照表格命名，放進 `assets/img/`（吉祥物放 `assets/img/mascot/`），同檔名覆蓋即可上線；若副檔名不同，改 `assets/js/config.js` 的路徑。
@@ -73,7 +73,7 @@ STYLE LOCK — apply to every image in this conversation:
 - 角色設定、共通設定（CHARACTER LOCK）與角色設定圖提示詞：`brand/moo-rabbit/ART_REQUIREMENTS.md` 第 1 節、第 4.1、4.2 節
 - 輸出：`brand/moo-rabbit/01_character/turnaround-sheet.png`（1536×1024）＋四視圖單張
 
-**兔比完整設定（含角色設定圖）排在轉盤活動完成之後，本活動先不做，也不必等它。** 第 4 節的動態直接以目前已交付的兔比造型為準，附上 `reference/` 熊北四視圖與官方 logo 修正細節。
+**兔比完整設定（含角色設定圖）排在轉盤活動完成之後，本活動先不做，也不必等它。** 第 4 節的動態直接以目前已交付的兔比造型為準，附上兔比素面設定圖核對背心、墨鏡和耳機。
 
 ---
 
@@ -101,7 +101,7 @@ STYLE LOCK — apply to every image in this conversation:
 ```
 ANIMATION SPRITE SHEET RULES:
 - Character: Moo Rabbit exactly as in the current delivered GIFs (attach a key frame) and the CHARACTER LOCK block from
-  brand/moo-rabbit/ART_REQUIREMENTS.md section 4.1; match accessories to the attached Mootech Bear views and official logo.
+  brand/moo-rabbit/ART_REQUIREMENTS.md section 4.1; match the rabbit reference. The vest chest is plain navy fabric with no company emblem or lettering.
 - Output 1024x1536, transparent background, a 3-column x 4-row grid = 12 equal cells.
 - Frames read left-to-right, top-to-bottom (frame 1 top-left, frame 12 bottom-right).
 - Full body in every cell, same scale, same camera, feet on the same baseline, centered.
@@ -115,7 +115,7 @@ ANIMATION SPRITE SHEET RULES:
   returns to exactly that pose at the end, so all states can be swapped at any loop boundary without a jump.
 - Nothing may touch the cell edges in ANY frame: raised ears, raised arms, jump height, confetti and the shadow all stay
   inside with a clear margin. Plan the scale from the biggest pose of the whole animation.
-- High quality: crisp fur, accessories and logo consistent in every frame; no warping between frames.
+- High quality: crisp fur, accessories and unmarked vest fabric consistent in every frame; no warping between frames.
 - No text, no grid lines, no frame numbers, no background.
 ```
 

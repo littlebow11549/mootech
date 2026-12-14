@@ -67,14 +67,14 @@ window.EVENT_CONFIG = {
   /* 網頁載入的是 tools/gif_to_webp.py 由交付 GIF 轉出的動態 WebP（同內容、約 1/3 大小）；
      換新素材後重跑該腳本（有 PNG 序列幀時優先用序列幀，保留半透明影子）。loopMs 必須等於 GIF 每幀時長總和（目前 48 幀 = 2000ms）。 */
   mascot: {
-    poster: 'assets/images/mascot/lucky_wheel_IMG019_poster.webp',
+    poster: 'assets/images/mascot/lucky_wheel_IMG019_poster.webp?v=vest-2042-r1',
     loopMs: 2000,
     idle: [
-      'assets/images/mascot/lucky_wheel_IMG017_idle-1.webp'
+      'assets/images/mascot/lucky_wheel_IMG017_idle-1.webp?v=vest-2042-r1'
     ],
-    spinning: 'assets/images/mascot/lucky_wheel_IMG021_spinning.webp',
-    result: 'assets/images/mascot/lucky_wheel_IMG020_result.webp',
-    lose: 'assets/images/mascot/lucky_wheel_IMG018_lose.webp'
+    spinning: 'assets/images/mascot/lucky_wheel_IMG021_spinning.webp?v=vest-2042-r1',
+    result: 'assets/images/mascot/lucky_wheel_IMG020_result.webp?v=vest-2042-r1',
+    lose: 'assets/images/mascot/lucky_wheel_IMG018_lose.webp?v=vest-2042-r1'
   },
 
   /* 音效與 BGM：留空時用 Web Audio 即時合成（sound.js 依皮選音色）；交付音檔後填路徑即改播音檔。

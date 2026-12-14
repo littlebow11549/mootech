@@ -15,7 +15,7 @@
 | `bear-sticker-wink-thumbsup.webp` | `03_stickers/s07-wink-thumbsup.png`（縮為 1024px WebP） | 發表結果「眨眼比讚」參考 |
 | `bear-sticker-think.webp` | `03_stickers/s08-thinking.png`（縮為 1024px WebP） | 待機「思考」參考 |
 
-## 品牌 logo（背心左胸標誌必須用這個）
+## 公司識別參考（適用熊北與獨立商標；兔比穿深藍素面背心）
 
 來源：官網 repo `assets/brand/`。圖形是「不可能 M」立體線框，**藍綠 → 黃綠漸層**（約 `#00A0E0` → `#B0C040`），字標為 MOOTECH。**不是橘色 M。**
 
