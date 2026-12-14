@@ -77,8 +77,15 @@ Informatica-Administrator（各 repo 都有 `docs/DEPARTMENTS.md`，共用規則
 
 ## 與 GPT 的分工
 
-當中央把生圖工單交給另一個 GPT 對話，該對話只處理 ④ 美術部已認領的範圍。其他對話若由使用者指定擔任中央或部門，照工單範圍執行。交接檔案由美術部建立與維護（建立後列在此處），單純生圖工單不改程式、
+當中央把生圖工單交給另一個 GPT 對話，該對話只處理 ④ 美術部已認領的範圍。其他對話若由使用者指定擔任中央或部門，照工單範圍執行。交接檔案由美術部建立與維護（列在下方），單純生圖工單不改程式、
 不改 token；交回的圖由美術部收件、檢查規格、壓縮登錄，再交 ⑥ 驗收。
+
+交接檔案：
+
+- [docs/GPT_TAKEOVER.md](GPT_TAKEOVER.md)：GPT 接手入口（角色與界線、必讀、認領、交付規格、禁止事項、自檢、回報格式、交接更新）。
+- [docs/art-requests/README.md](art-requests/README.md)：需求單索引、狀態、編號預留與待中央決定事項。
+- `docs/art-requests/v7-*.md`：v7 第一輪需求單 A1～A8（首頁主視覺、guilloché 紋樣、快捷圖示、遊戲封面、VIP 徽章、儲值方式圖示、空狀態、CTA 票根橫幅）。
+- [HANDOFF.md](../HANDOFF.md) 第一行連到 GPT_TAKEOVER.md。
 
 ## 部門與 subagent
 
