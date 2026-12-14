@@ -1,43 +1,61 @@
-/* v7「午夜鈔紋」raw token。src/v7/theme.css 的 @theme 以 --color-* 對應到這裡；
-   換膚只覆寫 :root[data-skin=...]，頁面不得寫任意色碼。 */
+/* v7 方向 A「深色產品」raw token。src/v7/theme.css 的 @theme 以 --color-* 對應到這裡；
+   換膚只覆寫 :root[data-skin=...]，頁面不得寫任意色碼。
+   深度靠 bg-0 → bg-4 逐階變亮，不靠陰影。 */
 :root {
-  --ink-0: #0B0F19;
-  --ink-1: #111727;
-  --ink-2: #182036;
-  --ink-3: #202A44;
-  --line: #2B3757;
-  --line-hi: #3C4B73;
+  --bg-0: #0A0E16;
+  --bg-1: #0F1520;
+  --bg-2: #151D2B;
+  --bg-3: #1C2638;
+  --bg-4: #253149;
+  --line: #222D42;
+  --line-hi: #33415D;
 
-  --gold: #E3AE4A;
-  --gold-hi: #F5D488;
-  --gold-deep: #9C6B1C;
-  --on-gold: #1B1204;
-
-  --verdigris: #43C2A4;
-  --verdigris-ink: #06231C;
-  --alert: #EF6470;
-
-  --text: #EEF1F7;
-  --text-mid: #A6B0C6;
+  --text: #EEF2F8;
+  --text-mid: #A3AEC2;
+  /* 設計稿 #6F7B92 在 bg-1 上只有 4.3:1，調亮到 bg-1 5.7:1、bg-3 4.7:1。 */
   --text-dim: #8590A8;
 
-  --shadow-cast: 0 18px 40px -18px #000000CC;
-  --shadow-contact: 0 2px 0 #00000066;
-  --shadow-drop: #0000008C;
-  --shadow-edge: #00000066;
-  --scrim: #0B0F19CC;
+  --gold: #F2B544;
+  --gold-hi: #FFD27A;
+  --gold-deep: #7A5310;
+  --gold-ink: #1A1205;
+  --gold-glow: #3A2A10;
 
-  --notch: 11px;
+  --win: #2FD08B;
+  --win-bg: #0F2E22;
+  --win-line: #1E5A42;
+  --on-win: #04170F;
+  --loss: #F0616D;
+  --loss-bg: #34141A;
+  --live: #FF4D5E;
+  --on-live: #1A0507;
+  --info: #5AA9FF;
+
+  --shadow-pop: 0 1px 0 #FFFFFF0A inset, 0 8px 24px -12px #00000099;
+  --hi-gold: #FFFFFF59;
+  --lo-gold: #0000002E;
+  --hi-dark: #FFFFFF0F;
+  --scrim: #05080DCC;
+  --img-fade: #06090FEB;
+  --img-dim: #06090FBF;
+
   --header-h: 64px;
   --sidebar-w: 248px;
-  --dock-h: 68px;
+  --tabbar-h: 64px;
 }
 
 :root[data-skin="jade"] {
   --gold: #4FC79A;
   --gold-hi: #A9EBCF;
   --gold-deep: #1E7A58;
-  --on-gold: #04170F;
-  --verdigris: #E3AE4A;
-  --verdigris-ink: #1B1204;
+  --gold-ink: #04170F;
+  --gold-glow: #0F3325;
+  --win: #F2B544;
+  --win-bg: #2E2410;
+  --win-line: #5A4416;
+  --on-win: #1A1205;
+}
+
+@media (max-width: 860px) {
+  :root { --header-h: 56px; }
 }

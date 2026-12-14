@@ -22541,6 +22541,23 @@
       "width": 256,
       "height": 256,
       "transparency": "透明"
+    },
+    {
+      "category": "images",
+      "id": "IMG1367",
+      "usage": "runtime",
+      "prefix": "cms_v7",
+      "path": "v7/site/assets/images/brand/cms_v7_IMG1367_logo-bet100.webp",
+      "format": "webp",
+      "bytes": 14114,
+      "sha256": "58ae979f8d51e4fd47a7d93f17c434912a3f9412ef4c81a44ccb8ca2d373d5ad",
+      "status": "delivered",
+      "pathPolicy": "standard",
+      "frames": 1,
+      "purpose": "v7 側欄／手機頁首品牌 logo 正式交付（v2/site/logo.png 1073×355 PNG 133,539 B 縮為 2× 顯示尺寸 314×104 WebP）：v7/site/assets/images/brand/cms_v7_IMG1367_logo-bet100.webp",
+      "width": 314,
+      "height": 104,
+      "transparency": "透明"
     }
   ],
   "delegates": [

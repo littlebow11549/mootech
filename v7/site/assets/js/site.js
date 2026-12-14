@@ -1,204 +1,248 @@
-/* v7 殼層（側欄、頁首、頁尾、手機底部列、登入）與各頁互動。
-   示意資料沿用 v6 既有內容；登入、儲值、收藏只寫 localStorage，不連後端。 */
+/* v7 方向 A：共用外框（側欄、頁首、頁尾、手機 tabbar、抽屜、登入）與各頁互動。
+   示意資料沿用 v6 對應頁；登入、儲值、提款、收藏、改密碼只寫 localStorage，不連後端。 */
 (function () {
   var I = window.V7I18N;
   var t = I.t;
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/\?.*$/, '') || 'index.html';
-
-  /* ── 示意資料 ── */
-  var GAMES = [
-    { id: 'g01', name: "Dragon's Fortune", img: 'game-01', cat: 'slot' },
-    { id: 'g02', name: 'Lucky Piggy Bank', img: 'game-02', cat: 'slot' },
-    { id: 'g03', name: 'Golden Hex', img: 'game-03', cat: 'slot' },
-    { id: 'g04', name: 'Golden Pharaoh', img: 'game-04', cat: 'slot' },
-    { id: 'g05', name: 'Diamond Vault', img: 'game-05', cat: 'slot' },
-    { id: 'g06', name: 'Wild Safari Riches', img: 'game-06', cat: 'slot' },
-    { id: 'g07', name: 'Phoenix Rising', img: 'game-07', cat: 'slot' },
-    { id: 'g08', name: "Dragon's Hoard", img: 'game-08', cat: 'slot' },
-    { id: 'g09', name: 'Lucky Cascade', img: 'game-09', cat: 'slot' },
-    { id: 'g10', name: 'Phoenix Reels', img: 'game-10', cat: 'slot' },
-    { id: 'g11', name: 'Treasure Hunt', img: 'game-11', cat: 'slot' },
-    { id: 'g12', name: 'Wild Harvest', img: 'game-12', cat: 'slot' },
-    { id: 'l01', name: 'Evolution Gaming', img: 'live-01', cat: 'live' },
-    { id: 'l02', name: 'SA Gaming', img: 'live-02', cat: 'live' },
-    { id: 'l04', name: 'Dream Gaming', img: 'live-04', cat: 'live' },
-    { id: 'l05', name: 'Sexy Gaming', img: 'live-05', cat: 'live' }
-  ];
-  var WINS = [
-    { game: 'Golden Pharaoh', img: 'game-04', id: 'ID 85·····05', amt: '49,308,719.43' },
-    { game: "Dragon's Fortune", img: 'game-01', id: 'ID 16·····92', amt: '16,217,889.53' },
-    { game: 'Wild Safari Riches', img: 'game-06', id: 'ID 19·····75', amt: '15,872,000' },
-    { game: 'Diamond Vault', img: 'game-05', id: 'ID 52·····18', amt: '10,000,000' },
-    { game: 'Lucky Piggy Bank', img: 'game-02', id: 'ID 98·····62', amt: '7,628,625' },
-    { game: 'Phoenix Rising', img: 'game-07', id: 'ID 24·····47', amt: '5,201,789.64' }
-  ];
-  var PROVIDERS = ['Evolution Gaming', 'Pragmatic Play', 'PG Soft', 'JILI Games', 'SA Gaming', 'Dream Gaming', 'Playtech', 'Habanero', "Play'n GO", 'Red Tiger', 'NetEnt', 'Spadegaming'];
-  var USER = { name: 'meqomcao', balance: '₩1,000,000,000', turnover: '₩16,517.41', progress: 62, card: '**** **** **** 1234' };
+  var IMG = 'assets/images/';
+  var LOGO = IMG + 'brand/cms_v7_IMG1367_logo-bet100.webp';
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ── 狀態（localStorage 寫不進去時退回記憶體） ── */
   var memStore = {};
   function load(k, d) { var v; try { v = localStorage.getItem(k); } catch (e) { v = memStore[k]; } return v == null ? d : v; }
   function save(k, v) { memStore[k] = v; try { localStorage.setItem(k, v); } catch (e) { /* 只在本頁有效 */ } }
+  function loadJSON(k, d) { try { var v = JSON.parse(load(k, '')); return v == null ? d : v; } catch (e) { return d; } }
   function authed() { return load('v7.auth', '') === '1'; }
-  function favs() { try { return JSON.parse(load('v7.favs', '[]')) || []; } catch (e) { return []; } }
+  function favs() { return loadJSON('v7.favs', []); }
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function tx(key, extra) { return '<span data-i18n="' + key + '"' + (extra || '') + '>' + esc(t(key)) + '</span>'; }
+  function txn(key, n) { return '<span data-i18n="' + key + '" data-i18n-n="' + esc(n) + '">' + esc(t(key, { n: n })) + '</span>'; }
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+
+  /* ── 示意資料 ── */
+  var USER = { name: 'meqomcao', balance: 1284500, turnover: '16,517.41', card: '**** **** **** 1234' };
+  var GAMES = [
+    { id: 'g02', name: "Lion's Crown", n: '02', cat: 'slot', rtp: '96.5' },
+    { id: 'g04', name: 'Golden Voyage', n: '04', cat: 'slot', rtp: '96.2' },
+    { id: 'g05', name: 'Golden Pharaoh', n: '05', cat: 'slot', rtp: '97.1' },
+    { id: 'g06', name: 'Treasure Hunt', n: '06', cat: 'slot', rtp: '96.0' },
+    { id: 'g09', name: 'Wild Harvest', n: '09', cat: 'slot', rtp: '95.8' },
+    { id: 'g10', name: 'Royal Roulette', n: '10', cat: 'live', rtp: '97.3' },
+    { id: 'g11', name: 'Ace Table', n: '11', cat: 'live', rtp: '98.6' },
+    { id: 'g12', name: 'Ocean Reef', n: '12', cat: 'slot', rtp: '96.4' },
+    { id: 'l01', name: 'Evolution Gaming', mock: 'live-01', cat: 'live' },
+    { id: 'l02', name: 'SA Gaming', mock: 'live-02', cat: 'live' },
+    { id: 'l04', name: 'Dream Gaming', mock: 'live-04', cat: 'live' },
+    { id: 'l05', name: 'Sexy Gaming', mock: 'live-05', cat: 'live' }
+  ];
+  function cover(g) { return g.mock ? 'assets/mock/' + g.mock + '.webp' : IMG + 'games/cms_v7_IMG' + (1234 + Number(g.n)) + '_game-cover-' + g.n + '.webp'; }
+  function gameById(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
+
+  var EVENTS = [
+    { href: 'christmas-star.html', key: 'nav.ChristmasStar', img: '20261204_christmas_star/assets/images/share/christmas_star_IMG025_share-preview.jpg', badge: 'new', left: ['ev.leftTimes', 3], end: ['ev.endsOn', '12/31'] },
+    { href: 'sweet-kingdom.html', key: 'nav.SweetKingdom', img: '20261202_sweet_kingdom/assets/images/share/sweet_kingdom_IMG010_share-preview.jpg', badge: 'hot', left: ['ev.leftTimes', 2], end: ['ev.endsOn', '12/24'] },
+    { href: 'card-pack.html', key: 'nav.CardPack', img: '20261118_card_pack/assets/images/share/card_pack_IMG010_share-preview.jpg', left: ['ev.leftPacks', 5] },
+    { href: 'blind-box.html', key: 'nav.BlindBox', img: '20261118_blind_box/assets/images/share/blind_box_IMG012_share-preview.jpg', left: ['ev.leftBoxes', 1] },
+    { href: 'survival-spin.html', key: 'nav.SurvivalSpin', img: '20261111_survival_spin/assets/images/share/survival_spin_IMG024_share-preview.jpg', left: ['ev.leftSpins', 4] },
+    { href: 'lucky-wheel.html', key: 'nav.LuckyWheel', img: '20261111_lucky_wheel/assets/images/share/lucky_wheel_IMG025_share-preview.jpg', left: ['ev.leftSpins', 2] }
+  ];
 
   /* ── 圖示（24 格線稿，currentColor） ── */
   var ICON = {
-    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
-    flame: '<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.5 3 2.5 3 0-3-1-5 0-8z"/>',
-    coin: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H14.5"/>',
-    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    home: '<path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    sport: '<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/>',
+    gift: '<path d="M20 12v8H4v-8"/><path d="M2 7h20v5H2z"/><path d="M12 20V7"/><path d="M12 7c-2-4-6-3-5 0 1 1 5 0 5 0s4 1 5 0c1-3-3-4-5 0"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    down: '<path d="M12 4v12m0 0-4-4m4 4 4-4"/><path d="M5 20h14"/>',
+    up: '<path d="M12 20V8m0 0-4 4m4-4 4 4"/><path d="M5 4h14"/>',
+    bets: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    bag: '<path d="M4 8h16l-1.5 11h-13z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+    card: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/>',
+    shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    friends: '<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20a5 5 0 0 1 10 0M12 20a5 5 0 0 1 10 0"/>',
+    cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    chat: '<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/>',
+    swatch: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    bell: '<path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+    chev: '<path d="m6 9 6 6 6-6"/>',
+    left: '<path d="m15 18-6-6 6-6"/>',
+    right: '<path d="m9 18 6-6-6-6"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
-    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    x: '<path d="M6 6l12 12M18 6 6 18"/>',
     star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     play: '<path d="M8 5v14l11-7z"/>',
-    pause: '<path d="M8 5v14M16 5v14"/>',
-    x: '<path d="M6 6l12 12M18 6 6 18"/>',
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
-    slot: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14"/><path d="M5.5 12h1.5M11.25 12h1.5M17 12h1.5"/>',
-    live: '<circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/>',
-    sport: '<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/>',
-    fish: '<path d="M3 12c3-4 7-5 11-4 3 .8 5 2.5 6 4-1 1.5-3 3.2-6 4-4 1-8 0-11-4z"/><path d="M3 12 1 9M3 12l-2 3"/><circle cx="15" cy="11" r=".8"/>',
-    gift: '<rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 1 6-1.5S14 5 12 9z"/>',
-    shield: '<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/>',
-    receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
-    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
-    swatch: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/>',
-    out: '<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>'
+    key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/>',
+    out: '<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
+    check: '<path d="m5 12 5 5 9-10"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+    eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c7 0 11 7 11 7a18 18 0 0 1-3.2 4M6.6 6.6A18 18 0 0 0 1 12s4 7 11 7a10.6 10.6 0 0 0 5.4-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+    bank: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+    coin: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+    copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    pin: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    cake: '<path d="M4 21h16v-8H4z"/><path d="M4 16c2 1 4 1 5 0s3-1 4 0 3 1 5 0"/><path d="M12 13V9M12 6v.01"/>',
+    id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 13h3"/>'
   };
   function icon(name, cls) {
-    return '<svg class="' + (cls || 'size-5') + ' shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[name] + '</svg>';
+    return '<svg class="' + (cls || 'size-[18px]') + ' shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[name] + '</svg>';
   }
 
-  /* ── 殼層 ── */
-  var NAV = [
-    { href: 'index.html', key: 'nav.home', icon: 'home' },
-    { href: 'hot-games.html', key: 'nav.hot', icon: 'flame' },
-    { href: 'deposit.html', key: 'nav.deposit', icon: 'coin' },
-    { href: 'account.html', key: 'nav.account', icon: 'user' }
+  /* ── 導覽資料：尚未製作的頁面連到 v7 預定檔名 ── */
+  function ic(n) { return IMG + 'icons/cms_v7_IMG' + n + '.webp'; }
+  var GROUPS = [
+    { id: 'casino', key: 'grp.casino', items: [
+      { href: 'index.html', key: 'nav.lobby', ico: 'home' },
+      { href: 'hot-games.html', key: 'nav.hot', img: ic('1211_icon-hot-96') },
+      { href: 'slot.html', key: 'cat.slot', img: ic('1213_icon-slots-96') },
+      { href: 'live.html', key: 'cat.live', img: ic('1215_icon-live-96'), tag: ['tag-live', 'LIVE'] },
+      { href: 'fish.html', key: 'cat.fish', img: ic('1219_icon-fishing-96') },
+      { href: 'mini-games.html', key: 'cat.mini', img: ic('1221_icon-mini-96') }
+    ] },
+    { id: 'sport', key: 'grp.sport', items: [
+      { href: 'sport.html', key: 'nav.sportBet', img: ic('1217_icon-sports-96'), tag: ['tag-live', '32'] }
+    ] },
+    { id: 'event', key: 'grp.event', items: EVENTS.map(function (e) { return { href: e.href, key: e.key, ico: 'star', tag: e.badge === 'new' ? ['tag-new', 'NEW'] : null }; })
+      .concat([{ href: 'check-in.html', key: 'nav.Check-in', ico: 'cal' }]) },
+    { id: 'promo', key: 'grp.promo', items: [
+      { href: 'promotion.html', key: 'cat.promo', img: ic('1223_icon-promo-96') },
+      { href: 'mall.html', key: 'nav.mall', ico: 'bag' }
+    ] },
+    { id: 'me', key: 'grp.me', items: [
+      { href: 'account.html', key: 'nav.overview', ico: 'user' },
+      { href: 'betting-record.html', key: 'sidebar.bettingRecord', ico: 'bets' },
+      { href: 'deposit-record.html', key: 'sidebar.depositRecord', ico: 'down' },
+      { href: 'withdrawal-record.html', key: 'sidebar.withdrawalRecord', ico: 'up' },
+      { href: 'mall-record.html', key: 'sidebar.mallRecord', ico: 'bag' },
+      { href: 'profit-loss.html', key: 'sidebar.profitLoss', ico: 'chart' },
+      { href: 'account-record.html', key: 'sidebar.accountRecord', ico: 'list' },
+      { href: 'personal-info.html', key: 'sidebar.personalInfo', ico: 'card' },
+      { href: 'security.html', key: 'sidebar.security', ico: 'shield' },
+      { href: 'referral.html', key: 'nav.Referral', ico: 'friends' }
+    ] }
   ];
-  var LATER = [
-    { key: 'cat.sport', icon: 'sport' },
-    { key: 'cat.fish', icon: 'fish' },
-    { key: 'cat.promo', icon: 'gift' },
-    { key: 'cat.event', icon: 'star' }
-  ];
+  var ALIAS = { 'change-password.html': 'security.html', 'withdrawal-detail.html': 'withdrawal-record.html', 'deposit.html': '', 'withdrawal.html': '' };
+  var navPage = ALIAS.hasOwnProperty(page) ? ALIAS[page] : page;
+  var ME_PAGES = ['account.html', 'betting-record.html', 'deposit-record.html', 'withdrawal-record.html', 'withdrawal-detail.html', 'mall-record.html', 'profit-loss.html', 'account-record.html', 'personal-info.html', 'security.html', 'change-password.html', 'referral.html', 'withdrawal.html'];
 
-  function logo() {
-    return '<a href="index.html" class="inline-flex min-h-11 items-center gap-0.5 font-display text-2xl font-bold tracking-tight">' +
-      '<span class="foil-text">Bet</span><span class="text-text">100</span></a>';
+  /* ── 外框 ── */
+  function logo(h) {
+    return '<a href="index.html" class="flex shrink-0 items-center"><img src="' + LOGO + '" alt="Bet100" width="314" height="104" class="' + h + ' w-auto" /></a>';
   }
 
-  function authBlock(compact) {
+  function walletCard() {
     if (authed()) {
-      return '<a href="account.html" class="tkt foil-edge flex items-center gap-3 rounded-md px-4 py-2.5" style="--foil-fill: var(--ink-3)">' +
-        '<span class="grid size-8 place-items-center rounded-full bg-ink-1 text-gold">' + icon('user', 'size-4') + '</span>' +
-        '<span class="min-w-0 leading-tight"><span class="block truncate text-xs text-text-mid">' + esc(USER.name) + '</span>' +
-        '<span class="block font-display text-sm font-bold tabular-nums text-gold-hi">' + USER.balance + '</span></span></a>';
+      return '<div class="mb-3.5 rounded-lg border border-line bg-bg-2 p-3">' +
+        '<p class="text-xs text-text-dim" data-i18n="wallet.label">' + esc(t('wallet.label')) + '</p>' +
+        '<p class="num mb-2.5 mt-0.5 text-xl font-extrabold"><small class="mr-1 text-xs font-semibold text-text-dim">₩</small>' + fmt(USER.balance) + '</p>' +
+        '<div class="grid grid-cols-2 gap-2"><a class="btn btn-gold btn-sm" href="deposit.html">' + tx('nav.deposit') + '</a><a class="btn btn-dark btn-sm" href="withdrawal.html">' + tx('nav.withdraw') + '</a></div></div>';
     }
-    return '<div class="flex gap-2' + (compact ? '' : ' w-full') + '">' +
-      '<button type="button" data-open-login class="' + (compact ? '' : 'flex-1 ') + 'min-h-11 whitespace-nowrap rounded-md border border-line-hi px-3 text-sm font-semibold text-text hover:border-gold sm:px-4" data-i18n="auth.login">' + t('auth.login') + '</button>' +
-      '<button type="button" data-open-login class="' + (compact ? 'v7-compact-register ' : 'flex-1 ') + 'min-h-11 whitespace-nowrap rounded-md bg-gold px-4 text-sm font-bold text-on-gold hover:bg-gold-hi" data-i18n="auth.register">' + t('auth.register') + '</button></div>';
+    return '<div class="mb-3.5 rounded-lg border border-line bg-bg-2 p-3">' +
+      '<p class="mb-2.5 text-xs text-text-mid" data-i18n="wallet.guest">' + esc(t('wallet.guest')) + '</p>' +
+      '<div class="grid grid-cols-2 gap-2"><button type="button" data-open-login class="btn btn-dark btn-sm">' + tx('auth.login') + '</button><button type="button" data-open-login class="btn btn-gold btn-sm">' + tx('auth.register') + '</button></div></div>';
   }
 
-  function compactAuth() {
-    if (authed()) {
-      return '<a href="account.html" class="flex min-h-11 items-center gap-2 rounded-full border border-gold-deep bg-ink-2 py-1 pl-1 pr-4">' +
-        '<span class="grid size-8 place-items-center rounded-full bg-ink-3 text-gold">' + icon('user', 'size-4') + '</span>' +
-        '<span class="font-display text-sm font-bold tabular-nums text-gold-hi">' + USER.balance + '</span></a>';
-    }
-    return authBlock(true);
+  function navItem(it) {
+    var on = it.href === navPage;
+    var lead = it.img ? '<img src="' + it.img + '" alt="" width="22" height="22" loading="lazy" />' : '<span class="ico">' + icon(it.ico) + '</span>';
+    return '<a class="nav-link" href="' + it.href + '"' + (on ? ' aria-current="page"' : '') + '>' + lead +
+      '<span class="min-w-0 truncate" data-i18n="' + it.key + '">' + esc(t(it.key)) + '</span>' +
+      (it.tag ? '<span class="tag ' + it.tag[0] + '">' + it.tag[1] + '</span>' : '') + '</a>';
   }
 
-  function prefs() {
+  function sidebarInner(prefix) {
+    var closed = loadJSON('v7.navClosed', []);
+    var groups = GROUPS.map(function (g) {
+      var open = closed.indexOf(g.id) < 0;
+      var id = prefix + '-ng-' + g.id;
+      return '<div class="mt-2.5"><button type="button" class="nav-title" data-nav-group="' + g.id + '" aria-expanded="' + open + '" aria-controls="' + id + '">' +
+        '<span data-i18n="' + g.key + '">' + esc(t(g.key)) + '</span>' + icon('chev', 'chev size-3.5') + '</button>' +
+        '<div class="nav-items' + (open ? '' : ' closed') + '" id="' + id + '"><div>' + g.items.map(navItem).join('') + '</div></div></div>';
+    }).join('');
     var loc = I.current();
+    var names = { zh: '繁體中文', en: 'English', ko: '한국어', th: 'ไทย' };
     var skin = load('v7.skin', 'amber');
-    var opts = { zh: '繁體中文', en: 'English', ko: '한국어', th: 'ไทย' };
-    return '<div class="grid grid-cols-2 gap-2">' +
-      '<label class="relative block"><span class="sr-only" data-i18n="ui.lang">' + t('ui.lang') + '</span>' +
-      '<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-dim">' + icon('globe', 'size-4') + '</span>' +
-      '<select data-locale class="h-11 w-full appearance-none rounded-md border border-line bg-ink-1 pl-9 pr-3 text-sm text-text">' +
-      I.locales.map(function (l) { return '<option value="' + l + '"' + (l === loc ? ' selected' : '') + '>' + opts[l] + '</option>'; }).join('') +
-      '</select></label>' +
-      '<button type="button" data-skin-toggle aria-pressed="' + (skin === 'jade') + '" class="flex h-11 items-center gap-2 rounded-md border border-line bg-ink-1 px-3 text-sm text-text">' +
-      '<span class="text-gold">' + icon('swatch', 'size-4') + '</span><span class="sr-only" data-i18n="ui.skin">' + t('ui.skin') + '</span>' +
-      '<span data-i18n="' + (skin === 'jade' ? 'skin.jade' : 'skin.amber') + '">' + t(skin === 'jade' ? 'skin.jade' : 'skin.amber') + '</span></button></div>';
+    return '<div class="flex min-h-full flex-col">' +
+      '<div class="pb-3">' + logo('-my-1.5 -ml-1.5 h-[52px]') + '</div>' +
+      '<div data-wallet>' + walletCard() + '</div>' +
+      '<nav data-i18n-aria="nav.main" aria-label="' + esc(t('nav.main')) + '">' + groups + '</nav>' +
+      '<div class="mt-auto grid gap-1 border-t border-line pt-3.5">' +
+      '<label class="nav-link relative cursor-pointer"><span class="ico">' + icon('globe') + '</span><span class="sr-only" data-i18n="ui.lang">' + esc(t('ui.lang')) + '</span>' +
+      '<select data-locale class="absolute inset-0 cursor-pointer opacity-0">' + I.locales.map(function (l) { return '<option value="' + l + '"' + (l === loc ? ' selected' : '') + '>' + names[l] + '</option>'; }).join('') + '</select>' +
+      '<span>' + names[loc] + '</span>' + icon('chev', 'ml-auto size-3.5 text-text-dim') + '</label>' +
+      '<button type="button" data-skin-toggle aria-pressed="' + (skin === 'jade') + '" class="nav-link w-full border-0 bg-transparent text-left"><span class="ico">' + icon('swatch') + '</span>' +
+      '<span class="sr-only" data-i18n="ui.skin">' + esc(t('ui.skin')) + '</span><span data-i18n="' + (skin === 'jade' ? 'skin.jade' : 'skin.amber') + '">' + esc(t(skin === 'jade' ? 'skin.jade' : 'skin.amber')) + '</span></button>' +
+      '<button type="button" data-cs class="nav-link w-full border-0 bg-transparent text-left"><span class="ico">' + icon('chat') + '</span>' + tx('notice.liveChat') + '</button>' +
+      '</div></div>';
   }
 
-  function sidebarInner() {
-    var nav = NAV.map(function (n) {
-      var on = n.href === page;
-      return '<li><a href="' + n.href + '"' + (on ? ' aria-current="page"' : '') +
-        ' class="group relative flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-semibold ' +
-        (on ? 'bg-ink-3 text-gold-hi' : 'text-text-mid hover:bg-ink-2 hover:text-text') + '">' +
-        (on ? '<span class="absolute inset-y-2 left-0 w-0.5 rounded-full bg-gold" aria-hidden="true"></span>' : '') +
-        icon(n.icon) + '<span data-i18n="' + n.key + '">' + t(n.key) + '</span></a></li>';
-    }).join('');
-    var later = LATER.map(function (n) {
-      return '<li class="flex min-h-10 items-center gap-3 px-3 text-sm text-text-dim">' + icon(n.icon, 'size-4') +
-        '<span data-i18n="' + n.key + '">' + t(n.key) + '</span>' +
-        '<span class="ml-auto rounded-sm border border-line px-1.5 text-[11px] leading-5" data-i18n="nav.laterShort">' + t('nav.laterShort') + '</span></li>';
-    }).join('');
-    return '<div class="flex h-full flex-col gap-5 p-4">' +
-      '<div class="flex items-center justify-between">' + logo() + '</div>' +
-      '<div data-auth-slot>' + authBlock(false) + '</div>' +
-      '<div class="grid grid-cols-2 gap-2">' +
-      '<a href="deposit.html" class="flex min-h-11 items-center justify-center gap-1.5 rounded-md bg-gold text-sm font-bold text-on-gold hover:bg-gold-hi">' + icon('coin', 'size-4') + '<span data-i18n="nav.deposit">' + t('nav.deposit') + '</span></a>' +
-      '<span aria-disabled="true" class="flex min-h-11 items-center justify-center gap-1.5 rounded-md border border-line text-sm text-text-dim" title="' + esc(t('nav.later')) + '"><span data-i18n="nav.withdraw">' + t('nav.withdraw') + '</span></span></div>' +
-      '<nav data-i18n-aria="nav.main" aria-label="' + esc(t('nav.main')) + '"><ul class="m-0 flex list-none flex-col gap-1 p-0">' + nav + '</ul></nav>' +
-      '<div><p class="mb-1 px-3 text-[11px] font-semibold uppercase tracking-widest text-text-dim" data-i18n="nav.later">' + t('nav.later') + '</p>' +
-      '<ul class="m-0 list-none p-0">' + later + '</ul></div>' +
-      '<div class="mt-auto">' + prefs() + '</div></div>';
+  function topBar() {
+    var q = new URLSearchParams(location.search).get('q') || '';
+    var right = authed()
+      ? '<div class="num flex h-10 items-center overflow-hidden rounded-md border border-line bg-bg-2"><a href="account.html" class="px-3 font-extrabold"><small class="mr-1 font-semibold text-text-dim">₩</small>' + fmt(USER.balance) + '</a>' +
+        '<a class="btn btn-gold rounded-none max-[420px]:px-3" href="deposit.html">' + tx('nav.deposit') + '</a></div>' +
+        '<button type="button" class="icon-btn max-dt:hidden" data-bell data-i18n-aria="ui.notice" aria-label="' + esc(t('ui.notice')) + '">' + icon('bell') + '<i class="absolute right-2 top-2 size-[7px] rounded-full bg-live ring-2 ring-bg-2"></i></button>' +
+        '<a href="account.html" class="grid size-10 place-items-center rounded-full border border-line-hi bg-bg-3 font-extrabold text-gold-hi max-dt:hidden" data-i18n-aria="nav.account" aria-label="' + esc(t('nav.account')) + '">' + esc(USER.name.charAt(0).toUpperCase()) + '</a>'
+      : '<button type="button" data-open-login class="btn btn-ghost">' + tx('auth.login') + '</button><button type="button" data-open-login class="btn btn-gold max-[420px]:hidden">' + tx('auth.register') + '</button>';
+    return '<div class="flex h-full items-center gap-3 px-3 dt:px-6">' +
+      '<button type="button" data-open-drawer class="icon-btn -ml-1 border-0 bg-transparent dt:hidden" data-i18n-aria="nav.openMenu" aria-label="' + esc(t('nav.openMenu')) + '">' + icon('menu', 'size-5') + '</button>' +
+      '<div class="dt:hidden">' + logo('-my-1 -ml-1.5 h-10') + '</div>' +
+      '<form action="hot-games.html" role="search" class="relative hidden max-w-[460px] flex-1 dt:block">' +
+      '<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-dim">' + icon('search', 'size-4') + '</span>' +
+      '<input name="q" type="search" data-top-search value="' + esc(q) + '" data-i18n-placeholder="ui.search" placeholder="' + esc(t('ui.search')) + '" data-i18n-aria="ui.search" aria-label="' + esc(t('ui.search')) + '" class="field h-10 min-h-10 border-line bg-bg-2 pl-9 pr-10 text-sm" />' +
+      '<kbd class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-sm bg-bg-3 px-1.5 text-[11px] font-semibold text-text-dim">/</kbd></form>' +
+      '<div class="ml-auto flex items-center gap-2.5">' + right + '</div></div>';
+  }
+
+  function footer() {
+    return '<div class="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line px-3 py-6 text-xs text-text-dim dt:px-6">' +
+      '<nav class="flex flex-wrap gap-x-4 gap-y-2" data-i18n-aria="footer.nav" aria-label="' + esc(t('footer.nav')) + '">' +
+      '<a class="inline-flex min-h-8 items-center hover:text-text" href="about.html">' + tx('about.title') + '</a>' +
+      '<a class="inline-flex min-h-8 items-center hover:text-text" href="referral.html">' + tx('nav.Referral') + '</a>' +
+      '<a class="inline-flex min-h-8 items-center hover:text-text" href="security.html">' + tx('sidebar.security') + '</a>' +
+      '<button type="button" data-cs class="inline-flex min-h-8 items-center border-0 bg-transparent p-0 hover:text-text">' + tx('notice.liveChat') + '</button>' +
+      '<a class="inline-flex min-h-8 items-center hover:text-text" href="../../index.html">' + tx('footer.hub') + '</a></nav>' +
+      '<p class="flex items-center gap-2"><span class="rounded-sm border border-loss px-1 text-[11px] font-bold text-loss">18+</span>' + tx('footer.rg') + '</p>' +
+      '<p>' + tx('footer.copy') + '</p></div>';
+  }
+
+  function tabbar() {
+    function it(href, key, ico, on) {
+      return '<a class="tab-item" href="' + href + '"' + (on ? ' aria-current="page"' : '') + '>' + icon(ico, 'size-[22px]') + tx(key) + '</a>';
+    }
+    return '<nav class="grid h-full grid-cols-5" data-i18n-aria="nav.quick" aria-label="' + esc(t('nav.quick')) + '">' +
+      it('index.html', 'nav.lobby', 'home', page === 'index.html') +
+      it('sport.html', 'cat.sport', 'sport', false) +
+      '<a class="tab-item tab-dep" href="deposit.html"' + (page === 'deposit.html' ? ' aria-current="page"' : '') + '><span class="c">' + icon('down', 'size-[22px]') + '</span>' + tx('nav.deposit') + '</a>' +
+      it('events.html', 'cat.event', 'gift', false) +
+      it('account.html', 'nav.me', 'user', ME_PAGES.indexOf(page) >= 0) + '</nav>';
   }
 
   function renderShell() {
     var side = $('#v7-sidebar');
-    if (side) side.innerHTML = sidebarInner();
-
+    if (side) side.innerHTML = sidebarInner('sb');
     var head = $('#v7-header');
-    if (head) {
-      head.innerHTML =
-        '<div class="flex h-full items-center gap-3 px-4 lg:px-8">' +
-        '<button type="button" data-open-drawer class="-ml-2 grid size-11 place-items-center rounded-md text-text-mid hover:text-text lg:hidden" data-i18n-aria="nav.openMenu" aria-label="' + esc(t('nav.openMenu')) + '">' + icon('menu') + '</button>' +
-        '<div class="lg:hidden">' + logo() + '</div>' +
-        '<form action="hot-games.html" class="relative hidden max-w-sm flex-1 lg:block" role="search">' +
-        '<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-dim">' + icon('search', 'size-4') + '</span>' +
-        '<input name="q" type="search" value="' + esc(new URLSearchParams(location.search).get('q') || '') + '" data-i18n-placeholder="ui.search" placeholder="' + esc(t('ui.search')) + '" data-i18n-aria="ui.search" aria-label="' + esc(t('ui.search')) + '" class="h-11 w-full rounded-md border border-line bg-ink-1 pl-9 pr-3 text-text placeholder:text-text-dim focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold-deep" /></form>' +
-        '<div class="ml-auto lg:hidden" data-auth-slot-compact>' + compactAuth() + '</div></div>';
-    }
-
+    if (head) head.innerHTML = topBar();
     var foot = $('#v7-footer');
-    if (foot) {
-      foot.innerHTML =
-        '<div class="wave-band h-6" aria-hidden="true"></div>' +
-        '<div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 lg:px-8">' +
-        '<div class="flex flex-wrap items-center justify-between gap-4">' + logo() +
-        '<a href="../../index.html" class="inline-flex min-h-11 items-center text-sm text-text-mid underline decoration-line-hi underline-offset-4 hover:text-gold-hi" data-i18n="footer.hub">' + t('footer.hub') + '</a></div>' +
-        '<p class="flex items-start gap-2 text-sm text-text-mid"><span class="mt-0.5 rounded-sm border border-alert px-1 text-[11px] font-bold leading-4 text-alert">18+</span><span data-i18n="footer.rg">' + t('footer.rg') + '</span></p>' +
-        '<p class="text-xs text-text-dim" data-i18n="footer.copy">' + t('footer.copy') + '</p></div>';
-    }
-
-    var dock = $('#v7-dock');
-    if (dock) {
-      function di(href, key, ic) {
-        var on = href === page;
-        return '<a href="' + href + '"' + (on ? ' aria-current="page"' : '') + ' class="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ' + (on ? 'text-gold-hi' : 'text-text-mid') + '">' + icon(ic) + '<span data-i18n="' + key + '">' + t(key) + '</span></a>';
-      }
-      dock.innerHTML =
-        '<nav class="grid h-full grid-cols-5 items-end px-2" data-i18n-aria="nav.main" aria-label="' + esc(t('nav.main')) + '">' +
-        di('index.html', 'nav.home', 'home') + di('hot-games.html', 'nav.hot', 'flame') +
-        '<a href="deposit.html"' + (page === 'deposit.html' ? ' aria-current="page"' : '') + ' class="flex flex-col items-center gap-0.5 pb-1.5 text-[11px] font-bold text-gold-hi">' +
-        '<span class="coin -mt-6 grid size-14 place-items-center">' + icon('coin', 'size-6') + '</span><span data-i18n="nav.deposit">' + t('nav.deposit') + '</span></a>' +
-        di('account.html', 'nav.account', 'user') +
-        '<button type="button" data-open-drawer class="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-text-mid">' + icon('menu') + '<span data-i18n="nav.menu">' + t('nav.menu') + '</span></button></nav>';
-    }
+    if (foot) foot.innerHTML = footer();
+    var tb = $('#v7-tabbar');
+    if (tb) tb.innerHTML = tabbar();
   }
 
-  /* ── 抽屜與登入（<dialog>） ── */
+  /* ── dialog 共用 ── */
   function dialog(id, cls, inner) {
     var d = document.getElementById(id);
     if (!d) {
@@ -211,27 +255,50 @@
     d.innerHTML = inner;
     return d;
   }
+  function closeBtn(extra) {
+    return '<button type="button" data-close class="icon-btn border-0 bg-transparent ' + (extra || '') + '" data-i18n-aria="ui.close" aria-label="' + esc(t('ui.close')) + '">' + icon('x', 'size-5') + '</button>';
+  }
 
   function openDrawer() {
-    var d = dialog('v7-drawer', 'm-0 h-svh max-h-none w-[min(320px,86vw)] max-w-none border-0 border-r border-line bg-ink-0 p-0 text-text',
-      '<button type="button" data-close class="absolute right-2 top-2 grid size-11 place-items-center text-text-mid hover:text-text" data-i18n-aria="ui.close" aria-label="' + esc(t('ui.close')) + '">' + icon('x') + '</button>' + sidebarInner());
+    var d = dialog('v7-drawer', 'v7-drawer m-0 h-svh max-h-none w-[min(300px,86vw)] max-w-none overflow-y-auto border-0 border-r border-line bg-bg-1 px-3 pb-6 pt-4 text-text',
+      '<div class="absolute right-2 top-2">' + closeBtn() + '</div>' + sidebarInner('dr'));
     d.showModal();
   }
 
+  function notice(titleKey, bodyKey, vars) {
+    var d = dialog('v7-notice', 'm-auto w-[min(400px,calc(100vw-32px))] rounded-lg border border-line-hi bg-bg-2 p-0 text-text',
+      '<div class="p-5"><h2 class="text-base font-extrabold" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</h2>' +
+      '<p class="mt-2 text-sm text-text-mid">' + esc(t(bodyKey, vars)) + '</p>' +
+      '<div class="mt-5 flex justify-end"><button type="button" data-close autofocus class="btn btn-gold">' + tx('common.confirm') + '</button></div></div>');
+    d.showModal();
+  }
+
+  function field(id, key, type, ac, extra) {
+    return '<div class="mb-3"><label for="' + id + '" class="mb-1.5 block text-sm font-bold" data-i18n="' + key + '">' + esc(t(key)) + '</label>' +
+      '<input id="' + id + '" type="' + type + '" autocomplete="' + ac + '" aria-describedby="' + id + '-err" class="field" ' + (extra || '') + ' />' +
+      '<p id="' + id + '-err" class="mt-1 min-h-5 text-xs text-loss"></p></div>';
+  }
+  function setErr(form, id, key) {
+    var el = $('#' + id, form);
+    el.setAttribute('aria-invalid', key ? 'true' : 'false');
+    var p = $('#' + id + '-err', form);
+    p.textContent = key ? t(key) : '';
+    if (key) p.setAttribute('data-i18n', key); else p.removeAttribute('data-i18n');
+    return !key;
+  }
+
   function openLogin() {
-    var d = dialog('v7-login', 'm-auto w-[min(420px,calc(100vw-32px))] border-0 bg-transparent p-0 text-text',
-      '<form method="dialog" novalidate class="tkt foil-edge guilloche overflow-hidden rounded-lg p-6" style="--tkt-y: 112px; --foil-fill: var(--ink-1); --g-size: 360px; --g-inset: -140px -120px auto auto; --g-opacity: .12">' +
-      '<div class="flex items-start justify-between gap-4 pb-8"><div><p class="text-xs uppercase tracking-widest text-text-dim" data-i18n="brand.name">' + t('brand.name') + '</p>' +
-      '<h2 class="mt-1 font-display text-2xl font-bold" data-i18n="auth.login">' + t('auth.login') + '</h2></div>' +
-      '<button type="button" data-close class="-mr-2 -mt-2 grid size-11 place-items-center text-text-mid hover:text-text" data-i18n-aria="ui.close" aria-label="' + esc(t('ui.close')) + '">' + icon('x') + '</button></div>' +
-      '<div class="perf -mx-6 mb-6 h-px" style="--tkt-y: 0"></div>' +
+    var d = dialog('v7-login', 'm-auto w-[min(400px,calc(100vw-32px))] rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
+      '<form method="dialog" novalidate class="p-6">' +
+      '<div class="mb-5 flex items-start justify-between gap-4"><div>' + logo('-ml-1.5 h-10') +
+      '<h2 class="mt-2 text-xl font-extrabold" data-i18n="auth.login">' + esc(t('auth.login')) + '</h2></div>' + closeBtn('-mr-2 -mt-2') + '</div>' +
       field('login-user', 'auth.username', 'text', 'username') + field('login-pass', 'auth.password', 'password', 'current-password') +
-      '<p class="mb-5 text-xs text-text-mid" data-i18n="auth.mockNote">' + t('auth.mockNote') + '</p>' +
-      '<div class="flex gap-3"><button type="button" data-close class="min-h-12 flex-1 rounded-md border border-line-hi font-semibold" data-i18n="auth.cancel">' + t('auth.cancel') + '</button>' +
-      '<button type="submit" value="ok" class="min-h-12 flex-1 rounded-md bg-gold font-bold text-on-gold hover:bg-gold-hi" data-i18n="auth.login">' + t('auth.login') + '</button></div></form>');
+      '<p class="mb-5 text-xs text-text-mid" data-i18n="auth.mockNote">' + esc(t('auth.mockNote')) + '</p>' +
+      '<div class="grid grid-cols-2 gap-3"><button type="button" data-close class="btn btn-ghost btn-lg">' + tx('auth.cancel') + '</button>' +
+      '<button type="submit" value="ok" class="btn btn-gold btn-lg">' + tx('auth.login') + '</button></div></form>');
     var form = $('form', d);
     form.addEventListener('submit', function (e) {
-      var ok = validate(form, 'login-user', 'auth.errUser') & validate(form, 'login-pass', 'auth.errPass');
+      var ok = setErr(form, 'login-user', $('#login-user', form).value.trim() ? '' : 'auth.errUser') & setErr(form, 'login-pass', $('#login-pass', form).value ? '' : 'auth.errPass');
       if (!ok) { e.preventDefault(); var bad = $('[aria-invalid="true"]', form); if (bad) bad.focus(); return; }
       save('v7.auth', '1');
       setTimeout(refreshAuth, 0);
@@ -239,36 +306,22 @@
     d.showModal();
   }
 
-  function field(id, key, type, ac) {
-    return '<div class="mb-4"><label for="' + id + '" class="mb-1.5 block text-sm font-semibold" data-i18n="' + key + '">' + t(key) + '</label>' +
-      '<input id="' + id + '" type="' + type + '" autocomplete="' + ac + '" aria-describedby="' + id + '-err" class="h-12 w-full rounded-md border border-line-hi bg-ink-0 px-3 text-text focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold-deep aria-[invalid=true]:border-alert" />' +
-      '<p id="' + id + '-err" class="mt-1 min-h-5 text-sm text-alert"></p></div>';
-  }
-  function validate(form, id, errKey) {
-    var el = $('#' + id, form);
-    var ok = el.value.trim() !== '';
-    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
-    $('#' + id + '-err', form).textContent = ok ? '' : t(errKey);
-    if (!ok && !el._live) { el._live = true; el.addEventListener('input', function () { validate(form, id, errKey); }); }
-    return ok;
-  }
-
   function refreshAuth() {
     renderShell();
     I.apply();
     pageInit(true);
-    var target = $('[data-auth-content]:not([hidden]) h1, [data-auth-gate]:not([hidden]) h1') || $('#main');
+    var target = $$('main h1').filter(function (h) { return h.offsetParent; })[0] || $('#main');
     if (target) { if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1'); target.focus(); }
   }
 
-  /* ── toast（popover，不搶焦點） ── */
+  /* ── toast（不搶焦點） ── */
   function toast(msg) {
     var el = document.getElementById('v7-toast');
     if (!el) {
       el = document.createElement('div');
       el.id = 'v7-toast';
       el.setAttribute('role', 'status');
-      el.className = 'pointer-events-none fixed inset-x-4 bottom-24 z-50 mx-auto max-w-sm rounded-md border border-line-hi bg-ink-3 px-4 py-3 text-center text-sm text-text shadow-cast lg:bottom-8';
+      el.className = 'pointer-events-none fixed inset-x-4 bottom-24 z-50 mx-auto max-w-sm rounded-md border border-line-hi bg-bg-3 px-4 py-3 text-center text-sm text-text shadow-pop dt:bottom-8';
       el.hidden = true;
       document.body.appendChild(el);
     }
@@ -278,29 +331,54 @@
     el._t = setTimeout(function () { el.hidden = true; }, 3200);
   }
 
-  function artSrc(img) {
-    var m = /^game-(\d\d)$/.exec(img);
-    return m ? 'assets/images/games/cms_v7_IMG' + (1234 + +m[1]) + '_game-cover-' + m[1] + '.webp' : 'assets/mock/' + img + '.webp';
+  /* ── 送出前確認單（儲值／提款共用）：金額原樣回顯、送出中鎖住 ── */
+  function review(o) {
+    var rows = o.rows.map(function (r) {
+      return '<div class="flex justify-between gap-4 py-1.5"><dt class="text-text-dim" data-i18n="' + r[0] + '">' + esc(t(r[0])) + '</dt><dd class="m-0 text-right font-bold">' + r[1] + '</dd></div>';
+    }).join('');
+    var d = dialog('v7-review', 'm-auto w-[min(480px,calc(100vw-32px))] rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
+      '<div class="p-6"><h2 tabindex="-1" class="text-lg font-extrabold" data-i18n="' + o.title + '">' + esc(t(o.title)) + '</h2>' +
+      '<p class="mt-4 text-xs text-text-dim" data-i18n="' + o.amountKey + '">' + esc(t(o.amountKey)) + '</p>' +
+      '<p class="num text-3xl font-black text-gold-hi">₩ ' + esc(o.amount) + '</p>' +
+      '<dl class="mt-4 border-t border-line pt-3 text-sm">' + rows + '</dl>' +
+      '<p data-review-status role="status" class="mt-3 min-h-5 text-sm text-text-mid"></p>' +
+      '<div class="mt-3 grid grid-cols-2 gap-3"><button type="button" data-close autofocus class="btn btn-ghost btn-lg">' + tx('dep.back') + '</button>' +
+      '<button type="button" data-send class="btn btn-gold btn-lg">' + tx(o.sendKey) + '</button></div></div>');
+    var send = $('[data-send]', d);
+    d.removeAttribute('data-busy');
+    d.oncancel = function (e) { if (d.hasAttribute('data-busy')) e.preventDefault(); };
+    d.onkeydown = function (e) { if (e.key === 'Escape' && d.hasAttribute('data-busy')) e.preventDefault(); };
+    // Chrome's close watcher makes a repeated Esc cancel non-cancelable; reopen until the send settles.
+    d.onclose = function () { if (d.hasAttribute('data-busy')) d.showModal(); };
+    send.addEventListener('click', function () {
+      if (send.disabled) return;
+      send.disabled = true;
+      d.setAttribute('data-busy', '');
+      $('[data-close]', d).disabled = true;
+      $('[data-review-status]', d).textContent = t('dep.sending');
+      send.textContent = t('dep.sending');
+      setTimeout(function () {
+        d.removeAttribute('data-busy');
+        d.close();
+        o.done();
+      }, 900);
+    });
+    d.showModal();
   }
 
-  /* ── 遊戲票券 ── */
-  function gameTicket(g, size) {
+  /* ── 遊戲卡 ── */
+  function gameCard(g, eager) {
     var fav = favs().indexOf(g.id) >= 0;
-    var catKey = g.cat === 'live' ? 'cat.live' : 'cat.slot';
-    return '<article class="gtk tkt-lift ' + (size || '') + '" data-game="' + g.id + '">' +
-      '<div class="tkt foil-edge flex h-full flex-col overflow-hidden rounded-lg" style="--tkt-y: calc(100% - 68px); --foil-fill: var(--ink-2)">' +
-      '<div class="gtk-art relative aspect-[3/4] overflow-hidden bg-ink-3">' +
-      '<img src="' + artSrc(g.img) + '" alt="" width="480" height="640" loading="lazy" class="size-full object-cover" />' +
-      '<button type="button" data-fav="' + g.id + '" aria-pressed="' + fav + '" aria-label="' + esc(t(fav ? 'ui.unfav' : 'ui.fav')) + '" class="absolute right-0 top-0 grid size-11 place-items-center">' +
-      '<span class="grid size-8 place-items-center rounded-full bg-ink-0/70 ' + (fav ? 'text-gold-hi' : 'text-text') + '">' +
-      '<svg class="size-4" viewBox="0 0 24 24" fill="' + (fav ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">' + ICON.star + '</svg></span></button>' +
-      '<button type="button" data-play="' + g.id + '" class="gtk-play absolute inset-x-3 bottom-3 flex min-h-11 items-center justify-center gap-1.5 rounded-md bg-gold text-sm font-bold text-on-gold">' + icon('play', 'size-4') + '<span data-i18n="ui.play">' + t('ui.play') + '</span></button></div>' +
-      '<div class="perf flex h-[68px] flex-col justify-center px-4" style="--tkt-y: 0">' +
-      '<h3 class="truncate text-sm font-bold text-text">' + esc(g.name) + '</h3>' +
-      '<p class="text-xs text-text-dim" data-i18n="' + catKey + '">' + t(catKey) + '</p></div></div></article>';
+    var sub = g.mock ? tx('cat.live') : 'Bet100 Originals';
+    return '<article class="game" data-game="' + g.id + '">' +
+      '<img src="' + cover(g) + '" alt="" width="480" height="640"' + (eager ? '' : ' loading="lazy"') + ' />' +
+      (g.rtp ? '<span class="game-rtp num absolute left-2 top-2 rounded-sm px-1.5 text-[10px] font-extrabold text-win">RTP ' + g.rtp + '%</span>' : '') +
+      '<button type="button" data-fav="' + g.id + '" aria-pressed="' + fav + '" data-i18n-aria="' + (fav ? 'ui.unfav' : 'ui.fav') + '" aria-label="' + esc(t(fav ? 'ui.unfav' : 'ui.fav')) + '" class="absolute right-0 top-0 z-[1] grid size-11 place-items-center">' +
+      '<span class="game-rtp grid size-8 place-items-center rounded-full ' + (fav ? 'text-gold-hi' : 'text-text') + '"><svg class="size-4" viewBox="0 0 24 24" fill="' + (fav ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">' + ICON.star + '</svg></span></button>' +
+      '<div class="game-play"><button type="button" data-play="' + g.id + '" class="btn btn-gold btn-sm">' + icon('play', 'size-3.5') + tx('ui.play') + '</button></div>' +
+      '<div class="game-info"><h3 class="truncate text-[13px] font-bold">' + esc(g.name) + '</h3><p class="truncate text-[11px] text-text-dim">' + sub + '</p></div></article>';
   }
-
-  function bindGameEvents(root, rerender) {
+  function bindGames(root, redraw) {
     root.addEventListener('click', function (e) {
       var f = e.target.closest('[data-fav]');
       if (f) {
@@ -309,105 +387,168 @@
         var i = list.indexOf(id);
         if (i >= 0) list.splice(i, 1); else list.push(id);
         save('v7.favs', JSON.stringify(list));
-        if (rerender) rerender(); else f.outerHTML = $('[data-fav="' + id + '"]', wrapHTML(gameTicket(GAMES.filter(function (g) { return g.id === id; })[0]))).outerHTML;
-        var again = $('[data-fav="' + id + '"]', root) || $('[data-empty-title]');
-        if (again && !again.closest('[hidden]')) again.focus();
+        redraw();
+        var again = $('[data-fav="' + id + '"]', root);
+        if (again) again.focus();
         return;
       }
       if (e.target.closest('[data-play]')) toast(t('hot.mockPlay'));
     });
   }
-  function wrapHTML(html) { var d = document.createElement('div'); d.innerHTML = html; return d; }
 
   /* ── 首頁 ── */
+  var MATCHES = [
+    { sp: 'football', lg: 'lg.epl', live: "LIVE 67'", h: 'Arsenal', a: 'Chelsea', hs: '2', as: '1', o: ['1.42', '4.80', '7.25'], pick: 0 },
+    { sp: 'basketball', lg: 'lg.nba', live: 'LIVE Q3', h: 'Lakers', a: 'Celtics', hs: '78', as: '84', o: ['2.35', '—', '1.62'], pick: 2 },
+    { sp: 'football', lg: 'league.laLiga', when: ['when.today', '22:00'], h: 'Real Madrid', a: 'Sevilla', o: ['1.55', '4.10', '5.60'] },
+    { sp: 'esports', lg: 'lg.lol', when: ['when.tomorrow', '19:00'], h: 'T1', a: 'Gen.G', o: ['1.88', '—', '1.92'] }
+  ];
+  var WINS = [
+    { g: 'g05', p: 'k***9', bet: '50,000', x: '986', pay: '49,308,000' },
+    { g: 'g10', p: 'm***2', bet: '100,000', x: '36', pay: '3,600,000' },
+    { g: 'g04', p: 's***7', bet: '20,000', x: '128', pay: '2,560,000' },
+    { g: 'g11', p: 'j***1', bet: '200,000', x: '8', pay: '1,600,000' },
+    { g: 'g06', p: 'p***5', bet: '10,000', x: '102', pay: '1,020,000' }
+  ];
+  var homeState = { sport: 'hot', picks: null, checked: false };
+
   function initHome(again) {
-    var odo = $('[data-odo]');
-    if (odo && !again) {
-      var target = odo.getAttribute('data-odo');
-      odo.setAttribute('aria-label', '₩ ' + target);
-      odo.innerHTML = target.split('').map(function (ch, i) {
-        if (!/\d/.test(ch)) return '<span aria-hidden="true">' + ch + '</span>';
-        return '<span class="odo-col" aria-hidden="true"><span class="odo-strip" style="--i:' + i + '">' +
-          '0123456789'.split('').map(function (n) { return '<span>' + n + '</span>'; }).join('') + '</span></span>';
+    var cats = $('[data-cats]');
+    if (cats && !again) {
+      var C = [
+        ['hot-games.html', '1212_icon-hot-192', 'cat.hot', 'unit.games', '1,280'], ['slot.html', '1214_icon-slots-192', 'cat.slot', 'unit.games', '860'],
+        ['live.html', '1216_icon-live-192', 'cat.live', 'unit.tables', '142'], ['sport.html', '1218_icon-sports-192', 'cat.sport', 'unit.liveMatches', '32'],
+        ['fish.html', '1220_icon-fishing-192', 'cat.fish', 'unit.games', '24'], ['mini-games.html', '1222_icon-mini-192', 'cat.mini', 'unit.games', '36'],
+        ['promotion.html', '1224_icon-promo-192', 'cat.promo', 'unit.offers', '8'], ['events.html', '1226_icon-event-192', 'cat.event', 'unit.events', '7']
+      ];
+      cats.innerHTML = C.map(function (c) {
+        return '<a class="lift flex min-w-0 flex-col items-center gap-1.5 rounded-lg border border-line bg-bg-2 px-1.5 pb-3 pt-3.5 text-center font-bold text-text-mid hover:border-line-hi hover:text-text" href="' + c[0] + '">' +
+          '<img src="' + ic(c[1]) + '" alt="" width="48" height="48" class="size-10 dt:size-12" /><span class="max-w-full truncate" data-i18n="' + c[2] + '">' + esc(t(c[2])) + '</span>' +
+          '<small class="num text-[11px] font-semibold text-text-dim">' + txn(c[3], c[4]) + '</small></a>';
       }).join('');
-      var strips = $$('.odo-strip', odo);
-      var digits = target.replace(/\D/g, '').split('');
-      requestAnimationFrame(function () { requestAnimationFrame(function () {
-        strips.forEach(function (s, i) { s.style.setProperty('--d', digits[i]); });
-      }); });
     }
-
-    var mq = $('[data-marquee]');
-    if (mq && !again) {
-      var items = WINS.map(function (w) {
-        return '<li class="flex items-center gap-2 whitespace-nowrap pr-8 text-sm">' +
-          '<img src="' + artSrc(w.img) + '" alt="" width="28" height="28" loading="lazy" class="size-7 rounded-sm object-cover" />' +
-          '<span class="font-semibold text-text">' + esc(w.game) + '</span><span class="text-text-dim">' + w.id + '</span>' +
-          '<span class="font-display font-bold tabular-nums text-gold-hi">₩ ' + w.amt + '</span></li>';
+    var ev = $('[data-events]');
+    if (ev && !again) {
+      ev.innerHTML = EVENTS.map(function (e) {
+        var badge = e.badge ? '<span class="tag absolute left-2 top-2 ml-0 ' + (e.badge === 'new' ? 'tag-new' : 'tag-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '';
+        return '<a class="lift relative block overflow-hidden rounded-lg border border-line bg-bg-2" href="' + e.href + '">' + badge +
+          '<img src="../../event/' + e.img + '" alt="" width="1200" height="630" loading="lazy" class="aspect-[4/3] w-full object-cover" />' +
+          '<div class="px-3 pb-3 pt-2.5"><b class="block truncate" data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b>' +
+          '<div class="mt-1 flex items-center justify-between gap-2 text-xs text-text-dim"><span class="num font-extrabold text-gold-hi">' + txn(e.left[0], e.left[1]) + '</span>' +
+          (e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing')) + '</div></div></a>';
       }).join('');
-      $('.marquee-track', mq).innerHTML = '<ul class="m-0 flex list-none p-0">' + items + '</ul><ul class="m-0 flex list-none p-0" aria-hidden="true">' + items + '</ul>';
-      var btn = $('[data-marquee-toggle]');
-      btn.addEventListener('click', function () {
-        var paused = mq.hasAttribute('data-paused');
-        if (paused) mq.removeAttribute('data-paused'); else mq.setAttribute('data-paused', '');
-        btn.setAttribute('aria-pressed', String(!paused));
-        btn.setAttribute('data-i18n-aria', paused ? 'ui.pause' : 'ui.resume');
-        btn.setAttribute('aria-label', t(paused ? 'ui.pause' : 'ui.resume'));
-        btn.innerHTML = icon(paused ? 'pause' : 'play', 'size-4');
-      });
     }
-
-    var reward = $('[data-reward]');
-    if (reward) {
-      if (authed()) {
-        reward.innerHTML =
-          '<div class="flex items-center gap-5">' +
-          '<div class="dial grid size-28 shrink-0 place-items-center" style="--p:' + USER.progress + '" role="img" data-i18n-aria="acct.progressAria" aria-label="' + esc(t('acct.progressAria')) + '">' +
-          '<span class="font-display text-3xl font-bold tabular-nums text-gold-hi">' + USER.progress + '<span class="text-base">%</span></span></div>' +
-          '<div class="min-w-0"><h2 class="font-display text-xl font-bold" data-i18n="home.rewards">' + t('home.rewards') + '</h2>' +
-          '<p class="mt-1 text-sm text-text-mid" data-i18n="acct.progressMeta">' + t('acct.progressMeta') + '</p>' +
-          '<dl class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm"><div class="flex gap-1.5"><dt class="text-text-dim" data-i18n="acct.current">' + t('acct.current') + '</dt><dd class="m-0 font-semibold" data-i18n="acct.unranked">' + t('acct.unranked') + '</dd></div>' +
-          '<div class="flex gap-1.5"><dt class="text-text-dim" data-i18n="acct.nextLevel">' + t('acct.nextLevel') + '</dt><dd class="m-0 font-semibold text-gold-hi" data-i18n="acct.bronze">' + t('acct.bronze') + '</dd></div></dl></div></div>';
-      } else {
-        reward.innerHTML =
-          '<div class="flex flex-col items-start gap-3"><span class="grid size-12 place-items-center rounded-full border border-gold-deep text-gold">' + icon('lock') + '</span>' +
-          '<h2 class="font-display text-xl font-bold" data-i18n="home.rewardsGuest">' + t('home.rewardsGuest') + '</h2>' +
-          '<p class="text-sm text-text-mid" data-i18n="home.rewardsGuestBody">' + t('home.rewardsGuestBody') + '</p>' +
-          '<button type="button" data-open-login class="mt-1 min-h-11 rounded-md bg-gold px-5 text-sm font-bold text-on-gold hover:bg-gold-hi" data-i18n="auth.login">' + t('auth.login') + '</button></div>';
-      }
-    }
-
     var rail = $('[data-hot-rail]');
     if (rail) {
-      var draw = function () { rail.innerHTML = GAMES.filter(function (g) { return g.cat === 'slot'; }).slice(0, 8).map(function (g) { return gameTicket(g, 'w-40 shrink-0 sm:w-44 lg:w-48'); }).join(''); };
+      var draw = function () { rail.innerHTML = GAMES.filter(function (g) { return !g.mock; }).map(function (g) { return gameCard(g); }).join(''); };
       draw();
+      if (!again) bindGames(rail, draw);
+    }
+    $$('[data-rail-step]').forEach(function (b) {
+      if (again) return;
+      var target = $(b.getAttribute('data-rail-target'));
+      var dirOf = Number(b.getAttribute('data-rail-step'));
+      function sync() {
+        var max = target.scrollWidth - target.clientWidth - 2;
+        b.disabled = max <= 0 ? false : dirOf < 0 ? target.scrollLeft <= 2 : target.scrollLeft >= max;
+      }
+      target.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+      b.addEventListener('click', function () {
+        var dir = Number(b.getAttribute('data-rail-step'));
+        if (target.scrollWidth > target.clientWidth + 2) target.scrollBy({ left: dir * target.clientWidth * 0.8, behavior: reduced ? 'auto' : 'smooth' });
+        else toast(t('ui.allShown'));
+      });
+    });
+
+    var mbox = $('[data-matches]');
+    if (mbox) {
+      if (!homeState.picks) homeState.picks = MATCHES.map(function (m) { return m.pick == null ? -1 : m.pick; });
+      var drawM = function () {
+        var list = MATCHES.map(function (m, i) { return { m: m, i: i }; }).filter(function (x) { return homeState.sport === 'hot' || x.m.sp === homeState.sport; });
+        $$('[data-sport]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sport') === homeState.sport)); });
+        if (!list.length) { mbox.innerHTML = '<p class="py-8 text-center text-sm text-text-mid" data-i18n="sport.none">' + esc(t('sport.none')) + '</p>'; return; }
+        var sides = ['odd.home', 'odd.draw', 'odd.away'];
+        mbox.innerHTML = list.map(function (x, k) {
+          var m = x.m;
+          var meta = '<span data-i18n="' + m.lg + '">' + esc(t(m.lg)) + '</span> · ' + (m.live ? '<span class="font-black text-live">' + m.live + '</span>' : '<span data-i18n="' + m.when[0] + '">' + esc(t(m.when[0])) + '</span> ' + m.when[1]);
+          return '<div class="grid grid-cols-[minmax(0,1fr)_repeat(3,58px)] items-center gap-2 py-2.5 dt:grid-cols-[minmax(0,1fr)_repeat(3,72px)]' + (k ? ' border-t border-line' : '') + '">' +
+            '<div class="min-w-0"><p class="flex gap-1.5 text-[11px] text-text-dim">' + meta + '</p>' +
+            '<p class="flex justify-between gap-2 font-bold"><span class="truncate">' + m.h + '</span><span class="num text-gold-hi">' + (m.hs || '') + '</span></p>' +
+            '<p class="flex justify-between gap-2 font-bold"><span class="truncate">' + m.a + '</span><span class="num text-gold-hi">' + (m.as || '') + '</span></p></div>' +
+            m.o.map(function (o, j) {
+              var dis = o === '—';
+              return '<button type="button" class="odd" data-odd="' + x.i + '-' + j + '" aria-pressed="' + (homeState.picks[x.i] === j) + '"' + (dis ? ' disabled' : '') + '>' +
+                '<small class="text-[10px] font-bold text-text-dim" data-i18n="' + sides[j] + '">' + esc(t(sides[j])) + '</small><b class="num text-sm">' + o + '</b></button>';
+            }).join('') + '</div>';
+        }).join('');
+      };
+      drawM();
       if (!again) {
-        bindGameEvents(rail, draw);
-        var steps = $$('[data-rail-step]');
-        var syncSteps = function () {
-          var max = rail.scrollWidth - rail.clientWidth - 2;
-          steps.forEach(function (b) { b.disabled = Number(b.getAttribute('data-rail-step')) < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max; });
-        };
-        rail.addEventListener('scroll', syncSteps, { passive: true });
-        syncSteps();
-        steps.forEach(function (b) {
-          b.addEventListener('click', function () { rail.scrollBy({ left: Number(b.getAttribute('data-rail-step')) * rail.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+        $$('[data-sport]').forEach(function (b) { b.addEventListener('click', function () { homeState.sport = b.getAttribute('data-sport'); drawM(); }); });
+        mbox.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-odd]');
+          if (!b || b.disabled) return;
+          var p = b.getAttribute('data-odd').split('-');
+          var i = Number(p[0]), j = Number(p[1]);
+          homeState.picks[i] = homeState.picks[i] === j ? -1 : j;
+          drawM();
+          var nb = $('[data-odd="' + i + '-' + j + '"]', mbox);
+          if (nb) nb.focus();
         });
       }
     }
 
-    var tb = $('[data-top-wins]');
-    if (tb && !again) {
-      tb.innerHTML = WINS.map(function (w, i) {
-        return '<tr class="border-t border-line"><td class="py-2.5 pr-3 font-display text-sm font-bold text-text-dim tabular-nums">' + (i + 1) + '</td>' +
-          '<td class="py-2.5 pr-3"><span class="flex items-center gap-2"><img src="' + artSrc(w.img) + '" alt="" width="28" height="28" loading="lazy" class="size-7 rounded-sm object-cover" /><span class="truncate font-semibold">' + esc(w.game) + '</span></span></td>' +
-          '<td class="hidden py-2.5 pr-3 text-text-dim sm:table-cell">' + w.id + '</td>' +
-          '<td class="py-2.5 text-right font-display font-bold tabular-nums text-gold-hi">₩ ' + w.amt + '</td></tr>';
+    var wb = $('[data-wins]');
+    if (wb && !again) {
+      wb.innerHTML = WINS.map(function (w) {
+        var g = gameById(w.g);
+        return '<tr><td><span class="flex items-center gap-2 font-bold"><img src="' + cover(g) + '" alt="" width="26" height="26" loading="lazy" class="size-[26px] rounded-sm object-cover" />' + esc(g.name) + '</span></td>' +
+          '<td class="max-dt:hidden">' + w.p + '</td><td class="r max-dt:hidden">' + w.bet + '</td><td class="r text-text-mid">×' + w.x + '</td><td class="r font-extrabold text-win">' + w.pay + '</td></tr>';
       }).join('');
     }
 
-    var pv = $('[data-providers]');
-    if (pv && !again) pv.innerHTML = PROVIDERS.map(function (p) { return '<li class="rounded-sm border border-line px-3 py-2 text-sm text-text-mid">' + esc(p) + '</li>'; }).join('');
+    var wk = $('[data-week]');
+    if (wk) {
+      var dayRow = function () {
+        var html = '';
+        for (var d = 1; d <= 7; d++) {
+          var done = d <= 4 || (d === 5 && homeState.checked);
+          var today = d === 5 && !homeState.checked;
+          var reward = d === 7 ? tx('checkin.pack') : '+' + [10, 10, 20, 20, 50, 80][d - 1];
+          html += '<div class="rounded-md border py-2 text-center text-[11px] font-bold ' + (done ? 'border-win-line bg-win-bg text-win' : today ? 'border-gold bg-bg-2 text-gold-hi' : 'border-line bg-bg-2 text-text-dim') + '">D' + d +
+            '<b class="num block text-[13px] text-text">' + (done ? '✓' : reward) + '</b></div>';
+        }
+        wk.innerHTML = html;
+        var btn = $('[data-checkin]');
+        btn.disabled = homeState.checked;
+        btn.querySelector('span').setAttribute('data-i18n', homeState.checked ? 'checkin.done' : 'checkin.today');
+        btn.querySelector('span').textContent = t(homeState.checked ? 'checkin.done' : 'checkin.today');
+      };
+      dayRow();
+      if (!again) $('[data-checkin]').addEventListener('click', function () { homeState.checked = true; dayRow(); toast(t('checkin.toast')); });
+    }
+
+    var jp = $('[data-jp]');
+    if (jp && !again && !reduced) {
+      var v = 3284917402;
+      setInterval(function () { v += Math.floor(Math.random() * 900 + 100); jp.textContent = fmt(v); }, 1200);
+    }
+    var cd = $('[data-countdown]');
+    if (cd && !again) {
+      var end = new Date(2027, 0, 1).getTime();
+      var tick = function () {
+        var s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+        var dd = Math.floor(s / 86400); s -= dd * 86400;
+        var hh = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
+        cd.setAttribute('data-i18n-n', dd);
+        cd.textContent = t('ev.daysLeft', { n: dd });
+        $('[data-countdown-clock]').textContent = [hh, mm, ss].map(function (x) { return x < 10 ? '0' + x : x; }).join(':');
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
   }
 
   /* ── 熱門遊戲 ── */
@@ -418,7 +559,6 @@
     var state = window.__v7hot || (window.__v7hot = { cat: ['slot', 'live'].indexOf(params.get('cat')) >= 0 ? params.get('cat') : 'all', q: params.get('q') || '', fav: false });
     var input = $('[data-game-search]');
     if (!again) input.value = state.q;
-
     function draw() {
       var q = state.q.trim().toLowerCase();
       var fl = favs();
@@ -427,32 +567,28 @@
       });
       $$('[data-cat]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === state.cat)); });
       $('[data-fav-only]').setAttribute('aria-pressed', String(state.fav));
-      $('[data-count]').textContent = t('hot.count', { n: list.length });
+      var cnt = $('[data-count]');
+      cnt.setAttribute('data-i18n-n', list.length);
+      cnt.textContent = t('hot.count', { n: list.length });
       var empty = $('[data-empty]');
-      if (list.length) {
-        grid.innerHTML = list.map(function (g) { return gameTicket(g); }).join('');
-        grid.hidden = false;
-        empty.hidden = true;
-      } else {
-        grid.innerHTML = '';
-        grid.hidden = true;
-        empty.hidden = false;
+      grid.hidden = !list.length;
+      empty.hidden = !!list.length;
+      grid.innerHTML = list.map(function (g, i) { return gameCard(g, i < 6); }).join('');
+      if (!list.length) {
         var favMode = state.fav && !q;
         $('[data-empty-title]').textContent = favMode ? t('hot.favEmpty') : t('hot.emptyTitle', { q: state.q });
         $('[data-empty-body]').textContent = favMode ? t('hot.favEmptyBody') : t('hot.emptyBody');
         $('[data-clear]').hidden = favMode;
       }
     }
-    window.__v7hotDraw = draw;
     draw();
     if (again) return;
-
     $$('[data-cat]').forEach(function (b) { b.addEventListener('click', function () { state.cat = b.getAttribute('data-cat'); draw(); }); });
     $('[data-fav-only]').addEventListener('click', function () { state.fav = !state.fav; draw(); });
     input.addEventListener('input', function () { state.q = input.value; draw(); });
     $('[data-game-search-form]').addEventListener('submit', function (e) { e.preventDefault(); });
     $('[data-clear]').addEventListener('click', function () { state.q = ''; input.value = ''; state.cat = 'all'; draw(); input.focus(); });
-    bindGameEvents(grid, draw);
+    bindGames(grid, draw);
     document.addEventListener('v7:locale', draw);
   }
 
@@ -469,115 +605,593 @@
 
   /* ── 儲值 ── */
   var METHODS = [
-    { id: 'bank', key: 'dep.bank' },
-    { id: 'linepay', label: 'LinePay' },
-    { id: 'trc20', label: 'USDT-TRC20' },
-    { id: 'erc20', label: 'USDT-ERC20' }
+    { id: 'bank', key: 'dep.bank', img: 'cms_v7_IMG1269_pay-bank' },
+    { id: 'linepay', label: 'LinePay', img: 'cms_v7_IMG1270_pay-ewallet' },
+    { id: 'trc20', label: 'USDT-TRC20', img: 'cms_v7_IMG1271_pay-crypto' },
+    { id: 'erc20', label: 'USDT-ERC20', img: 'cms_v7_IMG1271_pay-crypto' }
   ];
   var depositReady = false;
+  function amountField(input, chips, min, max, errEl, emptyKey) {
+    function value() { return Number(input.value.replace(/[^\d]/g, '')); }
+    function check(show) {
+      var v = value();
+      var err = !input.value ? (emptyKey || 'dep.errEmpty') : (v < min || v > max) ? 'amt.errRange' : '';
+      if (show) {
+        input._shown = true;
+        input.setAttribute('aria-invalid', err ? 'true' : 'false');
+        errEl.textContent = err ? t(err, { min: fmt(min), max: fmt(max) }) : '';
+      }
+      return !err;
+    }
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        input.value = c.getAttribute('data-chip');
+        chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
+        check(input._shown);
+      });
+    });
+    input.addEventListener('input', function () {
+      var digits = input.value.replace(/[^\d]/g, '');
+      input.value = digits ? fmt(digits) : '';
+      chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-chip') === input.value)); });
+      if (input._shown) check(true);
+    });
+    input.addEventListener('blur', function () { if (input.value) check(true); });
+    document.addEventListener('v7:locale', function () { if (input._shown) check(true); });
+    return { check: check, setRange: function (a, b) { min = a; max = b; if (input._shown) check(true); } };
+  }
+
   function initDeposit() {
     if (!gate() || depositReady) return;
     depositReady = true;
     var form = $('[data-dep-form]');
     var amt = $('#dep-amount');
     $('[data-methods]').innerHTML = METHODS.map(function (m, i) {
-      var label = m.key ? '<span data-i18n="' + m.key + '">' + t(m.key) + '</span>' : esc(m.label);
+      var label = m.key ? tx(m.key) : esc(m.label);
       return '<label class="relative block cursor-pointer">' +
         '<input type="radio" name="method" value="' + m.id + '" class="peer sr-only"' + (i === 0 ? ' checked' : '') + ' />' +
-        '<span class="flex min-h-16 flex-col justify-center gap-1 rounded-md border border-line bg-ink-1 px-4 py-3 text-sm font-semibold text-text-mid peer-checked:border-gold peer-checked:bg-ink-3 peer-checked:text-text peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-gold-hi">' +
-        '<span class="text-xs font-normal text-text-dim"><span data-i18n="dep.channel">' + t('dep.channel') + '</span> ' + 'ABCD'[i] + '</span>' + label + '</span>' +
+        '<span class="flex min-h-16 items-center gap-3 rounded-lg border border-line bg-bg-2 px-3 py-3 text-sm font-bold text-text-mid peer-checked:border-gold peer-checked:bg-bg-3 peer-checked:text-text peer-focus-visible:outline-2 peer-focus-visible:outline-gold-hi">' +
+        '<img src="' + IMG + 'payment/' + m.img + '.webp" alt="" width="128" height="128" class="size-9" />' +
+        '<span class="min-w-0"><span class="block text-xs font-semibold text-text-dim"><span data-i18n="dep.channel">' + esc(t('dep.channel')) + '</span> ' + 'ABCD'[i] + '</span>' + label + '</span></span>' +
         '<span class="pointer-events-none absolute right-3 top-3 hidden size-4 rounded-full border-4 border-gold peer-checked:block" aria-hidden="true"></span></label>';
     }).join('');
-
-    $$('[data-chip]').forEach(function (c) {
-      c.addEventListener('click', function () {
-        amt.value = c.getAttribute('data-chip');
-        $$('[data-chip]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
-        check(amt._shown);
-      });
-    });
-    amt.addEventListener('input', function () {
-      var digits = amt.value.replace(/[^\d]/g, '');
-      amt.value = digits ? Number(digits).toLocaleString('en-US') : '';
-      $$('[data-chip]').forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-chip') === amt.value)); });
-      if (amt._shown) check(true);
-    });
-    amt.addEventListener('blur', function () { if (amt.value) check(true); });
-
-    function value() { return Number(amt.value.replace(/[^\d]/g, '')); }
-    function check(show) {
-      var v = value();
-      var err = !amt.value ? 'dep.errEmpty' : (v < 10000 || v > 9000000) ? 'dep.errRange' : '';
-      if (show) {
-        amt._shown = true;
-        amt.setAttribute('aria-invalid', err ? 'true' : 'false');
-        var p = $('#dep-amount-err');
-        p.textContent = err ? t(err) : '';
-        p.setAttribute('data-err', err);
-      }
-      return !err;
-    }
-    document.addEventListener('v7:locale', function () { var p = $('#dep-amount-err'); var k = p.getAttribute('data-err'); p.textContent = k ? t(k) : ''; });
-
+    var af = amountField(amt, $$('[data-chip]', form), 10000, 9000000, $('#dep-amount-err'));
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!check(true)) { amt.focus(); return; }
+      if (!af.check(true)) { amt.focus(); return; }
       var m = METHODS.filter(function (x) { return x.id === form.method.value; })[0];
-      var offer = form.offer.value;
-      review({ method: m.key ? t(m.key) : m.label, amount: amt.value, offerKey: offer === 'first50' ? 'remark.firstDepositBonus50' : 'dep.offerNone' });
+      var offerKey = form.offer.value === 'first50' ? 'remark.firstDepositBonus50' : 'dep.offerNone';
+      review({
+        title: 'dep.reviewTitle', amountKey: 'dep.amount', amount: amt.value, sendKey: 'dep.send',
+        rows: [['dep.method', m.key ? tx(m.key) : esc(m.label)], ['dep.offer', tx(offerKey)]],
+        done: function () {
+          form.hidden = true;
+          var done = $('[data-dep-done]');
+          done.hidden = false;
+          $('[data-done-amount]').textContent = '₩ ' + amt.value;
+          $('h2', done).focus();
+        }
+      });
     });
   }
 
-  function review(o) {
-    var d = dialog('v7-review', 'm-auto w-[min(560px,calc(100vw-32px))] border-0 bg-transparent p-0 text-text',
-      '<div class="tkt foil-edge overflow-hidden rounded-lg" style="--tkt-y: 50%; --foil-fill: var(--ink-1)">' +
-      '<div class="grid sm:grid-cols-[1fr_auto]">' +
-      '<div class="p-6"><p class="text-xs uppercase tracking-widest text-text-dim" data-i18n="dep.receipt">' + t('dep.receipt') + '</p>' +
-      '<h2 class="mt-1 font-display text-xl font-bold" data-i18n="dep.reviewTitle">' + t('dep.reviewTitle') + '</h2>' +
-      '<dl class="mt-5 grid gap-3 text-sm">' +
-      row('dep.method', esc(o.method)) + row('dep.offer', '<span data-i18n="' + o.offerKey + '">' + t(o.offerKey) + '</span>') + '</dl></div>' +
-      '<div class="perf-v relative flex flex-col justify-center border-t border-dashed border-line px-6 py-5 sm:border-t-0 sm:pl-8" style="--perf-x: 0">' +
-      '<p class="text-xs text-text-dim" data-i18n="dep.amount">' + t('dep.amount') + '</p>' +
-      '<p class="font-display text-3xl font-bold tabular-nums text-gold-hi">₩ ' + esc(o.amount) + '</p></div></div>' +
-      '<div class="flex flex-col-reverse gap-3 border-t border-line p-6 sm:flex-row">' +
-      '<button type="button" data-close autofocus class="min-h-12 flex-1 rounded-md border border-line-hi font-semibold" data-i18n="dep.back">' + t('dep.back') + '</button>' +
-      '<button type="button" data-send class="min-h-12 flex-1 rounded-md bg-gold font-bold text-on-gold hover:bg-gold-hi disabled:opacity-60" data-i18n="dep.send">' + t('dep.send') + '</button></div></div>');
-    var send = $('[data-send]', d);
-    d.removeAttribute('data-busy');
-    d.oncancel = function (e) { if (d.hasAttribute('data-busy')) e.preventDefault(); };
-    d.onkeydown = function (e) { if (e.key === 'Escape' && d.hasAttribute('data-busy')) e.preventDefault(); };
-    // Chrome's close watcher makes a repeated Esc cancel non-cancelable; reopen until the send settles.
-    d.onclose = function () { if (d.hasAttribute('data-busy')) d.showModal(); };
-    send.addEventListener('click', function () {
-      if (send.disabled) return;
-      send.disabled = true;
-      d.setAttribute('data-busy', '');
-      $('[data-close]', d).disabled = true;
-      send.setAttribute('data-i18n', 'dep.sending');
-      send.textContent = t('dep.sending');
+  /* ── 提款（沿用 v6：分組輪播、帳戶管理上限、新增帳戶） ── */
+  var WD_KEY = 'v7.wdAccounts';
+  var WD_CAP = { bank: 5, crypto: 1 };
+  var wd = { method: 'bank', manage: 'bank', idx: 0, addType: 'bank' };
+  function wdAccounts() {
+    var list = loadJSON(WD_KEY, null);
+    if (!Array.isArray(list)) {
+      list = [
+        { type: 'bank', bankName: 'KB Bank', account: '********1234', boundAt: '2025-08-14' },
+        { type: 'bank', bankName: 'Shinhan Bank', account: '********5678', boundAt: '2025-09-05' },
+        { type: 'bank', bankName: 'Woori Bank', account: '********9012', boundAt: '2025-10-02' }
+      ];
+      save(WD_KEY, JSON.stringify(list));
+    }
+    return list;
+  }
+  function wdGroup(type) { return type === 'bank' ? 'bank' : 'crypto'; }
+  function wdPairs(group) { return wdAccounts().map(function (a, i) { return { a: a, i: i }; }).filter(function (p) { return wdGroup(p.a.type) === group; }); }
+  function wdName(a) { return a.type === 'bank' ? esc(a.bankName || t('pay.bankCard')) : (a.type === 'trc20' ? 'USDT-TRC20' : 'USDT-ERC20'); }
+  function wdNumber(a) { var v = (a.account || '').replace(/\s+/g, ''); return esc(a.type === 'bank' && v.length > 4 ? '********' + v.slice(-4) : v); }
+  function wdCard(a, idx, remove) {
+    return '<div class="flex items-center gap-3 rounded-lg border border-line bg-bg-2 p-3">' +
+      '<span class="grid size-11 shrink-0 place-items-center rounded-md bg-bg-3 text-gold">' + icon(a.type === 'bank' ? 'bank' : 'coin', 'size-5') + '</span>' +
+      '<div class="min-w-0 flex-1"><p class="truncate font-extrabold">' + wdName(a) + '</p><p class="num break-all text-xs text-text-mid">' + wdNumber(a) + '</p>' +
+      (a.boundAt ? '<p class="num text-xs text-text-dim">' + esc(a.boundAt) + '</p>' : '') + '</div>' +
+      (remove ? '<button type="button" class="btn btn-ghost btn-sm" data-wd-remove="' + idx + '">' + tx('common.delete') + '</button>' : '') + '</div>';
+  }
+  function wdRender() {
+    var pairs = wdPairs(wd.method);
+    var wrap = $('[data-wd-carousel]');
+    var submit = $('[data-wd-submit]');
+    if (!pairs.length) {
+      var g = t(wd.method === 'bank' ? 'wd.groupBank' : 'wd.groupCrypto');
+      var parts = t('wd.noWithdrawAccountOfGroup', { group: g }).split('{link}');
+      wrap.innerHTML = '<p class="rounded-lg border border-dashed border-line-hi p-4 text-sm text-text-mid">' + esc(parts[0]) +
+        '<button type="button" class="font-bold text-gold-hi underline underline-offset-4" data-wd-goto>' + esc(t('wd.gotoAccounts')) + '</button>' + esc(parts[1] || '') + '</p>';
+      submit.disabled = true;
+    } else {
+      if (wd.idx >= pairs.length) wd.idx = 0;
+      var multi = pairs.length > 1;
+      var label = t(wd.method === 'bank' ? 'wd.myBankAccounts' : 'wd.myCryptoWallets');
+      wrap.innerHTML = '<div class="rounded-lg border border-line bg-bg-1 p-3">' +
+        '<div class="mb-2 flex items-center justify-between gap-3"><span class="text-sm font-bold text-text-mid">' + esc(label) + (multi ? ' <b class="num text-text">' + (wd.idx + 1) + '/' + pairs.length + '</b>' : '') + '</span>' +
+        (multi ? '<span class="flex gap-1.5"><button type="button" class="icon-btn size-8" data-wd-prev' + (wd.idx === 0 ? ' disabled' : '') + ' data-i18n-aria="common.prev" aria-label="' + esc(t('common.prev')) + '">' + icon('left', 'size-4') + '</button>' +
+          '<button type="button" class="icon-btn size-8" data-wd-next' + (wd.idx === pairs.length - 1 ? ' disabled' : '') + ' data-i18n-aria="common.next" aria-label="' + esc(t('common.next')) + '">' + icon('right', 'size-4') + '</button></span>' : '') +
+        '</div><div aria-live="polite">' + wdCard(pairs[wd.idx].a, pairs[wd.idx].i, false) + '</div></div>';
+      submit.disabled = false;
+    }
+    $$('[data-wd-bank-only]').forEach(function (el) { el.hidden = wd.method !== 'bank'; });
+    $$('[data-wd-crypto-only]').forEach(function (el) { el.hidden = wd.method === 'bank'; });
+    $$('[data-wd-method]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-wd-method') === wd.method)); });
+
+    var mp = wdPairs(wd.manage);
+    var cap = WD_CAP[wd.manage];
+    var cnt = $('[data-wd-count]');
+    cnt.innerHTML = esc(t('wd.registeredAccounts')) + ' <b class="num text-text">(' + mp.length + '/' + cap + ')</b>';
+    var gl = t(wd.manage === 'bank' ? 'wd.manageBankAccount' : 'wd.cryptoWalletAddressLabel');
+    $('[data-wd-cards]').innerHTML = mp.length ? mp.map(function (p) { return wdCard(p.a, p.i, true); }).join('')
+      : '<p class="rounded-lg border border-dashed border-line-hi p-4 text-sm text-text-mid">' + esc(t('wd.noAccountBoundOfGroup', { group: gl })) + '</p>';
+    var addBtn = $('[data-wd-show-add]');
+    addBtn.disabled = mp.length >= cap;
+    $('[data-wd-add-label]').textContent = t(wd.manage === 'bank' ? 'wd.addBankAccount' : 'wd.addCryptoWallet');
+    $$('[data-wd-manage]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-wd-manage') === wd.manage)); });
+    $$('[data-wd-type]').forEach(function (b) { b.hidden = wdGroup(b.getAttribute('data-wd-type')) !== wd.manage; b.setAttribute('aria-pressed', String(b.getAttribute('data-wd-type') === wd.addType)); });
+    $('[data-wd-fields="bank"]').hidden = wd.addType !== 'bank';
+    $('[data-wd-fields="crypto"]').hidden = wd.addType === 'bank';
+  }
+  var wdReady = false;
+  function initWithdrawal() {
+    if (!gate() || wdReady) return;
+    wdReady = true;
+    $$('[data-wd-bal]').forEach(function (el) { el.textContent = fmt(USER.balance); });
+    var amt = $('#wd-amount');
+    var af = amountField(amt, $$('[data-chip]'), 10000, 9000000, $('#wd-amount-err'), 'wd.errEmpty');
+    function setTab(name) {
+      $$('[data-wd-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-wd-tab') === name)); b.tabIndex = b.getAttribute('data-wd-tab') === name ? 0 : -1; });
+      $$('[data-wd-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-wd-panel') !== name; });
+    }
+    $$('[data-wd-tab]').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-wd-tab')); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var o = $$('[data-wd-tab]').filter(function (x) { return x !== b; })[0];
+        o.focus(); o.click();
+      });
+    });
+    $$('[data-wd-method]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        wd.method = b.getAttribute('data-wd-method'); wd.idx = 0;
+        if (wd.method === 'bank') { af.setRange(10000, 9000000); amt.value = '10,000'; } else { af.setRange(100000, 20000000); amt.value = ''; }
+        wdRender();
+      });
+    });
+    $$('[data-wd-manage]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        wd.manage = b.getAttribute('data-wd-manage');
+        wd.addType = wd.manage === 'bank' ? 'bank' : 'trc20';
+        $('[data-wd-add-form]').hidden = true;
+        $('[data-wd-show-add]').setAttribute('aria-expanded', 'false');
+        wdRender();
+      });
+    });
+    $$('[data-wd-type]').forEach(function (b) { b.addEventListener('click', function () { wd.addType = b.getAttribute('data-wd-type'); wdRender(); }); });
+    var main = $('[data-auth-content]');
+    main.addEventListener('click', function (e) {
+      if (e.target.closest('[data-wd-prev]')) { wd.idx--; wdRender(); var p = $('[data-wd-prev]'); if (p && !p.disabled) p.focus(); else { var n = $('[data-wd-next]'); if (n) n.focus(); } return; }
+      if (e.target.closest('[data-wd-next]')) { wd.idx++; wdRender(); var n2 = $('[data-wd-next]'); if (n2 && !n2.disabled) n2.focus(); else { var p2 = $('[data-wd-prev]'); if (p2) p2.focus(); } return; }
+      if (e.target.closest('[data-wd-goto]')) { setTab('accounts'); $('[data-wd-tab="accounts"]').focus(); return; }
+      var rm = e.target.closest('[data-wd-remove]');
+      if (rm) { var list = wdAccounts(); list.splice(Number(rm.getAttribute('data-wd-remove')), 1); save(WD_KEY, JSON.stringify(list)); wdRender(); $('[data-wd-show-add]').focus(); return; }
+      var rf = e.target.closest('[data-wd-refresh]');
+      if (rf) { var s = $('svg', rf); s.classList.remove('spin-once'); void s.getBoundingClientRect(); s.classList.add('spin-once'); toast(t('wd.refreshed')); return; }
+      var pw = e.target.closest('[data-toggle-pwd]');
+      if (pw) {
+        var inp = $('#' + pw.getAttribute('data-toggle-pwd'));
+        var show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        pw.setAttribute('aria-pressed', String(show));
+        pw.innerHTML = icon(show ? 'eyeOff' : 'eye', 'size-5');
+      }
+    });
+    $('[data-wd-show-add]').addEventListener('click', function () {
+      var f = $('[data-wd-add-form]');
+      f.hidden = !f.hidden;
+      this.setAttribute('aria-expanded', String(!f.hidden));
+      if (!f.hidden) { var first = $('input:not([hidden] input)', f); if (first) first.focus(); }
+    });
+    $('[data-wd-add-submit]').addEventListener('click', function () {
+      if (wdPairs(wd.manage).length >= WD_CAP[wd.manage]) { notice('common.notice', 'wd.capReached', { cap: WD_CAP[wd.manage] }); return; }
+      var v = function (k) { return ($('[data-wd-field="' + k + '"]').value || '').trim(); };
+      var acc = { type: wd.addType, boundAt: new Date().toISOString().slice(0, 10) };
+      if (wd.addType === 'bank') {
+        if (!v('bankName') || !v('holder') || !v('account')) { notice('common.notice', 'wd.addBankFieldsError'); return; }
+        acc.bankName = v('bankName'); acc.holder = v('holder'); acc.account = v('account');
+      } else {
+        if (!v('address')) { notice('common.notice', 'wd.addWalletFieldsError'); return; }
+        acc.account = v('address');
+      }
+      if (!v('fundPassword')) { notice('common.notice', 'wd.addFundPasswordError'); return; }
+      var list = wdAccounts(); list.push(acc); save(WD_KEY, JSON.stringify(list));
+      $$('[data-wd-field]').forEach(function (i) { i.value = ''; });
+      $('[data-wd-add-form]').hidden = true;
+      $('[data-wd-show-add]').setAttribute('aria-expanded', 'false');
+      wdRender();
+      notice('wd.addSuccessTitle', 'wd.addSuccessMessage');
+    });
+    $('[data-wd-form]').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (wd.method === 'crypto') {
+        var wt = $('[data-wd-wallet-type]'), wa = $('[data-wd-wallet-address]');
+        if (!wt.value) { wt.focus(); notice('common.notice', 'wd.selectWalletTypeError'); return; }
+        if (!wa.value.trim()) { wa.focus(); notice('common.notice', 'wd.walletAddressError'); return; }
+      }
+      if (!af.check(true)) { amt.focus(); return; }
+      var pw = $('#wd-pass');
+      if (!pw.value.trim()) { pw.focus(); notice('common.notice', 'wd.withdrawPasswordError'); return; }
+      var pair = wdPairs(wd.method)[wd.idx];
+      review({
+        title: 'wd.reviewTitle', amountKey: 'wd.withdrawAmount', amount: amt.value, sendKey: 'wd.confirmWithdraw',
+        rows: [['wd.toAccount', wdName(pair.a) + ' <span class="num text-text-mid">' + wdNumber(pair.a) + '</span>']],
+        done: function () { pw.value = ''; notice('wd.withdrawSuccessTitle', 'wd.withdrawSuccessMessage'); }
+      });
+    });
+    wdRender();
+    document.addEventListener('v7:locale', wdRender);
+  }
+
+  /* ── 紀錄頁：篩選、日期區間、分頁、空狀態；手機橫向捲動＋首欄 sticky ── */
+  var BET_PARLAY = { label: 'record.parlayLabel', odds: '1.85', legs: [
+    ['league.premierLeague', ['team.manchesterCity', 'team.chelsea'], 'team.manchesterCity', '1.55', '2-1', 'record.won'],
+    ['league.laLiga', ['team.realMadrid', 'team.barcelona'], 'team.realMadrid', '1.20', '3-1', 'record.won']
+  ] };
+  var REC = {
+    bet: { title: 'sidebar.bettingRecord', date: 'time', filter: { key: 'record.game', field: 'game', opts: ['game.sport', 'game.slot', 'game.live'] },
+      total: { key: 'record.totalPL', field: 'wl', signed: true },
+      cols: [{ k: 'no', h: 'record.orderNo' }, { k: 'game', h: 'record.game', i18n: true }, { k: 'time', h: 'record.settleTime' }, { k: 'bet', h: 'record.betAmount', num: true }, { k: 'valid', h: 'record.validBet', num: true }, { k: 'pay', h: 'record.payoutAmount', num: true }, { k: 'wl', h: 'record.winLoss', signed: true }],
+      rows: [
+        { no: '202508120001', game: 'game.sport', time: '2025-08-12 15:48', bet: 50000, valid: 50000, pay: 92500, wl: 42500, parlay: BET_PARLAY },
+        { no: '202508120002', game: 'game.slot', time: '2025-08-12 14:30', bet: 20000, valid: 20000, pay: 0, wl: -20000 },
+        { no: '202508110007', game: 'game.live', time: '2025-08-11 18:20', bet: 35000, valid: 35000, pay: 78000, wl: 43000 },
+        { no: '202508110003', game: 'game.sport', time: '2025-08-11 12:15', bet: 10000, valid: 10000, pay: 8500, wl: -1500 }
+      ] },
+    deposit: { title: 'sidebar.depositRecord', date: 'req', filter: { key: 'record.status', field: 'st', opts: ['ok', 'wait'] },
+      total: { key: 'record.totalDeposit', field: 'amt' },
+      cols: [{ k: 'no', h: 'record.txNo' }, { k: 'req', h: 'record.requestTime' }, { k: 'amt', h: 'record.depositAmount', num: true }, { k: 'st', h: 'record.status', status: true }, { k: 'method', h: 'record.method', i18n: true }, { k: 'ref', h: 'record.bankRef' }, { k: 'done', h: 'record.completeTime' }, { k: 'remark', h: 'record.remark', i18n: true, wrap: true }],
+      rows: [
+        { no: 'DP20250812001', req: '2025-08-12 09:12', amt: 100000, st: 'ok', method: 'pay.bankCard', ref: 'REF881234', done: '2025-08-12 09:15', remark: '' },
+        { no: 'DP20250811005', req: '2025-08-11 22:40', amt: 50000, st: 'ok', method: 'USDT-TRC20', ref: 'REF881190', done: '2025-08-11 22:41', remark: 'remark.firstDepositBonus50' },
+        { no: 'DP20250810002', req: '2025-08-10 08:03', amt: 10000, st: 'wait', method: 'pay.linePay', ref: '', done: '', remark: '' }
+      ] },
+    withdrawal: { title: 'sidebar.withdrawalRecord', date: 'req', filter: { key: 'record.status', field: 'st', opts: ['ok', 'no'] },
+      total: { key: 'record.totalWithdrawal', field: 'amt' },
+      cols: [{ k: 'no', h: 'record.txNo' }, { k: 'req', h: 'record.requestTime' }, { k: 'amt', h: 'record.withdrawAmount', num: true }, { k: 'st', h: 'record.status', status: true }, { k: 'bank', h: 'record.bankName', i18n: true }, { k: 'done', h: 'record.completeDate' }, { k: 'remark', h: 'record.remark', i18n: true, wrap: true }],
+      rows: [
+        { no: 'WD20250812003', req: '2025-08-12 20:05', amt: 200000, st: 'ok', bank: 'bank.kookmin', done: '2025-08-12 20:40', remark: '' },
+        { no: 'WD20250811001', req: '2025-08-11 11:22', amt: 30000, st: 'ok', bank: 'bank.kookmin', done: '2025-08-11 12:01', remark: '' },
+        { no: 'WD20250809004', req: '2025-08-09 16:50', amt: 15000, st: 'no', bank: 'bank.kookmin', done: '', remark: 'remark.turnoverNotMet' }
+      ] },
+    detail: { title: 'sidebar.withdrawalDetail', date: 'date', filter: { key: 'record.type', field: 'type', opts: ['tx.deposit', 'tx.bonus'] },
+      cols: [{ k: 'date', h: 'record.date' }, { k: 'type', h: 'record.type', i18n: true }, { k: 'game', h: 'record.gameName' }, { k: 'act', h: 'record.activityName', i18n: true, wrap: true }, { k: 'dep', h: 'record.depositTurnover', num: true }, { k: 'bonus', h: 'record.bonusTurnover', num: true }, { k: 'prog', h: 'record.progress', progress: true }],
+      rows: [
+        ['2025-08-12 10:20', 'tx.deposit', 'Sugar Rush 9000', 'remark.firstDepositBonus100', 50000, 50000, 100],
+        ['2025-08-11 16:50', 'tx.deposit', 'European Roulette', 'remark.wedDeposit10', 30000, 3000, 100],
+        ['2025-08-10 21:05', 'tx.bonus', 'Speed Baccarat', 'remark.weekendRebate5', 0, 12000, 68],
+        ['2025-08-09 14:32', 'tx.deposit', 'Crown of Aether', 'remark.depositFullGift', 20000, 20000, 100],
+        ['2025-08-08 09:15', 'tx.bonus', 'Lightning Roulette', 'remark.vipBonus', 0, 8000, 42],
+        ['2025-08-07 19:47', 'tx.deposit', 'Golden Hex', 'remark.firstDepositBonus100', 15000, 15000, 100],
+        ['2025-08-06 12:03', 'tx.bonus', 'Diamond Vortex', 'remark.birthdayGift', 0, 5000, 100],
+        ['2025-08-05 23:18', 'tx.deposit', 'Pai Gow', 'remark.dailyCheckIn', 10000, 1000, 100],
+        ['2025-08-04 08:50', 'tx.bonus', "Texas Hold'em", 'remark.referralBonus', 0, 3000, 25],
+        ['2025-08-03 17:26', 'tx.deposit', 'Three Card Poker', 'remark.sunDeposit', 25000, 2500, 100]
+      ].map(function (r) { return { date: r[0], type: r[1], game: r[2], act: r[3], dep: r[4], bonus: r[5], prog: r[6] }; }) },
+    account: { title: 'sidebar.accountRecord', date: 'time', filter: { key: 'record.txType', field: 'type', opts: ['tx.deposit', 'tx.bet', 'tx.payout', 'tx.withdrawal'] },
+      cols: [{ k: 'type', h: 'record.txType', i18n: true }, { k: 'time', h: 'record.time' }, { k: 'amt', h: 'record.txAmount', signed: true }, { k: 'bal', h: 'record.currentBalance', num: true }, { k: 'no', h: 'record.txNo' }, { k: 'content', h: 'record.content', i18n: true }],
+      rows: [
+        { type: 'tx.deposit', time: '2025-08-12 09:15', amt: 100000, bal: 1000000000, no: 'TX99201', content: 'acctRecord.bankCardDeposit' },
+        { type: 'tx.bet', time: '2025-08-12 15:48', amt: -50000, bal: 999900000, no: 'TX99202', content: 'acctRecord.sportsBet' },
+        { type: 'tx.payout', time: '2025-08-12 15:50', amt: 92500, bal: 999992500, no: 'TX99203', content: 'acctRecord.sportsPayout' },
+        { type: 'tx.withdrawal', time: '2025-08-11 20:40', amt: -200000, bal: 999792500, no: 'TX99150', content: 'acctRecord.bankCardWithdrawal' }
+      ] },
+    pl: { title: 'sidebar.profitLoss', date: null, filter: { key: 'record.gameType', field: 'type', opts: ['game.slot', 'game.live', 'game.sport', 'game.fish'] }, foot: true,
+      cols: [{ k: 'type', h: 'record.gameType', i18n: true }, { k: 'wl', h: 'record.totalWinLoss', signed: true }, { k: 'bet', h: 'record.betAmount', num: true }, { k: 'valid', h: 'record.validBet', num: true }, { k: 'pay', h: 'record.payoutAmount', num: true }, { k: 'rebate', h: 'record.rebate', num: true }],
+      rows: [
+        { type: 'game.slot', wl: -58200, bet: 1240000, valid: 1180000, pay: 1181800, rebate: 5900 },
+        { type: 'game.live', wl: 112400, bet: 860000, valid: 860000, pay: 972400, rebate: 4300 },
+        { type: 'game.sport', wl: 41000, bet: 320000, valid: 310000, pay: 361000, rebate: 1550 },
+        { type: 'game.fish', wl: -9800, bet: 150000, valid: 148000, pay: 140200, rebate: 740 }
+      ] },
+    mall: { title: 'sidebar.mallRecord', views: [
+      { tab: 'record.purchaseRecord', date: 'time',
+        cols: [{ k: 'time', h: 'record.purchaseTime' }, { k: 'no', h: 'record.orderNo' }, { k: 'amt', h: 'record.amount', num: true, cur: true }],
+        rows: [
+          { time: '2025-08-12 10:20:36', no: 'PO25081201', amt: 980 }, { time: '2025-08-11 16:50:12', no: 'PO25081104', amt: 100 },
+          { time: '2025-08-10 11:05:48', no: 'PO25081006', amt: 2800 }, { time: '2025-08-09 22:14:05', no: 'PO25080903', amt: 4500 }
+        ] },
+      { tab: 'record.drawRecord', date: 'time',
+        cols: [{ k: 'time', h: 'record.drawTime' }, { k: 'prize', h: 'record.prize', i18n: true }],
+        rows: [
+          { time: '2025-08-12 10:21', prize: 'mall.prize.cash888' }, { time: '2025-08-12 10:21', prize: 'mall.prize.spins3' },
+          { time: '2025-08-11 16:52', prize: 'mall.prize.points50' }, { time: '2025-08-10 11:07', prize: 'mall.prize.mysteryGift' },
+          { time: '2025-08-09 22:15', prize: 'mall.prize.coins20' }, { time: '2025-08-09 22:15', prize: 'mall.prize.depositBonus10' }
+        ] }
+    ] },
+    friends: { title: 'referral.friends', date: 'reg', filter: { key: 'record.status', field: 'st', opts: ['ok', 'wait'], labels: { ok: 'referral.statusDone', wait: 'referral.statusPending' } },
+      cols: [{ k: 'reg', h: 'referral.colReg' }, { k: 'acct', h: 'referral.colAccount' }, { k: 'login', h: 'referral.colLogin' }, { k: 'st', h: 'referral.colStatus', status: true }, { k: 'reward', h: 'referral.colReward', num: true }],
+      rows: [
+        ['2026-10-12 21:08', 'kimminjun88', '2026-10-15 22:41', true, 10000], ['2026-10-09 14:32', 'luckystar07', '2026-10-14 09:15', true, 25000],
+        ['2026-10-05 18:47', 'parkjiho', '2026-10-05 19:02', false, 0], ['2026-09-28 11:20', 'winnerlee', '2026-10-13 23:58', true, 150000],
+        ['2026-09-21 09:55', 'choiyuna22', '2026-09-22 10:31', false, 0], ['2026-09-14 16:03', 'jackpotking', '2026-10-11 20:17', true, 1250000],
+        ['2026-09-02 13:44', 'hanseoyeon', '2026-09-02 13:50', false, 0]
+      ].map(function (r) { return { reg: r[0], acct: r[1].slice(0, 2) + '***' + r[1].slice(-2), login: r[2], st: r[3] ? 'ok' : 'wait', reward: r[4] }; }) }
+  };
+  var ST = { ok: ['record.statusCompleted', 'st-ok', 'check'], wait: ['record.statusProcessing', 'st-wait', 'clock'], no: ['record.statusRejected', 'st-no', 'x'] };
+
+  function signed(v) {
+    if (!v) return '<span class="sg-zero">0</span>';
+    return v > 0 ? '<span class="sg-up">+' + fmt(v) + ' <span aria-hidden="true">▲</span></span>' : '<span class="sg-down">−' + fmt(-v) + ' <span aria-hidden="true">▼</span></span>';
+  }
+  function cell(c, r, labels) {
+    var v = r[c.k];
+    if (c.signed) return signed(v);
+    if (c.num) return (c.cur ? '₩ ' : '') + fmt(v);
+    if (c.status) { var s = ST[v]; var key = (labels && labels[v]) || s[0]; return '<span class="st ' + s[1] + '">' + icon(s[2], 'size-3') + tx(key) + '</span>'; }
+    if (c.progress) return '<span class="flex items-center justify-end gap-2"><span class="bar w-16' + (v >= 100 ? ' bar-win' : '') + '"><i style="width:' + v + '%"></i></span><span class="num w-10 text-right font-bold' + (v >= 100 ? ' text-win' : '') + '">' + v + '%</span></span>';
+    if (!v) return '<span class="text-text-dim">—</span>';
+    if (c.i18n && /^[a-zA-Z]+\.[\w.]+$/.test(v) && t(v) !== v) return tx(v);
+    return '<span class="num">' + esc(v) + '</span>';
+  }
+
+  function renderRecords(root, cfg) {
+    var views = cfg.views || [cfg];
+    var st = { view: 0, start: '', end: '', type: '', page: 1, size: 5, open: {} };
+    var uid = root.getAttribute('data-records');
+    root.innerHTML =
+      (cfg.views ? '<div role="tablist" class="mb-3 flex gap-2" data-i18n-aria="' + cfg.title + '" aria-label="' + esc(t(cfg.title)) + '">' + views.map(function (v, i) {
+        return '<button type="button" role="tab" class="pill" id="' + uid + '-tab' + i + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-rec-view="' + i + '">' + tx(v.tab) + '</button>';
+      }).join('') + '</div>' : '') +
+      '<form data-rec-filter novalidate class="mb-3 grid grid-cols-[minmax(0,1fr)] gap-3 rounded-lg border border-line bg-bg-1 p-3 dt:flex dt:flex-wrap dt:items-end">' +
+      '<div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2 dt:w-[22rem]">' +
+      '<label class="block min-w-0"><span class="mb-1 block text-xs font-bold text-text-mid" data-i18n="record.startDate">' + esc(t('record.startDate')) + '</span><input type="date" name="start" class="field num min-w-0 px-2.5 text-sm" /></label>' +
+      '<span class="pb-3 text-xs text-text-dim" data-i18n="record.to">' + esc(t('record.to')) + '</span>' +
+      '<label class="block min-w-0"><span class="mb-1 block text-xs font-bold text-text-mid" data-i18n="record.endDate">' + esc(t('record.endDate')) + '</span><input type="date" name="end" class="field num min-w-0 px-2.5 text-sm" /></label></div>' +
+      '<div data-rec-type-wrap></div>' +
+      '<div class="grid grid-cols-2 gap-2 dt:flex"><button type="submit" class="btn btn-gold">' + tx('record.search') + '</button><button type="button" data-rec-reset class="btn btn-ghost">' + tx('record.reset') + '</button></div>' +
+      '<p data-rec-err class="text-xs text-loss dt:basis-full" role="alert"></p></form>' +
+      '<div class="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm" data-rec-summary></div>' +
+      '<div data-rec-body></div>' +
+      '<div class="mt-3 flex flex-wrap items-center justify-between gap-3" data-rec-pager></div>';
+    var form = $('[data-rec-filter]', root);
+
+    function view() { return views[st.view]; }
+    function drawTypeFilter() {
+      var f = view().filter || cfg.filter;
+      var wrap = $('[data-rec-type-wrap]', root);
+      if (!f) { wrap.innerHTML = ''; wrap.hidden = true; return; }
+      wrap.hidden = false;
+      wrap.innerHTML = '<label class="block dt:w-44"><span class="mb-1 block text-xs font-bold text-text-mid" data-i18n="' + f.key + '">' + esc(t(f.key)) + '</span>' +
+        '<select name="type" class="field text-sm"><option value="" data-i18n="cat.all">' + esc(t('cat.all')) + '</option>' +
+        f.opts.map(function (o) { var lk = (f.labels && f.labels[o]) || (ST[o] ? ST[o][0] : o); return '<option value="' + o + '"' + (st.type === o ? ' selected' : '') + ' data-i18n="' + lk + '">' + esc(t(lk)) + '</option>'; }).join('') + '</select></label>';
+    }
+    function filtered() {
+      var v = view(), f = v.filter || cfg.filter, dk = v.date === undefined ? cfg.date : v.date;
+      return v.rows.filter(function (r) {
+        if (dk) { var d = r[dk].slice(0, 10); if (st.start && d < st.start) return false; if (st.end && d > st.end) return false; }
+        if (st.type && f && r[f.field] !== st.type) return false;
+        return true;
+      });
+    }
+    function draw() {
+      var v = view();
+      var rows = filtered();
+      var pages = Math.max(1, Math.ceil(rows.length / st.size));
+      if (st.page > pages) st.page = pages;
+      var shown = rows.slice((st.page - 1) * st.size, st.page * st.size);
+      var tot = v.total || cfg.total;
+      var sum = $('[data-rec-summary]', root);
+      var totalHtml = '';
+      if (tot && rows.length) {
+        var s = rows.reduce(function (a, r) { return a + (r.st === 'no' ? 0 : r[tot.field]); }, 0);
+        totalHtml = '<span class="flex items-center gap-2"><span class="text-text-mid" data-i18n="' + tot.key + '">' + esc(t(tot.key)) + '</span><b class="num text-base">' + (tot.signed ? signed(s) : '₩ ' + fmt(s)) + '</b></span>';
+      }
+      sum.innerHTML = '<span class="text-text-mid">' + txn('record.count', rows.length) + '</span>' + totalHtml;
+      var body = $('[data-rec-body]', root);
+      if (!rows.length) {
+        var filteredOut = st.start || st.end || st.type;
+        body.innerHTML = '<div class="flex flex-col items-center rounded-lg border border-dashed border-line-hi bg-bg-1 px-4 py-10 text-center">' +
+          '<img src="' + IMG + 'empty/cms_v7_IMG1278_empty-records.webp" alt="" width="400" height="400" loading="lazy" class="size-28" />' +
+          '<h2 class="mt-3 text-base font-extrabold" data-i18n="empty.recTitle">' + esc(t('empty.recTitle')) + '</h2>' +
+          '<p class="mt-1 max-w-sm text-sm text-text-mid" data-i18n="' + (filteredOut ? 'empty.recBodyFiltered' : 'empty.recBody') + '">' + esc(t(filteredOut ? 'empty.recBodyFiltered' : 'empty.recBody')) + '</p>' +
+          (filteredOut ? '<button type="button" data-rec-reset class="btn btn-dark mt-4">' + tx('record.clearFilter') + '</button>' : '') + '</div>';
+      } else {
+        var head = v.cols.map(function (c) { return '<th scope="col"' + (c.num || c.signed || c.progress ? ' class="r"' : '') + ' data-i18n="' + c.h + '">' + esc(t(c.h)) + '</th>'; }).join('');
+        var html = shown.map(function (r, ri) {
+          var rid = st.view + '-' + v.rows.indexOf(r);
+          var tds = v.cols.map(function (c, ci) {
+            var inner = cell(c, r, (v.filter || cfg.filter || {}).labels);
+            if (ci === 0 && r.parlay) {
+              var open = !!st.open[rid];
+              inner = '<span class="flex items-center gap-1.5">' + inner + '<button type="button" class="icon-btn size-7 border-0 bg-bg-3" data-rec-expand="' + rid + '" aria-expanded="' + open + '" aria-controls="' + uid + '-sub-' + rid + '" data-i18n-aria="record.parlayToggle" aria-label="' + esc(t('record.parlayToggle')) + '">' + icon('chev', 'size-3.5' + (open ? ' rotate-180' : '')) + '</button></span>';
+            }
+            return (ci === 0 ? '<th scope="row" class="text-left font-semibold">' : '<td class="' + (c.num || c.signed || c.progress ? 'r' : '') + (c.wrap ? ' wrap' : '') + '">') + inner + (ci === 0 ? '</th>' : '</td>');
+          }).join('');
+          var sub = '';
+          if (r.parlay) {
+            var p = r.parlay;
+            sub = '<tr class="sub" id="' + uid + '-sub-' + rid + '"' + (st.open[rid] ? '' : ' hidden') + '><td colspan="' + v.cols.length + '"><div class="p-2">' +
+              '<p class="mb-2 text-xs text-text-mid">' + tx(p.label) + ' · ' + tx('record.combinedOdds') + ' <b class="num text-gold-hi">' + p.odds + '</b></p>' +
+              '<div class="overflow-x-auto"><table><thead><tr>' + ['record.league', 'record.event', 'record.selection', 'record.odds', 'record.result', 'record.winLoss'].map(function (h, i) { return '<th scope="col"' + (i === 3 ? ' class="r"' : '') + ' data-i18n="' + h + '">' + esc(t(h)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+              p.legs.map(function (l) { return '<tr><td>' + tx(l[0]) + '</td><td>' + tx(l[1][0]) + ' vs ' + tx(l[1][1]) + '</td><td>' + tx(l[2]) + '</td><td class="r num">' + l[3] + '</td><td class="num">' + l[4] + '</td><td><span class="st st-ok">' + icon('check', 'size-3') + tx(l[5]) + '</span></td></tr>'; }).join('') +
+              '</tbody></table></div></div></td></tr>';
+          }
+          return '<tr>' + tds + '</tr>' + sub;
+        }).join('');
+        var foot = '';
+        if (v.foot || cfg.foot) {
+          foot = '<tfoot><tr>' + v.cols.map(function (c, ci) {
+            if (ci === 0) return '<th scope="row" class="text-left" data-i18n="record.subtotal">' + esc(t('record.subtotal')) + '</th>';
+            var s = rows.reduce(function (a, r) { return a + r[c.k]; }, 0);
+            return '<td class="r">' + (c.signed ? signed(s) : fmt(s)) + '</td>';
+          }).join('') + '</tr></tfoot>';
+        }
+        body.innerHTML = '<div class="rec-wrap" tabindex="0" role="region" aria-labelledby="' + uid + '-cap"><table class="rec"><caption id="' + uid + '-cap" class="sr-only">' + tx(cfg.views ? v.tab : cfg.title) + '</caption>' +
+          '<thead><tr>' + head + '</tr></thead><tbody>' + html + '</tbody>' + foot + '</table></div>';
+      }
+      var pager = $('[data-rec-pager]', root);
+      var btns = '';
+      for (var i = 1; i <= pages; i++) btns += '<button type="button" class="icon-btn num size-10 font-bold' + (i === st.page ? ' border-gold bg-bg-3 text-gold-hi' : '') + '" data-rec-page="' + i + '"' + (i === st.page ? ' aria-current="page"' : '') + '>' + i + '</button>';
+      pager.innerHTML = '<label class="flex items-center gap-2 text-sm text-text-mid"><span data-i18n="record.perPage">' + esc(t('record.perPage')) + '</span>' +
+        '<select data-rec-size class="field w-20 min-h-10 text-sm">' + [5, 10, 20].map(function (n) { return '<option' + (n === st.size ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
+        '<nav class="flex items-center gap-1.5" data-i18n-aria="record.pagination" aria-label="' + esc(t('record.pagination')) + '">' +
+        '<button type="button" class="icon-btn size-10" data-rec-page="' + (st.page - 1) + '"' + (st.page <= 1 ? ' disabled' : '') + ' data-i18n-aria="record.prevPage" aria-label="' + esc(t('record.prevPage')) + '">' + icon('left', 'size-4') + '</button>' + btns +
+        '<button type="button" class="icon-btn size-10" data-rec-page="' + (st.page + 1) + '"' + (st.page >= pages ? ' disabled' : '') + ' data-i18n-aria="record.nextPage" aria-label="' + esc(t('record.nextPage')) + '">' + icon('right', 'size-4') + '</button></nav>';
+    }
+    function reset() { st.start = st.end = st.type = ''; st.page = 1; form.reset(); setErr(''); drawTypeFilter(); draw(); }
+    function setErr(k) { var p = $('[data-rec-err]', root); p.textContent = k ? t(k) : ''; $$('input[type=date]', form).forEach(function (i) { i.setAttribute('aria-invalid', k ? 'true' : 'false'); }); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var s = form.start.value, en = form.end.value;
+      if (s && en && s > en) { setErr('record.errRange'); form.start.focus(); return; }
+      setErr('');
+      st.start = s; st.end = en; st.type = form.type ? form.type.value : ''; st.page = 1;
+      draw();
+    });
+    root.addEventListener('click', function (e) {
+      if (e.target.closest('[data-rec-reset]')) { reset(); return; }
+      var pg = e.target.closest('[data-rec-page]');
+      if (pg && !pg.disabled) { st.page = Number(pg.getAttribute('data-rec-page')); draw(); var cur = $('[data-rec-page][aria-current]', root); if (cur) cur.focus(); return; }
+      var ex = e.target.closest('[data-rec-expand]');
+      if (ex) { var id = ex.getAttribute('data-rec-expand'); st.open[id] = !st.open[id]; draw(); $('[data-rec-expand="' + id + '"]', root).focus(); return; }
+      var vt = e.target.closest('[data-rec-view]');
+      if (vt) { selectView(Number(vt.getAttribute('data-rec-view'))); }
+    });
+    root.addEventListener('keydown', function (e) {
+      var vt = e.target.closest('[data-rec-view]');
+      if (!vt || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      var n = (st.view + (e.key === 'ArrowRight' ? 1 : -1) + views.length) % views.length;
+      selectView(n);
+      $('[data-rec-view="' + n + '"]', root).focus();
+    });
+    function selectView(n) {
+      st.view = n; st.page = 1; st.type = '';
+      $$('[data-rec-view]', root).forEach(function (b, i) { b.setAttribute('aria-selected', String(i === n)); b.tabIndex = i === n ? 0 : -1; });
+      drawTypeFilter(); draw();
+    }
+    root.addEventListener('change', function (e) { if (e.target.matches('[data-rec-size]')) { st.size = Number(e.target.value); st.page = 1; draw(); $('[data-rec-size]', root).focus(); } });
+    document.addEventListener('v7:locale', function () { drawTypeFilter(); draw(); var p = $('[data-rec-err]', root); if (p.textContent) setErr('record.errRange'); });
+    drawTypeFilter();
+    draw();
+  }
+
+  var recReady = false;
+  function initRecords() {
+    if (!gate() || recReady) return;
+    recReady = true;
+    $$('[data-records]').forEach(function (root) { renderRecords(root, REC[root.getAttribute('data-records')]); });
+  }
+
+  /* ── 會員中心：最近交易沿用帳戶紀錄前四筆 ── */
+  function initAccount() {
+    if (!gate()) return;
+    var tb = $('[data-recent]');
+    if (tb) tb.innerHTML = REC.account.rows.map(function (r) {
+      return '<tr><th scope="row" class="text-left font-semibold">' + tx(r.type) + '</th><td class="num text-text-mid">' + r.time + '</td><td class="r">' + signed(r.amt) + '</td></tr>';
+    }).join('');
+    $$('[data-user-name]').forEach(function (el) { el.textContent = load('v7.nickname', USER.name); });
+    $$('[data-wd-bal]').forEach(function (el) { el.textContent = fmt(USER.balance); });
+  }
+
+  /* ── 個人資料：暱稱編輯（只存本機） ── */
+  var piReady = false;
+  function initPersonal() {
+    if (!gate() || piReady) return;
+    piReady = true;
+    var view = $('[data-pi-view]'), form = $('[data-pi-form]'), input = $('#pi-nick');
+    function show() { $('[data-pi-nickname]').textContent = load('v7.nickname', USER.name); }
+    show();
+    $('[data-pi-edit]').addEventListener('click', function () { view.hidden = true; form.hidden = false; input.value = load('v7.nickname', USER.name); input.focus(); });
+    $('[data-pi-cancel]').addEventListener('click', function () { form.hidden = true; view.hidden = false; setErr(form, 'pi-nick', ''); $('[data-pi-edit]').focus(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = input.value.trim();
+      if (!setErr(form, 'pi-nick', /^[A-Za-z0-9_]{3,16}$/.test(v) ? '' : 'pi.nickRule')) { input.focus(); return; }
+      save('v7.nickname', v);
+      show(); form.hidden = true; view.hidden = false; $('[data-pi-edit]').focus();
+      toast(t('pi.saved'));
+    });
+  }
+
+  /* ── 修改登入密碼（佔位：驗證後登出） ── */
+  var cpReady = false;
+  function initChangePassword() {
+    if (!gate() || cpReady) return;
+    cpReady = true;
+    var form = $('[data-cp-form]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var cur = $('#cp-cur').value, nw = $('#cp-new').value, cf = $('#cp-confirm').value;
+      var ok = setErr(form, 'cp-cur', cur ? '' : 'cp.errCurrent');
+      ok = setErr(form, 'cp-new', nw.length >= 5 && nw.length <= 16 ? (nw === cur ? 'cp.errSame' : '') : 'cp.errLength') && ok;
+      ok = setErr(form, 'cp-confirm', cf && cf === nw ? '' : 'cp.errMatch') && ok;
+      if (!ok) { var bad = $('[aria-invalid="true"]', form); if (bad) bad.focus(); return; }
+      var btn = $('[type=submit]', form);
+      btn.disabled = true;
       setTimeout(function () {
-        d.removeAttribute('data-busy');
-        d.close();
-        $('[data-dep-form]').hidden = true;
-        var done = $('[data-dep-done]');
-        done.hidden = false;
-        $('[data-done-amount]').textContent = '₩ ' + o.amount;
-        $('h2', done).focus();
-      }, 900);
+        btn.disabled = false;
+        form.reset();
+        save('v7.auth', '');
+        refreshAuth();
+        toast(t('cp.done'));
+      }, 600);
     });
-    d.showModal();
   }
-  function row(k, v) { return '<div class="flex justify-between gap-4"><dt class="text-text-dim" data-i18n="' + k + '">' + t(k) + '</dt><dd class="m-0 text-right font-semibold">' + v + '</dd></div>'; }
 
-  /* ── 會員中心 ── */
-  function initAccount() { gate(); }
+  /* ── 推薦中心：推薦碼 4–12 位英數（只存本機）、複製連結 ── */
+  var RF_BASE = 'https://www.100.gg/?partnercode=';
+  var rfReady = false;
+  function initReferral() {
+    if (!gate() || rfReady) return;
+    rfReady = true;
+    var code = load('v7.referral', 'pro003');
+    var inp = $('#rf-code'), link = $('#rf-link'), sv = $('[data-rf-save]'), cp = $('[data-rf-copy]'), er = $('#rf-code-err');
+    inp.value = code; link.value = RF_BASE + code;
+    function sync() {
+      var v = inp.value.trim(), valid = /^[A-Za-z0-9]{4,12}$/.test(v);
+      inp.setAttribute('aria-invalid', String(!valid && v !== ''));
+      er.textContent = valid || v === '' ? '' : t('referral.codeRule');
+      sv.disabled = !valid || v === code;
+    }
+    inp.addEventListener('input', sync);
+    sv.addEventListener('click', function () {
+      var v = inp.value.trim();
+      if (!/^[A-Za-z0-9]{4,12}$/.test(v)) return;
+      code = v; save('v7.referral', v); link.value = RF_BASE + v; sync();
+      toast(t('referral.saved'));
+    });
+    cp.addEventListener('click', function () {
+      var fallback = function () { link.select(); try { document.execCommand('copy'); } catch (err) { /* 舊瀏覽器 */ } };
+      try { var p = navigator.clipboard.writeText(link.value); if (p && p.catch) p.catch(fallback); } catch (e) { fallback(); }
+      toast(t('referral.copied'));
+    });
+    sync();
+    var root = $('[data-records]');
+    if (root) renderRecords(root, REC.friends);
+  }
 
   /* ── 全域事件 ── */
   function pageInit(again) {
     if (page === 'index.html') initHome(again);
     else if (page === 'hot-games.html') initHot(again);
     else if (page === 'deposit.html') initDeposit(again);
+    else if (page === 'withdrawal.html') initWithdrawal(again);
     else if (page === 'account.html') initAccount(again);
+    else if (page === 'personal-info.html') initPersonal(again);
+    else if (page === 'change-password.html') initChangePassword(again);
+    else if (page === 'referral.html') initReferral(again);
+    else if (page === 'security.html') gate();
+    else if ($('[data-records]')) initRecords(again);
   }
 
   document.addEventListener('click', function (e) {
@@ -586,7 +1200,23 @@
     var c = e.target.closest('[data-close]');
     if (c) { var d = c.closest('dialog'); if (d) d.close(); return; }
     if (e.target.closest('[data-logout]')) { save('v7.auth', ''); refreshAuth(); return; }
+    if (e.target.closest('[data-cs]')) { toast(t('cs.mock')); return; }
+    if (e.target.closest('[data-bell]')) { toast(t('ui.noNotice')); return; }
+    if (e.target.closest('[data-mock]')) { toast(t('ui.mockAction')); return; }
     if (e.target.closest('[data-dep-again]')) { $('[data-dep-done]').hidden = true; $('[data-dep-form]').hidden = false; $('#dep-amount').focus(); return; }
+    var ng = e.target.closest('[data-nav-group]');
+    if (ng) {
+      var gid = ng.getAttribute('data-nav-group');
+      var open = ng.getAttribute('aria-expanded') !== 'true';
+      var closed = loadJSON('v7.navClosed', []).filter(function (x) { return x !== gid; });
+      if (!open) closed.push(gid);
+      save('v7.navClosed', JSON.stringify(closed));
+      $$('[data-nav-group="' + gid + '"]').forEach(function (b) {
+        b.setAttribute('aria-expanded', String(open));
+        document.getElementById(b.getAttribute('aria-controls')).classList.toggle('closed', !open);
+      });
+      return;
+    }
     var sk = e.target.closest('[data-skin-toggle]');
     if (sk) {
       var next = load('v7.skin', 'amber') === 'jade' ? 'amber' : 'jade';
@@ -603,8 +1233,20 @@
   document.addEventListener('change', function (e) {
     if (e.target.matches('[data-locale]')) {
       I.set(e.target.value);
-      $$('[data-locale]').forEach(function (s) { s.value = e.target.value; });
+      var inSide = !!e.target.closest('#v7-sidebar');
+      var dr = document.getElementById('v7-drawer');
+      renderShell();
+      if (dr && dr.open) { dr.innerHTML = '<div class="absolute right-2 top-2">' + closeBtn() + '</div>' + sidebarInner('dr'); var s = $('[data-locale]', dr); if (s) s.focus(); }
+      I.apply();
+      if (inSide) $('#v7-sidebar [data-locale]').focus();
     }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
+    var s = $('[data-top-search]');
+    if (s && s.offsetParent) { e.preventDefault(); s.focus(); }
   });
 
   renderShell();

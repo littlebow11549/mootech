@@ -1,6 +1,7 @@
-/* v7「午夜鈔紋」。raw token 在 v7/site/assets/css/tokens.css（含 skin 覆寫），
+/* v7 方向 A「深色產品」。raw token 在 v7/site/assets/css/tokens.css（含 skin 覆寫），
    這裡只把它們對應成 Tailwind 的 --color-* 等 theme token；元件 class 在
-   components.css。間距一律用 Tailwind 預設刻度。 */
+   components.css。間距一律用 Tailwind 預設刻度。
+   斷點：dt = 861px 起顯示左側欄（≤860px 改底部 tabbar），wide = 1101px 起多欄。 */
 @layer theme, base, legacy, components, utilities;
 @import 'tailwindcss' source(none);
 @source '../../v7/site/*.html';
@@ -9,30 +10,38 @@
 @import '../../v7/site/assets/css/components.css' layer(components);
 
 @theme static {
+  --breakpoint-dt: 53.8125rem;
+  --breakpoint-wide: 68.8125rem;
   --font-sans: system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans KR', 'Noto Sans Thai', sans-serif;
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Noto Serif TC', 'Songti TC', 'Noto Serif KR', 'Noto Serif Thai', serif;
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 16px;
-  --shadow-cast: var(--shadow-cast);
-  --shadow-contact: var(--shadow-contact);
+  --radius-lg: 14px;
+  --shadow-pop: var(--shadow-pop);
 
-  --color-ink-0: var(--ink-0);
-  --color-ink-1: var(--ink-1);
-  --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
+  --color-bg-0: var(--bg-0);
+  --color-bg-1: var(--bg-1);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-bg-4: var(--bg-4);
   --color-line: var(--line);
   --color-line-hi: var(--line-hi);
-  --color-gold: var(--gold);
-  --color-gold-hi: var(--gold-hi);
-  --color-gold-deep: var(--gold-deep);
-  --color-on-gold: var(--on-gold);
-  --color-verdigris: var(--verdigris);
-  --color-verdigris-ink: var(--verdigris-ink);
-  --color-alert: var(--alert);
   --color-text: var(--text);
   --color-text-mid: var(--text-mid);
   --color-text-dim: var(--text-dim);
+  --color-gold: var(--gold);
+  --color-gold-hi: var(--gold-hi);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-ink: var(--gold-ink);
+  --color-win: var(--win);
+  --color-win-bg: var(--win-bg);
+  --color-win-line: var(--win-line);
+  --color-on-win: var(--on-win);
+  --color-loss: var(--loss);
+  --color-loss-bg: var(--loss-bg);
+  --color-live: var(--live);
+  --color-on-live: var(--on-live);
+  --color-info: var(--info);
+  --color-scrim: var(--scrim);
 }
 
 @layer base {
@@ -40,11 +49,11 @@
   html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
   html, body { margin: 0; overflow-x: clip; }
   body {
-    background: var(--ink-1);
+    background: var(--bg-0);
     color: var(--text);
     font-family: var(--font-sans);
-    font-size: 15px;
-    line-height: 1.55;
+    font-size: 14px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     min-height: 100svh;
   }
@@ -52,8 +61,8 @@
   :lang(th) [class*="tracking-"] { letter-spacing: 0 !important; }
   :lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
   html { scroll-padding-top: calc(var(--header-h) + 8px); }
-  @media (max-width: 1023.98px) {
-    html { scroll-padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 16px); }
+  @media (max-width: 860px) {
+    html { scroll-padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 16px); }
   }
   h1, h2, h3 { text-wrap: balance; margin: 0; }
   p { text-wrap: pretty; margin: 0; }
