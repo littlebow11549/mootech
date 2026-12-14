@@ -124,6 +124,8 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 
 ## 工作紀錄／下一步
 
+**2026-12-14｜部門技能前查**　先讀[共同工單與技能檢查](MODULAR_WORKFLOW.md#skill-check)，再按第 7 節選用本案指引。中央統籌、文件維護與品質複核依序處理。此次只整理開工入口和分工文件，依現有規格核對差異、連結、技能對應及工單欄位，未變更程式、素材或發布設定，未做產品實機驗收。下一張工單從技能前查開始。基準 `main@41de5585ab`，本次文件提交見本檔 Git 紀錄。
+
 - 2026-11-23：前台各版本新增「商城」（盲盒購買頁）＋左側選單入口。分支 `claude/hopeful-galileo-kxt06l`，並已推 `main`。
   - 範圍：v1.5／v2／v3／v4／v5／v6 的 `site/` 皆新增 `mall.html` 與左側 menu 的 Mall 項目；v2 另補 `site-mobile/mall.html`＋手機選單（v2 site/ 會把手機 UA 轉址到 site-mobile，故需對應頁）。v3 site/ 無手機轉址（響應式），v4/v5/v6 無 site-mobile，故不另做。
   - 每版依自身設計系統與 token 製作：v2（win100 MEMBER_NAV＋data.js i18n）、v4 金／v5 橘（site.js MEMBER_NAV＋i18n.js，data-i18n）、v6（每頁烘焙 v6-sidebar 連結＋i18n.js）、v3（新 `assets/css/mall.css` 用 v3 token＋每頁 sb-item＋巢狀 t.nav.* i18n）、v1.5（JS user-sidebar Event 群組＋pointmall.svg＋扁平 nav.* i18n）。

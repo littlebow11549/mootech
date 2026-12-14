@@ -38,6 +38,7 @@ Informatica-Administrator（各 repo 都有 `docs/DEPARTMENTS.md`，共用規則
    | 模組 | 名稱與範圍 |
    | 負責部門 | 主責＋協作 |
    | 輸入 | 依據的原話、token、既有頁面、素材 |
+   | 技能前查 | 每次進入部門，先依[共用檢查與本案對照](../MODULAR_WORKFLOW.md#skill-check)記錄可用性、採用步驟或替代方式。交件附實際使用證據 |
    | 產出 | 檔案、畫面 |
    | 驗收條件 | 寬度、語系、skin、互動點、效能數字 |
    | 狀態 | 待辦／製作中／待驗收／通過／退回 |
