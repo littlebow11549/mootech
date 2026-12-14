@@ -31,7 +31,7 @@
 | ☑ | C07 | pack-back | 512×768 | `assets/3d/textures/card_pack_3D001_pack-back.webp` | afcb737 | ☐ | P0 |
 | ☑ | C08 | pack-crimp | 512×64 | `assets/3d/textures/card_pack_3D003_pack-crimp.webp` | afcb737 | ☐ | P0 |
 | ☑ | C09 | btn-primary | 900×270 | `assets/images/ui/card_pack_IMG015_btn-primary.webp` | afcb737 | ☐ | P0 |
-| ☑ | C10 | pack-front-1 | 512×768 | `assets/3d/textures/card_pack_3D004_pack-front-1.webp` | afcb737 | ☐ | P1 |
+| ☑ | C10 | pack-front-1 | 512×768 | `assets/3d/textures/card_pack_3D004_pack-front-1.webp` | 2042b08 | ☐ | P1 |
 | ☑ | C11 | pack-front-2 | 512×768 | `assets/3d/textures/card_pack_3D005_pack-front-2.webp` | afcb737 | ☐ | P1 |
 | ☑ | C12 | pack-front-3 | 512×768 | `assets/3d/textures/card_pack_3D006_pack-front-3.webp` | afcb737 | ☐ | P1 |
 | ☑ | C13 | reward-back | 600×900 | `assets/images/reveal/card_pack_IMG003_reward-back.webp` | afcb737 | ☐ | P1 |
@@ -67,7 +67,7 @@
 | ☐ | C38 | 音效 reveal：揭曉提示音（約 0.6 秒，程式依稀有度提高音高） | 已淘汰（暫緩：歷史見 Git 00789f8） | `git:00789f8` | | ☐ | P3 |
 | ☑ | C39 | 音效 reward：全部揭曉（約 1 秒） | 選配 | `assets/sounds/card_pack_SFX009_reward.mp3` | afcb737 | ☐ | P3 |
 | ☑ | C40 | 主標可編輯原始檔（三語）連結或檔案說明 | （人工） | `source/images/card_pack_SRC006_title/README.md` | afcb737 | ☐ | P3 |
-| ☑ | C41 | `assets/js/config.js` 圖片路徑改成實際交付的檔名，頁面無破圖 | — | `assets/js/config.js` | afcb737 | ☐ | P2 |
+| ☑ | C41 | `assets/js/config.js` 圖片路徑改成實際交付的檔名，頁面無破圖 | — | `assets/js/config.js` | 2042b08 | ☐ | P2 |
 
 ## C. 吉祥物動態（暫緩：目前頁面不放，先不要做）
 
@@ -149,13 +149,13 @@ footer-deco 與前版 UI 圖片留存交付紀錄；目前頁面由各主題 CSS
 | ☑ | C72 | panel-frame | 768×768 | `assets/images/ui/card_pack_IMG021_panel-frame.webp` | afcb737 | ☐ | P1 |
 | ☑ | C73 | star-glint | 192×192 | `assets/effects/card_pack_VFX004_star-glint.webp` | afcb737 | ☐ | P1 |
 | ☑ | C74 | tool-medallion | 160×160 | `assets/images/ui/card_pack_IMG024_tool-medallion.webp` | afcb737 | ☐ | P1 |
-| ☑ | C75 | pack-contents-refined-original | （人工） | `source/3d/card_pack_SRC001_3d/pack-contents-refined-original.png` | afcb737 | ☐ | P1 |
+| ☑ | C75 | pack-contents-refined-original | （人工） | `source/3d/card_pack_SRC001_3d/pack-contents-refined-original.png` | 2042b08 | ☐ | P1 |
 | ☑ | C76 | pack-crimp-refined-original | （人工） | `source/3d/card_pack_SRC001_3d/pack-crimp-refined-original.png` | afcb737 | ☐ | P1 |
 | ☐ | C77 | bgm-score | 已淘汰（暫緩：歷史見 Git 00789f8） | `git:00789f8` | | ☐ | P1 |
 | ☐ | C78 | bgm | 已淘汰（暫緩：歷史見 Git 00789f8） | `git:00789f8` | | ☐ | P1 |
 | ☐ | C79 | loudness | 已淘汰（暫緩：歷史見 Git 00789f8） | `git:00789f8` | | ☐ | P1 |
 | ☐ | C80 | soundfont-copyright | 已淘汰（暫緩：歷史見 Git 00789f8） | `git:00789f8` | | ☐ | P1 |
-| ☑ | C81 | reward-back-refined-original | （人工） | `source/images/card_pack_SRC003_reveal/reward-back-refined-original.png` | afcb737 | ☐ | P1 |
+| ☑ | C81 | reward-back-refined-original | （人工） | `source/images/card_pack_SRC003_reveal/reward-back-refined-original.png` | 2042b08 | ☐ | P1 |
 | ☑ | C82 | panel-frame-refined-original | （人工） | `source/images/card_pack_SRC007_ui/panel-frame-refined-original.png` | afcb737 | ☐ | P1 |
 | ☑ | C83 | period-badge-refined-original | （人工） | `source/images/card_pack_SRC007_ui/period-badge-refined-original.png` | afcb737 | ☐ | P1 |
 | ☑ | C84 | star-glint-refined-original | （人工） | `source/images/card_pack_SRC007_ui/star-glint-refined-original.png` | afcb737 | ☐ | P1 |
@@ -182,13 +182,13 @@ footer-deco 與前版 UI 圖片留存交付紀錄；目前頁面由各主題 CSS
 
 | 提交 | ID | 圖片槽 | 尺寸 | 交付路徑 | commit | 審核 | 優先級 |
 |---|---|---|---|---|---|---|---|
-| ☑ | C75 | 隱藏包裝正面 | 512×768 | `assets/3d/textures/card_pack_3D008_secret-pack.webp` | afcb737 | ☐ | P3 |
+| ☑ | C75 | 隱藏包裝正面 | 512×768 | `assets/3d/textures/card_pack_3D008_secret-pack.webp` | 2042b08 | ☐ | P3 |
 | ☑ | C76 | 隱藏包裝側面 | 128×512 | `assets/3d/textures/card_pack_3D009_secret-side.webp` | afcb737 | ☐ | P3 |
 | ☑ | C77 | 隱藏卡背 | 600×900 | `assets/images/reveal/card_pack_IMG005_secret-back.webp` | afcb737 | ☐ | P3 |
 | ☑ | C78 | 隱藏卡正面 | 600×900 | `assets/images/reveal/card_pack_IMG006_secret-front.webp` | afcb737 | ☐ | P3 |
 | ☐ | C79 | 鋁箔撕裂音效 | 已淘汰（暫緩：歷史見 Git 00789f8） | `git:00789f8` | | ☐ | P3 |
 | ☑ | C80 | 隱藏提示音效 | （人工） | `assets/sounds/card_pack_SFX010_secret.mp3` | afcb737 | ☐ | P3 |
-| ☑ | C81 | secret-pack 原稿 | （人工） | `source/images/card_pack_SRC005_secret/secret-pack-original.png` | afcb737 | ☐ | P3 |
+| ☑ | C81 | secret-pack 原稿 | （人工） | `source/images/card_pack_SRC005_secret/secret-pack-original.png` | 2042b08 | ☐ | P3 |
 | ☑ | C82 | secret-back 原稿 | （人工） | `source/images/card_pack_SRC005_secret/secret-back-original.png` | afcb737 | ☐ | P3 |
 | ☑ | C83 | secret-front 原稿 | （人工） | `source/images/card_pack_SRC005_secret/secret-front-original.png` | afcb737 | ☐ | P3 |
 
