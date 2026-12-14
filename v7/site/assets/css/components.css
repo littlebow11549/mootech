@@ -156,8 +156,9 @@
 .marquee-track { display: flex; width: max-content; animation: v7-marquee 48s linear infinite; }
 .marquee[data-paused] .marquee-track { animation-play-state: paused; }
 @keyframes v7-marquee { to { transform: translateX(-50%); } }
+/* Thai login label is too wide for both header buttons at phone width; register stays in the drawer. */
+@media (max-width: 639.98px) { :lang(th) .v7-compact-register { display: none; } }
 @media (prefers-reduced-motion: reduce) {
-  [data-marquee-toggle] { display: none; }
   .marquee { overflow-x: auto; }
   .marquee-track { animation: none; }
 }

@@ -102,7 +102,7 @@
     }
     return '<div class="flex gap-2' + (compact ? '' : ' w-full') + '">' +
       '<button type="button" data-open-login class="' + (compact ? '' : 'flex-1 ') + 'min-h-11 whitespace-nowrap rounded-md border border-line-hi px-3 text-sm font-semibold text-text hover:border-gold sm:px-4" data-i18n="auth.login">' + t('auth.login') + '</button>' +
-      '<button type="button" data-open-login class="' + (compact ? 'hidden sm:block ' : 'flex-1 ') + 'min-h-11 whitespace-nowrap rounded-md bg-gold px-4 text-sm font-bold text-on-gold hover:bg-gold-hi" data-i18n="auth.register">' + t('auth.register') + '</button></div>';
+      '<button type="button" data-open-login class="' + (compact ? 'v7-compact-register ' : 'flex-1 ') + 'min-h-11 whitespace-nowrap rounded-md bg-gold px-4 text-sm font-bold text-on-gold hover:bg-gold-hi" data-i18n="auth.register">' + t('auth.register') + '</button></div>';
   }
 
   function compactAuth() {
@@ -206,7 +206,7 @@
       d.id = id;
       d.className = 'v7-dialog ' + cls;
       document.body.appendChild(d);
-      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+      d.addEventListener('click', function (e) { if (e.target === d && !d.hasAttribute('data-busy')) d.close(); });
     }
     d.innerHTML = inner;
     return d;
@@ -538,14 +538,20 @@
       '<button type="button" data-close autofocus class="min-h-12 flex-1 rounded-md border border-line-hi font-semibold" data-i18n="dep.back">' + t('dep.back') + '</button>' +
       '<button type="button" data-send class="min-h-12 flex-1 rounded-md bg-gold font-bold text-on-gold hover:bg-gold-hi disabled:opacity-60" data-i18n="dep.send">' + t('dep.send') + '</button></div></div>');
     var send = $('[data-send]', d);
-    d.oncancel = function (e) { if (send.disabled) e.preventDefault(); };
+    d.removeAttribute('data-busy');
+    d.oncancel = function (e) { if (d.hasAttribute('data-busy')) e.preventDefault(); };
+    d.onkeydown = function (e) { if (e.key === 'Escape' && d.hasAttribute('data-busy')) e.preventDefault(); };
+    // Chrome's close watcher makes a repeated Esc cancel non-cancelable; reopen until the send settles.
+    d.onclose = function () { if (d.hasAttribute('data-busy')) d.showModal(); };
     send.addEventListener('click', function () {
       if (send.disabled) return;
       send.disabled = true;
+      d.setAttribute('data-busy', '');
       $('[data-close]', d).disabled = true;
       send.setAttribute('data-i18n', 'dep.sending');
       send.textContent = t('dep.sending');
       setTimeout(function () {
+        d.removeAttribute('data-busy');
         d.close();
         $('[data-dep-form]').hidden = true;
         var done = $('[data-dep-done]');
