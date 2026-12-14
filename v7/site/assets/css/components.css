@@ -82,16 +82,16 @@
   aspect-ratio: 1;
   background: var(--g-color, var(--gold));
   opacity: var(--g-opacity, 0.16);
-  -webkit-mask: url("../images/v7-pattern-rosette.svg") center / contain no-repeat;
-  mask: url("../images/v7-pattern-rosette.svg") center / contain no-repeat;
+  -webkit-mask: url("../images/pattern/cms_v7_IMG1205_guilloche-rosette.svg") center / contain no-repeat;
+  mask: url("../images/pattern/cms_v7_IMG1205_guilloche-rosette.svg") center / contain no-repeat;
   pointer-events: none;
 }
 /* 波浪帶：預設一條橫帶；.wave-field 鋪滿整張卡當底紋（鈔票底紋的密度）。 */
 .wave-band, .wave-field {
   background: var(--wave-color, var(--gold));
   opacity: var(--wave-opacity, 0.35);
-  -webkit-mask: url("../images/v7-pattern-wave.svg") 0 50% / auto 100% repeat-x;
-  mask: url("../images/v7-pattern-wave.svg") 0 50% / auto 100% repeat-x;
+  -webkit-mask: url("../images/pattern/cms_v7_IMG1206_guilloche-wave-band.svg") 0 50% / auto 100% repeat-x;
+  mask: url("../images/pattern/cms_v7_IMG1206_guilloche-wave-band.svg") 0 50% / auto 100% repeat-x;
   pointer-events: none;
 }
 .wave-field {

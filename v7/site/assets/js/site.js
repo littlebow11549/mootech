@@ -278,6 +278,11 @@
     el._t = setTimeout(function () { el.hidden = true; }, 3200);
   }
 
+  function artSrc(img) {
+    var m = /^game-(\d\d)$/.exec(img);
+    return m ? 'assets/images/games/cms_v7_IMG' + (1234 + +m[1]) + '_game-cover-' + m[1] + '.webp' : 'assets/mock/' + img + '.webp';
+  }
+
   /* ── 遊戲票券 ── */
   function gameTicket(g, size) {
     var fav = favs().indexOf(g.id) >= 0;
@@ -285,7 +290,7 @@
     return '<article class="gtk tkt-lift ' + (size || '') + '" data-game="' + g.id + '">' +
       '<div class="tkt foil-edge flex h-full flex-col overflow-hidden rounded-lg" style="--tkt-y: calc(100% - 68px); --foil-fill: var(--ink-2)">' +
       '<div class="gtk-art relative aspect-[3/4] overflow-hidden bg-ink-3">' +
-      '<img src="assets/mock/' + g.img + '.webp" alt="" width="244" height="500" loading="lazy" class="size-full object-cover" />' +
+      '<img src="' + artSrc(g.img) + '" alt="" width="480" height="640" loading="lazy" class="size-full object-cover" />' +
       '<button type="button" data-fav="' + g.id + '" aria-pressed="' + fav + '" aria-label="' + esc(t(fav ? 'ui.unfav' : 'ui.fav')) + '" class="absolute right-0 top-0 grid size-11 place-items-center">' +
       '<span class="grid size-8 place-items-center rounded-full bg-ink-0/70 ' + (fav ? 'text-gold-hi' : 'text-text') + '">' +
       '<svg class="size-4" viewBox="0 0 24 24" fill="' + (fav ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">' + ICON.star + '</svg></span></button>' +
@@ -336,7 +341,7 @@
     if (mq && !again) {
       var items = WINS.map(function (w) {
         return '<li class="flex items-center gap-2 whitespace-nowrap pr-8 text-sm">' +
-          '<img src="assets/mock/' + w.img + '.webp" alt="" width="28" height="28" loading="lazy" class="size-7 rounded-sm object-cover" />' +
+          '<img src="' + artSrc(w.img) + '" alt="" width="28" height="28" loading="lazy" class="size-7 rounded-sm object-cover" />' +
           '<span class="font-semibold text-text">' + esc(w.game) + '</span><span class="text-text-dim">' + w.id + '</span>' +
           '<span class="font-display font-bold tabular-nums text-gold-hi">₩ ' + w.amt + '</span></li>';
       }).join('');
@@ -395,7 +400,7 @@
     if (tb && !again) {
       tb.innerHTML = WINS.map(function (w, i) {
         return '<tr class="border-t border-line"><td class="py-2.5 pr-3 font-display text-sm font-bold text-text-dim tabular-nums">' + (i + 1) + '</td>' +
-          '<td class="py-2.5 pr-3"><span class="flex items-center gap-2"><img src="assets/mock/' + w.img + '.webp" alt="" width="28" height="28" loading="lazy" class="size-7 rounded-sm object-cover" /><span class="truncate font-semibold">' + esc(w.game) + '</span></span></td>' +
+          '<td class="py-2.5 pr-3"><span class="flex items-center gap-2"><img src="' + artSrc(w.img) + '" alt="" width="28" height="28" loading="lazy" class="size-7 rounded-sm object-cover" /><span class="truncate font-semibold">' + esc(w.game) + '</span></span></td>' +
           '<td class="hidden py-2.5 pr-3 text-text-dim sm:table-cell">' + w.id + '</td>' +
           '<td class="py-2.5 text-right font-display font-bold tabular-nums text-gold-hi">₩ ' + w.amt + '</td></tr>';
       }).join('');
