@@ -1,5 +1,11 @@
 # cms_system — Codex／Claude 交接
 
+## 2026-12-14｜全 repo 共用模塊式開發方式
+
+- 新增 `MODULAR_WORKFLOW.md`（四個 repo 共用：中央、模塊部門、總監、品質複核、四個時期、閘門）；最後一節對照本 repo：沿用 `docs/DEPARTMENTS.md` 六部門，部門與總監為同一對話內的角色，不違反鐵則 2。
+- `docs/DEPARTMENTS.md` 補「總監審核與四個時期」；`CLAUDE.md`、`AGENTS.md` 開頭加入口連結。
+- 純文件改動，未跑建置與瀏覽器驗證。
+
 ## 2026-12-14｜跨 repo 模組分工開工規則
 
 - 下一個接手對話先讀 [AGENTS.md 的跨 repo 鐵則](AGENTS.md#跨-repo-開發鐵則中央模組分工與交接2026-12-14)與[部門分工](docs/DEPARTMENTS.md#轉盤活動與美術製作)。中央拆單並認領路徑；代表樣先驗，新設計先在原對話預覽，再量產、獨立複核和交接。

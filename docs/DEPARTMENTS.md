@@ -1,6 +1,6 @@
 # 部門分工制度（中央核心＋六部門）
 
-CLAUDE.md 鐵則 4 的細節。本制度適用 mootech-asia 的四個 repo：cms_system、mootech_website、bo_system、
+CLAUDE.md 鐵則 4 的細節，也是全 repo 共用 [模塊式開發方式](../MODULAR_WORKFLOW.md) 在本 repo 的具體版本。本制度適用 mootech-asia 的四個 repo：cms_system、mootech_website、bo_system、
 Informatica-Administrator（各 repo 都有 `docs/DEPARTMENTS.md`，共用規則相同，最後「本 repo 的部門對照」
 不同）。Claude、Codex、GPT 或任何新對話接手時都要先讀本檔。
 
@@ -63,6 +63,12 @@ Informatica-Administrator（各 repo 都有 `docs/DEPARTMENTS.md`，共用規則
 | ⑥ 品質驗收 | 獨立重驗從正常入口到結果，檢查規格與視覺、功能、效能；明列未驗項，不把模擬當實機。 |
 
 換主題先讀[美術對照與製作規格](EVENT_THEME_RESKIN.md)及該活動的 `SPEC_LOCK`（如有）。依序做基準對照、代表樣、總監審方向、原對話預覽、分批製作、部門自檢、QA 重驗、中央整合及使用者驗收。中央在 [HANDOFF.md](../HANDOFF.md) 留下工單入口與現有負責人。遇到其他對話已認領，不重工。靜態附同尺寸改前／改後；動態附原速短片。小修只開必要模組，新設計未驗收不上正式預設，不擅自多開代理或增加費用。
+
+## 總監審核與四個時期（依 MODULAR_WORKFLOW.md）
+
+- **總監**：新設計（活動主題、主視覺、元件造型、吉祥物動畫、介面美術）在 ⑥ 驗收與送使用者之前，由中央以總監角色審核：方向、系列一致、設定正確、實際尺寸可用、文字、禁止事項六項，逐張判「通過／小修／退回」並寫出要改的造型、結構或材質。依據為「主題美術與設計品質鐵則」與 `docs/EVENT_THEME_RESKIN.md`。使用者已認可的素材不判退回；總監通過不等於使用者驗收。
+- **確認期**：新活動、換主題、改版先用選擇題確認方向（第一個選項為建議）；已定案條件不重問。
+- **自我 QA 與優化**：交付前從使用者、美術、技術三角度重看並附證據；改外觀的走預覽，改方向的轉成選擇題。
 
 ## 小任務
 

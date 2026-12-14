@@ -1,5 +1,9 @@
 # Repository instructions
 
+## 模塊式開發方式（全 repo 共用，使用者 2026-12-14 指示）
+
+所有案件依 [MODULAR_WORKFLOW.md](MODULAR_WORKFLOW.md) 進行：中央（製作人）以選擇題確認方向、拆模組開工單 → 模塊部門製作與自檢 → 總監審視覺方向 → 品質複核獨立重驗 → 中央跑閘門、對照使用者原話驗收 → 更新交接。文件最後一節是本 repo 的部門、總監依據、閘門與發布對照。
+
 Read and follow `CLAUDE.md` before changing this repository. Its instructions apply to the entire repository, including the section **主題美術與設計品質鐵則（整個 repo 適用）**. Visual acceptance is separate from functional checks; use actual rendered sizes and visible motion evidence. For `event/` work, also read `.claude/skills/event-workflow/SKILL.md`.
 
 For every character or mascot animation task, read and follow `.claude/skills/character-motion-rabbit/SKILL.md`. Respect the current event’s production method. For Christmas Star anticipation, follow the user’s December 7 direction to use the original Rabbit whole-pose bidirectional optical-flow process. Use the verified Rabbit source for its historical workflow; do not substitute detached limb rigs or static-image micro-motion and claim the same process. Record native pose count separately from interpolated output frames.
