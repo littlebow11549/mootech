@@ -15,7 +15,7 @@
 
 | 單號 | 需求單 | 出現頁面 | 原稿張數 | 狀態 | 負責 | 正式交付路徑 |
 |---|---|---|---|---|---|---|
-| A1 | [首頁主視覺](v7-a1-home-hero.md) | 首頁 | 2（桌機、手機） | 製作中（桌機代表樣待審） | GPT（2026-12-14，A1） | `v7/site/assets/images/hero/` |
+| A1 | [首頁主視覺](v7-a1-home-hero.md) | 首頁 | 2（桌機、手機） | 已交付 | GPT（2026-12-14，A1） | `v7/site/assets/images/hero/` |
 | A2 | [guilloché 紋樣組](v7-a2-guilloche-patterns.md) | 首頁、會員中心、票根邊緣 | 3 | 待認領 | — | `v7/site/assets/images/pattern/` |
 | A3 | [首頁快捷圖示 8 個](v7-a3-quick-icons.md) | 首頁快捷列 | 8 | 待認領 | — | `v7/site/assets/images/icons/` |
 | A4 | [遊戲卡封面 12 張](v7-a4-game-covers.md) | 首頁、熱門遊戲 | 12 | 待認領 | — | `v7/site/assets/images/games/` |

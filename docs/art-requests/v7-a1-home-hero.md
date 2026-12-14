@@ -1,6 +1,6 @@
 # A1 首頁主視覺（桌機＋手機）
 
-- 狀態：**製作中**
+- 狀態：**已交付**
 - 負責：GPT（2026-12-14，A1）
 - 依據：[v7 中央工單](../modules/v7-redesign/README.md)「視覺語言四項」、首頁版面記憶點；交付規則見 [GPT 接手指南](../GPT_TAKEOVER.md)
 
@@ -104,7 +104,8 @@ hands, busy background in the text area, centered symmetrical poster layout
 
 | 日期 | 交付檔 | 分支／commit | 自檢 | 未驗證 | 收件結果 |
 |---|---|---|---|---|---|
-| 2026-12-14 | IMG1203 桌機代表樣，1536×1024 不透明 PNG | `art/v7-a1-hero-20261214` / `e95fd74` | 16:9 中央裁切、720×405 實看、文字區亮度通過 | 手機構圖、四語套頁、獨立 QA | 待中央審方向 |
+| 2026-12-14 | IMG1203 桌機代表樣，1536×1024 不透明 PNG | `art/v7-a1-hero-20261214` / `e95fd74` | 16:9 中央裁切、720×405 實看、文字區亮度通過 | 手機構圖、四語套頁、獨立 QA | 總監已准延伸手機版 |
+| 2026-12-14 | IMG1203 桌機＋IMG1204 手機兩份原稿 | `art/v7-a1-hero-20261214` / `ed2c343` | 兩組裁切、文字安全區、縮圖、試壓預算通過；總監成套審查通過 | 四語實際套頁、正式輸出與⑥獨立驗收 | 待④收件 |
 
 
 ### 2026-12-14 桌機代表樣自檢（指南 §6）
@@ -125,4 +126,23 @@ Midnight banknote style. Deep ink-navy heavy cotton paper (#0B0F19 to #202A44) w
 
 Produce one landscape 1536×1024 opaque 3:2 photographic still life, an art-directed macro product photograph of a bespoke paper edition. Camera in elevated three-quarter view. The entire still life is composed INSIDE the LEFT 54% of the canvas, with its visual center at 30% horizontally and 52% vertically. The right 40% must be absolutely calm nearly black midnight-navy matte paper, only barely perceptible grain, no props, no ornaments, no highlights. Keep upper and lower 80px free of important details. Keep generous clearance around the ENTIRE group: all props inside x=80..830 and y=180..845 on the 1536×1024 canvas. Leave dark open paper below the coins. On the left, a fan of FIVE classic WIDE LANDSCAPE admission ticket stubs, each approximately 2.6 times wider than tall, with a narrow detachable coupon at the RIGHT END. They are clearly oblong paper tickets, lightly fanned across the table, not upright tall cards. Each ticket has two obvious opposed semicircular die-cut notches in its long edges, one on top and one on bottom, both aligned at 76% of ticket width, connected by a vertical line of actual punched holes. Five distinct overlapping silhouettes. Fine linked engine-turned wave bands follow the silhouettes and visibly dip into the notches. Frontmost face has an abstract engine-turned oval mandorla composed of pure interwoven guilloche loops, not a botanical flower; leave a quiet clear area separating the mandorla from the stub. The pale champagne gilded deckle edge catches raking light. SIX thick amber-gold tokens with milled sides and engraved rosette faces in the foreground, including two leaning upright, quiet rich gold and realistic contact shadows. Behind, an oversized ghost impression of a guilloche rosette blind-stamped into the background, very low contrast, restricted to the left side. Absolutely no extraneous props. Negative: neon, glow, bloom, lens flare, glassmorphism, frosted glass, purple gradient, rainbow gradient, cyberpunk HUD, text, letters, numbers, typography, logo, brand mark, watermark, signature, currency symbol, real person, celebrity, photo portrait, real bank or casino emblem, payment brand, QR code, security seal, certification badge, flat clipart, cartoon sticker, chrome plastic, lowres, blurry, jpeg artifacts, casino chips with numbers, playing card letters, slot machine, dollar sign, euro sign, yen sign, bitcoin symbol, banknote portrait, face, hands, busy background in the text area, centered symmetrical poster layout.
 Composition correction to the attached sample: pull the camera BACK noticeably, reduce the physical footprint of this entire ticket-and-coin group by about one fifth, maintaining its center at x=450px, y=520px. The right edge of the nearest ticket must land at x=800px, just beyond the midpoint of the 1536px canvas, so there is a broad strip of quiet paper even BEFORE the right-side type area. Leave the right 45% uninterrupted dark paper, below #182036 brightness. Retain the aligned perforation, the crisp indented foil edge, and the same set of six rosette tokens. Native 1536×1024 landscape output.
+```
+
+
+### 2026-12-14 A1 成套交付
+
+- 用途：首頁首屏「近期最高派彩」旁的場景。總監核可桌機代表樣，依同組物件重構手機版；終審實看 328／390 px 與桌機 720×405，同意交 ④。
+- PASS（規格、路徑與透明）：手機原稿 `v7/source/images/hero/cms_v7_IMG1204_hero-mobile.png` 為 1024×1536、RGB 不透明，1,834,547 bytes。桌機原稿見上列 IMG1203。兩份均為原生 ImageGen PNG。
+- PASS（內容與系列）：票面無字、數字或商標；無人物、認證或貨幣符號。相同五張票與六枚金幣、墨紙、琥珀金色系、左上受光及右下陰影。
+- PASS（裁切、安全區與縮圖）：手機從原稿頂部取 1024×1280，票幣與陰影完整。780×975 WebP 試檔上方 40% 的最大 RGB 加權亮度為 10.80/255，低於 ink-2 的 31.89/255。328／360／390 px 均可辨認票根、金幣側壁；328 px 的最細打孔偏弱，④ 正式壓縮後再查。
+- PASS（容量與工作範圍）：桌機 1440×810 試檔 117,258 bytes，手機 780×975 試檔 62,446 bytes（均 quality 82）。此次提交原稿與交接文件。
+- 未驗證：目前首頁 figure 在手機隱藏，桌機圖採 object-cover 與 70% 水平錨點，標題與 CTA 在相鄰派彩卡。待②套入兩種構圖，⑥再於 360／390／1440 重驗四語；未發布。
+- 需要中央決定：無。④ 可收件、編碼及登錄。
+
+**手機 ImageGen 最終修訂提示詞**（以桌機為參考轉為直式，先調整底部裁切，再將背景花飾移出票面上方文字區）：
+
+```text
+Midnight banknote style. Deep ink-navy heavy cotton paper (#0B0F19 to #202A44) with hot-stamped amber gold foil (#E3AE4A, highlights #F5D488, shadows #9C6B1C). Intaglio engraving lines and guilloche security patterns like a premium banknote or theatre ticket. Single key light from the upper left: highlights on top and left edges, soft contact shadow to the lower right. Matte paper grain, crisp foil edges, print craftsmanship.
+
+Keep this composition, the tickets and coins EXACTLY here. One correction: fully eliminate the large embossed background rosette from the background above the ticket stack. Move that faint decorative paper embossing to the LOWER LEFT side of the pile, behind the upright coins at y=900..1000, peeking out beside the stack. The entire upper 38% of the 1024×1536 canvas must be perfectly calm nearly black matte ink paper #090d18 with very low amplitude paper grain and ZERO raised grooves or pattern. Nothing in this zone can be lighter than #182036. Maintain the portrait format, original bottom clearance, rich guilloche on ticket faces, five long tickets, two upright and four flat coins and the upper-left lighting on the objects. Negative: neon, glow, bloom, lens flare, glassmorphism, frosted glass, purple gradient, rainbow gradient, cyberpunk HUD, text, letters, numbers, typography, logo, brand mark, watermark, signature, currency symbol, real person, celebrity, photo portrait, real bank or casino emblem, payment brand, QR code, security seal, certification badge, flat clipart, cartoon sticker, chrome plastic, lowres, blurry, jpeg artifacts, casino chips with numbers, playing card letters, slot machine, dollar sign, euro sign, yen sign, bitcoin symbol, banknote portrait, face, hands, busy background in the text area, centered symmetrical poster layout.
 ```
