@@ -13,4 +13,4 @@
 
 ## 部門分工（必守）
 
-所有案件一律依 [部門分工制度](docs/DEPARTMENTS.md) 進行：中央核心拆模組、開工單、整合與回報，①設計系統 ②版面頁面 ③互動功能 ④美術（含交 GPT 生圖）⑤內容多語 ⑥品質驗收依工單分工；⑥ 獨立重驗前不得回報完成。四個 repo（cms_system、mootech_website、bo_system、Informatica-Administrator）規則相同。
+所有案件一律依 [部門分工制度](docs/DEPARTMENTS.md) 進行：中央核心拆模組、開工單、整合與回報，①設計系統 ②版面頁面 ③互動動效 ④美術（含交 GPT 生圖）⑤內容多語 ⑥品質驗收依工單分工；⑥ 獨立重驗前不得回報完成。四個 repo（cms_system、mootech_website、bo_system、Informatica-Administrator）規則相同。

@@ -88,7 +88,7 @@ python3 tools/assets.py check
 
 ## 工作紀錄／下一步
 
-- 2026-12-14／Claude：新增 `docs/DEPARTMENTS.md` 部門分工制度（中央核心＋①設計系統②版面頁面③互動功能④美術⑤內容多語⑥品質驗收），CLAUDE.md、AGENTS.md 加入必守說明；四個 repo 同步。純規則文件，未改 runtime。
+- 2026-12-14／Claude：新增 `docs/DEPARTMENTS.md` 部門分工制度（中央核心＋①設計系統②版面頁面③互動動效④美術⑤內容多語⑥品質驗收），CLAUDE.md、AGENTS.md 加入必守說明；四個 repo 同步。純規則文件，未改 runtime。
 
 - 2026-12-01／Claude：商城系統新增第二分頁「商城購買紀錄」（使用者截圖紅框位置，商城清單右側）。
   - 分支：`claude/quirky-lamport-fd7jel`（基準 `c6a39fe`，與預設分支 `claude/web-deployment-url-yvya4o` 相同）；僅改 `index.html`。
