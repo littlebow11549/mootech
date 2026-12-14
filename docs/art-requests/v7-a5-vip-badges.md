@@ -1,7 +1,7 @@
 # A5 VIP 等級徽章 5 階
 
-- 狀態：**待認領**
-- 負責：—
+- 狀態：**製作中**
+- 負責：GPT（2026-12-14，A2～A8）
 - 依據：[v7 中央工單](../modules/v7-redesign/README.md)（M6 會員中心、版面記憶點「VIP 進度是一個 guilloché 錶盤」）；交付規則見 [GPT 接手指南](../GPT_TAKEOVER.md)
 
 ## 用途與出現頁面
