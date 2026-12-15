@@ -723,10 +723,10 @@
   ];
   var VENDORS = 'EVO WE BG PP BBIN AB YB SA WM PT DG AG SG EZ VR GD JDB KM OG MG PGS JILI CQ9 HB RT NE PNG BNG SPG FC YGG FKG'.split(' ');
   var POPUPS = [
-    { id: 1, img: IMG + 'banner/cms_v7_IMG1282_cta-deposit.webp', w: 1200, h: 450 },
-    { id: 2, img: IMG + 'banner/cms_v7_IMG1281_cta-promo.webp', w: 1200, h: 450 },
-    { id: 3, img: coverN('04'), w: 480, h: 640 },
-    { id: 4, img: coverN('02'), w: 480, h: 640 }
+    { id: 1, img: IMG + 'tubi/cms_v7_IMG1432_desert-genie-gift.webp' },
+    { id: 2, img: IMG + 'tubi/cms_v7_IMG1451_christmas-wish.webp' },
+    { id: 3, img: IMG + 'tubi/cms_v7_IMG1431_cosmic-card-pack.webp' },
+    { id: 4, img: IMG + 'tubi/cms_v7_IMG1433_lucky-wheel.webp' }
   ];
   function homeExtras() {
     var pk = $('[data-poker]');
@@ -791,11 +791,11 @@
     var wide = matchMedia('(min-width: 768px)').matches;
     var total = queue.length;
     function card(p, i) {
-      return '<article data-pop="' + p.id + '" class="flex h-[min(520px,calc(100svh-48px))] min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-line-hi bg-bg-1 md:max-w-80">' +
+      return '<article data-pop="' + p.id + '" class="flex max-h-[min(560px,calc(100svh-48px))] min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-line-hi bg-bg-1 md:max-w-80">' +
         '<div class="flex flex-none items-center gap-2 border-b border-line py-1 pl-3.5 pr-1"><b class="text-sm font-extrabold text-gold-hi">Bet100</b>' +
         (wide ? '' : '<span class="num text-xs text-text-dim">' + (i + 1) + ' / ' + total + '</span>') +
         '<button type="button" data-pop-close class="icon-btn icon-btn-ghost ml-auto" data-i18n-aria="ui.close" aria-label="' + esc(t('ui.close')) + '">' + icon('x', 'size-5') + '</button></div>' +
-        '<a href="promotion.html" class="block flex-none" data-i18n-aria="popup.open" aria-label="' + esc(t('popup.open')) + '"><img src="' + p.img + '" alt="" width="' + p.w + '" height="' + p.h + '" class="h-36 w-full object-cover md:h-44" /></a>' +
+        '<a href="promotion.html" class="block flex-none" data-i18n-aria="popup.open" aria-label="' + esc(t('popup.open')) + '"><img src="' + p.img + '" alt="" width="1280" height="832" class="aspect-[1280/832] w-full object-cover" /></a>' +
         '<div class="min-h-0 flex-1 overflow-y-auto px-3.5 py-3"><h3 class="mb-1.5 text-sm font-extrabold" data-i18n="popup.t' + p.id + '">' + esc(t('popup.t' + p.id)) + '</h3>' +
         '<p class="whitespace-pre-line text-xs leading-relaxed text-text-mid" data-i18n="popup.b' + p.id + '">' + esc(t('popup.b' + p.id)) + '</p></div>' +
         '<label class="flex min-h-11 flex-none cursor-pointer items-center justify-center gap-2 border-t border-line px-3.5 text-xs text-text-mid"><input type="checkbox" data-pop-remember class="size-[18px] accent-(--gold)" />' + tx('popup.dontRemind') + '</label></article>';
