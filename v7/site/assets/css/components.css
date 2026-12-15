@@ -236,3 +236,29 @@ dialog.v7-drawer { transform: translateX(-16px); }
   #main[data-grid12] > [data-span="10"] { grid-column: span 10 / span 10; }
   #main[data-grid12] > [data-span="11"] { grid-column: span 11 / span 11; }
 }
+
+/* Tubi A10 art. Event art canvases are 1280×832 with a transparent 112px top band
+   (8.75% of width) where only Tubi's ears/head break out above the card edge. */
+.ev-card { margin-top: 8.75%; }
+.ev-art { position: relative; display: block; margin-top: -8.75%; aspect-ratio: 1280 / 832; }
+.ev-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 832' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1280v832H0z' fill='none'/%3E%3Crect width='1280' height='112'/%3E%3Crect y='112' width='1280' height='720' rx='52'/%3E%3Crect y='300' width='1280' height='532'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 832' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1280v832H0z' fill='none'/%3E%3Crect width='1280' height='112'/%3E%3Crect y='112' width='1280' height='720' rx='52'/%3E%3Crect y='300' width='1280' height='532'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.ev-card.lift:hover .ev-art img { filter: brightness(1.06); }
+
+.jp-hero > :not(.jp-tubi) { position: relative; z-index: 1; }
+.jp-hero .jp-tubi { position: absolute; z-index: 0; right: -9%; bottom: 128px; height: 46%; width: auto; pointer-events: none;
+  filter: drop-shadow(0 18px 30px rgb(0 0 0 / .45)); }
+.jp-hero > p:not(.jp-amt) { max-width: min(40ch, 62%) !important; }
+@media (min-width: 1024px) { .jp-hero .jp-tubi { right: -3%; bottom: 62px; height: 78%; } }
+
+.tubi-avatar { width: 48px; height: 48px; flex: none; border-radius: 999px; background: radial-gradient(circle at 50% 35%, var(--bg-3), var(--bg-1)); border: 1px solid var(--line-hi); object-fit: cover; }
+
+.auth-art { position: relative; height: 132px; overflow: hidden; border-bottom: 1px solid var(--line); }
+.auth-art-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+.auth-art-tubi { position: absolute; right: 12px; bottom: -6px; height: 150px; width: auto; }
+
+.rail-vip { position: relative; overflow: hidden; padding-top: 0; }
+.rail-vip-art { position: relative; display: block; height: 112px; margin: 0 -14px 12px; overflow: hidden; border-bottom: 1px solid var(--line); }
+.rail-vip-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rail-vip-tubi { position: absolute; right: 6px; bottom: -4px; height: 124px; width: auto; }

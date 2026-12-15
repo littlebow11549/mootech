@@ -43,12 +43,12 @@
   function gameById(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
 
   var EVENTS = [
-    { href: 'christmas-star.html', key: 'nav.ChristmasStar', img: '20261204_christmas_star/assets/images/share/christmas_star_IMG025_share-preview.jpg', badge: 'new', left: ['ev.leftTimes', 3], end: ['ev.endsOn', '12/31'] },
-    { href: 'sweet-kingdom.html', key: 'nav.SweetKingdom', img: '20261202_sweet_kingdom/assets/images/share/sweet_kingdom_IMG010_share-preview.jpg', badge: 'hot', left: ['ev.leftTimes', 2], end: ['ev.endsOn', '12/24'] },
-    { href: 'card-pack.html', key: 'nav.CardPack', img: '20261118_card_pack/assets/images/share/card_pack_IMG010_share-preview.jpg', left: ['ev.leftPacks', 5] },
-    { href: 'blind-box.html', key: 'nav.BlindBox', img: '20261118_blind_box/assets/images/share/blind_box_IMG012_share-preview.jpg', left: ['ev.leftBoxes', 1] },
-    { href: 'survival-spin.html', key: 'nav.SurvivalSpin', img: '20261111_survival_spin/assets/images/share/survival_spin_IMG024_share-preview.jpg', left: ['ev.leftSpins', 4] },
-    { href: 'lucky-wheel.html', key: 'nav.LuckyWheel', img: '20261111_lucky_wheel/assets/images/share/lucky_wheel_IMG025_share-preview.jpg', left: ['ev.leftSpins', 2] }
+    { href: 'christmas-star.html', art: 'cms_v7_IMG1451_christmas-wish.webp', key: 'nav.ChristmasStar', img: '20261204_christmas_star/assets/images/share/christmas_star_IMG025_share-preview.jpg', badge: 'new', left: ['ev.leftTimes', 3], end: ['ev.endsOn', '12/31'] },
+    { href: 'sweet-kingdom.html', art: 'cms_v7_IMG1435_sweet-kingdom.webp', key: 'nav.SweetKingdom', img: '20261202_sweet_kingdom/assets/images/share/sweet_kingdom_IMG010_share-preview.jpg', badge: 'hot', left: ['ev.leftTimes', 2], end: ['ev.endsOn', '12/24'] },
+    { href: 'card-pack.html', art: 'cms_v7_IMG1431_cosmic-card-pack.webp', key: 'nav.CardPack', img: '20261118_card_pack/assets/images/share/card_pack_IMG010_share-preview.jpg', left: ['ev.leftPacks', 5] },
+    { href: 'blind-box.html', art: 'cms_v7_IMG1432_desert-genie-gift.webp', key: 'nav.BlindBox', img: '20261118_blind_box/assets/images/share/blind_box_IMG012_share-preview.jpg', left: ['ev.leftBoxes', 1] },
+    { href: 'survival-spin.html', art: 'cms_v7_IMG1434_survival-spin.webp', key: 'nav.SurvivalSpin', img: '20261111_survival_spin/assets/images/share/survival_spin_IMG024_share-preview.jpg', left: ['ev.leftSpins', 4] },
+    { href: 'lucky-wheel.html', art: 'cms_v7_IMG1433_lucky-wheel.webp', key: 'nav.LuckyWheel', img: '20261111_lucky_wheel/assets/images/share/lucky_wheel_IMG025_share-preview.jpg', left: ['ev.leftSpins', 2] }
   ];
 
   /* ── 圖示（24 格線稿，currentColor） ── */
@@ -267,7 +267,8 @@
   }
 
   function rail() {
-    var vip = '<section class="rail-card"><div class="flex items-center gap-3"><img src="' + IMG + 'vip/cms_v7_IMG1261_vip-tier-3.webp" alt="" width="48" height="48" loading="lazy" class="size-12" />' +
+    var vip = '<section class="rail-card rail-vip"><span class="rail-vip-art" aria-hidden="true"><img src="' + IMG + 'tubi/cms_v7_IMG1447_vip-observatory.webp" alt="" width="1000" height="465" loading="lazy" class="rail-vip-bg" /><img src="' + IMG + 'tubi/cms_v7_IMG1445_vip-toast.webp" alt="" width="240" height="240" loading="lazy" class="rail-vip-tubi" /></span>' +
+      '<div class="flex items-center gap-3"><img src="' + IMG + 'vip/cms_v7_IMG1261_vip-tier-3.webp" alt="" width="48" height="48" loading="lazy" class="size-12" />' +
       '<div class="min-w-0 flex-1"><h2 class="mb-0">' + tx('vip.title') + '</h2><div class="bar my-2"><i style="width:64%"></i></div></div></div>' +
       '<p class="num m-0 text-xs text-text-dim">' + tx('vip.next') + '</p></section>';
     var evs = '<section class="rail-card"><h2>' + tx('rail.myEvents') + '<a class="text-xs font-bold text-text-mid hover:text-text" href="events.html">' + tx('ui.viewAll') + '</a></h2><ul class="rail-list">' +
@@ -356,6 +357,7 @@
     var reg = mode === 'register';
     var titleKey = reg ? 'auth.register' : 'auth.login';
     var d = dialog('v7-login', 'm-auto max-h-[calc(100svh-32px)] w-[min(400px,calc(100vw-32px))] overflow-y-auto rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
+      '<div class="auth-art" aria-hidden="true"><img src="' + IMG + 'tubi/cms_v7_IMG1446_login-airlock.webp" alt="" width="1000" height="466" class="auth-art-bg" /><img src="' + IMG + 'tubi/cms_v7_IMG1444_login-welcome.webp" alt="" width="360" height="280" class="auth-art-tubi" /></div>' +
       '<form method="dialog" novalidate class="p-6" data-auth-mode="' + (reg ? 'register' : 'login') + '">' +
       '<div class="mb-4 flex items-start justify-between gap-4"><div>' + logo('-ml-1.5 h-10') +
       '<h2 class="mt-2 text-xl font-extrabold" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</h2></div>' + closeBtn('-mr-2 -mt-2') + '</div>' +
@@ -644,9 +646,9 @@
   }
 
   function eventCard(e) {
-    var badge = e.badge ? '<span class="tag absolute left-2 top-2 ml-0 ' + (e.badge === 'new' ? 'tag-new' : 'tag-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '';
-    return '<a class="lift relative block overflow-hidden rounded-lg border border-line bg-bg-2" href="' + e.href + '">' + badge +
-      '<img src="../../event/' + e.img + '" alt="" width="1200" height="630" loading="lazy" class="aspect-[4/3] w-full object-cover" />' +
+    var badge = e.badge ? '<span class="tag absolute left-2 top-2 z-10 ml-0 ' + (e.badge === 'new' ? 'tag-new' : 'tag-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '';
+    return '<a class="lift ev-card relative block rounded-lg border border-line bg-bg-2" href="' + e.href + '">' +
+      '<span class="ev-art"><img src="' + IMG + 'tubi/' + e.art + '" alt="" width="1280" height="832" loading="lazy" /></span>' + badge +
       '<div class="px-3 pb-3 pt-2.5"><b class="block truncate" data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b>' +
       '<div class="mt-1 flex items-center justify-between gap-2 text-xs text-text-dim"><span class="num font-extrabold text-gold-hi">' + txn(e.left[0], e.left[1]) + '</span>' +
       (e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing')) + '</div></div></a>';
@@ -680,6 +682,7 @@
   ];
   var REVIEWS = [['reviews.r1', 'Sherry J.'], ['reviews.r2', 'Bashir B.'], ['reviews.r3', 'Kai S.'], ['reviews.r4', 'Carlita C.'], ['reviews.r5', 'Tim B.']];
   var EXPLORE = [['explore.e1', 'assets/mock/live-01.webp'], ['explore.e2', 'assets/mock/live-02.webp'], ['explore.e3', 'assets/mock/live-04.webp'], ['explore.e4', 'assets/mock/live-05.webp'], ['explore.e5', coverN('07')], ['explore.e6', coverN('01')]];
+  var AVATARS = ['glasses', 'peace', 'whistle', 'coins', 'surprise', 'wink', 'proud', 'crown'].map(function (n, i) { return IMG + 'tubi/cms_v7_IMG' + (1436 + i) + '_avatar-' + n + '.webp'; });
   var WINNERS = [
     ['Bryan F.', '$293,909', 'winners.casino', 'Live Blackjack - 777 Jackpot'],
     ['Michael W.', '$31,964', 'winners.poker', 'Super Saturday Series'],
@@ -720,9 +723,9 @@
         '<div class="game-info"><h3 class="text-sm font-extrabold leading-snug [overflow-wrap:anywhere]" data-i18n="' + x[0] + '">' + esc(t(x[0])) + '</h3></div></article>';
     }).join('');
     var wn = $('[data-winners]');
-    if (wn) wn.innerHTML = WINNERS.map(function (w) {
+    if (wn) wn.innerHTML = WINNERS.map(function (w, i) {
       return '<li class="flex min-w-0 flex-col gap-1 rounded-md border border-line bg-bg-1 px-3.5 py-3">' +
-        '<span class="text-xs font-bold text-text-mid">' + txn('winners.won', w[0]) + '</span>' +
+        '<span class="flex items-center gap-2.5 text-xs font-bold text-text-mid"><img src="' + AVATARS[i % AVATARS.length] + '" alt="" width="48" height="48" loading="lazy" class="tubi-avatar" />' + txn('winners.won', w[0]) + '</span>' +
         '<b class="num text-lg font-extrabold leading-tight text-gold-hi jp-amt">' + esc(w[1]) + '</b>' +
         '<span class="flex flex-wrap items-center gap-1.5 text-xs text-text-dim"><span class="tag ml-0">' + tx(w[2]) + '</span><span class="[overflow-wrap:anywhere]">' + esc(w[3]) + '</span></span></li>';
     }).join('');

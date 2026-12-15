@@ -90,21 +90,21 @@
 
 | PNG 原稿 | 畫布 | WebP 交付檔及像素 | WebP 容量 |
 |---|---|---|---:|
-| [IMG1403 宇宙魔幻卡包](../../v7/source/images/events/cms_v7_IMG1403_cosmic-card-pack.png) | 1600×1040 | [IMG1431](../../v7/source/images/a10-webp/cms_v7_IMG1431_cosmic-card-pack.webp) · 1280×832 | 86,134 B |
-| [IMG1404 沙漠精靈的贈禮](../../v7/source/images/events/cms_v7_IMG1404_desert-genie-gift.png) | 1600×1040 | [IMG1432](../../v7/source/images/a10-webp/cms_v7_IMG1432_desert-genie-gift.webp) · 1280×832 | 99,086 B |
-| [IMG1405 幸運轉盤](../../v7/source/images/events/cms_v7_IMG1405_lucky-wheel.png) | 1600×1040 | [IMG1433](../../v7/source/images/a10-webp/cms_v7_IMG1433_lucky-wheel.webp) · 1280×832 | 86,192 B |
-| [IMG1406 生存轉盤](../../v7/source/images/events/cms_v7_IMG1406_survival-spin.png) | 1600×1040 | [IMG1434](../../v7/source/images/a10-webp/cms_v7_IMG1434_survival-spin.webp) · 1280×832 | 82,176 B |
-| [IMG1407 甜點王國](../../v7/source/images/events/cms_v7_IMG1407_sweet-kingdom.png) | 1600×1040 | [IMG1435](../../v7/source/images/a10-webp/cms_v7_IMG1435_sweet-kingdom.webp) · 1280×832 | 105,620 B |
-| [IMG1411 墨鏡上推](../../v7/source/images/avatars/cms_v7_IMG1411_avatar-glasses.png) | 1024×1024 | [IMG1436](../../v7/source/images/a10-webp/cms_v7_IMG1436_avatar-glasses.webp) · 192×192 | 13,470 B |
-| [IMG1412 比 V](../../v7/source/images/avatars/cms_v7_IMG1412_avatar-peace.png) | 1024×1024 | [IMG1437](../../v7/source/images/a10-webp/cms_v7_IMG1437_avatar-peace.webp) · 192×192 | 13,764 B |
-| [IMG1413 吹口哨](../../v7/source/images/avatars/cms_v7_IMG1413_avatar-whistle.png) | 1024×1024 | [IMG1438](../../v7/source/images/a10-webp/cms_v7_IMG1438_avatar-whistle.webp) · 192×192 | 13,598 B |
-| [IMG1414 捧金幣](../../v7/source/images/avatars/cms_v7_IMG1414_avatar-coins.png) | 1024×1024 | [IMG1439](../../v7/source/images/a10-webp/cms_v7_IMG1439_avatar-coins.webp) · 192×192 | 13,300 B |
-| [IMG1415 驚喜挑眉](../../v7/source/images/avatars/cms_v7_IMG1415_avatar-surprise.png) | 1024×1024 | [IMG1440](../../v7/source/images/a10-webp/cms_v7_IMG1440_avatar-surprise.webp) · 192×192 | 13,468 B |
-| [IMG1416 會意眨眼](../../v7/source/images/avatars/cms_v7_IMG1416_avatar-wink.png) | 1024×1024 | [IMG1441](../../v7/source/images/a10-webp/cms_v7_IMG1441_avatar-wink.webp) · 192×192 | 13,920 B |
-| [IMG1417 得意叉腰](../../v7/source/images/avatars/cms_v7_IMG1417_avatar-proud.png) | 1024×1024 | [IMG1442](../../v7/source/images/a10-webp/cms_v7_IMG1442_avatar-proud.webp) · 192×192 | 13,390 B |
-| [IMG1418 戴王冠](../../v7/source/images/avatars/cms_v7_IMG1418_avatar-crown.png) | 1024×1024 | [IMG1443](../../v7/source/images/a10-webp/cms_v7_IMG1443_avatar-crown.webp) · 192×192 | 13,560 B |
-| [IMG1421 登入・揮手迎接](../../v7/source/images/login/cms_v7_IMG1421_login-welcome.png) | 900×700 | [IMG1444](../../v7/source/images/a10-webp/cms_v7_IMG1444_login-welcome.webp) · 360×280 | 27,958 B |
-| [IMG1422 VIP・舉杯致意](../../v7/source/images/vip/cms_v7_IMG1422_vip-toast.png) | 800×800 | [IMG1445](../../v7/source/images/a10-webp/cms_v7_IMG1445_vip-toast.webp) · 240×240 | 19,182 B |
+| [IMG1403 宇宙魔幻卡包](../../v7/source/images/events/cms_v7_IMG1403_cosmic-card-pack.png) | 1600×1040 | [IMG1431](../../v7/site/assets/images/tubi/cms_v7_IMG1431_cosmic-card-pack.webp) · 1280×832 | 86,134 B |
+| [IMG1404 沙漠精靈的贈禮](../../v7/source/images/events/cms_v7_IMG1404_desert-genie-gift.png) | 1600×1040 | [IMG1432](../../v7/site/assets/images/tubi/cms_v7_IMG1432_desert-genie-gift.webp) · 1280×832 | 99,086 B |
+| [IMG1405 幸運轉盤](../../v7/source/images/events/cms_v7_IMG1405_lucky-wheel.png) | 1600×1040 | [IMG1433](../../v7/site/assets/images/tubi/cms_v7_IMG1433_lucky-wheel.webp) · 1280×832 | 86,192 B |
+| [IMG1406 生存轉盤](../../v7/source/images/events/cms_v7_IMG1406_survival-spin.png) | 1600×1040 | [IMG1434](../../v7/site/assets/images/tubi/cms_v7_IMG1434_survival-spin.webp) · 1280×832 | 82,176 B |
+| [IMG1407 甜點王國](../../v7/source/images/events/cms_v7_IMG1407_sweet-kingdom.png) | 1600×1040 | [IMG1435](../../v7/site/assets/images/tubi/cms_v7_IMG1435_sweet-kingdom.webp) · 1280×832 | 105,620 B |
+| [IMG1411 墨鏡上推](../../v7/source/images/avatars/cms_v7_IMG1411_avatar-glasses.png) | 1024×1024 | [IMG1436](../../v7/site/assets/images/tubi/cms_v7_IMG1436_avatar-glasses.webp) · 192×192 | 13,470 B |
+| [IMG1412 比 V](../../v7/source/images/avatars/cms_v7_IMG1412_avatar-peace.png) | 1024×1024 | [IMG1437](../../v7/site/assets/images/tubi/cms_v7_IMG1437_avatar-peace.webp) · 192×192 | 13,764 B |
+| [IMG1413 吹口哨](../../v7/source/images/avatars/cms_v7_IMG1413_avatar-whistle.png) | 1024×1024 | [IMG1438](../../v7/site/assets/images/tubi/cms_v7_IMG1438_avatar-whistle.webp) · 192×192 | 13,598 B |
+| [IMG1414 捧金幣](../../v7/source/images/avatars/cms_v7_IMG1414_avatar-coins.png) | 1024×1024 | [IMG1439](../../v7/site/assets/images/tubi/cms_v7_IMG1439_avatar-coins.webp) · 192×192 | 13,300 B |
+| [IMG1415 驚喜挑眉](../../v7/source/images/avatars/cms_v7_IMG1415_avatar-surprise.png) | 1024×1024 | [IMG1440](../../v7/site/assets/images/tubi/cms_v7_IMG1440_avatar-surprise.webp) · 192×192 | 13,468 B |
+| [IMG1416 會意眨眼](../../v7/source/images/avatars/cms_v7_IMG1416_avatar-wink.png) | 1024×1024 | [IMG1441](../../v7/site/assets/images/tubi/cms_v7_IMG1441_avatar-wink.webp) · 192×192 | 13,920 B |
+| [IMG1417 得意叉腰](../../v7/source/images/avatars/cms_v7_IMG1417_avatar-proud.png) | 1024×1024 | [IMG1442](../../v7/site/assets/images/tubi/cms_v7_IMG1442_avatar-proud.webp) · 192×192 | 13,390 B |
+| [IMG1418 戴王冠](../../v7/source/images/avatars/cms_v7_IMG1418_avatar-crown.png) | 1024×1024 | [IMG1443](../../v7/site/assets/images/tubi/cms_v7_IMG1443_avatar-crown.webp) · 192×192 | 13,560 B |
+| [IMG1421 登入・揮手迎接](../../v7/source/images/login/cms_v7_IMG1421_login-welcome.png) | 900×700 | [IMG1444](../../v7/site/assets/images/tubi/cms_v7_IMG1444_login-welcome.webp) · 360×280 | 27,958 B |
+| [IMG1422 VIP・舉杯致意](../../v7/source/images/vip/cms_v7_IMG1422_vip-toast.png) | 800×800 | [IMG1445](../../v7/site/assets/images/tubi/cms_v7_IMG1445_vip-toast.webp) · 240×240 | 19,182 B |
 
 審查比較六張活動並排、48 px 的八顆頭像、登入與 VIP 元件，另於本機 v7 套用 390／1440 px 活動卡與登入視窗，1920 px 檢查實際顯示的 VIP 右欄。五張活動的下方 900 px 均完整不透明。壓縮檔與原稿的正式編號各自列管，交付圖與互動審圖頁均在設計分支。正式介面與發布另案處理。
 
@@ -116,8 +116,8 @@
 
 | 可重用場景 | PNG 原稿 | WebP |
 |---|---|---|
-| 登入氣閘艙 | [IMG1448 · 1838×856](../../v7/source/images/login/cms_v7_IMG1448_login-airlock.png) | [IMG1446 · 1000×466](../../v7/source/images/a10-webp/cms_v7_IMG1446_login-airlock.webp) |
-| VIP 觀星艙 | [IMG1449 · 1840×855](../../v7/source/images/vip/cms_v7_IMG1449_vip-observatory.png) | [IMG1447 · 1000×465](../../v7/source/images/a10-webp/cms_v7_IMG1447_vip-observatory.webp) |
+| 登入氣閘艙 | [IMG1448 · 1838×856](../../v7/source/images/login/cms_v7_IMG1448_login-airlock.png) | [IMG1446 · 1000×466](../../v7/site/assets/images/tubi/cms_v7_IMG1446_login-airlock.webp) |
+| VIP 觀星艙 | [IMG1449 · 1840×855](../../v7/source/images/vip/cms_v7_IMG1449_vip-observatory.png) | [IMG1447 · 1000×465](../../v7/site/assets/images/tubi/cms_v7_IMG1447_vip-observatory.webp) |
 
 
 ④已依本單交齊，總監核准十項。⑥在 390／1120 px 審圖頁實測鍵盤切換後的八張皆為 48×48，十份原稿連結有效。大獎表以兩組 48 px 顯示比對八款；吹口哨與眨眼縮小後主要靠頭部側轉和耳向辨識。登入以 390／1440 px 檢查揮手與搭窗框，VIP 以 1920 px 右欄檢查舉杯及等級資訊。獨立檢查交付包的十組角色 PNG／WebP 及兩組場景 PNG／WebP 與庫內一致。中央驗收後交使用者審圖，正式介面另案套用。
