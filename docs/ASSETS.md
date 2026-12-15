@@ -1284,6 +1284,10 @@
 | IMG1443 | A10 戴王冠，IMG1418 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1443_avatar-crown.webp](../v7/source/images/a10-webp/cms_v7_IMG1443_avatar-crown.webp) | 192×192；透明 | 標準前綴編號 |
 | IMG1444 | A10 登入・揮手迎接，IMG1421 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1444_login-welcome.webp](../v7/source/images/a10-webp/cms_v7_IMG1444_login-welcome.webp) | 360×280；透明 | 標準前綴編號 |
 | IMG1445 | A10 VIP・舉杯致意，IMG1422 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1445_vip-toast.webp](../v7/source/images/a10-webp/cms_v7_IMG1445_vip-toast.webp) | 240×240；透明 | 標準前綴編號 |
+| IMG1446 | A10 登入氣閘艙，獨立場景交付圖層（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1446_login-airlock.webp](../v7/source/images/a10-webp/cms_v7_IMG1446_login-airlock.webp) | 1000×466；不透明 | 標準前綴編號 |
+| IMG1447 | A10 VIP 觀星艙，獨立場景交付圖層（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1447_vip-observatory.webp](../v7/source/images/a10-webp/cms_v7_IMG1447_vip-observatory.webp) | 1000×465；不透明 | 標準前綴編號 |
+| IMG1448 | A10 登入氣閘艙，獨立場景原稿（source） | [v7/source/images/login/cms_v7_IMG1448_login-airlock.png](../v7/source/images/login/cms_v7_IMG1448_login-airlock.png) | 1838×856；不透明 | 標準前綴編號 |
+| IMG1449 | A10 VIP 觀星艙，獨立場景原稿（source） | [v7/source/images/vip/cms_v7_IMG1449_vip-observatory.png](../v7/source/images/vip/cms_v7_IMG1449_vip-observatory.png) | 1840×855；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 

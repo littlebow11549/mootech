@@ -86,13 +86,19 @@ const art = {
       "id": "1421",
       "name": "登入・揮手迎接",
       "webp": "../../../../v7/source/images/a10-webp/cms_v7_IMG1444_login-welcome.webp",
-      "png": "../../../../v7/source/images/login/cms_v7_IMG1421_login-welcome.png"
+      "png": "../../../../v7/source/images/login/cms_v7_IMG1421_login-welcome.png",
+      "scene": "../../../../v7/source/images/a10-webp/cms_v7_IMG1446_login-airlock.webp",
+      "role": "登入",
+      "action": "艙口迎接"
     },
     {
       "id": "1422",
       "name": "VIP・舉杯致意",
       "webp": "../../../../v7/source/images/a10-webp/cms_v7_IMG1445_vip-toast.webp",
-      "png": "../../../../v7/source/images/vip/cms_v7_IMG1422_vip-toast.png"
+      "png": "../../../../v7/source/images/vip/cms_v7_IMG1422_vip-toast.png",
+      "scene": "../../../../v7/source/images/a10-webp/cms_v7_IMG1447_vip-observatory.webp",
+      "role": "VIP",
+      "action": "觀星艙舉杯"
     }
   ]
 };

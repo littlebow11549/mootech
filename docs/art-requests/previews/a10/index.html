@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>A10 兔比活動美術</title
-  ><link rel="stylesheet" href="buttons.css" /><style>
+  ><link rel="stylesheet" href="buttons.css" /><link rel="stylesheet" href="portraits.css" /><style>
     * {
       box-sizing: border-box;
     }
@@ -94,39 +94,6 @@
       outline: 2px solid #f6dcaa;
       outline-offset: 2px;
     }
-    .faces {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 10px;
-    }
-    .faces figure,
-    .pair figure {
-      margin: 0;
-      min-width: 0;
-    }
-    .faces img,
-    .pair img {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: radial-gradient(ellipse at 55% 28%, #233348, #131d2b 70%);
-      border-radius: 10px;
-    }
-    .faces figcaption,
-    .pair figcaption {
-      margin-top: 6px;
-      color: #c2ccda;
-      font-size: 14px;
-    }
-    .pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .pair img {
-      height: 220px;
-      object-fit: contain;
-    }
     .top {
       border-bottom: 1px solid #2a3440;
       padding-bottom: 13px;
@@ -145,18 +112,12 @@
       main {
         padding: 18px 12px 40px;
       }
-      .faces {
-        grid-template-columns: repeat(4, 1fr);
-      }
       .choices {
         gap: 5px;
       }
       .choices button {
         font-size: 13px;
         padding: 5px 9px;
-      }
-      .pair img {
-        height: 145px;
       }
       .copy {
         left: 5%;
@@ -188,14 +149,19 @@
       </div>
       <nav class="choices" aria-label="選擇活動插畫"></nav>
     </section>
-    <section>
-      <h2>大獎頭像</h2>
-      <div class="faces"></div>
-    </section>
-    <section>
-      <h2>登入與 VIP</h2>
-      <div class="pair"></div>
-    </section>
+    <article id="portraits" aria-label="兔比角色美術">
+      <section aria-labelledby="faces-title">
+        <header class="portrait-heading">
+          <h2 id="faces-title">大獎頭像</h2>
+          <button class="size-toggle" type="button" aria-pressed="false" aria-controls="faces">48 px 實際大小</button>
+        </header>
+        <div id="faces" class="faces"></div>
+      </section>
+      <section aria-labelledby="panels-title">
+        <header class="portrait-heading"><h2 id="panels-title">登入與 VIP</h2></header>
+        <div class="pair"></div>
+      </section>
+    </article>
   </main>
   <script src="art.js"></script>
   <script>
@@ -220,22 +186,43 @@
       nav.append(b);
     }
     select(art.events[0]);
-    for (const [key, selector] of [
-      ["faces", ".faces"],
-      ["panels", ".pair"],
-    ])
-      for (const a of art[key]) {
-        const fig = document.createElement("figure"),
-          ln = document.createElement("a"),
-          im = new Image(),
-          cap = document.createElement("figcaption");
-        ln.href = a.png;
-        im.src = a.webp;
-        im.alt = a.name;
-        ln.append(im);
-        cap.textContent = a.name;
-        fig.append(ln, cap);
-        document.querySelector(selector).append(fig);
+    function addPortrait(item, container) {
+      const link = document.createElement("a");
+      link.href = item.png;
+      link.className = "portrait";
+      link.setAttribute("aria-label", item.name + "，查看原稿");
+
+      const character = new Image();
+      character.src = item.webp;
+      character.alt = "";
+      const caption = document.createElement("span");
+      caption.className = "portrait-label";
+      if (item.scene) {
+        const scenery = new Image();
+        scenery.className = "scenery";
+        scenery.src = item.scene;
+        scenery.alt = "";
+        link.append(scenery);
+        const role = document.createElement("strong");
+        role.textContent = item.role;
+        const action = document.createElement("span");
+        action.textContent = item.action;
+        caption.append(role, action);
+      } else {
+        caption.textContent = item.name;
       }
+      character.className = "character";
+      link.append(character, caption);
+      container.append(link);
+    }
+    const faces = document.querySelector(".faces");
+    const panels = document.querySelector(".pair");
+    art.faces.forEach(item => addPortrait(item, faces));
+    art.panels.forEach(item => addPortrait(item, panels));
+    const sizeToggle = document.querySelector(".size-toggle");
+    sizeToggle.addEventListener("click", () => {
+      const compact = faces.classList.toggle("actual-size");
+      sizeToggle.setAttribute("aria-pressed", String(compact));
+    });
   </script>
 </html>
