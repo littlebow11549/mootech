@@ -277,9 +277,9 @@
       }).join('') +
       '<li><a href="check-in.html"><span class="grid size-9 flex-none place-items-center rounded-md bg-bg-3 text-gold">' + icon('cal', 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="nav.Check-in">' + esc(t('nav.Check-in')) + '</b><small>' + tx('checkin.streak') + '</small></span></a></li></ul></section>';
     var wins = '<section class="rail-card"><h2>' + tx('home.bigWins') + '<span class="inline-flex items-center gap-1.5 text-xs font-bold text-live"><i class="size-2 rounded-full bg-live"></i>' + tx('home.realtime') + '</span></h2><ul class="rail-list">' +
-      WINS.map(function (w) {
+      WINS.slice(0, 5).map(function (w) {
         var g = gameById(w.g);
-        return '<li><div><img src="' + cover(g) + '" alt="" width="36" height="36" loading="lazy" /><span class="min-w-0 flex-1"><b>' + esc(g.name) + '</b><small>' + w.p + ' · ×' + w.x + '</small></span><span class="num text-[13px] font-extrabold text-win">' + w.pay + '</span></div></li>';
+        return '<li><div>' + winnerAvatar(w.avatar) + '<span class="min-w-0 flex-1"><b>' + esc(g.name) + '</b><small>' + w.p + ' · ×' + w.x + '</small></span><span class="num text-[13px] font-extrabold text-win">' + w.pay + '</span></div></li>';
       }).join('') + '</ul></section>';
     return vip + evs + wins;
   }
@@ -662,11 +662,14 @@
     { sp: 'esports', lg: 'lg.lol', when: ['when.tomorrow', '19:00'], h: 'T1', a: 'Gen.G', o: ['1.88', '—', '1.92'] }
   ];
   var WINS = [
-    { g: 'g05', p: 'k***9', bet: '50,000', x: '986', pay: '49,308,000' },
-    { g: 'g10', p: 'm***2', bet: '100,000', x: '36', pay: '3,600,000' },
-    { g: 'g04', p: 's***7', bet: '20,000', x: '128', pay: '2,560,000' },
-    { g: 'g11', p: 'j***1', bet: '200,000', x: '8', pay: '1,600,000' },
-    { g: 'g06', p: 'p***5', bet: '10,000', x: '102', pay: '1,020,000' }
+    { g: 'g05', p: 'k***9', avatar: 0, bet: '50,000', x: '986', pay: '49,308,000' },
+    { g: 'g10', p: 'm***2', avatar: 1, bet: '100,000', x: '36', pay: '3,600,000' },
+    { g: 'g04', p: 's***7', avatar: 2, bet: '20,000', x: '128', pay: '2,560,000' },
+    { g: 'g11', p: 'j***1', avatar: 3, bet: '200,000', x: '8', pay: '1,600,000' },
+    { g: 'g06', p: 'p***5', avatar: 4, bet: '10,000', x: '102', pay: '1,020,000' },
+    { g: 'g09', p: 'a***8', avatar: 5, bet: '10,000', x: '88', pay: '880,000' },
+    { g: 'g12', p: 't***3', avatar: 6, bet: '5,000', x: '120', pay: '600,000' },
+    { g: 'g02', p: 'r***6', avatar: 7, bet: '5,000', x: '96', pay: '480,000' }
   ];
   var homeState = { sport: 'hot', picks: null, checked: false };
 
@@ -683,6 +686,9 @@
   var REVIEWS = [['reviews.r1', 'Sherry J.'], ['reviews.r2', 'Bashir B.'], ['reviews.r3', 'Kai S.'], ['reviews.r4', 'Carlita C.'], ['reviews.r5', 'Tim B.']];
   var EXPLORE = [['explore.e1', 'assets/mock/live-01.webp'], ['explore.e2', 'assets/mock/live-02.webp'], ['explore.e3', 'assets/mock/live-04.webp'], ['explore.e4', 'assets/mock/live-05.webp'], ['explore.e5', coverN('10')], ['explore.e6', coverN('11')]];
   var AVATARS = ['glasses', 'peace', 'whistle', 'coins', 'surprise', 'wink', 'proud', 'crown'].map(function (n, i) { return IMG + 'tubi/cms_v7_IMG' + (1436 + i) + '_avatar-' + n + '.webp'; });
+  function winnerAvatar(index) {
+    return '<img src="' + AVATARS[index] + '" alt="" width="48" height="48" loading="lazy" class="tubi-avatar" />';
+  }
   var WINNERS = [
     ['Bryan F.', '$293,909', 'winners.casino', 'Live Blackjack - 777 Jackpot'],
     ['Michael W.', '$31,964', 'winners.poker', 'Super Saturday Series'],
@@ -725,7 +731,7 @@
     var wn = $('[data-winners]');
     if (wn) wn.innerHTML = WINNERS.map(function (w, i) {
       return '<li class="flex min-w-0 flex-col gap-1 rounded-md border border-line bg-bg-1 px-3.5 py-3">' +
-        '<span class="flex items-center gap-2.5 text-xs font-bold text-text-mid"><img src="' + AVATARS[i % AVATARS.length] + '" alt="" width="48" height="48" loading="lazy" class="tubi-avatar" />' + txn('winners.won', w[0]) + '</span>' +
+        '<span class="flex items-center gap-2.5 text-xs font-bold text-text-mid">' + winnerAvatar(i % AVATARS.length) + '' + txn('winners.won', w[0]) + '</span>' +
         '<b class="num text-lg font-extrabold leading-tight text-gold-hi jp-amt">' + esc(w[1]) + '</b>' +
         '<span class="flex flex-wrap items-center gap-1.5 text-xs text-text-dim"><span class="tag ml-0">' + tx(w[2]) + '</span><span class="[overflow-wrap:anywhere]">' + esc(w[3]) + '</span></span></li>';
     }).join('');
@@ -873,8 +879,8 @@
     if (wb && !again) {
       wb.innerHTML = WINS.map(function (w) {
         var g = gameById(w.g);
-        return '<tr><td><span class="flex items-center gap-2 font-bold"><img src="' + cover(g) + '" alt="" width="26" height="26" loading="lazy" class="size-[26px] rounded-sm object-cover" />' + esc(g.name) + '</span></td>' +
-          '<td class="max-dt:hidden">' + w.p + '</td><td class="r max-dt:hidden">' + w.bet + '</td><td class="r text-text-mid">×' + w.x + '</td><td class="r font-extrabold text-win">' + w.pay + '</td></tr>';
+        return '<tr><td class="max-dt:hidden"><span class="flex items-center gap-2 font-bold"><img src="' + cover(g) + '" alt="" width="26" height="26" loading="lazy" class="size-[26px] rounded-sm object-cover" />' + esc(g.name) + '</span></td>' +
+          '<td><span class="wins-player">' + winnerAvatar(w.avatar) + '<span><b>' + esc(g.name) + '</b>' + esc(w.p) + '</span></span></td><td class="r max-dt:hidden">' + w.bet + '</td><td class="r text-text-mid">×' + w.x + '</td><td class="r font-extrabold text-win">' + w.pay + '</td></tr>';
       }).join('');
     }
 
