@@ -222,3 +222,17 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .cs-msg-bot { align-self: flex-start; background: var(--bg-3); color: var(--text); border-bottom-left-radius: 4px; }
 .cs-msg-user { align-self: flex-end; background: var(--gold); color: var(--gold-ink); border-bottom-right-radius: 4px; }
 .cs-fab[hidden], .cs-chat[hidden] { display: none; }
+
+/* 首頁 12 欄版位：設計後台設定 data-span（3–11）時才在 wide 起分欄；未設定者滿版，版面與原本相同。 */
+#main[data-grid12] > * { grid-column: 1 / -1; }
+@media (min-width: 1101px) {
+  #main[data-grid12] > [data-span="3"] { grid-column: span 3 / span 3; }
+  #main[data-grid12] > [data-span="4"] { grid-column: span 4 / span 4; }
+  #main[data-grid12] > [data-span="5"] { grid-column: span 5 / span 5; }
+  #main[data-grid12] > [data-span="6"] { grid-column: span 6 / span 6; }
+  #main[data-grid12] > [data-span="7"] { grid-column: span 7 / span 7; }
+  #main[data-grid12] > [data-span="8"] { grid-column: span 8 / span 8; }
+  #main[data-grid12] > [data-span="9"] { grid-column: span 9 / span 9; }
+  #main[data-grid12] > [data-span="10"] { grid-column: span 10 / span 10; }
+  #main[data-grid12] > [data-span="11"] { grid-column: span 11 / span 11; }
+}

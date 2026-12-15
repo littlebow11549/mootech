@@ -733,6 +733,18 @@
     'popup.open': { zh: '查看優惠', en: 'View offer', ko: '혜택 보기', th: 'ดูโปรโมชั่น' },
     'sb.collapse': { zh: '收合側欄', en: 'Collapse sidebar', ko: '사이드바 접기', th: 'ยุบแถบด้านข้าง' },
     'sb.expand': { zh: '展開側欄', en: 'Expand sidebar', ko: '사이드바 펼치기', th: 'ขยายแถบด้านข้าง' },
+    'ui.viewMore': { zh: '查看更多', en: 'View more', ko: '더 보기', th: 'ดูเพิ่มเติม' },
+    'explore.title': { zh: '探索更多', en: 'Explore more', ko: '더 둘러보기', th: 'สำรวจเพิ่มเติม' },
+    'explore.e1': { zh: '每日刮刮樂', en: 'Daily Scratch & Win', ko: '데일리 스크래치 & 윈', th: 'ขูดลุ้นรางวัลรายวัน' },
+    'explore.e2': { zh: '神秘淘汰賽撲克', en: 'Mystery KO Poker', ko: '미스터리 KO 포커', th: 'โป๊กเกอร์ Mystery KO' },
+    'explore.e3': { zh: '限時掉落彩金', en: 'Hot Drop Jackpots', ko: '핫 드롭 잭팟', th: 'แจ็กพอต Hot Drop' },
+    'explore.e4': { zh: '匿名牌桌', en: 'Anonymous Tables', ko: '익명 테이블', th: 'โต๊ะนิรนาม' },
+    'explore.e5': { zh: '淘汰賽撲克', en: 'KO Poker', ko: 'KO 포커', th: 'โป๊กเกอร์ KO' },
+    'explore.e6': { zh: '極速撲克', en: 'Zone Poker', ko: '존 포커', th: 'โซนโป๊กเกอร์' },
+    'winners.title': { zh: '加入近期贏家行列', en: 'Join our list of recent winners', ko: '최근 당첨자 명단에 이름을 올리세요', th: 'มาร่วมเป็นหนึ่งในผู้ชนะล่าสุด' },
+    'winners.won': { zh: '{n} 贏得', en: '{n} won', ko: '{n} 님 당첨', th: '{n} ชนะ' },
+    'winners.casino': { zh: '娛樂場', en: 'Casino', ko: '카지노', th: 'คาสิโน' },
+    'winners.poker': { zh: '撲克', en: 'Poker', ko: '포커', th: 'โป๊กเกอร์' },
     'poker.title': { zh: 'Bet100 熱門撲克遊戲與錦標賽', en: 'Top Bet100 Poker Games and Tournaments', ko: 'Bet100 인기 포커 게임 & 토너먼트', th: 'เกมโป๊กเกอร์และทัวร์นาเมนต์ยอดนิยมของ Bet100' },
     'poker.p1': { zh: '撲克錦標賽', en: 'Poker Tournaments', ko: '포커 토너먼트', th: 'ทัวร์นาเมนต์โป๊กเกอร์' },
     'poker.p2': { zh: '加密貨幣儲值會員每週免費賽', en: 'Weekly Crypto Depositors Freeroll', ko: '주간 암호화폐 입금자 프리롤', th: 'ฟรีโรลรายสัปดาห์สำหรับผู้ฝากคริปโต' },
@@ -780,14 +792,29 @@
   var LOCALES = ['zh', 'en', 'ko', 'th'];
   var HTML_LANG = { zh: 'zh-Hant', en: 'en', ko: 'ko', th: 'th' };
   var KEY = 'v7.locale';
+  /* 設計後台（v7/studio）寫入的可見語言與站名；同源 localStorage，studio 預覽時改由 setVisible／setBrand 即時覆寫。 */
+  var VIS_KEY = 'v7.studio.locales';
+  var BRAND_KEY = 'v7.studio.sitename';
   var mem = null;
+
+  function norm(ids) {
+    var f = Array.isArray(ids) ? LOCALES.filter(function (l) { return ids.indexOf(l) >= 0; }) : [];
+    return f.length ? f : LOCALES.slice();
+  }
+  var vis;
+  try { vis = norm(JSON.parse(localStorage.getItem(VIS_KEY))); } catch (e) { vis = LOCALES.slice(); }
+  var brand = null;
+  try { brand = localStorage.getItem(BRAND_KEY) || null; } catch (e) { brand = null; }
 
   function current() {
     var v = mem;
     if (!v) { try { v = localStorage.getItem(KEY); } catch (e) { v = null; } }
-    return LOCALES.indexOf(v) >= 0 ? v : 'zh';
+    if (LOCALES.indexOf(v) < 0) v = 'zh';
+    if (vis.indexOf(v) < 0) v = vis.indexOf('zh') >= 0 ? 'zh' : vis.indexOf('en') >= 0 ? 'en' : vis[0];
+    return v;
   }
   function t(key, vars) {
+    if (key === 'brand.name' && brand) return brand;
     var row = S[key];
     var s = row ? (row[current()] || row.zh) : key;
     if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
@@ -803,11 +830,18 @@
     root.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
   }
   function set(loc) {
-    if (LOCALES.indexOf(loc) < 0) return;
+    if (vis.indexOf(loc) < 0) return;
     mem = loc;
     try { localStorage.setItem(KEY, loc); } catch (e) { /* 私密模式等情況寫不進去時，只影響本頁 */ }
     apply();
     document.dispatchEvent(new CustomEvent('v7:locale'));
   }
-  window.V7I18N = { t: t, apply: apply, set: set, current: current, locales: LOCALES };
+  /* 只改記憶體狀態，不寫 localStorage（寫入由 studio「套用到本站」負責）；呼叫端負責重畫外框。 */
+  function setVisible(ids) {
+    var before = current();
+    vis = norm(ids);
+    return before !== current();
+  }
+  function setBrand(name) { brand = name || null; }
+  window.V7I18N = { t: t, apply: apply, set: set, current: current, locales: LOCALES, visible: function () { return vis.slice(); }, setVisible: setVisible, setBrand: setBrand };
 })();

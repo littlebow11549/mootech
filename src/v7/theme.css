@@ -6,6 +6,8 @@
 @import 'tailwindcss' source(none);
 @source '../../v7/site/*.html';
 @source '../../v7/site/assets/js/site.js';
+@source '../../v7/studio/*.html';
+@source '../../v7/studio/studio.js';
 @import '../../v7/site/assets/css/tokens.css' layer(legacy);
 @import '../../v7/site/assets/css/components.css' layer(components);
 

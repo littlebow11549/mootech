@@ -209,14 +209,14 @@
     }).join('');
     var loc = I.current();
     var names = { zh: '繁體中文', en: 'English', ko: '한국어', th: 'ไทย' };
-    var skin = load('v7.skin', 'amber');
+    var skin = shownSkin || load('v7.skin', 'amber');
     return '<div class="flex min-h-full flex-col">' +
       '<div data-sb-top class="flex items-center justify-between gap-2 pb-3"><div data-sb-full>' + logo('-my-1.5 -ml-1.5 h-[52px]') + '</div>' + (prefix === 'sb' ? sbToggle() : '') + '</div>' +
       '<div data-wallet data-sb-full>' + walletCard() + '</div>' + sideCards() +
       '<nav data-i18n-aria="nav.main" aria-label="' + esc(t('nav.main')) + '">' + groups + '</nav>' +
       '<div class="mt-auto grid gap-1 border-t border-line pt-3.5">' +
       '<label class="nav-link relative cursor-pointer"><span class="ico">' + icon('globe') + '</span><span class="sr-only" data-i18n="ui.lang">' + esc(t('ui.lang')) + '</span>' +
-      '<select data-locale class="absolute inset-0 cursor-pointer opacity-0">' + I.locales.map(function (l) { return '<option value="' + l + '"' + (l === loc ? ' selected' : '') + '>' + names[l] + '</option>'; }).join('') + '</select>' +
+      '<select data-locale class="absolute inset-0 cursor-pointer opacity-0">' + I.visible().map(function (l) { return '<option value="' + l + '"' + (l === loc ? ' selected' : '') + '>' + names[l] + '</option>'; }).join('') + '</select>' +
       '<span>' + names[loc] + '</span>' + icon('chev', 'ml-auto size-3.5 text-text-dim') + '</label>' +
       '<button type="button" data-skin-toggle aria-pressed="' + (skin === 'jade') + '" class="nav-link w-full border-0 bg-transparent text-left"><span class="ico">' + icon('swatch') + '</span>' +
       '<span class="sr-only" data-i18n="ui.skin">' + esc(t('ui.skin')) + '</span><span data-i18n="' + (skin === 'jade' ? 'skin.jade' : 'skin.amber') + '">' + esc(t(skin === 'jade' ? 'skin.jade' : 'skin.amber')) + '</span></button>' +
@@ -679,6 +679,15 @@
     ['feat.f5t', 'feat.f5d', 'promotion.html', 'feat.learn', coverN('12')]
   ];
   var REVIEWS = [['reviews.r1', 'Sherry J.'], ['reviews.r2', 'Bashir B.'], ['reviews.r3', 'Kai S.'], ['reviews.r4', 'Carlita C.'], ['reviews.r5', 'Tim B.']];
+  var EXPLORE = [['explore.e1', 'assets/mock/live-01.webp'], ['explore.e2', 'assets/mock/live-02.webp'], ['explore.e3', 'assets/mock/live-04.webp'], ['explore.e4', 'assets/mock/live-05.webp'], ['explore.e5', coverN('07')], ['explore.e6', coverN('01')]];
+  var WINNERS = [
+    ['Bryan F.', '$293,909', 'winners.casino', 'Live Blackjack - 777 Jackpot'],
+    ['Michael W.', '$31,964', 'winners.poker', 'Super Saturday Series'],
+    ['Kris L.', '$373,018', 'winners.casino', 'A Night with Cleo'],
+    ['Sarah G.', '$28,627', 'winners.poker', 'Black Diamond Poker Open'],
+    ['Shawn S.', '$146,521', 'winners.casino', 'Mystic Elements'],
+    ['Andre D.', '$27,181', 'winners.poker', 'Mad Monday Tournament']
+  ];
   var VENDORS = 'EVO WE BG PP BBIN AB YB SA WM PT DG AG SG EZ VR GD JDB KM OG MG PGS JILI CQ9 HB RT NE PNG BNG SPG FC YGG FKG'.split(' ');
   var POPUPS = [
     { id: 1, img: IMG + 'banner/cms_v7_IMG1282_cta-deposit.webp', w: 1200, h: 450 },
@@ -704,6 +713,18 @@
       return '<figure class="m-0 flex flex-col rounded-lg border border-line bg-bg-1 p-4"><span class="h-6 font-serif text-4xl font-black leading-none text-gold" aria-hidden="true">&ldquo;</span>' +
         '<blockquote class="m-0 mt-1 flex-1 text-sm text-text"><p data-i18n="' + r[0] + '">' + esc(t(r[0])) + '</p></blockquote>' +
         '<figcaption class="mt-3 text-xs font-bold text-text-dim">— ' + esc(r[1]) + '</figcaption></figure>';
+    }).join('');
+    var ex = $('[data-explore]');
+    if (ex) ex.innerHTML = EXPLORE.map(function (x) {
+      return '<article class="game border border-line"><img src="' + x[1] + '" alt="" width="480" height="480" loading="lazy" class="aspect-square" />' +
+        '<div class="game-info"><h3 class="text-sm font-extrabold leading-snug [overflow-wrap:anywhere]" data-i18n="' + x[0] + '">' + esc(t(x[0])) + '</h3></div></article>';
+    }).join('');
+    var wn = $('[data-winners]');
+    if (wn) wn.innerHTML = WINNERS.map(function (w) {
+      return '<li class="flex min-w-0 flex-col gap-1 rounded-md border border-line bg-bg-1 px-3.5 py-3">' +
+        '<span class="text-xs font-bold text-text-mid">' + txn('winners.won', w[0]) + '</span>' +
+        '<b class="num text-lg font-extrabold leading-tight text-gold-hi jp-amt">' + esc(w[1]) + '</b>' +
+        '<span class="flex flex-wrap items-center gap-1.5 text-xs text-text-dim"><span class="tag ml-0">' + tx(w[2]) + '</span><span class="[overflow-wrap:anywhere]">' + esc(w[3]) + '</span></span></li>';
     }).join('');
     var vd = $('[data-vendors]');
     if (vd) vd.innerHTML = VENDORS.map(function (v) {
@@ -2038,6 +2059,95 @@
     if (wanted && tabs.some(function (b) { return b.getAttribute('data-about-tab') === wanted; })) activate(wanted);
   }
 
+  /* ── 設計後台（v7/studio）同步 ──
+     studio 以同源 localStorage 保存「套用到本站」的設定；預覽 iframe 內則由 studio 直接呼叫
+     window.__v7StudioApply 即時套用草稿，不寫 localStorage。可見語言與站名由 i18n.js 讀取。 */
+  var ST_SECTIONS = 'v7.studio.sections';
+  var ST_LAYOUT = 'v7.studio.layout';
+  var shownSkin = null;
+  function showSkin(next) {
+    shownSkin = next;
+    if (next === 'jade') document.documentElement.setAttribute('data-skin', 'jade'); else document.documentElement.removeAttribute('data-skin');
+    $$('[data-skin-toggle]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(next === 'jade'));
+      var lab = b.querySelector('[data-i18n^="skin."]');
+      lab.setAttribute('data-i18n', next === 'jade' ? 'skin.jade' : 'skin.amber');
+      lab.textContent = t(lab.getAttribute('data-i18n'));
+    });
+  }
+  function homeGrid() { return page === 'index.html' ? $('#main[data-grid12]') : null; }
+  function applySections(map) {
+    var g = homeGrid();
+    if (!g || !map) return;
+    $$('[data-section]', g).forEach(function (el) { el.hidden = map[el.getAttribute('data-section')] === false; });
+  }
+  /* layout = [{ key, span }]：依陣列順序 appendChild 回 #main（等同搬移），span 3–12 在 wide 斷點起生效。 */
+  function applyLayout(layout) {
+    var g = homeGrid();
+    if (!g || !Array.isArray(layout)) return;
+    layout.forEach(function (it) {
+      var el = $('[data-section="' + it.key + '"]', g);
+      if (!el) return;
+      var n = Math.max(3, Math.min(12, Number(it.span) || 12));
+      if (n === 12) el.removeAttribute('data-span'); else el.setAttribute('data-span', n);
+      g.appendChild(el);
+    });
+  }
+  function currentLayout() {
+    var g = homeGrid();
+    return g ? $$('[data-section]', g).map(function (el) { return { key: el.getAttribute('data-section'), span: Number(el.getAttribute('data-span')) || 12 }; }) : [];
+  }
+  var editOn = false;
+  function initGridEdit() {
+    var g = homeGrid();
+    if (!g) return;
+    var dragEl = null;
+    function clear() { $$('[data-section]', g).forEach(function (o) { o.classList.remove('outline-2', 'outline-offset-4', 'outline-gold'); }); }
+    $$('[data-section]', g).forEach(function (el) {
+      if ($('[data-grid-handle]', el)) return;
+      var h = document.createElement('span');
+      h.setAttribute('data-grid-handle', '');
+      h.setAttribute('aria-hidden', 'true');
+      h.title = el.getAttribute('data-section');
+      h.className = 'absolute left-1/2 top-1 z-10 grid h-6 w-12 -translate-x-1/2 cursor-grab place-items-center rounded-full border border-line-hi bg-bg-3 text-text-mid shadow-pop';
+      h.innerHTML = '<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="9" r="1"/><circle cx="12" cy="9" r="1"/><circle cx="18" cy="9" r="1"/><circle cx="6" cy="15" r="1"/><circle cx="12" cy="15" r="1"/><circle cx="18" cy="15" r="1"/></svg>';
+      el.classList.add('relative');
+      el.appendChild(h);
+      h.addEventListener('mousedown', function () { el.setAttribute('draggable', 'true'); });
+      el.addEventListener('dragstart', function (e) { dragEl = el; el.classList.add('opacity-50'); if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move'; });
+      el.addEventListener('dragend', function () { el.classList.remove('opacity-50'); el.removeAttribute('draggable'); dragEl = null; clear(); });
+      el.addEventListener('dragover', function (e) { if (!dragEl) return; e.preventDefault(); if (dragEl !== el) el.classList.add('outline-2', 'outline-offset-4', 'outline-gold'); });
+      el.addEventListener('dragleave', function () { el.classList.remove('outline-2', 'outline-offset-4', 'outline-gold'); });
+      el.addEventListener('drop', function (e) {
+        e.preventDefault();
+        clear();
+        if (!dragEl || dragEl === el) return;
+        g.insertBefore(dragEl, el);
+        try { window.parent.postMessage({ type: 'v7-studio-reorder', layout: currentLayout() }, location.origin); } catch (err) { /* 非 studio 內嵌時沒有接收端 */ }
+      });
+    });
+  }
+  window.__v7StudioSetEditMode = function (on) { editOn = !!on; if (editOn) initGridEdit(); };
+  window.__v7StudioApply = function (d) {
+    if (!d) return;
+    if (d.sections) applySections(d.sections);
+    if (d.layout) applyLayout(d.layout);
+    if (d.skin) showSkin(d.skin);
+    var relabel = false;
+    if ('sitename' in d) { I.setBrand(d.sitename); relabel = true; }
+    if (d.locales) { I.setVisible(d.locales); relabel = true; }
+    if (relabel) {
+      renderShell();
+      I.apply();
+      document.dispatchEvent(new CustomEvent('v7:locale'));
+    }
+    if (editOn) initGridEdit();
+  };
+  function applyStored() {
+    applySections(loadJSON(ST_SECTIONS, null));
+    applyLayout(loadJSON(ST_LAYOUT, null));
+  }
+
   /* ── 全域事件 ── */
   function pageInit(again) {
     if (page === 'index.html') initHome(again);
@@ -2093,15 +2203,9 @@
     }
     var sk = e.target.closest('[data-skin-toggle]');
     if (sk) {
-      var next = load('v7.skin', 'amber') === 'jade' ? 'amber' : 'jade';
+      var next = (shownSkin || load('v7.skin', 'amber')) === 'jade' ? 'amber' : 'jade';
       save('v7.skin', next);
-      if (next === 'jade') document.documentElement.setAttribute('data-skin', 'jade'); else document.documentElement.removeAttribute('data-skin');
-      $$('[data-skin-toggle]').forEach(function (b) {
-        b.setAttribute('aria-pressed', String(next === 'jade'));
-        var lab = b.querySelector('[data-i18n^="skin."]');
-        lab.setAttribute('data-i18n', next === 'jade' ? 'skin.jade' : 'skin.amber');
-        lab.textContent = t(lab.getAttribute('data-i18n'));
-      });
+      showSkin(next);
     }
   });
   document.addEventListener('change', function (e) {
@@ -2126,4 +2230,5 @@
   renderShell();
   I.apply();
   pageInit(false);
+  applyStored();
 })();
