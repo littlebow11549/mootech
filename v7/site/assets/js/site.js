@@ -2259,16 +2259,26 @@
   });
 
   function initReveal() {
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var io = new IntersectionObserver(function (list) {
-      list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('rv-in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // Only blocks that start below the fold fade in; anything visible at load stays put (no flash).
-    $$('#main > section, #main > div, #main > article').forEach(function (el) {
-      if (el.getBoundingClientRect().top < innerHeight) return;
-      el.classList.add('rv');
-      io.observe(el);
-    });
+    var pending = $$('#main > section, #main > div, #main > article').filter(function (el) { return el.getBoundingClientRect().top >= innerHeight; });
+    if (!pending.length) return;
+    pending.forEach(function (el) { el.classList.add('rv'); });
+    // Reveal everything whose top has reached the viewport, including blocks skipped by a jump
+    // (End key, anchor, fast fling) which an IntersectionObserver would never report.
+    var queued = false;
+    function check() {
+      queued = false;
+      var edge = innerHeight * 0.92;
+      pending = pending.filter(function (el) {
+        if (el.getBoundingClientRect().top < edge) { el.classList.add('rv-in'); return false; }
+        return true;
+      });
+      if (!pending.length) { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); }
+    }
+    function onScroll() { if (!queued) { queued = true; requestAnimationFrame(check); } }
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
   }
 
   renderShell();
