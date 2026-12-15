@@ -458,3 +458,8 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 ### v7 大獎榜玩家欄改用十款圓頭小人
 
 使用者指定 MSN 小頭風格。中央交總監核派④與②由中央承辦，技能採 design-production-3d，以 Blender 幾何母版、雙色塑料與棚燈渲染十款原創頭像。首頁大獎榜與右欄大獎摘要使用同一玩家資料，現有八列各配置一款，另兩款已備妥。[製作與交付](docs/art-requests/v7-a10-tubi-costume-system.md#大獎榜玩家預設頭像改版)。編號 IMG1501–1510 為原稿，IMG1511–1520 為正式圖。
+
+### 2026-12-15｜v7.1 設計系統：C 階段驗收退回，修正暫停（使用者用量將盡）
+- 分支 claude/relaxed-franklin-5lt8e5：A 7f9c3933、B 2734ae57 已合併；a45299ed 補登錄盤點截圖（assets check PASS）。未推 main（批次發布規則，v7.1 佇列 #1）。
+- C 階段⑥驗收：功能、token、焦點框、console 皆 PASS；退回 F1 熱門遊戲插畫／照片分段、F2 公告彈窗換 A10 圖、F3 btn-field 48 列正式變體＋頁尾觸控 44、F4 客服浮鈕遮擋（scroll-padding／底部預留）、F5 profit-loss 日期篩選、F7 返回鈕統一在 h1 前、F8 規格補充內容圖片例外、F9 簽到天數一致。F6 空狀態、F10 捕魚封面待美術。證據：scratchpad/ds-c/（容器暫存）。
+- 修正代理已依使用者指示停止，未產生任何改動。下一步：恢復後重派同一張修正單 → 中央重驗 → 佇列 #1 完成 → #2 活動頁兔比頂部（worktree-agent-a5cc3e5c24fc1c4aa／cedf2449，需改接新元件）。
