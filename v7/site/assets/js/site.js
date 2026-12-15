@@ -734,6 +734,9 @@
 
   function popKey() { var d = new Date(); return 'v7.popupHide.' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function initPopup() {
+    var inStudio = false;
+    try { inStudio = window.top !== window.self && /\/studio\//.test(window.parent.location.pathname); } catch (e) { inStudio = false; }
+    if (inStudio) return;
     var hidden = loadJSON(popKey(), []);
     var queue = POPUPS.filter(function (p) { return hidden.indexOf(p.id) < 0; });
     if (!queue.length) return;
