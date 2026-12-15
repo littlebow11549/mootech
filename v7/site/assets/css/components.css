@@ -186,3 +186,39 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .rail-list img { width: 36px; height: 36px; flex: none; border-radius: 8px; object-fit: cover; }
 .rail-list b { display: block; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
 .rail-list small { font-size: 12px; color: var(--text-dim); }
+
+/* ── 桌機側欄收合成圖示欄：文字改為只給讀屏，群組一律展開 ── */
+@media (min-width: 861px) {
+  :root[data-sb="mini"] #v7-sidebar [data-sb-full] { display: none !important; }
+  :root[data-sb="mini"] #v7-sidebar [data-sb-top] { justify-content: center; }
+  :root[data-sb="mini"] #v7-sidebar .nav-title { display: none; }
+  :root[data-sb="mini"] #v7-sidebar .nav-items.closed { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+  :root[data-sb="mini"] #v7-sidebar .nav-link { justify-content: center; gap: 0; padding: 0; }
+  :root[data-sb="mini"] #v7-sidebar .nav-link > span:not(.ico),
+  :root[data-sb="mini"] #v7-sidebar .nav-link > .tag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :root[data-sb="mini"] #v7-sidebar .nav-link > svg { display: none; }
+}
+
+/* ── 客服：浮動鈕（可上下拖曳）與對話視窗 ── */
+.cs-fab {
+  position: fixed; right: 12px; z-index: 25; display: grid; place-items: center; width: 52px; height: 52px;
+  border: 0; border-radius: 16px; background: var(--gold); color: var(--gold-ink); touch-action: none; cursor: grab;
+  box-shadow: 0 1px 0 var(--hi-gold) inset, 0 8px 20px -8px var(--gold-deep);
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 16px);
+}
+.cs-fab:active { cursor: grabbing; }
+.cs-fab[data-dragging] { transition: none; }
+@media (min-width: 861px) { .cs-fab { right: 24px; bottom: 24px; } }
+.cs-chat {
+  position: fixed; z-index: 40; right: 12px; left: 12px; display: flex; flex-direction: column;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 24px);
+  height: min(480px, calc(100svh - var(--header-h) - var(--tabbar-h) - env(safe-area-inset-bottom) - 36px));
+  border: 1px solid var(--line-hi); border-radius: var(--radius-lg); background: var(--bg-1); box-shadow: var(--shadow-pop); overflow: hidden;
+}
+.cs-chat[data-min] { height: auto; }
+.cs-chat[data-min] > :not(:first-child) { display: none !important; }
+@media (min-width: 861px) { .cs-chat { left: auto; right: 24px; bottom: 24px; width: 360px; height: min(520px, calc(100svh - var(--header-h) - 48px)); } }
+.cs-msg { max-width: 82%; padding: 8px 12px; border-radius: 12px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
+.cs-msg-bot { align-self: flex-start; background: var(--bg-3); color: var(--text); border-bottom-left-radius: 4px; }
+.cs-msg-user { align-self: flex-end; background: var(--gold); color: var(--gold-ink); border-bottom-right-radius: 4px; }
+.cs-fab[hidden], .cs-chat[hidden] { display: none; }

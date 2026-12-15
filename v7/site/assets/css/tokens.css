@@ -60,3 +60,7 @@
 @media (max-width: 860px) {
   :root { --header-h: 56px; }
 }
+/* 桌機側欄收合成圖示欄（data-sb="mini"，記在 localStorage v7.sb） */
+@media (min-width: 861px) {
+  :root[data-sb="mini"] { --sidebar-w: 72px; }
+}

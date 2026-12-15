@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title data-i18n-title="nav.hot">熱門遊戲｜Bet100</title>
   <meta name="theme-color" content="#0A0E16" />
-  <script>try{if(localStorage.getItem('v7.skin')==='jade')document.documentElement.setAttribute('data-skin','jade');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
+  <script>try{if(localStorage.getItem('v7.skin')==='jade')document.documentElement.setAttribute('data-skin','jade');if(localStorage.getItem('v7.sb')==='mini')document.documentElement.setAttribute('data-sb','mini');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
   <link rel="stylesheet" href="assets/css/tailwind.css" />
 </head>
 <body>
@@ -33,6 +33,7 @@
           </div>
         </div>
         <div data-game-grid class="grid grid-cols-2 gap-3 min-[520px]:grid-cols-3 dt:grid-cols-4 wide:grid-cols-6"></div>
+        <div class="flex justify-center"><button type="button" data-list-more hidden class="btn btn-dark btn-lg min-w-48" data-i18n="game.showMore">顯示更多</button></div>
         <div data-empty hidden class="flex flex-col items-center rounded-lg border border-dashed border-line-hi bg-bg-1 px-4 py-12 text-center">
           <img src="assets/images/empty/cms_v7_IMG1277_empty-search.webp" alt="" width="400" height="400" loading="lazy" class="size-32" />
           <h2 data-empty-title tabindex="-1" class="mt-3 text-lg font-extrabold"></h2>

@@ -24,7 +24,7 @@
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
 
   /* ── 示意資料 ── */
-  var USER = { name: 'meqomcao', balance: 1284500, turnover: '16,517.41', card: '**** **** **** 1234' };
+  var USER = { name: 'meqomcao', balance: 1284500, points: '0.00', turnover: '16,517.41', card: '**** **** **** 1234' };
   var GAMES = [
     { id: 'g02', name: "Lion's Crown", n: '02', cat: 'slot', rtp: '96.5' },
     { id: 'g04', name: 'Golden Voyage', n: '04', cat: 'slot', rtp: '96.2' },
@@ -95,7 +95,11 @@
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
     cake: '<path d="M4 21h16v-8H4z"/><path d="M4 16c2 1 4 1 5 0s3-1 4 0 3 1 5 0"/><path d="M12 13V9M12 6v.01"/>',
-    id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 13h3"/>'
+    id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 13h3"/>',
+    panel: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/>',
+    send: '<path d="m3 3 18 9-18 9 4-9z"/><path d="M7 12h14"/>',
+    minus: '<path d="M5 12h14"/>',
+    crown: '<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'
   };
   function icon(name, cls) {
     return '<svg class="' + (cls || 'size-[18px]') + ' shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[name] + '</svg>';
@@ -125,8 +129,8 @@
       { href: 'account.html', key: 'nav.overview', ico: 'user' },
       { href: 'betting-record.html', key: 'sidebar.bettingRecord', ico: 'bets' },
       { href: 'deposit-record.html', key: 'sidebar.depositRecord', ico: 'down' },
-      { href: 'withdrawal-record.html', key: 'sidebar.withdrawalRecord', ico: 'up' },
       { href: 'mall-record.html', key: 'sidebar.mallRecord', ico: 'bag' },
+      { href: 'withdrawal-record.html', key: 'sidebar.withdrawalRecord', ico: 'up' },
       { href: 'profit-loss.html', key: 'sidebar.profitLoss', ico: 'chart' },
       { href: 'account-record.html', key: 'sidebar.accountRecord', ico: 'list' },
       { href: 'personal-info.html', key: 'sidebar.personalInfo', ico: 'card' },
@@ -148,12 +152,13 @@
     if (authed()) {
       return '<div class="mb-3.5 rounded-lg border border-line bg-bg-2 p-3">' +
         '<p class="text-xs text-text-dim" data-i18n="wallet.label">' + esc(t('wallet.label')) + '</p>' +
-        '<p class="num mb-2.5 mt-0.5 text-xl font-extrabold"><small class="mr-1 text-xs font-semibold text-text-dim">₩</small>' + fmt(USER.balance) + '</p>' +
+        '<p class="num mt-0.5 text-xl font-extrabold"><small class="mr-1 text-xs font-semibold text-text-dim">₩</small>' + fmt(USER.balance) + '</p>' +
+        '<p class="num mb-2.5 mt-0.5 flex justify-between text-xs text-text-dim">' + tx('wallet.points') + '<b class="text-text-mid">' + USER.points + '</b></p>' +
         '<div class="grid grid-cols-2 gap-2"><a class="btn btn-gold btn-sm" href="deposit.html">' + tx('nav.deposit') + '</a><a class="btn btn-dark btn-sm" href="withdrawal.html">' + tx('nav.withdraw') + '</a></div></div>';
     }
     return '<div class="mb-3.5 rounded-lg border border-line bg-bg-2 p-3">' +
       '<p class="mb-2.5 text-xs text-text-mid" data-i18n="wallet.guest">' + esc(t('wallet.guest')) + '</p>' +
-      '<div class="grid grid-cols-2 gap-2"><button type="button" data-open-login class="btn btn-dark btn-sm">' + tx('auth.login') + '</button><button type="button" data-open-login class="btn btn-gold btn-sm">' + tx('auth.register') + '</button></div></div>';
+      '<div class="grid grid-cols-2 gap-2"><button type="button" data-open-login class="btn btn-dark btn-sm">' + tx('auth.login') + '</button><button type="button" data-open-register class="btn btn-gold btn-sm">' + tx('auth.register') + '</button></div></div>';
   }
 
   function navItem(it) {
@@ -163,6 +168,34 @@
     return '<a class="nav-link" href="' + it.href + '"' + (on ? ' aria-current="page"' : '') + '>' + lead +
       '<span class="min-w-0 truncate" data-i18n="' + it.key + '">' + esc(t(it.key)) + '</span>' +
       (it.tag ? '<span class="tag ' + it.tag[0] + '">' + it.tag[1] + '</span>' : '') + '</a>';
+  }
+
+  function sideCards() {
+    function card(tag, attrs, ico, titleKey, subKey) {
+      return '<' + tag + ' ' + attrs + ' class="flex min-w-0 flex-col items-start gap-1.5 rounded-md border border-line bg-bg-2 p-2.5 text-left hover:border-line-hi">' +
+        '<span class="grid size-7 place-items-center rounded-md bg-bg-3 text-gold">' + icon(ico, 'size-4') + '</span>' +
+        '<span class="min-w-0 max-w-full"><b class="block text-xs leading-snug [overflow-wrap:anywhere]" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</b>' +
+        '<small class="block text-[11px] leading-snug text-text-dim" data-i18n="' + subKey + '">' + esc(t(subKey)) + '</small></span></' + tag + '>';
+    }
+    return '<div data-sb-full class="mb-1 grid grid-cols-2 gap-2">' +
+      card('a', 'href="promotion.html"', 'gift', 'sidebar.bonusShop', 'sidebar.viewBonuses') +
+      card('a', 'href="promotion.html"', 'crown', 'sidebar.rewardsClub', 'sidebar.join') +
+      card('button', 'type="button" data-mock', 'phone', 'sidebar.androidApp', 'sidebar.download') +
+      card('button', 'type="button" data-mock', 'phone', 'sidebar.iosApp', 'sidebar.download') + '</div>';
+  }
+
+  function sbToggle() {
+    var mini = load('v7.sb', '') === 'mini';
+    var key = mini ? 'sb.expand' : 'sb.collapse';
+    return '<button type="button" data-sb-toggle aria-expanded="' + !mini + '" aria-controls="v7-sidebar" class="icon-btn size-9 border-0 bg-transparent max-dt:hidden" data-i18n-aria="' + key + '" aria-label="' + esc(t(key)) + '" title="' + esc(t(key)) + '">' + icon('panel', 'size-[18px]') + '</button>';
+  }
+  function applySb() {
+    var mini = load('v7.sb', '') === 'mini';
+    if (mini) document.documentElement.setAttribute('data-sb', 'mini'); else document.documentElement.removeAttribute('data-sb');
+    $$('#v7-sidebar .nav-link').forEach(function (a) {
+      var lab = a.querySelector('[data-i18n]');
+      if (mini && lab) a.setAttribute('title', lab.textContent); else a.removeAttribute('title');
+    });
   }
 
   function sidebarInner(prefix) {
@@ -178,8 +211,8 @@
     var names = { zh: '繁體中文', en: 'English', ko: '한국어', th: 'ไทย' };
     var skin = load('v7.skin', 'amber');
     return '<div class="flex min-h-full flex-col">' +
-      '<div class="pb-3">' + logo('-my-1.5 -ml-1.5 h-[52px]') + '</div>' +
-      '<div data-wallet>' + walletCard() + '</div>' +
+      '<div data-sb-top class="flex items-center justify-between gap-2 pb-3"><div data-sb-full>' + logo('-my-1.5 -ml-1.5 h-[52px]') + '</div>' + (prefix === 'sb' ? sbToggle() : '') + '</div>' +
+      '<div data-wallet data-sb-full>' + walletCard() + '</div>' + sideCards() +
       '<nav data-i18n-aria="nav.main" aria-label="' + esc(t('nav.main')) + '">' + groups + '</nav>' +
       '<div class="mt-auto grid gap-1 border-t border-line pt-3.5">' +
       '<label class="nav-link relative cursor-pointer"><span class="ico">' + icon('globe') + '</span><span class="sr-only" data-i18n="ui.lang">' + esc(t('ui.lang')) + '</span>' +
@@ -194,11 +227,12 @@
   function topBar() {
     var q = new URLSearchParams(location.search).get('q') || '';
     var right = authed()
-      ? '<div class="num flex h-10 items-center overflow-hidden rounded-md border border-line bg-bg-2"><a href="account.html" class="px-3 font-extrabold"><small class="mr-1 font-semibold text-text-dim">₩</small>' + fmt(USER.balance) + '</a>' +
+      ? '<p class="num grid text-right text-[11px] leading-tight text-text-dim max-sm:hidden">' + tx('wallet.points') + '<b class="text-[13px] text-text">' + USER.points + '</b></p>' +
+        '<div class="num flex h-10 items-center overflow-hidden rounded-md border border-line bg-bg-2"><a href="account.html" class="px-3 font-extrabold"><small class="mr-1 font-semibold text-text-dim">₩</small>' + fmt(USER.balance) + '</a>' +
         '<a class="btn btn-gold rounded-none max-[420px]:px-3" href="deposit.html">' + tx('nav.deposit') + '</a></div>' +
         '<button type="button" class="icon-btn max-dt:hidden" data-bell data-i18n-aria="ui.notice" aria-label="' + esc(t('ui.notice')) + '">' + icon('bell') + '<i class="absolute right-2 top-2 size-[7px] rounded-full bg-live ring-2 ring-bg-2"></i></button>' +
         '<a href="account.html" class="grid size-10 place-items-center rounded-full border border-line-hi bg-bg-3 font-extrabold text-gold-hi max-dt:hidden" data-i18n-aria="nav.account" aria-label="' + esc(t('nav.account')) + '">' + esc(USER.name.charAt(0).toUpperCase()) + '</a>'
-      : '<button type="button" data-open-login class="btn btn-ghost">' + tx('auth.login') + '</button><button type="button" data-open-login class="btn btn-gold max-[420px]:hidden">' + tx('auth.register') + '</button>';
+      : '<button type="button" data-open-login class="btn btn-ghost">' + tx('auth.login') + '</button><button type="button" data-open-register class="btn btn-gold max-[420px]:hidden">' + tx('auth.register') + '</button>';
     return '<div class="flex h-full items-center gap-3 px-3 dt:px-6">' +
       '<button type="button" data-open-drawer class="icon-btn -ml-1 border-0 bg-transparent dt:hidden" data-i18n-aria="nav.openMenu" aria-label="' + esc(t('nav.openMenu')) + '">' + icon('menu', 'size-5') + '</button>' +
       '<div class="dt:hidden">' + logo('-my-1 -ml-1.5 h-10') + '</div>' +
@@ -251,7 +285,7 @@
 
   function renderShell() {
     var side = $('#v7-sidebar');
-    if (side) side.innerHTML = sidebarInner('sb');
+    if (side) { side.innerHTML = sidebarInner('sb'); applySb(); }
     var head = $('#v7-header');
     if (head) head.innerHTML = topBar();
     var foot = $('#v7-footer');
@@ -270,6 +304,7 @@
       r.setAttribute('aria-label', t('rail.label'));
       r.innerHTML = rail();
     }
+    csFab();
   }
 
   /* ── dialog 共用 ── */
@@ -317,24 +352,55 @@
     return !key;
   }
 
-  function openLogin() {
-    var d = dialog('v7-login', 'm-auto w-[min(400px,calc(100vw-32px))] rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
-      '<form method="dialog" novalidate class="p-6">' +
-      '<div class="mb-5 flex items-start justify-between gap-4"><div>' + logo('-ml-1.5 h-10') +
-      '<h2 class="mt-2 text-xl font-extrabold" data-i18n="auth.login">' + esc(t('auth.login')) + '</h2></div>' + closeBtn('-mr-2 -mt-2') + '</div>' +
-      field('login-user', 'auth.username', 'text', 'username') + field('login-pass', 'auth.password', 'password', 'current-password') +
-      '<p class="mb-5 text-xs text-text-mid" data-i18n="auth.mockNote">' + esc(t('auth.mockNote')) + '</p>' +
+  function openAuth(mode) {
+    var reg = mode === 'register';
+    var titleKey = reg ? 'auth.register' : 'auth.login';
+    var d = dialog('v7-login', 'm-auto max-h-[calc(100svh-32px)] w-[min(400px,calc(100vw-32px))] overflow-y-auto rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
+      '<form method="dialog" novalidate class="p-6" data-auth-mode="' + (reg ? 'register' : 'login') + '">' +
+      '<div class="mb-4 flex items-start justify-between gap-4"><div>' + logo('-ml-1.5 h-10') +
+      '<h2 class="mt-2 text-xl font-extrabold" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</h2></div>' + closeBtn('-mr-2 -mt-2') + '</div>' +
+      '<div class="mb-5 grid grid-cols-2 gap-1 rounded-md border border-line bg-bg-0 p-1" role="group" data-i18n-aria="auth.modeLabel" aria-label="' + esc(t('auth.modeLabel')) + '">' +
+      '<button type="button" data-auth-switch="login" aria-pressed="' + !reg + '" class="pill justify-center border-0">' + tx('auth.login') + '</button>' +
+      '<button type="button" data-auth-switch="register" aria-pressed="' + reg + '" class="pill justify-center border-0">' + tx('auth.register') + '</button></div>' +
+      (reg
+        ? field('reg-user', 'auth.username', 'text', 'username', 'autocapitalize="none" spellcheck="false"') + field('reg-pass', 'auth.password', 'password', 'new-password') + field('reg-pass2', 'auth.confirm', 'password', 'new-password') +
+          '<p class="mb-5 text-xs text-text-mid" data-i18n="auth.registerNote">' + esc(t('auth.registerNote')) + '</p>'
+        : field('login-user', 'auth.username', 'text', 'username', 'autocapitalize="none" spellcheck="false"') + field('login-pass', 'auth.password', 'password', 'current-password') +
+          '<p class="mb-5 text-xs text-text-mid" data-i18n="auth.mockNote">' + esc(t('auth.mockNote')) + '</p>') +
       '<div class="grid grid-cols-2 gap-3"><button type="button" data-close class="btn btn-ghost btn-lg">' + tx('auth.cancel') + '</button>' +
-      '<button type="submit" value="ok" class="btn btn-gold btn-lg">' + tx('auth.login') + '</button></div></form>');
+      '<button type="submit" value="ok" class="btn btn-gold btn-lg">' + tx(titleKey) + '</button></div>' +
+      '<p class="mt-4 text-center text-sm text-text-mid">' + tx(reg ? 'auth.haveAccount' : 'auth.noAccount') + ' ' +
+      '<button type="button" data-auth-switch="' + (reg ? 'login' : 'register') + '" class="min-h-10 border-0 bg-transparent p-0 font-bold text-gold-hi underline-offset-4 hover:underline">' + tx(reg ? 'auth.login' : 'auth.register') + '</button></p></form>');
     var form = $('form', d);
+    $$('[data-auth-switch]', d).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = b.getAttribute('data-auth-switch');
+        if (next === (reg ? 'register' : 'login')) return;
+        openAuth(next);
+        var first = $('[data-auth-switch="' + next + '"][aria-pressed]', d);
+        if (first) first.focus();
+      });
+    });
     form.addEventListener('submit', function (e) {
-      var ok = setErr(form, 'login-user', $('#login-user', form).value.trim() ? '' : 'auth.errUser') & setErr(form, 'login-pass', $('#login-pass', form).value ? '' : 'auth.errPass');
+      var ok;
+      if (reg) {
+        var p1 = $('#reg-pass', form).value, p2 = $('#reg-pass2', form).value;
+        ok = setErr(form, 'reg-user', $('#reg-user', form).value.trim() ? '' : 'auth.errUser') &
+          setErr(form, 'reg-pass', p1 ? '' : 'auth.errPass') &
+          setErr(form, 'reg-pass2', !p2 ? 'auth.errConfirm' : p1 && p1 !== p2 ? 'auth.errMismatch' : '');
+      } else {
+        ok = setErr(form, 'login-user', $('#login-user', form).value.trim() ? '' : 'auth.errUser') & setErr(form, 'login-pass', $('#login-pass', form).value ? '' : 'auth.errPass');
+      }
       if (!ok) { e.preventDefault(); var bad = $('[aria-invalid="true"]', form); if (bad) bad.focus(); return; }
       save('v7.auth', '1');
       setTimeout(refreshAuth, 0);
     });
-    d.showModal();
+    $$('input', form).forEach(function (inp) {
+      inp.addEventListener('input', function () { if (inp.getAttribute('aria-invalid') === 'true') setErr(form, inp.id, ''); });
+    });
+    if (!d.open) d.showModal();
   }
+  function openLogin() { openAuth('login'); }
 
   function refreshAuth() {
     renderShell();
@@ -342,6 +408,154 @@
     pageInit(true);
     var target = $$('main h1').filter(function (h) { return h.offsetParent; })[0] || $('#main');
     if (target) { if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1'); target.focus(); }
+  }
+
+  /* ── 客服：聯絡方式 dialog、本機示範聊天視窗、可上下拖曳的浮動鈕 ── */
+  var CS_TG = 'https://t.me/win10096cs';
+  var CS_MAIL = 'support@bet100.gg';
+  function openCs() {
+    function row(tag, attrs, ico, titleKey, desc) {
+      return '<' + tag + ' ' + attrs + ' class="flex min-h-16 w-full items-center gap-3 rounded-md border border-line bg-bg-2 px-3.5 py-3 text-left hover:border-line-hi hover:bg-bg-3">' +
+        '<span class="grid size-10 flex-none place-items-center rounded-md bg-bg-3 text-gold">' + icon(ico, 'size-5') + '</span>' +
+        '<span class="min-w-0 flex-1"><b class="block" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</b><small class="block truncate text-xs text-text-dim">' + desc + '</small></span>' + icon('right', 'size-4 text-text-dim') + '</' + tag + '>';
+    }
+    var d = dialog('v7-cs', 'm-auto w-[min(400px,calc(100vw-32px))] rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
+      '<div class="p-5"><div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-lg font-extrabold" data-i18n="cs.title">' + esc(t('cs.title')) + '</h2>' + closeBtn('-mr-2') + '</div>' +
+      '<div class="grid gap-2">' +
+      row('button', 'type="button" data-chat-open autofocus', 'chat', 'cs.liveChatTitle', tx('cs.liveChatDesc')) +
+      row('a', 'href="' + CS_TG + '" target="_blank" rel="noopener"', 'send', 'cs.telegramTitle', tx('cs.telegramDesc')) +
+      row('a', 'href="mailto:' + CS_MAIL + '"', 'mail', 'cs.emailTitle', CS_MAIL) + '</div></div>');
+    d.showModal();
+  }
+
+  var chatEl = null;
+  function chatMsg(kind, key) {
+    var body = $('[data-chat-body]', chatEl);
+    var m = document.createElement('p');
+    m.className = 'cs-msg cs-msg-' + kind;
+    if (key) { m.setAttribute('data-i18n', key); m.textContent = t(key); } else m.textContent = arguments[2];
+    body.appendChild(m);
+    body.scrollTop = body.scrollHeight;
+  }
+  function openChat() {
+    var cs = document.getElementById('v7-cs');
+    if (cs && cs.open) cs.close();
+    if (!chatEl) {
+      chatEl = document.createElement('section');
+      chatEl.className = 'cs-chat';
+      chatEl.setAttribute('role', 'dialog');
+      chatEl.setAttribute('aria-labelledby', 'cs-chat-title');
+      chatEl.innerHTML =
+        '<div class="flex flex-none items-center gap-3 border-b border-line bg-bg-2 px-3.5 py-2.5">' +
+        '<span class="grid size-9 flex-none place-items-center rounded-full bg-bg-3 text-gold">' + icon('chat', 'size-[18px]') + '</span>' +
+        '<div class="min-w-0 flex-1"><h2 id="cs-chat-title" class="truncate text-sm font-extrabold" data-i18n="cs.liveChatTitle">' + esc(t('cs.liveChatTitle')) + '</h2>' +
+        '<p class="flex items-center gap-1.5 text-[11px] font-bold text-win"><i class="size-1.5 rounded-full bg-win"></i>' + tx('cs.chatOnline') + '</p></div>' +
+        '<button type="button" data-chat-min aria-expanded="true" class="icon-btn size-9 border-0 bg-transparent" data-i18n-aria="cs.chatMinimize" aria-label="' + esc(t('cs.chatMinimize')) + '">' + icon('minus', 'size-4') + '</button>' +
+        '<button type="button" data-chat-close class="icon-btn size-9 border-0 bg-transparent" data-i18n-aria="ui.close" aria-label="' + esc(t('ui.close')) + '">' + icon('x', 'size-4') + '</button></div>' +
+        '<p class="flex-none border-b border-line bg-bg-0 px-3.5 py-1.5 text-[11px] text-text-dim" data-i18n="cs.demoNote">' + esc(t('cs.demoNote')) + '</p>' +
+        '<div data-chat-body role="log" aria-live="polite" data-i18n-aria="cs.chatLog" aria-label="' + esc(t('cs.chatLog')) + '" class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-3.5"></div>' +
+        '<form data-chat-form class="flex flex-none gap-2 border-t border-line p-2.5">' +
+        '<input data-chat-input type="text" autocomplete="off" enterkeyhint="send" class="field min-h-11 flex-1" data-i18n-placeholder="cs.chatPlaceholder" placeholder="' + esc(t('cs.chatPlaceholder')) + '" data-i18n-aria="cs.chatPlaceholder" aria-label="' + esc(t('cs.chatPlaceholder')) + '" />' +
+        '<button type="submit" class="btn btn-gold min-h-11 px-3.5" data-i18n-aria="cs.chatSend" aria-label="' + esc(t('cs.chatSend')) + '">' + icon('send', 'size-[18px]') + '</button></form>';
+      document.body.appendChild(chatEl);
+      chatMsg('bot', 'cs.chatGreeting');
+      $('[data-chat-form]', chatEl).addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inp = $('[data-chat-input]', chatEl);
+        var v = inp.value.trim();
+        if (!v) { inp.focus(); return; }
+        chatMsg('user', '', v);
+        inp.value = '';
+        setTimeout(function () { if (chatEl) chatMsg('bot', 'cs.chatAutoReply'); }, 700);
+      });
+      $('[data-chat-min]', chatEl).addEventListener('click', function () {
+        var min = !chatEl.hasAttribute('data-min');
+        chatEl.toggleAttribute('data-min', min);
+        this.setAttribute('aria-expanded', String(!min));
+        var k = min ? 'cs.chatExpand' : 'cs.chatMinimize';
+        this.setAttribute('data-i18n-aria', k);
+        this.setAttribute('aria-label', t(k));
+      });
+      $('[data-chat-close]', chatEl).addEventListener('click', closeChat);
+      chatEl.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); closeChat(); } });
+    }
+    chatEl.hidden = false;
+    chatEl.removeAttribute('data-min');
+    var mb = $('[data-chat-min]', chatEl);
+    mb.setAttribute('aria-expanded', 'true'); mb.setAttribute('data-i18n-aria', 'cs.chatMinimize'); mb.setAttribute('aria-label', t('cs.chatMinimize'));
+    var fab = document.getElementById('v7-cs-fab');
+    if (fab) fab.hidden = true;
+    $('[data-chat-input]', chatEl).focus();
+  }
+  function closeChat() {
+    if (!chatEl) return;
+    chatEl.hidden = true;
+    var fab = document.getElementById('v7-cs-fab');
+    if (fab) { fab.hidden = false; fab.focus(); }
+  }
+
+  /* 浮動鈕：位移超過 6px 才算拖曳；位置以視窗高度比例存 v7.csY，範圍夾在頁首與手機 tabbar 之間 */
+  function csFab() {
+    var b = document.getElementById('v7-cs-fab');
+    if (b) { b.setAttribute('aria-label', t('notice.liveChat')); b.title = t('cs.fabMove'); return; }
+    b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'v7-cs-fab';
+    b.className = 'cs-fab';
+    b.setAttribute('data-i18n-aria', 'notice.liveChat');
+    b.setAttribute('aria-label', t('notice.liveChat'));
+    b.title = t('cs.fabMove');
+    b.innerHTML = icon('chat', 'size-6');
+    document.body.appendChild(b);
+    function bounds() {
+      var head = $('#v7-header');
+      var top = (head ? Math.max(0, head.getBoundingClientRect().bottom) : 0) + 8;
+      var tb = $('#v7-tabbar');
+      var bottom = tb && getComputedStyle(tb).display !== 'none' ? tb.getBoundingClientRect().top : window.innerHeight;
+      return { min: top, max: bottom - 12 - b.offsetHeight };
+    }
+    function place(y) {
+      var r = bounds();
+      y = Math.max(r.min, Math.min(r.max, y));
+      b.style.top = y + 'px';
+      b.style.bottom = 'auto';
+    }
+    function restore() {
+      var v = parseFloat(load('v7.csY', ''));
+      if (v > 0 && v < 1) place(v * window.innerHeight); else { b.style.top = ''; b.style.bottom = ''; }
+    }
+    restore();
+    window.addEventListener('resize', restore);
+    var drag = null, moved = false;
+    b.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      drag = { y: e.clientY, top: b.getBoundingClientRect().top };
+      moved = false;
+      try { b.setPointerCapture(e.pointerId); } catch (err) { /* 舊瀏覽器 */ }
+    });
+    b.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dy = e.clientY - drag.y;
+      if (!moved && Math.abs(dy) < 6) return;
+      moved = true;
+      b.setAttribute('data-dragging', '');
+      place(drag.top + dy);
+    });
+    function end() {
+      if (!drag) return;
+      if (moved) save('v7.csY', String(b.getBoundingClientRect().top / window.innerHeight));
+      b.removeAttribute('data-dragging');
+      drag = null;
+    }
+    b.addEventListener('pointerup', end);
+    b.addEventListener('pointercancel', end);
+    b.addEventListener('click', function (e) { if (moved) { moved = false; e.preventDefault(); return; } openChat(); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      place(b.getBoundingClientRect().top + (e.key === 'ArrowUp' ? -24 : 24));
+      save('v7.csY', String(b.getBoundingClientRect().top / window.innerHeight));
+    });
   }
 
   /* ── toast（不搶焦點） ── */
@@ -454,6 +668,98 @@
   ];
   var homeState = { sport: 'hot', picks: null, checked: false };
 
+  /* 首頁 v6 區塊（撲克、特色、評價、合作廠商）與公告彈窗；文案沿用 v6，品牌改 Bet100 */
+  function coverN(n) { return IMG + 'games/cms_v7_IMG' + (1234 + Number(n)) + '_game-cover-' + n + '.webp'; }
+  var POKER = [['poker.p1', '02'], ['poker.p2', '04'], ['poker.p3', '05'], ['poker.p4', '06'], ['poker.p5', '09'], ['poker.p6', '10']];
+  var FEATS = [
+    ['feat.f1t', 'feat.f1d', 'live.html', 'feat.play', 'assets/mock/live-02.webp'],
+    ['feat.f2t', 'feat.f2d', 'promotion.html', 'feat.learn', coverN('06')],
+    ['feat.f3t', 'feat.f3d', 'promotion.html', 'feat.learn', coverN('09')],
+    ['feat.f4t', 'feat.f4d', 'promotion.html', 'feat.learn', coverN('11')],
+    ['feat.f5t', 'feat.f5d', 'promotion.html', 'feat.learn', coverN('12')]
+  ];
+  var REVIEWS = [['reviews.r1', 'Sherry J.'], ['reviews.r2', 'Bashir B.'], ['reviews.r3', 'Kai S.'], ['reviews.r4', 'Carlita C.'], ['reviews.r5', 'Tim B.']];
+  var VENDORS = 'EVO WE BG PP BBIN AB YB SA WM PT DG AG SG EZ VR GD JDB KM OG MG PGS JILI CQ9 HB RT NE PNG BNG SPG FC YGG FKG'.split(' ');
+  var POPUPS = [
+    { id: 1, img: IMG + 'banner/cms_v7_IMG1282_cta-deposit.webp', w: 1200, h: 450 },
+    { id: 2, img: IMG + 'banner/cms_v7_IMG1281_cta-promo.webp', w: 1200, h: 450 },
+    { id: 3, img: coverN('05'), w: 480, h: 640 },
+    { id: 4, img: coverN('02'), w: 480, h: 640 }
+  ];
+  function homeExtras() {
+    var pk = $('[data-poker]');
+    if (pk) pk.innerHTML = POKER.map(function (x) {
+      return '<article class="overflow-hidden rounded-lg border border-line bg-bg-2"><img src="' + coverN(x[1]) + '" alt="" width="480" height="640" loading="lazy" class="aspect-[4/3] w-full object-cover" />' +
+        '<h3 class="px-3 pb-3 pt-2.5 text-sm font-bold [overflow-wrap:anywhere]" data-i18n="' + x[0] + '">' + esc(t(x[0])) + '</h3></article>';
+    }).join('');
+    var ft = $('[data-feats]');
+    if (ft) ft.innerHTML = FEATS.map(function (f) {
+      return '<article class="flex flex-col overflow-hidden rounded-lg border border-line bg-bg-1"><img src="' + f[4] + '" alt="" width="480" height="640" loading="lazy" class="aspect-[16/10] w-full object-cover" />' +
+        '<div class="flex flex-1 flex-col gap-1 px-3.5 pb-3.5 pt-3"><h3 class="text-[15px] font-extrabold" data-i18n="' + f[0] + '">' + esc(t(f[0])) + '</h3>' +
+        '<p class="flex-1 text-[13px] text-text-mid" data-i18n="' + f[1] + '">' + esc(t(f[1])) + '</p>' +
+        '<a class="btn btn-dark btn-sm mt-3 self-start" href="' + f[2] + '" data-i18n="' + f[3] + '">' + esc(t(f[3])) + '</a></div></article>';
+    }).join('');
+    var rv = $('[data-reviews]');
+    if (rv) rv.innerHTML = REVIEWS.map(function (r) {
+      return '<figure class="m-0 flex flex-col rounded-lg border border-line bg-bg-1 p-4"><span class="h-6 font-serif text-4xl font-black leading-none text-gold" aria-hidden="true">&ldquo;</span>' +
+        '<blockquote class="m-0 mt-1 flex-1 text-sm text-text"><p data-i18n="' + r[0] + '">' + esc(t(r[0])) + '</p></blockquote>' +
+        '<figcaption class="mt-3 text-xs font-bold text-text-dim">— ' + esc(r[1]) + '</figcaption></figure>';
+    }).join('');
+    var vd = $('[data-vendors]');
+    if (vd) vd.innerHTML = VENDORS.map(function (v) {
+      return '<li class="num grid min-h-9 min-w-14 place-items-center rounded-md border border-line bg-bg-1 px-2.5 text-xs font-extrabold tracking-wide text-text-mid">' + v + '</li>';
+    }).join('');
+  }
+
+  function popKey() { var d = new Date(); return 'v7.popupHide.' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function initPopup() {
+    var hidden = loadJSON(popKey(), []);
+    var queue = POPUPS.filter(function (p) { return hidden.indexOf(p.id) < 0; });
+    if (!queue.length) return;
+    var wide = matchMedia('(min-width: 768px)').matches;
+    var total = queue.length;
+    function card(p, i) {
+      return '<article data-pop="' + p.id + '" class="flex h-[min(520px,calc(100svh-48px))] min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-line-hi bg-bg-1 md:max-w-80">' +
+        '<div class="flex flex-none items-center gap-2 border-b border-line py-1 pl-3.5 pr-1"><b class="text-[13px] font-extrabold text-gold-hi">Bet100</b>' +
+        (wide ? '' : '<span class="num text-[11px] text-text-dim">' + (i + 1) + ' / ' + total + '</span>') +
+        '<button type="button" data-pop-close class="icon-btn ml-auto border-0 bg-transparent" data-i18n-aria="ui.close" aria-label="' + esc(t('ui.close')) + '">' + icon('x', 'size-5') + '</button></div>' +
+        '<a href="promotion.html" class="block flex-none" data-i18n-aria="popup.open" aria-label="' + esc(t('popup.open')) + '"><img src="' + p.img + '" alt="" width="' + p.w + '" height="' + p.h + '" class="h-36 w-full object-cover md:h-44" /></a>' +
+        '<div class="min-h-0 flex-1 overflow-y-auto px-3.5 py-3"><h3 class="mb-1.5 text-sm font-extrabold" data-i18n="popup.t' + p.id + '">' + esc(t('popup.t' + p.id)) + '</h3>' +
+        '<p class="whitespace-pre-line text-xs leading-relaxed text-text-mid" data-i18n="popup.b' + p.id + '">' + esc(t('popup.b' + p.id)) + '</p></div>' +
+        '<label class="flex min-h-11 flex-none cursor-pointer items-center justify-center gap-2 border-t border-line px-3.5 text-xs text-text-mid"><input type="checkbox" data-pop-remember class="size-[18px] accent-(--gold)" />' + tx('popup.dontRemind') + '</label></article>';
+    }
+    var shown = 0;
+    var d = dialog('v7-popup', 'm-auto max-w-[calc(100vw-32px)] overflow-visible border-0 bg-transparent p-0 text-text', '');
+    function draw() {
+      var list = wide ? queue : queue.slice(0, 1);
+      d.innerHTML = '<h2 class="sr-only" data-i18n="popup.label">' + esc(t('popup.label')) + '</h2><div class="flex items-stretch justify-center gap-4">' +
+        list.map(function (p) { return card(p, shown); }).join('') + '</div>';
+    }
+    function remember(el) {
+      if (!$('[data-pop-remember]', el).checked) return;
+      var list = loadJSON(popKey(), []);
+      var id = Number(el.getAttribute('data-pop'));
+      if (list.indexOf(id) < 0) list.push(id);
+      save(popKey(), JSON.stringify(list));
+    }
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pop-close]');
+      if (!b) return;
+      var el = b.closest('[data-pop]');
+      remember(el);
+      var id = Number(el.getAttribute('data-pop'));
+      queue = queue.filter(function (p) { return p.id !== id; });
+      shown++;
+      if (!queue.length) { d.close(); return; }
+      if (wide) el.remove(); else draw();
+      var nb = $('[data-pop-close]', d);
+      if (nb) nb.focus();
+    });
+    d.addEventListener('close', function () { $$('[data-pop]', d).forEach(remember); });
+    draw();
+    d.showModal();
+  }
+
   function initHome(again) {
     var cats = $('[data-cats]');
     if (cats && !again) {
@@ -473,6 +779,7 @@
     if (ev && !again) {
       ev.innerHTML = EVENTS.map(eventCard).join('');
     }
+    if (!again) { homeExtras(); initPopup(); }
     var rail = $('[data-hot-rail]');
     if (rail) {
       var draw = function () { rail.innerHTML = GAMES.filter(function (g) { return !g.mock; }).map(function (g) { return gameCard(g); }).join(''); };
@@ -586,20 +893,34 @@
     }
   }
 
-  /* ── 熱門遊戲 ── */
+  /* ── 熱門遊戲：v7 精選在前，其後接 v6 熱門遊戲清單；每次顯示 20 款，「顯示更多」再加 20 ── */
+  var HOT_V6 = "Sugar Rush 9000|Golden Hex|Crown of Aether|Diamond Vortex|Phoenix Reels|Emperor's Fortune|Frost Bandit|Inferno Strike|Arctic Drift|Jade Serpent|Solar Flare Deluxe|Midnight Panther|Celestial Gates|Thunder Bison|Royal Falcon|Crimson Vault|Mystic Lotus|Star Voyager|Dragon's Hoard|Lucky Cascade|Neon Samurai|Shadow Wolf|Golden Pharaoh|Storm Rider|Velvet Fortune|Iron Titan|Moonlight Reels|Blaze Runner|Silver Lynx|Eternal Jackpot|Cursed Blaze|Blazing Rush|Storm Gems|Electric Eclipse|Twilight Dynasty|Lucky Legends|Velvet Dragon|Silver Vault|Cursed Fortune|Cosmic Legends|Velvet Odyssey|Enchanted Reels|Royal Throne|Savage Frontier|Cursed Falcon|Emerald Throne|Neon Bounty|Ancient Phoenix|Golden Phoenix|Molten Phoenix";
+  var hotList = null;
+  function hotGames() {
+    if (hotList) return hotList;
+    var have = GAMES.map(function (g) { return g.name; });
+    hotList = GAMES.concat(HOT_V6.split('|').filter(function (n) { return have.indexOf(n) < 0; }).map(function (n, i) {
+      var c = COVER_OK[i % COVER_OK.length];
+      return { id: 'hot-' + i, name: n, cat: 'slot', img: IMG + 'games/cms_v7_IMG' + (1234 + Number(c)) + '_game-cover-' + c + '.webp' };
+    }));
+    return hotList;
+  }
   function initHot(again) {
     var grid = $('[data-game-grid]');
     if (!grid) return;
     var params = new URLSearchParams(location.search);
-    var state = window.__v7hot || (window.__v7hot = { cat: ['slot', 'live'].indexOf(params.get('cat')) >= 0 ? params.get('cat') : 'all', q: params.get('q') || '', fav: false });
+    var state = window.__v7hot || (window.__v7hot = { cat: ['slot', 'live'].indexOf(params.get('cat')) >= 0 ? params.get('cat') : 'all', q: params.get('q') || '', fav: false, limit: PAGE_SIZE });
+    var more = $('[data-list-more]');
     var input = $('[data-game-search]');
     if (!again) input.value = state.q;
     function draw() {
       var q = state.q.trim().toLowerCase();
       var fl = favs();
-      var list = GAMES.filter(function (g) {
+      var list = hotGames().filter(function (g) {
         return (state.cat === 'all' || g.cat === state.cat) && (!q || g.name.toLowerCase().indexOf(q) >= 0) && (!state.fav || fl.indexOf(g.id) >= 0);
       });
+      var shown = q ? list : list.slice(0, state.limit);
+      more.hidden = !!q || list.length <= state.limit;
       $$('[data-cat]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === state.cat)); });
       $('[data-fav-only]').setAttribute('aria-pressed', String(state.fav));
       var cnt = $('[data-count]');
@@ -608,7 +929,7 @@
       var empty = $('[data-empty]');
       grid.hidden = !list.length;
       empty.hidden = !!list.length;
-      grid.innerHTML = list.map(function (g, i) { return gameCard(g, i < 6); }).join('');
+      grid.innerHTML = shown.map(function (g, i) { return gameCard(g, i < 6); }).join('');
       if (!list.length) {
         var favMode = state.fav && !q;
         $('[data-empty-title]').textContent = favMode ? t('hot.favEmpty') : t('hot.emptyTitle', { q: state.q });
@@ -618,8 +939,16 @@
     }
     draw();
     if (again) return;
-    $$('[data-cat]').forEach(function (b) { b.addEventListener('click', function () { state.cat = b.getAttribute('data-cat'); draw(); }); });
-    $('[data-fav-only]').addEventListener('click', function () { state.fav = !state.fav; draw(); });
+    $$('[data-cat]').forEach(function (b) { b.addEventListener('click', function () { state.cat = b.getAttribute('data-cat'); state.limit = PAGE_SIZE; draw(); }); });
+    $('[data-fav-only]').addEventListener('click', function () { state.fav = !state.fav; state.limit = PAGE_SIZE; draw(); });
+    more.addEventListener('click', function () {
+      var first = state.limit;
+      state.limit += PAGE_SIZE;
+      draw();
+      var next = grid.children[first];
+      var b = next && next.querySelector('[data-play]');
+      if (b) b.focus(); else more.focus();
+    });
     input.addEventListener('input', function () { state.q = input.value; draw(); });
     $('[data-game-search-form]').addEventListener('submit', function (e) { e.preventDefault(); });
     $('[data-clear]').addEventListener('click', function () { state.q = ''; input.value = ''; state.cat = 'all'; draw(); input.focus(); });
@@ -701,13 +1030,72 @@
         rows: [['dep.method', m.key ? tx(m.key) : esc(m.label)], ['dep.offer', tx(offerKey)]],
         done: function () {
           form.hidden = true;
-          var done = $('[data-dep-done]');
-          done.hidden = false;
-          $('[data-done-amount]').textContent = '₩ ' + amt.value;
-          $('h2', done).focus();
+          depPay = { m: m.id, amount: amt.value };
+          renderPay(true);
         }
       });
     });
+    document.addEventListener('v7:locale', function () { if (depPay) renderPay(false); });
+  }
+
+  /* 送出後的付款步驟（沿用 v6）：銀行卡給轉帳資訊，LinePay／USDT 給示意 QR 與可複製的位址；按「已完成」才到完成畫面 */
+  var PAY_ADDR = { linepay: 'https://line.example/pay/8f3c1a92b7d4e05f', trc20: 'TXk9YmR2pQ7sN3vB1cE6hK8jL0tUw', erc20: '0x8f3c1a92b7d4e05fA1cE6hK8jL0tUw12' };
+  var depPay = null;
+  function fakeQr() {
+    var r = '', seed = 7;
+    function finder(x, y) { return '<path d="M' + x + ' ' + y + 'h7v7h-7z M' + (x + 1) + ' ' + (y + 1) + 'v5h5v-5z M' + (x + 2) + ' ' + (y + 2) + 'h3v3h-3z" fill-rule="evenodd"/>'; }
+    r += finder(0, 0) + finder(22, 0) + finder(0, 22);
+    for (var y = 0; y < 29; y++) for (var x = 0; x < 29; x++) {
+      if ((x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20)) continue;
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      if ((seed >> 16) % 100 < 46) r += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+    }
+    return r;
+  }
+  function renderPay(focus) {
+    var box = $('[data-dep-pay]');
+    var m = depPay.m;
+    var bank = m === 'bank';
+    var label = m === 'linepay' ? t('dp.paymentUrl') : t('dp.receivingAddress');
+    function rowH(k, v) { return '<div class="flex justify-between gap-4 py-2"><dt class="text-text-dim" data-i18n="' + k + '">' + esc(t(k)) + '</dt><dd class="m-0 text-right font-bold">' + v + '</dd></div>'; }
+    var body = bank
+      ? '<dl class="mt-4 rounded-md border border-line bg-bg-2 px-4 py-1 text-sm">' + rowH('dp.receivingBank', tx('acct.kookmin')) + '<div class="border-t border-line"></div>' +
+        rowH('dp.receivingAccount', '<span class="num">881-234-567890</span>') + '<div class="border-t border-line"></div>' + rowH('dep.amount', '<span class="num text-gold-hi">₩ ' + esc(depPay.amount) + '</span>') + '</dl>' +
+        '<p class="mt-3 text-sm text-text-mid" data-i18n="dp.transferNote">' + esc(t('dp.transferNote')) + '</p>'
+      : '<p class="mt-3 text-sm text-text-mid">' + esc(t('dp.scanPayDesc', { label: label })) + '</p>' +
+        '<div class="mt-4 flex flex-col items-center gap-3 dt:flex-row dt:items-start dt:gap-6">' +
+        '<div class="flex-none rounded-md bg-text p-3 text-bg-0"><svg class="size-44" viewBox="0 0 29 29" shape-rendering="crispEdges" fill="currentColor" role="img" aria-label="' + esc(t('pay.qrCodeLabel')) + '">' + fakeQr() + '</svg></div>' +
+        '<div class="w-full min-w-0 flex-1"><p class="text-xs text-text-dim" data-i18n="dep.amount">' + esc(t('dep.amount')) + '</p><p class="num text-2xl font-black text-gold-hi">₩ ' + esc(depPay.amount) + '</p>' +
+        '<label for="dep-addr" class="mb-1.5 mt-4 block text-sm font-bold">' + esc(label) + '</label>' +
+        '<div class="flex gap-2"><input id="dep-addr" readonly value="' + esc(PAY_ADDR[m]) + '" class="field num min-w-0 flex-1 text-sm" aria-describedby="dep-copy-status" />' +
+        '<button type="button" data-pay-copy class="btn btn-dark flex-none">' + icon('copy', 'size-4') + '<span data-i18n="dp.copy">' + esc(t('dp.copy')) + '</span></button></div>' +
+        '<p id="dep-copy-status" role="status" class="mt-1 min-h-5 text-xs text-win"></p>' +
+        '<p class="text-xs text-text-dim">' + esc(t('dp.qrDemoNote', { label: label })) + '</p></div></div>';
+    box.innerHTML = '<div class="p-4 dt:p-6"><h2 tabindex="-1" class="flex items-center gap-2.5 text-base font-extrabold"><span class="num grid size-7 place-items-center rounded-full bg-bg-3 text-sm text-gold-hi">4</span>' +
+      '<span>' + esc(t('dp.stepPay')) + ' · ' + esc(t(bank ? 'dp.transferInfoTitle' : 'dp.scanPayTitle')) + '</span></h2>' + body + '</div>' +
+      '<div class="border-t border-line p-4 dt:p-6"><button type="button" data-pay-done class="btn btn-gold btn-lg w-full">' + esc(t(bank ? 'dp.transferDoneBtn' : 'dp.paymentDoneBtn')) + '</button></div>';
+    box.hidden = false;
+    var cp = $('[data-pay-copy]', box);
+    if (cp) cp.addEventListener('click', function () {
+      var inp = $('#dep-addr', box), st = $('#dep-copy-status', box);
+      function ok() { st.className = 'mt-1 min-h-5 text-xs text-win'; st.textContent = t('dp.copied'); clearTimeout(cp._t); cp._t = setTimeout(function () { st.textContent = ''; }, 2000); }
+      function fallback() {
+        inp.select();
+        var done = false;
+        try { done = document.execCommand('copy'); } catch (e) { done = false; }
+        if (done) ok(); else { st.className = 'mt-1 min-h-5 text-xs text-loss'; st.textContent = t('dp.copyFail'); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(ok, fallback); else fallback();
+    });
+    $('[data-pay-done]', box).addEventListener('click', function () {
+      box.hidden = true;
+      var done = $('[data-dep-done]');
+      done.hidden = false;
+      $('[data-done-amount]').textContent = '₩ ' + depPay.amount;
+      depPay = null;
+      $('h2', done).focus();
+    });
+    if (focus) $('h2', box).focus();
   }
 
   /* ── 提款（沿用 v6：分組輪播、帳戶管理上限、新增帳戶） ── */
@@ -1673,15 +2061,23 @@
   }
 
   document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-open-login]')) { e.preventDefault(); var dr = document.getElementById('v7-drawer'); if (dr && dr.open) dr.close(); openLogin(); return; }
+    var au = e.target.closest('[data-open-login],[data-open-register]');
+    if (au) { e.preventDefault(); var dr = document.getElementById('v7-drawer'); if (dr && dr.open) dr.close(); openAuth(au.hasAttribute('data-open-register') ? 'register' : 'login'); return; }
     if (e.target.closest('[data-open-drawer]')) { openDrawer(); return; }
     var c = e.target.closest('[data-close]');
     if (c) { var d = c.closest('dialog'); if (d) d.close(); return; }
     if (e.target.closest('[data-logout]')) { save('v7.auth', ''); refreshAuth(); return; }
-    if (e.target.closest('[data-cs]')) { toast(t('cs.mock')); return; }
+    if (e.target.closest('[data-cs]')) { var dr2 = document.getElementById('v7-drawer'); if (dr2 && dr2.open) dr2.close(); openCs(); return; }
+    if (e.target.closest('[data-chat-open]')) { openChat(); return; }
+    if (e.target.closest('[data-sb-toggle]')) {
+      save('v7.sb', load('v7.sb', '') === 'mini' ? '' : 'mini');
+      var side = $('#v7-sidebar');
+      if (side) { side.innerHTML = sidebarInner('sb'); applySb(); I.apply(side); var tg = $('[data-sb-toggle]', side); if (tg) tg.focus(); }
+      return;
+    }
     if (e.target.closest('[data-bell]')) { toast(t('ui.noNotice')); return; }
     if (e.target.closest('[data-mock]')) { toast(t('ui.mockAction')); return; }
-    if (e.target.closest('[data-dep-again]')) { $('[data-dep-done]').hidden = true; $('[data-dep-form]').hidden = false; $('#dep-amount').focus(); return; }
+    if (e.target.closest('[data-dep-again]')) { $('[data-dep-done]').hidden = true; $('[data-dep-pay]').hidden = true; $('[data-dep-form]').hidden = false; $('#dep-amount').focus(); return; }
     var ng = e.target.closest('[data-nav-group]');
     if (ng) {
       var gid = ng.getAttribute('data-nav-group');

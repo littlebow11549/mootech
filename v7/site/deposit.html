@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title data-i18n-title="dep.title">儲值｜Bet100</title>
   <meta name="theme-color" content="#0A0E16" />
-  <script>try{if(localStorage.getItem('v7.skin')==='jade')document.documentElement.setAttribute('data-skin','jade');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
+  <script>try{if(localStorage.getItem('v7.skin')==='jade')document.documentElement.setAttribute('data-skin','jade');if(localStorage.getItem('v7.sb')==='mini')document.documentElement.setAttribute('data-sb','mini');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
   <link rel="stylesheet" href="assets/css/tailwind.css" />
 </head>
 <body>
@@ -44,6 +44,7 @@
               </div>
               <div class="border-t border-line p-4 dt:p-6"><button type="submit" class="btn btn-gold btn-lg w-full" data-i18n="dep.submit">確認儲值</button></div>
             </form>
+            <section data-dep-pay hidden aria-live="off" class="rounded-lg border border-line bg-bg-1"></section>
             <section data-dep-done hidden class="rounded-lg border border-line bg-bg-1 p-8 text-center">
               <span class="mx-auto grid size-14 place-items-center rounded-full bg-win text-on-win"><svg class="size-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
               <h2 tabindex="-1" class="mt-4 text-xl font-extrabold" data-i18n="dep.doneTitle">儲值單已送出</h2>
