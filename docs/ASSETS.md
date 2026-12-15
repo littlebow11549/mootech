@@ -1252,6 +1252,8 @@
 | IMG1325 | 兔比熱門分類火焰造型校樣，漂流版待審（source） | [v7/source/images/icons/cms_v7_IMG1325_icon-hot_v2.png](../v7/source/images/icons/cms_v7_IMG1325_icon-hot_v2.png) | 1024×1024；透明 | 標準前綴編號 |
 | IMG1369 | 兔比漂流宇宙 A9 航線選擇提案，390 px 手機參考圖（reference） | [docs/art-requests/previews/a9-voyage/select-390.jpg](../docs/art-requests/previews/a9-voyage/select-390.jpg) | 390×844；不透明 | 相容路徑：已提交審議的文件與原型以此路徑連結介面稿。 |
 | IMG1368 | 兔比漂流宇宙 A9 航線選擇提案，1440 px 桌機參考圖（reference） | [docs/art-requests/previews/a9-voyage/select-1440.jpg](../docs/art-requests/previews/a9-voyage/select-1440.jpg) | 1440×810；不透明 | 相容路徑：已提交審議的文件與原型以此路徑連結介面稿。 |
+| IMG1401 | A10 累積獎池兔比代表樣，手搭 GRAND 牌緣（source） | [v7/source/images/jackpot/cms_v7_IMG1401_jackpot.png](../v7/source/images/jackpot/cms_v7_IMG1401_jackpot.png) | 1200×1500；透明 | 標準前綴編號 |
+| IMG1402 | A10 聖誕星願代表樣，太空觀景窗前捧星（source） | [v7/source/images/events/cms_v7_IMG1402_christmas-wish.png](../v7/source/images/events/cms_v7_IMG1402_christmas-wish.png) | 1600×1040；透明 | 標準前綴編號 |
 
 ## 背景音樂
 

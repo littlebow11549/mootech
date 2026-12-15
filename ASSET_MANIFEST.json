@@ -22755,6 +22755,40 @@
       "preserveReason": "已提交審議的文件與原型以此路徑連結介面稿。",
       "bytes": 185402,
       "sha256": "4246b0f67f0d40ac7dac568c1b501115f78589149bf1481d8ca4c4c715fb4c21"
+    },
+    {
+      "category": "images",
+      "id": "IMG1401",
+      "usage": "source",
+      "purpose": "A10 累積獎池兔比代表樣，手搭 GRAND 牌緣",
+      "prefix": "cms_v7",
+      "path": "v7/source/images/jackpot/cms_v7_IMG1401_jackpot.png",
+      "format": "png",
+      "status": "delivered",
+      "pathPolicy": "standard",
+      "width": 1200,
+      "height": 1500,
+      "frames": 1,
+      "transparency": "透明",
+      "bytes": 2250080,
+      "sha256": "8a209dfb4354476aad6773a42084cb3485aa081d4b88ffecf3bb249f2e03e29c"
+    },
+    {
+      "category": "images",
+      "id": "IMG1402",
+      "usage": "source",
+      "purpose": "A10 聖誕星願代表樣，太空觀景窗前捧星",
+      "prefix": "cms_v7",
+      "path": "v7/source/images/events/cms_v7_IMG1402_christmas-wish.png",
+      "format": "png",
+      "status": "delivered",
+      "pathPolicy": "standard",
+      "width": 1600,
+      "height": 1040,
+      "frames": 1,
+      "transparency": "透明",
+      "bytes": 1815695,
+      "sha256": "f558c4bc4aa347a9f5d04e7d4a0e5060945d36a633f59df676a26977bf317681"
     }
   ],
   "delegates": [
