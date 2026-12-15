@@ -289,3 +289,27 @@ region 不是該用 polite 卻設成 assertive。
 （`CLAUDE.md` 回報誠實規則 19），要補先問使用者。
 
 這張表是要求摘要，不是合規認證；驗收仍以第四層鍵盤測試檢查表與實際操作為準。
+
+## 焦點框與高對比／強制色彩模式（2026-12-15 補）
+
+來源：MDN〈:focus-visible〉、〈forced-colors〉、〈prefers-contrast〉，2026-12-15 讀取，三者都是
+Baseline widely available。事實：`:focus-visible` 依輸入方式（鍵盤與滑鼠）決定要不要顯示焦點；強制色彩
+模式（`@media (forced-colors: active)`）下瀏覽器接管顏色、`box-shadow` 被強制為 `none`，MDN 範例的
+做法是改用 `border: 2px ButtonText solid`；`prefers-contrast` 有 `more`／`less`／`custom` 三值。
+
+規則（本技能判斷）：
+
+- 不寫 `outline: none`／`outline: 0` 就算了，**一定要有替代的 `:focus-visible` 或 `:focus-within` 樣式**。
+- 自訂的 `role="button"`、帶 `tabindex` 的元素、輸入框，都要納入焦點選擇器，不只 `a, button`。
+- 只靠陰影、漸層當邊界的卡片、美術按鈕，在強制色彩模式會失去邊界：新元件加
+  `@media (forced-colors: active) { border: 1px solid ButtonText }`（焦點用 `Highlight`／`CanvasText`），
+  文字標籤保底，不要只靠圖。
+- 只對新元件做；既有頁面不順手補。
+
+repo 現況（grep ＋ 讀 `tailwind.css`，**未在瀏覽器實測**）：
+
+- v6 `main.css:74` 的焦點框只涵蓋 `a:focus-visible, button:focus-visible`；`.listing-search input` 設
+  `outline: 0`（`main.css:741-742`，編譯後在 `tailwind.css` 也一樣），整份 CSS 沒有
+  `:focus-within`，所以紀錄頁的搜尋輸入框**沒有可見焦點樣式**。同樣的 `outline: 0` 在
+  `v4/main.css:390`、`v5/main.css:582`。使用 `.listing-search` 的頁面：v4 7、v5 13、v6 13。
+- v6 `main.css` 沒有任何 `forced-colors`／`prefers-contrast` 規則。
