@@ -1,6 +1,7 @@
 # A9 兔比全站吉祥物：遊戲封面、分類圖示、功能圖示、空狀態
 
 - 狀態：**製作中（漂流宇宙方向提案已送總監，代表樣待使用者驗收）**
+- 生圖提示詞：[v7-prompt-pack.md](v7-prompt-pack.md)（2026-12-15 起，封面與分類圖示依此生圖；舊版金色雕刻風格作廢）
 - 負責：GPT 美術製作（2026-12-14）
 - 依據：v7 方向 A「深色產品型」首頁設計稿 `v7/site/lab/app/`；角色依據 [兔比設定](../../brand/moo-rabbit/README.md)、[四視圖設定圖](../../brand/moo-rabbit/01_character/turnaround-sheet.png)、[性格與表演](../../brand/moo-rabbit/01_character/personality.md)；交付規則見 [GPT 接手指南](../GPT_TAKEOVER.md)
 - 取代：A4 遊戲封面 12 張（含退回的 01／03／07／08）、A3 快捷圖示 8 個在 48 px 以上的用途、A7 空狀態 2 張。舊檔保留到本單套用完成，再由 ④ 依素材標準移除。

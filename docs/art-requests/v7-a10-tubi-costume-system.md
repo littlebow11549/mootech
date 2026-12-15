@@ -4,6 +4,7 @@
 - 開單：中央 2026-12-15；負責：④美術（交 GPT 生圖）；總監審方向；⑥品質驗收
 - 依據：[兔比角色體系](../modules/v7-redesign/TUBI_SYSTEM.md)；v7 現行版面與 `v7/site/assets/css/tokens.css`（墨藍 `#0A0E16`～`#1C2638`、金 `#F2B544`／`#FFD27A`）
 - 角色：[`brand/moo-rabbit/`](../../brand/moo-rabbit/README.md) 四視圖與 `personality.md`；背心依「去標誌」版
+- 生圖提示詞：[v7-prompt-pack.md](v7-prompt-pack.md)（風格聖經＋兔比鎖定＋每張提示）
 - 編號：**IMG1401～IMG1449**
 - 與 A9：A9 = 封面、分類圖示、功能圖示、空狀態；A10 = 插畫型位置。同一套渲染。
 
