@@ -1,14 +1,14 @@
 ---
 name: ui-craft
-description: "在本 repo 新增或修改任何頁面的視覺呈現時使用——排版、間距、顏色、陰影、視覺層級、版面構成/變化性(不對稱分欄/留白集中/鏡子測試)、動效/轉場時長、hover微互動/scroll動效、換膚 skin 色板、無障礙(ARIA/鍵盤操作)、表單設計、多語言排版(韓文/泰文字長撐版面)、投注/交易記錄這類資料表格、新寫錯誤訊息/空狀態/通知文案、loading/骨架載入畫面、響應式斷點與流體字級(clamp/container query/觸控熱區)、感知效能與圖片字型載入(LCP/CLS/首屏圖別lazy)、儲值提款註冊這類金融頁的信任感與安全信號、深色主題深度與博弈視覺語言、3D 設計(CSS 3D 翻面傾斜/Three.js 場景/重用 unbox-3d 引擎/WebGL fallback)、質感提升(grain 顆粒/分層陰影光感/金屬光澤/避免廉價平面感)、v1.5~v3 轉 Tailwind 時挑值怎麼挑，或是被要求「這個畫面看起來很業餘/雜亂/沒重點/廉價/普通/卡頓/每個區塊都長一樣」時的診斷與修正。Triggers include: 'UI 看起來不對', '幫這個頁面/元件做設計', '視覺層級', '視覺排列/版面構成', '變化性不夠/每頁都一樣', '間距/圓角/陰影怎麼抓', '這個組件看起來很普通/AI 感很重', '動效/轉場怎麼做', '互動能力/手勢/hover效果', '無障礙/ARIA/鍵盤操作', '表單怎麼設計/驗證', '多語言版面會不會爆/文字被裁切', '記錄表格/table 怎麼設計', '錯誤訊息/空狀態文案怎麼寫', 'loading/skeleton 載入畫面怎麼做', 'improve this UI', 'visual hierarchy', 'layout composition', 'design tokens', 'diagnose UI', 'motion/transition', 'micro-interaction', 'accessibility', 'form validation', 'i18n layout', 'data table', 'ux writing', 'error message copy', 'skeleton loading', 'loading state', 'responsive', 'fluid typography', 'clamp', 'breakpoint', 'container query', 'touch target', 'performance', 'LCP', 'CLS', 'image loading', 'lazy load', 'font loading', 'fintech trust', 'payment form', 'deposit/withdrawal UX', 'security signal', 'dark theme', 'dark mode depth', 'casino/game UI', '3D', '3D 設計', '3d card/卡片翻面', 'CSS 3D transform', 'three.js/webgl', 'unbox/拆卡包/盲盒 3D', '質感', '質感提升', 'premium/texture', 'grain/noise 顆粒', '金屬光澤/metallic', '看起來很廉價/很平', '設計要有突破/新意', '設計能力迭代', '手機視口/100vh/dvh/svh/安全區/safe-area/鍵盤蓋住按鈕', 'CJK 排版/泰文被裁切/text-autospace/word-break', 'WCAG 2.2/拖曳替代/焦點被遮住/autocomplete', '活動音效/背景音樂/自動播放', '進場退場動畫/@starting-style', 'scroll-driven/view transition', '彈簧 easing/linear()', 'reduced motion', 'text-wrap/文字排版', '活動 UI 美術/遊戲 UI', '簽名形狀/視覺語言', '9-slice 框', '稀有度/色盲', 'game UI', 'HUD', '操縱性設計/dark pattern', '誘導使用者/confirmshaming', '負責任博弈/responsible gambling', '視覺動線/F-pattern', 'OKLCH 色階', '彈窗/dialog/背景跟著捲', '輪播/carousel', 'tab', 'toast 通知', '下拉/tooltip', '可橫向捲動提示', 'hover/active 狀態色推導', '對比/APCA', 'awwwards/godly 靈感', '21st.dev/aceternity/magicui 元件', 'shadertoy', 'three.js 效能', '跑馬燈/數字跳動/掃光/慶祝粒子', '元件授權', 'image-set/CSS 背景多格式', 'content-visibility', 'INP/點擊卡頓/long task', '字型換字跳版/font-size-adjust', '圖示/icon/mask'。整合三十二份公開來源（第1~11項為公開 Claude skill，部分檔案照搬；第12~32項為 Utopia／Google web.dev／Material／MDN／Smashing／Chrome modern-web-guidance／遊戲 UI 業界文章／CHI 學術論文／deceptive.design／GambleAware 與 BIT 政策研究／CSS Color 4 規格／Evil Martians／Nielsen Norman Group 等公開官方文件、學術研究或口碑實務文，只取通用原則改寫、不照搬檔案、不宣稱授權），並針對本 repo「每個版本已有完整 token 系統、不得發明新任意值」與「內容逐字保留」的鐵則做了覆寫。第14項金融信任感、第15項博弈視覺語言、第21項負責任博弈查無權威統一來源，已標為自身綜合或多來源互相印證；第16項 3D 以本 repo 既有 unbox-3d 引擎為「既有優先」對象。"
+description: "在本 repo 新增或修改任何頁面的視覺呈現時使用——排版、間距、顏色、陰影、視覺層級、版面構成/變化性(不對稱分欄/留白集中/鏡子測試)、動效/轉場時長、hover微互動/scroll動效、換膚 skin 色板、無障礙(ARIA/鍵盤操作)、表單設計、多語言排版(韓文/泰文字長撐版面)、投注/交易記錄這類資料表格、新寫錯誤訊息/空狀態/通知文案、loading/骨架載入畫面、響應式斷點與流體字級(clamp/container query/觸控熱區)、感知效能與圖片字型載入(LCP/CLS/首屏圖別lazy)、儲值提款註冊這類金融頁的信任感與安全信號、深色主題深度與博弈視覺語言、3D 設計(CSS 3D 翻面傾斜/Three.js 場景/重用 unbox-3d 引擎/WebGL fallback)、質感提升(grain 顆粒/分層陰影光感/金屬光澤/避免廉價平面感)、v1.5~v3 轉 Tailwind 時挑值怎麼挑，或是被要求「這個畫面看起來很業餘/雜亂/沒重點/廉價/普通/卡頓/每個區塊都長一樣」時的診斷與修正。Triggers include: 'UI 看起來不對', '幫這個頁面/元件做設計', '視覺層級', '視覺排列/版面構成', '變化性不夠/每頁都一樣', '間距/圓角/陰影怎麼抓', '這個組件看起來很普通/AI 感很重', '動效/轉場怎麼做', '互動能力/手勢/hover效果', '無障礙/ARIA/鍵盤操作', '表單怎麼設計/驗證', '多語言版面會不會爆/文字被裁切', '記錄表格/table 怎麼設計', '錯誤訊息/空狀態文案怎麼寫', 'loading/skeleton 載入畫面怎麼做', 'improve this UI', 'visual hierarchy', 'layout composition', 'design tokens', 'diagnose UI', 'motion/transition', 'micro-interaction', 'accessibility', 'form validation', 'i18n layout', 'data table', 'ux writing', 'error message copy', 'skeleton loading', 'loading state', 'responsive', 'fluid typography', 'clamp', 'breakpoint', 'container query', 'touch target', 'performance', 'LCP', 'CLS', 'image loading', 'lazy load', 'font loading', 'fintech trust', 'payment form', 'deposit/withdrawal UX', 'security signal', 'dark theme', 'dark mode depth', 'casino/game UI', '3D', '3D 設計', '3d card/卡片翻面', 'CSS 3D transform', 'three.js/webgl', 'unbox/拆卡包/盲盒 3D', '質感', '質感提升', 'premium/texture', 'grain/noise 顆粒', '金屬光澤/metallic', '看起來很廉價/很平', '設計要有突破/新意', '設計能力迭代', '複製按鈕/已複製/clipboard', 'Intl 數字日期格式/泰文佛曆', '焦點框/forced-colors/高對比', '手機視口/100vh/dvh/svh/安全區/safe-area/鍵盤蓋住按鈕', 'CJK 排版/泰文被裁切/text-autospace/word-break', 'WCAG 2.2/拖曳替代/焦點被遮住/autocomplete', '活動音效/背景音樂/自動播放', '進場退場動畫/@starting-style', 'scroll-driven/view transition', '彈簧 easing/linear()', 'reduced motion', 'text-wrap/文字排版', '活動 UI 美術/遊戲 UI', '簽名形狀/視覺語言', '9-slice 框', '稀有度/色盲', 'game UI', 'HUD', '操縱性設計/dark pattern', '誘導使用者/confirmshaming', '負責任博弈/responsible gambling', '視覺動線/F-pattern', 'OKLCH 色階', '彈窗/dialog/背景跟著捲', '輪播/carousel', 'tab', 'toast 通知', '下拉/tooltip', '可橫向捲動提示', 'hover/active 狀態色推導', '對比/APCA', 'awwwards/godly 靈感', '21st.dev/aceternity/magicui 元件', 'shadertoy', 'three.js 效能', '跑馬燈/數字跳動/掃光/慶祝粒子', '元件授權', 'image-set/CSS 背景多格式', 'content-visibility', 'INP/點擊卡頓/long task', '字型換字跳版/font-size-adjust', '圖示/icon/mask'。整合三十五份公開來源（第1~11項為公開 Claude skill，部分檔案照搬；第12~35項為 Utopia／Google web.dev／Material／MDN／Smashing／Chrome modern-web-guidance／遊戲 UI 業界文章／CHI 學術論文／deceptive.design／GambleAware 與 BIT 政策研究／CSS Color 4 規格／Evil Martians／Nielsen Norman Group 等公開官方文件、學術研究或口碑實務文，只取通用原則改寫、不照搬檔案、不宣稱授權），並針對本 repo「每個版本已有完整 token 系統、不得發明新任意值」與「內容逐字保留」的鐵則做了覆寫。第14項金融信任感、第15項博弈視覺語言、第21項負責任博弈查無權威統一來源，已標為自身綜合或多來源互相印證；第16項 3D 以本 repo 既有 unbox-3d 引擎為「既有優先」對象。"
 ---
 
 # UI 製作與視覺突破技能
 
 ## 來源與改編說明
 
-這份技能整合三十二個外部來源，都是上網搜尋找到、口碑良好的公開分享。
-**第 1~11 項是公開的 Claude skill（多為 MIT/Apache，部分檔案照搬）；第 12~32 項
+這份技能整合三十五個外部來源，都是上網搜尋找到、口碑良好的公開分享。
+**第 1~11 項是公開的 Claude skill（多為 MIT/Apache，部分檔案照搬）；第 12~35 項
 是公開的官方文件／方法論／學術研究／口碑實務文（Utopia、Google web.dev、Google
 Material、MDN、Smashing Magazine、Chrome modern-web-guidance、遊戲 UI 業界文章、
 CHI 學術論文、deceptive.design、GambleAware／BIT 政策研究、CSS Color 4 規格、
@@ -244,6 +244,18 @@ Evil Martians、Nielsen Norman Group 等），不是 skill 檔案，只取跟框
     「美術交付包含效能」落成具體做法：CSS 背景美術 `image-set()` 多格式、首屏以下 `content-visibility`、
     INP 分段量測與讓出主執行緒、`font-size-adjust` 防換字跳版、圖示技術選擇與對齊。**覆寫**：各版本既有
     圖示做法先沿用；`text-scale` meta 屬版面決策要先問。
+33. **[MDN：Clipboard.writeText()](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText)**——
+    2026-12-15 直接讀取。`references/clipboard-feedback.md`：成功文字只在 Promise resolve 後顯示、
+    失敗走備援並誠實說失敗；以 `event/shared/unbox-3d/js/share.js` 為範本，並記錄 v2～v6 共 15 處
+    複製按鈕都不檢查結果。
+34. **[MDN：Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat)
+    ＋本容器 Node 實跑 `Intl.DateTimeFormat`**——`references/i18n-layout.md` 末段：新程式明確傳站台語系；
+    泰文日期預設為佛曆（實跑 2569）。只管新寫程式，既有格式照「不順手改」。
+35. **MDN：[`:focus-visible`](https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible)、
+    [`forced-colors`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors)、
+    [`prefers-contrast`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast)**——
+    2026-12-15 直接讀取。`references/aria-patterns.md` 末段：有 `outline: 0` 就要有替代焦點樣式、
+    強制色彩模式下陰影會被取消。repo 現況：v4／v5／v6 的 `.listing-search input` 沒有可見焦點樣式。
 
 ## 第一層：基本功（不能先跳過）——覆寫原技能的「自建 scale」前提
 
@@ -715,6 +727,15 @@ CLAUDE.md 主題美術鐵則說「要什麼」，這層說「怎麼做」，見 
 - 圖示：先沿用版本既有做法；單色用 mask＋`currentColor`、不用 filter 上色；對比 ≥3:1；flex 裡
   `flex: none`；只有圖示的按鈕要有四語名稱；mask 圖示加 `forced-color-adjust: none`。
 
+## 第二十四層：複製回饋、Intl 格式、焦點框與高對比
+
+- **複製／分享**（`references/clipboard-feedback.md`）：「已複製」只在 `writeText()` resolve 後才顯示，
+  失敗走備援並誠實說失敗，範本是 `share.js`。現況 v2～v6 共 15 處都無條件顯示成功，要修需使用者決定。
+- **數字與日期**（`references/i18n-layout.md` 末段）：新程式用 `Intl` 並傳站台語系；泰文日期預設佛曆
+  （2569），選西曆還是佛曆是產品決策。既有格式不順手改。
+- **焦點與高對比**（`references/aria-patterns.md` 末段）：寫了 `outline: 0` 就要有 `:focus-visible`／
+  `:focus-within` 替代；強制色彩模式下陰影會消失，新元件要有邊框保底。現況紀錄頁搜尋輸入框沒有可見焦點。
+
 ## 驗收時的自我檢查
 
 - 記憶點是否真的體現在畫面上，還是只停留在描述？互換/瞇眼/記憶點/token 四個測試
@@ -791,3 +812,6 @@ CLAUDE.md 主題美術鐵則說「要什麼」，這層說「怎麼做」，見 
 - WCAG 2.2：新拖曳互動有按鈕替代？固定底部列沒整個蓋住鍵盤焦點？新密碼欄有 `autocomplete`、可貼上？
 - 活動音效：重用 `sound.js`、沒有載入就 `play()`？有背景音樂的頁面，音效開關在首屏、可鍵盤操作、
   有 `aria-pressed`？
+- 複製／分享按鈕：成功文字是在 Promise resolve 後才顯示？HTTP 或拒絕權限的失敗情境測過，沒測就標未驗證？
+- 新寫的數字／日期用 `Intl` 並傳站台語系？泰文日期有決定要佛曆還是西曆（沒決定就先問）？
+- 有 `outline: 0` 的元件都有替代焦點樣式？新元件在 `forced-colors: active` 下仍有邊界？
