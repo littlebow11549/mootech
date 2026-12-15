@@ -1254,6 +1254,36 @@
 | IMG1368 | 兔比漂流宇宙 A9 航線選擇提案，1440 px 桌機參考圖（reference） | [docs/art-requests/previews/a9-voyage/select-1440.jpg](../docs/art-requests/previews/a9-voyage/select-1440.jpg) | 1440×810；不透明 | 相容路徑：已提交審議的文件與原型以此路徑連結介面稿。 |
 | IMG1401 | A10 累積獎池兔比代表樣，手搭 GRAND 牌緣（source） | [v7/source/images/jackpot/cms_v7_IMG1401_jackpot.png](../v7/source/images/jackpot/cms_v7_IMG1401_jackpot.png) | 1200×1500；透明 | 標準前綴編號 |
 | IMG1402 | A10 聖誕星願代表樣，太空觀景窗前捧星（source） | [v7/source/images/events/cms_v7_IMG1402_christmas-wish.png](../v7/source/images/events/cms_v7_IMG1402_christmas-wish.png) | 1600×1040；透明 | 標準前綴編號 |
+| IMG1403 | A10 宇宙魔幻卡包，素面背心兔比原稿（source） | [v7/source/images/events/cms_v7_IMG1403_cosmic-card-pack.png](../v7/source/images/events/cms_v7_IMG1403_cosmic-card-pack.png) | 1600×1040；透明 | 標準前綴編號 |
+| IMG1404 | A10 沙漠精靈的贈禮，素面背心兔比原稿（source） | [v7/source/images/events/cms_v7_IMG1404_desert-genie-gift.png](../v7/source/images/events/cms_v7_IMG1404_desert-genie-gift.png) | 1600×1040；透明 | 標準前綴編號 |
+| IMG1405 | A10 幸運轉盤，素面背心兔比原稿（source） | [v7/source/images/events/cms_v7_IMG1405_lucky-wheel.png](../v7/source/images/events/cms_v7_IMG1405_lucky-wheel.png) | 1600×1040；透明 | 標準前綴編號 |
+| IMG1406 | A10 生存轉盤，素面背心兔比原稿（source） | [v7/source/images/events/cms_v7_IMG1406_survival-spin.png](../v7/source/images/events/cms_v7_IMG1406_survival-spin.png) | 1600×1040；透明 | 標準前綴編號 |
+| IMG1407 | A10 甜點王國，素面背心兔比原稿（source） | [v7/source/images/events/cms_v7_IMG1407_sweet-kingdom.png](../v7/source/images/events/cms_v7_IMG1407_sweet-kingdom.png) | 1600×1040；透明 | 標準前綴編號 |
+| IMG1411 | A10 墨鏡上推，素面背心兔比原稿（source） | [v7/source/images/avatars/cms_v7_IMG1411_avatar-glasses.png](../v7/source/images/avatars/cms_v7_IMG1411_avatar-glasses.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1412 | A10 比 V，素面背心兔比原稿（source） | [v7/source/images/avatars/cms_v7_IMG1412_avatar-peace.png](../v7/source/images/avatars/cms_v7_IMG1412_avatar-peace.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1413 | A10 吹口哨，素面背心兔比原稿（source） | [v7/source/images/avatars/cms_v7_IMG1413_avatar-whistle.png](../v7/source/images/avatars/cms_v7_IMG1413_avatar-whistle.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1414 | A10 捧金幣，素面背心兔比原稿（source） | [v7/source/images/avatars/cms_v7_IMG1414_avatar-coins.png](../v7/source/images/avatars/cms_v7_IMG1414_avatar-coins.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1415 | A10 驚喜挑眉，素面背心兔比原稿（source） | [v7/source/images/avatars/cms_v7_IMG1415_avatar-surprise.png](../v7/source/images/avatars/cms_v7_IMG1415_avatar-surprise.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1416 | A10 會意眨眼，素面背心兔比原稿（source） | [v7/source/images/avatars/cms_v7_IMG1416_avatar-wink.png](../v7/source/images/avatars/cms_v7_IMG1416_avatar-wink.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1417 | A10 得意叉腰，素面背心兔比原稿（source） | [v7/source/images/avatars/cms_v7_IMG1417_avatar-proud.png](../v7/source/images/avatars/cms_v7_IMG1417_avatar-proud.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1418 | A10 戴王冠，素面背心兔比原稿（source） | [v7/source/images/avatars/cms_v7_IMG1418_avatar-crown.png](../v7/source/images/avatars/cms_v7_IMG1418_avatar-crown.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1421 | A10 登入・揮手迎接，素面背心兔比原稿（source） | [v7/source/images/login/cms_v7_IMG1421_login-welcome.png](../v7/source/images/login/cms_v7_IMG1421_login-welcome.png) | 900×700；透明 | 標準前綴編號 |
+| IMG1422 | A10 VIP・舉杯致意，素面背心兔比原稿（source） | [v7/source/images/vip/cms_v7_IMG1422_vip-toast.png](../v7/source/images/vip/cms_v7_IMG1422_vip-toast.png) | 800×800；透明 | 標準前綴編號 |
+| IMG1431 | A10 宇宙魔幻卡包，IMG1403 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1431_cosmic-card-pack.webp](../v7/source/images/a10-webp/cms_v7_IMG1431_cosmic-card-pack.webp) | 1280×832；透明 | 標準前綴編號 |
+| IMG1432 | A10 沙漠精靈的贈禮，IMG1404 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1432_desert-genie-gift.webp](../v7/source/images/a10-webp/cms_v7_IMG1432_desert-genie-gift.webp) | 1280×832；透明 | 標準前綴編號 |
+| IMG1433 | A10 幸運轉盤，IMG1405 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1433_lucky-wheel.webp](../v7/source/images/a10-webp/cms_v7_IMG1433_lucky-wheel.webp) | 1280×832；透明 | 標準前綴編號 |
+| IMG1434 | A10 生存轉盤，IMG1406 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1434_survival-spin.webp](../v7/source/images/a10-webp/cms_v7_IMG1434_survival-spin.webp) | 1280×832；透明 | 標準前綴編號 |
+| IMG1435 | A10 甜點王國，IMG1407 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1435_sweet-kingdom.webp](../v7/source/images/a10-webp/cms_v7_IMG1435_sweet-kingdom.webp) | 1280×832；透明 | 標準前綴編號 |
+| IMG1436 | A10 墨鏡上推，IMG1411 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1436_avatar-glasses.webp](../v7/source/images/a10-webp/cms_v7_IMG1436_avatar-glasses.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1437 | A10 比 V，IMG1412 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1437_avatar-peace.webp](../v7/source/images/a10-webp/cms_v7_IMG1437_avatar-peace.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1438 | A10 吹口哨，IMG1413 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1438_avatar-whistle.webp](../v7/source/images/a10-webp/cms_v7_IMG1438_avatar-whistle.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1439 | A10 捧金幣，IMG1414 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1439_avatar-coins.webp](../v7/source/images/a10-webp/cms_v7_IMG1439_avatar-coins.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1440 | A10 驚喜挑眉，IMG1415 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1440_avatar-surprise.webp](../v7/source/images/a10-webp/cms_v7_IMG1440_avatar-surprise.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1441 | A10 會意眨眼，IMG1416 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1441_avatar-wink.webp](../v7/source/images/a10-webp/cms_v7_IMG1441_avatar-wink.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1442 | A10 得意叉腰，IMG1417 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1442_avatar-proud.webp](../v7/source/images/a10-webp/cms_v7_IMG1442_avatar-proud.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1443 | A10 戴王冠，IMG1418 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1443_avatar-crown.webp](../v7/source/images/a10-webp/cms_v7_IMG1443_avatar-crown.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1444 | A10 登入・揮手迎接，IMG1421 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1444_login-welcome.webp](../v7/source/images/a10-webp/cms_v7_IMG1444_login-welcome.webp) | 360×280；透明 | 標準前綴編號 |
+| IMG1445 | A10 VIP・舉杯致意，IMG1422 的 WebP 交付版（delivery） | [v7/source/images/a10-webp/cms_v7_IMG1445_vip-toast.webp](../v7/source/images/a10-webp/cms_v7_IMG1445_vip-toast.webp) | 240×240；透明 | 標準前綴編號 |
 
 ## 背景音樂
 
