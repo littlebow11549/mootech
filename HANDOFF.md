@@ -400,3 +400,8 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 - 聖誕活動樹體、燈帶與掛位共用舞台水平中線。主持人沿用原右側前景位置，調整金繩落點來保留 12 個編號的可見度。12 組手機直橫向、平板和桌面配置量得中心差最大 0.008 CSS px，並用 286 格角色輪廓比對。舞台待機、跳躍對照見活動 docs/previews/centered-tree.jpg。
 
 - Christmas Star 上層右金環掛一份禮物，中、下層圈選的右掛位各以單條垂直金繩連至禮盒。三層仍為 3／4／5 份。主持人顯示寬度隨舞台調整，12 組視窗以 11 段共 286 格輪廓比對，所有編號都可見。舞台對照見活動 docs/previews/straight-hooks.jpg。
+
+### 2026-12-15｜兔比角色體系（參考 MetaWin）
+- 範圍：v7 方向 A 32 頁未改（最後一次 v7 頁面提交仍是 11259147）。`v7/site/lab/tubi/` 參考 MetaWin 的代表樣（02d2e334）被使用者退回：現成姿勢重複貼圖、兔比未入場景、擅自換主色／字體／版面；已撤下（1c25597c，部署 49447189037 success，pre-report-check 全 PASS）。
+- 文件：`docs/modules/v7-redesign/TUBI_SYSTEM.md`（兔比只進 v7 現行元件的插畫型位置）、`docs/art-requests/v7-a10-tubi-costume-system.md`（IMG1401～1449，先交 IMG1401 獎池、IMG1402 聖誕星願）。
+- 下一步：A10 交 GPT；收件後套進 v7 首頁現行元件，總監審、截圖給使用者。A9 仍缺真人圖示、空狀態與兩張封面原稿。
