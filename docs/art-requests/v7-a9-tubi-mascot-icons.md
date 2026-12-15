@@ -104,6 +104,23 @@
 
 - 原稿：`v7/source/images/games/`；正式：`v7/site/assets/images/games/`
 
+### v7 熱門遊戲八張實卡
+
+使用者指定以 Diamond Vault、Royal Roulette 統一首頁熱門遊戲，驗收後直接上線。②沿用正式資料的遊戲 ID、顯示名稱、RTP 與收藏鍵。部分遊戲的正式名稱、順序與原提案不同，以下列出實際對應。六張新 WebP 為 480×640，每張低於 45,000 bytes；原稿為 1024×1365 不透明 PNG。
+
+| 遊戲 ID | 遊戲名稱 | 原稿／頁面用圖 | 辨識道具 |
+|---|---|---|---|
+| g02 | Lion’s Crown | IMG1302／IMG1314 | 皇冠、獅紋王座與權杖 |
+| g04 | Diamond Vault | IMG1304／IMG1316 | 艙門與懸浮鑽石（已核可） |
+| g05 | Golden Pharaoh | IMG1303／IMG1315 | 金色聖甲蟲與青金石頭飾 |
+| g06 | Royal Roulette | IMG1306／IMG1318 | 平視綠金輪盤（已核可） |
+| g09 | Wild Harvest | IMG1310／IMG1322 | 軌道溫室、提籃與浮果 |
+| g10 | Grand Roulette | IMG1370／IMG1371 | 俯斜紅藍機械輪盤與操作桿 |
+| g11 | Ace Table | IMG1311／IMG1323 | 桌前發出的單紅心牌 |
+| g12 | Ocean Reef | IMG1312／IMG1324 | 觀測舷窗與發光珊瑚 |
+
+Grand Roulette 是更名後獨立於 Royal Roulette 的遊戲，使用另配的素材編號。正式首頁與熱門遊戲列表共用上述遊戲資料。
+
 ## 第 2 組：分類圖示 8 個（48 px 以上使用）
 
 原稿 1024×1024 透明 PNG；④ 輸出 96×96（≤ 8 KB）與 192×192（≤ 20 KB）透明 WebP。

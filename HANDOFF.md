@@ -450,3 +450,7 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 
 ### 2026-12-15｜v7 換上 A9 兩張新封面
 - 使用者認可：g04 改名 Diamond Vault（IMG1316）、g06 改名 Royal Roulette（IMG1318）。原 g10 也叫 Royal Roulette，為避免重名改為 Grand Roulette。撲克／優惠區仍用舊封面 04／06（非遊戲本身）。
+
+### v7 熱門遊戲八張統一封面
+
+以兩張核可封面為美術基準。總監派④製作，design_scope 承作 Lion’s Crown、Golden Pharaoh；event_art 承作 Wild Harvest、Grand Roulette；中央代④承作 Ace Table、Ocean Reef，並承接②套入共用遊戲資料。本輪以既有角色原稿及核可 3D 封面為 ImageGen 參考，並用實際 Chromium 卡片檢查道具、素面背心和文字留白。遊戲對照見 [A9 實卡表](docs/art-requests/v7-a9-tubi-mascot-icons.md#v7-熱門遊戲八張實卡)。發布依使用者「好了就直接替換上去」指示。其他 A9 代表樣循原審件流程。
