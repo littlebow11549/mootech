@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>A10 兔比活動美術</title
+  ><link rel="stylesheet" href="buttons.css" /><link rel="stylesheet" href="portraits.css" /><style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      color-scheme: dark;
+    }
+    body {
+      margin: 0;
+      background: #0a0f17;
+      color: #eef3fa;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 28px 24px 64px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(22px, 3vw, 32px);
+    }
+    h2 {
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+    section {
+      margin-top: 34px;
+    }
+    .stage {
+      position: relative;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 72% 5%, #263547, transparent 67%), #0b1421;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid #39414b;
+    }
+    .stage > img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .copy {
+      position: absolute;
+      left: 6%;
+      top: 41%;
+      width: 48%;
+    }
+    .copy h3 {
+      font-size: clamp(20px, 4.3vw, 46px);
+      line-height: 1.18;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 12px #0009;
+    }
+    .copy .a10-action {
+      margin-top: 18px;
+    }
+    .choices {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .choices button {
+      background: #121c29;
+      color: #becbd9;
+      border: 1px solid #344353;
+      border-radius: 7px;
+      padding: 8px 12px;
+      min-height: 44px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .choices button[aria-pressed="true"] {
+      color: #ffe2a4;
+      border-color: #b28a4f;
+      background: #322b21;
+    }
+    .choices button:focus-visible {
+      outline: 2px solid #f6dcaa;
+      outline-offset: 2px;
+    }
+    .top {
+      border-bottom: 1px solid #2a3440;
+      padding-bottom: 13px;
+      display: flex;
+      gap: 24px;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .top small {
+      color: #bda372;
+    }
+    .stage a:focus-visible {
+      outline-offset: 1px;
+    }
+    @media (max-width: 650px) {
+      main {
+        padding: 18px 12px 40px;
+      }
+      .choices {
+        gap: 5px;
+      }
+      .choices button {
+        font-size: 13px;
+        padding: 5px 9px;
+      }
+      .copy {
+        left: 5%;
+        top: 39%;
+      }
+      .copy .a10-action {
+        margin-top: 10px;
+        padding: 0 12px;
+        font-size: 13px;
+      }
+      .stage {
+        border-radius: 10px;
+      }
+    }
+  </style>
+  <main>
+    <header class="top">
+      <h1>兔比活動美術</h1>
+      <small>A10</small>
+    </header>
+    <section>
+      <h2>活動插畫</h2>
+      <div class="stage">
+        <img id="event-art" width="1280" height="832" alt="" />
+        <div class="copy">
+          <h3 id="event-title"></h3>
+          <a id="event-link" class="a10-action" href="#">查看原稿</a>
+        </div>
+      </div>
+      <nav class="choices" aria-label="選擇活動插畫"></nav>
+    </section>
+    <article id="portraits" aria-label="兔比角色美術">
+      <section aria-labelledby="faces-title">
+        <header class="portrait-heading">
+          <h2 id="faces-title">大獎頭像</h2>
+          <button class="size-toggle" type="button" aria-pressed="false" aria-controls="faces">48 px 實際大小</button>
+        </header>
+        <div id="faces" class="faces"></div>
+      </section>
+      <section aria-labelledby="panels-title">
+        <header class="portrait-heading"><h2 id="panels-title">登入與 VIP</h2></header>
+        <div class="pair"></div>
+      </section>
+    </article>
+  </main>
+  <script src="art.js"></script>
+  <script>
+    const stage = document.querySelector("#event-art"),
+      title = document.querySelector("#event-title"),
+      link = document.querySelector("#event-link"),
+      nav = document.querySelector("nav");
+    function select(item) {
+      stage.src = item.webp;
+      stage.alt = item.name;
+      title.textContent = item.name;
+      link.href = item.png;
+      for (const b of nav.children)
+        b.setAttribute("aria-pressed", String(b.dataset.id === item.id));
+    }
+    for (const item of art.events) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.id = item.id;
+      b.textContent = item.name;
+      b.onclick = () => select(item);
+      nav.append(b);
+    }
+    select(art.events[0]);
+    function addPortrait(item, container) {
+      const link = document.createElement("a");
+      link.href = item.png;
+      link.className = "portrait";
+      link.setAttribute("aria-label", item.name + "，查看原稿");
+
+      const character = new Image();
+      character.src = item.webp;
+      character.alt = "";
+      const caption = document.createElement("span");
+      caption.className = "portrait-label";
+      if (item.scene) {
+        const scenery = new Image();
+        scenery.className = "scenery";
+        scenery.src = item.scene;
+        scenery.alt = "";
+        link.append(scenery);
+        const role = document.createElement("strong");
+        role.textContent = item.role;
+        const action = document.createElement("span");
+        action.textContent = item.action;
+        caption.append(role, action);
+      } else {
+        caption.textContent = item.name;
+      }
+      character.className = "character";
+      link.append(character, caption);
+      container.append(link);
+    }
+    const faces = document.querySelector(".faces");
+    const panels = document.querySelector(".pair");
+    art.faces.forEach(item => addPortrait(item, faces));
+    art.panels.forEach(item => addPortrait(item, panels));
+    const sizeToggle = document.querySelector(".size-toggle");
+    sizeToggle.addEventListener("click", () => {
+      const compact = faces.classList.toggle("actual-size");
+      sizeToggle.setAttribute("aria-pressed", String(compact));
+    });
+  </script>
+</html>

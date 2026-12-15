@@ -1,12 +1,23 @@
 # v7 A10｜兔比角色體系：活動插畫、獎池、頭像、登入、VIP
 
-- 狀態：**待認領（先交代表樣 2 張）**
+- 狀態：**首批 2／2 經使用者核可。第二批 15／15 通過總監與獨立 QA，待使用者審圖。**
 - 開單：中央 2026-12-15；負責：④美術（交 GPT 生圖）；總監審方向；⑥品質驗收
 - 依據：[兔比角色體系](../modules/v7-redesign/TUBI_SYSTEM.md)；v7 現行版面與 `v7/site/assets/css/tokens.css`（墨藍 `#0A0E16`～`#1C2638`、金 `#F2B544`／`#FFD27A`）
 - 角色：[`brand/moo-rabbit/`](../../brand/moo-rabbit/README.md) 四視圖與 `personality.md`；背心依「去標誌」版
 - 生圖提示詞：[v7-prompt-pack.md](v7-prompt-pack.md)（風格聖經＋兔比鎖定＋每張提示）
 - 編號：**IMG1401～IMG1449**
 - 與 A9：A9 = 封面、分類圖示、功能圖示、空狀態；A10 = 插畫型位置。同一套渲染。
+
+## ④ 收單紀錄
+
+總監依 `fafbbbf3` 的需求與提示詞派④美術接單，由中央代辦，工作分支 `art/v7-a10-intake`。首批使用[素面背心設定板](https://github.com/mootech-asia/cms_system/blob/1ac9b4d/brand/moo-rabbit/01_character/turnaround-sheet.png)及[四分之三視角](https://github.com/mootech-asia/cms_system/blob/1ac9b4d/brand/moo-rabbit/01_character/views/02-three-quarter.png)。角色位於漂流宇宙中，保留鏡片、耳機與背心絎縫；衣片上不加字、圖標或勳章。VIP 道具可手持或固定在披風扣。
+
+| 首批 | 情境及交件自檢 |
+|---|---|
+| IMG1401 累積獎池 | 1200×1500 透明 PNG。撐牌的手有落點，指向獎池數字的手勢清楚。計數牌與數字由網頁提供。驗收時試壓至高 560 px、60 KB 以內。 |
+| IMG1402 聖誕星願 | 1600×1040 PNG。兔比在漂流船的觀景窗前捧星，臉受星光照亮。下方 1600×900 為完整場景，左側 55% 供標題與按鈕。上方 140 px 除越界的頭耳外均透明。試壓 1280×832 WebP、120 KB 以內。 |
+
+兩張都須在 390 px 手機與 1440 px 桌機的既有元件上檢查裁切、手勢落點及文字可讀性。首批經使用者認可後才排其餘 15 張。
 
 ## 禁止（上一版被退回的原因）
 
@@ -58,3 +69,55 @@
 - 套進 v7 首頁桌機 1440 與手機 390：兔比越界部分不被裁、不壓文字與按鈕；插畫與網站金／墨藍色調一致。
 - 六張活動插畫並排：同一隻兔比、同一渲染、六種不同場景與表演。
 - 正式檔容量符合上表，透明邊緣乾淨。
+
+## 首批交付與審圖
+
+原稿提交 `414d41ff`。中央承辦獎池，④ event_art 承辦聖誕星願。角色依素面設定板及三分之四視角生成，原生像素置入交付畫布。
+
+| 原稿 | 參考試壓 | 總監核對 |
+|---|---|---|
+| [IMG1401 獎池](../../v7/source/images/jackpot/cms_v7_IMG1401_jackpot.png) · 1200×1500 RGBA | 448×560 WebP，52,156 bytes | 右手接 GRAND 牌緣、左手導向金額；兩個斷點的按鈕均可見。 |
+| [IMG1402 聖誕星願](../../v7/source/images/events/cms_v7_IMG1402_christmas-wish.png) · 1600×1040 RGBA | 1280×832 WebP，66,818 bytes | 透明頂帶僅雙耳越界，左側有文字空間，下方 900 px 完整不透明。 |
+
+總監在本地 v7 首頁的 1440 px 及 390 px 套版上審過兩張，另以活動卡置中的 390 px 截圖複核標題、CTA、倒數及固定底列。⑥獨立核對通過。預覽以臨時 CSS 調整桌機獎項欄寬與手機按鈕排列；手機上指尖方向較靠近 CTA，正式接圖時須再對位。正式首頁尚未套用。使用者於本輪核可兩張代表樣，並委製其餘 15 張。
+
+
+## 第二批交付
+
+總監依首批核可的原稿分派④美術。event_art 承辦五張活動插畫，design_scope 承辦八張大獎頭像，中央代④承辦登入與 VIP，並整合活動按鈕和元件預覽。工作分支為 `art/v7-a10-intake`。十五張都沿用素面背心四視圖；VIP 裝飾獨立在披風上。
+
+[開啟互動審圖頁](previews/a10/index.html)可切換五張活動、放大 PNG 原稿，並比較八種得主表情。卡包場景以漂浮卡片勾勒失重艙的縱深，沙漠寶箱用暖光從下方打亮兔比，兩種轉盤分別使用劇院金光與修船庫警示燈。甜點王國用糖霜山脈堆出遠近。活動按鈕用金色切面、深色文字與箭頭，支援滑入、按下、鍵盤焦點與減少動態，觸控高度至少 44 px。
+
+| PNG 原稿 | 畫布 | WebP 交付檔及像素 | WebP 容量 |
+|---|---|---|---:|
+| [IMG1403 宇宙魔幻卡包](../../v7/source/images/events/cms_v7_IMG1403_cosmic-card-pack.png) | 1600×1040 | [IMG1431](../../v7/source/images/a10-webp/cms_v7_IMG1431_cosmic-card-pack.webp) · 1280×832 | 86,134 B |
+| [IMG1404 沙漠精靈的贈禮](../../v7/source/images/events/cms_v7_IMG1404_desert-genie-gift.png) | 1600×1040 | [IMG1432](../../v7/source/images/a10-webp/cms_v7_IMG1432_desert-genie-gift.webp) · 1280×832 | 99,086 B |
+| [IMG1405 幸運轉盤](../../v7/source/images/events/cms_v7_IMG1405_lucky-wheel.png) | 1600×1040 | [IMG1433](../../v7/source/images/a10-webp/cms_v7_IMG1433_lucky-wheel.webp) · 1280×832 | 86,192 B |
+| [IMG1406 生存轉盤](../../v7/source/images/events/cms_v7_IMG1406_survival-spin.png) | 1600×1040 | [IMG1434](../../v7/source/images/a10-webp/cms_v7_IMG1434_survival-spin.webp) · 1280×832 | 82,176 B |
+| [IMG1407 甜點王國](../../v7/source/images/events/cms_v7_IMG1407_sweet-kingdom.png) | 1600×1040 | [IMG1435](../../v7/source/images/a10-webp/cms_v7_IMG1435_sweet-kingdom.webp) · 1280×832 | 105,620 B |
+| [IMG1411 墨鏡上推](../../v7/source/images/avatars/cms_v7_IMG1411_avatar-glasses.png) | 1024×1024 | [IMG1436](../../v7/source/images/a10-webp/cms_v7_IMG1436_avatar-glasses.webp) · 192×192 | 13,470 B |
+| [IMG1412 比 V](../../v7/source/images/avatars/cms_v7_IMG1412_avatar-peace.png) | 1024×1024 | [IMG1437](../../v7/source/images/a10-webp/cms_v7_IMG1437_avatar-peace.webp) · 192×192 | 13,764 B |
+| [IMG1413 吹口哨](../../v7/source/images/avatars/cms_v7_IMG1413_avatar-whistle.png) | 1024×1024 | [IMG1438](../../v7/source/images/a10-webp/cms_v7_IMG1438_avatar-whistle.webp) · 192×192 | 13,598 B |
+| [IMG1414 捧金幣](../../v7/source/images/avatars/cms_v7_IMG1414_avatar-coins.png) | 1024×1024 | [IMG1439](../../v7/source/images/a10-webp/cms_v7_IMG1439_avatar-coins.webp) · 192×192 | 13,300 B |
+| [IMG1415 驚喜挑眉](../../v7/source/images/avatars/cms_v7_IMG1415_avatar-surprise.png) | 1024×1024 | [IMG1440](../../v7/source/images/a10-webp/cms_v7_IMG1440_avatar-surprise.webp) · 192×192 | 13,468 B |
+| [IMG1416 會意眨眼](../../v7/source/images/avatars/cms_v7_IMG1416_avatar-wink.png) | 1024×1024 | [IMG1441](../../v7/source/images/a10-webp/cms_v7_IMG1441_avatar-wink.webp) · 192×192 | 13,920 B |
+| [IMG1417 得意叉腰](../../v7/source/images/avatars/cms_v7_IMG1417_avatar-proud.png) | 1024×1024 | [IMG1442](../../v7/source/images/a10-webp/cms_v7_IMG1442_avatar-proud.webp) · 192×192 | 13,390 B |
+| [IMG1418 戴王冠](../../v7/source/images/avatars/cms_v7_IMG1418_avatar-crown.png) | 1024×1024 | [IMG1443](../../v7/source/images/a10-webp/cms_v7_IMG1443_avatar-crown.webp) · 192×192 | 13,560 B |
+| [IMG1421 登入・揮手迎接](../../v7/source/images/login/cms_v7_IMG1421_login-welcome.png) | 900×700 | [IMG1444](../../v7/source/images/a10-webp/cms_v7_IMG1444_login-welcome.webp) · 360×280 | 27,958 B |
+| [IMG1422 VIP・舉杯致意](../../v7/source/images/vip/cms_v7_IMG1422_vip-toast.png) | 800×800 | [IMG1445](../../v7/source/images/a10-webp/cms_v7_IMG1445_vip-toast.webp) · 240×240 | 19,182 B |
+
+審查比較六張活動並排、48 px 的八顆頭像、登入與 VIP 元件，另於本機 v7 套用 390／1440 px 活動卡與登入視窗，1920 px 檢查實際顯示的 VIP 右欄。五張活動的下方 900 px 均完整不透明。壓縮檔與原稿的正式編號各自列管，交付圖與互動審圖頁均在設計分支。正式介面與發布另案處理。
+
+## 大獎頭像、登入與 VIP 第二版
+
+使用者圈選初稿的八張大獎頭像、登入和 VIP，要求稍作改版。基準提交為 `477dbe66`。總監派④美術的 design_scope 承辦頭像、event_art 承辦兩張情境角色與獨立場景，中央承辦審圖頁與元件套版，⑥負責獨立驗收。沿用 `art/v7-a10-intake` 設計分支。
+
+製作採用 design-production-3d 的剪影、光向與實際尺寸檢查。八張以耳向、頭部轉角、手勢和道具區分；審圖頁可切換至 48 px。登入取船艙口探身揮手，VIP 取觀星艙舉杯。角色保留透明原稿，兩張場景各自交付，可由版面獨立定位角色與標題。[檢視新版十項](previews/a10/index.html#portraits)
+
+| 可重用場景 | PNG 原稿 | WebP |
+|---|---|---|
+| 登入氣閘艙 | [IMG1448 · 1838×856](../../v7/source/images/login/cms_v7_IMG1448_login-airlock.png) | [IMG1446 · 1000×466](../../v7/source/images/a10-webp/cms_v7_IMG1446_login-airlock.webp) |
+| VIP 觀星艙 | [IMG1449 · 1840×855](../../v7/source/images/vip/cms_v7_IMG1449_vip-observatory.png) | [IMG1447 · 1000×465](../../v7/source/images/a10-webp/cms_v7_IMG1447_vip-observatory.webp) |
+
+
+④已依本單交齊，總監核准十項。⑥在 390／1120 px 審圖頁實測鍵盤切換後的八張皆為 48×48，十份原稿連結有效。大獎表以兩組 48 px 顯示比對八款；吹口哨與眨眼縮小後主要靠頭部側轉和耳向辨識。登入以 390／1440 px 檢查揮手與搭窗框，VIP 以 1920 px 右欄檢查舉杯及等級資訊。獨立檢查交付包的十組角色 PNG／WebP 及兩組場景 PNG／WebP 與庫內一致。中央驗收後交使用者審圖，正式介面另案套用。
