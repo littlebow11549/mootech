@@ -14,28 +14,28 @@
     <aside id="v7-sidebar" class="sticky top-0 hidden h-svh overflow-y-auto border-r border-line bg-bg-1 px-3 pb-6 pt-4 [scrollbar-width:thin] dt:block"></aside>
     <div class="flex min-w-0 flex-col">
       <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-bg-0/90 backdrop-blur-md"></header>
-      <main id="main" tabindex="-1" class="mx-auto w-full max-w-400 flex-1 px-3 pb-24 pt-4 dt:px-6 dt:pb-10 dt:pt-6 grid content-start gap-4">
+      <main id="main" tabindex="-1" class="mx-auto w-full max-w-400 flex-1 px-3 pb-24 pt-4 dt:px-6 dt:pb-10 dt:pt-6 grid content-start gap-(--gap-inner)">
         <div class="page-head"><h1 data-i18n="nav.Referral">推薦中心</h1></div>
-        <section data-auth-gate hidden class="mx-auto mt-6 w-full max-w-md rounded-lg border border-line bg-bg-1 p-8 text-center">
+        <section data-auth-gate hidden class="panel mx-auto w-full max-w-md text-center">
           <span class="mx-auto grid size-12 place-items-center rounded-full bg-bg-3 text-gold"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
           <h2 class="mt-4 text-h2" data-i18n="auth.gateTitle">登入後才能使用這一頁</h2>
           <p class="mt-2 text-sm text-text-mid" data-i18n="auth.gateBody">儲值與會員資料只對已登入的會員顯示。</p>
           <button type="button" data-open-login class="btn btn-gold btn-lg mt-6 w-full" data-i18n="auth.login">登入</button>
         </section>
-        <div data-auth-content hidden class="grid grid-cols-[minmax(0,1fr)] gap-4">
-          <section class="grid grid-cols-[minmax(0,1fr)] max-w-3xl gap-4 rounded-lg border border-line bg-bg-1 p-4 dt:p-6" aria-labelledby="rf-title">
-            <h2 id="rf-title" class="text-base font-extrabold" data-i18n="referral.settings">推薦碼設定</h2>
-            <div><label for="rf-code" class="mb-1.5 block text-sm font-bold" data-i18n="referral.code">推薦碼</label>
+        <div data-auth-content hidden class="grid grid-cols-[minmax(0,1fr)] gap-(--gap-chapter)">
+          <section class="panel grid grid-cols-[minmax(0,1fr)] max-w-3xl gap-(--gap-inner)" aria-labelledby="rf-title">
+            <h2 id="rf-title" class="text-h3" data-i18n="referral.settings">推薦碼設定</h2>
+            <div><label for="rf-code" class="field-label" data-i18n="referral.code">推薦碼</label>
               <div class="flex gap-2"><input id="rf-code" class="field num min-w-0 flex-1" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="rf-code-err rf-code-rule" />
-                <button type="button" data-rf-save class="btn btn-gold" disabled data-i18n="referral.save">儲存</button></div>
+                <button type="button" data-rf-save class="btn btn-gold btn-field" disabled data-i18n="referral.save">儲存</button></div>
               <p id="rf-code-rule" class="mt-1 text-xs text-text-dim" data-i18n="referral.codeRule">推薦碼需為 4–12 位英文字母或數字。</p>
-              <p id="rf-code-err" class="min-h-5 text-xs text-loss" role="alert"></p></div>
-            <div><label for="rf-link" class="mb-1.5 block text-sm font-bold" data-i18n="referral.link">推薦連結</label>
+              <p id="rf-code-err" class="field-err" role="alert"></p></div>
+            <div><label for="rf-link" class="field-label" data-i18n="referral.link">推薦連結</label>
               <div class="flex gap-2"><input id="rf-link" class="field num min-w-0 flex-1" readonly />
-                <button type="button" data-rf-copy class="btn btn-dark"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-i18n="referral.copy">複製</span></button></div></div>
+                <button type="button" data-rf-copy class="btn btn-dark btn-field"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-i18n="referral.copy">複製</span></button></div></div>
           </section>
-          <h2 class="mt-2 text-lg font-extrabold" data-i18n="referral.friends">推薦好友</h2>
-          <section data-records="friends" data-i18n-aria="referral.friends" aria-label="推薦好友"></section>
+          <section aria-labelledby="rf-friends"><div class="sec-head"><h2 id="rf-friends" class="sec-title" data-i18n="referral.friends">推薦好友</h2></div>
+          <div data-records="friends"></div></section>
         </div>
       </main>
       <footer id="v7-footer" class="pb-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))] dt:pb-0"></footer>

@@ -161,13 +161,13 @@
 
   function walletCard() {
     if (authed()) {
-      return '<div class="mb-3.5 rounded-lg border border-line bg-bg-2 p-3.5">' +
+      return '<div class="card mb-3.5">' +
         '<p class="text-xs text-text-dim" data-i18n="wallet.label">' + esc(t('wallet.label')) + '</p>' +
-        '<p class="num mt-0.5 text-xl font-extrabold"><small class="mr-1 text-xs font-semibold text-text-dim">₩</small>' + fmt(USER.balance) + '</p>' +
+        '<p class="num mt-0.5 text-h2"><small class="mr-1 text-xs font-semibold text-text-dim">₩</small>' + fmt(USER.balance) + '</p>' +
         '<p class="num mb-2.5 mt-0.5 flex justify-between text-xs text-text-dim">' + tx('wallet.points') + '<b class="text-text-mid">' + USER.points + '</b></p>' +
         '<div class="grid grid-cols-2 gap-2"><a class="btn btn-gold btn-sm" href="deposit.html">' + tx('nav.deposit') + '</a><a class="btn btn-dark btn-sm" href="withdrawal.html">' + tx('nav.withdraw') + '</a></div></div>';
     }
-    return '<div class="mb-3.5 rounded-lg border border-line bg-bg-2 p-3.5">' +
+    return '<div class="card mb-3.5">' +
       '<p class="mb-2.5 text-xs text-text-mid" data-i18n="wallet.guest">' + esc(t('wallet.guest')) + '</p>' +
       '<div class="grid grid-cols-2 gap-2"><button type="button" data-open-login class="btn btn-dark btn-sm">' + tx('auth.login') + '</button><button type="button" data-open-register class="btn btn-gold btn-sm">' + tx('auth.register') + '</button></div></div>';
   }
@@ -181,7 +181,7 @@
 
   function sideCards() {
     function card(tag, attrs, ico, titleKey, subKey) {
-      return '<' + tag + ' ' + attrs + ' class="flex min-w-0 flex-col items-start gap-1.5 rounded-md border border-line bg-bg-2 p-2.5 text-left hover:border-line-hi">' +
+      return '<' + tag + ' ' + attrs + ' class="card flex min-w-0 flex-col items-start gap-1.5 p-2.5 text-left">' +
         '<span class="grid size-7 place-items-center rounded-sm bg-bg-3 text-gold">' + icon(ico, 'size-4') + '</span>' +
         '<span class="min-w-0 max-w-full"><b class="block text-xs leading-snug [overflow-wrap:anywhere]" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</b>' +
         '<small class="block text-xs text-text-dim" data-i18n="' + subKey + '">' + esc(t(subKey)) + '</small></span></' + tag + '>';
@@ -426,7 +426,7 @@
   var CS_MAIL = 'support@bet100.gg';
   function openCs() {
     function row(tag, attrs, ico, titleKey, desc) {
-      return '<' + tag + ' ' + attrs + ' class="flex min-h-16 w-full items-center gap-3 rounded-md border border-line bg-bg-2 px-3.5 py-3 text-left hover:border-line-hi">' +
+      return '<' + tag + ' ' + attrs + ' class="card flex min-h-16 w-full items-center gap-3 text-left">' +
         '<span class="grid size-10 flex-none place-items-center rounded-sm bg-bg-3 text-gold">' + icon(ico, 'size-5') + '</span>' +
         '<span class="min-w-0 flex-1"><b class="block" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</b><small class="block truncate text-xs text-text-dim">' + desc + '</small></span>' + icon('right', 'size-4 text-text-dim') + '</' + tag + '>';
     }
@@ -594,7 +594,7 @@
     var d = dialog('v7-review', 'm-auto w-[min(480px,calc(100vw-32px))] rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
       '<div class="p-6"><h2 tabindex="-1" class="text-h3" data-i18n="' + o.title + '">' + esc(t(o.title)) + '</h2>' +
       '<p class="mt-4 text-xs text-text-dim" data-i18n="' + o.amountKey + '">' + esc(t(o.amountKey)) + '</p>' +
-      '<p class="num text-3xl font-black text-gold-hi">₩ ' + esc(o.amount) + '</p>' +
+      '<p class="num text-display font-extrabold text-gold-hi">₩ ' + esc(o.amount) + '</p>' +
       '<dl class="mt-4 border-t border-line pt-3 text-sm">' + rows + '</dl>' +
       '<p data-review-status role="status" class="mt-3 min-h-5 text-sm text-text-mid"></p>' +
       '<div class="mt-3 grid grid-cols-2 gap-3"><button type="button" data-close autofocus class="btn btn-ghost btn-lg">' + tx('dep.back') + '</button>' +
@@ -626,16 +626,16 @@
     var fav = favs().indexOf(g.id) >= 0;
     var sub = g.sub ? tx(g.sub) : g.mock ? tx('cat.live') : 'Bet100 Originals';
     var name = g.key ? tx(g.key) : esc(g.name);
-    var badge = g.tag ? '<span class="tag ml-0 absolute left-2 top-2 ' + GAME_TAGS[g.tag][1] + '" data-i18n="' + GAME_TAGS[g.tag][0] + '">' + esc(t(GAME_TAGS[g.tag][0])) + '</span>' : '';
+    var badge = g.tag ? '<span class="badge absolute left-2 top-2 ' + GAME_TAGS[g.tag][1] + '" data-i18n="' + GAME_TAGS[g.tag][0] + '">' + esc(t(GAME_TAGS[g.tag][0])) + '</span>' : '';
     return '<article class="game" data-game="' + g.id + '">' +
       '<img src="' + cover(g) + '" alt="" width="480" height="640"' + (eager ? '' : ' loading="lazy"') + ' />' +
-      badge + (g.rtp ? '<span class="game-rtp num absolute left-2 top-2 rounded-sm px-1.5 text-[10px] font-extrabold text-win">RTP ' + g.rtp + '%</span>' : '') +
+      badge + (g.rtp ? '<span class="badge game-rtp num absolute left-2 top-2 text-win">RTP ' + g.rtp + '%</span>' : '') +
       '<button type="button" data-fav="' + g.id + '" aria-pressed="' + fav + '" data-i18n-aria="' + (fav ? 'ui.unfav' : 'ui.fav') + '" aria-label="' + esc(t(fav ? 'ui.unfav' : 'ui.fav')) + '" class="absolute right-0 top-0 z-[1] grid size-11 place-items-center">' +
       '<span class="game-rtp grid size-8 place-items-center rounded-full ' + (fav ? 'text-gold-hi' : 'text-text') + '"><svg class="size-4" viewBox="0 0 24 24" fill="' + (fav ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">' + ICON.star + '</svg></span></button>' +
       '<div class="game-play"><button type="button" data-play="' + g.id + '" class="btn btn-gold btn-sm">' + icon('play', 'size-3.5') + tx('ui.play') + '</button></div>' +
-      '<div class="game-info"><h3 class="truncate text-[13px] font-bold">' + name + '</h3><p class="truncate text-[11px] text-text-dim">' + sub + '</p></div></article>';
+      '<div class="game-info"><h3 class="line-clamp-2 text-sm font-bold">' + name + '</h3><p class="truncate text-xs text-text-dim">' + sub + '</p></div></article>';
   }
-  var GAME_TAGS = { h: ['game.tagHot', 'tag-live'], n: ['game.tagNew', 'tag-new'], e: ['game.tagExclusive', 'tag-win'] };
+  var GAME_TAGS = { h: ['game.tagHot', 'badge-live'], n: ['game.tagNew', 'badge-new'], e: ['game.tagExclusive', 'badge-win'] };
   function bindGames(root, redraw) {
     root.addEventListener('click', function (e) {
       var f = e.target.closest('[data-fav]');
@@ -655,10 +655,10 @@
   }
 
   function eventCard(e) {
-    var badge = e.badge ? '<span class="tag absolute left-2 top-2 z-10 ml-0 ' + (e.badge === 'new' ? 'tag-new' : 'tag-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '';
-    return '<a class="lift ev-card relative block rounded-lg border border-line bg-bg-2" href="' + e.href + '">' +
+    var badge = e.badge ? '<span class="badge absolute left-2 top-2 z-10 ' + (e.badge === 'new' ? 'badge-new' : 'badge-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '';
+    return '<a class="lift ev-card relative block rounded-lg border border-line bg-bg-1" href="' + e.href + '">' +
       '<span class="ev-art"><img src="' + IMG + 'tubi/' + e.art + '" alt="" width="1280" height="832" loading="lazy" /></span>' + badge +
-      '<div class="px-3 pb-3 pt-2.5"><b class="block truncate" data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b>' +
+      '<div class="p-(--pad-card) pt-2.5"><b class="block truncate" data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b>' +
       '<div class="mt-1 flex items-center justify-between gap-2 text-xs text-text-dim"><span class="num font-extrabold text-gold-hi">' + txn(e.left[0], e.left[1]) + '</span>' +
       (e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing')) + '</div></div></a>';
   }
@@ -683,17 +683,19 @@
   var homeState = { sport: 'hot', picks: null, checked: false };
 
   /* 首頁 v6 區塊（撲克、特色、評價、合作廠商）與公告彈窗；文案沿用 v6，品牌改 Bet100 */
-  function coverN(n) { return IMG + 'games/cms_v7_IMG' + (1234 + Number(n)) + '_game-cover-' + n + '.webp'; }
-  var POKER = [['poker.p1', '02'], ['poker.p2', '04'], ['poker.p3', '05'], ['poker.p4', '06'], ['poker.p5', '09'], ['poker.p6', '10']];
+  var TUBI_COVER = { '02': 1314, '04': 1316, '06': 1318, '10': 1322, '11': 1323, '12': 1324 };
+  var COVER_OK = Object.keys(TUBI_COVER);
+  function coverN(n) { var k = TUBI_COVER[n] ? n : COVER_OK[Number(n) % COVER_OK.length]; return IMG + 'games/cms_v7_IMG' + TUBI_COVER[k] + '_game-cover-' + k + '.webp'; }
+  var POKER = [['poker.p1', '02'], ['poker.p2', '04'], ['poker.p3', '06'], ['poker.p4', '10'], ['poker.p5', '11'], ['poker.p6', '12']];
   var FEATS = [
     ['feat.f1t', 'feat.f1d', 'live.html', 'feat.play', 'assets/mock/live-02.webp'],
     ['feat.f2t', 'feat.f2d', 'promotion.html', 'feat.learn', coverN('06')],
-    ['feat.f3t', 'feat.f3d', 'promotion.html', 'feat.learn', coverN('09')],
+    ['feat.f3t', 'feat.f3d', 'promotion.html', 'feat.learn', coverN('10')],
     ['feat.f4t', 'feat.f4d', 'promotion.html', 'feat.learn', coverN('11')],
     ['feat.f5t', 'feat.f5d', 'promotion.html', 'feat.learn', coverN('12')]
   ];
   var REVIEWS = [['reviews.r1', 'Sherry J.'], ['reviews.r2', 'Bashir B.'], ['reviews.r3', 'Kai S.'], ['reviews.r4', 'Carlita C.'], ['reviews.r5', 'Tim B.']];
-  var EXPLORE = [['explore.e1', 'assets/mock/live-01.webp'], ['explore.e2', 'assets/mock/live-02.webp'], ['explore.e3', 'assets/mock/live-04.webp'], ['explore.e4', 'assets/mock/live-05.webp'], ['explore.e5', coverN('10')], ['explore.e6', coverN('11')]];
+  var EXPLORE = [['explore.e1', coverN('02')], ['explore.e2', coverN('04')], ['explore.e3', coverN('06')], ['explore.e4', coverN('12')], ['explore.e5', coverN('10')], ['explore.e6', coverN('11')]];
   var AVATARS = ['glasses', 'peace', 'whistle', 'coins', 'surprise', 'wink', 'proud', 'crown'].map(function (n, i) { return IMG + 'tubi/cms_v7_IMG' + (1436 + i) + '_avatar-' + n + '.webp'; });
   var PLAYER_AVATARS = ['lime', 'cobalt', 'apricot', 'violet', 'aqua', 'rose', 'gold', 'slate', 'pearl', 'jade'].map(function (name, i) {
     return IMG + 'players/cms_v7_IMG' + (1511 + i) + '_player-' + name + '.webp';
@@ -723,45 +725,45 @@
   var POPUPS = [
     { id: 1, img: IMG + 'banner/cms_v7_IMG1282_cta-deposit.webp', w: 1200, h: 450 },
     { id: 2, img: IMG + 'banner/cms_v7_IMG1281_cta-promo.webp', w: 1200, h: 450 },
-    { id: 3, img: coverN('05'), w: 480, h: 640 },
+    { id: 3, img: coverN('04'), w: 480, h: 640 },
     { id: 4, img: coverN('02'), w: 480, h: 640 }
   ];
   function homeExtras() {
     var pk = $('[data-poker]');
     if (pk) pk.innerHTML = POKER.map(function (x, i) {
-      return '<article class="overflow-hidden rounded-lg border border-line bg-bg-2"><img src="' + coverN(x[1]) + '" alt="" width="480" height="640" loading="lazy" class="aspect-[4/3] w-full object-cover" />' +
-        '<h3 class="flex gap-2.5 px-3.5 pb-3.5 pt-3 text-sm font-bold"><span class="num flex-none font-black text-gold" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="min-w-0 [overflow-wrap:anywhere]" data-i18n="' + x[0] + '">' + esc(t(x[0])) + '</span></h3></article>';
+      return '<article class="panel overflow-hidden p-0"><img src="' + coverN(x[1]) + '" alt="" width="480" height="640" loading="lazy" class="aspect-[4/3] w-full object-cover" />' +
+        '<h3 class="flex gap-2.5 p-(--pad-card) text-sm font-bold"><span class="num flex-none font-extrabold text-gold" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="min-w-0 [overflow-wrap:anywhere]" data-i18n="' + x[0] + '">' + esc(t(x[0])) + '</span></h3></article>';
     }).join('');
     /* Bento: first feature is the large card (spans 2×2 from the wide breakpoint), the rest are media rows. */
     var ft = $('[data-feats]');
     if (ft) ft.innerHTML = FEATS.map(function (f, i) {
-      var title = '<h3 class="' + (i ? 'text-[15px] font-extrabold' : 'text-2xl font-black leading-tight tracking-tight dt:text-[28px]') + '" data-i18n="' + f[0] + '">' + esc(t(f[0])) + '</h3>';
-      var desc = '<p class="' + (i ? 'flex-1 text-[13px] text-text-mid' : 'max-w-[36ch] text-sm text-text-mid') + '" data-i18n="' + f[1] + '">' + esc(t(f[1])) + '</p>';
-      var cta = '<a class="btn ' + (i ? 'btn-dark btn-sm mt-2' : 'btn-gold mt-4') + ' self-start" href="' + f[2] + '" data-i18n="' + f[3] + '">' + esc(t(f[3])) + '</a>';
-      if (!i) return '<article class="feat-hero relative isolate flex min-h-72 flex-col justify-end gap-1 overflow-hidden rounded-lg border border-line-hi bg-bg-2 p-5 dt:col-span-2 dt:min-h-80 dt:p-7 wide:row-span-2">' +
+      var title = '<h3 class="' + (i ? 'text-h3' : 'text-h2') + '" data-i18n="' + f[0] + '">' + esc(t(f[0])) + '</h3>';
+      var desc = '<p class="' + (i ? 'flex-1 text-sm text-text-mid' : 'max-w-[36ch] text-sm text-text-mid') + '" data-i18n="' + f[1] + '">' + esc(t(f[1])) + '</p>';
+      var cta = '<a class="btn ' + (i ? 'btn-dark btn-sm mt-2' : 'btn-gold mt-(--gap-inner)') + ' self-start" href="' + f[2] + '" data-i18n="' + f[3] + '">' + esc(t(f[3])) + '</a>';
+      if (!i) return '<article class="panel feat-hero relative isolate flex min-h-72 flex-col justify-end gap-1 overflow-hidden dt:col-span-2 dt:min-h-80 dt:p-8 wide:row-span-2">' +
         '<img src="' + f[4] + '" alt="" width="720" height="720" loading="lazy" class="feat-hero-img" />' + title + desc + cta + '</article>';
-      return '<article class="flex min-w-0 overflow-hidden rounded-lg border border-line bg-bg-1"><span class="relative w-28 flex-none dt:w-32"><img src="' + f[4] + '" alt="" width="480" height="640" loading="lazy" class="absolute inset-0 size-full object-cover" /></span>' +
-        '<div class="flex min-w-0 flex-1 flex-col gap-1 p-3.5">' + title + desc + cta + '</div></article>';
+      return '<article class="panel flex min-w-0 overflow-hidden p-0"><span class="relative w-28 flex-none dt:w-32"><img src="' + f[4] + '" alt="" width="480" height="640" loading="lazy" class="absolute inset-0 size-full object-cover" /></span>' +
+        '<div class="flex min-w-0 flex-1 flex-col gap-1 p-(--pad-card)">' + title + desc + cta + '</div></article>';
     }).join('');
     var REVIEW_AVATAR = [6, 7, 3, 1, 5];
     var rv = $('[data-reviews]');
     if (rv) rv.innerHTML = REVIEWS.map(function (r, i) {
-      return '<figure class="quote-card m-0 flex flex-col rounded-lg border border-line bg-bg-1 p-5">' +
+      return '<figure class="panel quote-card m-0 flex flex-col">' +
         '<svg class="size-7 flex-none text-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 18.5V13c0-4.1 2.2-6.9 6-8l.8 1.7C8.7 7.6 7.6 9.2 7.4 11H10v7.5zm9.5 0V13c0-4.1 2.2-6.9 6-8l.8 1.7c-2.1.9-3.2 2.5-3.4 4.3h2.6v7.5z"/></svg>' +
-        '<blockquote class="m-0 mt-3 flex-1 text-[15px] leading-relaxed text-text"><p data-i18n="' + r[0] + '">' + esc(t(r[0])) + '</p></blockquote>' +
+        '<blockquote class="m-0 mt-3 flex-1 text-base text-text"><p data-i18n="' + r[0] + '">' + esc(t(r[0])) + '</p></blockquote>' +
         '<figcaption class="mt-4 flex items-center gap-3 border-t border-line pt-4 text-sm font-bold text-text-mid"><img src="' + AVATARS[REVIEW_AVATAR[i % 5]] + '" alt="" width="48" height="48" loading="lazy" class="tubi-avatar" />— ' + esc(r[1]) + '</figcaption></figure>';
     }).join('');
     var ex = $('[data-explore]');
     if (ex) ex.innerHTML = EXPLORE.map(function (x) {
-      return '<li class="flex min-w-0 items-center gap-3 rounded-md border border-line bg-bg-1 p-2 pr-3"><img src="' + x[1] + '" alt="" width="480" height="480" loading="lazy" class="size-14 flex-none rounded-sm object-cover dt:size-16" />' +
+      return '<li class="panel flex min-w-0 items-center gap-3 p-2 pr-(--pad-card)"><img src="' + x[1] + '" alt="" width="480" height="640" loading="lazy" class="size-14 flex-none rounded-md object-cover object-top dt:size-16" />' +
         '<h3 class="min-w-0 text-sm font-bold leading-snug [overflow-wrap:anywhere]" data-i18n="' + x[0] + '">' + esc(t(x[0])) + '</h3></li>';
     }).join('');
     var wn = $('[data-winners]');
     if (wn) wn.innerHTML = WINNERS.map(function (w, i) {
-      return '<li class="flex min-w-0 flex-col gap-1 rounded-md border border-line bg-bg-1 px-3.5 py-3">' +
+      return '<li class="card flex min-w-0 flex-col gap-1">' +
         '<span class="flex items-center gap-2.5 text-xs font-bold text-text-mid">' + avatarImage(AVATARS[i % AVATARS.length]) + '' + txn('winners.won', w[0]) + '</span>' +
-        '<b class="num text-lg font-extrabold leading-tight text-gold-hi jp-amt">' + esc(w[1]) + '</b>' +
-        '<span class="flex flex-wrap items-center gap-1.5 text-xs text-text-dim"><span class="tag ml-0">' + tx(w[2]) + '</span><span class="[overflow-wrap:anywhere]">' + esc(w[3]) + '</span></span></li>';
+        '<b class="num text-h3 text-gold-hi jp-amt">' + esc(w[1]) + '</b>' +
+        '<span class="flex flex-wrap items-center gap-1.5 text-xs text-text-dim"><span class="badge">' + tx(w[2]) + '</span><span class="[overflow-wrap:anywhere]">' + esc(w[3]) + '</span></span></li>';
     }).join('');
     /* Partner strip: the visible list is the real one; the copy only completes the marquee loop. */
     var vd = $('[data-vendors]');
@@ -790,9 +792,9 @@
     var total = queue.length;
     function card(p, i) {
       return '<article data-pop="' + p.id + '" class="flex h-[min(520px,calc(100svh-48px))] min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-line-hi bg-bg-1 md:max-w-80">' +
-        '<div class="flex flex-none items-center gap-2 border-b border-line py-1 pl-3.5 pr-1"><b class="text-[13px] font-extrabold text-gold-hi">Bet100</b>' +
-        (wide ? '' : '<span class="num text-[11px] text-text-dim">' + (i + 1) + ' / ' + total + '</span>') +
-        '<button type="button" data-pop-close class="icon-btn ml-auto border-0 bg-transparent" data-i18n-aria="ui.close" aria-label="' + esc(t('ui.close')) + '">' + icon('x', 'size-5') + '</button></div>' +
+        '<div class="flex flex-none items-center gap-2 border-b border-line py-1 pl-3.5 pr-1"><b class="text-sm font-extrabold text-gold-hi">Bet100</b>' +
+        (wide ? '' : '<span class="num text-xs text-text-dim">' + (i + 1) + ' / ' + total + '</span>') +
+        '<button type="button" data-pop-close class="icon-btn icon-btn-ghost ml-auto" data-i18n-aria="ui.close" aria-label="' + esc(t('ui.close')) + '">' + icon('x', 'size-5') + '</button></div>' +
         '<a href="promotion.html" class="block flex-none" data-i18n-aria="popup.open" aria-label="' + esc(t('popup.open')) + '"><img src="' + p.img + '" alt="" width="' + p.w + '" height="' + p.h + '" class="h-36 w-full object-cover md:h-44" /></a>' +
         '<div class="min-h-0 flex-1 overflow-y-auto px-3.5 py-3"><h3 class="mb-1.5 text-sm font-extrabold" data-i18n="popup.t' + p.id + '">' + esc(t('popup.t' + p.id)) + '</h3>' +
         '<p class="whitespace-pre-line text-xs leading-relaxed text-text-mid" data-i18n="popup.b' + p.id + '">' + esc(t('popup.b' + p.id)) + '</p></div>' +
@@ -840,9 +842,9 @@
         ['promotion.html', '1224_icon-promo-192', 'cat.promo', 'unit.offers', '8'], ['events.html', '1226_icon-event-192', 'cat.event', 'unit.events', '7']
       ];
       cats.innerHTML = C.map(function (c) {
-        return '<a class="lift flex min-w-0 flex-col items-center gap-1.5 rounded-lg border border-line bg-bg-2 px-1.5 pb-3 pt-3.5 text-center font-bold text-text-mid hover:border-line-hi hover:text-text" href="' + c[0] + '">' +
-          '<img src="' + ic(c[1]) + '" alt="" width="48" height="48" class="size-10 dt:size-12" /><span class="max-w-full truncate" data-i18n="' + c[2] + '">' + esc(t(c[2])) + '</span>' +
-          '<small class="num text-[11px] font-semibold text-text-dim">' + txn(c[3], c[4]) + '</small></a>';
+        return '<a class="card lift flex min-w-0 flex-col items-center gap-1.5 px-1.5 text-center font-bold text-text-mid hover:text-text" href="' + c[0] + '">' +
+          '<img src="' + ic(c[1]) + '" alt="" width="48" height="48" class="size-12" /><span class="max-w-full truncate" data-i18n="' + c[2] + '">' + esc(t(c[2])) + '</span>' +
+          '<small class="num text-xs font-semibold text-text-dim">' + txn(c[3], c[4]) + '</small></a>';
       }).join('');
     }
     var ev = $('[data-events]');
@@ -884,15 +886,15 @@
         var sides = ['odd.home', 'odd.draw', 'odd.away'];
         mbox.innerHTML = list.map(function (x, k) {
           var m = x.m;
-          var meta = '<span data-i18n="' + m.lg + '">' + esc(t(m.lg)) + '</span> · ' + (m.live ? '<span class="font-black text-live">' + m.live + '</span>' : '<span data-i18n="' + m.when[0] + '">' + esc(t(m.when[0])) + '</span> ' + m.when[1]);
+          var meta = '<span data-i18n="' + m.lg + '">' + esc(t(m.lg)) + '</span> · ' + (m.live ? '<span class="font-extrabold text-live">' + m.live + '</span>' : '<span data-i18n="' + m.when[0] + '">' + esc(t(m.when[0])) + '</span> ' + m.when[1]);
           return '<div class="grid grid-cols-[minmax(0,1fr)_repeat(3,58px)] items-center gap-2 py-2.5 dt:grid-cols-[minmax(0,1fr)_repeat(3,72px)]' + (k ? ' border-t border-line' : '') + '">' +
-            '<div class="min-w-0"><p class="flex gap-1.5 text-[11px] text-text-dim">' + meta + '</p>' +
+            '<div class="min-w-0"><p class="flex flex-wrap gap-x-1.5 text-xs text-text-dim">' + meta + '</p>' +
             '<p class="flex justify-between gap-2 font-bold"><span class="truncate">' + m.h + '</span><span class="num text-gold-hi">' + (m.hs || '') + '</span></p>' +
             '<p class="flex justify-between gap-2 font-bold"><span class="truncate">' + m.a + '</span><span class="num text-gold-hi">' + (m.as || '') + '</span></p></div>' +
             m.o.map(function (o, j) {
               var dis = o === '—';
               return '<button type="button" class="odd" data-odd="' + x.i + '-' + j + '" aria-pressed="' + (homeState.picks[x.i] === j) + '"' + (dis ? ' disabled' : '') + '>' +
-                '<small class="text-[10px] font-bold text-text-dim" data-i18n="' + sides[j] + '">' + esc(t(sides[j])) + '</small><b class="num text-sm">' + o + '</b></button>';
+                '<small class="text-xs font-bold text-text-dim" data-i18n="' + sides[j] + '">' + esc(t(sides[j])) + '</small><b class="num text-sm">' + o + '</b></button>';
             }).join('') + '</div>';
         }).join('');
       };
@@ -916,7 +918,7 @@
     if (wb && !again) {
       wb.innerHTML = WINS.map(function (w) {
         var g = gameById(w.g);
-        return '<tr><td class="max-dt:hidden"><span class="flex items-center gap-2 font-bold"><img src="' + cover(g) + '" alt="" width="26" height="26" loading="lazy" class="size-[26px] rounded-sm object-cover" />' + esc(g.name) + '</span></td>' +
+        return '<tr><td class="max-dt:hidden"><span class="flex items-center gap-2 font-bold"><img src="' + cover(g) + '" alt="" width="32" height="32" loading="lazy" class="size-8 rounded-sm object-cover object-top" />' + esc(g.name) + '</span></td>' +
           '<td><span class="wins-player">' + leaderboardAvatar(w) + '<span><b>' + esc(g.name) + '</b>' + esc(w.p) + '</span></span></td><td class="r max-dt:hidden">' + w.bet + '</td><td class="r text-text-mid">×' + w.x + '</td><td class="r font-extrabold text-win">' + w.pay + '</td></tr>';
       }).join('');
     }
@@ -929,8 +931,8 @@
           var done = d <= 4 || (d === 5 && homeState.checked);
           var today = d === 5 && !homeState.checked;
           var reward = d === 7 ? tx('checkin.pack') : '+' + [10, 10, 20, 20, 50, 80][d - 1];
-          html += '<div class="rounded-md border py-2 text-center text-[11px] font-bold ' + (done ? 'border-win-line bg-win-bg text-win' : today ? 'border-gold bg-bg-2 text-gold-hi' : 'border-line bg-bg-2 text-text-dim') + '">D' + d +
-            '<b class="num block text-[13px] text-text">' + (done ? '✓' : reward) + '</b></div>';
+          html += '<div class="rounded-md border py-2 text-center text-xs font-bold ' + (done ? 'border-win-line bg-win-bg text-win' : today ? 'border-gold bg-bg-2 text-gold-hi' : 'border-line bg-bg-2 text-text-dim') + '">D' + d +
+            '<b class="num block text-sm text-text">' + (done ? '✓' : reward) + '</b></div>';
         }
         wk.innerHTML = html;
         var btn = $('[data-checkin]');
@@ -971,7 +973,7 @@
     var have = GAMES.map(function (g) { return g.name; });
     hotList = GAMES.concat(HOT_V6.split('|').filter(function (n) { return have.indexOf(n) < 0; }).map(function (n, i) {
       var c = COVER_OK[i % COVER_OK.length];
-      return { id: 'hot-' + i, name: n, cat: 'slot', img: IMG + 'games/cms_v7_IMG' + (1234 + Number(c)) + '_game-cover-' + c + '.webp' };
+      return { id: 'hot-' + i, name: n, cat: 'slot', img: coverN(c) };
     }));
     return hotList;
   }
@@ -1084,7 +1086,7 @@
       var label = m.key ? tx(m.key) : esc(m.label);
       return '<label class="relative block cursor-pointer">' +
         '<input type="radio" name="method" value="' + m.id + '" class="peer sr-only"' + (i === 0 ? ' checked' : '') + ' />' +
-        '<span class="flex min-h-16 items-center gap-3 rounded-lg border border-line bg-bg-2 px-3 py-3 text-sm font-bold text-text-mid peer-checked:border-gold peer-checked:bg-bg-3 peer-checked:text-text peer-focus-visible:outline-2 peer-focus-visible:outline-gold-hi">' +
+        '<span class="card flex min-h-16 items-center gap-3 px-3 text-sm font-bold text-text-mid peer-checked:border-gold peer-checked:bg-bg-3 peer-checked:text-text peer-focus-visible:outline-2 peer-focus-visible:outline-gold-hi">' +
         '<img src="' + IMG + 'payment/' + m.img + '.webp" alt="" width="128" height="128" class="size-9" />' +
         '<span class="min-w-0"><span class="block text-xs font-semibold text-text-dim"><span data-i18n="dep.channel">' + esc(t('dep.channel')) + '</span> ' + 'ABCD'[i] + '</span>' + label + '</span></span>' +
         '<span class="pointer-events-none absolute right-3 top-3 hidden size-4 rounded-full border-4 border-gold peer-checked:block" aria-hidden="true"></span></label>';
@@ -1129,19 +1131,19 @@
     var label = m === 'linepay' ? t('dp.paymentUrl') : t('dp.receivingAddress');
     function rowH(k, v) { return '<div class="flex justify-between gap-4 py-2"><dt class="text-text-dim" data-i18n="' + k + '">' + esc(t(k)) + '</dt><dd class="m-0 text-right font-bold">' + v + '</dd></div>'; }
     var body = bank
-      ? '<dl class="mt-4 rounded-md border border-line bg-bg-2 px-4 py-1 text-sm">' + rowH('dp.receivingBank', tx('acct.kookmin')) + '<div class="border-t border-line"></div>' +
+      ? '<dl class="card mt-4 py-1 text-sm">' + rowH('dp.receivingBank', tx('acct.kookmin')) + '<div class="border-t border-line"></div>' +
         rowH('dp.receivingAccount', '<span class="num">881-234-567890</span>') + '<div class="border-t border-line"></div>' + rowH('dep.amount', '<span class="num text-gold-hi">₩ ' + esc(depPay.amount) + '</span>') + '</dl>' +
         '<p class="mt-3 text-sm text-text-mid" data-i18n="dp.transferNote">' + esc(t('dp.transferNote')) + '</p>'
       : '<p class="mt-3 text-sm text-text-mid">' + esc(t('dp.scanPayDesc', { label: label })) + '</p>' +
         '<div class="mt-4 flex flex-col items-center gap-3 dt:flex-row dt:items-start dt:gap-6">' +
         '<div class="flex-none rounded-md bg-text p-3 text-bg-0"><svg class="size-44" viewBox="0 0 29 29" shape-rendering="crispEdges" fill="currentColor" role="img" aria-label="' + esc(t('pay.qrCodeLabel')) + '">' + fakeQr() + '</svg></div>' +
-        '<div class="w-full min-w-0 flex-1"><p class="text-xs text-text-dim" data-i18n="dep.amount">' + esc(t('dep.amount')) + '</p><p class="num text-2xl font-black text-gold-hi">₩ ' + esc(depPay.amount) + '</p>' +
-        '<label for="dep-addr" class="mb-1.5 mt-4 block text-sm font-bold">' + esc(label) + '</label>' +
+        '<div class="w-full min-w-0 flex-1"><p class="text-xs text-text-dim" data-i18n="dep.amount">' + esc(t('dep.amount')) + '</p><p class="num text-h2 text-gold-hi">₩ ' + esc(depPay.amount) + '</p>' +
+        '<label for="dep-addr" class="field-label mt-4">' + esc(label) + '</label>' +
         '<div class="flex gap-2"><input id="dep-addr" readonly value="' + esc(PAY_ADDR[m]) + '" class="field num min-w-0 flex-1" aria-describedby="dep-copy-status" />' +
         '<button type="button" data-pay-copy class="btn btn-dark flex-none">' + icon('copy', 'size-4') + '<span data-i18n="dp.copy">' + esc(t('dp.copy')) + '</span></button></div>' +
         '<p id="dep-copy-status" role="status" class="mt-1 min-h-5 text-xs text-win"></p>' +
         '<p class="text-xs text-text-dim">' + esc(t('dp.qrDemoNote', { label: label })) + '</p></div></div>';
-    box.innerHTML = '<div class="p-4 dt:p-6"><h2 tabindex="-1" class="flex items-center gap-2.5 text-base font-extrabold"><span class="num grid size-7 place-items-center rounded-full bg-bg-3 text-sm text-gold-hi">4</span>' +
+    box.innerHTML = '<div class="p-(--pad-panel)"><h2 tabindex="-1" class="flex items-center gap-2.5 text-h3"><span class="num grid size-7 place-items-center rounded-full bg-bg-3 text-sm text-gold-hi">4</span>' +
       '<span>' + esc(t('dp.stepPay')) + ' · ' + esc(t(bank ? 'dp.transferInfoTitle' : 'dp.scanPayTitle')) + '</span></h2>' + body + '</div>' +
       '<div class="border-t border-line p-4 dt:p-6"><button type="button" data-pay-done class="btn btn-gold btn-lg w-full">' + esc(t(bank ? 'dp.transferDoneBtn' : 'dp.paymentDoneBtn')) + '</button></div>';
     box.hidden = false;
@@ -1189,7 +1191,7 @@
   function wdName(a) { return a.type === 'bank' ? esc(a.bankName || t('pay.bankCard')) : (a.type === 'trc20' ? 'USDT-TRC20' : 'USDT-ERC20'); }
   function wdNumber(a) { var v = (a.account || '').replace(/\s+/g, ''); return esc(a.type === 'bank' && v.length > 4 ? '********' + v.slice(-4) : v); }
   function wdCard(a, idx, remove) {
-    return '<div class="flex items-center gap-3 rounded-lg border border-line bg-bg-2 p-3">' +
+    return '<div class="card flex items-center gap-3">' +
       '<span class="grid size-11 shrink-0 place-items-center rounded-md bg-bg-3 text-gold">' + icon(a.type === 'bank' ? 'bank' : 'coin', 'size-5') + '</span>' +
       '<div class="min-w-0 flex-1"><p class="truncate font-extrabold">' + wdName(a) + '</p><p class="num break-all text-xs text-text-mid">' + wdNumber(a) + '</p>' +
       (a.boundAt ? '<p class="num text-xs text-text-dim">' + esc(a.boundAt) + '</p>' : '') + '</div>' +
@@ -1202,17 +1204,17 @@
     if (!pairs.length) {
       var g = t(wd.method === 'bank' ? 'wd.groupBank' : 'wd.groupCrypto');
       var parts = t('wd.noWithdrawAccountOfGroup', { group: g }).split('{link}');
-      wrap.innerHTML = '<p class="rounded-lg border border-dashed border-line-hi p-4 text-sm text-text-mid">' + esc(parts[0]) +
+      wrap.innerHTML = '<p class="card border-dashed border-line-hi bg-transparent text-sm text-text-mid">' + esc(parts[0]) +
         '<button type="button" class="font-bold text-gold-hi underline underline-offset-4" data-wd-goto>' + esc(t('wd.gotoAccounts')) + '</button>' + esc(parts[1] || '') + '</p>';
       submit.disabled = true;
     } else {
       if (wd.idx >= pairs.length) wd.idx = 0;
       var multi = pairs.length > 1;
       var label = t(wd.method === 'bank' ? 'wd.myBankAccounts' : 'wd.myCryptoWallets');
-      wrap.innerHTML = '<div class="rounded-lg border border-line bg-bg-1 p-3">' +
+      wrap.innerHTML = '<div>' +
         '<div class="mb-2 flex items-center justify-between gap-3"><span class="text-sm font-bold text-text-mid">' + esc(label) + (multi ? ' <b class="num text-text">' + (wd.idx + 1) + '/' + pairs.length + '</b>' : '') + '</span>' +
-        (multi ? '<span class="flex gap-1.5"><button type="button" class="icon-btn size-8" data-wd-prev' + (wd.idx === 0 ? ' disabled' : '') + ' data-i18n-aria="common.prev" aria-label="' + esc(t('common.prev')) + '">' + icon('left', 'size-4') + '</button>' +
-          '<button type="button" class="icon-btn size-8" data-wd-next' + (wd.idx === pairs.length - 1 ? ' disabled' : '') + ' data-i18n-aria="common.next" aria-label="' + esc(t('common.next')) + '">' + icon('right', 'size-4') + '</button></span>' : '') +
+        (multi ? '<span class="flex gap-1.5"><button type="button" class="icon-btn icon-btn-sm" data-wd-prev' + (wd.idx === 0 ? ' disabled' : '') + ' data-i18n-aria="common.prev" aria-label="' + esc(t('common.prev')) + '">' + icon('left', 'size-4') + '</button>' +
+          '<button type="button" class="icon-btn icon-btn-sm" data-wd-next' + (wd.idx === pairs.length - 1 ? ' disabled' : '') + ' data-i18n-aria="common.next" aria-label="' + esc(t('common.next')) + '">' + icon('right', 'size-4') + '</button></span>' : '') +
         '</div><div aria-live="polite">' + wdCard(pairs[wd.idx].a, pairs[wd.idx].i, false) + '</div></div>';
       submit.disabled = false;
     }
@@ -1226,7 +1228,7 @@
     cnt.innerHTML = esc(t('wd.registeredAccounts')) + ' <b class="num text-text">(' + mp.length + '/' + cap + ')</b>';
     var gl = t(wd.manage === 'bank' ? 'wd.manageBankAccount' : 'wd.cryptoWalletAddressLabel');
     $('[data-wd-cards]').innerHTML = mp.length ? mp.map(function (p) { return wdCard(p.a, p.i, true); }).join('')
-      : '<p class="rounded-lg border border-dashed border-line-hi p-4 text-sm text-text-mid">' + esc(t('wd.noAccountBoundOfGroup', { group: gl })) + '</p>';
+      : '<p class="card border-dashed border-line-hi bg-transparent text-sm text-text-mid">' + esc(t('wd.noAccountBoundOfGroup', { group: gl })) + '</p>';
     var addBtn = $('[data-wd-show-add]');
     addBtn.disabled = mp.length >= cap;
     $('[data-wd-add-label]').textContent = t(wd.manage === 'bank' ? 'wd.addBankAccount' : 'wd.addCryptoWallet');
@@ -1420,7 +1422,7 @@
         ['2026-09-02 13:44', 'hanseoyeon', '2026-09-02 13:50', false, 0]
       ].map(function (r) { return { reg: r[0], acct: r[1].slice(0, 2) + '***' + r[1].slice(-2), login: r[2], st: r[3] ? 'ok' : 'wait', reward: r[4] }; }) }
   };
-  var ST = { ok: ['record.statusCompleted', 'st-ok', 'check'], wait: ['record.statusProcessing', 'st-wait', 'clock'], no: ['record.statusRejected', 'st-no', 'x'] };
+  var ST = { ok: ['record.statusCompleted', 'badge-success', 'check'], wait: ['record.statusProcessing', 'badge-info', 'clock'], no: ['record.statusRejected', 'badge-danger', 'x'] };
 
   function signed(v) {
     if (!v) return '<span class="sg-zero">0</span>';
@@ -1430,7 +1432,7 @@
     var v = r[c.k];
     if (c.signed) return signed(v);
     if (c.num) return (c.cur ? '₩ ' : '') + fmt(v);
-    if (c.status) { var s = ST[v]; var key = (labels && labels[v]) || s[0]; return '<span class="st ' + s[1] + '">' + icon(s[2], 'size-3') + tx(key) + '</span>'; }
+    if (c.status) { var s = ST[v]; var key = (labels && labels[v]) || s[0]; return '<span class="badge ' + s[1] + '">' + icon(s[2], 'size-3') + tx(key) + '</span>'; }
     if (c.progress) return '<span class="flex items-center justify-end gap-2"><span class="bar w-16' + (v >= 100 ? ' bar-win' : '') + '"><i style="width:' + v + '%"></i></span><span class="num w-10 text-right font-bold' + (v >= 100 ? ' text-win' : '') + '">' + v + '%</span></span>';
     if (!v) return '<span class="text-text-dim">—</span>';
     if (c.i18n && /^[a-zA-Z]+\.[\w.]+$/.test(v) && t(v) !== v) return tx(v);
@@ -1445,14 +1447,14 @@
       (cfg.views ? '<div role="tablist" class="mb-3 flex gap-2" data-i18n-aria="' + cfg.title + '" aria-label="' + esc(t(cfg.title)) + '">' + views.map(function (v, i) {
         return '<button type="button" role="tab" class="pill" id="' + uid + '-tab' + i + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-rec-view="' + i + '">' + tx(v.tab) + '</button>';
       }).join('') + '</div>' : '') +
-      '<form data-rec-filter novalidate class="mb-3 grid grid-cols-[minmax(0,1fr)] gap-3 rounded-lg border border-line bg-bg-1 p-3 dt:flex dt:flex-wrap dt:items-end">' +
+      '<form data-rec-filter novalidate class="panel mb-(--gap-inner) grid grid-cols-[minmax(0,1fr)] gap-3 dt:flex dt:flex-wrap dt:items-end">' +
       '<div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2 dt:w-[22rem]">' +
-      '<label class="block min-w-0"><span class="mb-1 block text-xs font-bold text-text-mid" data-i18n="record.startDate">' + esc(t('record.startDate')) + '</span><input type="date" name="start" class="field num min-w-0 px-2.5" /></label>' +
-      '<span class="pb-3 text-xs text-text-dim" data-i18n="record.to">' + esc(t('record.to')) + '</span>' +
-      '<label class="block min-w-0"><span class="mb-1 block text-xs font-bold text-text-mid" data-i18n="record.endDate">' + esc(t('record.endDate')) + '</span><input type="date" name="end" class="field num min-w-0 px-2.5" /></label></div>' +
+      '<label class="block min-w-0"><span class="field-label" data-i18n="record.startDate">' + esc(t('record.startDate')) + '</span><input type="date" name="start" class="field num min-w-0 px-2.5" /></label>' +
+      '<span class="pb-3.5 text-sm text-text-dim" data-i18n="record.to">' + esc(t('record.to')) + '</span>' +
+      '<label class="block min-w-0"><span class="field-label" data-i18n="record.endDate">' + esc(t('record.endDate')) + '</span><input type="date" name="end" class="field num min-w-0 px-2.5" /></label></div>' +
       '<div data-rec-type-wrap></div>' +
-      '<div class="grid grid-cols-2 gap-2 dt:flex"><button type="submit" class="btn btn-gold">' + tx('record.search') + '</button><button type="button" data-rec-reset class="btn btn-ghost">' + tx('record.reset') + '</button></div>' +
-      '<p data-rec-err class="text-xs text-loss dt:basis-full" role="alert"></p></form>' +
+      '<div class="grid grid-cols-2 gap-2 dt:flex"><button type="submit" class="btn btn-gold btn-field">' + tx('record.search') + '</button><button type="button" data-rec-reset class="btn btn-ghost btn-field">' + tx('record.reset') + '</button></div>' +
+      '<p data-rec-err class="field-err m-0 min-h-0 dt:basis-full" role="alert"></p></form>' +
       '<div class="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm" data-rec-summary></div>' +
       '<div data-rec-body></div>' +
       '<div class="mt-3 flex flex-wrap items-center justify-between gap-3" data-rec-pager></div>';
@@ -1464,7 +1466,7 @@
       var wrap = $('[data-rec-type-wrap]', root);
       if (!f) { wrap.innerHTML = ''; wrap.hidden = true; return; }
       wrap.hidden = false;
-      wrap.innerHTML = '<label class="block dt:w-44"><span class="mb-1 block text-xs font-bold text-text-mid" data-i18n="' + f.key + '">' + esc(t(f.key)) + '</span>' +
+      wrap.innerHTML = '<label class="block dt:w-44"><span class="field-label" data-i18n="' + f.key + '">' + esc(t(f.key)) + '</span>' +
         '<select name="type" class="field"><option value="" data-i18n="cat.all">' + esc(t('cat.all')) + '</option>' +
         f.opts.map(function (o) { var lk = (f.labels && f.labels[o]) || (ST[o] ? ST[o][0] : o); return '<option value="' + o + '"' + (st.type === o ? ' selected' : '') + ' data-i18n="' + lk + '">' + esc(t(lk)) + '</option>'; }).join('') + '</select></label>';
     }
@@ -1493,9 +1495,9 @@
       var body = $('[data-rec-body]', root);
       if (!rows.length) {
         var filteredOut = st.start || st.end || st.type;
-        body.innerHTML = '<div class="flex flex-col items-center rounded-lg border border-dashed border-line-hi bg-bg-1 px-4 py-10 text-center">' +
+        body.innerHTML = '<div class="panel panel-empty">' +
           '<img src="' + IMG + 'empty/cms_v7_IMG1278_empty-records.webp" alt="" width="400" height="400" loading="lazy" class="size-28" />' +
-          '<h2 class="mt-3 text-base font-extrabold" data-i18n="empty.recTitle">' + esc(t('empty.recTitle')) + '</h2>' +
+          '<h2 class="mt-3 text-h3" data-i18n="empty.recTitle">' + esc(t('empty.recTitle')) + '</h2>' +
           '<p class="mt-1 max-w-sm text-sm text-text-mid" data-i18n="' + (filteredOut ? 'empty.recBodyFiltered' : 'empty.recBody') + '">' + esc(t(filteredOut ? 'empty.recBodyFiltered' : 'empty.recBody')) + '</p>' +
           (filteredOut ? '<button type="button" data-rec-reset class="btn btn-dark mt-4">' + tx('record.clearFilter') + '</button>' : '') + '</div>';
       } else {
@@ -1506,7 +1508,7 @@
             var inner = cell(c, r, (v.filter || cfg.filter || {}).labels);
             if (ci === 0 && r.parlay) {
               var open = !!st.open[rid];
-              inner = '<span class="flex items-center gap-1.5">' + inner + '<button type="button" class="icon-btn size-7 border-0 bg-bg-3" data-rec-expand="' + rid + '" aria-expanded="' + open + '" aria-controls="' + uid + '-sub-' + rid + '" data-i18n-aria="record.parlayToggle" aria-label="' + esc(t('record.parlayToggle')) + '">' + icon('chev', 'size-3.5' + (open ? ' rotate-180' : '')) + '</button></span>';
+              inner = '<span class="flex items-center gap-1.5">' + inner + '<button type="button" class="icon-btn icon-btn-sm" data-rec-expand="' + rid + '" aria-expanded="' + open + '" aria-controls="' + uid + '-sub-' + rid + '" data-i18n-aria="record.parlayToggle" aria-label="' + esc(t('record.parlayToggle')) + '">' + icon('chev', 'size-3.5' + (open ? ' rotate-180' : '')) + '</button></span>';
             }
             return (ci === 0 ? '<th scope="row" class="text-left font-semibold">' : '<td class="' + (c.num || c.signed || c.progress ? 'r' : '') + (c.wrap ? ' wrap' : '') + '">') + inner + (ci === 0 ? '</th>' : '</td>');
           }).join('');
@@ -1516,7 +1518,7 @@
             sub = '<tr class="sub" id="' + uid + '-sub-' + rid + '"' + (st.open[rid] ? '' : ' hidden') + '><td colspan="' + v.cols.length + '"><div class="p-2">' +
               '<p class="mb-2 text-xs text-text-mid">' + tx(p.label) + ' · ' + tx('record.combinedOdds') + ' <b class="num text-gold-hi">' + p.odds + '</b></p>' +
               '<div class="overflow-x-auto"><table><thead><tr>' + ['record.league', 'record.event', 'record.selection', 'record.odds', 'record.result', 'record.winLoss'].map(function (h, i) { return '<th scope="col"' + (i === 3 ? ' class="r"' : '') + ' data-i18n="' + h + '">' + esc(t(h)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-              p.legs.map(function (l) { return '<tr><td>' + tx(l[0]) + '</td><td>' + tx(l[1][0]) + ' vs ' + tx(l[1][1]) + '</td><td>' + tx(l[2]) + '</td><td class="r num">' + l[3] + '</td><td class="num">' + l[4] + '</td><td><span class="st st-ok">' + icon('check', 'size-3') + tx(l[5]) + '</span></td></tr>'; }).join('') +
+              p.legs.map(function (l) { return '<tr><td>' + tx(l[0]) + '</td><td>' + tx(l[1][0]) + ' vs ' + tx(l[1][1]) + '</td><td>' + tx(l[2]) + '</td><td class="r num">' + l[3] + '</td><td class="num">' + l[4] + '</td><td><span class="badge badge-success">' + icon('check', 'size-3') + tx(l[5]) + '</span></td></tr>'; }).join('') +
               '</tbody></table></div></div></td></tr>';
           }
           return '<tr>' + tds + '</tr>' + sub;
@@ -1538,8 +1540,8 @@
       pager.innerHTML = '<label class="flex items-center gap-2 text-sm text-text-mid"><span data-i18n="record.perPage">' + esc(t('record.perPage')) + '</span>' +
         '<select data-rec-size class="field w-20">' + [5, 10, 20].map(function (n) { return '<option' + (n === st.size ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
         '<nav class="flex items-center gap-1.5" data-i18n-aria="record.pagination" aria-label="' + esc(t('record.pagination')) + '">' +
-        '<button type="button" class="icon-btn size-10" data-rec-page="' + (st.page - 1) + '"' + (st.page <= 1 ? ' disabled' : '') + ' data-i18n-aria="record.prevPage" aria-label="' + esc(t('record.prevPage')) + '">' + icon('left', 'size-4') + '</button>' + btns +
-        '<button type="button" class="icon-btn size-10" data-rec-page="' + (st.page + 1) + '"' + (st.page >= pages ? ' disabled' : '') + ' data-i18n-aria="record.nextPage" aria-label="' + esc(t('record.nextPage')) + '">' + icon('right', 'size-4') + '</button></nav>';
+        '<button type="button" class="icon-btn" data-rec-page="' + (st.page - 1) + '"' + (st.page <= 1 ? ' disabled' : '') + ' data-i18n-aria="record.prevPage" aria-label="' + esc(t('record.prevPage')) + '">' + icon('left', 'size-4') + '</button>' + btns +
+        '<button type="button" class="icon-btn" data-rec-page="' + (st.page + 1) + '"' + (st.page >= pages ? ' disabled' : '') + ' data-i18n-aria="record.nextPage" aria-label="' + esc(t('record.nextPage')) + '">' + icon('right', 'size-4') + '</button></nav>';
     }
     function reset() { st.start = st.end = st.type = ''; st.page = 1; form.reset(); setErr(''); drawTypeFilter(); draw(); }
     function setErr(k) { var p = $('[data-rec-err]', root); p.textContent = k ? t(k) : ''; $$('input[type=date]', form).forEach(function (i) { i.setAttribute('aria-invalid', k ? 'true' : 'false'); }); }
@@ -1678,11 +1680,10 @@
   }
 
   /* ── 遊戲分類頁（老虎機／真人／捕魚／小遊戲）：名單與標籤沿用 v6，封面用 v7 允許的佔位圖 ── */
-  var COVER_OK = ['02', '04', '05', '06', '09', '10', '11', '12'];
   var LISTS = {
     'slot.html': { sub: 'cat.slot', tags: { 0: 'e', 5: 'h', 12: 'n', 21: 'h', 33: 'h', 36: 'n', 40: 'e', 44: 'h' },
       names: "Sugar Rush 9000|Golden Hex|Crown of Aether|Diamond Vortex|Phoenix Reels|Emperor's Fortune|Frost Bandit|Inferno Strike|Arctic Drift|Jade Serpent|Solar Flare Deluxe|Midnight Panther|Celestial Gates|Thunder Bison|Royal Falcon|Crimson Vault|Mystic Lotus|Star Voyager|Dragon's Hoard|Lucky Cascade|Neon Samurai|Shadow Wolf|Golden Pharaoh|Storm Rider|Velvet Fortune|Iron Titan|Moonlight Reels|Blaze Runner|Silver Lynx|Eternal Jackpot|Mystic Throne|Silver Dragon|Molten Phoenix|Mystic Warrior|Neon Galaxy|Savage Phoenix|Mystic Fortune|Enchanted Fury|Wild Warrior|Vivid Bounty|Fierce Gems|Vivid Vault|Diamond Voyage|Royal Oracle|Golden Gems|Radiant Blaze|Twilight Empire|Silver Kingdom|Storm Reels|Diamond Oracle",
-      img: function (i) { var n = COVER_OK[i % COVER_OK.length]; return IMG + 'games/cms_v7_IMG' + (1234 + Number(n)) + '_game-cover-' + n + '.webp'; } },
+      img: function (i) { var n = COVER_OK[i % COVER_OK.length]; return coverN(n); } },
     'live.html': { sub: 'cat.live', tags: { 0: 'h', 1: 'e', 9: 'h', 17: 'n', 33: 'h', 36: 'n', 40: 'e', 44: 'h' },
       names: "Lightning Roulette|Crazy Time Live|Speed Baccarat|Immersive Roulette|Blackjack Party|Dragon Tiger Live|Sic Bo Deluxe|Baccarat Squeeze|Mega Wheel|Football Studio|Casino Hold'em Live|Andar Bahar|Teen Patti Live|Auto Roulette|Speed Blackjack|VIP Baccarat|Dream Catcher|Monopoly Live|Side Bet City|Lightning Dice|Infinite Blackjack|Free Bet Blackjack|Salon Privé Baccarat|No Commission Baccarat|Power Blackjack|Fan Tan|Bac Bo|Craps Live|Mega Ball|Gonzo's Treasure Hunt|Silver Fury|Emerald Riches|Royal Blaze|Wild Legends|Wild Harvest|Radiant Odyssey|Blazing Fortune|Astral Vault|Savage Fury|Cursed Galaxy|Shadow Throne|Frozen Vault|Frozen Eclipse|Ancient Serpent|Cosmic Riches|Shadow Dragon|Shadow Warrior|Frozen Dynasty|Crimson Gems|Turbo Galaxy",
       img: function (i) { return 'assets/mock/live-0' + [1, 2, 4, 5][i % 4] + '.webp'; } },
@@ -1691,7 +1692,7 @@
       img: function (i) { return 'assets/mock/fish-0' + (i % 8 + 1) + '.svg'; } },
     'mini-games.html': { sub: 'cat.mini', tags: { 0: 'h', 3: 'e', 11: 'n', 20: 'h', 33: 'h', 36: 'n', 40: 'e', 44: 'h' },
       names: 'Crash 100|Mines|Plinko|Dice Duel|Tower Climb|Hi-Lo Rush|Wheel of Fate|Coin Flip Royale|Balloon Pop|Rocket Dash|Lucky Ladder|Keno Blitz|Aviator Sprint|Chicken Cross|Limbo Drop|Golden Cups|Speed Wheel|Mystery Box|Fruit Slice|Dragon Tower|Cash Cascade|Spin & Win|Number Rush|Treasure Dig|Bomb Squad|Fast Track|Card Flip Frenzy|Sky Jump|Loot Crate|Turbo Dice|Ancient Oracle|Cursed Kingdom|Storm Serpent|Crimson Carnival|Neon Frontier|Radiant Bounty|Storm Riches|Sacred Tiger|Frozen Vault|Electric Galaxy|Astral Phoenix|Lucky Fortune|Blazing Warrior|Vivid Tiger|Hidden Kingdom|Sacred Oracle|Emerald Dynasty|Enchanted Kingdom|Hidden Throne|Astral Warrior',
-      img: function (i) { var n = COVER_OK[(i + 3) % COVER_OK.length]; return IMG + 'games/cms_v7_IMG' + (1234 + Number(n)) + '_game-cover-' + n + '.webp'; } }
+      img: function (i) { var n = COVER_OK[(i + 3) % COVER_OK.length]; return coverN(n); } }
   };
   var PAGE_SIZE = 20;
   function initListing(again) {
@@ -1787,7 +1788,7 @@
     function drawTabs() {
       $('[data-sports]').innerHTML = SPORTS.map(function (s) {
         var n = FIXTURES.filter(function (m) { return s[0] === 'all' || m.sp === s[0]; }).length;
-        return '<button type="button" class="pill shrink-0" data-sp="' + s[0] + '" aria-pressed="' + (st.sp === s[0]) + '">' + tx(s[1]) + '<span class="num text-[11px] opacity-70">' + n + '</span></button>';
+        return '<button type="button" class="pill shrink-0" data-sp="' + s[0] + '" aria-pressed="' + (st.sp === s[0]) + '">' + tx(s[1]) + '<span class="num text-xs opacity-70">' + n + '</span></button>';
       }).join('');
       var leagues = [];
       FIXTURES.forEach(function (m) { if (inSport(m) && leagues.indexOf(m.lg) < 0) leagues.push(m.lg); });
@@ -1806,7 +1807,7 @@
       });
     }
     function status(m) {
-      return m.live ? '<span class="inline-flex items-center gap-1.5 font-black text-live"><span class="pulse" aria-hidden="true"></span>LIVE ' + esc(m.when) + '</span>' : '<span class="num text-text-mid">' + esc(m.when) + '</span>';
+      return m.live ? '<span class="inline-flex items-center gap-1.5 font-extrabold text-live"><span class="pulse" aria-hidden="true"></span>LIVE ' + esc(m.when) + '</span>' : '<span class="num text-text-mid">' + esc(m.when) + '</span>';
     }
     function drawTable() {
       var list = rows();
@@ -1817,7 +1818,7 @@
       $('[data-fixtures-wrap]').hidden = !list.length;
       body.innerHTML = list.map(function (m) {
         var team = function (n, s) { return '<span class="flex items-center justify-between gap-3"><span class="truncate font-bold">' + lbl(n) + '</span>' + (s !== '' ? '<b class="num text-gold-hi">' + esc(s) + '</b>' : '') + '</span>'; };
-        return '<tr><th scope="row" class="w-full min-w-40 max-w-64 text-left font-normal"><span class="mb-1 flex flex-wrap items-center gap-x-2 text-[11px] text-text-dim">' + lbl(m.lg) + '<span class="dt:hidden">' + status(m) + '</span></span>' +
+        return '<tr><th scope="row" class="w-full min-w-40 max-w-64 text-left font-normal"><span class="mb-1 flex flex-wrap items-center gap-x-2 text-xs text-text-dim">' + lbl(m.lg) + '<span class="dt:hidden">' + status(m) + '</span></span>' +
           team(m.h, m.hs) + team(m.a, m.as) + '</th>' +
           '<td class="max-dt:hidden">' + status(m) + '</td>' +
           m.o.map(function (o, j) {
@@ -1840,8 +1841,8 @@
       $('[data-slip-empty]').hidden = !!keys.length;
       $('[data-slip-list]').innerHTML = keys.map(function (k) {
         var m = FIXTURES[k], j = st.picks[k];
-        return '<li class="flex items-center gap-2 border-t border-line py-2 first:border-t-0"><div class="min-w-0 flex-1"><p class="truncate text-[11px] text-text-dim">' + lbl(m.lg) + '</p>' +
-          '<p class="truncate text-[13px] font-bold">' + lbl(m.h) + ' vs ' + lbl(m.a) + '</p><p class="text-xs text-text-mid">' + tx(sides[j]) + ' <b class="num text-gold-hi">' + m.o[j] + '</b></p></div>' +
+        return '<li class="flex items-center gap-2 border-t border-line py-2 first:border-t-0"><div class="min-w-0 flex-1"><p class="truncate text-xs text-text-dim">' + lbl(m.lg) + '</p>' +
+          '<p class="truncate text-sm font-bold">' + lbl(m.h) + ' vs ' + lbl(m.a) + '</p><p class="text-xs text-text-mid">' + tx(sides[j]) + ' <b class="num text-gold-hi">' + m.o[j] + '</b></p></div>' +
           '<button type="button" class="icon-btn size-9 border-0 bg-transparent" data-unpick="' + k + '" data-i18n-aria="sport.remove" aria-label="' + esc(t('sport.remove')) + '">' + icon('x', 'size-4') + '</button></li>';
       }).join('');
       $$('[data-slip-action]').forEach(function (b) { b.disabled = !keys.length; });
@@ -1945,13 +1946,13 @@
       var total = keys.reduce(function (a, k) { return a + by[k].reward; }, 0);
       var cur = by[todayKey] || by[ciKey(ciAdd(today, -1))];
       function stat(k, valKey, n, hi) {
-        return '<div class="rounded-lg border border-line bg-bg-1 p-4' + (hi ? ' jackpot' : '') + '"><p class="text-xs font-bold text-text-mid">' + tx(k) + '</p>' +
-          '<p class="num mt-1 text-2xl font-black ' + (hi ? 'text-gold-hi' : 'text-text') + '">' + txn(valKey, n) + '</p></div>';
+        return '<div class="panel"><p class="text-xs font-bold text-text-mid">' + tx(k) + '</p>' +
+          '<p class="num mt-1 text-h2 ' + (hi ? 'text-gold-hi' : 'text-text') + '">' + txn(valKey, n) + '</p></div>';
       }
       var month = new Intl.DateTimeFormat(loc, { year: 'numeric', month: 'long' }).format(new Date(view.y, view.m, 1));
       var wdf = new Intl.DateTimeFormat(loc, { weekday: 'short' });
       var wd = '';
-      for (var w = 0; w < 7; w++) wd += '<div class="py-1 text-center text-[11px] font-bold text-text-dim">' + esc(wdf.format(new Date(2023, 0, 1 + w))) + '</div>';
+      for (var w = 0; w < 7; w++) wd += '<div class="py-1 text-center text-xs font-bold text-text-dim">' + esc(wdf.format(new Date(2023, 0, 1 + w))) + '</div>';
       var first = new Date(view.y, view.m, 1);
       var days = new Date(view.y, view.m + 1, 0).getDate();
       var cells = '';
@@ -1961,9 +1962,9 @@
         var isToday = k === todayKey;
         var done = !!checked[k];
         cells += '<div class="relative grid min-h-14 content-start rounded-md border p-1.5 dt:min-h-18 ' + (isToday ? 'border-gold bg-bg-2' : done ? 'border-win-line bg-win-bg' : 'border-line bg-bg-0') + '">' +
-          '<span class="num text-[11px] font-bold ' + (isToday ? 'text-gold-hi' : 'text-text-mid') + '">' + d + '</span>' +
+          '<span class="num text-xs font-bold ' + (isToday ? 'text-gold-hi' : 'text-text-mid') + '">' + d + '</span>' +
           (done ? '<span class="mt-1 grid justify-items-center gap-0.5 text-win" role="img" data-i18n-aria="checkin.stampLabel" aria-label="' + esc(t('checkin.stampLabel')) + '">' + icon('check', 'size-4 dt:size-5') +
-            '<small class="text-[10px] font-extrabold max-dt:hidden">' + tx('checkin.stamp') + '</small></span>' : '') + '</div>';
+            '<small class="text-xs font-extrabold max-dt:hidden">' + tx('checkin.stamp') + '</small></span>' : '') + '</div>';
       }
       var mk = keys.filter(function (k) { var e = by[k]; return e.date.getFullYear() === view.y && e.date.getMonth() === view.m; }).sort().reverse();
       var rowsHtml = mk.map(function (k) {
@@ -1977,15 +1978,15 @@
         return '<button type="button" class="icon-btn" data-ci-nav="' + dir + '" data-i18n-aria="' + key + '" aria-label="' + esc(t(key)) + '">' + icon(dir < 0 ? 'left' : 'right', 'size-4') + '</button>';
       };
       root.innerHTML =
-        '<div class="grid grid-cols-[minmax(0,1fr)] gap-3 min-[560px]:grid-cols-3">' +
+        '<div class="grid grid-cols-[minmax(0,1fr)] gap-(--gap-inner) min-[560px]:grid-cols-3">' +
         stat('checkin.curStreak', 'checkin.days', cur ? cur.streak : 0, true) + stat('checkin.totalDays', 'checkin.days', keys.length) + stat('checkin.totalRewards', 'checkin.points', fmt(total)) + '</div>' +
-        '<section class="rounded-lg border border-line bg-bg-1 p-3 dt:p-5" aria-labelledby="ci-month">' +
-        '<div class="mb-3 flex items-center justify-between gap-3">' + nav(-1) + '<h2 id="ci-month" class="text-base font-extrabold" aria-live="polite">' + esc(month) + '</h2>' + nav(1) + '</div>' +
+        '<section class="panel" aria-labelledby="ci-month">' +
+        '<div class="mb-3 flex items-center justify-between gap-3">' + nav(-1) + '<h2 id="ci-month" class="text-h3" aria-live="polite">' + esc(month) + '</h2>' + nav(1) + '</div>' +
         '<div class="grid grid-cols-7 gap-1 dt:gap-2">' + wd + cells + '</div>' +
         '<p class="mt-3 text-xs text-text-mid">' + tx('checkin.rule') + '</p></section>' +
-        '<section aria-labelledby="ci-rec"><h2 id="ci-rec" class="mb-2 text-base font-extrabold">' + tx('checkin.records') + ' · ' + esc(month) + '</h2>' +
+        '<section aria-labelledby="ci-rec"><h2 id="ci-rec" class="sec-title mb-(--gap-inner)">' + tx('checkin.records') + ' · ' + esc(month) + '</h2>' +
         (rowsHtml ? '<div class="rec-wrap" tabindex="0" role="region" aria-labelledby="ci-rec"><table class="rec"><thead><tr>' + head + '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>'
-          : '<p class="rounded-lg border border-dashed border-line-hi bg-bg-1 px-4 py-8 text-center text-sm text-text-mid">' + tx('checkin.noRecords') + '</p>') + '</section>';
+          : '<p class="panel panel-empty text-sm text-text-mid">' + tx('checkin.noRecords') + '</p>') + '</section>';
     }
     root.addEventListener('click', function (e) {
       var nv = e.target.closest('[data-ci-nav]');
@@ -2005,18 +2006,18 @@
   var PROMOS = [
     { n: 1, tag: 'promo.tagLimited', cat: 'deposit', img: '12', href: 'deposit.html' },
     { n: 2, tag: 'promo.tagDaily', cat: '', img: '02', href: 'check-in.html' },
-    { n: 3, tag: 'promo.tagLive', cat: 'rebate', img: 'live-01', href: 'live.html' },
-    { n: 4, tag: 'promo.tagSlot', cat: 'rebate', img: '05', href: 'slot.html' },
+    { n: 3, tag: 'promo.tagLive', cat: 'rebate', img: '11', href: 'live.html' },
+    { n: 4, tag: 'promo.tagSlot', cat: 'rebate', img: '02', href: 'slot.html' },
     { n: 5, tag: 'promo.tagSport', cat: '', img: '06', href: 'sport.html' },
     { n: 6, tag: 'promo.tagFish', cat: '', img: '04', href: 'fish.html' },
-    { n: 7, tag: 'promo.tagMini', cat: '', img: '09', href: 'mini-games.html' },
+    { n: 7, tag: 'promo.tagMini', cat: '', img: '12', href: 'mini-games.html' },
     { n: 8, tag: 'promo.tagReferral', cat: '', img: '11', href: 'referral.html' },
     { n: 9, tag: 'promo.tagVip', cat: 'vip', img: '10', href: 'account.html' },
     { n: 10, tag: 'promo.tagCrypto', cat: 'deposit', img: '09', href: 'deposit.html' },
     { n: 11, tag: 'promo.tagWeekend', cat: '', img: '10', href: 'slot.html' },
     { n: 12, tag: 'promo.tagLottery', cat: '', img: '11', href: 'mall.html' }
   ];
-  function promoImg(p) { return /^live/.test(p.img) ? 'assets/mock/' + p.img + '.webp' : IMG + 'games/cms_v7_IMG' + (1234 + Number(p.img)) + '_game-cover-' + p.img + '.webp'; }
+  function promoImg(p) { return /^live/.test(p.img) ? 'assets/mock/' + p.img + '.webp' : coverN(p.img); }
   var promoCat = 'all';
   function initPromo(again) {
     var list = $('[data-promos]');
@@ -2028,11 +2029,11 @@
       cnt.setAttribute('data-i18n-n', shown.length);
       cnt.textContent = t('promo.count', { n: shown.length });
       list.innerHTML = shown.map(function (p, i) {
-        return '<article class="lift grid grid-cols-[96px_minmax(0,1fr)] overflow-hidden rounded-lg border border-line bg-bg-1 dt:grid-cols-[128px_minmax(0,1fr)]">' +
+        return '<article class="panel lift grid grid-cols-[96px_minmax(0,1fr)] overflow-hidden p-0 dt:grid-cols-[128px_minmax(0,1fr)]">' +
           '<div class="relative bg-bg-2"><img src="' + promoImg(p) + '" alt="" width="480" height="640"' + (i < 4 ? '' : ' loading="lazy"') + ' class="size-full object-cover" />' +
-          '<span class="tag absolute left-2 top-2 ml-0 tag-new">' + tx(p.tag) + '</span></div>' +
-          '<div class="flex min-w-0 flex-col p-3 dt:p-4"><h3 class="text-[15px] font-extrabold leading-snug">' + tx('promo.title' + p.n) + '</h3>' +
-          '<p class="mt-1 line-clamp-2 text-[13px] text-text-mid">' + tx('promo.desc' + p.n) + '</p>' +
+          '<span class="badge badge-new absolute left-2 top-2">' + tx(p.tag) + '</span></div>' +
+          '<div class="flex min-w-0 flex-col p-(--pad-card)"><h3 class="text-h3">' + tx('promo.title' + p.n) + '</h3>' +
+          '<p class="mt-1 line-clamp-2 text-sm text-text-mid">' + tx('promo.desc' + p.n) + '</p>' +
           '<div class="mt-auto flex flex-wrap items-center gap-2 pt-3"><a class="btn btn-gold btn-sm" href="' + p.href + '">' + tx('promo.join') + '</a>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-promo-terms="' + p.n + '" aria-haspopup="dialog">' + tx('promo.terms') + '</button></div></div></article>';
       }).join('');
@@ -2047,8 +2048,8 @@
       var p = PROMOS[Number(tb.getAttribute('data-promo-terms')) - 1];
       var d = dialog('v7-promo', 'm-auto w-[min(480px,calc(100vw-32px))] overflow-hidden rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
         '<img src="' + promoImg(p) + '" alt="" width="480" height="640" class="aspect-[16/7] w-full object-cover" />' +
-        '<div class="p-5"><div class="flex items-start justify-between gap-3"><div><span class="tag ml-0 tag-new">' + tx(p.tag) + '</span>' +
-        '<h2 class="mt-2 text-lg font-extrabold">' + tx('promo.title' + p.n) + '</h2></div>' + closeBtn('-mr-2 -mt-1') + '</div>' +
+        '<div class="p-(--pad-panel)"><div class="flex items-start justify-between gap-3"><div><span class="badge badge-new">' + tx(p.tag) + '</span>' +
+        '<h2 class="mt-2 text-h3">' + tx('promo.title' + p.n) + '</h2></div>' + closeBtn('-mr-2 -mt-1') + '</div>' +
         '<p class="mt-2 text-sm text-text-mid">' + tx('promo.desc' + p.n) + '</p>' +
         '<div class="mt-5 grid grid-cols-2 gap-3"><button type="button" data-close class="btn btn-ghost btn-lg">' + tx('ui.close') + '</button><a class="btn btn-gold btn-lg" href="' + p.href + '">' + tx('promo.join') + '</a></div></div>');
       d.showModal();
@@ -2057,7 +2058,7 @@
   }
 
   /* ── 商城：活動切換、方案圖、馬上抽連結由 event/shared/mall-products.js 處理；這裡只做獎項清單 dialog ── */
-  var MALL_RARITY = { common: 'border-line text-text-mid', rare: 'border-win-line text-win', epic: 'border-gold-deep text-gold-hi', legendary: 'border-gold bg-gold text-gold-ink' };
+  var MALL_RARITY = { common: '', rare: 'badge-success', epic: 'badge-warn', legendary: 'badge-new' };
   function initMall(again) {
     var btn = $('[data-mall-prizes]');
     if (!btn || again) return;
@@ -2068,15 +2069,15 @@
       var prizes = ((cfg && cfg.prizes) || []).filter(function (p) { return p && p.type !== 'empty' && !p.isLose; });
       var items = prizes.map(function (p) {
         var img = p.icon && src ? new URL(p.icon, new URL('../../', src.src)).href : '';
-        var rk = MALL_RARITY[p.rarity] ? p.rarity : '';
+        var rk = p.rarity in MALL_RARITY ? p.rarity : '';
         var name = (p.name && (p.name[loc] || p.name.en)) || '';
-        return '<li class="grid grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-3 rounded-md border border-line bg-bg-2 px-3 py-2.5">' +
+        return '<li class="card grid grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-3 py-2.5">' +
           '<span class="grid size-11 place-items-center rounded-md bg-bg-0">' + (img ? '<img src="' + esc(img) + '" alt="" width="30" height="30" loading="lazy" class="size-[30px] object-contain" />' : '') + '</span>' +
           '<span class="min-w-0 text-sm font-bold [overflow-wrap:anywhere]">' + esc(name) + '</span>' +
-          (rk ? '<span class="whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-bold ' + MALL_RARITY[rk] + '" data-rarity="' + rk + '">' + tx('mall.rarity.' + rk) + '</span>' : '') + '</li>';
+          (rk ? '<span class="badge ' + MALL_RARITY[rk] + '" data-rarity="' + rk + '">' + tx('mall.rarity.' + rk) + '</span>' : '') + '</li>';
       }).join('');
       var d = dialog('v7-prizes', 'm-auto max-h-[min(640px,calc(100svh-32px))] w-[min(440px,calc(100vw-32px))] overflow-y-auto rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
-        '<div class="p-5" data-mall-prize-modal><div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-lg font-extrabold">' + tx('mall.prizeList') + '</h2>' + closeBtn('-mr-2') + '</div>' +
+        '<div class="p-(--pad-panel)" data-mall-prize-modal><div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-h3">' + tx('mall.prizeList') + '</h2>' + closeBtn('-mr-2') + '</div>' +
         (items ? '<ul class="m-0 grid list-none gap-2 p-0" data-mall-prize-list>' + items + '</ul>' : '<p class="text-center text-text-mid">' + tx('mall.prizeEmpty') + '</p>') + '</div>');
       d.showModal();
     });

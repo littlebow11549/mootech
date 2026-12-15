@@ -118,9 +118,9 @@
     var wrap = $('st-skins');
     wrap.innerHTML = SKINS.map(function (s) {
       var on = draft.skin === s.id;
-      return '<button type="button" role="radio" aria-checked="' + on + '" data-skin-opt="' + s.id + '" class="flex min-h-14 flex-col items-start justify-center rounded-md border px-3 py-2 text-left ' +
-        (on ? 'border-gold bg-bg-3' : 'border-line bg-bg-2 hover:border-line-hi') + '">' +
-        '<span class="text-sm font-extrabold' + (on ? ' text-gold-hi' : '') + '">' + s.label + '</span><span class="text-xs text-text-dim">' + s.desc + '</span></button>';
+      return '<button type="button" role="radio" aria-checked="' + on + '" data-skin-opt="' + s.id + '" class="card flex min-h-14 flex-col items-start justify-center px-3 py-2 text-left' +
+        (on ? ' border-gold bg-bg-3' : '') + '">' +
+        '<span class="text-base font-extrabold' + (on ? ' text-gold-hi' : '') + '">' + s.label + '</span><span class="text-xs text-text-dim">' + s.desc + '</span></button>';
     }).join('');
     $('st-sum-skin').textContent = SKINS.filter(function (s) { return s.id === draft.skin; })[0].label;
   }
@@ -153,18 +153,18 @@
     ol.innerHTML = draft.layout.map(function (it, i) {
       var on = draft.sections[it.key] !== false;
       var name = label(it.key);
-      return '<li draggable="true" data-row="' + it.key + '" class="grid gap-2 rounded-md border border-line bg-bg-2 p-2.5' + (on ? '' : ' opacity-60') + '">' +
+      return '<li draggable="true" data-row="' + it.key + '" class="card grid gap-2 p-2.5' + (on ? '' : ' opacity-60') + '">' +
         '<div class="flex items-center gap-2">' +
-        '<span class="grid size-8 flex-none cursor-grab place-items-center rounded-sm text-text-dim" title="拖曳排序">' + GRIP + '</span>' +
+        '<span class="grid size-9 flex-none cursor-grab place-items-center rounded-sm text-text-dim" title="拖曳排序">' + GRIP + '</span>' +
         '<span class="num w-5 flex-none text-xs font-bold text-text-dim">' + (i + 1) + '</span>' +
         '<span class="min-w-0 flex-1 text-sm font-bold [overflow-wrap:anywhere]">' + name + '</span>' +
-        '<button type="button" class="pill min-h-8 px-3 text-xs" data-toggle="' + it.key + '" aria-pressed="' + on + '" aria-label="顯示' + name + '">' + (on ? '顯示中' : '已隱藏') + '</button>' +
+        '<button type="button" class="pill" data-toggle="' + it.key + '" aria-pressed="' + on + '" aria-label="顯示' + name + '">' + (on ? '顯示中' : '已隱藏') + '</button>' +
         '</div>' +
-        '<div class="flex items-center gap-2 pl-10">' +
-        '<label class="flex min-w-0 flex-1 items-center gap-2 text-xs text-text-dim"><span class="shrink-0 whitespace-nowrap">寬度</span><select class="field min-h-9 py-0 text-sm" data-span="' + it.key + '" aria-label="' + name + ' 寬度">' +
+        '<div class="flex items-center gap-2 pl-11">' +
+        '<label class="flex min-w-0 flex-1 items-center gap-2 text-xs text-text-dim"><span class="shrink-0 whitespace-nowrap">寬度</span><select class="field" data-span="' + it.key + '" aria-label="' + name + ' 寬度">' +
         SPANS.map(function (n) { return '<option value="' + n + '"' + (it.span === n ? ' selected' : '') + '>' + n + ' / 12</option>'; }).join('') + '</select></label>' +
-        '<button type="button" class="icon-btn size-9" data-move="' + it.key + '" data-dir="-1" aria-label="' + name + ' 上移"' + (i === 0 ? ' disabled' : '') + '>' + UP + '</button>' +
-        '<button type="button" class="icon-btn size-9" data-move="' + it.key + '" data-dir="1" aria-label="' + name + ' 下移"' + (i === last ? ' disabled' : '') + '>' + DOWN + '</button>' +
+        '<button type="button" class="icon-btn" data-move="' + it.key + '" data-dir="-1" aria-label="' + name + ' 上移"' + (i === 0 ? ' disabled' : '') + '>' + UP + '</button>' +
+        '<button type="button" class="icon-btn" data-move="' + it.key + '" data-dir="1" aria-label="' + name + ' 下移"' + (i === last ? ' disabled' : '') + '>' + DOWN + '</button>' +
         '</div></li>';
     }).join('');
     $('st-sum-sections').textContent = draft.layout.filter(function (it) { return draft.sections[it.key] !== false; }).length + ' / ' + draft.layout.length + ' 個顯示中';

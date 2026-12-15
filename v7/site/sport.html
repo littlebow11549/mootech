@@ -14,13 +14,13 @@
     <aside id="v7-sidebar" class="sticky top-0 hidden h-svh overflow-y-auto border-r border-line bg-bg-1 px-3 pb-6 pt-4 [scrollbar-width:thin] dt:block"></aside>
     <div class="flex min-w-0 flex-col">
       <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-bg-0/90 backdrop-blur-md"></header>
-      <main id="main" tabindex="-1" class="mx-auto w-full max-w-400 flex-1 px-3 pb-24 pt-4 dt:pb-10 dt:pt-6 dt:px-6 grid content-start gap-5">
+      <main id="main" tabindex="-1" class="mx-auto w-full max-w-400 flex-1 px-3 pb-24 pt-4 dt:px-6 dt:pb-10 dt:pt-6 grid content-start gap-(--gap-inner)">
         <div class="page-head items-end">
-          <div class="page-head-lead"><img src="assets/images/icons/cms_v7_IMG1218_icon-sports-192.webp" alt="" width="48" height="48" class="size-11 shrink-0 dt:size-12" />
+          <div class="page-head-lead"><img src="assets/images/icons/cms_v7_IMG1218_icon-sports-192.webp" alt="" width="48" height="48" class="size-12 shrink-0" />
             <div class="min-w-0"><h1 data-i18n="cat.sport">體育</h1><p class="page-sub" data-i18n="hero.sportSub">全球賽事即時盤口，賽前賽中隨時投注。</p></div></div>
           <p class="num text-sm font-bold text-text-mid" data-count aria-live="polite"></p>
         </div>
-        <div class="grid grid-cols-[minmax(0,1fr)] gap-4 dt:grid-cols-[minmax(0,1fr)_300px] dt:items-start">
+        <div class="grid grid-cols-[minmax(0,1fr)] gap-(--gap-inner) dt:grid-cols-[minmax(0,1fr)_300px] dt:items-start">
           <div class="grid min-w-0 gap-3">
             <form data-sport-search-form role="search" class="relative dt:w-80">
             <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-dim"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
@@ -34,16 +34,16 @@
                 <tbody data-fixtures></tbody>
               </table>
             </div>
-            <div data-fixtures-empty hidden class="rounded-lg border border-dashed border-line-hi bg-bg-1 px-4 py-10 text-center">
-              <h2 class="text-base font-extrabold" data-i18n="sport.noMatch">找不到符合的賽事。</h2>
+            <div data-fixtures-empty hidden class="panel panel-empty">
+              <h2 class="text-h3" data-i18n="sport.noMatch">找不到符合的賽事。</h2>
               <p class="mt-1 text-sm text-text-mid" data-i18n="sport.noMatchBody">換個關鍵字，或切回「全部」看所有賽事。</p>
             </div>
           </div>
-          <aside data-slip data-count="0" aria-labelledby="slip-h" class="sticky bottom-[calc(var(--tabbar-h)+env(safe-area-inset-bottom)+8px)] z-10 rounded-lg border border-line-hi bg-bg-2 p-3 shadow-pop max-dt:data-[count=0]:hidden dt:bottom-auto dt:top-[calc(var(--header-h)+24px)] dt:p-4">
-            <div class="flex items-center justify-between gap-3"><h2 id="slip-h" tabindex="-1" class="text-base font-extrabold" data-i18n="sport.slip">投注單</h2><span class="text-sm text-text-mid" data-slip-count></span></div>
+          <aside data-slip data-count="0" aria-labelledby="slip-h" class="sticky bottom-[calc(var(--tabbar-h)+env(safe-area-inset-bottom)+8px)] z-10 panel border-line-hi shadow-pop max-dt:data-[count=0]:hidden dt:bottom-auto dt:top-[calc(var(--header-h)+24px)]">
+            <div class="flex items-center justify-between gap-3"><h2 id="slip-h" tabindex="-1" class="text-h3" data-i18n="sport.slip">投注單</h2><span class="text-sm text-text-mid" data-slip-count></span></div>
             <p data-slip-empty class="mt-2 text-sm text-text-mid" data-i18n="sport.slipEmpty">點選賠率即可加入投注單。</p>
             <ul data-slip-list class="m-0 mt-1 max-h-72 list-none overflow-y-auto p-0 max-dt:max-h-28"></ul>
-            <div class="mt-2 flex items-center justify-between border-t border-line pt-2 text-sm"><span class="text-text-mid" data-i18n="record.combinedOdds">綜合賠率</span><b class="num text-lg text-gold-hi" data-slip-odds>—</b></div>
+            <div class="mt-2 flex items-center justify-between border-t border-line pt-2 text-sm"><span class="text-text-mid" data-i18n="record.combinedOdds">綜合賠率</span><b class="num text-h3 text-gold-hi" data-slip-odds>—</b></div>
             <div class="mt-3 grid grid-cols-2 gap-2"><button type="button" data-slip-clear data-slip-action disabled class="btn btn-ghost" data-i18n="sport.clearSlip">清除</button><button type="button" data-slip-bet data-slip-action disabled class="btn btn-gold" data-i18n="sport.placeBet">前往投注</button></div>
           </aside>
         </div>

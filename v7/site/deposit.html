@@ -14,48 +14,48 @@
     <aside id="v7-sidebar" class="sticky top-0 hidden h-svh overflow-y-auto border-r border-line bg-bg-1 px-3 pb-6 pt-4 [scrollbar-width:thin] dt:block"></aside>
     <div class="flex min-w-0 flex-col">
       <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-bg-0/90 backdrop-blur-md"></header>
-      <main id="main" tabindex="-1" class="mx-auto w-full max-w-400 flex-1 px-3 pb-24 pt-4 dt:px-6 dt:pb-10 dt:pt-6 grid content-start gap-4">
+      <main id="main" tabindex="-1" class="mx-auto w-full max-w-400 flex-1 px-3 pb-24 pt-4 dt:px-6 dt:pb-10 dt:pt-6 grid content-start gap-(--gap-inner)">
         <div class="page-head"><h1 data-i18n="dep.title">儲值</h1></div>
-        <section data-auth-gate hidden class="mx-auto mt-6 w-full max-w-md rounded-lg border border-line bg-bg-1 p-8 text-center">
+        <section data-auth-gate hidden class="panel mx-auto w-full max-w-md text-center">
           <span class="mx-auto grid size-12 place-items-center rounded-full bg-bg-3 text-gold"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
           <h2 class="mt-4 text-h2" data-i18n="auth.gateTitle">登入後才能使用這一頁</h2>
           <p class="mt-2 text-sm text-text-mid" data-i18n="auth.gateBody">儲值與會員資料只對已登入的會員顯示。</p>
           <button type="button" data-open-login class="btn btn-gold btn-lg mt-6 w-full" data-i18n="auth.login">登入</button>
         </section>
-        <div data-auth-content hidden class="grid grid-cols-[minmax(0,1fr)] gap-6 wide:grid-cols-[minmax(0,1fr)_300px]">
+        <div data-auth-content hidden class="grid grid-cols-[minmax(0,1fr)] gap-(--gap-inner) wide:grid-cols-[minmax(0,1fr)_300px]">
           <div class="min-w-0">
-            <form data-dep-form novalidate class="rounded-lg border border-line bg-bg-1">
-              <div class="grid grid-cols-[minmax(0,1fr)] gap-7 p-4 dt:p-6">
-                <fieldset class="m-0 min-w-0 border-0 p-0"><legend class="contents"><h2 class="mb-3 flex items-center gap-2.5 text-base font-extrabold"><span class="num grid size-7 place-items-center rounded-full bg-bg-3 text-sm text-gold-hi">1</span><span data-i18n="dep.step1">選擇方式</span></h2></legend>
-                  <div data-methods class="grid grid-cols-2 gap-2.5 wide:grid-cols-4"></div></fieldset>
-                <div><h2 class="mb-3 flex items-center gap-2.5 text-base font-extrabold"><span class="num grid size-7 place-items-center rounded-full bg-bg-3 text-sm text-gold-hi">2</span><span data-i18n="dep.step2">輸入金額</span></h2>
-                  <label for="dep-amount" class="mb-1.5 block text-sm font-bold" data-i18n="dep.amount">儲值金額</label>
-                  <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-lg font-extrabold text-gold">₩</span>
-                    <input id="dep-amount" inputmode="numeric" autocomplete="off" aria-describedby="dep-limits dep-amount-err" class="field num h-14 pl-9 text-2xl font-extrabold" /></div>
-                  <p id="dep-amount-err" class="mt-1 min-h-5 text-sm text-loss"></p>
+            <form data-dep-form novalidate class="panel p-0">
+              <div class="grid grid-cols-[minmax(0,1fr)] gap-8 p-(--pad-panel)">
+                <fieldset class="m-0 min-w-0 border-0 p-0"><legend class="contents"><h2 class="mb-3 flex items-center gap-2.5 text-h3"><span class="num grid size-7 place-items-center rounded-full bg-bg-3 text-sm text-gold-hi">1</span><span data-i18n="dep.step1">選擇方式</span></h2></legend>
+                  <div data-methods class="grid grid-cols-2 gap-2 wide:grid-cols-4"></div></fieldset>
+                <div><h2 class="mb-3 flex items-center gap-2.5 text-h3"><span class="num grid size-7 place-items-center rounded-full bg-bg-3 text-sm text-gold-hi">2</span><span data-i18n="dep.step2">輸入金額</span></h2>
+                  <label for="dep-amount" class="field-label" data-i18n="dep.amount">儲值金額</label>
+                  <div class="relative"><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-h3 text-gold">₩</span>
+                    <input id="dep-amount" inputmode="numeric" autocomplete="off" aria-describedby="dep-limits dep-amount-err" class="field num pl-9 text-h2" /></div>
+                  <p id="dep-amount-err" class="field-err"></p>
                   <div class="mt-2 flex flex-wrap gap-2"><button type="button" data-chip="10,000" aria-pressed="false" class="pill num">10,000</button><button type="button" data-chip="50,000" aria-pressed="false" class="pill num">50,000</button><button type="button" data-chip="100,000" aria-pressed="false" class="pill num">100,000</button><button type="button" data-chip="500,000" aria-pressed="false" class="pill num">500,000</button><button type="button" data-chip="1,000,000" aria-pressed="false" class="pill num">1,000,000</button></div>
                   <p id="dep-limits" class="mt-3 text-xs text-text-dim" data-i18n="dep.limits">最低金額：₩ 10,000；最高金額：₩ 9,000,000</p>
                 </div>
-                <fieldset class="m-0 min-w-0 border-0 p-0"><legend class="contents"><h2 class="mb-3 flex items-center gap-2.5 text-base font-extrabold"><span class="num grid size-7 place-items-center rounded-full bg-bg-3 text-sm text-gold-hi">3</span><span data-i18n="dep.step3">選擇優惠</span></h2></legend>
+                <fieldset class="m-0 min-w-0 border-0 p-0"><legend class="contents"><h2 class="mb-3 flex items-center gap-2.5 text-h3"><span class="num grid size-7 place-items-center rounded-full bg-bg-3 text-sm text-gold-hi">3</span><span data-i18n="dep.step3">選擇優惠</span></h2></legend>
                   <div class="grid grid-cols-[minmax(0,1fr)] gap-2">
-                    <label class="flex min-h-12 cursor-pointer items-start gap-3 rounded-md border border-line bg-bg-2 p-3 text-sm has-checked:border-gold"><input type="radio" name="offer" value="first50" checked class="mt-0.5 size-4 accent-(--gold)" /><span data-i18n="dep.offerFirst">新會員首存加碼 50%（不適用於 Evolution Gaming、Pragmatic Play 真人遊戲）</span></label>
-                    <label class="flex min-h-12 cursor-pointer items-start gap-3 rounded-md border border-line bg-bg-2 p-3 text-sm has-checked:border-gold"><input type="radio" name="offer" value="none" class="mt-0.5 size-4 accent-(--gold)" /><span data-i18n="dep.offerNone">不使用優惠</span></label>
+                    <label class="card flex min-h-12 cursor-pointer items-start gap-3 text-sm has-checked:border-gold"><input type="radio" name="offer" value="first50" checked class="mt-0.5 size-4 accent-(--gold)" /><span data-i18n="dep.offerFirst">新會員首存加碼 50%（不適用於 Evolution Gaming、Pragmatic Play 真人遊戲）</span></label>
+                    <label class="card flex min-h-12 cursor-pointer items-start gap-3 text-sm has-checked:border-gold"><input type="radio" name="offer" value="none" class="mt-0.5 size-4 accent-(--gold)" /><span data-i18n="dep.offerNone">不使用優惠</span></label>
                   </div></fieldset>
               </div>
-              <div class="border-t border-line p-4 dt:p-6"><button type="submit" class="btn btn-gold btn-lg w-full" data-i18n="dep.submit">確認儲值</button></div>
+              <div class="border-t border-line p-(--pad-panel)"><button type="submit" class="btn btn-gold btn-lg w-full" data-i18n="dep.submit">確認儲值</button></div>
             </form>
-            <section data-dep-pay hidden aria-live="off" class="rounded-lg border border-line bg-bg-1"></section>
-            <section data-dep-done hidden class="rounded-lg border border-line bg-bg-1 p-8 text-center">
+            <section data-dep-pay hidden aria-live="off" class="panel p-0"></section>
+            <section data-dep-done hidden class="panel py-10 text-center">
               <span class="mx-auto grid size-14 place-items-center rounded-full bg-win text-on-win"><svg class="size-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
-              <h2 tabindex="-1" class="mt-4 text-xl font-extrabold" data-i18n="dep.doneTitle">儲值單已送出</h2>
-              <p data-done-amount class="num mt-2 text-3xl font-black text-gold-hi"></p>
+              <h2 tabindex="-1" class="mt-4 text-h2" data-i18n="dep.doneTitle">儲值單已送出</h2>
+              <p data-done-amount class="num mt-2 text-display font-extrabold text-gold-hi"></p>
               <p class="mx-auto mt-3 max-w-sm text-sm text-text-mid" data-i18n="dep.doneBody">預覽站不會真的扣款或入帳；正式站會在這裡顯示處理狀態。</p>
               <div class="mt-6 flex flex-wrap justify-center gap-2"><button type="button" data-dep-again class="btn btn-dark" data-i18n="dep.again">再儲值一筆</button><a class="btn btn-ghost" href="deposit-record.html" data-i18n="sidebar.depositRecord">儲值紀錄</a></div>
             </section>
           </div>
-          <aside class="grid grid-cols-[minmax(0,1fr)] content-start gap-3 wide:pt-12">
-            <div class="rounded-lg border border-line bg-bg-1 p-4"><p class="text-xs text-text-dim" data-i18n="wallet.balance">目前餘額</p><p class="num mt-1 text-2xl font-extrabold text-gold-hi">₩ <span data-wd-bal>1,284,500</span></p></div>
-            <div class="rounded-lg border border-line bg-bg-1 p-4 text-sm text-text-mid">
+          <aside class="grid grid-cols-[minmax(0,1fr)] content-start gap-(--gap-inner)">
+            <div class="panel"><p class="text-xs text-text-dim" data-i18n="wallet.balance">目前餘額</p><p class="num mt-1 text-h2 text-gold-hi">₩ <span data-wd-bal>1,284,500</span></p></div>
+            <div class="panel text-sm text-text-mid">
               <p class="flex items-center gap-2 font-bold text-text"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="acct.bankAccount">銀行帳戶</span></p>
               <p class="num mt-2">**** **** **** 1234</p><p data-i18n="acct.kookmin">國民銀行</p>
             </div>
