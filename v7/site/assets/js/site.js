@@ -700,27 +700,33 @@
   ];
   function homeExtras() {
     var pk = $('[data-poker]');
-    if (pk) pk.innerHTML = POKER.map(function (x) {
+    if (pk) pk.innerHTML = POKER.map(function (x, i) {
       return '<article class="overflow-hidden rounded-lg border border-line bg-bg-2"><img src="' + coverN(x[1]) + '" alt="" width="480" height="640" loading="lazy" class="aspect-[4/3] w-full object-cover" />' +
-        '<h3 class="px-3 pb-3 pt-2.5 text-sm font-bold [overflow-wrap:anywhere]" data-i18n="' + x[0] + '">' + esc(t(x[0])) + '</h3></article>';
+        '<h3 class="flex gap-2.5 px-3.5 pb-3.5 pt-3 text-sm font-bold"><span class="num flex-none font-black text-gold" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="min-w-0 [overflow-wrap:anywhere]" data-i18n="' + x[0] + '">' + esc(t(x[0])) + '</span></h3></article>';
     }).join('');
+    /* Bento: first feature is the large card (spans 2×2 from the wide breakpoint), the rest are media rows. */
     var ft = $('[data-feats]');
-    if (ft) ft.innerHTML = FEATS.map(function (f) {
-      return '<article class="flex flex-col overflow-hidden rounded-lg border border-line bg-bg-1"><img src="' + f[4] + '" alt="" width="480" height="640" loading="lazy" class="aspect-[16/10] w-full object-cover" />' +
-        '<div class="flex flex-1 flex-col gap-1 px-3.5 pb-3.5 pt-3"><h3 class="text-[15px] font-extrabold" data-i18n="' + f[0] + '">' + esc(t(f[0])) + '</h3>' +
-        '<p class="flex-1 text-[13px] text-text-mid" data-i18n="' + f[1] + '">' + esc(t(f[1])) + '</p>' +
-        '<a class="btn btn-dark btn-sm mt-3 self-start" href="' + f[2] + '" data-i18n="' + f[3] + '">' + esc(t(f[3])) + '</a></div></article>';
+    if (ft) ft.innerHTML = FEATS.map(function (f, i) {
+      var title = '<h3 class="' + (i ? 'text-[15px] font-extrabold' : 'text-2xl font-black leading-tight tracking-tight dt:text-[28px]') + '" data-i18n="' + f[0] + '">' + esc(t(f[0])) + '</h3>';
+      var desc = '<p class="' + (i ? 'flex-1 text-[13px] text-text-mid' : 'max-w-[36ch] text-sm text-text-mid') + '" data-i18n="' + f[1] + '">' + esc(t(f[1])) + '</p>';
+      var cta = '<a class="btn ' + (i ? 'btn-dark btn-sm mt-2' : 'btn-gold mt-4') + ' self-start" href="' + f[2] + '" data-i18n="' + f[3] + '">' + esc(t(f[3])) + '</a>';
+      if (!i) return '<article class="feat-hero relative isolate flex min-h-72 flex-col justify-end gap-1 overflow-hidden rounded-lg border border-line-hi bg-bg-2 p-5 dt:col-span-2 dt:min-h-80 dt:p-7 wide:row-span-2">' +
+        '<img src="' + f[4] + '" alt="" width="720" height="720" loading="lazy" class="feat-hero-img" />' + title + desc + cta + '</article>';
+      return '<article class="flex min-w-0 overflow-hidden rounded-lg border border-line bg-bg-1"><span class="relative w-28 flex-none dt:w-32"><img src="' + f[4] + '" alt="" width="480" height="640" loading="lazy" class="absolute inset-0 size-full object-cover" /></span>' +
+        '<div class="flex min-w-0 flex-1 flex-col gap-1 p-3.5">' + title + desc + cta + '</div></article>';
     }).join('');
+    var REVIEW_AVATAR = [6, 7, 3, 1, 5];
     var rv = $('[data-reviews]');
-    if (rv) rv.innerHTML = REVIEWS.map(function (r) {
-      return '<figure class="m-0 flex flex-col rounded-lg border border-line bg-bg-1 p-4"><span class="h-6 font-serif text-4xl font-black leading-none text-gold" aria-hidden="true">&ldquo;</span>' +
-        '<blockquote class="m-0 mt-1 flex-1 text-sm text-text"><p data-i18n="' + r[0] + '">' + esc(t(r[0])) + '</p></blockquote>' +
-        '<figcaption class="mt-3 text-xs font-bold text-text-dim">— ' + esc(r[1]) + '</figcaption></figure>';
+    if (rv) rv.innerHTML = REVIEWS.map(function (r, i) {
+      return '<figure class="quote-card m-0 flex flex-col rounded-lg border border-line bg-bg-1 p-5">' +
+        '<svg class="size-7 flex-none text-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 18.5V13c0-4.1 2.2-6.9 6-8l.8 1.7C8.7 7.6 7.6 9.2 7.4 11H10v7.5zm9.5 0V13c0-4.1 2.2-6.9 6-8l.8 1.7c-2.1.9-3.2 2.5-3.4 4.3h2.6v7.5z"/></svg>' +
+        '<blockquote class="m-0 mt-3 flex-1 text-[15px] leading-relaxed text-text"><p data-i18n="' + r[0] + '">' + esc(t(r[0])) + '</p></blockquote>' +
+        '<figcaption class="mt-4 flex items-center gap-3 border-t border-line pt-4 text-sm font-bold text-text-mid"><img src="' + AVATARS[REVIEW_AVATAR[i % 5]] + '" alt="" width="48" height="48" loading="lazy" class="tubi-avatar" />— ' + esc(r[1]) + '</figcaption></figure>';
     }).join('');
     var ex = $('[data-explore]');
     if (ex) ex.innerHTML = EXPLORE.map(function (x) {
-      return '<article class="game border border-line"><img src="' + x[1] + '" alt="" width="480" height="480" loading="lazy" class="aspect-square" />' +
-        '<div class="game-info"><h3 class="text-sm font-extrabold leading-snug [overflow-wrap:anywhere]" data-i18n="' + x[0] + '">' + esc(t(x[0])) + '</h3></div></article>';
+      return '<li class="flex min-w-0 items-center gap-3 rounded-md border border-line bg-bg-1 p-2 pr-3"><img src="' + x[1] + '" alt="" width="480" height="480" loading="lazy" class="size-14 flex-none rounded-sm object-cover dt:size-16" />' +
+        '<h3 class="min-w-0 text-sm font-bold leading-snug [overflow-wrap:anywhere]" data-i18n="' + x[0] + '">' + esc(t(x[0])) + '</h3></li>';
     }).join('');
     var wn = $('[data-winners]');
     if (wn) wn.innerHTML = WINNERS.map(function (w, i) {
@@ -729,10 +735,19 @@
         '<b class="num text-lg font-extrabold leading-tight text-gold-hi jp-amt">' + esc(w[1]) + '</b>' +
         '<span class="flex flex-wrap items-center gap-1.5 text-xs text-text-dim"><span class="tag ml-0">' + tx(w[2]) + '</span><span class="[overflow-wrap:anywhere]">' + esc(w[3]) + '</span></span></li>';
     }).join('');
+    /* Partner strip: the visible list is the real one; the copy only completes the marquee loop. */
     var vd = $('[data-vendors]');
-    if (vd) vd.innerHTML = VENDORS.map(function (v) {
-      return '<li class="num grid min-h-9 min-w-14 place-items-center rounded-md border border-line bg-bg-1 px-2.5 text-xs font-extrabold tracking-wide text-text-mid">' + v + '</li>';
-    }).join('');
+    var tile = function (v) { return '<li class="vd-tile num">' + v + '</li>'; };
+    if (vd) vd.innerHTML = VENDORS.map(tile).join('');
+    var vdup = $('[data-vendors-dup]');
+    if (vdup) vdup.innerHTML = VENDORS.map(tile).join('');
+    var vp = $('[data-vd-pause]');
+    if (vp) vp.addEventListener('click', function () {
+      var on = vp.getAttribute('aria-pressed') !== 'true';
+      vp.setAttribute('aria-pressed', String(on));
+      vp.closest('.vd').toggleAttribute('data-paused', on);
+      $('[data-vd-icon]', vp).setAttribute('d', on ? 'M8 5.5v13l10.5-6.5z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z');
+    });
   }
 
   function popKey() { var d = new Date(); return 'v7.popupHide.' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }

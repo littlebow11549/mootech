@@ -711,6 +711,7 @@
     'sidebar.download': { zh: '下載', en: 'Download', ko: '다운로드', th: 'ดาวน์โหลด' },
     'sidebar.join': { zh: '立即參加', en: 'Join Now', ko: '지금 참여', th: 'เข้าร่วมทันที' },
     'vendor.title': { zh: '合作廠商', en: 'Our Partners', ko: '제휴 파트너', th: 'พันธมิตรของเรา' },
+    'vendor.pause': { zh: '暫停捲動', en: 'Pause scrolling', ko: '스크롤 일시정지', th: 'หยุดการเลื่อน' },
     'club.eyebrow': { zh: '會員專屬', en: 'Members Only', ko: '회원 전용', th: 'สำหรับสมาชิกเท่านั้น' },
     'club.title': { zh: '加入 Bet100 獎勵俱樂部', en: 'Join the Bet100 Rewards Club', ko: 'Bet100 리워드 클럽 가입', th: 'เข้าร่วม Bet100 Rewards Club' },
     'club.sub': { zh: '升等即可解鎖生日禮金、專屬客服與更高返水比例。', en: 'Level up to unlock birthday gifts, priority support and higher cashback rates.', ko: '등급을 올려 생일 축하금, 전담 상담과 더 높은 캐시백 비율을 잠금 해제하세요.', th: 'อัปเลเวลเพื่อปลดล็อกของขวัญวันเกิด บริการพิเศษ และอัตราคืนเงินที่สูงขึ้น' },

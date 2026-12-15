@@ -36,11 +36,11 @@
     ['club', '獎勵俱樂部'],
     ['poker-games', '熱門撲克遊戲與錦標賽'],
     ['features', '火力全開，盡情暢玩'],
-    ['intro', '平台介紹'],
-    ['reviews', '玩家評價'],
-    ['vendors', '合作廠商'],
     ['explore-more', '探索更多'],
-    ['recent-winners', '近期贏家']
+    ['recent-winners', '近期贏家'],
+    ['reviews', '玩家評價'],
+    ['intro', '平台介紹'],
+    ['vendors', '合作廠商']
   ];
   var SPANS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   var PAGES = [
