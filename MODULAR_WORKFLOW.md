@@ -156,7 +156,7 @@
 
 [讀取本案最新交接](HANDOFF.md)
 
-- **部門制度**：本 repo 已有 [docs/DEPARTMENTS.md](docs/DEPARTMENTS.md) 的「中央＋六部門」（①設計系統 ②版面頁面 ③互動動效 ④美術 ⑤內容多語 ⑥品質驗收），就是本文件 §1 在本 repo 的具體版本，照它拆單與分工。⑥ 品質驗收部擔任本文件的「品質複核」。
+- **部門制度**：本 repo 已有 [docs/DEPARTMENTS.md](docs/DEPARTMENTS.md) 的「中央＋六部門」（①設計系統 ②版面頁面 ③互動動效 ④美術（含④-A 交互設計組）⑤內容多語 ⑥品質驗收），就是本文件 §1 在本 repo 的具體版本，照它拆單與分工。⑥ 品質驗收部擔任本文件的「品質複核」。
 - **可分派 subagent**：依 `CLAUDE.md` 鐵則 2（使用者 2026-12-14 推翻原禁令），部門可分派給 subagent，照 §1 派代理鐵則分階段派、同時最多 1 個（上一個交付並檢查後才派下一個，派前在對話說明），各用獨立 worktree；總監與 ⑥ 驗收仍須獨立於製作部門。
 - **總監**：凡新設計（活動主題、主視覺、元件造型、吉祥物動畫、介面美術），在 ⑥ 驗收與送使用者之前，由中央以總監角色依 §4 審核。視覺方向依據：`CLAUDE.md`「主題美術與設計品質鐵則」、[docs/EVENT_THEME_RESKIN.md](docs/EVENT_THEME_RESKIN.md)、該活動的 `event/<活動>/docs/`；人物動畫另依 `.claude/skills/character-motion-rabbit/SKILL.md`。
 - **確認期**：新活動、換主題或改版時，中央先用 §2 的選擇題確認方向；已定案的條件（共用配置鎖定、輔助按鈕、`EVENT_THEME_RESKIN.md` 的對照）不重問。修 bug 和小改動可以直接拆單。

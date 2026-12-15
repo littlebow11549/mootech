@@ -15,6 +15,7 @@ Informatica-Administrator（各 repo 都有 `docs/DEPARTMENTS.md`，共用規則
                     └──┬─────┬─────┬─────┬─────┬─────┬──┘
                        ①     ②     ③     ④     ⑤     ⑥
                     設計系統 版面頁面 互動動效 美術  內容多語 品質驗收
+                                             └─ ④-A 交互設計組
 ```
 
 | 單位 | 負責 | 主要產出 | 依據 |
@@ -24,6 +25,7 @@ Informatica-Administrator（各 repo 都有 `docs/DEPARTMENTS.md`，共用規則
 | ② 版面頁面部 | 資訊架構、頁面骨架、模組排列、響應式（360／390／桌機） | 頁面 HTML 結構與版面 | ui-craft 第二、五、九、二十二層 |
 | ③ 互動動效部 | JS 行為、狀態（loading／空／錯誤）、動效、無障礙與鍵盤 | 互動程式 | ui-craft 第三、四、八、十五、十九層 |
 | ④ 美術部 | 美術需求單、交 GPT 生圖、收圖、壓縮交付、登錄素材清單、套圖 | 需求單、交付圖、manifest | `docs/ASSET_STANDARD.md`、event-workflow、ui-craft 第十六、二十三層 |
+| ④-A 交互設計組（隸屬④美術） | 設計每個可操作元件的回饋：hover／按下／選中／停用的造型與材質變化、角色與美術的互動反應（如兔比越框、表情切換）、進退場與轉場分鏡、載入／空／成功／失敗狀態美術；訂出時長、緩動、位移量與減少動態時的替代 | 互動規格表（元件 × 狀態 × 時長／緩動）、狀態美術、原速分鏡或代表樣 | ui-craft 第三、四、十六、二十三層；角色動作依兔比連續動畫程序 |
 | ⑤ 內容多語部 | 文案逐字保留、四語（zh／en／ko／th）`data-i18n`、資料格式 | i18n 字串、內容 | ui-craft 第五、七層 |
 | ⑥ 品質驗收部 | 獨立重驗：截圖（360／390／1440、四語、各 skin）、功能互動點、console、效能、`scripts/pre-report-check.sh` | 驗收紀錄與證據 | CLAUDE.md 回報誠實規則、驗收標準 |
 
@@ -62,6 +64,7 @@ Informatica-Administrator（各 repo 都有 `docs/DEPARTMENTS.md`，共用規則
 | ② 版面頁面 | 交付實際手機尺寸的主場景與狀態版面，檢查桌機、嵌入及短視窗。 |
 | ③ 互動動效 | 交付一段代表操作和揭曉、觸發、過渡與異常狀態；原速檢查，不改機率、扣次、領獎。 |
 | ④ 美術 | 維護需求單、素材 ID、可編輯原稿、主視覺、轉盤／盲盒道具、角色／3D、動畫與特效；照規格收件退件。 |
+| ④-A 交互設計 | 先交互動規格與代表樣（按鈕、揭曉、角色反應），由總監審方向後交③實作；③完成後原速複核手感與畫面，不合退回③。 |
 | ⑤ 內容多語 | 核對此活動實際語系，檢查標題、圖中文字、格式與裁切，不把文案烘進動態資料槽。 |
 | ⑥ 品質驗收 | 獨立重驗從正常入口到結果，檢查規格與視覺、功能、效能；明列未驗項，不把模擬當實機。 |
 
@@ -106,6 +109,7 @@ Informatica-Administrator（各 repo 都有 `docs/DEPARTMENTS.md`，共用規則
 
 - 用途：多版本 CMS 前台（v1.5～v6）、設計後台 studio、活動頁 event。
 - ① 各版本 `src/vN/theme.css`、`vN/site/assets/css/` 的 token 與 skin；改完 Tailwind 版需 `npm run build`。
+- ④-A 與③分工：④-A 決定「看起來和感覺起來怎樣」（狀態造型、時長、緩動、分鏡），③負責寫成程式（`site.js`、元件 CSS 的 transition／animation）；規格變動經中央更新 token 或共用元件。
 - ② `vN/site`、`site-mobile` 頁面；③ `site.js`／`i18n.js`、活動互動與 3D；⑤ 四語 zh／en／ko／th（`data-i18n`）。
 - ④ 活動素材依 `event/ASSET_MANIFEST.json`、`scripts/event-assets.py`；⑥ `scripts/pre-report-check.sh`、Playwright 截圖。
 - 設計依據：`.claude/skills/ui-craft`（只有本 repo 有）、`.claude/skills/event-workflow`。

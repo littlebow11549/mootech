@@ -2186,6 +2186,10 @@
     if (e.target.closest('[data-cs]')) { var dr2 = document.getElementById('v7-drawer'); if (dr2 && dr2.open) dr2.close(); openCs(); return; }
     if (e.target.closest('[data-chat-open]')) { openChat(); return; }
     if (e.target.closest('[data-sb-toggle]')) {
+      var root = document.documentElement;
+      root.setAttribute('data-sb-anim', '');
+      clearTimeout(root._sbAnim);
+      root._sbAnim = setTimeout(function () { root.removeAttribute('data-sb-anim'); }, 520);
       save('v7.sb', load('v7.sb', '') === 'mini' ? '' : 'mini');
       var side = $('#v7-sidebar');
       if (side) { side.innerHTML = sidebarInner('sb'); applySb(); I.apply(side); var tg = $('[data-sb-toggle]', side); if (tg) tg.focus(); }
@@ -2233,8 +2237,22 @@
     if (s && s.offsetParent) { e.preventDefault(); s.focus(); }
   });
 
+  function initReveal() {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('rv-in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    // Only blocks that start below the fold fade in; anything visible at load stays put (no flash).
+    $$('#main > section, #main > div, #main > article').forEach(function (el) {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add('rv');
+      io.observe(el);
+    });
+  }
+
   renderShell();
   I.apply();
   pageInit(false);
   applyStored();
+  initReveal();
 })();
