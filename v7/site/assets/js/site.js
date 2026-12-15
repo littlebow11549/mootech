@@ -27,11 +27,11 @@
   var USER = { name: 'meqomcao', balance: 1284500, points: '0.00', turnover: '16,517.41', card: '**** **** **** 1234' };
   var GAMES = [
     { id: 'g02', name: "Lion's Crown", n: '02', cat: 'slot', rtp: '96.5' },
-    { id: 'g04', name: 'Golden Voyage', n: '04', cat: 'slot', rtp: '96.2' },
+    { id: 'g04', name: 'Diamond Vault', n: '04', img: IMG + 'games/cms_v7_IMG1316_game-cover-04.webp', cat: 'slot', rtp: '96.2' },
     { id: 'g05', name: 'Golden Pharaoh', n: '05', cat: 'slot', rtp: '97.1' },
-    { id: 'g06', name: 'Treasure Hunt', n: '06', cat: 'slot', rtp: '96.0' },
+    { id: 'g06', name: 'Royal Roulette', n: '06', img: IMG + 'games/cms_v7_IMG1318_game-cover-06.webp', cat: 'slot', rtp: '96.0' },
     { id: 'g09', name: 'Wild Harvest', n: '09', cat: 'slot', rtp: '95.8' },
-    { id: 'g10', name: 'Royal Roulette', n: '10', cat: 'live', rtp: '97.3' },
+    { id: 'g10', name: 'Grand Roulette', n: '10', cat: 'live', rtp: '97.3' },
     { id: 'g11', name: 'Ace Table', n: '11', cat: 'live', rtp: '98.6' },
     { id: 'g12', name: 'Ocean Reef', n: '12', cat: 'slot', rtp: '96.4' },
     { id: 'l01', name: 'Evolution Gaming', mock: 'live-01', cat: 'live' },
