@@ -3,6 +3,10 @@
 
 # cms_system — Codex／Claude 交接
 
+## A9 首批遊戲封面收件
+
+[工單內有兩張 PNG 原稿與 WebP](docs/art-requests/v7-a9-tubi-mascot-icons.md#兩張遊戲封面原稿補交)。分支 `art/v7-a9-cover-masters`，原稿提交 `deb1a912`。Diamond Vault 與 Royal Roulette 已交由總監審過，兩款均採素面背心兔比與漂流宇宙設定。本輪只交兩封面待使用者認可；熱門、真人及沒有紀錄另依 A9 工單追蹤。當前頁面仍沿用既有封面引用。
+
 ## v7 A10 兔比美術交付
 
 使用者已核可獎池與聖誕星願首批 2 張，委製其餘 15 張並要求改善按鈕與背景。④已交付五張活動、八張頭像、登入及 VIP 各一張；總監視覺審核、⑥獨立驗收通過。15 PNG 與 15 WebP 皆已登錄於素材清單。中央交付 [互動審圖頁](docs/art-requests/previews/a10/index.html) 與[需求單、各圖尺寸和壓縮交付對照](docs/art-requests/v7-a10-tubi-costume-system.md)。390 與 1440 px 套版和 1920 px VIP 右欄已於本機 Chromium 檢視。本批待使用者驗收，正式首頁尚未套用。A9 仍依原單追蹤。
