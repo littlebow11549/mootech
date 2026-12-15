@@ -14,15 +14,15 @@
     <aside id="v7-sidebar" class="sticky top-0 hidden h-svh overflow-y-auto border-r border-line bg-bg-1 px-3 pb-6 pt-4 [scrollbar-width:thin] dt:block"></aside>
     <div class="flex min-w-0 flex-col">
       <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-bg-0/90 backdrop-blur-md"></header>
-      <main id="main" tabindex="-1" class="mx-auto w-full max-w-400 flex-1 px-3 pb-24 pt-4 dt:px-6 dt:pb-10 dt:pt-6 grid content-start">
+      <main id="main" tabindex="-1" class="mx-auto w-full max-w-400 flex-1 px-3 pb-24 pt-4 dt:px-6 dt:pb-10 dt:pt-6 grid content-start gap-4">
+        <div class="page-head"><h1 data-i18n="sidebar.personalInfo">個人資料</h1></div>
         <section data-auth-gate hidden class="mx-auto mt-6 w-full max-w-md rounded-lg border border-line bg-bg-1 p-8 text-center">
           <span class="mx-auto grid size-12 place-items-center rounded-full bg-bg-3 text-gold"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
-          <h1 class="mt-4 text-xl font-extrabold" data-i18n="auth.gateTitle">登入後才能使用這一頁</h1>
+          <h2 class="mt-4 text-h2" data-i18n="auth.gateTitle">登入後才能使用這一頁</h2>
           <p class="mt-2 text-sm text-text-mid" data-i18n="auth.gateBody">儲值與會員資料只對已登入的會員顯示。</p>
           <button type="button" data-open-login class="btn btn-gold btn-lg mt-6 w-full" data-i18n="auth.login">登入</button>
         </section>
         <div data-auth-content hidden class="grid grid-cols-[minmax(0,1fr)] max-w-2xl gap-4">
-          <h1 class="text-2xl font-extrabold" data-i18n="sidebar.personalInfo">個人資料</h1>
           <div class="overflow-hidden rounded-lg border border-line bg-bg-1">
             <div class="flex min-h-14 flex-wrap items-center gap-3 border-b border-line px-4 py-3"><span class="text-gold"><svg class="size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="w-28 shrink-0 text-sm text-text-mid" data-i18n="pi.nickname">暱稱</span>
               <div data-pi-view class="flex min-w-0 flex-1 items-center gap-3"><span class="truncate font-bold" data-pi-nickname>meqomcao</span><button type="button" data-pi-edit class="btn btn-ghost btn-sm ml-auto" data-i18n="pi.edit">編輯</button></div>

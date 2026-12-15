@@ -15,10 +15,41 @@
   --breakpoint-dt: 53.8125rem;
   --breakpoint-wide: 68.8125rem;
   --font-sans: system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans KR', 'Noto Sans Thai', sans-serif;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --shadow-pop: var(--shadow-pop);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --shadow-pop: var(--sh-pop);
+
+  /* Tailwind 字級刻度對應 v7.1 字級：xs/sm/base 為小字／次要／內文，lg/xl/2xl/3xl 為 h3/h2/h1/display。
+     角色字級另有 text-display／h1／h2／h3 (含字重)；body 字重由 base 層設定。 */
+  --text-xs: var(--fs-xs);
+  --text-xs--line-height: var(--lh-xs);
+  --text-sm: var(--fs-sm);
+  --text-sm--line-height: var(--lh-sm);
+  --text-base: var(--fs-body);
+  --text-base--line-height: var(--lh-body);
+  --text-lg: var(--fs-h3);
+  --text-lg--line-height: var(--lh-h3);
+  --text-xl: var(--fs-h2);
+  --text-xl--line-height: var(--lh-h2);
+  --text-2xl: var(--fs-h1);
+  --text-2xl--line-height: var(--lh-h1);
+  --text-3xl: var(--fs-display);
+  --text-3xl--line-height: var(--lh-display);
+  --text-display: var(--fs-display);
+  --text-display--line-height: var(--lh-display);
+  --text-display--font-weight: var(--fw-display);
+  --text-h1: var(--fs-h1);
+  --text-h1--line-height: var(--lh-h1);
+  --text-h1--font-weight: var(--fw-head);
+  --text-h2: var(--fs-h2);
+  --text-h2--line-height: var(--lh-h2);
+  --text-h2--font-weight: var(--fw-head);
+  --text-h3: var(--fs-h3);
+  --text-h3--line-height: var(--lh-h3);
+  --text-h3--font-weight: var(--fw-head);
+  --text-body: var(--fs-body);
+  --text-body--line-height: var(--lh-body);
 
   --color-bg-0: var(--bg-0);
   --color-bg-1: var(--bg-1);
@@ -43,6 +74,8 @@
   --color-live: var(--live);
   --color-on-live: var(--on-live);
   --color-info: var(--info);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
   --color-scrim: var(--scrim);
 }
 
@@ -54,8 +87,9 @@
     background: var(--bg-0);
     color: var(--text);
     font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: var(--fs-body);
+    font-weight: var(--fw-body);
+    line-height: var(--lh-body);
     -webkit-font-smoothing: antialiased;
     min-height: 100svh;
   }
@@ -72,5 +106,7 @@
   button { font: inherit; color: inherit; cursor: pointer; }
   img { max-width: 100%; display: block; }
   :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+  /* 視覺透明的原生控制（例如側欄語系 <select class="opacity-0">）由外層 .ring-within 顯示同一外框 */
+  .ring-within:focus-within { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
   input, select { font: inherit; font-size: 16px; }
 }

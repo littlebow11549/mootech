@@ -30,14 +30,51 @@
   --live: #FF4D5E;
   --on-live: #1A0507;
   --info: #5AA9FF;
+  --warn: #FF9F43;
+  --danger: var(--loss);
+  --shade: #000000;
 
-  --shadow-pop: 0 1px 0 #FFFFFF0A inset, 0 8px 24px -12px #00000099;
+  --sh-pop: 0 1px 0 #FFFFFF0A inset, 0 8px 24px -12px #00000099;
   --hi-gold: #FFFFFF59;
   --lo-gold: #0000002E;
   --hi-dark: #FFFFFF0F;
   --scrim: #05080DCC;
   --img-fade: #06090FEB;
   --img-dim: #06090FBF;
+
+  /* 字級：display 為獎池／主金額；h1、h2 在 ≤860px 降一階（見下方 media）。 */
+  --fs-display: clamp(32px, 2vw + 20px, 56px);
+  --fs-h1: 28px;
+  --fs-h2: 22px;
+  --fs-h3: 17px;
+  --fs-body: 15px;
+  --fs-sm: 13px;
+  --fs-xs: 12px;
+  --lh-display: 1.05;
+  --lh-h1: 1.2;
+  --lh-h2: 1.25;
+  --lh-h3: 1.3;
+  --lh-body: 1.55;
+  --lh-sm: 1.45;
+  --lh-xs: 1.4;
+  --fw-display: 900;
+  --fw-head: 800;
+  --fw-body: 500;
+  --fw-xs: 700;
+
+  /* 圓角：sm 徽章與小控制、md 按鈕／欄位／分頁／pill、lg 面板／卡片／彈窗 */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-full: 9999px;
+
+  /* 間距節奏（4 的倍數）：章節之間／章節內／面板內距／卡片內距 */
+  --gap-chapter: 48px;
+  --gap-inner: 16px;
+  --pad-panel: 20px;
+  --pad-card: 14px;
+
+  /* 表面：bg-0 頁面、bg-1 面板、bg-2 面板內卡片與 hover、bg-3 按下／選中底 */
 
   --header-h: 64px;
   --sidebar-w: 248px;
@@ -58,7 +95,14 @@
 }
 
 @media (max-width: 860px) {
-  :root { --header-h: 56px; }
+  :root {
+    --header-h: 56px;
+    --fs-h1: 24px;
+    --fs-h2: 20px;
+    --gap-chapter: 32px;
+    --gap-inner: 12px;
+    --pad-panel: 16px;
+  }
 }
 /* 桌機側欄收合成圖示欄（data-sb="mini"，記在 localStorage v7.sb） */
 @media (min-width: 861px) {

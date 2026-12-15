@@ -43,12 +43,12 @@
   function gameById(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
 
   var EVENTS = [
-    { href: 'christmas-star.html', art: 'cms_v7_IMG1451_christmas-wish.webp', key: 'nav.ChristmasStar', img: '20261204_christmas_star/assets/images/share/christmas_star_IMG025_share-preview.jpg', badge: 'new', left: ['ev.leftTimes', 3], end: ['ev.endsOn', '12/31'] },
-    { href: 'sweet-kingdom.html', art: 'cms_v7_IMG1435_sweet-kingdom.webp', key: 'nav.SweetKingdom', img: '20261202_sweet_kingdom/assets/images/share/sweet_kingdom_IMG010_share-preview.jpg', badge: 'hot', left: ['ev.leftTimes', 2], end: ['ev.endsOn', '12/24'] },
-    { href: 'card-pack.html', art: 'cms_v7_IMG1431_cosmic-card-pack.webp', key: 'nav.CardPack', img: '20261118_card_pack/assets/images/share/card_pack_IMG010_share-preview.jpg', left: ['ev.leftPacks', 5] },
-    { href: 'blind-box.html', art: 'cms_v7_IMG1432_desert-genie-gift.webp', key: 'nav.BlindBox', img: '20261118_blind_box/assets/images/share/blind_box_IMG012_share-preview.jpg', left: ['ev.leftBoxes', 1] },
-    { href: 'survival-spin.html', art: 'cms_v7_IMG1434_survival-spin.webp', key: 'nav.SurvivalSpin', img: '20261111_survival_spin/assets/images/share/survival_spin_IMG024_share-preview.jpg', left: ['ev.leftSpins', 4] },
-    { href: 'lucky-wheel.html', art: 'cms_v7_IMG1433_lucky-wheel.webp', key: 'nav.LuckyWheel', img: '20261111_lucky_wheel/assets/images/share/lucky_wheel_IMG025_share-preview.jpg', left: ['ev.leftSpins', 2] }
+    { href: 'christmas-star.html', ico: 'star', art: 'cms_v7_IMG1451_christmas-wish.webp', key: 'nav.ChristmasStar', img: '20261204_christmas_star/assets/images/share/christmas_star_IMG025_share-preview.jpg', badge: 'new', left: ['ev.leftTimes', 3], end: ['ev.endsOn', '12/31'] },
+    { href: 'sweet-kingdom.html', ico: 'candy', art: 'cms_v7_IMG1435_sweet-kingdom.webp', key: 'nav.SweetKingdom', img: '20261202_sweet_kingdom/assets/images/share/sweet_kingdom_IMG010_share-preview.jpg', badge: 'hot', left: ['ev.leftTimes', 2], end: ['ev.endsOn', '12/24'] },
+    { href: 'card-pack.html', ico: 'cards', art: 'cms_v7_IMG1431_cosmic-card-pack.webp', key: 'nav.CardPack', img: '20261118_card_pack/assets/images/share/card_pack_IMG010_share-preview.jpg', left: ['ev.leftPacks', 5] },
+    { href: 'blind-box.html', ico: 'chest', art: 'cms_v7_IMG1432_desert-genie-gift.webp', key: 'nav.BlindBox', img: '20261118_blind_box/assets/images/share/blind_box_IMG012_share-preview.jpg', left: ['ev.leftBoxes', 1] },
+    { href: 'survival-spin.html', ico: 'spin', art: 'cms_v7_IMG1434_survival-spin.webp', key: 'nav.SurvivalSpin', img: '20261111_survival_spin/assets/images/share/survival_spin_IMG024_share-preview.jpg', left: ['ev.leftSpins', 4] },
+    { href: 'lucky-wheel.html', ico: 'wheel', art: 'cms_v7_IMG1433_lucky-wheel.webp', key: 'nav.LuckyWheel', img: '20261111_lucky_wheel/assets/images/share/lucky_wheel_IMG025_share-preview.jpg', left: ['ev.leftSpins', 2] }
   ];
 
   /* ── 圖示（24 格線稿，currentColor） ── */
@@ -99,10 +99,21 @@
     panel: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/>',
     send: '<path d="m3 3 18 9-18 9 4-9z"/><path d="M7 12h14"/>',
     minus: '<path d="M5 12h14"/>',
-    crown: '<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'
+    crown: '<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+    fire: '<path d="M12 21c-3.9 0-7-2.6-7-6.4 0-3 1.8-5 3.4-6.4.2 1.9 1.2 3 2.4 3.4C11.2 8 12.3 5.2 14.6 3c.4 3 4.4 5.6 4.4 11 0 4-3.1 7-7 7z"/>',
+    slots: '<rect x="3" y="6" width="15" height="13" rx="2"/><path d="M3 10h15M3 15h15M8 10v5M13 10v5"/><path d="M18 9.5 21 8v6"/>',
+    live: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10.5 6-3.5v10l-6-3.5"/>',
+    fish: '<path d="M2.5 12c2.3-3.7 5.4-5.5 9-5.5 3.2 0 5.6 1.9 7.2 5.5-1.6 3.6-4 5.5-7.2 5.5-3.6 0-6.7-1.8-9-5.5z"/><path d="m18.7 12 3-3.5v7z"/><path d="M9 8.5c1.2 2.2 1.2 4.8 0 7M6 11.5v.01M12 6.5l1.5-2.5h3"/>',
+    pad: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M15.5 11.5v.01M18 14v.01"/>',
+    ticket: '<path d="M3 9V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9a3 3 0 0 0 0 6v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5V15a3 3 0 0 0 0-6z"/><path d="m9.5 14.5 5-5M9.5 9.5v.01M14.5 14.5v.01"/>',
+    candy: '<circle cx="12" cy="12" r="4"/><path d="M8.4 10.6 4 7.5v9l4.4-3.1M15.6 13.4l4.4 3.1v-9l-4.4 3.1"/>',
+    cards: '<rect x="8" y="3" width="12" height="16" rx="2"/><path d="M5 6.5v12A2.5 2.5 0 0 0 7.5 21H15"/><path d="m14 7.5 2 3.5-2 3.5-2-3.5z"/>',
+    chest: '<path d="M4 11V9.5C4 6.5 7.6 4 12 4s8 2.5 8 5.5V11"/><rect x="3" y="11" width="18" height="9" rx="1.5"/><path d="M10.5 11v3.5h3V11"/>',
+    spin: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/>',
+    wheel: '<circle cx="12" cy="13" r="8"/><path d="M12 5v16M4 13h16M6.3 7.3l11.4 11.4M17.7 7.3 6.3 18.7"/><path d="M10 2h4l-2 3z"/>'
   };
   function icon(name, cls) {
-    return '<svg class="' + (cls || 'size-[18px]') + ' shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[name] + '</svg>';
+    return '<svg class="' + (cls || 'size-[18px]') + ' shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[name] + '</svg>';
   }
 
   /* ── 導覽資料：尚未製作的頁面連到 v7 預定檔名 ── */
@@ -110,19 +121,19 @@
   var GROUPS = [
     { id: 'casino', key: 'grp.casino', items: [
       { href: 'index.html', key: 'nav.lobby', ico: 'home' },
-      { href: 'hot-games.html', key: 'nav.hot', img: ic('1211_icon-hot-96') },
-      { href: 'slot.html', key: 'cat.slot', img: ic('1213_icon-slots-96') },
-      { href: 'live.html', key: 'cat.live', img: ic('1215_icon-live-96'), tag: ['tag-live', 'LIVE'] },
-      { href: 'fish.html', key: 'cat.fish', img: ic('1219_icon-fishing-96') },
-      { href: 'mini-games.html', key: 'cat.mini', img: ic('1221_icon-mini-96') }
+      { href: 'hot-games.html', key: 'nav.hot', ico: 'fire' },
+      { href: 'slot.html', key: 'cat.slot', ico: 'slots' },
+      { href: 'live.html', key: 'cat.live', ico: 'live', tag: ['badge-live', 'LIVE'] },
+      { href: 'fish.html', key: 'cat.fish', ico: 'fish' },
+      { href: 'mini-games.html', key: 'cat.mini', ico: 'pad' }
     ] },
     { id: 'sport', key: 'grp.sport', items: [
-      { href: 'sport.html', key: 'nav.sportBet', img: ic('1217_icon-sports-96'), tag: ['tag-live', '32'] }
+      { href: 'sport.html', key: 'nav.sportBet', ico: 'sport', tag: ['badge-live', '32'] }
     ] },
-    { id: 'event', key: 'grp.event', items: EVENTS.map(function (e) { return { href: e.href, key: e.key, thumb: '../../event/' + e.img, tag: e.badge === 'new' ? ['tag-new', 'NEW'] : null }; })
+    { id: 'event', key: 'grp.event', items: EVENTS.map(function (e) { return { href: e.href, key: e.key, ico: e.ico, tag: e.badge === 'new' ? ['badge-new', 'NEW'] : null }; })
       .concat([{ href: 'check-in.html', key: 'nav.Check-in', ico: 'cal' }]) },
     { id: 'promo', key: 'grp.promo', items: [
-      { href: 'promotion.html', key: 'cat.promo', img: ic('1223_icon-promo-96') },
+      { href: 'promotion.html', key: 'cat.promo', ico: 'ticket' },
       { href: 'mall.html', key: 'nav.mall', ico: 'bag' }
     ] },
     { id: 'me', key: 'grp.me', items: [
@@ -150,32 +161,30 @@
 
   function walletCard() {
     if (authed()) {
-      return '<div class="mb-3.5 rounded-lg border border-line bg-bg-2 p-3">' +
+      return '<div class="mb-3.5 rounded-lg border border-line bg-bg-2 p-3.5">' +
         '<p class="text-xs text-text-dim" data-i18n="wallet.label">' + esc(t('wallet.label')) + '</p>' +
         '<p class="num mt-0.5 text-xl font-extrabold"><small class="mr-1 text-xs font-semibold text-text-dim">₩</small>' + fmt(USER.balance) + '</p>' +
         '<p class="num mb-2.5 mt-0.5 flex justify-between text-xs text-text-dim">' + tx('wallet.points') + '<b class="text-text-mid">' + USER.points + '</b></p>' +
         '<div class="grid grid-cols-2 gap-2"><a class="btn btn-gold btn-sm" href="deposit.html">' + tx('nav.deposit') + '</a><a class="btn btn-dark btn-sm" href="withdrawal.html">' + tx('nav.withdraw') + '</a></div></div>';
     }
-    return '<div class="mb-3.5 rounded-lg border border-line bg-bg-2 p-3">' +
+    return '<div class="mb-3.5 rounded-lg border border-line bg-bg-2 p-3.5">' +
       '<p class="mb-2.5 text-xs text-text-mid" data-i18n="wallet.guest">' + esc(t('wallet.guest')) + '</p>' +
       '<div class="grid grid-cols-2 gap-2"><button type="button" data-open-login class="btn btn-dark btn-sm">' + tx('auth.login') + '</button><button type="button" data-open-register class="btn btn-gold btn-sm">' + tx('auth.register') + '</button></div></div>';
   }
 
   function navItem(it) {
     var on = it.href === navPage;
-    var lead = it.thumb ? '<img class="thumb" src="' + it.thumb + '" alt="" width="22" height="22" loading="lazy" />'
-      : it.img ? '<img src="' + it.img + '" alt="" width="22" height="22" loading="lazy" />' : '<span class="ico">' + icon(it.ico) + '</span>';
-    return '<a class="nav-link" href="' + it.href + '"' + (on ? ' aria-current="page"' : '') + '>' + lead +
+    return '<a class="nav-link" href="' + it.href + '"' + (on ? ' aria-current="page"' : '') + '><span class="ico">' + icon(it.ico, 'size-5') + '</span>' +
       '<span class="min-w-0 truncate" data-i18n="' + it.key + '">' + esc(t(it.key)) + '</span>' +
-      (it.tag ? '<span class="tag ' + it.tag[0] + '">' + it.tag[1] + '</span>' : '') + '</a>';
+      (it.tag ? '<span class="badge ' + it.tag[0] + '">' + it.tag[1] + '</span>' : '') + '</a>';
   }
 
   function sideCards() {
     function card(tag, attrs, ico, titleKey, subKey) {
       return '<' + tag + ' ' + attrs + ' class="flex min-w-0 flex-col items-start gap-1.5 rounded-md border border-line bg-bg-2 p-2.5 text-left hover:border-line-hi">' +
-        '<span class="grid size-7 place-items-center rounded-md bg-bg-3 text-gold">' + icon(ico, 'size-4') + '</span>' +
+        '<span class="grid size-7 place-items-center rounded-sm bg-bg-3 text-gold">' + icon(ico, 'size-4') + '</span>' +
         '<span class="min-w-0 max-w-full"><b class="block text-xs leading-snug [overflow-wrap:anywhere]" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</b>' +
-        '<small class="block text-[11px] leading-snug text-text-dim" data-i18n="' + subKey + '">' + esc(t(subKey)) + '</small></span></' + tag + '>';
+        '<small class="block text-xs text-text-dim" data-i18n="' + subKey + '">' + esc(t(subKey)) + '</small></span></' + tag + '>';
     }
     return '<div data-sb-full class="mb-1 grid grid-cols-2 gap-2">' +
       card('a', 'href="promotion.html"', 'gift', 'sidebar.bonusShop', 'sidebar.viewBonuses') +
@@ -187,7 +196,7 @@
   function sbToggle() {
     var mini = load('v7.sb', '') === 'mini';
     var key = mini ? 'sb.expand' : 'sb.collapse';
-    return '<button type="button" data-sb-toggle aria-expanded="' + !mini + '" aria-controls="v7-sidebar" class="icon-btn size-9 border-0 bg-transparent max-dt:hidden" data-i18n-aria="' + key + '" aria-label="' + esc(t(key)) + '" title="' + esc(t(key)) + '">' + icon('panel', 'size-[18px]') + '</button>';
+    return '<button type="button" data-sb-toggle aria-expanded="' + !mini + '" aria-controls="v7-sidebar" class="icon-btn icon-btn-sm icon-btn-ghost max-dt:hidden" data-i18n-aria="' + key + '" aria-label="' + esc(t(key)) + '" title="' + esc(t(key)) + '">' + icon('panel', 'size-[18px]') + '</button>';
   }
   function applySb() {
     var mini = load('v7.sb', '') === 'mini';
@@ -215,7 +224,7 @@
       '<div data-wallet data-sb-full>' + walletCard() + '</div>' + sideCards() +
       '<nav data-i18n-aria="nav.main" aria-label="' + esc(t('nav.main')) + '">' + groups + '</nav>' +
       '<div class="mt-auto grid gap-1 border-t border-line pt-3.5">' +
-      '<label class="nav-link relative cursor-pointer"><span class="ico">' + icon('globe') + '</span><span class="sr-only" data-i18n="ui.lang">' + esc(t('ui.lang')) + '</span>' +
+      '<label class="nav-link ring-within relative cursor-pointer"><span class="ico">' + icon('globe') + '</span><span class="sr-only" data-i18n="ui.lang">' + esc(t('ui.lang')) + '</span>' +
       '<select data-locale class="absolute inset-0 cursor-pointer opacity-0">' + I.visible().map(function (l) { return '<option value="' + l + '"' + (l === loc ? ' selected' : '') + '>' + names[l] + '</option>'; }).join('') + '</select>' +
       '<span>' + names[loc] + '</span>' + icon('chev', 'ml-auto size-3.5 text-text-dim') + '</label>' +
       '<button type="button" data-skin-toggle aria-pressed="' + (skin === 'jade') + '" class="nav-link w-full border-0 bg-transparent text-left"><span class="ico">' + icon('swatch') + '</span>' +
@@ -227,20 +236,20 @@
   function topBar() {
     var q = new URLSearchParams(location.search).get('q') || '';
     var right = authed()
-      ? '<p class="num grid text-right text-[11px] leading-tight text-text-dim max-sm:hidden">' + tx('wallet.points') + '<b class="text-[13px] text-text">' + USER.points + '</b></p>' +
-        '<div class="num flex h-10 items-center overflow-hidden rounded-md border border-line bg-bg-2"><a href="account.html" class="px-3 font-extrabold"><small class="mr-1 font-semibold text-text-dim">₩</small>' + fmt(USER.balance) + '</a>' +
-        '<a class="btn btn-gold rounded-none max-[420px]:px-3" href="deposit.html">' + tx('nav.deposit') + '</a></div>' +
-        '<button type="button" class="icon-btn max-dt:hidden" data-bell data-i18n-aria="ui.notice" aria-label="' + esc(t('ui.notice')) + '">' + icon('bell') + '<i class="absolute right-2 top-2 size-[7px] rounded-full bg-live ring-2 ring-bg-2"></i></button>' +
-        '<a href="account.html" class="grid size-10 place-items-center rounded-full border border-line-hi bg-bg-3 font-extrabold text-gold-hi max-dt:hidden" data-i18n-aria="nav.account" aria-label="' + esc(t('nav.account')) + '">' + esc(USER.name.charAt(0).toUpperCase()) + '</a>'
+      ? '<p class="num grid text-right text-xs text-text-dim max-sm:hidden">' + tx('wallet.points') + '<b class="text-sm text-text">' + USER.points + '</b></p>' +
+        '<a href="account.html" class="btn btn-dark num px-3 max-[420px]:px-2.5"><small class="text-xs font-semibold text-text-dim">₩</small>' + fmt(USER.balance) + '</a>' +
+        '<a class="btn btn-gold max-[420px]:px-3" href="deposit.html">' + tx('nav.deposit') + '</a>' +
+        '<button type="button" class="icon-btn max-dt:hidden" data-bell data-i18n-aria="ui.notice" aria-label="' + esc(t('ui.notice')) + '">' + icon('bell') + '<i class="absolute right-2.5 top-2.5 size-[7px] rounded-full bg-live ring-2 ring-bg-2"></i></button>' +
+        '<a href="account.html" class="icon-btn rounded-full border-line-hi bg-bg-3 font-extrabold text-gold-hi max-dt:hidden" data-i18n-aria="nav.account" aria-label="' + esc(t('nav.account')) + '">' + esc(USER.name.charAt(0).toUpperCase()) + '</a>'
       : '<button type="button" data-open-login class="btn btn-ghost">' + tx('auth.login') + '</button><button type="button" data-open-register class="btn btn-gold max-[420px]:hidden">' + tx('auth.register') + '</button>';
     return '<div class="flex h-full items-center gap-3 px-3 dt:px-6">' +
-      '<button type="button" data-open-drawer class="icon-btn -ml-1 border-0 bg-transparent dt:hidden" data-i18n-aria="nav.openMenu" aria-label="' + esc(t('nav.openMenu')) + '">' + icon('menu', 'size-5') + '</button>' +
+      '<button type="button" data-open-drawer class="icon-btn icon-btn-ghost -ml-1.5 dt:hidden" data-i18n-aria="nav.openMenu" aria-label="' + esc(t('nav.openMenu')) + '">' + icon('menu', 'size-5') + '</button>' +
       '<div class="dt:hidden">' + logo('-my-1 -ml-1.5 h-10') + '</div>' +
       '<form action="hot-games.html" role="search" class="relative hidden max-w-[460px] flex-1 dt:block">' +
-      '<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-dim">' + icon('search', 'size-4') + '</span>' +
-      '<input name="q" type="search" data-top-search value="' + esc(q) + '" data-i18n-placeholder="ui.search" placeholder="' + esc(t('ui.search')) + '" data-i18n-aria="ui.search" aria-label="' + esc(t('ui.search')) + '" class="field h-10 min-h-10 border-line bg-bg-2 pl-9 pr-10 text-sm" />' +
-      '<kbd class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-sm bg-bg-3 px-1.5 text-[11px] font-semibold text-text-dim">/</kbd></form>' +
-      '<div class="ml-auto flex items-center gap-2.5">' + right + '</div></div>';
+      '<span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-text-dim">' + icon('search', 'size-4') + '</span>' +
+      '<input name="q" type="search" data-top-search value="' + esc(q) + '" data-i18n-placeholder="ui.search" placeholder="' + esc(t('ui.search')) + '" data-i18n-aria="ui.search" aria-label="' + esc(t('ui.search')) + '" class="field pl-10 pr-11" />' +
+      '<kbd class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-sm border border-line bg-bg-2 px-1.5 text-xs font-semibold text-text-dim">/</kbd></form>' +
+      '<div class="ml-auto flex items-center gap-2">' + right + '</div></div>';
   }
 
   function footer() {
@@ -273,13 +282,13 @@
       '<p class="num m-0 text-xs text-text-dim">' + tx('vip.next') + '</p></section>';
     var evs = '<section class="rail-card"><h2>' + tx('rail.myEvents') + '<a class="text-xs font-bold text-text-mid hover:text-text" href="events.html">' + tx('ui.viewAll') + '</a></h2><ul class="rail-list">' +
       EVENTS.map(function (e) {
-        return '<li><a href="' + e.href + '"><img src="../../event/' + e.img + '" alt="" width="36" height="36" loading="lazy" /><span class="min-w-0 flex-1"><b data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b><small class="num font-bold text-gold-hi">' + txn(e.left[0], e.left[1]) + '</small></span></a></li>';
+        return '<li><a href="' + e.href + '"><span class="ico">' + icon(e.ico, 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b><small class="num font-bold text-gold-hi">' + txn(e.left[0], e.left[1]) + '</small></span></a></li>';
       }).join('') +
-      '<li><a href="check-in.html"><span class="grid size-9 flex-none place-items-center rounded-md bg-bg-3 text-gold">' + icon('cal', 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="nav.Check-in">' + esc(t('nav.Check-in')) + '</b><small>' + tx('checkin.streak') + '</small></span></a></li></ul></section>';
+      '<li><a href="check-in.html"><span class="ico">' + icon('cal', 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="nav.Check-in">' + esc(t('nav.Check-in')) + '</b><small>' + tx('checkin.streak') + '</small></span></a></li></ul></section>';
     var wins = '<section class="rail-card"><h2>' + tx('home.bigWins') + '<span class="inline-flex items-center gap-1.5 text-xs font-bold text-live"><i class="size-2 rounded-full bg-live"></i>' + tx('home.realtime') + '</span></h2><ul class="rail-list">' +
       WINS.slice(0, 5).map(function (w) {
         var g = gameById(w.g);
-        return '<li><div>' + leaderboardAvatar(w) + '<span class="min-w-0 flex-1"><b>' + esc(g.name) + '</b><small>' + w.p + ' · ×' + w.x + '</small></span><span class="num text-[13px] font-extrabold text-win">' + w.pay + '</span></div></li>';
+        return '<li><div>' + leaderboardAvatar(w) + '<span class="min-w-0 flex-1"><b>' + esc(g.name) + '</b><small>' + w.p + ' · ×' + w.x + '</small></span><span class="num text-sm font-extrabold text-win">' + w.pay + '</span></div></li>';
       }).join('') + '</ul></section>';
     return vip + evs + wins;
   }
@@ -322,7 +331,7 @@
     return d;
   }
   function closeBtn(extra) {
-    return '<button type="button" data-close class="icon-btn border-0 bg-transparent ' + (extra || '') + '" data-i18n-aria="ui.close" aria-label="' + esc(t('ui.close')) + '">' + icon('x', 'size-5') + '</button>';
+    return '<button type="button" data-close class="icon-btn icon-btn-ghost ' + (extra || '') + '" data-i18n-aria="ui.close" aria-label="' + esc(t('ui.close')) + '">' + icon('x', 'size-5') + '</button>';
   }
 
   function openDrawer() {
@@ -332,17 +341,17 @@
   }
 
   function notice(titleKey, bodyKey, vars) {
-    var d = dialog('v7-notice', 'm-auto w-[min(400px,calc(100vw-32px))] rounded-lg border border-line-hi bg-bg-2 p-0 text-text',
-      '<div class="p-5"><h2 class="text-base font-extrabold" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</h2>' +
+    var d = dialog('v7-notice', 'm-auto w-[min(400px,calc(100vw-32px))] rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
+      '<div class="p-5"><h2 class="text-h3" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</h2>' +
       '<p class="mt-2 text-sm text-text-mid">' + esc(t(bodyKey, vars)) + '</p>' +
       '<div class="mt-5 flex justify-end"><button type="button" data-close autofocus class="btn btn-gold">' + tx('common.confirm') + '</button></div></div>');
     d.showModal();
   }
 
   function field(id, key, type, ac, extra) {
-    return '<div class="mb-3"><label for="' + id + '" class="mb-1.5 block text-sm font-bold" data-i18n="' + key + '">' + esc(t(key)) + '</label>' +
+    return '<div class="mb-2"><label for="' + id + '" class="field-label" data-i18n="' + key + '">' + esc(t(key)) + '</label>' +
       '<input id="' + id + '" type="' + type + '" autocomplete="' + ac + '" aria-describedby="' + id + '-err" class="field" ' + (extra || '') + ' />' +
-      '<p id="' + id + '-err" class="mt-1 min-h-5 text-xs text-loss"></p></div>';
+      '<p id="' + id + '-err" class="field-err"></p></div>';
   }
   function setErr(form, id, key) {
     var el = $('#' + id, form);
@@ -360,10 +369,10 @@
       '<div class="auth-art" aria-hidden="true"><img src="' + IMG + 'tubi/cms_v7_IMG1446_login-airlock.webp" alt="" width="1000" height="466" class="auth-art-bg" /><img src="' + IMG + 'tubi/cms_v7_IMG1444_login-welcome.webp" alt="" width="360" height="280" class="auth-art-tubi" /></div>' +
       '<form method="dialog" novalidate class="p-6" data-auth-mode="' + (reg ? 'register' : 'login') + '">' +
       '<div class="mb-4 flex items-start justify-between gap-4"><div>' + logo('-ml-1.5 h-10') +
-      '<h2 class="mt-2 text-xl font-extrabold" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</h2></div>' + closeBtn('-mr-2 -mt-2') + '</div>' +
-      '<div class="mb-5 grid grid-cols-2 gap-1 rounded-md border border-line bg-bg-0 p-1" role="group" data-i18n-aria="auth.modeLabel" aria-label="' + esc(t('auth.modeLabel')) + '">' +
-      '<button type="button" data-auth-switch="login" aria-pressed="' + !reg + '" class="pill justify-center border-0">' + tx('auth.login') + '</button>' +
-      '<button type="button" data-auth-switch="register" aria-pressed="' + reg + '" class="pill justify-center border-0">' + tx('auth.register') + '</button></div>' +
+      '<h2 class="mt-2 text-h2" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</h2></div>' + closeBtn('-mr-2 -mt-2') + '</div>' +
+      '<div class="seg mb-5" role="group" data-i18n-aria="auth.modeLabel" aria-label="' + esc(t('auth.modeLabel')) + '">' +
+      '<button type="button" data-auth-switch="login" aria-pressed="' + !reg + '">' + tx('auth.login') + '</button>' +
+      '<button type="button" data-auth-switch="register" aria-pressed="' + reg + '">' + tx('auth.register') + '</button></div>' +
       (reg
         ? field('reg-user', 'auth.username', 'text', 'username', 'autocapitalize="none" spellcheck="false"') + field('reg-pass', 'auth.password', 'password', 'new-password') + field('reg-pass2', 'auth.confirm', 'password', 'new-password') +
           '<p class="mb-5 text-xs text-text-mid" data-i18n="auth.registerNote">' + esc(t('auth.registerNote')) + '</p>'
@@ -372,7 +381,7 @@
       '<div class="grid grid-cols-2 gap-3"><button type="button" data-close class="btn btn-ghost btn-lg">' + tx('auth.cancel') + '</button>' +
       '<button type="submit" value="ok" class="btn btn-gold btn-lg">' + tx(titleKey) + '</button></div>' +
       '<p class="mt-4 text-center text-sm text-text-mid">' + tx(reg ? 'auth.haveAccount' : 'auth.noAccount') + ' ' +
-      '<button type="button" data-auth-switch="' + (reg ? 'login' : 'register') + '" class="min-h-10 border-0 bg-transparent p-0 font-bold text-gold-hi underline-offset-4 hover:underline">' + tx(reg ? 'auth.login' : 'auth.register') + '</button></p></form>');
+      '<button type="button" data-auth-switch="' + (reg ? 'login' : 'register') + '" class="min-h-11 border-0 bg-transparent p-0 font-bold text-gold-hi underline-offset-4 hover:underline">' + tx(reg ? 'auth.login' : 'auth.register') + '</button></p></form>');
     var form = $('form', d);
     $$('[data-auth-switch]', d).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -417,12 +426,12 @@
   var CS_MAIL = 'support@bet100.gg';
   function openCs() {
     function row(tag, attrs, ico, titleKey, desc) {
-      return '<' + tag + ' ' + attrs + ' class="flex min-h-16 w-full items-center gap-3 rounded-md border border-line bg-bg-2 px-3.5 py-3 text-left hover:border-line-hi hover:bg-bg-3">' +
-        '<span class="grid size-10 flex-none place-items-center rounded-md bg-bg-3 text-gold">' + icon(ico, 'size-5') + '</span>' +
+      return '<' + tag + ' ' + attrs + ' class="flex min-h-16 w-full items-center gap-3 rounded-md border border-line bg-bg-2 px-3.5 py-3 text-left hover:border-line-hi">' +
+        '<span class="grid size-10 flex-none place-items-center rounded-sm bg-bg-3 text-gold">' + icon(ico, 'size-5') + '</span>' +
         '<span class="min-w-0 flex-1"><b class="block" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</b><small class="block truncate text-xs text-text-dim">' + desc + '</small></span>' + icon('right', 'size-4 text-text-dim') + '</' + tag + '>';
     }
     var d = dialog('v7-cs', 'm-auto w-[min(400px,calc(100vw-32px))] rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
-      '<div class="p-5"><div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-lg font-extrabold" data-i18n="cs.title">' + esc(t('cs.title')) + '</h2>' + closeBtn('-mr-2') + '</div>' +
+      '<div class="p-5"><div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-h3" data-i18n="cs.title">' + esc(t('cs.title')) + '</h2>' + closeBtn('-mr-2') + '</div>' +
       '<div class="grid gap-2">' +
       row('button', 'type="button" data-chat-open autofocus', 'chat', 'cs.liveChatTitle', tx('cs.liveChatDesc')) +
       row('a', 'href="' + CS_TG + '" target="_blank" rel="noopener"', 'send', 'cs.telegramTitle', tx('cs.telegramDesc')) +
@@ -451,14 +460,14 @@
         '<div class="flex flex-none items-center gap-3 border-b border-line bg-bg-2 px-3.5 py-2.5">' +
         '<span class="grid size-9 flex-none place-items-center rounded-full bg-bg-3 text-gold">' + icon('chat', 'size-[18px]') + '</span>' +
         '<div class="min-w-0 flex-1"><h2 id="cs-chat-title" class="truncate text-sm font-extrabold" data-i18n="cs.liveChatTitle">' + esc(t('cs.liveChatTitle')) + '</h2>' +
-        '<p class="flex items-center gap-1.5 text-[11px] font-bold text-win"><i class="size-1.5 rounded-full bg-win"></i>' + tx('cs.chatOnline') + '</p></div>' +
-        '<button type="button" data-chat-min aria-expanded="true" class="icon-btn size-9 border-0 bg-transparent" data-i18n-aria="cs.chatMinimize" aria-label="' + esc(t('cs.chatMinimize')) + '">' + icon('minus', 'size-4') + '</button>' +
-        '<button type="button" data-chat-close class="icon-btn size-9 border-0 bg-transparent" data-i18n-aria="ui.close" aria-label="' + esc(t('ui.close')) + '">' + icon('x', 'size-4') + '</button></div>' +
-        '<p class="flex-none border-b border-line bg-bg-0 px-3.5 py-1.5 text-[11px] text-text-dim" data-i18n="cs.demoNote">' + esc(t('cs.demoNote')) + '</p>' +
+        '<p class="flex items-center gap-1.5 text-xs font-bold text-win"><i class="size-1.5 rounded-full bg-win"></i>' + tx('cs.chatOnline') + '</p></div>' +
+        '<button type="button" data-chat-min aria-expanded="true" class="icon-btn icon-btn-sm icon-btn-ghost" data-i18n-aria="cs.chatMinimize" aria-label="' + esc(t('cs.chatMinimize')) + '">' + icon('minus', 'size-4') + '</button>' +
+        '<button type="button" data-chat-close class="icon-btn icon-btn-sm icon-btn-ghost" data-i18n-aria="ui.close" aria-label="' + esc(t('ui.close')) + '">' + icon('x', 'size-4') + '</button></div>' +
+        '<p class="flex-none border-b border-line bg-bg-0 px-3.5 py-1.5 text-xs text-text-dim" data-i18n="cs.demoNote">' + esc(t('cs.demoNote')) + '</p>' +
         '<div data-chat-body role="log" aria-live="polite" data-i18n-aria="cs.chatLog" aria-label="' + esc(t('cs.chatLog')) + '" class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-3.5"></div>' +
         '<form data-chat-form class="flex flex-none gap-2 border-t border-line p-2.5">' +
-        '<input data-chat-input type="text" autocomplete="off" enterkeyhint="send" class="field min-h-11 flex-1" data-i18n-placeholder="cs.chatPlaceholder" placeholder="' + esc(t('cs.chatPlaceholder')) + '" data-i18n-aria="cs.chatPlaceholder" aria-label="' + esc(t('cs.chatPlaceholder')) + '" />' +
-        '<button type="submit" class="btn btn-gold min-h-11 px-3.5" data-i18n-aria="cs.chatSend" aria-label="' + esc(t('cs.chatSend')) + '">' + icon('send', 'size-[18px]') + '</button></form>';
+        '<input data-chat-input type="text" autocomplete="off" enterkeyhint="send" class="field flex-1" data-i18n-placeholder="cs.chatPlaceholder" placeholder="' + esc(t('cs.chatPlaceholder')) + '" data-i18n-aria="cs.chatPlaceholder" aria-label="' + esc(t('cs.chatPlaceholder')) + '" />' +
+        '<button type="submit" class="btn btn-gold min-h-12 px-3.5" data-i18n-aria="cs.chatSend" aria-label="' + esc(t('cs.chatSend')) + '">' + icon('send', 'size-[18px]') + '</button></form>';
       document.body.appendChild(chatEl);
       chatMsg('bot', 'cs.chatGreeting');
       $('[data-chat-form]', chatEl).addEventListener('submit', function (e) {
@@ -567,7 +576,7 @@
       el = document.createElement('div');
       el.id = 'v7-toast';
       el.setAttribute('role', 'status');
-      el.className = 'pointer-events-none fixed inset-x-4 bottom-24 z-50 mx-auto max-w-sm rounded-md border border-line-hi bg-bg-3 px-4 py-3 text-center text-sm text-text shadow-pop dt:bottom-8';
+      el.className = 'pointer-events-none fixed inset-x-4 bottom-24 z-50 mx-auto max-w-sm rounded-lg border border-line-hi bg-bg-2 px-4 py-3 text-center text-sm text-text shadow-pop dt:bottom-8';
       el.hidden = true;
       document.body.appendChild(el);
     }
@@ -583,7 +592,7 @@
       return '<div class="flex justify-between gap-4 py-1.5"><dt class="text-text-dim" data-i18n="' + r[0] + '">' + esc(t(r[0])) + '</dt><dd class="m-0 text-right font-bold">' + r[1] + '</dd></div>';
     }).join('');
     var d = dialog('v7-review', 'm-auto w-[min(480px,calc(100vw-32px))] rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
-      '<div class="p-6"><h2 tabindex="-1" class="text-lg font-extrabold" data-i18n="' + o.title + '">' + esc(t(o.title)) + '</h2>' +
+      '<div class="p-6"><h2 tabindex="-1" class="text-h3" data-i18n="' + o.title + '">' + esc(t(o.title)) + '</h2>' +
       '<p class="mt-4 text-xs text-text-dim" data-i18n="' + o.amountKey + '">' + esc(t(o.amountKey)) + '</p>' +
       '<p class="num text-3xl font-black text-gold-hi">₩ ' + esc(o.amount) + '</p>' +
       '<dl class="mt-4 border-t border-line pt-3 text-sm">' + rows + '</dl>' +
@@ -1128,7 +1137,7 @@
         '<div class="flex-none rounded-md bg-text p-3 text-bg-0"><svg class="size-44" viewBox="0 0 29 29" shape-rendering="crispEdges" fill="currentColor" role="img" aria-label="' + esc(t('pay.qrCodeLabel')) + '">' + fakeQr() + '</svg></div>' +
         '<div class="w-full min-w-0 flex-1"><p class="text-xs text-text-dim" data-i18n="dep.amount">' + esc(t('dep.amount')) + '</p><p class="num text-2xl font-black text-gold-hi">₩ ' + esc(depPay.amount) + '</p>' +
         '<label for="dep-addr" class="mb-1.5 mt-4 block text-sm font-bold">' + esc(label) + '</label>' +
-        '<div class="flex gap-2"><input id="dep-addr" readonly value="' + esc(PAY_ADDR[m]) + '" class="field num min-w-0 flex-1 text-sm" aria-describedby="dep-copy-status" />' +
+        '<div class="flex gap-2"><input id="dep-addr" readonly value="' + esc(PAY_ADDR[m]) + '" class="field num min-w-0 flex-1" aria-describedby="dep-copy-status" />' +
         '<button type="button" data-pay-copy class="btn btn-dark flex-none">' + icon('copy', 'size-4') + '<span data-i18n="dp.copy">' + esc(t('dp.copy')) + '</span></button></div>' +
         '<p id="dep-copy-status" role="status" class="mt-1 min-h-5 text-xs text-win"></p>' +
         '<p class="text-xs text-text-dim">' + esc(t('dp.qrDemoNote', { label: label })) + '</p></div></div>';
@@ -1438,9 +1447,9 @@
       }).join('') + '</div>' : '') +
       '<form data-rec-filter novalidate class="mb-3 grid grid-cols-[minmax(0,1fr)] gap-3 rounded-lg border border-line bg-bg-1 p-3 dt:flex dt:flex-wrap dt:items-end">' +
       '<div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2 dt:w-[22rem]">' +
-      '<label class="block min-w-0"><span class="mb-1 block text-xs font-bold text-text-mid" data-i18n="record.startDate">' + esc(t('record.startDate')) + '</span><input type="date" name="start" class="field num min-w-0 px-2.5 text-sm" /></label>' +
+      '<label class="block min-w-0"><span class="mb-1 block text-xs font-bold text-text-mid" data-i18n="record.startDate">' + esc(t('record.startDate')) + '</span><input type="date" name="start" class="field num min-w-0 px-2.5" /></label>' +
       '<span class="pb-3 text-xs text-text-dim" data-i18n="record.to">' + esc(t('record.to')) + '</span>' +
-      '<label class="block min-w-0"><span class="mb-1 block text-xs font-bold text-text-mid" data-i18n="record.endDate">' + esc(t('record.endDate')) + '</span><input type="date" name="end" class="field num min-w-0 px-2.5 text-sm" /></label></div>' +
+      '<label class="block min-w-0"><span class="mb-1 block text-xs font-bold text-text-mid" data-i18n="record.endDate">' + esc(t('record.endDate')) + '</span><input type="date" name="end" class="field num min-w-0 px-2.5" /></label></div>' +
       '<div data-rec-type-wrap></div>' +
       '<div class="grid grid-cols-2 gap-2 dt:flex"><button type="submit" class="btn btn-gold">' + tx('record.search') + '</button><button type="button" data-rec-reset class="btn btn-ghost">' + tx('record.reset') + '</button></div>' +
       '<p data-rec-err class="text-xs text-loss dt:basis-full" role="alert"></p></form>' +
@@ -1456,7 +1465,7 @@
       if (!f) { wrap.innerHTML = ''; wrap.hidden = true; return; }
       wrap.hidden = false;
       wrap.innerHTML = '<label class="block dt:w-44"><span class="mb-1 block text-xs font-bold text-text-mid" data-i18n="' + f.key + '">' + esc(t(f.key)) + '</span>' +
-        '<select name="type" class="field text-sm"><option value="" data-i18n="cat.all">' + esc(t('cat.all')) + '</option>' +
+        '<select name="type" class="field"><option value="" data-i18n="cat.all">' + esc(t('cat.all')) + '</option>' +
         f.opts.map(function (o) { var lk = (f.labels && f.labels[o]) || (ST[o] ? ST[o][0] : o); return '<option value="' + o + '"' + (st.type === o ? ' selected' : '') + ' data-i18n="' + lk + '">' + esc(t(lk)) + '</option>'; }).join('') + '</select></label>';
     }
     function filtered() {
@@ -1525,9 +1534,9 @@
       }
       var pager = $('[data-rec-pager]', root);
       var btns = '';
-      for (var i = 1; i <= pages; i++) btns += '<button type="button" class="icon-btn num size-10 font-bold' + (i === st.page ? ' border-gold bg-bg-3 text-gold-hi' : '') + '" data-rec-page="' + i + '"' + (i === st.page ? ' aria-current="page"' : '') + '>' + i + '</button>';
+      for (var i = 1; i <= pages; i++) btns += '<button type="button" class="icon-btn num font-bold" data-rec-page="' + i + '"' + (i === st.page ? ' aria-current="page"' : '') + '>' + i + '</button>';
       pager.innerHTML = '<label class="flex items-center gap-2 text-sm text-text-mid"><span data-i18n="record.perPage">' + esc(t('record.perPage')) + '</span>' +
-        '<select data-rec-size class="field w-20 min-h-10 text-sm">' + [5, 10, 20].map(function (n) { return '<option' + (n === st.size ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
+        '<select data-rec-size class="field w-20">' + [5, 10, 20].map(function (n) { return '<option' + (n === st.size ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
         '<nav class="flex items-center gap-1.5" data-i18n-aria="record.pagination" aria-label="' + esc(t('record.pagination')) + '">' +
         '<button type="button" class="icon-btn size-10" data-rec-page="' + (st.page - 1) + '"' + (st.page <= 1 ? ' disabled' : '') + ' data-i18n-aria="record.prevPage" aria-label="' + esc(t('record.prevPage')) + '">' + icon('left', 'size-4') + '</button>' + btns +
         '<button type="button" class="icon-btn size-10" data-rec-page="' + (st.page + 1) + '"' + (st.page >= pages ? ' disabled' : '') + ' data-i18n-aria="record.nextPage" aria-label="' + esc(t('record.nextPage')) + '">' + icon('right', 'size-4') + '</button></nav>';
