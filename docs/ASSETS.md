@@ -1304,6 +1304,26 @@
 | IMG1447 | A10 VIP 觀星艙，獨立場景交付圖層（delivery） | [v7/site/assets/images/tubi/cms_v7_IMG1447_vip-observatory.webp](../v7/site/assets/images/tubi/cms_v7_IMG1447_vip-observatory.webp) | 1000×465；不透明 | 標準前綴編號 |
 | IMG1448 | A10 登入氣閘艙，獨立場景原稿（source） | [v7/source/images/login/cms_v7_IMG1448_login-airlock.png](../v7/source/images/login/cms_v7_IMG1448_login-airlock.png) | 1838×856；不透明 | 標準前綴編號 |
 | IMG1449 | A10 VIP 觀星艙，獨立場景原稿（source） | [v7/source/images/vip/cms_v7_IMG1449_vip-observatory.png](../v7/source/images/vip/cms_v7_IMG1449_vip-observatory.png) | 1840×855；不透明 | 標準前綴編號 |
+| IMG1501 | 大獎榜玩家預設頭像 lime 原稿（source） | [v7/source/images/players/cms_v7_IMG1501_player-lime.png](../v7/source/images/players/cms_v7_IMG1501_player-lime.png) | 384×384；透明 | 標準前綴編號 |
+| IMG1502 | 大獎榜玩家預設頭像 cobalt 原稿（source） | [v7/source/images/players/cms_v7_IMG1502_player-cobalt.png](../v7/source/images/players/cms_v7_IMG1502_player-cobalt.png) | 384×384；透明 | 標準前綴編號 |
+| IMG1503 | 大獎榜玩家預設頭像 apricot 原稿（source） | [v7/source/images/players/cms_v7_IMG1503_player-apricot.png](../v7/source/images/players/cms_v7_IMG1503_player-apricot.png) | 384×384；透明 | 標準前綴編號 |
+| IMG1504 | 大獎榜玩家預設頭像 violet 原稿（source） | [v7/source/images/players/cms_v7_IMG1504_player-violet.png](../v7/source/images/players/cms_v7_IMG1504_player-violet.png) | 384×384；透明 | 標準前綴編號 |
+| IMG1505 | 大獎榜玩家預設頭像 aqua 原稿（source） | [v7/source/images/players/cms_v7_IMG1505_player-aqua.png](../v7/source/images/players/cms_v7_IMG1505_player-aqua.png) | 384×384；透明 | 標準前綴編號 |
+| IMG1506 | 大獎榜玩家預設頭像 rose 原稿（source） | [v7/source/images/players/cms_v7_IMG1506_player-rose.png](../v7/source/images/players/cms_v7_IMG1506_player-rose.png) | 384×384；透明 | 標準前綴編號 |
+| IMG1507 | 大獎榜玩家預設頭像 gold 原稿（source） | [v7/source/images/players/cms_v7_IMG1507_player-gold.png](../v7/source/images/players/cms_v7_IMG1507_player-gold.png) | 384×384；透明 | 標準前綴編號 |
+| IMG1508 | 大獎榜玩家預設頭像 slate 原稿（source） | [v7/source/images/players/cms_v7_IMG1508_player-slate.png](../v7/source/images/players/cms_v7_IMG1508_player-slate.png) | 384×384；透明 | 標準前綴編號 |
+| IMG1509 | 大獎榜玩家預設頭像 pearl 原稿（source） | [v7/source/images/players/cms_v7_IMG1509_player-pearl.png](../v7/source/images/players/cms_v7_IMG1509_player-pearl.png) | 384×384；透明 | 標準前綴編號 |
+| IMG1510 | 大獎榜玩家預設頭像 jade 原稿（source） | [v7/source/images/players/cms_v7_IMG1510_player-jade.png](../v7/source/images/players/cms_v7_IMG1510_player-jade.png) | 384×384；透明 | 標準前綴編號 |
+| IMG1511 | 大獎榜玩家預設頭像 lime 介面圖（runtime） | [v7/site/assets/images/players/cms_v7_IMG1511_player-lime.webp](../v7/site/assets/images/players/cms_v7_IMG1511_player-lime.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1512 | 大獎榜玩家預設頭像 cobalt 介面圖（runtime） | [v7/site/assets/images/players/cms_v7_IMG1512_player-cobalt.webp](../v7/site/assets/images/players/cms_v7_IMG1512_player-cobalt.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1513 | 大獎榜玩家預設頭像 apricot 介面圖（runtime） | [v7/site/assets/images/players/cms_v7_IMG1513_player-apricot.webp](../v7/site/assets/images/players/cms_v7_IMG1513_player-apricot.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1514 | 大獎榜玩家預設頭像 violet 介面圖（runtime） | [v7/site/assets/images/players/cms_v7_IMG1514_player-violet.webp](../v7/site/assets/images/players/cms_v7_IMG1514_player-violet.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1515 | 大獎榜玩家預設頭像 aqua 介面圖（runtime） | [v7/site/assets/images/players/cms_v7_IMG1515_player-aqua.webp](../v7/site/assets/images/players/cms_v7_IMG1515_player-aqua.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1516 | 大獎榜玩家預設頭像 rose 介面圖（runtime） | [v7/site/assets/images/players/cms_v7_IMG1516_player-rose.webp](../v7/site/assets/images/players/cms_v7_IMG1516_player-rose.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1517 | 大獎榜玩家預設頭像 gold 介面圖（runtime） | [v7/site/assets/images/players/cms_v7_IMG1517_player-gold.webp](../v7/site/assets/images/players/cms_v7_IMG1517_player-gold.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1518 | 大獎榜玩家預設頭像 slate 介面圖（runtime） | [v7/site/assets/images/players/cms_v7_IMG1518_player-slate.webp](../v7/site/assets/images/players/cms_v7_IMG1518_player-slate.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1519 | 大獎榜玩家預設頭像 pearl 介面圖（runtime） | [v7/site/assets/images/players/cms_v7_IMG1519_player-pearl.webp](../v7/site/assets/images/players/cms_v7_IMG1519_player-pearl.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1520 | 大獎榜玩家預設頭像 jade 介面圖（runtime） | [v7/site/assets/images/players/cms_v7_IMG1520_player-jade.webp](../v7/site/assets/images/players/cms_v7_IMG1520_player-jade.webp) | 96×96；透明 | 標準前綴編號 |
 
 ## 背景音樂
 

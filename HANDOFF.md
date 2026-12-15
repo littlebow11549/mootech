@@ -454,3 +454,7 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 ### v7 熱門遊戲八張統一封面
 
 以兩張核可封面為美術基準。總監派④製作，design_scope 承作 Lion’s Crown、Golden Pharaoh；event_art 承作 Wild Harvest、Grand Roulette；中央代④承作 Ace Table、Ocean Reef，並承接②套入共用遊戲資料。本輪以既有角色原稿及核可 3D 封面為 ImageGen 參考，並用實際 Chromium 卡片檢查道具、素面背心和文字留白。遊戲對照見 [A9 實卡表](docs/art-requests/v7-a9-tubi-mascot-icons.md#v7-熱門遊戲八張實卡)。發布依使用者「好了就直接替換上去」指示。其他 A9 代表樣循原審件流程。
+
+### v7 大獎榜玩家欄改用十款圓頭小人
+
+使用者指定 MSN 小頭風格。中央交總監核派④與②由中央承辦，技能採 design-production-3d，以 Blender 幾何母版、雙色塑料與棚燈渲染十款原創頭像。首頁大獎榜與右欄大獎摘要使用同一玩家資料，現有八列各配置一款，另兩款已備妥。[製作與交付](docs/art-requests/v7-a10-tubi-costume-system.md#大獎榜玩家預設頭像改版)。編號 IMG1501–1510 為原稿，IMG1511–1520 為正式圖。
