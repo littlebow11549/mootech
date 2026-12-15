@@ -313,3 +313,90 @@ dialog.v7-drawer { transform: translateX(-16px); }
 @keyframes v7-sb-in { from { opacity: 0; transform: translateX(-8px); } }
 @keyframes v7-sb-flip { from { transform: scaleX(-1); } }
 @media (prefers-reduced-motion: reduce) { .ev-art img, .lift { transition: none; } .rv { opacity: 1; transform: none; } }
+
+/* ── Home lower half: chapters. A chapter opener (.chap) carries kicker + title + one action,
+   and gets extra space above it; blocks inside a chapter keep the base 32px rhythm. ── */
+.chap { margin-top: 16px; }
+@media (min-width: 861px) { .chap { margin-top: 28px; } }
+@media (min-width: 1101px) { #main[data-grid12] > .chap[data-span] { margin-top: 0; } }
+#main > .chap:first-child { margin-top: 0; }
+[data-section="vip-checkin-mall"]:not([hidden]) + [data-section="my-records"]:not([data-span]),
+[data-section="intro"]:not([hidden]) + [data-section="vendors"]:not([data-span]) { margin-top: -12px; }
+
+.sec-head { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
+.sec-head > :first-child { min-width: 0; flex: 1 1 auto; }
+.sec-kicker { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; line-height: 1.4; color: var(--gold-hi); }
+.sec-kicker::before { content: ''; width: 18px; height: 2px; flex: none; border-radius: 2px; background: var(--gold); }
+.sec-kicker-live::before { display: none; }
+:lang(th) .sec-kicker { letter-spacing: 0; }
+.sec-title { margin-top: 4px; font-size: clamp(20px, .8vw + 14px, 26px); font-weight: 900; line-height: 1.25; letter-spacing: -.01em; }
+.sec-title-sm { font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; }
+.sec-more { display: inline-flex; flex: none; align-items: center; gap: 2px; min-height: 40px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700; color: var(--text-mid); transition: color 120ms; }
+.sec-more:hover { color: var(--text); }
+.sec-more svg { transition: transform 160ms cubic-bezier(.23,1,.32,1); }
+.sec-more:active { color: var(--gold-hi); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .sec-more:hover svg { transform: translateX(3px); } }
+.sec-ctrl { display: flex; flex: none; gap: 6px; }
+.sec-ctrl .icon-btn { transition: color 120ms, border-color 120ms, background-color 120ms, transform 100ms cubic-bezier(.23,1,.32,1); }
+.sec-ctrl .icon-btn:hover:not(:disabled) { background: var(--bg-3); }
+.sec-ctrl .icon-btn:active:not(:disabled) { transform: scale(.94); }
+
+/* Horizontal snap scroller with arrow buttons (data-rail-step) at every breakpoint; focusable for arrow keys. */
+.hscroll { display: grid; grid-auto-flow: column; grid-auto-columns: var(--hs-w, 80%); gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius-lg); }
+.hscroll::-webkit-scrollbar { display: none; }
+.hscroll > * { scroll-snap-align: start; }
+.hscroll:focus-visible, .vd-viewport:focus-visible { outline-offset: 3px; }
+@media (max-width: 860px) { .hscroll { margin-inline: -12px; padding-inline: 12px; scroll-padding-inline: 12px; border-radius: 0; } }
+.hs-poker { --hs-w: 62%; }
+.hs-reviews { --hs-w: 84%; }
+@media (min-width: 861px) { .hs-poker { --hs-w: calc((100% - 36px) / 3.3); } .hs-reviews { --hs-w: calc((100% - 12px) / 2.15); } }
+@media (min-width: 1101px) { .hs-poker { --hs-w: clamp(220px, calc((100% - 48px) / 4.4), 300px); } .hs-reviews { --hs-w: clamp(300px, calc((100% - 24px) / 3.2), 420px); } }
+
+/* Member hub: VIP card gets the warm glow so the trio has one lead; records are one hairline strip. */
+.vip-card { background: radial-gradient(90% 120% at 0% 0%, var(--gold-glow), transparent 60%), var(--bg-1); border-color: var(--line-hi); }
+.rec-link { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; background: var(--bg-1); color: var(--text-mid); font-weight: 700; transition: background-color 120ms, color 120ms; }
+.rec-link:hover { background: var(--bg-2); color: var(--text); }
+.rec-link:active { background: var(--bg-3); }
+.rec-link:focus-visible { outline-offset: -2px; }
+
+/* Rewards Club: the observatory scene sits behind a scrim that keeps the copy column on solid ground. */
+.club-band { background: var(--bg-1); }
+.club-bg { position: absolute; inset: 0 0 auto 0; z-index: -2; width: 100%; height: 220px; object-fit: cover; object-position: 75% 40%; }
+.club-band::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0, transparent 90px, color-mix(in srgb, var(--bg-1) 80%, transparent) 160px, var(--bg-1) 220px); }
+.club-badge { filter: drop-shadow(0 8px 18px rgb(0 0 0 / .5)); }
+@media (min-width: 861px) {
+  .club-bg { inset: 0 0 0 auto; width: 72%; height: 100%; object-position: 100% 45%; }
+  .club-band::before { background: linear-gradient(90deg, var(--bg-1) 28%, color-mix(in srgb, var(--bg-1) 70%, transparent) 46%, transparent 72%); }
+}
+
+/* Feature bento: the lead card is a full-bleed photo with copy on a bottom scrim. */
+.feat-hero-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 400ms cubic-bezier(.23,1,.32,1); }
+.feat-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 20%, var(--img-dim) 60%, var(--img-fade)); }
+@media (min-width: 1101px) { .feat-hero::before { background: linear-gradient(90deg, var(--img-fade), var(--img-dim) 45%, transparent 80%); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .feat-hero:hover .feat-hero-img { transform: scale(1.03); } }
+
+/* Reviews */
+.quote-card { min-height: 220px; }
+
+/* Partner strip: low-weight monogram tiles on a slow marquee (pauses on hover, focus or the toggle). */
+.vd .sec-kicker { color: var(--text-dim); }
+.vd .sec-kicker::before { background: var(--line-hi); }
+.vd-viewport { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, black 6%, black 94%, transparent); mask: linear-gradient(90deg, transparent, black 6%, black 94%, transparent); }
+.vd-track { display: flex; width: max-content; animation: v7-marquee 90s linear infinite; }
+.vd-list { display: flex; gap: 8px; margin: 0; padding: 0 8px 0 0; list-style: none; }
+.vd-tile { display: grid; place-items: center; min-width: 64px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--text-dim); transition: color 160ms, border-color 160ms; }
+.vd-tile:hover { color: var(--text); border-color: var(--line-hi); }
+.vd:hover .vd-track, .vd:focus-within .vd-track, .vd[data-paused] .vd-track { animation-play-state: paused; }
+@keyframes v7-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .vd-track { width: auto; animation: none; }
+  .vd-list { flex-wrap: wrap; padding: 0; }
+  .vd-list[aria-hidden="true"], .vd-pause { display: none; }
+  .vd-viewport { -webkit-mask: none; mask: none; }
+  .feat-hero-img, .sec-more svg { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 860px) {
+  .vd-viewport { overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
+  .vd-list { flex-wrap: nowrap; }
+}
