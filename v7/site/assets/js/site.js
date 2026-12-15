@@ -681,7 +681,7 @@
     ['feat.f5t', 'feat.f5d', 'promotion.html', 'feat.learn', coverN('12')]
   ];
   var REVIEWS = [['reviews.r1', 'Sherry J.'], ['reviews.r2', 'Bashir B.'], ['reviews.r3', 'Kai S.'], ['reviews.r4', 'Carlita C.'], ['reviews.r5', 'Tim B.']];
-  var EXPLORE = [['explore.e1', 'assets/mock/live-01.webp'], ['explore.e2', 'assets/mock/live-02.webp'], ['explore.e3', 'assets/mock/live-04.webp'], ['explore.e4', 'assets/mock/live-05.webp'], ['explore.e5', coverN('07')], ['explore.e6', coverN('01')]];
+  var EXPLORE = [['explore.e1', 'assets/mock/live-01.webp'], ['explore.e2', 'assets/mock/live-02.webp'], ['explore.e3', 'assets/mock/live-04.webp'], ['explore.e4', 'assets/mock/live-05.webp'], ['explore.e5', coverN('10')], ['explore.e6', coverN('11')]];
   var AVATARS = ['glasses', 'peace', 'whistle', 'coins', 'surprise', 'wink', 'proud', 'crown'].map(function (n, i) { return IMG + 'tubi/cms_v7_IMG' + (1436 + i) + '_avatar-' + n + '.webp'; });
   var WINNERS = [
     ['Bryan F.', '$293,909', 'winners.casino', 'Live Blackjack - 777 Jackpot'],
