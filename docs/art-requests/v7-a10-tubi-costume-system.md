@@ -1,12 +1,23 @@
 # v7 A10｜兔比角色體系：活動插畫、獎池、頭像、登入、VIP
 
-- 狀態：**待認領（先交代表樣 2 張）**
+- 狀態：**④ 已接單，首批代表樣 0／2，待製作**
 - 開單：中央 2026-12-15；負責：④美術（交 GPT 生圖）；總監審方向；⑥品質驗收
 - 依據：[兔比角色體系](../modules/v7-redesign/TUBI_SYSTEM.md)；v7 現行版面與 `v7/site/assets/css/tokens.css`（墨藍 `#0A0E16`～`#1C2638`、金 `#F2B544`／`#FFD27A`）
 - 角色：[`brand/moo-rabbit/`](../../brand/moo-rabbit/README.md) 四視圖與 `personality.md`；背心依「去標誌」版
 - 生圖提示詞：[v7-prompt-pack.md](v7-prompt-pack.md)（風格聖經＋兔比鎖定＋每張提示）
 - 編號：**IMG1401～IMG1449**
 - 與 A9：A9 = 封面、分類圖示、功能圖示、空狀態；A10 = 插畫型位置。同一套渲染。
+
+## ④ 收單紀錄
+
+總監依 `fafbbbf3` 的需求與提示詞派④美術接單，由中央代辦，工作分支 `art/v7-a10-intake`。首批使用[素面背心設定板](https://github.com/mootech-asia/cms_system/blob/1ac9b4d/brand/moo-rabbit/01_character/turnaround-sheet.png)及[四分之三視角](https://github.com/mootech-asia/cms_system/blob/1ac9b4d/brand/moo-rabbit/01_character/views/02-three-quarter.png)。角色位於漂流宇宙中，保留鏡片、耳機與背心絎縫；衣片上不加字、圖標或勳章。VIP 道具可手持或固定在披風扣。
+
+| 首批 | 情境及交件自檢 |
+|---|---|
+| IMG1401 累積獎池 | 1200×1500 透明 PNG。撐牌的手有落點，指向獎池數字的手勢清楚。計數牌與數字由網頁提供。驗收時試壓至高 560 px、60 KB 以內。 |
+| IMG1402 聖誕星願 | 1600×1040 PNG。兔比在漂流船的觀景窗前捧星，臉受星光照亮。左側 55% 供標題與按鈕，上方 140 px 只有頭耳可越界，其他區域透明。試壓 1280×832 WebP、120 KB 以內。 |
+
+兩張都須在 390 px 手機與 1440 px 桌機的既有元件上檢查裁切、手勢落點及文字可讀性。首批經使用者認可後才排其餘 15 張。
 
 ## 禁止（上一版被退回的原因）
 

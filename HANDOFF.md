@@ -3,6 +3,10 @@
 
 # cms_system — Codex／Claude 交接
 
+## v7 A10 美術收單
+
+④ 已認領 [A10 兔比角色體系](docs/art-requests/v7-a10-tubi-costume-system.md)，共 17 張。首批為獎池 IMG1401 與聖誕星願 IMG1402，角色參考鎖定素面版 `1ac9b4d`。A9 仍依原單追蹤，五張代表樣通過使用者驗收 0／5。
+
 ## 2026-12-14｜Lucky Wheel 正式入口的兔比背心
 
 - 使用者提供 Skip 旁胸口仍有公司標的實景。總監指定④複用已審五份原圖，②／③由中央承辦入口套用與版本更新，⑥獨立驗收。依 event-workflow 追實際圖槽，依 character-motion-rabbit 核對四段全姿勢動畫。
