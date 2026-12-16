@@ -463,3 +463,9 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 - 分支 claude/relaxed-franklin-5lt8e5：A 7f9c3933、B 2734ae57 已合併；a45299ed 補登錄盤點截圖（assets check PASS）。未推 main（批次發布規則，v7.1 佇列 #1）。
 - C 階段⑥驗收：功能、token、焦點框、console 皆 PASS；退回 F1 熱門遊戲插畫／照片分段、F2 公告彈窗換 A10 圖、F3 btn-field 48 列正式變體＋頁尾觸控 44、F4 客服浮鈕遮擋（scroll-padding／底部預留）、F5 profit-loss 日期篩選、F7 返回鈕統一在 h1 前、F8 規格補充內容圖片例外、F9 簽到天數一致。F6 空狀態、F10 捕魚封面待美術。證據：scratchpad/ds-c/（容器暫存）。
 - 修正代理已依使用者指示停止，未產生任何改動。下一步：恢復後重派同一張修正單 → 中央重驗 → 佇列 #1 完成 → #2 活動頁兔比頂部（worktree-agent-a5cc3e5c24fc1c4aa／cedf2449，需改接新元件）。
+
+### 2026-12-16｜v7.1 設計系統驗收退回項修正並發布
+- f75c3efe：hot-games 分「Bet100 原創／真人・第三方」兩段；頁尾觸控 44；客服浮鈕避讓（scroll-padding、底部預留、焦點捲開、rail 84px）；profit-loss 日期篩選；返回鈕統一在 h1 前（9 頁）；簽到天數共用 CI_STREAK。
+- 中央重驗：10 頁 × 390／1440 登入，console／4xx／溢出 0；看過 hot-games 1440、lucky-wheel 390 截圖。
+- 另已上線：v7 分頁標題 CMS_Frontend_v7、左上 logo 縮小（fd48df8e）；規範頁 artifact https://claude.ai/artifact/8N5zWNJhbzUSFDy2ZpQdFs。
+- 待辦：F6 空狀態、F10 捕魚封面等美術；pill 與 nav-title 觸控高度待決；佇列 #2 活動頁兔比頂部（cedf2449，需改接新元件）。
