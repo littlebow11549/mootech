@@ -69,6 +69,11 @@
 @media (pointer: coarse) {
   .btn-sm { position: relative; }
   .btn-sm::after { content: ''; position: absolute; inset: -4px 0; }
+  .pill { position: relative; }
+  .pill::after { content: ''; position: absolute; inset: -5px 0; }
+  /* A scroll container clips overflow to its padding box, so give pill rows room for the extended hit area without moving them. */
+  .overflow-x-auto:has(> .pill) { padding-block: 5px !important; margin-block: -5px !important; }
+  .nav-title { min-height: 44px !important; }
 }
 
 .icon-btn {

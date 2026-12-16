@@ -475,3 +475,7 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 - 3485fee8（中央）：單欄時 fit() 從橫幅頂端計算高度，避免橫幅壓縮 H5 場景（390 iframe 696px、360 592px，原代理版為 520）。
 - 驗證：6 頁 × 360／390／1440／1920 zh、th390、en1440 錯誤／溢出 0（代理）；中央重量 3 頁 × 4 寬 iframe 高度與錯誤。
 - 未驗：ko、jade、未登入、側欄 mini、861–1100 單欄桌機；插畫上剩餘次數為 EVENTS 示意資料，與 iframe 內數字不一致。
+
+### 2026-12-16｜v7 觸控點擊範圍：篩選 pill 與側欄分組標題（v7.1 佇列 #5，只在工作分支）
+- components.css `@media (pointer: coarse)`：.pill ::after 上下各延伸 5px（可見仍 36）；含 pill 的 overflow-x 容器加 padding-block 5／margin-block -5，避免延伸區被捲動容器裁掉；.nav-title 觸控時 44。
+- 驗證：觸控模擬 390 六頁 pill 上緣外 4px、下緣外 3px 命中（約 44–45px）；抽屜 .nav-title 44；滑鼠 1440 維持 32；8 頁 × 390／1440 錯誤／溢出 0。
