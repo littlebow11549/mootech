@@ -220,7 +220,7 @@
     var names = { zh: '繁體中文', en: 'English', ko: '한국어', th: 'ไทย' };
     var skin = shownSkin || load('v7.skin', 'amber');
     return '<div class="flex min-h-full flex-col">' +
-      '<div data-sb-top class="flex items-center justify-between gap-2 pb-3"><div data-sb-full>' + logo('-my-1.5 -ml-1.5 h-[52px]') + '</div>' + (prefix === 'sb' ? sbToggle() : '') + '</div>' +
+      '<div data-sb-top class="flex items-center justify-between gap-2 pb-3"><div data-sb-full>' + logo('-my-1 -ml-1 h-10') + '</div>' + (prefix === 'sb' ? sbToggle() : '') + '</div>' +
       '<div data-wallet data-sb-full>' + walletCard() + '</div>' + sideCards() +
       '<nav data-i18n-aria="nav.main" aria-label="' + esc(t('nav.main')) + '">' + groups + '</nav>' +
       '<div class="mt-auto grid gap-1 border-t border-line pt-3.5">' +
@@ -244,7 +244,7 @@
       : '<button type="button" data-open-login class="btn btn-ghost">' + tx('auth.login') + '</button><button type="button" data-open-register class="btn btn-gold max-[420px]:hidden">' + tx('auth.register') + '</button>';
     return '<div class="flex h-full items-center gap-3 px-3 dt:px-6">' +
       '<button type="button" data-open-drawer class="icon-btn icon-btn-ghost -ml-1.5 dt:hidden" data-i18n-aria="nav.openMenu" aria-label="' + esc(t('nav.openMenu')) + '">' + icon('menu', 'size-5') + '</button>' +
-      '<div class="dt:hidden">' + logo('-my-1 -ml-1.5 h-10') + '</div>' +
+      '<div class="dt:hidden">' + logo('-my-0.5 -ml-1 h-8') + '</div>' +
       '<form action="hot-games.html" role="search" class="relative hidden max-w-[460px] flex-1 dt:block">' +
       '<span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-text-dim">' + icon('search', 'size-4') + '</span>' +
       '<input name="q" type="search" data-top-search value="' + esc(q) + '" data-i18n-placeholder="ui.search" placeholder="' + esc(t('ui.search')) + '" data-i18n-aria="ui.search" aria-label="' + esc(t('ui.search')) + '" class="field pl-10 pr-11" />' +
@@ -368,7 +368,7 @@
     var d = dialog('v7-login', 'm-auto max-h-[calc(100svh-32px)] w-[min(400px,calc(100vw-32px))] overflow-y-auto rounded-lg border border-line-hi bg-bg-1 p-0 text-text',
       '<div class="auth-art" aria-hidden="true"><img src="' + IMG + 'tubi/cms_v7_IMG1446_login-airlock.webp" alt="" width="1000" height="466" class="auth-art-bg" /><img src="' + IMG + 'tubi/cms_v7_IMG1444_login-welcome.webp" alt="" width="360" height="280" class="auth-art-tubi" /></div>' +
       '<form method="dialog" novalidate class="p-6" data-auth-mode="' + (reg ? 'register' : 'login') + '">' +
-      '<div class="mb-4 flex items-start justify-between gap-4"><div>' + logo('-ml-1.5 h-10') +
+      '<div class="mb-4 flex items-start justify-between gap-4"><div>' + logo('-ml-1 h-8') +
       '<h2 class="mt-2 text-h2" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</h2></div>' + closeBtn('-mr-2 -mt-2') + '</div>' +
       '<div class="seg mb-5" role="group" data-i18n-aria="auth.modeLabel" aria-label="' + esc(t('auth.modeLabel')) + '">' +
       '<button type="button" data-auth-switch="login" aria-pressed="' + !reg + '">' + tx('auth.login') + '</button>' +
