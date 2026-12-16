@@ -58,6 +58,8 @@
 
     'hot.kicker': { zh: '現正流行', en: 'Trending now', ko: '지금 인기', th: 'กำลังมาแรง' },
     'hot.sub': { zh: '全站玩家最愛，精選高回饋原創與授權電子遊戲。', en: 'Player favourites across the site: high-return originals and licensed slots.', ko: '전체 플레이어가 사랑하는 고환원 오리지널 및 라이선스 게임.', th: 'เกมโปรดของผู้เล่นทั้งเว็บ คัดสรรเกมต้นฉบับและเกมลิขสิทธิ์ที่ให้ผลตอบแทนสูง' },
+    'hot.secOrig': { zh: 'Bet100 原創', en: 'Bet100 Originals', ko: 'Bet100 오리지널', th: 'Bet100 ออริจินัล' },
+    'hot.secThird': { zh: '真人／第三方', en: 'Live & third-party', ko: '라이브／서드파티', th: 'คาสิโนสด / ค่ายพันธมิตร' },
     'hot.count': { zh: '共 {n} 款', en: '{n} games', ko: '{n}개 게임', th: '{n} เกม' },
     'hot.emptyTitle': { zh: '找不到符合「{q}」的遊戲', en: 'No games match “{q}”', ko: '“{q}”에 맞는 게임이 없습니다', th: 'ไม่พบเกมที่ตรงกับ “{q}”' },
     'hot.emptyBody': { zh: '換個關鍵字，或切回「全部」看所有遊戲。', en: 'Try another keyword, or switch back to All.', ko: '다른 검색어를 입력하거나 전체로 돌아가세요.', th: 'ลองใช้คำค้นอื่น หรือกลับไปที่ “ทั้งหมด”' },
@@ -376,7 +378,7 @@
     'vip.perks': { zh: 'VIP 權益', en: 'VIP perks', ko: 'VIP 혜택', th: 'สิทธิ์ VIP' },
     'vip.rebate': { zh: '領取返水', en: 'Claim rebate', ko: '리베이트 받기', th: 'รับเงินคืน' },
     'vip.progressAria': { zh: 'VIP 進度 64%', en: 'VIP progress 64%', ko: 'VIP 진행률 64%', th: 'ความคืบหน้า VIP 64%' },
-    'checkin.streak': { zh: '連續 4 天，第 7 天送 1 次卡包', en: '4-day streak. Day 7 gives 1 card pack.', ko: '4일 연속 출석, 7일차에 카드팩 1회 지급', th: 'เช็คอินต่อเนื่อง 4 วัน วันที่ 7 รับซองการ์ด 1 ครั้ง' },
+    'checkin.streak': { zh: '連續 {n} 天，第 7 天送 1 次卡包', en: '{n}-day streak. Day 7 gives 1 card pack.', ko: '{n}일 연속 출석, 7일차에 카드팩 1회 지급', th: 'เช็คอินต่อเนื่อง {n} วัน วันที่ 7 รับซองการ์ด 1 ครั้ง' },
     'checkin.today': { zh: '今日簽到', en: 'Check in today', ko: '오늘 출석', th: 'เช็คอินวันนี้' },
     'checkin.done': { zh: '今日已簽到', en: 'Checked in today', ko: '오늘 출석 완료', th: 'เช็คอินวันนี้แล้ว' },
     'checkin.pack': { zh: '卡包', en: 'Pack', ko: '카드팩', th: 'ซอง' },

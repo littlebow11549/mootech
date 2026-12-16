@@ -24,6 +24,8 @@
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
 
   /* ── 示意資料 ── */
+  /* 目前連續簽到天數（含今天）；簽到頁示意資料、右側欄與首頁卡片共用 */
+  var CI_STREAK = 4;
   var USER = { name: 'meqomcao', balance: 1284500, points: '0.00', turnover: '16,517.41', card: '**** **** **** 1234' };
   var GAMES = [
     { id: 'g02', name: "Lion's Crown", n: '02', img: IMG + 'games/cms_v7_IMG1314_game-cover-02.webp', cat: 'slot', rtp: '96.5' },
@@ -155,8 +157,8 @@
   var ME_PAGES = ['account.html', 'betting-record.html', 'deposit-record.html', 'withdrawal-record.html', 'withdrawal-detail.html', 'mall-record.html', 'profit-loss.html', 'account-record.html', 'personal-info.html', 'security.html', 'change-password.html', 'referral.html', 'withdrawal.html'];
 
   /* ── 外框 ── */
-  function logo(h) {
-    return '<a href="index.html" class="flex shrink-0 items-center"><img src="' + LOGO + '" alt="Bet100" width="314" height="104" class="' + h + ' w-auto" /></a>';
+  function logo(h, a) {
+    return '<a href="index.html" class="flex shrink-0 items-center' + (a ? ' ' + a : '') + '"><img src="' + LOGO + '" alt="Bet100" width="314" height="104" class="' + h + ' w-auto" /></a>';
   }
 
   function walletCard() {
@@ -244,7 +246,7 @@
       : '<button type="button" data-open-login class="btn btn-ghost">' + tx('auth.login') + '</button><button type="button" data-open-register class="btn btn-gold max-[420px]:hidden">' + tx('auth.register') + '</button>';
     return '<div class="flex h-full items-center gap-3 px-3 dt:px-6">' +
       '<button type="button" data-open-drawer class="icon-btn icon-btn-ghost -ml-1.5 dt:hidden" data-i18n-aria="nav.openMenu" aria-label="' + esc(t('nav.openMenu')) + '">' + icon('menu', 'size-5') + '</button>' +
-      '<div class="dt:hidden">' + logo('-my-0.5 -ml-1 h-8') + '</div>' +
+      '<div class="dt:hidden">' + logo('-my-0.5 -ml-1 h-8', 'min-h-11') + '</div>' +
       '<form action="hot-games.html" role="search" class="relative hidden max-w-[460px] flex-1 dt:block">' +
       '<span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-text-dim">' + icon('search', 'size-4') + '</span>' +
       '<input name="q" type="search" data-top-search value="' + esc(q) + '" data-i18n-placeholder="ui.search" placeholder="' + esc(t('ui.search')) + '" data-i18n-aria="ui.search" aria-label="' + esc(t('ui.search')) + '" class="field pl-10 pr-11" />' +
@@ -254,12 +256,12 @@
 
   function footer() {
     return '<div class="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line px-3 py-6 text-xs text-text-dim dt:px-6">' +
-      '<nav class="flex flex-wrap gap-x-4 gap-y-2" data-i18n-aria="footer.nav" aria-label="' + esc(t('footer.nav')) + '">' +
-      '<a class="inline-flex min-h-8 items-center hover:text-text" href="about.html">' + tx('about.title') + '</a>' +
-      '<a class="inline-flex min-h-8 items-center hover:text-text" href="referral.html">' + tx('nav.Referral') + '</a>' +
-      '<a class="inline-flex min-h-8 items-center hover:text-text" href="security.html">' + tx('sidebar.security') + '</a>' +
-      '<button type="button" data-cs class="inline-flex min-h-8 items-center border-0 bg-transparent p-0 hover:text-text">' + tx('notice.liveChat') + '</button>' +
-      '<a class="inline-flex min-h-8 items-center hover:text-text" href="../../index.html">' + tx('footer.hub') + '</a></nav>' +
+      '<nav class="flex flex-wrap gap-x-4" data-i18n-aria="footer.nav" aria-label="' + esc(t('footer.nav')) + '">' +
+      '<a class="inline-flex min-h-11 items-center hover:text-text" href="about.html">' + tx('about.title') + '</a>' +
+      '<a class="inline-flex min-h-11 items-center hover:text-text" href="referral.html">' + tx('nav.Referral') + '</a>' +
+      '<a class="inline-flex min-h-11 items-center hover:text-text" href="security.html">' + tx('sidebar.security') + '</a>' +
+      '<button type="button" data-cs class="inline-flex min-h-11 items-center border-0 bg-transparent p-0 hover:text-text">' + tx('notice.liveChat') + '</button>' +
+      '<a class="inline-flex min-h-11 items-center hover:text-text" href="../../index.html">' + tx('footer.hub') + '</a></nav>' +
       '<p>' + tx('footer.copy') + '</p></div>';
   }
 
@@ -284,7 +286,7 @@
       EVENTS.map(function (e) {
         return '<li><a href="' + e.href + '"><span class="ico">' + icon(e.ico, 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b><small class="num font-bold text-gold-hi">' + txn(e.left[0], e.left[1]) + '</small></span></a></li>';
       }).join('') +
-      '<li><a href="check-in.html"><span class="ico">' + icon('cal', 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="nav.Check-in">' + esc(t('nav.Check-in')) + '</b><small>' + tx('checkin.streak') + '</small></span></a></li></ul></section>';
+      '<li><a href="check-in.html"><span class="ico">' + icon('cal', 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="nav.Check-in">' + esc(t('nav.Check-in')) + '</b><small>' + txn('checkin.streak', CI_STREAK) + '</small></span></a></li></ul></section>';
     var wins = '<section class="rail-card"><h2>' + tx('home.bigWins') + '<span class="inline-flex items-center gap-1.5 text-xs font-bold text-live"><i class="size-2 rounded-full bg-live"></i>' + tx('home.realtime') + '</span></h2><ul class="rail-list">' +
       WINS.slice(0, 5).map(function (w) {
         var g = gameById(w.g);
@@ -566,6 +568,18 @@
       e.preventDefault();
       place(b.getBoundingClientRect().top + (e.key === 'ArrowUp' ? -24 : 24));
       save('v7.csY', String(b.getBoundingClientRect().top / window.innerHeight));
+    });
+    /* scroll-padding 只涵蓋浮鈕預設位置；拖曳後或焦點元素原本就在視窗內時，鍵盤焦點落在浮鈕底下需另外捲開 */
+    document.addEventListener('focusin', function (e) {
+      var el = e.target;
+      if (b.hidden || el === b || !el.getBoundingClientRect || el.closest('dialog, .cs-chat')) return;
+      requestAnimationFrame(function () {
+        if (document.activeElement !== el || !el.matches(':focus-visible')) return;
+        var f = b.getBoundingClientRect(), r = el.getBoundingClientRect();
+        if (r.height > window.innerHeight / 2 || r.right <= f.left || r.left >= f.right || r.bottom <= f.top || r.top >= f.bottom) return;
+        var below = f.top + f.height / 2 > window.innerHeight / 2;
+        window.scrollBy(0, below ? r.bottom - f.top + 8 : r.top - f.bottom - 8);
+      });
     });
   }
 
@@ -923,6 +937,8 @@
       }).join('');
     }
 
+    var sk = $('[data-streak]');
+    if (sk) { sk.setAttribute('data-i18n-n', CI_STREAK); sk.textContent = t('checkin.streak', { n: CI_STREAK }); }
     var wk = $('[data-week]');
     if (wk) {
       var dayRow = function () {
@@ -983,6 +999,7 @@
     var params = new URLSearchParams(location.search);
     var state = window.__v7hot || (window.__v7hot = { cat: ['slot', 'live'].indexOf(params.get('cat')) >= 0 ? params.get('cat') : 'all', q: params.get('q') || '', fav: false, limit: PAGE_SIZE });
     var more = $('[data-list-more]');
+    var origGrid = $('[data-hot-grid="orig"]'), thirdGrid = $('[data-hot-grid="third"]');
     var input = $('[data-game-search]');
     if (!again) input.value = state.q;
     function draw() {
@@ -991,8 +1008,10 @@
       var list = hotGames().filter(function (g) {
         return (state.cat === 'all' || g.cat === state.cat) && (!q || g.name.toLowerCase().indexOf(q) >= 0) && (!state.fav || fl.indexOf(g.id) >= 0);
       });
-      var shown = q ? list : list.slice(0, state.limit);
-      more.hidden = !!q || list.length <= state.limit;
+      var orig = list.filter(function (g) { return !g.mock; });
+      var third = list.filter(function (g) { return g.mock; });
+      var shown = q ? orig : orig.slice(0, state.limit);
+      more.hidden = !!q || orig.length <= state.limit;
       $$('[data-cat]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === state.cat)); });
       $('[data-fav-only]').setAttribute('aria-pressed', String(state.fav));
       var cnt = $('[data-count]');
@@ -1001,7 +1020,10 @@
       var empty = $('[data-empty]');
       grid.hidden = !list.length;
       empty.hidden = !!list.length;
-      grid.innerHTML = shown.map(function (g, i) { return gameCard(g, i < 6); }).join('');
+      origGrid.innerHTML = shown.map(function (g, i) { return gameCard(g, i < 6); }).join('');
+      thirdGrid.innerHTML = third.map(function (g) { return gameCard(g, false); }).join('');
+      $('[data-hot-sec="orig"]').hidden = !orig.length;
+      $('[data-hot-sec="third"]').hidden = !third.length;
       if (!list.length) {
         var favMode = state.fav && !q;
         $('[data-empty-title]').textContent = favMode ? t('hot.favEmpty') : t('hot.emptyTitle', { q: state.q });
@@ -1017,7 +1039,7 @@
       var first = state.limit;
       state.limit += PAGE_SIZE;
       draw();
-      var next = grid.children[first];
+      var next = origGrid.children[first];
       var b = next && next.querySelector('[data-play]');
       if (b) b.focus(); else more.focus();
     });
@@ -1390,13 +1412,17 @@
         { type: 'tx.payout', time: '2025-08-12 15:50', amt: 92500, bal: 999992500, no: 'TX99203', content: 'acctRecord.sportsPayout' },
         { type: 'tx.withdrawal', time: '2025-08-11 20:40', amt: -200000, bal: 999792500, no: 'TX99150', content: 'acctRecord.bankCardWithdrawal' }
       ] },
-    pl: { title: 'sidebar.profitLoss', date: null, filter: { key: 'record.gameType', field: 'type', opts: ['game.slot', 'game.live', 'game.sport', 'game.fish'] }, foot: true,
-      cols: [{ k: 'type', h: 'record.gameType', i18n: true }, { k: 'wl', h: 'record.totalWinLoss', signed: true }, { k: 'bet', h: 'record.betAmount', num: true }, { k: 'valid', h: 'record.validBet', num: true }, { k: 'pay', h: 'record.payoutAmount', num: true }, { k: 'rebate', h: 'record.rebate', num: true }],
+    pl: { title: 'sidebar.profitLoss', date: 'date', filter: { key: 'record.gameType', field: 'type', opts: ['game.slot', 'game.live', 'game.sport', 'game.fish'] }, foot: true,
+      cols: [{ k: 'date', h: 'record.date' }, { k: 'type', h: 'record.gameType', i18n: true }, { k: 'wl', h: 'record.totalWinLoss', signed: true }, { k: 'bet', h: 'record.betAmount', num: true }, { k: 'valid', h: 'record.validBet', num: true }, { k: 'pay', h: 'record.payoutAmount', num: true }, { k: 'rebate', h: 'record.rebate', num: true }],
       rows: [
-        { type: 'game.slot', wl: -58200, bet: 1240000, valid: 1180000, pay: 1181800, rebate: 5900 },
-        { type: 'game.live', wl: 112400, bet: 860000, valid: 860000, pay: 972400, rebate: 4300 },
-        { type: 'game.sport', wl: 41000, bet: 320000, valid: 310000, pay: 361000, rebate: 1550 },
-        { type: 'game.fish', wl: -9800, bet: 150000, valid: 148000, pay: 140200, rebate: 740 }
+        { date: '2025-08-12', type: 'game.slot', wl: -41700, bet: 640000, valid: 610000, pay: 598300, rebate: 3050 },
+        { date: '2025-08-12', type: 'game.live', wl: 88000, bet: 500000, valid: 500000, pay: 588000, rebate: 2500 },
+        { date: '2025-08-11', type: 'game.sport', wl: 45000, bet: 200000, valid: 195000, pay: 245000, rebate: 975 },
+        { date: '2025-08-11', type: 'game.fish', wl: -3800, bet: 90000, valid: 89000, pay: 86200, rebate: 445 },
+        { date: '2025-08-10', type: 'game.slot', wl: -16500, bet: 600000, valid: 570000, pay: 583500, rebate: 2850 },
+        { date: '2025-08-10', type: 'game.live', wl: 24400, bet: 360000, valid: 360000, pay: 384400, rebate: 1800 },
+        { date: '2025-08-09', type: 'game.sport', wl: -4000, bet: 120000, valid: 115000, pay: 116000, rebate: 575 },
+        { date: '2025-08-09', type: 'game.fish', wl: -6000, bet: 60000, valid: 59000, pay: 54000, rebate: 295 }
       ] },
     mall: { title: 'sidebar.mallRecord', views: [
       { tab: 'record.purchaseRecord', date: 'time',
@@ -1527,6 +1553,7 @@
         if (v.foot || cfg.foot) {
           foot = '<tfoot><tr>' + v.cols.map(function (c, ci) {
             if (ci === 0) return '<th scope="row" class="text-left" data-i18n="record.subtotal">' + esc(t('record.subtotal')) + '</th>';
+            if (!c.num && !c.signed) return '<td></td>';
             var s = rows.reduce(function (a, r) { return a + r[c.k]; }, 0);
             return '<td class="r">' + (c.signed ? signed(s) : fmt(s)) + '</td>';
           }).join('') + '</tr></tfoot>';
@@ -1910,7 +1937,7 @@
   }
 
   /* ── 每日簽到：月曆＋統計＋本月紀錄；示範歷史相對今天產生，登入後進頁自動簽到（沿用 v6） ── */
-  var CI_MISSED = [9, 24, 31, 32, 33];
+  var CI_MISSED = [CI_STREAK, 24, 31, 32, 33];
   function ciKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function ciAdd(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
   function ciReward(s) { var c = ((s - 1) % 7) + 1; return c === 7 ? 100 : c * 10; }
