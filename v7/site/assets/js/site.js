@@ -1917,8 +1917,8 @@
     var meta = $('[data-ev-meta]');
     if (!e || !meta) return;
     meta.innerHTML = (e.badge ? '<span class="badge w-fit ' + (e.badge === 'new' ? 'badge-new' : 'badge-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '') +
-      '<span class="num text-h3 text-gold-hi">' + txn(e.left[0], e.left[1]) + '</span>' +
-      '<span class="text-sm font-bold text-text-mid">' + (e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing')) + '</span>';
+      // Remaining chances live inside the H5 game (its own saved state), so the banner shows only the schedule.
+      '<span class="num text-h3 text-gold-hi">' + (e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing')) + '</span>';
   }
 
   /* ── 活動頁：沿用 v6 以 H5 寬 iframe 嵌入 event/，語系帶 ?lang=（活動只有 en／ko／th），高度填滿視窗 ── */
