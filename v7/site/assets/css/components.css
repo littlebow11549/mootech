@@ -107,11 +107,11 @@
 }
 .nav-link:hover { background: var(--bg-2); color: var(--text); }
 .nav-link { position: relative; }
-.nav-link[aria-current="page"] { background: linear-gradient(90deg, var(--gold-glow), var(--bg-2) 72%); color: var(--text); }
+.nav-link:is([aria-current="page"], [data-current]) { background: linear-gradient(90deg, var(--gold-glow), var(--bg-2) 72%); color: var(--text); }
 /* A straight bar inside the rounded item; an inset shadow would bend along the corner radius. */
-.nav-link[aria-current="page"]::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 3px; border-radius: 9999px; background: var(--gold); }
+.nav-link:is([aria-current="page"], [data-current])::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 3px; border-radius: 9999px; background: var(--gold); }
 .nav-link .ico { display: grid; place-items: center; width: 22px; height: 22px; flex: none; color: var(--text-dim); }
-.nav-link[aria-current="page"] .ico { color: var(--gold); }
+.nav-link:is([aria-current="page"], [data-current]) .ico { color: var(--gold); }
 .nav-link > :is(.badge, .tag) { margin-left: auto; }
 
 /* ── 徽章：高 22、fs-xs、r-sm。.tag／.st 是舊名，對應到同一元件（處理中 .st-wait = info） ── */
@@ -177,7 +177,7 @@
 .odd { min-height: 44px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--bg-2); display: grid; align-content: center; justify-items: center; line-height: 1.15; transition: border-color 120ms, background-color 120ms; }
 .odd:hover { border-color: var(--gold); }
 .odd[aria-pressed="true"] { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
-.odd[aria-pressed="true"] small { color: var(--gold-ink); }
+.odd[aria-pressed="true"] small { color: var(--gold-ink) !important; }
 
 /* ── 表單欄位：高 48、bg-0 內凹；聚焦 2px 金框；手機 16px 避免 iOS 聚焦放大 ── */
 .field {
@@ -264,8 +264,9 @@ dialog.v7-drawer { transform: translateX(-16px); }
   .v7-col > #v7-header { grid-column: 1 / -1; }
   .v7-col > #main { grid-column: 1; grid-row: 2; }
   .v7-col > #v7-footer { grid-column: 1; grid-row: 3; }
-  /* 底部 84px 讓出客服浮鈕（bottom 24 ＋ 高 52 ＋ 間距 8） */
-  #v7-rail { display: grid; grid-auto-rows: max-content; align-content: start; gap: 16px; grid-column: 2; grid-row: 2 / 4; position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); overflow-y: auto; padding: 24px 20px 84px; border-left: 1px solid var(--line); background: var(--bg-1); scrollbar-width: thin; }
+  /* 底部 84px（客服浮鈕 bottom 24 ＋ 高 52 ＋ 間距 8）用 border 而非 padding：border 在捲動區外，
+     任何捲動位置內容都不會進入浮鈕範圍；分隔線改用外陰影，才會畫滿含底部 border 的整個高度。 */
+  #v7-rail { display: grid; grid-auto-rows: max-content; align-content: start; gap: 16px; grid-column: 2; grid-row: 2 / 4; position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); overflow-y: auto; padding: 24px 20px 16px; border-bottom: 84px solid var(--bg-1); box-shadow: -1px 0 0 var(--line); background: var(--bg-1); scrollbar-width: thin; }
 }
 .rail-card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-2); padding: var(--pad-card); }
 .rail-card h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; font-size: var(--fs-h3); font-weight: var(--fw-head); line-height: var(--lh-h3); }
@@ -284,10 +285,16 @@ dialog.v7-drawer { transform: translateX(-16px); }
   :root[data-sb="mini"] #v7-sidebar .nav-title { display: none; }
   :root[data-sb="mini"] #v7-sidebar .nav-items.closed { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
   :root[data-sb="mini"] #v7-sidebar .nav-link { justify-content: center; gap: 0; padding: 0; }
-  :root[data-sb="mini"] #v7-sidebar .nav-link > span:not(.ico),
-  :root[data-sb="mini"] #v7-sidebar .nav-link > :is(.badge, .tag) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :root[data-sb="mini"] #v7-sidebar .nav-link > span:not(.ico, .badge) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* 徽章收成圖示右上角的小圓點，文字仍留在 DOM 給讀屏 */
+  :root[data-sb="mini"] #v7-sidebar .nav-link > .badge { position: absolute; top: calc(50% - 14px); left: calc(50% + 6px); width: 9px; height: 9px; min-height: 0; padding: 0; margin: 0;
+    border-radius: var(--r-full); font-size: 0; line-height: 0; color: transparent; overflow: hidden; box-shadow: 0 0 0 2px var(--bg-1); }
   :root[data-sb="mini"] #v7-sidebar .nav-link > svg { display: none; }
 }
+
+.sb-tip { position: fixed; z-index: 45; transform: translateY(-50%); padding: 6px 10px; border: 1px solid var(--line-hi); border-radius: var(--r-sm);
+  background: var(--bg-3); color: var(--text); font-size: var(--fs-sm); font-weight: 700; line-height: var(--lh-sm); white-space: nowrap; pointer-events: none; box-shadow: var(--sh-pop); }
+.sb-tip[hidden] { display: none; }
 
 /* ── 客服：浮動鈕（可上下拖曳）與對話視窗 ── */
 .cs-fab {
@@ -337,13 +344,37 @@ dialog.v7-drawer { transform: translateX(-16px); }
           mask: var(--ev-mask-round, var(--ev-mask)) 0 0 / 100% 100% no-repeat; }
 .ev-card.lift:hover .ev-art img, .ev-hero:hover .ev-art img { filter: brightness(1.06); }
 
+/* 卡片標題自然換行不截斷（活動卡預留兩行讓同列卡片對齊），balance 平均行長；韓文以詞為單位斷行 */
+.ev-title, .cat-name { text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+.ev-card .ev-title { min-height: 2lh; }
+:lang(ko) .ev-title, :lang(ko) .cat-name { word-break: keep-all; }
+/* 中文標題只靠 balance 仍會拆開詞（例：每／天），標題改為只在空白與標點斷行；過長時由 overflow-wrap 兜底 */
+:lang(zh) .ev-title { word-break: keep-all; }
+/* 首頁分類格四欄：窄手機縮字級，讓單一長字（Promotions、เซียนยิงปลา）不被硬切 */
+@media (max-width: 480px), (min-width: 861px) and (max-width: 1160px) { .cat-name { font-size: var(--fs-sm); line-height: var(--lh-sm); } }
+@media (max-width: 374px) { .cat-name { font-size: var(--fs-xs); line-height: var(--lh-xs); } }
+/* 獎池：右側保留兔比欄（--jp-lane），兔比以 grid area 為定位框、object-fit 置右下，
+   底邊對齊獎級小卡頂端，因此永遠不壓金額、副標、按鈕與小卡。
+   窄版（手機 <520、dt 861–1219）金額橫跨全寬，兔比只佔副標＋按鈕列右側；
+   寬版金額右側空間足夠時，兔比佔滿金額旁的整個高度（欄寬＝內寬扣金額寬，金額字寬上限取 8.1 倍 --fs-display）。 */
+.jp-hero { display: grid; grid-template-columns: minmax(0, 1fr) var(--jp-lane); grid-template-rows: auto auto auto auto 1fr auto; column-gap: 8px;
+  --jp-lane: clamp(88px, 30%, 150px); }
+.jp-hero > * { grid-column: 1 / -1; }
+.jp-hero > .jp-sub, .jp-hero > .jp-cta { grid-column: 1; }
+.jp-hero > .jp-sub { grid-row: 3; }
+.jp-hero > .jp-cta { grid-row: 4; }
+.jp-hero > .jp-tiers { grid-row: 6; }
 .jp-hero > :not(.jp-tubi) { position: relative; z-index: 1; }
-.jp-hero .jp-tubi { position: absolute; z-index: 0; right: -9%; bottom: 128px; height: 46%; width: auto; pointer-events: none;
+.jp-hero > .jp-tubi { position: absolute; z-index: 0; grid-column: 2; grid-row: 3 / 6; left: 0; top: 0;
+  width: calc(100% + var(--pad-panel)); height: calc(100% + var(--pad-panel)); object-fit: contain; object-position: right bottom; pointer-events: none;
+  -webkit-mask: linear-gradient(to top, transparent, var(--shade) 9%); mask: linear-gradient(to top, transparent, var(--shade) 9%);
   filter: drop-shadow(0 18px 30px color-mix(in srgb, var(--shade) 45%, transparent)); }
-/* 獎池副標：手機用次要字級＋較寬欄，避開兔比仍維持兩行 */
-.jp-sub { max-width: min(40ch, 62%); }
-@media (max-width: 860px) { .jp-sub { max-width: 68%; font-size: var(--fs-sm); line-height: var(--lh-sm); } }
-@media (min-width: 1024px) { .jp-hero .jp-tubi { right: -3%; bottom: 62px; height: 78%; } }
+.jp-sub { max-width: 40ch; }
+@media (max-width: 860px) { .jp-sub { font-size: var(--fs-sm); line-height: var(--lh-sm); } }
+@media (min-width: 520px) and (max-width: 860px), (min-width: 1220px) {
+  .jp-hero { --jp-lane: clamp(0px, 100% - 8.1 * var(--fs-display) - 8px, 220px); }
+  .jp-hero > .jp-tubi { grid-row: 1 / 6; top: calc(-1 * var(--pad-panel)); height: calc(100% + 2 * var(--pad-panel)); }
+}
 
 .tubi-avatar, .rail-list .tubi-avatar {
   width: 48px; height: 48px; flex: none; padding: 1px; border-radius: var(--r-sm);
@@ -377,11 +408,21 @@ dialog.v7-drawer { transform: translateX(-16px); }
   .ev-card.hero-promo { margin-top: 0; }
   .hero-promo-cap { left: 20px; bottom: 18px; }
 }
+/* 桌機窄欄（獎池卡撐高整列時）：標題移到插畫下方，插畫維持原比例，卡內空白由標題吸收 */
+.hero-promo { container: promo / inline-size; }
+@media (min-width: 861px) {
+  @container promo (max-width: 400px) {
+    .hero-promo .ev-art { aspect-ratio: auto; padding-top: 65%; }
+    .hero-promo .ev-art img { bottom: auto; height: auto; aspect-ratio: 1280 / 832; }
+    .hero-promo .hero-promo-cap { position: static; max-width: none; padding: 12px var(--pad-panel) 0; text-shadow: none; }
+  }
+}
 
 /* Event page top (A10-2). Phone / narrow: page-head, then the event art as a banner (ears over its
    top edge, meta over the art's dark left zone), then the 480px H5 iframe. Once .ev-page fits a side
    column next to the 30rem game, .ev-side becomes one card (art, title, rule line, actions) and the
-   frame column is padded by the art's ear band so the card and the game share one top line. */
+   frame column is padded by the art's ear band so the card and the game share one top line.
+   50.25rem = 300px side column + 24px gap + 30rem game; narrower side columns crop the art and wrap the title badly. */
 .ev-page { container: evp / inline-size; }
 .ev-layout { display: grid; gap: var(--gap-inner); align-items: start; }
 .ev-side { display: flex; flex-direction: column; gap: var(--gap-inner); width: 100%; max-width: 30rem; justify-self: center; min-width: 0; }
@@ -392,7 +433,7 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .ev-hero .hero-promo-cap { max-width: 56%; gap: 2px; }
 .ev-info { display: none; }
 @media (max-width: 860.98px) { .ev-frame { margin-inline: -12px; } }
-@container evp (min-width: 44rem) {
+@container evp (min-width: 50.25rem) {
   .ev-layout { grid-template-columns: minmax(0, 52rem) 30rem; justify-content: center; column-gap: 24px; }
   .ev-frame { margin-inline: 0; padding-top: calc(min(52rem, 100cqw - 30rem - 24px) * .0875); }
   .ev-side { max-width: none; justify-self: stretch; gap: 0; margin-top: 8.75%; border: 1px solid var(--line-hi); border-radius: var(--r-lg); background: var(--bg-1); }

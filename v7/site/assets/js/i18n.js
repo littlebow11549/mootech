@@ -17,7 +17,7 @@
     'cat.sport': { zh: '體育', en: 'Sports', ko: '스포츠', th: 'กีฬา' },
     'cat.fish': { zh: '捕魚達人', en: 'Fishing Master', ko: '낚시의 달인', th: 'เซียนยิงปลา' },
     'cat.mini': { zh: '小遊戲', en: 'Mini Games', ko: '미니 게임', th: 'มินิเกม' },
-    'cat.promo': { zh: '優惠活動', en: 'Promotions', ko: '프로모션', th: 'โปรโมชั่น' },
+    'cat.promo': { zh: '優惠活動', en: 'Promo\u00ADtions', ko: '프로모션', th: 'โปรโมชั่น' },
     'cat.event': { zh: '活動', en: 'Events', ko: '이벤트', th: 'กิจกรรม' },
 
     'auth.login': { zh: '登入', en: 'Log in', ko: '로그인', th: 'เข้าสู่ระบบ' },
@@ -30,7 +30,9 @@
     'auth.errUser': { zh: '請輸入帳號。', en: 'Enter your username.', ko: '아이디를 입력하세요.', th: 'กรุณากรอกชื่อผู้ใช้' },
     'auth.errPass': { zh: '請輸入密碼。', en: 'Enter your password.', ko: '비밀번호를 입력하세요.', th: 'กรุณากรอกรหัสผ่าน' },
     'auth.gateTitle': { zh: '登入後才能使用這一頁', en: 'Log in to use this page', ko: '로그인 후 이용할 수 있습니다', th: 'เข้าสู่ระบบเพื่อใช้หน้านี้' },
-    'auth.gateBody': { zh: '儲值與會員資料只對已登入的會員顯示。', en: 'Deposits and member details are only shown to logged-in members.', ko: '충전과 회원 정보는 로그인한 회원에게만 표시됩니다.', th: 'การเติมเงินและข้อมูลสมาชิกจะแสดงเฉพาะสมาชิกที่เข้าสู่ระบบแล้ว' },
+    'auth.gateBodyMoney': { zh: '儲值、提款與交易紀錄只對已登入的會員顯示。', en: 'Deposits, withdrawals and transaction records are only shown to logged-in members.', ko: '충전, 출금 및 거래 내역은 로그인한 회원에게만 표시됩니다.', th: 'การเติมเงิน การถอนเงิน และประวัติธุรกรรมจะแสดงเฉพาะสมาชิกที่เข้าสู่ระบบแล้ว' },
+    'auth.gateBodyMember': { zh: '個人資料與帳戶安全設定只對已登入的會員顯示。', en: 'Your profile and account security settings are only shown to logged-in members.', ko: '개인 정보와 계정 보안 설정은 로그인한 회원에게만 표시됩니다.', th: 'ข้อมูลส่วนตัวและการตั้งค่าความปลอดภัยของบัญชีจะแสดงเฉพาะสมาชิกที่เข้าสู่ระบบแล้ว' },
+    'auth.gateBodyActivity': { zh: '簽到獎勵、推薦成績與投注紀錄只對已登入的會員顯示。', en: 'Check-in rewards, referral results and betting records are only shown to logged-in members.', ko: '출석 보상, 추천 실적, 베팅 내역은 로그인한 회원에게만 표시됩니다.', th: 'รางวัลเช็กอิน ผลการแนะนำ และประวัติการเดิมพันจะแสดงเฉพาะสมาชิกที่เข้าสู่ระบบแล้ว' },
 
     'wallet.balance': { zh: '目前餘額', en: 'Current Balance', ko: '현재 잔액', th: 'ยอดเงินปัจจุบัน' },
     'ui.search': { zh: '搜尋遊戲', en: 'Search games', ko: '게임 검색', th: 'ค้นหาเกม' },
@@ -444,6 +446,7 @@
     'mall.nav': { zh: '商城', en: 'Mall', ko: '상점', th: 'ร้านค้า' },
     'mall.subtitle': { zh: '購買抽獎次數，開啟你的幸運抽獎。單次購買數量越多，額外獎勵越豐厚。', en: 'Buy draws and start your lucky draw. The more you buy at once, the richer the extra rewards.', ko: '뽑기 횟수를 구매하고 행운의 뽑기를 시작하세요. 한 번에 많이 구매할수록 추가 보상이 커집니다.', th: 'ซื้อสิทธิ์ลุ้นรางวัลแล้วเริ่มลุ้นรางวัล ยิ่งซื้อครั้งละมาก ยิ่งได้รางวัลพิเศษมากขึ้น' },
     'mall.remainingDraws': { zh: '剩餘抽獎次數', en: 'Remaining Draws', ko: '남은 뽑기 횟수', th: 'จำนวนลุ้นที่เหลือ' },
+    'mall.loginToView': { zh: '登入後查看次數', en: 'Log in to see your draws', ko: '로그인 후 횟수 확인', th: 'เข้าสู่ระบบเพื่อดูจำนวนสิทธิ์' },
     'mall.bonusBalance': { zh: '紅利餘額', en: 'Bonus Balance', ko: '보너스 잔액', th: 'ยอดโบนัส' },
     'mall.myRewards': { zh: '我的獎勵', en: 'My Rewards', ko: '내 보상', th: 'รางวัลของฉัน' },
     'mall.viewRecords': { zh: '查看紀錄與報表', en: 'View records and reports', ko: '기록 및 리포트 보기', th: 'ดูบันทึกและรายงาน' },

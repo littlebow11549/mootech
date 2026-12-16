@@ -132,8 +132,8 @@
     { id: 'sport', key: 'grp.sport', items: [
       { href: 'sport.html', key: 'nav.sportBet', ico: 'sport', tag: ['badge-live', '32'] }
     ] },
-    { id: 'event', key: 'grp.event', items: EVENTS.map(function (e) { return { href: e.href, key: e.key, ico: e.ico, tag: e.badge === 'new' ? ['badge-new', 'NEW'] : null }; })
-      .concat([{ href: 'check-in.html', key: 'nav.Check-in', ico: 'cal' }]) },
+    { id: 'event', key: 'grp.event', items: [{ href: 'events.html', key: 'events.all', ico: 'gift' }].concat(EVENTS.map(function (e) { return { href: e.href, key: e.key, ico: e.ico, tag: e.badge === 'new' ? ['badge-new', 'NEW'] : null }; })
+      .concat([{ href: 'check-in.html', key: 'nav.Check-in', ico: 'cal' }])) },
     { id: 'promo', key: 'grp.promo', items: [
       { href: 'promotion.html', key: 'cat.promo', ico: 'ticket' },
       { href: 'mall.html', key: 'nav.mall', ico: 'bag' }
@@ -151,7 +151,7 @@
       { href: 'referral.html', key: 'nav.Referral', ico: 'friends' }
     ] }
   ];
-  var ALIAS = { 'change-password.html': 'security.html', 'withdrawal-detail.html': 'withdrawal-record.html', 'deposit.html': '', 'withdrawal.html': '', 'events.html': '' };
+  var ALIAS = { 'change-password.html': 'security.html', 'withdrawal-detail.html': 'withdrawal-record.html', 'deposit.html': 'account.html', 'withdrawal.html': 'account.html' };
   var EVENT_PAGES = ['events.html', 'check-in.html'].concat(EVENTS.map(function (e) { return e.href; }));
   var navPage = ALIAS.hasOwnProperty(page) ? ALIAS[page] : page;
   var ME_PAGES = ['account.html', 'betting-record.html', 'deposit-record.html', 'withdrawal-record.html', 'withdrawal-detail.html', 'mall-record.html', 'profit-loss.html', 'account-record.html', 'personal-info.html', 'security.html', 'change-password.html', 'referral.html', 'withdrawal.html'];
@@ -205,9 +205,33 @@
     if (mini) document.documentElement.setAttribute('data-sb', 'mini'); else document.documentElement.removeAttribute('data-sb');
     $$('#v7-sidebar .nav-link').forEach(function (a) {
       var lab = a.querySelector('[data-i18n]');
-      if (mini && lab) a.setAttribute('title', lab.textContent); else a.removeAttribute('title');
+      var badge = a.querySelector('.badge');
+      a.removeAttribute('title');
+      if (mini && lab) a.setAttribute('aria-label', lab.textContent + (badge ? ' ' + badge.textContent : '')); else a.removeAttribute('aria-label');
     });
+    sbTip(null);
   }
+  /* 收合側欄的項目名稱提示：側欄本身 overflow-y:auto 會裁掉絕對定位的提示，所以掛在 body 以 fixed 定位 */
+  var tipEl = null;
+  function sbTip(a) {
+    if (!a) { if (tipEl) tipEl.hidden = true; return; }
+    if (!tipEl) { tipEl = document.createElement('div'); tipEl.className = 'sb-tip'; tipEl.setAttribute('aria-hidden', 'true'); document.body.appendChild(tipEl); }
+    var lab = a.querySelector('[data-i18n]');
+    tipEl.textContent = lab ? lab.textContent : a.textContent.trim();
+    var r = a.getBoundingClientRect();
+    tipEl.style.top = Math.round(r.top + r.height / 2) + 'px';
+    var side = a.closest('#v7-sidebar');
+    tipEl.style.left = Math.round((side ? side.getBoundingClientRect().right : r.right) + 6) + 'px';
+    tipEl.hidden = false;
+  }
+  function sbTipTarget(el) {
+    if (document.documentElement.getAttribute('data-sb') !== 'mini' || !matchMedia('(min-width: 861px)').matches) return null;
+    return el && el.closest ? el.closest('#v7-sidebar .nav-link') : null;
+  }
+  document.addEventListener('focusin', function (e) { var a = sbTipTarget(e.target); if (a && a.matches(':focus-visible')) sbTip(a); else sbTip(null); });
+  document.addEventListener('focusout', function () { sbTip(null); });
+  document.addEventListener('mouseover', function (e) { var a = sbTipTarget(e.target); if (a) sbTip(a); else if (tipEl && !tipEl.hidden && !sbTipTarget(document.activeElement)) sbTip(null); });
+  document.addEventListener('scroll', function () { sbTip(null); }, true);
 
   function sidebarInner(prefix) {
     var closed = loadJSON('v7.navClosed', []);
@@ -231,7 +255,7 @@
       '<span>' + names[loc] + '</span>' + icon('chev', 'ml-auto size-3.5 text-text-dim') + '</label>' +
       '<button type="button" data-skin-toggle aria-pressed="' + (skin === 'jade') + '" class="nav-link w-full border-0 bg-transparent text-left"><span class="ico">' + icon('swatch') + '</span>' +
       '<span class="sr-only" data-i18n="ui.skin">' + esc(t('ui.skin')) + '</span><span data-i18n="' + (skin === 'jade' ? 'skin.jade' : 'skin.amber') + '">' + esc(t(skin === 'jade' ? 'skin.jade' : 'skin.amber')) + '</span></button>' +
-      '<button type="button" data-cs class="nav-link w-full border-0 bg-transparent text-left"><span class="ico">' + icon('chat') + '</span>' + tx('notice.liveChat') + '</button>' +
+      '<button type="button" data-cs class="nav-link w-full border-0 bg-transparent text-left"' + (page === 'about.html' ? ' data-current' : '') + '><span class="ico">' + icon('chat') + '</span>' + tx('notice.liveChat') + '</button>' +
       '</div></div>';
   }
 
@@ -239,7 +263,7 @@
     var q = new URLSearchParams(location.search).get('q') || '';
     var right = authed()
       ? '<p class="num grid text-right text-xs text-text-dim max-sm:hidden">' + tx('wallet.points') + '<b class="text-sm text-text">' + USER.points + '</b></p>' +
-        '<a href="account.html" class="btn btn-dark num px-3 max-[420px]:px-2.5"><small class="text-xs font-semibold text-text-dim">₩</small>' + fmt(USER.balance) + '</a>' +
+        '<a href="account.html" class="btn btn-dark num px-3 max-[420px]:px-2.5"><small class="text-xs font-semibold text-text-mid">₩</small>' + fmt(USER.balance) + '</a>' +
         '<a class="btn btn-gold max-[420px]:px-3" href="deposit.html">' + tx('nav.deposit') + '</a>' +
         '<button type="button" class="icon-btn max-dt:hidden" data-bell data-i18n-aria="ui.notice" aria-label="' + esc(t('ui.notice')) + '">' + icon('bell') + '<i class="absolute right-2.5 top-2.5 size-[7px] rounded-full bg-live ring-2 ring-bg-2"></i></button>' +
         '<a href="account.html" class="icon-btn rounded-full border-line-hi bg-bg-3 font-extrabold text-gold-hi max-dt:hidden" data-i18n-aria="nav.account" aria-label="' + esc(t('nav.account')) + '">' + esc(USER.name.charAt(0).toUpperCase()) + '</a>'
@@ -284,7 +308,7 @@
       '<p class="num m-0 text-xs text-text-dim">' + tx('vip.next') + '</p></section>';
     var evs = '<section class="rail-card"><h2>' + tx('rail.myEvents') + '<a class="text-xs font-bold text-text-mid hover:text-text" href="events.html">' + tx('ui.viewAll') + '</a></h2><ul class="rail-list">' +
       EVENTS.map(function (e) {
-        return '<li><a href="' + e.href + '"><span class="ico">' + icon(e.ico, 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b><small class="num font-bold text-gold-hi">' + txn(e.left[0], e.left[1]) + '</small></span></a></li>';
+        return '<li><a href="' + e.href + '"><span class="ico">' + icon(e.ico, 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b><small class="num font-bold text-gold-hi">' + (authed() ? txn(e.left[0], e.left[1]) : evSchedule(e)) + '</small></span></a></li>';
       }).join('') +
       '<li><a href="check-in.html"><span class="ico">' + icon('cal', 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="nav.Check-in">' + esc(t('nav.Check-in')) + '</b><small>' + txn('checkin.streak', CI_STREAK) + '</small></span></a></li></ul></section>';
     var wins = '<section class="rail-card"><h2>' + tx('home.bigWins') + '<span class="inline-flex items-center gap-1.5 text-xs font-bold text-live"><i class="size-2 rounded-full bg-live"></i>' + tx('home.realtime') + '</span></h2><ul class="rail-list">' +
@@ -668,13 +692,15 @@
     });
   }
 
+  function evSchedule(e) { return e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing'); }
   function eventCard(e) {
     var badge = e.badge ? '<span class="badge absolute left-2 top-2 z-10 ' + (e.badge === 'new' ? 'badge-new' : 'badge-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '';
-    return '<a class="lift ev-card relative block rounded-lg border border-line bg-bg-1" href="' + e.href + '">' +
+    return '<a class="lift ev-card relative flex flex-col rounded-lg border border-line bg-bg-1" href="' + e.href + '">' +
       '<span class="ev-art"><img src="' + IMG + 'tubi/' + e.art + '" alt="" width="1280" height="832" loading="lazy" /></span>' + badge +
-      '<div class="p-(--pad-card) pt-2.5"><b class="block truncate" data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b>' +
-      '<div class="mt-1 flex items-center justify-between gap-2 text-xs text-text-dim"><span class="num font-extrabold text-gold-hi">' + txn(e.left[0], e.left[1]) + '</span>' +
-      (e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing')) + '</div></div></a>';
+      '<div class="flex flex-1 flex-col p-(--pad-card) pt-2.5"><b class="ev-title block" data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b>' +
+      '<div class="mt-auto flex items-center pt-1 justify-between gap-2 text-xs text-text-dim">' + (authed()
+        ? '<span class="num font-extrabold text-gold-hi">' + txn(e.left[0], e.left[1]) + '</span>' + evSchedule(e)
+        : '<span class="num font-extrabold text-gold-hi">' + evSchedule(e) + '</span>') + '</div></div></a>';
   }
 
   /* ── 首頁 ── */
@@ -856,13 +882,13 @@
         ['promotion.html', '1224_icon-promo-192', 'cat.promo', 'unit.offers', '8'], ['events.html', '1226_icon-event-192', 'cat.event', 'unit.events', '7']
       ];
       cats.innerHTML = C.map(function (c) {
-        return '<a class="card lift flex min-w-0 flex-col items-center gap-1.5 px-1.5 text-center font-bold text-text-mid hover:text-text" href="' + c[0] + '">' +
-          '<img src="' + ic(c[1]) + '" alt="" width="48" height="48" class="size-12" /><span class="max-w-full truncate" data-i18n="' + c[2] + '">' + esc(t(c[2])) + '</span>' +
-          '<small class="num text-xs font-semibold text-text-dim">' + txn(c[3], c[4]) + '</small></a>';
+        return '<a class="card lift flex min-w-0 flex-col items-center gap-1.5 px-1.5 text-center font-bold text-text-mid hover:text-text max-[480px]:px-1 dt:max-[1160px]:px-1" href="' + c[0] + '">' +
+          '<img src="' + ic(c[1]) + '" alt="" width="48" height="48" class="size-12" /><span class="cat-name max-w-full" data-i18n="' + c[2] + '">' + esc(t(c[2])) + '</span>' +
+          '<small class="num mt-auto text-xs font-semibold text-text-dim">' + txn(c[3], c[4]) + '</small></a>';
       }).join('');
     }
     var ev = $('[data-events]');
-    if (ev && !again) {
+    if (ev) {
       ev.innerHTML = EVENTS.map(eventCard).join('');
     }
     if (!again) { homeExtras(); initPopup(); }
@@ -1108,10 +1134,10 @@
       var label = m.key ? tx(m.key) : esc(m.label);
       return '<label class="relative block cursor-pointer">' +
         '<input type="radio" name="method" value="' + m.id + '" class="peer sr-only"' + (i === 0 ? ' checked' : '') + ' />' +
-        '<span class="card flex min-h-16 items-center gap-3 px-3 text-sm font-bold text-text-mid peer-checked:border-gold peer-checked:bg-bg-3 peer-checked:text-text peer-focus-visible:outline-2 peer-focus-visible:outline-gold-hi">' +
+        '<span class="card flex min-h-16 items-center gap-2 pl-3 pr-6 text-sm dt:gap-3 font-bold text-text-mid peer-checked:border-gold peer-checked:bg-bg-3 peer-checked:text-text peer-focus-visible:outline-2 peer-focus-visible:outline-gold-hi">' +
         '<img src="' + IMG + 'payment/' + m.img + '.webp" alt="" width="128" height="128" class="size-9" />' +
         '<span class="min-w-0"><span class="block text-xs font-semibold text-text-dim"><span data-i18n="dep.channel">' + esc(t('dep.channel')) + '</span> ' + 'ABCD'[i] + '</span>' + label + '</span></span>' +
-        '<span class="pointer-events-none absolute right-3 top-3 hidden size-4 rounded-full border-4 border-gold peer-checked:block" aria-hidden="true"></span></label>';
+        '<span class="pointer-events-none absolute right-2 top-2 hidden size-4 rounded-full border-4 border-gold peer-checked:block" aria-hidden="true"></span></label>';
     }).join('');
     var af = amountField(amt, $$('[data-chip]', form), 10000, 9000000, $('#dep-amount-err'));
     form.addEventListener('submit', function (e) {
@@ -1907,7 +1933,7 @@
   /* ── 活動總覽 ── */
   function initEvents(again) {
     var grid = $('[data-event-grid]');
-    if (!grid || again) return;
+    if (!grid) return;
     grid.innerHTML = EVENTS.map(eventCard).join('');
   }
 
@@ -2101,6 +2127,8 @@
   /* ── 商城：活動切換、方案圖、馬上抽連結由 event/shared/mall-products.js 處理；這裡只做獎項清單 dialog ── */
   var MALL_RARITY = { common: '', rare: 'badge-success', epic: 'badge-warn', legendary: 'badge-new' };
   function initMall(again) {
+    var ok = authed(), left = $('[data-mall-left]'), anon = $('[data-mall-left-anon]');
+    if (left && anon) { left.hidden = !ok; anon.hidden = ok; }
     var btn = $('[data-mall-prizes]');
     if (!btn || again) return;
     btn.addEventListener('click', function () {
