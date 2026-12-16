@@ -469,3 +469,9 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 - 中央重驗：10 頁 × 390／1440 登入，console／4xx／溢出 0；看過 hot-games 1440、lucky-wheel 390 截圖。
 - 另已上線：v7 分頁標題 CMS_Frontend_v7、左上 logo 縮小（fd48df8e）；規範頁 artifact https://claude.ai/artifact/8N5zWNJhbzUSFDy2ZpQdFs。
 - 待辦：F6 空狀態、F10 捕魚封面等美術；pill 與 nav-title 觸控高度待決；佇列 #2 活動頁兔比頂部（cedf2449，需改接新元件）。
+
+### 2026-12-16｜v7 六個活動頁頂部兔比插畫（A10-2）發布
+- af099121（代理）：手機 page-head 下方兔比橫幅（耳朵越框、剩餘次數／期間疊左側）；桌機 container query 兩欄（左卡插畫＋h1＋說明＋全部活動／進入商城，右欄 H5）。新增 evp.rule* 四語。
+- 3485fee8（中央）：單欄時 fit() 從橫幅頂端計算高度，避免橫幅壓縮 H5 場景（390 iframe 696px、360 592px，原代理版為 520）。
+- 驗證：6 頁 × 360／390／1440／1920 zh、th390、en1440 錯誤／溢出 0（代理）；中央重量 3 頁 × 4 寬 iframe 高度與錯誤。
+- 未驗：ko、jade、未登入、側欄 mini、861–1100 單欄桌機；插畫上剩餘次數為 EVENTS 示意資料，與 iframe 內數字不一致。
