@@ -825,7 +825,7 @@
     root = root || document;
     document.documentElement.lang = HTML_LANG[current()];
     var title = document.querySelector('title[data-i18n-title]');
-    if (title) document.title = t(title.getAttribute('data-i18n-title')) + '｜' + t('brand.name');
+    if (title) document.title = brand || 'CMS_Frontend_v7';
     root.querySelectorAll('[data-i18n]').forEach(function (el) { var n = el.getAttribute('data-i18n-n'); el.textContent = t(el.getAttribute('data-i18n'), n == null ? null : { n: n }); });
     root.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder'))); });
     root.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
