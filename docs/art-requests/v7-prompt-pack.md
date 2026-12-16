@@ -72,6 +72,21 @@ sparkles bursts up behind him with motion blur, warm gold glow from below lighti
 Transparent background, character and coins only, bottom of the canvas cut straight.
 ```
 
+### IMG1452｜累積獎池 v2（完整場景 PNG 1600×1000，取代 IMG1401）
+```
+The jackpot moment. Inside Tubi's drifting-space vault, a huge round vault door on the right has
+just blasted open; a geyser of gold coins and warm light beams erupts out of it. Tubi stands on a
+spilling mountain of gold coins in the right 45% of the frame, seen from a slightly low hero angle,
+full body to the knees, never cut by the frame edge. One paw thrusts a giant glowing gold coin high
+above his head, the other paw points left toward empty space where the website will place the
+jackpot number. Mouth open in a triumphant laugh, eyebrows up, sunglasses reflecting the gold.
+Foreground: three or four large out-of-focus gold coins flying toward the camera. Background: dark
+vault hull, a porthole full of stars, volumetric god rays. The left 55% stays dark, calm and low
+detail (deep navy shadow with faint distant coin sparkle) for website text. Lighting rig as in the
+style bible: warm gold key from upper left, cool blue rim from behind right, gold bounce light from
+the coin pile under his chin.
+```
+
 ### IMG1402～1407｜六個活動主插畫（1600×1040，上方 140 px 透明，左側 55% 暗且安靜）
 共用尾句：
 ```

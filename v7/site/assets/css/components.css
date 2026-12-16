@@ -106,7 +106,10 @@
   color: var(--text-mid); font-size: var(--fs-body); font-weight: 600; line-height: var(--lh-sm); transition: background-color 120ms, color 120ms;
 }
 .nav-link:hover { background: var(--bg-2); color: var(--text); }
-.nav-link[aria-current="page"] { background: var(--bg-2); color: var(--text); box-shadow: inset 3px 0 0 var(--gold); }
+.nav-link { position: relative; }
+.nav-link[aria-current="page"] { background: linear-gradient(90deg, var(--gold-glow), var(--bg-2) 72%); color: var(--text); }
+/* A straight bar inside the rounded item; an inset shadow would bend along the corner radius. */
+.nav-link[aria-current="page"]::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 3px; border-radius: 9999px; background: var(--gold); }
 .nav-link .ico { display: grid; place-items: center; width: 22px; height: 22px; flex: none; color: var(--text-dim); }
 .nav-link[aria-current="page"] .ico { color: var(--gold); }
 .nav-link > :is(.badge, .tag) { margin-left: auto; }
