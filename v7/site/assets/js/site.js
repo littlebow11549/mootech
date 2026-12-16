@@ -1911,10 +1911,21 @@
     grid.innerHTML = EVENTS.map(eventCard).join('');
   }
 
+  /* 活動頁頂：剩餘次數／截止日與 NEW／HOT 取自 EVENTS，與首頁活動卡同一份資料 */
+  function eventHero() {
+    var e = EVENTS.filter(function (x) { return x.href === page; })[0];
+    var meta = $('[data-ev-meta]');
+    if (!e || !meta) return;
+    meta.innerHTML = (e.badge ? '<span class="badge w-fit ' + (e.badge === 'new' ? 'badge-new' : 'badge-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '') +
+      '<span class="num text-h3 text-gold-hi">' + txn(e.left[0], e.left[1]) + '</span>' +
+      '<span class="text-sm font-bold text-text-mid">' + (e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing')) + '</span>';
+  }
+
   /* ── 活動頁：沿用 v6 以 H5 寬 iframe 嵌入 event/，語系帶 ?lang=（活動只有 en／ko／th），高度填滿視窗 ── */
   function initEventFrame(again) {
     var frame = document.getElementById('luckyWheelFrame');
     if (!frame || again) return;
+    eventHero();
     var base = frame.getAttribute('data-src');
     function lang() { var l = I.current(); return l === 'ko' || l === 'th' ? l : 'en'; }
     function load() {

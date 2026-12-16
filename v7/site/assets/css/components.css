@@ -324,9 +324,10 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .ev-card { margin-top: 8.75%; }
 .ev-art { position: relative; display: block; margin-top: -8.75%; aspect-ratio: 1280 / 832; }
 .ev-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 832' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1280v832H0z' fill='none'/%3E%3Crect width='1280' height='112'/%3E%3Crect y='112' width='1280' height='720' rx='52'/%3E%3Crect y='300' width='1280' height='532'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 832' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1280v832H0z' fill='none'/%3E%3Crect width='1280' height='112'/%3E%3Crect y='112' width='1280' height='720' rx='52'/%3E%3Crect y='300' width='1280' height='532'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
-.ev-card.lift:hover .ev-art img { filter: brightness(1.06); }
+  --ev-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 832' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1280v832H0z' fill='none'/%3E%3Crect width='1280' height='112'/%3E%3Crect y='112' width='1280' height='720' rx='52'/%3E%3Crect y='300' width='1280' height='532'/%3E%3C/svg%3E");
+  -webkit-mask: var(--ev-mask-round, var(--ev-mask)) 0 0 / 100% 100% no-repeat;
+          mask: var(--ev-mask-round, var(--ev-mask)) 0 0 / 100% 100% no-repeat; }
+.ev-card.lift:hover .ev-art img, .ev-hero:hover .ev-art img { filter: brightness(1.06); }
 
 .jp-hero > :not(.jp-tubi) { position: relative; z-index: 1; }
 .jp-hero .jp-tubi { position: absolute; z-index: 0; right: -9%; bottom: 128px; height: 46%; width: auto; pointer-events: none;
@@ -369,10 +370,37 @@ dialog.v7-drawer { transform: translateX(-16px); }
   .hero-promo-cap { left: 20px; bottom: 18px; }
 }
 
+/* Event page top (A10-2). Phone / narrow: page-head, then the event art as a banner (ears over its
+   top edge, meta over the art's dark left zone), then the 480px H5 iframe. Once .ev-page fits a side
+   column next to the 30rem game, .ev-side becomes one card (art, title, rule line, actions) and the
+   frame column is padded by the art's ear band so the card and the game share one top line. */
+.ev-page { container: evp / inline-size; }
+.ev-layout { display: grid; gap: var(--gap-inner); align-items: start; }
+.ev-side { display: flex; flex-direction: column; gap: var(--gap-inner); width: 100%; max-width: 30rem; justify-self: center; min-width: 0; }
+.ev-hero { position: relative; border: 1px solid var(--line-hi); border-radius: var(--r-lg); background: var(--bg-1);
+  --ev-mask-round: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 832' preserveAspectRatio='none'%3E%3Crect width='1280' height='112'/%3E%3Crect y='112' width='1280' height='720' rx='52'/%3E%3C/svg%3E"); }
+.ev-hero .ev-art::after { content: ""; position: absolute; inset: 13.4615% 0 0; border-radius: 4.0625% / 7.2222%; pointer-events: none;
+  background: linear-gradient(90deg, var(--img-fade), var(--img-dim) 28%, transparent 58%); }
+.ev-hero .hero-promo-cap { max-width: 56%; gap: 2px; }
+.ev-info { display: none; }
+@media (max-width: 860.98px) { .ev-frame { margin-inline: -12px; } }
+@container evp (min-width: 44rem) {
+  .ev-layout { grid-template-columns: minmax(0, 52rem) 30rem; justify-content: center; column-gap: 24px; }
+  .ev-frame { margin-inline: 0; padding-top: calc(min(52rem, 100cqw - 30rem - 24px) * .0875); }
+  .ev-side { max-width: none; justify-self: stretch; gap: 0; margin-top: 8.75%; border: 1px solid var(--line-hi); border-radius: var(--r-lg); background: var(--bg-1); }
+  .ev-hero { order: -1; margin-top: 0; border: 0; border-radius: 0; background: none; --ev-mask-round: initial; }
+  .ev-hero .ev-art::after { border-radius: 4.0625% 4.0625% 0 0 / 7.2222% 7.2222% 0 0; }
+  .ev-hero .hero-promo-cap { left: 20px; bottom: 18px; }
+  .ev-head { padding: 16px 20px 0; }
+  .ev-head-back { display: none; }
+  .ev-info { display: grid; gap: 16px; padding: 6px 20px 20px; }
+  .ev-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+}
+
 /* Interaction layer */
-.ev-art img { transition: transform 260ms cubic-bezier(.23,1,.32,1), filter 200ms; transform-origin: 60% 100%; }
+.ev-art img, .ev-hero .ev-art::after { transition: transform 260ms cubic-bezier(.23,1,.32,1), filter 200ms; transform-origin: 60% 100%; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .ev-card.lift:hover .ev-art img { transform: translateY(-4px) scale(1.02); }
+  .ev-card.lift:hover .ev-art img, .ev-hero:hover .ev-art img, .ev-hero:hover .ev-art::after { transform: translateY(-4px) scale(1.02); }
   .lift:hover img[src*="icon-"] { transform: translateY(-3px) rotate(-4deg); }
   .rail-list a:hover img, .tubi-avatar:hover { transform: scale(1.06); }
 }
@@ -396,7 +424,7 @@ dialog.v7-drawer { transform: translateX(-16px); }
 }
 @keyframes v7-sb-in { from { opacity: 0; transform: translateX(-8px); } }
 @keyframes v7-sb-flip { from { transform: scaleX(-1); } }
-@media (prefers-reduced-motion: reduce) { .ev-art img, .lift { transition: none; } .rv { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ev-art img, .ev-hero .ev-art::after, .lift { transition: none; } .rv { opacity: 1; transform: none; } }
 
 /* ── 首頁章節：#main 的列距就是 --gap-chapter；緊接在前一章節之後的延伸區塊（紀錄條、合作廠商）收成章節內距。 ── */
 [data-section="vip-checkin-mall"]:not([hidden]) + [data-section="my-records"]:not([data-span]),
