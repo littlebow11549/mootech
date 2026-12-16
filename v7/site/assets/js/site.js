@@ -1938,6 +1938,9 @@
       var tb = document.getElementById('v7-tabbar');
       var bottom = tb && tb.offsetHeight && getComputedStyle(tb).display !== 'none' ? tb.offsetHeight : 0;
       var top = frame.getBoundingClientRect().top + window.pageYOffset;
+      // Stacked layout: size the game as if it started where the hero banner starts, so the banner does not shrink the H5 scene.
+      var side = document.querySelector('.ev-side');
+      if (side) { var sr = side.getBoundingClientRect(); if (sr.bottom <= frame.getBoundingClientRect().top + 1) top = sr.top + window.pageYOffset; }
       frame.style.height = Math.max(520, window.innerHeight - top - bottom - 12) + 'px';
     }
     load();
