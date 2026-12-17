@@ -20,9 +20,9 @@
     { id: 'th', label: 'ไทย' }
   ];
   var SKINS = [
-    { id: 'amber', label: '琥珀', desc: '金系主強調（預設）' },
-    { id: 'jade', label: '翡翠', desc: '翡翠綠系主強調' },
-    { id: 'amethyst', label: '紫晶', desc: '紫晶紫系主強調' }
+    { id: 'amethyst', label: '紫晶', desc: '紫黑底＋紫色主強調（預設）' },
+    { id: 'amber', label: '琥珀', desc: '金系主強調' },
+    { id: 'jade', label: '翡翠', desc: '翡翠綠系主強調' }
   ];
   /* 順序＝首頁 index.html 的 [data-section] 預設順序 */
   var SECTIONS = [
@@ -97,7 +97,7 @@
       layout: normLayout(getJSON(K.layout)),
       sitename: get(K.sitename) || '',
       locales: normLocales(getJSON(K.locales)),
-      skin: SKINS.some(function (s) { return s.id === skin; }) ? skin : 'amber'
+      skin: SKINS.some(function (s) { return s.id === skin; }) ? skin : 'amethyst'
     };
   }
   function isApplied() { return [K.sections, K.layout, K.sitename, K.locales, K.skin].some(function (k) { return get(k) != null; }); }
