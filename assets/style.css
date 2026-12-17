@@ -5,8 +5,8 @@ body { margin: 0; background: var(--bg-0); color: var(--text); }
 
 .hub-bar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg-0) 88%, transparent); backdrop-filter: blur(10px); }
 .hub-bar-in { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+.hub-brand-logo { display: block; width: auto; height: 32px; }
 .hub-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: var(--fw-head); font-size: var(--fs-h3); }
-.hub-brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--gold); color: var(--gold-ink); font-weight: var(--fw-display); box-shadow: 0 1px 0 var(--hi-gold) inset, 0 -2px 0 var(--lo-gold) inset; }
 
 
 .hub-chapter { margin-top: var(--gap-chapter); }
@@ -66,3 +66,4 @@ body { margin: 0; background: var(--bg-0); color: var(--text); }
   .hub-card, .hub-shot img, .hub-archive-chev { transition: none; }
   .hub-card:hover, .hub-card:hover .hub-shot img { transform: none; }
 }
+
