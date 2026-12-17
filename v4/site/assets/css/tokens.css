@@ -82,6 +82,14 @@
   --tabbar-h: 64px;
 }
 
+:root[data-skin="amethyst"] {
+  --gold: #B98CFF;
+  --gold-hi: #D9C2FF;
+  --gold-deep: #5B3A99;
+  --gold-ink: #160A2B;
+  --gold-glow: #2A1A45;
+}
+
 :root[data-skin="jade"] {
   --gold: #4FC79A;
   --gold-hi: #A9EBCF;

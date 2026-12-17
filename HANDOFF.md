@@ -506,3 +506,9 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 - 驗證：1440／390 截圖、0 錯誤、無橫向捲動、封存區預設收合可展開。
 - 主視覺區已移除（使用者「不用這一塊」，已上線）。
 - 頂部 GitHub 按鈕移除、左上改 Bet100 logo（已上線）。使用者指示之後改好就推上正式、不用再問，已寫入 CLAUDE.md。
+
+### 2026-12-17｜v4 第三個 skin「紫晶」＋中文改隱藏快捷鍵（改好就推）
+- tokens.css 新增 :root[data-skin="amethyst"]（覆寫 gold 系 token，win 維持綠）；site.js 換膚鈕改為琥珀→翡翠→紫晶循環，32 頁首段 inline 腳本與 studio 皆支援三個 skin，studio 外觀改三欄。
+- 中文比照 v1.5～v3：不在前台語言選單，Ctrl+Alt+L（Mac Control+Option+L）切換中文預覽，旗標存 sessionStorage `cms-zh-preview`（與其他版本共用），選其他語言即關閉；預設語言改英文；studio 可見語言只剩 en／ko／th。
+- v4 i18n.js／site.js／tailwind.css／studio.js 加版本參數 20261217-skin。CLAUDE.md 新增「至少三個 skin」規則。
+- 驗證：換膚三段循環與重載保留、mall／betting-record／christmas-star／首頁紫晶截圖、手機 390、studio 三選一並即時套到預覽；語言預設 en、選單無中文、Ctrl+Alt+L 後 zh 並跨頁保留、選 ko 後關閉預覽、舊存 zh 落回 en；0 錯誤。

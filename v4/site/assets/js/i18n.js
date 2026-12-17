@@ -39,6 +39,7 @@
     'ui.lang': { zh: '語言', en: 'Language', ko: '언어', th: 'ภาษา' },
     'ui.skin': { zh: '換膚', en: 'Theme', ko: '테마', th: 'ธีม' },
     'skin.amber': { zh: '琥珀', en: 'Amber', ko: '앰버', th: 'อำพัน' },
+    'skin.amethyst': { zh: '紫晶', en: 'Amethyst', ko: '자수정', th: 'อเมทิสต์' },
     'skin.jade': { zh: '翡翠', en: 'Jade', ko: '비취', th: 'หยก' },
     'ui.skip': { zh: '跳到主要內容', en: 'Skip to content', ko: '본문으로 건너뛰기', th: 'ข้ามไปยังเนื้อหาหลัก' },
     'ui.close': { zh: '關閉', en: 'Close', ko: '닫기', th: 'ปิด' },
@@ -807,20 +808,34 @@
   var BRAND_KEY = 'v7.studio.sitename';
   var mem = null;
 
+  /* 中文不在前台語言選單內，和 v1.5～v3 相同：編輯者按 Ctrl+Alt+L（Mac 為 Control+Option+L）切換中文預覽。
+     旗標只存 sessionStorage（關掉分頁即失效，key 與其他版本共用），焦點在輸入框時不觸發，避免 AltGr 打字誤切。 */
+  var PUBLIC = ['en', 'ko', 'th'];
+  var ZH_PREVIEW_KEY = 'cms-zh-preview';
+  function zhPreviewOn() { try { return sessionStorage.getItem(ZH_PREVIEW_KEY) === '1'; } catch (e) { return false; } }
+  function setZhPreview(on) { try { if (on) sessionStorage.setItem(ZH_PREVIEW_KEY, '1'); else sessionStorage.removeItem(ZH_PREVIEW_KEY); } catch (e) { /* 寫不進去時只影響本頁 */ } }
+  document.addEventListener('keydown', function (e) {
+    if (!e.ctrlKey || !e.altKey || e.metaKey || e.shiftKey || e.code !== 'KeyL') return;
+    var el = e.target;
+    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+    e.preventDefault();
+    setZhPreview(!zhPreviewOn());
+    location.reload();
+  });
   function norm(ids) {
-    var f = Array.isArray(ids) ? LOCALES.filter(function (l) { return ids.indexOf(l) >= 0; }) : [];
-    return f.length ? f : LOCALES.slice();
+    var f = Array.isArray(ids) ? PUBLIC.filter(function (l) { return ids.indexOf(l) >= 0; }) : [];
+    return f.length ? f : PUBLIC.slice();
   }
   var vis;
-  try { vis = norm(JSON.parse(localStorage.getItem(VIS_KEY))); } catch (e) { vis = LOCALES.slice(); }
+  try { vis = norm(JSON.parse(localStorage.getItem(VIS_KEY))); } catch (e) { vis = PUBLIC.slice(); }
   var brand = null;
   try { brand = localStorage.getItem(BRAND_KEY) || null; } catch (e) { brand = null; }
 
   function current() {
+    if (zhPreviewOn()) return 'zh';
     var v = mem;
     if (!v) { try { v = localStorage.getItem(KEY); } catch (e) { v = null; } }
-    if (LOCALES.indexOf(v) < 0) v = 'zh';
-    if (vis.indexOf(v) < 0) v = vis.indexOf('zh') >= 0 ? 'zh' : vis.indexOf('en') >= 0 ? 'en' : vis[0];
+    if (vis.indexOf(v) < 0) v = vis.indexOf('en') >= 0 ? 'en' : vis[0];
     return v;
   }
   function t(key, vars) {
@@ -840,7 +855,9 @@
     root.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
   }
   function set(loc) {
+    if (loc === 'zh' && zhPreviewOn()) return;
     if (vis.indexOf(loc) < 0) return;
+    setZhPreview(false);
     mem = loc;
     try { localStorage.setItem(KEY, loc); } catch (e) { /* 私密模式等情況寫不進去時，只影響本頁 */ }
     apply();
@@ -853,5 +870,5 @@
     return before !== current();
   }
   function setBrand(name) { brand = name || null; }
-  window.V7I18N = { t: t, apply: apply, set: set, current: current, locales: LOCALES, visible: function () { return vis.slice(); }, setVisible: setVisible, setBrand: setBrand };
+  window.V7I18N = { t: t, apply: apply, set: set, current: current, locales: LOCALES, visible: function () { return zhPreviewOn() ? ['zh'].concat(vis) : vis.slice(); }, setVisible: setVisible, setBrand: setBrand };
 })();

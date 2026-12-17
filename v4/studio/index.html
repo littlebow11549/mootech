@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CMS_Studio_v4</title>
   <meta name="theme-color" content="#0A0E16" />
-  <script>try{var s=localStorage.getItem('v7.studio.skin')||localStorage.getItem('v7.skin');if(s==='jade')document.documentElement.setAttribute('data-skin','jade');}catch(e){}</script>
-  <link rel="stylesheet" href="../site/assets/css/tailwind.css" />
+  <script>try{var s=localStorage.getItem('v7.studio.skin')||localStorage.getItem('v7.skin');if(s==='jade'||s==='amethyst')document.documentElement.setAttribute('data-skin',s);}catch(e){}</script>
+  <link rel="stylesheet" href="../site/assets/css/tailwind.css?v=20261217-skin" />
 </head>
 <body class="bg-bg-0 text-text">
   <div id="st-shell" data-pane="controls" class="flex h-svh flex-col">
@@ -42,11 +42,11 @@
 
         <details open class="panel group">
           <summary class="-my-1 flex min-h-11 cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
-            <span class="min-w-0 flex-1"><span class="block text-h3">前台可見語言</span><span class="block text-xs text-text-dim" id="st-sum-locales">4 / 4 個語言</span></span>
+            <span class="min-w-0 flex-1"><span class="block text-h3">前台可見語言</span><span class="block text-xs text-text-dim" id="st-sum-locales">3 / 3 個語言</span></span>
             <svg class="size-4 shrink-0 text-text-dim transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
           <div id="st-locales" class="mt-3 flex flex-wrap gap-2" role="group" aria-label="前台可見語言"></div>
-          <p class="mt-2 text-xs text-text-dim">關閉的語言不會出現在前台語言選單；訪客目前的語言被關閉時改用中文，中文也關閉時改用英文。至少保留一種。</p>
+          <p class="mt-2 text-xs text-text-dim">關閉的語言不會出現在前台語言選單；訪客目前的語言被關閉時改用英文，英文也關閉時改用剩下的第一種。至少保留一種。中文不在選單內，和其他版本一樣按 Ctrl+Alt+L（Mac 為 Control+Option+L）開關中文預覽。</p>
         </details>
 
         <details open class="panel group">
@@ -54,7 +54,7 @@
             <span class="min-w-0 flex-1"><span class="block text-h3">外觀 Skin</span><span class="block text-xs text-text-dim" id="st-sum-skin">琥珀</span></span>
             <svg class="size-4 shrink-0 text-text-dim transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
-          <div id="st-skins" class="mt-3 grid grid-cols-2 gap-2" role="radiogroup" aria-label="外觀 Skin"></div>
+          <div id="st-skins" class="mt-3 grid grid-cols-3 gap-2" role="radiogroup" aria-label="外觀 Skin"></div>
           <p class="mt-2 text-xs text-text-dim">設計後台本身也跟著換色。訪客在前台側欄自行切換後，以訪客的選擇為準。</p>
         </details>
 
@@ -92,6 +92,6 @@
       </main>
     </div>
   </div>
-  <script src="studio.js"></script>
+  <script src="studio.js?v=20261217-skin"></script>
 </body>
 </html>

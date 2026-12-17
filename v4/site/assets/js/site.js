@@ -1,6 +1,7 @@
 /* v7 方向 A：共用外框（側欄、頁首、頁尾、手機 tabbar、抽屜、登入）與各頁互動。
    示意資料沿用 v6 對應頁；登入、儲值、提款、收藏、改密碼只寫 localStorage，不連後端。 */
 (function () {
+  var SKINS = ['amber', 'jade', 'amethyst'];
   var I = window.V7I18N;
   var t = I.t;
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/\?.*$/, '') || 'index.html';
@@ -245,6 +246,7 @@
     var loc = I.current();
     var names = { zh: '繁體中文', en: 'English', ko: '한국어', th: 'ไทย' };
     var skin = shownSkin || load('v7.skin', 'amber');
+    if (SKINS.indexOf(skin) < 0) skin = 'amber';
     return '<div class="flex min-h-full flex-col">' +
       '<div data-sb-top class="flex items-center justify-between gap-2 pb-3"><div data-sb-full>' + logo('-my-1 -ml-1 h-10') + '</div>' + (prefix === 'sb' ? sbToggle() : '') + '</div>' +
       '<div data-wallet data-sb-full>' + walletCard() + '</div>' + sideCards() +
@@ -253,8 +255,8 @@
       '<label class="nav-link ring-within relative cursor-pointer"><span class="ico">' + icon('globe') + '</span><span class="sr-only" data-i18n="ui.lang">' + esc(t('ui.lang')) + '</span>' +
       '<select data-locale class="absolute inset-0 cursor-pointer opacity-0">' + I.visible().map(function (l) { return '<option value="' + l + '"' + (l === loc ? ' selected' : '') + '>' + names[l] + '</option>'; }).join('') + '</select>' +
       '<span>' + names[loc] + '</span>' + icon('chev', 'ml-auto size-3.5 text-text-dim') + '</label>' +
-      '<button type="button" data-skin-toggle aria-pressed="' + (skin === 'jade') + '" class="nav-link w-full border-0 bg-transparent text-left"><span class="ico">' + icon('swatch') + '</span>' +
-      '<span class="sr-only" data-i18n="ui.skin">' + esc(t('ui.skin')) + '</span><span data-i18n="' + (skin === 'jade' ? 'skin.jade' : 'skin.amber') + '">' + esc(t(skin === 'jade' ? 'skin.jade' : 'skin.amber')) + '</span></button>' +
+      '<button type="button" data-skin-toggle class="nav-link w-full border-0 bg-transparent text-left"><span class="ico">' + icon('swatch') + '</span>' +
+      '<span class="sr-only" data-i18n="ui.skin">' + esc(t('ui.skin')) + '</span><span data-i18n="skin.' + skin + '">' + esc(t('skin.' + skin)) + '</span></button>' +
       '<button type="button" data-cs class="nav-link w-full border-0 bg-transparent text-left"' + (page === 'about.html' ? ' data-current' : '') + '><span class="ico">' + icon('chat') + '</span>' + tx('notice.liveChat') + '</button>' +
       '</div></div>';
   }
@@ -2185,12 +2187,12 @@
   var ST_LAYOUT = 'v7.studio.layout';
   var shownSkin = null;
   function showSkin(next) {
+    if (SKINS.indexOf(next) < 0) next = 'amber';
     shownSkin = next;
-    if (next === 'jade') document.documentElement.setAttribute('data-skin', 'jade'); else document.documentElement.removeAttribute('data-skin');
+    if (next !== 'amber') document.documentElement.setAttribute('data-skin', next); else document.documentElement.removeAttribute('data-skin');
     $$('[data-skin-toggle]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(next === 'jade'));
       var lab = b.querySelector('[data-i18n^="skin."]');
-      lab.setAttribute('data-i18n', next === 'jade' ? 'skin.jade' : 'skin.amber');
+      lab.setAttribute('data-i18n', 'skin.' + next);
       lab.textContent = t(lab.getAttribute('data-i18n'));
     });
   }
@@ -2326,7 +2328,7 @@
     }
     var sk = e.target.closest('[data-skin-toggle]');
     if (sk) {
-      var next = (shownSkin || load('v7.skin', 'amber')) === 'jade' ? 'amber' : 'jade';
+      var next = SKINS[(SKINS.indexOf(shownSkin || load('v7.skin', 'amber')) + 1) % SKINS.length];
       save('v7.skin', next);
       showSkin(next);
     }
