@@ -2,7 +2,7 @@ import asyncio,json
 from pathlib import Path
 from playwright.async_api import async_playwright
 ROOT=Path(__file__).resolve().parents[1];BASE=__import__('os').environ.get('CHECK_BASE','http://127.0.0.1:3000');reports=[]
-roots=['v1.5/site','v2/site','v2/site-mobile','v3/site','v3/site-mobile','v4/site','v5/site','v6/site']
+roots=['v1.5/site','v2/site','v2/site-mobile','v3/site','v3/site-mobile','archived-design-01/site','archived-design-02/site','archived-design-03/site']
 async def main():
  async with async_playwright() as a:
   b=await a.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])

@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 const assert=require('assert');
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});let results=[];
-for(const site of ['v1.5/site','v2/site','v2/site-mobile','v3/site','v3/site-mobile','v4/site','v5/site','v6/site'])for(const skin of ['lucky-wheel','survival-spin']){
+for(const site of ['v1.5/site','v2/site','v2/site-mobile','v3/site','v3/site-mobile','archived-design-01/site','archived-design-02/site','archived-design-03/site'])for(const skin of ['lucky-wheel','survival-spin']){
  console.log(site,skin); const p=await b.newPage({viewport:{width:site.includes('mobile')?390:1440,height:900}});
  await p.goto((process.env.TEST_BASE_URL || 'http://127.0.0.1:8011/')+site+'/'+skin+'.html');
  await p.waitForFunction(()=>document.querySelector('#luckyWheelFrame').contentWindow.EventI18n);

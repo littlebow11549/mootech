@@ -11,7 +11,7 @@
 獨立、免建置的純 HTML+CSS+JS 靜態站：不得含任何前端框架殘留（Vue／Nuxt／
 Tailwind 編譯輸出／PrimeVue 等），CSS 一律手寫、以 CSS variable/token 為基礎。
 
-**鐵則例外**：v4/v5/v6 的 `site/` 已原地改用真正的 Tailwind utility class
+**鐵則例外**：v4（原 v7）與封存區 archived-design-01～03（原 v4～v6）的 `site/` 已原地改用真正的 Tailwind utility class
 （不是複製一份快照，直接編輯同一份 HTML，靠 git 歷史回溯舊版），`assets/css/
 tailwind.css` 是這三版的合法編譯輸出，不算框架殘留；`studio/` 維持不動，仍直接
 `<link>` 原始 `main.css`／`skins/*.css`，因為 studio 控制台本身的畫面完全依賴
@@ -23,6 +23,8 @@ Tailwind，`v3/site-mobile` 直接引用 `../site/` 的 CSS／JS。建置管線�
 的 `tailwind.css`，不用另外架設獨立建置專案。
 
 ## 目錄結構
+
+2026-12-17 起：原 v7 改名為 `v4/`；原 v4／v5／v6 移入封存區，資料夾為 `archived-design-01`／`02`／`03`，統一前台頁顯示為 Archived_Design_01～03。封存區仍照規則 20 同步修改。
 ```
 cms_system/
 ├── index.html          # 統一首頁：四個入口（v2/v3 各自的前台 + 設計後台）
@@ -121,7 +123,7 @@ localStorage 為同源同步（不受資料夾路徑影響），改動路徑時�
 17. 不得以「以後會注意／不會再犯」作為改善方式；改善必須落在本檔規則、檢查表或腳本。
 18. 新增功能時要跑既有的全部檢查（換語系、換 skin、手機寬度、登入／未登入），不能只驗新功能。
 19. 沒被要求的改動不做；確有必要就先問，或在回報第一段單獨列出。
-20. CMS 前台功能／版面／文案的修改，預設要同步到 `scripts/pre-report-check.sh` 列出的所有版本（v1.5～v6 的 site、site-mobile，以及 studio 的頁面清單），即使使用者的截圖只來自其中一版；只有使用者明確指定版本時才例外。各版依自身設計系統與 token 實作，回報時逐版列出完成與驗證狀態。
+20. CMS 前台功能／版面／文案的修改，預設要同步到 `scripts/pre-report-check.sh` 列出的所有版本（v1.5～v4 與 archived-design-01～03 的 site、site-mobile，以及 studio 的頁面清單；封存區照樣同步），即使使用者的截圖只來自其中一版；只有使用者明確指定版本時才例外。各版依自身設計系統與 token 實作，回報時逐版列出完成與驗證狀態。
 
 ### 回報前檢查表（每次說「完成」前逐項填寫並放進回報）
 
@@ -138,7 +140,7 @@ localStorage 為同源同步（不受資料夾路徑影響），改動路徑時�
 每頁遷移/淨化完成才能視為該頁完成，標準如下，缺一不可：
 
 - **視覺**：轉換前後同斷點（桌機/手機）截圖跑 pixel-diff，差異需逼近 0
-  （只容許字體抗鋸齒級雜訊）。v4~v6 改用真正 Tailwind utility class 時，
+  （只容許字體抗鋸齒級雜訊）。v4 與 archived-design-01～03 改用真正 Tailwind utility class 時，
   間距/尺寸類 utility 優先採用 Tailwind 預設刻度而非任意 px 值（見
   `src/vN/theme.css` 開頭註解），因此對不上 4px 刻度的原始數值換算後
   可能有 1~3px 落差——這種情況以目視確認版面沒有跑版/重疊/文字截斷
@@ -163,7 +165,7 @@ localStorage 為同源同步（不受資料夾路徑影響），改動路徑時�
   commit 時先 merge 再推，不得 force push）。回報時附正式站對應網址，讓使用者直接看效果，
   不要只用文字形容畫面。推上 main 後必須查 `Deploy GitHub Pages` workflow 該次 run 的結論，
   是 success 才能給網址說「可以看了」；failure 就看 log、能重跑就重跑，並在回報寫明。
-- `v1.5`～`v6` 的 `site/`、`v2`／`v3` 的 `studio/`、`v2/site-mobile/`：就是要用
+- `v1.5`～`v4`、`archived-design-01`～`03` 的 `site/`、`v2`／`v3` 的 `studio/`、`v2/site-mobile/`：就是要用
   Tailwind，顏色/陰影/圓角/間距一律引用既有 `--color-*`／`--radius-*` 等 token，
   不寫死任意值色碼。`v3/site-mobile/` 是手寫 CSS（引用 `../site/` 的 main.css），
   樣式只用既有 token/共用 class，禁任意值色碼。

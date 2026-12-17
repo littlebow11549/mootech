@@ -1,456 +1,307 @@
-// CMS_Studio_v4 — 靜態版行為層（vanilla，無框架、無 build）。
-// 左側是「草稿」狀態；每次操作（切 skin／切區塊／改站名）都會透過
-// window.__cmsV4StudioApply 直接呼叫 iframe（同源）內 site.js 的核心套用函式，
-// 立即反映在右側預覽，不需等按下「套用到本站」。
-// 「套用到本站」只負責把草稿寫進 localStorage，讓離開設計後台、直接瀏覽 ../site/
-// 時也套用同一份設定；同源（同一個網域）localStorage 才會共用，不受 studio/
-// 與 site/ 資料夾路徑影響。
+/* CMS_Studio_v4：左側草稿即時呼叫預覽 iframe（同源）內 site.js 的 window.__v7StudioApply；
+   「套用到本站」才寫進 localStorage，前台 i18n.js／site.js 與頁首的換膚腳本讀同一組 key。 */
 (function () {
   'use strict';
 
-  var SECTIONS_KEY = 'cms-v4-studio-sections';
-  var SITENAME_KEY = 'cms-v4-studio-sitename';
-  var SKIN_KEY = 'cms-v4-studio-skin';
-  var LAYOUT_KEY = 'cms-v4-studio-layout';
-  var LOCALES_KEY = 'cms-v4-studio-locales';
+  var K = {
+    sections: 'v7.studio.sections',
+    layout: 'v7.studio.layout',
+    sitename: 'v7.studio.sitename',
+    locales: 'v7.studio.locales',
+    skin: 'v7.studio.skin',
+    visitorSkin: 'v7.skin'
+  };
+  var DEFAULT_NAME = 'Bet100';
 
-  /* 前台可切換語言,對照 site 端 assets/js/i18n.js 的 LOCALES */
+  /* id 需與前台 i18n.js 的 LOCALES 一致 */
   var LOCALES = [
+    { id: 'zh', label: '繁體中文' },
     { id: 'en', label: 'English' },
     { id: 'ko', label: '한국어' },
-    { id: 'th', label: 'ไทย' },
-    { id: 'zh', label: '中文' },
+    { id: 'th', label: 'ไทย' }
   ];
-  function normalizeLocales(ids) {
-    var known = LOCALES.map(function (l) { return l.id; });
-    /* 中文預設對玩家隱藏(與 site 端 assets/js/i18n.js 的
-       DEFAULT_VISIBLE_LOCALE_IDS 一致),尚未存過設定或設定失效時落回
-       這份預設;一旦操作者在此頁明確勾選過(含重新勾回中文),一律以
-       實際存的陣列為準。 */
-    var defaultVisible = known.filter(function (id) { return id !== 'zh'; });
-    var filtered = Array.isArray(ids) ? ids.filter(function (id) { return known.indexOf(id) !== -1; }) : [];
-    return filtered.length ? filtered : defaultVisible.slice();
+  var SKINS = [
+    { id: 'amber', label: '琥珀', desc: '金系主強調（預設）' },
+    { id: 'jade', label: '翡翠', desc: '翡翠綠系主強調' }
+  ];
+  /* 順序＝首頁 index.html 的 [data-section] 預設順序 */
+  var SECTIONS = [
+    ['hero', '主視覺與累積獎池'],
+    ['categories', '遊戲分類'],
+    ['events', '進行中活動'],
+    ['hot-games', '熱門遊戲'],
+    ['sports-wins', '體育直播與最新大獎'],
+    ['vip-checkin-mall', 'VIP、每日簽到、商城'],
+    ['my-records', '我的紀錄'],
+    ['club', '獎勵俱樂部'],
+    ['poker-games', '熱門撲克遊戲與錦標賽'],
+    ['features', '火力全開，盡情暢玩'],
+    ['explore-more', '探索更多'],
+    ['recent-winners', '近期贏家'],
+    ['reviews', '玩家評價'],
+    ['intro', '平台介紹'],
+    ['vendors', '合作廠商']
+  ];
+  var SPANS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  var PAGES = [
+    ['首頁與遊戲', [
+      ['index.html', '大廳'], ['hot-games.html', '熱門遊戲'], ['slot.html', '老虎機'], ['live.html', '真人娛樂'],
+      ['sport.html', '體育'], ['fish.html', '捕魚達人'], ['mini-games.html', '小遊戲']
+    ]],
+    ['優惠與活動', [
+      ['promotion.html', '優惠活動'], ['events.html', '活動'], ['check-in.html', '每日簽到'], ['mall.html', '商城'],
+      ['christmas-star.html', '活動 - 聖誕星願'], ['sweet-kingdom.html', '活動 - 甜點王國'], ['card-pack.html', '活動 - 宇宙神奇魔幻卡包'],
+      ['blind-box.html', '活動 - 沙漠精靈的贈禮'], ['survival-spin.html', '活動 - 生存轉盤'], ['lucky-wheel.html', '活動 - 幸運轉盤']
+    ]],
+    ['會員', [
+      ['account.html', '會員中心'], ['deposit.html', '儲值'], ['withdrawal.html', '提款'], ['withdrawal-detail.html', '提款明細'],
+      ['betting-record.html', '投注紀錄'], ['deposit-record.html', '儲值紀錄'], ['withdrawal-record.html', '提款紀錄'],
+      ['mall-record.html', '商城紀錄'], ['account-record.html', '帳戶紀錄'], ['profit-loss.html', '損益報表'],
+      ['personal-info.html', '個人資料'], ['security.html', '安全中心'], ['change-password.html', '修改登入密碼'], ['referral.html', '推薦中心']
+    ]],
+    ['其他', [['about.html', '關於我們']]]
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function getJSON(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function label(key) { for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i][0] === key) return SECTIONS[i][1]; return key; }
+  function pageLabel(path) {
+    for (var g = 0; g < PAGES.length; g++) for (var i = 0; i < PAGES[g][1].length; i++) if (PAGES[g][1][i][0] === path) return PAGES[g][1][i][1];
+    return path;
   }
 
-  var SKINS = [
-    { id: 'festive-red-gold', label: '紅金喜慶', dot: 'linear-gradient(135deg,#d21f3c,#f2a924)' },
-    { id: 'imperial-purple', label: '尊爵紫金', dot: 'linear-gradient(135deg,#5b2a86,#f2a924)' },
-    { id: 'emerald-jade', label: '富貴翡翠', dot: 'linear-gradient(135deg,#12704a,#f2a924)' },
-    { id: 'sapphire-blue', label: '尊爵藍鑽', dot: 'linear-gradient(135deg,#1b3f91,#f2a924)' },
-    { id: 'onyx-gold', label: '尊爵黑金', dot: 'linear-gradient(135deg,#1a1710,#f2a924)' },
-    { id: 'deep-ocean', label: '深海尊爵', dot: 'linear-gradient(135deg,#0f3a3d,#f2a924)' }
-  ];
-  var DEFAULT_SKIN = 'festive-red-gold';
-  function findSkin(id) { for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i]; return null; }
-
-  var SECTIONS = [
-    { key: 'hot-games', label: '熱門遊戲' },
-    { key: 'mini-games', label: '迷你遊戲' },
-    { key: 'live', label: '真人娛樂' },
-    { key: 'electronic', label: '電子遊戲' },
-    { key: 'fish', label: '捕魚達人' },
-    { key: 'sport', label: '體育專區' },
-  ];
-  function sectionLabel(key) { for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].key === key) return SECTIONS[i].label; return key; }
-  /* 12 欄版位系統:span 3~12 決定模組跨幾欄,陣列順序決定排列順序（跟
-     site.js 的 applyLayout 用 appendChild 依序搬移 DOM 節點一致）。這裡
-     的預設值還原首頁改版前「大欄(熱門+迷你/電子遊戲) + 固定小欄
-     (真人娛樂/捕魚達人) + 體育滿版跨欄」的版面比例。variant 對應
-     assets/css/section-variants.css 的 10 種區塊版式,v1 = 不覆寫現況。 */
-  var DEFAULT_LAYOUT = [
-    { key: 'hot-games', span: 5, variant: 'v1' },
-    { key: 'mini-games', span: 4, variant: 'v1' },
-    { key: 'live', span: 3, variant: 'v1' },
-    { key: 'electronic', span: 9, variant: 'v1' },
-    { key: 'fish', span: 3, variant: 'v1' },
-    { key: 'sport', span: 12, variant: 'v1' },
-  ];
-  function cloneLayout(layout) { return layout.map(function (item) { return { key: item.key, span: item.span, variant: item.variant || 'v1' }; }); }
-
-  /* 區塊變體:10 種可選版式,實際樣式定義在 site 端的
-     assets/css/section-variants.css。short 是 chip 格內顯示的短字,
-     label 是完整名稱(用於 title 提示),排列方式仿照 v2/v3 設計後台的
-     variant-grid/variant-card 選取器 —— 一列可見的按鈕格,點哪個亮哪個,
-     不用下拉選單藏起其餘 9 個選項。 */
-  var VARIANTS = [
-    { id: 'v1', short: '現況', label: '現況' },
-    { id: 'v2', short: '糖果', label: '圓潤糖果' },
-    { id: 'v3', short: '競技', label: '銳利競技' },
-    { id: 'v4', short: '金屬', label: '金屬質感' },
-    { id: 'v5', short: '票根', label: '復古票根' },
-    { id: 'v6', short: '夜店', label: '霓虹夜店' },
-    { id: 'v7', short: '工業', label: '工業風格' },
-    { id: 'v8', short: '尊爵', label: '奢華尊爵' },
-    { id: 'v9', short: '通風', label: '極簡通風' },
-    { id: 'v10', short: '疊層', label: '卡片疊層' },
-  ];
-
-  var PAGES = [
-    { path: 'index.html', label: '首頁' },
-    { path: 'hot-games.html', label: '熱門遊戲' },
-    { path: 'slot.html', label: '老虎機' },
-    { path: 'live.html', label: '真人娛樂' },
-    { path: 'fish.html', label: '捕魚達人' },
-    { path: 'sport.html', label: '體育' },
-    { path: 'mini-games.html', label: '迷你遊戲' },
-    { path: 'promotion.html', label: '優惠活動' },
-    { path: 'account.html', label: '會員 - 帳戶總覽' },
-    { path: 'deposit.html', label: '會員 - 儲值' },
-    { path: 'withdrawal.html', label: '會員 - 提款' },
-    { path: 'betting-record.html', label: '會員 - 投注紀錄' },
-    { path: 'deposit-record.html', label: '會員 - 儲值紀錄' },
-    { path: 'mall-record.html', label: '會員 - 商城紀錄' },
-    { path: 'withdrawal-record.html', label: '會員 - 提款紀錄' },
-    { path: 'account-record.html', label: '會員 - 帳戶紀錄' },
-    { path: 'profit-loss.html', label: '會員 - 損益報表' },
-    { path: 'personal-info.html', label: '會員 - 個人資料' },
-    { path: 'security.html', label: '會員 - 安全中心' },
-    { path: 'referral.html', label: '會員 - 推薦中心' },
-    { path: 'christmas-star.html', label: '活動 - 聖誕星願' },
-    { path: 'sweet-kingdom.html', label: '活動 - 甜點王國' },
-    { path: 'card-pack.html', label: '活動 - 拆卡包' },
-    { path: 'blind-box.html', label: '活動 - 拆盲盒' },
-    { path: 'survival-spin.html', label: '活動 - 生存轉盤' },
-    { path: 'lucky-wheel.html', label: '活動 - 幸運轉盤' },
-    { path: 'check-in.html', label: '活動 - 每日簽到' },
-    { path: 'change-password.html', label: '會員 - 修改密碼' },
-    { path: 'about.html', label: '關於我們' },
-    { path: 'ui-kit.html', label: 'UI Kit' },
-  ];
-
-  // ---- 草稿狀態：即時反映到 iframe 預覽；按「套用」才額外寫進 localStorage ----
-  var draft = { sections: {}, sitename: '', skin: DEFAULT_SKIN, layout: cloneLayout(DEFAULT_LAYOUT), locales: normalizeLocales(null) };
+  function defaultLayout() { return SECTIONS.map(function (s) { return { key: s[0], span: 12 }; }); }
+  /* 保存的版位只保留已知區塊，缺的依預設順序補在後面 */
+  function normLayout(raw) {
+    var out = [];
+    if (Array.isArray(raw)) raw.forEach(function (it) {
+      if (!it || !SECTIONS.some(function (s) { return s[0] === it.key; }) || out.some(function (o) { return o.key === it.key; })) return;
+      var n = Number(it.span);
+      out.push({ key: it.key, span: SPANS.indexOf(n) >= 0 ? n : 12 });
+    });
+    SECTIONS.forEach(function (s) { if (!out.some(function (o) { return o.key === s[0]; })) out.push({ key: s[0], span: 12 }); });
+    return out;
+  }
+  function normLocales(ids) {
+    var f = Array.isArray(ids) ? LOCALES.map(function (l) { return l.id; }).filter(function (id) { return ids.indexOf(id) >= 0; }) : [];
+    return f.length ? f : LOCALES.map(function (l) { return l.id; });
+  }
 
   function loadApplied() {
-    var sections = {};
-    try { sections = JSON.parse(localStorage.getItem(SECTIONS_KEY)) || {}; } catch (e) {}
-    var sitename = '';
-    try { sitename = localStorage.getItem(SITENAME_KEY) || ''; } catch (e) {}
-    var skin = DEFAULT_SKIN;
-    try { skin = findSkin(localStorage.getItem(SKIN_KEY)) ? localStorage.getItem(SKIN_KEY) : DEFAULT_SKIN; } catch (e) {}
-    var layout = cloneLayout(DEFAULT_LAYOUT);
-    try {
-      var raw = JSON.parse(localStorage.getItem(LAYOUT_KEY));
-      if (Array.isArray(raw) && raw.length) layout = raw;
-    } catch (e) {}
-    var locales;
-    try { locales = normalizeLocales(JSON.parse(localStorage.getItem(LOCALES_KEY))); } catch (e) { locales = normalizeLocales(null); }
-    return { sections: sections, sitename: sitename, skin: skin, layout: layout, locales: locales };
+    var skin = get(K.skin) || get(K.visitorSkin);
+    var sec = getJSON(K.sections);
+    return {
+      sections: sec && typeof sec === 'object' ? sec : {},
+      layout: normLayout(getJSON(K.layout)),
+      sitename: get(K.sitename) || '',
+      locales: normLocales(getJSON(K.locales)),
+      skin: skin === 'jade' ? 'jade' : 'amber'
+    };
   }
+  function isApplied() { return [K.sections, K.layout, K.sitename, K.locales, K.skin].some(function (k) { return get(k) != null; }); }
 
-  function isApplied() {
-    try { return !!localStorage.getItem(SECTIONS_KEY) || !!localStorage.getItem(SITENAME_KEY) || !!localStorage.getItem(SKIN_KEY) || !!localStorage.getItem(LAYOUT_KEY) || !!localStorage.getItem(LOCALES_KEY); } catch (e) { return false; }
-  }
+  var draft = loadApplied();
+  var frame = $('st-frame');
 
-  /* 即時預覽：直接呼叫 iframe（同源）內 site.js 暴露的核心套用函式，
-     不經過 localStorage、不需重整分頁。iframe 尚未載入完成時安靜跳過，
-     交給 frame 的 load 事件補一次。 */
   function liveApply() {
-    var frame = document.getElementById('st-frame');
     var win = frame && frame.contentWindow;
-    if (win && win.__cmsV4StudioApply) {
-      try { win.__cmsV4StudioApply({ sections: draft.sections, sitename: draft.sitename, skin: draft.skin, layout: draft.layout, locales: draft.locales }); } catch (e) {}
-      // 換頁後 iframe 是全新的 document,__cmsV4StudioApply 裡也會在 editMode 開著時
-      // 重掛拖曳把手,但首頁區塊面板只在首頁才有意義,其他頁面呼叫也無害(找不到 .grid12 就跳過)。
-      if (win.__cmsV4StudioSetEditMode) { try { win.__cmsV4StudioSetEditMode(true); } catch (e) {} }
-    }
-  }
-
-  /* 直接在右側 iframe 預覽拖曳模組排序:iframe 內(site.js)完成 DOM
-     reorder 後用 postMessage 回報最新順序,這裡更新 draft.layout 並重繪
-     左側清單面板,讓兩種操作方式（清單拖曳／預覽拖曳）保持同一份狀態。 */
-  function initReorderListener() {
-    window.addEventListener('message', function (e) {
-      var frame = document.getElementById('st-frame');
-      if (!frame || e.source !== frame.contentWindow) return;
-      var data = e.data;
-      if (!data || data.type !== 'cms-v4-studio-reorder' || !Array.isArray(data.layout)) return;
-      draft.layout = data.layout;
-      renderSections();
-    });
+    if (!win || !win.__v7StudioApply) return;
+    try {
+      win.__v7StudioApply({ sections: draft.sections, layout: draft.layout, sitename: draft.sitename, locales: draft.locales, skin: draft.skin });
+      if (win.__v7StudioSetEditMode) win.__v7StudioSetEditMode(true);
+    } catch (e) { /* iframe 尚未就緒時由 load 事件補套用 */ }
   }
 
   function renderSkins() {
-    var wrap = document.getElementById('st-skins');
-    wrap.innerHTML = '';
-    SKINS.forEach(function (s) {
+    var wrap = $('st-skins');
+    wrap.innerHTML = SKINS.map(function (s) {
       var on = draft.skin === s.id;
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'seg-btn st-skin-btn' + (on ? ' active' : '');
-      btn.setAttribute('data-skin-option', s.id);
-      btn.innerHTML = '<span class="st-skin-dot" style="background:' + s.dot + '"></span>' + s.label;
-      wrap.appendChild(btn);
-    });
-    document.getElementById('st-summary-skin').textContent = (findSkin(draft.skin) || SKINS[0]).label;
-    Array.prototype.slice.call(wrap.querySelectorAll('[data-skin-option]')).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        draft.skin = btn.getAttribute('data-skin-option');
-        document.documentElement.setAttribute('data-skin', draft.skin); // studio 自己的 chrome 也跟著換膚
-        renderSkins();
-        liveApply();
-      });
-    });
-  }
-
-  /* 前台語言顯示開關:哪些語言會出現在玩家看到的語言選單裡。排版比照
-     renderSkins 的大卡片網格(st-skin-grid/st-skin-btn),不是獨立另外
-     設計一套小藥丸樣式,跟外觀 Skin 選擇器維持同一種視覺語言;圓點顏色
-     用來表示開/關,不代表語言本身。至少保留 1 個語言不能全部關掉。 */
-  function renderLocales() {
-    var wrap = document.getElementById('st-locales');
-    wrap.innerHTML = LOCALES.map(function (l) {
-      var on = draft.locales.indexOf(l.id) !== -1;
-      return '<button type="button" role="checkbox" aria-checked="' + on + '" class="seg-btn st-skin-btn' +
-        (on ? ' active' : '') + '" data-locale-option="' + l.id + '">' +
-        '<span class="st-skin-dot" style="background:' + (on ? 'var(--gold-grad)' : 'var(--line)') + '"></span>' +
-        l.label + '</button>';
+      return '<button type="button" role="radio" aria-checked="' + on + '" data-skin-opt="' + s.id + '" class="card flex min-h-14 flex-col items-start justify-center px-3 py-2 text-left' +
+        (on ? ' border-gold bg-bg-3' : '') + '">' +
+        '<span class="text-base font-extrabold' + (on ? ' text-gold-hi' : '') + '">' + s.label + '</span><span class="text-xs text-text-dim">' + s.desc + '</span></button>';
     }).join('');
-    document.getElementById('st-summary-locales').textContent = draft.locales.length + ' / ' + LOCALES.length + ' 種語言顯示中';
-    Array.prototype.slice.call(wrap.querySelectorAll('[data-locale-option]')).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var id = btn.getAttribute('data-locale-option');
-        var has = draft.locales.indexOf(id) !== -1;
-        if (has && draft.locales.length <= 1) return; // 至少保留 1 個語言
-        var set = {};
-        draft.locales.forEach(function (x) { set[x] = true; });
-        if (has) delete set[id]; else set[id] = true;
-        draft.locales = LOCALES.map(function (l) { return l.id; }).filter(function (x) { return set[x]; });
-        renderLocales();
-        liveApply();
-      });
-    });
+    $('st-sum-skin').textContent = SKINS.filter(function (s) { return s.id === draft.skin; })[0].label;
+  }
+  function setStudioSkin() {
+    if (draft.skin === 'jade') document.documentElement.setAttribute('data-skin', 'jade'); else document.documentElement.removeAttribute('data-skin');
   }
 
-  var SPAN_OPTIONS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-  var dragKey = null; // 目前被拖曳的模組 key,drop 時用來找出來源/目標 index
-
-  function moveLayoutItem(fromKey, toKey) {
-    if (fromKey === toKey) return;
-    var from = -1, to = -1;
-    for (var i = 0; i < draft.layout.length; i++) {
-      if (draft.layout[i].key === fromKey) from = i;
-      if (draft.layout[i].key === toKey) to = i;
-    }
-    if (from === -1 || to === -1) return;
-    var moved = draft.layout.splice(from, 1)[0];
-    draft.layout.splice(to, 0, moved);
+  function renderLocales() {
+    $('st-locales').innerHTML = LOCALES.map(function (l) {
+      return '<button type="button" class="pill" data-locale="' + l.id + '" aria-pressed="' + (draft.locales.indexOf(l.id) >= 0) + '">' + l.label + '</button>';
+    }).join('');
+    $('st-sum-locales').textContent = draft.locales.length + ' / ' + LOCALES.length + ' 個語言';
   }
 
-  /* 每個模組一行:上排是拖曳把手（原生 HTML5 drag&drop,依 draft.layout
-     陣列順序重新排列）、名稱、顯示/隱藏開關;中排是跨欄數 <select>
-     （3~12,對應 12 欄版位系統）;下排是變體選取格(variant-grid,仿 v2
-     設計後台 5 欄 chip 陣列與 v3 的 variant-card——10 個按鈕平鋪出來,
-     點哪個亮哪個,不用下拉選單把其餘選項藏起來)。渲染順序＝draft.layout
-     順序,這樣排版跟畫面所見一致。 */
-  function renderSections() {
-    var ul = document.getElementById('st-sections');
-    ul.innerHTML = '';
-    draft.layout.forEach(function (item) {
-      var key = item.key;
-      var on = draft.sections[key] !== false;
-      var variant = item.variant || 'v1';
-      var li = document.createElement('li');
-      li.className = 'st-section-row';
-      li.draggable = true;
-      li.setAttribute('data-section-key', key);
-      li.innerHTML =
-        '<div class="st-section-row-top">' +
-        '<span class="st-drag-handle" aria-hidden="true" title="拖曳排序"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg></span>' +
-        '<span class="st-section-name">' + sectionLabel(key) + '</span>' +
-        '<button type="button" role="switch" class="st-switch' + (on ? ' is-on' : '') + '" aria-checked="' + on + '" data-section-switch="' + key + '"><span class="st-switch-knob"></span></button>' +
+  function moveTo(fromKey, toIndex) {
+    var from = -1;
+    draft.layout.forEach(function (it, i) { if (it.key === fromKey) from = i; });
+    if (from < 0 || toIndex < 0 || toIndex >= draft.layout.length || from === toIndex) return false;
+    draft.layout.splice(toIndex, 0, draft.layout.splice(from, 1)[0]);
+    return true;
+  }
+
+  var GRIP = '<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg>';
+  var UP = '<svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+  var DOWN = '<svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+  function renderSections(focusSel) {
+    var ol = $('st-sections');
+    var last = draft.layout.length - 1;
+    ol.innerHTML = draft.layout.map(function (it, i) {
+      var on = draft.sections[it.key] !== false;
+      var name = label(it.key);
+      return '<li draggable="true" data-row="' + it.key + '" class="card grid gap-2 p-2.5' + (on ? '' : ' opacity-60') + '">' +
+        '<div class="flex items-center gap-2">' +
+        '<span class="grid size-9 flex-none cursor-grab place-items-center rounded-sm text-text-dim" title="拖曳排序">' + GRIP + '</span>' +
+        '<span class="num w-5 flex-none text-xs font-bold text-text-dim">' + (i + 1) + '</span>' +
+        '<span class="min-w-0 flex-1 text-sm font-bold [overflow-wrap:anywhere]">' + name + '</span>' +
+        '<button type="button" class="pill" data-toggle="' + it.key + '" aria-pressed="' + on + '" aria-label="顯示' + name + '">' + (on ? '顯示中' : '已隱藏') + '</button>' +
         '</div>' +
-        '<div class="st-section-row-bottom">' +
-        '<select class="st-span-select" aria-label="' + sectionLabel(key) + ' 寬度" data-span-select="' + key + '">' +
-        SPAN_OPTIONS.map(function (n) { return '<option value="' + n + '"' + (item.span === n ? ' selected' : '') + '>' + n + ' / 12</option>'; }).join('') +
-        '</select>' +
-        '</div>' +
-        '<div class="st-variant-grid" role="radiogroup" aria-label="' + sectionLabel(key) + ' 變體">' +
-        VARIANTS.map(function (v) {
-          var sel = variant === v.id;
-          return '<button type="button" role="radio" aria-checked="' + sel + '" class="st-variant-chip' + (sel ? ' active' : '') +
-            '" title="' + v.label + '" data-variant-chip="' + v.id + '" data-section-key="' + key + '">' + v.short + '</button>';
-        }).join('') +
-        '</div>';
-      ul.appendChild(li);
-    });
-    document.getElementById('st-summary-sections').textContent = draft.layout.filter(function (item) { return draft.sections[item.key] !== false; }).length + ' / ' + draft.layout.length + ' 個顯示中';
-
-    Array.prototype.slice.call(ul.querySelectorAll('[data-section-switch]')).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var key = btn.getAttribute('data-section-switch');
-        var next = draft.sections[key] === false; // 目前是 false（關）→ 打開；否則關掉
-        draft.sections[key] = next;
-        renderSections();
-        liveApply();
-      });
-    });
-    Array.prototype.slice.call(ul.querySelectorAll('[data-span-select]')).forEach(function (sel) {
-      sel.addEventListener('change', function () {
-        var key = sel.getAttribute('data-span-select');
-        for (var i = 0; i < draft.layout.length; i++) {
-          if (draft.layout[i].key === key) { draft.layout[i].span = Number(sel.value); break; }
-        }
-        liveApply();
-      });
-    });
-    Array.prototype.slice.call(ul.querySelectorAll('[data-variant-chip]')).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var key = btn.getAttribute('data-section-key');
-        var vId = btn.getAttribute('data-variant-chip');
-        for (var i = 0; i < draft.layout.length; i++) {
-          if (draft.layout[i].key === key) { draft.layout[i].variant = vId; break; }
-        }
-        renderSections();
-        liveApply();
-      });
-    });
-    Array.prototype.slice.call(ul.querySelectorAll('.st-section-row')).forEach(function (row) {
-      row.addEventListener('dragstart', function (e) {
-        dragKey = row.getAttribute('data-section-key');
-        row.classList.add('is-dragging');
-        if (e.dataTransfer) {
-          e.dataTransfer.effectAllowed = 'move';
-          try { e.dataTransfer.setData('text/plain', dragKey); } catch (e2) {}
-        }
-      });
-      row.addEventListener('dragend', function () { row.classList.remove('is-dragging'); dragKey = null; });
-      row.addEventListener('dragover', function (e) { e.preventDefault(); row.classList.add('is-drop-target'); });
-      row.addEventListener('dragleave', function () { row.classList.remove('is-drop-target'); });
-      row.addEventListener('drop', function (e) {
-        e.preventDefault();
-        row.classList.remove('is-drop-target');
-        var targetKey = row.getAttribute('data-section-key');
-        if (dragKey) moveLayoutItem(dragKey, targetKey);
-        renderSections();
-        liveApply();
-      });
-    });
+        '<div class="flex items-center gap-2 pl-11">' +
+        '<label class="flex min-w-0 flex-1 items-center gap-2 text-xs text-text-dim"><span class="shrink-0 whitespace-nowrap">寬度</span><select class="field" data-span="' + it.key + '" aria-label="' + name + ' 寬度">' +
+        SPANS.map(function (n) { return '<option value="' + n + '"' + (it.span === n ? ' selected' : '') + '>' + n + ' / 12</option>'; }).join('') + '</select></label>' +
+        '<button type="button" class="icon-btn" data-move="' + it.key + '" data-dir="-1" aria-label="' + name + ' 上移"' + (i === 0 ? ' disabled' : '') + '>' + UP + '</button>' +
+        '<button type="button" class="icon-btn" data-move="' + it.key + '" data-dir="1" aria-label="' + name + ' 下移"' + (i === last ? ' disabled' : '') + '>' + DOWN + '</button>' +
+        '</div></li>';
+    }).join('');
+    $('st-sum-sections').textContent = draft.layout.filter(function (it) { return draft.sections[it.key] !== false; }).length + ' / ' + draft.layout.length + ' 個顯示中';
+    if (focusSel) { var f = ol.querySelector(focusSel); if (f && !f.disabled) f.focus(); }
   }
 
-  function renderPageSelect() {
-    var sel = document.getElementById('st-page');
-    sel.innerHTML = PAGES.map(function (p) { return '<option value="' + p.path + '">' + p.label + '</option>'; }).join('');
-    sel.addEventListener('change', function () {
-      var page = PAGES.filter(function (p) { return p.path === sel.value; })[0];
-      document.getElementById('st-frame').src = '../site/' + sel.value;
-      document.getElementById('st-preview-label').textContent = '即時預覽 — ' + (page ? page.label : sel.value) + '（iframe 真實視口）';
-      document.getElementById('st-summary-pages').textContent = page ? page.label : sel.value;
-    });
+  function renderPages() {
+    var sel = $('st-page');
+    var n = 0;
+    sel.innerHTML = PAGES.map(function (g) {
+      return '<optgroup label="' + g[0] + '">' + g[1].map(function (p) { n++; return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join('') + '</optgroup>';
+    }).join('');
+    $('st-page-count').textContent = n;
+  }
+  function showPage(path) {
+    frame.src = '../site/' + path;
+    $('st-open').href = '../site/' + path;
+    $('st-preview-label').textContent = '即時預覽 — ' + pageLabel(path);
+    $('st-sum-page').textContent = pageLabel(path);
   }
 
-  function initCollapse() {
-    Array.prototype.slice.call(document.querySelectorAll('[data-group-toggle]')).forEach(function (head) {
-      var body = document.querySelector('[data-group-body="' + head.getAttribute('data-group-toggle') + '"]');
-      var chevron = head.querySelector('.collapse-chevron');
-      head.addEventListener('click', function () {
-        var isOpen = head.getAttribute('aria-expanded') === 'true';
-        head.setAttribute('aria-expanded', String(!isOpen));
-        body.hidden = isOpen;
-        if (chevron) chevron.classList.toggle('is-open', !isOpen);
-      });
-    });
-  }
+  function refreshApplied() { $('st-applied').hidden = !isApplied(); }
+  function syncName() { $('st-sitename').value = draft.sitename; $('st-sum-site').textContent = draft.sitename || DEFAULT_NAME; }
+  function renderAll() { renderSkins(); renderLocales(); renderSections(); syncName(); setStudioSkin(); }
 
-  function initPaneSwitch() {
-    var shell = document.querySelector('.st-shell');
-    Array.prototype.slice.call(document.querySelectorAll('[data-pane-btn]')).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var pane = btn.getAttribute('data-pane-btn');
-        shell.setAttribute('data-pane', pane);
-        Array.prototype.slice.call(document.querySelectorAll('[data-pane-btn]')).forEach(function (b) { b.classList.toggle('active', b === btn); });
-      });
-    });
-  }
-
-  function initWidthToggle() {
-    var stage = document.getElementById('st-preview-stage');
-    Array.prototype.slice.call(document.querySelectorAll('[data-width]')).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        stage.classList.toggle('is-mobile', btn.getAttribute('data-width') === 'mobile');
-        Array.prototype.slice.call(document.querySelectorAll('[data-width]')).forEach(function (b) { b.classList.toggle('active', b === btn); });
-      });
-    });
-  }
-
-  function initApplyReset() {
-    var applied = document.getElementById('st-applied');
-    function refreshAppliedTag() { applied.hidden = !isApplied(); }
-    refreshAppliedTag();
-
-    document.getElementById('st-apply').addEventListener('click', function () {
-      try {
-        localStorage.setItem(SECTIONS_KEY, JSON.stringify(draft.sections));
-        if (draft.sitename) localStorage.setItem(SITENAME_KEY, draft.sitename);
-        else localStorage.removeItem(SITENAME_KEY);
-        localStorage.setItem(SKIN_KEY, draft.skin);
-        localStorage.setItem(LAYOUT_KEY, JSON.stringify(draft.layout));
-        localStorage.setItem(LOCALES_KEY, JSON.stringify(draft.locales));
-      } catch (e) {}
-      refreshAppliedTag();
-      liveApply(); // 預覽本來就已即時反映草稿，這裡只是連同「已套用」狀態一起確認
-    });
-
-    document.getElementById('st-reset').addEventListener('click', function () {
-      try { localStorage.removeItem(SECTIONS_KEY); localStorage.removeItem(SITENAME_KEY); localStorage.removeItem(SKIN_KEY); localStorage.removeItem(LAYOUT_KEY); localStorage.removeItem(LOCALES_KEY); } catch (e) {}
-      var loaded = loadApplied();
-      draft = { sections: loaded.sections, sitename: loaded.sitename, skin: loaded.skin, layout: loaded.layout, locales: loaded.locales };
-      document.documentElement.setAttribute('data-skin', draft.skin);
-      document.getElementById('st-sitename').value = draft.sitename;
-      document.getElementById('st-summary-site').textContent = draft.sitename || 'CMS_Frontend_v4';
-      renderSections();
-      renderSkins();
-      renderLocales();
-      refreshAppliedTag();
-      liveApply();
-    });
-  }
-
-  function initSiteName() {
-    var input = document.getElementById('st-sitename');
-    input.value = draft.sitename;
-    input.addEventListener('input', function () {
-      draft.sitename = input.value;
-      document.getElementById('st-summary-site').textContent = draft.sitename || 'CMS_Frontend_v4';
-      liveApply();
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    var loaded = loadApplied();
-    draft = { sections: loaded.sections, sitename: loaded.sitename, skin: loaded.skin, layout: loaded.layout, locales: loaded.locales };
-    document.documentElement.setAttribute('data-skin', draft.skin); // studio 自己的 chrome 也跟著換膚
-    renderSections();
-    renderSkins();
-    renderLocales();
-    renderPageSelect();
-    initCollapse();
-    initPaneSwitch();
-    initWidthToggle();
-    initApplyReset();
-    initSiteName();
-    initReorderListener();
-    // iframe 換頁（含首次載入）後都要重新即時套用一次草稿，否則新頁面會是預設樣式
-    document.getElementById('st-frame').addEventListener('load', liveApply);
+  /* ── 事件 ── */
+  $('st-sitename').addEventListener('input', function (e) {
+    draft.sitename = e.target.value.trim();
+    $('st-sum-site').textContent = draft.sitename || DEFAULT_NAME;
     liveApply();
   });
-})();
+  $('st-page').addEventListener('change', function (e) { showPage(e.target.value); });
 
-/* 編輯用中文預覽：焦點在設計後台（不在預覽 iframe 內）時按 Ctrl+Alt+L（Mac 為
-   Control+Option+L），切換前台的中文預覽旗標並重新載入預覽 iframe。iframe 與
-   後台同源同分頁，共用 sessionStorage；旗標名稱需與前台 ZH_PREVIEW_KEY 一致。 */
-(function () {
-  var ZH_PREVIEW_KEY = 'cms-zh-preview';
-  document.addEventListener('keydown', function (e) {
-    if (!e.ctrlKey || !e.altKey || e.metaKey || e.shiftKey || e.code !== 'KeyL') return;
-    var el = e.target;
-    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
-    e.preventDefault();
-    try {
-      if (sessionStorage.getItem(ZH_PREVIEW_KEY) === '1') sessionStorage.removeItem(ZH_PREVIEW_KEY);
-      else sessionStorage.setItem(ZH_PREVIEW_KEY, '1');
-    } catch (err) { return; }
-    var frame = document.getElementById('st-frame');
-    try { if (frame && frame.contentWindow) frame.contentWindow.location.reload(); } catch (err) { /* ignore */ }
+  document.addEventListener('click', function (e) {
+    var b;
+    if ((b = e.target.closest('[data-skin-opt]'))) {
+      draft.skin = b.getAttribute('data-skin-opt');
+      renderSkins(); setStudioSkin(); liveApply();
+      $('st-skins').querySelector('[data-skin-opt="' + draft.skin + '"]').focus();
+    } else if ((b = e.target.closest('[data-locale]'))) {
+      var id = b.getAttribute('data-locale');
+      var i = draft.locales.indexOf(id);
+      if (i >= 0) { if (draft.locales.length <= 1) return; draft.locales.splice(i, 1); }
+      else { draft.locales.push(id); draft.locales = normLocales(draft.locales); }
+      renderLocales(); liveApply();
+      $('st-locales').querySelector('[data-locale="' + id + '"]').focus();
+    } else if ((b = e.target.closest('[data-toggle]'))) {
+      var key = b.getAttribute('data-toggle');
+      draft.sections[key] = draft.sections[key] === false;
+      renderSections('[data-toggle="' + key + '"]'); liveApply();
+    } else if ((b = e.target.closest('[data-move]'))) {
+      var mk = b.getAttribute('data-move');
+      var dir = Number(b.getAttribute('data-dir'));
+      var idx = -1;
+      draft.layout.forEach(function (it, j) { if (it.key === mk) idx = j; });
+      if (moveTo(mk, idx + dir)) { renderSections('[data-move="' + mk + '"][data-dir="' + dir + '"]'); liveApply(); }
+    } else if ((b = e.target.closest('[data-pane-btn]'))) {
+      $('st-shell').setAttribute('data-pane', b.getAttribute('data-pane-btn'));
+      $$('[data-pane-btn]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+    } else if ((b = e.target.closest('[data-width]'))) {
+      var mobile = b.getAttribute('data-width') === 'mobile';
+      frame.classList.toggle('w-full', !mobile);
+      frame.classList.toggle('w-97.5', mobile);
+      frame.classList.toggle('flex-none', mobile);
+      $$('[data-width]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+    }
   });
+  document.addEventListener('change', function (e) {
+    var key = e.target.getAttribute && e.target.getAttribute('data-span');
+    if (!key) return;
+    draft.layout.forEach(function (it) { if (it.key === key) it.span = Number(e.target.value); });
+    liveApply();
+  });
+
+  /* 清單原生拖曳排序 */
+  var dragKey = null;
+  var list = $('st-sections');
+  function clearDrop() { $$('[data-row]', list).forEach(function (r) { r.classList.remove('border-gold'); }); }
+  list.addEventListener('dragstart', function (e) {
+    var row = e.target.closest && e.target.closest('[data-row]');
+    if (!row) return;
+    dragKey = row.getAttribute('data-row');
+    row.classList.add('opacity-50');
+    if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', dragKey); } catch (err) { /* 舊瀏覽器 */ } }
+  });
+  list.addEventListener('dragover', function (e) {
+    var row = e.target.closest && e.target.closest('[data-row]');
+    if (!row || !dragKey) return;
+    e.preventDefault();
+    clearDrop();
+    if (row.getAttribute('data-row') !== dragKey) row.classList.add('border-gold');
+  });
+  list.addEventListener('drop', function (e) {
+    var row = e.target.closest && e.target.closest('[data-row]');
+    if (!row || !dragKey) return;
+    e.preventDefault();
+    var to = -1;
+    draft.layout.forEach(function (it, j) { if (it.key === row.getAttribute('data-row')) to = j; });
+    moveTo(dragKey, to);
+    dragKey = null;
+    renderSections(); liveApply();
+  });
+  list.addEventListener('dragend', function () { dragKey = null; clearDrop(); $$('[data-row]', list).forEach(function (r) { r.classList.remove('opacity-50'); }); });
+
+  /* 預覽 iframe 內拖曳區塊後回報新順序 */
+  window.addEventListener('message', function (e) {
+    if (e.source !== frame.contentWindow || e.origin !== location.origin) return;
+    var d = e.data;
+    if (!d || d.type !== 'v7-studio-reorder' || !Array.isArray(d.layout)) return;
+    draft.layout = normLayout(d.layout);
+    renderSections();
+  });
+
+  $('st-apply').addEventListener('click', function () {
+    try {
+      localStorage.setItem(K.sections, JSON.stringify(draft.sections));
+      localStorage.setItem(K.layout, JSON.stringify(draft.layout));
+      if (draft.sitename) localStorage.setItem(K.sitename, draft.sitename); else localStorage.removeItem(K.sitename);
+      localStorage.setItem(K.locales, JSON.stringify(draft.locales));
+      localStorage.setItem(K.skin, draft.skin);
+      localStorage.setItem(K.visitorSkin, draft.skin);
+    } catch (e) { /* 私密模式寫不進去時，只有本次預覽有效 */ }
+    refreshApplied();
+    liveApply();
+  });
+  $('st-reset').addEventListener('click', function () {
+    try {
+      if (get(K.skin) != null) localStorage.removeItem(K.visitorSkin);
+      [K.sections, K.layout, K.sitename, K.locales, K.skin].forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) { /* 同上 */ }
+    draft = loadApplied();
+    renderAll(); refreshApplied(); liveApply();
+  });
+
+  frame.addEventListener('load', liveApply);
+  renderPages();
+  renderAll();
+  refreshApplied();
+  liveApply();
 })();

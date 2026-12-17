@@ -1,73 +1,430 @@
-// CMS_Frontend_v4 — 語系切換（vanilla，無框架、無 build）。
-// 涵蓋範圍:導覽/頁尾/共用彈窗與各頁面獨有內容(會員中心表單/表格/彈窗訊息等)。
-//   - 靜態 HTML 文字:加 data-i18n="key" 由 applyLocale() 掃描替換 textContent;
-//     含內嵌標籤(如 <em>)的文字用 data-i18n-html 替換 innerHTML;
-//     input placeholder 用 data-i18n-placeholder;aria-label 用 data-i18n-aria。
-//   - site.js 動態產生的區塊(header-auth／手機選單／登入註冊彈窗／客服彈窗／
-//     會員中心各頁清單與提示訊息):直接呼叫 window.CMS_I18N.t(key) 取字串,
-//     渲染時就是當前語系;需要在語系切換後重新渲染的區塊要另外掛
-//     cms-v4:locale-changed 監聽(見 site.js)。
+/* v7 四語字典（data-i18n 方案 A）。示意資料沿用 v6 既有內容。
+   data-i18n-n 帶入字串內的 {n}。 */
 (function () {
-  'use strict';
-
-  var LOCALE_KEY = 'cms-v4:locale';
-  var DEFAULT_LOCALE = 'en';
-  var LOCALES = [
-    { id: 'en', label: 'English' },
-    { id: 'ko', label: '한국어' },
-    { id: 'th', label: 'ไทย' },
-    { id: 'zh', label: '中文' },
-  ];
-  /* 設計後台(studio)可關閉部分語言,不讓玩家在前台切換到;跟 studio.js
-     共用同一把 localStorage key,同源即可跨資料夾讀取。未設定或設定
-     內容無效時,落回 DEFAULT_VISIBLE_LOCALE_IDS(中文預設隱藏,可在
-     studio 重新開啟)。 */
-  var STUDIO_LOCALES_KEY = 'cms-v4-studio-locales';
-  function allLocaleIds() { return LOCALES.map(function (l) { return l.id; }); }
-  var DEFAULT_VISIBLE_LOCALE_IDS = allLocaleIds().filter(function (id) { return id !== 'zh'; });
-  /* studio 在 iframe 即時預覽時(尚未按「套用到本站」)會直接呼叫
-     applyVisibleLocales(list) 帶入草稿值,這裡先暫存起來;沒有暫存值時
-     (一般訪客直接開頁面、或 studio 尚未互動過)才落回讀 localStorage。 */
-  var liveOverride = null;
-  function visibleLocaleIds() {
-    var known = allLocaleIds();
-    if (Array.isArray(liveOverride) && liveOverride.length) {
-      var overridden = liveOverride.filter(function (id) { return known.indexOf(id) !== -1; });
-      if (overridden.length) return overridden;
-    }
-    var raw;
-    try { raw = JSON.parse(localStorage.getItem(STUDIO_LOCALES_KEY)); } catch (e) { raw = null; }
-    if (!Array.isArray(raw) || !raw.length) return DEFAULT_VISIBLE_LOCALE_IDS;
-    var filtered = raw.filter(function (id) { return known.indexOf(id) !== -1; });
-    return filtered.length ? filtered : DEFAULT_VISIBLE_LOCALE_IDS;
-  }
-
-  var STRINGS = {
-    'nav.lobby': { zh: '大廳', en: 'Lobby', ko: '로비', th: 'ล็อบบี้' },
-    'nav.slots': { zh: '老虎機', en: 'Slots', ko: '슬롯', th: 'สล็อต' },
-    'nav.live': { zh: '真人娛樂', en: 'Live Casino', ko: '라이브 카지노', th: 'คาสิโนสด' },
-    'nav.electronic': { zh: '電子遊戲', en: 'Electronic Games', ko: '전자 게임', th: 'เกมอิเล็กทรอนิกส์' },
-    'nav.fish': { zh: '捕魚達人', en: 'Fishing Master', ko: '낚시의 달인', th: 'เซียนยิงปลา' },
-    'nav.sport': { zh: '體育', en: 'Sports', ko: '스포츠', th: 'กีฬา' },
-    'nav.promotion': { zh: '優惠活動', en: 'Promotions', ko: '프로모션', th: 'โปรโมชั่น' },
+  var S = {
+    'brand.name': { zh: 'Bet100', en: 'Bet100', ko: 'Bet100', th: 'Bet100' },
+    'nav.main': { zh: '主選單', en: 'Main menu', ko: '메인 메뉴', th: 'เมนูหลัก' },
+    'nav.hot': { zh: '熱門遊戲', en: 'Hot Games', ko: '인기 게임', th: 'เกมยอดนิยม' },
     'nav.deposit': { zh: '儲值', en: 'Deposit', ko: '충전', th: 'เติมเงิน' },
-    'nav.member': { zh: '會員', en: 'Account', ko: '계정', th: 'บัญชี' },
-    'nav.menu': { zh: '選單', en: 'Menu', ko: '메뉴', th: 'เมนู' },
+    'nav.withdraw': { zh: '提款', en: 'Withdraw', ko: '출금', th: 'ถอนเงิน' },
+    'nav.account': { zh: '會員中心', en: 'Account', ko: '회원 센터', th: 'ศูนย์สมาชิก' },
+    'nav.openMenu': { zh: '開啟選單', en: 'Open menu', ko: '메뉴 열기', th: 'เปิดเมนู' },
 
-    'sidebar.customerService': { zh: '客服中心', en: 'Customer Service', ko: '고객 지원', th: 'ฝ่ายบริการลูกค้า' },
-    'sidebar.myAccount': { zh: '我的帳戶', en: 'My Account', ko: '내 계정', th: 'บัญชีของฉัน' },
-    'sidebar.overview': { zh: '帳戶總覽', en: 'Account Overview', ko: '계정 개요', th: 'ภาพรวมบัญชี' },
-    'sidebar.withdrawal': { zh: '提款', en: 'Withdrawal', ko: '출금', th: 'ถอนเงิน' },
+    'cat.all': { zh: '全部', en: 'All', ko: '전체', th: 'ทั้งหมด' },
+    'cat.hot': { zh: '熱門', en: 'Hot', ko: '인기', th: 'ยอดนิยม' },
+    'cat.slot': { zh: '老虎機', en: 'Slots', ko: '슬롯', th: 'สล็อต' },
+    'cat.live': { zh: '真人娛樂', en: 'Live Casino', ko: '라이브 카지노', th: 'คาสิโนสด' },
+    'cat.sport': { zh: '體育', en: 'Sports', ko: '스포츠', th: 'กีฬา' },
+    'cat.fish': { zh: '捕魚達人', en: 'Fishing Master', ko: '낚시의 달인', th: 'เซียนยิงปลา' },
+    'cat.mini': { zh: '小遊戲', en: 'Mini Games', ko: '미니 게임', th: 'มินิเกม' },
+    'cat.promo': { zh: '優惠活動', en: 'Promo\u00ADtions', ko: '프로모션', th: 'โปรโมชั่น' },
+    'cat.event': { zh: '活動', en: 'Events', ko: '이벤트', th: 'กิจกรรม' },
+
+    'auth.login': { zh: '登入', en: 'Log in', ko: '로그인', th: 'เข้าสู่ระบบ' },
+    'auth.register': { zh: '註冊', en: 'Sign up', ko: '회원가입', th: 'สมัครสมาชิก' },
+    'auth.logout': { zh: '登出', en: 'Log out', ko: '로그아웃', th: 'ออกจากระบบ' },
+    'auth.username': { zh: '帳號', en: 'Username', ko: '아이디', th: 'ชื่อผู้ใช้' },
+    'auth.password': { zh: '密碼', en: 'Password', ko: '비밀번호', th: 'รหัสผ่าน' },
+    'auth.cancel': { zh: '取消', en: 'Cancel', ko: '취소', th: 'ยกเลิก' },
+    'auth.mockNote': { zh: '預覽站：輸入任意帳號與密碼即可登入，資料不會送到任何伺服器。', en: 'Preview site: any username and password will log you in. Nothing is sent to a server.', ko: '미리보기 사이트: 아무 아이디와 비밀번호로 로그인되며 서버로 전송되지 않습니다.', th: 'เว็บตัวอย่าง: ใช้ชื่อผู้ใช้และรหัสผ่านใดก็ได้ ข้อมูลจะไม่ถูกส่งไปยังเซิร์ฟเวอร์' },
+    'auth.errUser': { zh: '請輸入帳號。', en: 'Enter your username.', ko: '아이디를 입력하세요.', th: 'กรุณากรอกชื่อผู้ใช้' },
+    'auth.errPass': { zh: '請輸入密碼。', en: 'Enter your password.', ko: '비밀번호를 입력하세요.', th: 'กรุณากรอกรหัสผ่าน' },
+    'auth.gateTitle': { zh: '登入後才能使用這一頁', en: 'Log in to use this page', ko: '로그인 후 이용할 수 있습니다', th: 'เข้าสู่ระบบเพื่อใช้หน้านี้' },
+    'auth.gateBodyMoney': { zh: '儲值、提款與交易紀錄只對已登入的會員顯示。', en: 'Deposits, withdrawals and transaction records are only shown to logged-in members.', ko: '충전, 출금 및 거래 내역은 로그인한 회원에게만 표시됩니다.', th: 'การเติมเงิน การถอนเงิน และประวัติธุรกรรมจะแสดงเฉพาะสมาชิกที่เข้าสู่ระบบแล้ว' },
+    'auth.gateBodyMember': { zh: '個人資料與帳戶安全設定只對已登入的會員顯示。', en: 'Your profile and account security settings are only shown to logged-in members.', ko: '개인 정보와 계정 보안 설정은 로그인한 회원에게만 표시됩니다.', th: 'ข้อมูลส่วนตัวและการตั้งค่าความปลอดภัยของบัญชีจะแสดงเฉพาะสมาชิกที่เข้าสู่ระบบแล้ว' },
+    'auth.gateBodyActivity': { zh: '簽到獎勵、推薦成績與投注紀錄只對已登入的會員顯示。', en: 'Check-in rewards, referral results and betting records are only shown to logged-in members.', ko: '출석 보상, 추천 실적, 베팅 내역은 로그인한 회원에게만 표시됩니다.', th: 'รางวัลเช็กอิน ผลการแนะนำ และประวัติการเดิมพันจะแสดงเฉพาะสมาชิกที่เข้าสู่ระบบแล้ว' },
+
+    'wallet.balance': { zh: '目前餘額', en: 'Current Balance', ko: '현재 잔액', th: 'ยอดเงินปัจจุบัน' },
+    'ui.search': { zh: '搜尋遊戲', en: 'Search games', ko: '게임 검색', th: 'ค้นหาเกม' },
+    'ui.lang': { zh: '語言', en: 'Language', ko: '언어', th: 'ภาษา' },
+    'ui.skin': { zh: '換膚', en: 'Theme', ko: '테마', th: 'ธีม' },
+    'skin.amber': { zh: '琥珀', en: 'Amber', ko: '앰버', th: 'อำพัน' },
+    'skin.jade': { zh: '翡翠', en: 'Jade', ko: '비취', th: 'หยก' },
+    'ui.skip': { zh: '跳到主要內容', en: 'Skip to content', ko: '본문으로 건너뛰기', th: 'ข้ามไปยังเนื้อหาหลัก' },
+    'ui.close': { zh: '關閉', en: 'Close', ko: '닫기', th: 'ปิด' },
+    'ui.viewAll': { zh: '查看全部', en: 'View all', ko: '전체 보기', th: 'ดูทั้งหมด' },
+    'rail.myEvents': { zh: '我的活動', en: 'My events', ko: '내 이벤트', th: 'กิจกรรมของฉัน' },
+    'rail.label': { zh: '活動與即時資訊', en: 'Events and live updates', ko: '이벤트 및 실시간 소식', th: 'กิจกรรมและอัปเดตสด' },
+    'ui.play': { zh: '開始遊戲', en: 'Play', ko: '게임 시작', th: 'เริ่มเล่น' },
+    'ui.fav': { zh: '加入收藏', en: 'Add to favourites', ko: '즐겨찾기 추가', th: 'เพิ่มในรายการโปรด' },
+    'ui.unfav': { zh: '取消收藏', en: 'Remove from favourites', ko: '즐겨찾기 해제', th: 'นำออกจากรายการโปรด' },
+    'ui.prev': { zh: '上一組', en: 'Previous', ko: '이전', th: 'ก่อนหน้า' },
+    'ui.next': { zh: '下一組', en: 'Next', ko: '다음', th: 'ถัดไป' },
+
+    'footer.copy': { zh: '© 2026 Bet100 版權所有。本站僅供介面展示，所有金額與紀錄皆為示意資料，不涉及任何實際投注行為。', en: '© 2026 Bet100. All rights reserved. This site is an interface preview; all amounts and records are sample data and no real betting takes place.', ko: '© 2026 Bet100. 모든 권리 보유. 이 사이트는 인터페이스 미리보기이며 모든 금액과 기록은 예시 데이터로, 실제 베팅은 이루어지지 않습니다.', th: '© 2026 Bet100 สงวนลิขสิทธิ์ เว็บไซต์นี้เป็นตัวอย่างอินเทอร์เฟซ ยอดเงินและบันทึกทั้งหมดเป็นข้อมูลตัวอย่าง ไม่มีการเดิมพันจริง' },
+    'footer.hub': { zh: '回到 CMS 統一預覽', en: 'Back to CMS preview hub', ko: 'CMS 통합 미리보기로 돌아가기', th: 'กลับไปหน้ารวมตัวอย่าง CMS' },
+
+    'home.depositNow': { zh: '立即儲值', en: 'Deposit now', ko: '지금 충전', th: 'เติมเงินตอนนี้' },
+    'col.game': { zh: '遊戲', en: 'Game', ko: '게임', th: 'เกม' },
+    'col.player': { zh: '玩家', en: 'Player', ko: '플레이어', th: 'ผู้เล่น' },
+
+    'hot.kicker': { zh: '現正流行', en: 'Trending now', ko: '지금 인기', th: 'กำลังมาแรง' },
+    'hot.sub': { zh: '全站玩家最愛，精選高回饋原創與授權電子遊戲。', en: 'Player favourites across the site: high-return originals and licensed slots.', ko: '전체 플레이어가 사랑하는 고환원 오리지널 및 라이선스 게임.', th: 'เกมโปรดของผู้เล่นทั้งเว็บ คัดสรรเกมต้นฉบับและเกมลิขสิทธิ์ที่ให้ผลตอบแทนสูง' },
+    'hot.secOrig': { zh: 'Bet100 原創', en: 'Bet100 Originals', ko: 'Bet100 오리지널', th: 'Bet100 ออริจินัล' },
+    'hot.secThird': { zh: '真人／第三方', en: 'Live & third-party', ko: '라이브／서드파티', th: 'คาสิโนสด / ค่ายพันธมิตร' },
+    'hot.count': { zh: '共 {n} 款', en: '{n} games', ko: '{n}개 게임', th: '{n} เกม' },
+    'hot.emptyTitle': { zh: '找不到符合「{q}」的遊戲', en: 'No games match “{q}”', ko: '“{q}”에 맞는 게임이 없습니다', th: 'ไม่พบเกมที่ตรงกับ “{q}”' },
+    'hot.emptyBody': { zh: '換個關鍵字，或切回「全部」看所有遊戲。', en: 'Try another keyword, or switch back to All.', ko: '다른 검색어를 입력하거나 전체로 돌아가세요.', th: 'ลองใช้คำค้นอื่น หรือกลับไปที่ “ทั้งหมด”' },
+    'hot.clear': { zh: '清除搜尋', en: 'Clear search', ko: '검색 지우기', th: 'ล้างการค้นหา' },
+    'hot.favOnly': { zh: '只看收藏', en: 'Favourites only', ko: '즐겨찾기만', th: 'เฉพาะรายการโปรด' },
+    'hot.favEmpty': { zh: '還沒有收藏的遊戲', en: 'No favourites yet', ko: '즐겨찾기한 게임이 없습니다', th: 'ยังไม่มีเกมโปรด' },
+    'hot.favEmptyBody': { zh: '在遊戲卡右上角按星號，就會出現在這裡。', en: 'Tap the star on any game card and it will show up here.', ko: '게임 티켓 오른쪽 위의 별을 누르면 여기에 표시됩니다.', th: 'แตะดาวที่มุมขวาบนของตั๋วเกม แล้วเกมจะแสดงที่นี่' },
+    'hot.mockPlay': { zh: '預覽站不會開啟真實遊戲。', en: 'The preview site does not launch real games.', ko: '미리보기 사이트에서는 실제 게임이 실행되지 않습니다.', th: 'เว็บตัวอย่างจะไม่เปิดเกมจริง' },
+
+    'dep.title': { zh: '儲值', en: 'Deposit', ko: '충전', th: 'เติมเงิน' },
+    'dep.step1': { zh: '選擇方式', en: 'Choose a method', ko: '방법 선택', th: 'เลือกช่องทาง' },
+    'dep.step2': { zh: '輸入金額', en: 'Enter amount', ko: '금액 입력', th: 'ใส่จำนวนเงิน' },
+    'dep.step3': { zh: '選擇優惠', en: 'Choose an offer', ko: '혜택 선택', th: 'เลือกโปรโมชั่น' },
+    'dep.channel': { zh: '通道', en: 'Channel', ko: '채널', th: 'ช่องทาง' },
+    'dep.bank': { zh: '銀行卡', en: 'Bank card', ko: '은행 카드', th: 'บัตรธนาคาร' },
+    'dep.amount': { zh: '儲值金額', en: 'Deposit Amount', ko: '충전 금액', th: 'จำนวนเติมเงิน' },
+    'dep.limits': { zh: '最低金額：₩ 10,000；最高金額：₩ 9,000,000', en: 'Minimum: ₩ 10,000; Maximum: ₩ 9,000,000', ko: '최소 금액: ₩ 10,000; 최대 금액: ₩ 9,000,000', th: 'ขั้นต่ำ: ₩ 10,000; สูงสุด: ₩ 9,000,000' },
+    'wd.errEmpty': { zh: '請輸入提款金額。', en: 'Enter a withdrawal amount.', ko: '출금 금액을 입력하세요.', th: 'กรุณาใส่จำนวนเงินที่จะถอน' },
+    'dep.errEmpty': { zh: '請輸入儲值金額。', en: 'Enter a deposit amount.', ko: '충전 금액을 입력하세요.', th: 'กรุณาใส่จำนวนเงินที่จะเติม' },
+    'dep.offerFirst': { zh: '新會員首存加碼 50%（不適用於 Evolution Gaming、Pragmatic Play 真人遊戲）', en: 'New member first deposit bonus 50% (not valid for Evolution Gaming or Pragmatic Play live games)', ko: '신규 회원 첫 충전 50% 보너스 (Evolution Gaming, Pragmatic Play 라이브 게임 제외)', th: 'โบนัสฝากครั้งแรกสมาชิกใหม่ 50% (ไม่รวมเกมสด Evolution Gaming และ Pragmatic Play)' },
+    'dep.offerNone': { zh: '不使用優惠', en: 'No offer', ko: '혜택 사용 안 함', th: 'ไม่ใช้โปรโมชั่น' },
+    'dep.submit': { zh: '確認儲值', en: 'Confirm deposit', ko: '충전 확인', th: 'ยืนยันการเติมเงิน' },
+    'dep.reviewTitle': { zh: '確認這張儲值單', en: 'Review this deposit', ko: '충전 내역 확인', th: 'ตรวจสอบรายการเติมเงิน' },
+    'dep.method': { zh: '方式', en: 'Method', ko: '방법', th: 'วิธีการ' },
+    'dep.offer': { zh: '優惠', en: 'Offer', ko: '혜택', th: 'โปรโมชั่น' },
+    'dep.back': { zh: '返回修改', en: 'Go back and edit', ko: '돌아가서 수정', th: 'กลับไปแก้ไข' },
+    'dep.send': { zh: '送出儲值', en: 'Submit deposit', ko: '충전 신청', th: 'ส่งรายการเติมเงิน' },
+    'dep.sending': { zh: '送出中…', en: 'Submitting…', ko: '신청 중…', th: 'กำลังส่ง…' },
+    'dep.doneTitle': { zh: '儲值單已送出', en: 'Deposit submitted', ko: '충전 신청 완료', th: 'ส่งรายการเติมเงินแล้ว' },
+    'dep.doneBody': { zh: '預覽站不會真的扣款或入帳；正式站會在這裡顯示處理狀態。', en: 'The preview site does not charge or credit anything; the live site shows the processing status here.', ko: '미리보기 사이트에서는 실제 결제나 입금이 이루어지지 않으며, 실제 사이트에서는 처리 상태가 여기에 표시됩니다.', th: 'เว็บตัวอย่างไม่มีการตัดเงินหรือเติมเงินจริง เว็บจริงจะแสดงสถานะการดำเนินการที่นี่' },
+    'dep.again': { zh: '再儲值一筆', en: 'Make another deposit', ko: '한 번 더 충전', th: 'เติมเงินอีกครั้ง' },
+
+    'acct.joined': { zh: '加入時間', en: 'Joined', ko: '가입일', th: 'วันที่สมัคร' },
+    'acct.joinDateValue': { zh: '2025 年 8 月', en: 'August 2025', ko: '2025년 8월', th: 'สิงหาคม 2025' },
+    'acct.turnover': { zh: '剩餘打碼量', en: 'Remaining turnover', ko: '남은 유효 베팅액', th: 'ยอดหมุนคงเหลือ' },
+    'acct.bankAccount': { zh: '銀行帳戶', en: 'Bank account', ko: '은행 계좌', th: 'บัญชีธนาคาร' },
+    'acct.kookmin': { zh: '國民銀行', en: 'Kookmin Bank', ko: '국민은행', th: 'ธนาคารคุกมิน' },
+    'acct.shortcuts': { zh: '快速捷徑', en: 'Shortcuts', ko: '바로가기', th: 'ทางลัด' },
+    'acct.recent': { zh: '最近交易', en: 'Recent transactions', ko: '최근 거래', th: 'ธุรกรรมล่าสุด' },
+    'acct.withdrawReq': { zh: '申請提款', en: 'Request withdrawal', ko: '출금 신청', th: 'ขอถอนเงิน' },
+    'tx.deposit': { zh: '儲值', en: 'Deposit', ko: '충전', th: 'เติมเงิน' },
+    'tx.payout': { zh: '派彩', en: 'Payout', ko: '지급', th: 'จ่ายเงิน' },
+    'tx.bonus': { zh: '彩金', en: 'Bonus', ko: '보너스', th: 'โบนัส' },
+    'tx.withdrawal': { zh: '提款', en: 'Withdrawal', ko: '출금', th: 'ถอนเงิน' },
+    'tx.bet': { zh: '投注', en: 'Bet', ko: '베팅', th: 'เดิมพัน' },
+    'remark.firstDepositBonus50': { zh: '首存加碼 50%', en: 'First Deposit Bonus 50%', ko: '첫 충전 보너스 50%', th: 'โบนัสฝากครั้งแรก 50%' },
+
+    /* 方向 A 第一批：紀錄／提款／個人資料等頁（v6 對應頁沿用）與新外框 */
+    'acctRecord.bankCardDeposit': { zh: '銀行卡儲值', en: 'Bank Card Deposit', ko: '은행 카드 충전', th: 'เติมเงินด้วยบัตรธนาคาร' },
+    'acctRecord.bankCardWithdrawal': { zh: '銀行卡提款', en: 'Bank Card Withdrawal', ko: '은행 카드 출금', th: 'ถอนเงินด้วยบัตรธนาคาร' },
+    'acctRecord.sportsBet': { zh: '體育投注', en: 'Sports Bet', ko: '스포츠 베팅', th: 'เดิมพันกีฬา' },
+    'acctRecord.sportsPayout': { zh: '體育派彩', en: 'Sports Payout', ko: '스포츠 지급', th: 'จ่ายเงินกีฬา' },
+    'bank.kookmin': { zh: '國民銀行', en: 'Kookmin Bank', ko: '국민은행', th: 'ธนาคารคุกมิน' },
+    'common.confirm': { zh: '確定', en: 'Confirm', ko: '확인', th: 'ยืนยัน' },
+    'common.delete': { zh: '刪除', en: 'Delete', ko: '삭제', th: 'ลบ' },
+    'common.notice': { zh: '提示', en: 'Notice', ko: '안내', th: 'แจ้งเตือน' },
+    'common.prev': { zh: '上一筆', en: 'Previous', ko: '이전', th: 'ก่อนหน้า' },
+    'common.refresh': { zh: '重新整理', en: 'Refresh', ko: '새로고침', th: 'รีเฟรช' },
+    'common.viewDetail': { zh: '查看詳情', en: 'View Details', ko: '상세 보기', th: 'ดูรายละเอียด' },
+    'cp.confirmChange': { zh: '確認修改', en: 'Confirm Change', ko: '변경 확인', th: 'ยืนยันการเปลี่ยนแปลง' },
+    'cp.confirmNewPassword': { zh: '確認新密碼', en: 'Confirm New Password', ko: '새 비밀번호 확인', th: 'ยืนยันรหัสผ่านใหม่' },
+    'cp.confirmNewPasswordPlaceholder': { zh: '請再次輸入新密碼', en: 'Please re-enter new password', ko: '새 비밀번호를 다시 입력해 주세요', th: 'กรุณากรอกรหัสผ่านใหม่อีกครั้ง' },
+    'cp.currentPassword': { zh: '目前密碼', en: 'Current Password', ko: '현재 비밀번호', th: 'รหัสผ่านปัจจุบัน' },
+    'cp.currentPasswordPlaceholder': { zh: '請輸入目前密碼', en: 'Please enter current password', ko: '현재 비밀번호를 입력해 주세요', th: 'กรุณากรอกรหัสผ่านปัจจุบัน' },
+    'cp.hint': { zh: '修改成功後將自動登出，請使用新密碼重新登入。', en: 'You will be automatically logged out after a successful change. Please log in again with your new password.', ko: '변경에 성공하면 자동으로 로그아웃됩니다. 새 비밀번호로 다시 로그인해 주세요.', th: 'ระบบจะออกจากระบบให้อัตโนมัติหลังเปลี่ยนสำเร็จ กรุณาเข้าสู่ระบบใหม่ด้วยรหัสผ่านใหม่' },
+    'cp.newPassword': { zh: '新密碼', en: 'New Password', ko: '새 비밀번호', th: 'รหัสผ่านใหม่' },
+    'cp.newPasswordPlaceholder': { zh: '5-16 個字元', en: '5-16 characters', ko: '5-16자', th: '5-16 ตัวอักษร' },
+    'game.fish': { zh: '捕魚達人', en: 'Fishing Master', ko: '낚시의 달인', th: 'เซียนยิงปลา' },
+    'game.live': { zh: '真人娛樂', en: 'Live Casino', ko: '라이브 카지노', th: 'คาสิโนสด' },
+    'game.slot': { zh: '老虎機', en: 'Slots', ko: '슬롯', th: 'สล็อต' },
+    'game.sport': { zh: '體育', en: 'Sports', ko: '스포츠', th: 'กีฬา' },
+    'league.laLiga': { zh: '西甲', en: 'La Liga', ko: '라리가', th: 'ลาลีกา' },
+    'league.premierLeague': { zh: '英超', en: 'Premier League', ko: '프리미어리그', th: 'พรีเมียร์ลีก' },
+    'mall.prize.cash888': { zh: '現金 888 元', en: 'Cash 888', ko: '현금 888', th: 'เงินสด 888' },
+    'mall.prize.coins20': { zh: '金幣 ×20', en: '20 Coins', ko: '코인 20개', th: '20 เหรียญ' },
+    'mall.prize.depositBonus10': { zh: '儲值加碼 10%', en: '10% Deposit Bonus', ko: '충전 보너스 10%', th: 'โบนัสเติมเงิน 10%' },
+    'mall.prize.mysteryGift': { zh: '神秘禮物', en: 'Mystery Gift', ko: '미스터리 선물', th: 'ของขวัญปริศนา' },
+    'mall.prize.points50': { zh: '積分 ×50', en: '50 Points', ko: '50 포인트', th: '50 คะแนน' },
+    'mall.prize.spins3': { zh: '免費旋轉 ×3', en: '3 Free Spins', ko: '무료 스핀 3회', th: 'ฟรีสปิน 3 ครั้ง' },
+    'nav.Referral': { zh: '推薦中心', en: 'Referral Center', ko: '추천 센터', th: 'ศูนย์แนะนำ' },
+    'page.changePassword': { zh: '修改登入密碼', en: 'Change Login Password', ko: '로그인 비밀번호 변경', th: 'เปลี่ยนรหัสผ่านเข้าสู่ระบบ' },
+    'pay.bankCard': { zh: '銀行卡', en: 'Bank Card', ko: '은행카드', th: 'บัตรธนาคาร' },
+    'pay.cryptoWallet': { zh: '加密錢包', en: 'Crypto Wallet', ko: '암호화폐 지갑', th: 'กระเป๋าเงินคริปโต' },
+    'pay.linePay': { zh: 'LinePay', en: 'LinePay', ko: 'LinePay', th: 'LinePay' },
+    'pi.birthday': { zh: '生日', en: 'Birthday', ko: '생일', th: 'วันเกิด' },
+    'pi.edit': { zh: '編輯', en: 'Edit', ko: '수정', th: 'แก้ไข' },
+    'pi.email': { zh: 'Email', en: 'Email', ko: '이메일', th: 'อีเมล' },
+    'pi.nickname': { zh: '暱稱', en: 'Nickname', ko: '닉네임', th: 'ชื่อเล่น' },
+    'pi.phone': { zh: '手機號碼', en: 'Phone Number', ko: '휴대폰 번호', th: 'หมายเลขโทรศัพท์' },
+    'pi.realName': { zh: '真實姓名', en: 'Real Name', ko: '실명', th: 'ชื่อจริง' },
+    'pwd.toggleAria': { zh: '顯示/隱藏密碼', en: 'Show/hide password', ko: '비밀번호 표시/숨기기', th: 'แสดง/ซ่อนรหัสผ่าน' },
+    'record.activityName': { zh: '活動名稱', en: 'Activity Name', ko: '이벤트 이름', th: 'ชื่อกิจกรรม' },
+    'record.amount': { zh: '金額', en: 'Amount', ko: '금액', th: 'จำนวน' },
+    'record.bankName': { zh: '銀行名稱', en: 'Bank Name', ko: '은행명', th: 'ชื่อธนาคาร' },
+    'record.bankRef': { zh: '銀行參考碼', en: 'Bank Reference', ko: '은행 참조 번호', th: 'รหัสอ้างอิงธนาคาร' },
+    'record.betAmount': { zh: '投注金額', en: 'Bet Amount', ko: '베팅 금액', th: 'จำนวนเดิมพัน' },
+    'record.bonusTurnover': { zh: '獎金流水', en: 'Bonus Turnover', ko: '보너스 유효 베팅액', th: 'ยอดหมุนโบนัส' },
+    'record.combinedOdds': { zh: '綜合賠率', en: 'Combined Odds', ko: '통합 배당률', th: 'อัตราต่อรองรวม' },
+    'record.completeDate': { zh: '完成日期', en: 'Completion Date', ko: '완료일', th: 'วันที่เสร็จสิ้น' },
+    'record.completeTime': { zh: '完成時間', en: 'Completion Time', ko: '완료 시간', th: 'เวลาที่เสร็จสิ้น' },
+    'record.content': { zh: '內容', en: 'Description', ko: '내용', th: 'รายละเอียด' },
+    'record.currentBalance': { zh: '目前餘額', en: 'Current Balance', ko: '현재 잔액', th: 'ยอดเงินปัจจุบัน' },
+    'record.date': { zh: '日期', en: 'Date', ko: '날짜', th: 'วันที่' },
+    'record.depositAmount': { zh: '儲值金額', en: 'Deposit Amount', ko: '충전 금액', th: 'จำนวนเติมเงิน' },
+    'record.depositTurnover': { zh: '儲值流水', en: 'Deposit Turnover', ko: '충전 유효 베팅액', th: 'ยอดหมุนเงินฝาก' },
+    'record.drawRecord': { zh: '抽獎紀錄', en: 'Draw Record', ko: '추첨 기록', th: 'บันทึกการจับรางวัล' },
+    'record.drawTime': { zh: '抽獎時間', en: 'Draw Time', ko: '추첨 시간', th: 'เวลาจับรางวัล' },
+    'record.endDate': { zh: '結束日期', en: 'End Date', ko: '종료일', th: 'วันที่สิ้นสุด' },
+    'record.event': { zh: '賽事', en: 'Event', ko: '경기', th: 'การแข่งขัน' },
+    'record.game': { zh: '遊戲', en: 'Game', ko: '게임', th: 'เกม' },
+    'record.gameName': { zh: '遊戲名稱', en: 'Game Name', ko: '게임 이름', th: 'ชื่อเกม' },
+    'record.gameType': { zh: '遊戲類型', en: 'Game Type', ko: '게임 유형', th: 'ประเภทเกม' },
+    'record.league': { zh: '聯賽', en: 'League', ko: '리그', th: 'ลีก' },
+    'record.method': { zh: '方式', en: 'Method', ko: '방법', th: 'วิธีการ' },
+    'record.odds': { zh: '賠率', en: 'Odds', ko: '배당률', th: 'อัตราต่อรอง' },
+    'record.orderNo': { zh: '訂單編號', en: 'Order No.', ko: '주문 번호', th: 'หมายเลขคำสั่ง' },
+    'record.parlayLabel': { zh: '2串1 過關', en: '2-Leg Parlay', ko: '2폴더 콤비네이션', th: 'พาร์เลย์ 2 คู่' },
+    'record.payoutAmount': { zh: '派彩金額', en: 'Payout Amount', ko: '지급 금액', th: 'จำนวนเงินที่จ่าย' },
+    'record.prize': { zh: '獎項', en: 'Prize', ko: '상품', th: 'รางวัล' },
+    'record.progress': { zh: '進度', en: 'Progress', ko: '진행률', th: 'ความคืบหน้า' },
+    'record.purchaseRecord': { zh: '購買紀錄', en: 'Purchase Record', ko: '구매 기록', th: 'บันทึกการซื้อ' },
+    'record.purchaseTime': { zh: '購買時間', en: 'Purchase Time', ko: '구매 시간', th: 'เวลาซื้อ' },
+    'record.rebate': { zh: '返水', en: 'Rebate', ko: '캐시백', th: 'เงินคืน' },
+    'record.remark': { zh: '備註', en: 'Remark', ko: '비고', th: 'หมายเหตุ' },
+    'record.requestTime': { zh: '申請時間', en: 'Request Time', ko: '신청 시간', th: 'เวลาที่ขอ' },
+    'record.result': { zh: '賽果', en: 'Result', ko: '경기 결과', th: 'ผลการแข่งขัน' },
+    'record.search': { zh: '查詢', en: 'Search', ko: '조회', th: 'ค้นหา' },
+    'record.selection': { zh: '投注選項', en: 'Selection', ko: '베팅 옵션', th: 'ตัวเลือกการเดิมพัน' },
+    'record.settleTime': { zh: '結算時間', en: 'Settlement Time', ko: '정산 시간', th: 'เวลาชำระบัญชี' },
+    'record.startDate': { zh: '開始日期', en: 'Start Date', ko: '시작일', th: 'วันที่เริ่มต้น' },
+    'record.status': { zh: '狀態', en: 'Status', ko: '상태', th: 'สถานะ' },
+    'record.statusCompleted': { zh: '已完成', en: 'Completed', ko: '완료됨', th: 'เสร็จสมบูรณ์' },
+    'record.statusProcessing': { zh: '處理中', en: 'Processing', ko: '처리 중', th: 'กำลังดำเนินการ' },
+    'record.statusRejected': { zh: '已拒絕', en: 'Rejected', ko: '거부됨', th: 'ถูกปฏิเสธ' },
+    'record.time': { zh: '時間', en: 'Time', ko: '시간', th: 'เวลา' },
+    'record.to': { zh: '至', en: 'to', ko: '~', th: 'ถึง' },
+    'record.totalDeposit': { zh: '總儲值金額', en: 'Total Deposit Amount', ko: '총 입금 금액', th: 'จำนวนเติมเงินรวม' },
+    'record.totalPL': { zh: '總損益', en: 'Total P&L', ko: '총 손익', th: 'กำไรขาดทุนรวม' },
+    'record.totalWinLoss': { zh: '總輸贏', en: 'Total Win/Loss', ko: '총 승패', th: 'ผลแพ้ชนะทั้งหมด' },
+    'record.totalWithdrawal': { zh: '總提款金額', en: 'Total Withdrawal Amount', ko: '총 출금 금액', th: 'จำนวนถอนเงินรวม' },
+    'record.txAmount': { zh: '交易金額', en: 'Transaction Amount', ko: '거래 금액', th: 'จำนวนเงินธุรกรรม' },
+    'record.txNo': { zh: '交易編號', en: 'Transaction No.', ko: '거래 번호', th: 'หมายเลขธุรกรรม' },
+    'record.txType': { zh: '交易類型', en: 'Transaction Type', ko: '거래 유형', th: 'ประเภทธุรกรรม' },
+    'record.type': { zh: '類型', en: 'Type', ko: '유형', th: 'ประเภท' },
+    'record.validBet': { zh: '有效投注', en: 'Valid Bet', ko: '유효 베팅', th: 'เดิมพันที่นับ' },
+    'record.winLoss': { zh: '輸贏', en: 'Win/Loss', ko: '승패', th: 'ผลแพ้ชนะ' },
+    'record.withdrawAmount': { zh: '提款金額', en: 'Withdrawal Amount', ko: '출금 금액', th: 'จำนวนถอนเงิน' },
+    'record.won': { zh: '贏', en: 'Won', ko: '승', th: 'ชนะ' },
+    'referral.code': { zh: '推薦碼', en: 'Referral Code', ko: '추천 코드', th: 'รหัสแนะนำ' },
+    'referral.codeRule': { zh: '推薦碼需為 4–12 位英文或數字。', en: 'Referral code must be 4–12 letters or numbers.', ko: '추천 코드는 영문 또는 숫자 4–12자여야 합니다.', th: 'รหัสแนะนำต้องเป็นตัวอักษรภาษาอังกฤษหรือตัวเลข 4–12 ตัว' },
+    'referral.copied': { zh: '已複製', en: 'Copied', ko: '복사됨', th: 'คัดลอกแล้ว' },
+    'referral.copy': { zh: '複製', en: 'Copy', ko: '복사', th: 'คัดลอก' },
+    'referral.friends': { zh: '推薦好友列表', en: 'Referred Friends', ko: '추천 친구 목록', th: 'รายชื่อเพื่อนที่แนะนำ' },
+    'referral.link': { zh: '推薦連結', en: 'Referral Link', ko: '추천 링크', th: 'ลิงก์แนะนำ' },
+    'referral.save': { zh: '儲存', en: 'Save', ko: '저장', th: 'บันทึก' },
+    'referral.saved': { zh: '已儲存', en: 'Saved', ko: '저장됨', th: 'บันทึกแล้ว' },
+    'referral.settings': { zh: '推薦碼設定', en: 'Referral Code Settings', ko: '추천 코드 설정', th: 'ตั้งค่ารหัสแนะนำ' },
+    'referral.statusDone': { zh: '完成推薦', en: 'Completed', ko: '추천 완료', th: 'แนะนำสำเร็จ' },
+    'referral.statusPending': { zh: '尚未完成', en: 'Not completed', ko: '미완료', th: 'ยังไม่สำเร็จ' },
+    'remark.birthdayGift': { zh: '生日禮金', en: 'Birthday Gift', ko: '생일 선물', th: 'ของขวัญวันเกิด' },
+    'remark.dailyCheckIn': { zh: '每日簽到禮', en: 'Daily Check-in Gift', ko: '매일 출석 선물', th: 'ของขวัญเช็คอินรายวัน' },
+    'remark.depositFullGift': { zh: '儲值滿額禮', en: 'Deposit Milestone Gift', ko: '충전 목표 달성 선물', th: 'ของขวัญเติมเงินครบยอด' },
+    'remark.firstDepositBonus100': { zh: '首存加碼100%', en: 'First Deposit Bonus 100%', ko: '첫 충전 보너스 100%', th: 'โบนัสฝากครั้งแรก 100%' },
+    'remark.referralBonus': { zh: '邀請好友獎金', en: 'Referral Bonus', ko: '친구 추천 보너스', th: 'โบนัสแนะนำเพื่อน' },
+    'remark.sunDeposit': { zh: '週日充值贈', en: 'Sunday Deposit Bonus', ko: '일요일 충전 보너스', th: 'โบนัสฝากวันอาทิตย์' },
+    'remark.turnoverNotMet': { zh: '打碼量未達標', en: 'Turnover requirement not met', ko: '유효 베팅액 미달성', th: 'ไม่ถึงยอดหมุนที่กำหนด' },
+    'remark.vipBonus': { zh: 'VIP專屬彩金', en: 'VIP Exclusive Bonus', ko: 'VIP 전용 보너스', th: 'โบนัสพิเศษ VIP' },
+    'remark.wedDeposit10': { zh: '週三存款贈10%', en: 'Wednesday Deposit Bonus 10%', ko: '수요일 충전 보너스 10%', th: 'โบนัสฝากวันพุธ 10%' },
+    'remark.weekendRebate5': { zh: '週末返水5%', en: 'Weekend Rebate 5%', ko: '주말 캐시백 5%', th: 'เงินคืนวันหยุดสุดสัปดาห์ 5%' },
+    'sec.changeFundPwDesc': { zh: '提款與敏感操作使用的獨立密碼', en: 'A separate password used for withdrawals and sensitive operations', ko: '출금 및 민감한 작업에 사용되는 별도의 비밀번호', th: 'รหัสผ่านแยกสำหรับการถอนเงินและการดำเนินการที่สำคัญ' },
+    'sec.changeFundPwTitle': { zh: '修改交易密碼', en: 'Change Transaction Password', ko: '거래 비밀번호 변경', th: 'เปลี่ยนรหัสผ่านการทำธุรกรรม' },
+    'sec.changeLoginPwDesc': { zh: '定期更換密碼以確保帳戶安全', en: 'Change your password regularly to keep your account secure', ko: '계정 보안을 위해 정기적으로 비밀번호를 변경하세요', th: 'เปลี่ยนรหัสผ่านเป็นประจำเพื่อความปลอดภัยของบัญชี' },
+    'sec.changeLoginPwTitle': { zh: '修改登入密碼', en: 'Change Login Password', ko: '로그인 비밀번호 변경', th: 'เปลี่ยนรหัสผ่านเข้าสู่ระบบ' },
+    'sec.logoutDesc': { zh: '安全登出目前的帳戶', en: 'Securely log out of your current account', ko: '현재 계정에서 안전하게 로그아웃합니다', th: 'ออกจากระบบบัญชีปัจจุบันอย่างปลอดภัย' },
+    'sec.logoutTitle': { zh: '登出', en: 'Logout', ko: '로그아웃', th: 'ออกจากระบบ' },
+    'sec.notSet': { zh: '未設定 ›', en: 'Not Set ›', ko: '설정되지 않음 ›', th: 'ยังไม่ตั้งค่า ›' },
+    'sec.personalInfoDesc': { zh: '管理您的個人基本資料', en: 'Manage your basic personal information', ko: '개인 기본 정보를 관리하세요', th: 'จัดการข้อมูลส่วนตัวพื้นฐานของคุณ' },
+    'sec.personalInfoTitle': { zh: '個人資料', en: 'Personal Info', ko: '개인 정보', th: 'ข้อมูลส่วนตัว' },
+    'sidebar.accountRecord': { zh: '帳戶紀錄', en: 'Account Record', ko: '계정 기록', th: 'บันทึกบัญชี' },
     'sidebar.bettingRecord': { zh: '投注紀錄', en: 'Betting Record', ko: '베팅 기록', th: 'บันทึกการเดิมพัน' },
     'sidebar.depositRecord': { zh: '儲值紀錄', en: 'Deposit Record', ko: '충전 기록', th: 'บันทึกการเติมเงิน' },
-    'sidebar.profitLoss': { zh: '損益報表', en: 'Profit & Loss', ko: '손익 보고서', th: 'รายงานกำไรขาดทุน' },
-    'sidebar.withdrawalRecord': { zh: '提款紀錄', en: 'Withdrawal Record', ko: '출금 기록', th: 'บันทึกการถอนเงิน' },
-    'sidebar.withdrawalDetail': { zh: '提款明細', en: 'Withdrawal Detail', ko: '출금 상세', th: 'รายละเอียดการถอนเงิน' },
-    'sidebar.accountRecord': { zh: '帳戶紀錄', en: 'Account Record', ko: '계정 기록', th: 'บันทึกบัญชี' },
+    'sidebar.mallRecord': { zh: '商城紀錄', en: 'Mall Record', ko: '상점 기록', th: 'บันทึกร้านค้า' },
     'sidebar.personalInfo': { zh: '個人資料', en: 'Personal Info', ko: '개인 정보', th: 'ข้อมูลส่วนตัว' },
+    'sidebar.profitLoss': { zh: '損益報表', en: 'Profit & Loss', ko: '손익 보고서', th: 'รายงานกำไรขาดทุน' },
     'sidebar.security': { zh: '安全中心', en: 'Security Center', ko: '보안 센터', th: 'ศูนย์ความปลอดภัย' },
+    'sidebar.withdrawal': { zh: '提款', en: 'Withdrawal', ko: '출금', th: 'ถอนเงิน' },
+    'sidebar.withdrawalDetail': { zh: '提款明細', en: 'Withdrawal Detail', ko: '출금 상세', th: 'รายละเอียดการถอนเงิน' },
+    'sidebar.withdrawalRecord': { zh: '提款紀錄', en: 'Withdrawal Record', ko: '출금 기록', th: 'บันทึกการถอนเงิน' },
+    'team.barcelona': { zh: '巴塞隆納', en: 'Barcelona', ko: '바르셀로나', th: 'บาร์เซโลนา' },
+    'team.chelsea': { zh: '切爾西', en: 'Chelsea', ko: '첼시', th: 'เชลซี' },
+    'team.manchesterCity': { zh: '曼城', en: 'Manchester City', ko: '맨체스터 시티', th: 'แมนเชสเตอร์ ซิตี้' },
+    'team.realMadrid': { zh: '皇家馬德里', en: 'Real Madrid', ko: '레알 마드리드', th: 'เรอัล มาดริด' },
+    'wd.accountPlaceholder': { zh: '銀行卡號', en: 'Bank Card Number', ko: '은행 카드 번호', th: 'หมายเลขบัตรธนาคาร' },
+    'wd.addAccount': { zh: '新增帳戶', en: 'Add Account', ko: '계좌 추가', th: 'เพิ่มบัญชี' },
+    'wd.addBankAccount': { zh: '新增銀行帳戶', en: 'Add Bank Account', ko: '은행 계좌 추가', th: 'เพิ่มบัญชีธนาคาร' },
+    'wd.addBankFieldsError': { zh: '請完整填寫銀行名稱、收款人姓名與銀行卡號。', en: 'Please fill in the bank name, recipient name, and bank card number.', ko: '은행명, 수취인 이름, 은행 카드 번호를 모두 입력해 주세요.', th: 'กรุณากรอกชื่อธนาคาร ชื่อผู้รับ และหมายเลขบัตรธนาคารให้ครบถ้วน' },
+    'wd.addCryptoWallet': { zh: '新增加密錢包地址', en: 'Add Crypto Wallet Address', ko: '암호화폐 지갑 주소 추가', th: 'เพิ่มที่อยู่กระเป๋าเงินคริปโต' },
+    'wd.addFundPasswordError': { zh: '請輸入交易密碼。', en: 'Please enter the transaction password.', ko: '거래 비밀번호를 입력해 주세요.', th: 'กรุณากรอกรหัสผ่านการทำธุรกรรม' },
+    'wd.addSuccessMessage': { zh: '提款帳戶已新增，可於「提款」頁籤選用。', en: 'Withdrawal account added. You can select it on the "Withdraw" tab.', ko: '출금 계좌가 추가되었습니다. "출금" 탭에서 선택할 수 있습니다.', th: 'เพิ่มบัญชีถอนเงินแล้ว สามารถเลือกได้ที่แท็บ "ถอนเงิน"' },
+    'wd.addSuccessTitle': { zh: '新增成功', en: 'Added Successfully', ko: '추가 성공', th: 'เพิ่มสำเร็จ' },
+    'wd.addWalletFieldsError': { zh: '請填寫收款錢包地址。', en: 'Please fill in the receiving wallet address.', ko: '수신 지갑 주소를 입력해 주세요.', th: 'กรุณากรอกที่อยู่กระเป๋าเงินรับเงิน' },
+    'wd.availableAmount': { zh: '可用金額', en: 'Available Amount', ko: '사용 가능 금액', th: 'จำนวนที่ใช้ได้' },
+    'wd.bankAmountNote': { zh: '* 最低金額：₩ 10,000；最高金額：₩ 9,000,000 *', en: '* Minimum: ₩ 10,000; Maximum: ₩ 9,000,000 *', ko: '* 최소 금액: ₩ 10,000; 최대 금액: ₩ 9,000,000 *', th: '* ขั้นต่ำ: ₩ 10,000; สูงสุด: ₩ 9,000,000 *' },
+    'wd.bankNamePlaceholder': { zh: '銀行名稱', en: 'Bank Name', ko: '은행명', th: 'ชื่อธนาคาร' },
+    'wd.capReached': { zh: '已達提款帳戶數量上限（{cap} 筆），請先刪除不需要的帳戶。', en: 'Withdrawal account limit reached ({cap}). Please remove an unused account first.', ko: '출금 계좌 수 한도({cap}개)에 도달했습니다. 필요 없는 계좌를 먼저 삭제해 주세요.', th: 'ถึงขีดจำกัดบัญชีถอนเงิน ({cap} บัญชี) กรุณาลบบัญชีที่ไม่ใช้ก่อน' },
+    'wd.centralWallet': { zh: '中心錢包', en: 'Central Wallet', ko: '중앙 지갑', th: 'กระเป๋าเงินกลาง' },
+    'wd.confirmWithdraw': { zh: '確認提款', en: 'Confirm Withdrawal', ko: '출금 확인', th: 'ยืนยันการถอนเงิน' },
+    'wd.cryptoAmountNote': { zh: '* 最低金額：₩ 100,000；最高金額：₩ 20,000,000 *', en: '* Minimum: ₩ 100,000; Maximum: ₩ 20,000,000 *', ko: '* 최소 금액: ₩ 100,000; 최대 금액: ₩ 20,000,000 *', th: '* ขั้นต่ำ: ₩ 100,000; สูงสุด: ₩ 20,000,000 *' },
+    'wd.cryptoWalletAddressLabel': { zh: '加密錢包地址', en: 'crypto wallet address', ko: '암호화폐 지갑 주소', th: 'ที่อยู่กระเป๋าเงินคริปโต' },
+    'wd.fundPasswordPlaceholder': { zh: '請輸入交易密碼', en: 'Please enter transaction password', ko: '거래 비밀번호를 입력해 주세요', th: 'กรุณากรอกรหัสผ่านการทำธุรกรรม' },
+    'wd.gotoAccounts': { zh: '前往「帳戶管理」新增', en: 'go to "Account Management" to add', ko: '"계정 관리"로 이동하여 추가', th: 'ไปที่ "จัดการบัญชี" เพื่อเพิ่ม' },
+    'wd.groupBank': { zh: '銀行', en: 'bank', ko: '은행', th: 'ธนาคาร' },
+    'wd.groupCrypto': { zh: '加密錢包', en: 'crypto wallet', ko: '암호화폐 지갑', th: 'กระเป๋าเงินคริปโต' },
+    'wd.holderPlaceholder': { zh: '收款人姓名', en: "Recipient's Name", ko: '수취인 이름', th: 'ชื่อผู้รับ' },
+    'wd.mainWallet': { zh: '主錢包', en: 'Main Wallet', ko: '메인 지갑', th: 'กระเป๋าเงินหลัก' },
+    'wd.manageBankAccount': { zh: '銀行帳戶', en: 'Bank Account', ko: '은행 계좌', th: 'บัญชีธนาคาร' },
+    'wd.myBankAccounts': { zh: '我的銀行帳戶', en: 'My Bank Accounts', ko: '내 은행 계좌', th: 'บัญชีธนาคารของฉัน' },
+    'wd.myCryptoWallets': { zh: '我的加密錢包', en: 'My Crypto Wallets', ko: '내 암호화폐 지갑', th: 'กระเป๋าเงินคริปโตของฉัน' },
+    'wd.noAccountBoundOfGroup': { zh: '尚未綁定任何{group}。', en: 'No {group} bound yet.', ko: '아직 등록된 {group}가 없습니다.', th: 'ยังไม่ได้ผูก{group}' },
+    'wd.registeredAccounts': { zh: '已登記提款帳戶', en: 'Registered Withdrawal Accounts', ko: '등록된 출금 계좌', th: 'บัญชีถอนเงินที่ลงทะเบียน' },
+    'wd.selectWalletType': { zh: '請選擇錢包類型', en: 'Please select wallet type', ko: '지갑 유형을 선택해 주세요', th: 'กรุณาเลือกประเภทกระเป๋าเงิน' },
+    'wd.selectWalletTypeError': { zh: '請先選擇錢包類型。', en: 'Please select a wallet type first.', ko: '먼저 지갑 유형을 선택해 주세요.', th: 'กรุณาเลือกประเภทกระเป๋าเงินก่อน' },
+    'wd.tabAccounts': { zh: '帳戶管理', en: 'Account Management', ko: '계정 관리', th: 'จัดการบัญชี' },
+    'wd.tabWithdraw': { zh: '提款', en: 'Withdraw', ko: '출금', th: 'ถอนเงิน' },
+    'wd.targetAmountPrefix': { zh: '目標金額：₩ ', en: 'Target Amount: ₩ ', ko: '목표 금액: ₩ ', th: 'จำนวนเป้าหมาย: ₩ ' },
+    'wd.turnoverAchievedPrefix': { zh: '*已達成流水：₩ ', en: '*Turnover Achieved: ₩ ', ko: '*달성된 유효 베팅액: ₩ ', th: '*ยอดหมุนที่ทำได้: ₩ ' },
+    'wd.walletAddressError': { zh: '請先填寫收款錢包地址。', en: 'Please fill in the receiving wallet address first.', ko: '먼저 수신 지갑 주소를 입력해 주세요.', th: 'กรุณากรอกที่อยู่กระเป๋าเงินรับเงินก่อน' },
+    'wd.walletAddressPlaceholder': { zh: '請輸入收款錢包地址', en: 'Please enter receiving wallet address', ko: '수신 지갑 주소를 입력해 주세요', th: 'กรุณากรอกที่อยู่กระเป๋าเงินรับเงิน' },
+    'wd.walletInfo': { zh: '錢包資訊', en: 'Wallet Information', ko: '지갑 정보', th: 'ข้อมูลกระเป๋าเงิน' },
+    'wd.withdrawAmount': { zh: '提款金額', en: 'Withdrawal Amount', ko: '출금 금액', th: 'จำนวนถอนเงิน' },
+    'wd.withdrawPassword': { zh: '提款密碼', en: 'Withdrawal Password', ko: '출금 비밀번호', th: 'รหัสผ่านถอนเงิน' },
+    'wd.withdrawPasswordError': { zh: '請先輸入提款密碼。', en: 'Please enter the withdrawal password first.', ko: '먼저 출금 비밀번호를 입력해 주세요.', th: 'กรุณากรอกรหัสผ่านถอนเงินก่อน' },
+    'wd.withdrawPasswordPlaceholder': { zh: '請輸入提款密碼', en: 'Please enter withdrawal password', ko: '출금 비밀번호를 입력해 주세요', th: 'กรุณากรอกรหัสผ่านถอนเงิน' },
+    'wd.withdrawSuccessMessage': { zh: '您的提款申請已送出，將於 1–24 小時內處理完成，請至「提款紀錄」查看進度。', en: 'Your withdrawal request has been submitted and will be processed within 1–24 hours. Please check "Withdrawal Record" for progress.', ko: '출금 신청이 제출되었습니다. 1~24시간 내에 처리됩니다. 진행 상황은 "출금 기록"에서 확인해 주세요.', th: 'ส่งคำขอถอนเงินแล้ว จะดำเนินการภายใน 1–24 ชั่วโมง กรุณาตรวจสอบความคืบหน้าที่ "บันทึกการถอนเงิน"' },
+    'wd.withdrawSuccessTitle': { zh: '提款成功', en: 'Withdrawal Successful', ko: '출금 성공', th: 'ถอนเงินสำเร็จ' },
+    'about.title': { zh: '關於我們', en: 'About Us', ko: '회사 소개', th: 'เกี่ยวกับเรา' },
+    'nav.BlindBox': { zh: '沙漠精靈的贈禮', en: 'Genie’s Gift', ko: '사막 정령의 선물', th: 'ของขวัญจากภูตทะเลทราย' },
+    'nav.CardPack': { zh: '宇宙神奇魔幻卡包', en: 'Magic Card Pack', ko: '신비한 우주 마법 카드팩', th: 'ซองการ์ดเวทมนตร์มหัศจรรย์จักรวาล' },
+    'nav.Check-in': { zh: '每日簽到', en: 'Daily Check-in', ko: '출석 체크', th: 'เช็คอินรายวัน' },
+    'nav.ChristmasStar': { zh: '聖誕星願', en: 'Christmas Star', ko: '크리스마스 스타', th: 'คริสต์มาส สตาร์' },
+    'nav.LuckyWheel': { zh: '幸運轉盤', en: 'Lucky Wheel', ko: '행운의 룰렛', th: 'วงล้อนำโชค' },
+    'nav.SurvivalSpin': { zh: '生存轉盤', en: 'Survival Spin', ko: '서바이벌 스핀', th: 'สปินเอาตัวรอด' },
+    'nav.SweetKingdom': { zh: '甜點王國', en: 'Sweet Kingdom Drop', ko: '스위트 킹덤 드롭', th: 'สวีตคิงดอม ดรอป' },
+    'notice.liveChat': { zh: '線上客服', en: 'Live Chat', ko: '실시간 상담', th: 'แชทสด' },
+    'referral.colAccount': { zh: '好友帳號', en: 'Friend Account', ko: '친구 계정', th: 'บัญชีเพื่อน' },
+    'referral.colLogin': { zh: '最後登入日期', en: 'Last Login Date', ko: '최근 로그인일', th: 'วันที่เข้าสู่ระบบล่าสุด' },
+    'referral.colReg': { zh: '註冊日期', en: 'Registration Date', ko: '가입일', th: 'วันที่สมัคร' },
+    'referral.colReward': { zh: '推薦獎勵', en: 'Referral Reward', ko: '추천 보상', th: 'รางวัลการแนะนำ' },
+    'referral.colStatus': { zh: '狀態', en: 'Status', ko: '상태', th: 'สถานะ' },
+    'grp.casino': { zh: '娛樂場', en: 'Casino', ko: '카지노', th: 'คาสิโน' },
+    'grp.sport': { zh: '體育', en: 'Sports', ko: '스포츠', th: 'กีฬา' },
+    'grp.event': { zh: '活動', en: 'Events', ko: '이벤트', th: 'กิจกรรม' },
+    'grp.promo': { zh: '優惠與商城', en: 'Offers & Mall', ko: '혜택 & 몰', th: 'โปรโมชั่นและร้านค้า' },
+    'grp.me': { zh: '我的帳戶', en: 'My Account', ko: '내 계정', th: 'บัญชีของฉัน' },
+    'nav.lobby': { zh: '大廳', en: 'Lobby', ko: '로비', th: 'ล็อบบี้' },
+    'nav.sportBet': { zh: '體育投注', en: 'Sports Betting', ko: '스포츠 베팅', th: 'เดิมพันกีฬา' },
+    'nav.mall': { zh: '商城', en: 'Mall', ko: '몰', th: 'ร้านค้า' },
+    'nav.overview': { zh: '帳戶總覽', en: 'Account Overview', ko: '계정 개요', th: 'ภาพรวมบัญชี' },
+    'nav.me': { zh: '我的', en: 'Me', ko: '마이', th: 'ของฉัน' },
+    'nav.quick': { zh: '快捷選單', en: 'Quick menu', ko: '빠른 메뉴', th: 'เมนูด่วน' },
+    'wallet.label': { zh: '錢包餘額', en: 'Wallet balance', ko: '지갑 잔액', th: 'ยอดเงินในกระเป๋า' },
+    'wallet.guest': { zh: '登入後即可查看餘額與儲值。', en: 'Log in to see your balance and deposit.', ko: '로그인하면 잔액 확인과 충전이 가능합니다.', th: 'เข้าสู่ระบบเพื่อดูยอดเงินและเติมเงิน' },
+    'ui.notice': { zh: '通知', en: 'Notifications', ko: '알림', th: 'การแจ้งเตือน' },
+    'ui.noNotice': { zh: '預覽站沒有真實通知。', en: 'The preview site has no real notifications.', ko: '미리보기 사이트에는 실제 알림이 없습니다.', th: 'เว็บตัวอย่างไม่มีการแจ้งเตือนจริง' },
+    'ui.mockAction': { zh: '預覽站尚未串接這項功能。', en: 'This feature is not connected on the preview site.', ko: '미리보기 사이트에는 아직 연결되지 않은 기능입니다.', th: 'ฟีเจอร์นี้ยังไม่ได้เชื่อมต่อในเว็บตัวอย่าง' },
+    'ui.allShown': { zh: '已顯示全部項目。', en: 'Everything is already shown.', ko: '모든 항목이 표시되어 있습니다.', th: 'แสดงครบทุกรายการแล้ว' },
+    'cs.mock': { zh: '預覽站未接線上客服。', en: 'Live chat is not connected on the preview site.', ko: '미리보기 사이트에는 실시간 상담이 연결되어 있지 않습니다.', th: 'เว็บตัวอย่างยังไม่ได้เชื่อมต่อแชทสด' },
+    'footer.nav': { zh: '頁尾連結', en: 'Footer links', ko: '하단 링크', th: 'ลิงก์ท้ายหน้า' },
+    'common.next': { zh: '下一筆', en: 'Next', ko: '다음', th: 'ถัดไป' },
+    'home.jpLabel': { zh: '全站累積獎池', en: 'Site-wide jackpot', ko: '전체 누적 잭팟', th: 'แจ็กพอตสะสมทั้งเว็บ' },
+    'home.jpSub': { zh: '每一筆電子遊戲投注都在累積，任何一轉都可能開出 Grand。', en: 'Every slot bet adds to the pool. Any spin could land the Grand.', ko: '모든 슬롯 베팅이 누적됩니다. 어느 스핀에서든 Grand가 터질 수 있습니다.', th: 'ทุกการเดิมพันสล็อตช่วยสะสมยอด หมุนครั้งไหนก็อาจได้ Grand' },
+    'home.playNow': { zh: '立即遊戲', en: 'Play now', ko: '지금 플레이', th: 'เล่นเลย' },
+    'home.jpRules': { zh: '獎池規則', en: 'Jackpot rules', ko: '잭팟 규칙', th: 'กติกาแจ็กพอต' },
+    'home.limited': { zh: '限時活動', en: 'Limited-time event', ko: '기간 한정 이벤트', th: 'กิจกรรมจำกัดเวลา' },
+    'home.promoTitle': { zh: '聖誕星願：每天 3 次免費許願', en: 'Christmas Star: 3 free wishes every day', ko: '크리스마스 스타: 매일 무료 소원 3회', th: 'คริสต์มาส สตาร์: อธิษฐานฟรีวันละ 3 ครั้ง' },
+    'home.promoBody': { zh: '集滿星光開出 EPIC 以上的隱藏獎品。', en: 'Collect starlight to unlock hidden prizes of EPIC and above.', ko: '별빛을 모아 EPIC 이상의 숨은 상품을 여세요.', th: 'สะสมแสงดาวเพื่อเปิดรางวัลลับระดับ EPIC ขึ้นไป' },
+    'home.join': { zh: '參加活動', en: 'Join event', ko: '이벤트 참여', th: 'เข้าร่วมกิจกรรม' },
+    'home.cats': { zh: '遊戲分類', en: 'Game categories', ko: '게임 카테고리', th: 'หมวดหมู่เกม' },
+    'home.events': { zh: '進行中活動', en: 'Live events', ko: '진행 중 이벤트', th: 'กิจกรรมที่กำลังดำเนินอยู่' },
+    'home.allEvents': { zh: '全部 {n} 檔', en: 'All {n}', ko: '전체 {n}개', th: 'ทั้งหมด {n} รายการ' },
+    'home.sportsLive': { zh: '體育直播', en: 'Live sports', ko: '스포츠 라이브', th: 'กีฬาสด' },
+    'home.liveCount': { zh: '{n} 場進行中', en: '{n} in play', ko: '{n}경기 진행 중', th: 'กำลังแข่ง {n} นัด' },
+    'home.bigWins': { zh: '最新大獎', en: 'Latest big wins', ko: '최신 빅윈', th: 'รางวัลใหญ่ล่าสุด' },
+    'home.realtime': { zh: '即時', en: 'Live', ko: '실시간', th: 'เรียลไทม์' },
+    'home.myRecords': { zh: '我的紀錄', en: 'My records', ko: '내 기록', th: 'ประวัติของฉัน' },
+    'unit.games': { zh: '{n} 款', en: '{n} games', ko: '{n}개 게임', th: '{n} เกม' },
+    'unit.tables': { zh: '{n} 桌', en: '{n} tables', ko: '{n}개 테이블', th: '{n} โต๊ะ' },
+    'unit.liveMatches': { zh: '{n} 場直播', en: '{n} live', ko: '라이브 {n}경기', th: 'สด {n} นัด' },
+    'unit.offers': { zh: '{n} 項', en: '{n} offers', ko: '{n}개 혜택', th: '{n} รายการ' },
+    'unit.events': { zh: '{n} 檔', en: '{n} events', ko: '{n}개 이벤트', th: '{n} กิจกรรม' },
+    'ev.leftTimes': { zh: '剩 {n} 次', en: '{n} left', ko: '{n}회 남음', th: 'เหลือ {n} ครั้ง' },
+    'ev.leftPacks': { zh: '剩 {n} 包', en: '{n} packs left', ko: '{n}팩 남음', th: 'เหลือ {n} ซอง' },
+    'ev.leftBoxes': { zh: '剩 {n} 盒', en: '{n} box left', ko: '{n}상자 남음', th: 'เหลือ {n} กล่อง' },
+    'ev.leftSpins': { zh: '剩 {n} 轉', en: '{n} spins left', ko: '{n}회 스핀 남음', th: 'เหลือ {n} สปิน' },
+    'ev.endsOn': { zh: '{n} 截止', en: 'Ends {n}', ko: '{n} 마감', th: 'สิ้นสุด {n}' },
+    'ev.ongoing': { zh: '進行中', en: 'Ongoing', ko: '진행 중', th: 'กำลังดำเนินอยู่' },
+    'ev.daysLeft': { zh: '剩 {n} 天', en: '{n} days left', ko: '{n}일 남음', th: 'เหลือ {n} วัน' },
+    'evp.ruleGift': { zh: '活動期間內可開啟聖誕禮物。', en: 'You can open gifts during the event period.', ko: '이벤트 기간 동안 선물을 열 수 있습니다.', th: 'สามารถเปิดของขวัญได้ในระหว่างช่วงกิจกรรม' },
+    'evp.rulePack': { zh: '活動期間內可開啟卡包。', en: 'You can open card packs during the event period.', ko: '이벤트 기간 동안 카드팩을 열 수 있습니다.', th: 'สามารถเปิดแพ็กการ์ดได้ในระหว่างช่วงกิจกรรม' },
+    'evp.ruleBox': { zh: '活動期間內可開啟盲盒。', en: 'You can open boxes during the event period.', ko: '이벤트 기간 동안 박스를 열 수 있습니다.', th: 'สามารถเปิดกล่องได้ในระหว่างช่วงกิจกรรม' },
+    'evp.ruleSpin': { zh: '活動期間內可轉動轉盤。', en: 'You can spin the wheel during the event period.', ko: '이벤트 기간 동안 룰렛을 돌릴 수 있습니다.', th: 'สามารถหมุนวงล้อได้ในระหว่างช่วงกิจกรรม' },
+    'sp.football': { zh: '足球', en: 'Football', ko: '축구', th: 'ฟุตบอล' },
+    'sp.basketball': { zh: '籃球', en: 'Basketball', ko: '농구', th: 'บาสเกตบอล' },
+    'sp.esports': { zh: '電競', en: 'Esports', ko: 'e스포츠', th: 'อีสปอร์ต' },
+    'sp.tennis': { zh: '網球', en: 'Tennis', ko: '테니스', th: 'เทนนิส' },
+    'sport.none': { zh: '目前沒有這個項目的賽事，請看看其他分類。', en: 'No matches in this sport right now. Try another category.', ko: '현재 이 종목의 경기가 없습니다. 다른 카테고리를 확인해 보세요.', th: 'ขณะนี้ยังไม่มีการแข่งขันประเภทนี้ ลองดูหมวดอื่น' },
+    'lg.epl': { zh: '英超', en: 'Premier League', ko: '프리미어리그', th: 'พรีเมียร์ลีก' },
+    'lg.nba': { zh: 'NBA', en: 'NBA', ko: 'NBA', th: 'NBA' },
+    'lg.lol': { zh: 'LoL 世界賽', en: 'LoL Worlds', ko: 'LoL 월드 챔피언십', th: 'LoL เวิลด์' },
+    'when.today': { zh: '今天', en: 'Today', ko: '오늘', th: 'วันนี้' },
+    'when.tomorrow': { zh: '明天', en: 'Tomorrow', ko: '내일', th: 'พรุ่งนี้' },
+    'odd.home': { zh: '主', en: 'Home', ko: '홈', th: 'เหย้า' },
+    'odd.draw': { zh: '和', en: 'Draw', ko: '무', th: 'เสมอ' },
+    'odd.away': { zh: '客', en: 'Away', ko: '원정', th: 'เยือน' },
+    'col.bet': { zh: '投注', en: 'Bet', ko: '베팅', th: 'เดิมพัน' },
+    'col.mult': { zh: '倍數', en: 'Multiplier', ko: '배수', th: 'ตัวคูณ' },
+    'col.payout': { zh: '派彩', en: 'Payout', ko: '지급', th: 'จ่ายเงิน' },
+    'vip.title': { zh: 'VIP 3 · 金章', en: 'VIP 3 · Gold Seal', ko: 'VIP 3 · 골드 실', th: 'VIP 3 · ตราทอง' },
+    'vip.next': { zh: '再投注 ₩ 1,820,000 升 VIP 4，返水 0.8% → 1.0%', en: 'Bet ₩ 1,820,000 more to reach VIP 4; rebate 0.8% → 1.0%', ko: '₩ 1,820,000 더 베팅하면 VIP 4, 리베이트 0.8% → 1.0%', th: 'เดิมพันเพิ่มอีก ₩ 1,820,000 เพื่อขึ้น VIP 4 เงินคืน 0.8% → 1.0%' },
+    'vip.perks': { zh: 'VIP 權益', en: 'VIP perks', ko: 'VIP 혜택', th: 'สิทธิ์ VIP' },
+    'vip.rebate': { zh: '領取返水', en: 'Claim rebate', ko: '리베이트 받기', th: 'รับเงินคืน' },
+    'vip.progressAria': { zh: 'VIP 進度 64%', en: 'VIP progress 64%', ko: 'VIP 진행률 64%', th: 'ความคืบหน้า VIP 64%' },
+    'checkin.streak': { zh: '連續 {n} 天，第 7 天送 1 次卡包', en: '{n}-day streak. Day 7 gives 1 card pack.', ko: '{n}일 연속 출석, 7일차에 카드팩 1회 지급', th: 'เช็คอินต่อเนื่อง {n} วัน วันที่ 7 รับซองการ์ด 1 ครั้ง' },
+    'checkin.today': { zh: '今日簽到', en: 'Check in today', ko: '오늘 출석', th: 'เช็คอินวันนี้' },
+    'checkin.done': { zh: '今日已簽到', en: 'Checked in today', ko: '오늘 출석 완료', th: 'เช็คอินวันนี้แล้ว' },
+    'checkin.pack': { zh: '卡包', en: 'Pack', ko: '카드팩', th: 'ซอง' },
+    'checkin.toast': { zh: '已簽到（預覽站不會發放獎勵）。', en: 'Checked in (the preview site does not grant rewards).', ko: '출석했습니다(미리보기 사이트는 보상을 지급하지 않습니다).', th: 'เช็คอินแล้ว (เว็บตัวอย่างไม่มีการแจกรางวัลจริง)' },
+    'mall.sub': { zh: '用點數換抽獎次數，加購越多送越多', en: 'Trade points for draws. The more you buy, the more you get.', ko: '포인트로 뽑기 횟수를 교환하세요. 많이 살수록 더 드려요.', th: 'แลกแต้มเป็นสิทธิ์จับรางวัล ซื้อมากยิ่งได้มาก' },
+    'mall.single': { zh: '單抽', en: 'Single draw', ko: '1회 뽑기', th: 'สุ่ม 1 ครั้ง' },
+    'mall.ten': { zh: '十連抽', en: '10× draw', ko: '10연 뽑기', th: 'สุ่ม 10 ครั้ง' },
+    'mall.vip50': { zh: 'VIP x50', en: 'VIP x50', ko: 'VIP x50', th: 'VIP x50' },
+    'mall.enter': { zh: '進入商城', en: 'Go to mall', ko: '몰 입장', th: 'เข้าร้านค้า' },
+    'amt.errRange': { zh: '金額需介於 ₩ {min} 與 ₩ {max} 之間。', en: 'The amount must be between ₩ {min} and ₩ {max}.', ko: '금액은 ₩ {min}에서 ₩ {max} 사이여야 합니다.', th: 'จำนวนเงินต้องอยู่ระหว่าง ₩ {min} ถึง ₩ {max}' },
+    'wd.back': { zh: '返回提款', en: 'Back to withdrawal', ko: '출금으로 돌아가기', th: 'กลับไปหน้าถอนเงิน' },
+    'wd.refreshed': { zh: '餘額已更新。', en: 'Balance refreshed.', ko: '잔액을 새로고침했습니다.', th: 'อัปเดตยอดเงินแล้ว' },
+    'wd.reviewTitle': { zh: '確認這筆提款', en: 'Review this withdrawal', ko: '출금 내역 확인', th: 'ตรวจสอบรายการถอนเงิน' },
+    'wd.toAccount': { zh: '收款帳戶', en: 'Receiving account', ko: '입금 계좌', th: 'บัญชีรับเงิน' },
+    'wd.noWithdrawAccountOfGroup': { zh: '尚未綁定{group}提款帳戶，請先至{link}', en: 'No {group} withdrawal account bound yet. Please {link}', ko: '아직 등록된 {group} 출금 계좌가 없습니다. 먼저 {link}', th: 'ยังไม่ได้ผูกบัญชีถอนเงิน{group} กรุณา{link}' },
+    'record.count': { zh: '共 {n} 筆', en: '{n} records', ko: '총 {n}건', th: 'ทั้งหมด {n} รายการ' },
+    'record.reset': { zh: '重設', en: 'Reset', ko: '초기화', th: 'รีเซ็ต' },
+    'record.clearFilter': { zh: '清除篩選', en: 'Clear filters', ko: '필터 지우기', th: 'ล้างตัวกรอง' },
+    'record.errRange': { zh: '開始日期不能晚於結束日期。', en: 'The start date cannot be after the end date.', ko: '시작일은 종료일보다 늦을 수 없습니다.', th: 'วันที่เริ่มต้นต้องไม่อยู่หลังวันที่สิ้นสุด' },
+    'record.perPage': { zh: '每頁', en: 'Per page', ko: '페이지당', th: 'ต่อหน้า' },
+    'record.pagination': { zh: '分頁', en: 'Pagination', ko: '페이지', th: 'การแบ่งหน้า' },
+    'record.prevPage': { zh: '上一頁', en: 'Previous page', ko: '이전 페이지', th: 'หน้าก่อนหน้า' },
+    'record.nextPage': { zh: '下一頁', en: 'Next page', ko: '다음 페이지', th: 'หน้าถัดไป' },
+    'record.parlayToggle': { zh: '展開串關詳情', en: 'Show parlay details', ko: '연승 상세 보기', th: 'ดูรายละเอียดสเต็ป' },
+    'record.subtotal': { zh: '合計', en: 'Total', ko: '합계', th: 'รวม' },
+    'record.switch': { zh: '切換紀錄', en: 'Switch records', ko: '기록 전환', th: 'สลับประวัติ' },
+    'empty.recTitle': { zh: '這段期間沒有紀錄', en: 'No records for this period', ko: '이 기간에는 기록이 없습니다', th: 'ไม่มีรายการในช่วงเวลานี้' },
+    'empty.recBody': { zh: '有新的交易後會顯示在這裡。', en: 'New transactions will show up here.', ko: '새 거래가 생기면 여기에 표시됩니다.', th: 'รายการใหม่จะแสดงที่นี่' },
+    'empty.recBodyFiltered': { zh: '換個日期區間或篩選條件，再按一次查詢。', en: 'Try another date range or filter, then search again.', ko: '다른 기간이나 필터로 다시 조회해 보세요.', th: 'ลองเปลี่ยนช่วงวันที่หรือตัวกรอง แล้วค้นหาอีกครั้ง' },
+    'pi.nickRule': { zh: '暱稱需為 3–16 位英文字母、數字或底線。', en: 'Nickname must be 3–16 letters, numbers or underscores.', ko: '닉네임은 영문, 숫자, 밑줄 3–16자여야 합니다.', th: 'ชื่อเล่นต้องเป็นตัวอักษรภาษาอังกฤษ ตัวเลข หรือขีดล่าง 3–16 ตัว' },
+    'pi.saved': { zh: '暱稱已更新（只存在這台裝置）。', en: 'Nickname updated (saved on this device only).', ko: '닉네임을 변경했습니다(이 기기에만 저장).', th: 'อัปเดตชื่อเล่นแล้ว (บันทึกเฉพาะอุปกรณ์นี้)' },
+    'pi.note': { zh: '生日、Email、真實姓名與手機號碼需聯絡客服修改。', en: 'Contact support to change your birthday, email, real name or phone number.', ko: '생일, 이메일, 실명, 휴대폰 번호는 고객센터를 통해 변경할 수 있습니다.', th: 'หากต้องการแก้ไขวันเกิด อีเมล ชื่อจริง หรือเบอร์โทร กรุณาติดต่อฝ่ายบริการลูกค้า' },
+    'cp.errCurrent': { zh: '請輸入目前密碼。', en: 'Enter your current password.', ko: '현재 비밀번호를 입력하세요.', th: 'กรุณากรอกรหัสผ่านปัจจุบัน' },
+    'cp.errLength': { zh: '新密碼需為 5–16 個字元。', en: 'The new password must be 5–16 characters.', ko: '새 비밀번호는 5–16자여야 합니다.', th: 'รหัสผ่านใหม่ต้องมี 5–16 ตัวอักษร' },
+    'cp.errSame': { zh: '新密碼不能與目前密碼相同。', en: 'The new password must differ from the current one.', ko: '새 비밀번호는 현재 비밀번호와 달라야 합니다.', th: 'รหัสผ่านใหม่ต้องไม่ซ้ำกับรหัสผ่านปัจจุบัน' },
+    'cp.errMatch': { zh: '兩次輸入的新密碼不一致。', en: 'The two new passwords do not match.', ko: '새 비밀번호가 서로 일치하지 않습니다.', th: 'รหัสผ่านใหม่ทั้งสองช่องไม่ตรงกัน' },
+    'cp.done': { zh: '密碼已修改，請用新密碼重新登入（預覽站不會真的變更密碼）。', en: 'Password changed. Log in again with the new password (the preview site does not really change it).', ko: '비밀번호를 변경했습니다. 새 비밀번호로 다시 로그인하세요(미리보기 사이트는 실제로 변경하지 않습니다).', th: 'เปลี่ยนรหัสผ่านแล้ว กรุณาเข้าสู่ระบบใหม่ด้วยรหัสผ่านใหม่ (เว็บตัวอย่างไม่ได้เปลี่ยนจริง)' },
+
+    /* 第二輪：遊戲／體育／活動／優惠／商城／關於（v6 對應頁沿用） */
     'checkin.totalDays': { zh: '總簽到天數', en: 'Total Check-in Days', ko: '총 출석 일수', th: 'จำนวนวันเช็คอินทั้งหมด' },
-    'checkin.streak': { zh: '目前連續簽到天數', en: 'Current Streak', ko: '현재 연속 출석', th: 'เช็คอินต่อเนื่องปัจจุบัน' },
     'checkin.totalRewards': { zh: '總簽到獎勵', en: 'Total Check-in Rewards', ko: '총 출석 보상', th: 'รางวัลเช็คอินทั้งหมด' },
     'checkin.days': { zh: '{n} 天', en: '{n} days', ko: '{n}일', th: '{n} วัน' },
     'checkin.points': { zh: '{n} 積分', en: '{n} Points', ko: '{n} 포인트', th: '{n} คะแนน' },
@@ -86,27 +443,10 @@
     'checkin.remarkReset': { zh: '漏簽後重新計算 · Day 1', en: 'Streak reset after a missed day · Day 1', ko: '출석 누락으로 초기화 · Day 1', th: 'รีเซ็ตหลังขาดเช็คอิน · Day 1' },
     'checkin.remarkBonus': { zh: '連續 7 天加碼獎勵', en: '7-day streak bonus', ko: '7일 연속 보너스', th: 'โบนัสต่อเนื่อง 7 วัน' },
     'checkin.tierUnranked': { zh: '未排名', en: 'Unranked', ko: '순위 없음', th: 'ยังไม่จัดอันดับ' },
-    'referral.settings': { zh: '推薦碼設定', en: 'Referral Code Settings', ko: '추천 코드 설정', th: 'ตั้งค่ารหัสแนะนำ' },
-    'referral.code': { zh: '推薦碼', en: 'Referral Code', ko: '추천 코드', th: 'รหัสแนะนำ' },
-    'referral.link': { zh: '推薦連結', en: 'Referral Link', ko: '추천 링크', th: 'ลิงก์แนะนำ' },
-    'referral.save': { zh: '儲存', en: 'Save', ko: '저장', th: 'บันทึก' },
-    'referral.saved': { zh: '已儲存', en: 'Saved', ko: '저장됨', th: 'บันทึกแล้ว' },
-    'referral.copy': { zh: '複製', en: 'Copy', ko: '복사', th: 'คัดลอก' },
-    'referral.copied': { zh: '已複製', en: 'Copied', ko: '복사됨', th: 'คัดลอกแล้ว' },
-    'referral.codeRule': { zh: '推薦碼需為 4–12 位英文或數字。', en: 'Referral code must be 4–12 letters or numbers.', ko: '추천 코드는 영문 또는 숫자 4–12자여야 합니다.', th: 'รหัสแนะนำต้องเป็นตัวอักษรภาษาอังกฤษหรือตัวเลข 4–12 ตัว' },
-    'referral.friends': { zh: '推薦好友列表', en: 'Referred Friends', ko: '추천 친구 목록', th: 'รายชื่อเพื่อนที่แนะนำ' },
-    'referral.colReg': { zh: '註冊日期', en: 'Registration Date', ko: '가입일', th: 'วันที่สมัคร' },
-    'referral.colAccount': { zh: '好友帳號', en: 'Friend Account', ko: '친구 계정', th: 'บัญชีเพื่อน' },
-    'referral.colLogin': { zh: '最後登入日期', en: 'Last Login Date', ko: '최근 로그인일', th: 'วันที่เข้าสู่ระบบล่าสุด' },
-    'referral.colStatus': { zh: '狀態', en: 'Status', ko: '상태', th: 'สถานะ' },
-    'referral.colReward': { zh: '推薦獎勵', en: 'Referral Reward', ko: '추천 보상', th: 'รางวัลการแนะนำ' },
-    'referral.statusDone': { zh: '完成推薦', en: 'Completed', ko: '추천 완료', th: 'แนะนำสำเร็จ' },
-    'referral.statusPending': { zh: '尚未完成', en: 'Not completed', ko: '미완료', th: 'ยังไม่สำเร็จ' },
-    'nav.Event': { zh: '活動', en: 'Event', ko: '이벤트', th: 'กิจกรรม' },
-    'nav.Mall': { zh: '商城', en: 'Mall', ko: '상점', th: 'ร้านค้า' },
     'mall.nav': { zh: '商城', en: 'Mall', ko: '상점', th: 'ร้านค้า' },
     'mall.subtitle': { zh: '購買抽獎次數，開啟你的幸運抽獎。單次購買數量越多，額外獎勵越豐厚。', en: 'Buy draws and start your lucky draw. The more you buy at once, the richer the extra rewards.', ko: '뽑기 횟수를 구매하고 행운의 뽑기를 시작하세요. 한 번에 많이 구매할수록 추가 보상이 커집니다.', th: 'ซื้อสิทธิ์ลุ้นรางวัลแล้วเริ่มลุ้นรางวัล ยิ่งซื้อครั้งละมาก ยิ่งได้รางวัลพิเศษมากขึ้น' },
     'mall.remainingDraws': { zh: '剩餘抽獎次數', en: 'Remaining Draws', ko: '남은 뽑기 횟수', th: 'จำนวนลุ้นที่เหลือ' },
+    'mall.loginToView': { zh: '登入後查看次數', en: 'Log in to see your draws', ko: '로그인 후 횟수 확인', th: 'เข้าสู่ระบบเพื่อดูจำนวนสิทธิ์' },
     'mall.bonusBalance': { zh: '紅利餘額', en: 'Bonus Balance', ko: '보너스 잔액', th: 'ยอดโบนัส' },
     'mall.myRewards': { zh: '我的獎勵', en: 'My Rewards', ko: '내 보상', th: 'รางวัลของฉัน' },
     'mall.viewRecords': { zh: '查看紀錄與報表', en: 'View records and reports', ko: '기록 및 리포트 보기', th: 'ดูบันทึกและรายงาน' },
@@ -118,19 +458,6 @@
     'mall.rarity.rare': { zh: '稀有', en: 'Rare', ko: '레어', th: 'หายาก' },
     'mall.rarity.epic': { zh: '超稀有', en: 'Super Rare', ko: '슈퍼 레어', th: 'หายากมาก' },
     'mall.rarity.legendary': { zh: '傳說', en: 'Legendary', ko: '레전더리', th: 'ตำนาน' },
-    'mall.prize.points50': { zh: '積分 ×50', en: '50 Points', ko: '50 포인트', th: '50 คะแนน' },
-    'mall.prize.coins20': { zh: '金幣 ×20', en: '20 Coins', ko: '코인 20개', th: '20 เหรียญ' },
-    'mall.prize.spins3': { zh: '免費旋轉 ×3', en: '3 Free Spins', ko: '무료 스핀 3회', th: 'ฟรีสปิน 3 ครั้ง' },
-    'mall.prize.depositBonus10': { zh: '儲值加碼 10%', en: '10% Deposit Bonus', ko: '충전 보너스 10%', th: 'โบนัสเติมเงิน 10%' },
-    'mall.prize.mysteryGift': { zh: '神秘禮物', en: 'Mystery Gift', ko: '미스터리 선물', th: 'ของขวัญปริศนา' },
-    'mall.prize.cash888': { zh: '現金 888 元', en: 'Cash 888', ko: '현금 888', th: 'เงินสด 888' },
-    'sidebar.mallRecord': { zh: '商城紀錄', en: 'Mall Record', ko: '상점 기록', th: 'บันทึกร้านค้า' },
-    'record.purchaseRecord': { zh: '購買紀錄', en: 'Purchase Record', ko: '구매 기록', th: 'บันทึกการซื้อ' },
-    'record.drawRecord': { zh: '抽獎紀錄', en: 'Draw Record', ko: '추첨 기록', th: 'บันทึกการจับรางวัล' },
-    'record.purchaseTime': { zh: '購買時間', en: 'Purchase Time', ko: '구매 시간', th: 'เวลาซื้อ' },
-    'record.drawTime': { zh: '抽獎時間', en: 'Draw Time', ko: '추첨 시간', th: 'เวลาจับรางวัล' },
-    'record.amount': { zh: '金額', en: 'Amount', ko: '금액', th: 'จำนวน' },
-    'record.prize': { zh: '獎項', en: 'Prize', ko: '상품', th: 'รางวัล' },
     'mall.sectionTitle': { zh: '抽獎方案', en: 'Draw Packages', ko: '뽑기 패키지', th: 'แพ็กเกจลุ้นรางวัล' },
     'mall.badge.single': { zh: '單抽', en: 'Single', ko: '단일', th: 'เดี่ยว' },
     'mall.badge.x10': { zh: '十連抽', en: '10-Draw', ko: '10연차', th: '10 ครั้ง' },
@@ -148,321 +475,7 @@
     'mall.bonus.b500': { zh: '額外獎勵：紅利 +500', en: 'Extra reward: Bonus +500', ko: '추가 보상: 보너스 +500', th: 'รางวัลพิเศษ: โบนัส +500' },
     'mall.bonus.b1500': { zh: '額外獎勵：紅利 +1,500', en: 'Extra reward: Bonus +1,500', ko: '추가 보상: 보너스 +1,500', th: 'รางวัลพิเศษ: โบนัส +1,500' },
     'mall.buy': { zh: '購買', en: 'Buy', ko: '구매', th: 'ซื้อ' },
-    'nav.Check-in': { zh: '每日簽到', en: 'Daily Check-in', ko: '출석 체크', th: 'เช็คอินรายวัน' },
-    'nav.CardPack': { zh: '宇宙神奇魔幻卡包', en: 'Magic Card Pack', ko: '신비한 우주 마법 카드팩', th: 'ซองการ์ดเวทมนตร์มหัศจรรย์จักรวาล' },
-    'nav.SweetKingdom': { zh: '甜點王國', en: 'Sweet Kingdom Drop', ko: '스위트 킹덤 드롭', th: 'สวีตคิงดอม ดรอป' },
-    'nav.ChristmasStar': { zh: '聖誕星願', en: 'Christmas Star', ko: '크리스마스 스타', th: 'คริสต์มาส สตาร์' },
-    'nav.BlindBox': { zh: '沙漠精靈的贈禮', en: 'Genie’s Gift', ko: '사막 정령의 선물', th: 'ของขวัญจากภูตทะเลทราย' },
-    'nav.SurvivalSpin': { zh: '生存轉盤', en: 'Survival Spin', ko: '서바이벌 스핀', th: 'สปินเอาตัวรอด' },
-    'nav.LuckyWheel': { zh: '幸運轉盤', en: 'Lucky Wheel', ko: '행운의 룰렛', th: 'วงล้อนำโชค' },
-    'nav.Referral': { zh: '推薦中心', en: 'Referral Center', ko: '추천 센터', th: 'ศูนย์แนะนำ' },
-    'page.changePassword': { zh: '修改登入密碼', en: 'Change Login Password', ko: '로그인 비밀번호 변경', th: 'เปลี่ยนรหัสผ่านเข้าสู่ระบบ' },
-
-    'auth.registerNow': { zh: '立即註冊', en: 'Register Now', ko: '지금 가입', th: 'ลงทะเบียนเลย' },
-    'auth.usernamePlaceholder': { zh: '用戶名', en: 'Username', ko: '사용자명', th: 'ชื่อผู้ใช้' },
-    'auth.passwordPlaceholder': { zh: '密碼', en: 'Password', ko: '비밀번호', th: 'รหัสผ่าน' },
-    'auth.forgot': { zh: '忘記密碼', en: 'Forgot?', ko: '비밀번호를 잊으셨나요?', th: 'ลืมรหัสผ่าน' },
-    'auth.login': { zh: '登錄', en: 'Login', ko: '로그인', th: 'เข้าสู่ระบบ' },
-    'auth.register': { zh: '註冊', en: 'Register', ko: '가입하기', th: 'ลงทะเบียน' },
-    'auth.logout': { zh: '登出', en: 'Logout', ko: '로그아웃', th: 'ออกจากระบบ' },
-    'auth.balancePrefix': { zh: '餘額：', en: 'Balance: ', ko: '잔액: ', th: 'ยอดเงิน: ' },
-    'auth.pointsPrefix': { zh: '點數：', en: 'Points: ', ko: '포인트: ', th: 'พอยท์: ' },
-    'auth.usernameLabel': { zh: '用戶名', en: 'Username', ko: '사용자명', th: 'ชื่อผู้ใช้' },
-    'auth.usernameInputPlaceholder': { zh: '請輸入用戶名', en: 'Enter your username', ko: '사용자명을 입력하세요', th: 'กรุณากรอกชื่อผู้ใช้' },
-    'auth.passwordLabel': { zh: '密碼', en: 'Password', ko: '비밀번호', th: 'รหัสผ่าน' },
-    'auth.passwordInputPlaceholder': { zh: '請輸入密碼', en: 'Enter your password', ko: '비밀번호를 입력하세요', th: 'กรุณากรอกรหัสผ่าน' },
-    'auth.confirmPasswordLabel': { zh: '確認密碼', en: 'Confirm Password', ko: '비밀번호 확인', th: 'ยืนยันรหัสผ่าน' },
-    'auth.confirmPasswordPlaceholder': { zh: '請再次輸入密碼', en: 'Re-enter your password', ko: '비밀번호를 다시 입력하세요', th: 'กรุณากรอกรหัสผ่านอีกครั้ง' },
-    'auth.forgotTitle': { zh: '忘記密碼', en: 'Forgot Password', ko: '비밀번호 찾기', th: 'ลืมรหัสผ่าน' },
-    'auth.forgotDesc': { zh: '請輸入用戶名與註冊時的電子信箱，我們會將重設密碼連結寄送至該信箱。', en: 'Enter your username and the email used to register — we will send a password reset link to that email.', ko: '사용자명과 가입 시 등록한 이메일을 입력하시면 비밀번호 재설정 링크를 보내드립니다.', th: 'กรอกชื่อผู้ใช้และอีเมลที่ใช้สมัคร เราจะส่งลิงก์รีเซ็ตรหัสผ่านไปยังอีเมลนั้น' },
-    'auth.emailLabel': { zh: '電子信箱', en: 'Email', ko: '이메일', th: 'อีเมล' },
-    'auth.emailInputPlaceholder': { zh: '請輸入註冊時的電子信箱', en: 'Enter your registered email', ko: '가입 시 등록한 이메일을 입력하세요', th: 'กรุณากรอกอีเมลที่ใช้สมัคร' },
-    'auth.sendResetLink': { zh: '傳送重設連結', en: 'Send Reset Link', ko: '재설정 링크 보내기', th: 'ส่งลิงก์รีเซ็ต' },
-    'auth.forgotPrompt': { zh: '忘記密碼？', en: 'Forgot your password?', ko: '비밀번호를 잊으셨나요?', th: 'ลืมรหัสผ่าน?' },
-    'auth.resetNow': { zh: '立即重設', en: 'Reset now', ko: '지금 재설정', th: 'รีเซ็ตตอนนี้' },
-    'auth.rememberPassword': { zh: '想起密碼了？', en: 'Remembered your password?', ko: '비밀번호가 기억나셨나요?', th: 'จำรหัสผ่านได้แล้ว?' },
-    'auth.backToLogin': { zh: '返回登入', en: 'Back to Login', ko: '로그인으로 돌아가기', th: 'กลับไปเข้าสู่ระบบ' },
-    'auth.resetSentDesc': { zh: '若帳號與信箱相符，重設密碼連結將寄送至您的信箱。', en: 'If the account and email match, a password reset link has been sent to your inbox.', ko: '계정과 이메일이 일치하면 비밀번호 재설정 링크가 이메일로 발송됩니다.', th: 'หากบัญชีและอีเมลตรงกัน ลิงก์รีเซ็ตรหัสผ่านจะถูกส่งไปยังอีเมลของคุณ' },
-
-    'notice.message': {
-      zh: '公告：系統將於今日凌晨進行例行維護，期間下注功能將暫停使用，造成不便敬請見諒。',
-      en: 'Notice: The system will undergo scheduled maintenance early this morning. Betting will be temporarily unavailable during this time. We apologize for the inconvenience.',
-      ko: '공지: 시스템은 오늘 새벽 정기 점검을 진행합니다. 점검 기간 동안 베팅 기능이 일시 중단되니 이용에 불편을 드려 죄송합니다.',
-      th: 'ประกาศ: ระบบจะทำการปรับปรุงตามปกติในช่วงเช้าตรู่ของวันนี้ ฟังก์ชันการเดิมพันจะถูกระงับชั่วคราวในช่วงเวลาดังกล่าว ขออภัยในความไม่สะดวก',
-    },
-    'notice.faq': { zh: '常見問題', en: 'FAQ', ko: '자주 묻는 질문', th: 'คำถามที่พบบ่อย' },
-    'notice.liveChat': { zh: '線上客服', en: 'Live Chat', ko: '실시간 상담', th: 'แชทสด' },
-
-    'cs.title': { zh: '聯絡客服', en: 'Contact Support', ko: '고객센터 문의', th: 'ติดต่อฝ่ายบริการลูกค้า' },
-    'cs.liveChatTitle': { zh: '線上客服', en: 'Live Chat', ko: '실시간 상담', th: 'แชทสด' },
-    'cs.liveChatDesc': { zh: '24 小時即時支援', en: '24/7 instant support', ko: '24시간 실시간 지원', th: 'บริการด่วน 24 ชม.' },
-    'cs.telegramTitle': { zh: 'Telegram 頻道', en: 'Telegram Channel', ko: 'Telegram 채널', th: 'ช่อง Telegram' },
-    'cs.telegramDesc': { zh: '最新活動與公告', en: 'Latest promos & announcements', ko: '최신 이벤트 및 공지', th: 'โปรโมชันและประกาศล่าสุด' },
-    'cs.emailTitle': { zh: 'Email 信箱', en: 'Email', ko: '이메일', th: 'อีเมล' },
-    'cs.chatOnline': { zh: '線上', en: 'Online', ko: '온라인', th: 'ออนไลน์' },
-    'cs.chatMinimize': { zh: '縮小', en: 'Minimize', ko: '최소화', th: 'ย่อ' },
-    'cs.chatClose': { zh: '關閉', en: 'Close', ko: '닫기', th: 'ปิด' },
-    'cs.chatPlaceholder': { zh: '輸入訊息…', en: 'Type a message…', ko: '메시지를 입력하세요…', th: 'พิมพ์ข้อความ…' },
-    'cs.chatSend': { zh: '傳送', en: 'Send', ko: '전송', th: 'ส่ง' },
-    'cs.chatGreeting': { zh: '您好，有什麼能為您服務的嗎？客服人員將盡快為您回覆。', en: 'Hi there! How can we help? A support agent will reply shortly.', ko: '안녕하세요! 무엇을 도와드릴까요? 상담원이 곧 답변드리겠습니다.', th: 'สวัสดีค่ะ มีอะไรให้เราช่วยไหม เจ้าหน้าที่จะตอบกลับโดยเร็ว' },
-    'cs.chatAutoReply': { zh: '感謝您的訊息，客服人員將盡快回覆，請稍候。', en: 'Thanks for your message — a support agent will reply shortly.', ko: '메시지 감사합니다. 상담원이 곧 답변드리겠습니다.', th: 'ขอบคุณสำหรับข้อความ เจ้าหน้าที่จะตอบกลับโดยเร็ว' },
-
-    'footer.disclaimer1': {
-      zh: '博彩可能造成成癮，請理性遊玩。如需支援資訊，請前往責任博彩協助頁面。',
-      en: 'Gambling can be addictive. Please play responsibly. For support resources, please visit the responsible gambling help page.',
-      ko: '도박은 중독될 수 있습니다. 책임감 있게 즐겨주세요. 지원 정보가 필요하시면 책임감 있는 게임 도움 페이지를 방문해주세요.',
-      th: 'การพนันอาจก่อให้เกิดการเสพติด กรุณาเล่นอย่างมีความรับผิดชอบ หากต้องการข้อมูลช่วยเหลือ กรุณาไปที่หน้าช่วยเหลือการพนันอย่างมีความรับผิดชอบ',
-    },
-    'footer.disclaimer2': {
-      zh: '當您存取、繼續使用或瀏覽本站，即表示您同意我們使用部分瀏覽器 Cookie，以改善您的使用體驗。',
-      en: 'By accessing, continuing to use, or browsing this site, you agree to our use of certain browser cookies to improve your experience.',
-      ko: '본 사이트에 접속, 계속 이용 또는 열람하시면 더 나은 이용 경험을 위해 일부 브라우저 쿠키를 사용하는 것에 동의하시는 것으로 간주됩니다.',
-      th: 'การเข้าถึง ใช้งานต่อ หรือเข้าชมเว็บไซต์นี้ ถือว่าคุณยินยอมให้เราใช้คุกกี้บางส่วนของเบราว์เซอร์เพื่อปรับปรุงประสบการณ์การใช้งานของคุณ',
-    },
-    'footer.copyright': {
-      zh: '© 2026 Bet100 版權所有，受法律保護。本站僅供介面展示，不涉及任何實際投注行為。',
-      en: '© 2026 Bet100. All rights reserved. This site is for interface demonstration purposes only and does not involve any real wagering.',
-      ko: '© 2026 Bet100. 모든 권리 보유. 본 사이트는 인터페이스 시연 용도로만 제공되며, 실제 베팅 행위와는 무관합니다.',
-      th: '© 2026 Bet100 สงวนสิทธิ์ทุกประการ เว็บไซต์นี้ใช้เพื่อสาธิตอินเทอร์เฟซเท่านั้น ไม่มีการพนันจริงเกิดขึ้น',
-    },
-    'vendor.title': { zh: '合作廠商', en: 'Our Partners', ko: '제휴 파트너', th: 'พันธมิตรของเรา' },
-
-    'lang.label': { zh: '語言', en: 'Language', ko: '언어', th: 'ภาษา' },
-
-    'common.refresh': { zh: '重新整理', en: 'Refresh', ko: '새로고침', th: 'รีเฟรช' },
-    'common.viewDetail': { zh: '查看詳情', en: 'View Details', ko: '상세 보기', th: 'ดูรายละเอียด' },
-    'common.back': { zh: '返回', en: 'Back', ko: '뒤로', th: 'กลับ' },
-    'common.submit': { zh: '提交', en: 'Submit', ko: '제출', th: 'ส่ง' },
-    'common.confirm': { zh: '確定', en: 'Confirm', ko: '확인', th: 'ยืนยัน' },
-    'common.prev': { zh: '上一筆', en: 'Previous', ko: '이전', th: 'ก่อนหน้า' },
-    'common.next2': { zh: '下一筆', en: 'Next', ko: '다음', th: 'ถัดไป' },
-    'common.notice': { zh: '提示', en: 'Notice', ko: '안내', th: 'แจ้งเตือน' },
-    'common.success': { zh: '成功', en: 'Success', ko: '성공', th: 'สำเร็จ' },
-
-    'pay.bankCard': { zh: '銀行卡', en: 'Bank Card', ko: '은행카드', th: 'บัตรธนาคาร' },
-    'common.delete': { zh: '刪除', en: 'Delete', ko: '삭제', th: 'ลบ' },
-    'pay.qrCodeLabel': { zh: '付款 QR Code', en: 'Payment QR Code', ko: '결제 QR 코드', th: 'QR โค้ดชำระเงิน' },
-    'pay.cryptoWallet': { zh: '加密錢包', en: 'Crypto Wallet', ko: '암호화폐 지갑', th: 'กระเป๋าเงินคริปโต' },
-    'pay.linePay': { zh: 'LinePay', en: 'LinePay', ko: 'LinePay', th: 'LinePay' },
-
-    'wd.tabWithdraw': { zh: '提款', en: 'Withdraw', ko: '출금', th: 'ถอนเงิน' },
-    'wd.tabAccounts': { zh: '帳戶管理', en: 'Account Management', ko: '계정 관리', th: 'จัดการบัญชี' },
-    'wd.mainWallet': { zh: '主錢包', en: 'Main Wallet', ko: '메인 지갑', th: 'กระเป๋าเงินหลัก' },
-    'wd.turnoverAchievedPrefix': { zh: '*已達成流水：₩ ', en: '*Turnover Achieved: ₩ ', ko: '*달성된 유효 베팅액: ₩ ', th: '*ยอดหมุนที่ทำได้: ₩ ' },
-    'wd.targetAmountPrefix': { zh: '目標金額：₩ ', en: 'Target Amount: ₩ ', ko: '목표 금액: ₩ ', th: 'จำนวนเป้าหมาย: ₩ ' },
-    'wd.centralWallet': { zh: '中心錢包', en: 'Central Wallet', ko: '중앙 지갑', th: 'กระเป๋าเงินกลาง' },
-    'wd.availableAmount': { zh: '可用金額', en: 'Available Amount', ko: '사용 가능 금액', th: 'จำนวนที่ใช้ได้' },
-    'wd.walletInfo': { zh: '錢包資訊', en: 'Wallet Information', ko: '지갑 정보', th: 'ข้อมูลกระเป๋าเงิน' },
-    'wd.selectWalletType': { zh: '請選擇錢包類型', en: 'Please select wallet type', ko: '지갑 유형을 선택해 주세요', th: 'กรุณาเลือกประเภทกระเป๋าเงิน' },
-    'wd.walletAddressPlaceholder': { zh: '請輸入收款錢包地址', en: 'Please enter receiving wallet address', ko: '수신 지갑 주소를 입력해 주세요', th: 'กรุณากรอกที่อยู่กระเป๋าเงินรับเงิน' },
-    'wd.bankNamePlaceholder': { zh: '銀行名稱', en: 'Bank Name', ko: '은행명', th: 'ชื่อธนาคาร' },
-    'wd.holderPlaceholder': { zh: '收款人姓名', en: "Recipient's Name", ko: '수취인 이름', th: 'ชื่อผู้รับ' },
-    'wd.accountPlaceholder': { zh: '銀行卡號', en: 'Bank Card Number', ko: '은행 카드 번호', th: 'หมายเลขบัตรธนาคาร' },
-    'wd.fundPasswordPlaceholder': { zh: '請輸入交易密碼', en: 'Please enter transaction password', ko: '거래 비밀번호를 입력해 주세요', th: 'กรุณากรอกรหัสผ่านการทำธุรกรรม' },
-    'wd.withdrawAmount': { zh: '提款金額', en: 'Withdrawal Amount', ko: '출금 금액', th: 'จำนวนถอนเงิน' },
-    'wd.bankAmountNote': { zh: '* 最低金額：₩ 10,000；最高金額：₩ 9,000,000 *', en: '* Minimum: ₩ 10,000; Maximum: ₩ 9,000,000 *', ko: '* 최소 금액: ₩ 10,000; 최대 금액: ₩ 9,000,000 *', th: '* ขั้นต่ำ: ₩ 10,000; สูงสุด: ₩ 9,000,000 *' },
-    'wd.cryptoAmountNote': { zh: '* 最低金額：₩ 100,000；最高金額：₩ 20,000,000 *', en: '* Minimum: ₩ 100,000; Maximum: ₩ 20,000,000 *', ko: '* 최소 금액: ₩ 100,000; 최대 금액: ₩ 20,000,000 *', th: '* ขั้นต่ำ: ₩ 100,000; สูงสุด: ₩ 20,000,000 *' },
-    'wd.withdrawPassword': { zh: '提款密碼', en: 'Withdrawal Password', ko: '출금 비밀번호', th: 'รหัสผ่านถอนเงิน' },
-    'wd.withdrawPasswordPlaceholder': { zh: '請輸入提款密碼', en: 'Please enter withdrawal password', ko: '출금 비밀번호를 입력해 주세요', th: 'กรุณากรอกรหัสผ่านถอนเงิน' },
-    'wd.confirmWithdraw': { zh: '確認提款', en: 'Confirm Withdrawal', ko: '출금 확인', th: 'ยืนยันการถอนเงิน' },
-    'wd.manageBankAccount': { zh: '銀行帳戶', en: 'Bank Account', ko: '은행 계좌', th: 'บัญชีธนาคาร' },
-    'wd.registeredAccounts': { zh: '已登記提款帳戶', en: 'Registered Withdrawal Accounts', ko: '등록된 출금 계좌', th: 'บัญชีถอนเงินที่ลงทะเบียน' },
-    'wd.addBankAccount': { zh: '新增銀行帳戶', en: 'Add Bank Account', ko: '은행 계좌 추가', th: 'เพิ่มบัญชีธนาคาร' },
-    'wd.addCryptoWallet': { zh: '新增加密錢包地址', en: 'Add Crypto Wallet Address', ko: '암호화폐 지갑 주소 추가', th: 'เพิ่มที่อยู่กระเป๋าเงินคริปโต' },
-    'wd.addAccount': { zh: '新增帳戶', en: 'Add Account', ko: '계좌 추가', th: 'เพิ่มบัญชี' },
-    'wd.cryptoWalletAddressLabel': { zh: '加密錢包地址', en: 'crypto wallet address', ko: '암호화폐 지갑 주소', th: 'ที่อยู่กระเป๋าเงินคริปโต' },
-    'wd.noAccountBoundOfGroup': { zh: '尚未綁定任何{group}。', en: 'No {group} bound yet.', ko: '아직 등록된 {group}가 없습니다.', th: 'ยังไม่ได้ผูก{group}' },
-    'wd.noWithdrawAccountOfGroup': {
-      zh: '尚未綁定{group}提款帳戶,請先至{link}',
-      en: 'No {group} withdrawal account bound yet. Please {link}',
-      ko: '아직 등록된 {group} 출금 계좌가 없습니다. 먼저 {link}',
-      th: 'ยังไม่ได้ผูกบัญชีถอนเงิน{group} กรุณา{link}',
-    },
-    'wd.gotoAccounts': { zh: '前往「帳戶管理」新增', en: 'go to "Account Management" to add', ko: '"계정 관리"로 이동하여 추가', th: 'ไปที่ "จัดการบัญชี" เพื่อเพิ่ม' },
-    'wd.myBankAccounts': { zh: '我的銀行帳戶', en: 'My Bank Accounts', ko: '내 은행 계좌', th: 'บัญชีธนาคารของฉัน' },
-    'bank.kookmin': { zh: '國民銀行', en: 'Kookmin Bank', ko: '국민은행', th: 'ธนาคารคุกมิน' },
     'sport.searchPlaceholder': { zh: '搜尋聯賽或隊伍', en: 'Search leagues or teams', ko: '리그 또는 팀 검색', th: 'ค้นหาลีกหรือทีม' },
-    'deposit.amountAria': { zh: '儲值金額', en: 'Deposit amount', ko: '충전 금액', th: 'จำนวนเงินฝาก' },
-    'withdrawal.amountAria': { zh: '提款金額', en: 'Withdrawal amount', ko: '출금 금액', th: 'จำนวนเงินถอน' },
-    'pwd.toggleAria': { zh: '顯示/隱藏密碼', en: 'Show/hide password', ko: '비밀번호 표시/숨기기', th: 'แสดง/ซ่อนรหัสผ่าน' },
-    'acct.levelProgressAria': { zh: '等級進度 62%', en: 'Level progress 62%', ko: '레벨 진행도 62%', th: 'ความคืบหน้าระดับ 62%' },
-    'wd.myCryptoWallets': { zh: '我的加密錢包', en: 'My Crypto Wallets', ko: '내 암호화폐 지갑', th: 'กระเป๋าเงินคริปโตของฉัน' },
-    'wd.groupBank': { zh: '銀行', en: 'bank', ko: '은행', th: 'ธนาคาร' },
-    'wd.groupCrypto': { zh: '加密錢包', en: 'crypto wallet', ko: '암호화폐 지갑', th: 'กระเป๋าเงินคริปโต' },
-    'wd.capReached': { zh: '已達提款帳戶數量上限（{cap} 筆），請先刪除不需要的帳戶。', en: 'Withdrawal account limit reached ({cap}). Please remove an unused account first.', ko: '출금 계좌 수 한도({cap}개)에 도달했습니다. 필요 없는 계좌를 먼저 삭제해 주세요.', th: 'ถึงขีดจำกัดบัญชีถอนเงิน ({cap} บัญชี) กรุณาลบบัญชีที่ไม่ใช้ก่อน' },
-    'wd.addBankFieldsError': { zh: '請完整填寫銀行名稱、收款人姓名與銀行卡號。', en: 'Please fill in the bank name, recipient name, and bank card number.', ko: '은행명, 수취인 이름, 은행 카드 번호를 모두 입력해 주세요.', th: 'กรุณากรอกชื่อธนาคาร ชื่อผู้รับ และหมายเลขบัตรธนาคารให้ครบถ้วน' },
-    'wd.addWalletFieldsError': { zh: '請填寫收款錢包地址。', en: 'Please fill in the receiving wallet address.', ko: '수신 지갑 주소를 입력해 주세요.', th: 'กรุณากรอกที่อยู่กระเป๋าเงินรับเงิน' },
-    'wd.addFundPasswordError': { zh: '請輸入交易密碼。', en: 'Please enter the transaction password.', ko: '거래 비밀번호를 입력해 주세요.', th: 'กรุณากรอกรหัสผ่านการทำธุรกรรม' },
-    'wd.addSuccessTitle': { zh: '新增成功', en: 'Added Successfully', ko: '추가 성공', th: 'เพิ่มสำเร็จ' },
-    'wd.addSuccessMessage': { zh: '提款帳戶已新增，可於「提款」頁籤選用。', en: 'Withdrawal account added. You can select it on the "Withdraw" tab.', ko: '출금 계좌가 추가되었습니다. "출금" 탭에서 선택할 수 있습니다.', th: 'เพิ่มบัญชีถอนเงินแล้ว สามารถเลือกได้ที่แท็บ "ถอนเงิน"' },
-    'wd.selectWalletTypeError': { zh: '請先選擇錢包類型。', en: 'Please select a wallet type first.', ko: '먼저 지갑 유형을 선택해 주세요.', th: 'กรุณาเลือกประเภทกระเป๋าเงินก่อน' },
-    'wd.walletAddressError': { zh: '請先填寫收款錢包地址。', en: 'Please fill in the receiving wallet address first.', ko: '먼저 수신 지갑 주소를 입력해 주세요.', th: 'กรุณากรอกที่อยู่กระเป๋าเงินรับเงินก่อน' },
-    'wd.withdrawPasswordError': { zh: '請先輸入提款密碼。', en: 'Please enter the withdrawal password first.', ko: '먼저 출금 비밀번호를 입력해 주세요.', th: 'กรุณากรอกรหัสผ่านถอนเงินก่อน' },
-    'wd.withdrawSuccessTitle': { zh: '提款成功', en: 'Withdrawal Successful', ko: '출금 성공', th: 'ถอนเงินสำเร็จ' },
-    'wd.withdrawSuccessMessage': { zh: '您的提款申請已送出，將於 1–24 小時內處理完成，請至「提款紀錄」查看進度。', en: 'Your withdrawal request has been submitted and will be processed within 1–24 hours. Please check "Withdrawal Record" for progress.', ko: '출금 신청이 제출되었습니다. 1~24시간 내에 처리됩니다. 진행 상황은 "출금 기록"에서 확인해 주세요.', th: 'ส่งคำขอถอนเงินแล้ว จะดำเนินการภายใน 1–24 ชั่วโมง กรุณาตรวจสอบความคืบหน้าที่ "บันทึกการถอนเงิน"' },
-
-    'dp.channelA': { zh: '通道 A', en: 'Channel A', ko: '채널 A', th: 'ช่องทาง A' },
-    'dp.channelB': { zh: '通道 B', en: 'Channel B', ko: '채널 B', th: 'ช่องทาง B' },
-    'dp.channelC': { zh: '通道 C', en: 'Channel C', ko: '채널 C', th: 'ช่องทาง C' },
-    'dp.channelD': { zh: '通道 D', en: 'Channel D', ko: '채널 D', th: 'ช่องทาง D' },
-    'dp.depositAmount': { zh: '儲值金額', en: 'Deposit Amount', ko: '충전 금액', th: 'จำนวนเติมเงิน' },
-    'dp.amountNote': { zh: '* 最低金額：₩ 10,000；最高金額：₩ 9,000,000 *', en: '* Minimum: ₩ 10,000; Maximum: ₩ 9,000,000 *', ko: '* 최소 금액: ₩ 10,000; 최대 금액: ₩ 9,000,000 *', th: '* ขั้นต่ำ: ₩ 10,000; สูงสุด: ₩ 9,000,000 *' },
-    'dp.choosePromotion': { zh: '選擇優惠活動', en: 'Choose Promotion', ko: '프로모션 선택', th: 'เลือกโปรโมชั่น' },
-    'dp.promo1': { zh: '新會員首存加碼 50%（不適用於 Evolution Gaming、Pragmatic Play 真人遊戲）', en: "New member's first deposit bonus 50% (not applicable to Evolution Gaming, Pragmatic Play live games)", ko: '신규 회원 첫 충전 보너스 50%(Evolution Gaming, Pragmatic Play 라이브 게임 미적용)', th: 'โบนัสฝากครั้งแรกสมาชิกใหม่ 50% (ไม่ใช้กับเกมสด Evolution Gaming, Pragmatic Play)' },
-    'dp.noPromotion': { zh: '不使用優惠', en: 'No promotion', ko: '프로모션 사용 안 함', th: 'ไม่ใช้โปรโมชั่น' },
-    'dp.confirmDeposit': { zh: '確認儲值', en: 'Confirm Deposit', ko: '충전 확인', th: 'ยืนยันการเติมเงิน' },
-    'dp.successTitle': { zh: '儲值成功', en: 'Deposit Successful', ko: '충전 성공', th: 'เติมเงินสำเร็จ' },
-    'dp.successMessage': { zh: '您的儲值申請已送出，請至「儲值紀錄」查看處理進度。', en: 'Your deposit request has been submitted. Please check "Deposit Record" for progress.', ko: '충전 신청이 제출되었습니다. 진행 상황은 "충전 기록"에서 확인해 주세요.', th: 'ส่งคำขอเติมเงินแล้ว กรุณาตรวจสอบความคืบหน้าที่ "บันทึกการเติมเงิน"' },
-    'dp.receivingBank': { zh: '收款銀行', en: 'Receiving Bank', ko: '수취 은행', th: 'ธนาคารผู้รับ' },
-    'dp.receivingAccount': { zh: '收款帳號', en: 'Receiving Account', ko: '수취 계좌', th: 'บัญชีผู้รับ' },
-    'dp.depositAmountLabel': { zh: '儲值金額', en: 'Deposit Amount', ko: '충전 금액', th: 'จำนวนเติมเงิน' },
-    'dp.transferNote': { zh: '完成轉帳後請點擊下方按鈕，系統將盡快為您確認入帳。', en: 'After completing the transfer, please click the button below. We will confirm your deposit as soon as possible.', ko: '송금을 완료한 후 아래 버튼을 클릭해 주세요. 최대한 빨리 입금을 확인해 드리겠습니다.', th: 'หลังจากโอนเงินแล้ว กรุณากดปุ่มด้านล่าง เราจะยืนยันการฝากเงินให้เร็วที่สุด' },
-    'dp.transferDoneBtn': { zh: '我已完成轉帳', en: 'I Have Completed the Transfer', ko: '송금을 완료했습니다', th: 'ฉันโอนเงินเรียบร้อยแล้ว' },
-    'dp.scanPayDesc': { zh: '請使用手機掃描下方 QR Code，或複製{label}完成付款。', en: 'Please scan the QR code below with your phone, or copy the {label} to complete payment.', ko: '휴대폰으로 아래 QR 코드를 스캔하거나 {label}을 복사하여 결제를 완료해 주세요.', th: 'กรุณาสแกน QR Code ด้านล่างด้วยมือถือ หรือคัดลอก{label}เพื่อชำระเงิน' },
-    'dp.paymentUrl': { zh: '付款網址', en: 'Payment URL', ko: '결제 URL', th: 'URL การชำระเงิน' },
-    'dp.receivingAddress': { zh: '收款地址', en: 'Receiving Address', ko: '수취 주소', th: 'ที่อยู่ผู้รับ' },
-    'dp.copy': { zh: '複製', en: 'Copy', ko: '복사', th: 'คัดลอก' },
-    'dp.copied': { zh: '已複製', en: 'Copied', ko: '복사됨', th: 'คัดลอกแล้ว' },
-    'dp.qrDemoNote': { zh: '此為示意用 QR Code 與{label}，僅供介面展示。', en: 'This QR code and {label} are for interface demonstration purposes only.', ko: '이 QR 코드와 {label}은 인터페이스 시연 용도로만 제공됩니다.', th: 'QR Code และ{label}นี้ใช้เพื่อสาธิตอินเทอร์เฟซเท่านั้น' },
-    'dp.paymentDoneBtn': { zh: '我已完成付款', en: 'I Have Completed the Payment', ko: '결제를 완료했습니다', th: 'ฉันชำระเงินเรียบร้อยแล้ว' },
-    'dp.transferInfoTitle': { zh: '轉帳資訊', en: 'Transfer Information', ko: '송금 정보', th: 'ข้อมูลการโอนเงิน' },
-    'dp.scanPayTitle': { zh: '掃碼付款', en: 'Scan to Pay', ko: 'QR 결제', th: 'สแกนเพื่อจ่าย' },
-
-    'acct.editNickname': { zh: '編輯暱稱', en: 'Edit Nickname', ko: '닉네임 수정', th: 'แก้ไขชื่อเล่น' },
-    'acct.currentBalance': { zh: '目前餘額', en: 'Current Balance', ko: '현재 잔액', th: 'ยอดเงินปัจจุบัน' },
-    'acct.joinDate': { zh: '加入時間', en: 'Join Date', ko: '가입일', th: 'วันที่เข้าร่วม' },
-    'acct.remainingTurnover': { zh: '剩餘打碼量', en: 'Remaining Turnover', ko: '남은 유효 베팅액', th: 'ยอดหมุนที่เหลือ' },
-    'acct.levelProgress': { zh: '會員獎勵進度 · 第 27 天，03:26', en: 'Membership Rewards Progress · Day 27, 03:26', ko: '멤버십 리워드 진행률 · 27일차, 03:26', th: 'ความคืบหน้ารางวัลสมาชิก · วันที่ 27, 03:26' },
-    'acct.current': { zh: '目前：', en: 'Current: ', ko: '현재: ', th: 'ปัจจุบัน: ' },
-    'acct.unranked': { zh: '未排名', en: 'Unranked', ko: '순위 없음', th: 'ยังไม่มีระดับ' },
-    'acct.nextLevel': { zh: '下一級：', en: 'Next Level: ', ko: '다음 등급: ', th: 'ระดับต่อไป: ' },
-    'acct.bronze': { zh: '銅級', en: 'Bronze', ko: '브론즈', th: 'บรอนซ์' },
-    'acct.depositNow': { zh: '立即儲值', en: 'Deposit Now', ko: '지금 충전', th: 'เติมเงินทันที' },
-    'acct.requestWithdrawal': { zh: '申請提款', en: 'Request Withdrawal', ko: '출금 신청', th: 'ขอถอนเงิน' },
-    'acct.bankAccounts': { zh: '銀行帳戶', en: 'Bank Accounts', ko: '은행 계좌', th: 'บัญชีธนาคาร' },
-    'acct.quickLinks': { zh: '快速捷徑', en: 'Quick Links', ko: '빠른 링크', th: 'ลิงก์ด่วน' },
-
-    'quickRail.promoChannel': { zh: '促銷頻道', en: 'Promo Channel', ko: '프로모 채널', th: 'ช่องโปรโมชั่น' },
-    'nav.menuLabel': { zh: '選單', en: 'Menu', ko: '메뉴', th: 'เมนู' },
-    'mobileTabbar.ariaLabel': { zh: '快捷選單', en: 'Quick Menu', ko: '빠른 메뉴', th: 'เมนูด่วน' },
-
-    'pi.nickname': { zh: '暱稱', en: 'Nickname', ko: '닉네임', th: 'ชื่อเล่น' },
-    'pi.birthday': { zh: '生日', en: 'Birthday', ko: '생일', th: 'วันเกิด' },
-    'pi.email': { zh: 'Email', en: 'Email', ko: '이메일', th: 'อีเมล' },
-    'pi.realName': { zh: '真實姓名', en: 'Real Name', ko: '실명', th: 'ชื่อจริง' },
-    'pi.phone': { zh: '手機號碼', en: 'Phone Number', ko: '휴대폰 번호', th: 'หมายเลขโทรศัพท์' },
-    'pi.edit': { zh: '編輯', en: 'Edit', ko: '수정', th: 'แก้ไข' },
-
-    'sec.personalInfoTitle': { zh: '個人資料', en: 'Personal Info', ko: '개인 정보', th: 'ข้อมูลส่วนตัว' },
-    'sec.personalInfoDesc': { zh: '管理您的個人基本資料', en: 'Manage your basic personal information', ko: '개인 기본 정보를 관리하세요', th: 'จัดการข้อมูลส่วนตัวพื้นฐานของคุณ' },
-    'sec.changeLoginPwTitle': { zh: '修改登入密碼', en: 'Change Login Password', ko: '로그인 비밀번호 변경', th: 'เปลี่ยนรหัสผ่านเข้าสู่ระบบ' },
-    'sec.changeLoginPwDesc': { zh: '定期更換密碼以確保帳戶安全', en: 'Change your password regularly to keep your account secure', ko: '계정 보안을 위해 정기적으로 비밀번호를 변경하세요', th: 'เปลี่ยนรหัสผ่านเป็นประจำเพื่อความปลอดภัยของบัญชี' },
-    'sec.changeFundPwTitle': { zh: '修改交易密碼', en: 'Change Transaction Password', ko: '거래 비밀번호 변경', th: 'เปลี่ยนรหัสผ่านการทำธุรกรรม' },
-    'sec.changeFundPwDesc': { zh: '提款與敏感操作使用的獨立密碼', en: 'A separate password used for withdrawals and sensitive operations', ko: '출금 및 민감한 작업에 사용되는 별도의 비밀번호', th: 'รหัสผ่านแยกสำหรับการถอนเงินและการดำเนินการที่สำคัญ' },
-    'sec.notSet': { zh: '未設定 ›', en: 'Not Set ›', ko: '설정되지 않음 ›', th: 'ยังไม่ตั้งค่า ›' },
-    'sec.logoutTitle': { zh: '登出', en: 'Logout', ko: '로그아웃', th: 'ออกจากระบบ' },
-    'sec.logoutDesc': { zh: '安全登出目前的帳戶', en: 'Securely log out of your current account', ko: '현재 계정에서 안전하게 로그아웃합니다', th: 'ออกจากระบบบัญชีปัจจุบันอย่างปลอดภัย' },
-
-    'cp.currentPassword': { zh: '目前密碼', en: 'Current Password', ko: '현재 비밀번호', th: 'รหัสผ่านปัจจุบัน' },
-    'cp.currentPasswordPlaceholder': { zh: '請輸入目前密碼', en: 'Please enter current password', ko: '현재 비밀번호를 입력해 주세요', th: 'กรุณากรอกรหัสผ่านปัจจุบัน' },
-    'cp.newPassword': { zh: '新密碼', en: 'New Password', ko: '새 비밀번호', th: 'รหัสผ่านใหม่' },
-    'cp.newPasswordPlaceholder': { zh: '5-16 個字元', en: '5-16 characters', ko: '5-16자', th: '5-16 ตัวอักษร' },
-    'cp.confirmNewPassword': { zh: '確認新密碼', en: 'Confirm New Password', ko: '새 비밀번호 확인', th: 'ยืนยันรหัสผ่านใหม่' },
-    'cp.confirmNewPasswordPlaceholder': { zh: '請再次輸入新密碼', en: 'Please re-enter new password', ko: '새 비밀번호를 다시 입력해 주세요', th: 'กรุณากรอกรหัสผ่านใหม่อีกครั้ง' },
-    'cp.confirmChange': { zh: '確認修改', en: 'Confirm Change', ko: '변경 확인', th: 'ยืนยันการเปลี่ยนแปลง' },
-    'cp.hint': { zh: '修改成功後將自動登出，請使用新密碼重新登入。', en: 'You will be automatically logged out after a successful change. Please log in again with your new password.', ko: '변경에 성공하면 자동으로 로그아웃됩니다. 새 비밀번호로 다시 로그인해 주세요.', th: 'ระบบจะออกจากระบบให้อัตโนมัติหลังเปลี่ยนสำเร็จ กรุณาเข้าสู่ระบบใหม่ด้วยรหัสผ่านใหม่' },
-
-    'record.startDate': { zh: '開始日期', en: 'Start Date', ko: '시작일', th: 'วันที่เริ่มต้น' },
-    'record.endDate': { zh: '結束日期', en: 'End Date', ko: '종료일', th: 'วันที่สิ้นสุด' },
-    'record.to': { zh: '至', en: 'to', ko: '~', th: 'ถึง' },
-    'record.search': { zh: '查詢', en: 'Search', ko: '조회', th: 'ค้นหา' },
-
-    'record.orderNo': { zh: '訂單編號', en: 'Order No.', ko: '주문 번호', th: 'หมายเลขคำสั่ง' },
-    'record.game': { zh: '遊戲', en: 'Game', ko: '게임', th: 'เกม' },
-    'record.settleTime': { zh: '結算時間', en: 'Settlement Time', ko: '정산 시간', th: 'เวลาชำระบัญชี' },
-    'record.betAmount': { zh: '投注金額', en: 'Bet Amount', ko: '베팅 금액', th: 'จำนวนเดิมพัน' },
-    'record.validBet': { zh: '有效投注', en: 'Valid Bet', ko: '유효 베팅', th: 'เดิมพันที่นับ' },
-    'record.payoutAmount': { zh: '派彩金額', en: 'Payout Amount', ko: '지급 금액', th: 'จำนวนเงินที่จ่าย' },
-    'record.winLoss': { zh: '輸贏', en: 'Win/Loss', ko: '승패', th: 'ผลแพ้ชนะ' },
-    // 投注紀錄：體育串關展開列（只有 202508120001 這筆示範資料用到）
-    'record.parlayLabel': { zh: '2串1 過關', en: '2-Leg Parlay', ko: '2폴더 콤비네이션', th: 'พาร์เลย์ 2 คู่' },
-    'record.combinedOdds': { zh: '綜合賠率', en: 'Combined Odds', ko: '통합 배당률', th: 'อัตราต่อรองรวม' },
-    'record.league': { zh: '聯賽', en: 'League', ko: '리그', th: 'ลีก' },
-    'record.event': { zh: '賽事', en: 'Event', ko: '경기', th: 'การแข่งขัน' },
-    'record.selection': { zh: '投注選項', en: 'Selection', ko: '베팅 옵션', th: 'ตัวเลือกการเดิมพัน' },
-    'record.odds': { zh: '賠率', en: 'Odds', ko: '배당률', th: 'อัตราต่อรอง' },
-    'record.result': { zh: '賽果', en: 'Result', ko: '경기 결과', th: 'ผลการแข่งขัน' },
-    'record.won': { zh: '贏', en: 'Won', ko: '승', th: 'ชนะ' },
-    'record.totalPL': { zh: '總損益', en: 'Total P&L', ko: '총 손익', th: 'กำไรขาดทุนรวม' },
-
-    'record.txNo': { zh: '交易編號', en: 'Transaction No.', ko: '거래 번호', th: 'หมายเลขธุรกรรม' },
-    'record.requestTime': { zh: '申請時間', en: 'Request Time', ko: '신청 시간', th: 'เวลาที่ขอ' },
-    'record.depositAmount': { zh: '儲值金額', en: 'Deposit Amount', ko: '충전 금액', th: 'จำนวนเติมเงิน' },
-    'record.status': { zh: '狀態', en: 'Status', ko: '상태', th: 'สถานะ' },
-    'record.method': { zh: '方式', en: 'Method', ko: '방법', th: 'วิธีการ' },
-    'record.bankRef': { zh: '銀行參考碼', en: 'Bank Reference', ko: '은행 참조 번호', th: 'รหัสอ้างอิงธนาคาร' },
-    'record.completeTime': { zh: '完成時間', en: 'Completion Time', ko: '완료 시간', th: 'เวลาที่เสร็จสิ้น' },
-    'record.remark': { zh: '備註', en: 'Remark', ko: '비고', th: 'หมายเหตุ' },
-    'record.totalDeposit': { zh: '總儲值金額', en: 'Total Deposit Amount', ko: '총 입금 금액', th: 'จำนวนเติมเงินรวม' },
-    'record.withdrawAmount': { zh: '提款金額', en: 'Withdrawal Amount', ko: '출금 금액', th: 'จำนวนถอนเงิน' },
-    'record.bankName': { zh: '銀行名稱', en: 'Bank Name', ko: '은행명', th: 'ชื่อธนาคาร' },
-    'record.completeDate': { zh: '完成日期', en: 'Completion Date', ko: '완료일', th: 'วันที่เสร็จสิ้น' },
-    'record.totalWithdrawal': { zh: '總提款金額', en: 'Total Withdrawal Amount', ko: '총 출금 금액', th: 'จำนวนถอนเงินรวม' },
-
-    'record.txType': { zh: '交易類型', en: 'Transaction Type', ko: '거래 유형', th: 'ประเภทธุรกรรม' },
-    'record.time': { zh: '時間', en: 'Time', ko: '시간', th: 'เวลา' },
-    'record.txAmount': { zh: '交易金額', en: 'Transaction Amount', ko: '거래 금액', th: 'จำนวนเงินธุรกรรม' },
-    'record.currentBalance': { zh: '目前餘額', en: 'Current Balance', ko: '현재 잔액', th: 'ยอดเงินปัจจุบัน' },
-    'record.content': { zh: '內容', en: 'Description', ko: '내용', th: 'รายละเอียด' },
-
-    'record.gameType': { zh: '遊戲類型', en: 'Game Type', ko: '게임 유형', th: 'ประเภทเกม' },
-    'record.totalWinLoss': { zh: '總輸贏', en: 'Total Win/Loss', ko: '총 승패', th: 'ผลแพ้ชนะทั้งหมด' },
-    'record.rebate': { zh: '返水', en: 'Rebate', ko: '캐시백', th: 'เงินคืน' },
-
-    'record.date': { zh: '日期', en: 'Date', ko: '날짜', th: 'วันที่' },
-    'record.type': { zh: '類型', en: 'Type', ko: '유형', th: 'ประเภท' },
-    'record.gameName': { zh: '遊戲名稱', en: 'Game Name', ko: '게임 이름', th: 'ชื่อเกม' },
-    'record.activityName': { zh: '活動名稱', en: 'Activity Name', ko: '이벤트 이름', th: 'ชื่อกิจกรรม' },
-    'record.depositTurnover': { zh: '儲值流水', en: 'Deposit Turnover', ko: '충전 유효 베팅액', th: 'ยอดหมุนเงินฝาก' },
-    'record.bonusTurnover': { zh: '獎金流水', en: 'Bonus Turnover', ko: '보너스 유효 베팅액', th: 'ยอดหมุนโบนัส' },
-    'record.progress': { zh: '進度', en: 'Progress', ko: '진행률', th: 'ความคืบหน้า' },
-
-    'record.statusCompleted': { zh: '已完成', en: 'Completed', ko: '완료됨', th: 'เสร็จสมบูรณ์' },
-    'record.statusProcessing': { zh: '處理中', en: 'Processing', ko: '처리 중', th: 'กำลังดำเนินการ' },
-    'record.statusRejected': { zh: '已拒絕', en: 'Rejected', ko: '거부됨', th: 'ถูกปฏิเสธ' },
-
-    'game.sport': { zh: '體育', en: 'Sports', ko: '스포츠', th: 'กีฬา' },
-    'game.slot': { zh: '老虎機', en: 'Slots', ko: '슬롯', th: 'สล็อต' },
-    'game.live': { zh: '真人娛樂', en: 'Live Casino', ko: '라이브 카지노', th: 'คาสิโนสด' },
-    'game.fish': { zh: '捕魚達人', en: 'Fishing Master', ko: '낚시의 달인', th: 'เซียนยิงปลา' },
-
-    'tx.deposit': { zh: '儲值', en: 'Deposit', ko: '충전', th: 'เติมเงิน' },
-    'tx.bet': { zh: '投注', en: 'Bet', ko: '베팅', th: 'เดิมพัน' },
-    'tx.payout': { zh: '派彩', en: 'Payout', ko: '지급', th: 'จ่ายเงิน' },
-    'tx.withdrawal': { zh: '提款', en: 'Withdrawal', ko: '출금', th: 'ถอนเงิน' },
-    'tx.bonus': { zh: '彩金', en: 'Bonus', ko: '보너스', th: 'โบนัส' },
-
-    'acct.joinDateValue': { zh: '2025 年 8 月', en: 'August 2025', ko: '2025년 8월', th: 'สิงหาคม 2025' },
-
-    'remark.firstDepositBonus50': { zh: '首存加碼 50%', en: 'First Deposit Bonus 50%', ko: '첫 충전 보너스 50%', th: 'โบนัสฝากครั้งแรก 50%' },
-    'remark.turnoverNotMet': { zh: '打碼量未達標', en: 'Turnover requirement not met', ko: '유효 베팅액 미달성', th: 'ไม่ถึงยอดหมุนที่กำหนด' },
-
-    'remark.firstDepositBonus100': { zh: '首存加碼100%', en: 'First Deposit Bonus 100%', ko: '첫 충전 보너스 100%', th: 'โบนัสฝากครั้งแรก 100%' },
-    'remark.wedDeposit10': { zh: '週三存款贈10%', en: 'Wednesday Deposit Bonus 10%', ko: '수요일 충전 보너스 10%', th: 'โบนัสฝากวันพุธ 10%' },
-    'remark.weekendRebate5': { zh: '週末返水5%', en: 'Weekend Rebate 5%', ko: '주말 캐시백 5%', th: 'เงินคืนวันหยุดสุดสัปดาห์ 5%' },
-    'remark.depositFullGift': { zh: '儲值滿額禮', en: 'Deposit Milestone Gift', ko: '충전 목표 달성 선물', th: 'ของขวัญเติมเงินครบยอด' },
-    'remark.vipBonus': { zh: 'VIP專屬彩金', en: 'VIP Exclusive Bonus', ko: 'VIP 전용 보너스', th: 'โบนัสพิเศษ VIP' },
-    'remark.birthdayGift': { zh: '生日禮金', en: 'Birthday Gift', ko: '생일 선물', th: 'ของขวัญวันเกิด' },
-    'remark.dailyCheckIn': { zh: '每日簽到禮', en: 'Daily Check-in Gift', ko: '매일 출석 선물', th: 'ของขวัญเช็คอินรายวัน' },
-    'remark.referralBonus': { zh: '邀請好友獎金', en: 'Referral Bonus', ko: '친구 추천 보너스', th: 'โบนัสแนะนำเพื่อน' },
-    'remark.sunDeposit': { zh: '週日充值贈', en: 'Sunday Deposit Bonus', ko: '일요일 충전 보너스', th: 'โบนัสฝากวันอาทิตย์' },
-
-    'acctRecord.bankCardDeposit': { zh: '銀行卡儲值', en: 'Bank Card Deposit', ko: '은행 카드 충전', th: 'เติมเงินด้วยบัตรธนาคาร' },
-    'acctRecord.sportsBet': { zh: '體育投注', en: 'Sports Bet', ko: '스포츠 베팅', th: 'เดิมพันกีฬา' },
-    'acctRecord.sportsPayout': { zh: '體育派彩', en: 'Sports Payout', ko: '스포츠 지급', th: 'จ่ายเงินกีฬา' },
-    'acctRecord.bankCardWithdrawal': { zh: '銀行卡提款', en: 'Bank Card Withdrawal', ko: '은행 카드 출금', th: 'ถอนเงินด้วยบัตรธนาคาร' },
-
-    'game.startPlaying': { zh: '開始遊戲', en: 'Play Now', ko: '게임 시작', th: 'เริ่มเล่น' },
     'game.tagExclusive': { zh: '獨家', en: 'Exclusive', ko: '독점', th: 'เอ็กซ์คลูซีฟ' },
     'game.tagHot': { zh: '熱門', en: 'Hot', ko: '인기', th: 'มาแรง' },
     'game.tagNew': { zh: '新遊戲', en: 'New', ko: '신규', th: 'ใหม่' },
@@ -470,32 +483,19 @@
     'game.searchPlaceholder': { zh: '搜尋遊戲', en: 'Search games', ko: '게임 검색', th: 'ค้นหาเกม' },
     'game.search': { zh: '搜尋', en: 'Search', ko: '검색', th: 'ค้นหา' },
     'game.vendor': { zh: '廠商', en: 'Providers', ko: '제공사', th: 'ผู้ให้บริการ' },
-    'game.viewMore': { zh: '查看更多 →', en: 'View More →', ko: '더 보기 →', th: 'ดูเพิ่มเติม →' },
-    'game.scrollLeft': { zh: '向左捲動', en: 'Scroll Left', ko: '왼쪽으로 스크롤', th: 'เลื่อนไปทางซ้าย' },
-    'game.scrollRight': { zh: '向右捲動', en: 'Scroll Right', ko: '오른쪽으로 스크롤', th: 'เลื่อนไปทางขวา' },
-    'game.chooseVendor': { zh: '選擇廠商', en: 'Choose Provider', ko: '제공사 선택', th: 'เลือกผู้ให้บริการ' },
-    'game.hotGames': { zh: '熱門遊戲', en: 'Hot Games', ko: '인기 게임', th: 'เกมมาแรง' },
-    'game.miniGames': { zh: '迷你遊戲', en: 'Mini Games', ko: '미니 게임', th: 'มินิเกม' },
-    'game.electronicGames': { zh: '電子遊戲', en: 'Electronic Games', ko: '전자 게임', th: 'เกมอิเล็กทรอนิกส์' },
-    'game.liveCasinoEyebrow': { zh: '真人娛樂', en: 'Live Casino', ko: '라이브 카지노', th: 'คาสิโนสด' },
-    'game.sportsZone': { zh: '體育專區', en: 'Sports Zone', ko: '스포츠 존', th: 'โซนกีฬา' },
-
-    'hero.trending': { zh: '現正流行', en: 'Trending Now', ko: '지금 인기', th: 'กำลังเป็นที่นิยม' },
+    'game.showMore': { zh: '顯示更多', en: 'Show More', ko: '더 보기', th: 'แสดงเพิ่มเติม' },
     'hero.slotSub': { zh: '上千款經典與最新老虎機，隨時開轉。', en: 'Thousands of classic and latest slots, spin anytime.', ko: '수천 개의 클래식과 최신 슬롯을 언제든지 즐기세요.', th: 'สล็อตคลาสสิกและใหม่ล่าสุดนับพันเกม หมุนได้ทุกเมื่อ' },
     'hero.fishSub': { zh: '深海捕魚競技，火力全開搶奪寶藏。', en: 'Deep-sea fishing competition, unleash full firepower for treasure.', ko: '심해 낚시 경쟁, 화력을 총동원해 보물을 쟁취하세요.', th: 'การแข่งขันยิงปลาใต้ทะเลลึก ปลดปล่อยพลังยิงเต็มที่เพื่อล่าสมบัติ' },
-    'hero.hotGamesSub': { zh: '全站玩家最愛，精選高回饋原創與授權電子遊戲。', en: 'The most loved by players site-wide, curated high-payout original and licensed games.', ko: '전체 플레이어가 가장 사랑하는, 고배당 오리지널 및 라이선스 게임 모음.', th: 'เกมที่ผู้เล่นทั้งเว็บชื่นชอบที่สุด คัดสรรเกมต้นฉบับและเกมมีลิขสิทธิ์ที่ให้ผลตอบแทนสูง' },
     'hero.liveSub': { zh: '高清直播真人賭桌，24 小時不間斷。', en: 'HD live-streamed casino tables, 24 hours non-stop.', ko: 'HD 생중계 카지노 테이블, 24시간 끊임없이.', th: 'โต๊ะคาสิโนไลฟ์สตรีมความคมชัดสูง เปิดตลอด 24 ชั่วโมง' },
     'hero.miniGamesSub': { zh: '快節奏小遊戲，一局只要幾秒鐘。', en: 'Fast-paced mini games, each round takes only seconds.', ko: '빠른 속도의 미니 게임, 한 라운드가 몇 초면 끝.', th: 'มินิเกมจังหวะเร็ว แต่ละรอบใช้เวลาไม่กี่วินาที' },
     'hero.sportSub': { zh: '全球賽事即時盤口，賽前賽中隨時投注。', en: 'Real-time odds for global matches, bet before or during the game.', ko: '전 세계 경기 실시간 배당, 경기 전후 언제든 베팅.', th: 'อัตราต่อรองแบบเรียลไทม์ทั่วโลก เดิมพันได้ทั้งก่อนและระหว่างเกม' },
     'hero.promotionSub': { zh: '最新加碼、返水與回饋活動，天天都有新驚喜。', en: 'The latest bonuses, rebates, and reward promotions, new surprises every day.', ko: '최신 보너스, 캐시백, 리워드 프로모션, 매일 새로운 즐거움.', th: 'โบนัส เงินคืน และโปรโมชั่นตอบแทนล่าสุด ความประหลาดใจใหม่ทุกวัน' },
-
     'promo.tabAll': { zh: '全部活動', en: 'All Promotions', ko: '전체 이벤트', th: 'โปรโมชั่นทั้งหมด' },
     'promo.tabDeposit': { zh: '儲值優惠', en: 'Deposit Offers', ko: '충전 혜택', th: 'โปรโมชั่นเติมเงิน' },
     'promo.tabRebate': { zh: '返水回饋', en: 'Rebate', ko: '캐시백', th: 'เงินคืน' },
     'promo.tabVip': { zh: 'VIP 專屬', en: 'VIP Exclusive', ko: 'VIP 전용', th: 'สิทธิพิเศษ VIP' },
     'promo.join': { zh: '立即參加', en: 'Join Now', ko: '지금 참여', th: 'เข้าร่วมทันที' },
     'promo.terms': { zh: '活動細則 →', en: 'Terms & Conditions →', ko: '이벤트 상세 →', th: 'รายละเอียดกิจกรรม →' },
-
     'promo.tagLimited': { zh: '限時', en: 'Limited Time', ko: '한정 시간', th: 'จำกัดเวลา' },
     'promo.tagDaily': { zh: '每日', en: 'Daily', ko: '매일', th: 'รายวัน' },
     'promo.tagLive': { zh: '真人', en: 'Live', ko: '라이브', th: 'ไลฟ์' },
@@ -508,7 +508,6 @@
     'promo.tagCrypto': { zh: '加密貨幣', en: 'Crypto', ko: '암호화폐', th: 'คริปโต' },
     'promo.tagWeekend': { zh: '週末', en: 'Weekend', ko: '주말', th: 'วันหยุดสุดสัปดาห์' },
     'promo.tagLottery': { zh: '抽獎', en: 'Lucky Draw', ko: '럭키 드로우', th: 'ชิงโชค' },
-
     'promo.title1': { zh: '新會員首存 100% 加碼', en: 'New Member First Deposit Bonus 100%', ko: '신규 회원 첫 충전 보너스 100%', th: 'โบนัสฝากครั้งแรกสมาชิกใหม่ 100%' },
     'promo.desc1': { zh: '完成首次儲值即享 100% 加碼金，最高可領 10,000 元，新會員限領一次。', en: 'Complete your first deposit to receive a 100% bonus, up to ₩10,000, one-time only for new members.', ko: '첫 충전을 완료하면 100% 보너스를 받을 수 있으며, 최대 10,000원까지, 신규 회원 1회 한정입니다.', th: 'ฝากเงินครั้งแรกรับโบนัส 100% สูงสุด 10,000 บาท จำกัดสมาชิกใหม่ 1 ครั้งเท่านั้น' },
     'promo.title2': { zh: '每日簽到領紅包', en: 'Daily Check-in Red Packet', ko: '매일 출석 체크 홍바오', th: 'เช็คอินรายวันรับซองแดง' },
@@ -516,7 +515,7 @@
     'promo.title3': { zh: '真人娛樂 1.5% 無上限返水', en: 'Live Casino 1.5% Unlimited Rebate', ko: '라이브 카지노 1.5% 무제한 캐시백', th: 'คาสิโนสดคืนเงิน 1.5% ไม่จำกัด' },
     'promo.desc3': { zh: '真人館所有廠商投注額皆計入，每日結算，返水無上限。', en: 'All live casino provider bets count, settled daily, no cap on rebate.', ko: '라이브 카지노 모든 제공사의 베팅액이 포함되며, 매일 정산되고 캐시백에 한도가 없습니다.', th: 'เดิมพันจากผู้ให้บริการคาสิโนสดทั้งหมดนับรวม คำนวณทุกวัน ไม่จำกัดเงินคืน' },
     'promo.title4': { zh: '老虎機週週回饋 8%', en: 'Slots Weekly Rebate 8%', ko: '슬롯 주간 캐시백 8%', th: 'สล็อตคืนเงินรายสัปดาห์ 8%' },
-    'promo.desc4': { zh: '每週一結算上週老虎機淨損，最高回饋 8%，自動派發至錢包。', en: "Settled every Monday based on last week's net slot loss, up to 8% rebate, auto-credited to your wallet.", ko: '매주 월요일 전주 슬롯 순손실을 기준으로 정산하며, 최대 8% 캐시백이 지갑으로 자동 지급됩니다.', th: 'คำนวณทุกวันจันทร์จากยอดขาดทุนสล็อตสัปดาห์ก่อน คืนสูงสุด 8% เข้ากระเป๋าเงินอัตโนมัติ' },
+    'promo.desc4': { zh: '每週一結算上週老虎機淨損，最高回饋 8%，自動派發至錢包。', en: 'Settled every Monday based on last week\'s net slot loss, up to 8% rebate, auto-credited to your wallet.', ko: '매주 월요일 전주 슬롯 순손실을 기준으로 정산하며, 최대 8% 캐시백이 지갑으로 자동 지급됩니다.', th: 'คำนวณทุกวันจันทร์จากยอดขาดทุนสล็อตสัปดาห์ก่อน คืนสูงสุด 8% เข้ากระเป๋าเงินอัตโนมัติ' },
     'promo.title5': { zh: '體育首注失利保險', en: 'Sports First Bet Insurance', ko: '스포츠 첫 베팅 보험', th: 'ประกันเดิมพันกีฬาครั้งแรก' },
     'promo.desc5': { zh: '首張體育注單未中獎，退還本金最高 2,000 元，賽前投注適用。', en: 'If your first sports bet loses, get a refund of up to ₩2,000; applies to pre-match bets.', ko: '첫 스포츠 베팅이 적중하지 않으면 원금 최대 2,000원을 환불해 드립니다. 경기 전 베팅에 적용됩니다.', th: 'หากเดิมพันกีฬาครั้งแรกไม่ชนะ รับเงินคืนสูงสุด 2,000 บาท ใช้ได้กับการเดิมพันก่อนแข่ง' },
     'promo.title6': { zh: '捕魚達人火力加成', en: 'Fishing Master Firepower Boost', ko: '낚시의 달인 화력 증가', th: 'เพิ่มพลังยิงเซียนยิงปลา' },
@@ -533,8 +532,6 @@
     'promo.desc11': { zh: '每週六日老虎機累積轉動達標，可領取免費旋轉次數。', en: 'Reach the accumulated slot spin target every Saturday and Sunday to claim free spins.', ko: '매주 토요일과 일요일 슬롯 누적 스핀 목표를 달성하면 무료 스핀을 받을 수 있습니다.', th: 'สปินสล็อตสะสมให้ถึงเป้าทุกวันเสาร์-อาทิตย์ รับฟรีสปิน' },
     'promo.title12': { zh: '月月抽豪禮大獎', en: 'Monthly Grand Prize Draw', ko: '매달 명품 대상 추첨', th: 'ชิงโชคของรางวัลใหญ่ประจำเดือน' },
     'promo.desc12': { zh: '每月投注達標自動獲得抽獎券，最高可抽最新款旗艦手機。', en: 'Reach the monthly betting target to automatically receive a raffle ticket, top prize is the latest flagship phone.', ko: '매월 베팅 목표를 달성하면 자동으로 응모권을 받으며, 최고 상품은 최신 플래그십 스마트폰입니다.', th: 'เดิมพันครบเป้าประจำเดือนรับใบชิงโชคอัตโนมัติ รางวัลใหญ่สุดคือสมาร์ทโฟนเรือธงรุ่นล่าสุด' },
-
-    'about.title': { zh: '關於我們', en: 'About Us', ko: '회사 소개', th: 'เกี่ยวกับเรา' },
     'about.tabSupport': { zh: '客服', en: 'Support', ko: '고객센터', th: 'ฝ่ายบริการลูกค้า' },
     'about.tabNotice': { zh: '公告', en: 'Notice', ko: '공지', th: 'ประกาศ' },
     'about.tabAbout': { zh: '關於我們', en: 'About Us', ko: '회사 소개', th: 'เกี่ยวกับเรา' },
@@ -544,7 +541,6 @@
     'about.tabRules': { zh: '規則條款', en: 'Rules & Terms', ko: '규칙 및 약관', th: 'กฎและข้อตกลง' },
     'about.tabFaq': { zh: '常見問題', en: 'FAQ', ko: '자주 묻는 질문', th: 'คำถามที่พบบ่อย' },
     'about.supportIntro': { zh: '如有任何問題請透過線上客服／Telegram／Email 與我們聯繫，我們提供 24 小時即時支援服務，協助您處理帳戶、儲值、提款與遊戲相關問題。', en: 'If you have any questions, please contact us via live chat, Telegram, or email. We provide 24/7 instant support to help with account, deposit, withdrawal, and game-related issues.', ko: '문의사항이 있으시면 온라인 고객센터, 텔레그램, 이메일로 연락해 주세요. 계정, 충전, 출금 및 게임 관련 문제를 24시간 실시간으로 지원해 드립니다.', th: 'หากมีคำถามใดๆ กรุณาติดต่อเราผ่านแชทสด/Telegram/Email เราให้บริการช่วยเหลือแบบเรียลไทม์ตลอด 24 ชั่วโมง สำหรับปัญหาเกี่ยวกับบัญชี ฝากเงิน ถอนเงิน และเกม' },
-
     'faq.groupBasic': { zh: '基本資訊', en: 'Basic Information', ko: '기본 정보', th: 'ข้อมูลพื้นฐาน' },
     'faq.groupAccount': { zh: '帳戶管理', en: 'Account Management', ko: '계정 관리', th: 'การจัดการบัญชี' },
     'faq.q1': { zh: '什麼是 Bet100？', en: 'What is Bet100?', ko: 'Bet100이란 무엇인가요?', th: 'Bet100 คืออะไร?' },
@@ -557,31 +553,16 @@
     'faq.a4': { zh: '登入後點選「個人資料」，即可修改暱稱等基本資訊。', en: 'After logging in, click "Personal Info" to edit your nickname and other basic information.', ko: '로그인 후 "개인 정보"를 클릭하면 닉네임 등 기본 정보를 수정할 수 있습니다.', th: 'หลังเข้าสู่ระบบ คลิก "ข้อมูลส่วนตัว" เพื่อแก้ไขชื่อเล่นและข้อมูลพื้นฐานอื่นๆ' },
     'faq.q5': { zh: '忘記密碼怎麼辦？', en: 'What if I forget my password?', ko: '비밀번호를 잊어버렸다면 어떻게 하나요?', th: 'ถ้าลืมรหัสผ่านต้องทำอย่างไร?' },
     'faq.a5': { zh: '若您忘記帳戶密碼，請點選登入頁面的「忘記密碼」並依指示完成驗證與重設。', en: 'If you forget your password, click "Forgot Password" on the login page and follow the instructions to verify and reset it.', ko: '비밀번호를 잊으셨다면 로그인 페이지의 "비밀번호를 잊으셨나요?"를 클릭하고 안내에 따라 인증 및 재설정을 완료하세요.', th: 'หากลืมรหัสผ่าน คลิก "ลืมรหัสผ่าน" ที่หน้าเข้าสู่ระบบ และทำตามคำแนะนำเพื่อยืนยันและตั้งรหัสผ่านใหม่' },
-
-    'hero1.eyebrow': { zh: '新會員專屬', en: 'New Members Only', ko: '신규 회원 전용', th: 'สำหรับสมาชิกใหม่เท่านั้น' },
-    'hero1.titleHtml': { zh: '首存加碼 <em>100%</em><br />贏在起跑點', en: 'First Deposit Bonus <em>100%</em><br />Get a Head Start', ko: '첫 충전 보너스 <em>100%</em><br />시작부터 앞서가세요', th: 'โบนัสฝากครั้งแรก <em>100%</em><br />เริ่มต้นนำหน้า' },
-    'hero1.sub': { zh: '即日起完成首次儲值，即可領取加碼金，額度全站最高。', en: 'Complete your first deposit today to claim the highest bonus on the site.', ko: '오늘 첫 충전을 완료하면 사이트 최고 한도의 보너스를 받을 수 있습니다.', th: 'ฝากเงินครั้งแรกวันนี้เพื่อรับโบนัสสูงสุดในเว็บไซต์' },
-    'hero1.cta': { zh: '立即領取', en: 'Claim Now', ko: '지금 받기', th: 'รับทันที' },
-    'hero2.eyebrow': { zh: '熱門推薦', en: 'Popular Pick', ko: '인기 추천', th: 'แนะนำยอดนิยม' },
-    'hero2.titleHtml': { zh: 'Crash 100<br />倍率最高 <em>1,000,000×</em>', en: 'Crash 100<br />Up to <em>1,000,000×</em> Multiplier', ko: 'Crash 100<br />최대 배당률 <em>1,000,000×</em>', th: 'Crash 100<br />ทวีคูณสูงสุด <em>1,000,000×</em>' },
-    'hero2.sub': { zh: '旗艦原創遊戲，公平驗證機制，人人都能參與。', en: 'Our flagship original game with a fair verification system, open to everyone.', ko: '공정성 검증 시스템을 갖춘 대표 오리지널 게임, 누구나 참여 가능합니다.', th: 'เกมต้นฉบับเรือธง พร้อมระบบตรวจสอบความยุติธรรม ทุกคนร่วมเล่นได้' },
-    'hero2.cta': { zh: '馬上遊戲', en: 'Play Now', ko: '바로 플레이', th: 'เล่นเลย' },
-    'hero3.eyebrow': { zh: '真人娛樂', en: 'Live Casino', ko: '라이브 카지노', th: 'คาสิโนสด' },
-    'hero3.titleHtml': { zh: '頂級真人賭桌<br />每日 <em>24 小時</em> 開放', en: 'Top-Tier Live Tables<br />Open <em>24 Hours</em> a Day', ko: '최고급 라이브 테이블<br />매일 <em>24시간</em> 운영', th: 'โต๊ะคาสิโนสดระดับพรีเมียม<br />เปิดตลอด <em>24 ชั่วโมง</em> ทุกวัน' },
-    'hero3.sub': { zh: '多家指定廠商同步直播，畫質清晰、荷官親切。', en: 'Live streamed simultaneously by multiple providers, crystal-clear video, friendly dealers.', ko: '여러 제공사가 동시에 생중계하며, 화질이 선명하고 딜러가 친절합니다.', th: 'ไลฟ์สตรีมพร้อมกันจากผู้ให้บริการหลายราย ภาพคมชัด เจ้ามือเป็นกันเอง' },
-    'hero3.cta': { zh: '進入真人館', en: 'Enter Live Casino', ko: '라이브 카지노 입장', th: 'เข้าสู่คาสิโนสด' },
-
     'sport.homeWin': { zh: '主勝', en: 'Home Win', ko: '홈 승', th: 'เจ้าบ้านชนะ' },
     'sport.draw': { zh: '和局', en: 'Draw', ko: '무승부', th: 'เสมอ' },
     'sport.awayWin': { zh: '客勝', en: 'Away Win', ko: '원정 승', th: 'ทีมเยือนชนะ' },
-    // 捕魚達人遊戲名稱(fish.html/index.html 共用)
     'fish.deepSeaHunter': { zh: '深海獵手', en: 'Deep Sea Hunter', ko: '심해 헌터', th: 'นักล่าใต้ทะเลลึก' },
     'fish.goldenReef': { zh: '黃金礁岩', en: 'Golden Reef', ko: '골든 리프', th: 'แนวปะการังทองคำ' },
     'fish.stormTide': { zh: '風暴潮汐', en: 'Storm Tide', ko: '폭풍 조류', th: 'คลื่นพายุ' },
     'fish.beastOnslaught': { zh: '巨獸來襲', en: 'Beast Onslaught', ko: '거대 괴수의 습격', th: 'การโจมตีของสัตว์ประหลาด' },
     'fish.coralTreasure': { zh: '珊瑚秘寶', en: 'Coral Treasure', ko: '산호 보물', th: 'สมบัติปะการัง' },
     'fish.abyssOverlord': { zh: '深淵霸主', en: 'Abyss Overlord', ko: '심연의 지배자', th: 'จ้าวแห่งห้วงลึก' },
-    'fish.poseidonsWrath': { zh: '海神之怒', en: "Poseidon's Wrath", ko: '포세이돈의 분노', th: 'พิโรธโพไซดอน' },
+    'fish.poseidonsWrath': { zh: '海神之怒', en: 'Poseidon\'s Wrath', ko: '포세이돈의 분노', th: 'พิโรธโพไซดอน' },
     'fish.frozenFishingGround': { zh: '冰封漁場', en: 'Frozen Fishing Ground', ko: '얼어붙은 어장', th: 'แหล่งตกปลาน้ำแข็ง' },
     'fish.glacierBeast': { zh: '冰河巨獸', en: 'Glacier Beast', ko: '빙하 괴수', th: 'อสูรธารน้ำแข็ง' },
     'fish.giantWaveAssault': { zh: '巨浪來襲', en: 'Giant Wave Assault', ko: '거대 파도의 습격', th: 'คลื่นยักษ์ถล่ม' },
@@ -605,9 +586,6 @@
     'fish.goldenSharkBay': { zh: '黃金鯊灣', en: 'Golden Shark Bay', ko: '골든 샤크베이', th: 'อ่าวฉลามทองคำ' },
     'fish.dragonPalaceTreasure': { zh: '龍宮尋寶', en: 'Dragon Palace Treasure', ko: '용궁 보물찾기', th: 'ล่าสมบัติวังมังกร' },
     'fish.tornadoStorm': { zh: '龍捲風暴', en: 'Tornado Storm', ko: '토네이도 폭풍', th: 'พายุทอร์นาโด' },
-    // 體育專區聯賽名稱(index.html/sport.html 共用)
-    'league.premierLeague': { zh: '英超', en: 'Premier League', ko: '프리미어리그', th: 'พรีเมียร์ลีก' },
-    'league.laLiga': { zh: '西甲', en: 'La Liga', ko: '라리가', th: 'ลาลีกา' },
     'league.bundesliga': { zh: '德甲', en: 'Bundesliga', ko: '분데스리가', th: 'บุนเดสลีกา' },
     'league.serieA': { zh: '意甲', en: 'Serie A', ko: '세리에 A', th: 'เซเรีย อา' },
     'league.ligue1': { zh: '法甲', en: 'Ligue 1', ko: '리그 1', th: 'ลีกเอิง' },
@@ -619,13 +597,8 @@
     'league.csgo': { zh: '電競 CS2', en: 'Esports CS2', ko: 'e스포츠 CS2', th: 'อีสปอร์ต CS2' },
     'league.dota2': { zh: '電競 Dota 2', en: 'Esports Dota 2', ko: 'e스포츠 Dota 2', th: 'อีสปอร์ต Dota 2' },
     'league.lol': { zh: '電競 LOL', en: 'Esports LOL', ko: 'e스포츠 LOL', th: 'อีสปอร์ต LOL' },
-    // 體育專區球隊/選手名稱(index.html/sport.html 共用)
     'team.manchesterUnited': { zh: '曼聯', en: 'Manchester United', ko: '맨체스터 유나이티드', th: 'แมนเชสเตอร์ ยูไนเต็ด' },
     'team.liverpool': { zh: '利物浦', en: 'Liverpool', ko: '리버풀', th: 'ลิเวอร์พูล' },
-    'team.manchesterCity': { zh: '曼城', en: 'Manchester City', ko: '맨체스터 시티', th: 'แมนเชสเตอร์ ซิตี้' },
-    'team.chelsea': { zh: '切爾西', en: 'Chelsea', ko: '첼시', th: 'เชลซี' },
-    'team.realMadrid': { zh: '皇家馬德里', en: 'Real Madrid', ko: '레알 마드리드', th: 'เรอัล มาดริด' },
-    'team.barcelona': { zh: '巴塞隆納', en: 'Barcelona', ko: '바르셀로나', th: 'บาร์เซโลนา' },
     'team.bayernMunich': { zh: '拜仁慕尼黑', en: 'Bayern Munich', ko: '바이에른 뮌헨', th: 'บาเยิร์น มิวนิก' },
     'team.borussiaDortmund': { zh: '多特蒙德', en: 'Borussia Dortmund', ko: '도르트문트', th: 'โบรุสเซีย ดอร์ทมุนด์' },
     'team.acMilan': { zh: 'AC米蘭', en: 'AC Milan', ko: 'AC 밀란', th: 'เอซี มิลาน' },
@@ -652,135 +625,233 @@
     'team.rafaelNadal': { zh: '納達爾', en: 'Rafael Nadal', ko: '라파엘 나달', th: 'ราฟาเอล นาดาล' },
     'team.mariaSharapova': { zh: '莎拉波娃', en: 'Maria Sharapova', ko: '마리아 샤라포바', th: 'มาเรีย ชาราโปวา' },
     'team.rogerFederer': { zh: '費德勒', en: 'Roger Federer', ko: '로저 페더러', th: 'โรเจอร์ เฟเดอเรอร์' },
+    'sport.all': { zh: '全部', en: 'All', ko: '전체', th: 'ทั้งหมด' },
+    'sport.football': { zh: '足球', en: 'Football', ko: '축구', th: 'ฟุตบอล' },
+    'sport.tennis': { zh: '網球', en: 'Tennis', ko: '테니스', th: 'เทนนิส' },
+    'sport.basketball': { zh: '籃球', en: 'Basketball', ko: '농구', th: 'บาสเกตบอล' },
+    'sport.baseball': { zh: '棒球', en: 'Baseball', ko: '야구', th: 'เบสบอล' },
+    'sport.americanFootball': { zh: '美式足球', en: 'American Football', ko: '미식축구', th: 'อเมริกันฟุตบอล' },
+    'sport.iceHockey': { zh: '冰球', en: 'Ice Hockey', ko: '아이스하키', th: 'ฮ็อกกี้น้ำแข็ง' },
+    'sport.boxing': { zh: '拳擊', en: 'Boxing', ko: '복싱', th: 'มวย' },
+    'sport.esports': { zh: '電競', en: 'Esports', ko: 'e스포츠', th: 'อีสปอร์ต' },
+    'sport.volleyball': { zh: '排球', en: 'Volleyball', ko: '배구', th: 'วอลเลย์บอล' },
+    'sport.ufc': { zh: 'UFC', en: 'UFC', ko: 'UFC', th: 'UFC' },
+    'checkin.curStreak': { zh: '目前連續簽到天數', en: 'Current Streak', ko: '현재 연속 출석', th: 'เช็คอินต่อเนื่องปัจจุบัน' },
+    'mall.drawNow': { zh: '馬上抽', en: 'Draw Now', ko: '지금 뽑기', th: 'ลุ้นเลย' },
+    'sport.sportTabs': { zh: '運動項目', en: 'Sports', ko: '종목', th: 'ประเภทกีฬา' },
+    'sport.leagueTabs': { zh: '聯賽', en: 'Leagues', ko: '리그', th: 'ลีก' },
+    'sport.allLeagues': { zh: '全部聯賽', en: 'All leagues', ko: '전체 리그', th: 'ทุกลีก' },
+    'sport.colMatch': { zh: '賽事', en: 'Match', ko: '경기', th: 'การแข่งขัน' },
+    'sport.colTime': { zh: '時間', en: 'Time', ko: '시간', th: 'เวลา' },
+    'sport.matchCount': { zh: '共 {n} 場賽事', en: '{n} matches', ko: '{n}경기', th: '{n} การแข่งขัน' },
+    'sport.noMatch': { zh: '找不到符合的賽事。', en: 'No matches found.', ko: '일치하는 경기가 없습니다.', th: 'ไม่พบการแข่งขันที่ตรงกัน' },
+    'sport.noMatchBody': { zh: '換個關鍵字，或切回「全部」看所有賽事。', en: 'Try another keyword, or switch back to All.', ko: '다른 검색어를 입력하거나 전체로 돌아가 보세요.', th: 'ลองใช้คำค้นอื่น หรือกลับไปที่ทั้งหมด' },
+    'sport.slip': { zh: '投注單', en: 'Bet slip', ko: '베팅 슬립', th: 'สลิปเดิมพัน' },
+    'sport.slipCount': { zh: '已選 {n} 項', en: '{n} selected', ko: '{n}개 선택', th: 'เลือกแล้ว {n} รายการ' },
+    'sport.slipEmpty': { zh: '點選賠率即可加入投注單。', en: 'Tap any odds to add it to your slip.', ko: '배당을 누르면 슬립에 추가됩니다.', th: 'แตะอัตราต่อรองเพื่อเพิ่มลงในสลิป' },
+    'sport.clearSlip': { zh: '清除', en: 'Clear', ko: '지우기', th: 'ล้าง' },
+    'sport.placeBet': { zh: '前往投注', en: 'Place bet', ko: '베팅하기', th: 'วางเดิมพัน' },
+    'sport.remove': { zh: '移除', en: 'Remove', ko: '삭제', th: 'ลบ' },
+    'events.sub': { zh: '限時活動與每日簽到，一頁看完。', en: 'Limited-time events and daily check-in, all in one place.', ko: '기간 한정 이벤트와 출석 체크를 한곳에서 확인하세요.', th: 'กิจกรรมจำกัดเวลาและเช็คอินรายวัน รวมไว้ในที่เดียว' },
+    'events.join': { zh: '參加活動', en: 'Join event', ko: '이벤트 참여', th: 'เข้าร่วมกิจกรรม' },
+    'events.all': { zh: '全部活動', en: 'All events', ko: '전체 이벤트', th: 'กิจกรรมทั้งหมด' },
+    'events.checkinBody': { zh: '每天簽到領積分，連續 7 天加碼獎勵，漏簽從 Day 1 重新計算。', en: 'Check in daily for points. A 7-day streak earns a bonus; a missed day restarts from Day 1.', ko: '매일 출석하고 포인트를 받으세요. 7일 연속이면 보너스, 하루 빠지면 Day 1부터 다시 시작합니다.', th: 'เช็คอินทุกวันรับคะแนน ครบ 7 วันติดรับโบนัส หากขาดหนึ่งวันจะเริ่มนับใหม่ที่ Day 1' },
+    'events.checkinCta': { zh: '去簽到', en: 'Check in', ko: '출석하기', th: 'ไปเช็คอิน' },
+    'promo.count': { zh: '共 {n} 項優惠', en: '{n} offers', ko: '{n}개 프로모션', th: '{n} โปรโมชั่น' },
+    'promo.empty': { zh: '這個分類目前沒有優惠。', en: 'No offers in this category right now.', ko: '현재 이 분류에는 프로모션이 없습니다.', th: 'ขณะนี้ไม่มีโปรโมชั่นในหมวดนี้' },
+    'about.tabsLabel': { zh: '關於我們分頁', en: 'About sections', ko: '회사 소개 섹션', th: 'หมวดเกี่ยวกับเรา' },
+    'about.noticeTitle': { zh: '緊急公告 — Bet100 官方 Telegram 已更新', en: 'Urgent notice — Bet100 official Telegram updated', ko: '긴급 공지 — Bet100 공식 텔레그램 변경 안내', th: 'ประกาศด่วน — Telegram ทางการของ Bet100 มีการอัปเดต' },
+    'about.noticeBody': { zh: '近期出現多起冒充 Bet100 官方的詐騙帳號，Bet100 僅透過單一官方 Telegram 提供服務。若現有 Telegram 帳號出現異常，我們僅會透過本頁面或線上客服公告，請勿輕信其他管道。\n官方 Telegram 公告頻道：https://t.me/bet100official\n若您無法透過原本的 Telegram 聯繫到我們，請先透過線上客服核實身分，避免受騙。', en: 'We have recently seen several scam accounts impersonating Bet100. Bet100 provides service through a single official Telegram only. If anything changes with our current Telegram account, we will announce it only on this page or through live chat. Please do not trust other channels.\nOfficial Telegram announcement channel: https://t.me/bet100official\nIf you cannot reach us through our usual Telegram, verify our identity through live chat first so you are not deceived.', ko: '최근 Bet100 공식을 사칭한 사기 계정이 다수 발견되었습니다. Bet100은 단 하나의 공식 텔레그램으로만 서비스를 제공합니다. 기존 텔레그램 계정에 이상이 생기면 이 페이지 또는 온라인 고객센터를 통해서만 공지하니 다른 경로는 믿지 마세요.\n공식 텔레그램 공지 채널: https://t.me/bet100official\n기존 텔레그램으로 연락이 되지 않는다면 사기 피해를 막기 위해 먼저 온라인 고객센터에서 신원을 확인해 주세요.', th: 'ช่วงนี้พบบัญชีมิจฉาชีพแอบอ้างเป็น Bet100 หลายบัญชี Bet100 ให้บริการผ่าน Telegram ทางการเพียงช่องทางเดียว หากบัญชี Telegram ปัจจุบันมีความผิดปกติ เราจะแจ้งผ่านหน้านี้หรือแชทสดเท่านั้น โปรดอย่าเชื่อช่องทางอื่น\nช่องประกาศ Telegram ทางการ: https://t.me/bet100official\nหากติดต่อเราผ่าน Telegram เดิมไม่ได้ โปรดยืนยันตัวตนผ่านแชทสดก่อนเพื่อป้องกันการถูกหลอก' },
+    'about.depositTitle': { zh: '如何查詢儲值帳戶', en: 'How to look up the deposit account', ko: '충전 계좌 조회 방법', th: 'วิธีสอบถามบัญชีสำหรับเติมเงิน' },
+    'about.depositBody': { zh: '如需查詢儲值帳戶資訊，請先完成註冊，再透過線上客服或客服 Telegram 與我們聯繫確認。', en: 'To look up deposit account details, please sign up first, then confirm with us through live chat or our support Telegram.', ko: '충전 계좌 정보를 조회하려면 먼저 회원가입을 완료한 뒤 온라인 고객센터 또는 고객센터 텔레그램으로 문의해 확인해 주세요.', th: 'หากต้องการสอบถามข้อมูลบัญชีเติมเงิน กรุณาสมัครสมาชิกก่อน แล้วติดต่อยืนยันกับเราผ่านแชทสดหรือ Telegram ฝ่ายบริการลูกค้า' },
+    'about.aboutTitle': { zh: '關於 Bet100', en: 'About Bet100', ko: 'Bet100 소개', th: 'เกี่ยวกับ Bet100' },
+    'about.aboutBody': { zh: '本條款說明 Bet100（以下稱「我們」）如何使用會員提供的資訊與資料，以及 Bet100 與會員之間的權利義務關係。我們依據會員於註冊表單或其他管道提供的資料進行處理；提交資料並使用本站，即表示您同意本隱私權政策的內容。若您不同意本政策，請勿使用本站或提供個人資料。', en: 'These terms explain how Bet100 ("we") uses the information and data members provide, and the rights and obligations between Bet100 and its members. We process the data members provide through the sign-up form or other channels; by submitting your data and using this site, you agree to this privacy policy. If you do not agree with this policy, please do not use this site or provide personal data.', ko: '본 약관은 Bet100(이하 "당사")이 회원이 제공한 정보와 데이터를 어떻게 사용하는지, 그리고 Bet100과 회원 간의 권리와 의무를 설명합니다. 당사는 회원이 가입 양식 또는 기타 경로로 제공한 데이터를 처리하며, 데이터를 제출하고 본 사이트를 이용하면 본 개인정보 보호정책에 동의한 것으로 간주합니다. 본 정책에 동의하지 않으시면 본 사이트를 이용하거나 개인 정보를 제공하지 마세요.', th: 'ข้อกำหนดนี้อธิบายวิธีที่ Bet100 (ต่อไปนี้เรียกว่า "เรา") ใช้ข้อมูลที่สมาชิกให้ไว้ รวมถึงสิทธิและหน้าที่ระหว่าง Bet100 กับสมาชิก เราประมวลผลข้อมูลที่สมาชิกให้ผ่านแบบฟอร์มสมัครสมาชิกหรือช่องทางอื่น การส่งข้อมูลและใช้งานเว็บไซต์นี้ถือว่าคุณยอมรับนโยบายความเป็นส่วนตัวนี้ หากไม่ยอมรับ โปรดอย่าใช้งานเว็บไซต์นี้หรือให้ข้อมูลส่วนบุคคล' },
+    'about.dataTitle': { zh: '資料蒐集與使用', en: 'Data collection and use', ko: '데이터 수집 및 이용', th: 'การเก็บและใช้ข้อมูล' },
+    'about.dataBody': { zh: '我們蒐集、使用及處置您的資訊與資料，包含：1. 透過 Email 或網站提交的任何資訊；2. 透過 Email、電話或線上客服往來的紀錄；3. 問卷調查或客戶意見回饋；4. 與本站相關的交易紀錄；5. 造訪本站的流量、地理位置等紀錄。\n您的個人資訊將用於以下目的：1. 線上及線下的金流交易；2. 投注交易處理；3. 會員帳戶管理與建立會員檔案；4. 遵循法規義務；5. 客戶研究與分析；6. 活動、產品與服務推廣；7. 防範詐欺、異常投注、洗錢、優惠濫用及會員間的不當行為監控。', en: 'We collect, use and dispose of your information and data, including: 1. any information submitted by email or on the website; 2. records of communication by email, phone or live chat; 3. surveys or customer feedback; 4. transaction records related to this site; 5. records of your visits such as traffic and location.\nYour personal information is used for: 1. online and offline payment transactions; 2. processing bets; 3. managing member accounts and building member profiles; 4. meeting legal obligations; 5. customer research and analysis; 6. promoting events, products and services; 7. preventing fraud, irregular betting, money laundering and bonus abuse, and monitoring misconduct between members.', ko: '당사는 다음을 포함한 귀하의 정보와 데이터를 수집·이용·처리합니다: 1. 이메일 또는 웹사이트를 통해 제출된 모든 정보; 2. 이메일, 전화 또는 온라인 고객센터 상담 기록; 3. 설문 조사 또는 고객 의견; 4. 본 사이트 관련 거래 기록; 5. 트래픽, 위치 등 방문 기록.\n개인 정보는 다음 목적으로 이용됩니다: 1. 온라인 및 오프라인 결제 거래; 2. 베팅 거래 처리; 3. 회원 계정 관리 및 회원 프로필 생성; 4. 법적 의무 준수; 5. 고객 조사 및 분석; 6. 이벤트, 상품 및 서비스 홍보; 7. 사기, 비정상 베팅, 자금 세탁, 보너스 악용 방지 및 회원 간 부정행위 모니터링.', th: 'เราเก็บ ใช้ และจัดการข้อมูลของคุณ ได้แก่ 1. ข้อมูลใดๆ ที่ส่งผ่านอีเมลหรือเว็บไซต์ 2. บันทึกการติดต่อทางอีเมล โทรศัพท์ หรือแชทสด 3. แบบสำรวจหรือความคิดเห็นของลูกค้า 4. ประวัติธุรกรรมที่เกี่ยวข้องกับเว็บไซต์นี้ 5. บันทึกการเข้าชม เช่น ปริมาณการใช้งานและตำแหน่งที่ตั้ง\nข้อมูลส่วนบุคคลของคุณจะใช้เพื่อ 1. ธุรกรรมการเงินทั้งออนไลน์และออฟไลน์ 2. การดำเนินการเดิมพัน 3. การจัดการบัญชีและสร้างโปรไฟล์สมาชิก 4. การปฏิบัติตามกฎหมาย 5. การวิจัยและวิเคราะห์ลูกค้า 6. การประชาสัมพันธ์กิจกรรม สินค้า และบริการ 7. การป้องกันการฉ้อโกง การเดิมพันผิดปกติ การฟอกเงิน การใช้โบนัสในทางที่ผิด และการตรวจสอบพฤติกรรมไม่เหมาะสมระหว่างสมาชิก' },
+    'about.privacyBody': { zh: '本政策說明 Bet100 如何蒐集、使用及保護您的個人資訊。我們僅透過官方管道提供服務指引，若現有管道發生異常，將僅透過本頁面或線上客服公告。', en: 'This policy explains how Bet100 collects, uses and protects your personal information. We give service guidance only through official channels; if anything goes wrong with an existing channel, we will announce it only on this page or through live chat.', ko: '본 정책은 Bet100이 귀하의 개인 정보를 수집·이용·보호하는 방법을 설명합니다. 당사는 공식 채널을 통해서만 서비스 안내를 제공하며, 기존 채널에 이상이 생기면 이 페이지 또는 온라인 고객센터를 통해서만 공지합니다.', th: 'นโยบายนี้อธิบายวิธีที่ Bet100 เก็บ ใช้ และปกป้องข้อมูลส่วนบุคคลของคุณ เราให้คำแนะนำการใช้บริการผ่านช่องทางทางการเท่านั้น หากช่องทางปัจจุบันมีความผิดปกติ เราจะแจ้งผ่านหน้านี้หรือแชทสดเท่านั้น' },
+    'about.extraTitle': { zh: '額外資訊', en: 'Additional information', ko: '추가 정보', th: 'ข้อมูลเพิ่มเติม' },
+    'about.extraBody': { zh: 'Bet100 對內部或外部網站的內容或正確性概不負責。公司提供之所有資訊皆基於事實，惟公司對資訊相關之錯誤或疏漏不負賠償責任，並保留更正明顯錯誤之權利。我們保留隨時修訂、更新本使用條款之權利，修訂後之條款將公佈於網站並立即生效。', en: 'Bet100 is not responsible for the content or accuracy of internal or external websites. All information provided by the company is based on fact, but the company accepts no liability for errors or omissions in it and reserves the right to correct obvious errors. We reserve the right to revise and update these terms of use at any time; revised terms are published on the website and take effect immediately.', ko: 'Bet100은 내부 또는 외부 웹사이트의 내용이나 정확성에 대해 책임지지 않습니다. 회사가 제공하는 모든 정보는 사실에 근거하나, 회사는 정보의 오류나 누락에 대해 배상 책임을 지지 않으며 명백한 오류를 정정할 권리를 보유합니다. 당사는 언제든지 본 이용 약관을 수정·갱신할 권리를 보유하며, 수정된 약관은 웹사이트에 게시되는 즉시 효력이 발생합니다.', th: 'Bet100 ไม่รับผิดชอบต่อเนื้อหาหรือความถูกต้องของเว็บไซต์ภายในหรือภายนอก ข้อมูลทั้งหมดที่บริษัทให้ไว้อ้างอิงจากข้อเท็จจริง แต่บริษัทไม่รับผิดชดใช้ต่อข้อผิดพลาดหรือการตกหล่นของข้อมูล และขอสงวนสิทธิ์ในการแก้ไขข้อผิดพลาดที่ชัดเจน เราขอสงวนสิทธิ์ในการแก้ไขและปรับปรุงข้อกำหนดการใช้งานนี้ได้ตลอดเวลา ข้อกำหนดที่แก้ไขจะประกาศบนเว็บไซต์และมีผลทันที' },
+    'about.rgBody': { zh: 'Bet100 鼓勵會員在享受遊戲樂趣的同時避免過度投注。我們協助會員透過帳戶管理頁面認識自身的投注習慣並設定合理的限額。博彩應是一種娛樂，不應成為情緒或財務上的負擔；借貸或挪用其他用途的資金進行投注是不智之舉，可能對您及身邊親友造成嚴重影響。若您對責任博彩有任何疑問，歡迎聯繫客服，我們提供以下協助：1. 自我檢測 2. 投注管理 3. 儲值限額 4. 家長防護 5. 諮詢與建議。', en: 'Bet100 encourages members to enjoy the games while avoiding excessive betting. We help members understand their betting habits and set reasonable limits through the account management page. Gambling should be entertainment, not an emotional or financial burden; borrowing money or using funds meant for other purposes to bet is unwise and can seriously affect you and the people around you. If you have any questions about responsible gambling, please contact support. We offer the following help: 1. Self-assessment 2. Betting management 3. Deposit limits 4. Parental protection 5. Advice and suggestions.', ko: 'Bet100은 회원이 게임을 즐기면서도 과도한 베팅을 피하도록 권장합니다. 당사는 계정 관리 페이지를 통해 회원이 자신의 베팅 습관을 이해하고 합리적인 한도를 설정하도록 돕습니다. 도박은 오락이어야 하며 정서적·재정적 부담이 되어서는 안 됩니다. 돈을 빌리거나 다른 용도의 자금으로 베팅하는 것은 현명하지 않으며 본인과 주변 사람에게 심각한 영향을 줄 수 있습니다. 책임감 있는 게임에 관해 궁금한 점이 있으면 고객센터로 문의해 주세요. 다음과 같은 도움을 제공합니다: 1. 자가 진단 2. 베팅 관리 3. 충전 한도 4. 보호자 보호 5. 상담 및 제안.', th: 'Bet100 สนับสนุนให้สมาชิกสนุกกับเกมโดยหลีกเลี่ยงการเดิมพันมากเกินไป เราช่วยให้สมาชิกเข้าใจพฤติกรรมการเดิมพันของตนและตั้งวงเงินที่เหมาะสมผ่านหน้าจัดการบัญชี การพนันควรเป็นความบันเทิง ไม่ใช่ภาระทางอารมณ์หรือการเงิน การกู้ยืมหรือนำเงินที่มีไว้ใช้ในเรื่องอื่นมาเดิมพันไม่ใช่เรื่องฉลาด และอาจส่งผลร้ายแรงต่อคุณและคนรอบข้าง หากมีคำถามเกี่ยวกับการเล่นอย่างมีความรับผิดชอบ โปรดติดต่อฝ่ายบริการลูกค้า เรามีความช่วยเหลือดังนี้ 1. การประเมินตนเอง 2. การจัดการการเดิมพัน 3. วงเงินเติมเงิน 4. การปกป้องโดยผู้ปกครอง 5. คำปรึกษาและคำแนะนำ' },
+    'about.selfTitle': { zh: '自我檢測', en: 'Self-assessment', ko: '자가 진단', th: 'การประเมินตนเอง' },
+    'about.selfBody': { zh: '1. 您是否為了逃避無聊或不愉快的生活而投注？2. 輸錢後是否急於盡快贏回損失？3. 投注時是否傾向直到資金用盡才停止？4. 是否曾隱瞞投注花費的金錢或時間？5. 是否因投注而對家人、朋友或興趣失去興趣？6. 資金用盡時是否感到絕望或失落，並想盡快再次投注？\n若您因投注而感到憂鬱或有輕生念頭，以上多數問題答案為「是」，您可能已有投注成癮傾向，建議聯繫 Gambling Therapy（https://www.gamblingtherapy.org/）等機構或聯繫我們尋求免費諮詢。', en: '1. Do you bet to escape boredom or an unhappy life? 2. After losing, are you eager to win the losses back as soon as possible? 3. Do you tend to keep betting until your money runs out? 4. Have you ever hidden the money or time you spend betting? 5. Have you lost interest in family, friends or hobbies because of betting? 6. When your money runs out, do you feel desperate or low and want to bet again as soon as possible?\nIf betting makes you feel depressed or have thoughts of self-harm, or you answered "yes" to most of these questions, you may have a gambling addiction. Please contact an organisation such as Gambling Therapy (https://www.gamblingtherapy.org/) or contact us for free advice.', ko: '1. 지루함이나 불행한 생활에서 벗어나려고 베팅하나요? 2. 돈을 잃은 뒤 손실을 빨리 되찾으려고 조급해지나요? 3. 베팅할 때 자금이 바닥날 때까지 멈추지 않는 편인가요? 4. 베팅에 쓴 돈이나 시간을 숨긴 적이 있나요? 5. 베팅 때문에 가족, 친구 또는 취미에 흥미를 잃었나요? 6. 자금이 바닥났을 때 절망하거나 우울해지고 빨리 다시 베팅하고 싶어지나요?\n베팅으로 우울하거나 극단적인 생각이 들거나 위 질문 대부분에 "예"라고 답했다면 도박 중독 경향이 있을 수 있습니다. Gambling Therapy(https://www.gamblingtherapy.org/) 등의 기관이나 당사에 연락해 무료 상담을 받으세요.', th: '1. คุณเดิมพันเพื่อหนีความเบื่อหน่ายหรือชีวิตที่ไม่มีความสุขหรือไม่ 2. หลังเสียเงิน คุณรีบอยากเอาคืนให้เร็วที่สุดหรือไม่ 3. คุณมักเดิมพันจนกว่าเงินจะหมดหรือไม่ 4. คุณเคยปิดบังเงินหรือเวลาที่ใช้ไปกับการเดิมพันหรือไม่ 5. คุณหมดความสนใจในครอบครัว เพื่อน หรืองานอดิเรกเพราะการเดิมพันหรือไม่ 6. เมื่อเงินหมด คุณรู้สึกสิ้นหวังหรือหดหู่และอยากกลับไปเดิมพันอีกโดยเร็วหรือไม่\nหากการเดิมพันทำให้คุณรู้สึกซึมเศร้าหรือมีความคิดทำร้ายตัวเอง หรือตอบว่า "ใช่" กับคำถามส่วนใหญ่ คุณอาจมีแนวโน้มติดการพนัน โปรดติดต่อองค์กรอย่าง Gambling Therapy (https://www.gamblingtherapy.org/) หรือติดต่อเราเพื่อรับคำปรึกษาฟรี' },
+    'about.betMgmtTitle': { zh: '投注管理', en: 'Betting management', ko: '베팅 관리', th: 'การจัดการการเดิมพัน' },
+    'about.betMgmtBody': { zh: '多數人投注僅是娛樂消遣，但對部分人而言可能演變成問題。建議您：1. 投注應以娛樂為目的，而非賺錢手段；2. 僅在自身財務能力範圍內投注；3. 記錄花費在投注上的時間與金錢；4. 可考慮在行動裝置或平板安裝投注網站封鎖軟體；5. 若想找人談談投注相關困擾，歡迎聯繫我們或上述機構。', en: 'For most people betting is just entertainment, but for some it can become a problem. We suggest: 1. bet for entertainment, not as a way to make money; 2. only bet within your financial means; 3. keep track of the time and money you spend on betting; 4. consider installing betting-site blocking software on your phone or tablet; 5. if you want to talk to someone about betting-related concerns, contact us or the organisations above.', ko: '대부분의 사람에게 베팅은 오락일 뿐이지만 일부에게는 문제가 될 수 있습니다. 다음을 권장합니다: 1. 돈을 버는 수단이 아닌 오락을 목적으로 베팅하세요; 2. 자신의 재정 능력 범위 안에서만 베팅하세요; 3. 베팅에 쓴 시간과 돈을 기록하세요; 4. 휴대폰이나 태블릿에 베팅 사이트 차단 소프트웨어 설치를 고려하세요; 5. 베팅 관련 고민을 나누고 싶다면 당사나 위 기관에 연락하세요.', th: 'สำหรับคนส่วนใหญ่ การเดิมพันเป็นเพียงความบันเทิง แต่สำหรับบางคนอาจกลายเป็นปัญหา เราแนะนำว่า 1. เดิมพันเพื่อความบันเทิง ไม่ใช่เพื่อหาเงิน 2. เดิมพันภายในขีดความสามารถทางการเงินของตนเท่านั้น 3. จดบันทึกเวลาและเงินที่ใช้ไปกับการเดิมพัน 4. พิจารณาติดตั้งซอฟต์แวร์บล็อกเว็บพนันบนโทรศัพท์หรือแท็บเล็ต 5. หากต้องการปรึกษาเรื่องปัญหาการเดิมพัน ติดต่อเราหรือองค์กรข้างต้นได้' },
+    'about.addictionTitle': { zh: '成癮防治資源', en: 'Addiction prevention resources', ko: '중독 예방 자료', th: 'แหล่งช่วยเหลือป้องกันการเสพติด' },
+    'about.addictionBody': { zh: 'Bet100 重視會員身心健康，若您或親友因投注面臨困擾，建議尋求專業機構協助，包含 Gambling Therapy、當地成癮防治中心或撥打相關求助專線。您也可以透過帳戶管理頁面設定每日/每週投注限額、自我停權等保護機制。', en: 'Bet100 cares about members’ wellbeing. If you or someone close to you is struggling because of betting, we recommend seeking help from professional organisations, including Gambling Therapy, local addiction prevention centres or relevant helplines. You can also set daily/weekly betting limits, self-exclusion and other protections on the account management page.', ko: 'Bet100은 회원의 심신 건강을 중요하게 생각합니다. 본인이나 가까운 사람이 베팅으로 어려움을 겪고 있다면 Gambling Therapy, 지역 중독 예방 센터 또는 관련 상담 전화 등 전문 기관의 도움을 받으시길 권합니다. 계정 관리 페이지에서 일간/주간 베팅 한도, 자기 제한 등의 보호 기능도 설정할 수 있습니다.', th: 'Bet100 ใส่ใจสุขภาพกายและใจของสมาชิก หากคุณหรือคนใกล้ตัวประสบปัญหาจากการเดิมพัน เราแนะนำให้ขอความช่วยเหลือจากหน่วยงานผู้เชี่ยวชาญ เช่น Gambling Therapy ศูนย์ป้องกันการเสพติดในพื้นที่ หรือสายด่วนที่เกี่ยวข้อง คุณยังตั้งวงเงินเดิมพันรายวัน/รายสัปดาห์ การระงับบัญชีตนเอง และมาตรการป้องกันอื่นๆ ได้ที่หน้าจัดการบัญชี' },
+    'about.rulesTitle': { zh: '規則與規範', en: 'Rules and regulations', ko: '규칙 및 규정', th: 'กฎและระเบียบ' },
+    'about.rulesBody': { zh: 'Bet100 對於以套利投注、使用投注工具、檢舉攻擊、威脅恐嚇、優惠濫用或組織性集體投注等異常方式使用本站之會員將嚴格處置。若經認定會員違反相關規則與規範，Bet100 保留不經事先通知即沒收會員帳戶之權利。註冊並使用 Bet100 即視為您已閱讀並同意所有條款、規則與規範。', en: 'Bet100 will take strict action against members who use this site in irregular ways such as arbitrage betting, betting tools, report attacks, threats or intimidation, bonus abuse or organised group betting. If a member is found to have violated the rules and regulations, Bet100 reserves the right to confiscate the account without prior notice. By registering and using Bet100, you are deemed to have read and agreed to all terms, rules and regulations.', ko: 'Bet100은 양방 베팅, 베팅 도구 사용, 신고 공격, 협박, 보너스 악용 또는 조직적 단체 베팅 등 비정상적인 방법으로 본 사이트를 이용하는 회원에게 엄격히 대응합니다. 회원이 규칙과 규정을 위반한 것으로 판단되면 Bet100은 사전 통지 없이 회원 계정을 몰수할 권리를 보유합니다. Bet100에 가입하고 이용하면 모든 약관, 규칙 및 규정을 읽고 동의한 것으로 간주합니다.', th: 'Bet100 จะดำเนินการอย่างเข้มงวดกับสมาชิกที่ใช้เว็บไซต์นี้ด้วยวิธีผิดปกติ เช่น การเดิมพันแบบอาร์บิทราจ การใช้เครื่องมือช่วยเดิมพัน การกลั่นแกล้งด้วยการรายงาน การข่มขู่ การใช้โบนัสในทางที่ผิด หรือการเดิมพันแบบรวมกลุ่ม หากพบว่าสมาชิกละเมิดกฎและระเบียบ Bet100 ขอสงวนสิทธิ์ในการยึดบัญชีโดยไม่ต้องแจ้งล่วงหน้า การสมัครและใช้งาน Bet100 ถือว่าคุณได้อ่านและยอมรับข้อกำหนด กฎ และระเบียบทั้งหมดแล้ว' },
+    'about.dwTitle': { zh: '儲值與提款', en: 'Deposits and withdrawals', ko: '충전 및 출금', th: 'การเติมเงินและการถอนเงิน' },
+    'about.dwBody': { zh: '若您在未事先核實的情況下儲值至錯誤帳戶，Bet100 對因此產生的損失概不負責。除活動另有說明外，所有時間皆以 GMT+8 為準。儲值與提款申請僅能使用會員本人註冊之銀行資訊辦理，使用他人資訊之申請恕無法受理。銀行帳戶資訊不得登記於家人、親戚、朋友或任何他人名下，須與實際使用本站之會員相符。嚴禁使用第三方支付帳戶進行儲值或提款。若您使用非本人名義帳戶儲值，該筆儲值將無法受理，Bet100 可能要求提供相關文件以協助處理。為防範洗錢與金融詐欺，儲值金額須完成打碼流程後方可申請提款。恕不接受支票或匯票儲值。', en: 'If you deposit to the wrong account without checking first, Bet100 is not responsible for any resulting loss. Unless an event states otherwise, all times are GMT+8. Deposit and withdrawal requests can only use bank details registered in the member’s own name; requests using another person’s details cannot be accepted. Bank account details must not be registered under the name of family, relatives, friends or anyone else, and must match the member who actually uses this site. Using third-party payment accounts to deposit or withdraw is strictly prohibited. If you deposit from an account not in your own name, the deposit cannot be accepted and Bet100 may request relevant documents to help resolve it. To prevent money laundering and financial fraud, the deposited amount must complete its rollover before a withdrawal can be requested. Cheque or money order deposits are not accepted.', ko: '사전 확인 없이 잘못된 계좌로 충전한 경우 Bet100은 그로 인한 손실에 대해 책임지지 않습니다. 이벤트에 별도 안내가 없는 한 모든 시간은 GMT+8 기준입니다. 충전 및 출금 신청은 회원 본인 명의로 등록된 은행 정보로만 가능하며, 타인 정보를 이용한 신청은 접수되지 않습니다. 은행 계좌 정보는 가족, 친척, 친구 등 타인 명의로 등록할 수 없으며 실제 사이트 이용 회원과 일치해야 합니다. 제3자 결제 계정을 이용한 충전 또는 출금은 엄격히 금지됩니다. 본인 명의가 아닌 계좌로 충전하면 해당 충전은 접수되지 않으며, Bet100은 처리를 위해 관련 서류를 요청할 수 있습니다. 자금 세탁과 금융 사기를 방지하기 위해 충전 금액의 롤링을 완료해야 출금을 신청할 수 있습니다. 수표 또는 우편환 충전은 받지 않습니다.', th: 'หากคุณเติมเงินเข้าบัญชีผิดโดยไม่ได้ตรวจสอบก่อน Bet100 จะไม่รับผิดชอบต่อความเสียหายที่เกิดขึ้น เวลาทั้งหมดอ้างอิง GMT+8 เว้นแต่กิจกรรมจะระบุไว้เป็นอย่างอื่น การขอเติมเงินและถอนเงินใช้ได้เฉพาะข้อมูลธนาคารที่ลงทะเบียนในชื่อของสมาชิกเอง คำขอที่ใช้ข้อมูลของผู้อื่นจะไม่ได้รับการดำเนินการ ข้อมูลบัญชีธนาคารต้องไม่ลงทะเบียนในชื่อครอบครัว ญาติ เพื่อน หรือบุคคลอื่น และต้องตรงกับสมาชิกที่ใช้งานเว็บไซต์จริง ห้ามใช้บัญชีชำระเงินของบุคคลที่สามในการเติมหรือถอนเงินโดยเด็ดขาด หากเติมเงินจากบัญชีที่ไม่ใช่ชื่อของคุณ รายการนั้นจะไม่ได้รับการดำเนินการ และ Bet100 อาจขอเอกสารที่เกี่ยวข้องเพื่อช่วยดำเนินการ เพื่อป้องกันการฟอกเงินและการฉ้อโกงทางการเงิน ยอดเติมเงินต้องทำยอดหมุนเวียนให้ครบก่อนจึงจะขอถอนเงินได้ ไม่รับการเติมเงินด้วยเช็คหรือธนาณัติ' },
 
-    /* 進站公告彈窗（比照 v1.5 components/PromotionModal.vue）*/
-    'promotion.dontRemindToday': { zh: '今天不再提醒', en: "Don't remind me again today", ko: '오늘 다시 알리지 않기', th: 'ไม่ต้องแจ้งเตือนอีกวันนี้' },
+    /* batch3：v6 補齊（客服、註冊、儲值付款資訊、首頁公告與區塊、側欄卡片） */
+    'cs.title': { zh: '聯絡客服', en: 'Contact Support', ko: '고객센터 문의', th: 'ติดต่อฝ่ายบริการลูกค้า' },
+    'cs.liveChatTitle': { zh: '線上客服', en: 'Live Chat', ko: '실시간 상담', th: 'แชทสด' },
+    'cs.liveChatDesc': { zh: '24 小時即時支援', en: '24/7 instant support', ko: '24시간 실시간 지원', th: 'บริการด่วน 24 ชม.' },
+    'cs.telegramTitle': { zh: 'Telegram 頻道', en: 'Telegram Channel', ko: 'Telegram 채널', th: 'ช่อง Telegram' },
+    'cs.telegramDesc': { zh: '最新活動與公告', en: 'Latest promos & announcements', ko: '최신 이벤트 및 공지', th: 'โปรโมชันและประกาศล่าสุด' },
+    'cs.emailTitle': { zh: 'Email 信箱', en: 'Email', ko: '이메일', th: 'อีเมล' },
+    'cs.chatOnline': { zh: '線上', en: 'Online', ko: '온라인', th: 'ออนไลน์' },
+    'cs.chatMinimize': { zh: '縮小', en: 'Minimize', ko: '최소화', th: 'ย่อ' },
+    'cs.chatPlaceholder': { zh: '輸入訊息…', en: 'Type a message…', ko: '메시지를 입력하세요…', th: 'พิมพ์ข้อความ…' },
+    'cs.chatSend': { zh: '傳送', en: 'Send', ko: '전송', th: 'ส่ง' },
+    'cs.chatGreeting': { zh: '您好，有什麼能為您服務的嗎？客服人員將盡快為您回覆。', en: 'Hi there! How can we help? A support agent will reply shortly.', ko: '안녕하세요! 무엇을 도와드릴까요? 상담원이 곧 답변드리겠습니다.', th: 'สวัสดีค่ะ มีอะไรให้เราช่วยไหม เจ้าหน้าที่จะตอบกลับโดยเร็ว' },
+    'cs.chatAutoReply': { zh: '感謝您的訊息，客服人員將盡快回覆，請稍候。', en: 'Thanks for your message — a support agent will reply shortly.', ko: '메시지 감사합니다. 상담원이 곧 답변드리겠습니다.', th: 'ขอบคุณสำหรับข้อความ เจ้าหน้าที่จะตอบกลับโดยเร็ว' },
+    'auth.confirm': { zh: '確認密碼', en: 'Confirm Password', ko: '비밀번호 확인', th: 'ยืนยันรหัสผ่าน' },
+    'dp.receivingBank': { zh: '收款銀行', en: 'Receiving Bank', ko: '수취 은행', th: 'ธนาคารผู้รับ' },
+    'dp.receivingAccount': { zh: '收款帳號', en: 'Receiving Account', ko: '수취 계좌', th: 'บัญชีผู้รับ' },
+    'dp.transferNote': { zh: '完成轉帳後請點擊下方按鈕，系統將盡快為您確認入帳。', en: 'After completing the transfer, please click the button below. We will confirm your deposit as soon as possible.', ko: '송금을 완료한 후 아래 버튼을 클릭해 주세요. 최대한 빨리 입금을 확인해 드리겠습니다.', th: 'หลังจากโอนเงินแล้ว กรุณากดปุ่มด้านล่าง เราจะยืนยันการฝากเงินให้เร็วที่สุด' },
+    'dp.transferDoneBtn': { zh: '我已完成轉帳', en: 'I Have Completed the Transfer', ko: '송금을 완료했습니다', th: 'ฉันโอนเงินเรียบร้อยแล้ว' },
+    'dp.scanPayDesc': { zh: '請使用手機掃描下方 QR Code，或複製{label}完成付款。', en: 'Please scan the QR code below with your phone, or copy the {label} to complete payment.', ko: '휴대폰으로 아래 QR 코드를 스캔하거나 {label}을 복사하여 결제를 완료해 주세요.', th: 'กรุณาสแกน QR Code ด้านล่างด้วยมือถือ หรือคัดลอก{label}เพื่อชำระเงิน' },
+    'dp.paymentUrl': { zh: '付款網址', en: 'Payment URL', ko: '결제 URL', th: 'URL การชำระเงิน' },
+    'dp.receivingAddress': { zh: '收款地址', en: 'Receiving Address', ko: '수취 주소', th: 'ที่อยู่ผู้รับ' },
+    'dp.copy': { zh: '複製', en: 'Copy', ko: '복사', th: 'คัดลอก' },
+    'dp.copied': { zh: '已複製', en: 'Copied', ko: '복사됨', th: 'คัดลอกแล้ว' },
+    'dp.qrDemoNote': { zh: '此為示意用 QR Code 與{label}，僅供介面展示。', en: 'This QR code and {label} are for interface demonstration purposes only.', ko: '이 QR 코드와 {label}은 인터페이스 시연 용도로만 제공됩니다.', th: 'QR Code และ{label}นี้ใช้เพื่อสาธิตอินเทอร์เฟซเท่านั้น' },
+    'dp.paymentDoneBtn': { zh: '我已完成付款', en: 'I Have Completed the Payment', ko: '결제를 완료했습니다', th: 'ฉันชำระเงินเรียบร้อยแล้ว' },
+    'dp.transferInfoTitle': { zh: '轉帳資訊', en: 'Transfer Information', ko: '송금 정보', th: 'ข้อมูลการโอนเงิน' },
+    'dp.scanPayTitle': { zh: '掃碼付款', en: 'Scan to Pay', ko: 'QR 결제', th: 'สแกนเพื่อจ่าย' },
+    'pay.qrCodeLabel': { zh: '付款 QR Code', en: 'Payment QR Code', ko: '결제 QR 코드', th: 'QR โค้ดชำระเงิน' },
+    'popup.dontRemind': { zh: '今天不再提醒', en: "Don't remind me again today", ko: '오늘 다시 알리지 않기', th: 'ไม่ต้องแจ้งเตือนอีกวันนี้' },
+    'sidebar.bonusShop': { zh: '獎勵商城', en: 'Bonus Shop', ko: '보너스 샵', th: 'ร้านโบนัส' },
+    'sidebar.viewBonuses': { zh: '查看獎勵', en: 'View Bonuses', ko: '보너스 보기', th: 'ดูโบนัส' },
+    'sidebar.rewardsClub': { zh: '獎勵俱樂部', en: 'Rewards Club', ko: '리워드 클럽', th: 'Rewards Club' },
+    'sidebar.androidApp': { zh: 'Android 應用程式', en: 'Android App', ko: '안드로이드 앱', th: 'แอป Android' },
+    'sidebar.iosApp': { zh: 'iOS 應用程式', en: 'iOS App', ko: 'iOS 앱', th: 'แอป iOS' },
+    'sidebar.download': { zh: '下載', en: 'Download', ko: '다운로드', th: 'ดาวน์โหลด' },
+    'sidebar.join': { zh: '立即參加', en: 'Join Now', ko: '지금 참여', th: 'เข้าร่วมทันที' },
+    'vendor.title': { zh: '合作廠商', en: 'Our Partners', ko: '제휴 파트너', th: 'พันธมิตรของเรา' },
+    'vendor.pause': { zh: '暫停捲動', en: 'Pause scrolling', ko: '스크롤 일시정지', th: 'หยุดการเลื่อน' },
+    'club.eyebrow': { zh: '會員專屬', en: 'Members Only', ko: '회원 전용', th: 'สำหรับสมาชิกเท่านั้น' },
+    'club.title': { zh: '加入 Bet100 獎勵俱樂部', en: 'Join the Bet100 Rewards Club', ko: 'Bet100 리워드 클럽 가입', th: 'เข้าร่วม Bet100 Rewards Club' },
+    'club.sub': { zh: '升等即可解鎖生日禮金、專屬客服與更高返水比例。', en: 'Level up to unlock birthday gifts, priority support and higher cashback rates.', ko: '등급을 올려 생일 축하금, 전담 상담과 더 높은 캐시백 비율을 잠금 해제하세요.', th: 'อัปเลเวลเพื่อปลดล็อกของขวัญวันเกิด บริการพิเศษ และอัตราคืนเงินที่สูงขึ้น' },
+    'club.cta': { zh: '立即參加', en: 'Join Now', ko: '지금 참여하기', th: 'เข้าร่วมตอนนี้' },
+    'cs.demoNote': { zh: '預覽站示範對話：訊息只顯示在這台裝置，不會送給客服。', en: 'Preview demo: messages stay on this device and are not sent to support.', ko: '미리보기 데모: 메시지는 이 기기에만 표시되며 상담원에게 전송되지 않습니다.', th: 'ตัวอย่างบนเว็บพรีวิว: ข้อความแสดงเฉพาะบนอุปกรณ์นี้และไม่ถูกส่งถึงฝ่ายบริการ' },
+    'cs.chatLog': { zh: '對話內容', en: 'Conversation', ko: '대화 내용', th: 'บทสนทนา' },
+    'cs.chatExpand': { zh: '展開對話', en: 'Expand chat', ko: '대화 펼치기', th: 'ขยายแชท' },
+    'cs.fabMove': { zh: '按住可上下拖曳', en: 'Hold and drag to move', ko: '길게 눌러 위아래로 이동', th: 'กดค้างแล้วลากเพื่อย้าย' },
+    'auth.errConfirm': { zh: '請再次輸入密碼。', en: 'Re-enter your password.', ko: '비밀번호를 다시 입력하세요.', th: 'กรุณากรอกรหัสผ่านอีกครั้ง' },
+    'auth.errMismatch': { zh: '兩次輸入的密碼不一致。', en: 'The passwords do not match.', ko: '비밀번호가 일치하지 않습니다.', th: 'รหัสผ่านทั้งสองช่องไม่ตรงกัน' },
+    'auth.noAccount': { zh: '還沒有帳號？', en: 'No account yet?', ko: '아직 계정이 없으신가요?', th: 'ยังไม่มีบัญชี?' },
+    'auth.haveAccount': { zh: '已經有帳號？', en: 'Already have an account?', ko: '이미 계정이 있으신가요?', th: 'มีบัญชีอยู่แล้ว?' },
+    'auth.registerNote': { zh: '預覽站：註冊資料只存在這台裝置，不會送到任何伺服器。', en: 'Preview site: sign-up details stay on this device and are not sent to a server.', ko: '미리보기 사이트: 가입 정보는 이 기기에만 저장되며 서버로 전송되지 않습니다.', th: 'เว็บพรีวิว: ข้อมูลการสมัครเก็บไว้ในอุปกรณ์นี้เท่านั้น ไม่ถูกส่งไปยังเซิร์ฟเวอร์' },
+    'auth.modeLabel': { zh: '登入或註冊', en: 'Log in or sign up', ko: '로그인 또는 회원가입', th: 'เข้าสู่ระบบหรือสมัครสมาชิก' },
+    'wallet.points': { zh: '點數', en: 'Points', ko: '포인트', th: 'พอยท์' },
+    'dp.stepPay': { zh: '付款資訊', en: 'Payment details', ko: '결제 정보', th: 'ข้อมูลการชำระเงิน' },
+    'dp.copyFail': { zh: '無法自動複製，請手動選取地址。', en: 'Couldn\'t copy automatically. Select the address manually.', ko: '자동 복사에 실패했습니다. 주소를 직접 선택해 주세요.', th: 'คัดลอกอัตโนมัติไม่ได้ กรุณาเลือกที่อยู่ด้วยตนเอง' },
+    'popup.label': { zh: '公告', en: 'Announcements', ko: '공지', th: 'ประกาศ' },
+    'popup.counter': { zh: '第 {n} 則', en: 'Notice {n}', ko: '공지 {n}', th: 'ประกาศที่ {n}' },
+    'popup.open': { zh: '查看優惠', en: 'View offer', ko: '혜택 보기', th: 'ดูโปรโมชั่น' },
+    'sb.collapse': { zh: '收合側欄', en: 'Collapse sidebar', ko: '사이드바 접기', th: 'ยุบแถบด้านข้าง' },
+    'sb.expand': { zh: '展開側欄', en: 'Expand sidebar', ko: '사이드바 펼치기', th: 'ขยายแถบด้านข้าง' },
+    'ui.viewMore': { zh: '查看更多', en: 'View more', ko: '더 보기', th: 'ดูเพิ่มเติม' },
+    'explore.title': { zh: '探索更多', en: 'Explore more', ko: '더 둘러보기', th: 'สำรวจเพิ่มเติม' },
+    'explore.e1': { zh: '每日刮刮樂', en: 'Daily Scratch & Win', ko: '데일리 스크래치 & 윈', th: 'ขูดลุ้นรางวัลรายวัน' },
+    'explore.e2': { zh: '神秘淘汰賽撲克', en: 'Mystery KO Poker', ko: '미스터리 KO 포커', th: 'โป๊กเกอร์ Mystery KO' },
+    'explore.e3': { zh: '限時掉落彩金', en: 'Hot Drop Jackpots', ko: '핫 드롭 잭팟', th: 'แจ็กพอต Hot Drop' },
+    'explore.e4': { zh: '匿名牌桌', en: 'Anonymous Tables', ko: '익명 테이블', th: 'โต๊ะนิรนาม' },
+    'explore.e5': { zh: '淘汰賽撲克', en: 'KO Poker', ko: 'KO 포커', th: 'โป๊กเกอร์ KO' },
+    'explore.e6': { zh: '極速撲克', en: 'Zone Poker', ko: '존 포커', th: 'โซนโป๊กเกอร์' },
+    'winners.title': { zh: '加入近期贏家行列', en: 'Join our list of recent winners', ko: '최근 당첨자 명단에 이름을 올리세요', th: 'มาร่วมเป็นหนึ่งในผู้ชนะล่าสุด' },
+    'winners.won': { zh: '{n} 贏得', en: '{n} won', ko: '{n} 님 당첨', th: '{n} ชนะ' },
+    'winners.casino': { zh: '娛樂場', en: 'Casino', ko: '카지노', th: 'คาสิโน' },
+    'winners.poker': { zh: '撲克', en: 'Poker', ko: '포커', th: 'โป๊กเกอร์' },
+    'poker.title': { zh: 'Bet100 熱門撲克遊戲與錦標賽', en: 'Top Bet100 Poker Games and Tournaments', ko: 'Bet100 인기 포커 게임 & 토너먼트', th: 'เกมโป๊กเกอร์และทัวร์นาเมนต์ยอดนิยมของ Bet100' },
+    'poker.p1': { zh: '撲克錦標賽', en: 'Poker Tournaments', ko: '포커 토너먼트', th: 'ทัวร์นาเมนต์โป๊กเกอร์' },
+    'poker.p2': { zh: '加密貨幣儲值會員每週免費賽', en: 'Weekly Crypto Depositors Freeroll', ko: '주간 암호화폐 입금자 프리롤', th: 'ฟรีโรลรายสัปดาห์สำหรับผู้ฝากคริปโต' },
+    'poker.p3': { zh: '$2,500 每週撲克免費賽', en: '$2,500 Weekly Poker Freerolls', ko: '$2,500 주간 포커 프리롤', th: 'ฟรีโรลโป๊กเกอร์รายสัปดาห์ $2,500' },
+    'poker.p4': { zh: 'Sit & Go 錦標賽', en: 'Sit & Go Tournaments', ko: 'Sit & Go 토너먼트', th: 'ทัวร์นาเมนต์ Sit & Go' },
+    'poker.p5': { zh: '爆冷門獎金', en: 'Bad Beat Bonus', ko: '배드 비트 보너스', th: 'โบนัส Bad Beat' },
+    'poker.p6': { zh: '皇家同花順獎金', en: 'Royal Flush Bonus', ko: '로열 플러시 보너스', th: 'โบนัส Royal Flush' },
+    'feat.title': { zh: '火力全開，盡情暢玩', en: 'Get Fired Up to Play', ko: '지금 바로 즐길 준비 완료', th: 'พร้อมลุยเต็มที่' },
+    'feat.play': { zh: '立即遊玩', en: 'Play Now', ko: '지금 플레이', th: 'เล่นเลย' },
+    'feat.learn': { zh: '了解更多', en: 'Learn More', ko: '자세히 보기', th: 'ดูเพิ่มเติม' },
+    'feat.f1t': { zh: '即時刺激', en: 'Real-Time Thrills', ko: '실시간 스릴', th: 'ความตื่นเต้นแบบเรียลไทม์' },
+    'feat.f1d': { zh: '與真人荷官暢玩桌上遊戲', en: 'Play table games with Live Dealers', ko: '라이브 딜러와 테이블 게임을 즐기세요', th: 'เล่นเกมโต๊ะกับดีลเลอร์สด' },
+    'feat.f2t': { zh: '賺取獎金', en: 'Earn Bonuses', ko: '보너스 적립', th: 'รับโบนัส' },
+    'feat.f2d': { zh: '使用 Bet100 獎勵兌換好禮', en: 'Redeem rewards using Bet100 Rewards', ko: 'Bet100 리워드로 보상을 교환하세요', th: 'แลกรางวัลด้วย Bet100 Rewards' },
+    'feat.f3t': { zh: '每推薦一位送 $425', en: '$425 Per Referral', ko: '추천 1명당 $425', th: 'รับ $425 ต่อการแนะนำ' },
+    'feat.f3d': { zh: '邀請好友即可獲得獎勵', en: 'Invite friends and get rewarded', ko: '친구를 초대하고 보상을 받으세요', th: 'ชวนเพื่อนแล้วรับรางวัล' },
+    'feat.f4t': { zh: '每週加碼', en: 'Enjoy Weekly Boosts', ko: '주간 부스트', th: 'บูสต์รายสัปดาห์' },
+    'feat.f4d': { zh: '每週遊玩即可賺取獎金', en: 'Earn bonuses for playing each week', ko: '매주 플레이하고 보너스를 받으세요', th: 'รับโบนัสจากการเล่นทุกสัปดาห์' },
+    'feat.f5t': { zh: '每週現金回饋', en: 'Get Weekly Cashback', ko: '주간 캐시백', th: 'รับเงินคืนรายสัปดาห์' },
+    'feat.f5d': { zh: '比特幣儲值會員每週享有現金回饋', en: 'Bitcoin depositors earn cashback every week', ko: '비트코인 입금 회원은 매주 캐시백을 받습니다', th: 'ผู้ฝาก Bitcoin รับเงินคืนทุกสัปดาห์' },
+    'intro.title': { zh: '頂級線上娛樂平台', en: 'Premier Online Gambling Destination', ko: '최고의 온라인 게이밍 목적지', th: 'จุดหมายเกมออนไลน์ชั้นนำ' },
+    'intro.a': { zh: '我們的頂級', en: 'Our reputation for top-notch ', ko: '최고 수준의 ', th: 'ชื่อเสียงด้าน' },
+    'intro.l1': { zh: '線上撲克', en: 'online poker', ko: '온라인 포커', th: 'โป๊กเกอร์ออนไลน์' },
+    'intro.b': { zh: '早已聲名遠播，也歡迎您探索多元的', en: ' precedes us, and we encourage you to also explore our diverse range of ', ko: '로 이미 명성이 높으며, 다양한 ', th: 'ระดับแนวหน้าของเราเป็นที่รู้จักดี และเราขอเชิญคุณสำรวจ' },
+    'intro.l2': { zh: '娛樂場遊戲', en: 'casino games', ko: '카지노 게임', th: 'เกมคาสิโน' },
+    'intro.c': { zh: '、真人娛樂選項，以及我們的', en: ', live casino options, and even our ', ko: ', 라이브 카지노, 그리고 ', th: 'ที่หลากหลาย ตัวเลือกคาสิโนสด และ' },
+    'intro.l3': { zh: '比特幣娛樂場', en: 'Bitcoin casino', ko: '비트코인 카지노', th: 'คาสิโน Bitcoin' },
+    'intro.d': { zh: '。', en: '.', ko: '도 즐겨 보세요.', th: 'ของเรา' },
+    'reviews.title': { zh: '聽聽玩家怎麼說', en: 'Hear From Our Players', ko: '플레이어 후기', th: 'เสียงจากผู้เล่นของเรา' },
+    'reviews.r1': { zh: '想找獎金與回饋都豐厚的娛樂場嗎？那 Bet100 就是您的首選。', en: 'Looking for a casino with big bonuses and rewards? If so, Bet100 is the choice for you.', ko: '큰 보너스와 리워드가 있는 카지노를 찾고 계신가요? 그렇다면 Bet100이 정답입니다.', th: 'กำลังมองหาคาสิโนที่มีโบนัสและรางวัลจัดเต็มอยู่ใช่ไหม? ถ้าใช่ Bet100 คือคำตอบ' },
+    'reviews.r2': { zh: '我喜歡在午休時玩幾把，Bet100 的手機娛樂場 App 是我用過最好的。', en: 'I like to play games on my lunch breaks and Bet100 has the best casino mobile app by far.', ko: '점심시간에 게임하는 걸 좋아하는데, Bet100 모바일 카지노 앱이 단연 최고예요.', th: 'ฉันชอบเล่นเกมช่วงพักเที่ยง และแอปคาสิโนบนมือถือของ Bet100 ดีที่สุดแล้ว' },
+    'reviews.r3': { zh: '老實說，Bet100 真的很好玩。我已經贏過好幾次，絕對可靠！', en: 'Honestly, I think Bet100 is a really fun place to play. I\'ve won several times, definitely legit!', ko: '솔직히 Bet100은 정말 재미있는 곳이에요. 여러 번 당첨됐고, 확실히 믿을 만해요!', th: 'บอกตรง ๆ ว่า Bet100 เล่นสนุกมาก ฉันชนะมาหลายครั้งแล้ว เชื่อถือได้แน่นอน!' },
+    'reviews.r4': { zh: '我是被豐厚的迎新獎金吸引才加入的，真人荷官桌很好玩。', en: 'I recently joined because of the generous welcome bonus. The live dealer tables are fun.', ko: '넉넉한 웰컴 보너스 덕분에 최근 가입했어요. 라이브 딜러 테이블이 재미있어요.', th: 'ฉันเพิ่งสมัครเพราะโบนัสต้อนรับที่จัดเต็ม โต๊ะดีลเลอร์สดสนุกมาก' },
+    'reviews.r5': { zh: '最棒的是加密貨幣儲值有獎金，而且提款從來沒出過問題。', en: 'Best features are bonuses on crypto deposits and never having any issues making a withdrawal.', ko: '가장 좋은 점은 암호화폐 입금 보너스와 출금할 때 한 번도 문제가 없었다는 거예요.', th: 'ข้อดีที่สุดคือโบนัสเมื่อฝากคริปโต และถอนเงินได้โดยไม่เคยมีปัญหาเลย' },
+    'popup.t1': { zh: '新會員首存200%獎金', en: 'New Member First Deposit 200% Bonus', ko: '신규 가입 첫 입금 200% 보너스', th: 'โบนัสฝากครั้งแรก 200% สำหรับสมาชิกใหม่' },
+    'popup.b1': { zh: '首次加入 Bet100 的會員專屬優惠,首存立即贈送200%獎金。\n\n· 最低儲值金額:₩30,000\n· 最高贈送金額:₩500,000\n· 有效投注需求:儲值加獎金總額的1倍\n\n詳情請洽詢客服中心。', en: 'A special offer for members joining Bet100 for the first time. Receive an instant 200% bonus on your first deposit.\n\n· Minimum deposit: ₩ 30,000\n· Maximum bonus: ₩ 500,000\n· Turnover requirement: 1x of deposit + bonus amount\n\nPlease contact customer service for more details.', ko: 'Bet100에 처음 가입하신 회원님을 위한 특별 혜택입니다. 첫 입금 시 200% 보너스를 즉시 지급해 드립니다.\n\n· 최소 입금 금액: ₩ 30,000\n· 최대 보너스 금액: ₩ 500,000\n· 유효 베팅 조건: 입금 및 보너스 합산 금액의 1배\n\n자세한 내용은 고객센터로 문의해 주세요.', th: 'สิทธิพิเศษสำหรับสมาชิกที่สมัคร Bet100 เป็นครั้งแรก รับโบนัสทันที 200% เมื่อฝากเงินครั้งแรก\n\n· ยอดฝากขั้นต่ำ: ₩30,000\n· โบนัสสูงสุด: ₩500,000\n· เงื่อนไขเทิร์นโอเวอร์: 1 เท่าของยอดฝากรวมโบนัส\n\nสอบถามรายละเอียดเพิ่มเติมได้ที่ฝ่ายบริการลูกค้า' },
+    'popup.t2': { zh: '每日簽到贈點', en: 'Daily Check-in Points', ko: '매일 출석 체크 포인트 지급', th: 'รับแต้มเช็คอินรายวัน' },
+    'popup.b2': { zh: '每天登入後完成簽到,即可自動獲得點數。\n\n· 重置時間:每日 00:00\n· 連續簽到可獲得額外點數', en: 'Simply check in after logging in every day to automatically earn points.\n\n· Reset time: 00:00 daily\n· Extra points for consecutive check-ins', ko: '매일 로그인 후 출석 체크만 하면 포인트가 자동으로 적립됩니다.\n\n· 지급 시간: 매일 00:00 초기화\n· 연속 출석 시 추가 포인트 지급', th: 'เพียงเช็คอินหลังเข้าสู่ระบบทุกวัน รับแต้มสะสมอัตโนมัติ\n\n· รีเซ็ตเวลา: 00:00 ทุกวัน\n· เช็คอินต่อเนื่องรับแต้มพิเศษเพิ่ม' },
+    'popup.t3': { zh: '老虎機流水返水1.5%', en: 'Slot Rolling Cashback 1.5%', ko: '슬롯 롤링 캐시백 1.5%', th: 'คืนเงินสล็อต 1.5%' },
+    'popup.b3': { zh: '所有老虎機遊戲有效投注金額,每週可獲得1.5%返水。\n\n· 結算週期:每週一\n· 最高返水金額:₩1,000,000', en: 'Receive a weekly 1.5% cashback on the total valid bets placed across all slot games.\n\n· Settlement: every Monday\n· Maximum cashback: ₩ 1,000,000', ko: '모든 슬롯 게임 유효 베팅 금액에 대해 매주 1.5% 캐시백을 지급합니다.\n\n· 정산 주기: 매주 월요일\n· 최대 캐시백 금액: ₩ 1,000,000', th: 'รับคืนเงิน 1.5% ทุกสัปดาห์จากยอดเดิมพันที่ถูกต้องในเกมสล็อตทั้งหมด\n\n· รอบชำระ: ทุกวันจันทร์\n· คืนเงินสูงสุด: ₩1,000,000' },
+    'popup.t4': { zh: '老虎機免費旋轉活動', en: 'Slot Free Spin Event', ko: '슬롯 무료 스핀 이벤트', th: 'กิจกรรมฟรีสปินสล็อต' },
+    'popup.b4': { zh: '指定老虎機遊戲每週提供50次免費旋轉。\n\n· 參加方式:向客服中心申請\n· 指定遊戲每週更換', en: 'Get 50 free spins every week on selected slot games.\n\n· How to join: apply via customer service\n· Featured games rotate weekly', ko: '지정된 슬롯 게임에서 무료 스핀 50회를 매주 제공합니다.\n\n· 참여 방법: 고객센터로 신청\n· 지급 게임: 매주 변경', th: 'รับฟรีสปิน 50 ครั้งทุกสัปดาห์ในเกมสล็อตที่กำหนด\n\n· วิธีร่วมกิจกรรม: แจ้งฝ่ายบริการลูกค้า\n· เกมที่ร่วมรายการเปลี่ยนทุกสัปดาห์' },
   };
 
-  /* 編輯用中文預覽：中文不在前台語系選單內，編輯者按 Ctrl+Alt+L（Mac 為
-     Control+Option+L）切換。旗標只存在 sessionStorage（關掉分頁即失效），
-     不寫進語系偏好；焦點在輸入框時不觸發，避免 AltGr（= Ctrl+Alt）鍵盤
-     打字時誤切。 */
-  var ZH_PREVIEW_KEY = 'cms-zh-preview';
-  function zhPreviewOn() {
-    try { return sessionStorage.getItem(ZH_PREVIEW_KEY) === '1'; } catch (e) { return false; }
-  }
-  function setZhPreview(on) {
-    try { if (on) sessionStorage.setItem(ZH_PREVIEW_KEY, '1'); else sessionStorage.removeItem(ZH_PREVIEW_KEY); } catch (e) {}
-  }
-  document.addEventListener('keydown', function (e) {
-    if (!e.ctrlKey || !e.altKey || e.metaKey || e.shiftKey || e.code !== 'KeyL') return;
-    var el = e.target;
-    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
-    e.preventDefault();
-    setZhPreview(!zhPreviewOn());
-    location.reload();
-  });
+  var LOCALES = ['zh', 'en', 'ko', 'th'];
+  var HTML_LANG = { zh: 'zh-Hant', en: 'en', ko: 'ko', th: 'th' };
+  var KEY = 'v7.locale';
+  /* 設計後台（v4/studio）寫入的可見語言與站名；同源 localStorage，studio 預覽時改由 setVisible／setBrand 即時覆寫。 */
+  var VIS_KEY = 'v7.studio.locales';
+  var BRAND_KEY = 'v7.studio.sitename';
+  var mem = null;
 
-  function getLocale() {
-    if (zhPreviewOn()) return 'zh';
-    var saved;
-    try { saved = localStorage.getItem(LOCALE_KEY); } catch (e) { saved = null; }
-    var visible = visibleLocaleIds();
-    if (saved && LOCALES.some(function (l) { return l.id === saved; }) && visible.indexOf(saved) !== -1) return saved;
-    // 已選語言被設計後台關閉,或尚未選過語言:落回可見清單的第一個(維持
-    // DEFAULT_LOCALE 優先,除非它自己也被關閉了)。
-    return visible.indexOf(DEFAULT_LOCALE) !== -1 ? DEFAULT_LOCALE : visible[0];
+  function norm(ids) {
+    var f = Array.isArray(ids) ? LOCALES.filter(function (l) { return ids.indexOf(l) >= 0; }) : [];
+    return f.length ? f : LOCALES.slice();
   }
-  function setLocale(id) {
-    if (!LOCALES.some(function (l) { return l.id === id; })) return;
-    setZhPreview(false);
-    try { localStorage.setItem(LOCALE_KEY, id); } catch (e) {}
-    applyLocale();
-  }
-  function t(key) {
-    var entry = STRINGS[key];
-    if (!entry) return key;
-    var locale = getLocale();
-    return entry[locale] || entry[DEFAULT_LOCALE] || key;
-  }
+  var vis;
+  try { vis = norm(JSON.parse(localStorage.getItem(VIS_KEY))); } catch (e) { vis = LOCALES.slice(); }
+  var brand = null;
+  try { brand = localStorage.getItem(BRAND_KEY) || null; } catch (e) { brand = null; }
 
-  function applyLocale() {
-    var locale = getLocale();
-    document.documentElement.setAttribute('lang', locale === 'zh' ? 'zh-Hant' : locale);
-    Array.prototype.slice.call(document.querySelectorAll('[data-i18n]')).forEach(function (el) {
-      el.textContent = t(el.getAttribute('data-i18n'));
-    });
-    Array.prototype.slice.call(document.querySelectorAll('[data-i18n-html]')).forEach(function (el) {
-      el.innerHTML = t(el.getAttribute('data-i18n-html'));
-    });
-    Array.prototype.slice.call(document.querySelectorAll('[data-i18n-placeholder]')).forEach(function (el) {
-      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
-    });
-    Array.prototype.slice.call(document.querySelectorAll('[data-i18n-aria]')).forEach(function (el) {
-      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
-    });
-    var currentLabelEls = document.querySelectorAll('[data-lang-current]');
-    Array.prototype.slice.call(currentLabelEls).forEach(function (el) {
-      var found = LOCALES.filter(function (l) { return l.id === locale; })[0];
-      el.textContent = found ? found.label : locale;
-    });
-    var visible = visibleLocaleIds();
-    Array.prototype.slice.call(document.querySelectorAll('[data-lang-option]')).forEach(function (el) {
-      var id = el.getAttribute('data-lang-option');
-      el.classList.toggle('active', id === locale);
-      el.hidden = visible.indexOf(id) === -1;
-    });
-    // 讓 site.js 重繪目前已掛載的動態區塊（header-auth 等）跟著換語系；
-    // 尚未開啟的彈窗/選單本來就會在下次渲染時透過 t() 取得當前語系,不需另外處理。
-    document.dispatchEvent(new CustomEvent('cms-v4:locale-changed', { detail: { locale: locale } }));
+  function current() {
+    var v = mem;
+    if (!v) { try { v = localStorage.getItem(KEY); } catch (e) { v = null; } }
+    if (LOCALES.indexOf(v) < 0) v = 'zh';
+    if (vis.indexOf(v) < 0) v = vis.indexOf('zh') >= 0 ? 'zh' : vis.indexOf('en') >= 0 ? 'en' : vis[0];
+    return v;
   }
-  /* studio 即時預覽用:切換語言開關當下(還沒按「套用到本站」、
-     localStorage 也還沒寫入)就要更新選單顯示,若目前語言剛好被關閉也要
-     立刻換成可見語言,不必等下次互動。list 省略時退回讀 localStorage
-     (給套用後的一般載入路徑用)。 */
-  function applyVisibleLocales(list) {
-    liveOverride = Array.isArray(list) ? list : null;
-    applyLocale();
+  function t(key, vars) {
+    if (key === 'brand.name' && brand) return brand;
+    var row = S[key];
+    var s = row ? (row[current()] || row.zh) : key;
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
+    return s;
   }
-
-  function closeLangMenu(root) {
-    var menu = root.querySelector('[data-lang-menu]');
-    var trigger = root.querySelector('[data-lang-trigger]');
-    if (menu) menu.hidden = true;
-    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  function apply(root) {
+    root = root || document;
+    document.documentElement.lang = HTML_LANG[current()];
+    var title = document.querySelector('title[data-i18n-title]');
+    if (title) document.title = brand || 'CMS_Frontend_v4';
+    root.querySelectorAll('[data-i18n]').forEach(function (el) { var n = el.getAttribute('data-i18n-n'); el.textContent = t(el.getAttribute('data-i18n'), n == null ? null : { n: n }); });
+    root.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder'))); });
+    root.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
   }
-  function initLangSwitcher() {
-    Array.prototype.slice.call(document.querySelectorAll('[data-lang-root]')).forEach(function (root) {
-      var trigger = root.querySelector('[data-lang-trigger]');
-      var menu = root.querySelector('[data-lang-menu]');
-      if (!trigger || !menu) return;
-      trigger.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var isOpen = !menu.hidden;
-        // 同一頁可能有桌機/手機兩份切換器,開一個要把其他關起來。
-        Array.prototype.slice.call(document.querySelectorAll('[data-lang-root]')).forEach(function (r) { closeLangMenu(r); });
-        menu.hidden = isOpen;
-        trigger.setAttribute('aria-expanded', String(!isOpen));
-      });
-      Array.prototype.slice.call(menu.querySelectorAll('[data-lang-option]')).forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          setLocale(btn.getAttribute('data-lang-option'));
-          closeLangMenu(root);
-        });
-      });
-    });
-    document.addEventListener('click', function () {
-      Array.prototype.slice.call(document.querySelectorAll('[data-lang-root]')).forEach(function (r) { closeLangMenu(r); });
-    });
+  function set(loc) {
+    if (vis.indexOf(loc) < 0) return;
+    mem = loc;
+    try { localStorage.setItem(KEY, loc); } catch (e) { /* 私密模式等情況寫不進去時，只影響本頁 */ }
+    apply();
+    document.dispatchEvent(new CustomEvent('v7:locale'));
   }
-
-  window.CMS_I18N = { t: t, getLocale: getLocale, setLocale: setLocale, LOCALES: LOCALES, applyLocale: applyLocale, applyVisibleLocales: applyVisibleLocales };
-
-  document.addEventListener('DOMContentLoaded', function () {
-    applyLocale();
-    initLangSwitcher();
-  });
+  /* 只改記憶體狀態，不寫 localStorage（寫入由 studio「套用到本站」負責）；呼叫端負責重畫外框。 */
+  function setVisible(ids) {
+    var before = current();
+    vis = norm(ids);
+    return before !== current();
+  }
+  function setBrand(name) { brand = name || null; }
+  window.V7I18N = { t: t, apply: apply, set: set, current: current, locales: LOCALES, visible: function () { return vis.slice(); }, setVisible: setVisible, setBrand: setBrand };
 })();
-
-/* 對應 CSS 的 html:not(.i18n-ready) 隱藏：setTimeout 排在所有 DOMContentLoaded
-   handler（含翻譯與 JS 渲染的 header/footer）之後才顯示頁面。 */
-document.addEventListener('DOMContentLoaded', function () {
-  setTimeout(function () { document.documentElement.classList.add('i18n-ready'); }, 0);
-});

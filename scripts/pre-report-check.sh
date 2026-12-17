@@ -40,7 +40,7 @@ fi
 
 echo
 echo "main 上實際存在的版本資料夾（回報「所有版本」時逐一對照這份清單）："
-git ls-tree -d --name-only origin/main 2>/dev/null | grep -E '^v[0-9]' | while read -r v; do
+git ls-tree -d --name-only origin/main 2>/dev/null | grep -E '^(v[0-9]|archived-design-)' | while read -r v; do
   subs="$(git ls-tree -d --name-only "origin/main:$v" 2>/dev/null | tr '\n' ' ')"
   printf '  %s/  %s\n' "$v" "$subs"
 done

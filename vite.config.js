@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
-// 純 CSS 編譯用途：v4/v5/v6 改用真正 Tailwind utility class 寫 HTML，
+// 純 CSS 編譯用途：archived-design-01～03（原 v4～v6） 改用真正 Tailwind utility class 寫 HTML，
 // 每個版本一份 @theme（src/vN/theme.css）——這幾版的 site/ 本來就是
 // 手機/桌機共用同一套 CSS（@media 斷點切版，沒有獨立 mobile 資料夾）。
 // v2-mobile 是 v2/site-mobile（獨立手機版資料夾）的 entry。v1.5、v2、v3
@@ -22,15 +22,15 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     cssCodeSplit: true,
-    // CSS 內 url() 引用的 SVG（v7 鈔紋 mask）直接內嵌：publish.mjs 只複製 css，
+    // CSS 內 url() 引用的 SVG（v4 鈔紋 mask，原 v7）直接內嵌：publish.mjs 只複製 css，
     // 輸出成獨立雜湊檔會在靜態頁 404。
     assetsInlineLimit: (file) => (file.endsWith('.svg') ? true : undefined),
     rollupOptions: {
       input: {
+        'archived-design-01': resolve(__dirname, 'src/archived-design-01/theme.css'),
+        'archived-design-02': resolve(__dirname, 'src/archived-design-02/theme.css'),
+        'archived-design-03': resolve(__dirname, 'src/archived-design-03/theme.css'),
         v4: resolve(__dirname, 'src/v4/theme.css'),
-        v5: resolve(__dirname, 'src/v5/theme.css'),
-        v6: resolve(__dirname, 'src/v6/theme.css'),
-        v7: resolve(__dirname, 'src/v7/theme.css'),
         'v2-mobile': resolve(__dirname, 'src/v2-mobile/theme.css'),
         'v15-site': resolve(__dirname, 'src/v1.5/theme.css'),
         'v2-site': resolve(__dirname, 'src/v2/theme.css'),

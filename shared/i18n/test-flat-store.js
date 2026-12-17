@@ -4,9 +4,9 @@ const path = require('path');
 const store = require('./flat-store');
 
 const files = {
-  v4: '../../v4/site/assets/js/i18n.js',
-  v5: '../../v5/site/assets/js/i18n.js',
-  v6: '../../v6/site/assets/js/i18n.js',
+  v4: '../../archived-design-01/site/assets/js/i18n.js',
+  v5: '../../archived-design-02/site/assets/js/i18n.js',
+  v6: '../../archived-design-03/site/assets/js/i18n.js',
 };
 
 let failed = false;

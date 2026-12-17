@@ -1,0 +1,110 @@
+/* v7 方向 A「深色產品」raw token。src/v4/theme.css 的 @theme 以 --color-* 對應到這裡；
+   換膚只覆寫 :root[data-skin=...]，頁面不得寫任意色碼。
+   深度靠 bg-0 → bg-4 逐階變亮，不靠陰影。 */
+:root {
+  --bg-0: #0A0E16;
+  --bg-1: #0F1520;
+  --bg-2: #151D2B;
+  --bg-3: #1C2638;
+  --bg-4: #253149;
+  --line: #222D42;
+  --line-hi: #33415D;
+
+  --text: #EEF2F8;
+  --text-mid: #A3AEC2;
+  /* 設計稿 #6F7B92 在 bg-1 上只有 4.3:1，調亮到 bg-1 5.7:1、bg-3 4.7:1。 */
+  --text-dim: #8590A8;
+
+  --gold: #F2B544;
+  --gold-hi: #FFD27A;
+  --gold-deep: #7A5310;
+  --gold-ink: #1A1205;
+  --gold-glow: #3A2A10;
+
+  --win: #2FD08B;
+  --win-bg: #0F2E22;
+  --win-line: #1E5A42;
+  --on-win: #04170F;
+  --loss: #F0616D;
+  --loss-bg: #34141A;
+  --live: #FF4D5E;
+  --on-live: #1A0507;
+  --info: #5AA9FF;
+  --warn: #FF9F43;
+  --danger: var(--loss);
+  --shade: #000000;
+
+  --sh-pop: 0 1px 0 #FFFFFF0A inset, 0 8px 24px -12px #00000099;
+  --hi-gold: #FFFFFF59;
+  --lo-gold: #0000002E;
+  --hi-dark: #FFFFFF0F;
+  --scrim: #05080DCC;
+  --img-fade: #06090FEB;
+  --img-dim: #06090FBF;
+
+  /* 字級：display 為獎池／主金額；h1、h2 在 ≤860px 降一階（見下方 media）。 */
+  --fs-display: clamp(32px, 2vw + 20px, 56px);
+  --fs-h1: 28px;
+  --fs-h2: 22px;
+  --fs-h3: 17px;
+  --fs-body: 15px;
+  --fs-sm: 13px;
+  --fs-xs: 12px;
+  --lh-display: 1.05;
+  --lh-h1: 1.2;
+  --lh-h2: 1.25;
+  --lh-h3: 1.3;
+  --lh-body: 1.55;
+  --lh-sm: 1.45;
+  --lh-xs: 1.4;
+  --fw-display: 900;
+  --fw-head: 800;
+  --fw-body: 500;
+  --fw-xs: 700;
+
+  /* 圓角：sm 徽章與小控制、md 按鈕／欄位／分頁／pill、lg 面板／卡片／彈窗 */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-full: 9999px;
+
+  /* 間距節奏（4 的倍數）：章節之間／章節內／面板內距／卡片內距 */
+  --gap-chapter: 48px;
+  --gap-inner: 16px;
+  --pad-panel: 20px;
+  --pad-card: 14px;
+
+  /* 表面：bg-0 頁面、bg-1 面板、bg-2 面板內卡片與 hover、bg-3 按下／選中底 */
+
+  --header-h: 64px;
+  --sidebar-w: 248px;
+  --rail-w: 340px;
+  --tabbar-h: 64px;
+}
+
+:root[data-skin="jade"] {
+  --gold: #4FC79A;
+  --gold-hi: #A9EBCF;
+  --gold-deep: #1E7A58;
+  --gold-ink: #04170F;
+  --gold-glow: #0F3325;
+  --win: #F2B544;
+  --win-bg: #2E2410;
+  --win-line: #5A4416;
+  --on-win: #1A1205;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header-h: 56px;
+    --fs-h1: 24px;
+    --fs-h2: 20px;
+    --gap-chapter: 32px;
+    --gap-inner: 12px;
+    --pad-panel: 16px;
+  }
+}
+/* 桌機側欄收合成圖示欄（data-sb="mini"，記在 localStorage v7.sb） */
+@media (min-width: 861px) {
+  :root[data-sb="mini"] { --sidebar-w: 72px; }
+}

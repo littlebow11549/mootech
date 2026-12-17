@@ -1,128 +1,113 @@
-/* v4 — 紅金喜慶風格。真正的 Tailwind utility class 寫法（取代語意化
-   class + 手寫 CSS）。--bg／--gold 等 raw token 與換膚 :root[data-skin=...]
-   覆寫沿用 v4/site/assets/css/main.css／skins/*.css 透過 @import
-   layer(legacy) 帶進來的定義，不在此檔重複宣告，@theme static 的
-   --color-*: var(--x) 對應鏈可以直接吃到。
-   html 根字級是瀏覽器預設 16px（v4 沒有像 v3 那樣改寫根字級），
-   Tailwind 的 rem 制數字間距 utility（p-4/m-3 這類）算出來的 px 值
-   是相對這個 16px 根字級，跟 body{font-size:14px} 無關。
-
-   間距/尺寸類 utility（padding/margin/gap/小尺寸 width-height/inset/
-   translate）一律優先採用 Tailwind 預設刻度（p-4、gap-2 這類），只有
-   完全對不上 4px 刻度（如 18px、22px）時才會四捨五入取最接近的刻度值
-   ——工程師要求盡量用預設值、少寫死 px，即使因此跟原始設計稿有 1~3px
-   落差也可接受。版面級的大尺寸容器寬度（max-w/min-w 這類）與字級
-   （text-[Npx]）不在此列，仍用任意值對齊原始設計，避免版面/字級被
-   意外改動。 */
-/* main.css／section-variants.css／skins/*.css 逐頁轉換完成前還需要繼續
-   服務尚未改完的語意 class（包含 site.js 動態產生、還沒一併轉換的彈窗/
-   選單 HTML）；直接用 <link> 引入的話它們不帶 layer，沒有 layer 的 CSS
-   一律贏過任何 @layer 內的 CSS（不管宣告順序、不管 specificity）——這
-   代表就算頁面上保留了某個 class 名稱純粹當 JS/section-variants.css 的
-   hook 用，main.css 對「同一個 class 名稱」原本的規則還是會蓋掉旁邊
-   新寫的 utility class。改成用 @import layer(legacy) 把它們放進一個
-   獨立 layer 解決，但 legacy 這個 layer 的位置很重要：
-   - 必須排在 utilities 之前，新寫的 utility class 才會贏過還沒轉換掉
-     的舊規則。
-   - 但也必須排在 base（Tailwind Preflight）之後，main.css 原本的
-     button/a 等元件樣式才能繼續蓋過 Preflight 的瀏覽器預設值重置——
-     否則還沒轉換的頁面內容/site.js 動態產生的舊 class HTML 會直接被
-     Preflight 重置成無樣式（曾經實測發生過：header-auth 的登入/註冊
-     按鈕整組沒了圓角外框金色底）。
-   先用一行 `@layer` 把五層的相對順序一次固定好（theme, base, legacy,
-   components, utilities），之後 `@import 'tailwindcss'` 內部各層的
-   實際內容各自歸位到同名 layer，不會改變這裡定好的順序。 */
+/* v7 方向 A「深色產品」。raw token 在 v4/site/assets/css/tokens.css（含 skin 覆寫），
+   這裡只把它們對應成 Tailwind 的 --color-* 等 theme token；元件 class 在
+   components.css。間距一律用 Tailwind 預設刻度。
+   斷點：dt = 861px 起顯示左側欄（≤860px 改底部 tabbar），wide = 1101px 起多欄。 */
 @layer theme, base, legacy, components, utilities;
 @import 'tailwindcss' source(none);
 @source '../../v4/site/*.html';
 @source '../../v4/site/assets/js/site.js';
-@import '../../v4/site/assets/css/main.css' layer(legacy);
-@import '../../v4/site/assets/css/section-variants.css' layer(legacy);
-@import '../../v4/site/assets/css/skins/imperial-purple.css' layer(legacy);
-@import '../../v4/site/assets/css/skins/emerald-jade.css' layer(legacy);
-@import '../../v4/site/assets/css/skins/sapphire-blue.css' layer(legacy);
-@import '../../v4/site/assets/css/skins/onyx-gold.css' layer(legacy);
-@import '../../v4/site/assets/css/skins/deep-ocean.css' layer(legacy);
+@source '../../v4/studio/*.html';
+@source '../../v4/studio/studio.js';
+@import '../../v4/site/assets/css/tokens.css' layer(legacy);
+@import '../../v4/site/assets/css/components.css' layer(components);
 
 @theme static {
-  --font-display: 'Pretendard', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-  --radius-lg: 16px;
-  --radius-md: 10px;
-  --radius-sm: 6px;
-  --shadow-card: 0 2px 0 rgba(43, 36, 32, 0.03), 0 10px 24px rgba(43, 36, 32, 0.08);
-  --shadow-gold: 0 6px 16px rgba(207, 154, 62, 0.35);
+  --breakpoint-dt: 53.8125rem;
+  --breakpoint-wide: 68.8125rem;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans KR', 'Noto Sans Thai', sans-serif;
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --shadow-pop: var(--sh-pop);
 
-  --color-bg: var(--bg);
-  --color-bg-panel: var(--bg-panel);
-  --color-notice-bg: var(--notice-bg);
-  --color-notice-text: var(--notice-text);
+  /* Tailwind 字級刻度對應 v7.1 字級：xs/sm/base 為小字／次要／內文，lg/xl/2xl/3xl 為 h3/h2/h1/display。
+     角色字級另有 text-display／h1／h2／h3 (含字重)；body 字重由 base 層設定。 */
+  --text-xs: var(--fs-xs);
+  --text-xs--line-height: var(--lh-xs);
+  --text-sm: var(--fs-sm);
+  --text-sm--line-height: var(--lh-sm);
+  --text-base: var(--fs-body);
+  --text-base--line-height: var(--lh-body);
+  --text-lg: var(--fs-h3);
+  --text-lg--line-height: var(--lh-h3);
+  --text-xl: var(--fs-h2);
+  --text-xl--line-height: var(--lh-h2);
+  --text-2xl: var(--fs-h1);
+  --text-2xl--line-height: var(--lh-h1);
+  --text-3xl: var(--fs-display);
+  --text-3xl--line-height: var(--lh-display);
+  --text-display: var(--fs-display);
+  --text-display--line-height: var(--lh-display);
+  --text-display--font-weight: var(--fw-display);
+  --text-h1: var(--fs-h1);
+  --text-h1--line-height: var(--lh-h1);
+  --text-h1--font-weight: var(--fw-head);
+  --text-h2: var(--fs-h2);
+  --text-h2--line-height: var(--lh-h2);
+  --text-h2--font-weight: var(--fw-head);
+  --text-h3: var(--fs-h3);
+  --text-h3--line-height: var(--lh-h3);
+  --text-h3--font-weight: var(--fw-head);
+  --text-body: var(--fs-body);
+  --text-body--line-height: var(--lh-body);
+
+  --color-bg-0: var(--bg-0);
+  --color-bg-1: var(--bg-1);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-bg-4: var(--bg-4);
   --color-line: var(--line);
   --color-line-hi: var(--line-hi);
   --color-text: var(--text);
   --color-text-mid: var(--text-mid);
   --color-text-dim: var(--text-dim);
-  --color-text-on-header: var(--text-on-header);
-  --color-panel-tint: var(--panel-tint);
   --color-gold: var(--gold);
   --color-gold-hi: var(--gold-hi);
   --color-gold-deep: var(--gold-deep);
-  --color-red: var(--red);
-  --color-red-deep: var(--red-deep);
+  --color-gold-ink: var(--gold-ink);
+  --color-win: var(--win);
+  --color-win-bg: var(--win-bg);
+  --color-win-line: var(--win-line);
+  --color-on-win: var(--on-win);
+  --color-loss: var(--loss);
+  --color-loss-bg: var(--loss-bg);
+  --color-live: var(--live);
+  --color-on-live: var(--on-live);
+  --color-info: var(--info);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-scrim: var(--scrim);
 }
 
-/* --bg／--red 等 raw token 與 6 組 :root[data-skin=...] 換膚覆寫不在這裡
-   重複宣告：main.css 已用 @import layer(legacy) 帶進 :root 定義，
-   @theme static 的 --color-*: var(--x) 對應鏈可以直接吃到，不受 layer
-   影響。實際色值見 v4/site/assets/css/main.css 的 :root 與 skins/*.css。 */
-
-/* ── 全站 base（main.css 第 38-60 行逐字保留） ── */
 @layer base {
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+  html, body { margin: 0; overflow-x: clip; }
   body {
-    background: var(--bg);
+    background: var(--bg-0);
     color: var(--text);
-    font-family: var(--font-display);
-    font-size: 14px;
-    line-height: 1.5;
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-body);
+    line-height: var(--lh-body);
     -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    min-height: 100svh;
   }
-  main { flex: 1 0 auto; }
+  :lang(th) body, body:lang(th) { line-height: 1.7; }
+  :lang(th) [class*="tracking-"] { letter-spacing: 0 !important; }
+  :lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
+  /* scroll-padding-bottom 避開客服浮鈕：.cs-fab 的 bottom ＋ 高 52 ＋ 間距 8 */
+  html { scroll-padding-top: calc(var(--header-h) + 8px); scroll-padding-bottom: 84px; }
+  @media (max-width: 860px) {
+    html { scroll-padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 76px); }
+  }
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+  p { text-wrap: pretty; margin: 0; }
   a { color: inherit; text-decoration: none; }
-  button { font-family: inherit; cursor: pointer; border: 0; background: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
   img { max-width: 100%; display: block; }
-
-  /* Preflight 回歸修正（main.css 本身沒有這些 UA reset，靠瀏覽器預設值；
-     Tailwind Preflight 蓋掉預設值後在沒被 main.css 明確設定的屬性上會
-     跟原站有落差，見 cms_system_tailwind MIGRATION.md 陷阱 A）：
-     button/input 等表單元件的 font:inherit 讓沒有自己設 line-height 的
-     元件（例如 .match-odds-btn）改吃 body 的 line-height:1.5，被撐高。 */
-  button, input, select, textarea { line-height: normal; }
-  /* svg,video{display:block} 讓緊接文字的 icon 斷成兩行；main.css 全站
-     從未自己設過 svg 的 display，一律用瀏覽器預設的 inline 對齊。 */
-  svg { display: inline; }
+  :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+  /* 視覺透明的原生控制（例如側欄語系 <select class="opacity-0">）由外層 .ring-within 顯示同一外框 */
+  .ring-within:focus-within { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+  input, select { font: inherit; font-size: 16px; }
 }
-
-/* main.css 原本的 @keyframes 逐字保留，Tailwind 的 animate-[name_...]
-   任意值語法只是引用名稱，keyframes 本身要自己定義。 */
-@keyframes vendor-marquee-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@keyframes notice-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-100%); }
-}
-@keyframes match-live-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-
-/* 靜態 HTML 的文字是預設語系（中文），翻譯要等 JS 在 DOMContentLoaded 才套上；
-   套完前整頁 opacity: 0，避免先閃出中文再切換。html.i18n-ready 由 JS 在所有
-   DOMContentLoaded handler 跑完後加上；JS 失效時 5s 後由動畫強制顯示，不會永遠空白。 */
-html:not(.i18n-ready) body { opacity: 0; animation: i18n-reveal 0s 5s forwards; }
-@keyframes i18n-reveal { to { opacity: 1; } }

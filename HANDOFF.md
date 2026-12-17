@@ -486,3 +486,11 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 - af3832df：活動頁橫幅只顯示截止日／進行中（剩餘次數以 H5 內為準）。
 - 中央重驗：10 頁 × 390／1440 登入、390 未登入、1024，錯誤／溢出 0；首頁主卡 1220–1920 標題斷行正常。
 - 待辦：側欄「每日簽到」未登入仍顯示連續天數；v7 補 ui-kit 元件展示頁；首頁區塊版型切換；美術（獎池 IMG1452、空狀態、捕魚封面）。
+
+### 2026-12-17｜資料夾改名：v7→v4、v4～v6→封存設計區（插隊上線）
+- 搬移：v4→archived-design-01、v5→archived-design-02、v6→archived-design-03、v7→v4；src/ 同步改名。vite entry、publish.mjs、event-runtime 商城連結判斷、pre-report-check 版本清單、驗證腳本、ASSET_MANIFEST（素材檔名維持 cms_v7_ 前綴）一併改路徑。
+- 標題：封存區前台 Archived_Design_0N、設計後台 Archived_Design_0N_Studio；新 v4 為 CMS_Frontend_v4／CMS_Studio_v4。新 v4 內部 localStorage 與 id 仍用 v7.* 前綴（保留使用者狀態、避免與封存區鍵衝突）。
+- 統一首頁：現行四版＋「Archived Designs」區（三張卡）。舊 v5／v6／v7 網址失效，舊 v4 網址直接開新 v4（使用者同意不轉址）。
+- 封存區仍依規則 20 同步 CMS 修改。shared/i18n/master.json 的 targets 鍵維持 v4／v5／v6，對應 archived-design-01～03。
+- 驗證：統一首頁、v1.5～v3、v4 與三個封存區 site／studio 共 19 頁標題正確、0 錯誤；四個資料夾 128 頁全載入。封存區 01 有 7 頁 --hero-image 相對路徑 404，main 上舊 v4 同一行相同（既有問題，未修）。
+- 同批上線佇列第 8、9 項。

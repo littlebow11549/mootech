@@ -3,7 +3,7 @@
 - 狀態：**首批兩張封面原稿已交，總監審過，待使用者驗收。其餘三張代表樣另列。**
 - 生圖提示詞：[v7-prompt-pack.md](v7-prompt-pack.md)（2026-12-15 起，封面與分類圖示依此生圖；舊版金色雕刻風格作廢）
 - 負責：GPT 美術製作（2026-12-14）
-- 依據：v7 方向 A「深色產品型」首頁設計稿 `v7/site/lab/app/`；角色依據 [兔比設定](../../brand/moo-rabbit/README.md)、[素面背心四視圖](https://github.com/mootech-asia/cms_system/blob/1ac9b4d/brand/moo-rabbit/01_character/turnaround-sheet.png)、[性格與表演](../../brand/moo-rabbit/01_character/personality.md)；交付規則見 [GPT 接手指南](../GPT_TAKEOVER.md)
+- 依據：v7 方向 A「深色產品型」首頁設計稿 `v4/site/lab/app/`；角色依據 [兔比設定](../../brand/moo-rabbit/README.md)、[素面背心四視圖](https://github.com/mootech-asia/cms_system/blob/1ac9b4d/brand/moo-rabbit/01_character/turnaround-sheet.png)、[性格與表演](../../brand/moo-rabbit/01_character/personality.md)；交付規則見 [GPT 接手指南](../GPT_TAKEOVER.md)
 - 取代：A4 遊戲封面 12 張（含退回的 01／03／07／08）、A3 快捷圖示 8 個在 48 px 以上的用途、A7 空狀態 2 張。舊檔保留到本單套用完成，再由 ④ 依素材標準移除。
 
 ## 首批派工
@@ -46,7 +46,7 @@
 |---|---|---|
 | 封面 04 Diamond Vault | 只有介面原型內嵌的 860×1147 WebP，沒有 1024×1365 原稿 | 造型、表情、構圖可用；**缺原稿**，暫不輸出正式檔 |
 | 封面 06 Royal Roulette | 同上 | 同上；下方 30% 壓暗不足，需再確認疊 DOM 標題後的可讀性 |
-| 分類圖示「熱門」 | `v7/source/images/icons/cms_v7_IMG1325_icon-hot_v2.png`（1024 透明） | 角色正確，48 px 先看到火、再看到兔比；屬漂流宇宙設定前的校樣，需重交漂流版 |
+| 分類圖示「熱門」 | `v4/source/images/icons/cms_v7_IMG1325_icon-hot_v2.png`（1024 透明） | 角色正確，48 px 先看到火、再看到兔比；屬漂流宇宙設定前的校樣，需重交漂流版 |
 | 分類圖示「真人」 | 未交 | 待交 |
 | 空狀態「沒有紀錄」 | 未交 | 待交 |
 
@@ -102,7 +102,7 @@
 
 （02～12 原稿檔名為 `cms_v7_<編號>_game-cover-NN.png`，正式檔為 `cms_v7_<編號>_game-cover-NN.webp`。）
 
-- 原稿：`v7/source/images/games/`；正式：`v7/site/assets/images/games/`
+- 原稿：`v4/source/images/games/`；正式：`v4/site/assets/images/games/`
 
 ### v7 熱門遊戲八張實卡
 
@@ -143,7 +143,7 @@ Grand Roulette 是更名後獨立於 Royal Roulette 的遊戲，使用另配的�
 
 （檔名規則同上：`cms_v7_<編號>_icon-<分類>[-96|-192].<副檔名>`。）
 
-- 原稿：`v7/source/images/icons/`；正式：`v7/site/assets/images/icons/`
+- 原稿：`v4/source/images/icons/`；正式：`v4/site/assets/images/icons/`
 
 ### 32 px 以下的小圖示不放兔比
 
@@ -164,7 +164,7 @@ Grand Roulette 是更名後獨立於 Royal Roulette 的遊戲，使用另配的�
 
 （檔名：`cms_v7_<編號>_feature-<mall-single|mall-ten|mall-vip|checkin|vip|referral>[-192].<副檔名>`。）
 
-- 原稿：`v7/source/images/icons/`；正式：`v7/site/assets/images/icons/`
+- 原稿：`v4/source/images/icons/`；正式：`v4/site/assets/images/icons/`
 
 ## 第 4 組：空狀態插圖 3 張
 
@@ -178,12 +178,12 @@ Grand Roulette 是更名後獨立於 Royal Roulette 的遊戲，使用另配的�
 
 （檔名：`cms_v7_<編號>_empty-<no-records|no-results|offline>[-400].<副檔名>`。）
 
-- 原稿：`v7/source/images/empty/`；正式：`v7/site/assets/images/empty/`
+- 原稿：`v4/source/images/empty/`；正式：`v4/site/assets/images/empty/`
 
 ## 驗收條件
 
 - 代表樣 5 張先在對話預覽，使用者認可後才量產其餘 24 張。
-- 套回 `v7/site/lab/app/` 與 v7 正式頁面，在 **360、390、1440** 寬截圖：
+- 套回 `v4/site/lab/app/` 與 v7 正式頁面，在 **360、390、1440** 寬截圖：
   - 角色一眼認得是兔比（墨鏡、耳機與素面背心皆可辨），29 張是同一隻角色、同一套渲染。
   - 分類圖示在 48 px 時不看文字就能分辨 8 個分類。
   - 封面 12 張並排時大小、光源一致；DOM 標題疊上後兔比的臉與道具不被擋住。
@@ -197,8 +197,8 @@ Grand Roulette 是更名後獨立於 Royal Roulette 的遊戲，使用另配的�
 
 | 封面 | 1024×1365 PNG 原稿 | 480×640 WebP | 容量 |
 |---|---|---|---:|
-| Diamond Vault | [IMG1304](../../v7/source/images/games/cms_v7_IMG1304_game-cover-04.png) | [IMG1316](../../v7/site/assets/images/games/cms_v7_IMG1316_game-cover-04.webp) | 43,142 bytes |
-| Royal Roulette | [IMG1306](../../v7/source/images/games/cms_v7_IMG1306_game-cover-06.png) | [IMG1318](../../v7/site/assets/images/games/cms_v7_IMG1318_game-cover-06.webp) | 41,796 bytes |
+| Diamond Vault | [IMG1304](../../v4/source/images/games/cms_v7_IMG1304_game-cover-04.png) | [IMG1316](../../v4/site/assets/images/games/cms_v7_IMG1316_game-cover-04.webp) | 43,142 bytes |
+| Royal Roulette | [IMG1306](../../v4/source/images/games/cms_v7_IMG1306_game-cover-06.png) | [IMG1318](../../v4/site/assets/images/games/cms_v7_IMG1318_game-cover-06.webp) | 41,796 bytes |
 
 兩張原稿與 WebP 已隨 `deb1a912` 提交。總監在兩張原稿、160 px 縮圖及 360／390／1440 px 視窗的 v7、lab 卡片套圖上核對。轉門手、鑽石托座、撥輪手與白球都可辨認。遊戲名稱及供應商由介面疊加。兩張 WebP 的路徑已備妥，頁面引用待定案。其餘三張代表樣為熱門、真人與沒有紀錄。
 

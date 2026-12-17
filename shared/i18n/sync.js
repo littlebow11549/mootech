@@ -8,15 +8,16 @@ const flatStore = require('./flat-store');
 const v3NavStore = require('./v3-nav-store');
 const dictStore = require('./dict-store');
 
+// master.json 的 targets 沿用舊版號 v4／v5／v6 作為鍵，分別對應 archived-design-01／02／03。
 const VERSION_FILE = {
   v3: '../../v3/site/assets/js/i18n.js',
-  v4: '../../v4/site/assets/js/i18n.js',
-  v5: '../../v5/site/assets/js/i18n.js',
-  v6: '../../v6/site/assets/js/i18n.js',
+  v4: '../../archived-design-01/site/assets/js/i18n.js',
+  v5: '../../archived-design-02/site/assets/js/i18n.js',
+  v6: '../../archived-design-03/site/assets/js/i18n.js',
   'v1.5': '../../v1.5/site/assets/js/data.js',
   v2: '../../v2/site/assets/js/data.js',
 };
-// v3 的資料結構跟 v4/v5/v6 不同(巢狀命名空間,而非扁平字串表),用專用的
+// v3 的資料結構跟 archived-design-01～03 不同(巢狀命名空間,而非扁平字串表),用專用的
 // v3-nav-store 處理;目前只支援 nav 命名空間(master.json 裡跟 v3 對應的
 // key 目前都落在這裡),且只能更新既有 key、不能新增。
 const FLAT_VERSIONS = new Set(['v4', 'v5', 'v6']);

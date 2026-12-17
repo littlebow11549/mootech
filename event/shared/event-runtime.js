@@ -37,7 +37,7 @@
         var url = safeUrl(value);
         if (!url || url.origin !== location.origin) return null;
         // The host page identifies its own independently deployed storefront.
-        if (!/\/(?:v1\.5\/site|v[23]\/site(?:-mobile)?|v[4567]\/site)\/[^/]*$/.test(url.pathname)) return null;
+        if (!/\/(?:v1\.5\/site|v[23]\/site(?:-mobile)?|v4\/site|archived-design-0[1-3]\/site)\/[^/]*$/.test(url.pathname)) return null;
         var mall = new URL('mall.html', url);
         if (url.searchParams.has('skin')) mall.searchParams.set('skin', url.searchParams.get('skin'));
         return mall;

@@ -6,7 +6,7 @@ const events = [
   ['20261111_lucky_wheel', 'lucky-wheel'], ['20261111_survival_spin', 'survival-spin'],
   ['20261118_card_pack', 'card-pack'], ['20261118_blind_box', 'blind-box']
 ];
-const sites = ['v1.5/site', 'v2/site', 'v2/site-mobile', 'v3/site', 'v3/site-mobile', 'v4/site', 'v5/site', 'v6/site', 'v7/site'];
+const sites = ['v1.5/site', 'v2/site', 'v2/site-mobile', 'v3/site', 'v3/site-mobile', 'archived-design-01/site', 'archived-design-02/site', 'archived-design-03/site', 'v4/site'];
 const labels = { en: 'Shop Now', ko: '상점에서 구매', th: 'ซื้อที่ร้านค้า' };
 const accessibleLabels = { en: 'Shop Now', ko: '상점에서 구매', th: 'ซื้อที่ร้านค้า' };
 const screenshots = process.env.CHECK_OUTPUT || '/tmp/event-shop';
@@ -93,11 +93,11 @@ fs.mkdirSync(screenshots, { recursive: true });
       await link.scrollIntoViewIfNeeded(); await link.focus();
       await Promise.all([p.waitForURL(u => u.pathname.endsWith('/v2/site/mall.html'), { waitUntil: 'domcontentloaded' }), p.keyboard.press('Enter')]);
       await p.close();
-      const custom = await page(390, configure({ shopUrl: `${base}/v6/site/mall.html?source=event` }));
+      const custom = await page(390, configure({ shopUrl: `${base}/archived-design-03/site/mall.html?source=event` }));
       await custom.goto(`${base}/event/${event}/?lang=th`); await custom.locator('#loading').waitFor({ state: 'hidden' });
       let url = new URL(await custom.locator('#btnShop').getAttribute('href'));
-      assert(url.pathname.endsWith('/v6/site/mall.html')); assert.equal(url.searchParams.get('source'), 'event'); assert.equal(url.searchParams.get('lang'), 'th');
-      await Promise.all([custom.waitForURL(u => u.pathname.endsWith('/v6/site/mall.html'), { waitUntil: 'domcontentloaded' }), custom.locator('#btnShop').click()]);
+      assert(url.pathname.endsWith('/archived-design-03/site/mall.html')); assert.equal(url.searchParams.get('source'), 'event'); assert.equal(url.searchParams.get('lang'), 'th');
+      await Promise.all([custom.waitForURL(u => u.pathname.endsWith('/archived-design-03/site/mall.html'), { waitUntil: 'domcontentloaded' }), custom.locator('#btnShop').click()]);
       await custom.close(); report.push({ event, depleted: true, unsafeUrlRejected: true, keyboardNavigation: true, customUrl: true });
     }
     const nested = await page();
