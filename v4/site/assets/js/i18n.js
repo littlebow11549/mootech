@@ -870,5 +870,5 @@
     return before !== current();
   }
   function setBrand(name) { brand = name || null; }
-  window.V7I18N = { t: t, apply: apply, set: set, current: current, locales: LOCALES, visible: function () { return zhPreviewOn() ? ['zh'].concat(vis) : vis.slice(); }, setVisible: setVisible, setBrand: setBrand };
+  window.V7I18N = { t: t, apply: apply, set: set, current: current, locales: LOCALES, visible: function () { return vis.slice(); }, setVisible: setVisible, setBrand: setBrand };
 })();

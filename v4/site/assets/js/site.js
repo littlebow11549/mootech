@@ -244,7 +244,7 @@
         '<div class="nav-items' + (open ? '' : ' closed') + '" id="' + id + '"><div>' + g.items.map(navItem).join('') + '</div></div></div>';
     }).join('');
     var loc = I.current();
-    var names = { zh: '繁體中文', en: 'English', ko: '한국어', th: 'ไทย' };
+    var names = { zh: '中文', en: 'English', ko: '한국어', th: 'ไทย' };
     var skin = shownSkin || load('v7.skin', 'amber');
     if (SKINS.indexOf(skin) < 0) skin = 'amber';
     return '<div class="flex min-h-full flex-col">' +
@@ -253,7 +253,7 @@
       '<nav data-i18n-aria="nav.main" aria-label="' + esc(t('nav.main')) + '">' + groups + '</nav>' +
       '<div class="mt-auto grid gap-1 border-t border-line pt-3.5">' +
       '<label class="nav-link ring-within relative cursor-pointer"><span class="ico">' + icon('globe') + '</span><span class="sr-only" data-i18n="ui.lang">' + esc(t('ui.lang')) + '</span>' +
-      '<select data-locale class="absolute inset-0 cursor-pointer opacity-0">' + I.visible().map(function (l) { return '<option value="' + l + '"' + (l === loc ? ' selected' : '') + '>' + names[l] + '</option>'; }).join('') + '</select>' +
+      '<select data-locale class="absolute inset-0 cursor-pointer opacity-0">' + (I.visible().indexOf(loc) < 0 ? '<option value="" disabled selected hidden></option>' : '') + I.visible().map(function (l) { return '<option value="' + l + '"' + (l === loc ? ' selected' : '') + '>' + names[l] + '</option>'; }).join('') + '</select>' +
       '<span>' + names[loc] + '</span>' + icon('chev', 'ml-auto size-3.5 text-text-dim') + '</label>' +
       '<button type="button" data-skin-toggle class="nav-link w-full border-0 bg-transparent text-left"><span class="ico">' + icon('swatch') + '</span>' +
       '<span class="sr-only" data-i18n="ui.skin">' + esc(t('ui.skin')) + '</span><span data-i18n="skin.' + skin + '">' + esc(t('skin.' + skin)) + '</span></button>' +
