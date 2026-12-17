@@ -504,3 +504,4 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 - index.html 直接載入 v4/site/assets/css/tailwind.css（token、.btn、.badge），assets/style.css 只做版面。頂部列、主視覺（太空艙＋兔比）、數字列、v4 大卡、v3／v2／v1.5 卡、封存區收合（移除瀏覽器預設三角形）、頁尾。
 - 新增 7 張版本首頁縮圖 assets/hub/cms_system_IMG1550～1556（800×500 webp，25～50KB），已登錄。
 - 驗證：1440／390 截圖、0 錯誤、無橫向捲動、封存區預設收合可展開。
+- 主視覺區已移除（使用者「不用這一塊」，已上線）。
