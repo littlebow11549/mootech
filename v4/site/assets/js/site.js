@@ -267,7 +267,7 @@
       ? '<p class="num grid text-right text-xs text-text-dim max-sm:hidden">' + tx('wallet.points') + '<b class="text-sm text-text">' + USER.points + '</b></p>' +
         '<a href="account.html" class="btn btn-dark num px-3 max-[420px]:px-2.5"><small class="text-xs font-semibold text-text-mid">₩</small>' + fmt(USER.balance) + '</a>' +
         '<a class="btn btn-gold max-[420px]:px-3" href="deposit.html">' + tx('nav.deposit') + '</a>' +
-        '<button type="button" class="icon-btn max-dt:hidden" data-bell data-i18n-aria="ui.notice" aria-label="' + esc(t('ui.notice')) + '">' + icon('bell') + '<i class="absolute right-2.5 top-2.5 size-[7px] rounded-full bg-live ring-2 ring-bg-2"></i></button>' +
+        '<button type="button" class="icon-btn max-dt:hidden" data-bell aria-haspopup="dialog" aria-expanded="false" data-i18n-aria="ui.notice" aria-label="' + esc(t('ui.notice')) + '">' + icon('bell') + (load('v7.notifSeen', '') ? '' : '<i data-bell-dot class="absolute right-2.5 top-2.5 size-[7px] rounded-full bg-live ring-2 ring-bg-2"></i>') + '</button>' +
         '<a href="account.html" class="icon-btn rounded-full border-line-hi bg-bg-3 font-extrabold text-gold-hi max-dt:hidden" data-i18n-aria="nav.account" aria-label="' + esc(t('nav.account')) + '">' + esc(USER.name.charAt(0).toUpperCase()) + '</a>'
       : '<button type="button" data-open-login class="btn btn-ghost">' + tx('auth.login') + '</button><button type="button" data-open-register class="btn btn-gold max-[420px]:hidden">' + tx('auth.register') + '</button>';
     return '<div class="flex h-full items-center gap-3 px-3 dt:px-6">' +
@@ -610,6 +610,55 @@
   }
 
   /* ── toast（不搶焦點） ── */
+  /* 通知面板：預覽站沒有通知來源，NOTICES 為空時顯示空狀態；面板 fixed 定位在鈴鐺下方，點外面／Esc／再按鈴鐺關閉。 */
+  var NOTICES = [];
+  var notifEl = null, notifBell = null;
+  function closeNotif(refocus) {
+    if (!notifEl) return;
+    notifEl.remove(); notifEl = null;
+    document.removeEventListener('pointerdown', notifOutside, true);
+    document.removeEventListener('keydown', notifKey, true);
+    window.removeEventListener('resize', closeNotifNoFocus);
+    if (notifBell) { notifBell.setAttribute('aria-expanded', 'false'); if (refocus) notifBell.focus(); }
+  }
+  function closeNotifNoFocus() { closeNotif(false); }
+  function notifOutside(e) { if (notifEl && !notifEl.contains(e.target) && !e.target.closest('[data-bell]')) closeNotif(false); }
+  function notifKey(e) { if (e.key === 'Escape') { e.stopPropagation(); closeNotif(true); } }
+  function toggleNotif(bell) {
+    if (notifEl) { closeNotif(true); return; }
+    notifBell = bell;
+    save('v7.notifSeen', '1');
+    $$('[data-bell-dot]').forEach(function (d) { d.remove(); });
+    var r = bell.getBoundingClientRect();
+    notifEl = document.createElement('div');
+    notifEl.id = 'v7-notif';
+    notifEl.setAttribute('role', 'dialog');
+    notifEl.setAttribute('aria-labelledby', 'v7-notif-title');
+    notifEl.className = 'fixed z-50 w-[min(360px,calc(100vw-24px))] overflow-hidden rounded-lg border border-line-hi bg-bg-1 shadow-(--sh-pop)';
+    notifEl.style.top = Math.round(r.bottom + 8) + 'px';
+    notifEl.style.right = Math.max(12, Math.round(window.innerWidth - r.right)) + 'px';
+    var list = NOTICES.length
+      ? '<ul class="max-h-[min(420px,60vh)] overflow-y-auto">' + NOTICES.map(function (n) { return '<li class="border-b border-line px-4 py-3 last:border-0"><p class="text-sm font-bold">' + esc(n.title) + '</p><p class="mt-1 text-xs text-text-mid">' + esc(n.body) + '</p></li>'; }).join('') + '</ul>'
+      : '<div class="flex flex-col items-center px-6 pb-7 pt-6 text-center">' +
+          '<span class="grid size-14 place-items-center rounded-full border border-line-hi bg-bg-2 text-gold-hi">' + icon('bell', 'size-6') + '</span>' +
+          '<p class="mt-3 text-h3 font-extrabold" data-i18n="notif.emptyTitle">' + esc(t('notif.emptyTitle')) + '</p>' +
+          '<p class="mt-1.5 text-sm text-text-mid" data-i18n="notif.emptyBody">' + esc(t('notif.emptyBody')) + '</p>' +
+          '<a href="promotion.html" class="btn btn-dark btn-sm mt-4" data-i18n="notif.seePromos">' + esc(t('notif.seePromos')) + '</a>' +
+        '</div>';
+    notifEl.innerHTML =
+      '<div class="flex items-center justify-between gap-3 border-b border-line px-4 py-3">' +
+        '<h2 id="v7-notif-title" class="text-h3 font-extrabold" data-i18n="ui.notice">' + esc(t('ui.notice')) + '</h2>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-notif-read' + (NOTICES.length ? '' : ' disabled') + ' data-i18n="notif.markAll">' + esc(t('notif.markAll')) + '</button>' +
+      '</div>' + list;
+    document.body.appendChild(notifEl);
+    bell.setAttribute('aria-expanded', 'true');
+    document.addEventListener('pointerdown', notifOutside, true);
+    document.addEventListener('keydown', notifKey, true);
+    window.addEventListener('resize', closeNotifNoFocus);
+    var focusEl = $('a, button:not([disabled])', notifEl);
+    if (focusEl) focusEl.focus();
+  }
+
   function toast(msg) {
     var el = document.getElementById('v7-toast');
     if (!el) {
@@ -2310,7 +2359,8 @@
       if (side) { side.innerHTML = sidebarInner('sb'); applySb(); I.apply(side); var tg = $('[data-sb-toggle]', side); if (tg) tg.focus(); }
       return;
     }
-    if (e.target.closest('[data-bell]')) { toast(t('ui.noNotice')); return; }
+    var bell = e.target.closest('[data-bell]');
+    if (bell) { toggleNotif(bell); return; }
     if (e.target.closest('[data-mock]')) { toast(t('ui.mockAction')); return; }
     if (e.target.closest('[data-dep-again]')) { $('[data-dep-done]').hidden = true; $('[data-dep-pay]').hidden = true; $('[data-dep-form]').hidden = false; $('#dep-amount').focus(); return; }
     var ng = e.target.closest('[data-nav-group]');
