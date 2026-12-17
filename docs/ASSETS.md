@@ -1349,6 +1349,13 @@
 | IMG1533 | v7.1 設計系統盤點證據截圖：13-adhoc-boxes.webp（reference） | [docs/modules/v7-redesign/inventory/13-adhoc-boxes.webp](../docs/modules/v7-redesign/inventory/13-adhoc-boxes.webp) | 1440×1380；不透明 | 相容路徑：設計系統盤點文件以此路徑連結證據截圖。 |
 | IMG1534 | v7.1 設計系統盤點證據截圖：14-art-styles.webp（reference） | [docs/modules/v7-redesign/inventory/14-art-styles.webp](../docs/modules/v7-redesign/inventory/14-art-styles.webp) | 1320×714；不透明 | 相容路徑：設計系統盤點文件以此路徑連結證據截圖。 |
 | IMG1535 | v7.1 設計系統盤點證據截圖：15-studio.webp（reference） | [docs/modules/v7-redesign/inventory/15-studio.webp](../docs/modules/v7-redesign/inventory/15-studio.webp) | 1440×412；不透明 | 相容路徑：設計系統盤點文件以此路徑連結證據截圖。 |
+| IMG1550 | 統一首頁版本卡縮圖：v1-5 首頁 1440×900 截圖縮至 800×500。（runtime） | [assets/hub/cms_system_IMG1550_hub-shot-v1-5.webp](../assets/hub/cms_system_IMG1550_hub-shot-v1-5.webp) | 800×500；不透明 | 標準前綴編號 |
+| IMG1551 | 統一首頁版本卡縮圖：v2 首頁 1440×900 截圖縮至 800×500。（runtime） | [assets/hub/cms_system_IMG1551_hub-shot-v2.webp](../assets/hub/cms_system_IMG1551_hub-shot-v2.webp) | 800×500；不透明 | 標準前綴編號 |
+| IMG1552 | 統一首頁版本卡縮圖：v3 首頁 1440×900 截圖縮至 800×500。（runtime） | [assets/hub/cms_system_IMG1552_hub-shot-v3.webp](../assets/hub/cms_system_IMG1552_hub-shot-v3.webp) | 800×500；不透明 | 標準前綴編號 |
+| IMG1553 | 統一首頁版本卡縮圖：v4 首頁 1440×900 截圖縮至 800×500。（runtime） | [assets/hub/cms_system_IMG1553_hub-shot-v4.webp](../assets/hub/cms_system_IMG1553_hub-shot-v4.webp) | 800×500；不透明 | 標準前綴編號 |
+| IMG1554 | 統一首頁版本卡縮圖：archived-01 首頁 1440×900 截圖縮至 800×500。（runtime） | [assets/hub/cms_system_IMG1554_hub-shot-archived-01.webp](../assets/hub/cms_system_IMG1554_hub-shot-archived-01.webp) | 800×500；不透明 | 標準前綴編號 |
+| IMG1555 | 統一首頁版本卡縮圖：archived-02 首頁 1440×900 截圖縮至 800×500。（runtime） | [assets/hub/cms_system_IMG1555_hub-shot-archived-02.webp](../assets/hub/cms_system_IMG1555_hub-shot-archived-02.webp) | 800×500；不透明 | 標準前綴編號 |
+| IMG1556 | 統一首頁版本卡縮圖：archived-03 首頁 1440×900 截圖縮至 800×500。（runtime） | [assets/hub/cms_system_IMG1556_hub-shot-archived-03.webp](../assets/hub/cms_system_IMG1556_hub-shot-archived-03.webp) | 800×500；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 
