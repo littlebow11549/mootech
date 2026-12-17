@@ -170,5 +170,14 @@ a { color: inherit; }
   font-weight: 700;
   color: rgb(var(--hub-text));
 }
-.hub-archive .hub-desc { margin-bottom: 20px; }
 .hub-archive .hub-card { background: rgb(var(--hub-surface) / .6); }
+.hub-archive-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; list-style: none; border-radius: 12px; }
+.hub-archive-toggle::-webkit-details-marker { display: none; }
+.hub-archive-toggle .hub-section-title { margin: 0; display: flex; align-items: center; gap: 10px; }
+.hub-archive-toggle:hover .hub-section-title, .hub-archive-toggle:focus-visible .hub-section-title { color: rgb(var(--hub-text)); }
+.hub-archive-toggle:focus-visible { outline: 2px solid rgb(var(--hub-accent)); outline-offset: 4px; }
+.hub-archive-count { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 9999px; border: 1px solid rgb(var(--hub-border)); color: rgb(var(--hub-muted)); }
+.hub-archive-chev { flex: none; color: rgb(var(--hub-text)); transition: transform .2s ease; }
+.hub-archive[open] .hub-archive-chev { transform: rotate(180deg); }
+.hub-archive .hub-desc { margin: 12px 0 20px; }
+@media (prefers-reduced-motion: reduce) { .hub-archive-chev { transition: none; } }

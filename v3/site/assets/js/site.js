@@ -3590,6 +3590,18 @@
     } else {
       renderMobile();
     }
+
+    function closeAll() {
+      Array.prototype.forEach.call(backdrop.querySelectorAll('[data-promo-card]'), function (el) {
+        var cb = el.querySelector('[data-promo-popup-remember]');
+        if (cb && cb.checked) persistDismiss(el.getAttribute('data-promo-card'));
+      });
+      backdrop.remove();
+      document.removeEventListener('keydown', onPopupKey);
+    }
+    function onPopupKey(e) { if (e.key === 'Escape' && backdrop.isConnected) closeAll(); }
+    backdrop.addEventListener('click', function (e) { if (!e.target.closest('[data-promo-card]')) closeAll(); });
+    document.addEventListener('keydown', onPopupKey);
   }
 
   document.addEventListener('DOMContentLoaded', function () {

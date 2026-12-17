@@ -494,3 +494,8 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 - 封存區仍依規則 20 同步 CMS 修改。shared/i18n/master.json 的 targets 鍵維持 v4／v5／v6，對應 archived-design-01～03。
 - 驗證：統一首頁、v1.5～v3、v4 與三個封存區 site／studio 共 19 頁標題正確、0 錯誤；四個資料夾 128 頁全載入。封存區 01 有 7 頁 --hero-image 相對路徑 404，main 上舊 v4 同一行相同（既有問題，未修）。
 - 同批上線佇列第 8、9 項。
+
+### 2026-12-17｜進站廣告點外面全關＋封存區收合（只在工作分支，v4.2 佇列 1、2）
+- v1.5、v2（site／site-mobile）、v3（site／site-mobile 共用 site.js）、archived-design-01～03 的首頁進站廣告：點卡片以外（背景、卡片間空隙）或按 Esc 一次關閉全部；關閉時已勾「今天不再提醒」的卡記入當天 localStorage。與 v4 的 dialog 背景點擊行為一致（v4 本身不動）。site.js／home.js 版本參數改 20261217-popclose。
+- 統一首頁封存區改 <details> 收合，預設關閉，點標題展開。
+- 驗證：8 個前台 × 1440／390 共 14 組：點外面全關、勾選後重載該卡不再出現、Esc 全關、0 錯誤；點卡片內不會關。封存區預設收合、點擊開／關正常。

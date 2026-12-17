@@ -91,7 +91,7 @@
 
     function cardHTML(promo) {
       return (
-        '<div class="flex flex-col w-full max-w-[300px] h-[420px] rounded-2xl border border-border bg-surface overflow-hidden">' +
+        '<div class="flex flex-col w-full max-w-[300px] h-[420px] rounded-2xl border border-border bg-surface overflow-hidden" data-promo-card="' + promo.promotion_id + '">' +
         '<div class="flex-none flex items-center justify-between px-3.5 py-2.5 border-b border-border-soft">' +
         '<img src="../site/logo.png" alt="logo" class="h-5 w-auto object-contain">' +
         '<button type="button" class="h-7 w-7 grid place-items-center rounded-full text-text-2" data-promo-popup-close aria-label="Close">' +
@@ -140,6 +140,17 @@
       });
     }
     render();
+    function closeAll() {
+      Array.prototype.forEach.call(backdrop.querySelectorAll('[data-promo-card]'), function (el) {
+        var cb = el.querySelector('[data-promo-popup-remember]');
+        if (cb && cb.checked) persistDismiss(el.getAttribute('data-promo-card'));
+      });
+      backdrop.remove();
+      document.removeEventListener('keydown', onPopupKey);
+    }
+    function onPopupKey(e) { if (e.key === 'Escape' && backdrop.isConnected) closeAll(); }
+    backdrop.addEventListener('click', function (e) { if (!e.target.closest('[data-promo-card]')) closeAll(); });
+    document.addEventListener('keydown', onPopupKey);
   }
 
   document.addEventListener('DOMContentLoaded', function () {
