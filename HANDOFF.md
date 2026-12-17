@@ -512,3 +512,4 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 - 中文比照 v1.5～v3：不在前台語言選單，Ctrl+Alt+L（Mac Control+Option+L）切換中文預覽，旗標存 sessionStorage `cms-zh-preview`（與其他版本共用），選其他語言即關閉；預設語言改英文；studio 可見語言只剩 en／ko／th。
 - v4 i18n.js／site.js／tailwind.css／studio.js 加版本參數 20261217-skin。CLAUDE.md 新增「至少三個 skin」規則。
 - 驗證：換膚三段循環與重載保留、mall／betting-record／christmas-star／首頁紫晶截圖、手機 390、studio 三選一並即時套到預覽；語言預設 en、選單無中文、Ctrl+Alt+L 後 zh 並跨頁保留、選 ko 後關閉預覽、舊存 zh 落回 en；0 錯誤。
+- 紫晶重做（使用者「好醜」）：原版只換粉紫重點色且配深色字、壓在海軍藍表面上不協調。改為整組紫黑表面（bg-0～4、line、text-mid/dim）＋飽和紫 #8657F2 配白字（對比 4.51），--gold-hi 改淺紫當強調字；components.css 的 btn-gold hover 改用 --gold-hover（未定義時沿用 --gold-hi，琥珀／翡翠不變）。三個 skin × 首頁／商城／儲值 1440＋手機首頁截圖比對。

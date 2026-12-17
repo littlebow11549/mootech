@@ -83,11 +83,22 @@
 }
 
 :root[data-skin="amethyst"] {
-  --gold: #B98CFF;
-  --gold-hi: #D9C2FF;
-  --gold-deep: #5B3A99;
-  --gold-ink: #160A2B;
-  --gold-glow: #2A1A45;
+  /* 紫晶：連表面一起換成紫黑系，主色為飽和紫配白字（--gold-ink 為白）；--gold-hi 只當淺色強調字，按鈕 hover 用 --gold-hover。 */
+  --bg-0: #0D0A16;
+  --bg-1: #151024;
+  --bg-2: #1C1631;
+  --bg-3: #261E42;
+  --bg-4: #312856;
+  --line: #2A2344;
+  --line-hi: #3F3566;
+  --text-mid: #B4ACCB;
+  --text-dim: #8F87AB;
+  --gold: #8657F2;
+  --gold-hi: #C4B5FD;
+  --gold-hover: #7444E8;
+  --gold-deep: #4C2F9E;
+  --gold-ink: #FFFFFF;
+  --gold-glow: #2A1C52;
 }
 
 :root[data-skin="jade"] {

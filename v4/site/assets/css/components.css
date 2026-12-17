@@ -55,7 +55,7 @@
 .btn:active:not(:disabled) { transform: scale(.97); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 .btn-gold { background: var(--gold); color: var(--gold-ink); box-shadow: 0 1px 0 var(--hi-gold) inset, 0 -2px 0 var(--lo-gold) inset; }
-.btn-gold:hover:not(:disabled) { background: var(--gold-hi); }
+.btn-gold:hover:not(:disabled) { background: var(--gold-hover, var(--gold-hi)); }
 .btn-dark { background: var(--bg-4); color: var(--text); box-shadow: 0 1px 0 var(--hi-dark) inset; }
 .btn-dark:hover:not(:disabled) { background: var(--line-hi); }
 .btn-ghost { background: transparent; color: var(--text-mid); border: 1px solid var(--line-hi); }
