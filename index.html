@@ -1019,11 +1019,11 @@ canvas.fill { contain: strict; }
 .vd-chip:nth-child(n+4) i { color: var(--d-g2); }
 .vd-chips .ico { width: 20px; height: 20px; }
 .vd-chip em { font-style: normal; font: 500 11.5px/1 var(--inter); letter-spacing: .04em; color: rgba(255,255,255,.72); white-space: nowrap; }
-.site-top-btn { position: fixed; left: calc(24px + env(safe-area-inset-left, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--d-g1), var(--d-g2)); color: #05070c; box-shadow: 0 10px 26px rgba(0,0,0,.5); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s ease, transform .25s ease, box-shadow .2s ease, filter .2s ease; }
+.site-top-btn { position: fixed; right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--d-g1), var(--d-g2)); color: #05070c; box-shadow: 0 10px 26px rgba(0,0,0,.5); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s ease, transform .25s ease, box-shadow .2s ease, filter .2s ease; }
 .site-top-btn.show { opacity: 1; visibility: visible; transform: none; }
 .site-top-btn:hover { box-shadow: 0 14px 30px rgba(0,0,0,.6); filter: brightness(1.08); }
 .site-top-btn svg { width: 22px; height: 22px; }
-@media (max-width: 640px) { .site-top-btn { left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 42px; height: 42px; } }
+@media (max-width: 640px) { .site-top-btn { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 42px; height: 42px; } }
 /* ===== 徵才文化區塊 + 原創向量人系列 ===== */
 .vd-vision { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 30px; align-items: center; }
 .vd-vision-text { padding: 28px 32px; }
@@ -4800,17 +4800,13 @@ html[lang="en"] .career-role h3 { font-size: clamp(14px,1.18vw,17px); }
     button.classList.toggle('show', window.scrollY > 480);
     button.setAttribute('href', '#v' + (document.body.dataset.v || 'd') + '-top');
     button.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Back to top' : '回到頂端');
-    button.style.left = ''; button.style.right = ''; button.style.bottom = '';
-    // Prefer the opposite corner, then lift above a full-width support panel.
+    button.style.bottom = '';
+    // Stay in the right corner; lift above the support widget or its panel when they overlap.
     var target = chat.classList.contains('open') ? document.getElementById('mtc-panel') : chat;
     var a = button.getBoundingClientRect(), b = target.getBoundingClientRect(), gap = 16;
     function overlaps(rect) { return rect.right + gap > b.left && rect.left - gap < b.right && rect.bottom + gap > b.top && rect.top - gap < b.bottom; }
     if (overlaps(a)) {
-      button.style.left = 'auto';
-      button.style.right = 'calc(16px + env(safe-area-inset-right, 0px))';
-      if (overlaps(button.getBoundingClientRect())) {
-        button.style.bottom = Math.min(window.innerHeight - a.height - 8, Math.max(16, window.innerHeight - b.top + gap + 24)) + 'px';
-      }
+      button.style.bottom = Math.min(window.innerHeight - a.height - 8, Math.max(16, window.innerHeight - b.top + gap)) + 'px';
     }
   }
   window.addEventListener('scroll', position, { passive: true });

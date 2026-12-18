@@ -857,3 +857,8 @@ python3 tools/build-en.py
 - 依使用者「標題依語系調整、照正式站／同步正式版本」：正式站 www.mootech.asia 已改中文大標「全方位 IT 解決方案，佈局先機」、中文 title／og:title、徽章「創立於2012 · 新加坡 · 台灣」，並清除 D 用不到的 A／B／C／E 樣式與程式。
 - 根目錄 index.html（GitHub 網站 #design-d 實際頁）與 design-d/index.html：title／og:title、D 大標、徽章改同正式站；徽章加 data-en「SINCE 2012 · SINGAPORE · TAIWAN」（正式站缺此屬性，英文頁會顯示中文徽章，GitHub 版保留英文）；EN 對照表的中文標題 key 由舊英文字串改為新中文標題（英文頁切回中文時反查標題）。design-d/style.css、script.js 改用正式站檔案，再套 github.io 相容（表單 mailto、trace 404 沿用頁面語系）；design-d 字型子集同正式站。根目錄字型子集原本已過期，若全量重產會超過 7000 長度警告，故只在原子集加入新字「局」。
 - 驗證：本機 Chromium 根目錄 #design-d（1440）、en/#design-d、design-d/（390）、design-d/en/（390）：title、大標、徽章正確，頁內中↔英切換三者皆跟著變，思源黑體含新字；表單在 github.io 走 mailto、無 API 呼叫；唯一 404 為預期 /cdn-cgi/trace。publish-design 產出與正式站逐行比對：僅差 github.io 相容段與徽章 data-en。assets check PASS。
+
+### 2026-12-18｜回到頂端按鈕移到右側
+- 根目錄 index.html 與 design-a～e 的 style.css／script.js：`.site-top-btn` 由左下改為右下（桌機 24px、手機 16px），與客服重疊時只往上抬高，不再換到另一側。
+- 驗證：D 版 1440／390、A 版 1440／390、E 版 390；按鈕在右下，A 版桌機自動抬到客服上方；console 0 錯誤。
+- 發布：推 GitHub Pages 部署分支；正式站 www.mootech.asia 需另以 tools/publish-design.py 上傳，未更新。

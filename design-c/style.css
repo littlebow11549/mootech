@@ -622,11 +622,11 @@ canvas.fill { contain: strict; }
 .vd-cta::before { content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--ang), var(--d-g1), var(--d-g2), transparent 35%, transparent 60%, var(--d-g1)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: ang 4s linear infinite; z-index: -1; }
 @keyframes ang { to { --ang: 360deg; } }
 .vd-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(41,182,232,.25); }
-.site-top-btn { position: fixed; left: calc(24px + env(safe-area-inset-left, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--d-g1), var(--d-g2)); color: #05070c; box-shadow: 0 10px 26px rgba(0,0,0,.5); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s ease, transform .25s ease, box-shadow .2s ease, filter .2s ease; }
+.site-top-btn { position: fixed; right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--d-g1), var(--d-g2)); color: #05070c; box-shadow: 0 10px 26px rgba(0,0,0,.5); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s ease, transform .25s ease, box-shadow .2s ease, filter .2s ease; }
 .site-top-btn.show { opacity: 1; visibility: visible; transform: none; }
 .site-top-btn:hover { box-shadow: 0 14px 30px rgba(0,0,0,.6); filter: brightness(1.08); }
 .site-top-btn svg { width: 22px; height: 22px; }
-@media (max-width: 640px) { .site-top-btn { left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 42px; height: 42px; } }
+@media (max-width: 640px) { .site-top-btn { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 42px; height: 42px; } }
 .vp-scene { width: 176px; max-width: 100%; height: 164px; }
 .vp-scene picture, .vp-scene img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .vp-scene-lg { width: 100%; max-width: 360px; height: 280px; justify-self: center; }

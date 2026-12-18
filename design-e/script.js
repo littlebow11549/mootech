@@ -1528,17 +1528,13 @@
     button.classList.toggle('show', window.scrollY > 480);
     button.setAttribute('href', '#v' + (document.body.dataset.v || 'd') + '-top');
     button.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Back to top' : '回到頂端');
-    button.style.left = ''; button.style.right = ''; button.style.bottom = '';
-    // Prefer the opposite corner, then lift above a full-width support panel.
+    button.style.bottom = '';
+    // Stay in the right corner; lift above the support widget or its panel when they overlap.
     var target = chat.classList.contains('open') ? document.getElementById('mtc-panel') : chat;
     var a = button.getBoundingClientRect(), b = target.getBoundingClientRect(), gap = 16;
     function overlaps(rect) { return rect.right + gap > b.left && rect.left - gap < b.right && rect.bottom + gap > b.top && rect.top - gap < b.bottom; }
     if (overlaps(a)) {
-      button.style.left = 'auto';
-      button.style.right = 'calc(16px + env(safe-area-inset-right, 0px))';
-      if (overlaps(button.getBoundingClientRect())) {
-        button.style.bottom = Math.min(window.innerHeight - a.height - 8, Math.max(16, window.innerHeight - b.top + gap + 24)) + 'px';
-      }
+        button.style.bottom = Math.min(window.innerHeight - a.height - 8, Math.max(16, window.innerHeight - b.top + gap)) + 'px';
     }
   }
   window.addEventListener('scroll', position, { passive: true });
