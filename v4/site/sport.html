@@ -6,7 +6,7 @@
   <title data-i18n-title>CMS_Frontend_v4</title>
   <meta name="theme-color" content="#0A0E16" />
   <script>try{var k=localStorage.getItem('v7.skin')||'amethyst';if(k==='jade')k='sapphire';if(k==='sapphire'||k==='amethyst')document.documentElement.setAttribute('data-skin',k);if(localStorage.getItem('v7.sb')==='mini')document.documentElement.setAttribute('data-sb','mini');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
-  <link rel="stylesheet" href="assets/css/tailwind.css?v=20261221-sapphire" />
+  <link rel="stylesheet" href="assets/css/tailwind.css?v=20261221-fill" />
 </head>
 <body>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-gold-ink" data-i18n="ui.skip">跳到主要內容</a>
@@ -17,9 +17,14 @@
       <main id="main" tabindex="-1" class="mx-auto w-full max-w-400 flex-1 px-3 pb-24 pt-4 dt:px-6 dt:pb-10 dt:pt-6 grid content-start gap-(--gap-inner)">
         <div class="page-head items-end">
           <div class="page-head-lead"><img src="assets/images/icons/cms_v7_IMG1218_icon-sports-192.webp" alt="" width="48" height="48" class="size-12 shrink-0" />
-            <div class="min-w-0"><h1 data-i18n="cat.sport">體育</h1><p class="page-sub" data-i18n="hero.sportSub">全球賽事即時盤口，賽前賽中隨時投注。</p></div></div>
+            <div class="min-w-0"><h1 data-i18n="cat.sport">體育</h1></div></div>
           <p class="num text-sm font-bold text-text-mid" data-count aria-live="polite"></p>
         </div>
+        <section class="page-hero page-hero-sm" aria-labelledby="sp-hero"><img data-page-art class="page-hero-art" alt="" decoding="async" />
+          <p class="inline-flex items-center gap-1.5 text-sm font-extrabold text-live"><span class="pulse" aria-hidden="true"></span>LIVE</p>
+          <h2 id="sp-hero" class="num text-h1" data-sp-hero="live" data-key="sport.heroLive"></h2>
+          <p class="text-sm text-text-mid" data-i18n="hero.sportSub">全球賽事即時盤口，賽前賽中隨時投注。</p>
+          <p class="num flex flex-wrap gap-x-3 text-sm font-bold"><span data-sp-hero="sports" data-key="sport.heroSports"></span><span aria-hidden="true" class="text-text-dim">·</span><span data-sp-hero="leagues" data-key="sport.heroLeagues"></span></p></section>
         <div class="grid grid-cols-[minmax(0,1fr)] gap-(--gap-inner) dt:grid-cols-[minmax(0,1fr)_300px] dt:items-start">
           <div class="grid min-w-0 gap-3">
             <form data-sport-search-form role="search" class="relative dt:w-80">
@@ -52,7 +57,7 @@
     </div>
   </div>
   <div id="v7-tabbar" class="fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))] border-t border-line bg-bg-1 pb-[env(safe-area-inset-bottom)] dt:hidden"></div>
-  <script src="assets/js/i18n.js?v=20261221-sapphire"></script>
-  <script src="assets/js/site.js?v=20261221-covers"></script>
+  <script src="assets/js/i18n.js?v=20261221-fill"></script>
+  <script src="assets/js/site.js?v=20261221-fill"></script>
 </body>
 </html>
