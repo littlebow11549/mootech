@@ -588,3 +588,7 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 
 使用者：「把目前在jkson的每一個工作專案 都合併進去littlebow11549 專案寫mootech」「未來只要有改動設計。11549那邊也要備份一份」。已確認範圍為 mootech-asia 四個 repo，做法為一個私有 repo、每專案一個子資料夾並保留歷史。阻擋：本 session 的 GitHub 身分是 JKson188，無法在個人帳號 littlebow11549 底下建 repo（orgs API 404）。下一步：使用者用 littlebow11549 建空的私有 repo `mootech` 並授權 Claude GitHub App，之後以 add_repo 接上、git subtree 匯入四個 repo（cms_system 本機為淺複本、.git 約 2.6 GB，匯入前需取得完整歷史），再依 CLAUDE.md 新規則每次設計改動同步。
 
+### 2026-12-21｜littlebow11549/mootech 備份完成
+
+四個 repo 已連同歷史併入 `littlebow11549/mootech` 的 main（`887d6995`），每個 repo 一個資料夾：cms_system 1467、mootech_website 220、bo_system 94、Informatica-Administrator 15 個 commit，四個資料夾內容與來源分支逐一比對 tree 相同。cms_system 歷史約 3.2 GB，分批推送。遠端殘留暫存分支 `import-tmp`（session 代理拒絕刪除分支），可由使用者在 GitHub 刪除，不影響 main。之後設計改動依 CLAUDE.md 同步。
+
