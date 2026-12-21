@@ -814,10 +814,10 @@
   ];
   var VENDORS = 'EVO WE BG PP BBIN AB YB SA WM PT DG AG SG EZ VR GD JDB KM OG MG PGS JILI CQ9 HB RT NE PNG BNG SPG FC YGG FKG'.split(' ');
   var POPUPS = [
-    { id: 1, img: IMG + 'tubi/cms_v7_IMG1432_desert-genie-gift.webp' },
-    { id: 2, img: IMG + 'tubi/cms_v7_IMG1451_christmas-wish.webp' },
-    { id: 3, img: IMG + 'tubi/cms_v7_IMG1431_cosmic-card-pack.webp' },
-    { id: 4, img: IMG + 'tubi/cms_v7_IMG1433_lucky-wheel.webp' }
+    { id: 1, img: IMG + 'announcements/cms_v7_IMG1565_announcement-deposit.webp' },
+    { id: 2, img: IMG + 'announcements/cms_v7_IMG1566_announcement-checkin.webp' },
+    { id: 3, img: IMG + 'announcements/cms_v7_IMG1567_announcement-cashback.webp' },
+    { id: 4, img: IMG + 'announcements/cms_v7_IMG1568_announcement-spins.webp' }
   ];
   function homeExtras() {
     var pk = $('[data-poker]');

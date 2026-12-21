@@ -1356,6 +1356,16 @@
 | IMG1554 | 統一首頁版本卡縮圖：archived-01 首頁 1440×900 截圖縮至 800×500。（runtime） | [assets/hub/cms_system_IMG1554_hub-shot-archived-01.webp](../assets/hub/cms_system_IMG1554_hub-shot-archived-01.webp) | 800×500；不透明 | 標準前綴編號 |
 | IMG1555 | 統一首頁版本卡縮圖：archived-02 首頁 1440×900 截圖縮至 800×500。（runtime） | [assets/hub/cms_system_IMG1555_hub-shot-archived-02.webp](../assets/hub/cms_system_IMG1555_hub-shot-archived-02.webp) | 800×500；不透明 | 標準前綴編號 |
 | IMG1556 | 統一首頁版本卡縮圖：archived-03 首頁 1440×900 截圖縮至 800×500。（runtime） | [assets/hub/cms_system_IMG1556_hub-shot-archived-03.webp](../assets/hub/cms_system_IMG1556_hub-shot-archived-03.webp) | 800×500；不透明 | 標準前綴編號 |
+| IMG1452 | A10 累積獎池 v2原稿（source） | [v4/source/images/jackpot/cms_v7_IMG1452_jackpot-v2.png](../v4/source/images/jackpot/cms_v7_IMG1452_jackpot-v2.png) | 1600×1000；不透明 | 標準前綴編號 |
+| IMG1453 | A10 累積獎池 v2網頁交付圖（runtime） | [v4/site/assets/images/tubi/cms_v7_IMG1453_jackpot-v2.webp](../v4/site/assets/images/tubi/cms_v7_IMG1453_jackpot-v2.webp) | 1280×800；不透明 | 標準前綴編號 |
+| IMG1561 | A10 首存獎金原稿（source） | [v4/source/images/announcements/cms_v7_IMG1561_announcement-deposit.png](../v4/source/images/announcements/cms_v7_IMG1561_announcement-deposit.png) | 1600×1040；不透明 | 標準前綴編號 |
+| IMG1562 | A10 每日簽到原稿（source） | [v4/source/images/announcements/cms_v7_IMG1562_announcement-checkin.png](../v4/source/images/announcements/cms_v7_IMG1562_announcement-checkin.png) | 1600×1040；不透明 | 標準前綴編號 |
+| IMG1563 | A10 流水返水原稿（source） | [v4/source/images/announcements/cms_v7_IMG1563_announcement-cashback.png](../v4/source/images/announcements/cms_v7_IMG1563_announcement-cashback.png) | 1600×1040；不透明 | 標準前綴編號 |
+| IMG1564 | A10 免費旋轉原稿（source） | [v4/source/images/announcements/cms_v7_IMG1564_announcement-spins.png](../v4/source/images/announcements/cms_v7_IMG1564_announcement-spins.png) | 1600×1040；不透明 | 標準前綴編號 |
+| IMG1565 | A10 首存獎金網頁交付圖（runtime） | [v4/site/assets/images/announcements/cms_v7_IMG1565_announcement-deposit.webp](../v4/site/assets/images/announcements/cms_v7_IMG1565_announcement-deposit.webp) | 1280×832；不透明 | 標準前綴編號 |
+| IMG1566 | A10 每日簽到網頁交付圖（runtime） | [v4/site/assets/images/announcements/cms_v7_IMG1566_announcement-checkin.webp](../v4/site/assets/images/announcements/cms_v7_IMG1566_announcement-checkin.webp) | 1280×832；不透明 | 標準前綴編號 |
+| IMG1567 | A10 流水返水網頁交付圖（runtime） | [v4/site/assets/images/announcements/cms_v7_IMG1567_announcement-cashback.webp](../v4/site/assets/images/announcements/cms_v7_IMG1567_announcement-cashback.webp) | 1280×832；不透明 | 標準前綴編號 |
+| IMG1568 | A10 免費旋轉網頁交付圖（runtime） | [v4/site/assets/images/announcements/cms_v7_IMG1568_announcement-spins.webp](../v4/site/assets/images/announcements/cms_v7_IMG1568_announcement-spins.webp) | 1280×832；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 
