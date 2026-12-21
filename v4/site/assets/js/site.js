@@ -1,7 +1,7 @@
 /* v7 方向 A：共用外框（側欄、頁首、頁尾、手機 tabbar、抽屜、登入）與各頁互動。
    示意資料沿用 v6 對應頁；登入、儲值、提款、收藏、改密碼只寫 localStorage，不連後端。 */
 (function () {
-  var SKINS = ['amethyst', 'amber', 'sapphire'];
+  var SKINS = ['amber', 'amethyst', 'sapphire'];
   try { ['v7.skin', 'v7.studio.skin'].forEach(function (k) { if (localStorage.getItem(k) === 'jade') localStorage.setItem(k, 'sapphire'); }); } catch (e) {}
   var I = window.V7I18N;
   var t = I.t;
@@ -271,8 +271,8 @@
     }).join('');
     var loc = I.current();
     var names = { zh: '中文', en: 'English', ko: '한국어', th: 'ไทย' };
-    var skin = shownSkin || load('v7.skin', 'amethyst');
-    if (SKINS.indexOf(skin) < 0) skin = 'amethyst';
+    var skin = shownSkin || load('v7.skin', 'amber');
+    if (SKINS.indexOf(skin) < 0) skin = 'amber';
     return '<div class="flex min-h-full flex-col">' +
       '<div data-sb-top class="flex items-center justify-between gap-2 pb-3"><div data-sb-full>' + logo('-my-1 -ml-1 h-10') + '</div>' + (prefix === 'sb' ? sbToggle() : '') + '</div>' +
       '<div data-wallet data-sb-full>' + walletCard() + '</div>' + sideCards() +
@@ -2363,7 +2363,7 @@
   var ST_LAYOUT = 'v7.studio.layout';
   var shownSkin = null;
   function showSkin(next) {
-    if (SKINS.indexOf(next) < 0) next = 'amethyst';
+    if (SKINS.indexOf(next) < 0) next = 'amber';
     shownSkin = next;
     if (next !== 'amber') document.documentElement.setAttribute('data-skin', next); else document.documentElement.removeAttribute('data-skin');
     $$('[data-skin-toggle]').forEach(function (b) {
@@ -2506,7 +2506,7 @@
     }
     var sk = e.target.closest('[data-skin-toggle]');
     if (sk) {
-      var next = SKINS[(SKINS.indexOf(shownSkin || load('v7.skin', 'amethyst')) + 1) % SKINS.length];
+      var next = SKINS[(SKINS.indexOf(shownSkin || load('v7.skin', 'amber')) + 1) % SKINS.length];
       save('v7.skin', next);
       showSkin(next);
     }
