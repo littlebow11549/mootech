@@ -536,3 +536,7 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 ### 2026-12-21｜收 art/v4-announcements-jackpot 並發布
 - 使用者「推上正式」：獎池 IMG1453、四張公告、捕魚八封面、空狀態兩張、F6 搜尋／篩選修正上 main。
 - A11 分類圖示：熱門、捕魚兩張代表樣僅收件未套用；Claude 總監意見：捕魚魚餌在 48px 份量不足，建議加大。其餘六張待使用者認可方向。
+
+### 2026-12-21｜v4 翡翠外觀換成藍寶
+- tokens.css `[data-skin="sapphire"]`；SKINS、i18n、studio、32 頁 head 腳本同步；舊 `jade` 儲存值自動轉為 sapphire。
+- 驗證：三外觀 × 首頁／商城／儲值 1440、首頁 390 截圖；換膚循環紫晶→琥珀→藍寶；舊 jade 轉換；console 0 錯誤。

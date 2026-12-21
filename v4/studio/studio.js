@@ -22,7 +22,7 @@
   var SKINS = [
     { id: 'amethyst', label: '紫晶', desc: '紫黑底＋紫色主強調（預設）' },
     { id: 'amber', label: '琥珀', desc: '金系主強調' },
-    { id: 'jade', label: '翡翠', desc: '翡翠綠系主強調' }
+    { id: 'sapphire', label: '藍寶', desc: '深海軍藍＋電光藍主強調' }
   ];
   /* 順序＝首頁 index.html 的 [data-section] 預設順序 */
   var SECTIONS = [
@@ -91,6 +91,7 @@
 
   function loadApplied() {
     var skin = get(K.skin) || get(K.visitorSkin);
+    if (skin === 'jade') skin = 'sapphire';
     var sec = getJSON(K.sections);
     return {
       sections: sec && typeof sec === 'object' ? sec : {},

@@ -40,7 +40,7 @@
     'ui.skin': { zh: '換膚', en: 'Theme', ko: '테마', th: 'ธีม' },
     'skin.amber': { zh: '琥珀', en: 'Amber', ko: '앰버', th: 'อำพัน' },
     'skin.amethyst': { zh: '紫晶', en: 'Amethyst', ko: '자수정', th: 'อเมทิสต์' },
-    'skin.jade': { zh: '翡翠', en: 'Jade', ko: '비취', th: 'หยก' },
+    'skin.sapphire': { zh: '藍寶', en: 'Sapphire', ko: '사파이어', th: 'ไพลิน' },
     'ui.skip': { zh: '跳到主要內容', en: 'Skip to content', ko: '본문으로 건너뛰기', th: 'ข้ามไปยังเนื้อหาหลัก' },
     'ui.close': { zh: '關閉', en: 'Close', ko: '닫기', th: 'ปิด' },
     'ui.viewAll': { zh: '查看全部', en: 'View all', ko: '전체 보기', th: 'ดูทั้งหมด' },

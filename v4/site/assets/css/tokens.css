@@ -101,16 +101,24 @@
   --gold-glow: #2A1C52;
 }
 
-:root[data-skin="jade"] {
-  --gold: #4FC79A;
-  --gold-hi: #A9EBCF;
-  --gold-deep: #1E7A58;
-  --gold-ink: #04170F;
-  --gold-glow: #0F3325;
-  --win: #F2B544;
-  --win-bg: #2E2410;
-  --win-line: #5A4416;
-  --on-win: #1A1205;
+:root[data-skin="sapphire"] {
+  /* 藍寶：深海軍藍表面配電光藍主色、深色字；資訊色改紫避免與主色混淆。 */
+  --bg-0: #060B17;
+  --bg-1: #0B1428;
+  --bg-2: #122040;
+  --bg-3: #192A50;
+  --bg-4: #22365F;
+  --line: #1C2D52;
+  --line-hi: #2C4474;
+  --text-mid: #A9B9D8;
+  --text-dim: #8394B8;
+  --gold: #4CC3FF;
+  --gold-hi: #B3E6FF;
+  --gold-hover: #7AD3FF;
+  --gold-deep: #145E8C;
+  --gold-ink: #04121F;
+  --gold-glow: #0B2A48;
+  --info: #B49BFF;
 }
 
 @media (max-width: 860px) {

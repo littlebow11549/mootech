@@ -1,7 +1,8 @@
 /* v7 方向 A：共用外框（側欄、頁首、頁尾、手機 tabbar、抽屜、登入）與各頁互動。
    示意資料沿用 v6 對應頁；登入、儲值、提款、收藏、改密碼只寫 localStorage，不連後端。 */
 (function () {
-  var SKINS = ['amethyst', 'amber', 'jade'];
+  var SKINS = ['amethyst', 'amber', 'sapphire'];
+  try { ['v7.skin', 'v7.studio.skin'].forEach(function (k) { if (localStorage.getItem(k) === 'jade') localStorage.setItem(k, 'sapphire'); }); } catch (e) {}
   var I = window.V7I18N;
   var t = I.t;
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/\?.*$/, '') || 'index.html';
