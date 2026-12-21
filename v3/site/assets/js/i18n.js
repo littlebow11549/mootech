@@ -334,6 +334,7 @@ const TRANSLATIONS = Object.freeze({
       statusDone: '完成推薦',
       statusPending: '尚未完成',
     }),
+    gone: Object.freeze({ badge: "頁面已停用", title: "此頁面已無法使用", body: "這個頁面已下架或暫停開放。請回到大廳繼續瀏覽，如有疑問請聯絡客服。", home: "回到大廳", support: "聯絡客服" }),
     nav: Object.freeze({
       Menu: '選單',
       Skin: '外觀',
@@ -710,6 +711,7 @@ const TRANSLATIONS = Object.freeze({
       statusDone: 'Completed',
       statusPending: 'Not completed',
     }),
+    gone: Object.freeze({ badge: "Unavailable", title: "This page is no longer available", body: "This page has been removed or is temporarily closed. Head back to the lobby to keep browsing, or contact support if you have any questions.", home: "Back to Lobby", support: "Contact Support" }),
     nav: Object.freeze({
       Menu: 'Menu',
       Skin: 'Skin',
@@ -1080,6 +1082,7 @@ const TRANSLATIONS = Object.freeze({
       statusDone: '추천 완료',
       statusPending: '미완료',
     }),
+    gone: Object.freeze({ badge: "이용 불가", title: "이 페이지는 더 이상 이용할 수 없습니다", body: "이 페이지는 삭제되었거나 일시적으로 닫혔습니다. 로비로 돌아가 계속 둘러보시고, 궁금한 점은 고객센터에 문의해 주세요.", home: "로비로 돌아가기", support: "고객센터 문의" }),
     nav: Object.freeze({
       Menu: '메뉴',
       Skin: '스킨',
@@ -1446,6 +1449,7 @@ const TRANSLATIONS = Object.freeze({
       statusDone: 'แนะนำสำเร็จ',
       statusPending: 'ยังไม่สำเร็จ',
     }),
+    gone: Object.freeze({ badge: "ไม่พร้อมใช้งาน", title: "หน้านี้ไม่สามารถใช้งานได้อีกต่อไป", body: "หน้านี้ถูกนำออกหรือปิดให้บริการชั่วคราว กลับไปที่ล็อบบี้เพื่อเลือกดูต่อ หรือติดต่อฝ่ายบริการลูกค้าหากมีข้อสงสัย", home: "กลับสู่ล็อบบี้", support: "ติดต่อฝ่ายบริการลูกค้า" }),
     nav: Object.freeze({
       Menu: 'เมนู',
       Skin: 'ธีม',

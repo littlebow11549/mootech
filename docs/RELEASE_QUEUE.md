@@ -34,6 +34,7 @@
 | 11 | 收圖：A12 付款圖示、VIP 徽章、五張頁首套入 v4 | ②版面 | 本分支 | 已發布 |
 | 12 | 改成琥珀色為預設skin | ①設計系統 | 本分支 | 已發布 |
 | 13 | 製作一個頁面寫 this page is no longer available（阻擋的頁面）→ v4 `unavailable.html` | ②版面＋⑤內容多語 | 本分支 | 已發布 |
+| 14 | 「每個頁面都要用每個設計去套用」→ 阻擋頁 `unavailable.html` 同步到 v1.5、v2（site／site-mobile）、v3（site／site-mobile）、archived-design-01～03，並加入各版 studio 頁面清單 | ②版面＋⑤內容多語 | 本分支 | 已發布 |
 
 ### 本批另含 v4.1 延續項
 

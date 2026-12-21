@@ -1177,6 +1177,7 @@
     on: on,
     showAlert: showAlert,
     showAuthModal: showAuthModal,
+    showCustomerServiceModal: showCustomerServiceModal,
     initAutoRefresh: initAutoRefresh,
     initDateRangePicker: initDateRangePicker,
   };

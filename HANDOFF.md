@@ -571,3 +571,8 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 ### 2026-12-21｜v4 阻擋頁 unavailable.html
 
 使用者：「製作一個頁面寫 this page is no longer available 阻擋的頁面」。總監指派②版面（主責）＋⑤四語，中央承辦；ui-craft 規範沿用既有 `.panel`／`.btn`／`.badge` 與 IMG1365 兔比空狀態插畫，不新增 CSS 或素材。新增 `v4/site/unavailable.html`（noindex，保留 v4 外框）、i18n `gone.*` 四語、studio「其他」頁清單。⑥ 本機 Chromium：琥珀／紫晶／藍寶 × 390／1440 截圖、ko／th 390 無溢出、客服鈕開啟對話框、回到大廳導回首頁、console 與 ≥400 回應 0。只做 v4；其他版本（v1.5～v3、封存區）未同步。
+
+### 2026-12-21｜阻擋頁同步到所有版本
+
+使用者：「每個頁面都要用每個設計去套用」。`unavailable.html` 新增到 v1.5/site、v2/site（手機 UA 轉 v2/site-mobile/unavailable.html）、v2/site-mobile、v3/site、v3/site-mobile、archived-design-01～03/site，各版用自己的面板、按鈕、token 與客服入口（v1.5 為 `WIN15.showCustomerServiceModal`，已加入匯出；v2/site 為 Telegram 連結；v2m／封存區為 `data-cs-open`；v3 為 `data-action="open-cs"`）。四語字串加到各版字典（v1.5 只有 zh／ko／en）。v3 的 `.grid` 會覆蓋 Tailwind 的 grid，所以 v3 兩版改用 `ap-panel`／`btn` 加 token 行內樣式。v2、v3、archived 01～03 studio 頁面清單已加入。⑥ 本機 Chromium：各版 3 個 skin（v1.5 無 skin）× 390／1440（手機版只看 390）截圖、ko／th 390 無溢出、客服鈕與回到大廳實測、console 0、studio 6 套載入無錯誤。未驗證：實機手機 UA 轉址、Safari。
+

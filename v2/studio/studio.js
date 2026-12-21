@@ -59,6 +59,7 @@
     { key: 'sport', file: 'sport.html' },
     { key: 'promotion', file: 'promotion.html' },
     { key: 'about', file: 'about.html' },
+    { key: 'unavailable', file: 'unavailable.html' },
   ];
 
   /* ------------------------------------------------------------ 小工具 */

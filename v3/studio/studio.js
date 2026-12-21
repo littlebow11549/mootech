@@ -146,7 +146,8 @@
     { label: 'Mall Record', file: 'mall-record.html' },
     { label: 'Withdrawal Record', file: 'withdrawal-record.html' },
     { label: 'Profit And Loss', file: 'profit-loss.html' },
-    { label: 'Account Record', file: 'account-record.html' }
+    { label: 'Account Record', file: 'account-record.html' },
+    { label: 'Page Unavailable', file: 'unavailable.html' }
   ];
 
   var STORAGE = {
