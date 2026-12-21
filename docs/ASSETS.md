@@ -1404,6 +1404,14 @@
 | IMG1321 | A9 遊戲封面・Treasure Hunt網頁交付圖（runtime） | [v4/site/assets/images/games/cms_v7_IMG1321_game-cover-09.webp](../v4/site/assets/images/games/cms_v7_IMG1321_game-cover-09.webp) | 480×640；不透明 | 標準前綴編號 |
 | IMG1363 | A9 連線錯誤・通訊接頭原稿（source） | [v4/source/images/empty/cms_v7_IMG1363_empty-offline.png](../v4/source/images/empty/cms_v7_IMG1363_empty-offline.png) | 1024×1024；透明 | 標準前綴編號 |
 | IMG1366 | A9 連線錯誤・通訊接頭網頁交付圖（runtime） | [v4/site/assets/images/empty/cms_v7_IMG1366_empty-offline-400.webp](../v4/site/assets/images/empty/cms_v7_IMG1366_empty-offline-400.webp) | 400×400；透明 | 標準前綴編號 |
+| IMG1620 | A12 銀行卡 原稿（source） | [v4/source/images/payment/cms_v7_IMG1620_pay-bank.png](../v4/source/images/payment/cms_v7_IMG1620_pay-bank.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1630 | A12 銀行卡 96 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1630_pay-bank-96.webp](../v4/site/assets/images/payment/cms_v7_IMG1630_pay-bank-96.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1640 | A12 銀行卡 192 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1640_pay-bank-192.webp](../v4/site/assets/images/payment/cms_v7_IMG1640_pay-bank-192.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1652 | A12 VIP 3 金框紫晶 原稿（source） | [v4/source/images/vip/cms_v7_IMG1652_vip-tier-3.png](../v4/source/images/vip/cms_v7_IMG1652_vip-tier-3.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1662 | A12 VIP 3 金框紫晶 96 px 交付圖（runtime） | [v4/site/assets/images/vip/cms_v7_IMG1662_vip-tier-3-96.webp](../v4/site/assets/images/vip/cms_v7_IMG1662_vip-tier-3-96.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1672 | A12 VIP 3 金框紫晶 192 px 交付圖（runtime） | [v4/site/assets/images/vip/cms_v7_IMG1672_vip-tier-3-192.webp](../v4/site/assets/images/vip/cms_v7_IMG1672_vip-tier-3-192.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1680 | A12 每日簽到頁首 原稿（source） | [v4/source/images/headers/cms_v7_IMG1680_header-checkin.png](../v4/source/images/headers/cms_v7_IMG1680_header-checkin.png) | 1600×640；不透明 | 標準前綴編號 |
+| IMG1690 | A12 每日簽到頁首 1200 px 交付圖（runtime） | [v4/site/assets/images/headers/cms_v7_IMG1690_header-checkin-1200.webp](../v4/site/assets/images/headers/cms_v7_IMG1690_header-checkin-1200.webp) | 1200×480；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 

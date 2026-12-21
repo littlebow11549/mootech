@@ -1,6 +1,6 @@
 # A12｜v4 補齊：付款圖示、VIP 徽章、頁首插畫（17 張）
 
-- 狀態：製作中。負責：GPT／④美術（2026-12-21）。先交銀行卡、VIP 3、簽到頁首，經使用者認可後再延伸。
+- 狀態：首批三張代表樣已交，待使用者確認。負責：GPT／④美術（2026-12-21）。
 - 來源：使用者 2026-12-21「把該補的補上」；盤點見 HANDOFF 同日紀錄。
 - 生圖一律交 GPT（④美術）。風格聖經、兔比鎖定、禁止清單照 [v7-prompt-pack.md](v7-prompt-pack.md) 第三～五節。
 - 不含 A11 分類圖示與 A9 功能圖示（使用者暫緩）。
@@ -50,3 +50,26 @@
 原單標示 17 張，三表有編號者合計 14 張（4＋5＋5）。首批 3 張以外另有 11 張列明用途，差額 3 張待補用途、編號及規格。
 
 基準 `4a31bb1a`。總監核派④在 `art/v4-a12-fill-gaps` 製作，design_scope 承辦銀行卡、中央承辦 VIP 3、event_art 承辦簽到頁首。依 3D 美術製作流程比對造型、材質和視覺大小，使用 GPT 生圖、PNG／WebP 輸出、Chromium 三套外觀試排。先交總監審圖，再由⑥ sample_qa 核對交付檔和使用尺寸。
+
+### 代表樣套圖條件
+
+| 用途 | 首批圖檔 | 現行頁面與審稿尺寸 |
+|---|---|---|
+| 銀行卡 | IMG1620／1630／1640 | 儲值通道 A 原為 36 px，另檢視工單指定的 48 px。 |
+| VIP 3 | IMG1652／1662／1672 | 帳戶頁原為 72 px，另檢視 48／96 px；右側欄以 1920 px 視窗確認實際 48 px。 |
+| 每日簽到 | IMG1680／1690 | 現有 check-in.html 僅有標題及返回按鈕。校樣以 5:2 橫幅放入原頁首，文字留在左 55%。 |
+
+校樣在本機 Chromium 套用候選圖，保留正式站原有入口。②收件後需依最終定稿確認通道圖示和帳戶徽章尺寸，並將頁首接進頁面。
+
+### 首批檔案
+
+| 素材 | 檔案 | 尺寸 | 容量（bytes） |
+|---|---|---|---|
+| A12 銀行卡 原稿 | [IMG1620](../../v4/source/images/payment/cms_v7_IMG1620_pay-bank.png) | 1024×1024 | 605,579 |
+| A12 銀行卡 96 px 交付圖 | [IMG1630](../../v4/site/assets/images/payment/cms_v7_IMG1630_pay-bank-96.webp) | 96×96 | 3,722 |
+| A12 銀行卡 192 px 交付圖 | [IMG1640](../../v4/site/assets/images/payment/cms_v7_IMG1640_pay-bank-192.webp) | 192×192 | 8,336 |
+| A12 VIP 3 金框紫晶 原稿 | [IMG1652](../../v4/source/images/vip/cms_v7_IMG1652_vip-tier-3.png) | 1024×1024 | 687,861 |
+| A12 VIP 3 金框紫晶 96 px 交付圖 | [IMG1662](../../v4/site/assets/images/vip/cms_v7_IMG1662_vip-tier-3-96.webp) | 96×96 | 5,292 |
+| A12 VIP 3 金框紫晶 192 px 交付圖 | [IMG1672](../../v4/site/assets/images/vip/cms_v7_IMG1672_vip-tier-3-192.webp) | 192×192 | 12,626 |
+| A12 每日簽到頁首 原稿 | [IMG1680](../../v4/source/images/headers/cms_v7_IMG1680_header-checkin.png) | 1600×640 | 1,085,261 |
+| A12 每日簽到頁首 1200 px 交付圖 | [IMG1690](../../v4/site/assets/images/headers/cms_v7_IMG1690_header-checkin-1200.webp) | 1200×480 | 59,946 |
