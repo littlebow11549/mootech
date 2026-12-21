@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOOTECH｜Complete IT solutions, one move ahead.</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="MOOTECH 成立於 2016 年，提供直播串流、網路連線（網際網路接取、CDN）、IP Transit 與 IPLC 國際專線、網路架構優化與系統整合服務，據點位於新加坡與台灣。">
+<link rel="canonical" href="https://mootech-asia.github.io/mootech_website/design-e/">
+<link rel="alternate" hreflang="zh-Hant" href="https://mootech-asia.github.io/mootech_website/design-e/">
+<link rel="alternate" hreflang="en" href="https://mootech-asia.github.io/mootech_website/design-e/en/">
+<link rel="alternate" hreflang="x-default" href="https://mootech-asia.github.io/mootech_website/design-e/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MOOTECH">
+<meta property="og:title" content="MOOTECH｜Complete IT solutions, one move ahead.">
+<meta property="og:description" content="直播串流、IPLC 國際專線、IP Transit、CDN、網路架構優化與系統整合。MOOTECH 自 2016 年起為企業打造低延遲、不中斷的網路，據點位於新加坡與台灣。">
+<meta property="og:url" content="https://mootech-asia.github.io/mootech_website/design-e/">
+<meta property="og:image" content="https://mootech-asia.github.io/mootech_website/design-e/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="MOOTECH｜Complete IT solutions, one move ahead.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mootech-asia.github.io/mootech_website/design-e/assets/og.jpg">
+<meta name="theme-color" content="#0b6bcb">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MOOTECH","legalName":"Mootech Pte. Ltd.","url":"https://mootech-asia.github.io/mootech_website/","logo":"https://mootech-asia.github.io/mootech_website/design-e/assets/images/mootech_website_IMG006_brand_logo-stacked.png","email":"contact@mootech.asia","foundingDate":"2016","address":[{"@type":"PostalAddress","addressCountry":"SG"},{"@type":"PostalAddress","addressCountry":"TW"}],"knowsAbout":["Live streaming","IP Transit","IPLC international private lines","CDN","Network optimisation","System integration"]}</script>
+<link rel="icon" type="image/png" href="assets/images/mootech_website_IMG002_brand_favicon.png">
+<link rel="apple-touch-icon" href="assets/images/mootech_website_IMG001_brand_apple-touch-icon.png">
+<script>
+  /* 語系偵測：使用者曾手動切換過就沿用（localStorage 的 mootech-lang），不再查詢；
+     否則向 Cloudflare 的 /cdn-cgi/trace 查訪客所在地，loc=TW 用中文，其餘或查詢失敗用英文。
+     結果放在 window.MOOTECH_GEO（Promise，"zh" 或 "en"），由主腳本套用；結果出來前先隱藏頁面，避免先看到中文再跳成英文。 */
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("lang-pending");
+    setTimeout(function () { root.classList.remove("lang-pending"); }, 2500); // 保險：主腳本出錯也不會一直隱藏
+    var saved; try { saved = localStorage.getItem("mootech-lang"); } catch (e) {}
+    if (saved === "zh" || saved === "en") { window.MOOTECH_GEO = Promise.resolve(saved); return; }
+    window.MOOTECH_GEO = new Promise(function (resolve) {
+      var timer = setTimeout(function () { resolve("en"); }, 1500);
+      function done(l) { clearTimeout(timer); resolve(l); }
+      if (!window.fetch || !/^https?:$/.test(location.protocol)) return done("en");
+      fetch("/cdn-cgi/trace", { cache: "no-store" })
+        .then(function (r) { if (r.status === 404) return null; if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (t) {
+          if (t === null) return done(root.lang === "en" ? "en" : "zh"); // 非 Cloudflare 主機（如 github.io）沒有 trace：沿用頁面本身語系
+          var m = t.match(/^loc=([A-Z]{2})\s*$/m); done(m && m[1] === "TW" ? "zh" : "en");
+        }, function () { done("en"); });
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@700;800&family=Inter:wght@300;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@700;800&family=Inter:wght@300;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+<!-- 思源黑體只下載頁面用到的字（內容改動後請重新產生 text 參數），使用者輸入的其他字會退回系統字型 -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap&text=%E3%80%80%E3%80%81%E3%80%82%E4%B8%80%E4%B8%8A%E4%B8%8B%E4%B8%8D%E4%B8%94%E4%B8%A6%E4%B8%AD%E4%B8%B2%E4%B8%BB%E4%B9%8B%E4%B9%9F%E4%BA%86%E4%BA%8B%E4%BA%92%E4%BA%94%E4%BA%9E%E4%BA%A4%E4%BA%AC%E4%BA%BA%E4%BB%80%E4%BB%96%E4%BB%98%E4%BB%A3%E4%BB%A5%E4%BB%B6%E4%BB%BB%E4%BB%BD%E4%BC%81%E4%BC%B0%E4%BC%B4%E4%BD%88%E4%BD%8D%E4%BD%8E%E4%BD%95%E4%BD%9C%E4%BD%B3%E4%BD%BF%E4%BE%86%E4%BE%9B%E4%BE%9D%E4%BF%9D%E4%BF%A1%E5%80%8B%E5%80%91%E5%80%99%E5%80%BC%E5%81%9C%E5%81%B5%E5%82%99%E5%82%B3%E5%84%AA%E5%85%85%E5%85%88%E5%85%89%E5%85%8D%E5%85%A5%E5%85%A7%E5%85%A8%E5%85%AC%E5%85%B6%E5%85%B7%E5%85%BC%E5%87%BA%E5%88%86%E5%88%87%E5%88%97%E5%88%A4%E5%88%B0%E5%88%B6%E5%89%87%E5%89%8D%E5%89%B5%E5%8A%83%E5%8A%9B%E5%8A%9F%E5%8A%A0%E5%8A%A9%E5%8B%95%E5%8B%99%E5%8C%85%E5%8C%96%E5%8D%80%E5%8D%87%E5%8D%93%E5%8D%94%E5%8D%97%E5%8D%A1%E5%8D%B0%E5%8D%B3%E5%8E%9F%E5%8F%8A%E5%8F%8D%E5%8F%96%E5%8F%97%E5%8F%AF%E5%8F%B0%E5%8F%B3%E5%8F%B8%E5%90%84%E5%90%88%E5%90%89%E5%90%8C%E5%90%8D%E5%91%88%E5%91%8A%E5%92%8C%E5%93%81%E5%93%A1%E5%93%AA%E5%95%86%E5%95%8F%E5%95%9F%E5%96%84%E5%96%AE%E5%9A%B4%E5%9B%9B%E5%9B%9E%E5%9C%8B%E5%9C%8D%E5%9C%96%E5%9C%98%E5%9C%A8%E5%9C%B0%E5%9D%80%E5%9D%A1%E5%9E%8B%E5%9F%9F%E5%9F%BA%E5%A0%B1%E5%A0%B4%E5%A2%83%E5%A3%AB%E5%A4%9A%E5%A4%A0%E5%A4%A5%E5%A4%A7%E5%A4%A9%E5%A4%AA%E5%A5%97%E5%A6%82%E5%A7%8B%E5%A7%93%E5%A8%81%E5%AA%92%E5%AD%90%E5%AD%97%E5%AD%98%E5%AE%83%E5%AE%88%E5%AE%89%E5%AE%8C%E5%AE%9A%E5%AE%A2%E5%AE%A4%E5%AE%B6%E5%AE%B9%E5%AF%84%E5%AF%A6%E5%AF%A9%E5%AF%AC%E5%B0%81%E5%B0%87%E5%B0%88%E5%B0%8B%E5%B0%8D%E5%B0%8E%E5%B0%91%E5%B0%96%E5%B0%9A%E5%B0%B1%E5%B0%BC%E5%B1%8F%E5%B1%95%E5%B1%A4%E5%B1%A5%E5%B1%AC%E5%B7%A5%E5%B7%A6%E5%B7%A8%E5%B7%AE%E5%B8%82%E5%B8%B8%E5%B9%AB%E5%B9%B3%E5%B9%B4%E5%B9%B9%E5%BA%8F%E5%BA%95%E5%BA%A6%E5%BA%AB%E5%BB%B6%E5%BB%BA%E5%BC%8F%E5%BC%B7%E5%BD%99%E5%BD%A2%E5%BD%B1%E5%BE%80%E5%BE%8B%E5%BE%8C%E5%BE%91%E5%BE%97%E5%BE%9E%E5%BE%B5%E5%BF%83%E5%BF%AB%E5%BF%B5%E6%80%8E%E6%80%A7%E6%81%AF%E6%82%A8%E6%83%85%E6%83%A1%E6%84%8F%E6%84%9B%E6%84%9F%E6%85%8B%E6%85%AE%E6%86%91%E6%87%88%E6%87%89%E6%88%90%E6%88%91%E6%88%96%E6%88%AA%E6%88%B6%E6%88%BF%E6%89%80%E6%89%93%E6%89%BE%E6%8A%80%E6%8A%8A%E6%8A%95%E6%8A%B5%E6%8B%8D%E6%8B%93%E6%8B%AC%E6%8C%81%E6%8D%B2%E6%8D%B7%E6%8E%8C%E6%8E%92%E6%8E%98%E6%8E%A1%E6%8E%A2%E6%8E%A5%E6%8E%A7%E6%8E%A8%E6%8F%90%E6%8F%9B%E6%8F%A1%E6%8F%B4%E6%90%AD%E6%92%AD%E6%93%87%E6%93%8A%E6%93%8B%E6%93%8D%E6%93%9A%E6%93%AC%E6%93%B4%E6%94%94%E6%94%9D%E6%94%AF%E6%94%B6%E6%94%B9%E6%94%BB%E6%94%BE%E6%95%88%E6%95%A3%E6%95%B4%E6%95%B8%E6%96%87%E6%96%99%E6%96%AF%E6%96%B0%E6%96%B7%E6%96%B9%E6%96%BC%E6%96%BD%E6%97%8B%E6%97%97%E6%97%A9%E6%98%AF%E6%99%82%E6%99%AF%E6%9A%A2%E6%9A%AB%E6%9B%9C%E6%9B%9D%E6%9B%B4%E6%9C%80%E6%9C%83%E6%9C%89%E6%9C%8D%E6%9C%AA%E6%9C%AC%E6%9D%B1%E6%9E%90%E6%9E%B6%E6%9F%A5%E6%A0%B8%E6%A0%B9%E6%A0%BC%E6%A1%88%E6%A2%9D%E6%A5%9A%E6%A5%AD%E6%A6%82%E6%A7%8B%E6%A8%99%E6%A8%A1%E6%A8%A3%E6%A8%B8%E6%A9%9F%E6%AA%A2%E6%AC%8A%E6%AC%A1%E6%AC%B2%E6%AD%A1%E6%AD%A3%E6%AD%A4%E6%AD%A5%E6%AD%B7%E6%AF%8F%E6%B1%82%E6%B1%BA%E6%B3%81%E6%B3%A8%E6%B3%B0%E6%B4%9E%E6%B4%BB%E6%B5%81%E6%B6%B5%E6%B7%B1%E6%B8%85%E6%B8%9B%E6%B8%AC%E6%B8%AF%E6%B9%9B%E6%B9%A7%E6%BB%91%E6%BC%8F%E6%BC%B8%E6%BD%9B%E7%80%8F%E7%81%A3%E7%82%BA%E7%83%88%E7%84%A1%E7%85%A7%E7%86%B1%E7%87%9F%E7%89%87%E7%89%88%E7%89%8C%E7%8B%80%E7%8D%A8%E7%8E%87%E7%8E%BB%E7%8F%BE%E7%90%83%E7%90%86%E7%91%9E%E7%92%83%E7%92%B0%E7%94%A2%E7%94%A8%E7%94%B1%E7%95%8C%E7%95%AB%E7%96%91%E7%99%BC%E7%99%BD%E7%9A%84%E7%9B%88%E7%9B%A1%E7%9B%A3%E7%9B%A4%E7%9B%AE%E7%9B%B4%E7%9B%BE%E7%9C%8B%E7%9C%BE%E7%9E%BB%E7%9F%AD%E7%9F%B3%E7%A1%AC%E7%A2%BA%E7%A4%8E%E7%A4%BA%E7%A4%BE%E7%A7%81%E7%A7%89%E7%A7%91%E7%A7%9F%E7%A7%BB%E7%A8%8B%E7%A8%AE%E7%A9%A9%E7%A9%BF%E7%AA%81%E7%AB%8B%E7%AB%99%E7%AB%AF%E7%AC%A6%E7%AC%AC%E7%AD%89%E7%AE%97%E7%AE%A1%E7%AF%80%E7%AF%84%E7%B2%92%E7%B2%BE%E7%B3%BB%E7%B4%80%E7%B4%84%E7%B4%A2%E7%B4%B0%E7%B5%84%E7%B5%A1%E7%B5%B1%E7%B6%93%E7%B6%A0%E7%B6%AD%E7%B6%B2%E7%B7%9A%E7%B7%A9%E7%B7%B4%E7%B8%AB%E7%B8%AE%E7%B8%B1%E7%B8%BD%E7%BA%8C%E7%BD%AE%E7%BD%B2%E7%BE%A4%E8%80%83%E8%80%95%E8%81%AF%E8%83%8C%E8%83%BD%E8%84%85%E8%87%AA%E8%87%B3%E8%87%B4%E8%88%87%E8%89%A6%E8%89%AF%E8%89%B2%E8%8B%B1%E8%8D%B7%E8%8F%AF%E8%8F%B2%E8%93%8B%E8%97%89%E8%97%8D%E8%98%AD%E8%99%9B%E8%9E%BA%E8%A1%8C%E8%A1%93%E8%A1%A8%E8%A2%AB%E8%A3%9D%E8%A3%A1%E8%A3%BD%E8%A5%BF%E8%A6%81%E8%A6%86%E8%A6%8F%E8%A6%96%E8%A6%BA%E8%A6%BD%E8%A7%80%E8%A7%92%E8%A7%A3%E8%A7%B8%E8%A8%80%E8%A8%82%E8%A8%88%E8%A8%8A%E8%A8%93%E8%A8%AA%E8%A8%AD%E8%A8%B4%E8%A9%95%E8%A9%A2%E8%A9%A6%E8%AA%9E%E8%AA%BF%E8%AB%8B%E8%AB%96%E8%AB%AE%E8%AC%9D%E8%AD%89%E8%AD%98%E8%AD%B0%E8%AD%B7%E8%AE%93%E8%B2%8C%E8%B2%A0%E8%B2%AB%E8%B2%BB%E8%B3%87%E8%B3%93%E8%B3%AA%E8%B3%B4%E8%B3%BD%E8%B5%B0%E8%B5%B7%E8%B6%8A%E8%B6%B3%E8%B7%A8%E8%B7%AF%E8%BA%AB%E8%BB%9F%E8%BC%89%E8%BC%95%E8%BC%AA%E8%BC%B8%E8%BE%A6%E8%BE%A8%E8%BF%85%E8%BF%8E%E8%BF%BD%E9%80%81%E9%80%8F%E9%80%94%E9%80%99%E9%80%9A%E9%80%9F%E9%80%A0%E9%80%A3%E9%80%B2%E9%81%8B%E9%81%8D%E9%81%8E%E9%81%93%E9%81%94%E9%81%9E%E9%81%A9%E9%81%B2%E9%81%B7%E9%81%B8%E9%82%8A%E9%83%A8%E9%83%B5%E9%83%BD%E9%85%8D%E9%87%8C%E9%87%8D%E9%87%8E%E9%87%8F%E9%87%9D%E9%8C%84%E9%8C%AF%E9%8D%B5%E9%96%80%E9%96%8B%E9%96%93%E9%97%9C%E9%98%B2%E9%98%BB%E9%99%8D%E9%99%90%E9%9A%86%E9%9A%8A%E9%9A%99%E9%9A%9B%E9%9A%A8%E9%9A%AA%E9%9B%99%E9%9B%B2%E9%9B%BB%E9%9C%80%E9%9D%88%E9%9D%92%E9%9D%9E%E9%9D%A0%E9%9D%A2%E9%9F%93%E9%A0%81%E9%A0%82%E9%A0%85%E9%A0%90%E9%A0%BB%E9%A1%8C%E9%A1%9E%E9%A1%AF%E9%A2%A8%E9%A6%96%E9%A6%99%E9%A6%AC%E9%A9%97%E9%AA%A8%E9%AB%94%E9%AB%98%E9%AC%86%E9%BA%BC%E9%BB%91%E9%BB%9E%EF%BC%88%EF%BC%89%EF%BC%8C%EF%BC%9A%EF%BC%9B%EF%BD%9C0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%20.%2C%3A%3B%21%3F-%E2%80%93%E2%80%94%C2%B7/%28%29%26%40%25%2B%E2%86%92%E2%86%90%E2%86%93%E2%9C%93%E2%97%8F" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap&text=%E3%80%80%E3%80%81%E3%80%82%E4%B8%80%E4%B8%8A%E4%B8%8B%E4%B8%8D%E4%B8%94%E4%B8%A6%E4%B8%AD%E4%B8%B2%E4%B8%BB%E4%B9%8B%E4%B9%9F%E4%BA%86%E4%BA%8B%E4%BA%92%E4%BA%94%E4%BA%9E%E4%BA%A4%E4%BA%AC%E4%BA%BA%E4%BB%80%E4%BB%96%E4%BB%98%E4%BB%A3%E4%BB%A5%E4%BB%B6%E4%BB%BB%E4%BB%BD%E4%BC%81%E4%BC%B0%E4%BC%B4%E4%BD%88%E4%BD%8D%E4%BD%8E%E4%BD%95%E4%BD%9C%E4%BD%B3%E4%BD%BF%E4%BE%86%E4%BE%9B%E4%BE%9D%E4%BF%9D%E4%BF%A1%E5%80%8B%E5%80%91%E5%80%99%E5%80%BC%E5%81%9C%E5%81%B5%E5%82%99%E5%82%B3%E5%84%AA%E5%85%85%E5%85%88%E5%85%89%E5%85%8D%E5%85%A5%E5%85%A7%E5%85%A8%E5%85%AC%E5%85%B6%E5%85%B7%E5%85%BC%E5%87%BA%E5%88%86%E5%88%87%E5%88%97%E5%88%A4%E5%88%B0%E5%88%B6%E5%89%87%E5%89%8D%E5%89%B5%E5%8A%83%E5%8A%9B%E5%8A%9F%E5%8A%A0%E5%8A%A9%E5%8B%95%E5%8B%99%E5%8C%85%E5%8C%96%E5%8D%80%E5%8D%87%E5%8D%93%E5%8D%94%E5%8D%97%E5%8D%A1%E5%8D%B0%E5%8D%B3%E5%8E%9F%E5%8F%8A%E5%8F%8D%E5%8F%96%E5%8F%97%E5%8F%AF%E5%8F%B0%E5%8F%B3%E5%8F%B8%E5%90%84%E5%90%88%E5%90%89%E5%90%8C%E5%90%8D%E5%91%88%E5%91%8A%E5%92%8C%E5%93%81%E5%93%A1%E5%93%AA%E5%95%86%E5%95%8F%E5%95%9F%E5%96%84%E5%96%AE%E5%9A%B4%E5%9B%9B%E5%9B%9E%E5%9C%8B%E5%9C%8D%E5%9C%96%E5%9C%98%E5%9C%A8%E5%9C%B0%E5%9D%80%E5%9D%A1%E5%9E%8B%E5%9F%9F%E5%9F%BA%E5%A0%B1%E5%A0%B4%E5%A2%83%E5%A3%AB%E5%A4%9A%E5%A4%A0%E5%A4%A5%E5%A4%A7%E5%A4%A9%E5%A4%AA%E5%A5%97%E5%A6%82%E5%A7%8B%E5%A7%93%E5%A8%81%E5%AA%92%E5%AD%90%E5%AD%97%E5%AD%98%E5%AE%83%E5%AE%88%E5%AE%89%E5%AE%8C%E5%AE%9A%E5%AE%A2%E5%AE%A4%E5%AE%B6%E5%AE%B9%E5%AF%84%E5%AF%A6%E5%AF%A9%E5%AF%AC%E5%B0%81%E5%B0%87%E5%B0%88%E5%B0%8B%E5%B0%8D%E5%B0%8E%E5%B0%91%E5%B0%96%E5%B0%9A%E5%B0%B1%E5%B0%BC%E5%B1%8F%E5%B1%95%E5%B1%A4%E5%B1%A5%E5%B1%AC%E5%B7%A5%E5%B7%A6%E5%B7%A8%E5%B7%AE%E5%B8%82%E5%B8%B8%E5%B9%AB%E5%B9%B3%E5%B9%B4%E5%B9%B9%E5%BA%8F%E5%BA%95%E5%BA%A6%E5%BA%AB%E5%BB%B6%E5%BB%BA%E5%BC%8F%E5%BC%B7%E5%BD%99%E5%BD%A2%E5%BD%B1%E5%BE%80%E5%BE%8B%E5%BE%8C%E5%BE%91%E5%BE%97%E5%BE%9E%E5%BE%B5%E5%BF%83%E5%BF%AB%E5%BF%B5%E6%80%8E%E6%80%A7%E6%81%AF%E6%82%A8%E6%83%85%E6%83%A1%E6%84%8F%E6%84%9B%E6%84%9F%E6%85%8B%E6%85%AE%E6%86%91%E6%87%88%E6%87%89%E6%88%90%E6%88%91%E6%88%96%E6%88%AA%E6%88%B6%E6%88%BF%E6%89%80%E6%89%93%E6%89%BE%E6%8A%80%E6%8A%8A%E6%8A%95%E6%8A%B5%E6%8B%8D%E6%8B%93%E6%8B%AC%E6%8C%81%E6%8D%B2%E6%8D%B7%E6%8E%8C%E6%8E%92%E6%8E%98%E6%8E%A1%E6%8E%A2%E6%8E%A5%E6%8E%A7%E6%8E%A8%E6%8F%90%E6%8F%9B%E6%8F%A1%E6%8F%B4%E6%90%AD%E6%92%AD%E6%93%87%E6%93%8A%E6%93%8B%E6%93%8D%E6%93%9A%E6%93%AC%E6%93%B4%E6%94%94%E6%94%9D%E6%94%AF%E6%94%B6%E6%94%B9%E6%94%BB%E6%94%BE%E6%95%88%E6%95%A3%E6%95%B4%E6%95%B8%E6%96%87%E6%96%99%E6%96%AF%E6%96%B0%E6%96%B7%E6%96%B9%E6%96%BC%E6%96%BD%E6%97%8B%E6%97%97%E6%97%A9%E6%98%AF%E6%99%82%E6%99%AF%E6%9A%A2%E6%9A%AB%E6%9B%9C%E6%9B%9D%E6%9B%B4%E6%9C%80%E6%9C%83%E6%9C%89%E6%9C%8D%E6%9C%AA%E6%9C%AC%E6%9D%B1%E6%9E%90%E6%9E%B6%E6%9F%A5%E6%A0%B8%E6%A0%B9%E6%A0%BC%E6%A1%88%E6%A2%9D%E6%A5%9A%E6%A5%AD%E6%A6%82%E6%A7%8B%E6%A8%99%E6%A8%A1%E6%A8%A3%E6%A8%B8%E6%A9%9F%E6%AA%A2%E6%AC%8A%E6%AC%A1%E6%AC%B2%E6%AD%A1%E6%AD%A3%E6%AD%A4%E6%AD%A5%E6%AD%B7%E6%AF%8F%E6%B1%82%E6%B1%BA%E6%B3%81%E6%B3%A8%E6%B3%B0%E6%B4%9E%E6%B4%BB%E6%B5%81%E6%B6%B5%E6%B7%B1%E6%B8%85%E6%B8%9B%E6%B8%AC%E6%B8%AF%E6%B9%9B%E6%B9%A7%E6%BB%91%E6%BC%8F%E6%BC%B8%E6%BD%9B%E7%80%8F%E7%81%A3%E7%82%BA%E7%83%88%E7%84%A1%E7%85%A7%E7%86%B1%E7%87%9F%E7%89%87%E7%89%88%E7%89%8C%E7%8B%80%E7%8D%A8%E7%8E%87%E7%8E%BB%E7%8F%BE%E7%90%83%E7%90%86%E7%91%9E%E7%92%83%E7%92%B0%E7%94%A2%E7%94%A8%E7%94%B1%E7%95%8C%E7%95%AB%E7%96%91%E7%99%BC%E7%99%BD%E7%9A%84%E7%9B%88%E7%9B%A1%E7%9B%A3%E7%9B%A4%E7%9B%AE%E7%9B%B4%E7%9B%BE%E7%9C%8B%E7%9C%BE%E7%9E%BB%E7%9F%AD%E7%9F%B3%E7%A1%AC%E7%A2%BA%E7%A4%8E%E7%A4%BA%E7%A4%BE%E7%A7%81%E7%A7%89%E7%A7%91%E7%A7%9F%E7%A7%BB%E7%A8%8B%E7%A8%AE%E7%A9%A9%E7%A9%BF%E7%AA%81%E7%AB%8B%E7%AB%99%E7%AB%AF%E7%AC%A6%E7%AC%AC%E7%AD%89%E7%AE%97%E7%AE%A1%E7%AF%80%E7%AF%84%E7%B2%92%E7%B2%BE%E7%B3%BB%E7%B4%80%E7%B4%84%E7%B4%A2%E7%B4%B0%E7%B5%84%E7%B5%A1%E7%B5%B1%E7%B6%93%E7%B6%A0%E7%B6%AD%E7%B6%B2%E7%B7%9A%E7%B7%A9%E7%B7%B4%E7%B8%AB%E7%B8%AE%E7%B8%B1%E7%B8%BD%E7%BA%8C%E7%BD%AE%E7%BD%B2%E7%BE%A4%E8%80%83%E8%80%95%E8%81%AF%E8%83%8C%E8%83%BD%E8%84%85%E8%87%AA%E8%87%B3%E8%87%B4%E8%88%87%E8%89%A6%E8%89%AF%E8%89%B2%E8%8B%B1%E8%8D%B7%E8%8F%AF%E8%8F%B2%E8%93%8B%E8%97%89%E8%97%8D%E8%98%AD%E8%99%9B%E8%9E%BA%E8%A1%8C%E8%A1%93%E8%A1%A8%E8%A2%AB%E8%A3%9D%E8%A3%A1%E8%A3%BD%E8%A5%BF%E8%A6%81%E8%A6%86%E8%A6%8F%E8%A6%96%E8%A6%BA%E8%A6%BD%E8%A7%80%E8%A7%92%E8%A7%A3%E8%A7%B8%E8%A8%80%E8%A8%82%E8%A8%88%E8%A8%8A%E8%A8%93%E8%A8%AA%E8%A8%AD%E8%A8%B4%E8%A9%95%E8%A9%A2%E8%A9%A6%E8%AA%9E%E8%AA%BF%E8%AB%8B%E8%AB%96%E8%AB%AE%E8%AC%9D%E8%AD%89%E8%AD%98%E8%AD%B0%E8%AD%B7%E8%AE%93%E8%B2%8C%E8%B2%A0%E8%B2%AB%E8%B2%BB%E8%B3%87%E8%B3%93%E8%B3%AA%E8%B3%B4%E8%B3%BD%E8%B5%B0%E8%B5%B7%E8%B6%8A%E8%B6%B3%E8%B7%A8%E8%B7%AF%E8%BA%AB%E8%BB%9F%E8%BC%89%E8%BC%95%E8%BC%AA%E8%BC%B8%E8%BE%A6%E8%BE%A8%E8%BF%85%E8%BF%8E%E8%BF%BD%E9%80%81%E9%80%8F%E9%80%94%E9%80%99%E9%80%9A%E9%80%9F%E9%80%A0%E9%80%A3%E9%80%B2%E9%81%8B%E9%81%8D%E9%81%8E%E9%81%93%E9%81%94%E9%81%9E%E9%81%A9%E9%81%B2%E9%81%B7%E9%81%B8%E9%82%8A%E9%83%A8%E9%83%B5%E9%83%BD%E9%85%8D%E9%87%8C%E9%87%8D%E9%87%8E%E9%87%8F%E9%87%9D%E9%8C%84%E9%8C%AF%E9%8D%B5%E9%96%80%E9%96%8B%E9%96%93%E9%97%9C%E9%98%B2%E9%98%BB%E9%99%8D%E9%99%90%E9%9A%86%E9%9A%8A%E9%9A%99%E9%9A%9B%E9%9A%A8%E9%9A%AA%E9%9B%99%E9%9B%B2%E9%9B%BB%E9%9C%80%E9%9D%88%E9%9D%92%E9%9D%9E%E9%9D%A0%E9%9D%A2%E9%9F%93%E9%A0%81%E9%A0%82%E9%A0%85%E9%A0%90%E9%A0%BB%E9%A1%8C%E9%A1%9E%E9%A1%AF%E9%A2%A8%E9%A6%96%E9%A6%99%E9%A6%AC%E9%A9%97%E9%AA%A8%E9%AB%94%E9%AB%98%E9%AC%86%E9%BA%BC%E9%BB%91%E9%BB%9E%EF%BC%88%EF%BC%89%EF%BC%8C%EF%BC%9A%EF%BC%9B%EF%BD%9C0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%20.%2C%3A%3B%21%3F-%E2%80%93%E2%80%94%C2%B7/%28%29%26%40%25%2B%E2%86%92%E2%86%90%E2%86%93%E2%9C%93%E2%97%8F"></noscript>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-v="e">
+
+<!-- 共用圖示 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="mtc-brand-gradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--support-start)"/><stop offset="50%" stop-color="var(--support-mid)"/><stop offset="100%" stop-color="var(--support-end)"/></linearGradient></defs>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-live" viewBox="0 0 32 32"><rect x="3" y="9" width="18" height="14" rx="2"/><path d="M21 14l8-4v12l-8-4"/><circle cx="9" cy="16" r="2.5"/></symbol>
+  <symbol id="i-net" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 3.5 5 8 5 12s-1 8.5-5 12M16 4c-4 3.5-5 8-5 12s1 8.5 5 12"/></symbol>
+  <symbol id="i-arch" viewBox="0 0 32 32"><path d="M16 4l12 6-12 6-12-6z"/><path d="M4 16l12 6 12-6M4 22l12 6 12-6"/></symbol>
+  <symbol id="i-int" viewBox="0 0 32 32"><rect x="4" y="4" width="9" height="9" rx="1.5"/><rect x="19" y="4" width="9" height="9" rx="1.5"/><rect x="4" y="19" width="9" height="9" rx="1.5"/><rect x="19" y="19" width="9" height="9" rx="1.5"/><path d="M13 8.5h6M8.5 13v6M23.5 13v6M13 23.5h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l3.5 3.5L21 13"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 32 32"><path d="M3 17h6l3-8 5 15 4-11 2 4h6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 32 32"><path d="M18 3L6 18h9l-2 11 13-16h-9z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 32 32"><path d="M5 9h22M5 16h22M5 23h22"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M4.5 9h3.2v11H4.5zM6.1 3.8a1.9 1.9 0 110 3.8 1.9 1.9 0 010-3.8zM10 9h3.1v1.5h.1c.4-.8 1.5-1.7 3.1-1.7 3.3 0 3.9 2.2 3.9 5V20H17v-5.4c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V20H10z"/></symbol>
+</svg>
+
+<!-- ======================= 版型 E 縱深 ======================= -->
+<div class="v ve" id="ve" data-variant="e">
+  <header class="ve-head">
+    <div class="wrap">
+      <a class="brand" href="#ve-top" data-scroll><img src="assets/images/mootech_website_IMG003_brand_logo-h-white.png" alt="MOOTECH" width="189" height="41"></a>
+      <nav class="ve-nav" aria-label="主選單">
+        <a href="#ve-top" data-scroll data-en="Home">首頁</a><a href="#ve-services" data-scroll data-en="Solutions">解決方案</a><a href="#ve-layers" data-scroll data-en="Network Defence">網路防線</a><a href="#ve-global" data-scroll data-en="Global Presence">全球據點</a><a href="#ve-about" data-scroll data-en="About">關於我們</a><a href="#ve-vision" data-scroll data-en="Join Us">加入我們</a><a href="#ve-contact" data-scroll data-en="Contact">聯絡我們</a>
+      </nav>
+      <button class="ve-lang" type="button" aria-label="EN 切換為英文" data-lang-toggle>EN</button>
+      <a class="ve-btn ve-head-cta" href="#ve-contact" data-scroll>預約諮詢</a>
+      <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" data-menu><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <section class="ve-hero has-poster" id="ve-top" data-slide="1" aria-roledescription="carousel" aria-label="首屏輪播">
+    <canvas class="fill" data-art="shield" aria-hidden="true"></canvas>
+    <video class="ve-video s1" autoplay muted loop playsinline preload="none" aria-hidden="true">
+      <source data-src="assets/videos/mootech_website_VID004_video_e-hero.webm?v=7" type="video/webm">
+      <source data-src="assets/videos/mootech_website_VID003_video_e-hero.mp4?v=7" type="video/mp4">
+    </video>
+    <img class="ve-poster s1" src="assets/images/mootech_website_IMG043_video_e-hero-poster-1440.webp" srcset="assets/images/mootech_website_IMG045_video_e-hero-poster-960.webp 960w, assets/images/mootech_website_IMG043_video_e-hero-poster-1440.webp 1440w, assets/images/mootech_website_IMG044_video_e-hero-poster-1920.webp 1920w" sizes="100vw" alt="" decoding="async" fetchpriority="high" width="2000" height="1125">
+    <video class="ve-video ve-v2 s2" muted loop playsinline preload="none" aria-hidden="true" data-ready="1">
+      <source data-src="assets/videos/mootech_website_VID002_video_e-hero-2.webm?v=8" type="video/webm">
+      <source data-src="assets/videos/mootech_website_VID001_video_e-hero-2.mp4?v=8" type="video/mp4">
+    </video>
+    <img class="ve-poster ve-poster2 s2" src="assets/images/mootech_website_IMG041_video_e-hero-2-poster-1440.webp?v=8" srcset="assets/images/mootech_website_IMG042_video_e-hero-2-poster-960.webp?v=8 960w, assets/images/mootech_website_IMG041_video_e-hero-2-poster-1440.webp?v=8 1440w" sizes="100vw" alt="" loading="lazy" decoding="async" width="1280" height="720">
+    <div class="ve-corners" aria-hidden="true">
+      <span class="tl">SIN 1.35°N 103.82°E</span><span class="tr">TPE 25.03°N 121.56°E</span>
+      <span class="bl">SINCE 2016 · IPLC · IP TRANSIT · IPv4 / IPv6</span><span class="br">SCROLL ↓</span>
+    </div>
+    <div class="wrap ve-hwrap">
+      <div class="ve-copy s1" aria-roledescription="slide" aria-label="1 / 2">
+        <span class="ve-kicker">NETWORK SECURITY · DEFENCE IN DEPTH</span>
+        <h1 data-en="Always-on protection,&lt;br&gt;keeping your business &lt;span class=&quot;serif&quot;&gt;online&lt;/span&gt;.">全天候守護，<br>讓業務<span class="serif">持續在線</span>。</h1>
+        <p class="ve-sub">從網路接取、IPLC 國際專線到直播串流，MOOTECH 為企業打造低延遲、不中斷的網路。</p>
+        <div class="ve-query ve-console" data-query>
+          <div class="ve-ctop"><span class="ve-clabel">網路維運主控台</span><span class="ve-demo">示範資料</span></div>
+          <div class="ve-ctabs" role="tablist" aria-label="主控台情境">
+
+            <button type="button" role="tab" aria-selected="true" class="on" data-scn="iplc">國際專線</button>
+            <button type="button" role="tab" aria-selected="false" data-scn="live">直播容錯</button><button type="button" role="tab" aria-selected="false" data-scn="mon">流量監控</button>
+          </div>
+          <pre class="ve-result" aria-live="polite"></pre>
+        </div>
+        <div class="ve-actions"><a class="ve-btn" href="#ve-contact" data-scroll>預約諮詢</a><a class="ve-link" href="#ve-services" data-scroll>查看服務</a></div>
+      </div>
+      <div class="ve-copy ve-copy2 s2" aria-roledescription="slide" aria-label="2 / 2">
+        <span class="ve-kicker">CAREERS · JOIN MOOTECH</span>
+        <h2 class="ve-h1" data-en="Join us in keeping&lt;br&gt;Asia-Pacific &lt;span class=&quot;serif&quot;&gt;connected&lt;/span&gt;.">和我們一起，<br>守護亞太的<span class="serif">連線</span>。</h2>
+        <p class="ve-sub">我們正在尋找熱愛網路與直播技術的夥伴，在新加坡與台灣一起打造低延遲、不中斷的網路。</p>
+        <div class="ve-actions"><a class="ve-btn" href="#ve-contact" data-scroll data-need="加入我們（應徵）">投遞履歷</a><a class="ve-link" href="#ve-services" data-scroll>了解我們的工作</a></div>
+      </div>
+      <div class="ve-dots" role="group" aria-label="切換首屏"><button type="button" class="on" aria-label="1" aria-current="true"><i></i></button><button type="button" aria-label="2"><i></i></button></div>
+    </div>
+  </section>
+
+  <section id="ve-summary" class="ve-band" aria-label="MOOTECH 概況" aria-labelledby="ve-summary-heading">
+    <div class="wrap"><h2 class="ve-band-title" data-en="MOOTECH at a Glance" id="ve-summary-heading">MOOTECH 概況</h2>
+      <div><b>2016</b><span>成立</span></div>
+      <div><b>SEA</b><span>東南亞優化線路</span></div>
+      <div><b>4 IX</b><span>HKIX · MYIX · SGIX · JPIX 對等互聯</span></div>
+      <div><b>v4 · v6</b><span>IPv4 與 IPv6 雙協定</span></div>
+    </div>
+  </section>
+
+  <section class="ve-sec" id="ve-services" aria-labelledby="ve-services-heading">
+    <div class="wrap">
+      <div class="ve-head2"><span class="ve-kicker">SERVICES</span><h2 data-en="Solutions" id="ve-services-heading">解決方案</h2><p>先看服務大綱，點選「查看詳情」展開完整內容。</p></div>
+      <div class="ve-service-overview service-grid"><div class="ve-service-card service-card" id="vs-live"><div class="service-card-art"><div class="ill" data-ill="live" aria-hidden="true"></div></div><div class="service-card-body"><div class="service-card-heading"><h3>直播串流</h3></div><p>即時串流・低延遲・備援容錯</p><a class="service-card-cta" href="#ve-contact" data-scroll>諮詢此方案 →</a></div></div><div class="ve-service-card service-card" id="vs-net"><div class="service-card-art"><div class="ill" data-ill="network" aria-hidden="true"></div></div><div class="service-card-body"><div class="service-card-heading"><h3>網路連線</h3></div><p>網路接取・國際專線・CDN 加速</p><a class="service-card-cta" href="#ve-contact" data-scroll>諮詢此方案 →</a></div></div><div class="ve-service-card service-card" id="vs-lines"><div class="service-card-art"><div class="ill" data-ill="transit" aria-hidden="true"></div></div><div class="service-card-body"><div class="service-card-heading"><h3>線路類型</h3></div><p>IP Transit・IPLC・Security</p><a class="service-card-cta" href="#ve-contact" data-scroll>諮詢此方案 →</a></div></div><div class="ve-service-card service-card" id="vs-opt"><div class="service-card-art"><div class="ill" data-ill="optimise" aria-hidden="true"></div></div><div class="service-card-body"><div class="service-card-heading"><h3>網路架構優化</h3></div><p>架構設計・流量監控・品質優化</p><a class="service-card-cta" href="#ve-contact" data-scroll>諮詢此方案 →</a></div></div><div class="ve-service-card service-card" id="vs-si"><div class="service-card-art"><div class="ill" data-ill="integrate" aria-hidden="true"></div></div><div class="service-card-body"><div class="service-card-heading"><h3>系統整合</h3></div><p>部署遷移・雲端整合・維運支援</p><a class="service-card-cta" href="#ve-contact" data-scroll>諮詢此方案 →</a></div></div><article class="ve-service-card service-card" id="ve-software"><div class="service-card-art"><div class="ill" data-ill="software" role="img" aria-label="軟體開發示意圖"></div></div><div class="service-card-body"><div class="service-card-heading"><h3>軟體開發</h3></div><p>需求規劃・介面設計・功能開發</p><a class="service-card-cta" href="#ve-contact" data-scroll>諮詢此方案 →</a></div></article></div><details class="service-master" id="ve-service-details"><summary><span class="detail-show">查看詳情</span><span class="detail-hide">收合詳情</span><span class="detail-symbol" aria-hidden="true">＋</span></summary><div class="service-full-grid"><article class="service-full-group"><h3>直播串流</h3><dl class="ve-items"><div><dt>即時串流</dt><dd>畫面即時送達觀眾，活動、發表會與賽事都能同步呈現。</dd></div><div><dt>低延遲</dt><dd>縮短從拍攝到觀看的時間差，互動更即時。</dd></div><div><dt>不間斷與容錯</dt><dd>備援線路與容錯機制，讓直播服務不中斷。</dd></div></dl><p class="service-note">* MOOTECH 僅提供串流技術；客戶須自行取得所在地區的合法執照與轉播版權，並遵守當地法規。</p></article><article class="service-full-group"><h3>網路連線</h3><dl class="ve-items"><div><dt>網際網路接取</dt><dd>使用低延遲線路或東南亞區域優化線路，為客戶傳輸受歡迎的應用或內容。</dd></div><div><dt>IPLC 國際私人租用線路</dt><dd>為跨國企業提供國際點對點專線，在總部與全球各地分行之間提供專用、可靠、安全的連接。</dd></div><div><dt>CDN 服務</dt><dd>立即提升網站效能，改善載入時間與安全性、減少頻寬成本並強化內容備援。</dd></div></dl></article><article class="service-full-group"><h3>線路類型</h3><div class="ve-lines"><div class="ve-line"><h4>IP Transit</h4><p class="service-outline">全球覆蓋・IPv4 / IPv6・區域優化</p><ul><li>涵蓋率遍佈全球</li><li>支援 IPv6 與 IPv4</li><li>優良的國際流量線路規劃</li><li>東南亞區域專有的優化線路</li></ul></div><div class="ve-line"><h4>IPLC</h4><p class="service-outline">點對點專線・低延遲・對等互聯</p><ul><li>安全性高的點對點資料傳輸</li><li>兼具高可用性與低延遲</li><li>與 HKIX、MYIX、SGIX、Equinix JPIX 對等互聯</li><li>網際網路交換中心對等互聯</li></ul></div><div class="ve-line"><h4>Security</h4><p class="service-outline">安全防護・可靠服務・彈性擴充</p><ul><li>服務安全性與可靠性</li><li>兼具靈活性與擴展性</li></ul></div></div></article><article class="service-full-group"><h3>網路架構優化</h3><dl class="ve-items"><div><dt>網路配置與品質優化</dt><dd>調整網路配置，提升連線品質。</dd></div><div><dt>網路架構設計</dt><dd>網路架構設計與拓樸圖審核。</dd></div><div><dt>庫存管理</dt><dd>設備庫存管理。</dd></div><div><dt>網路流量監控</dt><dd>網路流量表現分析。</dd></div><div><dt>網路優化</dt><dd>網路優化方案、網路漏洞測試與驗證。</dd></div></dl></article><article class="service-full-group"><h3>系統整合</h3><dl class="ve-items"><div><dt>諮詢服務</dt><dd>IT 系統整合諮詢服務。</dd></div><div><dt>部署與遷移</dt><dd>IT 解決方案的建置與資料遷移。</dd></div><div><dt>客製化需求</dt><dd>客製化測試情境、驗收條件與文件紀錄。</dd></div><div><dt>建置後支援</dt><dd>建置完成後的支援服務。</dd></div><div><dt>雲端與機房整合</dt><dd>整合雲端與在地系統。</dd></div><div><dt>代客操作服務</dt><dd>受過專業訓練的技術人員到場代客操作、安裝，並為您的機房設備排查問題，快速且可靠。</dd></div></dl></article><article class="service-full-group"><h3>軟體開發</h3><dl><div><dt>需求規劃</dt><dd>整理使用情境與功能需求，作為後續規劃方向。</dd></div><div><dt>介面設計</dt><dd>規劃操作流程與畫面示意。</dd></div><div><dt>功能開發</dt><dd>依需求範圍安排開發與測試。</dd></div></dl></article></div></details></div>
+  </section>
+
+  <section class="ve-sec" id="ve-layers" aria-labelledby="ve-layers-heading">
+    <div class="wrap">
+      <img class="ve-bear ve-bear-guard" src="assets/images/mootech_website_IMG015_mascot_bear-shield.webp" alt="" aria-hidden="true" width="571" height="660" loading="lazy" decoding="async">
+      <div class="ve-head2">
+        <span class="ve-kicker">DEFENCE IN DEPTH</span>
+        <h2 data-en="Network Defence" id="ve-layers-heading">網路防線</h2>
+        <p>往下捲動，看流量如何一層一層通過 MOOTECH 的網路：從接取、全球線路、國際專線到維運，最後送達全球觀眾。</p>
+      </div>
+      <div class="ve-depth">
+        <div class="ve-stage" data-active="0"><svg class="ve-diagram" viewBox="0 0 300 440" aria-hidden="true">
+            <path class="ve-route" d="M150 10 V430"/>
+            <g class="ve-layer" data-l="0"><rect x="20" y="60" width="260" height="46" rx="6"/><text x="34" y="88">L1 EDGE</text></g>
+            <g class="ve-layer" data-l="1"><rect x="20" y="150" width="260" height="46" rx="6"/><text x="34" y="178">L2 TRANSIT</text></g>
+            <g class="ve-layer" data-l="2"><rect x="20" y="240" width="260" height="46" rx="6"/><text x="34" y="268">L3 BACKBONE</text></g>
+            <g class="ve-layer" data-l="3"><rect x="20" y="330" width="260" height="46" rx="6"/><text x="34" y="358">L4 OPS</text></g>
+            <g class="ve-out"><path d="M150 400 L60 432 M150 400 L240 432 M150 400 L150 436"/><text x="166" y="420">GLOBAL AUDIENCE</text></g>
+            <circle class="ve-packet" cx="150" cy="0" r="7"/>
+          </svg></div>
+        <div class="ve-steps">
+        <article class="ve-step" data-step="0">
+          <span class="ve-lt"><b>L1</b> EDGE · 接取</span>
+          <h3>網際網路接取與 CDN</h3>
+          <p class="ve-role">流量進入的第一道門。</p>
+          <p>低延遲線路與東南亞區域優化線路，為您傳輸受歡迎的應用與內容；CDN 加快網站載入、降低頻寬成本，並強化內容備援。</p>
+          <figure><div class="ill" data-ill="cdn" role="img" aria-label="網際網路接取與 CDN示意圖"></div></figure>
+          <a href="#ve-contact" data-scroll>諮詢此方案 →</a>
+        </article><article class="ve-step" data-step="1">
+          <span class="ve-lt"><b>L2</b> TRANSIT · 線路</span>
+          <h3>IP Transit 全球線路</h3>
+          <p class="ve-role">把流量送往全球各地。</p>
+          <p>涵蓋全球、支援 IPv4 與 IPv6，並提供東南亞區域專有的優化線路。</p>
+          <figure><div class="ill" data-ill="globe" role="img" aria-label="IP Transit 示意圖"></div></figure>
+          <a href="#ve-contact" data-scroll>諮詢此方案 →</a>
+        </article><article class="ve-step" data-step="2">
+          <span class="ve-lt"><b>L3</b> BACKBONE · 骨幹</span>
+          <h3>IPLC 國際專線</h3>
+          <p class="ve-role">總部與分行之間的專屬通道。</p>
+          <p>國際點對點專線，在總部與全球分行之間提供專用、可靠、安全的連接；兼具高可用性與低延遲，並與 HKIX、MYIX、SGIX、Equinix JPIX 對等互聯。</p>
+          <figure><div class="ill" data-ill="tunnel" role="img" aria-label="IPLC 國際專線示意圖"></div></figure>
+          <a href="#ve-contact" data-scroll>諮詢此方案 →</a>
+        </article><article class="ve-step" data-step="3">
+          <span class="ve-lt"><b>L4</b> OPS · 維運</span>
+          <h3>架構優化與系統整合</h3>
+          <p class="ve-role">讓整套網路持續最佳化。</p>
+          <p>盤點網路使用狀態、負荷量、限制與安全漏洞，提出優化方案；整合雲端與機房環境，並由專業技術人員到場代客操作與排查。</p>
+          <figure><div class="ill" data-ill="ops" role="img" aria-label="架構優化與系統整合示意圖"></div></figure>
+          <a href="#ve-contact" data-scroll>諮詢此方案 →</a>
+        </article><article class="ve-step" data-step="4">
+          <span class="ve-lt"><b>+</b> DELIVERY · 傳遞</span>
+          <h3>直播串流</h3>
+          <p class="ve-role">在同一套防線上，把內容送到全球。</p>
+          <p>隨心所欲地呈現您的內容：即時串流、低延遲畫面，以及不間斷的直播服務與容錯機制。</p>
+          <figure><div class="ill" data-ill="broadcast" role="img" aria-label="直播串流示意圖"></div></figure>
+          <a href="#ve-contact" data-scroll>諮詢此方案 →</a>
+        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ve-sec" id="ve-global" aria-labelledby="ve-global-heading">
+    <div class="wrap">
+      <div class="ve-head2"><span class="ve-kicker">NETWORK</span><h2 data-en="Global Presence" id="ve-global-heading">全球據點</h2><p class="global-intro" data-en="Based in Singapore and Taiwan, serving clients worldwide.">立足新加坡與台灣，服務全球客戶。</p><p>與亞太主要網際網路交換中心對等互聯，並提供東南亞區域優化線路，讓連線穩定、不中斷。</p></div>
+      <div class="ve-global">
+        <div class="ve-mapbox"><div class="imap-box"><canvas class="imap" data-art="interconnect" role="img" aria-label="亞太互連示意圖：新加坡、台灣、香港、東京節點，與泰國、越南、馬來西亞、斯里蘭卡、印度、印尼、韓國、菲律賓之間的連線動畫"></canvas><span class="imap-cap">亞太互連示意圖 · 動畫示意，非即時數據</span><div class="imap-lgd"><span><i class="h"></i>MOOTECH 節點</span><span><i class="u"></i>主要訪客市場（示意）</span><span><i class="n"></i>正常流量</span><span><i class="b"></i>被攔截的可疑流量</span></div></div></div>
+        <div class="ve-loc">
+          <div><span class="ve-kicker">辦公室</span><b>新加坡、台灣</b></div>
+          <div><span class="ve-kicker">對等互聯</span><b>HKIX 香港 · MYIX 吉隆坡<br>SGIX 新加坡 · Equinix JPIX 東京</b></div>
+          <div><span class="ve-kicker">優化線路</span><b>東南亞區域</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ve-sec" id="ve-process" aria-labelledby="ve-process-heading">
+    <div class="wrap">
+      <div class="ve-head2"><span class="ve-kicker">HOW WE WORK</span><h2 data-en="How We Work" id="ve-process-heading">合作流程</h2></div>
+      <ol class="ve-process"><li><span class="ve-lt"><b>01</b></span><h3>需求諮詢</h3><p>了解您的業務目標、現有系統與預算。</p></li><li><span class="ve-lt"><b>02</b></span><h3>架構設計</h3><p>規劃網路與系統架構，選出最適合的解決方案。</p></li><li><span class="ve-lt"><b>03</b></span><h3>部署導入</h3><p>實施核心解決方案，完成系統整合與測試。</p></li><li><span class="ve-lt"><b>04</b></span><h3>維運支援</h3><p>提供專業支援與優化，並依需求擴充加值功能。</p></li></ol>
+    </div>
+  </section>
+
+  <section class="pt pt-e" id="ve-partners" aria-labelledby="ve-partners-heading">
+    <div class="wrap">
+      <div class="pt-head"><span class="pt-k">PARTNERS</span><h2 id="ve-partners-heading">合作夥伴</h2><p>與亞太主要電信營運商、雲端與資安平台及網路設備品牌合作，為您提供穩定的線路與完整的服務。</p></div>
+      <div class="pt-marquee"><ul class="sr"><li>中華電信</li><li>電訊盈科 PCCW</li><li>EASPNet</li><li>SGGS</li><li>AWS</li><li>Cloudflare</li><li>Imperva</li><li>Juniper Networks</li><li>Cisco</li><li>Telstra</li></ul><div class="pt-row"><ul class="pt-logos pt-track" aria-hidden="true"><li><img src="assets/images/mootech_website_IMG017_partners_01-chunghwa-telecom.svg" alt="中華電信" decoding="async"></li><li><img src="assets/images/mootech_website_IMG022_partners_06-pccw.svg" alt="電訊盈科 PCCW" decoding="async"></li><li class="pt-icon"><img src="assets/images/mootech_website_IMG024_partners_08-telstra-mono.svg" alt="" decoding="async"><span class="pt-name">Telstra</span></li><li><img src="assets/images/mootech_website_IMG021_partners_05-easpnet.svg" alt="EASPNet" decoding="async"></li><li><img src="assets/images/mootech_website_IMG023_partners_07-sggs-dark.svg" alt="SGGS" decoding="async"></li><li><img src="assets/images/mootech_website_IMG017_partners_01-chunghwa-telecom.svg" alt="中華電信" decoding="async"></li><li><img src="assets/images/mootech_website_IMG022_partners_06-pccw.svg" alt="電訊盈科 PCCW" decoding="async"></li><li class="pt-icon"><img src="assets/images/mootech_website_IMG024_partners_08-telstra-mono.svg" alt="" decoding="async"><span class="pt-name">Telstra</span></li><li><img src="assets/images/mootech_website_IMG021_partners_05-easpnet.svg" alt="EASPNet" decoding="async"></li><li><img src="assets/images/mootech_website_IMG023_partners_07-sggs-dark.svg" alt="SGGS" decoding="async"></li><li><img src="assets/images/mootech_website_IMG017_partners_01-chunghwa-telecom.svg" alt="中華電信" decoding="async"></li><li><img src="assets/images/mootech_website_IMG022_partners_06-pccw.svg" alt="電訊盈科 PCCW" decoding="async"></li><li class="pt-icon"><img src="assets/images/mootech_website_IMG024_partners_08-telstra-mono.svg" alt="" decoding="async"><span class="pt-name">Telstra</span></li><li><img src="assets/images/mootech_website_IMG021_partners_05-easpnet.svg" alt="EASPNet" decoding="async"></li><li><img src="assets/images/mootech_website_IMG023_partners_07-sggs-dark.svg" alt="SGGS" decoding="async"></li><li><img src="assets/images/mootech_website_IMG017_partners_01-chunghwa-telecom.svg" alt="中華電信" decoding="async"></li><li><img src="assets/images/mootech_website_IMG022_partners_06-pccw.svg" alt="電訊盈科 PCCW" decoding="async"></li><li class="pt-icon"><img src="assets/images/mootech_website_IMG024_partners_08-telstra-mono.svg" alt="" decoding="async"><span class="pt-name">Telstra</span></li><li><img src="assets/images/mootech_website_IMG021_partners_05-easpnet.svg" alt="EASPNet" decoding="async"></li><li><img src="assets/images/mootech_website_IMG023_partners_07-sggs-dark.svg" alt="SGGS" decoding="async"></li></ul></div><div class="pt-row pt-rev"><ul class="pt-logos pt-track" aria-hidden="true"><li><img src="assets/images/mootech_website_IMG026_partners_09-aws.svg" alt="AWS" decoding="async"></li><li><img src="assets/images/mootech_website_IMG027_partners_10-cloudflare.svg" alt="Cloudflare" decoding="async"></li><li><img src="assets/images/mootech_website_IMG028_partners_11-imperva.svg" alt="Imperva" decoding="async"></li><li><img src="assets/images/mootech_website_IMG029_partners_12-juniper-networks.svg" alt="Juniper Networks" decoding="async"></li><li><img src="assets/images/mootech_website_IMG030_partners_13-cisco.svg" alt="Cisco" decoding="async"></li><li><img src="assets/images/mootech_website_IMG026_partners_09-aws.svg" alt="AWS" decoding="async"></li><li><img src="assets/images/mootech_website_IMG027_partners_10-cloudflare.svg" alt="Cloudflare" decoding="async"></li><li><img src="assets/images/mootech_website_IMG028_partners_11-imperva.svg" alt="Imperva" decoding="async"></li><li><img src="assets/images/mootech_website_IMG029_partners_12-juniper-networks.svg" alt="Juniper Networks" decoding="async"></li><li><img src="assets/images/mootech_website_IMG030_partners_13-cisco.svg" alt="Cisco" decoding="async"></li><li><img src="assets/images/mootech_website_IMG026_partners_09-aws.svg" alt="AWS" decoding="async"></li><li><img src="assets/images/mootech_website_IMG027_partners_10-cloudflare.svg" alt="Cloudflare" decoding="async"></li><li><img src="assets/images/mootech_website_IMG028_partners_11-imperva.svg" alt="Imperva" decoding="async"></li><li><img src="assets/images/mootech_website_IMG029_partners_12-juniper-networks.svg" alt="Juniper Networks" decoding="async"></li><li><img src="assets/images/mootech_website_IMG030_partners_13-cisco.svg" alt="Cisco" decoding="async"></li><li><img src="assets/images/mootech_website_IMG026_partners_09-aws.svg" alt="AWS" decoding="async"></li><li><img src="assets/images/mootech_website_IMG027_partners_10-cloudflare.svg" alt="Cloudflare" decoding="async"></li><li><img src="assets/images/mootech_website_IMG028_partners_11-imperva.svg" alt="Imperva" decoding="async"></li><li><img src="assets/images/mootech_website_IMG029_partners_12-juniper-networks.svg" alt="Juniper Networks" decoding="async"></li><li><img src="assets/images/mootech_website_IMG030_partners_13-cisco.svg" alt="Cisco" decoding="async"></li></ul></div></div>
+    </div>
+  </section>
+
+  <section class="ve-sec hr-section" id="ve-about" aria-labelledby="ve-about-heading">
+    <div class="wrap">
+      <div class="hr-head"><span class="hr-kicker">ABOUT US</span><h2 class="hr-h2" id="ve-about-heading">關於我們</h2></div>
+      <div class="hr-about">
+        <div class="hr-card hr-prose">
+          <p>MOOTECH 於 2012 年在新加坡成立總部，2016 年設立台灣分公司，專注為企業打造低延遲、高可用的網路傳輸環境。我們的服務涵蓋企業級連線、國際專線、高併發直播串流，以及量身規劃的網路架構優化與系統整合。</p>
+          <p>我們建置亞洲區域優化線路，並在香港、馬來西亞、新加坡與日本等核心網路交換中心直接對等互聯（Peering）。流量不必繞經多層轉接，路由更短、延遲更低，讓您的關鍵業務隨時保持安全、流暢與穩定。</p>
+        </div>
+        <div class="hr-facts">
+          <div class="hr-card"><b class="hr-emphasis">2012</b><span>成立年份，深耕企業 IT 服務</span></div>
+          <div class="hr-card"><b class="hr-emphasis">六大解決方案</b><span>直播串流、網路連線、國際線路、架構優化、系統整合、軟體開發</span></div>
+          <div class="hr-card"><b class="hr-emphasis">新加坡 · 台灣</b><span>雙據點，服務全球客戶</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="ve-sec hr-section" id="ve-vision" aria-labelledby="ve-vision-heading">
+<div class="wrap"><div class="hr-head"><span class="hr-kicker">VISION · INNOVATION</span><h2 class="hr-h2" data-en="MOOTECH Vision" id="ve-vision-heading">MOOTECH 願景</h2></div><div class="hr-card hr-prose vision-card"><p class="vision-statement" data-en="At MOOTECH, we firmly believe that exceptional network services stem from an extraordinary team. Dedicated to delivering low-latency, uninterrupted digital connectivity for enterprises across the Asia-Pacific region, we offer a cross-border stage spanning Singapore and Taiwan for ambitious talents—empowering you to turn every technological innovation and project delivery into a driving force for the industry.">MOOTECH 始終相信，卓越的網路服務源自於優秀的團隊。我們致力於為亞太企業打造低延遲、零中斷的數位連線體驗，並為渴望突破的你，提供一個橫跨新加坡與台灣的國際級舞台，讓每一次的技術創新與專案落地，都成為推動產業前進的關鍵力量。</p></div></div></section>
+
+  <section class="ve-sec hr-section" id="ve-team" aria-labelledby="ve-team-heading">
+    <div class="wrap">
+      <div class="hr-head"><span class="hr-kicker">ABOUT US</span><h2 class="hr-h2" data-en="Team Culture" id="ve-team-heading">團隊文化</h2></div>
+      <div class="hr-card hr-prose">
+        <p data-en="We are a dynamic, pragmatic team of professionals skilled at solving and maintaining complex IT infrastructure with innovative thinking. Within an environment built on innovation, agility, and inclusivity, every day brings fresh challenges and collaborative brainstorming, with continuous evolution and technical mastery deeply embedded in our team's DNA. Whether you are an Engineer, Project Manager, or Operations specialist, you will stay at the forefront of technology, unleash your full potential, and make an irreplaceable impact by delivering Asia-Pacific backbone networks and large-scale streaming projects through cross-functional teamwork.">我們擁有一支充滿活力且務實的專業團隊，擅長以創新思維解決並維護複雜的 IT 基礎設施。在創新、靈活且包容的氛圍下，每一天都充滿挑戰與腦力激盪，持續進化與技術精進更是深植於團隊 DNA 的核心精神。無論你是工程師、專案管理或維運人才，都能在這裡掌握最前沿的科技脈動、盡情發揮潛能，並透過跨領域協作參與亞太骨幹網路與大型串流專案，展現無可替代的影響力。</p>
+      </div>
+      <div class="vision-carousel" data-vision-carousel role="region" aria-roledescription="carousel" aria-label="團隊生活照片輪播"><div class="vision-slides"><div class="vision-slide" data-vision-slide role="group" aria-label="1 / 3" >
+<div class="vision-copy"><h3 data-en="A bright, open workspace">明亮的辦公空間</h3><p data-en="A bright, open space for focused work and easy everyday conversations.">在明亮、開放的空間裡，保有專注工作的節奏，也讓彼此的交流更自然。</p></div>
+<figure class="vision-photo"><img src="assets/images/mootech_website_IMG179_culture-office.webp?v=web1600" alt="明亮開放的辦公空間、綠色座椅與植栽" width="1600" height="1062" loading="lazy" decoding="async"></figure></div><div class="vision-slide" data-vision-slide role="group" aria-label="2 / 3" hidden>
+<div class="vision-copy"><h3 data-en="Work hard, share good food">大家工作努力辛苦之餘，也是要吃吃喝喝</h3><p data-en="Make time for a good meal together. Team gatherings and everyday conversations help us connect and recharge.">認真工作的日子，也要留點時間一起好好吃飯。透過聚餐與日常交流，分享生活，補充能量。</p></div>
+<figure class="vision-photo"><img src="assets/images/mootech_website_IMG173_culture-dining.webp" alt="團隊一起聚餐分享美食" width="900" height="500" loading="lazy" decoding="async"></figure></div><div class="vision-slide" data-vision-slide role="group" aria-label="3 / 3" hidden>
+<div class="vision-copy"><h3 data-en="Share knowledge, grow together">知識分享與共同成長</h3><p data-en="Exchange ideas and experience, solve problems together, and turn every conversation into shared growth.">把經驗與想法拿出來交流，一起討論、解決問題，讓每一次分享都成為共同成長的養分。</p></div>
+<figure class="vision-photo"><img src="assets/images/mootech_website_IMG174_culture-learning.webp" alt="團隊共同討論網路架構與分享知識" width="900" height="506" loading="lazy" decoding="async"></figure></div></div>
+
+<div class="vision-controls"><button type="button" data-vision-prev aria-label="上一個主題"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button type="button" data-vision-next aria-label="下一個主題"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
+    </div>
+  </section>
+
+  <section class="ve-sec hr-section" id="ve-join" aria-labelledby="ve-join-heading">
+    <div class="wrap">
+      <div class="hr-head"><span class="hr-kicker">WHY JOIN · TEAM</span><h2 class="hr-h2" data-en="Why Join MOOTECH" id="ve-join-heading">為什麼加入 MOOTECH</h2></div>
+      <div class="hr-joingrid"><div class="hr-card hr-joincard"><div class="vp-scene"><picture><img src="assets/images/mootech_website_IMG152_e-team.webp?v=webp1" alt="" width="640" height="640" loading="lazy" decoding="async"></picture></div><h3 data-en="Together we go further">一起，我們可以走得更長更遠</h3><span class="en" data-en=" ">Team Collaboration</span></div><div class="hr-card hr-joincard"><div class="vp-scene"><picture><img src="assets/images/mootech_website_IMG153_e-ideas.webp?v=webp1" alt="" width="640" height="640" loading="lazy" decoding="async"></picture></div><h3 data-en="We share knowledge openly">知識分享絕不藏私</h3><span class="en" data-en=" ">Brainstorming Ideas</span></div><div class="hr-card hr-joincard"><div class="vp-scene"><picture><img src="assets/images/mootech_website_IMG154_e-learning.webp?v=webp1" alt="" width="640" height="640" loading="lazy" decoding="async"></picture></div><h3 data-en="Always on the latest tech">嶄新技術在線掌握</h3><span class="en" data-en=" ">Learning New Technologies</span></div><div class="hr-card hr-joincard"><div class="vp-scene"><picture><img src="assets/images/mootech_website_IMG155_e-workspace.webp?v=webp1" alt="" width="640" height="640" loading="lazy" decoding="async"></picture></div><h3 data-en="A bright, open workspace">明亮開放寬敞的辦公環境</h3><span class="en" data-en=" ">Conducive Environment</span></div><div class="hr-card hr-joincard"><div class="vp-scene"><picture><img src="assets/images/mootech_website_IMG156_e-coffee.webp?v=webp1" alt="" width="640" height="640" loading="lazy" decoding="async"></picture></div><h3 data-en="Good food, great company">美食當前，減肥都是明天的事</h3><span class="en" data-en=" ">Team Bonding</span></div><div class="hr-card hr-joincard"><div class="vp-scene"><picture><img src="assets/images/mootech_website_IMG157_e-fitness.webp?v=webp1" alt="" width="640" height="640" loading="lazy" decoding="async"></picture></div><h3 data-en="Work hard, stay healthy">要打拼也要健康，跟著 Mootech 動吃動</h3><span class="en" data-en=" ">Promote A Healthy Lifestyle</span></div></div>
+    </div>
+  </section>
+
+  <section class="ve-sec hr-section" id="ve-welfare" aria-labelledby="ve-welfare-heading">
+    <div class="wrap">
+      <div class="hr-head"><span class="hr-kicker">WELFARE · BENEFITS</span><h2 class="hr-h2" data-en="Employee Benefits" id="ve-welfare-heading">員工福利</h2><p data-en="Everything you want to know about working here.">關於你想知道的，我們都準備好了。</p></div>
+      <div class="hr-welfaregrid">
+        <div class="hr-card"><b class="hr-emphasis" data-en="Healthcare">健康第一大禮包</b><p data-en="Annual full health checks, supplement subsidies and comprehensive group insurance.">每年度全方位健檢、保健食品補助，以及保障多多的團體保險。</p></div>
+        <div class="hr-card"><b class="hr-emphasis" data-en="Annual Leave">優於勞基法的休假</b><p data-en="Annual leave above the labor-law minimum, plus 3 days of fully-paid sick leave.">特別休假日數優於勞基法，另有 3 天全薪病假，讓你安心休息。</p></div>
+        <div class="hr-card"><b class="hr-emphasis" data-en="Learning and Development">進修補助</b><p data-en="The company invests in you — learn and grow.">公司幫你投資你自己，進修學習無負擔，持續精進專業能力。</p></div>
+        <div class="hr-card"><b class="hr-emphasis" data-en="Flexibility & Culture">彈性與團隊生活</b><p data-en="Enjoy flexible working hours, team meals and tea breaks, company events, and local or overseas retreats.">彈性上下班、不定期聚餐與下午茶，還有團隊活動與國內外員工旅遊。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ve-sec hr-section hr-recruit" id="ve-careers" aria-labelledby="ve-careers-title">
+    <div class="wrap">
+      <div class="hr-head"><span class="hr-kicker">CAREERS</span><h2 class="hr-h2" id="ve-careers-title" data-en="Join Us">加入我們</h2></div>
+      <div class="hr-banner">
+        <img class="hr-banner-image" src="assets/images/mootech_website_IMG160_e-banner-wide.webp?v=wide1" alt="" width="1800" height="400" loading="lazy" decoding="async">
+        <div class="hr-banner-copy">
+          <h3 data-en="Give yourself an opportunity">給自己一個機會</h3>
+          <p data-en="Unlock your potential. Shape your future.">解鎖自己，成就未來</p>
+        </div>
+      </div>
+      <div class="career-jobs" role="group" aria-label="招募職缺" data-jobs><a class="career-role" data-recruit href="https://www.104.com.tw/company/1a2x6bjqez?jobsource=index_s_ac" target="_blank" rel="noopener"><h3 data-en="Infrastructure Engineer">基礎架構工程師</h3></a><a class="career-role" data-recruit href="https://www.104.com.tw/company/1a2x6bjqez?jobsource=index_s_ac" target="_blank" rel="noopener"><h3 data-en="NOC/DevOps">維運工程師</h3></a><a class="career-role" data-recruit href="https://www.104.com.tw/company/1a2x6bjqez?jobsource=index_s_ac" target="_blank" rel="noopener"><h3 data-en="Software Developer">軟體開發工程師</h3></a><a class="career-role" data-recruit href="https://www.104.com.tw/company/1a2x6bjqez?jobsource=index_s_ac" target="_blank" rel="noopener"><h3 data-en="Technical Project Manager">技術專案經理</h3></a></div>
+    </div>
+  </section>
+
+  <section class="ve-sec" id="ve-contact" aria-labelledby="ve-contact-heading">
+    <div class="wrap ve-contact">
+      <div class="ve-head2"><span class="ve-kicker">CONTACT</span><h2 id="ve-contact-heading">聯絡我們</h2><p>告訴我們您的需求，工程團隊會盡快回覆。</p>
+        <dl class="ve-info"><div><dt>電子郵件</dt><dd><a href="mailto:contact@mootech.asia">contact@mootech.asia</a></dd></div><div><dt>地點</dt><dd>新加坡 · 台灣</dd></div><div><dt>加入我們</dt><dd><a data-recruit href="https://www.104.com.tw/company/1a2x6bjqez?jobsource=index_s_ac" target="_blank" rel="noopener" data-en="View jobs">查看職缺</a></dd></div></dl>
+        <img class="ve-bear ve-bear-wave" src="assets/images/mootech_website_IMG014_mascot_bear-heart.webp" alt="" aria-hidden="true" width="460" height="483" loading="lazy" decoding="async">
+      </div>
+      <form class="ve-form" data-form>
+          <label for="e-company">公司名稱（選填）<input id="e-company" name="company" type="text" autocomplete="organization" maxlength="200"></label>
+          <label for="e-name">聯絡人<input id="e-name" name="name" type="text" required autocomplete="name" maxlength="100"></label>
+          <label for="e-email">電子郵件<input id="e-email" name="email" type="email" required autocomplete="email"></label>
+          <label for="e-phone">聯絡電話（選填）<input id="e-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+          <label for="e-message">簡單描述需求（選填）<textarea id="e-message" name="message" rows="4" maxlength="5000"></textarea></label>
+          <div class="full row"><div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="dark"></div><button class="ve-btn" type="submit">送出需求</button><span class="form-note" role="status"></span></div>
+        </form>
+    </div>
+  </section>
+
+  <footer class="ve-foot">
+    <div class="wrap"><span class="brand"><img src="assets/images/mootech_website_IMG003_brand_logo-h-white.png" alt="MOOTECH" width="189" height="41" loading="lazy"></span><span class="foot-legal"><span>Mootech Pte. Ltd.</span><span>© 2026 版權所有</span></span></div>
+  </footer>
+</div>
+
+<div class="mtc pre" id="mt-chat">
+  <div class="mtc-call" id="mtc-call" role="button" tabindex="0">
+    <div class="mtc-service-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 18v-4a10 10 0 0 1 20 0v4"/><rect x="4" y="15" width="5" height="10" rx="2"/><rect x="23" y="15" width="5" height="10" rx="2"/><path d="M25 25c0 3-4 4-9 4"/></svg></div><div class="mtc-mascot mtc-cam" data-mascot-src="assets/images/mootech_website_IMG008_chat_bear-cam.webp"></div><div class="mtc-shade"></div>
+    <div class="mtc-top"><b id="mtc-cname"></b><span><i></i><em id="mtc-cstat" style="font-style:normal"></em></span></div>
+    <button type="button" class="mtc-min" id="mtc-min"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+    <div class="mtc-btns"><span class="mtc-accept" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span></div>
+    <div class="mtc-holo" aria-hidden="true"></div><div class="mtc-conn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-1.5 2.5-4 2.5h-2"/></svg><b>Connecting…</b><i></i></div>
+  </div>
+  <button type="button" class="mtc-fab" id="mtc-fab"><span class="mtc-service-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 18v-4a10 10 0 0 1 20 0v4"/><rect x="4" y="15" width="5" height="10" rx="2"/><rect x="23" y="15" width="5" height="10" rx="2"/><path d="M25 25c0 3-4 4-9 4"/></svg></span><span class="mtc-mascot mtc-face" data-mascot-src="assets/images/mootech_website_IMG007_chat_bear-avatar.webp"></span><i></i><span class="mtc-pill" id="mtc-pill">00:00</span></button>
+  <div class="mtc-panel" role="dialog" aria-modal="false" aria-labelledby="mtc-name" id="mtc-panel">
+    <div class="mtc-video">
+      <div class="mtc-service-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 18v-4a10 10 0 0 1 20 0v4"/><rect x="4" y="15" width="5" height="10" rx="2"/><rect x="23" y="15" width="5" height="10" rx="2"/><path d="M25 25c0 3-4 4-9 4"/></svg></div><div class="mtc-mascot mtc-cam" data-mascot-src="assets/images/mootech_website_IMG008_chat_bear-cam.webp"></div>
+      <div class="mtc-vtop"><div><b id="mtc-name"></b><span id="mtc-timer"></span></div><div class="mtc-vr"><span class="mtc-badge"><i></i><em id="mtc-live" style="font-style:normal"></em></span><button type="button" class="mtc-top-min" id="mtc-top-min"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button></div></div>
+      <div class="mtc-ctls"><button type="button" class="mtc-ctl" id="mtc-mic" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" class="mtc-end" id="mtc-end"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9c-3.2 0-6.1.9-8.4 2.5-.8.5-1 1.6-.5 2.4l1 1.5c.5.7 1.4 1 2.2.6l2.2-1c.6-.3 1-.9 1-1.6v-1.3a12 12 0 0 1 5 0v1.3c0 .7.4 1.3 1 1.6l2.2 1c.8.4 1.7.1 2.2-.6l1-1.5c.5-.8.3-1.9-.5-2.4A14.8 14.8 0 0 0 12 9z"/></svg></button><button type="button" class="mtc-ctl" id="mtc-hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    </div>
+    <div class="mtc-log" id="mtc-log" aria-live="polite"></div>
+    <div class="mtc-foot"><span id="mtc-note"></span><button type="button" id="mtc-restart"></button></div>
+  </div>
+</div>
+  <a class="site-top-btn" href="#ve-top" data-scroll aria-label="回到頂端" data-top-btn><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script src="script.js"></script>
+</body>
+</html>

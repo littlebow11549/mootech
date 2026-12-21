@@ -1,0 +1,12 @@
+en/
+downloads/
+mootech-assets.zip
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+d/
+
+# tools/publish-design.py 的發佈用副本
+dist/
