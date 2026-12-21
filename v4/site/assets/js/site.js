@@ -30,10 +30,15 @@
   var CI_STREAK = 4;
   var USER = { name: 'meqomcao', balance: 1284500, points: '0.00', turnover: '16,517.41', card: '**** **** **** 1234' };
   var GAMES = [
-    { id: 'g02', name: "Lion's Crown", n: '02', img: IMG + 'games/cms_v7_IMG1314_game-cover-02.webp', cat: 'slot', rtp: '96.5' },
+    { id: 'g01', name: 'Lucky Carrot Bank', n: '01', img: IMG + 'games/cms_v7_IMG1313_game-cover-01.webp', cat: 'slot', rtp: '96.7' },
     { id: 'g04', name: 'Diamond Vault', n: '04', img: IMG + 'games/cms_v7_IMG1316_game-cover-04.webp', cat: 'slot', rtp: '96.2' },
-    { id: 'g05', name: 'Golden Pharaoh', n: '05', img: IMG + 'games/cms_v7_IMG1315_game-cover-03.webp', cat: 'slot', rtp: '97.1' },
+    { id: 'g03', name: 'Safari Rush', n: '05', img: IMG + 'games/cms_v7_IMG1317_game-cover-05.webp', cat: 'slot', rtp: '96.3' },
     { id: 'g06', name: 'Royal Roulette', n: '06', img: IMG + 'games/cms_v7_IMG1318_game-cover-06.webp', cat: 'slot', rtp: '96.0' },
+    { id: 'g07', name: 'Cosmic Cascade', n: '07', img: IMG + 'games/cms_v7_IMG1319_game-cover-07.webp', cat: 'slot', rtp: '96.9' },
+    { id: 'g05', name: 'Golden Pharaoh', n: '05', img: IMG + 'games/cms_v7_IMG1315_game-cover-03.webp', cat: 'slot', rtp: '97.1' },
+    { id: 'g08', name: 'Neon Reels', n: '08', img: IMG + 'games/cms_v7_IMG1320_game-cover-08.webp', cat: 'slot', rtp: '96.1' },
+    { id: 'g13', name: 'Treasure Hunt', n: '09', img: IMG + 'games/cms_v7_IMG1321_game-cover-09.webp', cat: 'slot', rtp: '95.9' },
+    { id: 'g02', name: "Lion's Crown", n: '02', img: IMG + 'games/cms_v7_IMG1314_game-cover-02.webp', cat: 'slot', rtp: '96.5' },
     { id: 'g09', name: 'Wild Harvest', n: '09', img: IMG + 'games/cms_v7_IMG1322_game-cover-10.webp', cat: 'slot', rtp: '95.8' },
     { id: 'g10', name: 'Grand Roulette', n: '10', img: IMG + 'games/cms_v7_IMG1371_game-cover-grand-roulette.webp', cat: 'live', rtp: '97.3' },
     { id: 'g11', name: 'Ace Table', n: '11', img: IMG + 'games/cms_v7_IMG1323_game-cover-11.webp', cat: 'live', rtp: '98.6' },
@@ -775,7 +780,7 @@
   var homeState = { sport: 'hot', picks: null, checked: false };
 
   /* 首頁 v6 區塊（撲克、特色、評價、合作廠商）與公告彈窗；文案沿用 v6，品牌改 Bet100 */
-  var TUBI_COVER = { '02': 1314, '04': 1316, '06': 1318, '10': 1322, '11': 1323, '12': 1324 };
+  var TUBI_COVER = { '01': 1313, '02': 1314, '04': 1316, '05': 1317, '06': 1318, '07': 1319, '08': 1320, '09': 1321, '10': 1322, '11': 1323, '12': 1324 };
   var COVER_OK = Object.keys(TUBI_COVER);
   function coverN(n) { var k = TUBI_COVER[n] ? n : COVER_OK[Number(n) % COVER_OK.length]; return IMG + 'games/cms_v7_IMG' + TUBI_COVER[k] + '_game-cover-' + k + '.webp'; }
   var POKER = [['poker.p1', '02'], ['poker.p2', '04'], ['poker.p3', '06'], ['poker.p4', '10'], ['poker.p5', '11'], ['poker.p6', '12']];
@@ -946,7 +951,7 @@
     if (!again) { homeExtras(); initPopup(); }
     var rail = $('[data-hot-rail]');
     if (rail) {
-      var draw = function () { rail.innerHTML = GAMES.filter(function (g) { return !g.mock; }).map(function (g) { return gameCard(g); }).join(''); };
+      var draw = function () { rail.innerHTML = GAMES.filter(function (g) { return !g.mock; }).slice(0, 8).map(function (g) { return gameCard(g); }).join(''); };
       draw();
       if (!again) bindGames(rail, draw);
     }

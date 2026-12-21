@@ -29,6 +29,7 @@
 | 6 | 依 Claude 定稿的新版 guideline 重做四張進站公告圖，四圖合計一項，累積滿 10 個修改一起發 | ④美術＋②套版 | `art/v4-announcements-jackpot` | 已發布（使用者 2026-12-21「推上正式」） |
 | 7 | A11 首頁八個分類圖示重做，先審熱門、捕魚兩張 | ④美術 | `art/v4-announcements-jackpot` | 使用者暫緩，本批先保留原圖示 |
 | 8 | 綠色skin不適合目前版面。再設計一組更適合的 → 翡翠換成藍寶 sapphire | ①設計系統 | 本分支 | 已發布 |
+| 9 | 把新封面套到 v4 正式頁面（Lucky Carrot Bank、Safari Rush、Cosmic Cascade、Neon Reels、Treasure Hunt） | ②版面 | 本分支 | 已發布 |
 
 ### 本批另含 v4.1 延續項
 
