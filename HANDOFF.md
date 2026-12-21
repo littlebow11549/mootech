@@ -3,6 +3,10 @@
 
 # cms_system — Codex／Claude 交接
 
+## A9 非 icon 補件
+
+[逐項盤點、原單 29 項及交付範圍](docs/art-requests/v7-a9-tubi-mascot-icons.md#原單-29-項盤點)。從已發布的 `23fb33ff` 與 A11 暫緩紀錄接續，工作分支 `art/v4-a9-non-icon`。原單已有 7 套遊戲封面和 2 套空態，另有 2 個分類 icon 的樣稿在 PR #71。這輪補五張封面及連線錯誤插畫。Treasure Hunt 在兩個既有 lab 設計頁可實看，其餘用途以 v4 元件校樣驗收，尚待對應遊戲與斷線狀態接入。十四個 icon 保留原狀。總監終審六張通過；⑥核對 12 個新檔、19 項交付包及兩個 lab 頁共三處 Treasure Hunt 引用。前台遊戲目錄維持原資料。本分支待使用者審圖。
+
 ## v4.2 候選 · 獎池、F6、F10 與 A11 分類代表樣
 
 分支 `art/v4-announcements-jackpot`，需求基準 `ca4a8f44`，美術依 [新版 guideline](docs/modules/v7-redesign/DESIGN_SYSTEM_V71.md)。使用者已核可的獎池 IMG1453 已接入候選首頁。F6 包含五個遊戲頁的搜尋／收藏、八個頁面的紀錄篩選。F10 把捕魚列表的八款 SVG 佔位改成八款專畫封面，保留 50 筆原有順序與八槽輪替。詳細分工與素材在 [F6／F10 工單](docs/art-requests/v7-a9-tubi-mascot-icons.md#v4-新版-guideline-延續工單--f6-與-f10)。

@@ -1392,6 +1392,18 @@
 | IMG1584 | A11 首頁分類代表樣・捕魚 192 px 交付圖（runtime） | [v4/site/assets/images/icons/cms_v7_IMG1584_icon-fishing-192.webp](../v4/site/assets/images/icons/cms_v7_IMG1584_icon-fishing-192.webp) | 192×192；透明 | 標準前綴編號 |
 | IMG1590 | A11 首頁分類代表樣・熱門原稿（source） | [v4/source/images/icons/cms_v7_IMG1590_icon-hot.png](../v4/source/images/icons/cms_v7_IMG1590_icon-hot.png) | 1024×1024；透明 | 標準前綴編號 |
 | IMG1594 | A11 首頁分類代表樣・捕魚原稿（source） | [v4/source/images/icons/cms_v7_IMG1594_icon-fishing.png](../v4/source/images/icons/cms_v7_IMG1594_icon-fishing.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1301 | A9 遊戲封面・Lucky Carrot Bank原稿（source） | [v4/source/images/games/cms_v7_IMG1301_game-cover-01.png](../v4/source/images/games/cms_v7_IMG1301_game-cover-01.png) | 1024×1365；不透明 | 標準前綴編號 |
+| IMG1305 | A9 遊戲封面・Safari Rush原稿（source） | [v4/source/images/games/cms_v7_IMG1305_game-cover-05.png](../v4/source/images/games/cms_v7_IMG1305_game-cover-05.png) | 1024×1365；不透明 | 標準前綴編號 |
+| IMG1307 | A9 遊戲封面・Cosmic Cascade原稿（source） | [v4/source/images/games/cms_v7_IMG1307_game-cover-07.png](../v4/source/images/games/cms_v7_IMG1307_game-cover-07.png) | 1024×1365；不透明 | 標準前綴編號 |
+| IMG1308 | A9 遊戲封面・Neon Reels原稿（source） | [v4/source/images/games/cms_v7_IMG1308_game-cover-08.png](../v4/source/images/games/cms_v7_IMG1308_game-cover-08.png) | 1024×1365；不透明 | 標準前綴編號 |
+| IMG1309 | A9 遊戲封面・Treasure Hunt原稿（source） | [v4/source/images/games/cms_v7_IMG1309_game-cover-09.png](../v4/source/images/games/cms_v7_IMG1309_game-cover-09.png) | 1024×1365；不透明 | 標準前綴編號 |
+| IMG1313 | A9 遊戲封面・Lucky Carrot Bank網頁交付圖（runtime） | [v4/site/assets/images/games/cms_v7_IMG1313_game-cover-01.webp](../v4/site/assets/images/games/cms_v7_IMG1313_game-cover-01.webp) | 480×640；不透明 | 標準前綴編號 |
+| IMG1317 | A9 遊戲封面・Safari Rush網頁交付圖（runtime） | [v4/site/assets/images/games/cms_v7_IMG1317_game-cover-05.webp](../v4/site/assets/images/games/cms_v7_IMG1317_game-cover-05.webp) | 480×640；不透明 | 標準前綴編號 |
+| IMG1319 | A9 遊戲封面・Cosmic Cascade網頁交付圖（runtime） | [v4/site/assets/images/games/cms_v7_IMG1319_game-cover-07.webp](../v4/site/assets/images/games/cms_v7_IMG1319_game-cover-07.webp) | 480×640；不透明 | 標準前綴編號 |
+| IMG1320 | A9 遊戲封面・Neon Reels網頁交付圖（runtime） | [v4/site/assets/images/games/cms_v7_IMG1320_game-cover-08.webp](../v4/site/assets/images/games/cms_v7_IMG1320_game-cover-08.webp) | 480×640；不透明 | 標準前綴編號 |
+| IMG1321 | A9 遊戲封面・Treasure Hunt網頁交付圖（runtime） | [v4/site/assets/images/games/cms_v7_IMG1321_game-cover-09.webp](../v4/site/assets/images/games/cms_v7_IMG1321_game-cover-09.webp) | 480×640；不透明 | 標準前綴編號 |
+| IMG1363 | A9 連線錯誤・通訊接頭原稿（source） | [v4/source/images/empty/cms_v7_IMG1363_empty-offline.png](../v4/source/images/empty/cms_v7_IMG1363_empty-offline.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1366 | A9 連線錯誤・通訊接頭網頁交付圖（runtime） | [v4/site/assets/images/empty/cms_v7_IMG1366_empty-offline-400.webp](../v4/site/assets/images/empty/cms_v7_IMG1366_empty-offline-400.webp) | 400×400；透明 | 標準前綴編號 |
 
 ## 背景音樂
 

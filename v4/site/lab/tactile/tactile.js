@@ -110,7 +110,7 @@
     { name: "Lion's Crown", img: '1236_game-cover-02' },
     { name: 'Golden Voyage', img: '1238_game-cover-04' },
     { name: 'Golden Pharaoh', img: '1239_game-cover-05' },
-    { name: 'Treasure Hunt', img: '1240_game-cover-06' },
+    { name: 'Treasure Hunt', img: '1321_game-cover-09' },
     { name: 'Wild Harvest', img: '1243_game-cover-09' },
     { name: 'Royal Roulette', img: '1244_game-cover-10' },
     { name: 'Blackjack Gold', img: '1245_game-cover-11' },

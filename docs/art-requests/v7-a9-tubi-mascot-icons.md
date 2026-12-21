@@ -1,6 +1,6 @@
 # A9 兔比全站吉祥物：遊戲封面、分類圖示、功能圖示、空狀態
 
-- 狀態：**首批兩張封面原稿已交，總監審過，待使用者驗收。其餘三張代表樣另列。**
+- 狀態：**最新進度見文末「原單 29 項盤點」。首批收件記錄保留作沿革。**
 - 生圖提示詞：[v7-prompt-pack.md](v7-prompt-pack.md)（2026-12-15 起，封面與分類圖示依此生圖；舊版金色雕刻風格作廢）
 - 負責：GPT 美術製作（2026-12-14）
 - 依據：v7 方向 A「深色產品型」首頁設計稿 `v4/site/lab/app/`；角色依據 [兔比設定](../../brand/moo-rabbit/README.md)、[素面背心四視圖](https://github.com/mootech-asia/cms_system/blob/1ac9b4d/brand/moo-rabbit/01_character/turnaround-sheet.png)、[性格與表演](../../brand/moo-rabbit/01_character/personality.md)；交付規則見 [GPT 接手指南](../GPT_TAKEOVER.md)
@@ -213,3 +213,31 @@ Grand Roulette 是更名後獨立於 Royal Roulette 的遊戲，使用另配的�
 | F6 找不到遊戲 | IMG1362／1365，透明 PNG／WebP | 兔比拿放大鏡找星圖。熱門、電子、真人、捕魚、小遊戲五頁，搜尋與空收藏保留各自的文案與操作。 |
 | F6 沒有紀錄 | IMG1361／1364，沿用已審稿 | 空白航行日誌。投注、帳戶、儲值、提款紀錄、提款明細、商城紀錄、損益報表及推薦好友共用篩選元件。空態插畫顯示 160 px。 |
 | F10 捕魚分類 | IMG1601–1608 原稿、IMG1611–1618 WebP | 前八款依序為深海獵手、黃金礁岩、風暴潮汐、巨獸來襲、珊瑚秘寶、深淵霸主、海神之怒、冰封漁場。50 款沿用既有八槽輪替。逐張核對 3:4 卡面、遊戲名稱、收藏及翻頁。 |
+
+## 原單 29 項盤點
+
+基準為 `main@23fb33ff`，另核對 A9 樣稿分支、素材清單、v4 正式及 lab 的引用。F10 的八張捕魚封面與 Grand Roulette 另立編號。A11 為另一張已暫緩的單。
+
+| 原單範圍 | 開工時的實際狀態 | 本輪處理 |
+|---|---|---|
+| 遊戲封面 12 | 7 套已有原稿和 WebP（02、03、04、06、10、11、12），正式介面依現行遊戲名稱使用 | 補 01 Lucky Carrot Bank、05 Safari Rush、07 Cosmic Cascade、08 Neon Reels、09 Treasure Hunt |
+| 空狀態 3 | 沒有紀錄與找不到遊戲已發布，IMG1361／1364、1362／1365 | 補連線錯誤／維護 IMG1363／1366 |
+| 分類 icon 8 | 熱門、真人的漂流宇宙稿在 `art/v7-a9-remaining-samples` 有原稿及 96／192 交付檔；熱門另有早期退回稿。電子、體育、捕魚、小遊戲、優惠、活動未見完整 A9 交付 | 暫緩全部八款 |
+| 功能 icon 6 | 商城單抽、十連抽、VIP ×50、每日簽到、VIP 權益、推薦中心未見 A9 原稿與對應 WebP 成套交付 | 暫緩全部六款 |
+
+總監指派④ design_scope 處理 01／05／07，④ event_art 處理 08／09，中央承辦 1363 及②套版；⑥ sample_qa 獨立複核。製作分支 `art/v4-a9-non-icon`。使用官方素面背心四視圖與既有遊戲封面作 GPT 生圖參考，依 48／160 px 圖槽的設計規格及 PNG／WebP 交付契約核對角色、主要道具、標題暗區與透明邊緣。
+
+v4 正式遊戲資料尚無這五個同名原創遊戲。Treasure Hunt 對應 lab/app 的遊戲卡和大獎表，以及 lab/tactile 的遊戲卡；真人列表的 Gonzo’s Treasure Hunt 保留原封面。其餘四封面以 v4 遊戲卡版型校樣。連線錯誤以 160 px 空態面板校樣，正式前台尚無對應的離線或維護流程。
+
+### 本輪交付（待使用者確認）
+
+| 用途 | 原稿 | 網頁用圖 |
+|---|---|---|
+| Lucky Carrot Bank | [IMG1301](../../v4/source/images/games/cms_v7_IMG1301_game-cover-01.png) | [IMG1313](../../v4/site/assets/images/games/cms_v7_IMG1313_game-cover-01.webp) |
+| Safari Rush | [IMG1305](../../v4/source/images/games/cms_v7_IMG1305_game-cover-05.png) | [IMG1317](../../v4/site/assets/images/games/cms_v7_IMG1317_game-cover-05.webp) |
+| Cosmic Cascade | [IMG1307](../../v4/source/images/games/cms_v7_IMG1307_game-cover-07.png) | [IMG1319](../../v4/site/assets/images/games/cms_v7_IMG1319_game-cover-07.webp) |
+| Neon Reels | [IMG1308](../../v4/source/images/games/cms_v7_IMG1308_game-cover-08.png) | [IMG1320](../../v4/site/assets/images/games/cms_v7_IMG1320_game-cover-08.webp) |
+| Treasure Hunt | [IMG1309](../../v4/source/images/games/cms_v7_IMG1309_game-cover-09.png) | [IMG1321](../../v4/site/assets/images/games/cms_v7_IMG1321_game-cover-09.webp) |
+| 連線錯誤／維護 | [IMG1363](../../v4/source/images/empty/cms_v7_IMG1363_empty-offline.png) | [IMG1366](../../v4/site/assets/images/empty/cms_v7_IMG1366_empty-offline-400.webp) |
+
+總監已審五張封面的手機與桌機卡面、原單十二張同列，以及離線插畫的 160 px 校樣。非 icon 美術共 15／15 套已備：12 張封面、3 張空態。
