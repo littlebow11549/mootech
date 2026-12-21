@@ -1,6 +1,6 @@
-# A12｜v4 補齊：付款圖示、VIP 徽章、頁首插畫（17 張）
+# A12｜v4 補齊：付款圖示、VIP 徽章、頁首插畫（14 張）
 
-- 狀態：首批三張代表樣已交，待使用者確認。負責：GPT／④美術（2026-12-21）。
+- 狀態：使用者已核可銀行卡、VIP 3 和每日簽到頁首。第二批 11 張已交總監與⑥複核，待使用者驗收。負責：GPT／④美術（2026-12-21）。
 - 來源：使用者 2026-12-21「把該補的補上」；盤點見 HANDOFF 同日紀錄。
 - 生圖一律交 GPT（④美術）。風格聖經、兔比鎖定、禁止清單照 [v7-prompt-pack.md](v7-prompt-pack.md) 第三～五節。
 - 不含 A11 分類圖示與 A9 功能圖示（使用者暫緩）。
@@ -47,7 +47,7 @@
 
 ## 接單紀錄
 
-原單標示 17 張，三表有編號者合計 14 張（4＋5＋5）。首批 3 張以外另有 11 張列明用途，差額 3 張待補用途、編號及規格。
+原單標示 17 張，三表有編號者合計 14 張（4＋5＋5）。使用者核可首批 3 張並指定續做其餘 11 張，依此結案範圍修正表頭。
 
 基準 `4a31bb1a`。總監核派④在 `art/v4-a12-fill-gaps` 製作，design_scope 承辦銀行卡、中央承辦 VIP 3、event_art 承辦簽到頁首。依 3D 美術製作流程比對造型、材質和視覺大小，使用 GPT 生圖、PNG／WebP 輸出、Chromium 三套外觀試排。先交總監審圖，再由⑥ sample_qa 核對交付檔和使用尺寸。
 
@@ -57,7 +57,7 @@
 |---|---|---|
 | 銀行卡 | IMG1620／1630／1640 | 儲值通道 A 原為 36 px，另檢視工單指定的 48 px。 |
 | VIP 3 | IMG1652／1662／1672 | 帳戶頁原為 72 px，另檢視 48／96 px；右側欄以 1920 px 視窗確認實際 48 px。 |
-| 每日簽到 | IMG1680／1690 | 現有 check-in.html 僅有標題及返回按鈕。校樣以 5:2 橫幅放入原頁首，文字留在左 55%。 |
+| 每日簽到 | IMG1680／1690 | 首批製作時 check-in.html 僅有標題及返回按鈕。校樣以 5:2 橫幅放入原頁首，文字留在左 55%。 |
 
 校樣在本機 Chromium 套用候選圖，保留正式站原有入口。②收件後需依最終定稿確認通道圖示和帳戶徽章尺寸，並將頁首接進頁面。
 
@@ -73,3 +73,31 @@
 | A12 VIP 3 金框紫晶 192 px 交付圖 | [IMG1672](../../v4/site/assets/images/vip/cms_v7_IMG1672_vip-tier-3-192.webp) | 192×192 | 12,626 |
 | A12 每日簽到頁首 原稿 | [IMG1680](../../v4/source/images/headers/cms_v7_IMG1680_header-checkin.png) | 1600×640 | 1,085,261 |
 | A12 每日簽到頁首 1200 px 交付圖 | [IMG1690](../../v4/site/assets/images/headers/cms_v7_IMG1690_header-checkin-1200.webp) | 1200×480 | 59,946 |
+
+
+## 第二批 11 張
+
+使用者確認依表列 14 項製作。分支 `art/v4-a12-fill-gaps` 同步 `94261764` 的頁面。總監核派④ design_scope 做三款付款圖示、中央做 VIP 1／2／4／5、event_art 做推薦、安全、關於、體育四頁首。依 3D 美術製作流程核對核可稿、輪廓及縮小實效，使用 GPT 生圖，付款和徽章輸出透明 WebP，頁首輸出不透明 WebP，三外觀以實際元件試排，交總監與⑥獨立複核。
+
+### 第二批交付檔案
+
+| 用途 | PNG 原稿 | WebP 96 或 1200 px | WebP 192 px |
+|---|---|---|---|
+| 電子錢包 | [IMG1621](../../v4/source/images/payment/cms_v7_IMG1621_pay-ewallet.png) | [IMG1631](../../v4/site/assets/images/payment/cms_v7_IMG1631_pay-ewallet-96.webp) | [IMG1641](../../v4/site/assets/images/payment/cms_v7_IMG1641_pay-ewallet-192.webp) |
+| 加密支付 | [IMG1622](../../v4/source/images/payment/cms_v7_IMG1622_pay-crypto.png) | [IMG1632](../../v4/site/assets/images/payment/cms_v7_IMG1632_pay-crypto-96.webp) | [IMG1642](../../v4/site/assets/images/payment/cms_v7_IMG1642_pay-crypto-192.webp) |
+| 信用卡 | [IMG1623](../../v4/source/images/payment/cms_v7_IMG1623_pay-card.png) | [IMG1633](../../v4/site/assets/images/payment/cms_v7_IMG1633_pay-card-96.webp) | [IMG1643](../../v4/site/assets/images/payment/cms_v7_IMG1643_pay-card-192.webp) |
+| VIP 1 銅框琥珀 | [IMG1650](../../v4/source/images/vip/cms_v7_IMG1650_vip-tier-1.png) | [IMG1660](../../v4/site/assets/images/vip/cms_v7_IMG1660_vip-tier-1-96.webp) | [IMG1670](../../v4/site/assets/images/vip/cms_v7_IMG1670_vip-tier-1-192.webp) |
+| VIP 2 銀框藍寶 | [IMG1651](../../v4/source/images/vip/cms_v7_IMG1651_vip-tier-2.png) | [IMG1661](../../v4/site/assets/images/vip/cms_v7_IMG1661_vip-tier-2-96.webp) | [IMG1671](../../v4/site/assets/images/vip/cms_v7_IMG1671_vip-tier-2-192.webp) |
+| VIP 4 白金框祖母綠 | [IMG1653](../../v4/source/images/vip/cms_v7_IMG1653_vip-tier-4.png) | [IMG1663](../../v4/site/assets/images/vip/cms_v7_IMG1663_vip-tier-4-96.webp) | [IMG1673](../../v4/site/assets/images/vip/cms_v7_IMG1673_vip-tier-4-192.webp) |
+| VIP 5 星光框鑽石 | [IMG1654](../../v4/source/images/vip/cms_v7_IMG1654_vip-tier-5.png) | [IMG1664](../../v4/site/assets/images/vip/cms_v7_IMG1664_vip-tier-5-96.webp) | [IMG1674](../../v4/site/assets/images/vip/cms_v7_IMG1674_vip-tier-5-192.webp) |
+| 推薦中心頁首 | [IMG1681](../../v4/source/images/headers/cms_v7_IMG1681_header-referral.png) | [IMG1691](../../v4/site/assets/images/headers/cms_v7_IMG1691_header-referral-1200.webp) | — |
+| 安全中心頁首 | [IMG1682](../../v4/source/images/headers/cms_v7_IMG1682_header-security.png) | [IMG1692](../../v4/site/assets/images/headers/cms_v7_IMG1692_header-security-1200.webp) | — |
+| 關於我們頁首 | [IMG1683](../../v4/source/images/headers/cms_v7_IMG1683_header-about.png) | [IMG1693](../../v4/site/assets/images/headers/cms_v7_IMG1693_header-about-1200.webp) | — |
+| 體育頁首 | [IMG1684](../../v4/source/images/headers/cms_v7_IMG1684_header-sport.png) | [IMG1694](../../v4/site/assets/images/headers/cms_v7_IMG1694_header-sport-1200.webp) | — |
+
+### ② 接圖注意
+
+- 儲值頁目前是銀行卡、LinePay、USDT-TRC20、USDT-ERC20。最後兩個共用電路幣。信用卡雙卡只放在標為「樣稿」的校樣中，保留實際支付通道和順序。對照 36 與 48 px。
+- 帳戶徽章現為 72 px，另試 96 px。右側欄以 1920 px 視窗檢視 48 px，階級沿用現行資料。
+- 五頁已有 `PAGE_ART` 圖槽。本機校樣清除佔位圖的 `data-fit` 和行內定位，桌機圖層等高、寬度自動（上限 100%）、靠右置中，圖層左緣至 48% 由透明漸顯，文案不超過 55%。手機首圖高 176 px、等比填滿靠右，底部 22 px 淡出，圖下接標題。換圖時一併檢查耳尖、足球和標題，避免沿用佔位圖裁切。
+- 本批只交付素材與本機 Chromium 校樣，未修改正式頁面、支付配置或發布佇列。A9／A11 暫緩項維持原狀。

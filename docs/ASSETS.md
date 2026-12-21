@@ -1412,6 +1412,35 @@
 | IMG1672 | A12 VIP 3 金框紫晶 192 px 交付圖（runtime） | [v4/site/assets/images/vip/cms_v7_IMG1672_vip-tier-3-192.webp](../v4/site/assets/images/vip/cms_v7_IMG1672_vip-tier-3-192.webp) | 192×192；透明 | 標準前綴編號 |
 | IMG1680 | A12 每日簽到頁首 原稿（source） | [v4/source/images/headers/cms_v7_IMG1680_header-checkin.png](../v4/source/images/headers/cms_v7_IMG1680_header-checkin.png) | 1600×640；不透明 | 標準前綴編號 |
 | IMG1690 | A12 每日簽到頁首 1200 px 交付圖（runtime） | [v4/site/assets/images/headers/cms_v7_IMG1690_header-checkin-1200.webp](../v4/site/assets/images/headers/cms_v7_IMG1690_header-checkin-1200.webp) | 1200×480；不透明 | 標準前綴編號 |
+| IMG1621 | A12 電子錢包 原稿（source） | [v4/source/images/payment/cms_v7_IMG1621_pay-ewallet.png](../v4/source/images/payment/cms_v7_IMG1621_pay-ewallet.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1631 | A12 電子錢包 96 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1631_pay-ewallet-96.webp](../v4/site/assets/images/payment/cms_v7_IMG1631_pay-ewallet-96.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1641 | A12 電子錢包 192 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1641_pay-ewallet-192.webp](../v4/site/assets/images/payment/cms_v7_IMG1641_pay-ewallet-192.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1622 | A12 加密支付 原稿（source） | [v4/source/images/payment/cms_v7_IMG1622_pay-crypto.png](../v4/source/images/payment/cms_v7_IMG1622_pay-crypto.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1632 | A12 加密支付 96 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1632_pay-crypto-96.webp](../v4/site/assets/images/payment/cms_v7_IMG1632_pay-crypto-96.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1642 | A12 加密支付 192 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1642_pay-crypto-192.webp](../v4/site/assets/images/payment/cms_v7_IMG1642_pay-crypto-192.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1623 | A12 信用卡 原稿（source） | [v4/source/images/payment/cms_v7_IMG1623_pay-card.png](../v4/source/images/payment/cms_v7_IMG1623_pay-card.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1633 | A12 信用卡 96 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1633_pay-card-96.webp](../v4/site/assets/images/payment/cms_v7_IMG1633_pay-card-96.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1643 | A12 信用卡 192 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1643_pay-card-192.webp](../v4/site/assets/images/payment/cms_v7_IMG1643_pay-card-192.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1650 | A12 VIP 1 銅框琥珀 原稿（source） | [v4/source/images/vip/cms_v7_IMG1650_vip-tier-1.png](../v4/source/images/vip/cms_v7_IMG1650_vip-tier-1.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1660 | A12 VIP 1 銅框琥珀 96 px 交付圖（runtime） | [v4/site/assets/images/vip/cms_v7_IMG1660_vip-tier-1-96.webp](../v4/site/assets/images/vip/cms_v7_IMG1660_vip-tier-1-96.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1670 | A12 VIP 1 銅框琥珀 192 px 交付圖（runtime） | [v4/site/assets/images/vip/cms_v7_IMG1670_vip-tier-1-192.webp](../v4/site/assets/images/vip/cms_v7_IMG1670_vip-tier-1-192.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1651 | A12 VIP 2 銀框藍寶 原稿（source） | [v4/source/images/vip/cms_v7_IMG1651_vip-tier-2.png](../v4/source/images/vip/cms_v7_IMG1651_vip-tier-2.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1661 | A12 VIP 2 銀框藍寶 96 px 交付圖（runtime） | [v4/site/assets/images/vip/cms_v7_IMG1661_vip-tier-2-96.webp](../v4/site/assets/images/vip/cms_v7_IMG1661_vip-tier-2-96.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1671 | A12 VIP 2 銀框藍寶 192 px 交付圖（runtime） | [v4/site/assets/images/vip/cms_v7_IMG1671_vip-tier-2-192.webp](../v4/site/assets/images/vip/cms_v7_IMG1671_vip-tier-2-192.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1653 | A12 VIP 4 白金框祖母綠 原稿（source） | [v4/source/images/vip/cms_v7_IMG1653_vip-tier-4.png](../v4/source/images/vip/cms_v7_IMG1653_vip-tier-4.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1663 | A12 VIP 4 白金框祖母綠 96 px 交付圖（runtime） | [v4/site/assets/images/vip/cms_v7_IMG1663_vip-tier-4-96.webp](../v4/site/assets/images/vip/cms_v7_IMG1663_vip-tier-4-96.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1673 | A12 VIP 4 白金框祖母綠 192 px 交付圖（runtime） | [v4/site/assets/images/vip/cms_v7_IMG1673_vip-tier-4-192.webp](../v4/site/assets/images/vip/cms_v7_IMG1673_vip-tier-4-192.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1654 | A12 VIP 5 星光框鑽石 原稿（source） | [v4/source/images/vip/cms_v7_IMG1654_vip-tier-5.png](../v4/source/images/vip/cms_v7_IMG1654_vip-tier-5.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1664 | A12 VIP 5 星光框鑽石 96 px 交付圖（runtime） | [v4/site/assets/images/vip/cms_v7_IMG1664_vip-tier-5-96.webp](../v4/site/assets/images/vip/cms_v7_IMG1664_vip-tier-5-96.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1674 | A12 VIP 5 星光框鑽石 192 px 交付圖（runtime） | [v4/site/assets/images/vip/cms_v7_IMG1674_vip-tier-5-192.webp](../v4/site/assets/images/vip/cms_v7_IMG1674_vip-tier-5-192.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1681 | A12 推薦中心頁首 原稿（source） | [v4/source/images/headers/cms_v7_IMG1681_header-referral.png](../v4/source/images/headers/cms_v7_IMG1681_header-referral.png) | 1600×640；不透明 | 標準前綴編號 |
+| IMG1691 | A12 推薦中心頁首 1200 px 交付圖（runtime） | [v4/site/assets/images/headers/cms_v7_IMG1691_header-referral-1200.webp](../v4/site/assets/images/headers/cms_v7_IMG1691_header-referral-1200.webp) | 1200×480；不透明 | 標準前綴編號 |
+| IMG1682 | A12 安全中心頁首 原稿（source） | [v4/source/images/headers/cms_v7_IMG1682_header-security.png](../v4/source/images/headers/cms_v7_IMG1682_header-security.png) | 1600×640；不透明 | 標準前綴編號 |
+| IMG1692 | A12 安全中心頁首 1200 px 交付圖（runtime） | [v4/site/assets/images/headers/cms_v7_IMG1692_header-security-1200.webp](../v4/site/assets/images/headers/cms_v7_IMG1692_header-security-1200.webp) | 1200×480；不透明 | 標準前綴編號 |
+| IMG1683 | A12 關於我們頁首 原稿（source） | [v4/source/images/headers/cms_v7_IMG1683_header-about.png](../v4/source/images/headers/cms_v7_IMG1683_header-about.png) | 1600×640；不透明 | 標準前綴編號 |
+| IMG1693 | A12 關於我們頁首 1200 px 交付圖（runtime） | [v4/site/assets/images/headers/cms_v7_IMG1693_header-about-1200.webp](../v4/site/assets/images/headers/cms_v7_IMG1693_header-about-1200.webp) | 1200×480；不透明 | 標準前綴編號 |
+| IMG1684 | A12 體育頁首 原稿（source） | [v4/source/images/headers/cms_v7_IMG1684_header-sport.png](../v4/source/images/headers/cms_v7_IMG1684_header-sport.png) | 1600×640；不透明 | 標準前綴編號 |
+| IMG1694 | A12 體育頁首 1200 px 交付圖（runtime） | [v4/site/assets/images/headers/cms_v7_IMG1694_header-sport-1200.webp](../v4/site/assets/images/headers/cms_v7_IMG1694_header-sport-1200.webp) | 1200×480；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 
