@@ -576,3 +576,7 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 
 使用者：「每個頁面都要用每個設計去套用」。`unavailable.html` 新增到 v1.5/site、v2/site（手機 UA 轉 v2/site-mobile/unavailable.html）、v2/site-mobile、v3/site、v3/site-mobile、archived-design-01～03/site，各版用自己的面板、按鈕、token 與客服入口（v1.5 為 `WIN15.showCustomerServiceModal`，已加入匯出；v2/site 為 Telegram 連結；v2m／封存區為 `data-cs-open`；v3 為 `data-action="open-cs"`）。四語字串加到各版字典（v1.5 只有 zh／ko／en）。v3 的 `.grid` 會覆蓋 Tailwind 的 grid，所以 v3 兩版改用 `ap-panel`／`btn` 加 token 行內樣式。v2、v3、archived 01～03 studio 頁面清單已加入。⑥ 本機 Chromium：各版 3 個 skin（v1.5 無 skin）× 390／1440（手機版只看 390）截圖、ko／th 390 無溢出、客服鈕與回到大廳實測、console 0、studio 6 套載入無錯誤。未驗證：實機手機 UA 轉址、Safari。
 
+### 2026-12-21｜阻擋頁改為擋 IP 用的獨立整頁
+
+使用者：「這個設計應該是整個頁面」「可能用途是擋ip」「總之是一整個頁面」。9 個 `unavailable.html`（v4、v1.5、v2 site／site-mobile、v3 site／site-mobile、archived-design-01～03）改為獨立頁：只載入該版 CSS，不載入外框與 site.js（不會跳進站廣告），頁內小腳本依各版語系鍵套四語並加上 `i18n-ready`（各版 CSS 在此 class 出現前隱藏 body），依各版 skin 鍵套外觀（v2/site 另換 themes/*.css）。內容：品牌 logo、圖示（v4 用 IMG1365 兔比）、「存取受限」、This page is no longer available、IP／地區受限說明、Telegram（win10096cs）與 Email（support@bet100.gg）。撤回上一版加進各版字典的 gone.* 與 v1.5 的 showCustomerServiceModal 匯出。v2/site 的 main.css 未分層，會蓋過 Tailwind 的 h1／img／a 樣式，該頁相關 utility 加 `!`。⑥ 本機 Chromium：各版 3 skin（v1.5 無 skin）× 390／1440（手機版只看 390）、ko／th、console 0、無溢出、無導覽元素。未驗證：Safari、實機、真正的 IP 封鎖接線（需伺服器或 CDN 規則把被擋流量導到此頁）。
+

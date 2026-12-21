@@ -356,11 +356,6 @@
   // ---- i18n dictionaries (ported verbatim from composables/useLocale.ts zh/en) ----
   var I18N = {
     "zh": {
-      "gone.badge": "頁面已停用",
-      "gone.title": "此頁面已無法使用",
-      "gone.body": "這個頁面已下架或暫停開放。請回到大廳繼續瀏覽，如有疑問請聯絡客服。",
-      "gone.home": "回到大廳",
-      "gone.support": "聯絡客服",
       "mall.nav": "商城",
       "mall.subtitle": "購買抽獎次數，開啟你的幸運抽獎。單次購買數量越多，額外獎勵越豐厚。",
       "mall.remainingDraws": "剩餘抽獎次數",
@@ -480,11 +475,6 @@
       "promotion.dontRemindToday": "今天不再提醒"
     },
     "en": {
-      "gone.badge": "Unavailable",
-      "gone.title": "This page is no longer available",
-      "gone.body": "This page has been removed or is temporarily closed. Head back to the lobby to keep browsing, or contact support if you have any questions.",
-      "gone.home": "Back to Lobby",
-      "gone.support": "Contact Support",
       "mall.nav": "Mall",
       "mall.subtitle": "Buy draws and start your lucky draw. The more you buy at once, the richer the extra rewards.",
       "mall.remainingDraws": "Remaining Draws",
@@ -604,11 +594,6 @@
       "promotion.dontRemindToday": "Don't remind me again today"
     },
     "ko": {
-      "gone.badge": "이용 불가",
-      "gone.title": "이 페이지는 더 이상 이용할 수 없습니다",
-      "gone.body": "이 페이지는 삭제되었거나 일시적으로 닫혔습니다. 로비로 돌아가 계속 둘러보시고, 궁금한 점은 고객센터에 문의해 주세요.",
-      "gone.home": "로비로 돌아가기",
-      "gone.support": "고객센터 문의",
       "mall.nav": "상점",
       "mall.subtitle": "뽑기 횟수를 구매하고 행운의 뽑기를 시작하세요. 한 번에 많이 구매할수록 추가 보상이 커집니다.",
       "mall.remainingDraws": "남은 뽑기 횟수",
@@ -728,11 +713,6 @@
       "promotion.dontRemindToday": "오늘 다시 알리지 않기"
     },
     "th": {
-      "gone.badge": "ไม่พร้อมใช้งาน",
-      "gone.title": "หน้านี้ไม่สามารถใช้งานได้อีกต่อไป",
-      "gone.body": "หน้านี้ถูกนำออกหรือปิดให้บริการชั่วคราว กลับไปที่ล็อบบี้เพื่อเลือกดูต่อ หรือติดต่อฝ่ายบริการลูกค้าหากมีข้อสงสัย",
-      "gone.home": "กลับสู่ล็อบบี้",
-      "gone.support": "ติดต่อฝ่ายบริการลูกค้า",
       "mall.nav": "ร้านค้า",
       "mall.subtitle": "ซื้อสิทธิ์ลุ้นรางวัลแล้วเริ่มลุ้นรางวัล ยิ่งซื้อครั้งละมาก ยิ่งได้รางวัลพิเศษมากขึ้น",
       "mall.remainingDraws": "จำนวนลุ้นที่เหลือ",

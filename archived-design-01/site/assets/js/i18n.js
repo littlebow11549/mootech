@@ -534,11 +534,6 @@
     'promo.title12': { zh: '月月抽豪禮大獎', en: 'Monthly Grand Prize Draw', ko: '매달 명품 대상 추첨', th: 'ชิงโชคของรางวัลใหญ่ประจำเดือน' },
     'promo.desc12': { zh: '每月投注達標自動獲得抽獎券，最高可抽最新款旗艦手機。', en: 'Reach the monthly betting target to automatically receive a raffle ticket, top prize is the latest flagship phone.', ko: '매월 베팅 목표를 달성하면 자동으로 응모권을 받으며, 최고 상품은 최신 플래그십 스마트폰입니다.', th: 'เดิมพันครบเป้าประจำเดือนรับใบชิงโชคอัตโนมัติ รางวัลใหญ่สุดคือสมาร์ทโฟนเรือธงรุ่นล่าสุด' },
 
-    'gone.badge': { zh: '頁面已停用', en: 'Unavailable', ko: '이용 불가', th: 'ไม่พร้อมใช้งาน' },
-    'gone.title': { zh: '此頁面已無法使用', en: 'This page is no longer available', ko: '이 페이지는 더 이상 이용할 수 없습니다', th: 'หน้านี้ไม่สามารถใช้งานได้อีกต่อไป' },
-    'gone.body': { zh: '這個頁面已下架或暫停開放。請回到大廳繼續瀏覽，如有疑問請聯絡客服。', en: 'This page has been removed or is temporarily closed. Head back to the lobby to keep browsing, or contact support if you have any questions.', ko: '이 페이지는 삭제되었거나 일시적으로 닫혔습니다. 로비로 돌아가 계속 둘러보시고, 궁금한 점은 고객센터에 문의해 주세요.', th: 'หน้านี้ถูกนำออกหรือปิดให้บริการชั่วคราว กลับไปที่ล็อบบี้เพื่อเลือกดูต่อ หรือติดต่อฝ่ายบริการลูกค้าหากมีข้อสงสัย' },
-    'gone.home': { zh: '回到大廳', en: 'Back to Lobby', ko: '로비로 돌아가기', th: 'กลับสู่ล็อบบี้' },
-    'gone.support': { zh: '聯絡客服', en: 'Contact Support', ko: '고객센터 문의', th: 'ติดต่อฝ่ายบริการลูกค้า' },
     'about.title': { zh: '關於我們', en: 'About Us', ko: '회사 소개', th: 'เกี่ยวกับเรา' },
     'about.tabSupport': { zh: '客服', en: 'Support', ko: '고객센터', th: 'ฝ่ายบริการลูกค้า' },
     'about.tabNotice': { zh: '公告', en: 'Notice', ko: '공지', th: 'ประกาศ' },
