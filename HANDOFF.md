@@ -580,3 +580,7 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 
 使用者：「這個設計應該是整個頁面」「可能用途是擋ip」「總之是一整個頁面」。9 個 `unavailable.html`（v4、v1.5、v2 site／site-mobile、v3 site／site-mobile、archived-design-01～03）改為獨立頁：只載入該版 CSS，不載入外框與 site.js（不會跳進站廣告），頁內小腳本依各版語系鍵套四語並加上 `i18n-ready`（各版 CSS 在此 class 出現前隱藏 body），依各版 skin 鍵套外觀（v2/site 另換 themes/*.css）。內容：品牌 logo、圖示（v4 用 IMG1365 兔比）、「存取受限」、This page is no longer available、IP／地區受限說明、Telegram（win10096cs）與 Email（support@bet100.gg）。撤回上一版加進各版字典的 gone.* 與 v1.5 的 showCustomerServiceModal 匯出。v2/site 的 main.css 未分層，會蓋過 Tailwind 的 h1／img／a 樣式，該頁相關 utility 加 `!`。⑥ 本機 Chromium：各版 3 skin（v1.5 無 skin）× 390／1440（手機版只看 390）、ko／th、console 0、無溢出、無導覽元素。未驗證：Safari、實機、真正的 IP 封鎖接線（需伺服器或 CDN 規則把被擋流量導到此頁）。
 
+### 2026-12-21｜阻擋頁精簡為英韓雙語
+
+使用者圈出 logo 與客服按鈕「不要」「紅框移除」，再指示「文字用英文＋韓文」「那句刪掉」。9 個 `unavailable.html` 只留圖示（v4 兔比）、Access restricted · 접속 제한、英韓標題與英韓一句說明；移除語系腳本（不再跟語系切換），韓文 `word-break: keep-all`。⑥ 本機 44 情境（各版 3 skin × 390／1440）console 0、無溢出、無連結與 logo。
+
