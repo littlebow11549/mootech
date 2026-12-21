@@ -584,3 +584,7 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 
 使用者圈出 logo 與客服按鈕「不要」「紅框移除」，再指示「文字用英文＋韓文」「那句刪掉」。9 個 `unavailable.html` 只留圖示（v4 兔比）、Access restricted · 접속 제한、英韓標題與英韓一句說明；移除語系腳本（不再跟語系切換），韓文 `word-break: keep-all`。⑥ 本機 44 情境（各版 3 skin × 390／1440）console 0、無溢出、無連結與 logo。
 
+### 2026-12-21｜設計改動備份到 littlebow11549/mootech（待使用者建 repo）
+
+使用者：「把目前在jkson的每一個工作專案 都合併進去littlebow11549 專案寫mootech」「未來只要有改動設計。11549那邊也要備份一份」。已確認範圍為 mootech-asia 四個 repo，做法為一個私有 repo、每專案一個子資料夾並保留歷史。阻擋：本 session 的 GitHub 身分是 JKson188，無法在個人帳號 littlebow11549 底下建 repo（orgs API 404）。下一步：使用者用 littlebow11549 建空的私有 repo `mootech` 並授權 Claude GitHub App，之後以 add_repo 接上、git subtree 匯入四個 repo（cms_system 本機為淺複本、.git 約 2.6 GB，匯入前需取得完整歷史），再依 CLAUDE.md 新規則每次設計改動同步。
+

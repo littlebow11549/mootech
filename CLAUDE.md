@@ -157,6 +157,7 @@ localStorage 為同源同步（不受資料夾路徑影響），改動路徑時�
   不得因任務內容（英文素材、截圖英文字串等）切回英文回覆。commit message 內文
   可用英文聚焦動機，但對話說明仍須中文。
 - 分支：直接於 `main` 開發（除非另有指示）。
+- **設計改動同步備份到 littlebow11549（使用者 2026-12-21 指示「未來只要有改動設計。11549那邊也要備份一份」）**：mootech-asia 四個 repo（cms_system、mootech_website、bo_system、Informatica-Administrator）合併成 `littlebow11549/mootech`（私有，每個 repo 一個子資料夾並保留歷史）。每次設計改動推上 main 後，同一批改動也同步到該 repo 對應資料夾，回報時附同步的 commit。該 repo 由使用者以 littlebow11549 建立並授權給本 session 前，標「備份待接」。
 - **改好就推上正式（2026-12-17 使用者指示「之後不用問了。改好就推上去」，取代下一條的批次發布）**：每項修改完成並驗證後直接推 `main` 並確認部署，不再詢問、不再累積；仍登錄於 docs/RELEASE_QUEUE.md 作紀錄。
 - **（已停用）版本批次發布（2026-12-15）**：新需求預設不立即上正式。完成並驗證後先在工作分支累積，
   逐項登錄在 [docs/RELEASE_QUEUE.md](docs/RELEASE_QUEUE.md)；累積滿 10 項修改就排定發布下一版，整批經
