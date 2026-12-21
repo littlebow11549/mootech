@@ -1366,6 +1366,32 @@
 | IMG1566 | A10 每日簽到網頁交付圖（runtime） | [v4/site/assets/images/announcements/cms_v7_IMG1566_announcement-checkin.webp](../v4/site/assets/images/announcements/cms_v7_IMG1566_announcement-checkin.webp) | 1280×832；不透明 | 標準前綴編號 |
 | IMG1567 | A10 流水返水網頁交付圖（runtime） | [v4/site/assets/images/announcements/cms_v7_IMG1567_announcement-cashback.webp](../v4/site/assets/images/announcements/cms_v7_IMG1567_announcement-cashback.webp) | 1280×832；不透明 | 標準前綴編號 |
 | IMG1568 | A10 免費旋轉網頁交付圖（runtime） | [v4/site/assets/images/announcements/cms_v7_IMG1568_announcement-spins.webp](../v4/site/assets/images/announcements/cms_v7_IMG1568_announcement-spins.webp) | 1280×832；不透明 | 標準前綴編號 |
+| IMG1361 | F6 沒有紀錄・空白航行日誌原稿（source） | [v4/source/images/empty/cms_v7_IMG1361_empty-no-records.png](../v4/source/images/empty/cms_v7_IMG1361_empty-no-records.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1362 | F6 找不到遊戲・放大鏡查星圖原稿（source） | [v4/source/images/empty/cms_v7_IMG1362_empty-no-results.png](../v4/source/images/empty/cms_v7_IMG1362_empty-no-results.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1364 | F6 沒有紀錄・空白航行日誌網頁交付圖（runtime） | [v4/site/assets/images/empty/cms_v7_IMG1364_empty-no-records-400.webp](../v4/site/assets/images/empty/cms_v7_IMG1364_empty-no-records-400.webp) | 400×400；透明 | 標準前綴編號 |
+| IMG1365 | F6 找不到遊戲・放大鏡查星圖網頁交付圖（runtime） | [v4/site/assets/images/empty/cms_v7_IMG1365_empty-no-results-400.webp](../v4/site/assets/images/empty/cms_v7_IMG1365_empty-no-results-400.webp) | 400×400；透明 | 標準前綴編號 |
+| IMG1601 | F10 捕魚封面・深海獵手原稿（source） | [v4/source/images/games/cms_v7_IMG1601_fish-cover-01.png](../v4/source/images/games/cms_v7_IMG1601_fish-cover-01.png) | 1024×1365；不透明 | 標準前綴編號 |
+| IMG1602 | F10 捕魚封面・黃金礁岩原稿（source） | [v4/source/images/games/cms_v7_IMG1602_fish-cover-02.png](../v4/source/images/games/cms_v7_IMG1602_fish-cover-02.png) | 1024×1365；不透明 | 標準前綴編號 |
+| IMG1603 | F10 捕魚封面・風暴潮汐原稿（source） | [v4/source/images/games/cms_v7_IMG1603_fish-cover-03.png](../v4/source/images/games/cms_v7_IMG1603_fish-cover-03.png) | 1024×1365；不透明 | 標準前綴編號 |
+| IMG1604 | F10 捕魚封面・巨獸來襲原稿（source） | [v4/source/images/games/cms_v7_IMG1604_fish-cover-04.png](../v4/source/images/games/cms_v7_IMG1604_fish-cover-04.png) | 1024×1365；不透明 | 標準前綴編號 |
+| IMG1605 | F10 捕魚封面・珊瑚秘寶原稿（source） | [v4/source/images/games/cms_v7_IMG1605_fish-cover-05.png](../v4/source/images/games/cms_v7_IMG1605_fish-cover-05.png) | 1024×1365；不透明 | 標準前綴編號 |
+| IMG1606 | F10 捕魚封面・深淵霸主原稿（source） | [v4/source/images/games/cms_v7_IMG1606_fish-cover-06.png](../v4/source/images/games/cms_v7_IMG1606_fish-cover-06.png) | 1024×1365；不透明 | 標準前綴編號 |
+| IMG1607 | F10 捕魚封面・海神之怒原稿（source） | [v4/source/images/games/cms_v7_IMG1607_fish-cover-07.png](../v4/source/images/games/cms_v7_IMG1607_fish-cover-07.png) | 1024×1365；不透明 | 標準前綴編號 |
+| IMG1608 | F10 捕魚封面・冰封漁場原稿（source） | [v4/source/images/games/cms_v7_IMG1608_fish-cover-08.png](../v4/source/images/games/cms_v7_IMG1608_fish-cover-08.png) | 1024×1365；不透明 | 標準前綴編號 |
+| IMG1611 | F10 捕魚封面・深海獵手網頁交付圖（runtime） | [v4/site/assets/images/games/cms_v7_IMG1611_fish-cover-01.webp](../v4/site/assets/images/games/cms_v7_IMG1611_fish-cover-01.webp) | 480×640；不透明 | 標準前綴編號 |
+| IMG1612 | F10 捕魚封面・黃金礁岩網頁交付圖（runtime） | [v4/site/assets/images/games/cms_v7_IMG1612_fish-cover-02.webp](../v4/site/assets/images/games/cms_v7_IMG1612_fish-cover-02.webp) | 480×640；不透明 | 標準前綴編號 |
+| IMG1613 | F10 捕魚封面・風暴潮汐網頁交付圖（runtime） | [v4/site/assets/images/games/cms_v7_IMG1613_fish-cover-03.webp](../v4/site/assets/images/games/cms_v7_IMG1613_fish-cover-03.webp) | 480×640；不透明 | 標準前綴編號 |
+| IMG1614 | F10 捕魚封面・巨獸來襲網頁交付圖（runtime） | [v4/site/assets/images/games/cms_v7_IMG1614_fish-cover-04.webp](../v4/site/assets/images/games/cms_v7_IMG1614_fish-cover-04.webp) | 480×640；不透明 | 標準前綴編號 |
+| IMG1615 | F10 捕魚封面・珊瑚秘寶網頁交付圖（runtime） | [v4/site/assets/images/games/cms_v7_IMG1615_fish-cover-05.webp](../v4/site/assets/images/games/cms_v7_IMG1615_fish-cover-05.webp) | 480×640；不透明 | 標準前綴編號 |
+| IMG1616 | F10 捕魚封面・深淵霸主網頁交付圖（runtime） | [v4/site/assets/images/games/cms_v7_IMG1616_fish-cover-06.webp](../v4/site/assets/images/games/cms_v7_IMG1616_fish-cover-06.webp) | 480×640；不透明 | 標準前綴編號 |
+| IMG1617 | F10 捕魚封面・海神之怒網頁交付圖（runtime） | [v4/site/assets/images/games/cms_v7_IMG1617_fish-cover-07.webp](../v4/site/assets/images/games/cms_v7_IMG1617_fish-cover-07.webp) | 480×640；不透明 | 標準前綴編號 |
+| IMG1618 | F10 捕魚封面・冰封漁場網頁交付圖（runtime） | [v4/site/assets/images/games/cms_v7_IMG1618_fish-cover-08.webp](../v4/site/assets/images/games/cms_v7_IMG1618_fish-cover-08.webp) | 480×640；不透明 | 標準前綴編號 |
+| IMG1570 | A11 首頁分類代表樣・熱門 96 px 交付圖（runtime） | [v4/site/assets/images/icons/cms_v7_IMG1570_icon-hot-96.webp](../v4/site/assets/images/icons/cms_v7_IMG1570_icon-hot-96.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1574 | A11 首頁分類代表樣・捕魚 96 px 交付圖（runtime） | [v4/site/assets/images/icons/cms_v7_IMG1574_icon-fishing-96.webp](../v4/site/assets/images/icons/cms_v7_IMG1574_icon-fishing-96.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1580 | A11 首頁分類代表樣・熱門 192 px 交付圖（runtime） | [v4/site/assets/images/icons/cms_v7_IMG1580_icon-hot-192.webp](../v4/site/assets/images/icons/cms_v7_IMG1580_icon-hot-192.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1584 | A11 首頁分類代表樣・捕魚 192 px 交付圖（runtime） | [v4/site/assets/images/icons/cms_v7_IMG1584_icon-fishing-192.webp](../v4/site/assets/images/icons/cms_v7_IMG1584_icon-fishing-192.webp) | 192×192；透明 | 標準前綴編號 |
+| IMG1590 | A11 首頁分類代表樣・熱門原稿（source） | [v4/source/images/icons/cms_v7_IMG1590_icon-hot.png](../v4/source/images/icons/cms_v7_IMG1590_icon-hot.png) | 1024×1024；透明 | 標準前綴編號 |
+| IMG1594 | A11 首頁分類代表樣・捕魚原稿（source） | [v4/source/images/icons/cms_v7_IMG1594_icon-fishing.png](../v4/source/images/icons/cms_v7_IMG1594_icon-fishing.png) | 1024×1024；透明 | 標準前綴編號 |
 
 ## 背景音樂
 

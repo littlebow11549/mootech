@@ -3,6 +3,14 @@
 
 # cms_system — Codex／Claude 交接
 
+## v4.2 候選 · 獎池、F6、F10 與 A11 分類代表樣
+
+分支 `art/v4-announcements-jackpot`，需求基準 `ca4a8f44`，美術依 [新版 guideline](docs/modules/v7-redesign/DESIGN_SYSTEM_V71.md)。使用者已核可的獎池 IMG1453 已接入候選首頁。F6 包含五個遊戲頁的搜尋／收藏、八個頁面的紀錄篩選。F10 把捕魚列表的八款 SVG 佔位改成八款專畫封面，保留 50 筆原有順序與八槽輪替。詳細分工與素材在 [F6／F10 工單](docs/art-requests/v7-a9-tubi-mascot-icons.md#v4-新版-guideline-延續工單--f6-與-f10)。
+
+總監以真實面板及縮圖審查 F6、F10 與獎池。⑥獨立驗證 390／1440 px 篩選、清除、收藏、獎池 CTA；捕魚四語搜尋、20→40→50、全部圖片解碼及 16 個素材指紋。中央另在 360、390、768、1024、1440、1920 px、三套外觀檢查圖槽與版面。
+
+[A11 首頁分類](docs/art-requests/v7-a11-category-icons.md) 為 v4.2 新收第七項。首批熱門／捕魚以三外觀的 48 px 首頁實卡通過總監與⑥審查。⑥另核對六份透明圖、編號及交付包的 28 份資產。其餘六款等待使用者確認。[發布佇列](docs/RELEASE_QUEUE.md)保留獎池、F6、F10 的原單號。
+
 ## v7 A10 十項角色套版
 
 使用者已核可八張頭像、登入及 VIP 的第二版。總監派②版面工程由中央承辦。整合提交 `5bcb9f64` 基於 `c05650e4`，在實際首頁大獎表、共用登入對話框及 ≥1880 px 的 VIP 側欄套用角色。榜單為展示八張頭像而新增三筆示意紀錄。詳見[實際元件規格](docs/art-requests/v7-a10-tubi-costume-system.md#第二版接入-v7-實際元件)。

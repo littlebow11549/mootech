@@ -1,9 +1,9 @@
 # A11｜v4（原 v7）首頁分類圖示 v2（8 張）
 
-- 狀態：待 GPT 製作。先交 2 張代表樣（熱門、捕魚），使用者認可後再量產其餘 6 張。
+- 狀態：熱門、捕魚 2 張代表樣已通過總監終審；其餘 6 張待使用者認可方向後製作。
 - 退回原因（使用者 2026-12-21）：「這裡的圖都不合格。再做一套新的」——現行 A3 金色圖示（IMG1227～1234）。
 - 生圖：一律交 GPT（④美術）。未經使用者明確要求，不用 Figma AI 等付費生圖工具。
-- 編號：原稿 IMG1560～1567，96 px 交付 IMG1570～1577，192 px 交付 IMG1580～1587。
+- 編號：原稿 IMG1590～1597（原預編與公告圖重疊，改用此段），96 px 交付 IMG1570～1577，192 px 交付 IMG1580～1587。
 
 ## 總監診斷（為什麼不合格）
 
@@ -39,6 +39,16 @@
 
 ## 交件
 
-- 原稿：`v4/source/images/icons/cms_v7_IMG156X_icon-{slug}.png`，1024×1024 透明。
+- 原稿：`v4/source/images/icons/cms_v7_IMG159X_icon-{slug}.png`，1024×1024 透明。
 - 交付：`v4/site/assets/images/icons/` 的 96 px、192 px WebP（保留透明）。
 - 收件時總監在 48 px、三個外觀的首頁分類列逐張核對：一眼認得類別、8 色不重複、光源一致。
+
+
+## 本輪代表樣
+
+| 首頁類別 | PNG 原稿 | 透明 WebP 96／192 px |
+|---|---|---|
+| 熱門 | [IMG1590](../../v4/source/images/icons/cms_v7_IMG1590_icon-hot.png) | [IMG1570](../../v4/site/assets/images/icons/cms_v7_IMG1570_icon-hot-96.webp)／[IMG1580](../../v4/site/assets/images/icons/cms_v7_IMG1580_icon-hot-192.webp) |
+| 捕魚 | [IMG1594](../../v4/source/images/icons/cms_v7_IMG1594_icon-fishing.png) | [IMG1574](../../v4/site/assets/images/icons/cms_v7_IMG1574_icon-fishing-96.webp)／[IMG1584](../../v4/site/assets/images/icons/cms_v7_IMG1584_icon-fishing-192.webp) |
+
+實際掛點是 v4 首頁的分類列，現行熱門與捕魚分別載入 IMG1212／1220。審圖時在同一列暫時載入候選圖，比對紫晶、琥珀、翡翠三外觀，顯示尺寸 48×48 px。待使用者認可後，再製作電子、真人、體育、小遊戲、優惠、活動六款並成套替換。

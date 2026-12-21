@@ -353,10 +353,7 @@ dialog.v7-drawer { transform: translateX(-16px); }
 /* 首頁分類格四欄：窄手機縮字級，讓單一長字（Promotions、เซียนยิงปลา）不被硬切 */
 @media (max-width: 480px), (min-width: 861px) and (max-width: 1160px) { .cat-name { font-size: var(--fs-sm); line-height: var(--lh-sm); } }
 @media (max-width: 374px) { .cat-name { font-size: var(--fs-xs); line-height: var(--lh-xs); } }
-/* 獎池：右側保留兔比欄（--jp-lane），兔比以 grid area 為定位框、object-fit 置右下，
-   底邊對齊獎級小卡頂端，因此永遠不壓金額、副標、按鈕與小卡。
-   窄版（手機 <520、dt 861–1219）金額橫跨全寬，兔比只佔副標＋按鈕列右側；
-   寬版金額右側空間足夠時，兔比佔滿金額旁的整個高度（欄寬＝內寬扣金額寬，金額字寬上限取 8.1 倍 --fs-display）。 */
+/* 獎池插畫對齊獎級列上緣；手機從金額下方起畫。 */
 .jp-hero { display: grid; grid-template-columns: minmax(0, 1fr) var(--jp-lane); grid-template-rows: auto auto auto auto 1fr auto; column-gap: 8px;
   --jp-lane: clamp(88px, 30%, 150px); }
 .jp-hero > * { grid-column: 1 / -1; }
@@ -365,15 +362,18 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .jp-hero > .jp-cta { grid-row: 4; }
 .jp-hero > .jp-tiers { grid-row: 6; }
 .jp-hero > :not(.jp-tubi) { position: relative; z-index: 1; }
-.jp-hero > .jp-tubi { position: absolute; z-index: 0; grid-column: 2; grid-row: 3 / 6; left: 0; top: 0;
-  width: calc(100% + var(--pad-panel)); height: calc(100% + var(--pad-panel)); object-fit: contain; object-position: right bottom; pointer-events: none;
-  -webkit-mask: linear-gradient(to top, transparent, var(--shade) 9%); mask: linear-gradient(to top, transparent, var(--shade) 9%);
-  filter: drop-shadow(0 18px 30px color-mix(in srgb, var(--shade) 45%, transparent)); }
+.jp-hero > .jp-tubi { position: absolute; z-index: 0; grid-column: 1 / -1; grid-row: 1 / 6;
+  top: calc(-1 * var(--pad-panel)); right: calc(-1 * var(--pad-panel)); width: auto; max-width: none;
+  height: calc(100% + var(--pad-panel)); aspect-ratio: 8 / 5; pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, black 32%), linear-gradient(180deg, transparent, black 6%, black 86%, transparent);
+  mask-composite: intersect; }
+@media (max-width: 519px) {
+  .jp-hero > .jp-tubi { grid-row: 3 / 6; top: 0; height: 100%; }
+}
 .jp-sub { max-width: 40ch; }
 @media (max-width: 860px) { .jp-sub { font-size: var(--fs-sm); line-height: var(--lh-sm); } }
 @media (min-width: 520px) and (max-width: 860px), (min-width: 1220px) {
   .jp-hero { --jp-lane: clamp(0px, 100% - 8.1 * var(--fs-display) - 8px, 220px); }
-  .jp-hero > .jp-tubi { grid-row: 1 / 6; top: calc(-1 * var(--pad-panel)); height: calc(100% + 2 * var(--pad-panel)); }
 }
 
 .tubi-avatar, .rail-list .tubi-avatar {

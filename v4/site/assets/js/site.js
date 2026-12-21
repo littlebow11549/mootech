@@ -1599,7 +1599,7 @@
       if (!rows.length) {
         var filteredOut = st.start || st.end || st.type;
         body.innerHTML = '<div class="panel panel-empty">' +
-          '<img src="' + IMG + 'empty/cms_v7_IMG1278_empty-records.webp" alt="" width="400" height="400" loading="lazy" class="size-28" />' +
+          '<img src="' + IMG + 'empty/cms_v7_IMG1364_empty-no-records-400.webp" alt="" width="400" height="400" loading="lazy" class="size-40" />' +
           '<h2 class="mt-3 text-h3" data-i18n="empty.recTitle">' + esc(t('empty.recTitle')) + '</h2>' +
           '<p class="mt-1 max-w-sm text-sm text-text-mid" data-i18n="' + (filteredOut ? 'empty.recBodyFiltered' : 'empty.recBody') + '">' + esc(t(filteredOut ? 'empty.recBodyFiltered' : 'empty.recBody')) + '</p>' +
           (filteredOut ? '<button type="button" data-rec-reset class="btn btn-dark mt-4">' + tx('record.clearFilter') + '</button>' : '') + '</div>';
@@ -1793,7 +1793,10 @@
       img: function (i) { return 'assets/mock/live-0' + [1, 2, 4, 5][i % 4] + '.webp'; } },
     'fish.html': { sub: 'cat.fish', tags: { 0: 'h', 6: 'e', 14: 'h', 22: 'n', 33: 'h', 36: 'n', 40: 'e', 44: 'h' },
       names: 'fish.deepSeaHunter|fish.goldenReef|fish.stormTide|fish.beastOnslaught|fish.coralTreasure|fish.abyssOverlord|fish.poseidonsWrath|fish.frozenFishingGround|fish.lavaEruption|fish.polarWhaleHunt|fish.dragonPalaceTreasure|fish.midnightHarbor|fish.electricShoal|fish.goldenSharkBay|fish.deepSeaTyrant|fish.tidalStrike|fish.rainbowCoral|fish.giantWaveAssault|fish.deepSeaMystery|fish.volcanoFishingGround|fish.glacierBeast|fish.mythicSeaMonster|fish.turboFishing|fish.goldenWaters|fish.deepSeaTreasure|fish.stormFisherman|fish.cosmicFishingGround|fish.tornadoStorm|fish.deepBlueHuntingGround|fish.ultimateFishingKing|Mega Hunter|Royal Master|Mega Party|Thunder Storm|Ocean Legend|Deep Sea Party|Royal King|Royal Storm|Thunder War|Golden Party|Dragon Empire|Ocean War|Mega Legend|Ocean Party|Deep Sea Storm|Royal Party|Dragon King|Dragon Master|Deep Sea King|Thunder Empire',
-      img: function (i) { return 'assets/mock/fish-0' + (i % 8 + 1) + '.svg'; } },
+      img: function (i) {
+        var slot = i % 8;
+        return IMG + 'games/cms_v7_IMG' + (1611 + slot) + '_fish-cover-0' + (slot + 1) + '.webp';
+      } },
     'mini-games.html': { sub: 'cat.mini', tags: { 0: 'h', 3: 'e', 11: 'n', 20: 'h', 33: 'h', 36: 'n', 40: 'e', 44: 'h' },
       names: 'Crash 100|Mines|Plinko|Dice Duel|Tower Climb|Hi-Lo Rush|Wheel of Fate|Coin Flip Royale|Balloon Pop|Rocket Dash|Lucky Ladder|Keno Blitz|Aviator Sprint|Chicken Cross|Limbo Drop|Golden Cups|Speed Wheel|Mystery Box|Fruit Slice|Dragon Tower|Cash Cascade|Spin & Win|Number Rush|Treasure Dig|Bomb Squad|Fast Track|Card Flip Frenzy|Sky Jump|Loot Crate|Turbo Dice|Ancient Oracle|Cursed Kingdom|Storm Serpent|Crimson Carnival|Neon Frontier|Radiant Bounty|Storm Riches|Sacred Tiger|Frozen Vault|Electric Galaxy|Astral Phoenix|Lucky Fortune|Blazing Warrior|Vivid Tiger|Hidden Kingdom|Sacred Oracle|Emerald Dynasty|Enchanted Kingdom|Hidden Throne|Astral Warrior',
       img: function (i) { var n = COVER_OK[(i + 3) % COVER_OK.length]; return coverN(n); } }
