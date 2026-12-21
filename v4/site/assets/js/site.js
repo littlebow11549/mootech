@@ -127,6 +127,26 @@
 
   /* ── 導覽資料：尚未製作的頁面連到 v7 預定檔名 ── */
   function ic(n) { return IMG + 'icons/cms_v7_IMG' + n + '.webp'; }
+
+  /* Page header art slots. Swap in the A12 scenes (IMG1690–1694, 1200px opaque WebP) here and drop
+     fit: 'contain', which is only for the transparent character art used until then. */
+  var PAGE_ART = {
+    'check-in.html': { src: 'tubi/cms_v7_IMG1453_jackpot-v2.webp', pos: '100% 30%' },
+    'referral.html': { src: 'tubi/cms_v7_IMG1444_login-welcome.webp', fit: 'contain' },
+    'security.html': { src: 'tubi/cms_v7_IMG1446_login-airlock.webp', pos: '100% 50%' },
+    'about.html': { src: 'tubi/cms_v7_IMG1447_vip-observatory.webp', pos: '100% 50%' },
+    'sport.html': { src: 'tubi/cms_v7_IMG1438_avatar-whistle.webp', fit: 'contain' }
+  };
+  function applyPageArt(root) {
+    var a = PAGE_ART[page];
+    if (!a) return;
+    $$('img[data-page-art]', root).forEach(function (img) {
+      if (a.fit) img.setAttribute('data-fit', a.fit);
+      if (a.pos) img.style.objectPosition = a.pos;
+      img.setAttribute('fetchpriority', 'high');
+      if (img.getAttribute('src') !== IMG + a.src) img.src = IMG + a.src;
+    });
+  }
   var GROUPS = [
     { id: 'casino', key: 'grp.casino', items: [
       { href: 'index.html', key: 'nav.lobby', ico: 'home' },
@@ -1760,11 +1780,50 @@
   /* ── 推薦中心：推薦碼 4–12 位英數（只存本機）、複製連結 ── */
   var RF_BASE = 'https://www.100.gg/?partnercode=';
   var rfReady = false;
+  /* ── 安全中心：四項保護的狀態（登入密碼、交易密碼、Email、手機），沿用個人資料頁與既有「未設定」標示 ── */
+  var SEC_ITEMS = [
+    { id: 'loginPw', key: 'sec.itemLoginPw', on: true, ok: 'sec.set' },
+    { id: 'fundPw', key: 'sec.itemFundPw', on: false, ok: 'sec.set' },
+    { id: 'email', key: 'pi.email', on: true, ok: 'sec.bound' },
+    { id: 'phone', key: 'pi.phone', on: true, ok: 'sec.bound' }
+  ];
+  function secBadge(on, okKey) {
+    return on ? '<span class="badge badge-success">' + icon('check', 'size-3.5') + tx(okKey) + '</span>'
+      : '<span class="badge badge-warn">' + icon('x', 'size-3.5') + tx('sec.unset') + '</span>';
+  }
+  function initSecurity() {
+    if (!gate()) return;
+    var n = SEC_ITEMS.filter(function (x) { return x.on; }).length;
+    var lv = n === SEC_ITEMS.length ? ['sec.levelHigh', 'text-win'] : n >= SEC_ITEMS.length - 1 ? ['sec.levelMid', 'text-warn'] : ['sec.levelLow', 'text-danger'];
+    var h = $('[data-sec-level]');
+    h.classList.remove('text-win', 'text-warn', 'text-danger');
+    h.classList.add(lv[1]);
+    $('[data-sec-level-text]').innerHTML = tx(lv[0]);
+    var cnt = $('[data-sec-count]');
+    cnt.setAttribute('data-i18n', 'sec.levelCount');
+    cnt.setAttribute('data-i18n-n', n);
+    cnt.textContent = t('sec.levelCount', { n: n });
+    var meter = $('[data-sec-meter]');
+    meter.className = 'sec-meter ' + lv[1];
+    meter.setAttribute('aria-hidden', 'true');
+    meter.innerHTML = SEC_ITEMS.map(function (x, i) { return '<li' + (i < n ? ' data-on' : '') + '></li>'; }).join('');
+    $('[data-sec-items]').innerHTML = SEC_ITEMS.map(function (x) {
+      return '<li class="flex min-h-8 items-center gap-2 text-sm"><span class="min-w-0 flex-1 font-bold">' + tx(x.key) + '</span>' + secBadge(x.on, x.ok) + '</li>';
+    }).join('');
+    $('[data-sec-hint]').hidden = n === SEC_ITEMS.length;
+    $$('[data-sec-badge]').forEach(function (el) {
+      var ids = el.getAttribute('data-sec-badge').split(' ');
+      var its = SEC_ITEMS.filter(function (x) { return ids.indexOf(x.id) >= 0; });
+      el.className = 'contents';
+      el.innerHTML = secBadge(its.every(function (x) { return x.on; }), its[0].ok);
+    });
+  }
+
   function initReferral() {
     if (!gate() || rfReady) return;
     rfReady = true;
     var code = load('v7.referral', 'pro003');
-    var inp = $('#rf-code'), link = $('#rf-link'), sv = $('[data-rf-save]'), cp = $('[data-rf-copy]'), er = $('#rf-code-err');
+    var inp = $('#rf-code'), link = $('#rf-link'), sv = $('[data-rf-save]'), er = $('#rf-code-err');
     inp.value = code; link.value = RF_BASE + code;
     function sync() {
       var v = inp.value.trim(), valid = /^[A-Za-z0-9]{4,12}$/.test(v);
@@ -1779,12 +1838,17 @@
       code = v; save('v7.referral', v); link.value = RF_BASE + v; sync();
       toast(t('referral.saved'));
     });
-    cp.addEventListener('click', function () {
-      var fallback = function () { link.select(); try { document.execCommand('copy'); } catch (err) { /* 舊瀏覽器 */ } };
-      try { var p = navigator.clipboard.writeText(link.value); if (p && p.catch) p.catch(fallback); } catch (e) { fallback(); }
-      toast(t('referral.copied'));
+    $$('[data-rf-copy]').forEach(function (cp) {
+      cp.addEventListener('click', function () {
+        var fallback = function () { link.select(); try { document.execCommand('copy'); } catch (err) { /* 舊瀏覽器 */ } };
+        try { var p = navigator.clipboard.writeText(link.value); if (p && p.catch) p.catch(fallback); } catch (e) { fallback(); }
+        toast(t('referral.copied'));
+      });
     });
     sync();
+    var fr = REC.friends.rows;
+    var stat = { invited: fr.length, done: fr.filter(function (r) { return r.st === 'ok'; }).length, reward: fr.reduce(function (a, r) { return a + r.reward; }, 0) };
+    $$('[data-rf-stat]').forEach(function (el) { el.textContent = fmt(stat[el.getAttribute('data-rf-stat')]); });
     var root = $('[data-records]');
     if (root) renderRecords(root, REC.friends);
   }
@@ -1897,6 +1961,10 @@
     if (!body) return;
     var st = sportState;
     var sides = ['sport.homeWin', 'sport.draw', 'sport.awayWin'];
+    var lgs = [];
+    FIXTURES.forEach(function (m) { if (lgs.indexOf(m.lg) < 0) lgs.push(m.lg); });
+    var heroN = { live: FIXTURES.filter(function (m) { return m.live; }).length, sports: SPORTS.filter(function (x) { return FIXTURES.some(function (m) { return m.sp === x[0]; }); }).length, leagues: lgs.length };
+    $$('[data-sp-hero]').forEach(function (el) { var k = el.getAttribute('data-sp-hero'); el.innerHTML = txn(el.getAttribute('data-key'), heroN[k]); });
     function inSport(m) { return st.sp === 'all' || m.sp === st.sp; }
     function drawTabs() {
       $('[data-sports]').innerHTML = SPORTS.map(function (s) {
@@ -2072,9 +2140,34 @@
       var keys = Object.keys(by);
       var total = keys.reduce(function (a, k) { return a + by[k].reward; }, 0);
       var cur = by[todayKey] || by[ciKey(ciAdd(today, -1))];
-      function stat(k, valKey, n, hi) {
-        return '<div class="panel"><p class="text-xs font-bold text-text-mid">' + tx(k) + '</p>' +
-          '<p class="num mt-1 text-h2 ' + (hi ? 'text-gold-hi' : 'text-text') + '">' + txn(valKey, n) + '</p></div>';
+      var doneToday = !!checked[todayKey];
+      var streak = cur ? cur.streak : 0;
+      var cycleDay = doneToday ? ((streak - 1) % 7) + 1 : (streak % 7) + 1;
+      function stat(k, valKey, n) {
+        return '<div><dt class="text-xs font-bold text-text-mid">' + tx(k) + '</dt><dd class="num m-0 mt-1 text-h3">' + txn(valKey, n) + '</dd></div>';
+      }
+      var cta = doneToday
+        ? '<p class="inline-flex min-h-11 w-fit items-center gap-2 rounded-md bg-win-bg px-4 font-extrabold text-win ring-1 ring-win-line">' + icon('check', 'size-5') + tx('checkin.done') + '</p>'
+        : '<button type="button" data-ci-checkin class="btn btn-gold btn-lg w-fit">' + icon('cal', 'size-5') + tx('checkin.today') + '</button>';
+      var hero = '<section class="page-hero" aria-labelledby="ci-streak">' +
+        '<img data-page-art class="page-hero-art" alt="" decoding="async" />' +
+        '<p class="sec-kicker">' + tx('checkin.curStreak') + '</p>' +
+        '<p id="ci-streak" class="num text-display text-gold-hi">' + txn('checkin.days', streak) + '</p>' +
+        '<p class="text-sm text-text-mid">' + txn('checkin.nextReward', ciReward(doneToday ? streak + 1 : streak + 2)) + '</p>' +
+        cta +
+        '<dl class="m-0 mt-1 grid max-w-sm grid-cols-2 gap-4 border-t border-line pt-3">' + stat('checkin.totalDays', 'checkin.days', keys.length) + stat('checkin.totalRewards', 'checkin.points', fmt(total)) + '</dl></section>';
+      var track = '';
+      for (var td = 1; td <= 7; td++) {
+        var stt = td < cycleDay ? 'done' : td === cycleDay ? (doneToday ? 'today' : 'next') : 'next';
+        var isToday = td === cycleDay;
+        var big = td === 7;
+        var mark = stt === 'done' ? '<span class="badge badge-success">' + tx('checkin.stamp') + '</span>'
+          : isToday ? '<span class="badge badge-new">' + tx('when.today') + '</span>' : '';
+        var coin = stt === 'next' ? icon(big ? 'chest' : 'star', big ? 'size-7' : 'size-5') : icon('check', big ? 'size-7' : 'size-5');
+        track += '<li class="ci-day' + (big ? ' ci-day-7' : '') + '" data-state="' + stt + '"' + (isToday ? ' aria-current="date"' : '') + '>' +
+          '<span class="ci-coin">' + coin + '</span>' +
+          '<span class="ci-day-n">' + txn('checkin.dayN', td) + (big ? '<b class="block text-sm text-text">' + tx('checkin.remarkBonus') + '</b>' : '') + '</span>' +
+          '<span class="ci-amt num">' + txn('checkin.points', ciReward(td)) + '</span>' + mark + '</li>';
       }
       var month = new Intl.DateTimeFormat(loc, { year: 'numeric', month: 'long' }).format(new Date(view.y, view.m, 1));
       var wdf = new Intl.DateTimeFormat(loc, { weekday: 'short' });
@@ -2088,10 +2181,10 @@
         var k = ciKey(new Date(view.y, view.m, d));
         var isToday = k === todayKey;
         var done = !!checked[k];
-        cells += '<div class="relative grid min-h-14 content-start rounded-md border p-1.5 dt:min-h-18 ' + (isToday ? 'border-gold bg-bg-2' : done ? 'border-win-line bg-win-bg' : 'border-line bg-bg-0') + '">' +
-          '<span class="num text-xs font-bold ' + (isToday ? 'text-gold-hi' : 'text-text-mid') + '">' + d + '</span>' +
-          (done ? '<span class="mt-1 grid justify-items-center gap-0.5 text-win" role="img" data-i18n-aria="checkin.stampLabel" aria-label="' + esc(t('checkin.stampLabel')) + '">' + icon('check', 'size-4 dt:size-5') +
-            '<small class="text-xs font-extrabold max-dt:hidden">' + tx('checkin.stamp') + '</small></span>' : '') + '</div>';
+        cells += '<div class="relative grid min-h-14 grid-rows-[auto_1fr] rounded-md border p-1.5 dt:min-h-18 ' + (isToday ? 'border-gold bg-bg-3' : done ? 'border-line bg-bg-2' : 'border-line bg-bg-0') + '"' + (isToday ? ' aria-current="date"' : '') + '>' +
+          '<span class="num w-fit rounded-sm px-1 text-xs font-bold ' + (isToday ? 'bg-gold text-gold-ink' : done ? 'text-text' : 'text-text-dim') + '">' + d + '</span>' +
+          (done ? '<span class="badge badge-success self-end justify-self-center max-dt:px-1.5" role="img" data-i18n-aria="checkin.stampLabel" aria-label="' + esc(t('checkin.stampLabel')) + '">' + icon('check', 'size-3.5') +
+            '<span class="max-dt:hidden" aria-hidden="true" data-i18n="checkin.stamp">' + esc(t('checkin.stamp')) + '</span></span>' : '') + '</div>';
       }
       var mk = keys.filter(function (k) { var e = by[k]; return e.date.getFullYear() === view.y && e.date.getMonth() === view.m; }).sort().reverse();
       var rowsHtml = mk.map(function (k) {
@@ -2104,18 +2197,25 @@
         var key = dir < 0 ? 'checkin.prevMonth' : 'checkin.nextMonth';
         return '<button type="button" class="icon-btn" data-ci-nav="' + dir + '" data-i18n-aria="' + key + '" aria-label="' + esc(t(key)) + '">' + icon(dir < 0 ? 'left' : 'right', 'size-4') + '</button>';
       };
-      root.innerHTML =
-        '<div class="grid grid-cols-[minmax(0,1fr)] gap-(--gap-inner) min-[560px]:grid-cols-3">' +
-        stat('checkin.curStreak', 'checkin.days', cur ? cur.streak : 0, true) + stat('checkin.totalDays', 'checkin.days', keys.length) + stat('checkin.totalRewards', 'checkin.points', fmt(total)) + '</div>' +
+      root.innerHTML = hero +
+        '<section class="panel" aria-labelledby="ci-track"><div class="sec-head flex-wrap"><h2 id="ci-track" class="sec-title">' + tx('checkin.trackTitle') + '</h2>' +
+        '<p class="num text-sm font-bold text-text-mid">' + txn('checkin.cycle', cycleDay) + '</p></div>' +
+        '<ol class="ci-track">' + track + '</ol><p class="mt-3 text-xs text-text-mid">' + tx('checkin.rule') + '</p></section>' +
         '<section class="panel" aria-labelledby="ci-month">' +
         '<div class="mb-3 flex items-center justify-between gap-3">' + nav(-1) + '<h2 id="ci-month" class="text-h3" aria-live="polite">' + esc(month) + '</h2>' + nav(1) + '</div>' +
-        '<div class="grid grid-cols-7 gap-1 dt:gap-2">' + wd + cells + '</div>' +
-        '<p class="mt-3 text-xs text-text-mid">' + tx('checkin.rule') + '</p></section>' +
+        '<div class="grid grid-cols-7 gap-1 dt:gap-2">' + wd + cells + '</div></section>' +
         '<section aria-labelledby="ci-rec"><h2 id="ci-rec" class="sec-title mb-(--gap-inner)">' + tx('checkin.records') + ' · ' + esc(month) + '</h2>' +
         (rowsHtml ? '<div class="rec-wrap" tabindex="0" role="region" aria-labelledby="ci-rec"><table class="rec"><thead><tr>' + head + '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>'
           : '<p class="panel panel-empty text-sm text-text-mid">' + tx('checkin.noRecords') + '</p>') + '</section>';
+      applyPageArt(root);
     }
     root.addEventListener('click', function (e) {
+      if (e.target.closest('[data-ci-checkin]')) {
+        checked[todayKey] = true; added.push(todayKey); save('v7.checkin', JSON.stringify(added));
+        render(); toast(t('checkin.toast'));
+        var st = $('#ci-streak', root); if (st) { st.tabIndex = -1; st.focus(); }
+        return;
+      }
       var nv = e.target.closest('[data-ci-nav]');
       if (!nv) return;
       var dir = Number(nv.getAttribute('data-ci-nav'));
@@ -2213,9 +2313,27 @@
   }
 
   /* ── 關於我們：頁籤（?tab= 可直接開指定分頁）＋FAQ 原生 details ── */
+  function csCards() {
+    var box = $('[data-cs-cards]');
+    if (!box) return;
+    function card(ico, titleKey, value, extra, action) {
+      return '<li class="card flex min-w-0 flex-col gap-3"><div class="flex items-start justify-between gap-2">' +
+        '<span class="grid size-11 shrink-0 place-items-center rounded-full bg-bg-3 text-gold-hi">' + icon(ico, 'size-5') + '</span>' + extra + '</div>' +
+        '<div class="min-w-0"><h3 class="text-h3">' + tx(titleKey) + '</h3><p class="mt-1 text-sm text-text-mid [overflow-wrap:anywhere]">' + value + '</p></div>' +
+        '<div class="mt-auto">' + action + '</div></li>';
+    }
+    box.innerHTML =
+      card('chat', 'cs.liveChatTitle', tx('cs.liveChatDesc'), '<span class="badge badge-success">' + icon('check', 'size-3.5') + tx('cs.chatOnline') + '</span>',
+        '<button type="button" data-chat-open class="btn btn-gold w-full">' + tx('about.startChat') + '</button>') +
+      card('send', 'cs.telegramTitle', '<span class="num">@' + esc(CS_TG.split('/').pop()) + '</span>', '',
+        '<a class="btn btn-dark w-full" href="' + CS_TG + '" target="_blank" rel="noopener">' + tx('about.openTelegram') + '</a>') +
+      card('mail', 'cs.emailTitle', '<span class="num">' + esc(CS_MAIL) + '</span>', '',
+        '<a class="btn btn-dark w-full" href="mailto:' + CS_MAIL + '">' + tx('about.sendEmail') + '</a>');
+  }
   function initAbout(again) {
     var tabs = $$('[data-about-tab]');
     if (!tabs.length || again) return;
+    csCards();
     function activate(name, focus) {
       tabs.forEach(function (b) {
         var on = b.getAttribute('data-about-tab') === name;
@@ -2228,7 +2346,7 @@
     tabs.forEach(function (b, i) {
       b.addEventListener('click', function () { activate(b.getAttribute('data-about-tab')); });
       b.addEventListener('keydown', function (e) {
-        var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+        var n = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
         if (n == null) return;
         e.preventDefault();
         activate(tabs[(n + tabs.length) % tabs.length].getAttribute('data-about-tab'), true);
@@ -2329,6 +2447,7 @@
 
   /* ── 全域事件 ── */
   function pageInit(again) {
+    applyPageArt();
     if (page === 'index.html') initHome(again);
     else if (page === 'hot-games.html') initHot(again);
     else if (page === 'deposit.html') initDeposit(again);
@@ -2337,7 +2456,7 @@
     else if (page === 'personal-info.html') initPersonal(again);
     else if (page === 'change-password.html') initChangePassword(again);
     else if (page === 'referral.html') initReferral(again);
-    else if (page === 'security.html') gate();
+    else if (page === 'security.html') initSecurity(again);
     else if (LISTS[page]) initListing(again);
     else if (page === 'sport.html') initSport(again);
     else if (page === 'events.html') initEvents(again);
@@ -2434,9 +2553,32 @@
     addEventListener('resize', onScroll);
   }
 
+  function initOffline() {
+    var bar = null;
+    function build() {
+      if (bar) return bar;
+      bar = document.createElement('div');
+      bar.className = 'offline-bar';
+      bar.setAttribute('role', 'alert');
+      bar.hidden = true;
+      bar.innerHTML = '<img src="' + IMG + 'empty/cms_v7_IMG1366_empty-offline-400.webp" alt="" width="64" height="64" decoding="async" />' +
+        '<div class="min-w-0 flex-1"><p class="font-extrabold">' + tx('ui.offlineTitle') + '</p><p class="mt-0.5 text-sm text-text-mid">' + tx('ui.offlineBody') + '</p></div>' +
+        '<button type="button" class="icon-btn icon-btn-ghost shrink-0" data-offline-close data-i18n-aria="ui.close" aria-label="' + esc(t('ui.close')) + '">' + icon('x', 'size-5') + '</button>';
+      document.body.appendChild(bar);
+      $('[data-offline-close]', bar).addEventListener('click', function () { bar.hidden = true; });
+      return bar;
+    }
+    // Build early (hidden) so the illustration is already fetched before the connection drops.
+    if (document.readyState === 'complete') build(); else addEventListener('load', build);
+    addEventListener('offline', function () { build().hidden = false; });
+    addEventListener('online', function () { if (bar) bar.hidden = true; });
+    if (navigator.onLine === false) build().hidden = false;
+  }
+
   renderShell();
   I.apply();
   pageInit(false);
   applyStored();
   initReveal();
+  initOffline();
 })();

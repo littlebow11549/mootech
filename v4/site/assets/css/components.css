@@ -508,6 +508,67 @@ dialog.v7-drawer { transform: translateX(-16px); }
   .club-band::before { background: linear-gradient(90deg, var(--bg-1) 28%, color-mix(in srgb, var(--bg-1) 70%, transparent) 46%, transparent 72%); }
 }
 
+/* Page header art slot (check-in, referral, security, about, sport). The copy keeps the left 55%;
+   the art fills the right and fades into the panel. Narrow screens stack art above copy.
+   data-fit="contain" is for transparent character art until the A12 scenes replace it. */
+.page-hero { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; gap: 12px; min-height: 312px; padding: 150px var(--pad-panel) var(--pad-panel); border: 1px solid var(--line-hi); border-radius: var(--r-lg); background: var(--bg-1); }
+.page-hero-art { position: absolute; z-index: -2; inset: 0 0 auto 0; width: 100%; height: 176px; object-fit: cover; object-position: 70% 40%; }
+.page-hero-art[data-fit="contain"] { inset: 8px 8px auto auto; width: auto; max-width: 70%; height: 168px; object-fit: contain; object-position: 100% 0; }
+.page-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0, transparent 96px, color-mix(in srgb, var(--bg-1) 82%, transparent) 144px, var(--bg-1) 176px); }
+.page-hero-sm { min-height: 0; }
+@media (min-width: 640px) {
+  .page-hero { align-content: center; min-height: 248px; padding: 28px 32px; }
+  .page-hero > :not(.page-hero-art) { max-width: 55%; }
+  .page-hero-art { inset: 0 0 0 auto; width: 66%; height: 100%; object-position: 100% 45%; }
+  .page-hero-art[data-fit="contain"] { inset: auto 16px 0 auto; max-width: 42%; height: calc(100% - 12px); object-position: 100% 100%; }
+  .page-hero::before { background: linear-gradient(90deg, var(--bg-1) 36%, color-mix(in srgb, var(--bg-1) 72%, transparent) 50%, transparent 74%); }
+  .page-hero-sm { min-height: 176px; }
+}
+
+/* Check-in 7-day reward track: six day tiles plus a wide day-7 tile; state is carried by icon + text, not colour alone. */
+.ci-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 561px) { .ci-track { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.ci-day { position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; min-height: 104px; padding: 10px 2px 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-2); text-align: center; }
+.ci-day-n { font-size: var(--fs-xs); font-weight: var(--fw-xs); color: var(--text-dim); white-space: nowrap; }
+.ci-coin { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-full); background: var(--bg-3); color: var(--gold-hi); }
+.ci-amt { font-size: var(--fs-xs); font-weight: var(--fw-head); line-height: var(--lh-xs); color: var(--text); overflow-wrap: break-word; }
+.ci-day[data-state="next"] { border-style: dashed; border-color: var(--line-hi); background: var(--bg-1); }
+.ci-day[data-state="next"] .ci-amt { color: var(--text-mid); }
+.ci-day[data-state="done"] .ci-coin { background: var(--win-bg); color: var(--win); box-shadow: inset 0 0 0 1px var(--win-line); }
+.ci-day[data-state="today"] { border: 2px solid var(--gold); background: var(--bg-3); }
+.ci-day[data-state="today"] .ci-coin { background: var(--gold); color: var(--gold-ink); }
+.ci-day[data-state="today"] .ci-day-n { color: var(--gold-hi); }
+.ci-day .badge { max-width: 100%; padding: 0 5px; }
+.ci-day-7 { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr) auto; justify-items: start; align-items: center; gap: 4px 14px; min-height: 0; padding: 14px var(--pad-card); border-color: var(--gold-deep); text-align: left; }
+.ci-day-7[data-state="next"] { border-style: solid; border-color: var(--gold-deep); background: var(--bg-2); }
+.ci-day-7 .ci-day-n { white-space: normal; }
+.ci-day-7 .ci-coin { grid-row: span 2; width: 52px; height: 52px; background: var(--gold); color: var(--gold-ink); }
+.ci-day-7[data-state] .ci-amt { font-size: var(--fs-h2); line-height: var(--lh-h2); color: var(--gold-hi); }
+.ci-day-7 > .badge { grid-column: 3; grid-row: 1 / span 2; }
+@media (min-width: 861px) {
+  .ci-track { grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1.9fr); gap: 8px; }
+  .ci-day { min-height: 132px; padding: 14px 6px 10px; gap: 8px; }
+  .ci-coin { width: 40px; height: 40px; }
+  .ci-amt { font-size: var(--fs-sm); }
+  .ci-day-7 { grid-column: auto; grid-template-columns: auto minmax(0, 1fr); align-content: center; padding: 14px 16px; }
+  .ci-day-7 > .badge { grid-column: 1 / -1; grid-row: auto; }
+}
+
+/* Security level: four-segment meter, filled segments use the level colour. */
+.sec-meter { display: grid; grid-template-columns: repeat(var(--seg, 4), minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.sec-meter > li { height: 8px; border-radius: var(--r-full); background: var(--bg-3); }
+.sec-meter > li[data-on] { background: currentColor; }
+
+/* Offline notice: full-width bar under the header; slides in only when motion is allowed. */
+.offline-bar { position: fixed; z-index: 60; inset: calc(var(--header-h) + 8px) 12px auto 12px; display: flex; align-items: center; gap: 12px; max-width: 720px; margin-inline: auto; padding: 10px 10px 10px 12px; border: 1px solid var(--line-hi); border-radius: var(--r-lg); background: var(--bg-2); box-shadow: var(--sh-pop); }
+.offline-bar[hidden] { display: none; }
+.offline-bar img { width: 64px; height: 64px; flex: none; }
+@media (min-width: 861px) { .offline-bar { left: calc(var(--sidebar-w) + 24px); right: 24px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .offline-bar:not([hidden]) { animation: v7-toast-in 220ms cubic-bezier(.23,1,.32,1); }
+}
+
 /* Feature bento: the lead card is a full-bleed photo with copy on a bottom scrim. */
 .feat-hero-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 400ms cubic-bezier(.23,1,.32,1); }
 .feat-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 20%, var(--img-dim) 60%, var(--img-fade)); }
