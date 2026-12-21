@@ -567,3 +567,7 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 
 ### 2026-12-21｜v4 預設外觀改回琥珀
 - 32 頁 head 腳本、site.js SKINS／load 預設、studio 預設與標示改為琥珀；換膚順序琥珀→紫晶→藍寶；已選紫晶／藍寶者保留，舊 jade 仍轉藍寶。統一首頁 v4 縮圖 IMG1553 重拍琥珀版。
+
+### 2026-12-21｜v4 阻擋頁 unavailable.html
+
+使用者：「製作一個頁面寫 this page is no longer available 阻擋的頁面」。總監指派②版面（主責）＋⑤四語，中央承辦；ui-craft 規範沿用既有 `.panel`／`.btn`／`.badge` 與 IMG1365 兔比空狀態插畫，不新增 CSS 或素材。新增 `v4/site/unavailable.html`（noindex，保留 v4 外框）、i18n `gone.*` 四語、studio「其他」頁清單。⑥ 本機 Chromium：琥珀／紫晶／藍寶 × 390／1440 截圖、ko／th 390 無溢出、客服鈕開啟對話框、回到大廳導回首頁、console 與 ≥400 回應 0。只做 v4；其他版本（v1.5～v3、封存區）未同步。

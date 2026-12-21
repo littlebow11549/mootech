@@ -59,7 +59,7 @@
       ['mall-record.html', '商城紀錄'], ['account-record.html', '帳戶紀錄'], ['profit-loss.html', '損益報表'],
       ['personal-info.html', '個人資料'], ['security.html', '安全中心'], ['change-password.html', '修改登入密碼'], ['referral.html', '推薦中心']
     ]],
-    ['其他', [['about.html', '關於我們']]]
+    ['其他', [['about.html', '關於我們'], ['unavailable.html', '頁面已停用']]]
   ];
 
   function $(id) { return document.getElementById(id); }
