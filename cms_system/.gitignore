@@ -1,0 +1,8 @@
+tools/i18n-audit/node_modules/
+node_modules/
+dist/
+
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

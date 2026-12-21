@@ -1,0 +1,15 @@
+{
+  "clip": "anticipation",
+  "title": "開獎期待｜雙手微提",
+  "fps": 24,
+  "frames": 48,
+  "durationMs": 2000,
+  "textureCount": 1,
+  "poseImageCrossfades": 0,
+  "sameEndpoints": true,
+  "fixedFootPixels": true,
+  "distinctFrames": 47,
+  "preview": "/workspace/deliverables/christmas-star/anticipation-single-texture-24fps.mp4",
+  "status": "separate preview, not applied to live site",
+  "latestReview": "User authorized publishing the first smooth revision before the larger host-motion redesign. Smoothness improved; amplitude and diversity remain pending."
+}

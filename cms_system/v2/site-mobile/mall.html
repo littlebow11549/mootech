@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh" data-theme="win100">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CMS_Frontend_v2</title>
+<link rel="stylesheet" href="assets/css/tailwind.css">
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem('win100-static-skin');
+      if (s) document.documentElement.setAttribute('data-theme', s);
+    } catch (e) {}
+  })();
+</script>
+  <link rel="stylesheet" href="../../event/shared/css/mall-products.css?v=20261201-four-events" />
+</head>
+<body class="min-h-screen bg-bg text-text font-body pb-20">
+
+<header class="sticky top-0 z-40 flex items-center gap-3 bg-bg/95 backdrop-blur-sm border-b border-border-soft px-4 py-3.5">
+  <a href="index.html" class="h-8 w-8 grid place-items-center rounded-lg text-text-2 flex-none" aria-label="Back">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+  </a>
+  <h1 class="text-[15.5px] font-bold text-text truncate" data-i18n="nav.Mall">Mall</h1>
+  <button type="button" class="flex-none inline-flex items-center gap-1.5 rounded-full border border-border-soft bg-surface px-3 py-1.5 text-[12px] font-semibold text-text" data-mall-prizes aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-primary" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg><span data-i18n="mall.prizeList">Prize List</span></button>
+</header>
+
+<main class="px-4 pt-4 pb-24"><div class="flex flex-col gap-5"><p class="text-text-3 text-[13px] leading-relaxed" data-i18n="mall.subtitle"></p><div class="grid grid-cols-2 gap-2.5"><div class="rounded-xl p-3 bg-surface border border-border flex flex-col items-start gap-2"><div class="min-w-0"><p class="text-text-3 text-[10px] font-bold uppercase tracking-wide leading-tight" data-i18n="mall.remainingDraws"></p><p class="text-text text-lg font-bold mt-1">12</p></div><a href="card-pack.html" class="rounded-lg bg-[image:var(--g-primary)] text-on-primary px-3 py-1.5 text-[12px] font-semibold no-underline whitespace-nowrap shrink-0" data-mall-draw-now>馬上抽</a></div><a href="mall-record.html#draw" class="rounded-xl p-3 bg-[image:var(--g-primary)] text-on-primary flex flex-col justify-center no-underline"><span class="text-[10px] font-bold uppercase tracking-wide leading-tight" data-i18n="mall.recordsLabel"></span><span class="text-[12px] font-bold mt-1" data-i18n="mall.viewDrawRecords"></span></a></div><h2 class="text-text text-base font-bold" data-i18n="mall.sectionTitle"></h2><div class="grid grid-cols-2 gap-3"><div class="rounded-xl bg-surface border border-border overflow-hidden flex flex-col"><div class="h-24 flex items-center justify-center relative bg-[linear-gradient(135deg,rgb(var(--c-primary-faint))_0,rgb(var(--c-surface))_70%)] mall-promo-art"><img class="mall-promo-image" data-mall-tier="single" width="768" height="512" loading="lazy" decoding="async" alt="" /><span class="absolute top-2 left-2 rounded-full bg-bg/70 text-text border border-border px-2 py-0.5 text-[10px] font-bold" data-i18n="mall.badge.single"></span></div><div class="p-3 flex flex-col gap-2 flex-1"><div><h3 class="text-text font-bold text-[13px]" data-i18n="mall.prod.x1"></h3><p class="text-text-3 text-[11px] mt-0.5" data-i18n="mall.sub.x1"></p></div><div class="mt-auto flex items-center justify-between gap-2 pt-1"><span class="text-text text-base font-bold">&#8361; 100</span><a href="blind-box.html" class="rounded-lg bg-[image:var(--g-primary)] text-on-primary px-3 py-1.5 text-[12px] font-semibold no-underline" data-i18n="mall.buy">Buy</a></div></div></div><div class="rounded-xl bg-surface border border-border overflow-hidden flex flex-col"><div class="h-24 flex items-center justify-center relative bg-[linear-gradient(135deg,rgb(var(--c-primary-faint))_0,rgb(var(--c-surface))_70%)] mall-promo-art"><img class="mall-promo-image" data-mall-tier="ten" width="768" height="512" loading="lazy" decoding="async" alt="" /><span class="absolute top-2 left-2 rounded-full bg-bg/70 text-text border border-border px-2 py-0.5 text-[10px] font-bold" data-i18n="mall.badge.x10"></span></div><div class="p-3 flex flex-col gap-2 flex-1"><div><h3 class="text-text font-bold text-[13px]" data-i18n="mall.prod.x10"></h3><p class="text-text-3 text-[11px] mt-0.5" data-i18n="mall.sub.x10"></p></div><span class="self-start inline-flex items-center gap-1 rounded-full border border-border bg-bg text-primary px-2 py-0.5 text-[10px] font-semibold" data-i18n="mall.bonus.free2"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3L22 9l-5 4.6L18.2 21 12 17.4 5.8 21 7 13.6 2 9l7.1-.7z"></path></svg></span><div class="mt-auto flex items-center justify-between gap-2 pt-1"><span class="text-text text-base font-bold">&#8361; 980</span><a href="blind-box.html" class="rounded-lg bg-[image:var(--g-primary)] text-on-primary px-3 py-1.5 text-[12px] font-semibold no-underline" data-i18n="mall.buy">Buy</a></div></div></div><div class="rounded-xl bg-surface border border-border overflow-hidden flex flex-col"><div class="h-24 flex items-center justify-center relative bg-[linear-gradient(135deg,rgb(var(--c-primary-faint))_0,rgb(var(--c-surface))_70%)] mall-promo-art"><img class="mall-promo-image" data-mall-tier="value" width="768" height="512" loading="lazy" decoding="async" alt="" /><span class="absolute top-2 left-2 rounded-full bg-bg/70 text-text border border-border px-2 py-0.5 text-[10px] font-bold" data-i18n="mall.badge.x30"></span></div><div class="p-3 flex flex-col gap-2 flex-1"><div><h3 class="text-text font-bold text-[13px]" data-i18n="mall.prod.x30"></h3><p class="text-text-3 text-[11px] mt-0.5" data-i18n="mall.sub.x30"></p></div><span class="self-start inline-flex items-center gap-1 rounded-full border border-border bg-bg text-primary px-2 py-0.5 text-[10px] font-semibold" data-i18n="mall.bonus.b500"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3L22 9l-5 4.6L18.2 21 12 17.4 5.8 21 7 13.6 2 9l7.1-.7z"></path></svg></span><div class="mt-auto flex items-center justify-between gap-2 pt-1"><span class="text-text text-base font-bold">&#8361; 2,800</span><a href="blind-box.html" class="rounded-lg bg-[image:var(--g-primary)] text-on-primary px-3 py-1.5 text-[12px] font-semibold no-underline" data-i18n="mall.buy">Buy</a></div></div></div><div class="rounded-xl bg-surface border border-border overflow-hidden flex flex-col"><div class="h-24 flex items-center justify-center relative bg-[linear-gradient(135deg,rgb(var(--c-primary-faint))_0,rgb(var(--c-surface))_70%)] mall-promo-art"><img class="mall-promo-image" data-mall-tier="vip" width="768" height="512" loading="lazy" decoding="async" alt="" /><span class="absolute top-2 left-2 rounded-full bg-[image:var(--g-primary)] text-on-primary px-2 py-0.5 text-[10px] font-bold" data-i18n="mall.badge.vip"></span></div><div class="p-3 flex flex-col gap-2 flex-1"><div><h3 class="text-text font-bold text-[13px]" data-i18n="mall.prod.x50"></h3><p class="text-text-3 text-[11px] mt-0.5" data-i18n="mall.sub.x50"></p></div><span class="self-start inline-flex items-center gap-1 rounded-full border border-border bg-bg text-primary px-2 py-0.5 text-[10px] font-semibold" data-i18n="mall.bonus.b1500"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3L22 9l-5 4.6L18.2 21 12 17.4 5.8 21 7 13.6 2 9l7.1-.7z"></path></svg></span><div class="mt-auto flex items-center justify-between gap-2 pt-1"><span class="text-text text-base font-bold">&#8361; 4,500</span><a href="blind-box.html" class="rounded-lg bg-[image:var(--g-primary)] text-on-primary px-3 py-1.5 text-[12px] font-semibold no-underline" data-i18n="mall.buy">Buy</a></div></div></div></div></div></main>
+
+
+<template id="m-menu-drawer-tpl">
+  <div class="fixed inset-0 z-50 bg-black/60" data-drawer-close data-drawer-backdrop>
+    <div class="absolute inset-y-0 right-0 w-80 max-w-[88vw] bg-surface p-4 overflow-y-auto" data-drawer-panel>
+      <div class="flex items-center justify-between mb-4">
+        <div class="relative mr-2 min-w-0 flex-1">
+          <input type="search" enterkeyhint="search" autocomplete="off" class="h-11 w-full rounded-xl border border-border-soft bg-bg pl-3.5 pr-11 text-[14px] text-text placeholder:text-text-3 [&::-webkit-search-cancel-button]:hidden" data-drawer-search data-i18n-placeholder="search.game" placeholder="搜尋遊戲">
+          <button type="button" class="absolute right-1 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-text-2" data-drawer-search-go data-i18n-aria="search.action" aria-label="搜尋"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+        </div>
+        <button type="button" class="h-8 w-8 grid place-items-center rounded-lg text-text-2" data-drawer-close aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <section class="" data-drawer-section>
+        <button type="button" class="flex w-full items-center justify-between px-3 py-1.5 text-[11.5px] font-semibold uppercase tracking-wide text-text-3" data-drawer-section-toggle aria-expanded="true"><span data-i18n="tabbar.menu">選單</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform" data-drawer-section-chevron aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <nav class="mt-1 flex flex-col gap-1" data-drawer-section-items>
+        <a href="index.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1v-8Z"></path></svg>
+        <span data-i18n="tabbar.home">首頁</span>
+      </a>
+        <a href="hot-games.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+        <span data-i18n="page.hotGames">熱門遊戲</span>
+      </a>
+        <a href="mini-games.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg>
+        <span data-i18n="catnav.miniGames">迷你遊戲</span>
+      </a>
+        <a href="slot.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M2 17a5 5 0 0 0 10 0c0-2.76-2.5-5-5-3-2.5-2-5 .24-5 3Z"></path><path d="M12 17a5 5 0 0 0 10 0c0-2.76-2.5-5-5-3-2.5-2-5 .24-5 3Z"></path><path d="M7 14c3.22-2.91 4.29-8.75 5-12 1.66 2.38 4.94 9 5 12"></path><path d="M22 9c-4.29 0-7.14-2.33-10-7 5.71 0 10 4.67 10 7Z"></path></svg>
+        <span data-i18n="catnav.slots">老虎機</span>
+      </a>
+        <a href="sport.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+        <span data-i18n="catnav.sports">體育</span>
+      </a>
+        <a href="live.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg>
+        <span data-i18n="catnav.live">真人娛樂</span>
+      </a>
+        <a href="fish.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"></path><path d="M18 12v.5"></path><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"></path><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"></path><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"></path><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"></path></svg>
+        <span data-i18n="catnav.fish">捕魚</span>
+      </a>
+        <a href="promotion.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg>
+        <span data-i18n="promo.bonusTitle">優惠活動</span>
+      </a>
+      <a href="mall.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+        <span data-i18n="nav.Mall">Mall</span>
+      </a>
+        </nav>
+      </section>
+      <section class="mt-3" data-drawer-section>
+        <button type="button" class="flex w-full items-center justify-between px-3 py-1.5 text-[11.5px] font-semibold uppercase tracking-wide text-text-3" data-drawer-section-toggle aria-expanded="true"><span data-i18n="nav.Event">活動</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform" data-drawer-section-chevron aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <nav class="mt-1 flex flex-col gap-1" data-drawer-section-items>
+  <a href="christmas-star.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12 .7 1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 6.63l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z"></path><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m9.55 8.7-3.1 3.65h2.8l-4.2 4.1H8l-4.35 4.1h16.7L16 16.45h2.95l-4.2-4.1h2.8l-3.1-3.65M12 20.55v2.3"></path></svg>
+        <span data-i18n="nav.ChristmasStar">Christmas Star</span>
+      </a><a href="sweet-kingdom.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><rect x="4" y="3" width="11" height="16" rx="2"></rect><path d="M8 21h9a2 2 0 0 0 2-2V7"></path><path d="M9.5 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"></path></svg>
+        <span data-i18n="nav.SweetKingdom">Sweet Kingdom Drop</span>
+      </a><a href="card-pack.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><rect x="4" y="3" width="11" height="16" rx="2"></rect><path d="M8 21h9a2 2 0 0 0 2-2V7"></path><path d="M9.5 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"></path></svg>
+        <span data-i18n="nav.CardPack">Magic Card Pack</span>
+      </a><a href="blind-box.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><rect x="3" y="7" width="18" height="4" rx="1"></rect><path d="M5 11v9h14v-9"></path><path d="M10 14.2a2 2 0 1 1 2.6 1.9c-.4.1-.6.5-.6.9v.3"></path><path d="M12 19.2h.01"></path></svg>
+        <span data-i18n="nav.BlindBox">Genie’s Gift</span>
+      </a><a href="survival-spin.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><circle cx="12" cy="13" r="2"></circle><path d="M12 5v6M12 15v6M4 13h6M14 13h6M9.5 1.5h5L12 4.5z"></path></svg>
+        <span data-i18n="nav.SurvivalSpin">Survival Spin</span>
+      </a><a href="lucky-wheel.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21M5.6 5.6l4.6 4.6M13.8 13.8l4.6 4.6M18.4 5.6l-4.6 4.6M10.2 13.8l-4.6 4.6"></path></svg>
+        <span data-i18n="nav.LuckyWheel">Lucky Wheel</span>
+      </a><a href="check-in.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 10h18"></path><path d="m9 15 2 2 4-4"></path></svg>
+        <span data-i18n="nav.Check-in">Daily Check-in</span>
+      </a>
+        </nav>
+      </section>
+      <section class="mt-3" data-drawer-section>
+        <button type="button" class="flex w-full items-center justify-between px-3 py-1.5 text-[11.5px] font-semibold uppercase tracking-wide text-text-3" data-drawer-section-toggle aria-expanded="true"><span data-i18n="drawer.myAccount">我的帳戶</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform" data-drawer-section-chevron aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <nav class="mt-1 flex flex-col gap-1" data-drawer-section-items>
+        <a href="account.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+        <span data-i18n="page.accountOverview">Account Overview</span>
+      </a>
+  <a href="deposit.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4"></path><path d="M4 20h16"></path></svg>
+        <span data-i18n="page.deposit">Deposit</span>
+      </a>
+  <a href="withdrawal.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M12 20V8m0 0-4 4m4-4 4 4"></path><path d="M4 20h16"></path></svg>
+        <span data-i18n="page.withdrawal">Withdrawal</span>
+      </a>
+  <a href="betting-record.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5L7.2 18l.9-5.4-3.9-3.8 5.4-.8L12 3Z"></path></svg>
+        <span data-i18n="page.bettingRecord">Betting Record</span>
+      </a>
+  <a href="deposit-record.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M12 18v-6"></path><path d="m9 15 3 3 3-3"></path></svg>
+        <span data-i18n="page.depositRecord">Deposit Record</span>
+      </a>
+  <a href="mall-record.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span data-i18n="page.mallRecord">Mall Record</span>
+      </a>
+  <a href="profit-loss.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="m4 16 5-5 4 4 7-9"></path><path d="M14 6h6v6"></path></svg>
+        <span data-i18n="page.profitLoss">Profit And Loss</span>
+      </a>
+  <a href="withdrawal-record.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M12 12v6"></path><path d="m15 15-3-3-3 3"></path></svg>
+        <span data-i18n="page.withdrawalRecord">Withdrawal Record</span>
+      </a>
+  <a href="withdrawal-detail.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><circle cx="11.5" cy="14.5" r="2.5"></circle><path d="M13.3 16.3 15 18"></path></svg>
+        <span data-i18n="page.withdrawalDetail">Withdrawal Detail</span>
+      </a>
+  <a href="account-record.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>
+        <span data-i18n="page.accountRecord">Account Record</span>
+      </a>
+  <a href="personal-info.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="10" r="3"></circle><path d="M6 19a6 6 0 0 1 12 0"></path></svg>
+        <span data-i18n="page.personalInfo">Personal Info</span>
+      </a>
+  <a href="security.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.3 8 8 9 4.7-1 8-4.5 8-9V6l-8-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        <span data-i18n="page.security">Security Center</span>
+      </a>
+  <a href="referral.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><path d="M19 8v6M16 11h6"></path></svg>
+        <span data-i18n="nav.Referral">Referral Center</span>
+      </a>
+  <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2" data-cs-open>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0v4a3 3 0 0 1-3 3h-2v-7h5M4 12v4a3 3 0 0 0 3 3h2v-7H4"></path></svg>
+        <span data-i18n="page.customerService">Customer Service</span>
+      </a>
+        </nav>
+      </section>
+    </div>
+  </div>
+</template>
+
+<template id="m-auth-modal-tpl">
+  <div class="fixed inset-0 z-[60] bg-black/60">
+    <div class="absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-3xl bg-surface p-5" data-auth-sheet>
+      <div class="mb-4 flex items-center justify-between">
+        <div class="flex gap-1 rounded-full bg-surface p-1">
+          <button type="button" class="auth-tab-btn rounded-full px-4 py-1.5 text-[13px] font-bold" data-auth-tab="login" data-i18n="auth.signInTab">登入</button>
+          <button type="button" class="auth-tab-btn rounded-full px-4 py-1.5 text-[13px] font-bold" data-auth-tab="register" data-i18n="auth.registerTab">註冊</button>
+        </div>
+        <button type="button" class="h-8 w-8 grid place-items-center rounded-lg text-text-2" data-auth-close aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3" data-auth-panel="login">
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="field.account">帳號</label>
+        <input type="text" data-auth-field="username" class="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3.5 text-[14px] text-text" data-i18n-placeholder="auth.usernamePh" placeholder="請輸入帳號">
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="username"></p>
+      </div>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="auth.password">密碼</label>
+        <div class="relative mt-1"><input type="password" data-auth-field="password" class="h-11 w-full rounded-xl border border-border bg-bg pl-3.5 pr-11 text-[14px] text-text" data-i18n-placeholder="auth.passwordPh" placeholder="請輸入密碼"><button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 grid place-items-center rounded-lg text-text-3" data-auth-eye data-i18n-aria="auth.showPassword" aria-label="顯示密碼"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="password"></p>
+      </div>
+      <div class="flex items-center justify-between text-[12.5px]">
+        <label class="flex items-center gap-2 text-text-2"><input type="checkbox" class="h-4 w-4 accent-primary" data-auth-remember><span data-i18n="auth.rememberMe">記住我</span></label>
+        <button type="button" class="font-bold text-primary" data-auth-tab="forgot" data-i18n="auth.forgotLink">忘記密碼？</button>
+      </div>
+        <button type="button" class="mt-2 h-11 w-full rounded-xl bg-surface-2 text-[14.5px] font-bold text-white" data-auth-submit="login" data-i18n="auth.signInTab">登入</button>
+        <p class="text-center text-[12.5px] text-text-3"><span data-i18n="auth.noAccount">還沒有帳號？</span> <button type="button" class="font-bold text-primary" data-auth-tab="register" data-i18n="auth.registerTab">註冊</button></p>
+      </div>
+
+      <div class="hidden space-y-3" data-auth-panel="register">
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="field.account">帳號</label>
+        <input type="text" data-auth-field="username" class="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3.5 text-[14px] text-text" data-i18n-placeholder="auth.usernamePh" placeholder="請輸入帳號">
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="username"></p>
+      </div>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="auth.password">密碼</label>
+        <div class="relative mt-1"><input type="password" data-auth-field="password" class="h-11 w-full rounded-xl border border-border bg-bg pl-3.5 pr-11 text-[14px] text-text" data-i18n-placeholder="auth.passwordPh" placeholder="請輸入密碼"><button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 grid place-items-center rounded-lg text-text-3" data-auth-eye data-i18n-aria="auth.showPassword" aria-label="顯示密碼"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="password"></p>
+      </div>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="auth.confirmPassword">確認密碼</label>
+        <div class="relative mt-1"><input type="password" data-auth-field="confirm" class="h-11 w-full rounded-xl border border-border bg-bg pl-3.5 pr-11 text-[14px] text-text" data-i18n-placeholder="auth.confirmPasswordPh" placeholder="請再輸入一次密碼"><button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 grid place-items-center rounded-lg text-text-3" data-auth-eye data-i18n-aria="auth.showPassword" aria-label="顯示密碼"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="confirm"></p>
+      </div>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="auth.email">電子郵件</label>
+        <input type="email" data-auth-field="email" class="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3.5 text-[14px] text-text" data-i18n-placeholder="auth.emailPh" placeholder="請輸入電子郵件">
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="email"></p>
+      </div>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="field.name">姓名</label>
+        <input type="text" data-auth-field="realname" class="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3.5 text-[14px] text-text" data-i18n-placeholder="auth.realNamePh" placeholder="請輸入真實姓名">
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="realname"></p>
+      </div>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="field.phone">手機號碼</label>
+        <input type="tel" data-auth-field="mobile" class="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3.5 text-[14px] text-text" data-i18n-placeholder="auth.mobilePh" placeholder="請輸入手機號碼">
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="mobile"></p>
+      </div>
+        <button type="button" class="mt-2 h-11 w-full rounded-xl bg-[image:var(--g-primary)] text-[14.5px] font-bold text-on-primary" data-auth-submit="register" data-i18n="auth.registerTab">註冊</button>
+        <p class="text-center text-[12.5px] text-text-3"><span data-i18n="auth.haveAccount">已經有帳號？</span> <button type="button" class="font-bold text-primary" data-auth-tab="login" data-i18n="auth.signInTab">登入</button></p>
+      </div>
+
+      <div class="hidden space-y-3" data-auth-panel="forgot">
+        <p class="text-[16px] font-bold text-text" data-i18n="auth.forgotTitle">忘記密碼</p>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="field.account">帳號</label>
+        <input type="text" data-auth-field="username" class="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3.5 text-[14px] text-text" data-i18n-placeholder="auth.usernamePh" placeholder="請輸入帳號">
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="username"></p>
+      </div>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="auth.email">電子郵件</label>
+        <input type="email" data-auth-field="email" class="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3.5 text-[14px] text-text" data-i18n-placeholder="auth.emailPh" placeholder="請輸入電子郵件">
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="email"></p>
+      </div>
+        <button type="button" class="mt-2 h-11 w-full rounded-xl bg-[image:var(--g-primary)] text-[14.5px] font-bold text-on-primary" data-auth-submit="forgot" data-i18n="auth.sendReset">寄送重設連結</button>
+        <p class="text-center text-[12.5px] text-text-3"><span data-i18n="auth.rememberPassword">想起密碼了？</span> <button type="button" class="font-bold text-primary" data-auth-tab="login" data-i18n="auth.backToLogin">回到登入</button></p>
+      </div>
+
+      <div class="hidden space-y-3 py-2 text-center" data-auth-panel="forgot-sent">
+        <p class="text-[16px] font-bold text-text" data-i18n="auth.resetSentTitle">重設連結已寄出</p>
+        <p class="text-[13px] leading-relaxed text-text-2" data-i18n="auth.resetSentDesc">若帳號存在，密碼重設說明已寄到你的信箱。</p>
+        <button type="button" class="mt-2 h-11 w-full rounded-xl bg-[image:var(--g-primary)] text-[14.5px] font-bold text-on-primary" data-auth-tab="login" data-i18n="auth.backToLogin">回到登入</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="../site/assets/js/data.js?v=20261204-event-newest"></script>
+<script src="assets/js/i18n.js?v=20261204-christmas"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/search.js"></script>
+<script src="../../event/20261118_card_pack/assets/js/config.js?v=20261201-four-events" data-mall-prize-source></script>
+<script src="assets/js/mobile.js?v=20261201-mall4"></script>
+
+<script defer src="../../event/shared/mall-products.js?v=20261204-christmas" data-selector-class="grid grid-cols-2 gap-2" data-button-class="min-h-11 w-full rounded-full border border-border-soft bg-surface px-3 py-2 text-[13px] font-semibold leading-tight text-text-3 [&.is-active]:border-transparent [&.is-active]:bg-[image:var(--g-primary)] [&.is-active]:text-on-primary"></script>
+</body>
+</html>

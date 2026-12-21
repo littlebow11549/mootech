@@ -1,0 +1,83 @@
+/* v2 — 真正的 Tailwind utility class 寫法（取代語意化 class + 手寫 CSS）。
+   main.css 的 reset 段本身就是手抄 Tailwind Preflight（逐條對照過，
+   html{line-height:1.5}／h1~h6{margin:0;font-size/font-weight:inherit}／
+   svg 等媒體元素{display:block}／button,input 等表單元素 margin:0 全部
+   已經在 legacy layer 明確宣告，跟真正的 Preflight 逐條相同），不像
+   v1.5 main.css 完全不設 line-height 那樣會被 Preflight 的
+   html{line-height:1.5} 悄悄改變繼承鏈，因此不需要額外的 Preflight
+   回歸修正層。
+
+   換膚不是像 v4~v6 全部 skin 一次載入靠 [data-skin] 屬性切換，而是
+   site.js 用 JS 直接把 <link href> 換成 themes/<name>.css（同一個
+   :root 選擇器覆蓋，見 assets/js/site.js applyTheme()）。這裡只
+   @import 預設的 win100.css 讓 --c-* 有初始值可用；因為那份 <link>
+   本身沒有包在任何 @layer 內（unlayered stylesheet 優先權高於任何
+   layer，不論宣告順序），JS 換膚時把它的 href 換成別的 skin 檔案，
+   一樣會覆蓋掉這裡 legacy layer 匯入的 win100 值，換膚功能不受影響。
+
+   --c-* 是 "R G B" 三個十進位數字（不是 hex），對照 rgb(var(--c-x) /
+   <alpha-value>) 的舊 Tailwind config 慣例；--color-x 統一包成
+   rgb(var(--c-x)) 不特別處理 alpha token，Tailwind v4 自己的透明度
+   修飾語法（bg-primary/50 等）改用 color-mix() 在使用端運算，不依賴
+   舊版那種字串代換機制，包成單純 rgb() 就相容。 */
+@layer theme, base, legacy, components, utilities;
+@import 'tailwindcss' source(none);
+@source '../../v2/site/*.html';
+@source '../../v2/site/assets/js/site.js';
+@source '../../v2/site/assets/js/data.js';
+@import '../../v2/site/assets/css/main.css' layer(legacy);
+@import '../../v2/site/themes/win100.css' layer(legacy);
+
+@theme static {
+  --color-primary: rgb(var(--c-primary));
+  --color-primary-soft: rgb(var(--c-primary-soft));
+  --color-primary-faint: rgb(var(--c-primary-faint));
+  --color-on-primary: rgb(var(--c-on-primary));
+  --color-accent: rgb(var(--c-accent));
+  --color-bg: rgb(var(--c-bg));
+  --color-surface: rgb(var(--c-surface));
+  --color-surface-2: rgb(var(--c-surface-2));
+  --color-border: rgb(var(--c-border));
+  --color-border-soft: rgb(var(--c-border-soft));
+  --color-disabled: rgb(var(--c-disabled));
+  --color-text: rgb(var(--c-text));
+  --color-text-2: rgb(var(--c-text-2));
+  --color-text-3: rgb(var(--c-text-3));
+  --color-text-4: rgb(var(--c-text-4));
+  --color-danger: rgb(var(--c-danger));
+  --color-scrim: rgb(var(--c-scrim));
+  --color-success: rgb(var(--c-success));
+  --color-gold: rgb(var(--c-gold));
+  --color-card-face-1: rgb(var(--c-card-face-1));
+  --color-card-face-2: rgb(var(--c-card-face-2));
+  --color-card-face-3: rgb(var(--c-card-face-3));
+  --color-card-border: rgb(var(--c-card-border));
+  --color-primary-50: rgb(var(--c-primary-50));
+  --color-primary-100: rgb(var(--c-primary-100));
+  --color-primary-200: rgb(var(--c-primary-200));
+  --color-primary-300: rgb(var(--c-primary-300));
+  --color-primary-400: rgb(var(--c-primary-400));
+  --color-primary-500: rgb(var(--c-primary-500));
+  --color-primary-600: rgb(var(--c-primary-600));
+  --color-primary-700: rgb(var(--c-primary-700));
+  --color-primary-800: rgb(var(--c-primary-800));
+  --color-primary-900: rgb(var(--c-primary-900));
+  --color-primary-950: rgb(var(--c-primary-950));
+  --color-surface-0: rgb(var(--c-surface-0));
+  --color-surface-50: rgb(var(--c-surface-50));
+  --color-surface-100: rgb(var(--c-surface-100));
+  --color-surface-200: rgb(var(--c-surface-200));
+  --color-surface-300: rgb(var(--c-surface-300));
+  --color-surface-400: rgb(var(--c-surface-400));
+  --color-surface-500: rgb(var(--c-surface-500));
+  --color-surface-600: rgb(var(--c-surface-600));
+  --color-surface-700: rgb(var(--c-surface-700));
+  --color-surface-800: rgb(var(--c-surface-800));
+  --color-surface-900: rgb(var(--c-surface-900));
+  --color-surface-950: rgb(var(--c-surface-950));
+}
+
+@keyframes rk-grow {
+  0% { width: 0; }
+  to { width: var(--rk-pct); }
+}

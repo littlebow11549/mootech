@@ -1,0 +1,37 @@
+<!doctype html>
+<html data-theme="win100">
+  <head>
+    <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+    <!-- 手機裝置判斷：只認實機手機 UA(不含平板)，符合就在畫面畫出來之前
+         轉往獨立的手機版 ../site-mobile/（比照 v3/site 的既有做法）。
+         桌機／平板不受影響。 -->
+    <script>
+      (function () {
+        var ua = navigator.userAgent || '';
+        if (/iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|Opera Mini|IEMobile/i.test(ua)) {
+          location.replace('../site-mobile/unavailable.html' + location.search + location.hash);
+        }
+      })();
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Access restricted · 접속 제한</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+    <link rel="stylesheet" href="themes/win100.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script>try{var t=localStorage.getItem("win100-static-skin");if(t&&/^[a-z-]+$/.test(t)){document.documentElement.setAttribute("data-theme",t);var k=document.querySelector('link[href^="themes/"]');if(k)k.href="themes/"+t+".css";}}catch(e){}</script>
+</head>
+<body>
+<main class="min-h-screen bg-bg grid place-items-center content-center gap-8 px-4 py-12">
+  <section class="w-full max-w-[460px] rounded-xl border border-border-soft bg-surface py-10 px-6 text-center" aria-labelledby="ip-title">
+    <span class="mx-auto grid w-16 h-16 place-items-center rounded-full bg-primary/16 text-primary ring-1 ring-primary/30"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/><path d="m4.5 19.5 15-15"/></svg></span>
+    <span class="mt-5! inline-flex items-center min-h-[22px] px-2.5 rounded-full bg-primary/16 text-primary text-xs font-bold">Access restricted · <span lang="ko" style="word-break: keep-all;">접속 제한</span></span>
+    <h1 id="ip-title" class="text-text! text-2xl! font-bold! leading-tight! mt-4! mb-0 md:text-3xl!">This page is no longer available<br><span lang="ko" style="word-break: keep-all;">이 페이지는 더 이상 이용할 수 없습니다</span></h1>
+    <p class="text-text-2 text-[15px] leading-relaxed mt-3! mb-0">Access from your current network or region is restricted.<br><span lang="ko" style="word-break: keep-all;">현재 네트워크 또는 지역에서는 이 사이트에 접속할 수 없습니다.</span></p>
+  </section>
+</main>
+<script>document.documentElement.classList.add("i18n-ready");</script>
+</body>
+</html>

@@ -1,0 +1,1107 @@
+{
+  "revision": "20261202-hug12-spacing",
+  "status": "UI release1d28db1 deployed; Pages46856202359 and assets46856202379 success. Live EN/KO/TH and seal tap verified.",
+  "regression": {
+    "screens": [
+      {
+        "width": 360,
+        "locale": "en",
+        "errors": []
+      },
+      {
+        "width": 360,
+        "locale": "ko",
+        "errors": []
+      },
+      {
+        "width": 360,
+        "locale": "th",
+        "errors": []
+      },
+      {
+        "width": 390,
+        "locale": "en",
+        "errors": []
+      },
+      {
+        "width": 390,
+        "locale": "ko",
+        "errors": []
+      },
+      {
+        "width": 390,
+        "locale": "th",
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "locale": "en",
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "locale": "ko",
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "locale": "th",
+        "errors": []
+      }
+    ],
+    "layout": [
+      {
+        "width": 360,
+        "matched": true
+      },
+      {
+        "width": 390,
+        "matched": true
+      },
+      {
+        "width": 1440,
+        "matched": true
+      }
+    ],
+    "flows": [
+      "20261118_card_pack: original single-string crimp, select/open/reveal/collect 20→19",
+      "20261118_blind_box: original single-string crimp, select/open/reveal/collect 20→19",
+      "choose, open, flip, collect, persist, decode supplied audio, mute",
+      "batch 10 results and deduction",
+      "zero",
+      "empty",
+      "storage",
+      "reject"
+    ],
+    "performance": {
+      "conditions": "Chromium SwiftShader, 6x CPU throttle, 1.6Mbps down / 150ms latency; simulated, not device measurement",
+      "loadingMs": 37874
+    },
+    "audio": [
+      {
+        "event": "count",
+        "seconds": 0.5
+      },
+      {
+        "event": "hover",
+        "seconds": 0.8125170068027211
+      },
+      {
+        "event": "secret",
+        "seconds": 2.041904761904762
+      },
+      {
+        "event": "click",
+        "seconds": 0.5
+      },
+      {
+        "event": "move",
+        "seconds": 0.8125170068027211
+      },
+      {
+        "event": "tear",
+        "seconds": 0.3849886621315193
+      },
+      {
+        "event": "flip",
+        "seconds": 0.9774603174603175
+      },
+      {
+        "event": "reward",
+        "seconds": 8
+      },
+      {
+        "event": "bgm",
+        "seconds": 33.48839002267574
+      },
+      {
+        "event": "select",
+        "seconds": 1.5624943310657597
+      },
+      {
+        "event": "reveal-common",
+        "seconds": 0.9768253968253968
+      },
+      {
+        "event": "reveal-rare",
+        "seconds": 0.9768253968253968
+      },
+      {
+        "event": "reveal-epic",
+        "seconds": 2.041904761904762
+      },
+      {
+        "event": "reveal-legendary",
+        "seconds": 2.041904761904762
+      },
+      {
+        "event": "collect",
+        "seconds": 0.8125170068027211
+      }
+    ]
+  },
+  "visualStates": [
+    {
+      "name": "initial-320-en",
+      "width": 320,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "initial-360-th",
+      "width": 360,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "initial-390-ko",
+      "width": 390,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "initial-430-en",
+      "width": 430,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "initial-768-th",
+      "width": 768,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "initial-1440-en",
+      "width": 1440,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "long-single-en",
+      "width": 320,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "long-batch-en",
+      "width": 360,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "long-single-ko",
+      "width": 320,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "long-batch-ko",
+      "width": 360,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "long-single-th",
+      "width": 320,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "long-batch-th",
+      "width": 360,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "secret-th",
+      "width": 390,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "zero",
+      "width": 320,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "empty",
+      "width": 320,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "landscape",
+      "width": 844,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    },
+    {
+      "name": "blocked-art",
+      "loadingVisible": true,
+      "retryVisible": true,
+      "width": 390,
+      "horizontalOverflow": false,
+      "problems": [],
+      "errors": []
+    }
+  ],
+  "sharedGestures": [
+    {
+      "event": "20261118_card_pack",
+      "test": "jitter-tap",
+      "pass": true
+    },
+    {
+      "event": "20261118_card_pack",
+      "test": "left-swipe",
+      "pass": true
+    },
+    {
+      "event": "20261118_card_pack",
+      "test": "diagonal-swipe",
+      "pass": true
+    },
+    {
+      "event": "20261118_card_pack",
+      "test": "fast-release",
+      "pass": true
+    },
+    {
+      "event": "20261118_card_pack",
+      "test": "cancel",
+      "pass": true
+    },
+    {
+      "event": "20261118_card_pack",
+      "test": "double-tap",
+      "pass": true
+    },
+    {
+      "event": "20261118_card_pack",
+      "test": "body-rotate",
+      "pass": true
+    },
+    {
+      "event": "20261118_card_pack",
+      "test": "fallback",
+      "pass": true
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "test": "jitter-tap",
+      "pass": true
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "test": "left-swipe",
+      "pass": true
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "test": "diagonal-swipe",
+      "pass": true
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "test": "fast-release",
+      "pass": true
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "test": "cancel",
+      "pass": true
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "test": "double-tap",
+      "pass": true
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "test": "body-rotate",
+      "pass": true
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "test": "fallback",
+      "pass": true
+    }
+  ],
+  "loadingAndIframe": {
+    "videoStart": 1.716699999999255,
+    "hearts": 8,
+    "inertDuringLoad": true,
+    "animationStopped": "assets/images/ui/sweet_kingdom_IMG035_hug-poster.webp",
+    "inertAfterLoad": false,
+    "videoPath": "/tmp/sweet-qa/loading/page@af2b12952e73f090ac10f1d89fb57b01.webm",
+    "reducedSrc": "assets/images/ui/sweet_kingdom_IMG035_hug-poster.webp",
+    "retryRestoresReady": true,
+    "iframe": {
+      "width": 390,
+      "height": 758,
+      "overflow": false,
+      "shop": "http://127.0.0.1:3000/v3/site/mall.html?lang=en"
+    }
+  },
+  "whiteLabelContrast": [
+    {
+      "locale": "en",
+      "selector": "#actionText",
+      "minimum": 4.99,
+      "median": 5.2,
+      "size": "15px",
+      "weight": "650"
+    },
+    {
+      "locale": "en",
+      "selector": "#btnShop .ev-shop-label",
+      "minimum": 5.05,
+      "median": 5.2,
+      "size": "14px",
+      "weight": "700"
+    },
+    {
+      "locale": "ko",
+      "selector": "#actionText",
+      "minimum": 4.99,
+      "median": 5.2,
+      "size": "15px",
+      "weight": "650"
+    },
+    {
+      "locale": "ko",
+      "selector": "#btnShop .ev-shop-label",
+      "minimum": 5.05,
+      "median": 5.2,
+      "size": "14px",
+      "weight": "700"
+    },
+    {
+      "locale": "th",
+      "selector": "#actionText",
+      "minimum": 4.99,
+      "median": 5.2,
+      "size": "15px",
+      "weight": "650"
+    },
+    {
+      "locale": "th",
+      "selector": "#btnShop .ev-shop-label",
+      "minimum": 5.05,
+      "median": 5.2,
+      "size": "14px",
+      "weight": "700"
+    }
+  ],
+  "performanceBeforeLastOptimization": {
+    "conditions": "Chromium SwiftShader, 390x844, CPU 6x, cold cache, 1.6 Mbps / 150 ms; not physical-device FPS",
+    "report": [
+      {
+        "name": "20261202_sweet_kingdom",
+        "loadMs": 37732,
+        "taskMs": 221.47499999999985,
+        "revealTaskMs": 303.1459999999999,
+        "frame": {
+          "frames": 119,
+          "meanMs": 16.895798319330837,
+          "maxMs": 33.400000000001455
+        },
+        "offscreenWebGLPaused": true,
+        "opened": true,
+        "resources": [
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/scene/sweet_kingdom_IMG009_stage-bg.webp",
+            "bytes": 77758,
+            "duration": 2122
+          },
+          {
+            "name": "/event/shared/unbox-3d/vendor/three.min.js",
+            "bytes": 633270,
+            "duration": 9471
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/css/theme.css",
+            "bytes": 16529,
+            "duration": 651
+          },
+          {
+            "name": "/event/shared/unbox-3d/css/unbox.css",
+            "bytes": 41066,
+            "duration": 1228
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG035_hug-poster.webp",
+            "bytes": 187068,
+            "duration": 4535
+          },
+          {
+            "name": "/event/shared/loading/loading.css",
+            "bytes": 8966,
+            "duration": 468
+          },
+          {
+            "name": "/event/shared/css/desktop-scrollbars.css",
+            "bytes": 398,
+            "duration": 656
+          },
+          {
+            "name": "/event/shared/buttons/buttons.css",
+            "bytes": 4588,
+            "duration": 955
+          },
+          {
+            "name": "/event/shared/records/pager.css",
+            "bytes": 684,
+            "duration": 850
+          },
+          {
+            "name": "/event/shared/event-runtime.js",
+            "bytes": 4405,
+            "duration": 1256
+          },
+          {
+            "name": "/event/shared/records/pager.js",
+            "bytes": 1522,
+            "duration": 1428
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/js/config.js",
+            "bytes": 18787,
+            "duration": 1938
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/skin.js",
+            "bytes": 1211,
+            "duration": 1990
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/js/brand.js",
+            "bytes": 1693,
+            "duration": 2154
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/store.js",
+            "bytes": 4570,
+            "duration": 2364
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/i18n.js",
+            "bytes": 16136,
+            "duration": 2507
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/sound.js",
+            "bytes": 9564,
+            "duration": 2558
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/share.js",
+            "bytes": 3994,
+            "duration": 3084
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/app.js",
+            "bytes": 49416,
+            "duration": 2227
+          },
+          {
+            "name": "/event/shared/assets/images/shared_IMG004_icon-sound-on.webp",
+            "bytes": 6408,
+            "duration": 577
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG034_hug-loop.webp",
+            "bytes": 1086900,
+            "duration": 21959
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG035_hug-poster.webp",
+            "bytes": 187068,
+            "duration": 3733
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/atmosphere.js",
+            "bytes": 8263,
+            "duration": 482
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/secret-cycle.js",
+            "bytes": 1628,
+            "duration": 555
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/reveal-vortex.js",
+            "bytes": 4820,
+            "duration": 571
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/scene.js",
+            "bytes": 41009,
+            "duration": 1643
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/desert-depth.js",
+            "bytes": 2301,
+            "duration": 303
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/effects/sweet_kingdom_VFX001_atmosphere.webp",
+            "bytes": 77994,
+            "duration": 2471
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/effects/sweet_kingdom_VFX004_star-glint.webp",
+            "bytes": 15920,
+            "duration": 618
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D007_pack-side.webp",
+            "bytes": 77702,
+            "duration": 2447
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/effects/sweet_kingdom_VFX002_magic-circle.webp",
+            "bytes": 308454,
+            "duration": 8995
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D004_pack-front-1.webp",
+            "bytes": 522554,
+            "duration": 15264
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D001_pack-back.webp",
+            "bytes": 501604,
+            "duration": 22689
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D002_pack-contents.webp",
+            "bytes": 150136,
+            "duration": 12390
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D003_crimp-pink.webp",
+            "bytes": 38010,
+            "duration": 9270
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D015_side-cyan.webp",
+            "bytes": 72424,
+            "duration": 11317
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D005_pack-front-2.webp",
+            "bytes": 516246,
+            "duration": 24539
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D010_crimp-cyan.webp",
+            "bytes": 36672,
+            "duration": 13664
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D013_back-cyan.webp",
+            "bytes": 467772,
+            "duration": 25034
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D016_side-purple.webp",
+            "bytes": 77158,
+            "duration": 16093
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D006_pack-front-3.webp",
+            "bytes": 591558,
+            "duration": 27605
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D014_back-purple.webp",
+            "bytes": 458636,
+            "duration": 27087
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D012_crimp-purple.webp",
+            "bytes": 37164,
+            "duration": 17367
+          },
+          {
+            "name": "/event/shared/assets/images/shared_IMG002_icon-share.webp",
+            "bytes": 6372,
+            "duration": 17741
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/title/sweet_kingdom_IMG011_title-en.webp",
+            "bytes": 156364,
+            "duration": 7824
+          },
+          {
+            "name": "/event/20261118_card_pack/assets/images/icons/card_pack_IMG002_icon-tap.svg",
+            "bytes": 1423,
+            "duration": 7404
+          },
+          {
+            "name": "/event/shared/assets/images/shared_IMG001_arrow-frame.webp",
+            "bytes": 4684,
+            "duration": 18070
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/effects/sweet_kingdom_VFX003_reveal-aura.webp",
+            "bytes": 147760,
+            "duration": 22674
+          },
+          {
+            "name": "/event/20261118_card_pack/assets/images/icons/card_pack_IMG001_icon-rotate.svg",
+            "bytes": 1331,
+            "duration": 22906
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG024_tool-medallion.webp",
+            "bytes": 30464,
+            "duration": 23745
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG022_period-badge.webp",
+            "bytes": 85568,
+            "duration": 7161
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG018_chances-badge.webp",
+            "bytes": 101542,
+            "duration": 3711
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG015_btn-primary.webp",
+            "bytes": 185912,
+            "duration": 7971
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG023_ticker-bar.webp",
+            "bytes": 148400,
+            "duration": 26609
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG033_arrowNext.webp",
+            "bytes": 17304,
+            "duration": 3118
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG032_arrowPrev.webp",
+            "bytes": 17380,
+            "duration": 4401
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG021_panel-frame.webp",
+            "bytes": 114628,
+            "duration": 26495
+          }
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "limits": [
+    "Simulated Chromium/SwiftShader, no physical-device measurement.",
+    "Mock prizes, 20 opens, dates and local records; no production backend or payment integration.",
+    "Visual approval is pending user review."
+  ],
+  "performanceFinal": {
+    "conditions": "Chromium SwiftShader, 390x844, CPU 6x, cold cache, 1.6 Mbps / 150 ms; not physical-device FPS",
+    "report": [
+      {
+        "name": "20261202_sweet_kingdom",
+        "loadMs": 32413,
+        "taskMs": 268.1459999999998,
+        "revealTaskMs": 344.05799999999863,
+        "frame": {
+          "frames": 121,
+          "meanMs": 16.557024793389946,
+          "maxMs": 16.799999999999272
+        },
+        "offscreenWebGLPaused": true,
+        "opened": true,
+        "resources": [
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/scene/sweet_kingdom_IMG009_stage-bg.webp",
+            "bytes": 77758,
+            "duration": 2043
+          },
+          {
+            "name": "/event/shared/unbox-3d/vendor/three.min.js",
+            "bytes": 633270,
+            "duration": 8027
+          },
+          {
+            "name": "/event/shared/unbox-3d/css/unbox.css",
+            "bytes": 41066,
+            "duration": 1177
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/css/theme.css",
+            "bytes": 16529,
+            "duration": 600
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG035_hug-poster.webp",
+            "bytes": 63796,
+            "duration": 2198
+          },
+          {
+            "name": "/event/shared/loading/loading.css",
+            "bytes": 8966,
+            "duration": 427
+          },
+          {
+            "name": "/event/shared/css/desktop-scrollbars.css",
+            "bytes": 398,
+            "duration": 193
+          },
+          {
+            "name": "/event/shared/buttons/buttons.css",
+            "bytes": 4588,
+            "duration": 508
+          },
+          {
+            "name": "/event/shared/records/pager.css",
+            "bytes": 684,
+            "duration": 612
+          },
+          {
+            "name": "/event/shared/event-runtime.js",
+            "bytes": 4405,
+            "duration": 942
+          },
+          {
+            "name": "/event/shared/records/pager.js",
+            "bytes": 1522,
+            "duration": 1181
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/js/config.js",
+            "bytes": 19657,
+            "duration": 1894
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/skin.js",
+            "bytes": 1211,
+            "duration": 1369
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/js/brand.js",
+            "bytes": 1693,
+            "duration": 1967
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/store.js",
+            "bytes": 4570,
+            "duration": 2237
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/i18n.js",
+            "bytes": 16136,
+            "duration": 2349
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/share.js",
+            "bytes": 3994,
+            "duration": 2303
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/sound.js",
+            "bytes": 9564,
+            "duration": 2386
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/app.js",
+            "bytes": 49415,
+            "duration": 2055
+          },
+          {
+            "name": "/event/shared/assets/images/shared_IMG004_icon-sound-on.webp",
+            "bytes": 6408,
+            "duration": 552
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG034_hug-loop.webp",
+            "bytes": 1086900,
+            "duration": 20188
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/atmosphere.js",
+            "bytes": 8263,
+            "duration": 421
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/reveal-vortex.js",
+            "bytes": 4820,
+            "duration": 414
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/secret-cycle.js",
+            "bytes": 1628,
+            "duration": 436
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/scene.js",
+            "bytes": 41009,
+            "duration": 1051
+          },
+          {
+            "name": "/event/shared/unbox-3d/js/desert-depth.js",
+            "bytes": 2301,
+            "duration": 208
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/effects/sweet_kingdom_VFX001_atmosphere.webp",
+            "bytes": 77994,
+            "duration": 2472
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/effects/sweet_kingdom_VFX004_star-glint.webp",
+            "bytes": 15920,
+            "duration": 626
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D007_pack-side.webp",
+            "bytes": 77702,
+            "duration": 2434
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/effects/sweet_kingdom_VFX002_magic-circle.webp",
+            "bytes": 308454,
+            "duration": 8989
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D004_pack-front-1.webp",
+            "bytes": 522554,
+            "duration": 15176
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D001_pack-back.webp",
+            "bytes": 64462,
+            "duration": 9460
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D002_pack-contents.webp",
+            "bytes": 150136,
+            "duration": 11943
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D003_crimp-pink.webp",
+            "bytes": 38010,
+            "duration": 10120
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D015_side-cyan.webp",
+            "bytes": 72424,
+            "duration": 11283
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D013_back-cyan.webp",
+            "bytes": 467772,
+            "duration": 22413
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D005_pack-front-2.webp",
+            "bytes": 516246,
+            "duration": 22682
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D010_crimp-cyan.webp",
+            "bytes": 36672,
+            "duration": 12527
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D016_side-purple.webp",
+            "bytes": 77158,
+            "duration": 14372
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D014_back-purple.webp",
+            "bytes": 107310,
+            "duration": 17082
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D006_pack-front-3.webp",
+            "bytes": 591558,
+            "duration": 23589
+          },
+          {
+            "name": "/event/20261118_card_pack/assets/images/icons/card_pack_IMG002_icon-tap.svg",
+            "bytes": 1423,
+            "duration": 2702
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/title/sweet_kingdom_IMG011_title-en.webp",
+            "bytes": 156364,
+            "duration": 7397
+          },
+          {
+            "name": "/event/shared/assets/images/shared_IMG002_icon-share.webp",
+            "bytes": 6372,
+            "duration": 15550
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/3d/textures/sweet_kingdom_3D012_crimp-purple.webp",
+            "bytes": 37164,
+            "duration": 15610
+          },
+          {
+            "name": "/event/shared/assets/images/shared_IMG001_arrow-frame.webp",
+            "bytes": 4684,
+            "duration": 15865
+          },
+          {
+            "name": "/event/20261118_card_pack/assets/images/icons/card_pack_IMG001_icon-rotate.svg",
+            "bytes": 1331,
+            "duration": 16105
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/effects/sweet_kingdom_VFX003_reveal-aura.webp",
+            "bytes": 147760,
+            "duration": 20095
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG022_period-badge.webp",
+            "bytes": 85568,
+            "duration": 5845
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG015_btn-primary.webp",
+            "bytes": 185912,
+            "duration": 6234
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG018_chances-badge.webp",
+            "bytes": 101542,
+            "duration": 8860
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG024_tool-medallion.webp",
+            "bytes": 30464,
+            "duration": 17184
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG023_ticker-bar.webp",
+            "bytes": 148400,
+            "duration": 21295
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG033_arrowNext.webp",
+            "bytes": 17304,
+            "duration": 3084
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG032_arrowPrev.webp",
+            "bytes": 17380,
+            "duration": 6925
+          },
+          {
+            "name": "/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG021_panel-frame.webp",
+            "bytes": 114628,
+            "duration": 20676
+          },
+          {
+            "name": "/favicon.ico",
+            "bytes": 335,
+            "duration": 161
+          }
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "performanceInterpretation": "32.413s fully-ready under cold 1.6Mbps/150ms/CPU6x; total transferred6.29MB, versus37.732s/7.39MB before final optimization. Frame metric is browser requestAnimationFrame, not WebGL rendered FPS or physical device FPS.",
+  "liveVerification": [
+    {
+      "lang": "en",
+      "title": "https://mootech-asia.github.io/cms_system/event/20261202_sweet_kingdom/assets/images/title/sweet_kingdom_IMG011_title-en.webp?v=20261202-hug12-spacing",
+      "prev": "url(\"https://mootech-asia.github.io/cms_system/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG032_arrowPrev.webp?v=20261202-hug12-spacing\")",
+      "overflow": false,
+      "fronts": [
+        "assets/3d/textures/sweet_kingdom_3D004_pack-front-1.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D005_pack-front-2.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D006_pack-front-3.webp?v=20261202-hug12-spacing"
+      ],
+      "backs": [
+        "assets/3d/textures/sweet_kingdom_3D001_pack-back.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D013_back-cyan.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D014_back-purple.webp?v=20261202-hug12-spacing"
+      ],
+      "crimps": [
+        "assets/3d/textures/sweet_kingdom_3D003_crimp-pink.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D010_crimp-cyan.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D012_crimp-purple.webp?v=20261202-hug12-spacing"
+      ],
+      "sealTapOpens": true,
+      "errors": []
+    },
+    {
+      "lang": "ko",
+      "title": "https://mootech-asia.github.io/cms_system/event/20261202_sweet_kingdom/assets/images/title/sweet_kingdom_IMG012_title-ko.webp?v=20261202-hug12-spacing",
+      "prev": "url(\"https://mootech-asia.github.io/cms_system/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG032_arrowPrev.webp?v=20261202-hug12-spacing\")",
+      "overflow": false,
+      "fronts": [
+        "assets/3d/textures/sweet_kingdom_3D004_pack-front-1.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D005_pack-front-2.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D006_pack-front-3.webp?v=20261202-hug12-spacing"
+      ],
+      "backs": [
+        "assets/3d/textures/sweet_kingdom_3D001_pack-back.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D013_back-cyan.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D014_back-purple.webp?v=20261202-hug12-spacing"
+      ],
+      "crimps": [
+        "assets/3d/textures/sweet_kingdom_3D003_crimp-pink.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D010_crimp-cyan.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D012_crimp-purple.webp?v=20261202-hug12-spacing"
+      ],
+      "errors": []
+    },
+    {
+      "lang": "th",
+      "title": "https://mootech-asia.github.io/cms_system/event/20261202_sweet_kingdom/assets/images/title/sweet_kingdom_IMG014_title-th.webp?v=20261202-hug12-spacing",
+      "prev": "url(\"https://mootech-asia.github.io/cms_system/event/20261202_sweet_kingdom/assets/images/ui/sweet_kingdom_IMG032_arrowPrev.webp?v=20261202-hug12-spacing\")",
+      "overflow": false,
+      "fronts": [
+        "assets/3d/textures/sweet_kingdom_3D004_pack-front-1.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D005_pack-front-2.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D006_pack-front-3.webp?v=20261202-hug12-spacing"
+      ],
+      "backs": [
+        "assets/3d/textures/sweet_kingdom_3D001_pack-back.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D013_back-cyan.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D014_back-purple.webp?v=20261202-hug12-spacing"
+      ],
+      "crimps": [
+        "assets/3d/textures/sweet_kingdom_3D003_crimp-pink.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D010_crimp-cyan.webp?v=20261202-hug12-spacing",
+        "assets/3d/textures/sweet_kingdom_3D012_crimp-purple.webp?v=20261202-hug12-spacing"
+      ],
+      "errors": []
+    }
+  ],
+  "deployment": {
+    "uiCommit": "1d28db1c108bab96cee68f76554224aa9180d0ed",
+    "pagesRun": 46856202359,
+    "assetRun": 46856202379,
+    "conclusion": "success"
+  }
+}

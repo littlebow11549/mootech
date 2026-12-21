@@ -1,0 +1,68 @@
+{
+  "runtimeCommit": "0f5371e",
+  "deployedSource": "e328159",
+  "pagesRun": 47271649807,
+  "assetsRun": 47271649822,
+  "checks": [
+    {
+      "publicLocale": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "hdCanvas": [
+        600,
+        750
+      ],
+      "frameSamplesOver2s": 24,
+      "hooks": 7,
+      "quantityRemoved": true,
+      "ropeNoRepeat": true,
+      "drawAndResult": "PASS",
+      "cardClearOfActor": "PASS"
+    },
+    {
+      "publicLocale": "ko",
+      "viewport": [
+        390,
+        844
+      ],
+      "hdCanvas": [
+        600,
+        750
+      ],
+      "frameSamplesOver2s": 24,
+      "hooks": 7,
+      "quantityRemoved": true,
+      "ropeNoRepeat": true,
+      "drawAndResult": "PASS",
+      "cardClearOfActor": "PASS"
+    },
+    {
+      "publicLocale": "th",
+      "viewport": [
+        390,
+        844
+      ],
+      "hdCanvas": [
+        600,
+        750
+      ],
+      "frameSamplesOver2s": 24,
+      "hooks": 7,
+      "quantityRemoved": true,
+      "ropeNoRepeat": true,
+      "drawAndResult": "PASS",
+      "cardClearOfActor": "PASS"
+    },
+    {
+      "publicCMS": "v3/site/christmas-star.html",
+      "hdModuleAndShop": "PASS"
+    }
+  ],
+  "limitations": [
+    "Chromium emulation, not physical device",
+    "Mock reward data, no production payout backend",
+    "Art approval remains with user"
+  ]
+}

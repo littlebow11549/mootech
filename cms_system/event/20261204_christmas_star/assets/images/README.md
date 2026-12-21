@@ -1,0 +1,61 @@
+# 20261204_christmas_star · 圖片
+
+完整編號、用途、尺寸與程式引用見 [素材製作清單](../../docs/ASSETS.md)。
+
+- `IMG040` — `christmas_star_IMG040_gift.webp`：樹上禮物獎項外觀；192×192。
+- `IMG035` — `christmas_star_IMG035_mall-single.webp`：商城單抽主題宣傳圖；768×512。
+- `IMG036` — `christmas_star_IMG036_mall-ten.webp`：商城多抽主題宣傳圖；768×512。
+- `IMG037` — `christmas_star_IMG037_mall-value.webp`：商城超值主題宣傳圖；768×512。
+- `IMG038` — `christmas_star_IMG038_mall-vip.webp`：商城 VIP 主題宣傳圖；768×512。
+- `IMG019` — `christmas_star_IMG019_poster.webp`：全動作共用角色基準幀；600×750。
+- `IMG045` — `christmas_star_IMG045_idle-1-atlas.webp`：idle-1 第一版平滑微動圖集，第1/3段；2400×3000。
+- `IMG046` — `christmas_star_IMG046_idle-2-atlas.webp`：idle-2 第一版平滑微動圖集，第1/3段；2400×3000。
+- `IMG047` — `christmas_star_IMG047_idle-3-atlas.webp`：idle-3 第一版平滑微動圖集，第1/3段；2400×3000。
+- `IMG048` — `christmas_star_IMG048_anticipation-atlas.webp`：anticipation 第一版平滑微動圖集，第1/3段；2400×3000。
+- `IMG049` — `christmas_star_IMG049_win-1-atlas.webp`：win-1 第一版平滑微動圖集，第1/3段；2400×3000。
+- `IMG050` — `christmas_star_IMG050_win-2-atlas.webp`：win-2 第一版平滑微動圖集，第1/3段；2400×3000。
+- `IMG051` — `christmas_star_IMG051_win-3-atlas.webp`：win-3 第一版平滑微動圖集，第1/3段；2400×3000。
+- `IMG026` — `christmas_star_IMG026_stage-bg.webp`：獨立聖誕音樂廳舞台背景；750×1000。
+- `IMG039` — `christmas_star_IMG039_tree.webp`：三層聖誕樹，禮物與 LED 由程式獨立配置；680×800。
+- `IMG025` — `christmas_star_IMG025_share-preview.jpg`：聖誕活動社群分享圖；1200×630。
+- `IMG029` — `christmas_star_IMG029_title-en.webp`：英文立體主標；690×240。
+- `IMG030` — `christmas_star_IMG030_title-ko.webp`：韓文立體主標；690×240。
+- `IMG031` — `christmas_star_IMG031_title-th.webp`：泰文立體主標；690×240。
+- `IMG002` — `christmas_star_IMG002_btn-primary.webp`：紅絲絨金邊共用主按鈕；400×110。
+- `IMG016` — `christmas_star_IMG016_loading-emblem.webp`：聖誕禮物載入圖；480×480。
+- `IMG022` — `christmas_star_IMG022_modal-bg.webp`：由頂端長繩懸掛的木質結果吊牌；600×760。
+- `IMG023` — `christmas_star_IMG023_period-badge.webp`：活動日期緞帶；480×64。
+- `IMG028` — `christmas_star_IMG028_ticker-bar.webp`：中獎跑馬燈框；690×64。
+- `IMG052` — `christmas_star_IMG052_rope.webp`：一體式完整長繩，單次貼圖、不重複拼接，末端接入木牌繩結；64×1536。
+- `IMG053` — `christmas_star_IMG053_sound-on.webp`：紅絲絨金框音效開啟；128×128。
+- `IMG054` — `christmas_star_IMG054_sound-off.webp`：紅絲絨金框音效關閉；128×128。
+- `IMG055` — `christmas_star_IMG055_arrow-frame.webp`：紅絲絨金框左右切換底圖；128×128。
+- `IMG056` — `christmas_star_IMG056_idle-1-atlas-2.webp`：idle-1 第一版平滑微動圖集，第2/3段；2400×3000。
+- `IMG063` — `christmas_star_IMG063_idle-1-atlas-3.webp`：idle-1 第一版平滑微動圖集，第3/3段；2400×3000。
+- `IMG057` — `christmas_star_IMG057_idle-2-atlas-2.webp`：idle-2 第一版平滑微動圖集，第2/3段；2400×3000。
+- `IMG064` — `christmas_star_IMG064_idle-2-atlas-3.webp`：idle-2 第一版平滑微動圖集，第3/3段；2400×3000。
+- `IMG058` — `christmas_star_IMG058_idle-3-atlas-2.webp`：idle-3 第一版平滑微動圖集，第2/3段；2400×3000。
+- `IMG065` — `christmas_star_IMG065_idle-3-atlas-3.webp`：idle-3 第一版平滑微動圖集，第3/3段；2400×3000。
+- `IMG059` — `christmas_star_IMG059_anticipation-atlas-2.webp`：anticipation 第一版平滑微動圖集，第2/3段；2400×3000。
+- `IMG066` — `christmas_star_IMG066_anticipation-atlas-3.webp`：anticipation 第一版平滑微動圖集，第3/3段；2400×3000。
+- `IMG060` — `christmas_star_IMG060_win-1-atlas-2.webp`：win-1 第一版平滑微動圖集，第2/3段；2400×3000。
+- `IMG067` — `christmas_star_IMG067_win-1-atlas-3.webp`：win-1 第一版平滑微動圖集，第3/3段；2400×3000。
+- `IMG061` — `christmas_star_IMG061_win-2-atlas-2.webp`：win-2 第一版平滑微動圖集，第2/3段；2400×3000。
+- `IMG068` — `christmas_star_IMG068_win-2-atlas-3.webp`：win-2 第一版平滑微動圖集，第3/3段；2400×3000。
+- `IMG062` — `christmas_star_IMG062_win-3-atlas-2.webp`：win-3 第一版平滑微動圖集，第2/3段；2400×3000。
+- `IMG069` — `christmas_star_IMG069_win-3-atlas-3.webp`：win-3 第一版平滑微動圖集，第3/3段；2400×3000。
+- `IMG070` — `christmas_star_IMG070_cheer-jump.webp`：中獎歡呼小跳，髮尾隨落地回擺；2400×3000。
+- `IMG071` — `christmas_star_IMG071_idle-wave.webp`：待機朝觀眾揮手；2400×3000。
+- `IMG072` — `christmas_star_IMG072_idle-tree.webp`：待機向樹攤掌介紹；2400×3000。
+- `IMG073` — `christmas_star_IMG073_idle-beat.webp`：待機左右踏步帶拍；2400×3000。
+- `IMG074` — `christmas_star_IMG074_anticipation.webp`：抽獎握拳緊張期待；2400×3000。
+- `IMG075` — `christmas_star_IMG075_win-clap.webp`：開獎笑著拍手；2400×3000。
+- `IMG076` — `christmas_star_IMG076_win-arms.webp`：開獎向樹高舉雙臂歡呼；2400×3000。
+- `IMG077` — `christmas_star_IMG077_raised-palms.webp`：揭曉後張開五指高舉雙手，面向觀眾歡呼；2400×3000。
+- `IMG079` — `christmas_star_IMG079_win-yes.webp`：揭曉時側踏握拳收肘，朝觀眾微笑歡呼；2400×3000。
+- `IMG080` — `christmas_star_IMG080_anticipation-stamp-1.webp`：原地交替跺腳，第 0–15 格；3072×3840。
+- `IMG081` — `christmas_star_IMG081_anticipation-stamp-2.webp`：原地交替跺腳，第 16–23 格；3072×1920。
+- `IMG082` — `christmas_star_IMG082_anticipation-wish-1.webp`：正面合掌期待，第 0–15 格；3072×3840。
+- `IMG083` — `christmas_star_IMG083_anticipation-wish-2.webp`：正面合掌期待，第 16–21 格；3072×1920。
+- `IMG084` — `christmas_star_IMG084_anticipation-eyes-1.webp`：抬眼、胸前握拳等待揭曉，第 0–15 格；3072×3840。
+- `IMG085` — `christmas_star_IMG085_anticipation-eyes-2.webp`：抬眼、胸前握拳等待揭曉，第 16–23 格；3072×1920。

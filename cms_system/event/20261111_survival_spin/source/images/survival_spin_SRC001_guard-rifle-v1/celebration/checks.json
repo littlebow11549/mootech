@@ -1,0 +1,27 @@
+{
+  "action": "celebration",
+  "frames": 48,
+  "distinct_rgba_frames": 47,
+  "duration_ms": 2000,
+  "native_sheet": [
+    1536,
+    1024
+  ],
+  "native_key": [
+    512,
+    512
+  ],
+  "output": [
+    400,
+    500
+  ],
+  "min_margin_px": 26,
+  "whole_pose_flow": true,
+  "flow_method": "single-source full-frame landmark morph",
+  "limb_rig": false,
+  "chromakey": false,
+  "alpha_and_rgb_shared_flow": true,
+  "runtime_installed": true,
+  "texture_crossfade": false,
+  "residual_alignment": "DIS after landmark warp"
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "C01",
+    "target": "03_stickers/s01-intro.png",
+    "source": "/workspace/generated_images/exec-8bd0d30c-8915-4bcf-b770-49bef8aebb6a.png",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  {
+    "id": "C02",
+    "target": "03_stickers/s02-templates.png",
+    "pose": "S02 TEMPLATES: smiling rabbit holds a fan of three translucent cyan holographic website layout cards with BOTH paws at chest level. Cards show only elegant colored layout blocks, no writing. Hands and card corners fully visible.",
+    "source": "/workspace/generated_images/exec-7ee7fa16-aecb-4bdf-ba1b-17412471f7d3.png",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  {
+    "id": "C03",
+    "target": "03_stickers/s03-globe-languages.png",
+    "pose": "S03 LANGUAGES: one paw holds a small luminous blue-green globe; rabbit looks up at it with a delighted smile. Three discrete glowing tags EN, KO, TH orbit the globe. Exact tags only. Globe to viewer right, unobscured face and logo.",
+    "source": "/workspace/generated_images/exec-a47173cd-3084-47da-b445-5ce5cf1ec192.png",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  {
+    "id": "C04",
+    "target": "03_stickers/s04-tablet-thumbsup.png",
+    "pose": "S04 TABLET THUMBS UP: one paw holds a thin translucent cyan holographic tablet displaying website blocks and a color palette, other paw gives clear big thumbs-up. Happy open-mouth laugh. No words on tablet.",
+    "source": "/workspace/generated_images/exec-a643d7b9-6c64-494a-9cf3-90488a77ac07.png",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  {
+    "id": "C05",
+    "target": "03_stickers/s05-call-wave.png",
+    "pose": "S05 CALL WAVE: one paw gently touches the left headset near microphone, the other paw raised waving hello with visible soft pink pads. Friendly listening smile. Small floating cyan envelope icon beside head, not touching ears. No text.",
+    "source": "/workspace/generated_images/exec-5c895333-98c7-4563-a0f2-bed26a95e06a.png",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  {
+    "id": "C06",
+    "target": "03_stickers/s06-wave.png",
+    "pose": "S06 WAVE: face camera, one open paw enthusiastically waves hello, friendly broad smile, one ear playfully leaning to side. Other paw rests near waist. No props.",
+    "source": "/workspace/generated_images/exec-757f675e-2e5a-4bf5-930f-758e736fe777.png",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  {
+    "id": "C07",
+    "target": "03_stickers/s07-wink-thumbsup.png",
+    "pose": "S07 WINK THUMBS UP: rabbit winks clearly through translucent glasses and gives one big thumbs-up beside chest, other paw resting down. Cheerful confident smile, upright ears. No props.",
+    "source": "/workspace/generated_images/exec-e76e84de-b7c3-4a2a-8e05-93d4e3f62843.png",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  {
+    "id": "C08",
+    "target": "03_stickers/s08-thinking.png",
+    "pose": "S08 THINKING: one paw rests under chin, head tilted thoughtfully up and toward viewer left, other arm loosely supports thinking elbow. One ear gently folded at tip. Curious friendly thoughtful face, not worried. No props.",
+    "source": "/workspace/generated_images/exec-4f88f085-a7c5-4ba3-b98f-66cc4db10fd9.png",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  {
+    "id": "C09",
+    "target": "03_stickers/s09-handshake.png",
+    "pose": "S09 HANDSHAKE: smiling rabbit reaches diagonally toward viewer right to shake a human hand entering from right; only human hand and short navy sleeve, no second face/body. Handshake clear with anatomically plausible contact. Complete rabbit ears and other paw visible.",
+    "source": "/workspace/generated_images/exec-f4073b00-2611-43e6-95fd-d99266e3caee.png",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  {
+    "id": "C10",
+    "target": "03_stickers/s10-heart-hands.png",
+    "pose": "S10 HEART HANDS: BOTH white rabbit paws form a readable heart outline in front of chest, warm closed-eye smile through translucent glasses, ears slightly angled joyfully. Keep logo visible above or beside hands. No extra floating hearts or props.",
+    "source": "/workspace/generated_images/exec-0e095140-5890-4c81-84b2-62cfb978bd31.png",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  {
+    "id": "C11",
+    "target": "03_stickers/s11-hug-palette.png",
+    "pose": "S11 HUG PALETTE: rabbit lovingly hugs a softly glowing cyan artist color-palette board containing four colored circular swatches (blue, lime, orange, purple), both arms around palette, happy closed-eye smile. Friendly soft ears, no text except chest logo.",
+    "source": "/workspace/generated_images/exec-191d0831-5ef8-4cd3-8021-8b1e1831b390.png",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  {
+    "id": "E01",
+    "target": "05_support/c01-avatar-round.png",
+    "size": [
+      512,
+      512
+    ],
+    "source": "/workspace/generated_images/exec-7969bafb-cea2-4082-b62e-1ef78562e987.png"
+  },
+  {
+    "id": "G03",
+    "target": "profile.jpg",
+    "size": [
+      2000,
+      2000
+    ],
+    "source": "/workspace/generated_images/exec-71d2749f-588f-4b0e-a540-01abab8d70a5.png"
+  },
+  {
+    "id": "B01",
+    "target": "02_poses/p01-intro.png",
+    "pose": "P01 INTRO: standing slightly sideways, one paw open palm-up toward viewer right introducing content, other paw on hip, confident smile.",
+    "source": "/workspace/generated_images/exec-2c13dd4b-362e-4696-acc9-7569b3cda285.png",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "id": "B02",
+    "target": "02_poses/p02-templates.png",
+    "pose": "P02 TEMPLATES: both paws display a fan of three translucent cyan glowing website layout cards in front of chest, colored layout blocks only, no writing. Friendly smile, lively yet balanced stance.",
+    "source": "/workspace/generated_images/exec-edd98775-63f5-4a7d-89e0-b2e7a1f0710f.png",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "id": "B03",
+    "target": "02_poses/p03-globe-languages.png",
+    "pose": "P03 LANGUAGES: one paw holds a glowing blue-green globe around shoulder level, other paw rests at hip, looking up smiling. Three exact EN KO TH luminous tags around globe, no other text.",
+    "source": "/workspace/generated_images/exec-02a86c43-db11-4179-b99b-fd86694bc86b.png",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "id": "B04",
+    "target": "02_poses/p04-tablet-thumbsup.png",
+    "pose": "P04 TABLET THUMBS UP: one paw holds a cyan holographic tablet with website layout blocks/color palette, other gives big thumbs-up, happy laughing face.",
+    "source": "/workspace/generated_images/exec-37e23f54-7166-4574-b149-ef8d85ab896b.png",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "id": "B05",
+    "target": "02_poses/p05-call-wave.png",
+    "pose": "P05 CALL WAVE: one paw touches character's left headset/microphone, other paw waves to viewer with pinkpads visible, small floating cyan envelope icon nearby. Friendly listening smile.",
+    "source": "/workspace/generated_images/exec-e61358ed-3c8e-4893-ae16-d47a0c803f87.png",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "id": "B06",
+    "target": "02_poses/p06-wave.png",
+    "pose": "P06 WAVE: rabbit faces viewer waving hello with one open paw, other on hip, one ear bends playfully to side, broad smile. Full legs andfeet visible.",
+    "source": "/workspace/generated_images/exec-d4241d69-e24b-4f1e-8da0-7194f2988594.png",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "id": "B07",
+    "target": "02_poses/p07-thinking.png",
+    "pose": "P07 THINKING: paw on chin, other arm supports elbow, one long ear tip folded, head tilted thoughtfully, curious friendly expression, natural weight on one leg.",
+    "source": "/workspace/generated_images/exec-56c7761a-c5e0-4ad9-8d82-62ee82f64cd0.png",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "id": "B08",
+    "target": "02_poses/p08-wink-thumbsup.png",
+    "pose": "P08 WINK THUMBS UP: one clear wink through translucent glasses, one big thumbs up, other paw on hip, upright ears and happy smile.",
+    "source": "/workspace/generated_images/exec-efc92c51-6369-4c33-96e6-48cc62412835.png",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "id": "B09",
+    "target": "02_poses/p09-handshake.png",
+    "pose": "P09 HANDSHAKE: rabbit reaches to viewer right shaking a human hand entering right, only humanhand and short navy sleeve visible, no second face/body. Friendly business greeting, convincing handcontact, full rabbitbody.",
+    "source": "/workspace/generated_images/exec-e012f93f-d0b8-439b-bb6c-daabad46a5f4.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "previous_source": "/workspace/generated_images/exec-340d9476-50ae-4a76-ac08-da2408c70654.png"
+  },
+  {
+    "id": "B10",
+    "target": "02_poses/p10-heart-hands.png",
+    "pose": "P10 HEART HANDS: both paws form clear heart in front of chest, closed-eye warm smile, relaxed playful ears and balanced stance.",
+    "source": "/workspace/generated_images/exec-8c4a76d6-8f76-43bd-becc-c1a1081009dd.png",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "id": "D01",
+    "target": "04_key-visual/k01-key-visual.jpg",
+    "size": [
+      1280,
+      720
+    ],
+    "pose": "Wide cinematic 16:9 key visual. Rabbit full body on right third, tapping elegant translucent cyan website layout cards, exactly two arms. Left 45 percent uncluttered dark navy copy space. Premium entertainment-platform official support visual, subtle teal orbital lines, no words except chest logo. Entire ears and feet within central 80 percent height, safe for 16:9 crop.",
+    "source": "/workspace/generated_images/exec-5e0f7828-e32a-4bb6-923a-456d56bf67a3.png"
+  },
+  {
+    "id": "E02",
+    "target": "05_support/c02-support-portrait.png",
+    "size": [
+      1280,
+      1280
+    ],
+    "pose": "Square official customer support portrait, waist-up with complete tall ears and hands within frame. One paw gently near headset, other relaxed. Clever reassuring eyebrow lift, subtle knowing smile. Soft pale blue seamless background, crisp studio fur, 8 percent margins.",
+    "source": "/workspace/generated_images/exec-6c7eb470-6324-4c6a-88c6-40009920736f.png"
+  },
+  {
+    "id": "E03",
+    "target": "05_support/c03-video-call-vertical.png",
+    "size": [
+      720,
+      960
+    ],
+    "pose": "Portrait 3:4 video call artwork, waist-up rabbit waving one paw hello, other naturally down, head tilt with intelligent knowing smile. Both complete ears and hand inside 10 percent safe margins. Soft navy teal futuristic video-call backdrop, no text, no UI, detailed fur.",
+    "source": "/workspace/generated_images/exec-345bf57b-d7e8-4801-b489-ddc7fa079eed.png"
+  },
+  {
+    "id": "F01",
+    "target": "06_social/m01-banner-long.png",
+    "size": [
+      1575,
+      300
+    ],
+    "pose": "EXTREMELY WIDE 5.25:1 horizontal web banner, output 1575x300. Navy teal gradient, subtle flowing cyan lines, left 70 percent empty copy space. Small complete rabbit on far right, clever introducing palm-up pose. IMPORTANT composition: all character including ear tips and feet fits inside central horizontal strip from 40 percent to 60 percent image height if canvas is taller than 5.25:1, so it survives an extreme panoramic center crop. No text except chest logo.",
+    "source": "/workspace/generated_images/exec-50b132c5-6166-4d94-9f4c-6063f67069f1.png"
+  },
+  {
+    "id": "F02",
+    "target": "06_social/m02-banner-copyspace.png",
+    "size": [
+      1920,
+      1008
+    ],
+    "pose": "Wide 1.905:1 premium social banner. Rabbit on right third, holds luminous cyan lime globe, intelligent cheeky smile. Full ears and feet safe within central 80 percent height. Left 55 percent blank elegant navy gradient copy space, subtle teal particle arcs, precise high resolution fur. No text except chest logo.",
+    "source": "/workspace/generated_images/exec-1f41e3a3-ca77-4678-9475-5f490ac3e9a6.png"
+  },
+  {
+    "id": "F03",
+    "target": "06_social/m03-share-preview.jpg",
+    "size": [
+      1200,
+      630
+    ],
+    "pose": "Wide 1.905:1 polished social sharing cover. Right side clever rabbit waist-up with complete ears, welcoming one open paw, knowing smirk. Left side official supplied cyan lime MOOTECH logo, large exact white words MOOTECH CMS below. Smaller tagline SMART SUPPORT. Navy teal luminous premium entertainment-platform service identity, clear hierarchy, no other words, safe 10 percent margins.",
+    "source": "/workspace/generated_images/exec-b8b69214-e93c-4097-9d24-f8ceb5873002.png"
+  }
+]

@@ -1,0 +1,124 @@
+{
+  "sourceFolder": "https://drive.google.com/drive/folders/1EcNZpfXIVFIK222dSsYzjEnnWjgjOqOp",
+  "mapping": [
+    {
+      "id": "BGM001",
+      "source": "alvistran_bgm_30.wav",
+      "sourceSHA256": "0e0c681716e1a5c4c04480c7868d84b62e18a691af3c64350c725744a05c6e4a",
+      "path": "assets/music/sweet_kingdom_BGM001_bgm.mp3",
+      "events": [
+        "bgm"
+      ],
+      "seconds": 33.48839,
+      "sourceBytes": 8861072,
+      "runtimeBytes": 908532
+    },
+    {
+      "id": "SFX001",
+      "source": "NM_PinHit_03.wav",
+      "sourceSHA256": "cf3c8f1d1f3f177f3d6fbf2e98e40b4e5a6a7a0ba5af9f3f24211bd6dc09bf00",
+      "path": "assets/sounds/sweet_kingdom_SFX001_click.mp3",
+      "events": [
+        "click",
+        "count"
+      ],
+      "seconds": 0.5,
+      "sourceBytes": 132344,
+      "runtimeBytes": 4421
+    },
+    {
+      "id": "SFX002",
+      "source": "candy_prize_hit.wav",
+      "sourceSHA256": "f49aeb11db6d919504dbf2d588713792c171ae6c69665c631f7cc61571766e05",
+      "path": "assets/sounds/sweet_kingdom_SFX002_move.mp3",
+      "events": [
+        "move",
+        "hover"
+      ],
+      "seconds": 0.812517,
+      "sourceBytes": 143372,
+      "runtimeBytes": 17706
+    },
+    {
+      "id": "SFX003",
+      "source": "candy_prize_wrapped_hit.wav",
+      "sourceSHA256": "78d8999949c0a1374d81a85f1556d0e15ba9d909d5326f8fe1b619001019893a",
+      "path": "assets/sounds/sweet_kingdom_SFX003_select.mp3",
+      "events": [
+        "select"
+      ],
+      "seconds": 1.562494,
+      "sourceBytes": 275668,
+      "runtimeBytes": 46522
+    },
+    {
+      "id": "SFX005",
+      "source": "slot_gem_used.wav",
+      "sourceSHA256": "6fa407707db1c8b445f9fa2b7f9a322262bdb577c12410ab76ee4fdc92d2970b",
+      "path": "assets/sounds/sweet_kingdom_SFX005_flip.mp3",
+      "events": [
+        "flip"
+      ],
+      "seconds": 0.97746,
+      "sourceBytes": 176520,
+      "runtimeBytes": 21541
+    },
+    {
+      "id": "SFX006",
+      "source": "candy_prize_level_up_transform_v02.wav",
+      "sourceSHA256": "c69cbf404d500f7bcc9ed323697404b9c9e74204686e6583cd1354cef64cee58",
+      "path": "assets/sounds/sweet_kingdom_SFX006_reveal-common.mp3",
+      "events": [
+        "reveal-common",
+        "reveal-rare"
+      ],
+      "seconds": 0.976825,
+      "sourceBytes": 176408,
+      "runtimeBytes": 20083
+    },
+    {
+      "id": "SFX007",
+      "source": "candy_prize_level_up_transform.wav",
+      "sourceSHA256": "05af03d796f5d4f534d0ebf4275aa2f809687137c0d49e47f0bf0006261b6d97",
+      "path": "assets/sounds/sweet_kingdom_SFX007_reveal-epic.mp3",
+      "events": [
+        "reveal-epic",
+        "reveal-legendary",
+        "secret"
+      ],
+      "seconds": 2.041905,
+      "sourceBytes": 360236,
+      "runtimeBytes": 43450
+    },
+    {
+      "id": "SFX008",
+      "source": "you_win_message_pop_up_SFX.wav",
+      "sourceSHA256": "a0c05650e09287ad15c353f7df94a7a1cb0675fea75b0bb7ab3a0ea80b020494",
+      "path": "assets/sounds/sweet_kingdom_SFX008_reward.mp3",
+      "events": [
+        "reward"
+      ],
+      "seconds": 8.0,
+      "sourceBytes": 1411244,
+      "runtimeBytes": 180867
+    },
+    {
+      "id": "SFX009",
+      "source": "candy_prize_hit.wav",
+      "sourceSHA256": "f49aeb11db6d919504dbf2d588713792c171ae6c69665c631f7cc61571766e05",
+      "path": "assets/sounds/sweet_kingdom_SFX009_collect.mp3",
+      "events": [
+        "collect"
+      ],
+      "seconds": 0.812517,
+      "sourceBytes": 143372,
+      "runtimeBytes": 17706
+    }
+  ],
+  "unmapped": "empty and error keep existing synthesized fallback; unused WAV originals retained for later event use. BGM loops with a short seam fade, not claimed sample-perfect seamless.",
+  "validation": "WAV headers, sample rate, channels and durations checked; browser decoding/playback separately tested.",
+  "originalTear": {
+    "path": "../20261118_card_pack/assets/sounds/card_pack_SFX012_tear.wav",
+    "reason": "User requested original tear sound; shared, not copied."
+  }
+}

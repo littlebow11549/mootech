@@ -1,0 +1,113 @@
+/* v7 方向 A「深色產品」。raw token 在 v4/site/assets/css/tokens.css（含 skin 覆寫），
+   這裡只把它們對應成 Tailwind 的 --color-* 等 theme token；元件 class 在
+   components.css。間距一律用 Tailwind 預設刻度。
+   斷點：dt = 861px 起顯示左側欄（≤860px 改底部 tabbar），wide = 1101px 起多欄。 */
+@layer theme, base, legacy, components, utilities;
+@import 'tailwindcss' source(none);
+@source '../../v4/site/*.html';
+@source '../../v4/site/assets/js/site.js';
+@source '../../v4/studio/*.html';
+@source '../../v4/studio/studio.js';
+@import '../../v4/site/assets/css/tokens.css' layer(legacy);
+@import '../../v4/site/assets/css/components.css' layer(components);
+
+@theme static {
+  --breakpoint-dt: 53.8125rem;
+  --breakpoint-wide: 68.8125rem;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans KR', 'Noto Sans Thai', sans-serif;
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --shadow-pop: var(--sh-pop);
+
+  /* Tailwind 字級刻度對應 v7.1 字級：xs/sm/base 為小字／次要／內文，lg/xl/2xl/3xl 為 h3/h2/h1/display。
+     角色字級另有 text-display／h1／h2／h3 (含字重)；body 字重由 base 層設定。 */
+  --text-xs: var(--fs-xs);
+  --text-xs--line-height: var(--lh-xs);
+  --text-sm: var(--fs-sm);
+  --text-sm--line-height: var(--lh-sm);
+  --text-base: var(--fs-body);
+  --text-base--line-height: var(--lh-body);
+  --text-lg: var(--fs-h3);
+  --text-lg--line-height: var(--lh-h3);
+  --text-xl: var(--fs-h2);
+  --text-xl--line-height: var(--lh-h2);
+  --text-2xl: var(--fs-h1);
+  --text-2xl--line-height: var(--lh-h1);
+  --text-3xl: var(--fs-display);
+  --text-3xl--line-height: var(--lh-display);
+  --text-display: var(--fs-display);
+  --text-display--line-height: var(--lh-display);
+  --text-display--font-weight: var(--fw-display);
+  --text-h1: var(--fs-h1);
+  --text-h1--line-height: var(--lh-h1);
+  --text-h1--font-weight: var(--fw-head);
+  --text-h2: var(--fs-h2);
+  --text-h2--line-height: var(--lh-h2);
+  --text-h2--font-weight: var(--fw-head);
+  --text-h3: var(--fs-h3);
+  --text-h3--line-height: var(--lh-h3);
+  --text-h3--font-weight: var(--fw-head);
+  --text-body: var(--fs-body);
+  --text-body--line-height: var(--lh-body);
+
+  --color-bg-0: var(--bg-0);
+  --color-bg-1: var(--bg-1);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-bg-4: var(--bg-4);
+  --color-line: var(--line);
+  --color-line-hi: var(--line-hi);
+  --color-text: var(--text);
+  --color-text-mid: var(--text-mid);
+  --color-text-dim: var(--text-dim);
+  --color-gold: var(--gold);
+  --color-gold-hi: var(--gold-hi);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-ink: var(--gold-ink);
+  --color-win: var(--win);
+  --color-win-bg: var(--win-bg);
+  --color-win-line: var(--win-line);
+  --color-on-win: var(--on-win);
+  --color-loss: var(--loss);
+  --color-loss-bg: var(--loss-bg);
+  --color-live: var(--live);
+  --color-on-live: var(--on-live);
+  --color-info: var(--info);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-scrim: var(--scrim);
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+  html, body { margin: 0; overflow-x: clip; }
+  body {
+    background: var(--bg-0);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-body);
+    line-height: var(--lh-body);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100svh;
+  }
+  :lang(th) body, body:lang(th) { line-height: 1.7; }
+  :lang(th) [class*="tracking-"] { letter-spacing: 0 !important; }
+  :lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
+  /* scroll-padding-bottom 避開客服浮鈕：.cs-fab 的 bottom ＋ 高 52 ＋ 間距 8 */
+  html { scroll-padding-top: calc(var(--header-h) + 8px); scroll-padding-bottom: 84px; }
+  @media (max-width: 860px) {
+    html { scroll-padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 76px); }
+  }
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+  p { text-wrap: pretty; margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+  /* 視覺透明的原生控制（例如側欄語系 <select class="opacity-0">）由外層 .ring-within 顯示同一外框 */
+  .ring-within:focus-within { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+  input, select { font: inherit; font-size: 16px; }
+}

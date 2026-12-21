@@ -1,0 +1,285 @@
+/* 客服懸浮鈕改用跟其他主要 CTA（Submit/Next/Apply 等 .ap-btn-wide.ap-grad）
+   同一套強調色漸層＋光暈，取代原本 .tb-icon-btn 那種跟頂列圖示同色、
+   容易被下方遊戲卡蓋過去的低對比外觀，讓它在任何背景上都夠顯眼。 */
+.cms-cs-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 150;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: var(--gradient-primary);
+  border-color: transparent;
+  color: var(--text-on-accent);
+  box-shadow: 0 0 16px color-mix(in oklch, var(--primary) 40%, transparent);
+}
+.cms-cs-fab:hover { color: var(--text-on-accent); border-color: transparent; filter: brightness(1.08); }
+
+@media (max-width: 720px) {
+  .cms-cs-fab { bottom: 76px; }
+}
+
+/* 桌機版客服入口移到左側「我的帳戶」側欄選單，漂浮鈕僅保留給手機版
+   (跟 .shell-sidebar 的手機收合斷點 768px 對齊，見 layout.css)。 */
+@media (min-width: 769px) {
+  .cms-cs-fab { display: none; }
+}
+
+/* 覆寫 components.css 的膠囊按鈕(--radius-pill)為方角；同為 0,1,0 優先權時
+   本檔最後載入即可勝出，沿用既有 token --radius-control，不新增任意值。 */
+.sb-deposit,
+.sb-withdraw {
+  border-radius: var(--radius-control);
+}
+
+.promo-detail-art {
+  height: 220px;
+  margin: 14px 0;
+  border-radius: var(--radius-control);
+  background-position: center;
+  background-size: cover;
+}
+
+.promo-detail-desc {
+  margin: 0 0 16px;
+  color: var(--text-mid);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.promo-detail-h2 {
+  margin: 22px 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.promo-detail-list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-mid);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.promo-detail-list li + li { margin-top: 4px; }
+
+.promo-detail-hint {
+  margin: 22px 0 14px;
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* 主色按鈕、客服懸浮鈕與等級進度條不加外光暈；填色與形狀沿用各元件原本設計。
+   選擇器與 components.css 的 :is(...)（含 hover）同特異度，本檔最後載入即可覆寫。 */
+:is(.ui-button--primary, .btn.primary, .ap-btn.primary, .ap-btn-wide.ap-grad, .rec-confirm, .sb-deposit.is-current, .sb-withdraw.is-current),
+:is(.ui-button--primary, .btn.primary, .ap-btn.primary, .ap-btn-wide.ap-grad, .rec-confirm, .sb-deposit.is-current, .sb-withdraw.is-current):hover:not(:disabled),
+.ap-btn-wide.ap-grad,
+.ap-amount-btn.active,
+.dp-method-tabs button.active,
+.wd-method-tabs button.active,
+.ap-wd-card-add,
+.cms-cs-fab {
+  box-shadow: none;
+}
+.level-progress-fill,
+.rb-progress-fill { box-shadow: none; }
+
+/* 漸層背景預設從 padding-box 起鋪、在透明邊框區重複一次，底部 1px 會露出
+   漸層起點的亮色（像一條底線）；改從 border-box 起鋪讓漸層蓋滿含邊框的整顆。 */
+:is(.ui-button--primary, .btn.primary, .ap-btn.primary, .ap-btn-wide.ap-grad, .rec-confirm, .sb-deposit.is-current, .sb-withdraw.is-current),
+.ap-amount-btn.active,
+.dp-method-tabs button.active,
+.wd-method-tabs button.active,
+.cms-cs-fab,
+.gcard-tag.new {
+  background-origin: border-box;
+}
+
+/* 每日簽到頁（check-in.html）：摘要沿用 .game-modal-stats、外框沿用 .ap-panel、
+   紀錄表沿用 .rec-table；以下只補月曆格線與簽到印章。 */
+.ci-summary { margin: 0 0 16px; }
+.ci-calendar { margin-bottom: 24px; }
+.ci-cal-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.ci-cal-title {
+  margin: 0;
+  min-width: 150px;
+  text-align: center;
+}
+.ci-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.ci-cal-wd {
+  padding: 4px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.ci-cal-day {
+  position: relative;
+  min-height: 76px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-card);
+}
+.ci-cal-day.is-empty { border-color: transparent; background: transparent; }
+.ci-cal-day.is-today { border-color: var(--accent); }
+.ci-cal-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-mid);
+}
+.ci-stamp {
+  position: absolute;
+  inset: 22px 0 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--accent-2);
+}
+.ci-stamp-ring {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--accent) 14%, transparent);
+  transform: rotate(-12deg);
+}
+.ci-stamp small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.ci-cal-note {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+.ci-rec-title { margin: 0 0 12px; }
+.ci-rec-table { min-width: 560px; }
+.rec-table.rec-table-compact { min-width: 0; }
+@media (max-width: 480px) {
+  .rec-table.rec-table-compact thead th, .rec-table.rec-table-compact tbody td { padding-left: 10px; padding-right: 10px; }
+  .rec-table.rec-table-compact thead th:first-child, .rec-table.rec-table-compact tbody td:first-child { padding-left: 14px; white-space: normal; }
+}
+@media (max-width: 768px) {
+  .ci-cal-head { flex-wrap: wrap; }
+  .ci-cal-title { flex: 1; min-width: 0; }
+  .ci-cal-grid { gap: 4px; }
+  .ci-summary { grid-template-columns: 1fr; gap: 6px; }
+  .ci-summary .game-modal-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+  }
+  .ci-summary .game-modal-stat-val { margin-top: 0; font-size: 15px; white-space: nowrap; }
+  .ci-cal-day { min-height: 56px; padding: 3px 4px; border-radius: 8px; }
+  .ci-cal-num { font-size: 10.5px; line-height: 1.2; }
+  .ci-stamp { inset: 24px 0 4px; }
+  .ci-stamp-ring { width: 20px; height: 20px; border-width: 1.5px; }
+  .ci-stamp-ring svg { width: 12px; height: 12px; }
+  .ci-stamp small { display: none; }
+}
+
+/* 推薦好友頁（referral.html）：外框沿用 .ap-panel、輸入框 .ap-input、按鈕 .ap-btn-wide、
+   列表 .rec-table／.rec-pill；以下只補「標籤｜輸入框＋按鈕」的列排版。 */
+.rf-panel { margin-bottom: 24px; }
+.rf-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.rf-panel .ap-panel-h + .rf-row { border-top: 0; padding-top: 0; }
+.rf-row:last-child { padding-bottom: 0; }
+.rf-label { font-size: 14px; font-weight: 600; color: var(--text-mid); }
+.rf-field { display: flex; gap: 10px; min-width: 0; }
+.rf-field .ap-input { flex: 1; min-width: 0; }
+.ap-btn-wide.rf-btn { flex: none; width: auto; min-width: 96px; margin: 0; padding: 0 20px; }
+.rf-error { grid-column: 2; }
+.rf-list-title { margin: 0 0 12px; }
+.rf-table { min-width: 640px; }
+@media (max-width: 768px) {
+  .rf-row { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .rf-error { grid-column: 1; margin-top: 0; }
+  .ap-btn-wide.rf-btn { min-width: 76px; padding: 0 14px; }
+}
+
+/* 窄螢幕頂欄：Logo 允許隨可用寬度等比縮小（不被餘額框蓋住）；≤360px 再收窄餘額框。 */
+@media (max-width: 480px) {
+  .topbar-logo { max-width: 100%; object-fit: contain; object-position: left center; }
+}
+@media (max-width: 360px) {
+  .tb-balance { padding: 4px 8px; }
+  .tb-balance-row { font-size: 11px; gap: 4px; }
+}
+
+/* 即時體育的訊息公告區：獨立一列放在區塊標題與賽事列（.live-sport-row）之間，
+   不疊在第三方賽事資料上。類型標籤沿用 .rec-pill／.match-card-live-badge，
+   切換鈕沿用 .icon-btn，標題小紅點沿用 .live-pip；以下只補排版與換訊息的動畫。 */
+.sport-notice {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 16px; padding: 8px 8px 8px 16px;
+  border: 1px solid var(--line); border-radius: var(--radius-card);
+  background: var(--bg-card);
+}
+.sport-notice-label {
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  font-size: 14px; font-weight: 700; color: var(--text);
+}
+.sport-notice-viewport { flex: 1 1 auto; min-width: 0; overflow: hidden; display: grid; }
+.sport-notice-msg { grid-area: 1 / 1; display: flex; align-items: center; gap: 10px; min-width: 0; visibility: hidden; }
+.sport-notice-msg.is-active { visibility: visible; }
+.sport-notice-msg.is-entering { animation: sportNoticeIn .35s ease-out; }
+.sport-notice-msg.is-new .sport-notice-text { color: var(--accent-2); }
+.sport-notice-msg .rec-pill,
+.sport-notice-msg .match-card-live-badge { flex-shrink: 0; padding: 2px 8px; font-size: 12px; }
+.sport-notice-text {
+  min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-size: 14px; color: var(--text); transition: color .6s;
+}
+.sport-notice-time { flex-shrink: 0; margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); }
+.sport-notice-nav { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.sport-notice-count { min-width: 44px; text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); }
+.sport-notice-nav .icon-btn { width: 28px; height: 28px; }
+@keyframes sportNoticeIn {
+  from { opacity: 0; transform: translateY(60%); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sport-notice-msg.is-entering { animation: none; }
+}
+@media (max-width: 700px) {
+  .sport-notice { flex-wrap: wrap; row-gap: 6px; padding: 10px 12px; }
+  .sport-notice-viewport { order: 3; flex-basis: 100%; }
+  .sport-notice-nav { margin-left: auto; }
+  .sport-notice-msg { flex-wrap: wrap; row-gap: 6px; }
+  .sport-notice-text { order: 3; flex-basis: 100%; }
+}
+/* 手機寬度（含 site-mobile 體育分頁）暫不顯示公告區；markup、JS 與上方手機排版都保留，
+   要恢復顯示時刪掉這段即可。 */
+@media (max-width: 700px) {
+  .sport-notice { display: none; }
+}
+.m-tabpanel-wrap .sport-notice { display: none; }

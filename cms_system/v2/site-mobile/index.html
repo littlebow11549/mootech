@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh" data-theme="win100">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CMS_Frontend_v2</title>
+<link rel="stylesheet" href="assets/css/tailwind.css">
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem('win100-static-skin');
+      if (s) document.documentElement.setAttribute('data-theme', s);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body class="min-h-screen bg-bg text-text font-body pb-20">
+
+<header class="sticky top-0 z-40 bg-bg/95 backdrop-blur-sm border-b border-border-soft">
+  <div class="flex items-center justify-between px-4 pt-3 pb-2.5">
+    <a href="index.html" class="flex items-center">
+      <img src="../site/logo.png" alt="Logo" class="h-8 w-auto object-contain">
+    </a>
+    <div class="flex items-center gap-2">
+      <div class="hidden rounded-xl border border-border bg-surface px-2.5 py-1 font-mono text-[11px] leading-[1.45] text-text-2 shadow-[inset_0_1px_0_rgba(255,255,255,.08)]" data-auth-account>
+        <p class="relative whitespace-nowrap"><span data-i18n="header.balance">餘額</span>: <b class="font-bold text-primary" data-m-balance data-raw="123456789012.34">123,456,789,012.34</b></p>
+        <p class="whitespace-nowrap"><span data-i18n="header.points">點數</span>: <b class="font-bold text-primary">0.00</b></p>
+      </div>
+      <div class="m-skin-wrap relative">
+        <button type="button" class="m-skin-trigger h-9 w-9 grid place-items-center rounded-xl border border-border text-text-2" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="skin.label" aria-label="外觀">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 5-8 5-8-5 8-5Z"></path><path d="m5.5 12 6.5 4 6.5-4"></path><path d="m7.5 17 4.5 2.8 4.5-2.8"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <nav class="flex items-center gap-1 px-1.5 pb-2 overflow-x-auto no-scrollbar" data-i18n-aria="nav.mainNav" aria-label="主導覽">
+    <a href="hot-games.html" class="flex-none px-2.5 py-2 text-[13.5px] font-semibold text-text-2" data-i18n="catnav.hotGames">熱門遊戲</a>
+    <a href="sport.html" class="flex-none px-2.5 py-2 text-[13.5px] font-semibold text-text-2" data-i18n="catnav.sports">體育</a>
+    <a href="live.html" class="flex-none px-2.5 py-2 text-[13.5px] font-semibold text-text-2" data-i18n="catnav.live">真人娛樂</a>
+    <a href="slot.html" class="flex-none px-2.5 py-2 text-[13.5px] font-semibold text-text-2" data-i18n="catnav.slots">老虎機</a>
+    <a href="fish.html" class="flex-none px-2.5 py-2 text-[13.5px] font-semibold text-text-2" data-i18n="catnav.fish">捕魚</a>
+    <a href="mini-games.html" class="flex-none px-2.5 py-2 text-[13.5px] font-semibold text-text-2" data-i18n="catnav.miniGames">迷你遊戲</a>
+  </nav>
+
+  <div class="px-4 pb-3 grid grid-cols-2 gap-2.5" data-auth-guest>
+    <button type="button" class="h-11 rounded-xl bg-surface-2 text-white text-[14.5px] font-bold" data-action="open-signin" data-auth-mode="login" data-i18n="auth.login">登入</button>
+    <button type="button" class="h-11 rounded-xl bg-[image:var(--g-primary)] text-on-primary text-[14.5px] font-bold" data-action="open-signin" data-auth-mode="register" data-i18n="auth.register">註冊</button>
+  </div>
+
+  <div class="px-4 pb-3 hidden" data-auth-account>
+    <div class="relative">
+      <div role="link" tabindex="0" data-card-link="account.html" data-i18n-aria="page.accountOverview" aria-label="Account Overview" class="cursor-pointer relative overflow-hidden rounded-2xl border border-white/10 bg-surface px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,.12),0_14px_28px_-12px_rgba(0,0,0,.75)]">
+      <span class="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl motion-reduce:hidden" aria-hidden="true" data-card-shine><span class="card-sheen absolute inset-y-0 -left-2/3 w-2/3 animate-[v2m-shine_6s_cubic-bezier(.45,0,.2,1)_infinite]"></span></span><span class="card-orbit-border pointer-events-none absolute inset-0 rounded-2xl animate-[v2m-orbit_5s_linear_infinite] motion-reduce:hidden" aria-hidden="true" data-card-orbit></span>
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_95%_at_50%_0%,color-mix(in_srgb,rgb(var(--c-primary))_26%,transparent),transparent_70%)] shadow-[inset_0_0_28px_rgba(0,0,0,.25)]" aria-hidden="true"></div>
+      <div class="relative flex items-center gap-3">
+        <div class="relative flex-none">
+          <span class="h-11 w-11 rounded-full bg-primary/16 ring-2 ring-primary/45 shadow-[0_0_18px_color-mix(in_srgb,rgb(var(--c-primary))_45%,transparent)] grid place-items-center text-primary font-bold text-[13px]">PL</span>
+          <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 h-4 w-4 grid place-items-center rounded-full border border-border bg-surface text-primary" aria-hidden="true"><svg width="10" height="11" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M6 0 0 3.5v7L6 14l6-3.5v-7L6 0Z"></path></svg></span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-[13.5px] font-bold text-text truncate">PlayerOne</p>
+          <p class="flex items-center gap-1 text-[11px] font-semibold text-text-3">
+            <span class="text-primary"><svg width="10" height="11" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M6 0 0 3.5v7L6 14l6-3.5v-7L6 0Z"></path></svg></span><span data-i18n="account.tierUnranked">未排名</span>
+          </p>
+        </div>
+        <button type="button" class="h-8 w-8 flex-none grid place-items-center rounded-lg text-text-2" data-action="logout" data-i18n-aria="auth.logout" aria-label="登出">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg>
+        </button>
+      </div>
+      <!-- 經驗值/等級進度條：數值（62%、Unranked→Bronze）比照 v2/site 桌機版
+           account.html 的 .rewards-bar（--rk-pct: 62%），跟手機版 account.html
+           既有那份完整版共用同一個真實數值，不是這裡另外編的假資料。 -->
+      <div class="relative mt-3">
+        <div class="h-4 rounded-full bg-white/12 p-0.5 shadow-[inset_0_1px_2px_rgba(0,0,0,.45)]" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-label="Level progress: 62%">
+          <div class="h-full rounded-full bg-[linear-gradient(90deg,color-mix(in_oklch,rgb(var(--c-primary))_65%,rgb(var(--c-primary-700))),color-mix(in_oklch,rgb(var(--c-primary))_75%,white))] shadow-[0_0_16px_color-mix(in_srgb,rgb(var(--c-primary))_65%,transparent),inset_0_1px_1px_rgba(255,255,255,.5)]" style="width:62%"></div>
+        </div>
+        <div class="mt-1.5 flex items-center justify-between text-[10px] font-semibold text-text-3">
+          <span data-i18n="account.tierUnranked">未排名</span>
+          <span class="text-[13px] font-extrabold text-text">62%</span>
+          <span class="rounded-full border border-primary/35 bg-primary/16 px-2 py-0.5 text-primary" data-i18n="account.tierBronze">銅級</span>
+        </div>
+      </div>
+      <div class="relative mt-3 grid grid-cols-2 gap-2">
+        <a href="deposit.html" class="flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[image:var(--g-primary)] text-[13px] font-bold text-on-primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4"></path><path d="M4 20h16"></path></svg><span data-i18n="page.deposit">儲值</span></a>
+        <a href="withdrawal.html" class="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-primary/40 text-[13px] font-bold text-primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V8m0 0-4 4m4-4 4 4"></path><path d="M4 20h16"></path></svg><span data-i18n="page.withdrawal">提款</span></a>
+      </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+
+<main>
+  <section class="px-4 mt-3">
+    <div class="hero relative rounded-2xl overflow-hidden aspect-[8/3] bg-surface" id="hero-carousel">
+      <div class="hero-slide absolute inset-0 transition-opacity duration-300" data-slide="0">
+        <img src="https://images.pexels.com/photos/32100316/pexels-photo-32100316.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" class="h-full w-full object-cover" style="object-position:76% 28%" loading="eager">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-4">
+          <p class="text-[13px] font-semibold text-white" data-i18n="banner.welcomeTitle">儲值狂熱</p>
+          <p class="mt-1 text-[11.5px] text-white/70" data-i18n="banner.welcomeSub">迎新加碼 · 快速出款 · 限時開放</p>
+        </div>
+      </div>
+      <div class="hero-slide absolute inset-0 transition-opacity duration-300 opacity-0 pointer-events-none" data-slide="1">
+        <img src="https://images.pexels.com/photos/30651230/pexels-photo-30651230.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" class="h-full w-full object-cover" style="object-position:60% 52%" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-4">
+          <p class="text-[13px] font-semibold text-white" data-i18n="banner.worldCupTitle">榮耀之路</p>
+          <p class="mt-1 text-[11.5px] text-white/70" data-i18n="banner.worldCupSub">即時賠率 · 賽事中心 · 每球必爭</p>
+        </div>
+      </div>
+      <div class="hero-slide absolute inset-0 transition-opacity duration-300 opacity-0 pointer-events-none" data-slide="2">
+        <img src="https://images.pexels.com/photos/7862503/pexels-photo-7862503.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" class="h-full w-full object-cover" style="object-position:68% 50%" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-4">
+          <p class="text-[13px] font-semibold text-white" data-i18n="banner.esportsTitle">戰力升級</p>
+          <p class="mt-1 text-[11.5px] text-white/70" data-i18n="banner.esportsSub">每週遊戲返水 · 限時開放</p>
+        </div>
+      </div>
+      <div class="hero-slide absolute inset-0 transition-opacity duration-300 opacity-0 pointer-events-none" data-slide="3">
+        <img src="https://images.pexels.com/photos/36755611/pexels-photo-36755611.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" class="h-full w-full object-cover" style="object-position:70% 48%" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-4">
+          <p class="text-[13px] font-semibold text-white" data-i18n="banner.walletTitle">USDT 智慧錢包</p>
+          <p class="mt-1 text-[11.5px] text-white/70" data-i18n="banner.walletSub">快速入金 · 安全結算 · 24/7 存取</p>
+        </div>
+      </div>
+      <button type="button" class="hero-prev absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8 grid place-items-center rounded-full bg-black/40 text-white" data-i18n-aria="hero.prev" aria-label="Previous">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+      </button>
+      <button type="button" class="hero-next absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 grid place-items-center rounded-full bg-black/40 text-white" data-i18n-aria="hero.next" aria-label="Next">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+      </button>
+      <div class="absolute left-1/2 bottom-2.5 -translate-x-1/2 flex gap-1.5" id="hero-dots"><button type="button" class="hero-dot h-1.5 rounded-full transition-all w-4 bg-white" data-dot="0" aria-label="Slide 1"></button><button type="button" class="hero-dot h-1.5 rounded-full transition-all w-1.5 bg-white/40" data-dot="1" aria-label="Slide 2"></button><button type="button" class="hero-dot h-1.5 rounded-full transition-all w-1.5 bg-white/40" data-dot="2" aria-label="Slide 3"></button><button type="button" class="hero-dot h-1.5 rounded-full transition-all w-1.5 bg-white/40" data-dot="3" aria-label="Slide 4"></button></div>
+    </div>
+  </section>
+
+  
+
+  <section class="mt-6">
+    <div class="flex items-center justify-between px-4 mb-3">
+      <h2><button type="button" class="flex items-center gap-2 text-[15px] font-bold text-text" data-collapse-toggle aria-expanded="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+        <span data-i18n="page.hotGames">熱門遊戲</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-3 transition-transform" data-collapse-chevron aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+      </button></h2>
+      <a href="hot-games.html" class="text-[12.5px] font-semibold text-primary"><span data-i18n="section.all">全部</span> <span id="best-games-count"></span></a>
+    </div>
+    <div class="mx-4 flex gap-3 overflow-x-auto no-scrollbar" id="best-games-rail"></div>
+  </section>
+
+  <section class="mt-6">
+    <div class="flex items-center justify-between px-4 mb-3">
+      <h2><button type="button" class="flex items-center gap-2 text-[15px] font-bold text-text" data-collapse-toggle aria-expanded="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+        <span data-i18n="page.sport">體育賽事</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-3 transition-transform" data-collapse-chevron aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+      </button></h2>
+      <a href="sport.html" class="text-[12.5px] font-semibold text-primary"><span data-i18n="section.all">全部</span></a>
+    </div>
+    <div class="mx-4 flex gap-3 overflow-x-auto no-scrollbar" id="home-sport-rail"></div>
+  </section>
+
+  <section class="mt-6 mb-6" data-mini-games>
+    <div class="mx-4 grid grid-cols-3 gap-1.5 rounded-2xl bg-surface p-1" role="tablist">
+      <button type="button" role="tab" class="relative flex h-10 items-center justify-center gap-1.5 overflow-hidden rounded-xl text-[12.5px] font-bold text-text-3" data-mini-tab="mini" aria-selected="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg><span data-i18n="catnav.miniGames">迷你遊戲</span></button>
+      <button type="button" role="tab" class="relative flex h-10 items-center justify-center gap-1.5 overflow-hidden rounded-xl text-[12.5px] font-bold text-text-3" data-mini-tab="slot" aria-selected="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17a5 5 0 0 0 10 0c0-2.76-2.5-5-5-3-2.5-2-5 .24-5 3Z"></path><path d="M12 17a5 5 0 0 0 10 0c0-2.76-2.5-5-5-3-2.5-2-5 .24-5 3Z"></path><path d="M7 14c3.22-2.91 4.29-8.75 5-12 1.66 2.38 4.94 9 5 12"></path><path d="M22 9c-4.29 0-7.14-2.33-10-7 5.71 0 10 4.67 10 7Z"></path></svg><span data-i18n="catnav.slots">老虎機</span></button>
+      <button type="button" role="tab" class="relative flex h-10 items-center justify-center gap-1.5 overflow-hidden rounded-xl text-[12.5px] font-bold text-text-3" data-mini-tab="live" aria-selected="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg><span data-i18n="catnav.live">真人娛樂</span></button>
+    </div>
+    <div class="mx-4 mt-2.5 flex items-center justify-end gap-1.5">
+      <a href="mini-games.html" class="mr-auto h-8 rounded-lg border border-border px-3 text-[12px] font-semibold leading-8 text-text-2" data-mini-all data-i18n="home.showAll">查看全部</a>
+      <button type="button" class="grid h-8 w-8 place-items-center rounded-lg border border-border text-text-2" data-mini-move="-1" data-i18n-en-aria="Previous games" aria-label="Previous games"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+      <button type="button" class="grid h-8 w-8 place-items-center rounded-lg border border-border text-text-2" data-mini-move="1" data-i18n-en-aria="Next games" aria-label="Next games"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+    </div>
+    <div class="mx-4 mt-3 flex gap-3 overflow-x-auto scroll-smooth no-scrollbar" role="tabpanel" data-mini-rail></div>
+  </section>
+
+</main>
+
+<nav class="m-tabbar fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom,0px))] z-40 grid grid-cols-5 rounded-[26px] border border-border bg-surface/95 backdrop-blur-md shadow-[0_10px_28px_rgba(0,0,0,0.45)]">
+  <a href="index.html" class="flex flex-col items-center gap-1.5 py-2 text-primary" aria-current="page">
+    <span class="flex h-8 w-11 items-center justify-center rounded-full transition-colors bg-primary/16 animate-[v2m-pop_.35s_cubic-bezier(.34,1.56,.64,1)]">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1v-8Z"></path></svg>
+    </span>
+    <span class="text-[10px] font-semibold leading-none" data-i18n="tabbar.home">首頁</span>
+  </a>
+  <a href="promotion.html" class="flex flex-col items-center gap-1.5 py-2 text-text-3">
+    <span class="flex h-8 w-11 items-center justify-center rounded-full transition-colors">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg>
+    </span>
+    <span class="text-[10px] font-semibold leading-none" data-i18n="promo.bonusTitle">優惠活動</span>
+  </a>
+  <a href="deposit.html" class="flex flex-col items-center gap-1.5 py-2 text-text-3">
+    <span class="flex h-8 w-11 items-center justify-center rounded-full transition-colors">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4"></path><path d="M4 20h16"></path></svg>
+    </span>
+    <span class="text-[10px] font-semibold leading-none" data-i18n="page.deposit">儲值</span>
+  </a>
+  <a href="account.html" class="flex flex-col items-center gap-1.5 py-2 text-text-3">
+    <span class="flex h-8 w-11 items-center justify-center rounded-full transition-colors">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    </span>
+    <span class="text-[10px] font-semibold leading-none" data-i18n="tabbar.member">會員</span>
+  </a>
+  <button type="button" class="flex flex-col items-center gap-1.5 py-2 text-text-3" data-tabbar-menu>
+    <span class="flex h-8 w-11 items-center justify-center rounded-full">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+    </span>
+    <span class="text-[10px] font-semibold leading-none" data-i18n="tabbar.menu">選單</span>
+  </button>
+</nav>
+
+<template id="m-menu-drawer-tpl">
+  <div class="fixed inset-0 z-50 bg-black/60" data-drawer-close data-drawer-backdrop>
+    <div class="absolute inset-y-0 right-0 w-80 max-w-[88vw] bg-surface p-4 overflow-y-auto" data-drawer-panel>
+      <div class="flex items-center justify-between mb-4">
+        <div class="relative mr-2 min-w-0 flex-1">
+          <input type="search" enterkeyhint="search" autocomplete="off" class="h-11 w-full rounded-xl border border-border-soft bg-bg pl-3.5 pr-11 text-[14px] text-text placeholder:text-text-3 [&::-webkit-search-cancel-button]:hidden" data-drawer-search data-i18n-placeholder="search.game" placeholder="搜尋遊戲">
+          <button type="button" class="absolute right-1 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-text-2" data-drawer-search-go data-i18n-aria="search.action" aria-label="搜尋"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+        </div>
+        <button type="button" class="h-8 w-8 grid place-items-center rounded-lg text-text-2" data-drawer-close aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <section class="" data-drawer-section>
+        <button type="button" class="flex w-full items-center justify-between px-3 py-1.5 text-[11.5px] font-semibold uppercase tracking-wide text-text-3" data-drawer-section-toggle aria-expanded="true"><span data-i18n="tabbar.menu">選單</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform" data-drawer-section-chevron aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <nav class="mt-1 flex flex-col gap-1" data-drawer-section-items>
+        <a href="index.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1v-8Z"></path></svg>
+        <span data-i18n="tabbar.home">首頁</span>
+      </a>
+        <a href="hot-games.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+        <span data-i18n="page.hotGames">熱門遊戲</span>
+      </a>
+        <a href="mini-games.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg>
+        <span data-i18n="catnav.miniGames">迷你遊戲</span>
+      </a>
+        <a href="slot.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M2 17a5 5 0 0 0 10 0c0-2.76-2.5-5-5-3-2.5-2-5 .24-5 3Z"></path><path d="M12 17a5 5 0 0 0 10 0c0-2.76-2.5-5-5-3-2.5-2-5 .24-5 3Z"></path><path d="M7 14c3.22-2.91 4.29-8.75 5-12 1.66 2.38 4.94 9 5 12"></path><path d="M22 9c-4.29 0-7.14-2.33-10-7 5.71 0 10 4.67 10 7Z"></path></svg>
+        <span data-i18n="catnav.slots">老虎機</span>
+      </a>
+        <a href="sport.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+        <span data-i18n="catnav.sports">體育</span>
+      </a>
+        <a href="live.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg>
+        <span data-i18n="catnav.live">真人娛樂</span>
+      </a>
+        <a href="fish.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"></path><path d="M18 12v.5"></path><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"></path><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"></path><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"></path><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"></path></svg>
+        <span data-i18n="catnav.fish">捕魚</span>
+      </a>
+        <a href="promotion.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg>
+        <span data-i18n="promo.bonusTitle">優惠活動</span>
+      </a>
+      <a href="mall.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+        <span data-i18n="nav.Mall">Mall</span>
+      </a>
+        </nav>
+      </section>
+      <section class="mt-3" data-drawer-section>
+        <button type="button" class="flex w-full items-center justify-between px-3 py-1.5 text-[11.5px] font-semibold uppercase tracking-wide text-text-3" data-drawer-section-toggle aria-expanded="true"><span data-i18n="nav.Event">活動</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform" data-drawer-section-chevron aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <nav class="mt-1 flex flex-col gap-1" data-drawer-section-items>
+  <a href="christmas-star.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12 .7 1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 6.63l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z"></path><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m9.55 8.7-3.1 3.65h2.8l-4.2 4.1H8l-4.35 4.1h16.7L16 16.45h2.95l-4.2-4.1h2.8l-3.1-3.65M12 20.55v2.3"></path></svg>
+        <span data-i18n="nav.ChristmasStar">Christmas Star</span>
+      </a><a href="sweet-kingdom.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><rect x="4" y="3" width="11" height="16" rx="2"></rect><path d="M8 21h9a2 2 0 0 0 2-2V7"></path><path d="M9.5 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"></path></svg>
+        <span data-i18n="nav.SweetKingdom">Sweet Kingdom Drop</span>
+      </a><a href="card-pack.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><rect x="4" y="3" width="11" height="16" rx="2"></rect><path d="M8 21h9a2 2 0 0 0 2-2V7"></path><path d="M9.5 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"></path></svg>
+        <span data-i18n="nav.CardPack">Magic Card Pack</span>
+      </a><a href="blind-box.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><rect x="3" y="7" width="18" height="4" rx="1"></rect><path d="M5 11v9h14v-9"></path><path d="M10 14.2a2 2 0 1 1 2.6 1.9c-.4.1-.6.5-.6.9v.3"></path><path d="M12 19.2h.01"></path></svg>
+        <span data-i18n="nav.BlindBox">Genie’s Gift</span>
+      </a><a href="survival-spin.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><circle cx="12" cy="13" r="2"></circle><path d="M12 5v6M12 15v6M4 13h6M14 13h6M9.5 1.5h5L12 4.5z"></path></svg>
+        <span data-i18n="nav.SurvivalSpin">Survival Spin</span>
+      </a><a href="lucky-wheel.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21M5.6 5.6l4.6 4.6M13.8 13.8l4.6 4.6M18.4 5.6l-4.6 4.6M10.2 13.8l-4.6 4.6"></path></svg>
+        <span data-i18n="nav.LuckyWheel">Lucky Wheel</span>
+      </a><a href="check-in.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 10h18"></path><path d="m9 15 2 2 4-4"></path></svg>
+        <span data-i18n="nav.Check-in">Daily Check-in</span>
+      </a>
+        </nav>
+      </section>
+      <section class="mt-3" data-drawer-section>
+        <button type="button" class="flex w-full items-center justify-between px-3 py-1.5 text-[11.5px] font-semibold uppercase tracking-wide text-text-3" data-drawer-section-toggle aria-expanded="true"><span data-i18n="drawer.myAccount">我的帳戶</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform" data-drawer-section-chevron aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <nav class="mt-1 flex flex-col gap-1" data-drawer-section-items>
+        <a href="account.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+        <span data-i18n="page.accountOverview">Account Overview</span>
+      </a>
+  <a href="deposit.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4"></path><path d="M4 20h16"></path></svg>
+        <span data-i18n="page.deposit">Deposit</span>
+      </a>
+  <a href="withdrawal.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M12 20V8m0 0-4 4m4-4 4 4"></path><path d="M4 20h16"></path></svg>
+        <span data-i18n="page.withdrawal">Withdrawal</span>
+      </a>
+  <a href="betting-record.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5L7.2 18l.9-5.4-3.9-3.8 5.4-.8L12 3Z"></path></svg>
+        <span data-i18n="page.bettingRecord">Betting Record</span>
+      </a>
+  <a href="deposit-record.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M12 18v-6"></path><path d="m9 15 3 3 3-3"></path></svg>
+        <span data-i18n="page.depositRecord">Deposit Record</span>
+      </a>
+  <a href="mall-record.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span data-i18n="page.mallRecord">Mall Record</span>
+      </a>
+  <a href="profit-loss.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="m4 16 5-5 4 4 7-9"></path><path d="M14 6h6v6"></path></svg>
+        <span data-i18n="page.profitLoss">Profit And Loss</span>
+      </a>
+  <a href="withdrawal-record.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M12 12v6"></path><path d="m15 15-3-3-3 3"></path></svg>
+        <span data-i18n="page.withdrawalRecord">Withdrawal Record</span>
+      </a>
+  <a href="withdrawal-detail.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><circle cx="11.5" cy="14.5" r="2.5"></circle><path d="M13.3 16.3 15 18"></path></svg>
+        <span data-i18n="page.withdrawalDetail">Withdrawal Detail</span>
+      </a>
+  <a href="account-record.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>
+        <span data-i18n="page.accountRecord">Account Record</span>
+      </a>
+  <a href="personal-info.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="10" r="3"></circle><path d="M6 19a6 6 0 0 1 12 0"></path></svg>
+        <span data-i18n="page.personalInfo">Personal Info</span>
+      </a>
+  <a href="security.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.3 8 8 9 4.7-1 8-4.5 8-9V6l-8-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        <span data-i18n="page.security">Security Center</span>
+      </a>
+  <a href="referral.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><path d="M19 8v6M16 11h6"></path></svg>
+        <span data-i18n="nav.Referral">Referral Center</span>
+      </a>
+  <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-text-2" data-cs-open>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-text-3" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0v4a3 3 0 0 1-3 3h-2v-7h5M4 12v4a3 3 0 0 0 3 3h2v-7H4"></path></svg>
+        <span data-i18n="page.customerService">Customer Service</span>
+      </a>
+        </nav>
+      </section>
+    </div>
+  </div>
+</template>
+
+<template id="m-auth-modal-tpl">
+  <div class="fixed inset-0 z-[60] bg-black/60">
+    <div class="absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-3xl bg-surface p-5" data-auth-sheet>
+      <div class="mb-4 flex items-center justify-between">
+        <div class="flex gap-1 rounded-full bg-surface p-1">
+          <button type="button" class="auth-tab-btn rounded-full px-4 py-1.5 text-[13px] font-bold" data-auth-tab="login" data-i18n="auth.signInTab">登入</button>
+          <button type="button" class="auth-tab-btn rounded-full px-4 py-1.5 text-[13px] font-bold" data-auth-tab="register" data-i18n="auth.registerTab">註冊</button>
+        </div>
+        <button type="button" class="h-8 w-8 grid place-items-center rounded-lg text-text-2" data-auth-close aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3" data-auth-panel="login">
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="field.account">帳號</label>
+        <input type="text" data-auth-field="username" class="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3.5 text-[14px] text-text" data-i18n-placeholder="auth.usernamePh" placeholder="請輸入帳號">
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="username"></p>
+      </div>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="auth.password">密碼</label>
+        <div class="relative mt-1"><input type="password" data-auth-field="password" class="h-11 w-full rounded-xl border border-border bg-bg pl-3.5 pr-11 text-[14px] text-text" data-i18n-placeholder="auth.passwordPh" placeholder="請輸入密碼"><button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 grid place-items-center rounded-lg text-text-3" data-auth-eye data-i18n-aria="auth.showPassword" aria-label="顯示密碼"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="password"></p>
+      </div>
+      <div class="flex items-center justify-between text-[12.5px]">
+        <label class="flex items-center gap-2 text-text-2"><input type="checkbox" class="h-4 w-4 accent-primary" data-auth-remember><span data-i18n="auth.rememberMe">記住我</span></label>
+        <button type="button" class="font-bold text-primary" data-auth-tab="forgot" data-i18n="auth.forgotLink">忘記密碼？</button>
+      </div>
+        <button type="button" class="mt-2 h-11 w-full rounded-xl bg-surface-2 text-[14.5px] font-bold text-white" data-auth-submit="login" data-i18n="auth.signInTab">登入</button>
+        <p class="text-center text-[12.5px] text-text-3"><span data-i18n="auth.noAccount">還沒有帳號？</span> <button type="button" class="font-bold text-primary" data-auth-tab="register" data-i18n="auth.registerTab">註冊</button></p>
+      </div>
+
+      <div class="hidden space-y-3" data-auth-panel="register">
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="field.account">帳號</label>
+        <input type="text" data-auth-field="username" class="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3.5 text-[14px] text-text" data-i18n-placeholder="auth.usernamePh" placeholder="請輸入帳號">
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="username"></p>
+      </div>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="auth.password">密碼</label>
+        <div class="relative mt-1"><input type="password" data-auth-field="password" class="h-11 w-full rounded-xl border border-border bg-bg pl-3.5 pr-11 text-[14px] text-text" data-i18n-placeholder="auth.passwordPh" placeholder="請輸入密碼"><button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 grid place-items-center rounded-lg text-text-3" data-auth-eye data-i18n-aria="auth.showPassword" aria-label="顯示密碼"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="password"></p>
+      </div>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="auth.confirmPassword">確認密碼</label>
+        <div class="relative mt-1"><input type="password" data-auth-field="confirm" class="h-11 w-full rounded-xl border border-border bg-bg pl-3.5 pr-11 text-[14px] text-text" data-i18n-placeholder="auth.confirmPasswordPh" placeholder="請再輸入一次密碼"><button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 grid place-items-center rounded-lg text-text-3" data-auth-eye data-i18n-aria="auth.showPassword" aria-label="顯示密碼"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="confirm"></p>
+      </div>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="auth.email">電子郵件</label>
+        <input type="email" data-auth-field="email" class="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3.5 text-[14px] text-text" data-i18n-placeholder="auth.emailPh" placeholder="請輸入電子郵件">
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="email"></p>
+      </div>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="field.name">姓名</label>
+        <input type="text" data-auth-field="realname" class="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3.5 text-[14px] text-text" data-i18n-placeholder="auth.realNamePh" placeholder="請輸入真實姓名">
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="realname"></p>
+      </div>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="field.phone">手機號碼</label>
+        <input type="tel" data-auth-field="mobile" class="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3.5 text-[14px] text-text" data-i18n-placeholder="auth.mobilePh" placeholder="請輸入手機號碼">
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="mobile"></p>
+      </div>
+        <button type="button" class="mt-2 h-11 w-full rounded-xl bg-[image:var(--g-primary)] text-[14.5px] font-bold text-on-primary" data-auth-submit="register" data-i18n="auth.registerTab">註冊</button>
+        <p class="text-center text-[12.5px] text-text-3"><span data-i18n="auth.haveAccount">已經有帳號？</span> <button type="button" class="font-bold text-primary" data-auth-tab="login" data-i18n="auth.signInTab">登入</button></p>
+      </div>
+
+      <div class="hidden space-y-3" data-auth-panel="forgot">
+        <p class="text-[16px] font-bold text-text" data-i18n="auth.forgotTitle">忘記密碼</p>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="field.account">帳號</label>
+        <input type="text" data-auth-field="username" class="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3.5 text-[14px] text-text" data-i18n-placeholder="auth.usernamePh" placeholder="請輸入帳號">
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="username"></p>
+      </div>
+      <div>
+        <label class="text-[12px] font-semibold text-text-2" data-i18n="auth.email">電子郵件</label>
+        <input type="email" data-auth-field="email" class="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3.5 text-[14px] text-text" data-i18n-placeholder="auth.emailPh" placeholder="請輸入電子郵件">
+        <p class="mt-1 hidden text-[11px] text-[#ef4444]" data-auth-error="email"></p>
+      </div>
+        <button type="button" class="mt-2 h-11 w-full rounded-xl bg-[image:var(--g-primary)] text-[14.5px] font-bold text-on-primary" data-auth-submit="forgot" data-i18n="auth.sendReset">寄送重設連結</button>
+        <p class="text-center text-[12.5px] text-text-3"><span data-i18n="auth.rememberPassword">想起密碼了？</span> <button type="button" class="font-bold text-primary" data-auth-tab="login" data-i18n="auth.backToLogin">回到登入</button></p>
+      </div>
+
+      <div class="hidden space-y-3 py-2 text-center" data-auth-panel="forgot-sent">
+        <p class="text-[16px] font-bold text-text" data-i18n="auth.resetSentTitle">重設連結已寄出</p>
+        <p class="text-[13px] leading-relaxed text-text-2" data-i18n="auth.resetSentDesc">若帳號存在，密碼重設說明已寄到你的信箱。</p>
+        <button type="button" class="mt-2 h-11 w-full rounded-xl bg-[image:var(--g-primary)] text-[14.5px] font-bold text-on-primary" data-auth-tab="login" data-i18n="auth.backToLogin">回到登入</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="../site/assets/js/data.js?v=20261204-event-newest"></script>
+<script src="assets/js/i18n.js?v=20261204-christmas"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/search.js"></script>
+<script src="assets/js/mobile.js?v=20261201-mall4"></script>
+<script src="assets/js/favorites.js"></script>
+<script src="assets/js/home.js?v=20261217-popclose"></script>
+<script src="assets/js/minigames.js"></script>
+<script src="assets/js/sport.js"></script>
+</body>
+</html>

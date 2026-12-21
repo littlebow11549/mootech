@@ -1,0 +1,90 @@
+{
+  "inputSheetPixels": [
+    1024,
+    1536
+  ],
+  "sourceCellPixels": [
+    256,
+    384
+  ],
+  "outputCellPixels": [
+    600,
+    750
+  ],
+  "rate": 12,
+  "sheetOrder": "row-major",
+  "framesPerClip": 16,
+  "frameTimesSeconds": [
+    0.0,
+    0.083333,
+    0.166667,
+    0.25,
+    0.333333,
+    0.416667,
+    0.5,
+    0.583333,
+    0.666667,
+    0.75,
+    0.833333,
+    0.916667,
+    1.0,
+    1.083333,
+    1.166667,
+    1.25
+  ],
+  "actions": {
+    "idle-wave": {
+      "nativeSheet": "idle-wave.png",
+      "frames": "idle-wave-frames",
+      "atlasId": "IMG071"
+    },
+    "idle-tree": {
+      "nativeSheet": "idle-tree.png",
+      "frames": "idle-tree-frames",
+      "atlasId": "IMG072"
+    },
+    "idle-beat": {
+      "nativeSheet": "idle-beat.png",
+      "frames": "idle-beat-frames",
+      "atlasId": "IMG073"
+    },
+    "anticipation": {
+      "nativeSheet": "anticipation.png",
+      "frames": "anticipation-frames",
+      "atlasId": "IMG074"
+    },
+    "win-clap": {
+      "nativeSheet": "win-clap.png",
+      "frames": "win-clap-frames",
+      "atlasId": "IMG075"
+    },
+    "win-arms": {
+      "nativeSheet": "win-arms.png",
+      "frames": "win-arms-frames",
+      "atlasId": "IMG076"
+    },
+    "raised-palms": {
+      "nativeSheet": "raised-palms.png",
+      "frames": "raised-palms-frames",
+      "atlasId": "IMG077",
+      "celebrationPoseFrame": 9
+    },
+    "listen": {
+      "nativeSheet": "listen.png",
+      "frames": "listen-frames",
+      "atlasId": "IMG078",
+      "sustainFrames": [
+        7,
+        9
+      ]
+    },
+    "win-yes": {
+      "nativeSheet": "win-yes.png",
+      "frames": "win-yes-frames",
+      "atlasId": "IMG079",
+      "celebrationPoseFrame": 9
+    }
+  },
+  "additionalCheer": "SRC005 / IMG070",
+  "commonAnchor": "SRC003/base-frame.png"
+}

@@ -1,0 +1,281 @@
+[
+  {
+    "locale": "en",
+    "viewport": [
+      320,
+      568
+    ],
+    "singleBatchPersistence": "PASS",
+    "cardClearOfCharacter": "PASS"
+  },
+  {
+    "locale": "en",
+    "viewport": [
+      360,
+      640
+    ],
+    "singleBatchPersistence": "PASS",
+    "cardClearOfCharacter": "PASS"
+  },
+  {
+    "locale": "en",
+    "viewport": [
+      390,
+      844
+    ],
+    "singleBatchPersistence": "PASS",
+    "cardClearOfCharacter": "PASS"
+  },
+  {
+    "locale": "en",
+    "viewport": [
+      1440,
+      900
+    ],
+    "singleBatchPersistence": "PASS",
+    "cardClearOfCharacter": "PASS"
+  },
+  {
+    "locale": "ko",
+    "viewport": [
+      320,
+      568
+    ],
+    "singleBatchPersistence": "PASS",
+    "cardClearOfCharacter": "PASS"
+  },
+  {
+    "locale": "ko",
+    "viewport": [
+      360,
+      640
+    ],
+    "singleBatchPersistence": "PASS",
+    "cardClearOfCharacter": "PASS"
+  },
+  {
+    "locale": "ko",
+    "viewport": [
+      390,
+      844
+    ],
+    "singleBatchPersistence": "PASS",
+    "cardClearOfCharacter": "PASS"
+  },
+  {
+    "locale": "ko",
+    "viewport": [
+      1440,
+      900
+    ],
+    "singleBatchPersistence": "PASS",
+    "cardClearOfCharacter": "PASS"
+  },
+  {
+    "locale": "th",
+    "viewport": [
+      320,
+      568
+    ],
+    "singleBatchPersistence": "PASS",
+    "cardClearOfCharacter": "PASS"
+  },
+  {
+    "locale": "th",
+    "viewport": [
+      360,
+      640
+    ],
+    "singleBatchPersistence": "PASS",
+    "cardClearOfCharacter": "PASS"
+  },
+  {
+    "locale": "th",
+    "viewport": [
+      390,
+      844
+    ],
+    "singleBatchPersistence": "PASS",
+    "cardClearOfCharacter": "PASS"
+  },
+  {
+    "locale": "th",
+    "viewport": [
+      1440,
+      900
+    ],
+    "singleBatchPersistence": "PASS",
+    "cardClearOfCharacter": "PASS"
+  },
+  {
+    "scenario": {
+      "chances": 0
+    },
+    "result": "PASS"
+  },
+  {
+    "scenario": {
+      "empty": true
+    },
+    "result": "PASS"
+  },
+  {
+    "scenario": {
+      "long": true
+    },
+    "result": "PASS"
+  },
+  {
+    "scenario": {
+      "lose": true,
+      "chances": 1
+    },
+    "result": "PASS"
+  },
+  {
+    "scenario": {
+      "chances": 10,
+      "duration": 4000
+    },
+    "result": "PASS"
+  },
+  {
+    "motion": "11 active clips show every frame in sequence under a 220ms main-thread stall; 24fps breathing observed; reduced/offscreen stop",
+    "framesOver2200ms": 48,
+    "result": "PASS"
+  },
+  {
+    "randomHooks": "3–12 prizes, stable survivors on add/remove, session restore, redraw",
+    "environment": "reduced motion",
+    "result": "PASS"
+  },
+  {
+    "reveal": "one forward wide-eye anticipation, then one full side-step cheer under a delayed callback, return to breath",
+    "star": "five LED tips and reduced motion",
+    "result": "PASS"
+  },
+  {
+    "scenario": "storage denied",
+    "result": "PASS"
+  },
+  {
+    "scenario": "artwork failed then retry",
+    "result": "PASS"
+  },
+  {
+    "layoutViewport": [
+      320,
+      568
+    ],
+    "sharedPositionDeltas": {
+      ".ev-title": [
+        0.0,
+        0,
+        0.0,
+        0.0
+      ],
+      ".ev-period-wrap": [
+        0,
+        0.0,
+        0,
+        0.0
+      ],
+      "#wheelArea": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "result": "PASS"
+  },
+  {
+    "layoutViewport": [
+      360,
+      640
+    ],
+    "sharedPositionDeltas": {
+      ".ev-title": [
+        0.0,
+        0,
+        0.0,
+        0.0
+      ],
+      ".ev-period-wrap": [
+        0,
+        0.0,
+        0,
+        0.0
+      ],
+      "#wheelArea": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "result": "PASS"
+  },
+  {
+    "layoutViewport": [
+      390,
+      844
+    ],
+    "sharedPositionDeltas": {
+      ".ev-title": [
+        0.0,
+        0,
+        0.0,
+        0.0
+      ],
+      ".ev-period-wrap": [
+        0,
+        0.0,
+        0,
+        0.0
+      ],
+      "#wheelArea": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "result": "PASS"
+  },
+  {
+    "layoutViewport": [
+      1440,
+      900
+    ],
+    "sharedPositionDeltas": {
+      ".ev-title": [
+        0,
+        0,
+        0,
+        0.0
+      ],
+      ".ev-period-wrap": [
+        0,
+        0.0,
+        0,
+        0.0
+      ],
+      "#wheelArea": [
+        0,
+        0.0,
+        0,
+        0
+      ]
+    },
+    "result": "PASS"
+  },
+  {
+    "sourceMotion": "10 archived and active native full-pose clips at 12fps, 16 frames per clip; exact common RGBA seam and lossless tiles",
+    "result": "PASS"
+  },
+  {
+    "anticipationAtlas": "Three whole-pose DIS clips with six source poses each at 12 fps, lossless 768×960 playback and common endpoints",
+    "result": "PASS"
+  }
+]

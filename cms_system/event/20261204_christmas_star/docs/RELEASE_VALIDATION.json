@@ -1,0 +1,50 @@
+{
+  "normalBrowser": "PASS",
+  "samplesOver2200ms": 48,
+  "all7SplitClips": "PASS",
+  "autoSkipAndPaging": "PASS",
+  "consoleErrors": [],
+  "sourceFrameSize": [
+    600,
+    750
+  ],
+  "partsPerClip": 3,
+  "partImageSize": [
+    2400,
+    3000
+  ],
+  "production": {
+    "commit": "3cd75ca62d56fa7324917cb01ffcf33c4453d4e6",
+    "pagesRun": 47295913957,
+    "assetCheckRun": 47295914105,
+    "publishedAt": "2026-12-04T16:18:58+08:00",
+    "cms": "https://mootech-asia.github.io/cms_system/v3/site/christmas-star.html",
+    "byteMatchedRelease": [
+      "v3/site/christmas-star.html",
+      "v3/site-mobile/christmas-star.html",
+      "event/20261204_christmas_star/index.html",
+      "event/20261204_christmas_star/assets/js/config.js"
+    ],
+    "chromiumViewport": [
+      390,
+      844
+    ],
+    "countRow": [
+      358,
+      44
+    ],
+    "buttonDimensionsRounded": [
+      175,
+      47
+    ],
+    "liveFrameChangesIn2300ms": 53,
+    "testInteractions": [
+      "toggle sound",
+      "auto draw",
+      "skip",
+      "advance to result 2 of 10"
+    ],
+    "jsExceptions": [],
+    "visualReview": "大幅主持人展演另行製作中。上述播放和功能驗證未涵蓋逐段閃爍與實體低階手機。"
+  }
+}

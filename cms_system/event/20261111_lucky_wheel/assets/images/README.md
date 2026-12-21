@@ -1,0 +1,41 @@
+# 20261111_lucky_wheel · 圖片
+
+完整編號、用途、尺寸與程式引用見 [素材製作清單](../../docs/ASSETS.md)。
+
+- `IMG001` — `lucky_wheel_IMG001_btn-go.webp`：轉盤中央 SPIN 按鈕；200×200。
+- `IMG002` — `lucky_wheel_IMG002_btn-primary.webp`：主要操作、領獎及商城導引按鈕底圖；400×110。
+- `IMG003` — `lucky_wheel_IMG003_card-frame.webp`：資訊卡外框；120×120。
+- `IMG004` — `lucky_wheel_IMG004_card-title.webp`：規則／紀錄標題底圖；400×72。
+- `IMG005` — `lucky_wheel_IMG005_chances-badge.webp`：剩餘次數銘牌；360×88。
+- `IMG006` — `lucky_wheel_IMG006_footer-deco.webp`：頁尾裝飾；750×160。
+- `IMG007` — `lucky_wheel_IMG007_icon-bonus.svg`：獎項／操作圖示：bonus；160×160。
+- `IMG008` — `lucky_wheel_IMG008_icon-cash.svg`：獎項／操作圖示：cash；160×160。
+- `IMG009` — `lucky_wheel_IMG009_icon-coin.svg`：獎項／操作圖示：coin；160×160。
+- `IMG010` — `lucky_wheel_IMG010_icon-gift.svg`：獎項／操作圖示：gift；160×160。
+- `IMG011` — `lucky_wheel_IMG011_icon-points.svg`：獎項／操作圖示：points；160×160。
+- `IMG012` — `lucky_wheel_IMG012_icon-rotate.webp`：獎項／操作圖示：rotate；160×160。
+- `IMG013` — `lucky_wheel_IMG013_icon-spin.svg`：獎項／操作圖示：spin；160×160。
+- `IMG014` — `lucky_wheel_IMG014_icon-thanks.svg`：獎項／操作圖示：thanks；160×160。
+- `IMG015` — `lucky_wheel_IMG015_info-bg.webp`：規則與紀錄區底圖；750×750。
+- `IMG016` — `lucky_wheel_IMG016_loading-emblem.webp`：進站 loading 主題徽章；480×480。
+- `IMG017` — `lucky_wheel_IMG017_idle-1.webp`：角色待機動畫；400×500；47 幀／2000ms 無縫循環。
+- `IMG018` — `lucky_wheel_IMG018_lose.webp`：角色未中獎動畫；400×500；47 幀／2000ms 無縫循環。
+- `IMG019` — `lucky_wheel_IMG019_poster.webp`：角色靜態首幀／減少動態備用；400×500。
+- `IMG020` — `lucky_wheel_IMG020_result.webp`：角色中獎動畫；400×500；47 幀／2000ms 無縫循環。
+- `IMG021` — `lucky_wheel_IMG021_spinning.webp`：角色期待／轉動動畫；400×500；47 幀／2000ms 無縫循環。
+- `IMG022` — `lucky_wheel_IMG022_modal-bg.webp`：開獎彈窗完整底圖；600×760。
+- `IMG023` — `lucky_wheel_IMG023_period-badge.webp`：活動期間底牌；480×64。
+- `IMG024` — `lucky_wheel_IMG024_pointer.webp`：轉盤指針；120×160。
+- `IMG025` — `lucky_wheel_IMG025_share-preview.jpg`：社群分享預覽圖；1200×630。
+- `IMG026` — `lucky_wheel_IMG026_stage-bg.webp`：主舞台背景；750×1000。
+- `IMG027` — `lucky_wheel_IMG027_stage-floor.webp`：舞台地板；750×140。
+- `IMG028` — `lucky_wheel_IMG028_ticker-bar.webp`：中獎跑馬燈底圖；690×64。
+- `IMG029` — `lucky_wheel_IMG029_title-en.webp`：英文活動主標；690×240。
+- `IMG030` — `lucky_wheel_IMG030_title-ko.webp`：韓文活動主標；690×240。
+- `IMG031` — `lucky_wheel_IMG031_title-th.webp`：泰文活動主標；690×240。
+- `IMG033` — `lucky_wheel_IMG033_wheel-frame.webp`：轉盤外框；680×680。
+- `IMG034` — `lucky_wheel_IMG034_wheel-stand.webp`：轉盤立柱與底座；400×600。
+- `IMG035` — `lucky_wheel_IMG035_mall-single.webp`：商城活動商品宣傳圖：single；所有 CMS 版本共用；768×512。
+- `IMG036` — `lucky_wheel_IMG036_mall-ten.webp`：商城活動商品宣傳圖：ten；所有 CMS 版本共用；768×512。
+- `IMG037` — `lucky_wheel_IMG037_mall-value.webp`：商城活動商品宣傳圖：value；所有 CMS 版本共用；768×512。
+- `IMG038` — `lucky_wheel_IMG038_mall-vip.webp`：商城活動商品宣傳圖：vip；所有 CMS 版本共用；768×512。

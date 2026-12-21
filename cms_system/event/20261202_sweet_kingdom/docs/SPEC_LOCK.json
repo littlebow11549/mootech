@@ -1,0 +1,393 @@
+{
+  "referenceEvent": "20261118_card_pack",
+  "sourceOfTruth": "event/ASSET_MANIFEST.json at baseline 5afffd2; current runtime supersedes historical DESIGN_TASKS dimensions",
+  "layout": "Keep original title/date/stage/arrow/count/action/shop/section coordinates. No subtitle beside logo. No engine/UV edits.",
+  "packContract": "512x768 RGB full bleed; 2:3; front key details stay outside top/bottom 40px; separate 512x64 crimp. Never pad a 1:2 panel into 2:3.",
+  "tear": "../20261118_card_pack/assets/sounds/card_pack_SFX012_tear.wav",
+  "slots": [
+    {
+      "id": "3D001",
+      "category": "3d",
+      "path": "assets/3d/textures/card_pack_3D001_pack-back.webp",
+      "width": 512,
+      "height": 768,
+      "transparency": "不透明",
+      "purpose": "3D 卡包貼圖：pack-back"
+    },
+    {
+      "id": "3D002",
+      "category": "3d",
+      "path": "assets/3d/textures/card_pack_3D002_pack-contents.webp",
+      "width": 256,
+      "height": 384,
+      "transparency": "不透明",
+      "purpose": "3D 卡包貼圖：pack-contents"
+    },
+    {
+      "id": "3D003",
+      "category": "3d",
+      "path": "assets/3d/textures/card_pack_3D003_pack-crimp.webp",
+      "width": 512,
+      "height": 64,
+      "transparency": "不透明",
+      "purpose": "3D 卡包貼圖：pack-crimp"
+    },
+    {
+      "id": "3D004",
+      "category": "3d",
+      "path": "assets/3d/textures/card_pack_3D004_pack-front-1.webp",
+      "width": 512,
+      "height": 768,
+      "transparency": "不透明",
+      "purpose": "3D 卡包貼圖：pack-front-1"
+    },
+    {
+      "id": "3D005",
+      "category": "3d",
+      "path": "assets/3d/textures/card_pack_3D005_pack-front-2.webp",
+      "width": 512,
+      "height": 768,
+      "transparency": "不透明",
+      "purpose": "3D 卡包貼圖：pack-front-2"
+    },
+    {
+      "id": "3D006",
+      "category": "3d",
+      "path": "assets/3d/textures/card_pack_3D006_pack-front-3.webp",
+      "width": 512,
+      "height": 768,
+      "transparency": "不透明",
+      "purpose": "3D 卡包貼圖：pack-front-3"
+    },
+    {
+      "id": "3D007",
+      "category": "3d",
+      "path": "assets/3d/textures/card_pack_3D007_pack-side.webp",
+      "width": 128,
+      "height": 512,
+      "transparency": "不透明",
+      "purpose": "3D 卡包貼圖：pack-side"
+    },
+    {
+      "id": "3D008",
+      "category": "3d",
+      "path": "assets/3d/textures/card_pack_3D008_secret-pack.webp",
+      "width": 512,
+      "height": 768,
+      "transparency": "不透明",
+      "purpose": "3D 卡包貼圖：secret-pack"
+    },
+    {
+      "id": "3D009",
+      "category": "3d",
+      "path": "assets/3d/textures/card_pack_3D009_secret-side.webp",
+      "width": 128,
+      "height": 512,
+      "transparency": "不透明",
+      "purpose": "3D 卡包貼圖：secret-side"
+    },
+    {
+      "id": "IMG001",
+      "category": "images",
+      "path": "assets/images/icons/card_pack_IMG001_icon-rotate.svg",
+      "width": 160,
+      "height": 160,
+      "transparency": "保留 SVG 原透明區",
+      "purpose": "獎項／操作圖示：rotate"
+    },
+    {
+      "id": "IMG002",
+      "category": "images",
+      "path": "assets/images/icons/card_pack_IMG002_icon-tap.svg",
+      "width": 160,
+      "height": 160,
+      "transparency": "保留 SVG 原透明區",
+      "purpose": "獎項／操作圖示：tap"
+    },
+    {
+      "id": "IMG003",
+      "category": "images",
+      "path": "assets/images/reveal/card_pack_IMG003_reward-back.webp",
+      "width": 600,
+      "height": 900,
+      "transparency": "不透明",
+      "purpose": "揭曉卡片／稀有度圖：reward-back"
+    },
+    {
+      "id": "IMG004",
+      "category": "images",
+      "path": "assets/images/reveal/card_pack_IMG004_reward-front.webp",
+      "width": 600,
+      "height": 900,
+      "transparency": "不透明",
+      "purpose": "揭曉卡片／稀有度圖：reward-front"
+    },
+    {
+      "id": "IMG005",
+      "category": "images",
+      "path": "assets/images/reveal/card_pack_IMG005_secret-back.webp",
+      "width": 600,
+      "height": 900,
+      "transparency": "不透明",
+      "purpose": "揭曉卡片／稀有度圖：secret-back"
+    },
+    {
+      "id": "IMG006",
+      "category": "images",
+      "path": "assets/images/reveal/card_pack_IMG006_secret-front.webp",
+      "width": 600,
+      "height": 900,
+      "transparency": "不透明",
+      "purpose": "揭曉卡片／稀有度圖：secret-front"
+    },
+    {
+      "id": "VFX001",
+      "category": "effects",
+      "path": "assets/effects/card_pack_VFX001_atmosphere.webp",
+      "width": 640,
+      "height": 454,
+      "transparency": "保留 alpha",
+      "purpose": "環境粒子／沙霧貼圖"
+    },
+    {
+      "id": "IMG007",
+      "category": "images",
+      "path": "assets/images/scene/card_pack_IMG007_footer-deco.svg",
+      "width": 750,
+      "height": 160,
+      "transparency": "保留 SVG 原透明區",
+      "purpose": "頁尾裝飾"
+    },
+    {
+      "id": "IMG008",
+      "category": "images",
+      "path": "assets/images/scene/card_pack_IMG008_info-bg.svg",
+      "width": 750,
+      "height": 750,
+      "transparency": "保留 SVG 原透明區",
+      "purpose": "規則與紀錄區底圖"
+    },
+    {
+      "id": "VFX002",
+      "category": "effects",
+      "path": "assets/effects/card_pack_VFX002_magic-circle.webp",
+      "width": 640,
+      "height": 640,
+      "transparency": "保留 alpha",
+      "purpose": "宇宙魔法陣"
+    },
+    {
+      "id": "IMG009",
+      "category": "images",
+      "path": "assets/images/scene/card_pack_IMG009_stage-bg.webp",
+      "width": 750,
+      "height": 1000,
+      "transparency": "不透明",
+      "purpose": "主舞台背景"
+    },
+    {
+      "id": "IMG010",
+      "category": "images",
+      "path": "assets/images/share/card_pack_IMG010_share-preview.jpg",
+      "width": 1200,
+      "height": 630,
+      "transparency": "不透明",
+      "purpose": "社群分享預覽圖"
+    },
+    {
+      "id": "IMG011",
+      "category": "images",
+      "path": "assets/images/title/card_pack_IMG011_title-en.webp",
+      "width": 690,
+      "height": 240,
+      "transparency": "保留 alpha",
+      "purpose": "英文活動主標"
+    },
+    {
+      "id": "IMG012",
+      "category": "images",
+      "path": "assets/images/title/card_pack_IMG012_title-ko.webp",
+      "width": 690,
+      "height": 240,
+      "transparency": "保留 alpha",
+      "purpose": "韓文活動主標"
+    },
+    {
+      "id": "IMG013",
+      "category": "images",
+      "path": "assets/images/title/card_pack_IMG013_title-main.webp",
+      "width": 690,
+      "height": 240,
+      "transparency": "保留 alpha",
+      "purpose": "主標基底／內部預覽"
+    },
+    {
+      "id": "IMG014",
+      "category": "images",
+      "path": "assets/images/title/card_pack_IMG014_title-th.webp",
+      "width": 690,
+      "height": 240,
+      "transparency": "保留 alpha",
+      "purpose": "泰文活動主標"
+    },
+    {
+      "id": "IMG015",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG015_btn-primary.webp",
+      "width": 900,
+      "height": 270,
+      "transparency": "保留 alpha",
+      "purpose": "主要操作、領獎及商城導引按鈕底圖"
+    },
+    {
+      "id": "IMG016",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG016_card-frame.svg",
+      "width": 120,
+      "height": 120,
+      "transparency": "保留 SVG 原透明區",
+      "purpose": "資訊卡外框"
+    },
+    {
+      "id": "IMG017",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG017_card-title.svg",
+      "width": 400,
+      "height": 72,
+      "transparency": "保留 SVG 原透明區",
+      "purpose": "規則／紀錄標題底圖"
+    },
+    {
+      "id": "IMG018",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG018_chances-badge.webp",
+      "width": 630,
+      "height": 210,
+      "transparency": "保留 alpha",
+      "purpose": "剩餘次數銘牌"
+    },
+    {
+      "id": "IMG019",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG019_folio-header.webp",
+      "width": 900,
+      "height": 300,
+      "transparency": "不透明",
+      "purpose": "規則與紀錄冊頁標頭"
+    },
+    {
+      "id": "IMG020",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG020_loading-emblem.webp",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "purpose": "進站 loading 主題徽章"
+    },
+    {
+      "id": "IMG021",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG021_panel-frame.webp",
+      "width": 768,
+      "height": 768,
+      "transparency": "保留 alpha",
+      "purpose": "規則與紀錄面板外框"
+    },
+    {
+      "id": "IMG022",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG022_period-badge.webp",
+      "width": 900,
+      "height": 150,
+      "transparency": "保留 alpha",
+      "purpose": "活動期間底牌"
+    },
+    {
+      "id": "VFX003",
+      "category": "effects",
+      "path": "assets/effects/card_pack_VFX003_reveal-aura.webp",
+      "width": 900,
+      "height": 900,
+      "transparency": "保留 alpha",
+      "purpose": "揭曉光暈"
+    },
+    {
+      "id": "VFX004",
+      "category": "effects",
+      "path": "assets/effects/card_pack_VFX004_star-glint.webp",
+      "width": 192,
+      "height": 192,
+      "transparency": "保留 alpha",
+      "purpose": "星光閃耀粒子"
+    },
+    {
+      "id": "IMG023",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG023_ticker-bar.webp",
+      "width": 1000,
+      "height": 180,
+      "transparency": "保留 alpha",
+      "purpose": "中獎跑馬燈底圖"
+    },
+    {
+      "id": "IMG024",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG024_tool-medallion.webp",
+      "width": 160,
+      "height": 160,
+      "transparency": "保留 alpha",
+      "purpose": "工具列金屬底框"
+    },
+    {
+      "id": "IMG025",
+      "category": "images",
+      "path": "assets/images/mall/card_pack_IMG025_mall-single.webp",
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明",
+      "purpose": "商城卡包商品宣傳圖：single；所有版本共用"
+    },
+    {
+      "id": "IMG026",
+      "category": "images",
+      "path": "assets/images/mall/card_pack_IMG026_mall-ten.webp",
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明",
+      "purpose": "商城卡包商品宣傳圖：ten；所有版本共用"
+    },
+    {
+      "id": "IMG027",
+      "category": "images",
+      "path": "assets/images/mall/card_pack_IMG027_mall-value.webp",
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明",
+      "purpose": "商城卡包商品宣傳圖：value；所有版本共用"
+    },
+    {
+      "id": "IMG028",
+      "category": "images",
+      "path": "assets/images/mall/card_pack_IMG028_mall-vip.webp",
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明",
+      "purpose": "商城卡包商品宣傳圖：vip；所有版本共用"
+    }
+  ],
+  "crimpVariants": {
+    "source": "user-selected approved-packs reference",
+    "target": [
+      512,
+      64
+    ],
+    "mode": "RGB, opaque",
+    "order": [
+      "pink",
+      "cyan",
+      "gold"
+    ],
+    "geometry": "unchanged",
+    "config": "images.packCrimp accepts three matching variants; inherited single path remains compatible"
+  }
+}

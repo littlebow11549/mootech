@@ -1,0 +1,334 @@
+{
+  "stagePerformancePass": {
+    "baselineCommit": "724d9e8",
+    "route": "event/20261204_christmas_star/?lang=en",
+    "environment": "Local HTTP, headless Chromium, 390 \u00d7 844 CSS px, DPR 2, touch, fresh browser context per visit. No physical phone test.",
+    "coldStart": {
+      "method": "1.6 Mbps download, 150 ms latency, 6x CPU. Three visits per build in alternating order. Usable when the loading overlay hides. Encoded bytes count completed resource bodies at that time, excluding the HTML document. TaskDuration is Chromium main-thread time through that checkpoint.",
+      "runs": {
+        "before": [
+          {
+            "ready": 8980,
+            "bytes": 1651434,
+            "runningUnderOverlay": 67,
+            "mainThreadMs": 5377
+          },
+          {
+            "ready": 9023,
+            "bytes": 1651434,
+            "runningUnderOverlay": 67,
+            "mainThreadMs": 5502
+          },
+          {
+            "ready": 8994,
+            "bytes": 1651434,
+            "runningUnderOverlay": 67,
+            "mainThreadMs": 5880
+          }
+        ],
+        "after": [
+          {
+            "ready": 6796,
+            "bytes": 1237672,
+            "runningUnderOverlay": 0,
+            "mainThreadMs": 2916
+          },
+          {
+            "ready": 6903,
+            "bytes": 1237672,
+            "runningUnderOverlay": 0,
+            "mainThreadMs": 3473
+          },
+          {
+            "ready": 6991,
+            "bytes": 1237672,
+            "runningUnderOverlay": 0,
+            "mainThreadMs": 4710
+          }
+        ]
+      },
+      "medians": {
+        "before": {
+          "ready": 8994,
+          "bytes": 1651434,
+          "runningUnderOverlay": 67,
+          "mainThreadMs": 5502
+        },
+        "after": {
+          "ready": 6903,
+          "bytes": 1237672,
+          "runningUnderOverlay": 0,
+          "mainThreadMs": 3473
+        }
+      }
+    },
+    "passiveCharacterTraffic": {
+      "method": "One unthrottled cold visit per build, eight seconds after the stage unlocks, no draw. Sum Resource Timing transferSize of completed motion atlas requests, including headers.",
+      "before": {
+        "distinctAtlasFiles": 19,
+        "transferredBytes": 49234990
+      },
+      "after": {
+        "distinctAtlasFiles": 5,
+        "transferredBytes": 12216672
+      }
+    },
+    "coldDraw": {
+      "method": "One cold visit per build using the cold-start network and CPU profile. Trigger DRAW just after the first visible breathing movement. Timestamp the first nonzero pose for each clip and the first visible result panel.",
+      "before": {
+        "firstBreathFromNavigationMs": 28461,
+        "drawToResultPanelMs": 4799,
+        "drawToAnticipationMs": 46909,
+        "drawToCheerMs": 80900
+      },
+      "after": {
+        "firstBreathFromNavigationMs": 26299,
+        "drawToResultPanelMs": 4974,
+        "drawToAnticipationMs": 45281,
+        "drawToCheerMs": 62342
+      }
+    },
+    "quality": {
+      "characterAtlases": "Unchanged runtime files and frame timings, 11 active clips, 286 frames.",
+      "staticStageImages": "Loading emblem and tree encoded at WebP quality 98 from the prior lossless assets. Identical dimensions and alpha, visible RGB PSNR 36.23 and 39.84 dB. Compared at 390 px in the CMS scene.",
+      "checks": "28 event checks, 34 CMS cases. Verified warm-request reuse, data-saver on-demand load and recovery after a failed speculative request."
+    }
+  },
+  "conditions": "Chromium 390\u00d7844 touch; CPU6x; cold cache; 1.6Mbps,150ms; simulation, not a physical-device guarantee",
+  "usableMs": 19775,
+  "initialEncodedBytes": 3342326,
+  "idleTaskMsOver2s": 412,
+  "idleFrameSamplesOver2s": 24,
+  "idleFrameIntervalMedianMs": 83.3,
+  "drawAndRevealTaskMs": 2352,
+  "characterRemainedVisible": true,
+  "errors": [],
+  "resources": [
+    {
+      "name": "/event/20261204_christmas_star/assets/images/scene/christmas_star_IMG026_stage-bg.webp",
+      "bytes": 146004,
+      "duration": 3439
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG019_poster.webp",
+      "bytes": 212294,
+      "duration": 5304
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/css/event.css",
+      "bytes": 34828,
+      "duration": 960
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/css/theme.css",
+      "bytes": 7926,
+      "duration": 367
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/images/ui/christmas_star_IMG016_loading-emblem.webp",
+      "bytes": 241526,
+      "duration": 6532
+    },
+    {
+      "name": "/event/shared/loading/loading.css",
+      "bytes": 8966,
+      "duration": 418
+    },
+    {
+      "name": "/event/shared/css/desktop-scrollbars.css",
+      "bytes": 398,
+      "duration": 192
+    },
+    {
+      "name": "/event/shared/buttons/buttons.css",
+      "bytes": 4588,
+      "duration": 484
+    },
+    {
+      "name": "/event/shared/records/pager.css",
+      "bytes": 684,
+      "duration": 544
+    },
+    {
+      "name": "/event/shared/event-runtime.js",
+      "bytes": 4434,
+      "duration": 798
+    },
+    {
+      "name": "/event/shared/records/pager.js",
+      "bytes": 1522,
+      "duration": 783
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/js/config.js",
+      "bytes": 9114,
+      "duration": 1166
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/js/skin.js",
+      "bytes": 1155,
+      "duration": 994
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/js/i18n.js",
+      "bytes": 18174,
+      "duration": 1601
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/js/store.js",
+      "bytes": 2239,
+      "duration": 1225
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/js/sound.js",
+      "bytes": 24275,
+      "duration": 2020
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/js/share.js",
+      "bytes": 4051,
+      "duration": 1788
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/js/actor.js",
+      "bytes": 3460,
+      "duration": 1871
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/js/tree.js",
+      "bytes": 30015,
+      "duration": 2590
+    },
+    {
+      "name": "/event/shared/assets/images/shared_IMG004_icon-sound-on.webp",
+      "bytes": 6408,
+      "duration": 540
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/images/icons/christmas_star_IMG040_gift.webp",
+      "bytes": 42402,
+      "duration": 1365
+    },
+    {
+      "name": "/event/shared/assets/images/shared_IMG002_icon-share.webp",
+      "bytes": 6372,
+      "duration": 360
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/images/title/christmas_star_IMG029_title-en.webp",
+      "bytes": 133268,
+      "duration": 3764
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/images/scene/christmas_star_IMG039_tree.webp",
+      "bytes": 478326,
+      "duration": 7588
+    },
+    {
+      "name": "/event/20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG012_icon-rotate.webp",
+      "bytes": 6638,
+      "duration": 3635
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/images/ui/christmas_star_IMG002_btn-primary.webp",
+      "bytes": 41028,
+      "duration": 2808
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/images/ui/christmas_star_IMG023_period-badge.webp",
+      "bytes": 28396,
+      "duration": 3580
+    },
+    {
+      "name": "/event/20261111_lucky_wheel/assets/images/ui/lucky_wheel_IMG005_chances-badge.webp",
+      "bytes": 4442,
+      "duration": 1458
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/images/ui/christmas_star_IMG028_ticker-bar.webp",
+      "bytes": 41262,
+      "duration": 3286
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG045_idle-1-atlas.webp",
+      "bytes": 1594014,
+      "duration": 13695
+    },
+    {
+      "name": "/event/20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG008_icon-cash.svg",
+      "bytes": 1834,
+      "duration": 3794
+    },
+    {
+      "name": "/event/20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG013_icon-spin.svg",
+      "bytes": 1747,
+      "duration": 3846
+    },
+    {
+      "name": "/event/20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG007_icon-bonus.svg",
+      "bytes": 1642,
+      "duration": 3949
+    },
+    {
+      "name": "/event/20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG011_icon-points.svg",
+      "bytes": 1611,
+      "duration": 3995
+    },
+    {
+      "name": "/event/20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG009_icon-coin.svg",
+      "bytes": 1896,
+      "duration": 4046
+    },
+    {
+      "name": "/event/20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG010_icon-gift.svg",
+      "bytes": 1662,
+      "duration": 4068
+    },
+    {
+      "name": "/event/20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG014_icon-thanks.svg",
+      "bytes": 1718,
+      "duration": 4143
+    },
+    {
+      "name": "/event/20261111_lucky_wheel/assets/images/scene/lucky_wheel_IMG015_info-bg.webp",
+      "bytes": 14802,
+      "duration": 1897
+    },
+    {
+      "name": "/event/20261111_lucky_wheel/assets/images/ui/lucky_wheel_IMG003_card-frame.webp",
+      "bytes": 6402,
+      "duration": 1100
+    },
+    {
+      "name": "/event/20261111_lucky_wheel/assets/images/ui/lucky_wheel_IMG004_card-title.webp",
+      "bytes": 9454,
+      "duration": 3230
+    },
+    {
+      "name": "/event/20261111_lucky_wheel/assets/images/scene/lucky_wheel_IMG006_footer-deco.webp",
+      "bytes": 16842,
+      "duration": 4374
+    },
+    {
+      "name": "/favicon.ico",
+      "bytes": 335,
+      "duration": 162
+    },
+    {
+      "name": "/event/20261204_christmas_star/assets/images/ui/christmas_star_IMG022_modal-bg.webp",
+      "bytes": 120988,
+      "duration": 1258
+    },
+    {
+      "name": "/event/20261111_survival_spin/assets/sounds/survival_spin_SFX002_hover.mp3",
+      "bytes": 6292,
+      "duration": 283
+    },
+    {
+      "name": "/event/20261111_survival_spin/assets/sounds/survival_spin_SFX001_click.mp3",
+      "bytes": 16892,
+      "duration": 447
+    }
+  ],
+  "reportStatus": "Historical 12fps revision; not evidence for the current 24fps split-atlas release. Oversized 48-frame atlas failed the new CPU6x simulation; split-atlas retest remains pending after the explicitly authorized first release."
+}

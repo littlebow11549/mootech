@@ -1,0 +1,110 @@
+{
+  "method": "Retained generated art; proportional cropping/fit only, separate scene/prop/UI/actor layers",
+  "scene": {
+    "source": "stage.png",
+    "output": [
+      750,
+      1000
+    ],
+    "sourceAspectRatio": 0.75,
+    "targetAspectRatio": 0.75
+  },
+  "propCrops": {
+    "tree": [
+      0,
+      0,
+      515,
+      580
+    ],
+    "gift": [
+      530,
+      20,
+      1020,
+      555
+    ]
+  },
+  "targets": {
+    "tree": [
+      680,
+      800
+    ],
+    "gift": [
+      192,
+      192
+    ],
+    "resultCard": [
+      600,
+      760
+    ],
+    "primaryButton": [
+      400,
+      110
+    ],
+    "periodBadge": [
+      480,
+      64
+    ],
+    "ticker": [
+      690,
+      64
+    ],
+    "titlePerLocale": [
+      690,
+      240
+    ],
+    "poster": [
+      600,
+      750
+    ],
+    "share": [
+      1200,
+      630
+    ],
+    "mallPerPlan": [
+      768,
+      512
+    ]
+  },
+  "proportions": "Tree container uses680/800 aspect ratio; all image silhouettes proportionally fit without stretching",
+  "titleSourceBands": [
+    [
+      0,
+      0,
+      1024,
+      500
+    ],
+    [
+      0,
+      500,
+      1024,
+      1000
+    ],
+    [
+      0,
+      1000,
+      1024,
+      1536
+    ]
+  ],
+  "motion": "24 native registered PNG per clip; fixed scale, translation by boot sole anchor only; same lossless base at both endpoints",
+  "sourceArtNature": "3D-rendered style raster art and turnaround references, not editable rigged3D geometry",
+  "rewardPanel": {
+    "source": "christmas_star_SRC002_motion_flow/wood-clean.png",
+    "export": "contain600×760",
+    "ropes": "separate continuous64×1536 image, single stretch; no repeat or old rope stubs"
+  },
+  "actor": {
+    "source": "christmas_star_SRC002_motion_flow",
+    "keys": 6,
+    "samples": 24,
+    "sourceAndRuntimeTile": [
+      600,
+      750
+    ],
+    "atlas": [
+      3600,
+      3000
+    ],
+    "method": "full-pose DIS; stable HD head/hair/boots; complete torso pose for correct occlusion"
+  }
+}

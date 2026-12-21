@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CMS_Frontend_v1.5</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=15" />
+    <link rel="stylesheet" href="assets/css/tailwind.css" />
+  </head>
+  <body>
+    <div class="min-h-screen pt-[var(--header-h-mobile)] pb-24 max-xl:[body.is-usercenter_&]:pt-0 xl:pt-[var(--header-h-desktop)] xl:pb-0">
+      <div data-mount="header"></div>
+      <main class="pt-0">
+        <div data-mount="user-navbar"></div>
+        <div class="grid grid-cols-1">
+          <div data-mount="user-sidebar"></div>
+          <div class="w-full bg-white overflow-x-hidden xl:ml-[260px] xl:w-[calc(100%-260px)]">
+            <div class="bg-[#f2f2f2] min-h-[calc(100vh-var(--header-h-mobile))] flex flex-col xl:min-h-[calc(100vh-var(--header-h-desktop))]">
+              <h1 class="hidden xl:block xl:h-[62px] xl:bg-white xl:text-navy xl:text-[32px] xl:font-bold xl:leading-[64px] xl:border-b xl:border-border xl:px-8 xl:mt-0 xl:mx-0 xl:mb-4" data-i18n="nav.MallRecord">商城紀錄</h1>
+              <div class="max-w-[1190px] w-full mx-auto px-4 pt-3 pb-24 flex flex-col flex-1 xl:px-8 xl:pt-6 xl:pb-10">
+                <div class="flex flex-wrap gap-2 mb-3" role="tablist" data-rec-tabs><button type="button" class="h-10 !px-5 rounded-full !border !border-border !bg-white !text-navy !text-[14px] whitespace-nowrap [&.is-active]:!border-transparent [&.is-active]:!bg-[image:var(--g-action)] [&.is-active]:!font-bold is-active" role="tab" aria-selected="true" data-rec-tab="purchase" data-i18n="nav.mallPurchaseRecord">購買紀錄</button><button type="button" class="h-10 !px-5 rounded-full !border !border-border !bg-white !text-navy !text-[14px] whitespace-nowrap [&.is-active]:!border-transparent [&.is-active]:!bg-[image:var(--g-action)] [&.is-active]:!font-bold" role="tab" aria-selected="false" data-rec-tab="draw" data-i18n="nav.mallDrawRecord">抽獎紀錄</button></div>
+                <div class="flex flex-wrap gap-2 items-center">
+                  <button type="button" class="h-10 !px-3 rounded-lg !bg-white !border !border-border !text-navy !text-[14px] whitespace-nowrap" data-record-date-btn>2026-08-01 ~ 2026-08-12</button>
+                  <button type="button" class="h-10 !px-4 rounded-lg !bg-navy !text-white !font-bold whitespace-nowrap" data-i18n="common.confirm">확인</button>
+                </div>
+
+                <div class="mt-4 overflow-x-auto xl:mb-4" data-rec-panel="purchase"><table class="w-full min-w-0 border-collapse bg-white rounded-[10px] overflow-hidden text-[12px] xl:text-[13px] text-center"><thead><tr class="bg-[#f6e27b] text-navy font-bold"><th class="py-3 px-2 whitespace-nowrap" data-i18n="nav.mallPurchaseTime">購買時間</th><th class="py-3 px-2 whitespace-nowrap" data-i18n="nav.mallOrderNo">訂單號碼</th><th class="py-3 px-2 whitespace-nowrap" data-i18n="nav.mallAmount">金額</th></tr></thead><tbody><tr class="border-b border-border text-navy last:border-b-0"><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">2025-08-12 10:20:36</td><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">PO25081201</td><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">₩ 980</td></tr><tr class="border-b border-border text-navy last:border-b-0"><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">2025-08-11 16:50:12</td><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">PO25081104</td><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">₩ 100</td></tr><tr class="border-b border-border text-navy last:border-b-0"><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">2025-08-10 11:05:48</td><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">PO25081006</td><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">₩ 2,800</td></tr><tr class="border-b border-border text-navy last:border-b-0"><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">2025-08-09 22:14:05</td><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">PO25080903</td><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">₩ 4,500</td></tr></tbody></table></div>
+                <div class="mt-4 overflow-x-auto xl:mb-4" data-rec-panel="draw" hidden><table class="w-full min-w-0 border-collapse bg-white rounded-[10px] overflow-hidden text-[12px] xl:text-[13px] text-center"><thead><tr class="bg-[#f6e27b] text-navy font-bold"><th class="py-3 px-2 whitespace-nowrap" data-i18n="nav.mallDrawTime">抽獎時間</th><th class="py-3 px-2 whitespace-nowrap" data-i18n="nav.mallPrize">獎項</th></tr></thead><tbody><tr class="border-b border-border text-navy last:border-b-0"><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">2025-08-12 10:21</td><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal" data-i18n="nav.mallPrizeCash888">Cash 888</td></tr><tr class="border-b border-border text-navy last:border-b-0"><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">2025-08-12 10:21</td><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal" data-i18n="nav.mallPrizeSpins3">3 Free Spins</td></tr><tr class="border-b border-border text-navy last:border-b-0"><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">2025-08-11 16:52</td><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal" data-i18n="nav.mallPrizePoints50">50 Points</td></tr><tr class="border-b border-border text-navy last:border-b-0"><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">2025-08-10 11:07</td><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal" data-i18n="nav.mallPrizeMystery">Mystery Gift</td></tr><tr class="border-b border-border text-navy last:border-b-0"><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">2025-08-09 22:15</td><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal" data-i18n="nav.mallPrizeCoins20">20 Coins</td></tr><tr class="border-b border-border text-navy last:border-b-0"><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal">2025-08-09 22:15</td><td class="py-3 px-2 whitespace-nowrap max-sm:whitespace-normal" data-i18n="nav.mallPrizeDeposit10">10% Deposit Bonus</td></tr></tbody></table></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div data-mount="footer"></div>
+      <div data-mount="bottom-nav"></div>
+      <div data-mount="quick-sidebar"></div>
+    </div>
+
+    <script src="assets/js/data.js?v=20261204-event-newest"></script>
+    <script src="assets/js/site.js?v=20261204-christmas"></script>
+    <script>
+      window.WIN15_PAGE_INIT = function () {
+        var W = window.WIN15;
+        var tabs = W.qs('[data-rec-tabs]');
+        function show(key) {
+          W.qsa('[data-rec-tab]', tabs).forEach(function (b) {
+            var on = b.getAttribute('data-rec-tab') === key;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', String(on));
+          });
+          W.qsa('[data-rec-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-rec-panel') !== key; });
+        }
+        W.on(tabs, 'click', function (e) { var b = e.target.closest('[data-rec-tab]'); if (b) show(b.getAttribute('data-rec-tab')); });
+        if (location.hash === '#draw') show('draw');
+        W.initDateRangePicker(W.qs('[data-record-date-btn]'));
+      };
+    </script>
+  </body>
+</html>

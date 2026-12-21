@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "status": "implemented-quality-validated-art-review-pending",
+  "baseline": {
+    "event": "20261111_lucky_wheel",
+    "commit": "6e18d9c",
+    "cms": "v3/site/lucky-wheel.html"
+  },
+  "visual": {
+    "approved": "christmas-star-h5-concept",
+    "characterStyle": "adult Korean K-pop idol; chibi-realistic 3D; approximately 1:3",
+    "treeTiers": 3,
+    "prizes": "Gift ring centers locked to native tree hook pixels; 3–12 ornaments across3tiers, supplemental central bottom hook",
+    "treeSizing": "Centered; user red-frame revision: height rises to below title, width min(102% stage, (stage+70px)*.85), original aspect ratio and base anchored"
+  },
+  "layout": {
+    "maxWidthCssPx": 480,
+    "designWidthPx": 750,
+    "sharedControlArtCssPx": 36,
+    "sound": {
+      "topCssPx": 8,
+      "rightCssPx": 16
+    },
+    "preserve": [
+      "title",
+      "period",
+      "stage bounds",
+      "chances",
+      "main controls",
+      "shop below main controls",
+      "ticker",
+      "rules and records sections"
+    ],
+    "authorizedChanges": [
+      "center and enlarge three-tier Christmas gift tree",
+      "remove quantity selector; single draw + existing Auto up to10",
+      "move larger HD female character right",
+      "wooden reward sign drops from above; two long ropes anchored at stage top; no overlap with full character silhouette"
+    ],
+    "character": "Fixed right-front position; canvas sized for visibility on360px short screens; reward card outside all >16alpha native pose bounds",
+    "allowedContentHeightVariation": "Rules/records grow with translated content; start positions retain original layout.",
+    "rewardRopes": "Dedicated64×1536 continuous rope; no repeats; clean panel has no vertical stubs; rope extends behind knot at13% panel height"
+  },
+  "animation": {
+    "fps": 12,
+    "clipDurationMs": 2000,
+    "frames": 24,
+    "frameDurationsMs": [
+      83,
+      83,
+      84,
+      83,
+      83,
+      84,
+      83,
+      83,
+      84,
+      83,
+      83,
+      84,
+      83,
+      83,
+      84,
+      83,
+      83,
+      84,
+      83,
+      83,
+      84,
+      83,
+      83,
+      84
+    ],
+    "idleClips": 3,
+    "anticipationClips": 1,
+    "winClips": 3,
+    "sharedFirstLastBaseFrame": true,
+    "fixed": [
+      "camera",
+      "scale",
+      "root",
+      "feet anchor",
+      "lighting",
+      "rigid head correspondence, common HD face/hair/boots; complete articulated torso keys"
+    ],
+    "authority": "6 native512×512 complete key poses per clip +1536px HD head/hair/boot texture; DIS full-pose correspondence →24 RGBA samples; complete torso keys preserve hand/cloth occlusion",
+    "web": "WebP pose atlas 600×750 per tile; shared lossless poster at frames0/23; lossless animated master and RGBA PNG source",
+    "preview": "GIF only",
+    "forbidden": [
+      "unaligned pose crossfades",
+      "repeated frames to fill duration",
+      "global character zoom"
+    ],
+    "runtimeAtlas": {
+      "width": 3600,
+      "height": 3000,
+      "columns": 6,
+      "rows": 4,
+      "tileWidth": 600,
+      "tileHeight": 750,
+      "ids": [
+        "IMG045",
+        "IMG046",
+        "IMG047",
+        "IMG048",
+        "IMG049",
+        "IMG050",
+        "IMG051"
+      ]
+    },
+    "commonDisplayEndpoints": "Always paint one shared lossless poster at frames 0 and 23, including across lossy runtime atlases.",
+    "newModulePlayback": "600×750 HD canvas; 24 samples at12fps/2000ms; switch at boundary; decoded atlas cache bounded to3",
+    "sourceReference": "Existing Lucky Wheel SRC004 and Survival Spin SRC001 six-key full-pose DIS workflow; latest explicit user instruction supersedes earlier native24-pose prohibition."
+  },
+  "locales": {
+    "public": [
+      "en",
+      "ko",
+      "th"
+    ],
+    "default": "en",
+    "internalPreviewOnly": [
+      "zh"
+    ],
+    "fallback": "en"
+  },
+  "inheritedImageContracts": [
+    {
+      "id": "SFX001",
+      "path": "assets/sounds/lucky_wheel_SFX001_reward.mp3",
+      "width": null,
+      "height": null,
+      "transparency": null
+    },
+    {
+      "id": "IMG001",
+      "path": "assets/images/ui/lucky_wheel_IMG001_btn-go.webp",
+      "width": 200,
+      "height": 200,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG002",
+      "path": "assets/images/ui/lucky_wheel_IMG002_btn-primary.webp",
+      "width": 400,
+      "height": 110,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "VFX001",
+      "path": "assets/effects/lucky_wheel_VFX001_bulb-off.png",
+      "width": 48,
+      "height": 48,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "VFX002",
+      "path": "assets/effects/lucky_wheel_VFX002_bulb-on.png",
+      "width": 48,
+      "height": 48,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG003",
+      "path": "assets/images/ui/lucky_wheel_IMG003_card-frame.webp",
+      "width": 120,
+      "height": 120,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG004",
+      "path": "assets/images/ui/lucky_wheel_IMG004_card-title.webp",
+      "width": 400,
+      "height": 72,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG005",
+      "path": "assets/images/ui/lucky_wheel_IMG005_chances-badge.webp",
+      "width": 360,
+      "height": 88,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG006",
+      "path": "assets/images/scene/lucky_wheel_IMG006_footer-deco.webp",
+      "width": 750,
+      "height": 160,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG007",
+      "path": "assets/images/icons/lucky_wheel_IMG007_icon-bonus.svg",
+      "width": 160,
+      "height": 160,
+      "transparency": "保留 SVG 原透明區"
+    },
+    {
+      "id": "IMG008",
+      "path": "assets/images/icons/lucky_wheel_IMG008_icon-cash.svg",
+      "width": 160,
+      "height": 160,
+      "transparency": "保留 SVG 原透明區"
+    },
+    {
+      "id": "IMG009",
+      "path": "assets/images/icons/lucky_wheel_IMG009_icon-coin.svg",
+      "width": 160,
+      "height": 160,
+      "transparency": "保留 SVG 原透明區"
+    },
+    {
+      "id": "IMG010",
+      "path": "assets/images/icons/lucky_wheel_IMG010_icon-gift.svg",
+      "width": 160,
+      "height": 160,
+      "transparency": "保留 SVG 原透明區"
+    },
+    {
+      "id": "IMG011",
+      "path": "assets/images/icons/lucky_wheel_IMG011_icon-points.svg",
+      "width": 160,
+      "height": 160,
+      "transparency": "保留 SVG 原透明區"
+    },
+    {
+      "id": "IMG012",
+      "path": "assets/images/icons/lucky_wheel_IMG012_icon-rotate.webp",
+      "width": 160,
+      "height": 160,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG013",
+      "path": "assets/images/icons/lucky_wheel_IMG013_icon-spin.svg",
+      "width": 160,
+      "height": 160,
+      "transparency": "保留 SVG 原透明區"
+    },
+    {
+      "id": "IMG014",
+      "path": "assets/images/icons/lucky_wheel_IMG014_icon-thanks.svg",
+      "width": 160,
+      "height": 160,
+      "transparency": "保留 SVG 原透明區"
+    },
+    {
+      "id": "IMG015",
+      "path": "assets/images/scene/lucky_wheel_IMG015_info-bg.webp",
+      "width": 750,
+      "height": 750,
+      "transparency": "不透明"
+    },
+    {
+      "id": "VFX003",
+      "path": "assets/effects/lucky_wheel_VFX003_light-pool.webp",
+      "width": 600,
+      "height": 220,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG016",
+      "path": "assets/images/ui/lucky_wheel_IMG016_loading-emblem.webp",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG017",
+      "path": "assets/images/mascot/lucky_wheel_IMG017_idle-1.webp",
+      "width": 400,
+      "height": 500,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG018",
+      "path": "assets/images/mascot/lucky_wheel_IMG018_lose.webp",
+      "width": 400,
+      "height": 500,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG019",
+      "path": "assets/images/mascot/lucky_wheel_IMG019_poster.webp",
+      "width": 400,
+      "height": 500,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG020",
+      "path": "assets/images/mascot/lucky_wheel_IMG020_result.webp",
+      "width": 400,
+      "height": 500,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG021",
+      "path": "assets/images/mascot/lucky_wheel_IMG021_spinning.webp",
+      "width": 400,
+      "height": 500,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG022",
+      "path": "assets/images/ui/lucky_wheel_IMG022_modal-bg.webp",
+      "width": 600,
+      "height": 760,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG023",
+      "path": "assets/images/ui/lucky_wheel_IMG023_period-badge.webp",
+      "width": 480,
+      "height": 64,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG024",
+      "path": "assets/images/ui/lucky_wheel_IMG024_pointer.webp",
+      "width": 120,
+      "height": 160,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG025",
+      "path": "assets/images/share/lucky_wheel_IMG025_share-preview.jpg",
+      "width": 1200,
+      "height": 630,
+      "transparency": "不透明"
+    },
+    {
+      "id": "VFX004",
+      "path": "assets/effects/lucky_wheel_VFX004_spotlight.webp",
+      "width": 260,
+      "height": 900,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG026",
+      "path": "assets/images/scene/lucky_wheel_IMG026_stage-bg.webp",
+      "width": 750,
+      "height": 1000,
+      "transparency": "不透明"
+    },
+    {
+      "id": "IMG027",
+      "path": "assets/images/scene/lucky_wheel_IMG027_stage-floor.webp",
+      "width": 750,
+      "height": 140,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "VFX005",
+      "path": "assets/effects/lucky_wheel_VFX005_stage-vignette.webp",
+      "width": 750,
+      "height": 1000,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG028",
+      "path": "assets/images/ui/lucky_wheel_IMG028_ticker-bar.webp",
+      "width": 690,
+      "height": 64,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG029",
+      "path": "assets/images/title/lucky_wheel_IMG029_title-en.webp",
+      "width": 690,
+      "height": 240,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG030",
+      "path": "assets/images/title/lucky_wheel_IMG030_title-ko.webp",
+      "width": 690,
+      "height": 240,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG031",
+      "path": "assets/images/title/lucky_wheel_IMG031_title-th.webp",
+      "width": 690,
+      "height": 240,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG033",
+      "path": "assets/images/ui/lucky_wheel_IMG033_wheel-frame.webp",
+      "width": 680,
+      "height": 680,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "VFX006",
+      "path": "assets/effects/lucky_wheel_VFX006_wheel-gloss.svg",
+      "width": 600,
+      "height": 600,
+      "transparency": "保留 SVG 原透明區"
+    },
+    {
+      "id": "IMG034",
+      "path": "assets/images/ui/lucky_wheel_IMG034_wheel-stand.webp",
+      "width": 400,
+      "height": 600,
+      "transparency": "保留 alpha"
+    },
+    {
+      "id": "IMG035",
+      "path": "assets/images/mall/lucky_wheel_IMG035_mall-single.webp",
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明"
+    },
+    {
+      "id": "IMG036",
+      "path": "assets/images/mall/lucky_wheel_IMG036_mall-ten.webp",
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明"
+    },
+    {
+      "id": "IMG037",
+      "path": "assets/images/mall/lucky_wheel_IMG037_mall-value.webp",
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明"
+    },
+    {
+      "id": "IMG038",
+      "path": "assets/images/mall/lucky_wheel_IMG038_mall-vip.webp",
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明"
+    }
+  ],
+  "verification": {
+    "viewports": [
+      [
+        360,
+        640
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "states": [
+      "loading",
+      "ready",
+      "drawing",
+      "single result",
+      "batch result",
+      "zero chances",
+      "empty prizes",
+      "long prize names",
+      "network image failure",
+      "storage denied",
+      "reduced motion",
+      "offscreen pause",
+      "CMS iframe"
+    ],
+    "motion": [
+      "all clip starts and ends equal base RGBA pixels",
+      "playback at actual 12fps",
+      "seam velocity continuity",
+      "no foot slip or scale breathing",
+      "all 7 clips cross-transitions",
+      "reaction not obscured by reward card"
+    ]
+  },
+  "playbackEngine": "assets/js/actor.js",
+  "drawEngine": "assets/js/tree.js"
+}

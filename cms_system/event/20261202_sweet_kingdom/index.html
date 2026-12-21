@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sweet Kingdom Drop — Rainbow Festival</title>
+    <meta name="description" content="Join the Rainbow Festival and discover the candy collection." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sweet Kingdom Drop — Rainbow Festival" />
+    <meta property="og:description" content="Join the Rainbow Festival and discover the candy collection." />
+    <meta property="og:url" content="https://mootech-asia.github.io/cms_system/event/20261202_sweet_kingdom/" />
+    <meta property="og:image" content="https://mootech-asia.github.io/cms_system/event/20261202_sweet_kingdom/assets/images/share/sweet_kingdom_IMG010_share-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sweet Kingdom Drop — Rainbow Festival" />
+    <meta name="twitter:description" content="Join the Rainbow Festival and discover the candy collection." />
+    <meta name="twitter:image" content="https://mootech-asia.github.io/cms_system/event/20261202_sweet_kingdom/assets/images/share/sweet_kingdom_IMG010_share-preview.jpg" />
+    <link rel="preload" as="image" href="assets/images/scene/sweet_kingdom_IMG009_stage-bg.webp?v=20261202-hug12-spacing" fetchpriority="high" />
+    <link rel="modulepreload" href="../shared/unbox-3d/vendor/three.min.js?v=20261118-vortex1" />
+    <link rel="stylesheet" href="../shared/unbox-3d/css/unbox.css?v=20261202-hug12-spacing" />
+    <link rel="stylesheet" href="assets/css/theme.css?v=candy-breeze4" />
+    <link rel="preload" as="image" href="assets/images/ui/sweet_kingdom_IMG035_hug-poster.webp?v=20261202-hug12-spacing" fetchpriority="high" />
+    <link rel="stylesheet" href="../shared/loading/loading.css?v=20261202-hug12-spacing" />
+    <link rel="stylesheet" href="../shared/css/desktop-scrollbars.css?v=20261202-hug12-spacing" />
+    <link rel="stylesheet" href="../shared/buttons/buttons.css?v=20261202-hug12-spacing" />
+      <link rel="stylesheet" href="../shared/records/pager.css?v=20261202-hug12-spacing" />
+  </head>
+  <body data-event-controls="candy">
+    <div class="ev-loading" id="loading" data-theme="candy" role="status" aria-live="polite">
+      <div class="ev-loading-box">
+        <div class="ev-loading-art" aria-hidden="true"><span class="ev-loading-aura"></span><img src="assets/images/ui/sweet_kingdom_IMG035_hug-poster.webp?v=20261202-hug12-spacing" data-img="loadingEmblem" alt="" width="480" height="480" fetchpriority="high" /></div>
+        <p id="loadingTitle" class="ev-loading-title" data-i18n="loading.title">Loading…</p>
+        <p class="ev-loading-subtitle" data-i18n="loading.scene">Opening the candy kingdom</p>
+        <div class="ev-loading-bar" id="loadingProgress" role="progressbar" aria-labelledby="loadingTitle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ev-loading-fill" id="loadingFill"></div></div>
+        <p class="ev-loading-pct" id="loadingPct" aria-hidden="true">0%</p>
+        <span class="ev-loading-signature" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <section class="ev-stage" id="stage" data-img="stageBg" data-state="select">
+      <div class="ev-topbar">
+        <div class="ev-lang" id="langSwitch"></div>
+        <div class="ev-sound-wrap">
+          <button type="button" class="ev-sound" id="btnShare" aria-expanded="false" aria-haspopup="dialog" aria-controls="shareSheet" data-i18n-aria="share.button" hidden><img data-img="share" alt="" hidden /><svg class="ev-tool-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 10.5 16 6.5M9 13.5l7 4"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></svg></button>
+          <button type="button" class="ev-sound" id="btnSound" aria-pressed="true"><img id="soundIcon" alt="" hidden /><svg class="ev-tool-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 6 8H3v8h3l5 4z"/><g class="ev-tool-waves"><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></g><path class="ev-tool-muted" d="m16 9 6 6m0-6-6 6"/></svg></button>
+          <span class="ev-asset ev-asset--sound" data-asset="share sound" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="ev-stage-inner">
+        <h1 class="ev-title">
+          <img data-img="title" data-i18n-alt="title.alt" alt="Sweet Kingdom Drop — Rainbow Festival" />
+          <span class="ev-asset ev-asset--title" data-asset="title" aria-hidden="true"></span>
+        </h1>
+        <p class="ev-period-wrap"><span class="ev-period" id="period"></span><span class="ev-asset ev-asset--period" data-asset="periodBadge" aria-hidden="true"></span></p>
+
+        <div class="ev-scene" id="scene" role="group" tabindex="0" data-i18n-aria="scene.aria">
+          <span class="ev-pack-seal-cue" id="packSealCue" aria-hidden="true" hidden><img data-img="tapHint" alt="" /></span>
+          <p class="ev-secret-notice" id="secretNotice" role="status" hidden></p>
+          <img class="ev-mascot" id="mascot" alt="" aria-hidden="true" />
+          <img class="ev-scene-fallback" id="sceneFallback" alt="" hidden />
+          <p class="ev-scene-note" id="sceneNote" data-i18n="status.no3d" hidden></p>
+          <button type="button" class="ev-arrow ev-arrow--prev" id="btnPrev" data-i18n-aria="prev"><img data-img="btnArrow" alt="" /></button>
+          <button type="button" class="ev-arrow ev-arrow--next" id="btnNext" data-i18n-aria="next"><img data-img="btnArrow" alt="" /></button>
+          <p class="ev-pick-hint" id="pickHint" role="status"><span class="ev-pick-hint-icon" aria-hidden="true"><img data-img="tapHint" alt="" /></span><span id="pickHintText"></span></p>
+          <div class="ev-batch-fallback" id="batchFallback" aria-hidden="true" hidden></div>
+          <p class="ev-pick-label" id="pickLabel" aria-live="polite"></p>
+          <div class="ev-panel" id="mockPanel" hidden>
+            <div class="ev-panel-row">
+              <span class="ev-panel-label" data-i18n="mock.inventory"></span>
+              <button type="button" id="panelLess" aria-label="−">−</button>
+              <b id="panelPerOpen"></b>
+              <button type="button" id="panelMore" aria-label="+">+</button>
+            </div>
+            <div class="ev-panel-row ev-panel-row--two">
+              <button type="button" class="ev-panel-text" id="btnReset" data-i18n="mock.reset"></button>
+              <button type="button" class="ev-panel-text" id="btnLabels" aria-pressed="false"><span data-i18n="mock.labels"></span>: <span id="labelsState"></span></button>
+            </div>
+            <div class="ev-panel-row ev-panel-row--full">
+              <button type="button" class="ev-panel-text" id="btnSecret" data-i18n="mock.secret"></button>
+            </div>
+            <button type="button" class="ev-panel-close" id="panelClose" aria-label="×">×</button>
+          </div>
+          <span class="ev-asset ev-asset--scene" data-asset="packFront packBack packCrimp btnArrow stageBg" aria-hidden="true"></span>
+        </div>
+
+        <div class="ev-console">
+          <p class="ev-chances">
+            <span data-i18n="chances.before"></span>
+            <strong id="chances">0</strong>
+            <span data-i18n="chances.after"></span>
+          </p>
+          <button type="button" class="ev-action" id="btnAction"><span id="actionText"></span></button>
+          <p class="ev-status" id="status" role="status" aria-live="polite"></p>
+          <div class="ev-console-links">
+            <button type="button" class="ev-link" id="btnBack" data-i18n="action.back" hidden></button>
+            <button type="button" class="ev-link" id="btnSkip" data-i18n="action.skip" hidden></button>
+          </div>
+          <div class="ev-shop">
+            <a id="btnShop" class="ev-action ev-shop-link" href="../../v2/site/mall.html" data-img="btnPrimary" data-i18n-aria="navigation.shop" aria-label="Shop Now" title="Shop Now">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+              <span class="ev-shop-label" data-i18n="navigation.shop">Shop Now</span>
+            </a>
+          </div>
+          <div class="ev-ticker" id="ticker">
+            <span class="ev-ticker-label" data-i18n="ticker.label"></span>
+            <div class="ev-ticker-track"><div class="ev-ticker-items" id="tickerItems"></div></div>
+            <span class="ev-asset ev-asset--ticker" data-asset="tickerBar" aria-hidden="true"></span>
+          </div>
+          <span class="ev-asset ev-asset--console" data-asset="chancesBadge btnPrimary tapHint" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="eventInfo" class="ev-info" data-i18n-aria="info.aria">
+      <div class="ev-info-inner">
+        <article class="ev-card ev-card--rules">
+          <span class="ev-asset ev-asset--card" data-asset="folioHeader" aria-hidden="true"></span>
+          <header class="ev-section-heading"><div class="ev-section-art" data-img="folioHeader" aria-hidden="true"></div><span class="ev-section-index candy-lollipop" aria-hidden="true"></span><h2 class="ev-card-title" id="rulesTitle"></h2><span class="ev-section-rule" aria-hidden="true"></span></header>
+          <ol class="ev-rules" id="rulesList"></ol>
+          <p class="ev-slot" id="rulesEmpty" data-i18n="rules.empty" hidden></p>
+        </article>
+        <article class="ev-card ev-card--collection">
+          <header class="ev-section-heading"><div class="ev-section-art" data-img="folioHeader" aria-hidden="true"></div><span class="ev-section-index candy-lollipop" aria-hidden="true"></span><h2 class="ev-card-title" data-i18n="records.title"></h2><span class="ev-section-rule" aria-hidden="true"></span></header>
+          <ul class="ev-record-list" id="recordList">
+            <li class="ev-empty" id="recordEmpty" data-i18n="records.empty"></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <div class="ev-reveal" id="reveal" role="dialog" aria-modal="true" aria-labelledby="revealTitle" hidden>
+      <div class="ev-reveal-inner">
+        <h2 class="ev-reveal-title" id="revealTitle"></h2>
+        <p class="ev-reveal-count" id="revealCount" aria-live="polite"></p>
+        <div class="ev-reveal-single" id="revealSingle">
+          <div class="ev-reveal-glow" id="revealGlow" aria-hidden="true"></div>
+          <img class="ev-reveal-rays" data-img="revealRays" alt="" />
+          <button type="button" class="ev-prize-card" id="revealCard"></button>
+          <div class="ev-treasure" id="treasureDisplay" role="img" hidden></div>
+          <div class="ev-secret-fan" id="secretFan" hidden></div>
+        </div>
+        <ul class="ev-reveal-grid" id="revealGrid" hidden></ul>
+        <div class="ev-reveal-actions">
+          <button type="button" class="ev-action" id="btnReveal"><span id="revealActionText"></span></button>
+          <button type="button" class="ev-link" id="btnPrevPage" data-i18n="batch.prevPage" hidden></button>
+          <button type="button" class="ev-link" id="btnRevealAll" data-i18n="reveal.all"></button>
+        </div>
+        <span class="ev-asset ev-asset--reveal" data-asset="revealRays rewardBack rewardFrame" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="ev-sheet" id="shareSheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+      <div class="ev-sheet-panel">
+        <div class="ev-sheet-head">
+          <h2 class="ev-sheet-title" id="shareTitle" data-i18n="share.title"></h2>
+          <button type="button" class="ev-sheet-close" id="btnShareClose" data-i18n-aria="share.close">×</button>
+        </div>
+        <div class="ev-share-grid" id="shareLinks"></div>
+        <div class="ev-share-url">
+          <input class="ev-share-input" id="shareUrl" type="text" readonly data-i18n-aria="share.urlLabel" />
+          <button type="button" class="ev-share-copy" id="btnShareCopy" data-i18n="share.copy"></button>
+        </div>
+        <button type="button" class="ev-link ev-share-native" id="btnShareNative" data-i18n="share.more" hidden></button>
+      </div>
+    </div>
+
+    <div class="ev-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <div class="ev-rotate" role="alert">
+      <img class="ev-rotate-icon" data-img="rotateHint" alt="" />
+      <p class="ev-rotate-text" data-i18n="rotate.hint"></p>
+      <span class="ev-asset ev-asset--rotate" data-asset="rotateHint" aria-hidden="true"></span>
+    </div>
+
+    <script defer src="../shared/event-runtime.js?v=20261217-dirs"></script>
+    <script defer src="../shared/records/pager.js?v=20261202-hug12-spacing"></script>
+    <script defer src="assets/js/config.js?v=crownback1"></script>
+    <script defer src="../shared/unbox-3d/js/skin.js?v=20261202-hug12-spacing"></script>
+    <script defer src="assets/js/breeze.js?v=4"></script>
+    <script defer src="assets/js/brand.js?v=20261202-hug12-spacing"></script>
+    <script defer src="../shared/unbox-3d/js/i18n.js?v=20261202-hug12-spacing"></script>
+    <script defer src="../shared/unbox-3d/js/store.js?v=20261202-hug12-spacing"></script>
+    <script defer src="../shared/unbox-3d/js/sound.js?v=20261202-hug12-spacing"></script>
+    <script defer src="../shared/unbox-3d/js/share.js?v=20261202-hug12-spacing"></script>
+    <script type="module" src="../shared/unbox-3d/js/app.js?v=tear2"></script>
+  </body>
+</html>

@@ -1,0 +1,286 @@
+{
+  "frames": 24,
+  "fps": 12,
+  "durationMs": 2000,
+  "durationsMs": [
+    83,
+    83,
+    84,
+    83,
+    83,
+    84,
+    83,
+    83,
+    84,
+    83,
+    83,
+    84,
+    83,
+    83,
+    84,
+    83,
+    83,
+    84,
+    83,
+    83,
+    84,
+    83,
+    83,
+    84
+  ],
+  "bounds": [
+    [
+      20,
+      18,
+      460,
+      458
+    ],
+    [
+      19,
+      20,
+      457,
+      458
+    ],
+    [
+      19,
+      18,
+      459,
+      458
+    ],
+    [
+      20,
+      18,
+      449,
+      458
+    ],
+    [
+      19,
+      17,
+      449,
+      457
+    ],
+    [
+      19,
+      17,
+      459,
+      457
+    ],
+    [
+      19,
+      17,
+      449,
+      457
+    ],
+    [
+      19,
+      26,
+      459,
+      457
+    ],
+    [
+      20,
+      24,
+      460,
+      456
+    ],
+    [
+      21,
+      24,
+      446,
+      456
+    ],
+    [
+      20,
+      16,
+      460,
+      456
+    ],
+    [
+      20,
+      16,
+      439,
+      443
+    ],
+    [
+      20,
+      17,
+      439,
+      457
+    ],
+    [
+      42,
+      28,
+      448,
+      457
+    ],
+    [
+      38,
+      29,
+      440,
+      456
+    ],
+    [
+      21,
+      19,
+      451,
+      456
+    ],
+    [
+      23,
+      17,
+      428,
+      445
+    ],
+    [
+      20,
+      17,
+      460,
+      457
+    ],
+    [
+      19,
+      17,
+      451,
+      457
+    ],
+    [
+      20,
+      27,
+      449,
+      457
+    ],
+    [
+      20,
+      17,
+      460,
+      446
+    ],
+    [
+      20,
+      23,
+      460,
+      457
+    ],
+    [
+      20,
+      17,
+      460,
+      457
+    ],
+    [
+      20,
+      18,
+      460,
+      458
+    ]
+  ],
+  "source": "source/images/sweet_kingdom_SRC004_localized-motion",
+  "exports": [
+    {
+      "id": "IMG012",
+      "path": "assets/images/title/sweet_kingdom_IMG012_title-ko.webp"
+    },
+    {
+      "id": "IMG014",
+      "path": "assets/images/title/sweet_kingdom_IMG014_title-th.webp"
+    },
+    {
+      "id": "IMG032",
+      "path": "assets/images/ui/sweet_kingdom_IMG032_arrowPrev.webp"
+    },
+    {
+      "id": "IMG033",
+      "path": "assets/images/ui/sweet_kingdom_IMG033_arrowNext.webp"
+    },
+    {
+      "id": "3D001",
+      "path": "assets/3d/textures/sweet_kingdom_3D001_back-pink.webp"
+    },
+    {
+      "id": "3D007",
+      "path": "assets/3d/textures/sweet_kingdom_3D007_side-pink.webp"
+    },
+    {
+      "id": "3D013",
+      "path": "assets/3d/textures/sweet_kingdom_3D013_back-cyan.webp"
+    },
+    {
+      "id": "3D015",
+      "path": "assets/3d/textures/sweet_kingdom_3D015_side-cyan.webp"
+    },
+    {
+      "id": "3D014",
+      "path": "assets/3d/textures/sweet_kingdom_3D014_back-purple.webp"
+    },
+    {
+      "id": "3D016",
+      "path": "assets/3d/textures/sweet_kingdom_3D016_side-purple.webp"
+    },
+    {
+      "id": "3D017",
+      "path": "assets/3d/textures/sweet_kingdom_3D017_back-gold.webp"
+    },
+    {
+      "id": "3D009",
+      "path": "assets/3d/textures/sweet_kingdom_3D009_side-gold.webp"
+    },
+    {
+      "id": "IMG005",
+      "path": "assets/images/reveal/sweet_kingdom_IMG005_secret-back.webp"
+    },
+    {
+      "id": "3D006",
+      "path": "assets/3d/textures/sweet_kingdom_3D006_pack-front-3.webp"
+    },
+    {
+      "id": "IMG035",
+      "path": "assets/images/ui/sweet_kingdom_IMG035_hug-poster.webp"
+    }
+  ],
+  "firstEqualsLast": true,
+  "runtimeBytes": 1086338,
+  "nativePoseOrder": [
+    0,
+    1,
+    2,
+    3,
+    15,
+    14,
+    13,
+    12,
+    8,
+    9,
+    10,
+    11,
+    19,
+    4,
+    5,
+    6,
+    7,
+    22,
+    21,
+    17,
+    18,
+    16,
+    20,
+    23
+  ],
+  "verification": {
+    "decodedFrames": 24,
+    "decodedDurationMs": 2000,
+    "sourceUniquePoses": 23,
+    "sourceFirstEqualsLast": true,
+    "decodedFirstEqualsLast": false,
+    "minimumCanvasMarginPx": 16,
+    "interpolation": false,
+    "headTailDifferenceBBox": null,
+    "decodedVisibleFirstEqualsLast": true,
+    "decodedVisibleRGBMAE": 0,
+    "transparentRGBNote": "Decoded RGBA storage differs only in invisible RGB under alpha; visible head/tail RGB are identical."
+  },
+  "baseFrame": "source/images/sweet_kingdom_SRC004_localized-motion/base-frame.png",
+  "groundAnchor": [
+    241,
+    436
+  ]
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Star 主持人動作預覽</title>
+<style>
+  :root { color-scheme:dark; font:100%/1.55 "DM Sans",system-ui,sans-serif; background:#10251f; color:#fff6e7 }
+  body { max-width:42rem; margin:0 auto; padding:1rem clamp(1rem,5vw,3rem) 2rem }
+  h1 { font:600 clamp(1.25rem,5vw,2rem)/1.2 Georgia,serif; margin:.5rem 0 1rem }
+  figure { margin:0; background:#183a30; border:1px solid #5e735e; border-radius:.5rem; text-align:center }
+  img { display:block; margin:auto; max-width:100%; height:min(51vh,520px); object-fit:contain }
+  figcaption { padding:.4rem; font-weight:600 }
+  nav { display:flex; gap:1.2rem; flex-wrap:wrap; margin:.65rem 0 }
+  a { color:#efd5a9 }
+  fieldset { margin:.8rem 0 0; padding:0; border:0 }
+  legend { color:#e6c58b; padding:0 }
+  button { font:inherit; color:inherit; background:#203c32; border:1px solid #637466; border-radius:.4rem; padding:.35rem .65rem; margin:.2rem .15rem .1rem 0; cursor:pointer }
+  button[aria-pressed="true"] { background:#eed3a4; color:#18251f; border-color:#eed3a4 }
+  button:focus-visible { outline:3px solid white; outline-offset:1px }
+</style>
+<main>
+  <h1>Christmas Star 主持人動作預覽</h1>
+  <figure>
+    <img id="motion" src="host-071.webp" alt="主持人朝觀眾揮手">
+    <figcaption id="caption" aria-live="polite">03 揮手</figcaption>
+  </figure>
+  <nav aria-label="影片"><a id="video" href="host-071.mp4">播放單段影片</a><a href="draw.mp4">觀看抽獎銜接</a></nav>
+  <div id="selector"></div>
+</main>
+<script>
+  const groups = [
+    ['待機', [['045','慢速呼吸'],['046','輕輕搖擺'],['071','揮手'],['047','歪頭眨眼'],['072','介紹聖誕樹'],['073','左右踏步帶拍']]],
+    ['開獎中', [['084','抬眼握拳'],['082','合掌期待']]],
+    ['揭曉', [['079','側步握拳歡呼'],['070','歡呼小跳'],['075','拍手慶祝']]]
+  ];
+  const buttons = [];
+  function show() {
+    const chosen = buttons.find(button => button.dataset.id === location.hash.slice(1)) || buttons[2];
+    const motion = document.getElementById('motion');
+    motion.src = 'host-' + chosen.dataset.id + '.webp';
+    motion.alt = chosen.textContent;
+    document.getElementById('video').href = 'host-' + chosen.dataset.id + '.mp4';
+    document.getElementById('caption').textContent = chosen.textContent;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button === chosen));
+  }
+  for (const [group, actions] of groups) {
+    const field = document.createElement('fieldset');
+    const legend = document.createElement('legend');
+    legend.textContent = group;
+    field.append(legend);
+    for (const [id, label] of actions) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.id = id;
+      button.textContent = String(buttons.length + 1).padStart(2,'0') + ' ' + label;
+      button.onclick = () => { location.hash = id; };
+      buttons.push(button);
+      field.append(button);
+    }
+    document.getElementById('selector').append(field);
+  }
+  addEventListener('hashchange', show);
+  show();
+</script>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CMS_Frontend_v1.5</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=15" />
+    <link rel="stylesheet" href="assets/css/tailwind.css" />
+  </head>
+  <body>
+    <div class="min-h-screen pt-[var(--header-h-mobile)] pb-24 xl:pt-[var(--header-h-desktop)] xl:pb-0">
+      <div data-mount="header"></div>
+
+      <main class="bg-navy min-h-[60vh] pt-4 px-5 pb-12 xl:py-14 xl:px-24">
+        <a class="flex items-center gap-1.5 !text-white font-bold mb-4" href="promotion-list.html">
+          <img src="assets/images/icon/back-white.svg" alt="back" class="w-4 h-4" />
+          <span data-i18n="common.back">뒤로</span>
+        </a>
+
+        <h1 class="text-gradient text-[20px] font-bold m-0 mb-4 xl:text-[28px]" data-i18n="navbar.desktop.promotion">프로모션</h1>
+        <!-- promotion-detail-content 保留原本 class:內容是資料裡的不受控原始 HTML(p/img),
+             靠既有的 .promotion-detail-content p/img 後代選擇器排版,無法逐一改成 utility class -->
+        <div class="promotion-detail-content" data-promo-detail-content></div>
+      </main>
+
+      <div data-mount="footer"></div>
+      <div data-mount="bottom-nav"></div>
+      <div data-mount="quick-sidebar"></div>
+    </div>
+
+    <script src="assets/js/data.js?v=20261204-event-newest"></script>
+    <script src="assets/js/site.js?v=20261204-christmas"></script>
+    <script>
+      window.WIN15_PAGE_INIT = function () {
+        var D = window.WIN15_DATA;
+        var W = window.WIN15;
+        var id = Number(new URLSearchParams(location.search).get('id'));
+        var promo = D.PROMOTIONS.filter(function (p) { return p.promotion_id === id; })[0];
+        var contentEl = W.qs('[data-promo-detail-content]');
+        contentEl.innerHTML = promo ? promo.content[W.currentLocale()] : W.t('common.noData');
+      };
+    </script>
+  </body>
+</html>

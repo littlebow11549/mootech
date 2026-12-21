@@ -1,0 +1,48 @@
+/* 商城（盲盒）頁樣式 —— 只用 v3 既有設計 token（design-system/tokens.css），不寫死色碼。 */
+.mall-wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.mall-title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mall-prize-btn { display: inline-flex; align-items: center; gap: 6px; }
+.mall-prize-btn svg { color: var(--accent); }
+.mall-title { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--text); margin: 0; }
+.mall-sub { color: var(--text-mid); font-size: 14px; margin: 0; max-width: 640px; line-height: 1.6; }
+.mall-summary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.mall-stat { padding: 18px 20px; border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--bg-card-hi) 0%, var(--bg-card) 100%); border: 1px solid var(--line); }
+/* 共用 .cv-tabs 以負外距保留焦點框空間；商城容器在手機沒有左右內距，會造成橫向溢出 */
+.mall-wrap > .cv-tabs { margin-inline: 0; }
+.mall-stat-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mall-stat-label { font-size: 12px; color: var(--text-mid); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; margin: 0; }
+.mall-stat-val { font-size: 26px; font-weight: 800; color: var(--text); margin: 6px 0 0; }
+.mall-stat-val.accent { color: var(--accent); }
+.mall-cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; }
+.mall-cta .mall-stat-val { font-size: 16px; }
+.mall-cta .mall-arrow { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+.mall-section-h { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text); margin: 6px 0 0; }
+.mall-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.mall-card { display: flex; flex-direction: column; border-radius: var(--radius-lg); background: var(--bg-elev); border: 1px solid var(--line); overflow: hidden; transition: transform .2s ease, border-color .2s ease; }
+.mall-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.mall-card-art { height: 128px; display: flex; align-items: center; justify-content: center; position: relative; background: linear-gradient(135deg, var(--bg-card-hi) 0%, var(--bg-card) 70%); }
+.mall-card-art svg { width: 56px; height: 56px; color: var(--accent); }
+.mall-badge { position: absolute; top: 10px; left: 10px; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--line); color: var(--text); }
+.mall-badge.vip { background: var(--gradient-primary); color: var(--text-on-accent); border: 0; }
+.mall-card-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.mall-card-name { font-size: 14px; font-weight: 700; color: var(--text); margin: 0; }
+.mall-card-meta { font-size: 12px; color: var(--text-mid); margin: 4px 0 0; }
+.mall-bonus { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-card); color: var(--accent); }
+.mall-bonus svg { width: 13px; height: 13px; }
+.mall-card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 4px; }
+.mall-price { font-size: 18px; font-weight: 800; color: var(--accent); }
+.mall-buy { padding: 8px 18px; border-radius: var(--radius-control); background: var(--gradient-primary); color: var(--text-on-accent); font-size: 13px; font-weight: 700; text-decoration: none; border: 0; display: inline-block; }
+.mall-buy:hover { filter: brightness(1.06); }
+.mall-prize-title { font-family: var(--font-display); font-weight: 700; font-size: 17px; color: var(--text); }
+.mall-prize-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.mall-prize-item { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-control); background: var(--bg-elev); border: 1px solid var(--line); }
+.mall-prize-icon { width: 44px; height: 44px; border-radius: var(--radius-control); background: var(--bg-card); display: grid; place-items: center; }
+.mall-prize-icon img { width: 30px; height: 30px; object-fit: contain; }
+.mall-prize-name { font-size: 14px; font-weight: 700; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+.mall-rarity { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--line); color: var(--text-mid); background: var(--bg-card); }
+.mall-rarity[data-rarity="rare"] { color: var(--accent-2); border-color: color-mix(in oklch, var(--accent) 40%, transparent); }
+.mall-rarity[data-rarity="epic"] { color: var(--accent-2); border-color: var(--accent); background: color-mix(in oklch, var(--accent) 16%, var(--bg-card)); }
+.mall-rarity[data-rarity="legendary"] { color: var(--text-on-accent); border-color: transparent; background: var(--gradient-primary); }
+.mall-prize-empty { margin: 0; color: var(--text-mid); text-align: center; }
+@media (max-width: 900px) { .mall-grid { grid-template-columns: repeat(2, 1fr); } .mall-summary { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .mall-grid { grid-template-columns: 1fr; } }

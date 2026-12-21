@@ -1,0 +1,411 @@
+[
+  {
+    "cms": "v1.5/site",
+    "viewport": [
+      390,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v1.5/site",
+    "viewport": [
+      390,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v1.5/site",
+    "viewport": [
+      1440,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v1.5/site",
+    "viewport": [
+      1440,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v2/site",
+    "viewport": [
+      390,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v2/site",
+    "viewport": [
+      390,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v2/site",
+    "viewport": [
+      1440,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v2/site",
+    "viewport": [
+      1440,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v2/site-mobile",
+    "viewport": [
+      390,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v2/site-mobile",
+    "viewport": [
+      390,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v2/site-mobile",
+    "viewport": [
+      1440,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v2/site-mobile",
+    "viewport": [
+      1440,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v3/site",
+    "viewport": [
+      390,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v3/site",
+    "viewport": [
+      390,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v3/site",
+    "viewport": [
+      1440,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v3/site",
+    "viewport": [
+      1440,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v3/site-mobile",
+    "viewport": [
+      390,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v3/site-mobile",
+    "viewport": [
+      390,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v3/site-mobile",
+    "viewport": [
+      1440,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v3/site-mobile",
+    "viewport": [
+      1440,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v4/site",
+    "viewport": [
+      390,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v4/site",
+    "viewport": [
+      390,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v4/site",
+    "viewport": [
+      1440,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v4/site",
+    "viewport": [
+      1440,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v5/site",
+    "viewport": [
+      390,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v5/site",
+    "viewport": [
+      390,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v5/site",
+    "viewport": [
+      1440,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v5/site",
+    "viewport": [
+      1440,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v6/site",
+    "viewport": [
+      390,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v6/site",
+    "viewport": [
+      390,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "cms": "v6/site",
+    "viewport": [
+      1440,
+      844
+    ],
+    "iframeAndShop": "PASS",
+    "eventOrder": [
+      "christmas-star.html",
+      "sweet-kingdom.html",
+      "card-pack.html",
+      "blind-box.html",
+      "survival-spin.html",
+      "lucky-wheel.html",
+      "check-in.html"
+    ]
+  },
+  {
+    "mall": "v6/site",
+    "viewport": [
+      1440,
+      844
+    ],
+    "artAndDrawNow": "PASS"
+  },
+  {
+    "mobileUserAgent": "iPhone Safari UA, Chromium emulation",
+    "v2Redirect": "christmas-star.html stays on Christmas activity",
+    "result": "PASS"
+  },
+  {
+    "prizeDistribution": "3\u201312 across exactly 3 tiers; full name on gift activation",
+    "result": "PASS"
+  }
+]

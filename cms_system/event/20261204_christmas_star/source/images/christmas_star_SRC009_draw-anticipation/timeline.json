@@ -1,0 +1,224 @@
+{
+  "fps": 12,
+  "cell": [
+    600,
+    750
+  ],
+  "commonAnchor": "../christmas_star_SRC003_continuous_motion/base-frame.png",
+  "actions": [
+    {
+      "name": "eyes",
+      "sourceCommit": "55a389f",
+      "nativeCell": [
+        256,
+        256
+      ],
+      "frameCount": 24
+    },
+    {
+      "name": "stamp",
+      "frameCount": 24,
+      "guideCell": [
+        192,
+        256
+      ],
+      "guideIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        25,
+        29,
+        31
+      ],
+      "sheets": [
+        {
+          "file": "stamp-hires-1.png",
+          "canvas": [
+            793,
+            1983
+          ],
+          "grid": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "stamp-hires-2.png",
+          "canvas": [
+            1122,
+            1402
+          ],
+          "grid": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "stamp-hires-3.png",
+          "canvas": [
+            793,
+            1983
+          ],
+          "grid": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "stamp-hires-4.png",
+          "canvas": [
+            1122,
+            1402
+          ],
+          "grid": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "stamp-hires-5.png",
+          "canvas": [
+            1122,
+            1402
+          ],
+          "grid": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "stamp-hires-6.png",
+          "canvas": [
+            1122,
+            1402
+          ],
+          "grid": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wish",
+      "frameCount": 24,
+      "guideCell": [
+        192,
+        256
+      ],
+      "guideIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        28,
+        31
+      ],
+      "sheets": [
+        {
+          "file": "wish-hires-1.png",
+          "canvas": [
+            1122,
+            1402
+          ],
+          "grid": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "wish-hires-2.png",
+          "canvas": [
+            1122,
+            1402
+          ],
+          "grid": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "wish-hires-3.png",
+          "canvas": [
+            1122,
+            1402
+          ],
+          "grid": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "wish-hires-4.png",
+          "canvas": [
+            1122,
+            1402
+          ],
+          "grid": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "wish-hires-5.png",
+          "canvas": [
+            1122,
+            1402
+          ],
+          "grid": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "wish-hires-6.png",
+          "canvas": [
+            1122,
+            1402
+          ],
+          "grid": [
+            2,
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "order": "row-major forward"
+}

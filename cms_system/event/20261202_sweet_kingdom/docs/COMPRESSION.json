@@ -1,0 +1,138 @@
+{
+  "scope": "20261202_sweet_kingdom",
+  "method": "Single encode from original lossless delivery; adaptive WebP quality86..100, >=36dB RGB PSNR (40dB for brand/front print), exact dimensions and alpha; native PNG masters unchanged. Metrics do not replace visual acceptance.",
+  "files": [
+    {
+      "path": "assets/effects/sweet_kingdom_VFX003_reveal-aura.webp",
+      "before": 428324,
+      "after": 147760,
+      "quality": 86,
+      "psnr": 38.08,
+      "minimumPSNR": 36,
+      "size": [
+        900,
+        900
+      ],
+      "alphaUnchanged": true
+    },
+    {
+      "path": "assets/images/reveal/sweet_kingdom_IMG003_reward-back.webp",
+      "before": 724242,
+      "after": 291476,
+      "quality": 100,
+      "psnr": 36.04,
+      "minimumPSNR": 36,
+      "size": [
+        600,
+        900
+      ],
+      "alphaUnchanged": true
+    },
+    {
+      "path": "assets/images/reveal/sweet_kingdom_IMG004_reward-front.webp",
+      "before": 435178,
+      "after": 42794,
+      "quality": 86,
+      "psnr": 36.8,
+      "minimumPSNR": 36,
+      "size": [
+        600,
+        900
+      ],
+      "alphaUnchanged": true
+    },
+    {
+      "path": "assets/images/reveal/sweet_kingdom_IMG029_princess.webp",
+      "before": 158260,
+      "after": 54832,
+      "quality": 90,
+      "psnr": 36.68,
+      "minimumPSNR": 36,
+      "size": [
+        384,
+        548
+      ],
+      "alphaUnchanged": true
+    },
+    {
+      "path": "assets/images/reveal/sweet_kingdom_IMG030_knight.webp",
+      "before": 144216,
+      "after": 47396,
+      "quality": 90,
+      "psnr": 36.32,
+      "minimumPSNR": 36,
+      "size": [
+        384,
+        548
+      ],
+      "alphaUnchanged": true
+    },
+    {
+      "path": "assets/images/reveal/sweet_kingdom_IMG031_duo.webp",
+      "before": 162954,
+      "after": 48396,
+      "quality": 90,
+      "psnr": 36.47,
+      "minimumPSNR": 36,
+      "size": [
+        384,
+        548
+      ],
+      "alphaUnchanged": true
+    },
+    {
+      "path": "assets/images/scene/sweet_kingdom_IMG007_footer-deco.webp",
+      "before": 153934,
+      "after": 31914,
+      "quality": 94,
+      "psnr": 36.29,
+      "minimumPSNR": 36,
+      "size": [
+        750,
+        160
+      ],
+      "alphaUnchanged": true
+    },
+    {
+      "path": "assets/images/scene/sweet_kingdom_IMG008_info-bg.webp",
+      "before": 441634,
+      "after": 30430,
+      "quality": 86,
+      "psnr": 39.31,
+      "minimumPSNR": 36,
+      "size": [
+        750,
+        750
+      ],
+      "alphaUnchanged": true
+    },
+    {
+      "path": "assets/images/scene/sweet_kingdom_IMG009_stage-bg.webp",
+      "before": 729930,
+      "after": 77758,
+      "quality": 86,
+      "psnr": 36.7,
+      "minimumPSNR": 36,
+      "size": [
+        750,
+        1000
+      ],
+      "alphaUnchanged": true
+    },
+    {
+      "path": "assets/images/ui/sweet_kingdom_IMG021_panel-frame.webp",
+      "before": 387810,
+      "after": 114628,
+      "quality": 90,
+      "psnr": 36.14,
+      "minimumPSNR": 36,
+      "size": [
+        768,
+        768
+      ],
+      "alphaUnchanged": true
+    }
+  ],
+  "before": 3766482,
+  "after": 887384
+}

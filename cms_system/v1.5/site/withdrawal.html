@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CMS_Frontend_v1.5</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=15" />
+    <link rel="stylesheet" href="assets/css/tailwind.css" />
+  </head>
+  <body>
+    <div class="min-h-screen pt-[var(--header-h-mobile)] pb-24 max-xl:[body.is-usercenter_&]:pt-0 xl:pt-[var(--header-h-desktop)] xl:pb-0">
+      <div data-mount="header"></div>
+      <main class="pt-0">
+        <div data-mount="user-navbar"></div>
+        <div class="grid grid-cols-1">
+          <div data-mount="user-sidebar"></div>
+          <div class="w-full bg-white overflow-x-hidden xl:ml-[260px] xl:w-[calc(100%-260px)]">
+            <div class="bg-white">
+              <h1 class="hidden xl:block xl:m-0 xl:text-navy xl:text-[32px] xl:font-bold xl:pt-4 xl:px-8 xl:pb-2 xl:border-b xl:border-border-soft" data-i18n="userCenter.withdrawal">출금</h1>
+              <section class="px-4 pt-4 pb-20 xl:px-8 xl:pb-10">
+                <div class="max-w-[945px] mx-auto">
+                  <!-- 對照 v2 真實原始碼(.mode-tabs):提款/帳戶管理是最外層分頁,
+                       裡面的銀行卡/加密錢包才是各自的付款方式分頁 -->
+                  <div class="flex gap-6 border-b border-border-soft mb-4 overflow-x-auto" data-wd-mode>
+                    <button type="button" class="shrink-0 !pt-2 !px-0.5 !pb-2.5 !text-[#6d6d6d] !font-semibold !text-[14px] !border-b-2 !border-transparent whitespace-nowrap [&.is-active]:!text-navy [&.is-active]:![border-image:var(--g-primary)] [&.is-active]:![border-image-slice:1] is-active" data-wd-mode-btn="withdraw" data-i18n="userCenter.withdrawal">출금</button>
+                    <button type="button" class="shrink-0 !pt-2 !px-0.5 !pb-2.5 !text-[#6d6d6d] !font-semibold !text-[14px] !border-b-2 !border-transparent whitespace-nowrap [&.is-active]:!text-navy [&.is-active]:![border-image:var(--g-primary)] [&.is-active]:![border-image-slice:1]" data-wd-mode-btn="accounts" data-i18n="userCenter.withdrawalPage.accountManagement">계좌 관리</button>
+                  </div>
+
+                  <div data-wd-mode-panel="withdraw">
+                  <div class="flex gap-2 mb-4" data-wd-method>
+                    <button type="button" class="flex-1 h-11 rounded-[10px] !border-2 !border-border !bg-white !text-[#6d6d6d] !text-[14px] !font-semibold [&.is-selected]:!border-gold [&.is-selected]:!bg-gold [&.is-selected]:!text-navy is-selected" data-wd-method-btn="bank" data-i18n="userCenter.withdrawalPage.bankCard">은행카드</button>
+                    <button type="button" class="flex-1 h-11 rounded-[10px] !border-2 !border-border !bg-white !text-[#6d6d6d] !text-[14px] !font-semibold [&.is-selected]:!border-gold [&.is-selected]:!bg-gold [&.is-selected]:!text-navy" data-wd-method-btn="crypto" data-i18n="userCenter.withdrawalPage.cryptoWallet">가상지갑</button>
+                  </div>
+
+                  <div data-method-panel="bank">
+                  <div class="flex items-center justify-center gap-2.5 text-[14px] font-bold text-[#3f3f42] mt-2" data-bank-nav>
+                    <img class="w-4 h-4 cursor-pointer" src="assets/images/icon/arrow-left.svg" alt="prev" data-bank-prev />
+                    <span data-i18n="userCenter.withdrawalPage.myBankAccounts">나의 은행 계좌</span>
+                    <span data-bank-count>1 / 1</span>
+                    <img class="w-4 h-4 cursor-pointer" src="assets/images/icon/arrow-right.svg" alt="next" data-bank-next />
+                  </div>
+
+                  <div class="relative rounded-[10px] overflow-hidden text-white mt-4 h-[190px]" data-bank-card style="display: none">
+                    <img class="absolute inset-0 w-full h-full object-cover" src="assets/images/userCenter/bankcard2.png" alt="card-bg" />
+                    <div class="relative h-full py-4 px-6 flex flex-col justify-between">
+                      <div class="flex justify-between items-start">
+                        <span class="inline-block w-[114px] h-[25px] bg-[rgba(6,12,52,0.8)] rounded text-center leading-[25px] font-bold text-[14px] whitespace-nowrap overflow-hidden text-ellipsis" data-bank-name>KB Bank</span>
+                        <img class="w-6 h-6 cursor-pointer xl:w-10 xl:h-10" src="assets/images/icon/usercenter/add.svg" alt="add" data-goto-accounts />
+                      </div>
+                      <div class="text-center">
+                        <p class="m-0" data-i18n="userCenter.withdrawalPage.accountNumber">계좌 번호</p>
+                        <p class="mx-0 mb-0 mt-1 text-[24px] font-bold tracking-[0.05em]" data-bank-number>110-****-1234</p>
+                      </div>
+                      <div class="flex items-end justify-between">
+                        <span class="text-gold font-bold" data-bank-holder>MEAOMCAO</span>
+                        <div class="text-right">
+                          <p class="m-0" data-i18n="userCenter.withdrawalPage.bindDate">등록일</p>
+                          <p class="m-0 font-bold" data-bank-date>2025-08-14</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col items-center gap-4 text-center bg-[#ededed] rounded-[10px] p-8" data-bank-empty style="display: none">
+                    <img class="w-25" src="assets/images/userCenter/bankcard.png" alt="empty" />
+                    <p class="text-navy text-[24px] font-bold" data-i18n="userCenter.withdrawalPage.emptyBankAccount">등록된 계좌가 없습니다</p>
+                    <button type="button" class="h-[27px] rounded-full !bg-gold !text-navy !font-bold !py-1 !px-4 shadow-[0_4px_0_var(--c-navy-2)]" data-goto-accounts data-i18n="userCenter.withdrawalPage.addAccount">계좌 추가</button>
+                  </div>
+                  </div>
+
+                  <div data-method-panel="crypto" hidden>
+                  <div class="flex items-center justify-center gap-2.5 text-[14px] font-bold text-[#3f3f42] mt-2" data-wallet-nav>
+                    <img class="w-4 h-4 cursor-pointer" src="assets/images/icon/arrow-left.svg" alt="prev" data-wallet-prev />
+                    <span data-i18n="userCenter.withdrawalPage.myCryptoWallets">나의 가상지갑</span>
+                    <span data-wallet-count>1 / 1</span>
+                    <img class="w-4 h-4 cursor-pointer" src="assets/images/icon/arrow-right.svg" alt="next" data-wallet-next />
+                  </div>
+
+                  <div class="relative rounded-[10px] overflow-hidden text-white mt-4 h-[190px]" data-wallet-card style="display: none">
+                    <img class="absolute inset-0 w-full h-full object-cover" src="assets/images/userCenter/bankcard2.png" alt="card-bg" />
+                    <img class="w-6 h-6 cursor-pointer xl:w-10 xl:h-10 absolute top-4 right-6" src="assets/images/icon/usercenter/add.svg" alt="add" data-goto-accounts />
+                    <div class="relative h-full py-4 px-6 flex flex-col items-center justify-center gap-2 text-center">
+                      <p class="text-white font-bold mt-1" data-wallet-type>USDT-TRC20</p>
+                      <p class="text-white/70 text-[14px] mt-1" data-wallet-address>TXk9YmR2pQ7sN3vB1cE6hK8jL0tUw</p>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col items-center gap-4 text-center bg-[#ededed] rounded-[10px] p-8" data-wallet-empty style="display: none">
+                    <img class="w-25" src="assets/images/userCenter/bankcard.png" alt="empty" />
+                    <p class="text-navy text-[24px] font-bold" data-i18n="userCenter.withdrawalPage.emptyCryptoWallet">등록된 지갑이 없습니다</p>
+                    <button type="button" class="h-[27px] rounded-full !bg-gold !text-navy !font-bold !py-1 !px-4 shadow-[0_4px_0_var(--c-navy-2)]" data-goto-accounts data-i18n="userCenter.withdrawalPage.addWallet">지갑 추가</button>
+                  </div>
+                  </div>
+
+                  <div class="flex justify-start mt-2 text-navy-2">
+                    <button type="button" class="flex items-center gap-1.5 text-[14px] font-semibold" data-refresh-profile>
+                      <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></g></svg>
+                      <span data-i18n="userCenter.withdrawalPage.refresh">새로고침</span>
+                    </button>
+                  </div>
+
+                  <!-- 銀行卡專屬:主錢包餘額+流水進度 -->
+                  <div data-wd-bank-fields>
+                  <div class="flex justify-center gap-[210px] text-center mt-12.5 xl:mt-6">
+                    <div>
+                      <p class="text-navy"><span data-i18n="userCenter.withdrawalPage.main">메인</span> <span data-i18n="userCenter.withdrawalPage.wallet">지갑</span></p>
+                      <p class="text-navy font-bold text-[24px]">₩ <span data-profile-wallet>0.00</span></p>
+                    </div>
+                  </div>
+                  <p class="text-center text-danger text-[12px] mt-2">
+                    <span data-i18n="common.rolloverAchieved">*롤링 달성</span> amount: ₩<span data-profile-turnover>0</span>
+                    <span data-i18n="common.targetAmount">목표 금액:</span> ₩<span data-target-turnover>0.00</span>
+                    <a class="inline-block ml-2 py-1 px-2.5 rounded-[15px] bg-danger !text-white" href="withdrawal-detail.html" data-i18n="common.detail">상세 정보</a>
+                  </p>
+                  </div>
+
+                  <!-- 虛擬錢包專屬:對照 v2 真實原始碼(cryptoSection),加密錢包出金是
+                       獨立表單,不共用銀行卡的流水區塊與金額範圍 -->
+                  <div data-wd-crypto-fields hidden>
+                  <div class="flex justify-center gap-[210px] text-center mt-12.5 xl:mt-6">
+                    <div>
+                      <p class="text-navy" data-i18n="userCenter.withdrawalPage.centralWallet">중앙 지갑</p>
+                      <p class="text-navy font-bold text-[24px]">₩ 0.00</p>
+                    </div>
+                  </div>
+                  <div class="flex justify-center gap-[210px] text-center mt-12.5 xl:mt-6">
+                    <div>
+                      <p class="text-navy" data-i18n="userCenter.withdrawalPage.availableAmount">사용 가능 금액</p>
+                      <p class="text-navy font-bold text-[24px]">₩ 0.00</p>
+                    </div>
+                  </div>
+                  <p class="text-center text-danger text-[12px] mt-2">
+                    <span data-i18n="common.rolloverAchieved">*롤링 달성</span> amount: ₩<span data-profile-turnover>0</span>
+                    <span data-i18n="common.targetAmount">목표 금액:</span> ₩<span data-target-turnover>0.00</span>
+                    <a class="inline-block ml-2 py-1 px-2.5 rounded-[15px] bg-danger !text-white" href="withdrawal-detail.html" data-i18n="common.detail">상세 정보</a>
+                  </p>
+                  <div class="text-center">
+                    <span class="block w-fit mx-auto mb-4 mt-6 py-1 px-6 rounded-full bg-navy-2 text-white text-[14px]" data-i18n="userCenter.withdrawalPage.walletInfo">지갑 정보</span>
+                  </div>
+                  <select class="w-full h-10 rounded-[10px] border border-subtitle px-4 text-navy mt-4" data-wallet-type-select>
+                    <option value="" data-i18n="userCenter.withdrawalPage.selectWalletType">지갑 유형을 선택해 주세요</option>
+                    <option value="trc20">USDT-TRC20</option>
+                  </select>
+                  <input type="text" class="w-full h-10 rounded-[10px] border border-subtitle px-4 text-navy mt-4 placeholder:text-[#6d6d6d]" placeholder="지갑 주소를 입력해 주세요" data-i18n-placeholder="userCenter.withdrawalPage.walletAddressPlaceholder" data-wallet-address-input />
+                  </div>
+
+                  <div class="text-center">
+                    <span class="block w-fit mx-auto mb-4 mt-8 py-1 px-6 rounded-full bg-navy-2 text-white text-[14px]" data-i18n="userCenter.withdrawalPage.withdrawalAmountAndPassword">출금 금액 및 비밀번호</span>
+                  </div>
+                  <input type="text" inputmode="numeric" class="w-full h-10 rounded-[10px] border border-subtitle px-4 text-navy mt-4 placeholder:text-[#6d6d6d]" data-amount-input placeholder="₩ 10,000 ~ ₩ 9,000,000" />
+                  <div class="relative mt-4">
+                    <input type="password" class="w-full h-10 rounded-[10px] border border-subtitle pl-4 pr-10 text-navy placeholder:text-[#6d6d6d]" data-password-input placeholder="거래 비밀번호를 입력해 주세요" data-i18n-placeholder="userCenter.bankingDetailsPage.fillTransactionPassword" />
+                    <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2" data-toggle-pwd><img class="w-5 h-5" src="assets/images/icon/eye.svg" alt="toggle" data-pwd-icon /></button>
+                  </div>
+                  <p class="text-center text-danger text-[12px] mt-2">
+                    <span data-i18n="common.rolloverAchieved">*롤링 달성</span> amount: ₩<span data-profile-turnover>0</span>
+                    <span data-i18n="common.targetAmount">목표 금액:</span> ₩<span data-target-turnover>0.00</span>
+                  </p>
+                  <p class="text-danger text-[12px] mt-4" data-limit-note></p>
+
+                  <button type="button" class="w-full h-[51px] flex items-center justify-center rounded-[10px] !bg-navy-2 !font-bold mt-13 disabled:opacity-50 disabled:cursor-not-allowed" data-withdrawal-submit disabled>
+                    <span class="text-gradient" data-i18n="common.submit">제출</span>
+                  </button>
+                  <button type="button" class="w-full h-12 mt-4 rounded-lg !border !border-navy !text-navy !font-bold !bg-white" data-nav-href="account.html" data-i18n="common.back">뒤로</button>
+                  </div>
+
+                  <!-- 帳戶管理分頁:對照 v2 真實原始碼(.mode-tabs 第二分頁),銀行帳戶／
+                       虛擬錢包的新增與清單管理,跟結帳資訊頁(banking-details.html)
+                       共用同一套邏輯與資料,但改成頁內切換,不跳轉頁面 -->
+                  <div data-wd-mode-panel="accounts" hidden>
+                    <div class="flex gap-2 mb-4" data-wd-mgmt-method>
+                      <button type="button" class="flex-1 h-11 rounded-[10px] !border-2 !border-border !bg-white !text-[#6d6d6d] !text-[14px] !font-semibold [&.is-selected]:!border-gold [&.is-selected]:!bg-gold [&.is-selected]:!text-navy is-selected" data-wd-mgmt-method-btn="bank" data-i18n="userCenter.withdrawalPage.bankCard">은행카드</button>
+                      <button type="button" class="flex-1 h-11 rounded-[10px] !border-2 !border-border !bg-white !text-[#6d6d6d] !text-[14px] !font-semibold [&.is-selected]:!border-gold [&.is-selected]:!bg-gold [&.is-selected]:!text-navy" data-wd-mgmt-method-btn="crypto" data-i18n="userCenter.withdrawalPage.cryptoWallet">가상지갑</button>
+                    </div>
+
+                    <!-- 銀行帳戶:清單模式 -->
+                    <div data-wd-mgmt-list-mode="bank">
+                      <p class="flex items-center gap-2 font-bold text-navy text-[14px] mb-3 before:content-[''] before:w-1 before:h-4 before:bg-gold before:rounded-sm before:inline-block" data-wd-mgmt-count="bank"></p>
+                      <div data-wd-mgmt-accounts="bank"></div>
+                      <button type="button" class="w-full h-12 mt-4 rounded-lg !border !border-dashed !border-gold !bg-[#fff9ec] !text-navy !font-bold flex items-center justify-center gap-2 [&.is-disabled]:opacity-40 [&.is-disabled]:cursor-not-allowed" data-wd-mgmt-add="bank"><img class="w-4.5 h-4.5" src="assets/images/icon/usercenter/add.svg" alt="add" /><span data-i18n="userCenter.bankingDetailsPage.addAccount">계좌 추가</span></button>
+                    </div>
+
+                    <!-- 銀行帳戶:新增模式 -->
+                    <div class="mt-6" data-wd-mgmt-add-mode="bank" style="display: none">
+                      <div class="text-center">
+                        <span class="block w-fit mx-auto mb-4 py-1 px-6 rounded-full bg-navy-2 text-white text-[14px]" data-i18n="userCenter.bankingDetailsPage.bankInformation">은행 정보</span>
+                      </div>
+                      <input type="text" class="w-full h-10 rounded-[10px] border border-subtitle px-4 text-navy mt-4 placeholder:text-[#6d6d6d]" placeholder="카드 번호를 입력해 주세요" data-i18n-placeholder="userCenter.bankingDetailsPage.enterCardNumber" data-wd-mgmt-card-number />
+
+                      <div class="text-center mt-6">
+                        <span class="block w-fit mx-auto mb-4 py-1 px-6 rounded-full bg-navy-2 text-white text-[14px]" data-i18n="userCenter.bankingDetailsPage.transactionPassword">거래 비밀번호</span>
+                      </div>
+                      <input type="password" class="w-full h-10 rounded-[10px] border border-subtitle px-4 text-navy mt-4 placeholder:text-[#6d6d6d]" placeholder="거래 비밀번호를 입력해 주세요" data-i18n-placeholder="userCenter.bankingDetailsPage.fillTransactionPassword" data-wd-mgmt-fund-password="bank" />
+
+                      <button type="button" class="w-full h-[51px] flex items-center justify-center rounded-[10px] !bg-navy-2 !font-bold mt-10" data-wd-mgmt-submit="bank">
+                        <span class="text-gradient" data-i18n="common.submit">제출</span>
+                      </button>
+                      <button type="button" class="w-full h-12 mt-2 rounded-lg !border !border-navy !text-navy !font-bold !bg-white" data-wd-mgmt-cancel="bank" data-i18n="common.back">뒤로</button>
+                    </div>
+
+                    <!-- 虛擬錢包:清單模式 -->
+                    <div data-wd-mgmt-list-mode="crypto" hidden>
+                      <p class="flex items-center gap-2 font-bold text-navy text-[14px] mb-3 before:content-[''] before:w-1 before:h-4 before:bg-gold before:rounded-sm before:inline-block" data-wd-mgmt-count="crypto"></p>
+                      <div data-wd-mgmt-accounts="crypto"></div>
+                      <button type="button" class="w-full h-12 mt-4 rounded-lg !border !border-dashed !border-gold !bg-[#fff9ec] !text-navy !font-bold flex items-center justify-center gap-2 [&.is-disabled]:opacity-40 [&.is-disabled]:cursor-not-allowed" data-wd-mgmt-add="crypto"><img class="w-4.5 h-4.5" src="assets/images/icon/usercenter/add.svg" alt="add" /><span data-i18n="userCenter.withdrawalPage.addWallet">지갑 추가</span></button>
+                    </div>
+
+                    <!-- 虛擬錢包:新增模式 -->
+                    <div class="mt-6" data-wd-mgmt-add-mode="crypto" style="display: none">
+                      <div class="text-center">
+                        <span class="block w-fit mx-auto mb-4 py-1 px-6 rounded-full bg-navy-2 text-white text-[14px]" data-i18n="userCenter.withdrawalPage.cryptoWallet">가상지갑</span>
+                      </div>
+                      <input type="text" class="w-full h-10 rounded-[10px] border border-subtitle px-4 text-navy mt-4 placeholder:text-[#6d6d6d]" placeholder="지갑 주소를 입력해 주세요" data-i18n-placeholder="userCenter.withdrawalPage.walletAddressPlaceholder" data-wd-mgmt-wallet-address />
+
+                      <div class="text-center mt-6">
+                        <span class="block w-fit mx-auto mb-4 py-1 px-6 rounded-full bg-navy-2 text-white text-[14px]" data-i18n="userCenter.bankingDetailsPage.transactionPassword">거래 비밀번호</span>
+                      </div>
+                      <input type="password" class="w-full h-10 rounded-[10px] border border-subtitle px-4 text-navy mt-4 placeholder:text-[#6d6d6d]" placeholder="거래 비밀번호를 입력해 주세요" data-i18n-placeholder="userCenter.bankingDetailsPage.fillTransactionPassword" data-wd-mgmt-fund-password="crypto" />
+
+                      <button type="button" class="w-full h-[51px] flex items-center justify-center rounded-[10px] !bg-navy-2 !font-bold mt-10" data-wd-mgmt-submit="crypto">
+                        <span class="text-gradient" data-i18n="common.submit">제출</span>
+                      </button>
+                      <button type="button" class="w-full h-12 mt-2 rounded-lg !border !border-navy !text-navy !font-bold !bg-white" data-wd-mgmt-cancel="crypto" data-i18n="common.back">뒤로</button>
+                    </div>
+                  </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div data-mount="footer"></div>
+      <div data-mount="bottom-nav"></div>
+      <div data-mount="quick-sidebar"></div>
+    </div>
+
+    <script src="assets/js/data.js?v=20261204-event-newest"></script>
+    <script src="assets/js/site.js?v=20261204-christmas"></script>
+    <script>
+      window.WIN15_PAGE_INIT = function () {
+        var D = window.WIN15_DATA;
+        var W = window.WIN15;
+        /* 對照 v2 真實原始碼:銀行卡出金 10,000~9,000,000,加密錢包出金
+           100,000~20,000,000,兩者範圍不同,不能共用一組常數 */
+        var LIMITS = { bank: { min: 10000, max: 9000000 }, crypto: { min: 100000, max: 20000000 } };
+        var MIN = LIMITS.bank.min, MAX = LIMITS.bank.max;
+        var p = D.MOCK_PROFILE;
+        var cards = D.BANK_CARDS;
+        var wallets = D.CRYPTO_WALLETS;
+        var idx = 0;
+        var walletIdx = 0;
+        var method = 'bank';
+
+        function fmt(n) { return Number(n).toLocaleString('en-US'); }
+        W.qs('[data-profile-wallet]').textContent = p.balanceRaw;
+        /* 流水說明文字在銀行卡/加密貨幣、餘額旁/送出按鈕上方共出現三次,
+           格式統一(對照設計稿),用 qsa 一次全部帶入同一組數值 */
+        W.qsa('[data-profile-turnover]').forEach(function (el) { el.textContent = p.remaining_turnover_amount; });
+        W.qsa('[data-target-turnover]').forEach(function (el) { el.textContent = '0.00'; });
+        function refreshLimitNote() {
+          W.qs('[data-limit-note]').textContent = W.t('userCenter.depositPage.limitNote').replace('{min}', fmt(MIN)).replace('{max}', fmt(MAX));
+        }
+        refreshLimitNote();
+
+        function renderCard() {
+          var c = cards[idx];
+          W.qs('[data-bank-name]').textContent = c.bankName;
+          W.qs('[data-bank-number]').textContent = c.bankCardNumber;
+          W.qs('[data-bank-holder]').textContent = c.cardholderName;
+          W.qs('[data-bank-date]').textContent = new Date(c.bindingTime * 1000).toISOString().slice(0, 10);
+          W.qs('[data-bank-count]').textContent = (idx + 1) + ' / ' + cards.length;
+          /* 對照真實網站截圖:在第一張/最後一張卡時,只隱藏那一側的箭頭,
+             不是卡片數量 <=1 才整組隱藏 */
+          W.qs('[data-bank-prev]').style.display = idx > 0 ? '' : 'none';
+          W.qs('[data-bank-next]').style.display = idx < cards.length - 1 ? '' : 'none';
+        }
+        /* 帳戶管理分頁新增帳戶後要重新整理這裡的輪播,所以拆成獨立函式。
+           對照設計稿:「나의 은행 계좌」標題無論有沒有卡片都要顯示,只有
+           筆數與左右箭頭在沒有卡片時才隱藏 */
+        function refreshBankCarousel() {
+          if (idx >= cards.length) idx = 0;
+          W.qs('[data-bank-count]').style.display = cards.length ? '' : 'none';
+          if (cards.length) {
+            W.qs('[data-bank-card]').style.display = 'block';
+            W.qs('[data-bank-empty]').style.display = 'none';
+            renderCard();
+          } else {
+            W.qs('[data-bank-prev]').style.display = 'none';
+            W.qs('[data-bank-next]').style.display = 'none';
+            W.qs('[data-bank-card]').style.display = 'none';
+            W.qs('[data-bank-empty]').style.display = 'block';
+          }
+        }
+        refreshBankCarousel();
+        W.on(W.qs('[data-bank-prev]'), 'click', function () { if (idx > 0) { idx--; renderCard(); } });
+        W.on(W.qs('[data-bank-next]'), 'click', function () { if (idx < cards.length - 1) { idx++; renderCard(); } });
+
+        /* 虛擬錢包單卡輪播,做法與上面銀行卡完全對稱 */
+        function renderWallet() {
+          var c = wallets[walletIdx];
+          W.qs('[data-wallet-type]').textContent = 'USDT-' + c.type.toUpperCase();
+          W.qs('[data-wallet-address]').textContent = c.address;
+          W.qs('[data-wallet-count]').textContent = (walletIdx + 1) + ' / ' + wallets.length;
+          W.qs('[data-wallet-prev]').style.display = walletIdx > 0 ? '' : 'none';
+          W.qs('[data-wallet-next]').style.display = walletIdx < wallets.length - 1 ? '' : 'none';
+        }
+        function refreshWalletCarousel() {
+          if (walletIdx >= wallets.length) walletIdx = 0;
+          W.qs('[data-wallet-count]').style.display = wallets.length ? '' : 'none';
+          if (wallets.length) {
+            W.qs('[data-wallet-card]').style.display = 'block';
+            W.qs('[data-wallet-empty]').style.display = 'none';
+            renderWallet();
+          } else {
+            W.qs('[data-wallet-prev]').style.display = 'none';
+            W.qs('[data-wallet-next]').style.display = 'none';
+            W.qs('[data-wallet-card]').style.display = 'none';
+            W.qs('[data-wallet-empty]').style.display = 'block';
+          }
+        }
+        refreshWalletCarousel();
+        W.on(W.qs('[data-wallet-prev]'), 'click', function () { if (walletIdx > 0) { walletIdx--; renderWallet(); } });
+        W.on(W.qs('[data-wallet-next]'), 'click', function () { if (walletIdx < wallets.length - 1) { walletIdx++; renderWallet(); } });
+
+        /* 出金方式分組(銀行卡／虛擬錢包):切換分組只換下面顯示的帳戶區塊,
+           送出按鈕的可按狀態要跟著目前分組是否有帳戶重新判斷 */
+        var methodBtns = W.qsa('[data-wd-method] [data-wd-method-btn]');
+        function syncMethodFields() {
+          MIN = LIMITS[method].min; MAX = LIMITS[method].max;
+          W.qs('[data-wd-bank-fields]').hidden = method !== 'bank';
+          W.qs('[data-wd-crypto-fields]').hidden = method !== 'crypto';
+          input.placeholder = '₩ ' + fmt(MIN) + ' ~ ₩ ' + fmt(MAX);
+          input.value = '';
+          refreshLimitNote();
+        }
+        methodBtns.forEach(function (btn) {
+          W.on(btn, 'click', function () {
+            methodBtns.forEach(function (b) { b.classList.toggle('is-selected', b === btn); });
+            method = btn.getAttribute('data-wd-method-btn');
+            W.qsa('[data-method-panel]').forEach(function (panel) {
+              panel.hidden = panel.getAttribute('data-method-panel') !== method;
+            });
+            syncMethodFields();
+            refreshState();
+          });
+        });
+
+        /* 提款／帳戶管理最外層分頁(對照 v2 .mode-tabs) */
+        var modeBtns = W.qsa('[data-wd-mode] [data-wd-mode-btn]');
+        function showMode(mode) {
+          modeBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-wd-mode-btn') === mode); });
+          W.qsa('[data-wd-mode-panel]').forEach(function (panel) {
+            panel.hidden = panel.getAttribute('data-wd-mode-panel') !== mode;
+          });
+          if (mode === 'accounts') mgmtRenderList(mgmtMethod);
+        }
+        modeBtns.forEach(function (btn) {
+          W.on(btn, 'click', function () { showMode(btn.getAttribute('data-wd-mode-btn')); });
+        });
+        /* 提款分頁卡片上的「+」與空狀態的「추가」按鈕:對照 v2 真實原始碼
+           (bankSection/cryptoSection 的 click 代理),直接切到帳戶管理分頁,
+           不是跳轉到另一個頁面 */
+        W.qsa('[data-goto-accounts]').forEach(function (btn) {
+          W.on(btn, 'click', function () {
+            showMode('accounts');
+            var targetBtn = W.qs('[data-wd-mgmt-method-btn="' + method + '"]');
+            if (targetBtn) targetBtn.click();
+          });
+        });
+
+        W.on(W.qs('[data-refresh-profile]'), 'click', function () {
+          var svg = W.qs('[data-refresh-profile] svg');
+          svg.style.transition = 'transform 1s linear';
+          svg.style.transform = 'rotate(360deg)';
+          setTimeout(function () { svg.style.transform = 'rotate(0deg)'; }, 1000);
+        });
+
+        var input = W.qs('[data-amount-input]');
+        var pwd = W.qs('[data-password-input]');
+        var walletTypeSelect = W.qs('[data-wallet-type-select]');
+        var walletAddressInput = W.qs('[data-wallet-address-input]');
+        var submitBtn = W.qs('[data-withdrawal-submit]');
+        function refreshState() {
+          var hasAccount = method === 'bank' ? cards.length > 0 : wallets.length > 0;
+          var cryptoFieldsOk = method !== 'crypto' || (walletTypeSelect.value && walletAddressInput.value.trim());
+          submitBtn.disabled = !(input.value && pwd.value && hasAccount && cryptoFieldsOk);
+        }
+        W.on(input, 'input', function () {
+          var digits = (input.value || '').replace(/\D/g, '');
+          input.value = digits ? fmt(Math.min(Number(digits), MAX)) : '';
+          refreshState();
+        });
+        W.on(pwd, 'input', refreshState);
+        W.on(walletTypeSelect, 'change', refreshState);
+        W.on(walletAddressInput, 'input', refreshState);
+        W.on(W.qs('[data-toggle-pwd]'), 'click', function () {
+          var isPwd = pwd.type === 'password';
+          pwd.type = isPwd ? 'text' : 'password';
+          W.qs('[data-pwd-icon]').src = isPwd ? W.icon('eye-show.svg') : W.icon('eye.svg');
+        });
+
+        W.on(submitBtn, 'click', function () {
+          if (submitBtn.disabled) return;
+          location.href = 'transaction-info.html?type=withdrawal&amount=' + encodeURIComponent(input.value);
+        });
+
+        /* ---- 帳戶管理分頁(對照 v2 真實原始碼 mgmtSection):銀行帳戶／
+           虛擬錢包各自的清單、新增表單,跟提款分頁共用同一份 D.BANK_CARDS/
+           D.CRYPTO_WALLETS,新增後兩邊(輪播＋清單)都要同步刷新 ---- */
+        /* 銀行帳戶上限 5 筆,虛擬錢包只能綁 1 筆 */
+        var MGMT_CAP = { bank: 5, crypto: 1 };
+        var mgmtMethod = 'bank';
+
+        function mgmtAccountsOf(group) { return group === 'bank' ? cards : wallets; }
+        function mgmtWalletTypeLabel(c) { return 'USDT-' + c.type.toUpperCase(); }
+
+        function mgmtRenderList(group) {
+          var wrap = W.qs('[data-wd-mgmt-accounts="' + group + '"]');
+          var countEl = W.qs('[data-wd-mgmt-count="' + group + '"]');
+          var addBtn = W.qs('[data-wd-mgmt-add="' + group + '"]');
+          var accounts = mgmtAccountsOf(group);
+          var cap = MGMT_CAP[group];
+          var titleKey = group === 'bank' ? 'userCenter.withdrawalPage.myBankAccounts' : 'userCenter.withdrawalPage.myCryptoWallets';
+          if (countEl) countEl.textContent = W.t(titleKey);
+          if (addBtn) addBtn.classList.toggle('is-disabled', accounts.length >= cap);
+          if (!accounts.length) {
+            var emptyKey = group === 'bank' ? 'userCenter.bankingDetailsPage.emptyBankAccount' : 'userCenter.withdrawalPage.emptyCryptoWallet';
+            wrap.innerHTML =
+              '<div class="flex flex-col items-center gap-4 text-center bg-[#ededed] rounded-[10px] p-8"><img class="w-25" src="assets/images/userCenter/bankcard.png" alt="empty">' +
+              '<p class="text-navy text-[24px] font-bold">' + W.t(emptyKey) + '</p></div>';
+            return;
+          }
+          wrap.innerHTML = accounts.map(function (acc, idx) {
+            var deleteBtn = '<button type="button" class="shrink-0 w-9 h-9 flex items-center justify-center !border !border-border rounded-lg !text-[#e11d48]" data-wd-mgmt-remove="' + idx + '"><img class="w-4.5 h-4.5" src="assets/images/icon/usercenter/delete.svg" alt="delete"></button>';
+            if (group === 'bank') {
+              return (
+                '<div class="flex items-center justify-between gap-3 rounded-[10px] bg-white border border-border py-4 px-6 mb-2"><div class="min-w-0 flex-1"><div class="flex items-center gap-2 text-navy font-bold text-[14px]"><img class="w-5 h-5" src="assets/images/icon/usercenter/checkmark.svg" alt="check">' +
+                '<span>' + W.t('userCenter.bankingDetailsPage.activeBankAccount') + '</span></div>' +
+                '<p class="text-navy font-bold mt-1">' + acc.bankName + '</p>' +
+                '<p class="text-[#9ca3af] text-[14px] mt-1">' + acc.bankCardNumber + '</p></div>' + deleteBtn + '</div>'
+              );
+            }
+            return (
+              '<div class="flex items-center justify-between gap-3 rounded-[10px] bg-white border border-border py-4 px-6 mb-2"><div class="min-w-0 flex-1">' +
+              '<p class="text-navy font-bold mt-1">' + mgmtWalletTypeLabel(acc) + '</p>' +
+              '<p class="text-[#9ca3af] text-[14px] mt-1">' + acc.address + '</p></div>' + deleteBtn + '</div>'
+            );
+          }).join('');
+          W.qsa('[data-wd-mgmt-remove]', wrap).forEach(function (btn) {
+            W.on(btn, 'click', function () {
+              var idx = Number(btn.getAttribute('data-wd-mgmt-remove'));
+              W.showAlert({
+                type: 'confirmation',
+                message: W.t('common.confirmRemoveAccount'),
+                cancellable: true,
+                onConfirm: function () {
+                  accounts.splice(idx, 1);
+                  mgmtRenderList(group);
+                  W.showAlert({ type: 'success', message: W.t('common.accountRemovedSuccess') });
+                },
+              });
+            });
+          });
+        }
+
+        /* 新增表單直接在「계좌 추가」按鈕下方展開,清單(含帳戶卡片與按鈕本身)
+           維持顯示,不整組隱藏——list-mode 的 hidden 只交給分組切換那邊控制 */
+        function mgmtShowAddMode(group) {
+          W.qs('[data-wd-mgmt-add-mode="' + group + '"]').style.display = 'block';
+        }
+        function mgmtShowListMode(group) {
+          W.qs('[data-wd-mgmt-add-mode="' + group + '"]').style.display = 'none';
+          mgmtRenderList(group);
+        }
+
+        ['bank', 'crypto'].forEach(function (group) {
+          var addBtn = W.qs('[data-wd-mgmt-add="' + group + '"]');
+          W.on(addBtn, 'click', function () {
+            if (addBtn.classList.contains('is-disabled')) { W.showAlert({ type: 'error', message: W.t('userCenter.bankingDetailsPage.accountLimitReached') }); return; }
+            mgmtShowAddMode(group);
+          });
+          W.on(W.qs('[data-wd-mgmt-cancel="' + group + '"]'), 'click', function () { mgmtShowListMode(group); });
+          W.on(W.qs('[data-wd-mgmt-submit="' + group + '"]'), 'click', function () {
+            var fundPwd = W.qs('[data-wd-mgmt-fund-password="' + group + '"]');
+            if (!fundPwd.value.trim()) { W.showAlert({ type: 'error', message: W.t('userCenter.bankingDetailsPage.transactionPassword') }); return; }
+            if (group === 'bank') {
+              var cardNumber = W.qs('[data-wd-mgmt-card-number]').value.trim();
+              if (!cardNumber) { W.showAlert({ type: 'error', message: W.t('userCenter.bankingDetailsPage.enterCardNumber') }); return; }
+              cards.push({ bankName: D.BANK_LIST[0], bankCardNumber: cardNumber, cardholderName: D.MOCK_PROFILE.username, bindingTime: Math.floor(Date.now() / 1000) });
+            } else {
+              var walletAddress = W.qs('[data-wd-mgmt-wallet-address]').value.trim();
+              if (!walletAddress) { W.showAlert({ type: 'error', message: W.t('userCenter.withdrawalPage.walletAddressPlaceholder') }); return; }
+              wallets.push({ id: wallets.length + 1, type: 'trc20', address: walletAddress, bindingTime: Math.floor(Date.now() / 1000) });
+            }
+            fundPwd.value = '';
+            refreshBankCarousel();
+            refreshWalletCarousel();
+            W.showAlert({ type: 'success', message: W.t('common.bankCardAddedSuccess') });
+            mgmtShowListMode(group);
+          });
+        });
+
+        /* 銀行帳戶／虛擬錢包分組切換:同步收合另一組的新增表單,避免切組後
+           表單殘留在畫面上。
+           注意:只能用 hidden 屬性切換顯示,不能額外疊加 style.display——
+           曾經被設過 style.display="block" 的元素,之後即使改回 hidden=true
+           行內樣式的優先權還是會蓋過 CSS 的 [hidden]{display:none},導致
+           兩組清單同時顯示。 */
+        var mgmtMethodBtns = W.qsa('[data-wd-mgmt-method] [data-wd-mgmt-method-btn]');
+        mgmtMethodBtns.forEach(function (btn) {
+          W.on(btn, 'click', function () {
+            mgmtMethodBtns.forEach(function (b) { b.classList.toggle('is-selected', b === btn); });
+            mgmtMethod = btn.getAttribute('data-wd-mgmt-method-btn');
+            ['bank', 'crypto'].forEach(function (group) {
+              var show = group === mgmtMethod;
+              W.qs('[data-wd-mgmt-list-mode="' + group + '"]').hidden = !show;
+              W.qs('[data-wd-mgmt-add-mode="' + group + '"]').style.display = 'none';
+              if (show) mgmtRenderList(group);
+            });
+          });
+        });
+
+        W.on(W.qs('[data-wd-mgmt-card-number]'), 'input', function (e) {
+          var digits = (e.target.value || '').replace(/\D/g, '').slice(0, 19);
+          e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
+        });
+
+        mgmtRenderList('bank');
+      };
+    </script>
+  </body>
+</html>

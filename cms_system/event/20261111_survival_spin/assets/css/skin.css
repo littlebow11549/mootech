@@ -1,0 +1,41 @@
+/* 生存遊戲秀皮（survival）：只覆寫色票，版面與元件沿用 event.css。
+   桃紅（主色）＋墨綠（背景）＋米白（紙卡）＋黑（文字、外框）。 */
+[data-skin="survival"] {
+  --ev-led-core: #fff1f8;
+  --ev-led-color: #ff8fc6;
+  --ev-led-halo: #ff2786;
+  --ev-led-rim: #bb507f;
+  --ev-led-face-light: #482337;
+  --ev-led-face: #180b17;
+  --ev-led-shadow: #08050b;
+  --ev-color-bg: #f3ece0;
+  --ev-color-backdrop: #06231f;
+  --ev-color-surface: #fffaf2;
+  --ev-color-surface-2: #f8e3ec;
+  --ev-color-border: #e9cdd9;
+  --ev-color-text: #1c2624;
+  --ev-color-text-2: #5d6b68;
+  --ev-color-primary: #e8327c;
+  --ev-color-primary-2: #ff6fa8;
+  --ev-color-gold: #ff4f9a;
+  --ev-color-gold-dark: #9c1550;
+  --ev-color-scrim: rgb(4 30 26 / 0.66);
+  --ev-color-tag-bg: rgb(4 30 26 / 0.78);
+  --ev-color-danger: #d62a5e;
+
+  --ev-wheel-1: #e8327c;
+  --ev-wheel-1-text: #080808;
+  --ev-wheel-2: #f3e9d2;
+  --ev-wheel-2-text: #1c2624;
+  --ev-wheel-3: #0f6b5f;
+  --ev-wheel-3-text: #ffffff;
+  --ev-wheel-4: #ff6fa8;
+  --ev-wheel-4-text: #3a0a1e;
+  --ev-wheel-5: #1d1d1f;
+  --ev-wheel-5-text: #ffffff;
+  --ev-wheel-6: #36b39b;
+  --ev-wheel-6-text: #06231f;
+
+  --ev-shadow-card: 0 6px 20px rgb(4 40 34 / 0.18);
+  --ev-shadow-btn: 0 2px 6px rgb(4 40 34 / 0.3);
+}

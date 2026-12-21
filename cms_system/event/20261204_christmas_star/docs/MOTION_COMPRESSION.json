@@ -1,0 +1,351 @@
+{
+  "revision": "authorized first smooth revision; larger host gestures remain pending",
+  "fps": 24,
+  "frames": 48,
+  "durationMs": 2000,
+  "clips": [
+    {
+      "clip": "idle-1",
+      "sourcePNGBytes": 16265616,
+      "outputFrameSize": [
+        600,
+        750
+      ],
+      "partSize": [
+        2400,
+        3000
+      ],
+      "parts": [
+        {
+          "id": "IMG045",
+          "path": "assets/images/mascot/christmas_star_IMG045_idle-1-atlas.webp",
+          "bytes": 1192284,
+          "sha256": "0cc1043ef9ee9f5bbeb253c0547f65ee0f070d7389a6d4286377975212d2c484",
+          "frameRange": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "IMG056",
+          "path": "assets/images/mascot/christmas_star_IMG056_idle-1-atlas-2.webp",
+          "bytes": 1216342,
+          "sha256": "6e5b644be505a6114179f4134910a70e39abe8812c8460ac546e7b750ea43067",
+          "frameRange": [
+            16,
+            31
+          ]
+        },
+        {
+          "id": "IMG063",
+          "path": "assets/images/mascot/christmas_star_IMG063_idle-1-atlas-3.webp",
+          "bytes": 1196920,
+          "sha256": "c377feb245cf351a266a4d9ee21a129714c4edab99e12a7ff39bce10b7b40535",
+          "frameRange": [
+            32,
+            47
+          ]
+        }
+      ],
+      "webpBytes": 3605546,
+      "quality": 92,
+      "PSNRonVisibleRGB": 34.92,
+      "alphaExact": true,
+      "samePNGEndpoints": true
+    },
+    {
+      "clip": "idle-2",
+      "sourcePNGBytes": 16269611,
+      "outputFrameSize": [
+        600,
+        750
+      ],
+      "partSize": [
+        2400,
+        3000
+      ],
+      "parts": [
+        {
+          "id": "IMG046",
+          "path": "assets/images/mascot/christmas_star_IMG046_idle-2-atlas.webp",
+          "bytes": 1225768,
+          "sha256": "0415d3dedd8d2d61a301b11190faddd95131c16d5f4e1175d3dc83e590a4a035",
+          "frameRange": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "IMG057",
+          "path": "assets/images/mascot/christmas_star_IMG057_idle-2-atlas-2.webp",
+          "bytes": 1254148,
+          "sha256": "dc9f38c2208cad8386e3d60b8ebf1b052832e7f88bd58be1857ac3d559d53795",
+          "frameRange": [
+            16,
+            31
+          ]
+        },
+        {
+          "id": "IMG064",
+          "path": "assets/images/mascot/christmas_star_IMG064_idle-2-atlas-3.webp",
+          "bytes": 1228502,
+          "sha256": "7431eb9be96659482b8bc7e953ec89cc5434714771037c1c1558d632edd2bbdc",
+          "frameRange": [
+            32,
+            47
+          ]
+        }
+      ],
+      "webpBytes": 3708418,
+      "quality": 92,
+      "PSNRonVisibleRGB": 34.91,
+      "alphaExact": true,
+      "samePNGEndpoints": true
+    },
+    {
+      "clip": "idle-3",
+      "sourcePNGBytes": 16263059,
+      "outputFrameSize": [
+        600,
+        750
+      ],
+      "partSize": [
+        2400,
+        3000
+      ],
+      "parts": [
+        {
+          "id": "IMG047",
+          "path": "assets/images/mascot/christmas_star_IMG047_idle-3-atlas.webp",
+          "bytes": 1200032,
+          "sha256": "82412106d8e34e55398c7df578fcace4e85d6d89d9b368971314975161803526",
+          "frameRange": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "IMG058",
+          "path": "assets/images/mascot/christmas_star_IMG058_idle-3-atlas-2.webp",
+          "bytes": 1215720,
+          "sha256": "341df317e997fa295a963dbf67ecef9b690b8bb73ad6830a548682f811b58ebf",
+          "frameRange": [
+            16,
+            31
+          ]
+        },
+        {
+          "id": "IMG065",
+          "path": "assets/images/mascot/christmas_star_IMG065_idle-3-atlas-3.webp",
+          "bytes": 1203464,
+          "sha256": "33d234ee4dd1501a57e0e1c6092e38a4dd5724d43d286739b7c7c01349cdc806",
+          "frameRange": [
+            32,
+            47
+          ]
+        }
+      ],
+      "webpBytes": 3619216,
+      "quality": 92,
+      "PSNRonVisibleRGB": 34.91,
+      "alphaExact": true,
+      "samePNGEndpoints": true
+    },
+    {
+      "clip": "anticipation",
+      "sourcePNGBytes": 16218301,
+      "outputFrameSize": [
+        600,
+        750
+      ],
+      "partSize": [
+        2400,
+        3000
+      ],
+      "parts": [
+        {
+          "id": "IMG048",
+          "path": "assets/images/mascot/christmas_star_IMG048_anticipation-atlas.webp",
+          "bytes": 1214640,
+          "sha256": "f0d8cdf48696002b325d8a0afc2caa535e415311e217f31b29493de8f0837527",
+          "frameRange": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "IMG059",
+          "path": "assets/images/mascot/christmas_star_IMG059_anticipation-atlas-2.webp",
+          "bytes": 1224746,
+          "sha256": "1dfd5cab22108eccfb3204548fb2c0a06bb9fd95976604e1af7c143997205cec",
+          "frameRange": [
+            16,
+            31
+          ]
+        },
+        {
+          "id": "IMG066",
+          "path": "assets/images/mascot/christmas_star_IMG066_anticipation-atlas-3.webp",
+          "bytes": 1221594,
+          "sha256": "4a3490756e2b4b7451fa6b31885d9b2ae0b462d0d0c260c18c3514a9714592be",
+          "frameRange": [
+            32,
+            47
+          ]
+        }
+      ],
+      "webpBytes": 3660980,
+      "quality": 92,
+      "PSNRonVisibleRGB": 34.94,
+      "alphaExact": true,
+      "samePNGEndpoints": true
+    },
+    {
+      "clip": "win-1",
+      "sourcePNGBytes": 16123319,
+      "outputFrameSize": [
+        600,
+        750
+      ],
+      "partSize": [
+        2400,
+        3000
+      ],
+      "parts": [
+        {
+          "id": "IMG049",
+          "path": "assets/images/mascot/christmas_star_IMG049_win-1-atlas.webp",
+          "bytes": 1199270,
+          "sha256": "d09643ad5c6635a678de9ace29e4e0da51dff868a6720aba14923b88273a18f4",
+          "frameRange": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "IMG060",
+          "path": "assets/images/mascot/christmas_star_IMG060_win-1-atlas-2.webp",
+          "bytes": 1202038,
+          "sha256": "2e1b598096a6c75d6adef5e7134b7af35da0471ab31e46361db8f723244af179",
+          "frameRange": [
+            16,
+            31
+          ]
+        },
+        {
+          "id": "IMG067",
+          "path": "assets/images/mascot/christmas_star_IMG067_win-1-atlas-3.webp",
+          "bytes": 1204002,
+          "sha256": "dc9831a732b814ce757641506b250b9fff3dc191d4211d4a45c72f041f5ac1ad",
+          "frameRange": [
+            32,
+            47
+          ]
+        }
+      ],
+      "webpBytes": 3605310,
+      "quality": 92,
+      "PSNRonVisibleRGB": 34.91,
+      "alphaExact": true,
+      "samePNGEndpoints": true
+    },
+    {
+      "clip": "win-2",
+      "sourcePNGBytes": 16193556,
+      "outputFrameSize": [
+        600,
+        750
+      ],
+      "partSize": [
+        2400,
+        3000
+      ],
+      "parts": [
+        {
+          "id": "IMG050",
+          "path": "assets/images/mascot/christmas_star_IMG050_win-2-atlas.webp",
+          "bytes": 1214970,
+          "sha256": "f671cab3957c1260cb76ad4e60d93cdb99d99108bbed8a531b6564c947863f9e",
+          "frameRange": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "IMG061",
+          "path": "assets/images/mascot/christmas_star_IMG061_win-2-atlas-2.webp",
+          "bytes": 1219974,
+          "sha256": "15c111f9a783057d6753b0c59c3e575b4d088cfe6fe038522b125e894bc11941",
+          "frameRange": [
+            16,
+            31
+          ]
+        },
+        {
+          "id": "IMG068",
+          "path": "assets/images/mascot/christmas_star_IMG068_win-2-atlas-3.webp",
+          "bytes": 1219468,
+          "sha256": "8bc95d72ca740c583dbf29ab74f8852159a00eaf8dd3057b18fe217cf767d7b9",
+          "frameRange": [
+            32,
+            47
+          ]
+        }
+      ],
+      "webpBytes": 3654412,
+      "quality": 92,
+      "PSNRonVisibleRGB": 34.96,
+      "alphaExact": true,
+      "samePNGEndpoints": true
+    },
+    {
+      "clip": "win-3",
+      "sourcePNGBytes": 16240478,
+      "outputFrameSize": [
+        600,
+        750
+      ],
+      "partSize": [
+        2400,
+        3000
+      ],
+      "parts": [
+        {
+          "id": "IMG051",
+          "path": "assets/images/mascot/christmas_star_IMG051_win-3-atlas.webp",
+          "bytes": 1244010,
+          "sha256": "527d6675e72b5a766a5db2f966560f9c7082007a5a897084dea2bd5822809b1c",
+          "frameRange": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "IMG062",
+          "path": "assets/images/mascot/christmas_star_IMG062_win-3-atlas-2.webp",
+          "bytes": 1260472,
+          "sha256": "652863d3a8fbbcdc90cf27b5589b085a1e09c6b8d7d45f559fdbbe7dfd240776",
+          "frameRange": [
+            16,
+            31
+          ]
+        },
+        {
+          "id": "IMG069",
+          "path": "assets/images/mascot/christmas_star_IMG069_win-3-atlas-3.webp",
+          "bytes": 1244742,
+          "sha256": "3641e0b5d886c7f1bd91a3b8994f4b253be19b922d00452361fbe6f357da0fbf",
+          "frameRange": [
+            32,
+            47
+          ]
+        }
+      ],
+      "webpBytes": 3749224,
+      "quality": 92,
+      "PSNRonVisibleRGB": 34.92,
+      "alphaExact": true,
+      "samePNGEndpoints": true
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title data-i18n-title>CMS_Frontend_v4</title>
+  <meta name="theme-color" content="#0A0E16" />
+  <script>try{var k=localStorage.getItem('v7.skin')||'amber';if(k==='jade')k='sapphire';if(k==='sapphire'||k==='amethyst')document.documentElement.setAttribute('data-skin',k);if(localStorage.getItem('v7.sb')==='mini')document.documentElement.setAttribute('data-sb','mini');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/tailwind.css?v=20261221-fill" />
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-gold-ink" data-i18n="ui.skip">跳到主要內容</a>
+  <div class="min-h-svh dt:grid dt:grid-cols-[var(--sidebar-w)_minmax(0,1fr)] dt:bg-[linear-gradient(90deg,var(--bg-1)_var(--sidebar-w),var(--bg-0)_var(--sidebar-w))]">
+    <aside id="v7-sidebar" class="sticky top-0 hidden h-svh overflow-y-auto border-r border-line bg-bg-1 px-3 pb-6 pt-4 [scrollbar-width:thin] dt:block"></aside>
+    <div class="flex min-w-0 flex-col">
+      <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-bg-0/90 backdrop-blur-md"></header>
+      <main id="main" tabindex="-1" class="mx-auto w-full max-w-400 flex-1 px-3 pb-24 pt-4 dt:px-6 dt:pb-10 dt:pt-6 grid content-start gap-(--gap-inner)">
+        <div class="page-head items-end">
+          <div class="page-head-lead"><img src="assets/images/icons/cms_v7_IMG1218_icon-sports-192.webp" alt="" width="48" height="48" class="size-12 shrink-0" />
+            <div class="min-w-0"><h1 data-i18n="cat.sport">體育</h1></div></div>
+          <p class="num text-sm font-bold text-text-mid" data-count aria-live="polite"></p>
+        </div>
+        <section class="page-hero page-hero-sm" aria-labelledby="sp-hero"><img data-page-art class="page-hero-art" alt="" decoding="async" />
+          <p class="inline-flex items-center gap-1.5 text-sm font-extrabold text-live"><span class="pulse" aria-hidden="true"></span>LIVE</p>
+          <h2 id="sp-hero" class="num text-h1" data-sp-hero="live" data-key="sport.heroLive"></h2>
+          <p class="text-sm text-text-mid" data-i18n="hero.sportSub">全球賽事即時盤口，賽前賽中隨時投注。</p>
+          <p class="num flex flex-wrap gap-x-3 text-sm font-bold"><span data-sp-hero="sports" data-key="sport.heroSports"></span><span aria-hidden="true" class="text-text-dim">·</span><span data-sp-hero="leagues" data-key="sport.heroLeagues"></span></p></section>
+        <div class="grid grid-cols-[minmax(0,1fr)] gap-(--gap-inner) dt:grid-cols-[minmax(0,1fr)_300px] dt:items-start">
+          <div class="grid min-w-0 gap-3">
+            <form data-sport-search-form role="search" class="relative dt:w-80">
+            <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-dim"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+            <input data-sport-search type="search" class="field pl-9" data-i18n-placeholder="sport.searchPlaceholder" placeholder="搜尋聯賽或隊伍" data-i18n-aria="sport.searchPlaceholder" aria-label="搜尋聯賽或隊伍" />
+          </form>
+            <div data-sports role="group" class="-mx-3 flex gap-2 overflow-x-auto px-3 [scrollbar-width:none] dt:mx-0 dt:flex-wrap dt:px-0" data-i18n-aria="sport.sportTabs" aria-label="運動項目"></div>
+            <div data-leagues role="group" class="-mx-3 flex gap-2 overflow-x-auto px-3 [scrollbar-width:none] dt:mx-0 dt:flex-wrap dt:px-0" data-i18n-aria="sport.leagueTabs" aria-label="聯賽"></div>
+            <div data-fixtures-wrap class="rec-wrap" tabindex="0" role="region" aria-labelledby="fx-cap">
+              <table class="rec"><caption id="fx-cap" class="sr-only" data-i18n="cat.sport">體育</caption>
+                <thead><tr><th scope="col" data-i18n="sport.colMatch">賽事</th><th scope="col" class="max-dt:hidden" data-i18n="sport.colTime">時間</th><th scope="col" class="r" data-i18n="sport.homeWin">主勝</th><th scope="col" class="r" data-i18n="sport.draw">和局</th><th scope="col" class="r" data-i18n="sport.awayWin">客勝</th></tr></thead>
+                <tbody data-fixtures></tbody>
+              </table>
+            </div>
+            <div data-fixtures-empty hidden class="panel panel-empty">
+              <h2 class="text-h3" data-i18n="sport.noMatch">找不到符合的賽事。</h2>
+              <p class="mt-1 text-sm text-text-mid" data-i18n="sport.noMatchBody">換個關鍵字，或切回「全部」看所有賽事。</p>
+            </div>
+          </div>
+          <aside data-slip data-count="0" aria-labelledby="slip-h" class="sticky bottom-[calc(var(--tabbar-h)+env(safe-area-inset-bottom)+8px)] z-10 panel border-line-hi shadow-pop max-dt:data-[count=0]:hidden dt:bottom-auto dt:top-[calc(var(--header-h)+24px)]">
+            <div class="flex items-center justify-between gap-3"><h2 id="slip-h" tabindex="-1" class="text-h3" data-i18n="sport.slip">投注單</h2><span class="text-sm text-text-mid" data-slip-count></span></div>
+            <p data-slip-empty class="mt-2 text-sm text-text-mid" data-i18n="sport.slipEmpty">點選賠率即可加入投注單。</p>
+            <ul data-slip-list class="m-0 mt-1 max-h-72 list-none overflow-y-auto p-0 max-dt:max-h-28"></ul>
+            <div class="mt-2 flex items-center justify-between border-t border-line pt-2 text-sm"><span class="text-text-mid" data-i18n="record.combinedOdds">綜合賠率</span><b class="num text-h3 text-gold-hi" data-slip-odds>—</b></div>
+            <div class="mt-3 grid grid-cols-2 gap-2"><button type="button" data-slip-clear data-slip-action disabled class="btn btn-ghost" data-i18n="sport.clearSlip">清除</button><button type="button" data-slip-bet data-slip-action disabled class="btn btn-gold" data-i18n="sport.placeBet">前往投注</button></div>
+          </aside>
+        </div>
+      </main>
+      <footer id="v7-footer" class="pb-[calc(var(--tabbar-h)+env(safe-area-inset-bottom)+--spacing(13))] dt:pb-15"></footer>
+    </div>
+  </div>
+  <div id="v7-tabbar" class="fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))] border-t border-line bg-bg-1 pb-[env(safe-area-inset-bottom)] dt:hidden"></div>
+  <script src="assets/js/i18n.js?v=20261221-fill"></script>
+  <script src="assets/js/site.js?v=20261221-amber"></script>
+</body>
+</html>

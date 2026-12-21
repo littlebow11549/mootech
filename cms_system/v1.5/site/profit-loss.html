@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CMS_Frontend_v1.5</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=15" />
+    <link rel="stylesheet" href="assets/css/tailwind.css" />
+  </head>
+  <body>
+    <div class="min-h-screen pt-[var(--header-h-mobile)] pb-24 max-xl:[body.is-usercenter_&]:pt-0 xl:pt-[var(--header-h-desktop)] xl:pb-0">
+      <div data-mount="header"></div>
+      <main class="pt-0">
+        <div data-mount="user-navbar"></div>
+        <div class="grid grid-cols-1">
+          <div data-mount="user-sidebar"></div>
+          <div class="w-full bg-white overflow-x-hidden xl:ml-[260px] xl:w-[calc(100%-260px)]">
+            <div class="bg-[#f2f2f2] min-h-[calc(100vh-var(--header-h-mobile))] flex flex-col xl:min-h-[calc(100vh-var(--header-h-desktop))]">
+              <h1 class="hidden xl:block xl:h-[62px] xl:bg-white xl:text-navy xl:text-[32px] xl:font-bold xl:leading-[64px] xl:border-b xl:border-border xl:px-8 xl:mt-0 xl:mx-0 xl:mb-4" data-i18n="userCenter.sidebar.profitAndLoss">손익</h1>
+              <div class="max-w-[1190px] w-full mx-auto px-4 pt-3 pb-24 flex flex-col flex-1 xl:px-8 xl:pt-6 xl:pb-10">
+                <div class="flex flex-wrap gap-2 items-center">
+                  <button type="button" class="h-10 !px-3 rounded-lg !bg-white !border !border-border !text-navy !text-[14px] whitespace-nowrap" data-record-date-btn>2026-08-01 ~ 2026-08-12</button>
+                  <button type="button" class="h-10 !px-4 rounded-lg !bg-navy !text-white !font-bold whitespace-nowrap" data-i18n="common.confirm">확인</button>
+                </div>
+
+                <div class="mt-4 overflow-x-auto xl:mb-4">
+                  <table class="w-full min-w-0 border-collapse bg-white rounded-[10px] overflow-hidden text-[12px] text-center xl:hidden">
+                    <thead>
+                      <tr class="bg-[#f6e27b] text-navy font-bold">
+                        <th class="py-3 px-2 whitespace-nowrap" data-i18n="userCenter.common.headers.gameType">게임 종류</th>
+                        <th class="py-3 px-2 whitespace-nowrap" data-i18n="userCenter.common.headers.totalProfitAndLoss">총 손익</th>
+                        <th class="py-3 px-2 whitespace-nowrap" data-i18n="userCenter.common.headers.betting">베팅</th>
+                        <th class="py-3 px-2 whitespace-nowrap" data-i18n="userCenter.common.headers.validBet">유효 베팅</th>
+                      </tr>
+                    </thead>
+                    <tbody data-record-body-mobile></tbody>
+                  </table>
+
+                  <table class="hidden w-full min-w-[700px] border-collapse bg-white rounded-[10px] overflow-hidden text-[13px] text-center xl:table">
+                    <thead>
+                      <tr class="bg-[#f6e27b] text-navy font-bold">
+                        <th class="py-3 px-2 whitespace-nowrap" data-i18n="userCenter.common.headers.gameType">게임 종류</th>
+                        <th class="py-3 px-2 whitespace-nowrap" data-i18n="userCenter.common.headers.totalProfitAndLoss">총 손익</th>
+                        <th class="py-3 px-2 whitespace-nowrap" data-i18n="userCenter.common.headers.betting">베팅</th>
+                        <th class="py-3 px-2 whitespace-nowrap" data-i18n="userCenter.common.headers.validBet">유효 베팅</th>
+                        <th class="py-3 px-2 whitespace-nowrap" data-i18n="userCenter.common.headers.winAmount">당첨 금액</th>
+                        <th class="py-3 px-2 whitespace-nowrap" data-i18n="userCenter.common.headers.rebate">리베이트</th>
+                      </tr>
+                    </thead>
+                    <tbody data-record-body-desktop></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div data-mount="footer"></div>
+      <div data-mount="bottom-nav"></div>
+      <div data-mount="quick-sidebar"></div>
+    </div>
+
+    <script src="assets/js/data.js?v=20261204-event-newest"></script>
+    <script src="assets/js/site.js?v=20261204-christmas"></script>
+    <script>
+      window.WIN15_PAGE_INIT = function () {
+        var D = window.WIN15_DATA;
+        var W = window.WIN15;
+        function fmt(n) { return Number(n).toLocaleString('en-US'); }
+        var STATUS_COLOR = { win: '#1dbf73', lose: '#e11d48' };
+        function plStyle(n) { return n > 0 ? 'color:' + STATUS_COLOR.win : n < 0 ? 'color:' + STATUS_COLOR.lose : ''; }
+        function plCls(n) { return n === 0 ? '' : ' font-bold'; }
+        var TD_CLS = 'py-3 px-2 whitespace-nowrap';
+        var TR_CLS = 'border-b border-border text-navy last:border-b-0';
+
+        W.qs('[data-record-body-mobile]').innerHTML = D.PROFIT_LOSS_RECORDS.map(function (r) {
+          return '<tr class="' + TR_CLS + '"><td class="' + TD_CLS + '">' + r.game_type + '</td><td class="' + TD_CLS + plCls(r.pnl) + '" style="' + plStyle(r.pnl) + '">' + fmt(r.pnl) + '</td><td class="' + TD_CLS + '">' + fmt(r.betting) + '</td><td class="' + TD_CLS + '">' + fmt(r.valid_bet) + '</td></tr>';
+        }).join('');
+        W.qs('[data-record-body-desktop]').innerHTML = D.PROFIT_LOSS_RECORDS.map(function (r) {
+          return '<tr class="' + TR_CLS + '"><td class="' + TD_CLS + '">' + r.game_type + '</td><td class="' + TD_CLS + plCls(r.pnl) + '" style="' + plStyle(r.pnl) + '">' + fmt(r.pnl) + '</td><td class="' + TD_CLS + '">' + fmt(r.betting) + '</td><td class="' + TD_CLS + '">' + fmt(r.valid_bet) + '</td><td class="' + TD_CLS + '">' + fmt(r.win) + '</td><td class="' + TD_CLS + '">' + fmt(r.rebate) + '</td></tr>';
+        }).join('');
+
+        W.initDateRangePicker(W.qs('[data-record-date-btn]'));
+      };
+    </script>
+  </body>
+</html>

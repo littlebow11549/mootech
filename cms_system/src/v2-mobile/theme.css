@@ -1,0 +1,205 @@
+/* v2 獨立手機版 — 全新畫面，直接寫真正的 Tailwind utility class。
+
+   色彩 token 與換膚跟 v2 桌機版是同一套：直接匯入桌機版
+   ../../v2/site/themes/*.css（win100 為 :root 預設，其餘為
+   :root[data-theme="x"] 覆寫），--color-* 一律包成 rgb(var(--c-*))，
+   跟 src/v2/theme.css 的對應方式相同；手機版不另外維護色票。
+   換膚由 mobile.js 切換 <html data-theme>（與桌機版共用
+   win100-static-skin 這把 localStorage key）。
+
+   間距/尺寸類 utility 一律優先採用 Tailwind 預設刻度，只有完全對不上
+   4px 刻度時才用任意值（比照 v4~v6 review 過的共識）。 */
+@layer theme, base, skins, utilities;
+@import 'tailwindcss' source(none);
+@source '../../v2/site-mobile/*.html';
+@source '../../v2/site-mobile/assets/js/*.js';
+@import '../../v2/site/themes/win100.css' layer(skins);
+@import '../../v2/site/themes/aurora.css' layer(skins);
+@import '../../v2/site/themes/noir.css' layer(skins);
+@import '../../v2/site/themes/fashion-blue.css' layer(skins);
+@import '../../v2/site/themes/rose-graphite.css' layer(skins);
+@import '../../v2/site/themes/cosmic-pink.css' layer(skins);
+
+@theme static {
+  --font-display: 'Pretendard', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-body: 'Pretendard', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+
+  --color-primary: rgb(var(--c-primary));
+  --color-primary-soft: rgb(var(--c-primary-soft));
+  --color-primary-faint: rgb(var(--c-primary-faint));
+  --color-on-primary: rgb(var(--c-on-primary));
+  --color-accent: rgb(var(--c-accent));
+  --color-bg: rgb(var(--c-bg));
+  --color-surface: rgb(var(--c-surface));
+  --color-surface-2: rgb(var(--c-surface-2));
+  --color-border: rgb(var(--c-border));
+  --color-border-soft: rgb(var(--c-border-soft));
+  --color-disabled: rgb(var(--c-disabled));
+  --color-text: rgb(var(--c-text));
+  --color-text-2: rgb(var(--c-text-2));
+  --color-text-3: rgb(var(--c-text-3));
+  --color-text-4: rgb(var(--c-text-4));
+  --color-danger: rgb(var(--c-danger));
+  --color-scrim: rgb(var(--c-scrim));
+  --color-success: rgb(var(--c-success));
+  --color-gold: rgb(var(--c-gold));
+  --color-card-face-1: rgb(var(--c-card-face-1));
+  --color-card-face-2: rgb(var(--c-card-face-2));
+  --color-card-face-3: rgb(var(--c-card-face-3));
+  --color-card-border: rgb(var(--c-card-border));
+  --color-primary-50: rgb(var(--c-primary-50));
+  --color-primary-100: rgb(var(--c-primary-100));
+  --color-primary-200: rgb(var(--c-primary-200));
+  --color-primary-300: rgb(var(--c-primary-300));
+  --color-primary-400: rgb(var(--c-primary-400));
+  --color-primary-500: rgb(var(--c-primary-500));
+  --color-primary-600: rgb(var(--c-primary-600));
+  --color-primary-700: rgb(var(--c-primary-700));
+  --color-primary-800: rgb(var(--c-primary-800));
+  --color-primary-900: rgb(var(--c-primary-900));
+  --color-primary-950: rgb(var(--c-primary-950));
+  --color-surface-0: rgb(var(--c-surface-0));
+  --color-surface-50: rgb(var(--c-surface-50));
+  --color-surface-100: rgb(var(--c-surface-100));
+  --color-surface-200: rgb(var(--c-surface-200));
+  --color-surface-300: rgb(var(--c-surface-300));
+  --color-surface-400: rgb(var(--c-surface-400));
+  --color-surface-500: rgb(var(--c-surface-500));
+  --color-surface-600: rgb(var(--c-surface-600));
+  --color-surface-700: rgb(var(--c-surface-700));
+  --color-surface-800: rgb(var(--c-surface-800));
+  --color-surface-900: rgb(var(--c-surface-900));
+  --color-surface-950: rgb(var(--c-surface-950));
+
+  --shadow-card: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+  html, body { background: var(--color-bg); color: var(--color-text); }
+  /* 六套主題都是深色底，要宣告 color-scheme: dark：沒宣告時瀏覽器用淺色表單樣式，
+     使用者選了「自動填入」的帳號／密碼／金額欄會被 Chrome 塗成淺藍白底（只有用過
+     自動填入的人看得到）。再把自動填入的底色、字色蓋回跟一般輸入框一致。 */
+  html { color-scheme: dark; }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: rgb(var(--c-text));
+    caret-color: rgb(var(--c-text));
+    -webkit-box-shadow: 0 0 0 1000px rgb(var(--c-bg)) inset;
+    transition: background-color 600000s 0s;
+  }
+  body { -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; }
+  img { display: block; max-width: 100%; }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* 需要保留捲軸當作「這裡可以左右滑」提示的橫向捲動區（例如 account.html
+   已綁定銀行卡），用主題色系畫一條細軌道，不用瀏覽器/OS 預設那條在深色
+   底下很突兀的灰色捲軸。 */
+@utility thin-scrollbar-x {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-border)) transparent;
+  &::-webkit-scrollbar { height: 4px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb { background: rgb(var(--c-border)); border-radius: 999px; }
+}
+
+/* 導覽選中態進場動畫（頂部 nav pill / 底部 tabbar 圖示圈）＋ menu 抽屜
+   滑入/滑出動畫。純 CSS @keyframes，用 Tailwind 的 animate-[name_...]
+   任意值語法套用，不需要額外的 JS 動畫函式庫。*/
+/* 會員卡流光（兩層）：
+   1. 光帶：中心白、兩側帶主題色的柔和漸層，以 screen 混合疊在卡片底色上，
+      前 45% 時間緩入緩出掃過、其餘時間停在卡外。
+   2. 邊框流光：一段主題色亮光沿卡片邊框繞行。conic-gradient 的起始角度用
+      @property 註冊成可動畫的 <angle>，再用 mask 只露出 1px 邊框。 */
+@keyframes v2m-shine {
+  0% { transform: translateX(0) skewX(-20deg); opacity: 0; }
+  8% { opacity: 1; }
+  45% { transform: translateX(260%) skewX(-20deg); opacity: 1; }
+  52%, 100% { transform: translateX(260%) skewX(-20deg); opacity: 0; }
+}
+@property --v2m-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes v2m-orbit {
+  to { --v2m-angle: 360deg; }
+}
+@utility card-sheen {
+  background: linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in srgb, rgb(var(--c-primary)) 14%, transparent) 30%,
+    rgba(255, 255, 255, 0.42) 50%,
+    color-mix(in srgb, rgb(var(--c-primary)) 14%, transparent) 70%,
+    transparent 100%);
+  mix-blend-mode: screen;
+  filter: blur(2px);
+}
+@utility card-orbit-border {
+  padding: 1px;
+  background: conic-gradient(from var(--v2m-angle),
+    transparent 0deg 250deg,
+    color-mix(in srgb, rgb(var(--c-primary)) 70%, transparent) 300deg,
+    rgba(255, 255, 255, 0.9) 330deg,
+    color-mix(in srgb, rgb(var(--c-primary)) 70%, transparent) 345deg,
+    transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* 會員總覽卡（account.html）：各區塊依序浮現、頭像光暈呼吸、進度條由 0 長到目前
+   進度後一道光反覆掃過。皆以 motion-safe: 套用，系統設定減少動態時不播。 */
+@keyframes v2m-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes v2m-halo {
+  0%, 100% { opacity: .35; transform: scale(.92); }
+  50% { opacity: .8; transform: scale(1.06); }
+}
+@keyframes v2m-bar-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes v2m-bar-glint {
+  0% { transform: translateX(0); opacity: 0; }
+  15% { opacity: 1; }
+  55% { transform: translateX(420%); opacity: 1; }
+  60%, 100% { transform: translateX(420%); opacity: 0; }
+}
+@keyframes v2m-pop {
+  0% { transform: scale(.7); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes v2m-drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes v2m-drawer-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+@keyframes v2m-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes v2m-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* 靜態 HTML 的文字是預設語系（中文），翻譯要等 JS 在 DOMContentLoaded 才套上；
+   套完前整頁 opacity: 0，避免先閃出中文再切換。html.i18n-ready 由 JS 在所有
+   DOMContentLoaded handler 跑完後加上；JS 失效時 5s 後由動畫強制顯示，不會永遠空白。 */
+html:not(.i18n-ready) body { opacity: 0; animation: i18n-reveal 0s 5s forwards; }
+@keyframes i18n-reveal { to { opacity: 1; } }

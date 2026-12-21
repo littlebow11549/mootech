@@ -1,0 +1,221 @@
+/* v3 — 真正的 Tailwind utility class 寫法（取代語意化 class + 手寫 CSS）。
+   色彩/結構 token 分兩層：design-system/tokens.css 是不隨換膚變動的
+   結構尺寸(spacing/radius/type)，skins/*.css 才是色彩(6 組同時載入，
+   用 :root[data-skin=x] 屬性切換，比照 v4~v6 的做法)。@theme 只映射
+   純色彩 token（bg/text/accent/primary/...），漸層/陰影/filter 類
+   組合值（gradient-primary/shadow-card/calendar-indicator-filter 等）
+   不映射進來，比照 v6 的做法留給 legacy CSS 或之後轉換時用任意值
+   語法（bg-[image:var(--x)]）處理。
+
+   驗證過的關鍵事實：main.css/layout.css 等原始檔案仍以未包 @layer 的
+   一般 <link> 留在頁面上（沒有被移除，只是額外新增 tailwind.css），
+   而 CSS Cascade Layers 規範規定「沒有包在任何 @layer 裡的樣式」永遠
+   贏過「任何具名 layer 裡的樣式」，跟宣告順序/specificity 無關。所以
+   .container/.grid 這類原本就有定義的 class，即使 Tailwind 掃描到
+   同名字串生成了同名 utility（例如 container 內建的斷點 max-width），
+   實測（1920px 寬度下 .container 的 max-width 仍是原本的 100%，不是
+   Tailwind 內建的 1536px 斷點值）確認原本的 unlayered 規則毫無懸念
+   地繼續生效，這批同名 utility 不需要特別處理。真正需要處理的只有
+   main.css 完全沒定義過、目前零效果的死語法殘留（例如 `class="...
+   outline"`、`<td class="text-right">`），這批因為沒有 unlayered 規則
+   競爭，Tailwind 生成的 utility 會直接套用，變成非預期的新行為，已經
+   從 v3/site 的 class 清單裡移除。 */
+@layer theme, base, legacy, components, utilities;
+@import 'tailwindcss' source(none);
+@source '../../v3/site/*.html';
+@source '../../v3/site/assets/js/site.js';
+@source '../../v3/site/assets/js/data.js';
+@source '../../v3/site/assets/js/i18n.js';
+@source '../../v3/site/assets/js/i18n-member.js';
+@import '../../v3/site/assets/css/design-system/tokens.css' layer(legacy);
+@import '../../v3/site/assets/css/layout.css' layer(legacy);
+@import '../../v3/site/assets/css/main.css' layer(legacy);
+@import '../../v3/site/assets/css/skins/white.css' layer(legacy);
+@import '../../v3/site/assets/css/skins/blue.css' layer(legacy);
+@import '../../v3/site/assets/css/skins/night-esports-green.css' layer(legacy);
+@import '../../v3/site/assets/css/skins/cosmic-spectrum-purple.css' layer(legacy);
+@import '../../v3/site/assets/css/skins/curated-collection.css' layer(legacy);
+@import '../../v3/site/assets/css/skins/jade-jackpot.css' layer(legacy);
+@import '../../v3/site/assets/css/design-system/components.css' layer(legacy);
+@import '../../v3/site/assets/css/load-more.css' layer(legacy);
+@import '../../v3/site/assets/css/design-system/variants.css' layer(legacy);
+@import '../../v3/site/assets/css/design-system/chrome-variants.css' layer(legacy);
+@import '../../v3/site/assets/css/design-system/design-studio.css' layer(legacy);
+@import '../../v3/site/assets/css/static-addon.css' layer(legacy);
+
+@theme static {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-bg-card: var(--bg-card);
+  --color-bg-card-hi: var(--bg-card-hi);
+  --color-line: var(--line);
+  --color-line-hi: var(--line-hi);
+  --color-text: var(--text);
+  --color-text-mid: var(--text-mid);
+  --color-text-dim: var(--text-dim);
+  --color-text-on-accent: var(--text-on-accent);
+  --color-text-on-accent-soft: var(--text-on-accent-soft);
+  --color-icon-muted: var(--icon-muted);
+  --color-cal-icon: var(--cal-icon);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-shade: var(--accent-shade);
+  --color-primary: var(--primary);
+  --color-primary-start: var(--primary-start);
+  --color-primary-end: var(--primary-end);
+  --color-live: var(--live);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-pos: var(--pos);
+  --color-neg: var(--neg);
+  --color-tier-next: var(--tier-next);
+  --color-control-border: var(--control-border);
+  --color-control-text: var(--control-text);
+  --color-control-hover-border: var(--control-hover-border);
+  --color-control-hover-text: var(--control-hover-text);
+  --color-control-active-border: var(--control-active-border);
+  --color-control-active-text: var(--control-active-text);
+  --color-table-row-bg: var(--table-row-bg);
+  --color-table-row-border: var(--table-row-border);
+  --color-table-header-text: var(--table-header-text);
+  --color-record-total-border: var(--record-total-border);
+  --color-rewards-banner-border: var(--rewards-banner-border);
+  --color-account-hero-border: var(--account-hero-border);
+  --color-secondary-button-bg: var(--secondary-button-bg);
+  --color-secondary-button-border: var(--secondary-button-border);
+  --color-secondary-button-text: var(--secondary-button-text);
+  --color-secondary-button-hover-border: var(--secondary-button-hover-border);
+  --color-secondary-button-hover-text: var(--secondary-button-hover-text);
+  --color-status-success-bg: var(--status-success-bg);
+  --color-status-success-text: var(--status-success-text);
+  --color-status-success-border: var(--status-success-border);
+  --color-badge-highlight-bg: var(--badge-highlight-bg);
+  --color-badge-highlight-text: var(--badge-highlight-text);
+  --color-badge-highlight-border: var(--badge-highlight-border);
+}
+
+/* ── Preflight 回歸修正 ── main.css 的 button 規則只設了 font-family
+   跟 cursor，input/select/textarea 完全沒有通用重置，這些元素目前都
+   吃瀏覽器 UA 預設的 font-size(medium ≈13.33px)／line-height(normal)。
+   Preflight 對表單元素套用 font-size:100%(=inherit，變成 body 的
+   14px)／line-height:inherit(=body 的 1.5，變成 21px)，會把每一個
+   沒有自己設 font-size/line-height 的按鈕、輸入框撐高（實測
+   .hero-dot 以外的一般按鈕從 13.33px/normal 變成 14px/21px，連帶
+   撐高外層 sidebar 區塊／表單列高度）。這裡補回 UA 預設值，不影響
+   任何 main.css 已經自己設定 font-size/line-height 的 class（legacy
+   layer 優先權高於 base layer）。
+
+   padding 另外處理：全站有 80 處左右裸 <input>（沒有自己的 class，
+   靠外層 wrapper div 提供版面），完全依賴瀏覽器 UA 預設 padding(Chrome
+   是 1px 2px)，Preflight 的 universal selector 把 padding 全部歸零，
+   實測 personal-info.html 的暱稱輸入框從 23px→21px。border 不用額外
+   處理，這批裸 input 目前的 border:0/none 是由其他既有規則決定，
+   Preflight 的 border 歸零剛好跟現況一致。
+
+   font-size 不能用 CSS 關鍵字 medium：medium 依規範等於 16px（根字級），
+   跟瀏覽器實際給表單元素的 UA 預設字級是兩回事——Chrome 對
+   button/input/select/textarea 的 UA stylesheet 另外寫死約 13.3333px
+   (10pt)，不是套用 medium 關鍵字，兩者常見的混淆但數值不同（實測抓到
+   withdrawal.html 的 .ap-eye 密碼顯示按鈕從 13.3333px 變成 16px），
+   這裡直接照實測值寫死 px，不要假設關鍵字可以還原瀏覽器行為。 */
+@layer base {
+  button, input, select, textarea { font-size: 13.3333px; line-height: normal; }
+  input, select, textarea { padding: 1px 2px; }
+  button { padding: 1px 6px; }
+}
+
+/* 會員進度卡（.rewards-banner）邊框流光：一團主題色光點沿卡片圓角外框等速繞行，
+   外層用 mask 只露出 1px 邊。不用 v2 那種「conic-gradient 轉角度」寫法：這張卡
+   又寬又扁，等角速度旋轉時亮光在長邊兩端暴衝、短邊一閃而過、光帶長度忽長忽短，
+   而且每格都要重畫整張漸層。改用 motion path：offset-path: border-box 直接取外層
+   （rounded-[inherit]，跟著卡片實際圓角）的外框，offset-distance 線性 0→100%
+   就是沿周長等速。卡片本身的 ::before／::after 已被 main.css 與設計後台 profile
+   變體佔用，所以流光是卡片內獨立的 <span>。不支援 offset-path <coord-box> 的
+   瀏覽器直接不顯示光點，不會停在角落。 */
+@keyframes rb-orbit {
+  to { offset-distance: 100%; }
+}
+@utility rb-orbit-border {
+  padding: 1px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@utility rb-orbit-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 480px;
+  height: 48px;
+  offset-path: border-box;
+  offset-rotate: auto;
+  background: radial-gradient(closest-side,
+    var(--accent-2),
+    color-mix(in srgb, var(--accent) 75%, transparent) 40%,
+    transparent);
+  will-change: offset-distance;
+  @supports not (offset-path: border-box) {
+    display: none;
+  }
+}
+
+/* 會員進度卡進度條掃光：與邊框流光同色（accent-2 為主、混一半 --text-on-media
+   提亮，否則在本身就是 accent→accent-2 漸層的進度條上看不出來）、同 8s 週期，
+   前 30% 時間由左掃到右、其餘時間停在條外隱藏。寬度是進度條的 40%，
+   translateX(250%) 剛好走到右端。 */
+@keyframes rb-bar-glint {
+  0% { transform: translateX(-100%); opacity: 0; }
+  4% { opacity: 1; }
+  30% { transform: translateX(250%); opacity: 1; }
+  33%, 100% { transform: translateX(250%); opacity: 0; }
+}
+@utility rb-bar-glint {
+  background: linear-gradient(90deg,
+    transparent,
+    color-mix(in srgb, var(--accent-2) 50%, var(--text-on-media)) 50%,
+    transparent);
+}
+
+/* AI 預測卡片的「比賽門票」外形：右側票根（寬 --ticket-stub，定義在外層
+   [data-sport-predict] 上，票卡、撕線、頂部工具列的票根段共用）上下各一個半圓缺口，
+   用 mask 挖空、mask-composite 取交集；票根與票身之間的虛線撕線由 ticket-perf 畫。
+   合成運算子作用在「該層」與「它下面所有層的合成結果」之間，所以交集標在第 1 層。 */
+@utility ticket-shape {
+  --ticket-notch: 9px;
+  -webkit-mask:
+    radial-gradient(circle var(--ticket-notch) at calc(100% - var(--ticket-stub)) 0, transparent calc(var(--ticket-notch) - .5px), #000 var(--ticket-notch)),
+    radial-gradient(circle var(--ticket-notch) at calc(100% - var(--ticket-stub)) 100%, transparent calc(var(--ticket-notch) - .5px), #000 var(--ticket-notch));
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle var(--ticket-notch) at calc(100% - var(--ticket-stub)) 0, transparent calc(var(--ticket-notch) - .5px), #000 var(--ticket-notch)) intersect,
+    radial-gradient(circle var(--ticket-notch) at calc(100% - var(--ticket-stub)) 100%, transparent calc(var(--ticket-notch) - .5px), #000 var(--ticket-notch));
+}
+@utility ticket-perf {
+  position: absolute;
+  top: calc(var(--ticket-notch) + 4px);
+  bottom: calc(var(--ticket-notch) + 4px);
+  right: var(--ticket-stub);
+  border-left: 2px dashed var(--line);
+}
+@utility ticket-stub-w {
+  width: var(--ticket-stub);
+}
+
+/* AI 預測卡 WIN 徽章的閃爍：金色光暈呼吸（1.6s 一次，遠低於每秒 3 次的光敏閃爍
+   上限）＋一道亮光每 2.4s 掃過一次。只在 motion-safe 播放，減少動態時維持靜態光暈。 */
+@keyframes win-pulse {
+  0%, 100% { box-shadow: 0 0 6px color-mix(in srgb, var(--warning) 35%, transparent); filter: brightness(1); }
+  50% { box-shadow: 0 0 20px 3px color-mix(in srgb, var(--warning) 85%, transparent); filter: brightness(1.18); }
+}
+@keyframes win-shine {
+  0% { transform: translateX(-130%) skewX(-20deg); }
+  40%, 100% { transform: translateX(330%) skewX(-20deg); }
+}
+@utility win-shine {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-on-media) 70%, transparent), transparent);
+}

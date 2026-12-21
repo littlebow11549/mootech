@@ -1,0 +1,590 @@
+> v7 後續接手先讀 [docs/modules/v7-redesign/TAKEOVER.md](docs/modules/v7-redesign/TAKEOVER.md)。
+> GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
+
+# cms_system — Codex／Claude 交接
+
+## 2026-12-21｜GPT 美術交付 A12 第二批
+
+[11 張交付明細和接圖注意](docs/art-requests/v4-a12-fill-gaps.md#第二批交付檔案) · `art/v4-a12-fill-gaps` · `8c15de81`。首批 3 張已獲使用者核可，本次交付 3 款付款、4 枚 VIP 和 4 張兔比頁首，依使用者指定的 3＋11 修正原單表頭。
+總監與⑥審查通過。三外觀在 Chromium 360／390／1440 px 試排，另查 1920 px 側欄。④已登錄 29 個新檔。交付包收齊兩批 37 個素材。
+待使用者驗收後再由②接圖並按發布批次處理。手機圖文分開，桌機等高靠右以免裁切。信用卡僅校樣，兩條 USDT 共用橘幣。未改頁面、實際通道、發布佇列或正式站。
+
+## 2026-12-21｜A12 首批三張候選
+
+[工單與八個素材檔案](docs/art-requests/v4-a12-fill-gaps.md#首批檔案) · 分支 `art/v4-a12-fill-gaps`，認領 `3e7e03fe`，美術 `c50e58a4`。銀行卡、VIP 3、每日簽到頁首已交。總監看過紫晶、琥珀、藍寶三外觀的 390／1440 px 本機套圖及 1920 px 側欄。⑥獨立核對 8 份素材、63 張校樣與交付包，素材清單檢查通過。
+現有銀行卡顯示 36 px、帳戶徽章 72 px，簽到頁首是文字版。工單規格另以臨時套圖驗收。等待使用者確認方向後再製作其餘 11 個具名項目，另 3 個待釐清表頭與明細差異。A9、A11 暫緩項沿用先前決定。
+
+## A9 非 icon 補件
+
+[逐項盤點、原單 29 項及交付範圍](docs/art-requests/v7-a9-tubi-mascot-icons.md#原單-29-項盤點)。從已發布的 `23fb33ff` 與 A11 暫緩紀錄接續，工作分支 `art/v4-a9-non-icon`。原單已有 7 套遊戲封面和 2 套空態，另有 2 個分類 icon 的樣稿在 PR #71。這輪補五張封面及連線錯誤插畫。Treasure Hunt 在兩個既有 lab 設計頁可實看，其餘用途以 v4 元件校樣驗收，尚待對應遊戲與斷線狀態接入。十四個 icon 保留原狀。總監終審六張通過；⑥核對 12 個新檔、19 項交付包及兩個 lab 頁共三處 Treasure Hunt 引用。前台遊戲目錄維持原資料。使用者已核可這六張，排入 v4.2 批次發布，icon 繼續暫緩。
+
+## v4.2 候選 · 獎池、F6、F10 與 A11 分類代表樣
+
+分支 `art/v4-announcements-jackpot`，需求基準 `ca4a8f44`，美術依 [新版 guideline](docs/modules/v7-redesign/DESIGN_SYSTEM_V71.md)。使用者已核可的獎池 IMG1453 已接入候選首頁。F6 包含五個遊戲頁的搜尋／收藏、八個頁面的紀錄篩選。F10 把捕魚列表的八款 SVG 佔位改成八款專畫封面，保留 50 筆原有順序與八槽輪替。詳細分工與素材在 [F6／F10 工單](docs/art-requests/v7-a9-tubi-mascot-icons.md#v4-新版-guideline-延續工單--f6-與-f10)。
+
+總監以真實面板及縮圖審查 F6、F10 與獎池。⑥獨立驗證 390／1440 px 篩選、清除、收藏、獎池 CTA；捕魚四語搜尋、20→40→50、全部圖片解碼及 16 個素材指紋。中央另在 360、390、768、1024、1440、1920 px、三套外觀檢查圖槽與版面。
+
+[A11 首頁分類](docs/art-requests/v7-a11-category-icons.md) 為 v4.2 新收第七項。首批熱門／捕魚以三外觀的 48 px 首頁實卡通過總監與⑥審查。⑥另核對六份透明圖、編號及交付包的 28 份資產。使用者隨後指出首輪風格不合，並指示暫緩整張 A11；首頁沿用既有圖示。[發布佇列](docs/RELEASE_QUEUE.md)保留獎池、F6、F10 的原單號。
+
+## v7 A10 十項角色套版
+
+使用者已核可八張頭像、登入及 VIP 的第二版。總監派②版面工程由中央承辦。整合提交 `5bcb9f64` 基於 `c05650e4`，在實際首頁大獎表、共用登入對話框及 ≥1880 px 的 VIP 側欄套用角色。榜單為展示八張頭像而新增三筆示意紀錄。詳見[實際元件規格](docs/art-requests/v7-a10-tubi-costume-system.md#第二版接入-v7-實際元件)。
+
+總監審過 390／1440 px 的榜單、登入以及 1920 px VIP。⑥在 Pages 打包預覽獨立驗證 12 張圖逐位元符合核可版，另檢查中、英、韓、泰文版面、短視窗側欄捲動、登入／註冊切換、錯誤提示與取消／關閉。此次交付在 `integrate/v7-a10-portraits`，等候使用者預覽，未從此分支部署正式站。
+## A9 首批遊戲封面收件
+
+[工單內有兩張 PNG 原稿與 WebP](docs/art-requests/v7-a9-tubi-mascot-icons.md#兩張遊戲封面原稿補交)。分支 `art/v7-a9-cover-masters`，原稿提交 `deb1a912`。Diamond Vault 與 Royal Roulette 已交由總監審過，兩款均採素面背心兔比與漂流宇宙設定。本輪只交兩封面待使用者認可；熱門、真人及沒有紀錄另依 A9 工單追蹤。當前頁面仍沿用既有封面引用。
+
+## v7 A10 兔比美術交付
+
+使用者已核可獎池與聖誕星願首批 2 張，委製其餘 15 張並要求改善按鈕與背景。④已交付五張活動、八張頭像、登入及 VIP 各一張；總監視覺審核、⑥獨立驗收通過。15 PNG 與 15 WebP 皆已登錄於素材清單。中央交付 [互動審圖頁](docs/art-requests/previews/a10/index.html) 與[需求單、各圖尺寸和壓縮交付對照](docs/art-requests/v7-a10-tubi-costume-system.md)。390 與 1440 px 套版和 1920 px VIP 右欄已於本機 Chromium 檢視。本批待使用者驗收，正式首頁尚未套用。A9 仍依原單追蹤。
+
+十項第二版沿用初稿 `477dbe66` 的用途與素材編號。八張大獎頭像重新取景、調整手勢與耳向，登入／VIP 分別加入可獨立交付的氣閘艙與觀星艙。中央檢查 48 px 榜單、390／1440 px 登入及 1920 px VIP 右欄；總監終審與⑥獨立複核通過。使用者可從[第二版十項審圖頁](docs/art-requests/previews/a10/index.html#portraits)切換原尺寸檢視，等待本次使用者驗收。
+
+## 2026-12-14｜Lucky Wheel 正式入口的兔比背心
+
+- 使用者提供 Skip 旁胸口仍有公司標的實景。總監指定④複用已審五份原圖，②／③由中央承辦入口套用與版本更新，⑥獨立驗收。依 event-workflow 追實際圖槽，依 character-motion-rabbit 核對四段全姿勢動畫。
+- `729c697` 更新轉盤的載入海報、待機、轉動、揭曉、未中獎及原稿，五份角色素材與海報預載採用同一新版本。六個活動的影響範圍列在 [event/README.md](event/README.md#兔比背心影響範圍)。
+- 中央已以手機 390 px、桌面 1100 px 對照發布前與修正版，在活動頁實際執行 Spin、Skip、關閉揭曉；亦由 v7 桌機入口觸發轉動。總監審核與⑥獨立驗收通過。⑥重走待機、轉動、Skip、結果及回到待機，核對五份檔案指紋與四段動畫各 47 幀／2 秒，另驗其餘五活動入口無載入錯誤。歷史轉盤交付表中五項原待辦仍維持原狀。
+
+## 2026-12-14｜v7 方向 A「深色產品型」：32 頁上線
+
+- 使用者選方向 A（Roobet／Stake 型），同意設計稿 `v7/site/lab/app/` 後要求補齊 v6 全部頁面與表格。
+- 上線提交：`e1bd0b15`（第 1 批 16 頁：外框、7 頁紀錄表格、金流與會員頁）、`20126160`（第 2 批 16 頁：遊戲、體育投注單、6 活動 iframe、簽到、優惠、商城、關於）、`08b30419`（刪頁尾博彩提示；`event-runtime.js` 認得 v7，v7 活動內商城鈕改到 v7 商城）、`11259147`（內容寬到 1600px，≥1880px 出現右側欄：VIP、我的活動、即時大獎）。
+- 驗證：32 頁 × 390／1440／1920，console 0、≥400 回應 0、無橫向溢出；6 個活動 iframe 商城鈕都導到 `v7/site/mall.html?event=…`，v6 仍導到 v6。互動點擊由兩個代理逐頁完成（第 1 批 81 情境、第 2 批 93 項），中央重跑全頁掃描。部署 run 49260773559 success。
+- 佔位：登入註冊、儲值提款送出、收藏、簽到、客服、投注單「前往投注」、開始遊戲只寫本機或顯示提示。
+- 未驗證：實機 Safari、其他 skin、慢網路；about 新寫的 en/ko/th 未經母語審。
+- 下一步：A9 兔比代表樣（缺真人圖示、空狀態、兩張封面原稿）交齊後給使用者驗收；舊未引用素材 IMG1201／1202、1205–1207、1281／1282 待決定是否移除。
+
+## 2026-12-14｜宇宙卡包上封口去標
+
+- 依使用者截圖移除紫色一般包、黑金隱藏包上封口下方的公司標與光暈，保留金色星芒、弧線和宇宙箔面。兩張上線貼圖與原稿見 `2042b08`。入口與貼圖版本為 `20261214-seal2`。
+- 總監審閱兩款實際卡面並放行。⑥ 在 390×844 Chromium 獨立驗證一般及隱藏條件，兩張貼圖 HTTP 200，指紋符合清單。另核對其他包面、四個商城圖槽與分享預覽。
+- 使用者授權驗證通過後發布本次卡包修正。六活動背心排查另存於 `art/tubi-unbranded-event-audit`。
+
+## 2026-12-14｜兔比漂流宇宙：總監已審航線選擇提案
+
+- 使用者指定所有兔比設計與背景以漂流宇宙為世界觀，已補入共用美術需求與 [A9 提案、裁示、兩張介面稿和互動原型](docs/art-requests/v7-a9-tubi-mascot-icons.md#方向提案兔比漂流宇宙)。已排除抱調色盤與持藍色卡片的參考。
+- 總監採用航行員肖像、冷暖選取狀態與小格選擇／大圖預覽，已看過 Diamond Vault 在 390 與 1440 px 的切片並同意送使用者審議。兩款選項可切換；本地 Chromium 驗過選取、獨立進入及關閉示意視窗時保留選擇。
+- A9 首批通過使用者驗收 0/5。舊熱門造型校樣 `608dcae` 供比對；提案兩張太空場景只用於介面評估。正式串接、四語長名、完整目錄與實機操作留待後續。
+
+**2026-12-14｜派工鐵則**　先讀[固定派工順序與工單](MODULAR_WORKFLOW.md)。總監依第 7 節分派，新增工作歸既有部門，逐項回報百分比與證據。僅更新流程文件，未改產品程式或素材。
+
+## 2026-12-14｜GPT 美術交付：A2～A8
+
+- 分支 `art/v7-a2-a8-20261214` 承接 A1。A2～A8 共 36 份原稿，提交 `fc886d2`、`a88075d`。逐檔像素與試編碼容量在[需求索引所列各單](docs/art-requests/README.md)。
+- 總監已終審 A2～A8 並同意交④收件。採用墨藍與琥珀金；遊戲封面以輪廓區分，第五階徽章重塑冠飾與月桂。已檢查 SVG 拼接、32 px 灰階辨識、點陣裁切與透明邊緣、CTA 試切及各單 WebP 試編碼預算。
+- ④ 收件後正式輸出、補 CTA 缺口金邊並登錄。原稿分支的素材檢查列出 38 份未登錄；此次使用稀疏 checkout，另列出未取出的既有媒體。由②接圖，⑥於 360／390／1440 重驗四語、換膚、互動與實際裁切。尚未發布。
+
+## 2026-12-14｜GPT 美術交付：A1 首頁主視覺
+
+- `art/v7-a1-hero-20261214` 原稿提交：桌機 `e95fd74`、手機 `ed2c343`。[A1 原稿規格、提示詞與自檢](docs/art-requests/v7-a1-home-hero.md)。
+- 總監核可桌機方向與成套交付。依規格裁切後看過桌機 720×405、手機寬 328／360／390；桌機右側與手機上方的文字區無亮金。WebP 試壓為 117,258／62,446 bytes。
+- 待④收件、正式輸出並登錄；②核對桌機取景與手機入口，⑥再查四語套頁及 328 px 的打孔細節。僅在美術分支交付。
+
+## 2026-12-14｜v7 第一輪：統整 v2／v3／v6 的新版面（中央＋部門）
+
+- 工單與視覺語言：`docs/modules/v7-redesign/README.md`（記憶點「午夜鈔紋」：票根、金幣、燙金、guilloché）。
+- ① token／換膚：`v7/site/assets/css/tokens.css`（琥珀、翡翠）、`components.css`、`src/v7/theme.css`；`vite.config.js` 加 v7 entry 與 SVG 內嵌，`scripts/publish.mjs` 加 v7。
+- ②③⑤：`v7/site/{index,hot-games,deposit,account}.html`、`assets/js/site.js`、`assets/js/i18n.js`（zh／en／ko／th）；根目錄 `index.html` 加 v7 入口。示意資料沿用 v6。
+- ④ 美術：subagent 交付 `docs/GPT_TAKEOVER.md`、`docs/art-requests/`（A1–A8，待 GPT 認領）；佔位圖與鈔紋登錄 `ASSET_MANIFEST.json`。
+- `scripts/stage-pages.py` 排除 `vN/source/`（GPT 原稿不進 Pages）。
+- 佔位功能：登入、儲值送出、收藏只寫 localStorage；提款、體育等標「即將開放」；開始遊戲只顯示提示。
+- 自檢：390／1440 截圖四頁、29 項互動腳本 PASS、console 0。
+- ⑥ 獨立驗收三輪：第一輪退回 B1（閘門登入後儲值表單未初始化，製作方造成）、B2（焦點被 dock 蓋住）、B3（泰文 360 頁首爆版）與多項建議 → `e84f5b7a`；第二輪退回空收藏焦點、送出中連按 Esc 關閉確認單、減少動態仍顯示暫停鍵 → `81542718`；第三輪全部 PASS，含四頁 × 390／1440 × 登入／未登入回歸、jade 390。
+- 沒被要求的介面變更：手機頁首精簡版「註冊」僅在泰文且寬度 <640 隱藏（抽屜選單仍有）。
+- 未驗證：Safari／Firefox／實機、讀屏工具、慢網路；jade 1440；en／ko／th 只抽查首頁與頁首。已知小問題：送出中約 900ms 焦點在 body，讀屏聽不到「送出中」。
+- 下一步：GPT 交付 A1–A8 後由 ④ 收件替換佔位；其餘頁面下一輪；是否做 v7 studio 待使用者決定。
+
+## 2026-12-14｜全 repo 共用模塊式開發方式
+
+- 新增 `MODULAR_WORKFLOW.md`（四個 repo 共用：中央、模塊部門、總監、品質複核、四個時期、閘門）；最後一節對照本 repo：沿用 `docs/DEPARTMENTS.md` 六部門。
+- 同日使用者推翻「禁止分派 subagent」：`CLAUDE.md` 鐵則 2、`AGENTS.md`、`docs/DEPARTMENTS.md`、本檔協作規則改為部門可分派 subagent（同時最多 3 個），中央整合、⑥ 獨立重驗。
+- `docs/DEPARTMENTS.md` 補「總監審核與四個時期」；`CLAUDE.md`、`AGENTS.md` 開頭加入口連結。
+- 純文件改動，未跑建置與瀏覽器驗證。
+
+## 2026-12-14｜跨 repo 模組分工開工規則
+
+- 下一個接手對話先讀 [AGENTS.md 的跨 repo 鐵則](AGENTS.md#跨-repo-開發鐵則中央模組分工與交接2026-12-14)與[部門分工](docs/DEPARTMENTS.md#轉盤活動與美術製作)。中央拆單並認領路徑；代表樣先驗，新設計先在原對話預覽，再量產、獨立複核和交接。
+- 規則提交：`cd0738f587f8`。已從預設分支回讀確認同版規則；只更新開工與交接文件，不改程式、玩法、素材或發布設定。下一件工作先寫模組工單。
+
+## 2026-12-07｜Christmas Star 側欄圖示
+
+- 星頂三層樹取代聖誕活動的禮盒／盲盒圖示。v1.5 使用 IMG1152 遮罩，v2 至 v6 保留各版原有圖示渲染方式。已確認八個入口套用相同輪廓，並以 1440px 桌機和 360、390px 手機抽屜實看 v3。
+
+## 2026-12-03｜活動換主題對照與驗收鐵則
+
+- 卡包、盲盒／寶箱、幸運轉盤、生存輪盤統一使用 [美術對照與製作規格](docs/EVENT_THEME_RESKIN.md)。每次「更改主題」先對照現役素材與實際畫面，按順序完成並直接在對話貼預覽；已定條件不重問。
+- 新增開工前、匯出後、套用後三道規格核對。這批只更新文件，沒有改活動、玩法、素材或正式入口；甜點王國外包裝背面維持原版。
+
+
+更新日期：2026-12-01（Asia/Taipei）。適用本 repo 與同組專案協作；專案規則以 CLAUDE.md、AGENTS.md 與使用者最新指示為準。
+
+## 開始前必讀
+
+1. 先讀根目錄 `AGENTS.md`、`CLAUDE.md`，再讀本文件；素材工作另讀 [統一素材標準](docs/ASSET_STANDARD.md)、[用途清單](docs/ASSETS.md) 與根目錄 `ASSET_MANIFEST.json`。
+2. 執行 `git status --short`、`git branch --show-current`、`git log -5 --oneline` 並核對遠端。先檢視未提交差異，不能把其他人的修改當成廢檔。
+3. 依任務閱讀實際程式和相關子目錄規則；此交接是狀態快照，不取代 Git、設定或使用者的新指示。
+
+## 跨 repo 導覽
+
+| Repo | 用途 | 目前預設工作分支（2026-11-20 快照） | 交接文件 |
+|---|---|---|---|
+| cms_system | 多版本 CMS 預覽與四款活動 | `main` | [接手說明](https://github.com/mootech-asia/cms_system/blob/main/HANDOFF.md) |
+| mootech_website | MOOTECH 官網 A～E、中英文及品牌來源 | `claude/inspiring-hypatia-rpjq0j` | [接手說明](https://github.com/mootech-asia/mootech_website/blob/claude/inspiring-hypatia-rpjq0j/HANDOFF.md) |
+| bo_system | 第三方支付後台介面原型 | `claude/web-deployment-url-yvya4o` | [接手說明](https://github.com/mootech-asia/bo_system/blob/claude/web-deployment-url-yvya4o/HANDOFF.md) |
+| Informatica-Administrator | Node 監控入口與設計交付頁 | `main` | [接手說明](https://github.com/mootech-asia/Informatica-Administrator/blob/main/HANDOFF.md) |
+
+接手時重新查 `gh repo view mootech-asia/<repo> --json defaultBranchRef`；不可假設四個 repo 都以 main 作為預設分支或有相同部署設定。
+
+## Codex／Claude 協作規則
+
+- 使用者的新指示優先；依 repo 的現有授權工作，不把另一個 repo 的發布授權或技術選型直接套過來。
+- 同一 repo 同時作業時，各用獨立 worktree／工作分支並約定負責檔案；若共用 main，必須串行提交。不得同時改同一份 manifest、共用引擎或 lockfile。
+- 開工先說明本次範圍；提交前重新查看遠端與本機差異，只提交本次工作。遠端前進時先整合並重驗相關項目，不強制推送、不改寫別人的已發布提交。
+- 不使用 reset／clean 或刪檔清空他人的工作；遇到不明修改先保留，透過 Git 差異判斷來源。部門可依 CLAUDE.md 鐵則 2 分派 subagent（同時最多 3 個，各用獨立 worktree），由中央整合與重驗。
+- 不修改 GitHub 環境保護、部署允許分支或審核條件來繞過發布失敗；記錄阻塞與原始錯誤。
+- 不提交密碼、token、實際使用者資料或產生的資料庫。技術註解只記必要限制，工作歷程寫交接紀錄或 commit。
+
+## 共用素材維護
+
+- 正式素材按 images／music／sounds／effects／3d 分類；有實檔時才加 videos、fonts。新檔採專案或活動前綴＋分類編號，原稿與正式檔分離。
+- `pathPolicy: contract` 是已登錄的公開／動態／品牌相容路徑，並不表示那些檔案已改成新檔名；先追引用再決定是否搬移，不複製一份圖只為了湊命名。
+- manifest 是登錄來源，`docs/ASSETS.md` 是產生的清單。改素材時先驗尺寸、透明、動畫、UV／音量，再更新指紋及規格；`catalog` 不會替你自動驗收新圖或補算交付指紋。
+- 同玩法換圖必須維持畫布、錨點、比例、UV、動畫時間；色票另調 CSS。更改骨架、輪廓或玩法需要工程配合。
+- 四個 repo 的 `docs/ASSET_STANDARD.md`、`tools/assets.py`、`.github/workflows/asset-standard.yml` 目前內容一致。若改共用標準或 checker，需同步四份並在各 repo 驗證；單一專案細節留在自己的交接文件。
+
+```bash
+python3 tools/assets.py check
+# 只有登錄資料變更時才重新產生清單：
+python3 tools/assets.py catalog
+# 新功能需要製作清單時：
+python3 tools/assets.py brief --name feature_name
+```
+
+## 每次工作結束的交接要求
+
+每次工作結束都更新本 repo `HANDOFF.md` 的「工作紀錄／下一步」，並同步必要的 README／入口連結；跨 repo 修改則更新各受影響 repo。記錄能由 Git、CI 或實際操作證實的事，不以聊天記憶當證據。
+
+- 寫明做了什麼、改動檔案／功能、程式基準提交、目前分支、測試指令與結果、部署 run／失敗原因。
+- 區分已完成、進行中、阻塞、未驗證與下一個可執行步驟；CI 素材檢查通過不等於業務、視覺或實機已驗收。
+- 文件不放容器專屬暫存路徑或秘密。只有文件／規則變更時檢查差異與連結，不因此跑全站建置或瀏覽器；runtime 素材改動才按影響範圍做畫面及功能回歸。
+
+交接紀錄格式：
+
+```text
+日期／負責者：
+任務與狀態：已完成／進行中／阻塞
+工作分支／程式提交：
+修改範圍：
+驗證指令與結果／CI 證據：
+發布狀態／阻塞原因：
+未驗證與下一步：
+```
+
+## 本 repo 結構與修改範圍
+
+- `v1.5`～`v6`：各版本前台／設計後台，保留各自發布根目錄。框架、Tailwind、手寫 CSS 的例外以 CLAUDE.md 為準，不因整理素材而轉框架。
+- `event/`：Lucky Wheel、Survival Spin、Card Pack、Blind Box 四款活動。完整入口與素材清單見 [活動總覽](event/README.md)。
+- 卡包／寶箱共用 `event/shared/unbox-3d/`；兩個轉盤目前各有自己的 wheel.js，改共同行為需同步回歸兩款。
+- event 有獨立 `event/ASSET_MANIFEST.json`，repo 層級 checker 委派給 `scripts/event-assets.py check`；不要在兩份 manifest 重複登錄同一活動素材。
+- 改活動前讀 `.claude/skills/event-workflow/SKILL.md`；新活動從 [玩法範本](event/_template/README.md) 建立完整槽位，不複製舊主題素材當成新交付。
+
+## 活動行為與待辦界線
+
+- 兩款轉盤支援剩餘次數上限 10 的自動連轉、Skip、結果彙總；獎項底圖預載／解碼完成再顯示，載入失敗有備用面板，等待期間不可重複扣次數。
+- 卡包／寶箱保留選擇、開啟、揭曉流程；角色、粒子、3D、操作位置與減少動態規格依現行程式及 CLAUDE.md，不重畫版面配合換圖。
+- 獎項、次數與紀錄仍有 mock；正式後端需依 store.js 的 `EVENT_CONTENT`／`EVENT_RESOLVE` 介面接入，後端處理資格、扣次數與冪等，不能把 localStorage 當成正式交易憑據。
+- 美術人工審核仍以各活動 DELIVERY_CHECKLIST.md 為準，不能把路徑檢查通過當成品牌終審；新角色動畫依 CLAUDE.md 的 12fps／24 幀新規格，不強制把舊素材改速充數。
+
+## 本機與相關驗證
+
+```bash
+python3 -m http.server 8900
+# 另一個 terminal，依修改範圍選擇：
+python3 tools/assets.py check
+python3 scripts/event-assets.py check
+node scripts/check-event-structure.cjs
+python3 scripts/test_event_assets.py
+CHECK_BASE=http://127.0.0.1:8900 node scripts/verify-wheel-auto.cjs
+CHECK_BASE=http://127.0.0.1:8900 node scripts/verify-wheel-result-art.cjs
+```
+
+Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽器路徑／環境變數為準。Tailwind 原始碼改動才執行 npm run build；相關發布驗證依 CLAUDE.md 的 pre-report 規則。其他互動回歸腳本位於 scripts/，不用因純文件修改無差別全跑。
+
+## 發布與下一步
+
+- 本 repo 依既有授權推 origin/main；發布流程 `.github/workflows/deploy-pages.yml`，素材檢查 `asset-standard.yml`。
+- 原稿不加入活動首屏；Pages staging 由 `scripts/stage-pages.py` 控制，改路徑要一起查 staging、metadata 與嵌入頁。
+- 下一步由實際需求決定：新主題先開完整素材清單；接後台前確認冪等與失敗回復；不要順手刪除有用途的舊路徑契約。
+
+## 工作紀錄／下一步
+
+**2026-12-14｜部門技能前查**　先讀[共同工單與技能檢查](MODULAR_WORKFLOW.md#skill-check)，再按第 7 節選用本案指引。中央統籌、文件維護與品質複核依序處理。此次只整理開工入口和分工文件，依現有規格核對差異、連結、技能對應及工單欄位，未變更程式、素材或發布設定，未做產品實機驗收。下一張工單從技能前查開始。基準 `main@41de5585ab`，本次文件提交見本檔 Git 紀錄。
+
+- 2026-11-23：前台各版本新增「商城」（盲盒購買頁）＋左側選單入口。分支 `claude/hopeful-galileo-kxt06l`，並已推 `main`。
+  - 範圍：v1.5／v2／v3／v4／v5／v6 的 `site/` 皆新增 `mall.html` 與左側 menu 的 Mall 項目；v2 另補 `site-mobile/mall.html`＋手機選單（v2 site/ 會把手機 UA 轉址到 site-mobile，故需對應頁）。v3 site/ 無手機轉址（響應式），v4/v5/v6 無 site-mobile，故不另做。
+  - 每版依自身設計系統與 token 製作：v2（win100 MEMBER_NAV＋data.js i18n）、v4 金／v5 橘（site.js MEMBER_NAV＋i18n.js，data-i18n）、v6（每頁烘焙 v6-sidebar 連結＋i18n.js）、v3（新 `assets/css/mall.css` 用 v3 token＋每頁 sb-item＋巢狀 t.nav.* i18n）、v1.5（JS user-sidebar Event 群組＋pointmall.svg＋扁平 nav.* i18n）。
+  - 商城內容一致：剩餘抽獎次數／紅利餘額／我的獎勵摘要＋四款盲盒（單抽/十連/超值/VIP，含單價、每日上限、高數量額外獎勵標籤、購買鍵連到既有抽獎頁 blind-box.html）。新字串四語（部分版本 zh/ko/en）翻譯齊備，預設英文介面無中文殘留。
+  - 驗證：`npm run build` 重建各版 tailwind.css 並提交；`scripts/pre-report-check.sh` PASS（工作樹乾淨、HEAD 在 origin/main、建置無差異）；`tools/assets.py check` PASS；Playwright 無頭逐版截圖目視（桌機 1440 六版＋v2 手機 390），側欄入口到位、主題一致、console 無新增實質錯誤（file:// 下的 img CORS 非實站問題）。
+  - 發布：commit cf36ab9／b2c3fbb／933d926 已上 `main`；`Deploy GitHub Pages` 最新 run [45106603696](https://github.com/mootech-asia/cms_system/actions/runs/45106603696) 結論 success。正式站各版 `.../vN/site/mall.html`。
+  - 未驗證／下一步：購買鍵目前連到既有 blind-box 抽獎頁（原型連動，非真實下單）；數字為佔位；v3 site-mobile 既有頁未加 Mall（v3 以響應式 site/ 服務手機，站內其他活動頁同樣僅存在於 site-mobile 直接網址）；完整「購買確認→多連抽動畫→我的獎勵報表」流程未做。
+- 2026-11-20：素材整理基準 [commit 0483d8e](https://github.com/mootech-asia/cms_system/commit/0483d8e2a0a2f7925aa2181b57aa09b33b91fb6d)；分支 `main`。這是程式／素材基準，不是本文件未來的最新版本號。
+- 本 repo 層級登錄 1192 項素材；[素材 CI](https://github.com/mootech-asia/cms_system/actions/runs/44700770566) 已通過。 event 子清單另行管理，不重複計入上述數量。
+- 已完成：跨 repo 標準、用途清單、缺檔／編號／指紋檢查與協作入口。現有 contract 路徑仍保留，沒有宣稱所有舊檔都已改名。
+- 本次交接補齊：本文件、Claude 閱讀入口及每次完工更新交接的規則；本次僅修改文件，不改 runtime 或部署保護設定。
+- 前一輪有相關手機／桌機與語系操作驗證；本次未重新跑 UI／實機或後端驗收。接手改 runtime 時依上述指令與影響範圍重測，不把舊結果當成新驗收。
+- 2026-11-21／Claude：新增本週 Figma 修改單與交接包 `docs/handover/figma-changes-20261121-week.md`、`figma-handover-20261121-week.zip`（依 main `9d1bd00` 截圖：四款活動 390 寬 en、v3／v6 選單、v6 手機兩張新頁）。純文件，未改 runtime；v1.5／v2／v4／v5 選單入口未截圖。
+- 2026-12-01／Claude：ui-craft 技能新增第十五層（現代 CSS 動效與文字，來源 GoogleChrome/modern-web-guidance）與第十六層（活動頁 UI 美術，來源遊戲 UI 業界資料），新檔 `references/modern-css-motion.md`、`references/game-ui-art.md`。純技能文件，未改 runtime、未跑 UI 驗證。
+- 2026-12-01／Claude：ui-craft 技能新增第十七層（操縱性設計紅線）、第十八層（負責任博弈 UX 信號），新檔 `references/dark-patterns.md`、`references/responsible-play.md`，`systems.md` 補 OKLCH 色階法（`49d4286`）；與上一條並行衝突，合併時保留對方第十五／十六層、本條改為第十七／十八層、來源 20–23（`7ae749a`）。純技能文件，未改 runtime。
+- 2026-12-08／Claude：ui-craft 技能新增第十九層（原生元件模式：dialog／輪播／tab／toast／下拉，來源 GoogleChrome/modern-web-guidance）與第二十層（狀態色 OKLCH 推導＋WCAG 3／APCA 現況），新檔 `references/native-components.md`、`references/color-derivation.md`，來源 24–25；色彩推導配合 `systems.md` 既有「CSS 不混用 oklch()」決定。純技能文件，未改 runtime、未跑 UI 驗證。
+- 2026-12-09／Claude：依使用者提供的 10 個設計資源站，ui-craft 新增第二十一層與 `references/inspiration-sources.md`（各站定位、授權查證、React 效果翻譯規則、Magic UI 效果對照、three.js 手冊效能做法），`three-d.md` 補交叉連結，來源 26。純技能文件，未改 runtime、未跑 UI 驗證；Shadertoy 條款頁容器內被 Cloudflare 擋，預設授權取自第三方整理。
+- 2026-12-14／Claude：ui-craft 新增第二十三層（素材交付、執行效能與圖示，來源 32：GoogleChrome/modern-web-guidance 效能／圖示指南），新檔 `references/asset-runtime-performance.md`。純技能文件，未改 runtime、未跑 UI 驗證。
+- 2026-12-14／Claude：CLAUDE.md 新增鐵則 4「中央核心＋部門分工」，細節 `docs/DEPARTMENTS.md`（中央＋①設計系統②版面頁面③互動動效④美術⑤內容多語⑥品質驗收），並同步到 mootech_website、bo_system、Informatica-Administrator（各 repo `docs/DEPARTMENTS.md`＋CLAUDE.md／AGENTS.md）。純規則文件。下一步：依此分工統整 v2／v3／v6 設計新版面、建立 GPT 美術交接檔（等使用者確認範圍）。
+- 2026-12-01／Claude：用第十七／十八層對既有頁面做唯讀稽核（未改程式，待使用者決定是否修改）：(1) v4／v5／v6 `deposit.html` 首存加碼 50% 單選框預設 `checked`，選擇處未揭露流水條件，但提款與紀錄頁有「打碼量未達標」限制；v3 兩選項皆未預設、v1.5／v2 未找到此區塊。(2) `event/20261118_card_pack/index.html` 未宣告 `EVENT_CONTENT`，`store.js` 會無聲退回 `config.js` mock，跑馬燈顯示 6 筆假得獎紀錄；接後台時需確保正式環境不顯示 mock 名單。(3) v6 `withdrawal.html` 送出後直接跳「提款成功」，無金額／手續費確認步驟，標題「成功」與內文「申請已送出」不一致。(4) v6 全站未找到限額／自我排除等安全博弈工具，屬業務決策，未自行新增。站台頁尾註明為介面示範、不涉真實投注。
+- 2026-12-09／Claude：與另一個工作階段（7b6a237，第二十一層＋`references/inspiration-sources.md`）撞上同一份 10 站清單。合併時保留對方的編號與內容（來源 26、第二十一層、Shadertoy 授權說明），我這邊重複的 Shadertoy 授權條目與 `three-d.md` 第 6 條已刪除。只多留一項：來源 27 Awwwards 評審四面向（設計／可用性／創意／內容），放在「驗收時的自我檢查」的四面向檢視條，只當提問清單、不打分、不引用權重百分比（官方頁直接抓取失敗，只有搜尋摘要，權重未核實）。另修正第一層 F 型掃視的來源引用編號（原寫第 21 項，應為第 23 項）。只改文件，未跑站台測試；`references/` 連結檢查無缺檔。未驗證：Awwwards 權重原文；10 站中 godly.website 我這邊未獨立查證，採對方 inspiration-sources.md 的說法。
+- 2026-12-13／Claude：使用者說「更新設計能力」，沿用上次決定只更新 cms_system 的 ui-craft（populove 不動）。先 grep 技能找出四個沒覆蓋的缺口，再抓官方原文核實後新增第二十二層與來源 28~31：①`references/mobile-viewport.md`（新檔）：svh／lvh／dvh 選用、`env(safe-area-inset-*)` 與 `viewport-fit=cover` 成對、虛擬鍵盤與固定底部列；②`i18n-layout.md` 末段：lang、`text-autospace`（MDN 標 Baseline 2025）、`text-spacing-trim`（Limited）、`word-break: keep-all`、泰文行高；③`aria-patterns.md` 末段：WCAG 2.2 的 2.5.7／2.4.11／2.5.8／3.3.8／3.3.7／3.2.6；④`game-ui-art.md` 末段：活動音效重用 `sound.js`、WCAG 1.4.2。稽核發現（未改任何站台檔，等使用者決定）：a) v2／v4／v5／v6 `site` 的 HTML 用了 `env(safe-area-inset-bottom)`（12／25／25／32 頁）但 viewport meta 都沒有 `viewport-fit=cover`，只有 `v2/site-mobile` 26 頁成對，推論這些 env() 補償為 0、未實機驗證；b) v2~v6 `site/*.html` 共 62 個 password input、0 個有 `autocomplete`（v2 3、v3 34、v4 15、v5 5、v6 5）。未驗證：以上兩項沒在實機或瀏覽器操作；泰文行高 ≥1.6 為論壇經驗值；`keep-all` 對中文的影響依 MDN 定義推得、未實測；WCAG 2.4.11 在本 repo 固定底部列的實際遮擋未測。只改技能與文件，未跑站台測試。
+- 2026-12-15／Claude：使用者說「升級一下能力」，沿用只更新 cms_system 的 ui-craft。新增第二十四層與來源 33~35（讀 MDN 原文核實，泰文佛曆為 Node 實跑）：`references/clipboard-feedback.md`（新檔）、`i18n-layout.md` 末段（Intl＋站台語系）、`aria-patterns.md` 末段（焦點框、forced-colors）。稽核發現（未改任何站台檔，等使用者決定）：a) v2～v6 `site*/assets/js` 共 15 處 `clipboard.writeText`（v2 6、v3 3、v4 2、v5 2、v6 2）都不檢查結果、成功文字無條件顯示，含 v6 `site.js:1187` 儲值轉帳資訊複製；`event/shared/unbox-3d/js/share.js` 是正確範本；b) `.listing-search input { outline: 0 }` 且全 CSS 無 `:focus-within`，v4 7 頁、v5 13 頁、v6 13 頁的搜尋輸入框沒有可見焦點樣式（讀 CSS 判斷，未在瀏覽器實測）；c) v6 `site.js:1667,1746` 寫死 `toLocaleString('en-US')`，是否刻意不明。未驗證：複製失敗情境（HTTP、權限拒絕）、焦點樣式實際畫面、其他版本的 `.listing-search` 是否同樣無替代焦點。只改技能與文件，未跑站台測試。
+- 2026-12-01／Claude：四款活動（blind_box、card_pack、lucky_wheel、survival_spin）`assets/js/config.js` 的活動規則改為使用者指定的 3 條（en 原文；第 1 條依玩法改為 open boxes／open card packs／spin the wheel；ko／th／zh 由 Claude 翻譯）。驗證：本機 Playwright 390 寬 en／ko／th 讀取 `#rulesList` 內容正確、console 0 錯誤，目視 card_pack th、survival_spin en 截圖未跑版；zh（預覽語系）、桌機寬度、CMS 嵌入未驗證。
+- 2026-12-01／Claude：v3 商城紀錄。`v3/site/mall.html` 移除「紅利餘額」卡，「我的獎勵／查看紀錄與報表」改為「查看紀錄／查看抽獎紀錄」並連到新頁 `mall-record.html#draw`；新頁「商城紀錄」沿用提款紀錄版面（返回、日期篩選、rec-table），以既有 `cv-tabs` 做「購買紀錄（購買時間到秒／訂單號碼／金額）」「抽獎紀錄（抽獎時間到分／獎項）」兩分頁；v3/site 全部 30 頁側欄在「儲值紀錄」下加「商城紀錄」；studio 頁面清單同步。新 i18n key（mallRecordsLabel、mallViewDrawRecords、Mall/Purchase/Draw Record）四語，未改舊 key，避免影響共用 i18n 的 v3/site-mobile。資料為佔位假資料；日期「確認」鍵與其他紀錄頁一樣未接篩選。v3/site-mobile 未改。
+- 2026-12-01／Claude：四款活動 `index.html` 的分享按鈕 `#btnShare` 加 `hidden`（`2df9ebf`，合併 main 後 `3a87fdd` 推上 main，Deploy GitHub Pages success）。分享 sheet 與 share.js 保留，移除 `hidden` 即可恢復；音效按鈕位置不變（頂 8px、右 16px、36×36）。驗證：正式站 Playwright 四款活動 × 獨立頁／v3 嵌入頁 × 390／1440 寬，`#btnShare` 皆不可見，card_pack 截圖目視確認；其他版本（v1.5／v2／v4–v6）嵌入頁未逐一驗證。使用者曾提出「商城購買次數要跟 event 次數連動」，後已取消，未實作。
+
+- 2026-12-01／Codex：四款 event 新增商城購買導引 `#btnShop`（舞台後、規則前），支援三語、當前 CMS 版本導向及 `EVENT_CONFIG.shopUrl` 正式商城覆寫。共用邏輯在 event/shared/event-runtime.js；保留原舞台、Auto／Skip、音效與已隱藏分享按鈕的位置。詳見 event/README.md「商城購買入口」。
+  - 驗證腳本：`CHECK_BASE=http://127.0.0.1:8900 node scripts/verify-event-shop.cjs`；三語 × 360／390／1440 × 四款獨立頁、v1.5/site、v2/site、v2/site-mobile、v3/site、v3/site-mobile、v4/site、v5/site、v6/site 的四款實際嵌入頁、零次數／鍵盤／不安全網址回退／自訂商城／studio 預覽。
+  - 範圍：僅前往商城，不連動購買與活動次數，保留先前取消決定。必要清理：目前 HEAD 的 lucky_wheel config 已將內部 zh 主標指向英文圖，舊 IMG032 中文 SVG 未被引用且會阻擋資源檢查，移除舊檔與登錄；其他素材編號不重排。
+  - 未驗證：實體手機、正式付款與後端發放次數；導引不代表金流／次數串接完成。發布提交與 workflow 結論以本次 Git／Actions 紀錄為準。
+- 2026-12-01／Claude：v3/site-mobile 同步商城紀錄：mall.html 移除紅利餘額卡、改「查看紀錄／查看抽獎紀錄」連到 `mall-record.html#draw`；新 `site-mobile/mall-record.html`（同 site 版內容）；30 頁側欄在儲值紀錄下加「商城紀錄」。移除已無任何頁面引用的舊 i18n key（mallBonusBal、mallMyRewards、mallViewRecords）。驗證：Playwright site-mobile 360／390、site 1440，四語系點卡片→商城紀錄抽獎分頁、切購買分頁欄位、側欄位置、表格無橫向溢出、console 0 錯誤。
+- 2026-12-01／Claude：v3 site／site-mobile 商城標題旁加「獎項清單」按鈕，點開以既有 `.modal sm`（showDialog，Esc／關閉鈕／點背景可關）列出盲盒活動獎項：資料直接讀 `event/20261118_blind_box/assets/js/config.js` 的 defaultContent.prizes（排除空獎），顯示圖示、名稱（依語系）與文字稀有度標籤。後台若改以 EVENT_CONTENT 提供獎項，此彈窗仍只讀 mock，需再接。10 頁 site.js 版本參數改為 `?v=20261201-mall1`。驗證：Playwright site 1440、site-mobile 360／390 四語系、white skin，圖示載入、console 0 錯誤。
+
+
+- 2026-12-01／Codex：修正上一版商城入口需向下捲動的問題，四款 `#btnShop` 改放頂端工具列（取代上一筆「舞台後、規則前」的位置），使用購物車與短文案、完整 aria-label／title；維持 44px 點擊高度及主題背景原比例。音訊設定未更動，商城導向與購買／活動次數不連動的規則保持不變。
+  - 驗證：`CHECK_BASE=http://127.0.0.1:8900 node scripts/verify-event-shop.cjs`，新增 320×568／360×640／390×844／1440×900 三語首屏可見、未捲動、中心點未遮擋、與語系／音效／主要操作不重疊；八種 CMS 前台以 390×640 實際內嵌四款活動並點擊商城。完整導向／零次數／鍵盤／自訂網址／studio 測試沿用。
+  - 未驗證：實體裝置與正式金流／發放次數；發布版本與結果見對應 Git commit／Actions。後續改版須維持首屏可見，不能再把唯一商城入口放到規則區。
+
+- 2026-12-01／Claude：修正獎項清單彈窗顯示 `t.nav.mallPrizeTitle` 等 key 字串（上一輪造成：只更新 site.js 版本參數，i18n.js 無版本參數，瀏覽器以新 site.js 配舊 i18n.js；且 `tr(path, null)` 找不到時回傳 key）。修正：`tr` 明確傳 null 時回 null，applyI18n 保留 HTML 內建文字；彈窗文字改以 tr 加英文後備；v3 site／site-mobile 62 頁的 i18n.js、i18n-member.js、site.js 統一加 `?v=20261201-mall2`，studio 的 i18n.js 同步。驗證：以攔截方式餵舊版 i18n.js 重現，修正後無 key 字串；site／site-mobile 全 31 頁 en／zh 無 key 殘留、無 JS 錯誤。
+
+- 2026-12-01／Codex：依最新截圖與使用者明確選擇「依箭頭位置為準」，四款商城入口移至主要操作下方、跑馬燈上方，顯示完整購買文案。此決定取代上一筆頂端／首屏要求，短螢幕允許捲動至操作區。音量在獨立頁及內嵌頁一律靠最右；以 `margin-inline-start:auto` 修正語系列隱藏後音量跑到左側的情況，圖示大小及切換音效功能不變。
+  - 驗證：`scripts/verify-event-shop.cjs` 檢查四款三語 320／360／390／1440 的操作→商城→跑馬燈順序、音量靠右與商城導向，並涵蓋八種 CMS 前台內嵌、零次數、鍵盤、自訂／不安全網址與 studio 預覽。按鈕繼續共用主題素材，不更動音訊檔或恢復已取消的購買次數連動。
+  - 未驗證：實體裝置、正式金流及後端發放次數。後續版面以本筆最新確認為準，不將商城入口自行放回工具列。
+
+- 2026-12-01／Codex：修正兔腳壓住商城按鈕的前後層級；`.ev-shop` 建立 z-index:2 的操作層，位於角色 z-index:1 前方。只改疊層，不移動／縮放角色或按鈕，不更動 Skip 灰態、音訊或商城導向。共用按鈕樣式版本碼同步四款入口。驗證兩款轉盤的實際截圖與商城點擊、資源檢查；實體裝置未驗證。
+- 2026-12-01／Claude：v3 商城（site／site-mobile 共用 i18n）移除活動名稱「盲盒」：副標、區塊標題「抽獎方案」、四個方案名稱「抽獎 x1（單抽）…VIP 限定抽獎 x50」、獎項清單標題「獎項清單」，四語同步，HTML 內建中文同步；i18n.js 版本參數升為 `?v=20261201-mall3`。獎項清單資料仍讀盲盒活動 config（只是不再顯示活動名稱）。v1.5／v2／v4～v6 的商城未改。驗證：Playwright site 1440、site-mobile 390 四語系頁面與彈窗無「盲盒／Blind Box／블라인드／กล่องสุ่ม」、console 0 錯誤。
+
+- 2026-12-02／Codex（台北時間）：商城商品卡的通用禮物圖示改為宇宙卡包宣傳圖，按單包／多包扇形／成套／VIP 收藏盒區分四方案。此次按「卡包四方案、所有版本同步」製作，未收到改為四款 event 各一張的選擇回覆。v1.5/site、v2/site、v2/site-mobile、v3/site、v3/site-mobile、v4/site、v5/site、v6/site 八個入口直接共用 event/20261118_card_pack/assets/images/mall 的 IMG025–028；3:2 全圖顯示，不拉伸／裁切，原徽章保留。此輪只換商品美術，不變更各版既有方案文字、價格、額外獎勵、購買導向或次數連動。
+  - 母稿 card_pack_SRC004_mall-products.png（1536×1024／2×2）保留於 source/images，正式單圖 768×512 WebP 約 92–114 KiB，四張合計約 420 KiB（母稿約 2.9 MiB）；頁面 lazy/decode async，活動 config 的 mallProducts 僅作素材槽位，不加入舞台圖片預載。可換主題規格及分割順序見 docs/GPT_ASSET_BRIEF.md；登錄與 catalog 同步。
+  - 驗證：八入口各 390／1440 寬，四張解碼成功、3:2 比例、無橫向溢出、無 pageerror，親檢桌面／手機整頁截圖；npm run build、tools/assets.py check、diff --check 通過。Chromium 模擬 390×844、CPU6x、1.6Mbps／150ms、冷快取：v3/site 進站至四張圖捲入並解碼 10.062 秒、TaskDuration 1.967 秒（包含整站載入，不是單獨圖檔耗時）。未驗證實體裝置、所有語系／skin、付款與後端；圖片不含動態文字。
+- 2026-12-01／Claude：商城改動同步到全部 CMS 版本（v1.5、v2 site／site-mobile、v4、v5、v6；v3 先前已完成）。各版內容：移除紅利餘額卡、「查看紀錄／查看抽獎紀錄」卡連 `mall-record.html#draw`、側欄（v2 手機版為選單抽屜）在儲值紀錄下加「商城紀錄」、新增商城紀錄頁（購買紀錄：購買時間到秒／訂單號碼／金額；抽獎紀錄：抽獎時間到分／獎項；兩分頁、#draw 開抽獎分頁）、商城標題旁「獎項清單」彈窗（讀盲盒 config、排除空獎、文字稀有度）、文案移除「盲盒」。各版沿用自己的元件：v4～v6 openPayModal＋MEMBER_NAV／v6 烘焙側欄、v2 mf-modal＋MEMBER_NAV＋SWEEP_PAIRS、v2 手機版卡片列表＋抽屜模板、v1.5 客服彈窗外框＋USER_SIDEBAR_GROUPS＋WIN15_PAGE_INIT。v1.5 只有 zh／ko／en。各版 i18n／site／data 腳本加 `?v=20261201-mall3`。CLAUDE.md 新增回報規則 20（CMS 修改預設同步所有版本）。驗證：Playwright 各版 mall／mall-record 四語系（v1.5 三語）桌機 1440、手機 360／390：卡片、#draw 跳轉、分頁切換、側欄位置與反白、彈窗 6 項含圖示、可關閉、稀有度標籤未被浮動客服遮擋；全站 v1.5～v6 site／site-mobile 每頁 en／zh 無 JS 錯誤、無 key 殘留。既有問題（非本次）：v1.5 中文頁 NanumGothic 字型 404（origin/main 的 tailwind.css 已含 /assets/ 絕對路徑）；v2 其他會員彈窗（mf-modal）在手機寬度會被浮動客服列遮住。
+
+- 2026-12-01／Codex：依補充「不只卡包，4 個 event 都要做」，補齊寶箱、Lucky Wheel、Survival Spin 各四方案宣傳圖，共四主題／16 張。商城八入口（v1.5/site、v2/site、v2/site-mobile、v3/site、v3/site-mobile、v4/site、v5/site、v6/site）共用活動選項與四個商品槽；各自的 config.mallProducts 是唯一圖路徑來源。新增編號：blind_box IMG027–030／SRC008、lucky_wheel IMG035–038／SRC008、survival_spin IMG033–036／SRC007；母稿 2×2、正式 768×512 WebP、完整 3:2 顯示。主題材質分別為紫金星雲卡包、金雕寶箱／神燈、紅絨金邊轉盤券、粉紅深綠競技場券。
+  - shared/mall-products.js 串行載入／快取選中 config，並同步圖片、主題標題、獎項清單來源、前往活動連結；快速切換以 request 序號避免過期回應覆蓋。載入時停用獎項清單（含 v1.5 兩個響應式按鈕），失敗保留原主題並可重試；語系依 html lang 同步 en／ko／th／zh。HTML 無預設圖片 src，僅選中主題才設定四張 lazy 圖，避免從 event 直達時先下載卡包。四款 Shop 帶 event 參數直達對應主題，自訂 shopUrl 不覆寫。此輪取代上一筆只做卡包／固定讀寶箱獎項及購買導向的狀態；價格、方案、獎勵文字仍沿用 CMS 原資料，購買依然是前往活動的原型，未接下單／次數。
+  - 驗證：八入口 × 四主題 × 390／1440，64 組圖片解碼／獎項內容與圖示／關閉／目的連結／無橫向溢出／pageerror 檢查通過；補驗最終 HTML 槽位後八入口兩寬共16組圖片載入。v3 實際點擊四款購買進入對應活動、四活動 Shop 實際進商城選中對應主題；v3 四語 selector、拒絕 config 請求→重試、快速交錯切換通過。v4–v6 彈窗沿用既有關閉鈕（沒有新增 Esc 行為）。親檢四主題桌面及 v3／v1.5 手機實際截圖；npm build、資源及活動結構檢查、diff check 通過。模擬 Chromium390×844／CPU6x／1.6Mbps／150ms 冷快取：v3 四圖捲入解碼9.949秒、TaskDuration1.683秒，含整站；未選主題不預載圖片。
+  - 未驗證：實體手機、全 skin／全頁語系回歸、真實付款及後端發放。共用程式及換圖契約見 event/README.md「四款商城主題商品圖」。發布版本與工作流以本次 Git／Actions 為準。
+- 2026-12-01／Claude：「商城增加不同 event 頁籤」與 Codex 的 6eafc21（shared/mall-products.js，四活動主題商品）同時進行；main 已有 Codex 版本，故不合併我這輪的重複實作（本機留存未推送的 backup/mall-event-tabs-local，可捨棄），只補一個 Codex 版本上重現的問題：七份獎項清單彈窗（v1.5、v2 site、v2 site-mobile mobile.js、v3、v4、v5、v6）對兩個轉盤把全部獎項標成「普通」且列出「再轉一次」（isLose）。改為排除 isLose、沒有 rarity 不顯示標籤；site.js／mobile.js 版本參數 `?v=20261201-mall4`。驗證：8 入口 × card_pack／lucky_wheel／survival_spin 開獎項清單：卡包 6 項四種稀有度不變、兩轉盤 6 項無標籤無「再轉一次」；全站 v1.5～v6 每頁 en／zh 無錯誤。
+- 2026-12-01／Claude：商城活動切換按鈕改依各版風格。`event/shared/mall-products.js` 讀 script 標籤的 data-selector-class／data-button-class（未指定沿用 mall-products.css 共用樣式），選中時同步加 active／is-active，並在可橫向捲動時把選中項捲入可見範圍。各版：v1.5 白底＋g-action 漸層、v2／v2 手機 surface＋g-primary、v3／v3 手機 cv-tabs／cv-tab、v4 金色漸層、v5／v6 accent 漸層；桌機四欄、手機兩欄（v3 手機為可捲動列）。mall-products 版本參數 `?v=20261201-styled2`。驗證：8 入口計算樣式（選中為漸層、未選中為各版底色、無共用 class）、截圖桌機 6 版／手機 4 版、8 入口逐一點四活動選中狀態與商品圖載入、無橫向溢出、無 JS 錯誤。
+
+- 2026-12-02／Codex：新增獨立活動 `event/20261202_sweet_kingdom/`（Sweet Kingdom Drop 彩虹慶典），以 `20261118_card_pack` 為玩法基準；原活動與 CMS 各版本入口未替換。
+  - 美術：使用者已認可公主／騎士與糖果品牌概念；依使用者退回修正 Logo 僅佔原主標槽、包面原生 2:3 滿版，不再補色邊或加副標框。`docs/SPEC_LOCK.json` 鎖定原 manifest 尺寸與透明規格，`scripts/check-sweet-specs.py` 獨立比對 43 個繼承圖片槽，並鎖原相機／sceneScale。新實際頁面仍待使用者視覺驗收，功能 PASS 不等於品牌終審。
+  - 聲音：使用者 Drive 24 個 WAV 原樣分類保留，8 個網頁音檔覆蓋背景／選包／翻卡／稀有揭曉等事件；撕包依最新指示恢復共用原 `card_pack_SFX012_tear.wav`。完整路徑、原檔 SHA256 與事件對照在新活動 `docs/AUDIO_MAP.json`。
+  - 驗證：`tools/assets.py check`、`scripts/event-assets.py check`、`node scripts/check-event-structure.cjs`、`python3 scripts/test_event_assets.py`、`python3 scripts/check-sweet-specs.py` PASS；`npm run build` PASS 且 Tailwind 輸出未變。`CHECK_BASE=http://127.0.0.1:3000 node scripts/verify-sweet-kingdom.cjs` PASS：en／ko／th × 360／390／1440；3 組與原活動座標比對；單包、十連、翻卡、收下、持久化、0 次、空獎項、儲存被拒與後端拒絕；15 個聲音事件解碼與靜音。詳見新活動 `docs/VALIDATION.json`。
+  - 效能：Chromium／SwiftShader、6 倍 CPU 降速、1.6Mbps／150ms 模擬，loading 隱藏約 23.2 秒；這是模擬結果，不是實機保證。第一次用 load 等待導致測試 30 秒逾時，已改等 DOMContentLoaded 並由活動 loading 判斷可操作；沒有修改活動動畫時間。
+  - 交接：原生母稿在新活動 source/{images,3d,effects}/sweet_kingdom_SRC003_locked-art；輸出與裁切見 LOCKED_EXPORTS.json。早期比例錯誤母稿已移除並記錄 REJECTED_EXPORTS.json；無另建候選頁或截圖資料夾。
+  - 限制：獎項／日期／20 次／紀錄仍為 mock；不顯示假得獎名單；Shop 使用既有卡包商城方案。實機、正式後端／資格／發獎、專屬商城 SKU、完整隱藏版流程及各版 CMS 內嵌未重驗。
+  - Git／發布：基準 main `5afffd2`；本次修改與交接一併提交。提交當下尚未確認 Pages 部署，發布結論以本次對話 Git／Actions 回報為準；不把提交等同上線。
+
+- 2026-12-02／Codex 補充：使用者選定亮面金屬箔上／下封邊，新增粉紅／湖水藍／金色三款 512×64 RGB；config `images.packCrimp` 依包面索引給陣列，共用 scene.js 僅新增陣列選圖，原單路徑維持原行為，幾何／UV／座標不變。app.js 與新活動 HTML 已更新版本參數，避免舊模組讀到新陣列。母稿與裁切索引在 `source/3d/sweet_kingdom_SRC003_locked-art/seal-colors.png`、`docs/SEAL_EXPORTS.json`。
+  - 前批 `6e6ea42` 已推 main；Pages run 46845210043／素材 run 46845210046 均 success。本次封邊修正的提交與發布結論仍以最新 Git／Actions 為準，不能用前批結果冒認新圖已部署。
+  - 原 `verify-pack-rotation.cjs` 與 `verify-unbox-art.cjs` 實際執行未通過：分別固定期待 5→4 與卡包 5→4／寶箱 3→2，但本次基準 main 的兩個 config 早已 freeOpens=20；art 腳本後段亦嘗試點已隱藏分享鍵。未順手修改舊腳本。新回歸 `verify-sweet-kingdom.cjs` 依現役 20→19 驗證兩個原活動的選擇、開啟、揭曉、紀錄及原單路徑材質。結果以 docs/VALIDATION.json 為準。
+- 2026-12-02／Claude：全版本商城「剩餘抽獎次數」卡右側加「馬上抽」（四語：馬上抽／Draw Now／지금 뽑기／ลุ้นเลย），樣式沿用各版卡片的購買按鈕；連結由 `event/shared/mall-products.js` 依目前選中活動設定（同購買鍵，帶 ?lang=），點擊直接進活動頁。v2 手機版卡片半欄寬，按鈕置於數字下方。另修我上一輪造成的 v3/site 手機寬度 4px 橫向溢出（活動選擇列 cv-tabs 的 -4px 外距；main 舊版即可重現），於 mall.css 對 `.mall-wrap > .cv-tabs` 取消左右外距。mall-products `?v=20261202-drawnow1`、v3 mall.css `?v=20261202-drawnow2`。驗證：8 入口 × 三語（v1.5 為 zh／en／ko）× 1440／360／390：切幸運轉盤與卡包時按鈕文字與連結正確、按鈕在卡內、無橫向溢出、實際點擊進入 card-pack.html、無 JS 錯誤；截圖桌機 6 版、手機 4 版目視。
+
+- 2026-12-02／Codex：依使用者截圖，Sweet Kingdom 的主操作與 Shop 按鈕文字改為 `--ev-color-on-primary` 白色，SVG 購物車繼承 currentColor；其他文字、位置與素材不變。僅更新新活動 theme.css 與其載入版本，首輪 computed color 檢查發現 Shop 被 shared 的較高 specificity 覆蓋；後續以新活動的 `.ev-shop .ev-action.ev-shop-link` 修正，不改共用樣式。兩按鈕重驗結果以本次對話為準，無新增測試檔。
+
+- 2026-12-02／Codex：使用者要求先發布、QA 同步。Sweet Kingdom 更新 EN／KO／TH 主標（690×240）、本主題左右糖果箭頭（128×128／36px 顯示）、正常粉／青／純紫包同色正背側及封邊，金色只供原隱藏卡包；原 tear WAV 保留。白字按鈕保留，僅暗化文字底部以改善對比（EN／KO／TH min4.99／5.05）。長獎名 clamping，完整名稱留 DOM/title。
+  - 共用所有 card-pack：寬1.48→1.62、枕型厚.125→.18；依使用者「一點點空隙」環半徑係數5.2→5.75，主包尺寸與控制槽不動、寶箱幾何不動。封口支援點擊、28–42px滑動、斜滑及快放，觸控18px選包容差；捕捉取消復位、即時封邊捲曲、等待後端時阻擋重複手勢；2D fallback同樣支援封口點擊。兩個卡包各8種手勢（含取消不扣、雙擊單扣）PASS。原卡包／寶箱既有開啟流程亦PASS。
+  - Loading 改公主抱騎士24幀透明WebP（480×480、83/83/84ms×8＝2000ms、12fps），23不同原生姿勢＋同基準首尾，無補幀／混合；24 PNG 權威與原生圖稿在 SRC004。愛心持續飛出，減少動態用poster，隱藏／背景停止播放。已給對話實際頁面動態GIF預覽（僅/tmp，未加第二預覽頁）。必要圖與3D材質解碼後才開放；失敗維持遮罩、提供重試，通過失敗→重試及inert測試。
+  - QA：9語系／尺寸、3版面對照、17視覺與長文案／secret／zero／empty狀態、16手勢、15音效解碼、單包／十連／保存／拒絕／reduced PASS；v3實際iframe390×758無溢出且Shop至v3。逐圖親檢紫包及金包前後、間距、韓文主標、泰文長名。完整證據 docs/QA_20261202.json、MOTION_EXPORTS.json；最後優化後冷網路測試與正式站抽驗將接續，不能把先前數據當最終實機FPS。
+  - 原生母稿不變；既有runtime WebP壓縮10項省2.879MB，新增母稿輸出再省.912MB，尺寸與alpha不變、PSNR≥36（標誌／包面40），未達門檻的不壓。manifest253項／45組原稿、根1192、49繼承槽、結構／測試／diff check通過。
+  - 限制：實體手機未測、CMS其餘入口未重驗、mock／正式發獎／金流未串接。發布狀態以此次Git與Actions結果為準；使用者尚未視覺終審。
+
+  - 最終壓縮／URL對齊後冷網路重測：390×844／Chromium SwiftShader／CPU6x／1.6Mbps150ms／停快取，必要圖與材質解碼可操作32.413秒、6.29MB（優化前37.732秒／7.39MB）；2秒idle task268ms、揭曉task344ms、離屏WebGL停止，無pageerror。RAF量測並非3D實際FPS，實體裝置未測。視覺版本1d28db1已推main，Pages46856202359與素材46856202379結果待查。
+  - 發布已確認：UI 1d28db1 的 Pages46856202359／素材46856202379 success；正式站EN／KO／TH各語主標、糖果箭頭、同色素材引用／無金色正常封邊／無橫向溢出與零pageerror通過，正式站封口點擊完成20→19、翻卡揭曉通過。此後提交僅補QA證據與同基準base-frame原稿，不改runtime。
+
+- Sweet Kingdom：修正獎卡圖集非等寬分區的裁切，從原透明母稿重取公主、騎士、雙人完整輪廓。實際翻卡確認騎士右側無相鄰角色殘影。Loading 24 個原生姿勢以可見腳底置中對齊，最小化相鄰姿勢差，維持 12fps／2 秒和同基準首尾。活動規則標題換糖果棒棒糖。共用封口加寬可操作範圍、銜接點擊與短滑距離並放寬斜向，兩款卡包共16個 Chromium 手勢案例通過（含22px短滑及22×30斜滑）。Loading 減少動態、重試、實際 iframe 與素材檢查通過。未測實體手機。
+- Sweet Kingdom：規則標題改成立體草莓奶油棒棒糖。音效、靜音、回頂端換圖2粉色糖果／奶油金邊，正式圖IMG036／037，128×128、36px顯示；原生透明圖保留SRC004。390px頁面親檢規則、音效與靜音，捲至底部驗證回頂端使用同款底圖、實際點擊scrollY歸零。素材檢查通過。
+
+- Sweet Kingdom：活動規則 01／02／03 改用透明立體玫瑰花圈 IMG038（160×160，25px 顯示），深莓色 10px 編號由 CSS counter 繪製。已在 Chromium 390px 英文、360px 韓文、320px 泰文各驗證三條規則與無水平溢出，目視英文實際截圖。原稿已登錄，素材檢查通過。
+- Sweet Kingdom：My Prizes 標題改用與 Event Rules 相同的 36px 立體棒棒糖，移除裝飾序號 02。360px Chromium 英／韓／泰實際比對兩標題圖檔、尺寸、字型、字色一致，英文截圖已目視。
+- Sweet Kingdom 金色隱藏卡背：移除卡背繼承的淺色描邊與硬邊陰影。390px Chromium 實際開啟隱藏包，檢視三張卡展開與圓角，並驗證首張翻牌成功。
+- Sweet Kingdom 隱藏版獎卡正面：新增專屬金色皇冠與糖果絞紋邊框 IMG006（600×900），獨立 secretFront 槽，原稿保留。Chromium 390px 驗證隱藏包三張翻開皆使用新圖，保留動態獎項與文字；素材／繼承尺寸檢查通過。
+- 依使用者截圖，隱藏卡包「點擊翻牌前」IMG005 改為一般皇冠菱格卡背的專屬金色版，四角愛心寶石、扭糖圓框與中央大皇冠；600×900 RGB。390px Chromium 實際驗證一般單包仍顯示粉色 IMG003，隱藏包三張翻前皆為金色 IMG005，並附實際展開畫面。素材與尺寸檢查通過。
+- 2026-12-03：Sweet Kingdom Drop 新增至 v1.5～v6 的 CMS Event 選單與獨立 sweet-kingdom.html，含 v2／v3 site-mobile；v3～v6 Studio 活動預覽與商城選擇器同步加入。以 Chromium 跑過八個入口，驗證商城選中主題、馬上抽目的頁、Event 選單項目、實際 iframe 載入與 Shop 帶回 event=sweet_kingdom；v2 手機抽屜亦驗證。npm build、根素材與活動結構檢查通過；活動資料沿用既有展示設定。
+- 甜點王國：卡包地面柔影改為莓棕色 #773e54，在亮粉色舞台上增加包底對比。390×844 Chromium 以相同選包狀態比對調整前後。
+- Sweet Kingdom Drop 選包場景加入兩陣暖金色光粒，12fps、8 秒循環。390×844 Chromium 驗證選包、開包、揭曉期間暫停及減少動態設定。
+- 選包光粒每輪由 24 增至 64 顆（36／28），維持 8 秒雙陣、12fps。390×844 Chromium 驗證選包、開包及減少動態設定。
+- 選包光塵每輪增加十倍至 640 顆（360／280），單一 Canvas 重用三種光點貼圖。390×844 Chromium 測試粒子實際繪出、選包、開包、揭曉暫停與減少動態；8 秒 0 次 layout、主執行緒約 259ms。未測實機。
+- Sweet Kingdom 光粒套用 screen 濾色，琥珀金漸層與錯峰呼吸星芒；保留每輪 640 顆、12fps。390×844 Chromium 實際選包、開包、減少動態與揭曉暫停通過，8 秒 0 次 layout、主執行緒約 279ms。
+
+- 2026-12-04／Codex：使用者選定 Christmas Star 的約 1:3 成年韓系 K-pop 偶像、三層禮物聖誕樹 H5 視覺，要求符合既有 Event 規格。以 main `6e18d9c` 的 Lucky Wheel 經 init 建立 `event/20261204_christmas_star`，44 個素材槽位全部明確待製作，沒有複製舊美術充新交付。新增 DESIGN_TASKS／GPT_ASSET_BRIEF／SPEC_LOCK／DELIVERY_CHECKLIST，紀錄共用 H5、三語、按鈕、DOM 文案、Shop、紀錄契約，以及使用者授權的樹形玩法、選數量、側邊結果與七段新動作。
+  - 規格驗證：JSON 可讀，24 個 83／84ms 幀時長總計精確 2000ms、12fps，恰好三層樹；44 槽均維持待製作。git diff --check 檢查。
+  - 尚未交付／未驗證：新樹體與禮物素材、分層 LED、透明角色基準與七段原生序列、正式主標與 UI、新數量選擇與結果卡、實際手機／CMS／慢網路與動態驗證。初始化入口引用的待製作檔案尚不存在，不可作正式頁。沒有發布、沒有宣稱素材檢查通過。
+  - 下一步：以規格鎖定對照現役畫面與 manifest，先製作分層場景、獨立角色基準及一段原生連續動作並直接在對話預覽，確認代表段後擴充；不能把整張設定圖當網頁或用補幀冒充動畫。
+
+- 2026-12-04／Codex：Christmas Star新模組已實作並完成本機瀏覽器驗證。基準main `6e18d9c`，目前main；新增`event/20261204_christmas_star`與八個`christmas-star.html`入口、Event選單／三語及商城選項、四方案宣傳圖。原輪盤保留。
+  - 視覺與動態：約1:3成年韓系K-pop角色、三層禮物樹／獨立LED、數量選擇、左側獎項卡；角色固定站位。7×24原生RGBA PNG／12fps／2000ms，共用首尾與無損poster；網頁用新編號WebP圖集及canvas播放器，離屏／減少動態停在共同基準。保留多視圖、分層原稿、無損母帶與壓縮證據，沒有GLB冒充骨架模型。24新正式素材，其餘通用圖示／框飾／輔助按鈕與操作音效直接引用。
+  - 驗證：`verify-christmas-star.py`25項、`verify-christmas-star-cms.py`34項PASS；含三語×320/360/390/1440、批次／Skip／防重複扣次／返次／保存、空／零／長文、儲存拒絕、失敗重試、七段切換／12fps／減少動態／離屏、原轉盤共用元件座標。八個CMS×390/1440的內嵌、Shop／商城馬上抽、四商品圖與3–12獎項配置通過。原兩輪盤Auto與結果圖失敗回歸、四活動Shop跨八入口回歸PASS。根素材／event素材／結構／素材工具測試、npm build與diff check通過。
+  - 效能／聲音：Chromium390×844、CPU6x、冷快取1.6Mbps/150ms模擬，約14.8秒可操作、初始2.80MB，角色開獎期間未消失；2秒idle主執行緒約718ms，開獎與揭曉約2110ms。BGM與SFX分開量測有訊號，靜音輸出0；數據不是實機保證。完整證據位於新活動docs/*VALIDATION.json／PERFORMANCE.json。
+  - 已修正：短螢幕結果卡收下按鈕擋分頁、半透明底、錯誤緞帶比例、媒體偏好停幀與原生素材錨點；新模組主邏輯為tree.js，不沿用輪盤旋轉。
+  - 限制：資料沿既有mock，未串正式資格／發獎／付款；未測實體手機，實際美術待使用者終審。Pages發布與commit以本次Git／Actions為準；確認前不宣稱已上線。
+
+  - Christmas Star程式／素材提交：`55a389f`。24個新正式素材的提交欄據此填寫，使用者審核欄不改；下一提交只補交付追蹤。尚未推送或確認Pages結論。
+
+  - 初版已推main `d05f964`，Pages run47262556104與素材run47262556070均success。補做iPhone UA時發現本次新增的v2/site入口錯誤沿用甜點王國手機轉址，修正為`../site-mobile/christmas-star.html`；新增真實UA的Chromium模擬回歸，CMS／商城檢查更新為34項PASS（不是實體Safari驗證）。結果卡捲動改標準`auto`以維持瀏覽器相容。修正版提交與部署以最新Git／Actions為準。
+
+  - 最終功能版`bdfa886`已在origin/main；Pages [47262956088](https://github.com/mootech-asia/cms_system/actions/runs/47262956088)與素材 [47262955953](https://github.com/mootech-asia/cms_system/actions/runs/47262955953)均success。正式站抽驗5項PASS：EN／KO／TH各選3抽→Skip→結果三筆、v3內嵌與Shop返回v3聖誕商城、iPhone UA下v2正確進入聖誕手機版（Chromium模擬，非實體Safari）。詳見`docs/LIVE_VALIDATION.json`。`pre-report-check.sh`三項PASS：乾淨工作樹、HEAD在origin/main、重建Tailwind無差異。
+  - 正式入口：[v3聖誕星願](https://mootech-asia.github.io/cms_system/v3/site/christmas-star.html)、[獨立活動](https://mootech-asia.github.io/cms_system/event/20261204_christmas_star/)。本次最後僅補發布／交付紀錄，不再改runtime。美術仍待使用者終審，mock／實機限制同上；無功能阻塞。
+
+- 2026-12-04／Codex：Christmas Star 品質精修（本輪尚待最終提交／Pages確認）。使用者指出人物動畫嚴重閃爍，指定沿用現役 Lucky Wheel／Survival Spin 六關鍵姿勢全身光流；同時要求樹置中按紅框加大、人物右移放大並提高清晰度、移除Quantity、上方長繩木牌落至定點且不擋人物、禮物綁在鉤子、在對話直接預覽動態。
+  - 角色改為6×512px完整姿勢／DIS／24幀12fps2秒，600×750 PNG與網頁格（原200×250）；使用1024×1536高清頭髮／臉／鞋靴，頭部剛性對應保細節，完整上身姿勢避免將手部中立底圖拉成殘影；source002可重建。中途發現手後衣料殘影，已調整遮擋配方後重輸出；早先功能PASS不得當成這段美術已驗收。
+  - 樹保持比例與原底座位置、置中加大到標題下；右側角色不影響原Auto／Skip／Shop／跑馬燈座標。Quantity DOM／邏輯移除，主按鈕單抽，Auto依剩餘次數最多10抽。木牌去除舊直繩、用整張64×1536繩索延伸到頂端並藏入繩結，無repeat；整組由上方落到固定左側位置。禮物掛環鎖定樹圖鉤心，底層中央補金屬鉤，預設2／2／3配置。
+  - 播放以HTTP快取預載壓縮回應、按需解碼，避免一次解碼所有HD圖集搶主執行緒；decoded atlas持有上限3。曾以CPU6x冷1.6Mbps/150ms模擬量到2秒24次換幀／中位83.2ms、idle Task391ms，最終素材仍需重測並以PERFORMANCE.json為準。未測實體手機。
+  - 對話已附修正後idle-1 GIF；全七段近景MP4與實際頁面MP4由verify-christmas-star-quality.py輸出。最終證據、提交、部署狀態以本輪後續記錄為準。獎項／發獎仍為mock；使用者美術終審保持待審。
+
+  - 最終重輸出後：功能／版型25項、CMS／商城／鉤位34項、品質整合（四尺寸前後座標、樹置中加大、木牌不擋人物、長繩無repeat、實際落下與定點、七段首尾／母帶／播放）PASS；根素材／活動素材／結構、2項素材工具測試與npm build PASS。新增docs/QUALITY_REVISION.md對應使用者原話與證據。七段影片28秒600×840、12fps，每段2秒重播2次；頁面實錄與影片已直接嵌入對話。
+  - 最終獨立效能模擬：冷1.6Mbps／150ms、CPU6x，約19.2秒可操作，初始3.34MB；idle2秒Task406ms、24次換幀中位83.4ms；抽獎＋揭曉Task2028ms。一次與其他瀏覽器／PNG回歸重疊的量測曾僅2次換幀，停止並獨立重測後恢復24次；報告以獨立條件為準，不是實機保證。將腳本加入換幀數斷言避免未來低幀數卻回報PASS。
+
+  - 精修程式／25個現行新素材／source002已提交`0f5371e`；提交欄據此更新，使用者審核欄保持待審。尚待推送、Pages成功與正式站抽驗。
+
+  - 換幀斷言加入後再次獨立重測PASS：19.8秒可操作、初始3.34MB，idle2秒24次／83.3ms、Task412ms；開獎至揭曉Task2352ms。最終效能／聲音報告已更新。
+
+  - 精修正式來源`e328159`（runtime／素材`0f5371e`）已在origin/main；Pages run47271649807與素材run47271649822均success。正式站EN／KO／TH的600×750角色、12fps實際換幀、Quantity移除、7個掛環／長繩／單抽結果／人物不遮擋，以及v3內嵌／Shop共4項PASS，見新LIVE_VALIDATION.json。pre-report-check三項PASS（乾淨工作樹、HEAD在origin/main、重建無差異）；交付33/33 PASS。後續只補這份正式抽驗紀錄，不改runtime。
+  - 對話內影片：/workspace/deliverables/christmas-star/character-seven-clips.mp4（28秒／12fps七段各重播兩次）、page-performance.mp4（頁面實錄），已直接附在本對話。實體手機、使用者美術終審與正式發獎後端仍未涵蓋。
+
+- 2026-12-04／Codex：使用者再次退回Christmas人物「有明顯閃爍」，並指出幀數不夠、要求每一個動作單獨在對話看預覽。上一輪24樣本／12fps的換幀測試不能當成外觀穩定驗收。已確認SRC002仍混用多張完整上身姿勢／眼口，再做雙向光流混合，會改變刺繡、材質與邊緣；這是上一輪製作方式的問題。
+  - 改採逐段代表段：SRC003只先做待機一，單一高清角色紋理、全畫面連續UV形變，無姿勢圖RGB替換、無交叉淡化、無拆肢貼片；24fps／48幀／2秒（最新幀數回饋取代本段舊12fps）。呼吸、髮尾與一次眨眼；600×750、首尾相同、腳部區域像素固定，無損WebP實際48幀2000ms。
+  - 已在對話直接貼「待機一」單段MP4與同速前後對照，兩支6秒24fps，各重播3次；檔案/workspace/deliverables/christmas-star/idle-1-single-texture-24fps.mp4及idle-1-before-after-24fps.mp4。此為獨立候選，尚未換正式站或其餘六段；未宣稱全部修好。
+  - 已依使用者逐段檢視方式詢問待機一仍有閃爍／流暢／幅度太小的回饋；後續先按回饋修正此代表段，再逐個製作其餘動作。這是2D紋理形變，不是新的綁骨3D模型，也不證明大幅手勢能直接沿用。原正式站仍是dd9edd6／12fps素材。
+
+- 2026-12-04／Codex：後續使用者認為七段微動雖較流暢，但幅度、差異性不足，指定活潑現場主持人；拆肢／2.5D手臂試作亦被退回，不能套用。已停止該方案。先前稱需要3D模型或Weave才能做連續動態的說法錯誤，已在對話更正；兔比既有完整姿勢／全畫面補間不需要這些前提。
+  - 新增必讀 `.claude/skills/character-motion-rabbit/SKILL.md`，AGENTS／CLAUDE／event-workflow均導向它；依最新明確指示取代12fps／24幀與禁止兔比補間流程的衝突規則。程序區分完整原生姿勢、RGBA對位補間、輸出影格、母帶／壓縮實際影格及視覺審核；預設兩秒48格／約24fps，禁止拆肢旋轉或靜圖微晃冒充同流程。
+  - 已直接讀實檔：SRC004兔比四段各48張PNG，待機／期待／回復各24張不同圖、慶祝25張；PNG首尾相同。現行IMG017／018／020／021壓縮WebP均47格、2000ms；有損雜訊造成的不同像素不能冒稱更多原生動作。實作參照 `brand/moo-rabbit/tools/build_video_call.py` 的DIS與預乘RGBA；該腳本另含三秒時序／品牌UI，不是活動可直接執行的共用匯出器。
+  - **下一步順序：人物 → 音效 → 控制區排版。** 女角新七段尚未重做完成，不可宣稱已達標。先以完整角色、密集連續姿勢修好大幅揮手代表段，再依同方向擴展；對話逐段貼可播放預覽。
+  - 音效：已找到Git共91個音訊；Seal Online在 `docs/audio-audition/seal-online/audio` 有25候選，甜點王國亦獲准依需求選用。尚未套新聲音；人物完成後再做，不新增試聽網站。
+  - 控制區新要求：剩餘次數獨立第一排；DRAW／Auto／Skip／Shop Now四顆於下方兩列、等寬對齊。明確等人物完成再修；未開始這項重排。
+  - 工作樹另有前次已授權的紅金音效／箭頭素材、人物右移20px、Winners避星與各版Event日期排序；尚未提交／發布。局部九情境（en/ko/th×320/360/390）紅圖切換、Auto→Skip→結果翻頁、Winners字不壓星通過；CMS排序原34情境已驗。這些不得混寫成角色完成。
+
+- 2026-12-04／Codex：依使用者連續明確指示「上一輪先上正式，再回頭修動態」，先發布上一輪紅金音效／分頁按鈕、人物右移20px、Winners避星、各版Event日期排序，以及已預覽且流暢度獲肯定的SRC003第一版24fps微動。新大幅揮手試作被使用者指出閃爍、未通過，留在工作區，不替換正式。
+  - 控制區：剩餘次數獨立一整排；DRAW／Auto、Skip／Shop兩列四顆等寬等高，保留操作ID及既有商城返回路由。
+  - 角色：七段各48格／2000ms、600×750，首尾共用SRC003基準；本次是明確授權的先行平滑修正版，不冒稱新的兔比大幅展演。source003恢復48格PNG／無損母帶並保留可重建匯出器。
+  - 超大單張3600×6000圖集在CPU6x模擬嚴重掉幀，已拆為每段三張2400×3000（16格／張），保留每格600×750，RGB有損quality92、alpha逐格相同；播放器依每段frameCount／durationMs切換，共同首尾不再依賴每段等長。首屏只等高清poster，動畫下載完成前保留人物；decoded clip cache上限2，背景僅預取壓縮回應。
+  - 使用者最新釐清：秒數依演出，不固定2／3秒，要求只有任意動作無縫串聯與製作品質；已同步兔比SOP／CLAUDE／event-workflow。第一版既有微動仍為兩秒，並非後續硬限制。
+  - 驗證：分圖前活動功能／三語四尺寸與2×2排列25項、CMS／商城／排序34項、根1192素材／event299素材及49原稿、build與diff check通過。分圖後正式發布smoke另見RELEASE_VALIDATION.json。舊PERFORMANCE.json明確標歷史12fps，不能當本輪低階效能通過證據；使用者授權先發布，分圖後CPU6x重測放在後續動態工作。
+  - 新揮手中段預覽／workspace/deliverables/christmas-star/host-wave-cycle-24fps.mp4 已在對話貼出；使用者「有閃爍。不通過」，須修製作一致性，不准重貼為合格。暫存完整姿勢與試算在／tmp/christmas-wholepose，未套正式。音效選用仍在人物之後。
+  - 版本 3cd75ca 已於台北時間 16:19 上正式。GitHub Pages 47295913957 與素材檢查 47295914105 均通過。從正式 v3 入口驗到新版 iframe、抽數首列與四顆等寬按鈕，並操作 Auto、Skip、結果翻頁及音量切換；正式檔案比對與測量見活動 docs/RELEASE_VALIDATION.json。
+
+- 2026-12-04／Christmas Star 輔助按鈕補正。往下捲入活動說明時，shared runtime 產生的「回到頂端」箭頭仍是棕金圖。聖誕頁改用獨立的控制項主題，返回頂端與左右箭頭共用 IMG055；分享鍵沿用同款底框配獨立圖示，音量兩態維持 IMG053／054。著色與 hover 由主題變數控制，保留既有功能與點擊區。八個 CMS 入口同步更新活動版號，360／390／1440 的 v3 入口已實測捲動返回、自動抽獎／跳過、左右翻頁及音量切換。
+
+- Christmas Star 輔助按鈕已於 16:28（台北）部署，版本 de9d7c6，Pages 47297384516 與素材 CI 均 success。八個正式 CMS 入口已回新版活動路徑；正式 v3 在 360／390／1440 寬度確認返回頂端鍵與左右鍵使用 IMG055，實測返回頁首、音效切換及獎項前後翻頁。更新後完整活動測試 25 項通過。
+- 主持人下一輪要求已釐清：演出從原始製作時即須連續；不可用補幀或調整幀率代替。使用者指出中獎跳躍試作仍閃爍，這支留作退回紀錄。兔比的歷史序列保留真實來源；主持人後續改成原生逐格或直接取樣整段連續演出。當前測試不套用正式活動。
+
+- Christmas Star 本輪獲授權正式套用髮尾版歡呼小跳。IMG070 對應 SRC005 已預覽的 16 格，12fps，無損圖集。每次新開頁第一次中獎優先演出，其餘反應接續既有輪替。v3 入口實際單抽測得待機 → 期待 → 小跳 → 領取後待機，三次切換均自第 0 格開始。
+
+- Christmas Star 歡呼切換修正版已套入本機 CMS。IMG070 保留 16 張、12fps；SRC005/finished 是逐張校正後的成品。修正進出站姿的頭頂和服裝對位、可辨識材質的細節差異。播放器遇到跨段延遲時先呈現舊段末幀，再從新段第 0 幀起算。
+  - 本機 360／390 寬度確認待機 → 歡呼 → 待機；390 錄下完整 0–15 格。模擬主執行緒延遲時依序呈現 47→0→1、15→0→1，四個接點畫布像素相同。完整抽獎另錄 12.84 秒；26 項功能檢查、素材清單及無損圖集對照通過。使用者已授權此修正版上正式，從 v3 入口觀看接點。
+
+- Christmas Star 操作與音樂更新。背景曲選用使用者 Seal Online 庫 Sound TeMP《Christmas Story》（34.mp3），女聲用 voice4010.wav。抽中和再試一次皆登記一段歡呼，女聲在該段第一次到達指定動作格時播放；快速連抽和關閉結果不會取消已登記的歡呼。未跳過時使用原有期待圖集。此批沿用既有全部角色圖檔。
+  - 啟用的操作鈕共用點擊回饋，包含獎項翻頁、紀錄翻頁、回頂與語言鈕；支援滑鼠滑入回彈及短音、停用及靜音狀態。Winners 在缺少真實資料時顯示有遮罩、明示示範的多語得獎名單；使用目前有效獎項，雙組捲動。
+  - 本機 v3 以實際混音錄到期待、跳躍第 6 格的歡呼、領取與回到待機。三連抽全為再試一次、按 Skip、立刻領取仍有三段歡呼音；左右與回頂各一次點擊聲。26 項既有檢查、全站素材與活動清單通過。
+
+- 操作與音樂版本 f6309f2 已上 GitHub Pages（47310027845）；正式 v3 確認取回 Christmas Story 音檔，跳躍第 6 格播放歡呼，Winners 顯示 Demo 遮罩資料。在正式活動頁以測試資料走完三連抽 Skip，三次再試一次各自播放一次女聲。
+- 人物新圖集留在本機 christmas-host-stage 分支。IMG071–076 為三待機、緊張期待、拍手和朝樹方向舉手；與 IMG070 歡呼小跳共七段。每段 16 張 600×750 PNG、12 fps，共同起訖站姿；原畫格 256×384。固定踏步鏡位，將雙臂歡呼改向樹，手機畫面可見兩手。七段各錄兩個循環並附 ZIP。七組共112張逐格與圖集像素驗證通過，本機操作測試 25 項通過。新動態未部署。
+
+- 使用者授權七段人物動作上正式以檢視銜接。移除主持人女聲及其預載與播放呼叫，原檔改存 SRC008。抽獎仍排入完整歡呼視覺；背景曲、操作和開獎音效沿用原配置。CMS 各入口同步切到 host-seven-no-voice。
+
+- Christmas Star 待機改為五輪自然呼吸（約 10 秒）再穿插一個招手、介紹樹或踏步。保留 IMG074 緊張期待；新 IMG077 在揭曉後向觀眾高舉雙掌、張指歡呼，接回共同站姿，小跳與拍手輪替。揭曉吊牌同步提早落下，角色向舞台內調整 14px，讓手機畫面完整容納指尖。女聲維持關閉。
+- IMG077 來自 SRC007 的 4×4 全身原畫，16 個時間點、12 fps、透明 600×750 成品；沿用已發布的 24 fps 呼吸。舞台加入微風細雪、三層流光和錯開亮滅的 33 顆燈珠。3–12 個禮物隨機增減掛位，保留其他禮物的位置，分頁內記住配置。
+- 本機驗證 26 項活動測試、34 項 CMS／商城／掛鉤測試及兩份素材清單。390px CMS 實播依序為呼吸、招手、呼吸、期待、雙掌歡呼、呼吸，每次切段由第 0 格開始。手機美術終審以本輪實播為準。
+
+- 依最新回饋重設開獎與歡呼兩段。開獎 IMG078 是主持人轉身向樹側耳聽禮物，等待時在原畫第 7–9 格往返，接到揭曉後完成收手。結果第一段 IMG079 改為側踏、笑著握拳收肘，另一手輕展；小跳、拍手仍輪替。兩段各 16 個原畫時點，來源 256×384／格、正式輸出 600×750 RGBA、12 fps。首尾共用基準，原生圖格播放遇到延遲時延長該次演出以保留姿勢。
+- 木牌寬度依伸手最左位置調整。樹頂五角星沿原始金屬輪廓加上流光與五顆獨立燈點，減少動態時常亮。已完成 27 項活動驗證、34 項 CMS／商城／掛鉤檢查。390px 實播驗證兩段均呈現 0–15 全部原生畫格、首格切換和回到呼吸。三連抽按 Skip 並立刻領取後三種歡呼依序播放。兩段個別預覽與實際抽獎錄影已輸出；視覺效果由使用者審閱。
+
+- 使用者指定將兩個新期待動作發布。IMG080–081 跺腳、IMG082–083 合掌依同頁一般抽獎次序輪替，每段 32 格、12 fps。共同站姿等待下一段解碼；Skip 維持結算與歡呼，CMS 八個入口一起更新版本。原畫與逐格來源為 SRC009。
+
+- 聖誕開獎輪替改為首抽睜大眼，接續跺腳、合掌。首段取回 55a389f 的 24 格原畫；另兩段以十二張四格高解析原畫重做。每段 24 格、12fps、600×750 RGBA，測試包含滑離舞台返回後接續、正常開獎的三種歡呼與回呼吸。IMG078 側耳圖集退回原稿，往返播放邏輯移除。三段舞台錄影與放大預覽放在 /workspace/deliverables/christmas-star/host-hd/。
+
+- 2026-12-07 聖誕主持人三段期待使用 SRC010 全身原畫與固定 768×960 畫布。首抽向上看、雙拳收在胸前，第二抽交替跺腳，第三抽正面合掌。前兩段各 24 格、合掌 22 格，12 fps。64 張動作原畫與共用首尾按時間順序播放。待機實測為慢呼吸約 12 秒，插入一項輕擺、招手、歪頭等短動作後回到呼吸。390px V3 頁面連抽三次播放全部畫格並各接歡呼。原速動圖與舞台錄影在活動 docs/previews；機型效能與美術終審仍待實機確認。正式入口版本碼 draw-host-native-hd2，發布記錄以 GitHub Pages workflow 為準。
+
+- 2026-12-07 聖誕主持人依使用者指示回到兔比雙向全畫面 DIS。SRC011 引用 SRC010 每段六個完整姿勢，以手部遮擋與靴底作對位；握拳和跺腳各 24 個播放時點、23 個不同影格，合掌為 22 個時點、17 個不同影格。三段均維持每秒 12 格、768×960 與共用站姿。局部逐格查過手指、胸飾、承重腳與靴底，再用 390px CMS 實際連抽檢查期待接歡呼再回到呼吸。各段原速與實播影片存於活動 docs/previews/*-rabbit*。發布版本碼 rabbit-poses1，發布紀錄見 main 的 Pages workflow；未在實體手機覆核。
+
+- 2026-12-07 聖誕活動已將原地跺腳移出開獎輪替。一般抽獎交替播放胸前握拳與正面合掌；390px 舞台連抽三次依序播放握拳、合掌、握拳，均完整接到歡呼與呼吸，未載入跺腳圖集。
+
+- 聖誕活動預設獎池為 12 項，新增的第 8–12 項沿用原本 12 項預覽的名稱、圖示及權重。首次開啟掛滿上 3、中 4、下 5 個鉤位；同一分頁手動調整後沿用該掛位配置。
+
+- 聖誕主持人向右移動角色畫布寬度的 7.5%，保持尺寸與站位高度。三層樹繼續置中，禮物和編號繪於角色前，保留禮物點擊與左側結果木牌。驗證包含 12 個禮物各五處點位、三種語言及手機到桌面寬度。
+
+- 2026-12-07 聖誕首抽「抬眼、胸前握拳」在原畫對齊胸針及上下兩排金扣後重算全身雙向光流。IMG084–085 共 24 格、12 fps、768×960，首末接回原站姿。逐格比對衣飾位置，並以舞台檢查握拳→歡呼→慢呼吸及 12 個掛位。正式活動 README 含原速動圖、胸口特寫與舞台錄影。
+- 2026-12-07／Claude：修正八個商城頁「剩餘抽獎次數」卡出現 3 顆「馬上抽」。新增 Sweet Kingdom（dad73bd6）與 Christmas Star（55a389f5）時，入口腳本在每個 `href="card-pack.html"` 後補新活動連結，誤複製了同樣連到 card-pack.html 的 `[data-mall-draw-now]`；移除兩顆多餘按鈕，保留一顆（連結本由 mall-products.js 依選中活動設定）。驗證：八入口選 christmas_star 時僅 1 顆可見、指向 christmas-star.html、無溢出與 JS 錯誤。日後新增活動的入口腳本需排除 data-mall-draw-now。
+
+- 聖誕主持人 09 側踏握拳歡呼已按原畫逐格清除腰側灰白色和袖下亮點，保留紅絨布、白毛與金色裙襬。IMG079 為 16 格、12 fps，首尾共用原站姿。活動 docs/previews 有全身原速、放大前後對照及 390px 舞台錄影。
+- 2026-12-07／Claude：新增 Figma 修改單 `docs/handover/figma-changes-20261207.md`＋截圖包 `figma-handover-20261207.zip`（100 張，JPEG q88，約 22MB）。範圍：CMS（接 11/23 交接，main 6b799d43：商城八入口改版、商城紀錄頁、側欄、四款活動共用變更、Sweet Kingdom Drop、Christmas Star）、官網（接 FIGMA_SYNC_2026-11-25，87fe148＝正式站 D 版）、BO（接 11/23，afd1c17：商城購買紀錄分頁、用戶列表操作下拉）；INFA 本期無提交。截圖以本機最新版拍攝，八商城入口、六活動頁、官網 D 三種寬度逐區塊、BO 兩畫面皆無 pageerror。純文件，未改 runtime。
+
+- 聖誕主持人全 11 段共 286 格複查。IMG071/072/073/075 改由當格原畫保留動作中的手與袖口，各 16 格。IMG082–085 重新輸出兩段期待的全身雙向 DIS，修正座標圖邊界取樣造成的游離亮線。兩段中央畫面修前後逐像素一致，四邊透明。播放時所有片段延遲後逐格續播、離開畫面返回時接續原姿勢。verify-christmas-star.py 實測 11 段的 220 ms 延遲、揮手捲出再捲回、抽獎銜接與期待透明邊界，28 項通過；CMS 34 項通過。逐段 WebP、MP4 與手機舞台錄影在活動 docs/previews/action-review/。
+
+- 已將聖誕主持人的製作與退修經驗寫入既有的兔比人物連續動畫標準程序。新增可複製的角色／單段工作單、原畫至舞台四層比對、白色污染與手部遮擋診斷、切段及離屏續播驗收。已核對專案三個規範入口、案例連結與目前的 11 段／286 格，07 案例的 6 個原生姿勢、24 格輸出及 23 張不同母帶影像均可由來源重查。
+
+- Christmas Star 效能驗證見活動 docs/PERFORMANCE.json 的 stagePerformancePass。首屏將聖誕樹與 loading 徽章以原尺寸、相同 alpha 輸出，延後結果圖示，載入遮罩下暫停舞台動畫。角色由整套背景抓取改成下一段單一預取，重用同一個 Image，支援省流量與預取失敗後按需重試。390px 冷啟、6 倍 CPU 降速、1.6 Mbps／150ms，三次進場中位數 8.99→6.90 秒；不限速待機八秒的角色圖集傳輸 49.23→12.22 MB。11 段動畫的原圖與時序維持既有版本。28 項活動、34 項 CMS、正常／省流量／預取失敗與重試均已驗證。慢網路首次抽獎仍受高清圖集首次下載限制。
+
+- 2026-12-08 聖誕活動 Winners 跑馬燈右側依金框圖內綠色區域內縮裁切，固定標籤位置不動。320、360、390、480、1440px 的 CMS 畫面以長文字測三個捲動時間點，修後右金框均無文字溢出。390px 畫面截圖在活動 docs/previews/ticker-right.png。
+
+- 聖誕主持人縮小 9.6%，右側前景站位統一覆蓋樹、燈帶與禮物。三層保留 3／4／5 個禮物，移位的禮物以金繩連到樹上既有掛環。320、360、390、430、480、1440px 的 CMS 版面以 11 段共 286 格透明輪廓檢查，12 個號碼牌皆清楚；待機與跳躍定格對照在活動 docs/previews/host-foreground.jpg。
+
+- 聖誕活動樹體、燈帶與掛位共用舞台水平中線。主持人沿用原右側前景位置，調整金繩落點來保留 12 個編號的可見度。12 組手機直橫向、平板和桌面配置量得中心差最大 0.008 CSS px，並用 286 格角色輪廓比對。舞台待機、跳躍對照見活動 docs/previews/centered-tree.jpg。
+
+- Christmas Star 上層右金環掛一份禮物，中、下層圈選的右掛位各以單條垂直金繩連至禮盒。三層仍為 3／4／5 份。主持人顯示寬度隨舞台調整，12 組視窗以 11 段共 286 格輪廓比對，所有編號都可見。舞台對照見活動 docs/previews/straight-hooks.jpg。
+
+### 2026-12-15｜兔比角色體系（參考 MetaWin）
+- 範圍：v7 方向 A 32 頁未改（最後一次 v7 頁面提交仍是 11259147）。`v7/site/lab/tubi/` 參考 MetaWin 的代表樣（02d2e334）被使用者退回：現成姿勢重複貼圖、兔比未入場景、擅自換主色／字體／版面；已撤下（1c25597c，部署 49447189037 success，pre-report-check 全 PASS）。
+- 文件：`docs/modules/v7-redesign/TUBI_SYSTEM.md`（兔比只進 v7 現行元件的插畫型位置）、`docs/art-requests/v7-a10-tubi-costume-system.md`（IMG1401～1449，先交 IMG1401 獎池、IMG1402 聖誕星願）。
+- 下一步：A10 交 GPT；收件後套進 v7 首頁現行元件，總監審、截圖給使用者。A9 仍缺真人圖示、空狀態與兩張封面原稿。
+
+### 2026-12-15｜v7 補齊 CMS 全部內容（第 3、4 批）
+- 驗收：⑥獨立比對 v6→v7 33 頁（zh、登入／未登入），列出缺口。
+- 第 3 批（b4fe0526，main 3c78aadb，部署 49455171996 success）：客服視窗＋聊天（佔位）＋可拖曳浮動鈕、註冊對話框（佔位）、儲值付款資訊／QR／複製地址（示意）、首頁公告彈窗 4 張與 v6 首頁 6 區塊、側欄商城紀錄移到儲值紀錄下、Bonus Shop／Rewards／App 卡片、側欄收合、頁首點數、熱門遊戲顯示更多（61 款）。
+- 第 4 批（67c70764）：新增 `v7/studio/`（站名、可見語言、skin、32 頁預覽、首頁 15 區塊開關排序、12 欄寬度），根目錄入口；首頁補「探索更多」「近期贏家」。中央修正：studio 預覽 iframe 內不跳首頁公告。
+- 待決：聖誕星願 config 獎項 8～12 無正式名稱；撲克區配圖暫用遊戲封面；v6 只有英文的段落由代理翻譯，待⑤複核；studio 只有中文（同 v6）。
+
+### 2026-12-15｜收兔比 A10 美術並套進 v7
+- 收件：合併 `art/v7-a10-intake`（另一工作階段的 A10 交付：獎池、6 張活動插畫、8 頭像、登入、VIP 原稿＋WebP）。
+- 交付檔搬到 `v7/site/assets/images/tubi/`（原 `v7/source/images/a10-webp/`，清單與文件路徑同步）；新增 IMG1450 獎池 448×560（53,550 B）、IMG1451 聖誕星願 1280×832（72,672 B）。`tools/assets.py check` PASS。
+- 套用（版面、配色不變）：首頁獎池卡右側兔比；首頁限時活動卡＋活動卡（首頁、活動總覽）改用兔比插畫，雙耳越出卡片上緣；近期贏家 48px 兔比頭像；登入框頂部氣閘場景＋揮手兔比；右側欄 VIP 卡觀星場景＋披風兔比。
+- 驗證：32 頁 × 390／1920 無 JS 錯誤、404、橫向溢出；首頁 1440／390／1920 截圖目視。
+- 未驗證：韓文、泰文截圖；另一工作階段文件記載頭像、登入、VIP 第二版仍待使用者認可。
+
+### 2026-12-15｜v7 首頁限時活動卡重排、側欄收合動畫、全站互動層；新增④-A 交互設計組
+- 限時活動卡：桌機與獎池卡頂端對齊，兔比雙耳越出上緣；標題移到插畫左側留白區；修掉卡片底部被裁（原因：卡片上外距讓總高超出列高）。
+- 互動：側欄收合／展開改為寬度動畫（`@property --sidebar-w`）＋文字淡入；活動卡 hover 插畫上浮、分類圖示傾斜、頭像放大；卡片按下回饋；toast 進場；首屏以下區塊捲動淡入（減少動態偏好時全部關閉）。
+- 部門：`docs/DEPARTMENTS.md` 在④美術下新增「④-A 交互設計組」（互動規格、狀態美術、分鏡；③負責實作）。
+- 驗證：32 頁 × 390／1440 無錯誤、404、溢出，捲到底無殘留隱藏區塊；側欄寬度實測 248→72→248 有中間值。
+
+### 2026-12-15｜收圖（A10 頭像整合、A9 兩張封面）＋首頁下半部重排
+- 合併 `integrate/v7-a10-portraits`（使用者已認可的頭像、登入、VIP 第二版接入）與 `art/v7-a9-cover-masters`（IMG1304／1306 原稿、IMG1316／1318 WebP；頁面尚未引用，待使用者認可）。
+- ②＋④-A 代理重排首頁下半部（worktree 提交 0b7d854e）：章節標頭、會員中心主卡、紀錄連結列、俱樂部主視覺帶、撲克與評價輪播、bento 特色、探索清單、廠商跑馬燈；總監審稿通過。
+- 修正我上一輪的捲動淡入：跳到頁尾時中間區塊停在隱藏狀態，改為捲動檢查（含被跳過的區塊）。
+- 移除「探索更多」的龍、錦鯉封面（73ad431e）。
+- 驗證：v7 32 頁＋studio × 390／1440／1920 無 JS 錯誤、4xx、溢出；首頁 1440 整頁截圖目視；End 鍵跳底後無殘留隱藏區塊。
+
+### 2026-12-15｜v7 換上 A9 兩張新封面
+- 使用者認可：g04 改名 Diamond Vault（IMG1316）、g06 改名 Royal Roulette（IMG1318）。原 g10 也叫 Royal Roulette，為避免重名改為 Grand Roulette。撲克／優惠區仍用舊封面 04／06（非遊戲本身）。
+
+### v7 熱門遊戲八張統一封面
+
+以兩張核可封面為美術基準。總監派④製作，design_scope 承作 Lion’s Crown、Golden Pharaoh；event_art 承作 Wild Harvest、Grand Roulette；中央代④承作 Ace Table、Ocean Reef，並承接②套入共用遊戲資料。本輪以既有角色原稿及核可 3D 封面為 ImageGen 參考，並用實際 Chromium 卡片檢查道具、素面背心和文字留白。遊戲對照見 [A9 實卡表](docs/art-requests/v7-a9-tubi-mascot-icons.md#v7-熱門遊戲八張實卡)。發布依使用者「好了就直接替換上去」指示。其他 A9 代表樣循原審件流程。
+
+### v7 大獎榜玩家欄改用十款圓頭小人
+
+使用者指定 MSN 小頭風格。中央交總監核派④與②由中央承辦，技能採 design-production-3d，以 Blender 幾何母版、雙色塑料與棚燈渲染十款原創頭像。首頁大獎榜與右欄大獎摘要使用同一玩家資料，現有八列各配置一款，另兩款已備妥。[製作與交付](docs/art-requests/v7-a10-tubi-costume-system.md#大獎榜玩家預設頭像改版)。編號 IMG1501–1510 為原稿，IMG1511–1520 為正式圖。
+
+### 2026-12-15｜v7.1 設計系統：C 階段驗收退回，修正暫停（使用者用量將盡）
+- 分支 claude/relaxed-franklin-5lt8e5：A 7f9c3933、B 2734ae57 已合併；a45299ed 補登錄盤點截圖（assets check PASS）。未推 main（批次發布規則，v7.1 佇列 #1）。
+- C 階段⑥驗收：功能、token、焦點框、console 皆 PASS；退回 F1 熱門遊戲插畫／照片分段、F2 公告彈窗換 A10 圖、F3 btn-field 48 列正式變體＋頁尾觸控 44、F4 客服浮鈕遮擋（scroll-padding／底部預留）、F5 profit-loss 日期篩選、F7 返回鈕統一在 h1 前、F8 規格補充內容圖片例外、F9 簽到天數一致。F6 空狀態、F10 捕魚封面待美術。證據：scratchpad/ds-c/（容器暫存）。
+- 修正代理已依使用者指示停止，未產生任何改動。下一步：恢復後重派同一張修正單 → 中央重驗 → 佇列 #1 完成 → #2 活動頁兔比頂部（worktree-agent-a5cc3e5c24fc1c4aa／cedf2449，需改接新元件）。
+
+### 2026-12-16｜v7.1 設計系統驗收退回項修正並發布
+- f75c3efe：hot-games 分「Bet100 原創／真人・第三方」兩段；頁尾觸控 44；客服浮鈕避讓（scroll-padding、底部預留、焦點捲開、rail 84px）；profit-loss 日期篩選；返回鈕統一在 h1 前（9 頁）；簽到天數共用 CI_STREAK。
+- 中央重驗：10 頁 × 390／1440 登入，console／4xx／溢出 0；看過 hot-games 1440、lucky-wheel 390 截圖。
+- 另已上線：v7 分頁標題 CMS_Frontend_v7、左上 logo 縮小（fd48df8e）；規範頁 artifact https://claude.ai/artifact/8N5zWNJhbzUSFDy2ZpQdFs。
+- 待辦：F6 空狀態、F10 捕魚封面等美術；pill 與 nav-title 觸控高度待決；佇列 #2 活動頁兔比頂部（cedf2449，需改接新元件）。
+
+### 2026-12-16｜v7 六個活動頁頂部兔比插畫（A10-2）發布
+- af099121（代理）：手機 page-head 下方兔比橫幅（耳朵越框、剩餘次數／期間疊左側）；桌機 container query 兩欄（左卡插畫＋h1＋說明＋全部活動／進入商城，右欄 H5）。新增 evp.rule* 四語。
+- 3485fee8（中央）：單欄時 fit() 從橫幅頂端計算高度，避免橫幅壓縮 H5 場景（390 iframe 696px、360 592px，原代理版為 520）。
+- 驗證：6 頁 × 360／390／1440／1920 zh、th390、en1440 錯誤／溢出 0（代理）；中央重量 3 頁 × 4 寬 iframe 高度與錯誤。
+- 未驗：ko、jade、未登入、側欄 mini、861–1100 單欄桌機；插畫上剩餘次數為 EVENTS 示意資料，與 iframe 內數字不一致。
+
+### 2026-12-16｜v7 觸控點擊範圍：篩選 pill 與側欄分組標題（v7.1 佇列 #5，只在工作分支）
+- components.css `@media (pointer: coarse)`：.pill ::after 上下各延伸 5px（可見仍 36）；含 pill 的 overflow-x 容器加 padding-block 5／margin-block -5，避免延伸區被捲動容器裁掉；.nav-title 觸控時 44。
+- 驗證：觸控模擬 390 六頁 pill 上緣外 4px、下緣外 3px 命中（約 44–45px）；抽屜 .nav-title 44；滑鼠 1440 維持 32；8 頁 × 390／1440 錯誤／溢出 0。
+
+### 2026-12-16｜v7 補驗（⑥第二輪）與修正（v7.1 佇列 #8、#9，只在工作分支）
+- ⑥補驗 0eaaa1bf：33 頁 429 次載入，錯誤／4xx／溢出 0；退回 F1–F12。jade 的 --win 琥珀維持。
+- 8003ddfc：獎池 .jp-hero 改 grid 讓兔比佔獨立欄（900–1440 每 20px × 四語交集 0）；賠率選中小字 gold-ink；未登入商城次數卡改登入提示、活動卡／右欄改截止日；分類／活動名稱兩行換行不截斷；mini 側欄徽章圓點＋自製 tooltip、側欄新增「全部活動」；右欄底部 84px border 避開浮鈕；活動頁兩欄門檻 50.25rem；₩ text-mid；登入提示副標分金流／會員／活動三種。
+- af3832df：活動頁橫幅只顯示截止日／進行中（剩餘次數以 H5 內為準）。
+- 中央重驗：10 頁 × 390／1440 登入、390 未登入、1024，錯誤／溢出 0；首頁主卡 1220–1920 標題斷行正常。
+- 待辦：側欄「每日簽到」未登入仍顯示連續天數；v7 補 ui-kit 元件展示頁；首頁區塊版型切換；美術（獎池 IMG1452、空狀態、捕魚封面）。
+
+### 2026-12-17｜資料夾改名：v7→v4、v4～v6→封存設計區（插隊上線）
+- 搬移：v4→archived-design-01、v5→archived-design-02、v6→archived-design-03、v7→v4；src/ 同步改名。vite entry、publish.mjs、event-runtime 商城連結判斷、pre-report-check 版本清單、驗證腳本、ASSET_MANIFEST（素材檔名維持 cms_v7_ 前綴）一併改路徑。
+- 標題：封存區前台 Archived_Design_0N、設計後台 Archived_Design_0N_Studio；新 v4 為 CMS_Frontend_v4／CMS_Studio_v4。新 v4 內部 localStorage 與 id 仍用 v7.* 前綴（保留使用者狀態、避免與封存區鍵衝突）。
+- 統一首頁：現行四版＋「Archived Designs」區（三張卡）。舊 v5／v6／v7 網址失效，舊 v4 網址直接開新 v4（使用者同意不轉址）。
+- 封存區仍依規則 20 同步 CMS 修改。shared/i18n/master.json 的 targets 鍵維持 v4／v5／v6，對應 archived-design-01～03。
+- 驗證：統一首頁、v1.5～v3、v4 與三個封存區 site／studio 共 19 頁標題正確、0 錯誤；四個資料夾 128 頁全載入。封存區 01 有 7 頁 --hero-image 相對路徑 404，main 上舊 v4 同一行相同（既有問題，未修）。
+- 同批上線佇列第 8、9 項。
+
+### 2026-12-17｜進站廣告點外面全關＋封存區收合（使用者指示上線）
+- v1.5、v2（site／site-mobile）、v3（site／site-mobile 共用 site.js）、archived-design-01～03 的首頁進站廣告：點卡片以外（背景、卡片間空隙）或按 Esc 一次關閉全部；關閉時已勾「今天不再提醒」的卡記入當天 localStorage。與 v4 的 dialog 背景點擊行為一致（v4 本身不動）。site.js／home.js 版本參數改 20261217-popclose。
+- 統一首頁封存區改 <details> 收合，預設關閉，點標題展開。
+- 驗證：8 個前台 × 1440／390 共 14 組：點外面全關、勾選後重載該卡不再出現、Esc 全關、0 錯誤；點卡片內不會關。封存區預設收合、點擊開／關正常。
+
+### 2026-12-17｜統一首頁改用 v4 設計系統（使用者指示上線）
+- index.html 直接載入 v4/site/assets/css/tailwind.css（token、.btn、.badge），assets/style.css 只做版面。頂部列、主視覺（太空艙＋兔比）、數字列、v4 大卡、v3／v2／v1.5 卡、封存區收合（移除瀏覽器預設三角形）、頁尾。
+- 新增 7 張版本首頁縮圖 assets/hub/cms_system_IMG1550～1556（800×500 webp，25～50KB），已登錄。
+- 驗證：1440／390 截圖、0 錯誤、無橫向捲動、封存區預設收合可展開。
+- 主視覺區已移除（使用者「不用這一塊」，已上線）。
+- 頂部 GitHub 按鈕移除、左上改 Bet100 logo（已上線）。使用者指示之後改好就推上正式、不用再問，已寫入 CLAUDE.md。
+
+### 2026-12-17｜v4 第三個 skin「紫晶」＋中文改隱藏快捷鍵（改好就推）
+- tokens.css 新增 :root[data-skin="amethyst"]（覆寫 gold 系 token，win 維持綠）；site.js 換膚鈕改為琥珀→翡翠→紫晶循環，32 頁首段 inline 腳本與 studio 皆支援三個 skin，studio 外觀改三欄。
+- 中文比照 v1.5～v3：不在前台語言選單，Ctrl+Alt+L（Mac Control+Option+L）切換中文預覽，旗標存 sessionStorage `cms-zh-preview`（與其他版本共用），選其他語言即關閉；預設語言改英文；studio 可見語言只剩 en／ko／th。
+- v4 i18n.js／site.js／tailwind.css／studio.js 加版本參數 20261217-skin。CLAUDE.md 新增「至少三個 skin」規則。
+- 驗證：換膚三段循環與重載保留、mall／betting-record／christmas-star／首頁紫晶截圖、手機 390、studio 三選一並即時套到預覽；語言預設 en、選單無中文、Ctrl+Alt+L 後 zh 並跨頁保留、選 ko 後關閉預覽、舊存 zh 落回 en；0 錯誤。
+- 紫晶重做（使用者「好醜」）：原版只換粉紫重點色且配深色字、壓在海軍藍表面上不協調。改為整組紫黑表面（bg-0～4、line、text-mid/dim）＋飽和紫 #8657F2 配白字（對比 4.51），--gold-hi 改淺紫當強調字；components.css 的 btn-gold hover 改用 --gold-hover（未定義時沿用 --gold-hi，琥珀／翡翠不變）。三個 skin × 首頁／商城／儲值 1440＋手機首頁截圖比對。
+- 中文隱藏修正（使用者「你繁體中文還是沒藏起來啊」「其他怎麼做的你就怎麼做」）：上一輪中文預覽開啟時把「繁體中文」加進選單，與 v1.5～v3 不同。改為選單永遠只有 English／한국어／ไทย，預覽時標籤顯示「中文」（同 v2），選任一語言即關閉預覽；lab 設計稿殘留字樣改 English。js 版本參數 20261217-zh2。
+- v4 預設外觀改紫晶（使用者「然後v4版本預設用紫色」）：未選過外觀的訪客與 studio 預設皆為紫晶，換膚循環改為紫晶→琥珀→翡翠；已選過琥珀／翡翠的訪客保留原選擇。統一首頁 v4 縮圖（IMG1553）改拍紫晶版並更新指紋。
+- v4 鈴鐺通知面板（使用者「沒有通知也要做一個彈出介面」）：按鈴鐺在下方開 360px 面板（標題、全部已讀、清單或空狀態「目前沒有通知」＋看看優惠活動），點外面／Esc／再按鈴鐺關閉並回到鈴鐺；第一次打開後紅點消失（v7.notifSeen）。NOTICES 目前為空（預覽站無通知來源，佔位）。驗證：紫晶 en／琥珀 ko／翡翠 th 三組截圖與開關操作，0 錯誤。
+
+### v4 公告專用插畫與獎池重畫收件
+
+本次從 `main` 的 `32d8f1a9` 接單。Claude 的設計系統已由總監定案，並在 `6563e240` 補充三套外觀、隱藏中文與浮層規格。④依 A10 造型及專用活動動作重畫四張公告，由②套到 v4 現行公告視窗。四圖合計列入 v4.2 #6，候選分支 `art/v4-announcements-jackpot`。另收 v4.1 #7 獎池原稿與 WebP，使用者認可前以本機實卡疊圖送審。F6 空狀態與 F10 捕魚封面依 v4.1 #1 原紀錄續追。[交件對照](docs/art-requests/v7-a10-tubi-costume-system.md#v4-公告專用圖與獎池候選交件)。
+
+### 2026-12-21｜收 art/v4-announcements-jackpot 並發布
+- 使用者「推上正式」：獎池 IMG1453、四張公告、捕魚八封面、空狀態兩張、F6 搜尋／篩選修正上 main。
+- A11 分類圖示：熱門、捕魚兩張代表樣僅收件未套用；Claude 總監意見：捕魚魚餌在 48px 份量不足，建議加大。其餘六張待使用者認可方向。
+
+### 2026-12-21｜v4 翡翠外觀換成藍寶
+- tokens.css `[data-skin="sapphire"]`；SKINS、i18n、studio、32 頁 head 腳本同步；舊 `jade` 儲存值自動轉為 sapphire。
+- 驗證：三外觀 × 首頁／商城／儲值 1440、首頁 390 截圖；換膚循環紫晶→琥珀→藍寶；舊 jade 轉換；console 0 錯誤。
+
+### 2026-12-21｜A9 五張新封面套用 v4
+- site.js GAMES 新增 g01／g03／g07／g08／g13 五款老虎機；TUBI_COVER 補入五張，熱門／老虎機／小遊戲列表的補位封面也會輪到新圖。首頁熱門列固定顯示 8 款（含五張新封面），其餘在熱門遊戲頁。
+- 驗證：首頁三外觀 1440、紫晶 1024／390；熱門、老虎機、小遊戲 390／1440；圖片全數載入、console 0、無橫向溢出。
+
+### 2026-12-21｜v4 補版面（使用者「把該補的補上」）
+- 144a1c2f（②＋③代理）：check-in／referral／security／about／sport 加頁首圖槽（PAGE_ART，暫用兔比圖，A12 交件後換 src）、簽到 7 天獎勵軌、推薦三步驟與統計、安全等級、關於我們客服卡與直式分頁、斷線提示（IMG1366）。
+- 中央重驗：7 頁 × 360／1440 × 紫晶／藍寶 × 登入／未登入 × 泰文，56 次 0 錯誤、0 失效請求、0 溢出；看過 8 張截圖。
+- 待解：第 7 天獎勵 100 Points（ciReward）與側欄／首頁文案「第 7 天送卡包」不一致；兩個 Telegram 帳號並存；簽到頁自動簽到所以「簽到」按鈕不出現。A12 美術待 GPT。
+
+### 2026-12-21｜A12 收件並套用
+- 合併 art/v4-a12-fill-gaps（14 張）。PAGE_ART 改用 headers IMG1690～1694；儲值通道改用 IMG1630～1632（96px）；帳戶頁、首頁 VIP 卡改用 IMG1672（192px）、右側欄 IMG1662（96px）、獎勵俱樂部 IMG1674。IMG1633 信用卡、其他 VIP 等級暫無掛點。
+- 驗證：8 頁 × 390／1440 × 三外觀，48 次 0 錯誤、0 失效請求、0 破圖、0 溢出；看過截圖。
+
+### 2026-12-21｜v4 預設外觀改回琥珀
+- 32 頁 head 腳本、site.js SKINS／load 預設、studio 預設與標示改為琥珀；換膚順序琥珀→紫晶→藍寶；已選紫晶／藍寶者保留，舊 jade 仍轉藍寶。統一首頁 v4 縮圖 IMG1553 重拍琥珀版。
+
+### 2026-12-21｜v4 阻擋頁 unavailable.html
+
+使用者：「製作一個頁面寫 this page is no longer available 阻擋的頁面」。總監指派②版面（主責）＋⑤四語，中央承辦；ui-craft 規範沿用既有 `.panel`／`.btn`／`.badge` 與 IMG1365 兔比空狀態插畫，不新增 CSS 或素材。新增 `v4/site/unavailable.html`（noindex，保留 v4 外框）、i18n `gone.*` 四語、studio「其他」頁清單。⑥ 本機 Chromium：琥珀／紫晶／藍寶 × 390／1440 截圖、ko／th 390 無溢出、客服鈕開啟對話框、回到大廳導回首頁、console 與 ≥400 回應 0。只做 v4；其他版本（v1.5～v3、封存區）未同步。
+
+### 2026-12-21｜阻擋頁同步到所有版本
+
+使用者：「每個頁面都要用每個設計去套用」。`unavailable.html` 新增到 v1.5/site、v2/site（手機 UA 轉 v2/site-mobile/unavailable.html）、v2/site-mobile、v3/site、v3/site-mobile、archived-design-01～03/site，各版用自己的面板、按鈕、token 與客服入口（v1.5 為 `WIN15.showCustomerServiceModal`，已加入匯出；v2/site 為 Telegram 連結；v2m／封存區為 `data-cs-open`；v3 為 `data-action="open-cs"`）。四語字串加到各版字典（v1.5 只有 zh／ko／en）。v3 的 `.grid` 會覆蓋 Tailwind 的 grid，所以 v3 兩版改用 `ap-panel`／`btn` 加 token 行內樣式。v2、v3、archived 01～03 studio 頁面清單已加入。⑥ 本機 Chromium：各版 3 個 skin（v1.5 無 skin）× 390／1440（手機版只看 390）截圖、ko／th 390 無溢出、客服鈕與回到大廳實測、console 0、studio 6 套載入無錯誤。未驗證：實機手機 UA 轉址、Safari。
+
+### 2026-12-21｜阻擋頁改為擋 IP 用的獨立整頁
+
+使用者：「這個設計應該是整個頁面」「可能用途是擋ip」「總之是一整個頁面」。9 個 `unavailable.html`（v4、v1.5、v2 site／site-mobile、v3 site／site-mobile、archived-design-01～03）改為獨立頁：只載入該版 CSS，不載入外框與 site.js（不會跳進站廣告），頁內小腳本依各版語系鍵套四語並加上 `i18n-ready`（各版 CSS 在此 class 出現前隱藏 body），依各版 skin 鍵套外觀（v2/site 另換 themes/*.css）。內容：品牌 logo、圖示（v4 用 IMG1365 兔比）、「存取受限」、This page is no longer available、IP／地區受限說明、Telegram（win10096cs）與 Email（support@bet100.gg）。撤回上一版加進各版字典的 gone.* 與 v1.5 的 showCustomerServiceModal 匯出。v2/site 的 main.css 未分層，會蓋過 Tailwind 的 h1／img／a 樣式，該頁相關 utility 加 `!`。⑥ 本機 Chromium：各版 3 skin（v1.5 無 skin）× 390／1440（手機版只看 390）、ko／th、console 0、無溢出、無導覽元素。未驗證：Safari、實機、真正的 IP 封鎖接線（需伺服器或 CDN 規則把被擋流量導到此頁）。
+
+### 2026-12-21｜阻擋頁精簡為英韓雙語
+
+使用者圈出 logo 與客服按鈕「不要」「紅框移除」，再指示「文字用英文＋韓文」「那句刪掉」。9 個 `unavailable.html` 只留圖示（v4 兔比）、Access restricted · 접속 제한、英韓標題與英韓一句說明；移除語系腳本（不再跟語系切換），韓文 `word-break: keep-all`。⑥ 本機 44 情境（各版 3 skin × 390／1440）console 0、無溢出、無連結與 logo。
+
+### 2026-12-21｜設計改動備份到 littlebow11549/mootech（待使用者建 repo）
+
+使用者：「把目前在jkson的每一個工作專案 都合併進去littlebow11549 專案寫mootech」「未來只要有改動設計。11549那邊也要備份一份」。已確認範圍為 mootech-asia 四個 repo，做法為一個私有 repo、每專案一個子資料夾並保留歷史。阻擋：本 session 的 GitHub 身分是 JKson188，無法在個人帳號 littlebow11549 底下建 repo（orgs API 404）。下一步：使用者用 littlebow11549 建空的私有 repo `mootech` 並授權 Claude GitHub App，之後以 add_repo 接上、git subtree 匯入四個 repo（cms_system 本機為淺複本、.git 約 2.6 GB，匯入前需取得完整歷史），再依 CLAUDE.md 新規則每次設計改動同步。
+

@@ -1,0 +1,243 @@
+<!doctype html>
+<html data-theme="win100">
+  <head>
+    <meta charset="utf-8" />
+    <!-- 手機裝置判斷：只認實機手機 UA(不含平板)，符合就在畫面畫出來之前
+         轉往獨立的手機版 ../site-mobile/（比照 v3/site 的既有做法）。
+         桌機／平板不受影響。 -->
+    <script>
+      (function () {
+        var ua = navigator.userAgent || '';
+        if (/iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|Opera Mini|IEMobile/i.test(ua)) {
+          location.replace('../site-mobile/profit-loss.html' + location.search + location.hash);
+        }
+      })();
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CMS_Frontend_v2</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+    <link rel="stylesheet" href="themes/win100.css" />
+    <link rel="stylesheet" href="assets/css/tailwind.css" />
+  </head>
+  <body>
+    <div class="min-h-screen overflow-x-clip bg-bg">
+      <header class="bg-surface border-b border-border-soft sticky top-0 z-50">
+        <div class="px-4">
+          <div data-site-header-row class="flex items-center h-16">
+            <a href="index.html" class="flex items-center gap-3 text-text-2 hover:text-text transition-colors"
+              ><img src="logo.png" alt="Casino Logo" class="h-10 mix-blend-lighten"
+            /></a>
+            <div data-header-mobile-controls class="hidden max-md:flex max-md:ml-auto max-md:items-center max-md:gap-3">
+              <div data-dd-trigger-wrap class="relative">
+                <button class="text-text-2 bg-transparent p-0 hover:text-text flex items-center gap-1">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewbox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="w-4 h-4"
+                  >
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                    <path d="M2 12h20"></path></svg
+                  ><span>中文</span
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewbox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="w-3 h-3"
+                  >
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </button>
+              </div>
+              <button class="text-text-2 bg-transparent p-0 hover:text-text" aria-label="Menu">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewbox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="w-6 h-6"
+                >
+                  <line x1="4" x2="20" y1="12" y2="12"></line>
+                  <line x1="4" x2="20" y1="6" y2="6"></line>
+                  <line x1="4" x2="20" y1="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="min-h-[calc(100vh-4rem)]">
+        <aside class="hidden md:block fixed top-16 bottom-0 left-0 z-40 w-64 overflow-y-auto border-r border-border-soft bg-surface"><nav class="p-4 space-y-2" data-member-nav></nav></aside>
+        <main class="min-w-0 pt-4 pr-4 pb-24 pl-4 md:ml-64 md:pt-8 md:pr-8 md:pb-24 md:pl-8">
+          <div>
+            <h1 class="text-text text-3xl mb-8">Profit And Loss</h1>
+            <div data-rb-toolbar class="mb-4 flex w-full flex-wrap items-center gap-2">
+              <div class="w-full max-sm:flex-[1_1_50%] max-sm:w-auto sm:w-80 min-w-0">
+                <span class="inline-flex w-full max-w-full"><input type="text" data-rb-daterange-input class="block w-[1%] flex-1 h-10.5 rounded-l-md border border-surface-600 bg-surface-950 py-2 px-3 text-text shadow-[0_1px_2px_0_rgba(18,18,23,0.05)] placeholder:text-text-4" placeholder="YYYY-MM-DD ~ YYYY-MM-DD" autocomplete="off" role="combobox" aria-autocomplete="none" aria-haspopup="dialog" aria-expanded="false" /><button type="button" data-rb-daterange-btn class="flex w-10 h-10.5 shrink-0 items-center justify-center rounded-r-md border border-surface-600 bg-surface text-text-3" aria-label="Choose Date" aria-haspopup="dialog" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" aria-hidden="true"><path d="M10.7838 1.51351H9.83783V0.567568C9.83783 0.417039 9.77804 0.272676 9.6716 0.166237C9.56516 0.0597971 9.42079 0 9.27027 0C9.11974 0 8.97538 0.0597971 8.86894 0.166237C8.7625 0.272676 8.7027 0.417039 8.7027 0.567568V1.51351H5.29729V0.567568C5.29729 0.417039 5.2375 0.272676 5.13106 0.166237C5.02462 0.0597971 4.88025 0 4.72973 0C4.5792 0 4.43484 0.0597971 4.3284 0.166237C4.22196 0.272676 4.16216 0.417039 4.16216 0.567568V1.51351H3.21621C2.66428 1.51351 2.13494 1.73277 1.74467 2.12305C1.35439 2.51333 1.13513 3.04266 1.13513 3.59459V11.9189C1.13513 12.4709 1.35439 13.0002 1.74467 13.3905C2.13494 13.7807 2.66428 14 3.21621 14H10.7838C11.3357 14 11.865 13.7807 12.2553 13.3905C12.6456 13.0002 12.8649 12.4709 12.8649 11.9189V3.59459C12.8649 3.04266 12.6456 2.51333 12.2553 2.12305C11.865 1.73277 11.3357 1.51351 10.7838 1.51351ZM3.21621 2.64865H4.16216V3.59459C4.16216 3.74512 4.22196 3.88949 4.3284 3.99593C4.43484 4.10237 4.5792 4.16216 4.72973 4.16216C4.88025 4.16216 5.02462 4.10237 5.13106 3.99593C5.2375 3.88949 5.29729 3.74512 5.29729 3.59459V2.64865H8.7027V3.59459C8.7027 3.74512 8.7625 3.88949 8.86894 3.99593C8.97538 4.10237 9.11974 4.16216 9.27027 4.16216C9.42079 4.16216 9.56516 4.10237 9.6716 3.99593C9.77804 3.88949 9.83783 3.74512 9.83783 3.59459V2.64865H10.7838C11.0347 2.64865 11.2753 2.74831 11.4527 2.92571C11.6301 3.10311 11.7297 3.34371 11.7297 3.59459V5.67568H2.27027V3.59459C2.27027 3.34371 2.36993 3.10311 2.54733 2.92571C2.72473 2.74831 2.96533 2.64865 3.21621 2.64865ZM10.7838 12.8649H3.21621C2.96533 12.8649 2.72473 12.7652 2.54733 12.5878C2.36993 12.4104 2.27027 12.1698 2.27027 11.9189V6.81081H11.7297V11.9189C11.7297 12.1698 11.6301 12.4104 11.4527 12.5878C11.2753 12.7652 11.0347 12.8649 10.7838 12.8649Z" fill="currentColor"></path></svg></button></span>
+              </div>
+              <button type="button" data-rb-confirm-btn class="inline-flex items-center justify-center whitespace-nowrap rounded-[var(--radius-ui)] bg-[image:var(--g-primary)] font-semibold text-on-primary transition-opacity hover:opacity-90 focus-visible:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent h-10 px-6 text-sm leading-normal">Confirm</button>
+              <div class="text-sm leading-normal text-text-3">
+                <span data-refresh-label>Auto refresh in 30 s</span
+                ><span
+                  class="text-primary"
+                  role="button"
+                  aria-label="Refresh now"
+                  data-refresh-now
+                  >↺</span
+                >
+              </div>
+            </div>
+            <div class="w-full overflow-hidden rounded-xl border border-border-soft"><div class="overflow-x-auto"><table class="w-full border-collapse text-sm leading-normal"><thead class="sticky"><tr class="bg-[image:var(--g-primary)]"><th class="whitespace-nowrap border-0 bg-transparent py-3 px-4 text-left text-xs leading-normal font-extrabold uppercase tracking-[0.06em] text-on-primary"><div class="flex items-center gap-2"><span>Game Type</span></div></th><th class="whitespace-nowrap border-0 bg-transparent py-3 px-4 text-left text-xs leading-normal font-extrabold uppercase tracking-[0.06em] text-on-primary"><div class="flex items-center justify-end gap-2"><span>Total P&amp;L</span></div></th><th class="whitespace-nowrap border-0 bg-transparent py-3 px-4 text-left text-xs leading-normal font-extrabold uppercase tracking-[0.06em] text-on-primary"><div class="flex items-center justify-end gap-2"><span>Betting</span></div></th><th class="whitespace-nowrap border-0 bg-transparent py-3 px-4 text-left text-xs leading-normal font-extrabold uppercase tracking-[0.06em] text-on-primary"><div class="flex items-center justify-end gap-2"><span>Valid Bet</span></div></th><th class="whitespace-nowrap border-0 bg-transparent py-3 px-4 text-left text-xs leading-normal font-extrabold uppercase tracking-[0.06em] text-on-primary"><div class="flex items-center justify-end gap-2"><span>Win Amount</span></div></th><th class="whitespace-nowrap border-0 bg-transparent py-3 px-4 text-left text-xs leading-normal font-extrabold uppercase tracking-[0.06em] text-on-primary"><div class="flex items-center justify-end gap-2"><span>Rebate</span></div></th></tr></thead><tbody><tr class="group odd:bg-transparent even:bg-transparent text-text-2"><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums]"><span class="font-semibold text-text">Sports</span></td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text"><span class="font-bold text-success">+128,500</span></td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">420,000</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">420,000</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">548,500</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">4,200</td></tr><tr class="group odd:bg-transparent even:bg-transparent text-text-2"><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums]"><span class="font-semibold text-text">Slots</span></td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text"><span class="font-bold text-danger">-65,000</span></td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">310,000</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">310,000</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">245,000</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">3,100</td></tr><tr class="group odd:bg-transparent even:bg-transparent text-text-2"><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums]"><span class="font-semibold text-text">Live Casino</span></td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text"><span class="font-bold text-success">+92,000</span></td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">180,000</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">180,000</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">272,000</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">1,800</td></tr><tr class="group odd:bg-transparent even:bg-transparent text-text-2"><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums]"><span class="font-semibold text-text">Mini Games</span></td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text"><span class="font-bold text-danger">-12,000</span></td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">60,000</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">60,000</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">48,000</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">600</td></tr><tr class="group odd:bg-transparent even:bg-transparent text-text-2"><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums]"><span class="font-semibold text-text">Originals</span></td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text"><span class="font-bold text-success">+33,500</span></td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">95,000</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">95,000</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">128,500</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">950</td></tr><tr class="group odd:bg-transparent even:bg-transparent text-text-2"><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums]"><span class="font-semibold text-text">Fish</span></td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">0</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">0</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">0</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">0</td><td class="group-even:bg-white/[0.02] group-hover:bg-bg whitespace-nowrap border-t border-border-soft py-3.5 px-4 text-sm leading-normal [font-variant-numeric:tabular-nums] text-right text-text">0</td></tr></tbody></table></div></div>
+            <div class="fixed left-0 right-0 bottom-[calc(4rem+max(12px,env(safe-area-inset-bottom,0px))+6px)] md:left-64 md:bottom-0 z-[100] flex items-center justify-between py-3 px-6 bg-surface border-t border-gold/30 text-gold font-semibold"><span>Total P&amp;L</span><span>0.00</span></div>
+          </div>
+        </main>
+      </div>
+      <nav class="block fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom,0px))] z-50 rounded-[26px] border border-border bg-surface/95 backdrop-blur-md shadow-[0_10px_28px_rgba(0,0,0,0.45)] md:hidden" data-mobile-bottom-nav>
+        <div class="grid grid-cols-5 h-16">
+          <button class="flex flex-col items-center justify-center gap-1.5 text-text-3 bg-transparent transition-colors [&.is-active]:text-primary">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="box-content w-5 h-5 px-3 py-1.5 rounded-full transition-colors [.is-active>&]:bg-primary/16"
+            >
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line></svg
+            ><span class="text-[10px] leading-none font-semibold">瀏覽</span></button
+          ><a href="index.html" class="flex flex-col items-center justify-center gap-1.5 text-text-3 transition-colors [&.is-active]:text-primary"
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="box-content w-5 h-5 px-3 py-1.5 rounded-full transition-colors [.is-active>&]:bg-primary/16"
+            >
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+              <path
+                d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+              ></path></svg
+            ><span class="text-[10px] leading-none font-semibold">首頁</span></a
+          ><a href="deposit.html" class="flex flex-col items-center justify-center gap-1.5 text-text-3 transition-colors [&.is-active]:text-primary"
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="box-content w-5 h-5 px-3 py-1.5 rounded-full transition-colors [.is-active>&]:bg-primary/16"
+            >
+              <path d="M12 17V3"></path>
+              <path d="m6 11 6 6 6-6"></path>
+              <path d="M19 21H5"></path></svg
+            ><span class="text-[10px] leading-none font-semibold">儲值</span></a
+          ><a
+            href="promotion.html"
+            class="flex flex-col items-center justify-center gap-1.5 text-text-3 transition-colors [&.is-active]:text-primary"
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="box-content w-5 h-5 px-3 py-1.5 rounded-full transition-colors [.is-active>&]:bg-primary/16"
+            >
+              <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+              <path d="M12 8v13"></path>
+              <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+              <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg
+            ><span class="text-[10px] leading-none font-semibold">優惠活動</span></a
+          ><a href="account.html" class="flex flex-col items-center justify-center gap-1.5 text-text-3 transition-colors [&.is-active]:text-primary"
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="box-content w-5 h-5 px-3 py-1.5 rounded-full transition-colors [.is-active>&]:bg-primary/16"
+            >
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle></svg
+            ><span class="text-[10px] leading-none font-semibold">會員</span></a
+          >
+        </div>
+      </nav>
+    </div>
+    <div id="teleports"></div>
+    <div class="fixed right-3.5 max-md:right-2.5 top-1/2 -translate-y-[58%] max-md:-translate-y-1/2 z-[9000] flex flex-col items-center gap-3.5 max-md:gap-3 py-3 px-2 max-md:py-2.25 max-md:px-1.5 rounded-[44px] bg-surface/90 backdrop-blur-[6px] border border-white/8 shadow-[0_10px_30px_#0006]">
+      <a href="#" class="group bg-surface-2 text-primary relative w-14 h-14 max-md:w-12 max-md:h-12 rounded-full flex items-center justify-center shadow-[0_6px_18px_#00000059] [transition:transform_0.15s_ease,background_0.15s_ease] no-underline hover:scale-[1.06] hover:bg-border max-md:hover:scale-100 max-md:hover:bg-surface-2" aria-label="Live Chat" data-chat-open
+        ><img src="logo.png" alt class="w-10 h-10 max-md:w-8.5 max-md:h-8.5 object-contain" /><span class="absolute right-[calc(100%+14px)] top-1/2 -translate-y-1/2 translate-x-2.5 bg-bg text-text whitespace-nowrap font-bold text-base max-md:text-sm py-3 px-5.5 max-md:py-2.5 max-md:px-4 rounded-[14px] opacity-0 pointer-events-none [transition:opacity_0.18s_ease,transform_0.18s_ease] shadow-[0_10px_28px_#00000073] group-hover:opacity-100 group-hover:translate-x-0 max-md:group-hover:opacity-0 max-md:group-hover:translate-x-2.5 group-focus-visible:opacity-100 group-focus-visible:translate-x-0">Live Chat</span></a
+      ><a href="https://t.me/win10096cs" target="_blank" rel="noopener noreferrer" class="group bg-surface-2 text-primary relative w-14 h-14 max-md:w-12 max-md:h-12 rounded-full flex items-center justify-center shadow-[0_6px_18px_#00000059] [transition:transform_0.15s_ease,background_0.15s_ease] no-underline hover:scale-[1.06] hover:bg-border max-md:hover:scale-100 max-md:hover:bg-surface-2" aria-label="Promo Channel"
+        ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="w-6.5 h-6.5 max-md:w-5.5 max-md:h-5.5"
+            >
+              <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path>
+            </svg
+            ><span class="absolute right-[calc(100%+14px)] top-1/2 -translate-y-1/2 translate-x-2.5 bg-bg text-text whitespace-nowrap font-bold text-base max-md:text-sm py-3 px-5.5 max-md:py-2.5 max-md:px-4 rounded-[14px] opacity-0 pointer-events-none [transition:opacity_0.18s_ease,transform_0.18s_ease] shadow-[0_10px_28px_#00000073] group-hover:opacity-100 group-hover:translate-x-0 max-md:group-hover:opacity-0 max-md:group-hover:translate-x-2.5 group-focus-visible:opacity-100 group-focus-visible:translate-x-0">Promo Channel</span></a
+      ><a href="about.html?tab=faq" class="group bg-surface-2 text-primary relative w-14 h-14 max-md:w-12 max-md:h-12 rounded-full flex items-center justify-center shadow-[0_6px_18px_#00000059] [transition:transform_0.15s_ease,background_0.15s_ease] no-underline hover:scale-[1.06] hover:bg-border max-md:hover:scale-100 max-md:hover:bg-surface-2" aria-label="FAQ"
+        ><svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="w-6.5 h-6.5 max-md:w-5.5 max-md:h-5.5"
+        >
+          <circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path>
+        </svg
+        ><span class="absolute right-[calc(100%+14px)] top-1/2 -translate-y-1/2 translate-x-2.5 bg-bg text-text whitespace-nowrap font-bold text-base max-md:text-sm py-3 px-5.5 max-md:py-2.5 max-md:px-4 rounded-[14px] opacity-0 pointer-events-none [transition:opacity_0.18s_ease,transform_0.18s_ease] shadow-[0_10px_28px_#00000073] group-hover:opacity-100 group-hover:translate-x-0 max-md:group-hover:opacity-0 max-md:group-hover:translate-x-2.5 group-focus-visible:opacity-100 group-focus-visible:translate-x-0">FAQ</span></a
+      >
+    </div>
+    <script src="assets/js/data.js?v=20261204-event-newest"></script>
+    <script src="assets/js/site.js?v=20261217-popclose"></script>
+  </body>
+</html>

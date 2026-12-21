@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CMS_Frontend_v1.5</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css?v=15" />
+    <link rel="stylesheet" href="assets/css/tailwind.css" />
+    <link rel="stylesheet" href="../../event/shared/css/mall-products.css?v=20261201-four-events" />
+  </head>
+  <body>
+    <div class="min-h-screen pt-[var(--header-h-mobile)] pb-24 max-xl:[body.is-usercenter_&]:pt-0 xl:pt-[var(--header-h-desktop)] xl:pb-0">
+      <div data-mount="header"></div>
+      <main class="pt-0">
+        <div data-mount="user-navbar"></div>
+        <div class="grid grid-cols-1">
+          <div data-mount="user-sidebar"></div>
+          <div class="w-full bg-white overflow-x-hidden xl:ml-[260px] xl:w-[calc(100%-260px)]">
+            <div class="bg-[#f2f2f2] min-h-[calc(100vh-var(--header-h-mobile))] flex flex-col xl:min-h-[calc(100vh-var(--header-h-desktop))]">
+              <div class="hidden xl:flex xl:items-center xl:gap-4 xl:h-[62px] xl:bg-white xl:border-b xl:border-border xl:px-8 xl:mb-4"><h1 class="m-0 text-navy text-[32px] font-bold leading-[64px]" data-i18n="nav.Mall">Mall</h1><button type="button" class="inline-flex items-center gap-1.5 h-9 !px-4 rounded-full !bg-white !border !border-border !text-navy !text-[14px] !font-bold whitespace-nowrap" data-mall-prizes aria-haspopup="dialog"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg><span data-i18n="nav.mallPrizeList">獎項清單</span></button></div>
+              <div class="max-w-[1190px] w-full mx-auto px-4 pt-3 pb-24 flex flex-col flex-1 xl:px-8 xl:pt-6 xl:pb-10">
+                <div class="flex flex-col gap-6">
+                  <div class="flex items-center gap-3 xl:hidden"><span class="text-navy text-[20px] font-bold" data-i18n="nav.Mall">Mall</span><button type="button" class="inline-flex items-center gap-1.5 h-9 !px-4 rounded-full !bg-white !border !border-border !text-navy !text-[14px] !font-bold whitespace-nowrap" data-mall-prizes aria-haspopup="dialog"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg><span data-i18n="nav.mallPrizeList">獎項清單</span></button></div>
+                  <p class="text-subtitle text-sm max-w-[640px]" data-i18n="nav.mallSubtitle">購買抽獎次數，開啟你的幸運抽獎。單次購買數量越多，額外獎勵越豐厚。</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white border border-border rounded-xl p-5 flex items-center justify-between gap-3"><div class="min-w-0"><p class="text-subtitle text-xs font-bold uppercase tracking-wide" data-i18n="nav.mallRemaining">剩餘抽獎次數</p><p class="text-navy text-2xl font-extrabold mt-1">12</p></div><a href="card-pack.html" class="py-1.5 px-4 rounded-xl bg-[image:var(--g-action)] text-navy font-bold text-sm no-underline whitespace-nowrap shrink-0" data-mall-draw-now>馬上抽</a></div>
+                    <a href="mall-record.html#draw" class="bg-[image:var(--g-primary)] rounded-xl p-5 flex items-center justify-between gap-3 text-navy no-underline"><span><span class="block text-xs font-bold uppercase tracking-wide" data-i18n="nav.mallRecordsLabel">查看紀錄</span><span class="block text-base font-extrabold mt-1" data-i18n="nav.mallViewDrawRecords">查看抽獎紀錄</span></span><svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                  </div>
+                  <h2 class="text-navy text-lg font-extrabold" data-i18n="nav.mallSection">抽獎方案</h2>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <div class="bg-white border border-border rounded-xl overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-1">
+                      <div class="h-32 flex items-center justify-center relative bg-navy-soft mall-promo-art"><img class="mall-promo-image" data-mall-tier="single" width="768" height="512" loading="lazy" decoding="async" alt="" /><span class="absolute top-2.5 left-2.5 text-[11px] font-bold py-1 px-2.5 rounded-full bg-white border border-border text-navy" data-i18n="nav.mallBadgeSingle">單抽</span></div>
+                      <div class="p-4 flex flex-col gap-2.5 flex-1">
+                        <div><h3 class="text-navy font-bold text-sm" data-i18n="nav.mallProdX1">抽獎 x1（單抽）</h3><p class="text-subtitle text-xs mt-1" data-i18n="nav.mallSubX1">每日上限 50 次 · 1 次抽獎</p></div>
+                        <div class="mt-auto flex items-center justify-between gap-2 pt-1"><span class="text-navy text-lg font-extrabold">&#8361; 100</span><a href="blind-box.html" class="py-1.5 px-4 rounded-xl bg-[image:var(--g-action)] text-navy font-bold text-sm no-underline" data-i18n="nav.mallBuy">購買</a></div>
+                      </div>
+                    </div>
+                    <div class="bg-white border border-border rounded-xl overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-1">
+                      <div class="h-32 flex items-center justify-center relative bg-navy-soft mall-promo-art"><img class="mall-promo-image" data-mall-tier="ten" width="768" height="512" loading="lazy" decoding="async" alt="" /><span class="absolute top-2.5 left-2.5 text-[11px] font-bold py-1 px-2.5 rounded-full bg-white border border-border text-navy" data-i18n="nav.mallBadge10">十連抽</span></div>
+                      <div class="p-4 flex flex-col gap-2.5 flex-1">
+                        <div><h3 class="text-navy font-bold text-sm" data-i18n="nav.mallProdX10">抽獎 x10（十連抽）</h3><p class="text-subtitle text-xs mt-1" data-i18n="nav.mallSubX10">每日上限 20 次 · 10 次抽獎</p></div>
+                        <span class="self-start inline-flex items-center gap-1 text-[11px] font-bold py-1 px-2.5 rounded-full border border-border bg-white text-navy" data-i18n="nav.mallBonusFree2">額外獎勵：免費抽獎 +2</span>
+                        <div class="mt-auto flex items-center justify-between gap-2 pt-1"><span class="text-navy text-lg font-extrabold">&#8361; 980</span><a href="blind-box.html" class="py-1.5 px-4 rounded-xl bg-[image:var(--g-action)] text-navy font-bold text-sm no-underline" data-i18n="nav.mallBuy">購買</a></div>
+                      </div>
+                    </div>
+                    <div class="bg-white border border-border rounded-xl overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-1">
+                      <div class="h-32 flex items-center justify-center relative bg-navy-soft mall-promo-art"><img class="mall-promo-image" data-mall-tier="value" width="768" height="512" loading="lazy" decoding="async" alt="" /><span class="absolute top-2.5 left-2.5 text-[11px] font-bold py-1 px-2.5 rounded-full bg-white border border-border text-navy" data-i18n="nav.mallBadge30">超值包</span></div>
+                      <div class="p-4 flex flex-col gap-2.5 flex-1">
+                        <div><h3 class="text-navy font-bold text-sm" data-i18n="nav.mallProdX30">抽獎 x30（超值包）</h3><p class="text-subtitle text-xs mt-1" data-i18n="nav.mallSubX30">每日上限 10 次 · 30 次抽獎</p></div>
+                        <span class="self-start inline-flex items-center gap-1 text-[11px] font-bold py-1 px-2.5 rounded-full border border-border bg-white text-navy" data-i18n="nav.mallBonusB500">額外獎勵：紅利 +500</span>
+                        <div class="mt-auto flex items-center justify-between gap-2 pt-1"><span class="text-navy text-lg font-extrabold">&#8361; 2,800</span><a href="blind-box.html" class="py-1.5 px-4 rounded-xl bg-[image:var(--g-action)] text-navy font-bold text-sm no-underline" data-i18n="nav.mallBuy">購買</a></div>
+                      </div>
+                    </div>
+                    <div class="bg-white border border-border rounded-xl overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-1">
+                      <div class="h-32 flex items-center justify-center relative bg-navy-soft mall-promo-art"><img class="mall-promo-image" data-mall-tier="vip" width="768" height="512" loading="lazy" decoding="async" alt="" /><span class="absolute top-2.5 left-2.5 text-[11px] font-bold py-1 px-2.5 rounded-full bg-navy text-white" data-i18n="nav.mallBadgeVip">VIP 限定</span></div>
+                      <div class="p-4 flex flex-col gap-2.5 flex-1">
+                        <div><h3 class="text-navy font-bold text-sm" data-i18n="nav.mallProdX50">VIP 限定抽獎 x50</h3><p class="text-subtitle text-xs mt-1" data-i18n="nav.mallSubX50">每日上限 5 次 · 50 次抽獎</p></div>
+                        <span class="self-start inline-flex items-center gap-1 text-[11px] font-bold py-1 px-2.5 rounded-full border border-border bg-white text-navy" data-i18n="nav.mallBonusB1500">額外獎勵：紅利 +1,500</span>
+                        <div class="mt-auto flex items-center justify-between gap-2 pt-1"><span class="text-navy text-lg font-extrabold">&#8361; 4,500</span><a href="blind-box.html" class="py-1.5 px-4 rounded-xl bg-[image:var(--g-action)] text-navy font-bold text-sm no-underline" data-i18n="nav.mallBuy">購買</a></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div data-mount="footer"></div>
+      <div data-mount="bottom-nav"></div>
+      <div data-mount="quick-sidebar"></div>
+    </div>
+
+    <script src="assets/js/data.js?v=20261204-event-newest"></script>
+    <script src="../../event/20261118_card_pack/assets/js/config.js?v=20261201-four-events" data-mall-prize-source></script>
+    <script src="assets/js/site.js?v=20261204-christmas"></script>
+    
+  <script defer src="../../event/shared/mall-products.js?v=20261204-christmas" data-selector-class="grid grid-cols-2 sm:grid-cols-4 gap-2" data-button-class="min-h-11 w-full !px-3 !py-2 rounded-full !border !border-border !bg-white !text-navy !text-[14px] leading-tight [&.is-active]:!border-transparent [&.is-active]:!bg-[image:var(--g-action)] [&.is-active]:!font-bold"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "clip": "idle-3",
+  "title": "待機三｜歪頭眨眼",
+  "fps": 24,
+  "frames": 48,
+  "durationMs": 2000,
+  "textureCount": 1,
+  "poseImageCrossfades": 0,
+  "sameEndpoints": true,
+  "fixedFootPixels": true,
+  "distinctFrames": 47,
+  "preview": "/workspace/deliverables/christmas-star/idle-3-single-texture-24fps.mp4",
+  "status": "separate preview, not applied to live site",
+  "latestReview": "User authorized publishing the first smooth revision before the larger host-motion redesign. Smoothness improved; amplitude and diversity remain pending."
+}

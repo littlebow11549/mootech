@@ -1,0 +1,805 @@
+{
+  "conditions": "Chromium; 320\u00d7568,360\u00d7640,390\u00d7844,1440\u00d7900; browser simulation, no physical-device claim",
+  "layout": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "before": {
+        ".ev-title": [
+          56.40625,
+          46,
+          207.1875,
+          72.0625
+        ],
+        ".ev-period-wrap": [
+          16,
+          126.0625,
+          288,
+          35.5
+        ],
+        "#wheelArea": [
+          73.640625,
+          177.5625,
+          172.71875,
+          172.71875
+        ],
+        "#btnAutoSpin": [
+          29.28125,
+          406.28125,
+          126.71875,
+          44
+        ],
+        "#btnSkipSpin": [
+          164,
+          406.28125,
+          126.71875,
+          44
+        ],
+        "#btnShop": [
+          20,
+          458.28125,
+          280,
+          77
+        ],
+        "#ticker": [
+          16,
+          547.28125,
+          288,
+          40
+        ],
+        ".cs-tree": [
+          63.28125,
+          191.796875,
+          134.71875,
+          158.484375
+        ],
+        ".cs-host": [
+          185.8125,
+          184.484375,
+          138.171875,
+          172.703125
+        ]
+      },
+      "after": {
+        ".ev-title": [
+          56.40625,
+          46,
+          207.1875,
+          72.0625
+        ],
+        ".ev-period-wrap": [
+          16,
+          126.0625,
+          288,
+          35.5
+        ],
+        "#wheelArea": [
+          73.640625,
+          177.5625,
+          172.71875,
+          172.71875
+        ],
+        "#btnAutoSpin": [
+          29.28125,
+          406.28125,
+          126.71875,
+          44
+        ],
+        "#btnSkipSpin": [
+          164,
+          406.28125,
+          126.71875,
+          44
+        ],
+        "#btnShop": [
+          20,
+          458.28125,
+          280,
+          77
+        ],
+        "#ticker": [
+          16,
+          547.28125,
+          288,
+          40
+        ],
+        ".cs-tree": [
+          71.9140625,
+          143.03125,
+          176.171875,
+          207.25
+        ],
+        ".cs-host": [
+          173.046875,
+          148.109375,
+          179.28125,
+          224.09375
+        ]
+      },
+      "sharedCoordinates": "unchanged",
+      "treeCentered": "PASS",
+      "treeWidthIncreasePercent": 30.8,
+      "hostCanvasWidthIncreasePercent": 29.8,
+      "cardClearOfWholeMotionSilhouette": "PASS",
+      "quantityRemovedSingleAndAuto": "PASS",
+      "rope": {
+        "top": -14.999500000000012,
+        "bottom": 185.3285,
+        "anchor": 159.5625,
+        "knot": 184.3396875,
+        "repeat": "no-repeat",
+        "animation": "none"
+      }
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "before": {
+        ".ev-title": [
+          29.125,
+          46,
+          301.75,
+          104.953125
+        ],
+        ".ev-period-wrap": [
+          16,
+          158.953125,
+          328,
+          35.5
+        ],
+        "#wheelArea": [
+          66.359375,
+          210.453125,
+          227.265625,
+          227.265625
+        ],
+        "#btnAutoSpin": [
+          31.6875,
+          493.71875,
+          144.3125,
+          44
+        ],
+        "#btnSkipSpin": [
+          184,
+          493.71875,
+          144.3125,
+          44
+        ],
+        "#btnShop": [
+          40,
+          545.71875,
+          280,
+          77
+        ],
+        "#ticker": [
+          16,
+          634.71875,
+          328,
+          40
+        ],
+        ".cs-tree": [
+          52.734375,
+          229.171875,
+          177.265625,
+          208.546875
+        ],
+        ".cs-host": [
+          176.796875,
+          212.8125,
+          187.1875,
+          233.984375
+        ]
+      },
+      "after": {
+        ".ev-title": [
+          29.125,
+          46,
+          301.75,
+          104.953125
+        ],
+        ".ev-period-wrap": [
+          16,
+          158.953125,
+          328,
+          35.5
+        ],
+        "#wheelArea": [
+          66.359375,
+          210.453125,
+          227.265625,
+          227.265625
+        ],
+        "#btnAutoSpin": [
+          31.6875,
+          493.71875,
+          144.3125,
+          44
+        ],
+        "#btnSkipSpin": [
+          184,
+          493.71875,
+          144.3125,
+          44
+        ],
+        "#btnShop": [
+          40,
+          545.71875,
+          280,
+          77
+        ],
+        "#ticker": [
+          16,
+          634.71875,
+          328,
+          40
+        ],
+        ".cs-tree": [
+          64.0859375,
+          165.03125,
+          231.796875,
+          272.6875
+        ],
+        ".cs-host": [
+          173.3125,
+          176.59375,
+          230.546875,
+          288.171875
+        ]
+      },
+      "sharedCoordinates": "unchanged",
+      "treeCentered": "PASS",
+      "treeWidthIncreasePercent": 30.8,
+      "hostCanvasWidthIncreasePercent": 23.2,
+      "cardClearOfWholeMotionSilhouette": "PASS",
+      "quantityRemovedSingleAndAuto": "PASS",
+      "rope": {
+        "top": -14.999875000000003,
+        "bottom": 223.078125,
+        "anchor": 192.453125,
+        "knot": 222.093125,
+        "repeat": "no-repeat",
+        "animation": "none"
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        ".ev-title": [
+          30.3125,
+          48,
+          329.359375,
+          114.546875
+        ],
+        ".ev-period-wrap": [
+          16,
+          170.546875,
+          358,
+          35.5
+        ],
+        "#wheelArea": [
+          31.203125,
+          226.046875,
+          327.59375,
+          327.59375
+        ],
+        "#btnAutoSpin": [
+          33.484375,
+          609.640625,
+          157.515625,
+          44
+        ],
+        "#btnSkipSpin": [
+          199,
+          609.640625,
+          157.515625,
+          44
+        ],
+        "#btnShop": [
+          55,
+          661.640625,
+          280,
+          77
+        ],
+        "#ticker": [
+          16,
+          750.640625,
+          358,
+          40
+        ],
+        ".cs-tree": [
+          11.5625,
+          253.046875,
+          255.515625,
+          300.59375
+        ],
+        ".cs-host": [
+          191.1875,
+          313.25,
+          202.796875,
+          253.484375
+        ]
+      },
+      "after": {
+        ".ev-title": [
+          30.3125,
+          48,
+          329.359375,
+          114.546875
+        ],
+        ".ev-period-wrap": [
+          16,
+          170.546875,
+          358,
+          35.5
+        ],
+        "#wheelArea": [
+          31.203125,
+          226.046875,
+          327.59375,
+          327.59375
+        ],
+        "#btnAutoSpin": [
+          33.484375,
+          609.640625,
+          157.515625,
+          44
+        ],
+        "#btnSkipSpin": [
+          199,
+          609.640625,
+          157.515625,
+          44
+        ],
+        "#btnShop": [
+          55,
+          661.640625,
+          280,
+          77
+        ],
+        "#ticker": [
+          16,
+          750.640625,
+          358,
+          40
+        ],
+        ".cs-tree": [
+          27.9296875,
+          160.546875,
+          334.140625,
+          393.09375
+        ],
+        ".cs-host": [
+          130.21875,
+          184.0625,
+          324.859375,
+          406.0625
+        ]
+      },
+      "sharedCoordinates": "unchanged",
+      "treeCentered": "PASS",
+      "treeWidthIncreasePercent": 30.8,
+      "hostCanvasWidthIncreasePercent": 60.2,
+      "cardClearOfWholeMotionSilhouette": "PASS",
+      "quantityRemovedSingleAndAuto": "PASS",
+      "rope": {
+        "top": -15.000124999999997,
+        "bottom": 238.671875,
+        "anchor": 208.046875,
+        "knot": 237.686875,
+        "repeat": "no-repeat",
+        "animation": "none"
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        ".ev-title": [
+          520,
+          48,
+          400,
+          139.125
+        ],
+        ".ev-period-wrap": [
+          496,
+          195.125,
+          448,
+          35.5
+        ],
+        "#wheelArea": [
+          530,
+          250.625,
+          380,
+          380
+        ],
+        "#btnAutoSpin": [
+          518.890625,
+          700.21875,
+          197.109375,
+          44
+        ],
+        "#btnSkipSpin": [
+          724,
+          700.21875,
+          197.109375,
+          44
+        ],
+        "#btnShop": [
+          580,
+          752.21875,
+          280,
+          77
+        ],
+        "#ticker": [
+          496,
+          841.21875,
+          448,
+          40
+        ],
+        ".cs-tree": [
+          507.203125,
+          281.9375,
+          296.390625,
+          348.6875
+        ],
+        ".cs-host": [
+          724,
+          345.8125,
+          240,
+          300
+        ]
+      },
+      "after": {
+        ".ev-title": [
+          520,
+          48,
+          400,
+          139.125
+        ],
+        ".ev-period-wrap": [
+          496,
+          195.125,
+          448,
+          35.5
+        ],
+        "#wheelArea": [
+          530,
+          250.625,
+          380,
+          380
+        ],
+        "#btnAutoSpin": [
+          518.890625,
+          700.21875,
+          197.109375,
+          44
+        ],
+        "#btnSkipSpin": [
+          724,
+          700.21875,
+          197.109375,
+          44
+        ],
+        "#btnShop": [
+          580,
+          752.21875,
+          280,
+          77
+        ],
+        "#ticker": [
+          496,
+          841.21875,
+          448,
+          40
+        ],
+        ".cs-tree": [
+          528.75,
+          180.625,
+          382.5,
+          450
+        ],
+        ".cs-host": [
+          662.0625,
+          204.40625,
+          374.109375,
+          467.625
+        ]
+      },
+      "sharedCoordinates": "unchanged",
+      "treeCentered": "PASS",
+      "treeWidthIncreasePercent": 29.1,
+      "hostCanvasWidthIncreasePercent": 55.9,
+      "cardClearOfWholeMotionSilhouette": "PASS",
+      "quantityRemovedSingleAndAuto": "PASS",
+      "rope": {
+        "top": -15,
+        "bottom": 263.25,
+        "anchor": 232.625,
+        "knot": 262.265,
+        "repeat": "no-repeat",
+        "animation": "none"
+      }
+    }
+  ],
+  "rope": [
+    {
+      "actualDropSamples": [
+        {
+          "time": 794.0999999996275,
+          "y": -481.9832763671875,
+          "transform": "matrix(1, 0, 0, 1, 0, -690.03)"
+        },
+        {
+          "time": 1016,
+          "y": 122.0915298461914,
+          "transform": "matrix(1, 0, 0, 1, 0, -85.9553)"
+        },
+        {
+          "time": 1248.800000000745,
+          "y": 207.99868774414062,
+          "transform": "matrix(1, 0, 0, 1, 0, -0.0481912)"
+        },
+        {
+          "time": 1908.5,
+          "y": 208.046875,
+          "transform": "none"
+        }
+      ],
+      "settledAtFixedPoint": "PASS"
+    }
+  ],
+  "motion": [
+    {
+      "clip": "idle-1",
+      "source": "6 complete torso keys + HD head/hair/boots / DIS \u219224 samples",
+      "nativeTexture": [
+        1024,
+        1536
+      ],
+      "runtimeTile": [
+        600,
+        750
+      ],
+      "durationMs": 2000,
+      "sameCommonEndpoints": true,
+      "bootTextureMaxMAE": 1.282
+    },
+    {
+      "clip": "idle-2",
+      "source": "6 complete torso keys + HD head/hair/boots / DIS \u219224 samples",
+      "nativeTexture": [
+        1024,
+        1536
+      ],
+      "runtimeTile": [
+        600,
+        750
+      ],
+      "durationMs": 2000,
+      "sameCommonEndpoints": true,
+      "bootTextureMaxMAE": 1.274
+    },
+    {
+      "clip": "idle-3",
+      "source": "6 complete torso keys + HD head/hair/boots / DIS \u219224 samples",
+      "nativeTexture": [
+        1024,
+        1536
+      ],
+      "runtimeTile": [
+        600,
+        750
+      ],
+      "durationMs": 2000,
+      "sameCommonEndpoints": true,
+      "bootTextureMaxMAE": 1.282
+    },
+    {
+      "clip": "anticipation",
+      "source": "6 complete torso keys + HD head/hair/boots / DIS \u219224 samples",
+      "nativeTexture": [
+        1024,
+        1536
+      ],
+      "runtimeTile": [
+        600,
+        750
+      ],
+      "durationMs": 2000,
+      "sameCommonEndpoints": true,
+      "bootTextureMaxMAE": 1.31
+    },
+    {
+      "clip": "win-1",
+      "source": "6 complete torso keys + HD head/hair/boots / DIS \u219224 samples",
+      "nativeTexture": [
+        1024,
+        1536
+      ],
+      "runtimeTile": [
+        600,
+        750
+      ],
+      "durationMs": 2000,
+      "sameCommonEndpoints": true,
+      "bootTextureMaxMAE": 1.239
+    },
+    {
+      "clip": "win-2",
+      "source": "6 complete torso keys + HD head/hair/boots / DIS \u219224 samples",
+      "nativeTexture": [
+        1024,
+        1536
+      ],
+      "runtimeTile": [
+        600,
+        750
+      ],
+      "durationMs": 2000,
+      "sameCommonEndpoints": true,
+      "bootTextureMaxMAE": 1.286
+    },
+    {
+      "clip": "win-3",
+      "source": "6 complete torso keys + HD head/hair/boots / DIS \u219224 samples",
+      "nativeTexture": [
+        1024,
+        1536
+      ],
+      "runtimeTile": [
+        600,
+        750
+      ],
+      "durationMs": 2000,
+      "sameCommonEndpoints": true,
+      "bootTextureMaxMAE": 1.22
+    }
+  ],
+  "playbackEvidence": "/tmp/christmas-quality-playback.mp4",
+  "redControlsAndTickerRevision": [
+    {
+      "lang": "en",
+      "viewport": [
+        320,
+        568
+      ],
+      "soundToggle": "PASS",
+      "newRedControls": "IMG053/IMG054/IMG055",
+      "paging": "PASS",
+      "tickerStarGapPx": 12.03,
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        360,
+        640
+      ],
+      "soundToggle": "PASS",
+      "newRedControls": "IMG053/IMG054/IMG055",
+      "paging": "PASS",
+      "tickerStarGapPx": 12.01,
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "soundToggle": "PASS",
+      "newRedControls": "IMG053/IMG054/IMG055",
+      "paging": "PASS",
+      "tickerStarGapPx": 11.99,
+      "overflow": false
+    },
+    {
+      "lang": "ko",
+      "viewport": [
+        320,
+        568
+      ],
+      "soundToggle": "PASS",
+      "newRedControls": "IMG053/IMG054/IMG055",
+      "paging": "PASS",
+      "tickerStarGapPx": 12.03,
+      "overflow": false
+    },
+    {
+      "lang": "ko",
+      "viewport": [
+        360,
+        640
+      ],
+      "soundToggle": "PASS",
+      "newRedControls": "IMG053/IMG054/IMG055",
+      "paging": "PASS",
+      "tickerStarGapPx": 12.01,
+      "overflow": false
+    },
+    {
+      "lang": "ko",
+      "viewport": [
+        390,
+        844
+      ],
+      "soundToggle": "PASS",
+      "newRedControls": "IMG053/IMG054/IMG055",
+      "paging": "PASS",
+      "tickerStarGapPx": 11.99,
+      "overflow": false
+    },
+    {
+      "lang": "th",
+      "viewport": [
+        320,
+        568
+      ],
+      "soundToggle": "PASS",
+      "newRedControls": "IMG053/IMG054/IMG055",
+      "paging": "PASS",
+      "tickerStarGapPx": 12.03,
+      "overflow": false
+    },
+    {
+      "lang": "th",
+      "viewport": [
+        360,
+        640
+      ],
+      "soundToggle": "PASS",
+      "newRedControls": "IMG053/IMG054/IMG055",
+      "paging": "PASS",
+      "tickerStarGapPx": 12.01,
+      "overflow": false
+    },
+    {
+      "lang": "th",
+      "viewport": [
+        390,
+        844
+      ],
+      "soundToggle": "PASS",
+      "newRedControls": "IMG053/IMG054/IMG055",
+      "paging": "PASS",
+      "tickerStarGapPx": 11.99,
+      "overflow": false
+    }
+  ],
+  "firstSmoothRelease": {
+    "status": "local validation before publication",
+    "source": "SRC003 one retained HD texture / continuous UV deformation; not the larger Rabbit workflow redesign",
+    "fps": 24,
+    "frames": 48,
+    "loopMs": 2000,
+    "tile": [
+      600,
+      750
+    ],
+    "atlas": [
+      2400,
+      3000
+    ],
+    "decodedCacheLimit": 2,
+    "layout": "full-width chances badge, then DRAW/Auto and Skip/Shop in equal 2-column grid",
+    "functionalEvidence": "VALIDATION.json:25 cases; CMS_VALIDATION.json pending rerun",
+    "visualEvidence": [
+      "/tmp/christmas-en-390-result.png",
+      "/tmp/christmas-ko-360-result.png",
+      "/tmp/christmas-th-390-result.png"
+    ],
+    "partsPerClip": 3,
+    "framesPerPart": 16,
+    "normalValidation": "25 functional/layout cases passed before splitting; release smoke validates new split renderer",
+    "lowEndSimulation": "previous oversized atlas failed; split renderer low-end retest postponed until after authorized release"
+  }
+}

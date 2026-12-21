@@ -1,0 +1,182 @@
+/* Theme colors for the event artwork and 3D materials. */
+:root {
+  --ev-color-gold: #FFD36B;
+  --ev-color-primary-2: #D94FD8;
+  --ev-color-backdrop: #0D0B2E;
+  --ev-color-bg: #0D0B2E;
+  --ev-color-surface: #F4F1FF;
+  --ev-color-surface-2: #EAE4F5;
+  --ev-color-border: #FFD36B;
+  --ev-color-text: #24203D;
+  --ev-color-text-2: #645470;
+  --ev-color-primary: #7132AE;
+  --ev-color-accent: #D94FD8;
+  --ev-color-on-primary: #ffffff;
+  --ev-color-on-accent: #ffffff;
+  --ev-color-focus: #3FD8FF;
+  --ev-color-scrim: rgb(24 30 46 / 0.78);
+  --ev-color-reveal-bg: rgb(13 11 46 / 0.96);
+  --ev-color-drop: rgb(61 76 122 / 0.16);
+  --ev-color-tag-bg: rgb(20 26 40 / 0.78);
+  --ev-color-tag-text: #ffffff;
+  --ev-color-loading-track: rgb(255 255 255 / 0.18);
+  --ev-shadow-btn: 0 8px 20px rgb(52 67 94 / 0.18);
+  --ev-shadow-card: 0 15px 30px rgb(61 76 122 / 0.2);
+
+  --ev-rarity-common: #BFCBDE;
+  --ev-rarity-rare: #3FD8FF;
+  --ev-rarity-epic: #B56AFF;
+  --ev-rarity-legendary: #FFD36B;
+
+  --ev-3d-item-1: #5B2A86;
+  --ev-3d-item-2: #3FD8FF;
+  --ev-3d-item-3: #D94FD8;
+  --ev-3d-item-4: #FFD36B;
+  --ev-3d-item-5: #7132AE;
+  --ev-3d-item-6: #F4F1FF;
+  --ev-3d-card-edge: #e8d9b8;
+  --ev-3d-accent: #3FD8FF;
+  --ev-3d-ground: #5B2A86;
+  --ev-3d-shadow: #0D0B2E;
+
+  --ev-share-line: #06c755;
+  --ev-share-facebook: #1877f2;
+  --ev-share-x: #14171a;
+  --ev-share-whatsapp: #25d366;
+  --ev-share-telegram: #229ed9;
+}
+
+.ev-status, .ev-pick-label, .ev-stage .ev-link, .ev-scene-note { color: var(--ev-color-on-primary); text-shadow: 0 1px 4px var(--ev-color-bg); }
+
+
+.ev-rarity-tag { color: var(--ev-color-text); }
+
+:root {
+  --ev-ui-panel: linear-gradient(145deg, #51348D 0%, #271A54 48%, #102D4B 100%);
+  --ev-ui-feed: linear-gradient(100deg, #251447, #10112D 60%, #152A43);
+  --ev-ui-edge: #BAA5F2;
+  --ev-ui-highlight: rgb(210 249 255 / .65);
+  --ev-ui-glint: rgb(97 227 255 / .2);
+  --ev-ui-recess: #14102F;
+  --ev-ui-base: #100D2A;
+  --ev-ui-trim: rgb(141 211 255 / .42);
+}
+
+/* Cosmic interface: angular glass instruments and illuminated star-map panels. */
+.ev-lang {
+  --ev-lang-paper: var(--ev-color-surface-2);
+  --ev-lang-ink: var(--ev-color-text);
+  --ev-lang-gold: var(--ev-rarity-common);
+  --ev-lang-metal: var(--ev-rarity-epic);
+  --ev-lang-selected: var(--ev-color-primary);
+  --ev-lang-highlight: color-mix(in srgb, var(--ev-rarity-epic) 23%, var(--ev-color-surface));
+}
+
+/* Printed celestial artwork, dynamic prize labels and a one-pass foil reflection. */
+.ev-prize-face { --card-foil:var(--ev-rarity-common); overflow:hidden; border-radius:12px; box-shadow:0 0 0 1px var(--card-foil),2px 3px 0 var(--ev-ui-edge),5px 8px 20px var(--ev-color-scrim); }
+.ev-prize-face[data-rarity="rare"] { --card-foil:var(--ev-rarity-rare); }
+.ev-prize-face[data-rarity="epic"] { --card-foil:var(--ev-rarity-epic); }
+.ev-prize-face[data-rarity="legendary"] { --card-foil:var(--ev-rarity-legendary); }
+.ev-prize-front { background:var(--ev-color-bg); color:var(--ev-color-on-primary); }
+.ev-prize-frame { z-index:0; }
+.ev-prize-front::before { content:''; position:absolute; z-index:1; top:21%; left:16%; width:68%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,color-mix(in srgb,var(--card-foil) 28%,transparent),transparent 70%); }
+.ev-prize-face::after { content:''; position:absolute; z-index:4; inset:0; pointer-events:none; border:1px solid var(--card-foil); border-radius:inherit; background:linear-gradient(120deg,transparent 25%,rgb(115 226 255 / .12) 40%,rgb(255 255 255 / .26) 48%,rgb(229 129 255 / .15) 54%,transparent 70%); background-size:300% 100%; background-position:100% 0; }
+.ev-prize-card.is-flipped .ev-prize-front::after { animation:ev-foil-pass 1.4s .25s ease-out both; }
+.ev-prize-icon { z-index:2; top:36%; width:52%; height:34%; transform:translate(-50%,-50%); object-fit:contain; filter:drop-shadow(0 9px 8px var(--ev-color-bg)); }
+.ev-prize-front .ev-rarity-tag { position:absolute; z-index:2; top:3.4%; left:22%; width:56%; padding:0; border:0; border-radius:0; line-height:1.3; background:none; color:var(--card-foil); font-size:10px; letter-spacing:1.5px; }
+.ev-prize-name { position:absolute; z-index:2; left:13%; width:74%; bottom:16%; min-height:2.5em; display:grid; place-items:center; color:var(--ev-color-on-primary); text-shadow:0 2px 6px var(--ev-color-bg); font-size:19px; }
+.ev-card-stars { position:absolute; z-index:2; bottom:10%; left:12%; width:76%; color:var(--card-foil); letter-spacing:5px; font-size:12px; text-shadow:0 0 8px var(--card-foil); }
+.ev-prize-card.is-small .ev-card-stars,.ev-reveal-grid .ev-card-stars { font-size:7px; letter-spacing:2px; }
+@keyframes ev-foil-pass { from { background-position:100% 0; } to { background-position:0 0; } }
+@media(prefers-reduced-motion:reduce) { .ev-prize-card.is-flipped .ev-prize-front::after { animation:none; } }
+
+:root {
+  --ev-folio-ground:#080d20;
+  --ev-folio-paper:#0b1029;
+  --ev-folio-ink:#e4eafa;
+  --ev-folio-muted:#8796b5;
+  --ev-folio-accent:#a8cceb;
+  --ev-folio-edge:rgb(146 182 218 / .35);
+  --ev-folio-line:rgb(146 182 218 / .16);
+}
+.ev-info { background-image:radial-gradient(ellipse at 0 20%,rgb(94 56 171 / .18),transparent 60%),repeating-linear-gradient(0deg,transparent 0 39px,rgb(128 174 221 / .035) 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgb(128 174 221 / .035) 40px)!important; }
+.ev-info::before { content:''; display:block; height:1px; background:linear-gradient(90deg,transparent,var(--ev-folio-accent),transparent); }
+.ev-card { border:24px solid transparent; border-image:var(--ev-img-panelFrame) 150 / 30px stretch; border-radius:20px; padding:4px 12px 16px; background:var(--ev-folio-paper); background-clip:padding-box; box-shadow:0 18px 30px rgb(0 0 0 / .28); }
+.ev-card::after { content:none; }
+.ev-section-art { display:none; }
+.ev-section-heading { flex-wrap:wrap; justify-content:center; gap:8px; padding:12px 0 23px; }
+.ev-card-title { font-family:Georgia,'Times New Roman',serif; font-size:25px; font-weight:400; letter-spacing:.4px; text-align:center; color:var(--card-foil); }
+.ev-section-index { width:36px; height:36px; display:grid; place-items:center; background:var(--ev-img-toolMedallion) center/contain no-repeat; font-size:9px; letter-spacing:0; }
+.ev-section-rule { flex-basis:100%; height:1px; background:linear-gradient(90deg,transparent,var(--ev-folio-edge),transparent); }
+.ev-rules li::before { border:0; border-radius:0; background:var(--ev-img-toolMedallion) center/contain no-repeat; box-shadow:none; font-size:8px; }
+.ev-record-art { border:1px solid var(--ev-folio-edge); border-radius:4px; background:radial-gradient(ellipse,var(--ev-ui-glint),transparent 75%); }
+.ev-record[data-rarity="rare"] { --ev-folio-accent:var(--ev-rarity-rare); }
+.ev-record[data-rarity="epic"] { --ev-folio-accent:var(--ev-rarity-epic); }
+.ev-record[data-rarity="legendary"] { --ev-folio-accent:var(--ev-rarity-legendary); }
+
+
+/* Sculpted celestial controls use the same metal and gemstones as the cards. */
+:root { --ev-jewel-silver:#e9d9c4; --ev-jewel-ink:#180c31; --ev-jewel-violet:#bb94f2; --ev-jewel-shadow:rgb(7 3 21 / .7); --ev-scene-size:min(84vw,380px,calc((100svh - 400px) / 1.32)); }
+.ev-ticker { height:64px; border:0; border-radius:0; padding:12px 32px 12px 38px; gap:12px; background:var(--ev-img-tickerBar) center / 100% 100% no-repeat; box-shadow:none; }
+.ev-ticker::before { display:none; }
+.ev-ticker-label { width:auto; max-width:30%; height:auto; border:0; border-right:1px solid var(--ev-ui-trim); border-radius:0; background:none; box-shadow:none; padding:0 12px 0 0; color:var(--ev-jewel-silver); font-family:Georgia,serif; font-size:12px; font-weight:400; letter-spacing:.4px; }
+.ev-ticker-label::before { display:none; }
+.ev-ticker-items { color:var(--ev-jewel-silver); font-size:11px; font-weight:500; }
+.ev-ticker-item::before { content:'✧ '; color:var(--ev-jewel-violet); }
+
+:root { --ev-control-label:var(--ev-jewel-silver); --ev-control-ink:var(--ev-jewel-ink); --ev-control-shadow:var(--ev-jewel-shadow); }
+
+:root { --ev-tool-ink:var(--ev-jewel-silver); --ev-tool-glint:var(--ev-jewel-violet); }
+
+@media(max-width:375px) { .ev-card { padding-inline:6px; border-width:22px; }.ev-card-title { font-size:23px; } }
+.ev-reveal-single { isolation:isolate; }
+.ev-reveal-single > .ev-prize-card { z-index:1; }
+/* Carry the nebula into the folio without covering the ticker. */
+.ev-stage::after { content:''; position:absolute; z-index:1; pointer-events:none; inset:auto 0 0; height:74px; background:linear-gradient(0deg,var(--ev-folio-ground),transparent); }
+.ev-info::before { content:''; position:absolute; pointer-events:none; inset:0 0 auto; height:96px; background:radial-gradient(ellipse at 32% 0,color-mix(in srgb,var(--ev-color-primary) 22%,transparent),transparent 66%),radial-gradient(ellipse at 78% 0,color-mix(in srgb,var(--ev-color-focus) 10%,transparent),transparent 58%); }
+
+.ev-info::before { z-index:0; background:linear-gradient(180deg,var(--ev-folio-ground),transparent); }
+.ev-info-inner { position:relative; z-index:1; }
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .ev-stage[data-state="select"] .ev-scene.is-flat .ev-scene-fallback:hover { animation:pack-hover-jelly 173.333ms both; }
+}
+@keyframes pack-hover-jelly {
+  0%,100% { transform:translate(-50%,-50%) scale(1); }
+  35% { transform:translate(-50%,-50%) scale(1.10,.94); }
+  68% { transform:translate(-50%,-50%) scale(.98,1.05); }
+}
+
+:root { --ev-secret-ink:#f5ebd5; --ev-secret-metal:#dcc7a1; --ev-secret-ground:#111116; }
+.ev-secret-notice { position:absolute; z-index:4; top:0; left:8%; width:84%; margin:0; text-align:center; color:var(--ev-secret-ink); font:600 16px/1.5 Georgia,serif; text-shadow:0 2px 8px var(--ev-secret-ground); pointer-events:none; }
+.ev-secret-notice::before,.ev-secret-notice::after { content:'✧'; margin-inline:9px; color:var(--ev-secret-metal); }
+.ev-prize-card[data-edition="secret"] .ev-prize-back { background-image:var(--ev-img-secretBack); }
+.ev-prize-front[data-edition="secret"] > .ev-prize-frame { background-image:var(--ev-img-secretFront); }
+.ev-prize-front[data-edition="secret"] { --card-foil:var(--ev-secret-metal); }
+.ev-prize-front[data-edition="secret"] .ev-prize-icon { top:47%; width:48%; height:30%; }
+.ev-prize-front[data-edition="secret"] .ev-rarity-tag { top:25%; color:var(--ev-secret-ink); }
+.ev-prize-front[data-edition="secret"] .ev-prize-name { bottom:21%; color:var(--ev-secret-ink); }
+.ev-prize-front[data-edition="secret"] .ev-card-stars { bottom:17%; color:var(--ev-secret-metal); }
+.ev-card-stars { text-align:center; padding-left:5px; }
+.ev-stage[data-state="ready"] .ev-scene { touch-action:none; }
+.ev-pack-seal-cue { position:absolute; z-index:3; pointer-events:none; width:26px; height:26px; transform:translate(-50%,-20%); }
+.ev-pack-seal-cue img { width:100%; height:100%; opacity:.8; animation:pack-seal-hand 1.8s ease-in-out infinite; }
+@keyframes pack-seal-hand { 0%,100% { transform:translateX(-26px) rotate(-90deg); opacity:.25; } 35%,65% { opacity:.9; } 80% { transform:translateX(26px) rotate(-90deg); opacity:.25; } }
+@media(prefers-reduced-motion:reduce) { .ev-pack-seal-cue img { animation:none; transform:rotate(-90deg); } }
+
+/* Utility cartouches share the main action's carved frame and crystal accents. */
+.ev-sound::before { inset:24% 26%; }
+.ev-tool-glyph { width:19px; height:19px; }
+
+.ev-reveal-rays { width: min(150%, 90svh); opacity: .85; animation: ev-celestial-aura 12s ease-in-out infinite alternate; }
+.ev-reveal-glow { opacity: .18; }
+@keyframes ev-celestial-aura { from { transform: rotate(-5deg) scale(.97); opacity: .65; } to { transform: rotate(5deg) scale(1.04); opacity: .9; } }
+
+/* Isolate navigation from the bright pack artwork without moving the controls. */
+body[data-event-controls="cosmic"] :is(#btnPrev,#btnNext) {
+  background: radial-gradient(ellipse, var(--ev-color-backdrop) 28%, transparent 72%);
+}
+body[data-event-controls="cosmic"] :is(#btnPrev,#btnNext)::before {
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px var(--ev-color-backdrop), 0 0 0 3px var(--ev-color-surface-2), 0 3px 10px 4px var(--ev-color-backdrop);
+}

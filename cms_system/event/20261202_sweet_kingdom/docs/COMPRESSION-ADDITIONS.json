@@ -1,0 +1,47 @@
+{
+  "scope": "20261202_sweet_kingdom",
+  "method": "Single encode from original lossless delivery; adaptive WebP quality86..100, >=36dB RGB PSNR (40dB for brand/front print), exact dimensions and alpha; native PNG masters unchanged. Metrics do not replace visual acceptance.",
+  "files": [
+    {
+      "path": "assets/3d/textures/sweet_kingdom_3D001_pack-back.webp",
+      "before": 501604,
+      "after": 64462,
+      "quality": 86,
+      "psnr": 36.28,
+      "minimumPSNR": 36,
+      "size": [
+        512,
+        768
+      ],
+      "alphaUnchanged": true
+    },
+    {
+      "path": "assets/3d/textures/sweet_kingdom_3D014_back-purple.webp",
+      "before": 458636,
+      "after": 107310,
+      "quality": 94,
+      "psnr": 36.22,
+      "minimumPSNR": 36,
+      "size": [
+        512,
+        768
+      ],
+      "alphaUnchanged": true
+    },
+    {
+      "path": "assets/images/ui/sweet_kingdom_IMG035_hug-poster.webp",
+      "before": 187068,
+      "after": 63796,
+      "quality": 90,
+      "psnr": 36.19,
+      "minimumPSNR": 36,
+      "size": [
+        480,
+        480
+      ],
+      "alphaUnchanged": true
+    }
+  ],
+  "before": 1147308,
+  "after": 235568
+}

@@ -1,0 +1,20 @@
+{
+  "retired": [
+    {
+      "path": "source/images/sweet_kingdom_SRC001_art/pack-atlas.png",
+      "sha256": "297f747d8048e1c9126128b8949b2ee717c0ea393fde42e523a9944dfb112d89",
+      "reason": "Rejected preproduction layout; replaced by natively proportioned masters in SRC003. Not published."
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC001_art/ui-atlas.png",
+      "sha256": "1154d7263e421345f7e1c5e592198ca97036fd4d675d064cf6ffc9017f553737",
+      "reason": "Rejected preproduction layout; replaced by natively proportioned masters in SRC003. Not published."
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC001_art/brand-logo.png",
+      "sha256": "4d5b31657c3261a0bebf6874a8e95a5e8de304f38b359a9b3fed05ab6eb6adc0",
+      "reason": "Rejected preproduction layout; replaced by natively proportioned masters in SRC003. Not published."
+    }
+  ],
+  "note": "Removed before first publication; keep approved concepts and current native masters only."
+}

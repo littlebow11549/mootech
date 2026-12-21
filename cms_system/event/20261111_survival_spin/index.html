@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Survival Spin</title>
+    <meta name="description" content="Enter Survival Spin and take your turn at the wheel." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Survival Spin" />
+    <meta property="og:description" content="Enter Survival Spin and take your turn at the wheel." />
+    <meta property="og:url" content="https://mootech-asia.github.io/cms_system/event/20261111_survival_spin/" />
+    <meta property="og:image" content="https://mootech-asia.github.io/cms_system/event/20261111_survival_spin/assets/images/share/survival_spin_IMG024_share-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Survival Spin" />
+    <meta name="twitter:description" content="Enter Survival Spin and take your turn at the wheel." />
+    <meta name="twitter:image" content="https://mootech-asia.github.io/cms_system/event/20261111_survival_spin/assets/images/share/survival_spin_IMG024_share-preview.jpg" />
+    <link rel="preload" as="image" href="assets/images/scene/survival_spin_IMG025_stage-bg.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/images/mascot/survival_spin_IMG020_poster.webp" />
+    <link rel="stylesheet" href="assets/css/event.css?v=20261120-assets-v1" />
+    <link rel="preload" as="image" href="assets/images/ui/survival_spin_IMG016_loading-emblem.webp?v=20261118-loading1" fetchpriority="high" />
+    <link rel="stylesheet" href="../shared/loading/loading.css?v=20261120-assets-v1" />
+    <link rel="stylesheet" href="../shared/css/desktop-scrollbars.css?v=20261120-assets-v1" />
+    <link rel="stylesheet" href="../shared/buttons/buttons.css?v=20261201-shop-layer" />
+      <link rel="stylesheet" href="../shared/records/pager.css?v=20261120-assets-v1" />
+  </head>
+  <body data-event-controls="pink">
+    <div class="ev-loading" id="loading" data-theme="survival" role="status" aria-live="polite">
+      <div class="ev-loading-box">
+        <div class="ev-loading-art" aria-hidden="true"><span class="ev-loading-aura"></span><img src="assets/images/ui/survival_spin_IMG016_loading-emblem.webp?v=20261118-loading1" data-img="loadingEmblem" alt="" width="480" height="480" fetchpriority="high" /></div>
+        <p id="loadingTitle" class="ev-loading-title" data-i18n="loading.title">Loading…</p>
+        <p class="ev-loading-subtitle" data-i18n="loading.scene">Preparing your next challenge</p>
+        <div class="ev-loading-bar" id="loadingProgress" role="progressbar" aria-labelledby="loadingTitle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ev-loading-fill" id="loadingFill"></div></div>
+        <p class="ev-loading-pct" id="loadingPct" aria-hidden="true">0%</p>
+        <span class="ev-loading-signature" aria-hidden="true"></span>
+      </div>
+    </div>
+    <section class="ev-stage" id="stage" data-img="stageBg" data-i18n-aria="stage.aria">
+      <div class="ev-stage-dim" aria-hidden="true"></div>
+      <img class="ev-spot ev-spot--l" data-img="spotlight" alt="" />
+      <img class="ev-spot ev-spot--r" data-img="spotlight" alt="" />
+
+      <div class="ev-topbar">
+        <div class="ev-lang" id="langSwitch"></div>
+        <div class="ev-sound-wrap">
+          <button type="button" class="ev-sound" id="btnShare" data-i18n-aria="share.button" hidden>
+            <img data-img="share" alt="" />
+          </button>
+          <button type="button" class="ev-sound" id="btnSound" aria-pressed="true">
+            <img id="soundIcon" alt="" />
+          </button>
+          <span class="ev-asset ev-asset--sound" data-asset="share sound" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="ev-stage-inner">
+        <h1 class="ev-title">
+          <img data-img="title" data-i18n-alt="title.alt" alt="Survival Spin" />
+          <span class="ev-asset ev-asset--title" data-asset="title" aria-hidden="true"></span>
+        </h1>
+        <p class="ev-period-wrap"><span class="ev-period" id="period"></span><span class="ev-asset ev-asset--period" data-asset="periodBadge" aria-hidden="true"></span></p>
+
+        <div class="ev-play">
+        <div class="ev-wheel-area" id="wheelArea">
+          <div class="ev-prize-panel" id="prizePanel" hidden>
+            <div class="ev-prize-panel-row">
+              <span class="ev-prize-panel-label" data-i18n="mock.prizes"></span>
+              <button type="button" id="panelPrizeLess" aria-label="−">−</button>
+              <b id="panelPrizeCount"></b>
+              <button type="button" id="panelPrizeMore" aria-label="+">+</button>
+            </div>
+            <div class="ev-prize-panel-row">
+              <button type="button" class="ev-prize-panel-text" id="btnReset" data-i18n="mock.reset"></button>
+              <button type="button" class="ev-prize-panel-text" id="btnLabels" aria-pressed="false"><span data-i18n="mock.labels"></span>: <span id="labelsState"></span></button>
+            </div>
+            <button type="button" class="ev-prize-panel-close" id="panelPrizeClose" aria-label="×">×</button>
+          </div>
+          <div class="ev-wheel-cast" aria-hidden="true"></div>
+          <div class="ev-wheel-cast-pole" aria-hidden="true"></div>
+          <div class="ev-wheel-stand" aria-hidden="true">
+            <img class="ev-light-pool" data-img="lightPool" alt="" />
+            <img data-img="wheelStand" alt="" />
+            <span class="ev-asset ev-asset--stand" data-asset="wheelStand lightPool"></span>
+          </div>
+          <p class="ev-chances">
+            <span data-i18n="chances.before"></span>
+            <strong id="chances">0</strong>
+            <span data-i18n="chances.after"></span>
+            <span class="ev-asset ev-asset--chances" data-asset="chancesBadge" aria-hidden="true"></span>
+          </p>
+          <div class="ev-wheel">
+            <img class="ev-wheel-frame" data-img="wheelFrame" alt="" />
+            <div class="ev-wheel-disc" id="wheelDisc">
+              <svg viewBox="-300 -300 600 600" aria-hidden="true"></svg>
+              <ol class="ev-wheel-labels" id="wheelLabels"></ol>
+            </div>
+            <img class="ev-wheel-gloss" data-img="wheelGloss" alt="" />
+            <div class="ev-wheel-bulbs" id="wheelBulbs" aria-hidden="true"></div>
+            <p class="ev-wheel-empty" id="wheelEmpty" data-i18n="wheel.empty" hidden></p>
+            <img class="ev-wheel-pointer" data-img="pointer" alt="" />
+            <button type="button" class="ev-wheel-go" id="btnSpin" data-i18n-aria="spin.aria">
+              <img data-img="btnGo" alt="" />
+              <span class="ev-wheel-go-text" data-i18n="spin.text" aria-hidden="true"></span>
+            </button>
+            <span class="ev-asset ev-asset--tl" data-asset="wheelFrame bulbs" aria-hidden="true"></span>
+            <span class="ev-asset ev-asset--tr" data-asset="pointer" aria-hidden="true"></span>
+            <span class="ev-asset ev-asset--bl" data-asset="btnGo wheelGloss" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="ev-console">
+        <div class="ev-auto-controls">
+          <button type="button" class="ev-btn" id="btnAutoSpin" data-img="btnPrimary"></button>
+          <button type="button" class="ev-btn" id="btnSkipSpin" data-img="btnPrimary" data-i18n="auto.skip" disabled></button>
+        </div>
+
+          <div class="ev-host">
+            <img class="ev-mascot" id="mascot" alt="" />
+            <span class="ev-asset ev-asset--mascot" data-asset="mascot" aria-hidden="true"></span>
+          </div>
+
+          <div class="ev-shop">
+            <a id="btnShop" class="ev-btn ev-shop-link" href="../../v2/site/mall.html" data-img="btnPrimary" data-i18n-aria="navigation.shop" aria-label="Shop Now" title="Shop Now">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+              <span class="ev-shop-label" data-i18n="navigation.shop">Shop Now</span>
+            </a>
+          </div>
+          <div class="ev-ticker" id="ticker">
+            <span class="ev-ticker-label" data-i18n="ticker.label"></span>
+            <div class="ev-ticker-track"><div class="ev-ticker-items" id="tickerItems"></div></div>
+            <span class="ev-asset ev-asset--ticker" data-asset="tickerBar" aria-hidden="true"></span>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="ev-stage-floor-wrap">
+        <img class="ev-stage-floor" data-img="stageFloor" alt="" />
+      </div>
+    </section>
+
+    <section class="ev-info" data-img="infoBg" data-i18n-aria="info.aria">
+      <div class="ev-info-inner">
+        <span class="ev-asset ev-asset--floor" data-asset="stageBg stageFloor spotlight stageVignette" aria-hidden="true"></span>
+        <article class="ev-card">
+          <span class="ev-asset ev-asset--card" data-asset="cardFrame cardTitle" aria-hidden="true"></span>
+          <h2 class="ev-card-title" id="rulesTitle"></h2>
+          <ol class="ev-rules" id="rulesList"></ol>
+          <p class="ev-slot" id="rulesEmpty" data-i18n="rules.empty" hidden></p>
+        </article>
+
+        <article class="ev-card">
+          <h2 class="ev-card-title" data-i18n="records.title"></h2>
+          <ul class="ev-record-list" id="recordList">
+            <li class="ev-empty" id="recordEmpty" data-i18n="records.empty"></li>
+          </ul>
+        </article>
+
+        <div class="ev-footer-deco" aria-hidden="true">
+          <span class="ev-asset ev-asset--floor" data-asset="footerDeco"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ev-modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+      <div class="ev-modal-wrap">
+        <div class="ev-modal-box" data-img="modalBg">
+          <h2 class="ev-modal-title" id="resultTitle"></h2>
+          <img class="ev-modal-icon" id="resultIcon" alt="" />
+          <p class="ev-modal-prize" id="resultName"></p>
+          <ol class="ev-auto-results" id="autoResults" tabindex="0" hidden></ol>
+          <button type="button" class="ev-btn" id="btnClose" data-img="btnPrimary"></button>
+        </div>
+        <span class="ev-asset ev-asset--modal" data-asset="modalBg btnPrimary" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="ev-sheet" id="shareSheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+      <div class="ev-sheet-panel">
+        <div class="ev-sheet-head">
+          <h2 class="ev-sheet-title" id="shareTitle" data-i18n="share.title"></h2>
+          <button type="button" class="ev-sheet-close" id="btnShareClose" data-i18n-aria="share.close">×</button>
+        </div>
+        <div class="ev-share-grid" id="shareLinks"></div>
+        <div class="ev-share-url">
+          <input class="ev-share-input" id="shareUrl" type="text" readonly data-i18n-aria="share.urlLabel" />
+          <button type="button" class="ev-share-copy" id="btnShareCopy" data-i18n="share.copy"></button>
+        </div>
+        <button type="button" class="ev-link ev-share-native" id="btnShareNative" data-i18n="share.more" hidden></button>
+      </div>
+    </div>
+
+    <div class="ev-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <div class="ev-rotate" role="alert">
+      <img class="ev-rotate-icon" data-img="rotateHint" alt="" />
+      <p class="ev-rotate-text" data-i18n="rotate.hint"></p>
+      <span class="ev-asset ev-asset--rotate" data-asset="rotateHint" aria-hidden="true"></span>
+    </div>
+
+    <script defer src="../shared/event-runtime.js?v=20261217-dirs"></script>
+    <script defer src="../shared/records/pager.js?v=20261120-assets-v1"></script>
+    <script defer src="assets/js/config.js?v=20261120-assets-v1"></script>
+    <script defer src="assets/js/skin.js?v=20261120-assets-v1"></script>
+    <script defer src="assets/js/i18n.js?v=20261201-shop-action-row"></script>
+    <script defer src="assets/js/store.js?v=20261120-assets-v1"></script>
+    <script defer src="assets/js/sound.js?v=20261120-assets-v1"></script>
+    <script defer src="assets/js/share.js?v=20261120-assets-v1"></script>
+    <script defer src="assets/js/wheel.js?v=20261120-assets-v1"></script>
+  </body>
+</html>

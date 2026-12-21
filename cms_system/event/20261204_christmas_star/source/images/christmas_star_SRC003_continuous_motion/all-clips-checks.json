@@ -1,0 +1,58 @@
+[
+  {
+    "clip": "idle-1",
+    "frames": 48,
+    "fps": 24,
+    "durationMs": 2000,
+    "sameEndpoints": true,
+    "preview": "/workspace/deliverables/christmas-star/idle-1-single-texture-24fps.mp4"
+  },
+  {
+    "clip": "idle-2",
+    "frames": 48,
+    "fps": 24,
+    "durationMs": 2000,
+    "sameEndpoints": true,
+    "preview": "/workspace/deliverables/christmas-star/idle-2-single-texture-24fps.mp4"
+  },
+  {
+    "clip": "idle-3",
+    "frames": 48,
+    "fps": 24,
+    "durationMs": 2000,
+    "sameEndpoints": true,
+    "preview": "/workspace/deliverables/christmas-star/idle-3-single-texture-24fps.mp4"
+  },
+  {
+    "clip": "anticipation",
+    "frames": 48,
+    "fps": 24,
+    "durationMs": 2000,
+    "sameEndpoints": true,
+    "preview": "/workspace/deliverables/christmas-star/anticipation-single-texture-24fps.mp4"
+  },
+  {
+    "clip": "win-1",
+    "frames": 48,
+    "fps": 24,
+    "durationMs": 2000,
+    "sameEndpoints": true,
+    "preview": "/workspace/deliverables/christmas-star/win-1-single-texture-24fps.mp4"
+  },
+  {
+    "clip": "win-2",
+    "frames": 48,
+    "fps": 24,
+    "durationMs": 2000,
+    "sameEndpoints": true,
+    "preview": "/workspace/deliverables/christmas-star/win-2-single-texture-24fps.mp4"
+  },
+  {
+    "clip": "win-3",
+    "frames": 48,
+    "fps": 24,
+    "durationMs": 2000,
+    "sameEndpoints": true,
+    "preview": "/workspace/deliverables/christmas-star/win-3-single-texture-24fps.mp4"
+  }
+]

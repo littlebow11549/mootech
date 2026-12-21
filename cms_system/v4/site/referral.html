@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title data-i18n-title>CMS_Frontend_v4</title>
+  <meta name="theme-color" content="#0A0E16" />
+  <script>try{var k=localStorage.getItem('v7.skin')||'amber';if(k==='jade')k='sapphire';if(k==='sapphire'||k==='amethyst')document.documentElement.setAttribute('data-skin',k);if(localStorage.getItem('v7.sb')==='mini')document.documentElement.setAttribute('data-sb','mini');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/tailwind.css?v=20261221-fill" />
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-gold-ink" data-i18n="ui.skip">跳到主要內容</a>
+  <div class="min-h-svh dt:grid dt:grid-cols-[var(--sidebar-w)_minmax(0,1fr)] dt:bg-[linear-gradient(90deg,var(--bg-1)_var(--sidebar-w),var(--bg-0)_var(--sidebar-w))]">
+    <aside id="v7-sidebar" class="sticky top-0 hidden h-svh overflow-y-auto border-r border-line bg-bg-1 px-3 pb-6 pt-4 [scrollbar-width:thin] dt:block"></aside>
+    <div class="flex min-w-0 flex-col">
+      <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-bg-0/90 backdrop-blur-md"></header>
+      <main id="main" tabindex="-1" class="mx-auto w-full max-w-400 flex-1 px-3 pb-24 pt-4 dt:px-6 dt:pb-10 dt:pt-6 grid content-start gap-(--gap-inner)">
+        <div class="page-head"><h1 data-i18n="nav.Referral">推薦中心</h1></div>
+        <section data-auth-gate hidden class="panel mx-auto w-full max-w-md text-center">
+          <span class="mx-auto grid size-12 place-items-center rounded-full bg-bg-3 text-gold"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <h2 class="mt-4 text-h2" data-i18n="auth.gateTitle">登入後才能使用這一頁</h2>
+          <p class="mt-2 text-sm text-text-mid" data-i18n="auth.gateBodyActivity">簽到獎勵、推薦成績與投注紀錄只對已登入的會員顯示。</p>
+          <button type="button" data-open-login class="btn btn-gold btn-lg mt-6 w-full" data-i18n="auth.login">登入</button>
+        </section>
+        <div data-auth-content hidden class="grid grid-cols-[minmax(0,1fr)] gap-(--gap-chapter)">
+          <div class="grid grid-cols-[minmax(0,1fr)] gap-(--gap-inner)">
+          <section class="page-hero" aria-labelledby="rf-hero"><img data-page-art class="page-hero-art" alt="" decoding="async" />
+            <p class="sec-kicker" data-i18n="promo.tagReferral">推薦</p>
+            <h2 id="rf-hero" class="text-h1" data-i18n="promo.title8">推薦好友雙方同享</h2>
+            <p class="text-base text-text-mid" data-i18n="promo.desc8">成功推薦好友註冊並完成首存，雙方各得 500 元推薦金。</p>
+            <button type="button" data-rf-copy class="btn btn-gold btn-lg mt-1 w-fit"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-i18n="referral.copyLink">複製推薦連結</span></button></section>
+          <dl class="m-0 grid grid-cols-2 gap-(--gap-inner) sm:grid-cols-3" aria-label="推薦成績" data-i18n-aria="referral.friends"><div class="panel flex min-w-0 items-center gap-3"><span class="grid size-11 shrink-0 place-items-center rounded-full bg-bg-3 max-sm:hidden text-gold-hi"><svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20a5 5 0 0 1 10 0M12 20a5 5 0 0 1 10 0"/></svg></span><div class="min-w-0"><dt class="text-xs font-bold text-text-mid" data-i18n="referral.statInvited">已邀請好友</dt><dd class="num m-0 mt-0.5 text-h2" data-rf-stat="invited">0</dd></div></div><div class="panel flex min-w-0 items-center gap-3"><span class="grid size-11 shrink-0 place-items-center rounded-full bg-bg-3 max-sm:hidden text-win"><svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></span><div class="min-w-0"><dt class="text-xs font-bold text-text-mid" data-i18n="referral.statusDone">完成推薦</dt><dd class="num m-0 mt-0.5 text-h2" data-rf-stat="done">0</dd></div></div><div class="panel col-span-2 flex min-w-0 items-center gap-3 sm:col-span-1"><span class="grid size-11 shrink-0 place-items-center rounded-full bg-bg-3 max-sm:hidden text-gold-hi"><svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg></span><div class="min-w-0"><dt class="text-xs font-bold text-text-mid" data-i18n="referral.statReward">累計推薦獎勵</dt><dd class="num m-0 mt-0.5 text-h2" data-rf-stat="reward">0</dd></div></div></dl>
+          </div>
+          <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-(--gap-inner) wide:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <section class="panel" aria-labelledby="rf-how"><h2 id="rf-how" class="text-h3" data-i18n="referral.howTitle">推薦流程</h2>
+            <ol class="m-0 mt-4 grid list-none p-0 [&>li:not(:last-child)]:before:absolute [&>li:not(:last-child)]:before:left-5 [&>li:not(:last-child)]:before:top-10 [&>li:not(:last-child)]:before:bottom-0 [&>li:not(:last-child)]:before:w-px [&>li:not(:last-child)]:before:bg-line-hi"><li class="relative flex gap-3 border-line pb-5 pl-0 last:pb-0"><span class="relative z-[1] grid size-10 shrink-0 place-items-center rounded-full bg-gold font-extrabold text-gold-ink num">1</span><div class="min-w-0 pt-1"><h3 class="flex items-center gap-2 text-h3"><span class="text-gold-hi"><svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span><span data-i18n="referral.step1T">分享推薦連結</span></h3><p class="mt-1 text-sm text-text-mid" data-i18n="referral.step1D">複製您的推薦連結或推薦碼，傳給好友。</p></div></li><li class="relative flex gap-3 border-line pb-5 pl-0 last:pb-0"><span class="relative z-[1] grid size-10 shrink-0 place-items-center rounded-full bg-gold font-extrabold text-gold-ink num">2</span><div class="min-w-0 pt-1"><h3 class="flex items-center gap-2 text-h3"><span class="text-gold-hi"><svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20a5 5 0 0 1 10 0M12 20a5 5 0 0 1 10 0"/></svg></span><span data-i18n="referral.step2T">好友註冊並首存</span></h3><p class="mt-1 text-sm text-text-mid" data-i18n="referral.step2D">好友透過您的連結註冊，並完成第一筆儲值。</p></div></li><li class="relative flex gap-3 border-line pb-5 pl-0 last:pb-0"><span class="relative z-[1] grid size-10 shrink-0 place-items-center rounded-full bg-gold font-extrabold text-gold-ink num">3</span><div class="min-w-0 pt-1"><h3 class="flex items-center gap-2 text-h3"><span class="text-gold-hi"><svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span data-i18n="referral.step3T">雙方都得到獎勵</span></h3><p class="mt-1 text-sm text-text-mid" data-i18n="referral.step3D">完成後，好友會在下方列表顯示為「完成推薦」。</p></div></li></ol></section>
+          <section class="panel grid grid-cols-[minmax(0,1fr)] gap-(--gap-inner)" aria-labelledby="rf-title">
+            <h2 id="rf-title" class="text-h3" data-i18n="referral.settings">推薦碼設定</h2>
+            <div><label for="rf-code" class="field-label" data-i18n="referral.code">推薦碼</label>
+              <div class="flex gap-2"><input id="rf-code" class="field num min-w-0 flex-1" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="rf-code-err rf-code-rule" />
+                <button type="button" data-rf-save class="btn btn-gold btn-field" disabled data-i18n="referral.save">儲存</button></div>
+              <p id="rf-code-rule" class="mt-1 text-xs text-text-dim" data-i18n="referral.codeRule">推薦碼需為 4–12 位英文字母或數字。</p>
+              <p id="rf-code-err" class="field-err" role="alert"></p></div>
+            <div><label for="rf-link" class="field-label" data-i18n="referral.link">推薦連結</label>
+              <div class="flex gap-2"><input id="rf-link" class="field num min-w-0 flex-1" readonly />
+                <button type="button" data-rf-copy class="btn btn-dark btn-field"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-i18n="referral.copy">複製</span></button></div></div>
+          </section>
+          </div>
+          <section aria-labelledby="rf-friends"><div class="sec-head"><h2 id="rf-friends" class="sec-title" data-i18n="referral.friends">推薦好友</h2></div>
+          <div data-records="friends"></div></section>
+        </div>
+      </main>
+      <footer id="v7-footer" class="pb-[calc(var(--tabbar-h)+env(safe-area-inset-bottom)+--spacing(13))] dt:pb-15"></footer>
+    </div>
+  </div>
+  <div id="v7-tabbar" class="fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))] border-t border-line bg-bg-1 pb-[env(safe-area-inset-bottom)] dt:hidden"></div>
+  <script src="assets/js/i18n.js?v=20261221-fill"></script>
+  <script src="assets/js/site.js?v=20261221-amber"></script>
+</body>
+</html>

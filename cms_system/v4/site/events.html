@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title data-i18n-title>CMS_Frontend_v4</title>
+  <meta name="theme-color" content="#0A0E16" />
+  <script>try{var k=localStorage.getItem('v7.skin')||'amber';if(k==='jade')k='sapphire';if(k==='sapphire'||k==='amethyst')document.documentElement.setAttribute('data-skin',k);if(localStorage.getItem('v7.sb')==='mini')document.documentElement.setAttribute('data-sb','mini');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/tailwind.css?v=20261221-fill" />
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-gold-ink" data-i18n="ui.skip">跳到主要內容</a>
+  <div class="min-h-svh dt:grid dt:grid-cols-[var(--sidebar-w)_minmax(0,1fr)] dt:bg-[linear-gradient(90deg,var(--bg-1)_var(--sidebar-w),var(--bg-0)_var(--sidebar-w))]">
+    <aside id="v7-sidebar" class="sticky top-0 hidden h-svh overflow-y-auto border-r border-line bg-bg-1 px-3 pb-6 pt-4 [scrollbar-width:thin] dt:block"></aside>
+    <div class="flex min-w-0 flex-col">
+      <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-bg-0/90 backdrop-blur-md"></header>
+      <main id="main" tabindex="-1" class="mx-auto w-full max-w-400 flex-1 px-3 pb-24 pt-4 dt:px-6 dt:pb-10 dt:pt-6 grid content-start gap-(--gap-inner)">
+        <div class="page-head items-end">
+          <div class="page-head-lead"><img src="assets/images/icons/cms_v7_IMG1226_icon-event-192.webp" alt="" width="48" height="48" class="size-12 shrink-0" />
+            <div class="min-w-0"><h1 data-i18n="cat.event">活動</h1><p class="page-sub" data-i18n="events.sub">限時活動與每日簽到，一頁看完。</p></div></div>
+        </div>
+        <div data-event-grid class="grid grid-cols-2 gap-(--gap-inner) dt:grid-cols-3 wide:grid-cols-4"></div>
+        <a href="check-in.html" class="panel lift flex flex-wrap items-center gap-(--gap-inner) hover:border-line-hi">
+          <span class="grid size-12 shrink-0 place-items-center rounded-md bg-bg-3 text-gold-hi"><svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <span class="min-w-0 flex-1 basis-56"><span class="block text-h3" data-i18n="nav.Check-in">每日簽到</span><span class="mt-0.5 block text-sm text-text-mid" data-i18n="events.checkinBody">每天簽到領積分，連續 7 天加碼獎勵，漏簽從 Day 1 重新計算。</span></span>
+          <span class="btn btn-gold max-[480px]:w-full" data-i18n="events.checkinCta">去簽到</span>
+        </a>
+      </main>
+      <footer id="v7-footer" class="pb-[calc(var(--tabbar-h)+env(safe-area-inset-bottom)+--spacing(13))] dt:pb-15"></footer>
+    </div>
+  </div>
+  <div id="v7-tabbar" class="fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))] border-t border-line bg-bg-1 pb-[env(safe-area-inset-bottom)] dt:hidden"></div>
+  <script src="assets/js/i18n.js?v=20261221-fill"></script>
+  <script src="assets/js/site.js?v=20261221-amber"></script>
+</body>
+</html>

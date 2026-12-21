@@ -1,0 +1,599 @@
+{
+  "exports": [
+    {
+      "id": "3D001",
+      "path": "assets/3d/textures/sweet_kingdom_3D001_pack-back.webp",
+      "width": 512,
+      "height": 768,
+      "bytes": 64462,
+      "sha256": "4ab172dd53ad04e406d9a905167410428f3552e869ca0f32381119935a031c78",
+      "frames": 1
+    },
+    {
+      "id": "3D002",
+      "path": "assets/3d/textures/sweet_kingdom_3D002_pack-contents.webp",
+      "width": 256,
+      "height": 384,
+      "bytes": 150136,
+      "sha256": "fa929994f9014eed4746443624884038ee0a062e934f1af0bfcf58a9f27341bd",
+      "frames": 1
+    },
+    {
+      "id": "3D004",
+      "path": "assets/3d/textures/sweet_kingdom_3D004_pack-front-1.webp",
+      "width": 512,
+      "height": 768,
+      "bytes": 522554,
+      "sha256": "dfb381fe8bd06d9741b54f2c54d46375576f4d4e4e8505d8c053eab94f3a5b8b",
+      "frames": 1
+    },
+    {
+      "id": "3D005",
+      "path": "assets/3d/textures/sweet_kingdom_3D005_pack-front-2.webp",
+      "width": 512,
+      "height": 768,
+      "bytes": 516246,
+      "sha256": "23366681a6054069d9c160885e19d51d7465e47962e2a0957cd470143fb774c2",
+      "frames": 1
+    },
+    {
+      "id": "3D006",
+      "path": "assets/3d/textures/sweet_kingdom_3D006_pack-front-3.webp",
+      "width": 512,
+      "height": 768,
+      "bytes": 591558,
+      "sha256": "d339a6203468215a11cd8aad86cb9d1e6befa6fa3b8541a12c1cc178f7e88b2f",
+      "frames": 1
+    },
+    {
+      "id": "3D007",
+      "path": "assets/3d/textures/sweet_kingdom_3D007_pack-side.webp",
+      "width": 128,
+      "height": 512,
+      "bytes": 77702,
+      "sha256": "52c5a8ad582f5b3ee2ec7e0cdd061db1dca62d554444d6e4b29a516906785750",
+      "frames": 1
+    },
+    {
+      "id": "3D009",
+      "path": "assets/3d/textures/sweet_kingdom_3D009_secret-side.webp",
+      "width": 128,
+      "height": 512,
+      "bytes": 75426,
+      "sha256": "f44a59cb70ea332dfd0a83b6884ef5434f0f886eff65a42a1c7ca6a06b8d3e18",
+      "frames": 1
+    },
+    {
+      "id": "IMG003",
+      "path": "assets/images/reveal/sweet_kingdom_IMG003_reward-back.webp",
+      "width": 600,
+      "height": 900,
+      "bytes": 291476,
+      "sha256": "5d59993997aa7b1471b1bd1e67d38a17425704ca65a7c07023fa12e9f1bdcc1f",
+      "frames": 1
+    },
+    {
+      "id": "IMG004",
+      "path": "assets/images/reveal/sweet_kingdom_IMG004_reward-front.webp",
+      "width": 600,
+      "height": 900,
+      "bytes": 42794,
+      "sha256": "a1ff2336f0669950d08d0494ef53c5abd17c64156de5aa8e60a4e8b594f5dd51",
+      "frames": 1
+    },
+    {
+      "id": "VFX001",
+      "path": "assets/effects/sweet_kingdom_VFX001_atmosphere.webp",
+      "width": 640,
+      "height": 454,
+      "bytes": 77994,
+      "sha256": "cef69d62c46582a83498788a308db968f2e17fce657b204825f5867887ebcdcd",
+      "frames": 1
+    },
+    {
+      "id": "IMG007",
+      "path": "assets/images/scene/sweet_kingdom_IMG007_footer-deco.webp",
+      "width": 750,
+      "height": 160,
+      "bytes": 31914,
+      "sha256": "04630847335f66d1ed318c366624a8a2f2e9d3917a84e3e877ff595e55450f72",
+      "frames": 1
+    },
+    {
+      "id": "IMG008",
+      "path": "assets/images/scene/sweet_kingdom_IMG008_info-bg.webp",
+      "width": 750,
+      "height": 750,
+      "bytes": 30430,
+      "sha256": "c18491a9f7f43ea8e96179fed5d452efb2c31f39f899d2394548dc1e15990476",
+      "frames": 1
+    },
+    {
+      "id": "VFX002",
+      "path": "assets/effects/sweet_kingdom_VFX002_magic-circle.webp",
+      "width": 640,
+      "height": 640,
+      "bytes": 308454,
+      "sha256": "1095e5d6157aabc333935f9c6690b4ce45e0d53d574793c145c13c95b0718971",
+      "frames": 1
+    },
+    {
+      "id": "IMG009",
+      "path": "assets/images/scene/sweet_kingdom_IMG009_stage-bg.webp",
+      "width": 750,
+      "height": 1000,
+      "bytes": 77758,
+      "sha256": "cb37bb76f74d25c5404683a7f3ff2845d308187ae634950597cf5402031db8e1",
+      "frames": 1
+    },
+    {
+      "id": "IMG010",
+      "path": "assets/images/share/sweet_kingdom_IMG010_share-preview.jpg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 310437,
+      "sha256": "b91ac732fe05cbc9e19a9a2979e2e526f0875d853dff703285d99c9b257c7e01",
+      "frames": 1
+    },
+    {
+      "id": "IMG011",
+      "path": "assets/images/title/sweet_kingdom_IMG011_title-en.webp",
+      "width": 690,
+      "height": 240,
+      "bytes": 156364,
+      "sha256": "3d91e01c7a3d51712224df1b7db20fb8f137d72cbfeaa4c7b9ac5732fa11c5d3",
+      "frames": 1
+    },
+    {
+      "id": "IMG015",
+      "path": "assets/images/ui/sweet_kingdom_IMG015_btn-primary.webp",
+      "width": 900,
+      "height": 270,
+      "bytes": 185912,
+      "sha256": "ad02d29cad19a7ce32c46dd56ac040517bf63ee231a5d7e5a57836da01678246",
+      "frames": 1
+    },
+    {
+      "id": "IMG016",
+      "path": "assets/images/ui/sweet_kingdom_IMG016_card-frame.webp",
+      "width": 120,
+      "height": 120,
+      "bytes": 16510,
+      "sha256": "c0613a37f4d493558cfc9e8156f52918042940065a1c8eb8e7a1d915652cc396",
+      "frames": 1
+    },
+    {
+      "id": "IMG017",
+      "path": "assets/images/ui/sweet_kingdom_IMG017_card-title.webp",
+      "width": 400,
+      "height": 72,
+      "bytes": 24794,
+      "sha256": "c2ce57f9ea349390395d5a5495aac49d2415edb36fad5fff0379cb5371707ba7",
+      "frames": 1
+    },
+    {
+      "id": "IMG018",
+      "path": "assets/images/ui/sweet_kingdom_IMG018_chances-badge.webp",
+      "width": 630,
+      "height": 210,
+      "bytes": 101542,
+      "sha256": "bc5c40d1306e15d5bb1a374be8780f93435032fe1de1ebc3bc301cb6d3de7104",
+      "frames": 1
+    },
+    {
+      "id": "IMG019",
+      "path": "assets/images/ui/sweet_kingdom_IMG019_folio-header.webp",
+      "width": 900,
+      "height": 300,
+      "bytes": 173964,
+      "sha256": "0faecbc497bc30c9d63a224f2bf00b8ea4067106cba87a411aee9a785feeba01",
+      "frames": 1
+    },
+    {
+      "id": "IMG020",
+      "path": "assets/images/ui/sweet_kingdom_IMG020_loading-emblem.webp",
+      "width": 480,
+      "height": 480,
+      "bytes": 197890,
+      "sha256": "12261dd35e27eead05d56f88e9dd560b02c3f874148bbb438a5dd619dab21e86",
+      "frames": 1
+    },
+    {
+      "id": "IMG021",
+      "path": "assets/images/ui/sweet_kingdom_IMG021_panel-frame.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 114628,
+      "sha256": "39a8cb981d230fd47ac23d8d68a04c81ae7deaaf59950f80663b7d56b5e00288",
+      "frames": 1
+    },
+    {
+      "id": "IMG022",
+      "path": "assets/images/ui/sweet_kingdom_IMG022_period-badge.webp",
+      "width": 900,
+      "height": 150,
+      "bytes": 85568,
+      "sha256": "bf57ffd1af6e159bde9717ca1a8e88cc24d0a046cf621845695c367cb8657385",
+      "frames": 1
+    },
+    {
+      "id": "VFX003",
+      "path": "assets/effects/sweet_kingdom_VFX003_reveal-aura.webp",
+      "width": 900,
+      "height": 900,
+      "bytes": 147760,
+      "sha256": "34e83e95555f22f123eda8b7fa1678de86e77b9b256b7143833f8457b7d54783",
+      "frames": 1
+    },
+    {
+      "id": "VFX004",
+      "path": "assets/effects/sweet_kingdom_VFX004_star-glint.webp",
+      "width": 192,
+      "height": 192,
+      "bytes": 15920,
+      "sha256": "c09834f9fad48608933c4afc5fe615e0640c6a0d3f9aa7227bd0033fcef9a8bd",
+      "frames": 1
+    },
+    {
+      "id": "IMG023",
+      "path": "assets/images/ui/sweet_kingdom_IMG023_ticker-bar.webp",
+      "width": 1000,
+      "height": 180,
+      "bytes": 148400,
+      "sha256": "5634f9cf8f616eca7e55a41eb4de5bd49550951a5b5e0c48fa94db21e07a0464",
+      "frames": 1
+    },
+    {
+      "id": "IMG024",
+      "path": "assets/images/ui/sweet_kingdom_IMG024_tool-medallion.webp",
+      "width": 160,
+      "height": 160,
+      "bytes": 30464,
+      "sha256": "8bc051d9017ca230149d3b64139b007da750464991d5fd950b3a2134543b7235",
+      "frames": 1
+    },
+    {
+      "id": "IMG025",
+      "path": "assets/images/mall/sweet_kingdom_IMG025_mall-single.webp",
+      "width": 768,
+      "height": 512,
+      "bytes": 585522,
+      "sha256": "33627babc7f3ef6cca7a6f2bc3e7b7c2ef73f83f8220bef5006e7e776df98744",
+      "frames": 1
+    },
+    {
+      "id": "IMG029",
+      "path": "assets/images/reveal/sweet_kingdom_IMG029_princess.webp",
+      "width": 384,
+      "height": 548,
+      "bytes": 57768,
+      "sha256": "8da5188505bd756ba43ab5395edfeb6daf23db8dec55fbb4d1c74b69c74e349e",
+      "frames": 1
+    },
+    {
+      "id": "IMG030",
+      "path": "assets/images/reveal/sweet_kingdom_IMG030_knight.webp",
+      "width": 384,
+      "height": 548,
+      "bytes": 50032,
+      "sha256": "00dccae6d28152ffad7630c5431d7368c6982c376cd2f0512fa044b689dc5f92",
+      "frames": 1
+    },
+    {
+      "id": "IMG031",
+      "path": "assets/images/reveal/sweet_kingdom_IMG031_duo.webp",
+      "width": 384,
+      "height": 548,
+      "bytes": 48082,
+      "sha256": "a8763eaea87bd74809a8b2192354b50f0f3d5613fb1abd3073ae9739594f0c12",
+      "frames": 1
+    },
+    {
+      "id": "3D003",
+      "path": "assets/3d/textures/sweet_kingdom_3D003_crimp-pink.webp",
+      "width": 512,
+      "height": 64,
+      "bytes": 38010,
+      "sha256": "ac11f0a1013b0c45b082258ce52199ba0f76d635e135c5730fc58046d7731a20",
+      "frames": 1
+    },
+    {
+      "id": "3D010",
+      "path": "assets/3d/textures/sweet_kingdom_3D010_crimp-cyan.webp",
+      "width": 512,
+      "height": 64,
+      "bytes": 36672,
+      "sha256": "9cb9eb712196f1d4bdc3f78e6e564e31a1e38b179c7e8b4a06052a0552a108d4",
+      "frames": 1
+    },
+    {
+      "id": "3D011",
+      "path": "assets/3d/textures/sweet_kingdom_3D011_crimp-gold.webp",
+      "width": 512,
+      "height": 64,
+      "bytes": 39336,
+      "sha256": "5c9db16363c2ff3dd1d10980ea9e0ad50a6a048865f57fd639239ffea7e28ad5",
+      "frames": 1
+    },
+    {
+      "id": "IMG012",
+      "path": "assets/images/title/sweet_kingdom_IMG012_title-ko.webp",
+      "width": 690,
+      "height": 240,
+      "bytes": 146662,
+      "sha256": "c4db596ed4875232c4ab0e01e621ea07a53e366c82d35d61246c642b426eb06f",
+      "frames": 1
+    },
+    {
+      "id": "IMG014",
+      "path": "assets/images/title/sweet_kingdom_IMG014_title-th.webp",
+      "width": 690,
+      "height": 240,
+      "bytes": 158272,
+      "sha256": "9804f635c184519d6fa7fe4a144f565c64a4241af3e055447534d68be7c80cff",
+      "frames": 1
+    },
+    {
+      "id": "IMG032",
+      "path": "assets/images/ui/sweet_kingdom_IMG032_arrowPrev.webp",
+      "width": 128,
+      "height": 128,
+      "bytes": 17380,
+      "sha256": "6702189e00516d1d667b2ba80cbc95fe15027606718f9a208472ce1f1f8ae7e9",
+      "frames": 1
+    },
+    {
+      "id": "IMG033",
+      "path": "assets/images/ui/sweet_kingdom_IMG033_arrowNext.webp",
+      "width": 128,
+      "height": 128,
+      "bytes": 17304,
+      "sha256": "d085556815e62543f836b4bdeb7ade3a824abf7844426abf6894e4314fc5d988",
+      "frames": 1
+    },
+    {
+      "id": "3D013",
+      "path": "assets/3d/textures/sweet_kingdom_3D013_back-cyan.webp",
+      "width": 512,
+      "height": 768,
+      "bytes": 467772,
+      "sha256": "060e44d2dca81427f6060938d4edde956de11ce32877501681bc00f49958c29e",
+      "frames": 1
+    },
+    {
+      "id": "3D015",
+      "path": "assets/3d/textures/sweet_kingdom_3D015_side-cyan.webp",
+      "width": 128,
+      "height": 512,
+      "bytes": 72424,
+      "sha256": "fe8e545130cebe2250a043787b25ed4df8f7d3d7e87825a339fb9cdf135ba162",
+      "frames": 1
+    },
+    {
+      "id": "3D014",
+      "path": "assets/3d/textures/sweet_kingdom_3D014_back-purple.webp",
+      "width": 512,
+      "height": 768,
+      "bytes": 107310,
+      "sha256": "f5acc11e0a794fb83d93a9f12f0d94796039a2b5d075f0a5894e63ef4d5c7dda",
+      "frames": 1
+    },
+    {
+      "id": "3D016",
+      "path": "assets/3d/textures/sweet_kingdom_3D016_side-purple.webp",
+      "width": 128,
+      "height": 512,
+      "bytes": 77158,
+      "sha256": "9e7c4efa8f660accdd61d5e2908321a2f6a4ec55c7c1a319e24ac85125f5b64a",
+      "frames": 1
+    },
+    {
+      "id": "3D017",
+      "path": "assets/3d/textures/sweet_kingdom_3D017_back-gold.webp",
+      "width": 512,
+      "height": 768,
+      "bytes": 470974,
+      "sha256": "beba0427550745ad0c66d4d37e043d2c3761fa4a9517734cdfd2bfdbddeb6c64",
+      "frames": 1
+    },
+    {
+      "id": "IMG005",
+      "path": "assets/images/reveal/sweet_kingdom_IMG005_secret-back.webp",
+      "width": 600,
+      "height": 900,
+      "bytes": 237576,
+      "sha256": "cfed0dbb94138329edc9e485a10a2fed0eae4ea0ec78c7e905a153fa8ff8a7f6",
+      "frames": 1
+    },
+    {
+      "id": "IMG035",
+      "path": "assets/images/ui/sweet_kingdom_IMG035_hug-poster.webp",
+      "width": 480,
+      "height": 480,
+      "bytes": 63796,
+      "sha256": "6650a123405e10912f09f36a5a1f5e67f9b83a03d61c320a6fd8be2ebfccfb27",
+      "frames": 1
+    },
+    {
+      "id": "IMG034",
+      "path": "assets/images/ui/sweet_kingdom_IMG034_hug-loop.webp",
+      "width": 480,
+      "height": 480,
+      "bytes": 1086338,
+      "sha256": "528a99e8957d0c3bbb6a3b3078410e3973fbce4e37d42f05d62823d2461cfeac",
+      "frames": 24
+    },
+    {
+      "id": "3D008",
+      "path": "assets/3d/textures/sweet_kingdom_3D008_secret-gold.webp",
+      "width": 512,
+      "height": 768,
+      "bytes": 622462,
+      "sha256": "2befcf290e32cc01d1a136c0494fabfb8850f208a4bccc806717916f65f74176",
+      "frames": 1
+    },
+    {
+      "id": "3D012",
+      "path": "assets/3d/textures/sweet_kingdom_3D012_crimp-purple.webp",
+      "width": 512,
+      "height": 64,
+      "bytes": 37164,
+      "sha256": "9b3a90771f5fab3042d44c1eeca009df9b10a47585ee8abf250ae93d7220682c",
+      "frames": 1
+    }
+  ],
+  "method": "2:3 print downsampling, proportional UI fitting to original canvas; no geometry/UV changes; fixed English brand mark intentionally shared by locales, localized accessibility retained.",
+  "logoCrop": [
+    0,
+    240,
+    1536,
+    800
+  ],
+  "controlCrops": {
+    "button": [
+      24,
+      0,
+      1512,
+      390
+    ],
+    "date": [
+      24,
+      465,
+      1512,
+      680
+    ],
+    "ticker": [
+      24,
+      740,
+      1512,
+      1005
+    ]
+  },
+  "pendingReview": "New runtime artwork not yet accepted by user.",
+  "aliases": {
+    "title.ko/zh/th": "title.en — fixed brand logo, no localized subtitle",
+    "secretPack": "packFront.2",
+    "secretFront": "rewardFrameEpic",
+    "secretBack": "rewardBack",
+    "mallProducts.ten/value/vip": "mallProducts.single — shared concept composition"
+  },
+  "chancesBadge": {
+    "source": "controls.png",
+    "crop": [
+      24,
+      465,
+      1512,
+      680
+    ],
+    "horizontalSlice": 160,
+    "target": [
+      630,
+      210
+    ],
+    "method": "Preserve end caps while shortening empty center; not a stretched full image."
+  },
+  "nativeMasters": [
+    {
+      "path": "source/effects/sweet_kingdom_SRC003_locked-art/effects.png",
+      "sha256": "2529191ad0b5299a69258c874c620420841ec9e5a9d3436ebb40ba0d30e66bec"
+    },
+    {
+      "path": "source/3d/sweet_kingdom_SRC003_locked-art/knight.png",
+      "sha256": "4ce38af722aadf3fbbe1f9bee36e1416af7fab74d16d3bb4542bc6310febbb02"
+    },
+    {
+      "path": "source/3d/sweet_kingdom_SRC003_locked-art/princess.png",
+      "sha256": "14bcf21f9493a819083b8e4023204e6fd808a97a9ddcf4a5375ef761deadcb8c"
+    },
+    {
+      "path": "source/3d/sweet_kingdom_SRC003_locked-art/duo.png",
+      "sha256": "dbfd358a40e848d642d64a754ceb68e5eac5443ee39d002f49bb4c04046efd25"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC003_locked-art/controls.png",
+      "sha256": "83597fb4d4eb3e4ed164445c25aa18d19e6ba58fdf7cd39adfb10362224a381c"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC003_locked-art/back.png",
+      "sha256": "fc14853a85a533d7fcfa27d7979242b24c031bf585e43d6d7a8ade6c04a8c72f"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC003_locked-art/logo.png",
+      "sha256": "bacd1185bc86522da76ecefeaaa61ffe07ad3fa0fc0e48d7970823f7b9c4be90"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC003_locked-art/panel.png",
+      "sha256": "91e4429b315a0df54a5cf069f8421aad1cd933c3bde1b05d64a0feff133d7c14"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC003_locked-art/front.png",
+      "sha256": "5430e3844d6a30dfd7df926bf4ad35416afadb63c5226eca0afe5bcd1d25d709"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/arrows.png",
+      "sha256": "adb947419396d0e5d83c4615d91601e317085d12f72e0904e7a66dc7a299ed8d"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/duo-purple.png",
+      "sha256": "0ee010007b610e29bbe1467f3015facceb0bc28403100539257ef5f1972ec813"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/foil-cyan.png",
+      "sha256": "9ba965d3d5eb3fb83d9e6ee3d290c9de22e176c09e848cd64701ae557e334fd9"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/foil-gold.png",
+      "sha256": "9a14d8d29866b30a229f1af800b8cf738737429884ea917f4bf558c0c76b091f"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/foil-pink.png",
+      "sha256": "2143951c7bf3a9d0360ef1236b571f3edbded70bbaec3da3a57e75645ebee441"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/foil-purple.png",
+      "sha256": "4ab3cdd9ed1d2747b388d6cab9d5c6557c7702b71a80aa4d0ae3867ad4739d08"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/gold-secret-and-purple-seal.png",
+      "sha256": "db1d9b8426cc8f792f2bafa8cd37a6133aca5f0a63e9d85b2616dc08b96621bb"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/hug-sheet-00.png",
+      "sha256": "51884958bab1f21c6df73c7aa4e8550a06a7f2179fac0134dcb949a72a4243b9"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/hug-sheet-01.png",
+      "sha256": "f9f87359700a470a72a54e489c656e1a20db59a8031e77f74779f3b5ad656e80"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/hug-sheet-02.png",
+      "sha256": "e66c73c91b22ab6c49ff6982049651209e85f328a81d1d4b99cc7f106ee765b4"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/hug-sheet-03.png",
+      "sha256": "7ff635fb14238703d55b14d8274ba3c15573d6f83cccec2bdbeeae862db9de02"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/hug-sheet-04.png",
+      "sha256": "4d4f583c6ff7f4346497af494da4d581f17914bf01d5a9ff171d3b7683adc485"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/hug-sheet-05.png",
+      "sha256": "538b1961c25ad51053097a3d3b2909a7dbc1ba13f09b4701cf5392c1698a96c8"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/title-ko.png",
+      "sha256": "c31c8f48a268f62fab45cb63b0db06db08603b113d8a0ce5ef65874a7e6758a2"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC004_localized-motion/title-th.png",
+      "sha256": "070e56b806ce1f72bde0021813112af4d3a5d25c5800c4c019afb76082d97455"
+    },
+    {
+      "path": "source/images/sweet_kingdom_SRC003_locked-art/secret-crown-back.png",
+      "sha256": "9a7ad631f80133207cbf28d5d580549d7cf3a30af87cc358afd6d071f8fdf61f"
+    }
+  ],
+  "currentRevision": "20261202-hug12-spacing",
+  "revisionNote": "Current runtime fingerprints after user-authorized plush geometry, spacing, native motion, localized logos and lossless-master delivery optimization."
+}
