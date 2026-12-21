@@ -131,11 +131,11 @@
   /* Page header art slots. Swap in the A12 scenes (IMG1690–1694, 1200px opaque WebP) here and drop
      fit: 'contain', which is only for the transparent character art used until then. */
   var PAGE_ART = {
-    'check-in.html': { src: 'tubi/cms_v7_IMG1453_jackpot-v2.webp', pos: '100% 30%' },
-    'referral.html': { src: 'tubi/cms_v7_IMG1444_login-welcome.webp', fit: 'contain' },
-    'security.html': { src: 'tubi/cms_v7_IMG1446_login-airlock.webp', pos: '100% 50%' },
-    'about.html': { src: 'tubi/cms_v7_IMG1447_vip-observatory.webp', pos: '100% 50%' },
-    'sport.html': { src: 'tubi/cms_v7_IMG1438_avatar-whistle.webp', fit: 'contain' }
+    'check-in.html': { src: 'headers/cms_v7_IMG1690_header-checkin-1200.webp', pos: '100% 50%' },
+    'referral.html': { src: 'headers/cms_v7_IMG1691_header-referral-1200.webp', pos: '100% 50%' },
+    'security.html': { src: 'headers/cms_v7_IMG1692_header-security-1200.webp', pos: '100% 50%' },
+    'about.html': { src: 'headers/cms_v7_IMG1693_header-about-1200.webp', pos: '100% 50%' },
+    'sport.html': { src: 'headers/cms_v7_IMG1694_header-sport-1200.webp', pos: '100% 50%' }
   };
   function applyPageArt(root) {
     var a = PAGE_ART[page];
@@ -331,7 +331,7 @@
 
   function rail() {
     var vip = '<section class="rail-card rail-vip"><span class="rail-vip-art" aria-hidden="true"><img src="' + IMG + 'tubi/cms_v7_IMG1447_vip-observatory.webp" alt="" width="1000" height="465" loading="lazy" class="rail-vip-bg" /><img src="' + IMG + 'tubi/cms_v7_IMG1445_vip-toast.webp" alt="" width="240" height="240" loading="lazy" class="rail-vip-tubi" /></span>' +
-      '<div class="flex items-center gap-3"><img src="' + IMG + 'vip/cms_v7_IMG1261_vip-tier-3.webp" alt="" width="48" height="48" loading="lazy" class="size-12" />' +
+      '<div class="flex items-center gap-3"><img src="' + IMG + 'vip/cms_v7_IMG1662_vip-tier-3-96.webp" alt="" width="48" height="48" loading="lazy" class="size-12" />' +
       '<div class="min-w-0 flex-1"><h2 class="mb-0">' + tx('vip.title') + '</h2><div class="bar my-2"><i style="width:64%"></i></div></div></div>' +
       '<p class="num m-0 text-xs text-text-dim">' + tx('vip.next') + '</p></section>';
     var evs = '<section class="rail-card"><h2>' + tx('rail.myEvents') + '<a class="text-xs font-bold text-text-mid hover:text-text" href="events.html">' + tx('ui.viewAll') + '</a></h2><ul class="rail-list">' +
@@ -1166,10 +1166,10 @@
 
   /* ── 儲值 ── */
   var METHODS = [
-    { id: 'bank', key: 'dep.bank', img: 'cms_v7_IMG1269_pay-bank' },
-    { id: 'linepay', label: 'LinePay', img: 'cms_v7_IMG1270_pay-ewallet' },
-    { id: 'trc20', label: 'USDT-TRC20', img: 'cms_v7_IMG1271_pay-crypto' },
-    { id: 'erc20', label: 'USDT-ERC20', img: 'cms_v7_IMG1271_pay-crypto' }
+    { id: 'bank', key: 'dep.bank', img: 'cms_v7_IMG1630_pay-bank-96' },
+    { id: 'linepay', label: 'LinePay', img: 'cms_v7_IMG1631_pay-ewallet-96' },
+    { id: 'trc20', label: 'USDT-TRC20', img: 'cms_v7_IMG1632_pay-crypto-96' },
+    { id: 'erc20', label: 'USDT-ERC20', img: 'cms_v7_IMG1632_pay-crypto-96' }
   ];
   var depositReady = false;
   function amountField(input, chips, min, max, errEl, emptyKey) {
