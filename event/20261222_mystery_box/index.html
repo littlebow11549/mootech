@@ -315,10 +315,19 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
 #stroll svg{width:6.3cqw;fill:#ffda59;stroke:#ffeeba;stroke-width:1}
 #guide{position:absolute;inset:0;pointer-events:none;text-align:center;background:linear-gradient(#060c22a8,transparent 23% 79%,#060c2280);color:white;text-shadow:0 1px 4px #08102c}
 #guide p{position:absolute;top:7%;left:6%;width:88%;line-height:1.55;font-size:4cqw;font-weight:700;white-space:pre-line}
-#puzzle{position:absolute;pointer-events:none;left:69%;width:10cqw;top:calc(47% - 7cqw);filter:drop-shadow(0 2px 2px #11153399)}
+/* Anchor the tail and drops to the same stage as Porter's ears. */
+#puzzle{position:absolute;pointer-events:none;left:25%;width:54cqw;top:calc(47% - 31cqw);height:31cqw;filter:drop-shadow(0 .9cqw 1.1cqw #180b2c77)}
 #game[data-roam=yes] #puzzle{display:none}
+#puzzle .speech{position:absolute;inset:0 0 auto;height:100%;transform-origin:37% 98%}
+#puzzle .shell{position:absolute;inset:0;width:100%;height:100%}
+#puzzle .words{position:absolute;inset:0 0 19%;display:grid;place-content:center;gap:.3cqw;text-align:center;white-space:nowrap;color:#612f21;font-size:4.2cqw;font-weight:900;line-height:1.32;text-shadow:0 .35cqw #fff}
+#puzzle .words b{color:#b64019;font-size:4.65cqw;font-weight:900}
+#puzzle .words:lang(ko){font-size:3.8cqw}
+#puzzle .sweat{position:absolute;left:81%;top:65%;width:19%;filter:drop-shadow(0 .45cqw .4cqw #14134499)}
 @media(prefers-reduced-motion:no-preference){
- #puzzle{animation:puzzleDrop 2s ease-in-out infinite;transform-origin:18% 68%}
+ #puzzle .speech{animation:speechPop .38s ease-out both}
+ @keyframes speechPop{from{transform:scale(.78);opacity:0}65%{transform:scale(1.045);opacity:1}to{transform:scale(1)}}
+ #puzzle .sweat{animation:puzzleDrop 2s ease-in-out infinite;transform-origin:18% 68%}
  @keyframes puzzleDrop{0%,100%{opacity:0;transform:scale(.5)}20%{opacity:1;transform:scale(1.12)}36%,77%{opacity:1;transform:scale(1) translateY(8%)}95%{opacity:0;transform:translateY(36%) scale(.88)}}
 }
 #petLove{position:absolute;pointer-events:none;z-index:9;opacity:0;width:18cqw;height:auto;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px #51132c77)}
@@ -405,8 +414,28 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
             <small id="mockNote"></small>
             <button type="button" class="ev-panel-close" id="panelClose" aria-label="×">×</button>
           </div>
-<div hidden id="puzzle" aria-hidden="true">
- <svg viewBox="0 0 48 56">
+<div hidden id="puzzle">
+ <div class="speech">
+  <svg class="shell" aria-hidden="true" viewBox="0 0 216 124" fill="none">
+   <defs>
+    <linearGradient id="speechFill" x2="0" y2="1">
+     <stop stop-color="#fff"/><stop offset=".52" stop-color="#fff9e9"/><stop offset="1" stop-color="#ffdf9b"/>
+    </linearGradient>
+    <linearGradient id="speechTrim" x2="0" y2="1">
+     <stop stop-color="#fffbc6"/><stop offset=".46" stop-color="#ffbd45"/><stop offset="1" stop-color="#f28a28"/>
+    </linearGradient>
+    <path id="speechShape" d="M51 6Q105 1 164 6C195 8 209 26 209 51S194 93 166 96Q130 99 101 97Q95 108 77 116Q81 106 79 97L50 96C20 95 7 75 7 51S22 8 51 6Z"/>
+   </defs>
+   <g stroke-linejoin="round">
+    <use href="#speechShape" stroke="#7d391e" stroke-width="8" transform="translate(0 2)"/>
+    <use href="#speechShape" fill="url(#speechFill)" stroke="url(#speechTrim)" stroke-width="6"/>
+    <use href="#speechShape" stroke="#fffeed" stroke-width="2"/>
+   </g>
+   <path fill="#ffce70" d="M26 35q2 8 8 9-6 1-8 9-1-8-7-9 6-1 7-9M185 26q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8"/>
+  </svg>
+  <div class="words"><b></b><span></span></div>
+ </div>
+ <svg class="sweat" aria-hidden="true" viewBox="0 0 48 56">
   <defs><linearGradient id="droplet" x2=".26" y2="1"><stop stop-color="#f3ffff"/><stop offset=".4" stop-color="#72f3ff"/><stop offset="1" stop-color="#2072f5"/></linearGradient></defs>
   <g fill="url(#droplet)" stroke="#f8fcff" stroke-width="1.8">
    <path d="M8 15Q6 12 9 12C15 13 32 23 29 34C26 47 6 45 8 31Q11 20 8 15Z"/>
@@ -653,6 +682,12 @@ function shopURL(){
  url.searchParams.set('event','mystery_box');url.searchParams.set('lang',lang==='zh-Hant'?'zh':lang);
  return url.href
 }
+const emptySpeech={
+ en:['Woof…','No bubbles left!'],
+ 'zh-Hant':['汪嗚…','泡泡都抽光了！'],
+ ko:['멍…','방울이 다 떨어졌어!'],
+ th:['โฮ่ง…','ฟองสบู่หมดแล้ว!']
+};
 function drawControls(won){
  const c=drawCopy[lang],locale=lang==='zh-Hant'?'zh':lang;
  const label=key=>panelText[key][locale];
@@ -665,7 +700,14 @@ function drawControls(won){
  const shop=$('#btnShop');
  shop.href=shopURL();shop.hidden=won||balance>1;
  shop.querySelector('span').textContent=shop.title=label('navigation.shop');
- $('#puzzle').hidden=mode!=='idle'||balance>0;
+ const worry=$('#puzzle');
+ worry.hidden=mode!=='idle'||balance>0;
+ if(!worry.hidden&&worry.lang!==lang){
+  worry.lang=lang;
+  const [sound,line]=emptySpeech[lang];
+  worry.querySelector('b').textContent=sound;
+  worry.querySelector('span').textContent=line;
+ }
  $('#one').hidden=won||!balance;$('#all').hidden=won||balance<2;
  const n=bubbleCount();
  $('#all span').textContent=text[3].replace('7',n);
