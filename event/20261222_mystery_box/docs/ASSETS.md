@@ -56,3 +56,5 @@
 | SFX019 | [`assets/sounds/mystery_box_SFX019_solo.wav`](../assets/sounds/mystery_box_SFX019_solo.wav) | 單開與挖寶獲獎（內嵌原音試聽） 1.44s | 184364 |
 | SFX020 | [`assets/sounds/mystery_box_SFX020_back.wav`](../assets/sounds/mystery_box_SFX020_back.wav) | 返回庭院（內嵌原音試聽） 0.332s | 42480 |
 | BGM001 | [`assets/music/mystery_box_BGM001_pawprints.mp3`](../assets/music/mystery_box_BGM001_pawprints.mp3) | 庭園背景配樂 Pawprints in Starlight（Suno B 版） 95.23s | 2278268 |
+| SFX021 | [`assets/sounds/mystery_box_SFX021_aim.wav`](../assets/sounds/mystery_box_SFX021_aim.wav) | 庭園點地移動（使用者提供 滑鼠點擊位置.wav） 0.267s | 47128 |
+| SFX022 | [`assets/sounds/mystery_box_SFX022_found.wav`](../assets/sounds/mystery_box_SFX022_found.wav) | 庭園發現隱藏寶物（使用者提供 找到寶.wav） 3.003s | 264908 |

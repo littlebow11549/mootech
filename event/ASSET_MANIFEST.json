@@ -6466,6 +6466,32 @@
       "slots": [
         "sounds.bgm"
       ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX021",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX021_aim.wav",
+      "purpose": "庭園點地移動（使用者提供 滑鼠點擊位置.wav）",
+      "bytes": 47128,
+      "sha256": "1baa721d7e98ce0add76962caccb51b772bea6a75166c78a03e33a2ea68bb544",
+      "durationSeconds": 0.267,
+      "slots": [
+        "sounds.aim"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX022",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX022_found.wav",
+      "purpose": "庭園發現隱藏寶物（使用者提供 找到寶.wav）",
+      "bytes": 264908,
+      "sha256": "d8b9be1819e09cce5bb10dc335a3ff4167897c198197bddc5fe7eca419e75f29",
+      "durationSeconds": 3.003,
+      "slots": [
+        "sounds.found"
+      ]
     }
   ],
   "sources": [
