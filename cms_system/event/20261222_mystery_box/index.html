@@ -3180,11 +3180,12 @@ function createJourney(){
   const index=demo?(testBubble?POINT_COUNT-1:-1):(ready?dug:-1);
   for(let i=0;i<spots.length;i++)spots[i].glint.visible=!prize&&i===index
  }
- function discover(){
+ // A placed test spot uses the walking cue but never spends a real dig.
+ function discover(directPreview=false){
   if(demo&&!testBubble)return;
   if(!demo&&!garden.dig()){syncSpots();updateGarden();return}
   testBubble=false;prize=.001;target=null;showTarget();release();brake();
-  api.yaw=az();syncSpots();updateGarden();porterSound(demo?'testFound':'found')
+  api.yaw=az();syncSpots();updateGarden();porterSound(directPreview?'testFound':'found')
  }
  info.onclick=()=>{if(api.on&&!prize)aim(0,0)};
  $('#stroll').onclick=()=>{if(mode==='idle')toggle(true)};
@@ -3203,7 +3204,7 @@ function createJourney(){
  $('#btnSecret').onclick=()=>{
   if(mode!=='idle'||api.on||testPanel.hidden)return;
   setPanel(false);toggle(true,true);
-  if(direct.checked)discover()
+  if(direct.checked)discover(true)
  };
  // A single transparent decal on the courtyard plane. The opaque actor writes
  // depth first, so the arrow stays under the paws, including on the last step.
