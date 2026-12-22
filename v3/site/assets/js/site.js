@@ -100,6 +100,10 @@
     location.reload();
   });
   /* 已存的語言若不在前台可見清單內（例如中文），落回 FALLBACK_LOCALE。 */
+  // Expose this shell's own language policy only to the Porter embed.
+  if (document.querySelector('iframe[data-porter]')) {
+    window.V7I18N = { current: function () { return LOCALE; }, visible: function () { return visibleLocaleKeys(Object.keys(I18N.LANGS)); }, set: setLocale };
+  }
   function readLocale() {
     if (zhPreviewOn() && I18N.LANGS && I18N.LANGS.zh) return 'zh';
     try {
@@ -133,6 +137,14 @@
     return (v == null || typeof v !== 'string') ? (fallback !== undefined ? fallback : path) : v;
   }
   function setLocale(loc) {
+    if (document.querySelector('iframe[data-porter]') && I18N.LANGS && I18N.LANGS[loc]) {
+      setZhPreview(false);
+      try { localStorage.setItem(LOCALE_KEY, loc); } catch (e) {}
+      LOCALE = loc;
+      closeLangMenu();
+      initI18n();
+      return;
+    }
     if (zhPreviewOn() && I18N.LANGS && I18N.LANGS[loc]) {
       setZhPreview(false);
       try { localStorage.setItem(LOCALE_KEY, loc); } catch (e) {}

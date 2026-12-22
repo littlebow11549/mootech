@@ -132,6 +132,7 @@
     { label: 'Personal Info', file: 'personal-info.html' },
     { label: 'Security Center', file: 'security-center.html' },
     { label: 'Referral', file: 'referral.html' },
+    { label: 'Porter’s Surprise', file: 'porter.html' },
     { label: 'Christmas Star', file: 'christmas-star.html' },
     { label: 'Sweet Kingdom Drop', file: 'sweet-kingdom.html' },
     { label: 'Card Pack', file: 'card-pack.html' },

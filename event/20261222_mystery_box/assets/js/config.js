@@ -46,6 +46,17 @@ window.EVENT_CONFIG = {
     "treasure": "assets/sounds/mystery_box_SFX006_treasure.mp3",
     "hello": "assets/sounds/mystery_box_SFX007_hello.mp3",
     "yay": "assets/sounds/mystery_box_SFX008_yay.mp3",
-    "gasp": "assets/sounds/mystery_box_SFX009_gasp.mp3"
+    "gasp": "assets/sounds/mystery_box_SFX009_gasp.mp3",
+    "cue_tap": "assets/sounds/mystery_box_SFX010_tap.wav",
+    "cue_pick": "assets/sounds/mystery_box_SFX011_pick.wav",
+    "cue_begin": "assets/sounds/mystery_box_SFX012_begin.wav",
+    "cue_lift": "assets/sounds/mystery_box_SFX013_lift.wav",
+    "cue_orbit": "assets/sounds/mystery_box_SFX014_orbit.wav",
+    "cue_settle": "assets/sounds/mystery_box_SFX015_settle.wav",
+    "cue_wind": "assets/sounds/mystery_box_SFX016_wind.wav",
+    "cue_pop": "assets/sounds/mystery_box_SFX017_pop.wav",
+    "cue_win": "assets/sounds/mystery_box_SFX018_win.wav",
+    "cue_solo": "assets/sounds/mystery_box_SFX019_solo.wav",
+    "cue_back": "assets/sounds/mystery_box_SFX020_back.wav"
   }
 };

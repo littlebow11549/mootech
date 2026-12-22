@@ -58,6 +58,14 @@
     { key: 'mini-games', file: 'mini-games.html' },
     { key: 'sport', file: 'sport.html' },
     { key: 'promotion', file: 'promotion.html' },
+    { key: 'porter', file: 'porter.html', label: '活動 - 狗狗波特的驚喜' },
+    { key: 'christmas-star', file: 'christmas-star.html', label: '活動 - 聖誕星願' },
+    { key: 'sweet-kingdom', file: 'sweet-kingdom.html', label: '活動 - 甜點王國' },
+    { key: 'card-pack', file: 'card-pack.html', label: '活動 - 拆卡包' },
+    { key: 'blind-box', file: 'blind-box.html', label: '活動 - 沙漠精靈的贈禮' },
+    { key: 'survival-spin', file: 'survival-spin.html', label: '活動 - 生存轉盤' },
+    { key: 'lucky-wheel', file: 'lucky-wheel.html', label: '活動 - 幸運轉盤' },
+    { key: 'check-in', file: 'check-in.html', label: '活動 - 每日簽到' },
     { key: 'about', file: 'about.html' },
     { key: 'unavailable', file: 'unavailable.html' },
   ];
@@ -369,7 +377,7 @@
   function renderPageSelect() {
     var sel = $('st-page');
     sel.innerHTML = PREVIEW_PAGES.map(function (p) {
-      return '<option value="' + p.key + '"' + (p.key === currentPage ? ' selected' : '') + '>' + escapeHtml(p.key) + '</option>';
+      return '<option value="' + p.key + '"' + (p.key === currentPage ? ' selected' : '') + '>' + escapeHtml(p.label || p.key) + '</option>';
     }).join('');
     sel.addEventListener('change', function () {
       currentPage = sel.value;

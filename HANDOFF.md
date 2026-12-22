@@ -3,6 +3,10 @@
 
 # cms_system — Codex／Claude 交接
 
+## 2026-12-22｜BB-21 波特同步到九個前台與六個 Studio
+
+[部署範圍、試聽、驗證與續接提示](docs/RELEASE_QUEUE.md#2026-12-22bb-21全版本活動入口與波特試聽)。每次新增活動請執行 `python3 scripts/check-event-menus.py`。後續聲音需求自動走共用技能庫 E32 及 E17。
+
 ## 2026-12-21｜GPT 美術交付 A12 第二批
 
 [11 張交付明細和接圖注意](docs/art-requests/v4-a12-fill-gaps.md#第二批交付檔案) · `art/v4-a12-fill-gaps` · `8c15de81`。首批 3 張已獲使用者核可，本次交付 3 款付款、4 枚 VIP 和 4 張兔比頁首，依使用者指定的 3＋11 修正原單表頭。

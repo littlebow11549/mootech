@@ -6310,6 +6310,149 @@
       "slots": [
         "sounds.gasp"
       ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX010",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX010_tap.wav",
+      "purpose": "按鍵與滑入（內嵌原音試聽）",
+      "bytes": 19384,
+      "sha256": "ed6055c95a6e1b676416c0b988118f0115834b6d16477f892f1a6898613da54d",
+      "durationSeconds": 0.151,
+      "slots": [
+        "sounds.cue_tap"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX011",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX011_pick.wav",
+      "purpose": "選中泡泡（內嵌原音試聽）",
+      "bytes": 34860,
+      "sha256": "8766e8afa3ff72565c5ae487c94495e977691e68f489130b74fe2d0c25e76d69",
+      "durationSeconds": 0.272,
+      "slots": [
+        "sounds.cue_pick"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX012",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX012_begin.wav",
+      "purpose": "開獎起拍（內嵌原音試聽）",
+      "bytes": 61484,
+      "sha256": "9f6d78a02738169ae9fe1c877f32fd8c6d1a87900b606b05783efa10ff488a26",
+      "durationSeconds": 0.48,
+      "slots": [
+        "sounds.cue_begin"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX013",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX013_lift.wav",
+      "purpose": "泡泡上升（內嵌原音試聽）",
+      "bytes": 174592,
+      "sha256": "c584a0f7a55b6fce0c60ae1af9b82374f94c7a19891be22ffd4e83022b3d5502",
+      "durationSeconds": 1.364,
+      "slots": [
+        "sounds.cue_lift"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX014",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX014_orbit.wav",
+      "purpose": "七顆環繞（內嵌原音試聽）",
+      "bytes": 239956,
+      "sha256": "fd72cb74a978ccf70e5fc6438f6c7c397079c6a6c66edb3b5c4f9be0fd899dc8",
+      "durationSeconds": 1.874,
+      "slots": [
+        "sounds.cue_orbit"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX015",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX015_settle.wav",
+      "purpose": "排列定位（內嵌原音試聽）",
+      "bytes": 175732,
+      "sha256": "da4c6861ad9a0df4cf66f2feead9e46df003576c13f410316feab607eb8d9445",
+      "durationSeconds": 1.373,
+      "slots": [
+        "sounds.cue_settle"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX016",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX016_wind.wav",
+      "purpose": "爆開前蓄力（內嵌原音試聽）",
+      "bytes": 40084,
+      "sha256": "4aae133884b4713dab522cee45c4e1d00e5a1defe1da2b041280ab21824327a1",
+      "durationSeconds": 0.313,
+      "slots": [
+        "sounds.cue_wind"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX017",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX017_pop.wav",
+      "purpose": "泡泡爆開（內嵌原音試聽）",
+      "bytes": 45704,
+      "sha256": "92ea5fedbe2ead333035ec466d8d2da7ee5c6933e8344dd5dfa9c6b801b56516",
+      "durationSeconds": 0.357,
+      "slots": [
+        "sounds.cue_pop"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX018",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX018_win.wav",
+      "purpose": "全開獲獎（內嵌原音試聽）",
+      "bytes": 400952,
+      "sha256": "3eb0ae0ad6b14d69f3667b8692b650b32a135aac8f3fe8459d5ef04ccf91bf18",
+      "durationSeconds": 3.132,
+      "slots": [
+        "sounds.cue_win"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX019",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX019_solo.wav",
+      "purpose": "單開與挖寶獲獎（內嵌原音試聽）",
+      "bytes": 184364,
+      "sha256": "ab8ff5fb0bae638d908877cbd5b3cbf56404fc861e1e24bcd6a5a7bb6c4328d2",
+      "durationSeconds": 1.44,
+      "slots": [
+        "sounds.cue_solo"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX020",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX020_back.wav",
+      "purpose": "返回庭院（內嵌原音試聽）",
+      "bytes": 42480,
+      "sha256": "27fee7ab7f77d1d25d7ddf776aae5a55311913b23873daed876a4c6eca6636e3",
+      "durationSeconds": 0.332,
+      "slots": [
+        "sounds.cue_back"
+      ]
     }
   ],
   "sources": [

@@ -49,9 +49,10 @@
       ['sport.html', '體育'], ['fish.html', '捕魚達人'], ['mini-games.html', '小遊戲']
     ]],
     ['優惠與活動', [
-      ['promotion.html', '優惠活動'], ['events.html', '活動'], ['check-in.html', '每日簽到'], ['mall.html', '商城'],
+      ['promotion.html', '優惠活動'], ['events.html', '活動'], ['mall.html', '商城'],
+      ['porter.html', '活動 - 狗狗波特的驚喜'],
       ['christmas-star.html', '活動 - 聖誕星願'], ['sweet-kingdom.html', '活動 - 甜點王國'], ['card-pack.html', '活動 - 宇宙神奇魔幻卡包'],
-      ['blind-box.html', '活動 - 沙漠精靈的贈禮'], ['survival-spin.html', '活動 - 生存轉盤'], ['lucky-wheel.html', '活動 - 幸運轉盤']
+      ['blind-box.html', '活動 - 沙漠精靈的贈禮'], ['survival-spin.html', '活動 - 生存轉盤'], ['lucky-wheel.html', '活動 - 幸運轉盤'], ['check-in.html', '每日簽到']
     ]],
     ['會員', [
       ['account.html', '會員中心'], ['deposit.html', '儲值'], ['withdrawal.html', '提款'], ['withdrawal-detail.html', '提款明細'],
