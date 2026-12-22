@@ -76,7 +76,8 @@ window.EVENT_CONFIG = {
           "ko": "발도장 · 발굴",
           "th": "ตราอุ้งเท้า · ขุดสมบัติ"
         },
-        "icon": "assets/images/icons/mystery_box_IMG044_stamp.webp"
+        "icon": "assets/images/icons/mystery_box_IMG044_stamp.webp",
+        "weight": 8
       },
       {
         "id": "diamond",
@@ -88,7 +89,8 @@ window.EVENT_CONFIG = {
           "ko": "보라 다이아 · 2등",
           "th": "เพชรม่วง · รางวัลที่ 2"
         },
-        "icon": "assets/images/icons/mystery_box_IMG045_diamond.webp"
+        "icon": "assets/images/icons/mystery_box_IMG045_diamond.webp",
+        "weight": 5
       },
       {
         "id": "gold-gift",
@@ -100,7 +102,8 @@ window.EVENT_CONFIG = {
           "ko": "노란 선물 · 일반",
           "th": "ของขวัญเหลือง · ทั่วไป"
         },
-        "icon": "assets/images/icons/mystery_box_IMG046_gold-gift.webp"
+        "icon": "assets/images/icons/mystery_box_IMG046_gold-gift.webp",
+        "weight": 20
       },
       {
         "id": "ticket",
@@ -112,7 +115,8 @@ window.EVENT_CONFIG = {
           "ko": "티켓 · 대상",
           "th": "ตั๋ว · รางวัลใหญ่"
         },
-        "icon": "assets/images/icons/mystery_box_IMG047_ticket.webp"
+        "icon": "assets/images/icons/mystery_box_IMG047_ticket.webp",
+        "weight": 2
       },
       {
         "id": "heart",
@@ -124,7 +128,8 @@ window.EVENT_CONFIG = {
           "ko": "하트 · 뽑기 +1",
           "th": "หัวใจ · สุ่มเพิ่ม 1 ครั้ง"
         },
-        "icon": "assets/images/icons/mystery_box_IMG048_heart.webp"
+        "icon": "assets/images/icons/mystery_box_IMG048_heart.webp",
+        "weight": 16
       },
       {
         "id": "coins",
@@ -136,7 +141,8 @@ window.EVENT_CONFIG = {
           "ko": "코인 · 게임 머니",
           "th": "เหรียญ · เงินเกม"
         },
-        "icon": "assets/images/icons/mystery_box_IMG049_coins.webp"
+        "icon": "assets/images/icons/mystery_box_IMG049_coins.webp",
+        "weight": 29
       },
       {
         "id": "green-gift",
@@ -148,7 +154,8 @@ window.EVENT_CONFIG = {
           "ko": "초록 선물 · 일반",
           "th": "ของขวัญเขียว · ทั่วไป"
         },
-        "icon": "assets/images/icons/mystery_box_IMG050_green-gift.webp"
+        "icon": "assets/images/icons/mystery_box_IMG050_green-gift.webp",
+        "weight": 20
       }
     ]
   },
