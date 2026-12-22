@@ -2063,6 +2063,8 @@
     var grid = $('[data-event-grid]');
     if (!grid) return;
     grid.innerHTML = EVENTS.map(eventCard).join('');
+    var preview = document.getElementById('porter-preview');
+    if (preview) grid.prepend(preview.content.cloneNode(true));
   }
 
   /* 活動頁頂：剩餘次數／截止日與 NEW／HOT 取自 EVENTS，與首頁活動卡同一份資料 */
