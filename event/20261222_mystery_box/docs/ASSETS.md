@@ -28,4 +28,5 @@
 | 3D026 | `assets/3d/porter/mystery_box_3D026_dog-548fb93075df41d2.bin` | 核准 T 字 GLB 分片 8 | 2097152 |
 | 3D027 | `assets/3d/porter/mystery_box_3D027_dog-cb5da876fbfedac0.bin` | 核准 T 字 GLB 分片 9 | 2097152 |
 | 3D028 | `assets/3d/porter/mystery_box_3D028_dog-de27e4b1340c1737.bin` | 核准 T 字 GLB 分片 10 | 1466972 |
-| IMG031 | `assets/3d/porter/mystery_box_IMG031_title.png` | 紅橘英文標題及活動卡 | 1718062 |
+| IMG031 | `assets/3d/porter/mystery_box_IMG031_title.png` | 紅橘英文遊戲標題 | 1718062 |
+| IMG032 | `assets/images/share/mystery_box_IMG032_porter-garden.webp` | 波特活動卡及桌面活動主圖 1280×832 | 208890 |

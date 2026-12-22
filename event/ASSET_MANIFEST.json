@@ -6094,7 +6094,7 @@
       "id": "IMG031",
       "category": "images",
       "path": "assets/3d/porter/mystery_box_IMG031_title.png",
-      "purpose": "紅橘英文標題及活動卡",
+      "purpose": "紅橘英文遊戲標題",
       "bytes": 1718062,
       "sha256": "09bd634591b2ba343f33000fdc8a0ad537758d4d84efdca0d286e8ba4efed8ad",
       "slots": [
@@ -6103,6 +6103,21 @@
       "width": 1774,
       "height": 887,
       "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG032",
+      "category": "images",
+      "path": "assets/images/share/mystery_box_IMG032_porter-garden.webp",
+      "purpose": "波特庭院活動卡及桌面活動主視覺",
+      "bytes": 208890,
+      "sha256": "bcfb9bec3d7e451474b610b897fd8bff6fc68b7c1e46a3b1dd3e9ba57ad82a79",
+      "slots": [
+        "cover"
+      ],
+      "width": 1280,
+      "height": 832,
+      "transparency": "不透明"
     }
   ],
   "sources": [

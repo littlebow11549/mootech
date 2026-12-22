@@ -1,6 +1,7 @@
 // CMS 素材檢查用。實際試玩由 web-preview.py 同步生成內嵌載入表。
 window.EVENT_CONFIG = {
   "preview": true,
+  "cover": "assets/images/share/mystery_box_IMG032_porter-garden.webp",
   "defaultLang": "en",
   "garden": [
     "assets/3d/porter/mystery_box_3D006_garden-0cbb0db96c598fbc.bin",
