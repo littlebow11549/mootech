@@ -525,7 +525,7 @@ function prepareCue(){
 setTimeout(prepareCue,0);
 function initAudio(){
  if(!ac)ac=new AudioContext();
- if(ac.state!=='running')ac.resume().catch(()=>{live=false;stopSounds();sound.setAttribute('aria-pressed','false')})
+ if(ac.state!=='running')ac.resume().catch(()=>{/* A user gesture may be required. */})
 }
 function stopSounds(){
  soundEpoch++;
@@ -555,7 +555,7 @@ function playRange(before,after,singleSlot){
  const list=singleSlot<0?tracks.all:tracks.single;
  for(const [frame,key] of list)if(before<frame&&frame<=after)playCue(key)
 }
-// First real gesture unlocks Web Audio. Remember an explicit mute across visits.
+// Keep the player’s explicit mute across visits.
 const extraCues={
  aim:'assets/sounds/mystery_box_SFX021_aim.wav',found:'assets/sounds/mystery_box_SFX022_found.wav',
  bark:'assets/sounds/mystery_box_SFX001_bark.wav'
@@ -573,7 +573,7 @@ function loadExtra(id){
  }
  return extraBuffers.get(id)
 }
-// Stream one music track only after a gesture. Short FX resets never restart it.
+// Try entry playback once, then retry on a trusted gesture when required.
 let gardenMusic,musicGain;
 function startMusic(){
  if(!live||document.hidden||!ac)return;
@@ -609,10 +609,11 @@ function pauseMusic(){
 function leaveGarden(){pauseMusic();stopSounds()}
 function unlock(){
  if(!live||document.hidden)return;
- if(ac?.state==='running'){startMusic();return}
  try{
-  initAudio();startMusic();
-  for(const id in extraCues)loadExtra(id)
+  const first=!ac;
+  if(ac?.state!=='running')initAudio();
+  startMusic();
+  if(first)for(const id in extraCues)loadExtra(id)
  }catch{live=false;sound.setAttribute('aria-pressed','false')}
 }
 for(const event of ['pointerdown','pointerup','keydown','click'])document.addEventListener(event,e=>{
@@ -640,9 +641,11 @@ sound.onclick=()=>{
  try{localStorage.setItem(soundKey,live?'on':'off')}catch{}
  sound.setAttribute('aria-pressed',String(live))
 };
-document.addEventListener('visibilitychange',()=>{if(document.hidden)leaveGarden();else if(gardenMusic)unlock()});
+// Autoplay denial is recoverable. Never turn a saved 'on' preference into a mute.
+unlock();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leaveGarden();else unlock()});
 window.addEventListener('pagehide',leaveGarden);
-window.addEventListener('pageshow',()=>{if(gardenMusic)unlock()});
+window.addEventListener('pageshow',e=>{if(e.persisted)unlock()});
 sheet.addEventListener('close',()=>playCue('tap',.85));
 const titles={
  en:'assets/3d/porter/mystery_box_IMG031_title.png',
@@ -835,9 +838,12 @@ try{
  const total=Object.values(files).flat().reduce((n,[,size])=>n+size,0);
  async function unpack(list){
    const output=new Uint8Array(list.reduce((n,[,size])=>n+size,0));
-   let offset=0;
-   for(let i=0;i<list.length;i+=3){
-     const pieces=await Promise.all(list.slice(i,i+3).map(async ([url,size])=>{
+   // Refill each lane as soon as its chunk arrives, writing at a fixed byte offset.
+   let cursor=0,offset=0;
+   async function lane(){
+    while(cursor<list.length){
+       const [url,size]=list[cursor++],at=offset;
+       offset+=size;
        for(let attempt=0;attempt<3;attempt++){
          try{
            const response=await fetch('assets/3d/porter/'+url);
@@ -846,15 +852,16 @@ try{
            if(bytes.length!==size)throw Error('Incomplete '+url);
            loaded+=size;$('progress').value=95*loaded/total;
            $('#percent').textContent=loaded===total?roamCopy[lang][6]:Math.floor(100*loaded/total)+'%';
-           return bytes;
+           output.set(bytes,at);break;
          }catch(e){if(attempt===2)throw e;await new Promise(done=>setTimeout(done,450*(attempt+1)))}
        }
-     }));
-     for(const piece of pieces){output.set(piece,offset);offset+=piece.length}
+    }
    }
+   await Promise.all([lane(),lane(),lane()]);
    return output;
  }
- const [bytes,approved]=await Promise.all([unpack(files.garden),unpack(files.dog)]);
+ const [bytes,approved,tessera]=await Promise.all([unpack(files.garden),unpack(files.dog),
+   new T.TextureLoader().loadAsync('assets/3d/porter/mystery_box_3D005_tile.jpg')]);
  const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
  const {scene,cameras:[A,B]}=await new GLTFLoader().parseAsync(data,'');
 
@@ -1365,12 +1372,18 @@ function lens(T,rr,scene,cam,water,pixels){
  pixels.value=h*w;valid=false;stable.setSize(w,h*w);rr.setSize(w,h*w,false);stage.setSize(w,h*w);post.uniforms.pixel.value.set(1/w,1/(w*h))},
  draw(){
   post.uniforms.roam.value=journey.on;rr.info.reset();cam.updateMatrixWorld();
+  if(journey.panning){
+   valid=false;
+   rr.setRenderTarget(stage);rr.render(scene,cam)
+  }else{
   if(!valid||!lastView.equals(cam.matrixWorldInverse)||!lastProjection.equals(cam.projectionMatrix)||lastMaterial!==scene.overrideMaterial){
    rr.setRenderTarget(stable);rr.render(scene,cam);
    lastView.copy(cam.matrixWorldInverse);lastProjection.copy(cam.projectionMatrix);
    valid=true;lastMaterial=scene.overrideMaterial;
   }
-  rr.setRenderTarget(stage);rr.render(restore,qc);rr.autoClear=false;
+  rr.setRenderTarget(stage);rr.render(restore,qc);
+  }
+  rr.autoClear=false;
   if(water.visible)rr.render(water,cam);
   rr.autoClear=true;rr.setRenderTarget(null);rr.render(quad,qc)
  }};
@@ -2115,7 +2128,7 @@ function setupReveal(T,scene,cam,rig) {
 const stage=$('#stage'),canvas=$('#canvas');
 const rr=new T.WebGLRenderer({canvas,alpha:false,antialias:true,preserveDrawingBuffer:false});
 const cam=A.clone(),sec={value:0},pixels={value:0};
-const tessera=await new T.TextureLoader().loadAsync('assets/3d/porter/mystery_box_3D005_tile.jpg');
+
     tessera.wrapS=tessera.wrapT=T.RepeatWrapping;tessera.anisotropy=4;
     relight(T,scene,sec);
 const water=new T.Scene(),fx=new T.Scene();
@@ -2901,6 +2914,7 @@ function createJourney(){
  let input=null,target=null,elapsed=0,away=false,prize=0,demo=false,testBubble=false,goal=0,ignore=false;
  const expressions=makeExpressions();
  const api={on:false,angle:0,x:0,z:0,yaw:0,moving:false,speed:0,dig:0,step,pose,expressions,
+  get panning(){return !api.on&&mode==='idle'&&Math.abs(goal-api.angle)>.00001},
   get greeting(){return expressions.greeting},get idleIndex(){return expressions.idleIndex},get prizeIndex(){return expressions.prizeIndex}};
  let vx=0,vz=0,foot=0;
  function brake(){vx=vz=foot=api.speed=0;api.moving=false}
@@ -2989,17 +3003,31 @@ function createJourney(){
   if(!['idle','single','result'].includes(mode)||sheet.open||testPanel.open||!e.isPrimary||e.button!==0||e.target.closest('header,footer,#guide output,#stroll,#treasureNotice,dialog')||prize){taps=0;return}
   if(e.target.closest('button'))taps=0;
   ignore=false;target=null;showTarget();
-  input={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,base:goal,drag:false};
+  const bounds=game.getBoundingClientRect();
+  input={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,drag:false,bounds,
+   last:e.clientX,at:e.timeStamp,velocity:0,threshold:!api.on&&e.pointerType==='touch'?4:8};
   if(api.on)game.setPointerCapture(e.pointerId)
  });
  game.addEventListener('pointermove',e=>{
   if(!input||input.id!==e.pointerId)return;
   const dx=e.clientX-input.x,dy=e.clientY-input.y,d=Math.hypot(dx,dy);
-  if(!input.drag&&d<8)return;
-  taps=0;input.drag=ignore=true;game.setPointerCapture(e.pointerId);
+  if(!input.drag){
+   if(d<input.threshold)return;
+   taps=0;input.drag=ignore=true;
+   if(!api.on){goal=api.angle;game.setPointerCapture(e.pointerId)}
+  }
   if(mode!=='idle')return;
-  if(!api.on){goal=T.MathUtils.clamp(input.base-dx*2/game.clientWidth,-.92,.92);return}
-  const r=game.getBoundingClientRect();
+  const r=input.bounds;
+  if(!api.on){
+   // Keep the finger anchored even after reversing at either end of the orbit.
+   const delta=(input.last-e.clientX)*2/r.width;
+   const ms=Math.max(4,e.timeStamp-input.at);
+   const speed=T.MathUtils.clamp(delta*1000/ms,-4,4);
+   input.velocity+=(speed-input.velocity)*(1-Math.exp(-ms/34));
+   input.last=e.clientX;input.at=e.timeStamp;
+   goal=T.MathUtils.clamp(goal+delta,-.92,.92);
+   return
+  }
   stick.hidden=false;stick.style.left=input.x-r.left+'px';stick.style.top=input.y-r.top+'px';
   input.dx=dx/Math.max(38,d);input.dy=dy/Math.max(38,d);
   stick.firstChild.style.transform='translate(-50%,-50%) translate('+input.dx*30+'px,'+input.dy*30+'px)'
@@ -3007,6 +3035,10 @@ function createJourney(){
  game.addEventListener('click',e=>{if(ignore&&e.target.closest('.orb')&&e.detail){e.stopPropagation();ignore=false}},true);
  game.addEventListener('pointerup',e=>{
   if(!input||input.id!==e.pointerId)return;
+  if(input.drag&&!api.on&&mode==='idle'&&!reduced.matches){
+   const coast=input.velocity*.052*Math.exp(-Math.max(0,e.timeStamp-input.at)/38);
+   goal=T.MathUtils.clamp(goal+coast,-.92,.92)
+  }
   if(!input.drag&&!prize&&['idle','single','result'].includes(mode)){
    if(api.on){
     if(!pet(e))pick(e)
@@ -3014,8 +3046,12 @@ function createJourney(){
   }
   release()
  });
- for(const type of ['pointercancel','lostpointercapture'])game.addEventListener(type,e=>{if(input?.id===e.pointerId)release()});
- window.addEventListener('blur',release);
+ // A touch that starts on a bubble transfers its implicit capture to the game.
+ // Ignore the old child's bubbled capture loss, but stop on actual cancellation.
+ function cancelDrag(){if(input?.drag&&!api.on)goal=api.angle;release()}
+ game.addEventListener('pointercancel',e=>{if(input?.id===e.pointerId)cancelDrag()});
+ game.addEventListener('lostpointercapture',e=>{if(e.target===game&&input?.id===e.pointerId)cancelDrag()});
+ window.addEventListener('blur',cancelDrag);
  window.addEventListener('keydown',e=>{
   if(!api.on)return;
   if(e.key==='Escape'){toggle(false);return}
@@ -3028,7 +3064,8 @@ function createJourney(){
   expressions.frame(dt);
   if(mode!=='idle')goal=0;
   if(!api.on){
-   api.angle+=(goal-api.angle)*(reduced.matches?1:1-Math.exp(-12*dt));
+   const rate=mode!=='idle'?12:input?.drag?76:25;
+   api.angle+=(goal-api.angle)*(reduced.matches?1:1-Math.exp(-rate*dt));
    if(Math.abs(goal-api.angle)<.001)api.angle=goal;
    return
   }
@@ -3169,7 +3206,7 @@ function reset(){
 }
 function tick(now){
  if(!active)return;
- if(!document.hidden&&(!prev||now-prev>=1000/48)){
+ if(!document.hidden&&(!prev||journey.panning||now-prev>=1000/48)){
   const dt=prev?Math.max(0,(now-prev)/1000):0;prev=now;
   if(!reduced.matches)waterTime+=dt;
   if(mode==='playing'){
