@@ -35,6 +35,7 @@
 | IMG036 | `assets/images/ui/mystery_box_IMG036_title-zh.webp` | 繁體中文標題 1100×550 | 127100 |
 | IMG037 | `assets/images/ui/mystery_box_IMG037_title-ko.webp` | 韓文標題 1100×550 | 125378 |
 | IMG038 | `assets/images/ui/mystery_box_IMG038_title-th.webp` | 泰文標題 1100×550 | 147408 |
+| IMG039 | `assets/images/ui/mystery_box_IMG039_loader.webp` | 讀取頁星星泡泡，遊戲原材質 12 格 2112×176 | 228244 |
 | SFX001 | [`assets/sounds/mystery_box_SFX001_bark.wav`](../assets/sounds/mystery_box_SFX001_bark.wav) | 使用者提供 xm4081.wav 兩聲回應 1.704s | 327246 |
 | SFX010 | [`assets/sounds/mystery_box_SFX010_tap.wav`](../assets/sounds/mystery_box_SFX010_tap.wav) | 按鍵與滑入（內嵌原音試聽） 0.151s | 19384 |
 | SFX011 | [`assets/sounds/mystery_box_SFX011_pick.wav`](../assets/sounds/mystery_box_SFX011_pick.wav) | 選中泡泡（內嵌原音試聽） 0.272s | 34860 |
