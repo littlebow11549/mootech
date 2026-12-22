@@ -285,7 +285,8 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
 #stroll svg{width:6.3cqw;fill:#ffda59;stroke:#ffeeba;stroke-width:1}
 #guide{position:absolute;inset:0;pointer-events:none;text-align:center;background:linear-gradient(#060c22a8,transparent 23% 79%,#060c2280);color:white;text-shadow:0 1px 4px #08102c}
 #guide p{position:absolute;top:7%;left:6%;width:88%;line-height:1.55;font-size:4cqw;font-weight:700;white-space:pre-line}
-#guide output{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);padding:.7em 1.25em;border:1px solid #ffe9aa91;border-radius:25px;background:#0a1433ce;font-size:3.8cqw;color:#ffeaa4;white-space:nowrap}
+#petLove{position:absolute;pointer-events:none;z-index:9;opacity:0;width:18cqw;height:auto;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px #51132c77)}
+#guide output{pointer-events:auto;cursor:pointer;position:absolute;bottom:9%;left:50%;transform:translateX(-50%);padding:.7em 1.25em;border:1px solid #ffe9aa91;border-radius:25px;background:#0a1433ce;font-size:3.8cqw;color:#ffeaa4;white-space:nowrap}
 #stick,#stick i{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff9;width:84px;height:84px;background:#10254e69}
 #stick i{width:34px;height:34px;background:#ffe8a4dd;left:50%;top:50%}
 @media(max-height:440px){
@@ -317,6 +318,22 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
  <button id="btnSecret" type="button"></button><p id="mockNote"></p>
  <button id="panelClose" type="button"></button>
 </dialog>
+
+<svg id="petLove" viewBox="0 0 96 68" aria-hidden="true">
+ <defs>
+  <linearGradient id="petCandy" x1="0" y1="0" x2=".28" y2="1">
+   <stop stop-color="#ffbcb5"/><stop offset=".48" stop-color="#ff5478"/><stop offset="1" stop-color="#e61751"/>
+  </linearGradient>
+  <g id="petHeart">
+   <path d="M0 22C-8 16-24 6-22-7C-20-20-7-21 0-12C8-23 22-18 22-6C22 5 9 16 0 22Z" fill="url(#petCandy)" stroke="#fff3cc" stroke-width="2.6" stroke-linejoin="round"/>
+   <path d="M-16-5Q-16-12-10-12" fill="none" stroke="#fff6ef" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+ </defs>
+ <use href="#petHeart" transform="translate(46 32) rotate(-10)"/>
+ <use href="#petHeart" transform="translate(81 14) rotate(17) scale(.55)"/>
+ <use href="#petHeart" transform="translate(12 49) rotate(-19) scale(.39)"/>
+ <path fill="#fff2ab" d="M17 5Q17 14 25 15Q17 16 17 25Q16 16 9 15Q16 14 17 5M76 41Q76 49 83 50Q76 51 76 59Q75 51 69 50Q75 49 76 41"/>
+</svg>
 </main>
 <!-- The MIT License
 
@@ -486,7 +503,7 @@ function initAudio(){
  if(ac.state!=='running')ac.resume().catch(()=>{live=false;stopSounds();sound.setAttribute('aria-pressed','false')})
 }
 function stopSounds(){
- soundEpoch++;quietVoice();
+ soundEpoch++;
  if(!ac)return;
  const t=ac.currentTime;
  for(const {src,g} of tones){
@@ -496,14 +513,14 @@ function stopSounds(){
  }
  tones.clear()
 }
-function playCue(id,speed=1){
+function playCue(id,speed=1,volume=1){
  if(!live||!ac||document.hidden)return;
  try{cacheCue(id)}catch{return}
  if(!samples.has(id))return;
- if(id.startsWith('porter-')&&id!=='porter-step'&&id!=='porter-aim')duckMusic(samples.get(id).duration);
+ if(id==='porter-bark'||id==='porter-found')duckMusic(samples.get(id).duration);
  else if(id==='pop'||id==='win'||id==='solo')duckMusic(.8);
  const src=ac.createBufferSource(),g=ac.createGain(),voice={src,g};
- if(id==='porter-bark')g.gain.value=.79;
+ g.gain.value=id==='porter-bark'?.79:volume;
  src.buffer=samples.get(id);src.playbackRate.value=speed;
  src.connect(g).connect(ac.destination);tones.add(voice);
  src.onended=()=>{tones.delete(voice);src.disconnect();g.disconnect()};
@@ -516,13 +533,10 @@ function playRange(before,after,singleSlot){
 // First real gesture unlocks Web Audio. Remember an explicit mute across visits.
 const extraCues={
  aim:'assets/sounds/mystery_box_SFX021_aim.wav',found:'assets/sounds/mystery_box_SFX022_found.wav',
- bark:'assets/sounds/mystery_box_SFX001_bark.wav',step:'assets/sounds/mystery_box_SFX002_step.mp3',
- walk:'assets/sounds/mystery_box_SFX003_walk.mp3',wow:'assets/sounds/mystery_box_SFX004_win.mp3',
- seven:'assets/sounds/mystery_box_SFX005_all.mp3',treasure:'assets/sounds/mystery_box_SFX006_treasure.mp3',
- hello:'assets/sounds/mystery_box_SFX007_hello.mp3',yay:'assets/sounds/mystery_box_SFX008_yay.mp3',gasp:'assets/sounds/mystery_box_SFX009_gasp.mp3'
+ bark:'assets/sounds/mystery_box_SFX001_bark.wav'
 };
 const soundKey='cms.porter.audio',extraBuffers=new Map();
-let soundEpoch=0,voiceSerial=0,spoken=null;
+let soundEpoch=0;
 try{live=localStorage.getItem(soundKey)!=='off'}catch{live=true}
 sound.setAttribute('aria-pressed',String(live));
 function loadExtra(id){
@@ -579,43 +593,25 @@ function unlock(){
 for(const event of ['pointerdown','pointerup','keydown','click'])document.addEventListener(event,e=>{
  if(!sound.contains(e.target))unlock()
 },true);
-function quietVoice(){
- voiceSerial++;
- if(spoken){speechSynthesis.cancel();spoken=null}
-}
-const voiceText={
- 'zh-Hant':['波特，走吧！','好棒！','七個全開！','找到寶物了！','嗨，波特！'],
- ko:['포터, 가자!','우와!','일곱 개 모두!','보물을 찾았어!','안녕 포터!'],
- th:['ไปกันเถอะ พอร์เตอร์','ว้าว','ครบเจ็ดชิ้น','เจอสมบัติแล้ว','สวัสดีพอร์เตอร์']
-};
+// Use the original destination WAV for every footfall, without stacking the first two.
+let nextStepAt=0;
 async function porterSound(id){
- if(!live||!ac||document.hidden)return;
- const stamp=soundEpoch,isVoice=!['step','bark','aim','found'].includes(id);
- if(isVoice){
-  quietVoice();
-  const index=['walk','wow','seven','treasure','hello'].indexOf(id);
-  if(lang!=='en'&&index!==-1){
-   const match=lang==='zh-Hant'?'zh-TW':lang;
-   const voice=window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.replace('_','-').startsWith(match));
-   if(voice){
-    try{
-     const line=new SpeechSynthesisUtterance(voiceText[lang][index]);
-     line.voice=voice;line.lang=voice.lang;line.rate=1.06;line.pitch=1.21;line.volume=.82;
-     line.onend=()=>{if(spoken===line)spoken=null};
-     line.onerror=()=>{if(spoken===line){spoken=null;porterSound('yay')}};
-     duckMusic(1.2);spoken=line;speechSynthesis.speak(line);return
-    }catch{spoken=null}
-   }
-   id=['yay','wow','yay','gasp','gasp'][index]
-  }
+ const step=id==='step',key=step?'aim':id;
+ if(!live||!ac||document.hidden||!Object.hasOwn(extraCues,key))return;
+ const stamp=soundEpoch,name='porter-'+key;
+ // Never queue delayed footsteps while decoding. The next stride can use the clip.
+ if(step&&!samples.has(name))return;
+ if(!samples.has(name))await loadExtra(key);
+ if(stamp!==soundEpoch||!samples.has(name)||!live||document.hidden)return;
+ if(key==='aim'){
+  if(step&&ac.currentTime<nextStepAt)return;
+  nextStepAt=ac.currentTime+samples.get(name).duration
  }
- const serial=voiceSerial;
- if(!samples.has('porter-'+id))await loadExtra(id);
- if(stamp===soundEpoch&&(!isVoice||serial===voiceSerial))playCue('porter-'+id,id==='step'?.93+.16*Math.random():1)
+ playCue(name,1,step?.46:1)
 }
 sound.onclick=()=>{
  live=!live;
- if(live){unlock();playCue('tap');porterSound('hello')}else leaveGarden();
+ if(live){unlock();playCue('tap')}else leaveGarden();
  try{localStorage.setItem(soundKey,live?'on':'off')}catch{}
  sound.setAttribute('aria-pressed',String(live))
 };
@@ -639,7 +635,7 @@ function readCMS(){
 readCMS();
 window.EventI18n={applyLocale(){
  const key=sheet.open?sheet.dataset.page:null;
- quietVoice();readCMS();render();
+ readCMS();render();
  if(key)showSheet(key)
 }};
 // Pulse the actual 3D shell in view space, keeping the pointer target stationary.
@@ -688,7 +684,6 @@ function render(){
 }
 // Actual draws only. As before, the book lasts for the page session.
 function log(ids){
- porterSound(ids.length>1?"seven":"wow");
  entries.unshift({ids,at:new Date()});
  if(entries.length>20)entries.pop();
 }
@@ -2676,38 +2671,40 @@ function makeExpressions(){
  const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
  const wave=(t,from,to,edge)=>smooth((t-from)/edge)*smooth((to-t)/edge);
  const {sin,cos,PI}=Math;
- function beginDraw(){variant=(variant+1)%5;answer=age=0}
+ function resetReply(){answer=age=0}
+ function beginDraw(){variant=(variant+1)%5;resetReply()}
  function tickle(){
   if(answer>0)return;
   answer=.001;
   if(reduced.matches){answer=0;porterSound('bark')}
  }
  function frame(dt){
-  if(journey.on){answer=0;age=0;return}
+  if(journey.on)age=0;
   if(reduced.matches){answer=0;return}
-  if(mode==='idle'){
+  if(mode==='idle'&&!journey.on){
    age+=dt;
    if(age>4){age-=4;cycle=(cycle+1)%5}
   }
   if(answer>0){
    const last=answer;answer+=dt;
-   if(last<.64&&answer>=.64)porterSound('bark');
+   if(last<.38&&answer>=.38)porterSound('bark');
    if(answer>2.06)answer=0
   }
  }
  function gesture(){
   const out={pitch:0,yaw:0,roll:0,nod:0,blink:0,left:0,right:0,wave:0,bend:0,front:0};
-  if(journey.on||reduced.matches)return out;
+  if(reduced.matches)return out;
   if(answer){
    // Ticklish shiver, squint, face camera, bark and recoil.
-   const t=answer,w=wave(t,0,.72,.15),v=wave(t,.46,2.06,.29);
+   const t=answer,w=wave(t,0,.54,.105),v=wave(t,.32,1.94,.23);
    // One recording, two replies. The second attack arrives 716 ms later.
-   const bark=wave(t,.62,.99,.15)+.83*wave(t,1.33,1.91,.17),wriggle=w*sin(t*28);
+   const bark=wave(t,.37,.79,.12)+.86*wave(t,1.08,1.59,.14),wriggle=w*sin(t*28);
    out.front=wave(t,0,2.06,.28);out.blink=w*.87;
-   out.roll=6*wriggle+4*v;out.pitch=w*8-bark*6;
-   out.left=39*w+18*wriggle+47*bark;out.right=40*w-18*wriggle+47*bark;
+   out.roll=9*wriggle+4*v;out.pitch=w*8-bark*6;
+   out.left=45*w+20*wriggle+66*bark;out.right=45*w-20*wriggle+66*bark;
    out.nod=9*w-12*bark+3*v;out.bend=20*w;return out
   }
+  if(journey.on)return out;
   if(mode==='idle'){
    const t=age,pre=wave(t,.22,1.11,.39),hold=wave(t,.76,3.31,.71);
    const bounce=sin((t-1.1)*8)*hold;
@@ -2756,7 +2753,7 @@ function makeExpressions(){
   }
   return out
  }
- return {frame,gesture,tickle,beginDraw,get greeting(){return answer},get idleIndex(){return cycle},get prizeIndex(){return variant}}
+ return {frame,gesture,tickle,resetReply,beginDraw,get greeting(){return answer},get idleIndex(){return cycle},get prizeIndex(){return variant}}
 }
 // The disc is clear of the raised flower beds. All distances use garden world units.
 function createJourney(){
@@ -2885,9 +2882,8 @@ function createJourney(){
  const az=()=>api.angle-.171;
  function release(){input=null;keys.clear();stick.hidden=true}
  function toggle(on,testing=false){
-  release();brake();target=null;away=false;prize=0;elapsed=0;demo=on&&testing;testBubble=demo;
+  release();brake();expressions.resetReply();target=null;away=false;prize=0;elapsed=0;demo=on&&testing;testBubble=demo;
   Object.assign(api,{on,x:0,z:0,yaw:az(),moving:false,dig:0});
-  if(on&&!testing)porterSound('walk');
   world.visible=on;orb.visible=false;fx.visible=!on;
   syncSpots();
   game.dataset.roam=on?'yes':'no';
@@ -2906,6 +2902,7 @@ function createJourney(){
   testBubble=false;prize=.001;target=null;release();brake();
   api.yaw=az();syncSpots();updateGarden();porterSound('found')
  }
+ info.onclick=()=>{if(api.on&&!prize)aim(0,0)};
  $('#stroll').onclick=()=>{if(mode==='idle')toggle(true)};
  $('#treasureNotice').onclick=()=>{
   if(mode==='single'||mode==='result')reset();
@@ -2925,16 +2922,29 @@ function createJourney(){
   if(direct.checked)discover()
  };
  function aim(x,z){
+  foot=0;
   const r=Math.hypot(x,z);
   if(r<.34){if(!away)toggle(false);else{target={x:0,z:0};porterSound('aim')}return}
   const m=Math.min(1,1.31/r);target={x:x*m,z:z*m};porterSound('aim')
  }
  function pet(e){
-  if(e.clientY < game.getBoundingClientRect().top + game.clientHeight*.29)return false;
+  if(!api.on&&e.clientY<game.getBoundingClientRect().top+game.clientHeight*.29)return false;
   const r=stage.getBoundingClientRect();
   ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},cam);
   if(!panel.hits(ray.ray))return false;
-  expressions.tickle();return true
+  if(api.on){brake();target=null}
+  taps=0;expressions.tickle();
+  const box=game.getBoundingClientRect(),love=$('#petLove');
+  love.style.left=(e.clientX-box.left)+'px';
+  love.style.top=(e.clientY-box.top)+'px';
+  love.getAnimations().forEach(animation=>animation.cancel());
+  love.animate(reduced.matches?[{opacity:1},{opacity:1,offset:.8},{opacity:0}]:[
+   {opacity:1,transform:'translate(-50%,-60%) scale(.48)'},
+   {opacity:1,transform:'translate(-50%,-105%) scale(1.1)',offset:.25},
+   {opacity:1,transform:'translate(-50%,-136%) scale(.95)',offset:.58},
+   {opacity:0,transform:'translate(-50%,-192%) scale(.75)'}
+  ],{duration:820,easing:'ease-out'});
+  return true
  }
  function pick(e){
   const r=stage.getBoundingClientRect();
@@ -2942,7 +2952,7 @@ function createJourney(){
   if(ray.ray.intersectPlane(floor,point))aim(point.x,point.z)
  }
  game.addEventListener('pointerdown',e=>{
-  if(mode!=='idle'||sheet.open||testPanel.open||!e.isPrimary||e.button!==0||e.target.closest('header,footer,#stroll,#treasureNotice,dialog')||prize){taps=0;return}
+  if(!['idle','single','result'].includes(mode)||sheet.open||testPanel.open||!e.isPrimary||e.button!==0||e.target.closest('header,footer,#guide output,#stroll,#treasureNotice,dialog')||prize){taps=0;return}
   if(e.target.closest('button'))taps=0;
   ignore=false;target=null;
   input={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,base:goal,drag:false};
@@ -2953,6 +2963,7 @@ function createJourney(){
   const dx=e.clientX-input.x,dy=e.clientY-input.y,d=Math.hypot(dx,dy);
   if(!input.drag&&d<8)return;
   taps=0;input.drag=ignore=true;game.setPointerCapture(e.pointerId);
+  if(mode!=='idle')return;
   if(!api.on){goal=T.MathUtils.clamp(input.base-dx*2/game.clientWidth,-.92,.92);return}
   const r=game.getBoundingClientRect();
   stick.hidden=false;stick.style.left=input.x-r.left+'px';stick.style.top=input.y-r.top+'px';
@@ -2962,9 +2973,10 @@ function createJourney(){
  game.addEventListener('click',e=>{if(ignore&&e.target.closest('.orb')&&e.detail){e.stopPropagation();ignore=false}},true);
  game.addEventListener('pointerup',e=>{
   if(!input||input.id!==e.pointerId)return;
-  if(!input.drag){
-   if(api.on)pick(e);
-   else if(!e.target.closest('button,dialog,header,footer')&&!pet(e))testTap(e)
+  if(!input.drag&&!prize&&['idle','single','result'].includes(mode)){
+   if(api.on){
+    if(!pet(e))pick(e)
+   }else if(!e.target.closest('button,dialog,header,footer')&&!pet(e)&&mode==='idle')testTap(e)
   }
   release()
  });
@@ -3002,7 +3014,6 @@ function createJourney(){
    orb.scale.setScalar(Math.max(.001,Math.min(rise*1.5,1,(3.45-prize)*3)*1.24));
    orb.position.set(api.x*.58,.45+rise*1.14,api.z*.58);
    glimmer(prize);
-   if(prize-dt<2.80&&prize>=2.80)porterSound('treasure');
    if(prize>=3.45){orb.visible=false;prize=api.dig=0}
    return
   }
@@ -3030,7 +3041,12 @@ function createJourney(){
    const delta=Math.atan2(api.x-x0,api.z-z0)-api.yaw;
    api.yaw+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-15*dt));
    foot+=travelled;
-   if(foot>.22){foot%=.22;porterSound('step')}
+   if(foot>=.255){foot%=.255;porterSound('step')}
+  }
+  if(!api.moving)foot=0;
+  if(expressions.greeting&&!api.moving){
+   const turn=Math.atan2(cam.position.x-api.x,cam.position.z-api.z)-api.yaw;
+   api.yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*(1-Math.exp(-15*dt))
   }
   const r=Math.hypot(api.x,api.z);
   if(r>.46)away=true;

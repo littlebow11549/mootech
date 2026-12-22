@@ -36,14 +36,6 @@
 | IMG037 | `assets/images/ui/mystery_box_IMG037_title-ko.webp` | 韓文標題 1100×550 | 125378 |
 | IMG038 | `assets/images/ui/mystery_box_IMG038_title-th.webp` | 泰文標題 1100×550 | 147408 |
 | SFX001 | [`assets/sounds/mystery_box_SFX001_bark.wav`](../assets/sounds/mystery_box_SFX001_bark.wav) | 使用者提供 xm4081.wav 兩聲回應 1.704s | 327246 |
-| SFX002 | [`assets/sounds/mystery_box_SFX002_step.mp3`](../assets/sounds/mystery_box_SFX002_step.mp3) | 軟爪踏地 0.14s | 1844 |
-| SFX003 | [`assets/sounds/mystery_box_SFX003_walk.mp3`](../assets/sounds/mystery_box_SFX003_walk.mp3) | 出發散步 1.04s | 10844 |
-| SFX004 | [`assets/sounds/mystery_box_SFX004_win.mp3`](../assets/sounds/mystery_box_SFX004_win.mp3) | 單開驚喜 0.54s | 5804 |
-| SFX005 | [`assets/sounds/mystery_box_SFX005_all.mp3`](../assets/sounds/mystery_box_SFX005_all.mp3) | 七顆全開 0.83s | 8684 |
-| SFX006 | [`assets/sounds/mystery_box_SFX006_treasure.mp3`](../assets/sounds/mystery_box_SFX006_treasure.mp3) | 發現寶物 0.61s | 6524 |
-| SFX007 | [`assets/sounds/mystery_box_SFX007_hello.mp3`](../assets/sounds/mystery_box_SFX007_hello.mp3) | 開啟語音 0.86s | 9044 |
-| SFX008 | [`assets/sounds/mystery_box_SFX008_yay.mp3`](../assets/sounds/mystery_box_SFX008_yay.mp3) | 歡呼 0.54s | 5804 |
-| SFX009 | [`assets/sounds/mystery_box_SFX009_gasp.mp3`](../assets/sounds/mystery_box_SFX009_gasp.mp3) | 驚嘆 0.54s | 5804 |
 | SFX010 | [`assets/sounds/mystery_box_SFX010_tap.wav`](../assets/sounds/mystery_box_SFX010_tap.wav) | 按鍵與滑入（內嵌原音試聽） 0.151s | 19384 |
 | SFX011 | [`assets/sounds/mystery_box_SFX011_pick.wav`](../assets/sounds/mystery_box_SFX011_pick.wav) | 選中泡泡（內嵌原音試聽） 0.272s | 34860 |
 | SFX012 | [`assets/sounds/mystery_box_SFX012_begin.wav`](../assets/sounds/mystery_box_SFX012_begin.wav) | 開獎起拍（內嵌原音試聽） 0.48s | 61484 |
@@ -56,5 +48,5 @@
 | SFX019 | [`assets/sounds/mystery_box_SFX019_solo.wav`](../assets/sounds/mystery_box_SFX019_solo.wav) | 單開與挖寶獲獎（內嵌原音試聽） 1.44s | 184364 |
 | SFX020 | [`assets/sounds/mystery_box_SFX020_back.wav`](../assets/sounds/mystery_box_SFX020_back.wav) | 返回庭院（內嵌原音試聽） 0.332s | 42480 |
 | BGM001 | [`assets/music/mystery_box_BGM001_pawprints.mp3`](../assets/music/mystery_box_BGM001_pawprints.mp3) | 庭園背景配樂 Pawprints in Starlight（Suno B 版） 95.23s | 2278268 |
-| SFX021 | [`assets/sounds/mystery_box_SFX021_aim.wav`](../assets/sounds/mystery_box_SFX021_aim.wav) | 庭園點地移動（使用者提供 滑鼠點擊位置.wav） 0.267s | 47128 |
+| SFX021 | [`assets/sounds/mystery_box_SFX021_aim.wav`](../assets/sounds/mystery_box_SFX021_aim.wav) | 庭園點地與行走腳步（使用者提供 滑鼠點擊位置.wav） 0.267s | 47128 |
 | SFX022 | [`assets/sounds/mystery_box_SFX022_found.wav`](../assets/sounds/mystery_box_SFX022_found.wav) | 庭園發現隱藏寶物（使用者提供 找到寶.wav） 3.003s | 264908 |
