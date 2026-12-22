@@ -5797,6 +5797,312 @@
       "slots": [
         "mascot.clips.assets/images/mascot/christmas_star_IMG084_anticipation-eyes-1.webp?v=gesture-audit1.images.1"
       ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D005",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D005_tile.jpg",
+      "purpose": "庭院碎瓷地坪",
+      "bytes": 2498864,
+      "sha256": "1dfcf8a708980c90f17ad7303176b3b8df820a7ee68ca0aad24a976e79f7615a",
+      "slots": [
+        "tile"
+      ],
+      "width": 2048,
+      "height": 2048,
+      "transparency": "不透明"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D006",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D006_garden-0cbb0db96c598fbc.bin",
+      "purpose": "即時 3D 庭院 分片 1",
+      "bytes": 2097152,
+      "sha256": "0cbb0db96c598fbc0afa694bde5b07d823f1e7ca45c23258e09156764bbc8c7e",
+      "slots": [
+        "garden.0"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D007",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D007_garden-7eefe4af993813ac.bin",
+      "purpose": "即時 3D 庭院 分片 2",
+      "bytes": 2097152,
+      "sha256": "7eefe4af993813acf605ff82e613fd3e76d2ba1843902aef1545b4b748845b31",
+      "slots": [
+        "garden.1"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D008",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D008_garden-6839f02decc73dff.bin",
+      "purpose": "即時 3D 庭院 分片 3",
+      "bytes": 2097152,
+      "sha256": "6839f02decc73dff9f124f5c73624ebf612c3bd7dcf22875be794069aaecea0d",
+      "slots": [
+        "garden.2"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D009",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D009_garden-30a4d17e736f1736.bin",
+      "purpose": "即時 3D 庭院 分片 4",
+      "bytes": 2097152,
+      "sha256": "30a4d17e736f17363625161dd45e0287663502cddedb63200ade7b87b9aff225",
+      "slots": [
+        "garden.3"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D010",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D010_garden-f9aeb4720d1eb0cb.bin",
+      "purpose": "即時 3D 庭院 分片 5",
+      "bytes": 2097152,
+      "sha256": "f9aeb4720d1eb0cb3d71674bfdf8a5f8b8dbb5cb34d27c364ed3324d905b8a4f",
+      "slots": [
+        "garden.4"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D011",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D011_garden-d7766b8394e74225.bin",
+      "purpose": "即時 3D 庭院 分片 6",
+      "bytes": 2097152,
+      "sha256": "d7766b8394e742253b9049a13c04e82014f92bd6157dce65e7861a81d79c96d6",
+      "slots": [
+        "garden.5"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D012",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D012_garden-8521b0fb9205f7b7.bin",
+      "purpose": "即時 3D 庭院 分片 7",
+      "bytes": 2097152,
+      "sha256": "8521b0fb9205f7b7947156aaef40646a0db91a936ce0e3e3070f1b755784ca77",
+      "slots": [
+        "garden.6"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D013",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D013_garden-d5d75a278abd299c.bin",
+      "purpose": "即時 3D 庭院 分片 8",
+      "bytes": 2097152,
+      "sha256": "d5d75a278abd299ca72d9e9e46fabcf9b0737e02ba226083fee69ef2824a246b",
+      "slots": [
+        "garden.7"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D014",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D014_garden-19265e14ef35dc5f.bin",
+      "purpose": "即時 3D 庭院 分片 9",
+      "bytes": 2097152,
+      "sha256": "19265e14ef35dc5f5791e54722684699b8b09816be174e2e142e2d2e15f6a1f7",
+      "slots": [
+        "garden.8"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D015",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D015_garden-1a15cd19b96a5072.bin",
+      "purpose": "即時 3D 庭院 分片 10",
+      "bytes": 2097152,
+      "sha256": "1a15cd19b96a507244cf01a8966c493b9baf3b63d4149ba64c5be3c80fffd51e",
+      "slots": [
+        "garden.9"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D016",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D016_garden-b64c304a4e0d4de9.bin",
+      "purpose": "即時 3D 庭院 分片 11",
+      "bytes": 2097152,
+      "sha256": "b64c304a4e0d4de9891acf185a2f0193f771864e7d0bf6343496a3aecd20a6b2",
+      "slots": [
+        "garden.10"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D017",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D017_garden-fda8dfe0de0fcb05.bin",
+      "purpose": "即時 3D 庭院 分片 12",
+      "bytes": 2097152,
+      "sha256": "fda8dfe0de0fcb05ef4f6100d057f584910be2bae3387f8e66f3d1f765c91704",
+      "slots": [
+        "garden.11"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D018",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D018_garden-af9b4e67b1041936.bin",
+      "purpose": "即時 3D 庭院 分片 13",
+      "bytes": 584982,
+      "sha256": "af9b4e67b10419363ae83665afde770dc26c5984cf08b7a624a7c6fdab7fd4c6",
+      "slots": [
+        "garden.12"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D019",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D019_dog-40f22167bb77e3a2.bin",
+      "purpose": "核准 T 字 GLB 分片 1",
+      "bytes": 2097152,
+      "sha256": "40f22167bb77e3a2f52004b64404cb0b2cd4dc913aac4875513b40584f8102af",
+      "slots": [
+        "dog.0"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D020",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D020_dog-51fddb0d354a546f.bin",
+      "purpose": "核准 T 字 GLB 分片 2",
+      "bytes": 2097152,
+      "sha256": "51fddb0d354a546ffdabcc365b1789f17825cd5b94cc3c4de23803da82ada7e4",
+      "slots": [
+        "dog.1"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D021",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D021_dog-5301ec1e26511c81.bin",
+      "purpose": "核准 T 字 GLB 分片 3",
+      "bytes": 2097152,
+      "sha256": "5301ec1e26511c81f647373b40fb7b89fbde66b72841f1234052e17765df205c",
+      "slots": [
+        "dog.2"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D022",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D022_dog-25d8cd622951161e.bin",
+      "purpose": "核准 T 字 GLB 分片 4",
+      "bytes": 2097152,
+      "sha256": "25d8cd622951161e54ee1a5969832649f6a08629f4a21136ab66223c81b84744",
+      "slots": [
+        "dog.3"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D023",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D023_dog-f5f82de10f81195a.bin",
+      "purpose": "核准 T 字 GLB 分片 5",
+      "bytes": 2097152,
+      "sha256": "f5f82de10f81195ac5c1253d59a5265aa59ae855c2385f0fdbb71804fedf4446",
+      "slots": [
+        "dog.4"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D024",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D024_dog-acba4b48f3319146.bin",
+      "purpose": "核准 T 字 GLB 分片 6",
+      "bytes": 2097152,
+      "sha256": "acba4b48f33191464c3d05afe87bb306f919be5139d167df73071281dd2e1f5d",
+      "slots": [
+        "dog.5"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D025",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D025_dog-8c458d306bb56fce.bin",
+      "purpose": "核准 T 字 GLB 分片 7",
+      "bytes": 2097152,
+      "sha256": "8c458d306bb56fcece6a3c559c468230ac2f068badbe9c2bf85bb1062187bdf2",
+      "slots": [
+        "dog.6"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D026",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D026_dog-548fb93075df41d2.bin",
+      "purpose": "核准 T 字 GLB 分片 8",
+      "bytes": 2097152,
+      "sha256": "548fb93075df41d29d338bf082f836871a28d4d3a88479c2a51823ab3513921b",
+      "slots": [
+        "dog.7"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D027",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D027_dog-cb5da876fbfedac0.bin",
+      "purpose": "核准 T 字 GLB 分片 9",
+      "bytes": 2097152,
+      "sha256": "cb5da876fbfedac05b2d39396f673f5f6954429c232f4dde5f85f50b5815a6ef",
+      "slots": [
+        "dog.8"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "3D028",
+      "category": "3d",
+      "path": "assets/3d/porter/mystery_box_3D028_dog-de27e4b1340c1737.bin",
+      "purpose": "核准 T 字 GLB 分片 10",
+      "bytes": 1466972,
+      "sha256": "de27e4b1340c17379783a2e73ac4fb3f4ffb51aab5b878566daf73849d4081e5",
+      "slots": [
+        "dog.9"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG031",
+      "category": "images",
+      "path": "assets/3d/porter/mystery_box_IMG031_title.png",
+      "purpose": "紅橘英文標題及活動卡",
+      "bytes": 1718062,
+      "sha256": "09bd634591b2ba343f33000fdc8a0ad537758d4d84efdca0d286e8ba4efed8ad",
+      "slots": [
+        "title"
+      ],
+      "width": 1774,
+      "height": 887,
+      "transparency": "保留 alpha"
     }
   ],
   "sources": [
@@ -6307,6 +6613,12 @@
       "id": "CODE005",
       "path": "index.html",
       "purpose": "補充樹底中央金屬掛鉤，配合3–12禮物與既有鉤子座標；掛環與鉤心對位"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "CODE006",
+      "path": "index.html",
+      "purpose": "即時庭院、七泡泡、風場、步行與尋寶試玩"
     }
   ]
 }

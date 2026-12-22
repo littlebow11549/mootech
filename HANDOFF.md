@@ -592,3 +592,6 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 
 四個 repo 已連同歷史併入 `littlebow11549/mootech` 的 main（`887d6995`），每個 repo 一個資料夾：cms_system 1467、mootech_website 220、bo_system 94、Informatica-Administrator 15 個 commit，四個資料夾內容與來源分支逐一比對 tree 相同。cms_system 歷史約 3.2 GB，分批推送。遠端殘留暫存分支 `import-tmp`（session 代理拒絕刪除分支），可由使用者在 GitHub 刪除，不影響 main。之後設計改動依 CLAUDE.md 同步。
 
+## 2026-12-22 BB-16 狗狗波特的驚喜
+
+v4/site/events.html → porter.html → event/20261222_mystery_box/。使用者核准發布免費試玩。已驗手機模擬、讀取、環視、散步尋寶、返回選取、單開及全開。無扣點或發獎。實機效能待驗。

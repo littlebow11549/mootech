@@ -1,6 +1,6 @@
 # Event 活動與素材總覽
 
-五款活動使用相同素材分類與命名規格。正式交付、可編輯原稿和共用資源分開存放；不保留淘汰版本、快取及舊測試輸出，歷史版本由 Git 回溯。
+各款活動使用相同素材分類與命名規格。正式交付、可編輯原稿和共用資源分開存放；不保留淘汰版本、快取及舊測試輸出，歷史版本由 Git 回溯。
 
 | 活動 | 入口 | 素材編號／用途／規格 |
 |---|---|---|
@@ -10,6 +10,7 @@
 | Desert Treasure Blind Box 沙漠寶箱 | [20261118_blind_box](20261118_blind_box/index.html) | [素材清單](20261118_blind_box/docs/ASSETS.md) |
 | Sweet Kingdom Drop 彩虹慶典 | [20261202_sweet_kingdom](20261202_sweet_kingdom/index.html) | [素材清單](20261202_sweet_kingdom/docs/ASSETS.md) |
 | Christmas Star 聖誕星願 | [20261204_christmas_star](20261204_christmas_star/index.html) | [製作規格](20261204_christmas_star/docs/DESIGN_TASKS.md)／[規格鎖定](20261204_christmas_star/docs/SPEC_LOCK.json) |
+| 狗狗波特的驚喜 | [CMS 活動](../v4/site/porter.html) · [試玩](20261222_mystery_box/index.html) | [素材表](20261222_mystery_box/docs/ASSETS.md) |
 | Shared 共用素材 | 按鈕、耗盡狀態徽章、批次計數提示音 | [共用清單](shared/docs/ASSETS.md) |
 
 正式站的獎項、次數與紀錄仍使用 mock 資料，尚未串接正式後台。美術交付和人工審核狀態另見各活動 docs/DELIVERY_CHECKLIST.md；歷史淘汰列不再當成現行交付需求。
