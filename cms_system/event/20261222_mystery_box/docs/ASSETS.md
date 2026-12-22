@@ -36,6 +36,17 @@
 | IMG037 | `assets/images/ui/mystery_box_IMG037_title-ko.webp` | 韓文標題 1100×550 | 125378 |
 | IMG038 | `assets/images/ui/mystery_box_IMG038_title-th.webp` | 泰文標題 1100×550 | 147408 |
 | IMG039 | `assets/images/ui/mystery_box_IMG039_loader.webp` | 讀取頁星星泡泡，遊戲原材質 12 格 2112×176 | 228244 |
+| IMG040 | `assets/images/mall/mystery_box_IMG040_mall-single.webp` | 商城方案 1 抽 768×512 | 112552 |
+| IMG041 | `assets/images/mall/mystery_box_IMG041_mall-ten.webp` | 商城方案 10 抽 768×512 | 119918 |
+| IMG042 | `assets/images/mall/mystery_box_IMG042_mall-value.webp` | 商城方案 30 抽 768×512 | 117480 |
+| IMG043 | `assets/images/mall/mystery_box_IMG043_mall-vip.webp` | 商城方案 50 抽 768×512 | 125372 |
+| IMG044 | `assets/images/icons/mystery_box_IMG044_stamp.webp` | 爪印章・挖寶 192×192 | 19700 |
+| IMG045 | `assets/images/icons/mystery_box_IMG045_diamond.webp` | 紫鑽・二獎 192×192 | 16960 |
+| IMG046 | `assets/images/icons/mystery_box_IMG046_gold-gift.webp` | 黃禮物・普獎 192×192 | 18414 |
+| IMG047 | `assets/images/icons/mystery_box_IMG047_ticket.webp` | 票券・大獎 192×192 | 19318 |
+| IMG048 | `assets/images/icons/mystery_box_IMG048_heart.webp` | 愛心・再抽一次 192×192 | 15642 |
+| IMG049 | `assets/images/icons/mystery_box_IMG049_coins.webp` | 金幣・遊戲幣 192×192 | 19594 |
+| IMG050 | `assets/images/icons/mystery_box_IMG050_green-gift.webp` | 綠禮物・普獎 192×192 | 16600 |
 | SFX001 | [`assets/sounds/mystery_box_SFX001_bark.wav`](../assets/sounds/mystery_box_SFX001_bark.wav) | 使用者提供 xm4081.wav 兩聲回應 1.704s | 327246 |
 | SFX010 | [`assets/sounds/mystery_box_SFX010_tap.wav`](../assets/sounds/mystery_box_SFX010_tap.wav) | 按鍵與滑入（內嵌原音試聽） 0.151s | 19384 |
 | SFX011 | [`assets/sounds/mystery_box_SFX011_pick.wav`](../assets/sounds/mystery_box_SFX011_pick.wav) | 選中泡泡（內嵌原音試聽） 0.272s | 34860 |
@@ -50,4 +61,5 @@
 | SFX020 | [`assets/sounds/mystery_box_SFX020_back.wav`](../assets/sounds/mystery_box_SFX020_back.wav) | 返回庭院（內嵌原音試聽） 0.332s | 42480 |
 | BGM001 | [`assets/music/mystery_box_BGM001_pawprints.mp3`](../assets/music/mystery_box_BGM001_pawprints.mp3) | 庭園背景配樂 Pawprints in Starlight（Suno B 版） 95.23s | 2278268 |
 | SFX021 | [`assets/sounds/mystery_box_SFX021_aim.wav`](../assets/sounds/mystery_box_SFX021_aim.wav) | 庭園點地與行走腳步（使用者提供 滑鼠點擊位置.wav） 0.267s | 47128 |
-| SFX022 | [`assets/sounds/mystery_box_SFX022_found.wav`](../assets/sounds/mystery_box_SFX022_found.wav) | 庭園發現隱藏寶物（使用者提供 找到寶.wav） 3.003s | 264908 |
+| SFX022 | [`assets/sounds/mystery_box_SFX022_found.wav`](../assets/sounds/mystery_box_SFX022_found.wav) | 作弊面板試開與測試挖寶（找到寶.wav） 3.003s | 264908 |
+| SFX023 | [`assets/sounds/mystery_box_SFX023_button3026.wav`](../assets/sounds/mystery_box_SFX023_button3026.wav) | 一般庭園挖寶（button3026） 2.194s | 193636 |

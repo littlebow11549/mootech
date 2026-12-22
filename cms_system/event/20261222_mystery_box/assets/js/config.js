@@ -41,7 +41,8 @@ window.EVENT_CONFIG = {
   "sounds": {
     "bgm": "assets/music/mystery_box_BGM001_pawprints.mp3",
     "aim": "assets/sounds/mystery_box_SFX021_aim.wav",
-    "found": "assets/sounds/mystery_box_SFX022_found.wav",
+    "found": "assets/sounds/mystery_box_SFX023_button3026.wav",
+    "testFound": "assets/sounds/mystery_box_SFX022_found.wav",
     "bark": "assets/sounds/mystery_box_SFX001_bark.wav",
     "step": "assets/sounds/mystery_box_SFX021_aim.wav",
     "cue_tap": "assets/sounds/mystery_box_SFX010_tap.wav",
@@ -55,5 +56,101 @@ window.EVENT_CONFIG = {
     "cue_win": "assets/sounds/mystery_box_SFX018_win.wav",
     "cue_solo": "assets/sounds/mystery_box_SFX019_solo.wav",
     "cue_back": "assets/sounds/mystery_box_SFX020_back.wav"
-  }
+  },
+  "mallProducts": {
+    "single": "assets/images/mall/mystery_box_IMG040_mall-single.webp",
+    "ten": "assets/images/mall/mystery_box_IMG041_mall-ten.webp",
+    "value": "assets/images/mall/mystery_box_IMG042_mall-value.webp",
+    "vip": "assets/images/mall/mystery_box_IMG043_mall-vip.webp"
+  },
+  "defaultContent": {
+    "freeOpens": 7,
+    "prizes": [
+      {
+        "id": "stamp",
+        "type": "stamp",
+        "rarity": "rare",
+        "name": {
+          "en": "Paw stamp · Dig",
+          "zh": "爪印章・挖寶",
+          "ko": "발도장 · 발굴",
+          "th": "ตราอุ้งเท้า · ขุดสมบัติ"
+        },
+        "icon": "assets/images/icons/mystery_box_IMG044_stamp.webp"
+      },
+      {
+        "id": "diamond",
+        "type": "diamond",
+        "rarity": "epic",
+        "name": {
+          "en": "Purple diamond · 2nd",
+          "zh": "紫鑽・二獎",
+          "ko": "보라 다이아 · 2등",
+          "th": "เพชรม่วง · รางวัลที่ 2"
+        },
+        "icon": "assets/images/icons/mystery_box_IMG045_diamond.webp"
+      },
+      {
+        "id": "gold-gift",
+        "type": "gold-gift",
+        "rarity": "common",
+        "name": {
+          "en": "Yellow gift · Common",
+          "zh": "黃禮物・普獎",
+          "ko": "노란 선물 · 일반",
+          "th": "ของขวัญเหลือง · ทั่วไป"
+        },
+        "icon": "assets/images/icons/mystery_box_IMG046_gold-gift.webp"
+      },
+      {
+        "id": "ticket",
+        "type": "ticket",
+        "rarity": "legendary",
+        "name": {
+          "en": "Ticket · Grand prize",
+          "zh": "票券・大獎",
+          "ko": "티켓 · 대상",
+          "th": "ตั๋ว · รางวัลใหญ่"
+        },
+        "icon": "assets/images/icons/mystery_box_IMG047_ticket.webp"
+      },
+      {
+        "id": "heart",
+        "type": "heart",
+        "rarity": "rare",
+        "name": {
+          "en": "Heart · +1 draw",
+          "zh": "愛心・再抽一次",
+          "ko": "하트 · 뽑기 +1",
+          "th": "หัวใจ · สุ่มเพิ่ม 1 ครั้ง"
+        },
+        "icon": "assets/images/icons/mystery_box_IMG048_heart.webp"
+      },
+      {
+        "id": "coins",
+        "type": "coins",
+        "rarity": "common",
+        "name": {
+          "en": "Coins · Game currency",
+          "zh": "金幣・遊戲幣",
+          "ko": "코인 · 게임 머니",
+          "th": "เหรียญ · เงินเกม"
+        },
+        "icon": "assets/images/icons/mystery_box_IMG049_coins.webp"
+      },
+      {
+        "id": "green-gift",
+        "type": "green-gift",
+        "rarity": "common",
+        "name": {
+          "en": "Green gift · Common",
+          "zh": "綠禮物・普獎",
+          "ko": "초록 선물 · 일반",
+          "th": "ของขวัญเขียว · ทั่วไป"
+        },
+        "icon": "assets/images/icons/mystery_box_IMG050_green-gift.webp"
+      }
+    ]
+  },
+  "previewDrawKey": "cms.20261222.porter.draws.v1"
 };

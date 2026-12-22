@@ -6381,12 +6381,12 @@
       "id": "SFX022",
       "category": "sounds",
       "path": "assets/sounds/mystery_box_SFX022_found.wav",
-      "purpose": "庭園發現隱藏寶物（使用者提供 找到寶.wav）",
+      "purpose": "作弊面板試開與測試挖寶（找到寶.wav）",
       "bytes": 264908,
       "sha256": "d8b9be1819e09cce5bb10dc335a3ff4167897c198197bddc5fe7eca419e75f29",
       "durationSeconds": 3.003,
       "slots": [
-        "sounds.found"
+        "sounds.testFound"
       ]
     },
     {
@@ -6403,6 +6403,184 @@
       "width": 2112,
       "height": 176,
       "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG040",
+      "category": "images",
+      "path": "assets/images/mall/mystery_box_IMG040_mall-single.webp",
+      "purpose": "商城方案 1 抽",
+      "bytes": 112552,
+      "sha256": "fa54cc8b005efcb2895c944285377be918be17918744db37211e0f73a84f635f",
+      "slots": [
+        "mallProducts.single"
+      ],
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG041",
+      "category": "images",
+      "path": "assets/images/mall/mystery_box_IMG041_mall-ten.webp",
+      "purpose": "商城方案 10 抽",
+      "bytes": 119918,
+      "sha256": "1058c2c58508bd1a9e364d5114ff276598766fbe1bd000c177deacc83862cc37",
+      "slots": [
+        "mallProducts.ten"
+      ],
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG042",
+      "category": "images",
+      "path": "assets/images/mall/mystery_box_IMG042_mall-value.webp",
+      "purpose": "商城方案 30 抽",
+      "bytes": 117480,
+      "sha256": "89a11831a14cdf1161e22e3d85cc32c5d69a5153a1ff63012ad6a98d6aa74e9d",
+      "slots": [
+        "mallProducts.value"
+      ],
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG043",
+      "category": "images",
+      "path": "assets/images/mall/mystery_box_IMG043_mall-vip.webp",
+      "purpose": "商城方案 50 抽",
+      "bytes": 125372,
+      "sha256": "35ee5e7bd87718f6e89c59fae3d367f9b28422100f945b60c733160f945064e1",
+      "slots": [
+        "mallProducts.vip"
+      ],
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG044",
+      "category": "images",
+      "path": "assets/images/icons/mystery_box_IMG044_stamp.webp",
+      "purpose": "爪印章・挖寶",
+      "bytes": 19700,
+      "sha256": "9200fbdd3772bf21b324fed95cf8ac69c17c20d3bbdf466c64e229f057ec507c",
+      "slots": [
+        "prize.stamp"
+      ],
+      "width": 192,
+      "height": 192,
+      "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG045",
+      "category": "images",
+      "path": "assets/images/icons/mystery_box_IMG045_diamond.webp",
+      "purpose": "紫鑽・二獎",
+      "bytes": 16960,
+      "sha256": "96f9b82f5d19e8cac2c3083d2264fc765477fd4834826cfa459f8836530be893",
+      "slots": [
+        "prize.diamond"
+      ],
+      "width": 192,
+      "height": 192,
+      "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG046",
+      "category": "images",
+      "path": "assets/images/icons/mystery_box_IMG046_gold-gift.webp",
+      "purpose": "黃禮物・普獎",
+      "bytes": 18414,
+      "sha256": "140c67bd667d252bd69c6eb7ea4c436dc933ab939a915bb33f23cd85992304bd",
+      "slots": [
+        "prize.gold-gift"
+      ],
+      "width": 192,
+      "height": 192,
+      "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG047",
+      "category": "images",
+      "path": "assets/images/icons/mystery_box_IMG047_ticket.webp",
+      "purpose": "票券・大獎",
+      "bytes": 19318,
+      "sha256": "950a8dae999b84f386567550bd1d8086c8bacf7d3dbf8cb9ef0728d2e89a7853",
+      "slots": [
+        "prize.ticket"
+      ],
+      "width": 192,
+      "height": 192,
+      "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG048",
+      "category": "images",
+      "path": "assets/images/icons/mystery_box_IMG048_heart.webp",
+      "purpose": "愛心・再抽一次",
+      "bytes": 15642,
+      "sha256": "9337bcfc429df4d8897483ba4f0e65dac239ad74914c4ed41ed702b4d57a3895",
+      "slots": [
+        "prize.heart"
+      ],
+      "width": 192,
+      "height": 192,
+      "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG049",
+      "category": "images",
+      "path": "assets/images/icons/mystery_box_IMG049_coins.webp",
+      "purpose": "金幣・遊戲幣",
+      "bytes": 19594,
+      "sha256": "34c7ed49ef43c96672c6cb5c1cdbf3986e16495a10f08e8dfac21a9e13bf988d",
+      "slots": [
+        "prize.coins"
+      ],
+      "width": 192,
+      "height": 192,
+      "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG050",
+      "category": "images",
+      "path": "assets/images/icons/mystery_box_IMG050_green-gift.webp",
+      "purpose": "綠禮物・普獎",
+      "bytes": 16600,
+      "sha256": "d8b786c0c6a79798425329bf31998cab4d5aee13e96da8ada601ab98f05b3af5",
+      "slots": [
+        "prize.green-gift"
+      ],
+      "width": 192,
+      "height": 192,
+      "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX023",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX023_button3026.wav",
+      "purpose": "一般庭園挖寶（button3026）",
+      "bytes": 193636,
+      "sha256": "9dfa4ea9d691b3fe2b49b0540d97542ff50537d11ad24b2ecf3ca396e2389838",
+      "durationSeconds": 2.194,
+      "slots": [
+        "sounds.found"
+      ]
     }
   ],
   "sources": [
