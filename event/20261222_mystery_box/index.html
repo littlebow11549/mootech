@@ -160,6 +160,7 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
 <footer hidden>
 <div id="hint" aria-live="polite"></div>
 <div id="actions">
+<a id="btnShop" class="cta ev-action ev-shop-link" hidden target="_parent"><span class="ev-shop-label"></span></a>
 <button id="one" class="cta"><span></span></button>
 <button id="all" class="cta"><span></span></button>
 <button hidden id="again" class="cta"><span></span></button>
@@ -294,6 +295,12 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
 @keyframes landHere{from{transform:scale(.6);opacity:1}to{transform:scale(1.34);opacity:0}}
 @media(prefers-reduced-motion:reduce){#walkTarget .pin,#walkTarget .pulse{animation:none}}
 #guide p{position:absolute;top:7%;left:6%;width:88%;line-height:1.55;font-size:4cqw;font-weight:700;white-space:pre-line}
+#puzzle{position:absolute;pointer-events:none;left:69%;width:10cqw;top:calc(47% - 7cqw);filter:drop-shadow(0 2px 2px #11153399)}
+#game[data-roam=yes] #puzzle{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #puzzle{animation:puzzleDrop 2s ease-in-out infinite;transform-origin:18% 68%}
+ @keyframes puzzleDrop{0%,100%{opacity:0;transform:scale(.5)}20%{opacity:1;transform:scale(1.12)}36%,77%{opacity:1;transform:scale(1) translateY(8%)}95%{opacity:0;transform:translateY(36%) scale(.88)}}
+}
 #petLove{position:absolute;pointer-events:none;z-index:9;opacity:0;width:18cqw;height:auto;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px #51132c77)}
 #guide output{pointer-events:auto;cursor:pointer;position:absolute;bottom:9%;left:50%;transform:translateX(-50%);padding:.7em 1.25em;border:1px solid #ffe9aa91;border-radius:25px;background:#0a1433ce;font-size:3.8cqw;color:#ffeaa4;white-space:nowrap}
 #stick,#stick i{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff9;width:84px;height:84px;background:#10254e69}
@@ -325,25 +332,89 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
 #treasureNotice{position:absolute;right:2.5%;bottom:calc(34cqw + 42px + max(2cqh,env(safe-area-inset-bottom)) + clamp(46px,14cqw,66px));max-width:34%;padding:1.7cqw 2.1cqw;font-size:3.35cqw;font-weight:900;line-height:1.2;border-radius:4cqw;border:2px solid #fff7c2;background:linear-gradient(#fff5a0,#ffba3d);box-shadow:0 3px #9e4119,0 0 15px #ffa6329c;color:#632912}
 #treasureNotice:after{content:"";position:absolute;right:6cqw;top:100%;border:1.6cqw solid transparent;border-top-color:#ffba3d}
 #stroll.ready{box-shadow:0 0 0 3px #ffaf20,0 0 20px 5px #ffcf58}
-#mockPanel{width:min(86%,340px);padding:22px;text-align:center;color:#fff;line-height:1.5}
-#mockPanel h2{margin-bottom:6px}
-#mockPanel label{display:flex;justify-content:center;gap:10px;align-items:center;padding:14px 0;cursor:pointer}
-#mockPanel input{width:21px;height:21px;accent-color:#ffb43a}
-#mockPanel button{display:block;width:100%;min-height:44px;font-weight:800}
-#btnSecret{background:linear-gradient(#ffe785,#ffae39);color:#552313;border-radius:24px;box-shadow:0 3px #983e1b}
-#mockNote{color:#dbcdec;font-size:13px;margin:14px 0 0}
-.huntNumbers{white-space:pre-line;display:block;color:#ffda7a;margin:8px 0;font-variant-numeric:tabular-nums}
+.ev-panel {
+  position: absolute;
+  top: var(--ev-space-2);
+  left: 50%;
+  z-index: 6;
+  display: grid;
+  gap: var(--ev-space-3);
+  width: min(288px, calc(100vw - 2 * var(--ev-space-4)));
+  padding: var(--ev-space-4);
+  border-radius: var(--ev-radius);
+  background: var(--ev-color-tag-bg);
+  color: var(--ev-color-tag-text);
+  font-size: 13px;
+  font-weight: 700;
+  transform: translateX(-50%);
+}
+.ev-panel-row { display: flex; align-items: center; gap: var(--ev-space-2); padding-right: var(--ev-space-6); }
+.ev-panel-row--two { display: grid; grid-template-columns: 1fr 1fr; padding-right: 0; }
+.ev-panel-row--full { padding-right:0; }
+.ev-panel-row--full .ev-panel-text { flex:1; min-width:0; }
+.ev-panel-label { flex: 1; min-width: 0; text-align: left; }
+.ev-panel b { min-width: 2ch; font-size: 16px; text-align: center; }
+.ev-panel button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ev-color-surface);
+  color: var(--ev-color-text);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ev-panel .ev-panel-text { width: 100%; height: auto; min-height: 36px; padding: var(--ev-space-1) var(--ev-space-2); border-radius: var(--ev-radius-pill); font-size: 13px; line-height: 1.2; }
+.ev-panel .ev-panel-close { position: absolute; top: calc(var(--ev-space-2) * -1); right: calc(var(--ev-space-2) * -1); width: 34px; height: 34px; background: var(--ev-color-primary); color: var(--ev-color-on-primary); }
+#mockPanel{--ev-space-1:4px;--ev-space-2:8px;--ev-space-3:12px;--ev-space-4:16px;--ev-space-6:24px;
+ --ev-radius:16px;--ev-radius-pill:999px;--ev-color-surface:#FFF5DF;--ev-color-text:#30213F;--ev-color-primary:#79531B;--ev-color-on-primary:#fff;
+ --ev-color-tag-bg:rgb(20 26 40 / 0.78);--ev-color-tag-text:#fff;z-index:50;top:calc(12px + env(safe-area-inset-top));line-height:1.3}
+@media(max-height:390px){#mockPanel{max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}#mockPanel .ev-panel-close{top:4px;right:4px}}
+#mockPanel label{display:flex;align-items:center;gap:6px}
+#mockPanel input{width:18px;height:18px;accent-color:var(--ev-color-primary)}
+#mockNote,#huntStats{font-size:12px;margin:0;white-space:pre-line}
+#assetTags{position:absolute;top:42%;left:50%;transform:translateX(-50%);z-index:5;font:12px monospace;white-space:nowrap;background:#151427dc;padding:5px 10px;border-radius:5px;pointer-events:none}
+#actions #btnShop{display:grid;place-items:center;pointer-events:auto;text-decoration:none;padding:0;aspect-ratio:auto;min-height:0}
+#actions #btnShop span{font-size:4.15cqw;line-height:1.15;max-width:32cqw;text-align:center}
+#hint{letter-spacing:0;text-align:center}
+:lang(th) #hint{font-size:3.45cqw}
+#book .prize-legend li{display:flex;align-items:center;gap:8px;font-size:14px}
+#book .prize-legend{list-style:none;margin:6px 0;padding:0}
+#book .prize-legend .collectible{width:32px;height:32px;flex:none}
 #content h3{margin:12px 0 0}
 #guide output{max-width:94%;white-space:normal;width:max-content}
 </style>
 <button type="button" id="treasureNotice" aria-live="polite" hidden></button>
-<dialog id="mockPanel" aria-labelledby="mockTitle">
- <h2 id="mockTitle"></h2><strong class="huntNumbers" id="huntStats"></strong>
- <label><input id="directSecret" type="checkbox" checked><span id="directLabel"></span></label>
- <button id="btnSecret" type="button"></button><p id="mockNote"></p>
- <button id="panelClose" type="button"></button>
-</dialog>
-
+<div class="ev-panel" id="mockPanel" role="group" hidden>
+            <div class="ev-panel-row">
+              <span class="ev-panel-label" data-i18n="mock.inventory"></span>
+              <button type="button" id="panelLess" aria-label="−">−</button>
+              <b id="panelPerOpen"></b>
+              <button type="button" id="panelMore" aria-label="+">+</button>
+            </div>
+            <div class="ev-panel-row ev-panel-row--two">
+              <button type="button" class="ev-panel-text" id="btnReset" data-i18n="mock.reset"></button>
+              <button type="button" class="ev-panel-text" id="btnLabels" aria-pressed="false"><span data-i18n="mock.labels"></span>: <span id="labelsState"></span></button>
+            </div>
+            <strong id="huntStats"></strong>
+            <label><input id="directSecret" type="checkbox" checked><span id="directLabel"></span></label>
+            <div class="ev-panel-row ev-panel-row--full"><button class="ev-panel-text" id="btnSecret" type="button"></button></div>
+            <small id="mockNote"></small>
+            <button type="button" class="ev-panel-close" id="panelClose" aria-label="×">×</button>
+          </div>
+<output hidden id="assetTags"></output>
+<div hidden id="puzzle" aria-hidden="true">
+ <svg viewBox="0 0 48 56">
+  <defs><linearGradient id="droplet" x2=".26" y2="1"><stop stop-color="#f3ffff"/><stop offset=".4" stop-color="#72f3ff"/><stop offset="1" stop-color="#2072f5"/></linearGradient></defs>
+  <g fill="url(#droplet)" stroke="#f8fcff" stroke-width="1.8">
+   <path d="M8 15Q6 12 9 12C15 13 32 23 29 34C26 47 6 45 8 31Q11 20 8 15Z"/>
+   <path d="M24 5C39 6 46 16 40 20C34 24 31 14 24 5Z"/>
+  </g>
+  <path fill="none" stroke="white" stroke-width="4" stroke-linecap="round" d="M14 28Q11 33 15 36"/>
+ </svg>
+</div>
 <svg id="petLove" viewBox="0 0 96 68" aria-hidden="true">
  <defs>
   <linearGradient id="petCandy" x1="0" y1="0" x2=".28" y2="1">
@@ -423,12 +494,12 @@ export function createGarden(storage,random=Math.random){
  return {
   snapshot:()=>({...current}),
   refresh:()=>({...read()}),
-  settle(count){
+  settle(count,stamp=-1){
    if(count!==1&&count!==7)throw new RangeError('Invalid draw size');
    const s={...read()},before=s.ready;
    // Process each opened bubble, including any remainder after a hit.
    for(let i=0;i<count&&s.ready+s.dug<DIG_LIMIT;i++){
-    if(++s.draws===s.at){s.ready++;s.draws=0;s.at=next()}
+    if(++s.draws===s.at||i===stamp){s.ready++;s.draws=0;s.at=next()}
    }
    write(s);return s.ready-before
   },
@@ -472,11 +543,11 @@ function updateGarden(){
  notice.textContent=t[0]+(s.ready>1?' ×'+s.ready:'');
  notice.setAttribute('aria-label',t[0]+' '+t[1]);
  $('#stroll').classList.toggle('ready',available);
- $('#mockTitle').textContent=t[9];
+ testPanel.setAttribute('aria-label',t[9]);
  $('#directLabel').textContent=t[10];
  $('#btnSecret').textContent=t[direct.checked?11:12];
  $('#mockNote').textContent=t[13];
- $('#panelClose').textContent=t[15];
+ $('#panelClose').title=t[15];
  const stats=t[5]+' '+s.dug+'/'+DIG_LIMIT+'  ·  '+t[6]+' '+s.ready;
  const progress=s.dug+s.ready===DIG_LIMIT?'':t[7]+' '+s.draws+'/'+DRAW_LIMIT;
  $('#huntStats').textContent=[stats,progress].filter(Boolean).join('\n');
@@ -485,16 +556,114 @@ direct.onchange=()=>{
  try{sessionStorage.setItem(testPref,direct.checked?'on':'off')}catch{}
  updateGarden()
 };
-$('#panelClose').onclick=()=>testPanel.close();
+$('#panelClose').onclick=()=>setPanel(false);
 window.addEventListener('storage',e=>{
  if(e.key===GARDEN_KEY){garden.refresh();updateGarden()}
 });
 window.addEventListener('pageshow',e=>{if(e.persisted){garden.refresh();updateGarden()}});
-const results=()=>text[20].split('|');
+const panelText={
+    'navigation.shop': { en: 'Shop Now', ko: '상점에서 구매', th: 'ซื้อที่ร้านค้า', zh: '前往商城購買' },
+    'mock.reset': { en: 'Reset chances', ko: '횟수 초기화', th: 'รีเซ็ตสิทธิ์', zh: '重設次數' },
+    'mock.inventory': { en: 'Available items', ko: '남은 수량', th: 'จำนวนที่เหลือ', zh: '可開啟數量' },
+    'mock.labels': { en: 'Asset labels', ko: '에셋 라벨', th: 'ป้ายภาพ', zh: '換圖標籤' },
+    'mock.on': { en: 'On', ko: '켜짐', th: 'เปิด', zh: '開' },
+    'mock.off': { en: 'Off', ko: '꺼짐', th: 'ปิด', zh: '關' },
+};
+// Browser-only trial. Score once, before the first frame, so skip and refresh cannot replay a draw.
+const chanceKey='cms.20261222.porter.draws.v1',starter=7;
+let balance=starter,assetLabels=false;
+function drawsLeft(){return balance}
+function readDraws(){
+ try{
+  const raw=localStorage.getItem(chanceKey);
+  if(raw!==null) balance=Number.isSafeInteger(+raw)&&+raw>=0?+raw:0;
+ }catch{}
+ return balance
+}
+function writeDraws(value){
+ balance=value;
+ try{localStorage.setItem(chanceKey,String(value))}catch{}
+}
+readDraws();
+function refreshDraws(){
+ readDraws();
+ if(!balance){pending=false;if(mode==='idle')selected=-1}
+ render()
+}
+window.addEventListener('storage',event=>{if(event.key===chanceKey)refreshDraws()});
+window.addEventListener('pageshow',event=>{if(event.persisted)refreshDraws()});
+function reserve(all){
+ const ids=all?[0,1,2,3,4,5,6]:[selected];
+ if(readDraws()<ids.length){refreshDraws();return false}
+ writeDraws(balance-ids.length+Number(ids.includes(4)));
+ garden.settle(ids.length,ids.indexOf(0));
+ return true
+}
+// Keep the shared controls outside the portrait scene clip on landscape devices.
+game.after(testPanel);
+function setPanel(open){
+ testPanel.hidden=!open;
+ testPanel.toggleAttribute('open',open);
+ if(open){refreshDraws();$('#panelClose').focus({preventScroll:true})}
+}
+function adjust(delta){
+ if(testPanel.hidden||mode!=='idle')return;
+ writeDraws(delta===0?starter:Math.max(0,readDraws()+delta));
+ playCue('tap');refreshDraws()
+}
+$('#panelLess').onclick=()=>adjust(-1);
+$('#panelMore').onclick=()=>adjust(1);
+$('#btnReset').onclick=()=>adjust(0);
+$('#btnLabels').onclick=()=>{assetLabels=!assetLabels;render()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!testPanel.hidden)setPanel(false)});
+game.addEventListener('pointerdown',e=>{
+ if(!testPanel.hidden&&!testPanel.contains(e.target))setPanel(false)
+},true);
+const drawCopy={
+ en:['Out of draws! Visit the shop','Continue','Prizes','A stamp unlocks a dig, guaranteed within 50 draws. Walk to the gold sparkle. Up to 3 digs.'],
+ 'zh-Hant':['抽獎次數用完了，去商城補充吧','繼續','獎品與用途','爪印章可挖寶，最晚 50 抽解鎖。走到金色閃光處挖掘，合計最多 3 次。'],
+ ko:['기회가 없어요. 상점에서 충전하세요','계속','경품 안내','발도장을 얻거나 최대 50회 안에 발굴 기회를 얻어요. 금빛을 따라 총 3번까지 발굴해요.'],
+ th:['สิทธิ์หมดแล้ว ไปที่ร้านค้าเลย','ต่อไป','รางวัล','ได้ตราอุ้งเท้าหรือสุ่มครบ 50 ครั้งจะได้สิทธิ์ขุด เดินไปที่แสงสีทอง ขุดได้รวม 3 ครั้ง']
+};
+function shopURL(){
+ const url=new URL('../../v2/site/mall.html',document.baseURI);
+ try{
+  const host=new URL(window.parent.location.href);
+  if(host.origin===location.origin&&/\/(?:v1\.5\/site|v[23]\/site(?:-mobile)?|v4\/site|archived-design-0[1-3]\/site)\/[^/]*$/.test(host.pathname)){
+   url.pathname=new URL('mall.html',host).pathname;
+   if(host.searchParams.has('skin'))url.searchParams.set('skin',host.searchParams.get('skin'))
+  }
+ }catch{}
+ url.searchParams.set('event','mystery_box');url.searchParams.set('lang',lang==='zh-Hant'?'zh':lang);
+ return url.href
+}
+function drawControls(won){
+ const c=drawCopy[lang],locale=lang==='zh-Hant'?'zh':lang;
+ const label=key=>panelText[key][locale];
+ if(mode!=='idle'&&!testPanel.hidden)setPanel(false);
+ $('#panelPerOpen').textContent=balance;
+ $('#panelLess').disabled=!balance;
+ testPanel.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=label(el.dataset.i18n));
+ $('#labelsState').textContent=label(assetLabels?'mock.on':'mock.off');
+ $('#btnLabels').setAttribute('aria-pressed',String(assetLabels));
+ $('#assetTags').hidden=!assetLabels;
+ $('#assetTags').textContent=(lang==='en'?'IMG031':lang==='ko'?'IMG037':lang==='th'?'IMG038':'IMG036')+' · 3D005 · IMG035 · IMG039';
+ $('#tickets span').textContent=text[18].replace('#',balance);
+ $('#again span').textContent=c[1];
+ const shop=$('#btnShop');
+ shop.href=shopURL();shop.hidden=won||balance>=7;
+ shop.querySelector('span').textContent=shop.title=label('navigation.shop');
+ $('#puzzle').hidden=mode!=='idle'||balance>0;
+ $('#one').hidden=won||!balance;$('#all').hidden=won||balance<7;
+ if(mode==='idle'&&!balance)$('#hint').textContent=c[0];
+ if(mode==='single')$('#hint').textContent=results()[selected];
+}
+const prizeNames={"en": ["Paw stamp · Dig", "Purple diamond · 2nd", "Yellow gift · Common", "Ticket · Grand prize", "Heart · +1 draw", "Coins · Game currency", "Green gift · Common"], "zh-Hant": ["爪印章・挖寶", "紫鑽・二獎", "黃禮物・普獎", "票券・大獎", "愛心・再抽一次", "金幣・遊戲幣", "綠禮物・普獎"], "ko": ["발도장 · 발굴", "보라 다이아 · 2등", "노란 선물 · 일반", "티켓 · 대상", "하트 · 뽑기 +1", "코인 · 게임 머니", "초록 선물 · 일반"], "th": ["ตราอุ้งเท้า · ขุดสมบัติ", "เพชรม่วง · รางวัลที่ 2", "ของขวัญเหลือง · ทั่วไป", "ตั๋ว · รางวัลใหญ่", "หัวใจ · สุ่มเพิ่ม 1 ครั้ง", "เหรียญ · เงินเกม", "ของขวัญเขียว · ทั่วไป"]};
+const results=()=>prizeNames[lang];
 const order=[6,0,1,5,4,3,2]; // visual reading order -> 3D slot (clockwise from top centre)
 const buttons=order.map((slot,i)=>{
  const b=document.createElement('button');b.className='orb';
- b.addEventListener('click',()=>{if(mode==='idle'){selected=i===selected?-1:i;pending=false;stopSounds();playCue(selected===-1?'tap':'pick',2**((i-3)/12));render()}});
+ b.addEventListener('click',()=>{if(mode==='idle'&&balance){selected=i===selected?-1:i;pending=false;stopSounds();playCue(selected===-1?'tap':'pick',2**((i-3)/12));render()}});
  $('#slots').append(b);return b
 });
 // First gesture unlocks playback. The archive contains only rendered cues.
@@ -542,7 +711,7 @@ function playCue(id,speed=1,volume=1){
  if(!live||!ac||document.hidden)return;
  try{cacheCue(id)}catch{return}
  if(!samples.has(id))return;
- if(id==='porter-bark'||id==='porter-found')duckMusic(samples.get(id).duration);
+ if(id==='porter-bark'||id==='porter-found'||id==='porter-testFound')duckMusic(samples.get(id).duration);
  else if(id==='pop'||id==='win'||id==='solo')duckMusic(.8);
  const src=ac.createBufferSource(),g=ac.createGain(),voice={src,g};
  g.gain.value=id==='porter-bark'?.79:volume;
@@ -557,7 +726,8 @@ function playRange(before,after,singleSlot){
 }
 // Keep the player’s explicit mute across visits.
 const extraCues={
- aim:'assets/sounds/mystery_box_SFX021_aim.wav',found:'assets/sounds/mystery_box_SFX022_found.wav',
+ aim:'assets/sounds/mystery_box_SFX021_aim.wav',
+ found:'assets/sounds/mystery_box_SFX023_button3026.wav',testFound:'assets/sounds/mystery_box_SFX022_found.wav',
  bark:'assets/sounds/mystery_box_SFX001_bark.wav'
 };
 const soundKey='cms.porter.audio',extraBuffers=new Map();
@@ -699,14 +869,14 @@ function render(){
  sound.setAttribute('aria-label',text[14]);
  for(const [id,i] of Object.entries({'#one span':2,'#all span':3,'#rules span':4,'#history span':5,'#again span':7,'#skip':8,'#close':9}))$(id).textContent=text[i];
  $('#hint').textContent=mode==='result'?text[12]:mode==='single'?text[19]+' '+results()[selected]:pending?text[10]:selected<0?text[1]:text[11].replace('#',selected+1);
- $('#tickets span').textContent=won?text[18].replace('#',mode==='result'?0:6):text[6];
+
  $('#skip').hidden=!busy;$('footer').hidden=busy||loading;$('#one').hidden=$('#all').hidden=won;$('#again').hidden=!won;
- $('#loading').hidden=!loading;
+ drawControls(won);$('#loading').hidden=!loading;
  $('#percent').hidden=$('progress').hidden=mode==='error';$('#retry').hidden=mode!=='error';
  $('#retry').textContent=loadCopy[lang][2];
  if(loading)$('#loading span').textContent=loadCopy[lang][Number(mode==='error')];
  buttons.forEach((b,i)=>{
-  b.hidden=mode!=='idle';b.setAttribute('aria-pressed',i===selected);
+  b.disabled=!balance;b.hidden=mode!=='idle';b.setAttribute('aria-pressed',i===selected);
   b.setAttribute('aria-label',text[13]+' '+(i+1))
  });
 }
@@ -758,7 +928,7 @@ function bookIcon(parent,id,alt){
  else icon.setAttribute('aria-hidden','true');
 }
 function guidePage(page,c){
- for(const [id,title,body] of [[7,c.pick,c.open],[8,c.walk,c.roam],[2,c.hunt,c.dig]]){
+ for(const [id,title,body] of [[7,c.pick,c.open],[8,c.walk,c.roam],[0,c.hunt,drawCopy[lang][3]]]){
   const row=bookNode(page,'section','lesson');
   bookIcon(row,id);
   const side=bookNode(row,'div','lesson-copy');
@@ -775,6 +945,12 @@ function guidePage(page,c){
  if(!full)stats.push(t[7]+' '+s.draws+'/'+DRAW_LIMIT);
  bookNode(panel,'div','stats',stats.join(' · '));
  bookNode(panel,'div','',c.note);
+ const legend=bookNode(page,'details','progress-card');
+ bookNode(legend,'summary','',drawCopy[lang][2]);
+ const list=bookNode(legend,'ul','prize-legend');
+ for(const id of [3,1,6,2,4,5,0]){
+  const li=bookNode(list,'li','');bookIcon(li,id);bookNode(li,'span','',results()[id])
+ }
 }
 function prizePage(page,c){
  if(!entries.length){
@@ -2744,6 +2920,25 @@ function makeExpressions(){
   }
   if(journey.on)return out;
   if(mode==='idle'){
+   if(typeof drawsLeft==='function' && drawsLeft()===0){
+    // A small sigh, a puzzled sideways glance, then a paw beside the cheek.
+    // Both sides return to the neutral pose at the four-second seam.
+    const t=age,side=cycle%2?1:-1;
+    const slump=wave(t,0,4,.68),sigh=wave(t,.12,1.58,.61);
+    const glance=wave(t,1.08,3.76,.73),paw=wave(t,1.32,3.63,.82);
+    const rub=paw*sin(10*(t-2.11));
+    out.front=.86*slump;
+    out.pitch=5*slump+5*sigh;
+    out.nod=12*slump+10*sigh-8*glance+1.9*rub;
+    out.yaw=side*(13*glance-4*slump+2*rub);
+    out.roll=side*(-8*glance+2*sigh);
+    out.blink=.88*wave(t,.67,1.12,.19);
+    const rest=5*slump+3*sigh;
+    out.left=rest+(side>0?110*paw+5*rub:0);
+    out.right=rest+(side<0?110*paw+5*rub:0);
+    out.bend=31*paw;out.wave=5*rub;
+    return out
+   }
    const t=age,pre=wave(t,.22,1.11,.39),hold=wave(t,.76,3.31,.71);
    const bounce=sin((t-1.1)*8)*hold;
    out.pitch=pre*4-hold*2;
@@ -2939,7 +3134,7 @@ function createJourney(){
   if(demo&&!testBubble)return;
   if(!demo&&!garden.dig()){syncSpots();updateGarden();return}
   testBubble=false;prize=.001;target=null;showTarget();release();brake();
-  api.yaw=az();syncSpots();updateGarden();porterSound('found')
+  api.yaw=az();syncSpots();updateGarden();porterSound(demo?'testFound':'found')
  }
  info.onclick=()=>{if(api.on&&!prize)aim(0,0)};
  $('#stroll').onclick=()=>{if(mode==='idle')toggle(true)};
@@ -2953,11 +3148,11 @@ function createJourney(){
   const now=e.timeStamp;
   if(!lastTap||now-lastTap.time>500||Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)>40)taps=0;
   lastTap={time:now,x:e.clientX,y:e.clientY};
-  if(++taps===3){taps=0;updateGarden();testPanel.showModal()}
+  if(++taps===3){taps=0;updateGarden();setPanel(true)}
  }
  $('#btnSecret').onclick=()=>{
-  if(mode!=='idle'||api.on||!testPanel.open)return;
-  testPanel.close();toggle(true,true);
+  if(mode!=='idle'||api.on||testPanel.hidden)return;
+  setPanel(false);toggle(true,true);
   if(direct.checked)discover()
  };
  // Resolve the same clamped world target for navigation and the ground ring.
@@ -2982,6 +3177,7 @@ function createJourney(){
   if(!panel.hits(ray.ray))return false;
   if(api.on){brake();target=null}
   taps=0;expressions.tickle();
+  if(!api.on&&mode==='idle'&&drawsLeft()===0)$('#puzzle').animate([{opacity:0},{opacity:0}],{duration:2060});
   const box=game.getBoundingClientRect(),love=$('#petLove');
   love.style.left=(e.clientX-box.left)+'px';
   love.style.top=(e.clientY-box.top)+'px';
@@ -3000,7 +3196,7 @@ function createJourney(){
   if(ray.ray.intersectPlane(floor,point))aim(point.x,point.z)
  }
  game.addEventListener('pointerdown',e=>{
-  if(!['idle','single','result'].includes(mode)||sheet.open||testPanel.open||!e.isPrimary||e.button!==0||e.target.closest('header,footer,#guide output,#stroll,#treasureNotice,dialog')||prize){taps=0;return}
+  if(!['idle','single','result'].includes(mode)||sheet.open||!testPanel.hidden||!e.isPrimary||e.button!==0||e.target.closest('header,footer,#guide output,#stroll,#treasureNotice,#mockPanel,dialog')||prize){taps=0;return}
   if(e.target.closest('button'))taps=0;
   ignore=false;target=null;showTarget();
   const bounds=game.getBoundingClientRect();
@@ -3042,7 +3238,7 @@ function createJourney(){
   if(!input.drag&&!prize&&['idle','single','result'].includes(mode)){
    if(api.on){
     if(!pet(e))pick(e)
-   }else if(!e.target.closest('button,dialog,header,footer')&&!pet(e)&&mode==='idle')testTap(e)
+   }else if(!e.target.closest('button,#mockPanel,dialog,header,footer')&&!pet(e)&&mode==='idle')testTap(e)
   }
   release()
  });
@@ -3188,14 +3384,16 @@ function paint(f,t){
 function finish(immediate=false){const prizeStarted=timeline>=165;
  if(mode!=='playing')return;
  mode=singleSlot<0?'result':'single';
- garden.settle(singleSlot<0?7:1);
+
  settle=0;timeline=240;render();if(immediate&&!prizeStarted){stopSounds();playCue(singleSlot<0?'win':'solo')}
  log(singleSlot<0?[0,1,2,3,4,5,6]:[selected]);
 }
 function start(all){
  if(journey.on)return;
  if(mode!=='idle')return;
+ if(!drawsLeft()||!testPanel.hidden)return;
  if(!all&&selected===-1){pending=true;render();buttons[0].focus({preventScroll:true});return}
+ if(!reserve(all))return;
  journey.expressions.beginDraw();singleSlot=all?-1:order[selected];
  pending=false;timeline=1;prev=0;mode='playing';render();stopSounds();
  if(reduced.matches)finish(true);else playRange(0,1,singleSlot)
