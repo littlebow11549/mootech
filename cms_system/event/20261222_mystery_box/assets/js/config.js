@@ -31,5 +31,21 @@ window.EVENT_CONFIG = {
     "assets/3d/porter/mystery_box_3D028_dog-de27e4b1340c1737.bin"
   ],
   "tile": "assets/3d/porter/mystery_box_3D005_tile.jpg",
-  "title": "assets/3d/porter/mystery_box_IMG031_title.png"
+  "title": "assets/3d/porter/mystery_box_IMG031_title.png",
+  "collectibles": "assets/images/ui/mystery_box_IMG035_collectibles.webp",
+  "peek": "assets/images/ui/mystery_box_IMG033_peek.webp",
+  "title-zh": "assets/images/ui/mystery_box_IMG036_title-zh.webp",
+  "title-ko": "assets/images/ui/mystery_box_IMG037_title-ko.webp",
+  "title-th": "assets/images/ui/mystery_box_IMG038_title-th.webp",
+  "sounds": {
+    "bark": "assets/sounds/mystery_box_SFX001_bark.mp3",
+    "step": "assets/sounds/mystery_box_SFX002_step.mp3",
+    "walk": "assets/sounds/mystery_box_SFX003_walk.mp3",
+    "win": "assets/sounds/mystery_box_SFX004_win.mp3",
+    "all": "assets/sounds/mystery_box_SFX005_all.mp3",
+    "treasure": "assets/sounds/mystery_box_SFX006_treasure.mp3",
+    "hello": "assets/sounds/mystery_box_SFX007_hello.mp3",
+    "yay": "assets/sounds/mystery_box_SFX008_yay.mp3",
+    "gasp": "assets/sounds/mystery_box_SFX009_gasp.mp3"
+  }
 };

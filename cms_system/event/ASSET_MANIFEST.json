@@ -6118,6 +6118,198 @@
       "width": 1280,
       "height": 832,
       "transparency": "不透明"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG033",
+      "category": "images",
+      "path": "assets/images/ui/mystery_box_IMG033_peek.webp",
+      "purpose": "玩法視窗小波特",
+      "bytes": 34010,
+      "sha256": "d8ac369f75bc10ae3156749a0f3993b6c312df343383e89943ef6b6be31e0414",
+      "slots": [
+        "peek"
+      ],
+      "width": 360,
+      "height": 270,
+      "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG035",
+      "category": "images",
+      "path": "assets/images/ui/mystery_box_IMG035_collectibles.webp",
+      "purpose": "九格透明獎品圖集",
+      "bytes": 163176,
+      "sha256": "95bb946fac245c3bae3fbe0e1e386f296e0720b80b3a4c133937c84ec82c8cbb",
+      "slots": [
+        "collectibles"
+      ],
+      "width": 756,
+      "height": 756,
+      "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG036",
+      "category": "images",
+      "path": "assets/images/ui/mystery_box_IMG036_title-zh.webp",
+      "purpose": "繁體中文標題",
+      "bytes": 127100,
+      "sha256": "4d20017d55f9ecfa122868cd97f3f87d61fbda469fcf21b652b7bf748c6daef3",
+      "slots": [
+        "title-zh"
+      ],
+      "width": 1100,
+      "height": 550,
+      "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG037",
+      "category": "images",
+      "path": "assets/images/ui/mystery_box_IMG037_title-ko.webp",
+      "purpose": "韓文標題",
+      "bytes": 125378,
+      "sha256": "7a5ba605953dbf141bb6743ad5c1af96f8ed88897ac8d2156e4482ef12d8a060",
+      "slots": [
+        "title-ko"
+      ],
+      "width": 1100,
+      "height": 550,
+      "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG038",
+      "category": "images",
+      "path": "assets/images/ui/mystery_box_IMG038_title-th.webp",
+      "purpose": "泰文標題",
+      "bytes": 147408,
+      "sha256": "9a8f2dbfbbd8f9ecf73648dcd17d225a7934489bc1d7a254d698b8f2d856f649",
+      "slots": [
+        "title-th"
+      ],
+      "width": 1100,
+      "height": 550,
+      "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX001",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX001_bark.mp3",
+      "purpose": "雙聲幼犬叫聲",
+      "bytes": 7964,
+      "sha256": "1239875c064cbf5295c8725a3e1da25d0336ce87755372c56d7b41c021b6cc20",
+      "durationSeconds": 0.756,
+      "slots": [
+        "sounds.bark"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX002",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX002_step.mp3",
+      "purpose": "軟爪踏地",
+      "bytes": 1844,
+      "sha256": "96380fbc757f7e2cc157e6c7dadc6e8e4af3c3f2ea6adfc8d28fad3c0964f6e9",
+      "durationSeconds": 0.144,
+      "slots": [
+        "sounds.step"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX003",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX003_walk.mp3",
+      "purpose": "出發散步",
+      "bytes": 10844,
+      "sha256": "919f050d4ae8a5573b97bc4df3983e9a16b8e46dd07f0e615407731072bfc969",
+      "durationSeconds": 1.044,
+      "slots": [
+        "sounds.walk"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX004",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX004_win.mp3",
+      "purpose": "單開驚喜",
+      "bytes": 5804,
+      "sha256": "1f0059ee66756e05f45c19ee83267376124d259f0eb5cf2d30b86145513fcb18",
+      "durationSeconds": 0.54,
+      "slots": [
+        "sounds.win"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX005",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX005_all.mp3",
+      "purpose": "七顆全開",
+      "bytes": 8684,
+      "sha256": "1abbda797347165e28d495527e17482d9f91e32da63077f05253c92a93c98d35",
+      "durationSeconds": 0.828,
+      "slots": [
+        "sounds.all"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX006",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX006_treasure.mp3",
+      "purpose": "發現寶物",
+      "bytes": 6524,
+      "sha256": "aefc7e943d212b93280f0aded31942e7a1c7049b7a4929aa4099980703f094d5",
+      "durationSeconds": 0.612,
+      "slots": [
+        "sounds.treasure"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX007",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX007_hello.mp3",
+      "purpose": "開啟語音",
+      "bytes": 9044,
+      "sha256": "b9285e7e1a8b234dd17193c9e13af048337b015926c3b1f62054eb1b3c96e368",
+      "durationSeconds": 0.864,
+      "slots": [
+        "sounds.hello"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX008",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX008_yay.mp3",
+      "purpose": "歡呼",
+      "bytes": 5804,
+      "sha256": "736f27be791cc49ba10ed1ebbea2b54a7b836962a8a7333b830be705858c6b7a",
+      "durationSeconds": 0.54,
+      "slots": [
+        "sounds.yay"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "SFX009",
+      "category": "sounds",
+      "path": "assets/sounds/mystery_box_SFX009_gasp.mp3",
+      "purpose": "驚嘆",
+      "bytes": 5804,
+      "sha256": "92282a12ef64f4dc943473fb4b1ab64e73453cee7f4a28d10293a24d69c2736b",
+      "durationSeconds": 0.54,
+      "slots": [
+        "sounds.gasp"
+      ]
     }
   ],
   "sources": [

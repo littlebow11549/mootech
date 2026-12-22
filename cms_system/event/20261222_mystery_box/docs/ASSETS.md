@@ -30,3 +30,17 @@
 | 3D028 | `assets/3d/porter/mystery_box_3D028_dog-de27e4b1340c1737.bin` | 核准 T 字 GLB 分片 10 | 1466972 |
 | IMG031 | `assets/3d/porter/mystery_box_IMG031_title.png` | 紅橘英文遊戲標題 | 1718062 |
 | IMG032 | `assets/images/share/mystery_box_IMG032_porter-garden.webp` | 波特活動卡及桌面活動主圖 1280×832 | 208890 |
+| IMG033 | `assets/images/ui/mystery_box_IMG033_peek.webp` | 玩法視窗小波特 360×270 | 34010 |
+| IMG035 | `assets/images/ui/mystery_box_IMG035_collectibles.webp` | 九格透明獎品圖集 756×756 | 163176 |
+| IMG036 | `assets/images/ui/mystery_box_IMG036_title-zh.webp` | 繁體中文標題 1100×550 | 127100 |
+| IMG037 | `assets/images/ui/mystery_box_IMG037_title-ko.webp` | 韓文標題 1100×550 | 125378 |
+| IMG038 | `assets/images/ui/mystery_box_IMG038_title-th.webp` | 泰文標題 1100×550 | 147408 |
+| SFX001 | `assets/sounds/mystery_box_SFX001_bark.mp3` | 雙聲幼犬叫聲 0.76s | 7964 |
+| SFX002 | `assets/sounds/mystery_box_SFX002_step.mp3` | 軟爪踏地 0.14s | 1844 |
+| SFX003 | `assets/sounds/mystery_box_SFX003_walk.mp3` | 出發散步 1.04s | 10844 |
+| SFX004 | `assets/sounds/mystery_box_SFX004_win.mp3` | 單開驚喜 0.54s | 5804 |
+| SFX005 | `assets/sounds/mystery_box_SFX005_all.mp3` | 七顆全開 0.83s | 8684 |
+| SFX006 | `assets/sounds/mystery_box_SFX006_treasure.mp3` | 發現寶物 0.61s | 6524 |
+| SFX007 | `assets/sounds/mystery_box_SFX007_hello.mp3` | 開啟語音 0.86s | 9044 |
+| SFX008 | `assets/sounds/mystery_box_SFX008_yay.mp3` | 歡呼 0.54s | 5804 |
+| SFX009 | `assets/sounds/mystery_box_SFX009_gasp.mp3` | 驚嘆 0.54s | 5804 |

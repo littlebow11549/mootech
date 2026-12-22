@@ -2085,7 +2085,7 @@
     var base = frame.getAttribute('data-src');
     function lang() { var l = I.current(); return l === 'ko' || l === 'th' ? l : 'en'; }
     function load() {
-      try { if (frame.contentWindow && frame.contentWindow.EventI18n && frame.getAttribute('src')) { frame.contentWindow.EventI18n.applyLocale(); } } catch (e) { /* 跨來源時改用重新載入 */ }
+      try { if (frame.contentWindow && frame.contentWindow.EventI18n && frame.getAttribute('src')) { frame.contentWindow.EventI18n.applyLocale(); if (frame.hasAttribute('data-sync-locale')) return; } } catch (e) { /* 跨來源時改用重新載入 */ }
       var target = new URL(base, location.href);
       target.searchParams.set('lang', lang());
       if (frame.getAttribute('src') !== target.href) frame.setAttribute('src', target.href);
