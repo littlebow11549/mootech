@@ -65,6 +65,7 @@
     clipboardList: '<rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path>',
     trend: '<path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path>',
     cardPack: '<rect x="4" y="3" width="11" height="16" rx="2"></rect><path d="M8 21h9a2 2 0 0 0 2-2V7"></path><path d="M9.5 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"></path>',
+    porter: '<path fill="currentColor" stroke="none" d="M6.2 13.9C8 12 9 9.8 12 9.8s4 2.2 5.8 4.1c3.7 3.8 1.9 8.1-1.9 7.5-1.4-.2-2.4-.9-3.9-.9s-2.5.7-3.9.9c-3.8.6-5.6-3.7-1.9-7.5Z"/><ellipse fill="currentColor" stroke="none" cx="3.3" cy="9" rx="2.15" ry="3" transform="rotate(-23 3.3 9)"/><ellipse fill="currentColor" stroke="none" cx="9" cy="5" rx="2.15" ry="3" transform="rotate(-9 9 5)"/><ellipse fill="currentColor" stroke="none" cx="15" cy="5" rx="2.15" ry="3" transform="rotate(9 15 5)"/><ellipse fill="currentColor" stroke="none" cx="20.7" cy="9" rx="2.15" ry="3" transform="rotate(23 20.7 9)"/>',
     christmasStar: '<path fill="currentColor" stroke="none" d="m12 .7 1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 6.63l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38z"></path><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m9.55 8.7-3.1 3.65h2.8l-4.2 4.1H8l-4.35 4.1h16.7L16 16.45h2.95l-4.2-4.1h2.8l-3.1-3.65M12 20.55v2.3"></path>',
     blindBox: '<rect x="3" y="7" width="18" height="4" rx="1"></rect><path d="M5 11v9h14v-9"></path><path d="M10 14.2a2 2 0 1 1 2.6 1.9c-.4.1-.6.5-.6.9v.3"></path><path d="M12 19.2h.01"></path>',
     survivalWheel: '<circle cx="12" cy="13" r="8"></circle><circle cx="12" cy="13" r="2"></circle><path d="M12 5v6M12 15v6M4 13h6M14 13h6M9.5 1.5h5L12 4.5z"></path>',
@@ -326,6 +327,7 @@
     groups: [
       { title: 'Menu', items: ['index.html', 'hot-games.html', 'mini-games.html', 'slot.html', 'sport.html', 'live.html', 'fish.html', 'promotion.html'].map(navItem).concat([{ label: 'Mall', href: 'mall.html', icon: 'cart' }]) },
       { title: 'Event', items: [
+        { label: 'Porter’s Surprise', href: 'porter.html', icon: 'porter' },
         { label: 'Christmas Star', href: 'christmas-star.html', icon: 'christmasStar' },
         { label: 'Sweet Kingdom Drop', href: 'sweet-kingdom.html', icon: 'cardPack' },
         { label: 'Magic Card Pack', href: 'card-pack.html', icon: 'cardPack' },

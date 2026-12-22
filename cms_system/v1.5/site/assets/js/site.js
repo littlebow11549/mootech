@@ -26,7 +26,7 @@
   /* 對照 layouts/usercenter.vue 覆蓋的頁面清單 */
   var USER_CENTER_PAGES = ['account', 'deposit', 'withdrawal', 'betting-record', 'deposit-record',
     'profit-loss', 'withdrawal-record', 'mall-record', 'withdrawal-detail', 'account-record', 'banking-details',
-    'personal-info', 'security', 'change-password', 'transaction-info', 'check-in', 'referral', 'card-pack', 'sweet-kingdom', 'christmas-star', 'blind-box', 'survival-spin', 'lucky-wheel'];
+    'personal-info', 'security', 'change-password', 'transaction-info', 'check-in', 'referral', 'card-pack', 'sweet-kingdom', 'porter', 'christmas-star', 'blind-box', 'survival-spin', 'lucky-wheel'];
   function isUserCenterPage() { return USER_CENTER_PAGES.indexOf(pageName()) !== -1; }
   /* 對照真實網站截圖:只有儲值/提款兩個交易頁面不顯示右下角浮動客服 */
   var HIDE_QUICK_SIDEBAR_PAGES = ['deposit', 'withdrawal'];
@@ -73,6 +73,10 @@
     return (D.LANGUAGES || []).filter(function (l) { return LOCALE_CODES.indexOf(l.code) !== -1; });
   }
 
+  // Expose this shell's own language policy only to the Porter embed.
+  if (document.querySelector('iframe[data-porter]')) {
+    window.V7I18N = { current: currentLocale, visible: function () { return LOCALE_CODES.slice(); }, set: setLocale };
+  }
   function currentLocale() {
     if (zhPreviewOn()) return 'zh';
     try {
@@ -547,6 +551,7 @@
     'check-in': 'nav.Check-in',
     'card-pack': 'nav.CardPack',
     'sweet-kingdom': 'nav.SweetKingdom',
+    'porter': 'nav.Porter',
     'christmas-star': 'nav.ChristmasStar',
     'blind-box': 'nav.BlindBox',
     'survival-spin': 'nav.SurvivalSpin',
@@ -586,7 +591,7 @@
 
   function userSidebarNavItemHtml(item) {
     var isActive = !!item.url && sidebarActivePage() === item.url.replace(/\.html$/, '');
-    var itemIcon = icon(item.iconPath || ('usercenter/' + item.icon));
+    var itemIcon = item.mask || icon(item.iconPath || ('usercenter/' + item.icon));
     return (
       '<li class="px-6 mb-4 xl:px-8 xl:pl-8 xl:pr-7.5">' +
       '<button type="button" class="group/usn w-full h-9 flex items-center gap-2 !py-0 !px-2 rounded-card border-b border-white/15 !text-navy xl:gap-1 xl:!text-white [&:hover:not(.is-active)]:xl:!bg-pink-hover [&:hover:not(.is-active)]:xl:!border-transparent [&.is-active]:xl:!bg-[image:var(--g-primary)] [&.is-active]:xl:!border-transparent' + (isActive ? ' is-active' : '') + '" data-usc-item="' + item.id + '"' +

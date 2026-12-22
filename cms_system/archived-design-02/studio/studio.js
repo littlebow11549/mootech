@@ -98,6 +98,7 @@
     { path: 'personal-info.html', label: '會員 - 個人資料' },
     { path: 'security.html', label: '會員 - 安全中心' },
     { path: 'referral.html', label: '會員 - 推薦中心' },
+    { path: 'porter.html', label: '活動 - 狗狗波特的驚喜' },
     { path: 'christmas-star.html', label: '活動 - 聖誕星願' },
     { path: 'sweet-kingdom.html', label: '活動 - 甜點王國' },
     { path: 'card-pack.html', label: '活動 - 拆卡包' },

@@ -8,6 +8,10 @@ description: "在 cms_system 的 event/ 底下新增或修改任何活動頁（�
 範本：`event/20261111_lucky_wheel/`。新活動先讀它的 `docs/DESIGN_TASKS.md`、`docs/GPT_ASSET_BRIEF.md`、
 `docs/DELIVERY_CHECKLIST.md`、`assets/js/*.js`，照同樣結構做，不要重新發明。
 
+## 音效來源（每次自動執行）
+
+新增或調整音效、配音、配樂時先執行共用遊戲庫 E32 音效搜尋，連同 E17 對時試聽。依序查可讀的 iCloud Drive / sound、共用遊戲庫前三作的 assets/source/sfx 子目錄及 CMS 各歷史活動 event/*/assets/sounds，含中文名、共用素材和歷史使用紀錄。不可讀的來源明列，繼續查其餘來源，不等使用者再次指定。先比對音檔與觸發點並提供直接可播的候選，確認授權與選用後才換正式音檔。找不到合適素材才另製作。
+
 ## 美術品質前置檢查
 
 開始任何介面製作或品質修正前，必須套用 `CLAUDE.md` 的「主題美術與設計品質鐵則」。套圖後先按真實手機尺寸做視覺驗收；不得用功能通過代替美術驗收，也不得以換色、細框或重複花邊貼圖充數。動態需求要檢查連續畫面的可辨識效果。

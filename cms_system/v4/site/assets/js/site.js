@@ -52,6 +52,7 @@
   function gameById(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
 
   var EVENTS = [
+    { href: 'porter.html', ico: 'paw', key: 'nav.Porter', img: '20261222_mystery_box/assets/images/share/mystery_box_IMG032_porter-garden.webp', preview: true, badge: 'new' },
     { href: 'christmas-star.html', ico: 'star', art: 'cms_v7_IMG1451_christmas-wish.webp', key: 'nav.ChristmasStar', img: '20261204_christmas_star/assets/images/share/christmas_star_IMG025_share-preview.jpg', badge: 'new', left: ['ev.leftTimes', 3], end: ['ev.endsOn', '12/31'] },
     { href: 'sweet-kingdom.html', ico: 'candy', art: 'cms_v7_IMG1435_sweet-kingdom.webp', key: 'nav.SweetKingdom', img: '20261202_sweet_kingdom/assets/images/share/sweet_kingdom_IMG010_share-preview.jpg', badge: 'hot', left: ['ev.leftTimes', 2], end: ['ev.endsOn', '12/24'] },
     { href: 'card-pack.html', ico: 'cards', art: 'cms_v7_IMG1431_cosmic-card-pack.webp', key: 'nav.CardPack', img: '20261118_card_pack/assets/images/share/card_pack_IMG010_share-preview.jpg', left: ['ev.leftPacks', 5] },
@@ -62,6 +63,7 @@
 
   /* ── 圖示（24 格線稿，currentColor） ── */
   var ICON = {
+    paw: '<path fill="currentColor" stroke="none" d="M6.2 13.9C8 12 9 9.8 12 9.8s4 2.2 5.8 4.1c3.7 3.8 1.9 8.1-1.9 7.5-1.4-.2-2.4-.9-3.9-.9s-2.5.7-3.9.9c-3.8.6-5.6-3.7-1.9-7.5Z"/><ellipse fill="currentColor" stroke="none" cx="3.3" cy="9" rx="2.15" ry="3" transform="rotate(-23 3.3 9)"/><ellipse fill="currentColor" stroke="none" cx="9" cy="5" rx="2.15" ry="3" transform="rotate(-9 9 5)"/><ellipse fill="currentColor" stroke="none" cx="15" cy="5" rx="2.15" ry="3" transform="rotate(9 15 5)"/><ellipse fill="currentColor" stroke="none" cx="20.7" cy="9" rx="2.15" ry="3" transform="rotate(23 20.7 9)"/>',
     home: '<path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     sport: '<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/>',
     gift: '<path d="M20 12v8H4v-8"/><path d="M2 7h20v5H2z"/><path d="M12 20V7"/><path d="M12 7c-2-4-6-3-5 0 1 1 5 0 5 0s4 1 5 0c1-3-3-4-5 0"/>',
@@ -336,7 +338,7 @@
       '<p class="num m-0 text-xs text-text-dim">' + tx('vip.next') + '</p></section>';
     var evs = '<section class="rail-card"><h2>' + tx('rail.myEvents') + '<a class="text-xs font-bold text-text-mid hover:text-text" href="events.html">' + tx('ui.viewAll') + '</a></h2><ul class="rail-list">' +
       EVENTS.map(function (e) {
-        return '<li><a href="' + e.href + '"><span class="ico">' + icon(e.ico, 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b><small class="num font-bold text-gold-hi">' + (authed() ? txn(e.left[0], e.left[1]) : evSchedule(e)) + '</small></span></a></li>';
+        return '<li><a href="' + e.href + '"><span class="ico">' + icon(e.ico, 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b><small class="num font-bold text-gold-hi">' + (e.preview || !authed() ? evSchedule(e) : txn(e.left[0], e.left[1])) + '</small></span></a></li>';
       }).join('') +
       '<li><a href="check-in.html"><span class="ico">' + icon('cal', 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="nav.Check-in">' + esc(t('nav.Check-in')) + '</b><small>' + txn('checkin.streak', CI_STREAK) + '</small></span></a></li></ul></section>';
     var wins = '<section class="rail-card"><h2>' + tx('home.bigWins') + '<span class="inline-flex items-center gap-1.5 text-xs font-bold text-live"><i class="size-2 rounded-full bg-live"></i>' + tx('home.realtime') + '</span></h2><ul class="rail-list">' +
@@ -769,13 +771,16 @@
     });
   }
 
-  function evSchedule(e) { return e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing'); }
+  function evSchedule(e) { return e.preview ? tx('evp.porterPreview') : e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing'); }
   function eventCard(e) {
     var badge = e.badge ? '<span class="badge absolute left-2 top-2 z-10 ' + (e.badge === 'new' ? 'badge-new' : 'badge-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '';
+    var art = e.preview
+      ? '<span class="ev-art" style="margin-top:0;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-lg) var(--r-lg) 0 0"><img style="mask:none;object-position:50% 30%" src="../../event/' + e.img + '" width="1280" height="832" alt="" fetchpriority="high" /></span>'
+      : '<span class="ev-art"><img src="' + IMG + 'tubi/' + e.art + '" alt="" width="1280" height="832" loading="lazy" /></span>';
     return '<a class="lift ev-card relative flex flex-col rounded-lg border border-line bg-bg-1" href="' + e.href + '">' +
-      '<span class="ev-art"><img src="' + IMG + 'tubi/' + e.art + '" alt="" width="1280" height="832" loading="lazy" /></span>' + badge +
+      art + badge +
       '<div class="flex flex-1 flex-col p-(--pad-card) pt-2.5"><b class="ev-title block" data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b>' +
-      '<div class="mt-auto flex items-center pt-1 justify-between gap-2 text-xs text-text-dim">' + (authed()
+      '<div class="mt-auto flex items-center pt-1 justify-between gap-2 text-xs text-text-dim">' + (!e.preview && authed()
         ? '<span class="num font-extrabold text-gold-hi">' + txn(e.left[0], e.left[1]) + '</span>' + evSchedule(e)
         : '<span class="num font-extrabold text-gold-hi">' + evSchedule(e) + '</span>') + '</div></div></a>';
   }
@@ -2063,8 +2068,6 @@
     var grid = $('[data-event-grid]');
     if (!grid) return;
     grid.innerHTML = EVENTS.map(eventCard).join('');
-    var preview = document.getElementById('porter-preview');
-    if (preview) grid.prepend(preview.content.cloneNode(true));
   }
 
   /* 活動頁頂：剩餘次數／截止日與 NEW／HOT 取自 EVENTS，與首頁活動卡同一份資料 */

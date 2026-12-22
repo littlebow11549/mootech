@@ -151,6 +151,7 @@
     'nav.Check-in': { zh: '每日簽到', en: 'Daily Check-in', ko: '출석 체크', th: 'เช็คอินรายวัน' },
     'nav.CardPack': { zh: '宇宙神奇魔幻卡包', en: 'Magic Card Pack', ko: '신비한 우주 마법 카드팩', th: 'ซองการ์ดเวทมนตร์มหัศจรรย์จักรวาล' },
     'nav.SweetKingdom': { zh: '甜點王國', en: 'Sweet Kingdom Drop', ko: '스위트 킹덤 드롭', th: 'สวีตคิงดอม ดรอป' },
+    'nav.Porter': { zh: '狗狗波特的驚喜', en: 'Porter’s Surprise', ko: '포터의 깜짝 선물', th: 'เซอร์ไพรส์ของพอร์เตอร์' },
     'nav.ChristmasStar': { zh: '聖誕星願', en: 'Christmas Star', ko: '크리스마스 스타', th: 'คริสต์มาส สตาร์' },
     'nav.BlindBox': { zh: '沙漠精靈的贈禮', en: 'Genie’s Gift', ko: '사막 정령의 선물', th: 'ของขวัญจากภูตทะเลทราย' },
     'nav.SurvivalSpin': { zh: '生存轉盤', en: 'Survival Spin', ko: '서바이벌 스핀', th: 'สปินเอาตัวรอด' },
@@ -677,6 +678,10 @@
     location.reload();
   });
 
+  // Expose this shell's own language policy only to the Porter embed.
+  if (document.querySelector('iframe[data-porter]')) {
+    window.V7I18N = { current: getLocale, visible: visibleLocaleIds, set: setLocale };
+  }
   function getLocale() {
     if (zhPreviewOn()) return 'zh';
     var saved;
