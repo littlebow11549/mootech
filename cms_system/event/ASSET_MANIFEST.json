@@ -6198,11 +6198,11 @@
       "event": "20261222_mystery_box",
       "id": "SFX001",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX001_bark.mp3",
-      "purpose": "雙聲幼犬叫聲",
-      "bytes": 7964,
-      "sha256": "1239875c064cbf5295c8725a3e1da25d0336ce87755372c56d7b41c021b6cc20",
-      "durationSeconds": 0.756,
+      "path": "assets/sounds/mystery_box_SFX001_bark.wav",
+      "purpose": "摸波特後的雙聲回應（使用者提供 xm4081.wav）",
+      "bytes": 327246,
+      "sha256": "52b13a58af65fc3d8c2eaf2543cf927b485835b3f18a9166e107f2955b538eba",
+      "durationSeconds": 1.704,
       "slots": [
         "sounds.bark"
       ]
@@ -6452,6 +6452,19 @@
       "durationSeconds": 0.332,
       "slots": [
         "sounds.cue_back"
+      ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "BGM001",
+      "category": "music",
+      "path": "assets/music/mystery_box_BGM001_pawprints.mp3",
+      "purpose": "庭園背景配樂 Pawprints in Starlight（Suno B 版）",
+      "bytes": 2278268,
+      "sha256": "2622fca98b49037006a8ffef3fd6d9668b2692f9ca8637da27a6398025c3a10b",
+      "durationSeconds": 95.232,
+      "slots": [
+        "sounds.bgm"
       ]
     }
   ],

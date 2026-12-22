@@ -35,7 +35,7 @@
 | IMG036 | `assets/images/ui/mystery_box_IMG036_title-zh.webp` | 繁體中文標題 1100×550 | 127100 |
 | IMG037 | `assets/images/ui/mystery_box_IMG037_title-ko.webp` | 韓文標題 1100×550 | 125378 |
 | IMG038 | `assets/images/ui/mystery_box_IMG038_title-th.webp` | 泰文標題 1100×550 | 147408 |
-| SFX001 | [`assets/sounds/mystery_box_SFX001_bark.mp3`](../assets/sounds/mystery_box_SFX001_bark.mp3) | 雙聲幼犬叫聲 0.76s | 7964 |
+| SFX001 | [`assets/sounds/mystery_box_SFX001_bark.wav`](../assets/sounds/mystery_box_SFX001_bark.wav) | 使用者提供 xm4081.wav 兩聲回應 1.704s | 327246 |
 | SFX002 | [`assets/sounds/mystery_box_SFX002_step.mp3`](../assets/sounds/mystery_box_SFX002_step.mp3) | 軟爪踏地 0.14s | 1844 |
 | SFX003 | [`assets/sounds/mystery_box_SFX003_walk.mp3`](../assets/sounds/mystery_box_SFX003_walk.mp3) | 出發散步 1.04s | 10844 |
 | SFX004 | [`assets/sounds/mystery_box_SFX004_win.mp3`](../assets/sounds/mystery_box_SFX004_win.mp3) | 單開驚喜 0.54s | 5804 |
@@ -55,3 +55,4 @@
 | SFX018 | [`assets/sounds/mystery_box_SFX018_win.wav`](../assets/sounds/mystery_box_SFX018_win.wav) | 全開獲獎（內嵌原音試聽） 3.132s | 400952 |
 | SFX019 | [`assets/sounds/mystery_box_SFX019_solo.wav`](../assets/sounds/mystery_box_SFX019_solo.wav) | 單開與挖寶獲獎（內嵌原音試聽） 1.44s | 184364 |
 | SFX020 | [`assets/sounds/mystery_box_SFX020_back.wav`](../assets/sounds/mystery_box_SFX020_back.wav) | 返回庭院（內嵌原音試聽） 0.332s | 42480 |
+| BGM001 | [`assets/music/mystery_box_BGM001_pawprints.mp3`](../assets/music/mystery_box_BGM001_pawprints.mp3) | 庭園背景配樂 Pawprints in Starlight（Suno B 版） 95.23s | 2278268 |
