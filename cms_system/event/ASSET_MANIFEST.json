@@ -6388,6 +6388,21 @@
       "slots": [
         "sounds.found"
       ]
+    },
+    {
+      "event": "20261222_mystery_box",
+      "id": "IMG039",
+      "category": "images",
+      "path": "assets/images/ui/mystery_box_IMG039_loader.webp",
+      "purpose": "讀取頁星星泡泡，遊戲原材質 12 格",
+      "bytes": 228244,
+      "sha256": "4c0e2ab82a0d94682e4223d081be643ce42cc19a2955334a30e1fe3caac5b1b2",
+      "slots": [
+        "loader"
+      ],
+      "width": 2112,
+      "height": 176,
+      "transparency": "保留 alpha"
     }
   ],
   "sources": [

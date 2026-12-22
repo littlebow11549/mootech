@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" as="image" href="assets/images/ui/mystery_box_IMG039_loader.webp" fetchpriority="high">
 <title>Porter’s Surprise</title><link rel="icon" href="data:,">
 <style>/* Shared utility artwork and toolbar geometry. */
 :root { --ev-control-size: 36px; --ev-control-tint: hue-rotate(0deg); --ev-control-ink: #fff4cd; }
@@ -131,9 +132,11 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
 :lang(th) #hint{letter-spacing:0;font-size:3.7cqw}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#ffebb9;font-size:15px;background:radial-gradient(ellipse at center,#343465,#090f2a 68%)}
-.loader{width:64px;height:64px;border-radius:50%;border:3px solid #ffefcd;box-shadow:inset -5px -6px 12px #ffc269,inset 6px 4px 12px #85d9fa,0 0 24px #ac94ff88;display:grid;place-content:center;animation:breathe 1.6s infinite alternate ease-in-out}
-.loader::before{content:"★";font-size:36px;color:#ffda58;text-shadow:0 2px #ff830f}
-@keyframes breathe{to{transform:translateY(-9px) rotate(12deg)}}
+.loader{position:relative;width:32cqw;max-width:17cqh;aspect-ratio:1;flex:none;margin-bottom:-2cqh;
+ background:url(assets/images/ui/mystery_box_IMG039_loader.webp) no-repeat left center/1200% 100%;
+ animation:porterFilm 1s steps(11,end) infinite alternate,porterFloat 1.4s ease-in-out infinite alternate}
+@keyframes porterFilm{to{background-position:100% 50%}}
+@keyframes porterFloat{from{transform:translateY(3%)}to{transform:translateY(-5%)}}
 #retry{padding:.7em 2em;border-radius:2em;background:#ffa54f;color:#331127}
 #hint{letter-spacing:0}
 [data-state=playing] #title{scale:.9}
@@ -148,7 +151,7 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
 <div id="stage">
 <canvas id="canvas" aria-hidden="true"></canvas>
 <div id="slots"></div>
-<div id="loading" role="status"><div class="loader"></div><span>Loading the garden…</span><progress max="100" value="0" style="accent-color:#ffc141;width:52%"></progress><output id="percent">0%</output><button hidden id="retry" type="button">Retry</button></div>
+<div id="loading" role="status"><div class="loader" aria-hidden="true"></div><span>Loading the garden…</span><progress max="100" value="0" style="accent-color:#ffc141;width:52%"></progress><output id="percent">0%</output><button hidden id="retry" type="button">Retry</button></div>
 </div>
 <div id="sky"></div>
 <img id="title" src="assets/3d/porter/mystery_box_IMG031_title.png" alt="Porter’s Surprise">
@@ -284,6 +287,12 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
 #stroll{position:absolute;right:4%;bottom:calc(31cqw + 42px + max(2cqh,env(safe-area-inset-bottom)));width:clamp(46px,14cqw,66px);aspect-ratio:1;border-radius:50%;border:2px solid #fff7bd;background:linear-gradient(#84ffff,#07859e 54%,#084f82);box-shadow:0 3px #11244c,0 0 0 3px #ca8025,0 6px 12px #000a;display:grid;place-content:center;justify-items:center;gap:1px;color:white;text-shadow:0 1px 2px navy;font-weight:900;font-size:3cqw}
 #stroll svg{width:6.3cqw;fill:#ffda59;stroke:#ffeeba;stroke-width:1}
 #guide{position:absolute;inset:0;pointer-events:none;text-align:center;background:linear-gradient(#060c22a8,transparent 23% 79%,#060c2280);color:white;text-shadow:0 1px 4px #08102c}
+#walkTarget{position:absolute;pointer-events:none;width:clamp(38px,12cqw,58px);height:auto;overflow:visible;transform:translate(-50%,-85%);filter:drop-shadow(0 2px 3px #240d3980)}
+#walkTarget .pin{animation:pointDown .68s ease-in-out infinite alternate}
+#walkTarget .pulse{transform-origin:32px 68px;animation:landHere 1.15s ease-out infinite}
+@keyframes pointDown{to{transform:translateY(-5px)}}
+@keyframes landHere{from{transform:scale(.6);opacity:1}to{transform:scale(1.34);opacity:0}}
+@media(prefers-reduced-motion:reduce){#walkTarget .pin,#walkTarget .pulse{animation:none}}
 #guide p{position:absolute;top:7%;left:6%;width:88%;line-height:1.55;font-size:4cqw;font-weight:700;white-space:pre-line}
 #petLove{position:absolute;pointer-events:none;z-index:9;opacity:0;width:18cqw;height:auto;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px #51132c77)}
 #guide output{pointer-events:auto;cursor:pointer;position:absolute;bottom:9%;left:50%;transform:translateX(-50%);padding:.7em 1.25em;border:1px solid #ffe9aa91;border-radius:25px;background:#0a1433ce;font-size:3.8cqw;color:#ffeaa4;white-space:nowrap}
@@ -294,7 +303,23 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
 }
 </style>
 <button id="stroll"><svg viewBox="0 0 32 30" aria-hidden="true"><ellipse cx="5" cy="12" rx="3.2" ry="4.6"/><ellipse cx="12" cy="6" rx="3.2" ry="4.6"/><ellipse cx="20" cy="6" rx="3.2" ry="4.6"/><ellipse cx="27" cy="12" rx="3.2" ry="4.6"/><path d="M5 23Q16 3 27 23Q29 31 16 27Q3 31 5 23Z"/></svg><span></span></button>
-<div id="guide"><p></p><output role="status"></output><div id="stick" hidden><i></i></div></div>
+<div id="guide"><svg id="walkTarget" viewBox="0 0 64 80" aria-hidden="true" hidden>
+ <defs>
+  <linearGradient id="pinGold" x2="0" y2="1">
+   <stop stop-color="#fff7bf"/><stop offset=".35" stop-color="#ffdc43"/>
+   <stop offset=".75" stop-color="#ff9413"/><stop offset="1" stop-color="#ff5018"/>
+  </linearGradient>
+ </defs>
+ <ellipse class="pulse" cx="32" cy="68" rx="26" ry="10" fill="none" stroke="#ffe278" stroke-width="2.5"/>
+ <ellipse cx="32" cy="68" rx="21" ry="7.5" fill="#ffbf2933" stroke="#fff8cc" stroke-width="2.4"/>
+ <ellipse cx="32" cy="68" rx="5" ry="2" fill="#fff4a5"/>
+ <g class="pin" stroke-linejoin="round">
+  <path d="M24 7Q19 7 19 13V30H9Q4 30 8 36L28 58Q32 62 36 58L56 36Q60 30 55 30H45V13Q45 7 40 7Z" stroke="#8f330f" stroke-width="6" fill="#ff7624"/>
+  <path d="M24 5Q19 5 19 11V28H9Q4 28 8 34L28 56Q32 60 36 56L56 34Q60 28 55 28H45V11Q45 5 40 5Z" stroke="#fffee1" stroke-width="3" fill="url(#pinGold)"/>
+  <path d="M24 20V12Q24 10 27 10H36M13 33H19" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M20 37L32 49L44 37" fill="none" stroke="#fff59d" stroke-width="3.5" stroke-linecap="round"/>
+ </g>
+</svg><p></p><output role="status"></output><div id="stick" hidden><i></i></div></div>
 <style>
 #game:not([data-state=idle],[data-state=single],[data-state=result]) #treasureNotice,#game[data-roam=yes] #treasureNotice{display:none}
 #treasureNotice{position:absolute;right:2.5%;bottom:calc(34cqw + 42px + max(2cqh,env(safe-area-inset-bottom)) + clamp(46px,14cqw,66px));max-width:34%;padding:1.7cqw 2.1cqw;font-size:3.35cqw;font-weight:900;line-height:1.2;border-radius:4cqw;border:2px solid #fff7c2;background:linear-gradient(#fff5a0,#ffba3d);box-shadow:0 3px #9e4119,0 0 15px #ffa6329c;color:#632912}
@@ -2886,7 +2911,7 @@ function createJourney(){
   Object.assign(api,{on,x:0,z:0,yaw:az(),moving:false,dig:0});
   world.visible=on;orb.visible=false;fx.visible=!on;
   syncSpots();
-  game.dataset.roam=on?'yes':'no';
+  game.dataset.roam=on?'yes':'no';showTarget();
   goal=api.angle;
   fit();if(!on){render();playCue('back')}
  }
@@ -2899,7 +2924,7 @@ function createJourney(){
  function discover(){
   if(demo&&!testBubble)return;
   if(!demo&&!garden.dig()){syncSpots();updateGarden();return}
-  testBubble=false;prize=.001;target=null;release();brake();
+  testBubble=false;prize=.001;target=null;showTarget();release();brake();
   api.yaw=az();syncSpots();updateGarden();porterSound('found')
  }
  info.onclick=()=>{if(api.on&&!prize)aim(0,0)};
@@ -2921,11 +2946,20 @@ function createJourney(){
   testPanel.close();toggle(true,true);
   if(direct.checked)discover()
  };
+ // Resolve the same clamped world target for navigation and the ground ring.
+ const marker=$('#walkTarget'),projectedTarget=new T.Vector3();
+ function showTarget(){
+  const visible=api.on&&!!target;
+  if(marker.hasAttribute('hidden')===visible)marker.toggleAttribute('hidden',!visible);
+  if(!visible)return;
+  const p=projectedTarget.set(target.x,0,target.z).project(cam);
+  marker.style.left=(50+50*p.x)+'%';marker.style.top=(50-50*p.y)+'%'
+ }
  function aim(x,z){
   foot=0;
   const r=Math.hypot(x,z);
-  if(r<.34){if(!away)toggle(false);else{target={x:0,z:0};porterSound('aim')}return}
-  const m=Math.min(1,1.31/r);target={x:x*m,z:z*m};porterSound('aim')
+  if(r<.34){if(!away)toggle(false);else{target={x:0,z:0};showTarget();porterSound('aim')}return}
+  const m=Math.min(1,1.31/r);target={x:x*m,z:z*m};showTarget();porterSound('aim')
  }
  function pet(e){
   if(!api.on&&e.clientY<game.getBoundingClientRect().top+game.clientHeight*.29)return false;
@@ -2954,7 +2988,7 @@ function createJourney(){
  game.addEventListener('pointerdown',e=>{
   if(!['idle','single','result'].includes(mode)||sheet.open||testPanel.open||!e.isPrimary||e.button!==0||e.target.closest('header,footer,#guide output,#stroll,#treasureNotice,dialog')||prize){taps=0;return}
   if(e.target.closest('button'))taps=0;
-  ignore=false;target=null;
+  ignore=false;target=null;showTarget();
   input={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,base:goal,drag:false};
   if(api.on)game.setPointerCapture(e.pointerId)
  });
@@ -2986,7 +3020,7 @@ function createJourney(){
   if(!api.on)return;
   if(e.key==='Escape'){toggle(false);return}
   if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key)){
-   e.preventDefault();keys.add(e.key);target=null
+   e.preventDefault();keys.add(e.key);target=null;showTarget()
   }
  });
  window.addEventListener('keyup',e=>keys.delete(e.key));
@@ -3031,7 +3065,7 @@ function createJourney(){
   if(!distance&&Math.hypot(vx,vz)<.009)vx=vz=0;
   const x0=api.x,z0=api.z;
   let x=x0+vx*dt,z=z0+vz*dt;
-  if(target&&distance<=Math.hypot(vx,vz)*dt+.006){x=target.x;z=target.z;target=null;vx=vz=0}
+  if(target&&distance<=Math.hypot(vx,vz)*dt+.006){x=target.x;z=target.z;target=null;showTarget();vx=vz=0}
   const clamp=Math.min(1,1.31/Math.hypot(x,z));
   api.x=x*clamp;api.z=z*clamp;
   const travelled=Math.hypot(api.x-x0,api.z-z0);
@@ -3061,7 +3095,7 @@ function createJourney(){
   if(!api.on)return;
   const a=az(),r=3.52/(cam.aspect*(32/39)),pitch=.91;
   cam.position.set(r*Math.cos(pitch)*Math.sin(a),.25+r*Math.sin(pitch),r*Math.cos(pitch)*Math.cos(a));
-  cam.lookAt(0,.25,0);cam.updateMatrixWorld();orb.quaternion.copy(cam.quaternion)
+  cam.lookAt(0,.25,0);cam.updateMatrixWorld();orb.quaternion.copy(cam.quaternion);if(target)showTarget()
  }
  return api
 }

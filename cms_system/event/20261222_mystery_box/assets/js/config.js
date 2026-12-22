@@ -37,6 +37,7 @@ window.EVENT_CONFIG = {
   "title-zh": "assets/images/ui/mystery_box_IMG036_title-zh.webp",
   "title-ko": "assets/images/ui/mystery_box_IMG037_title-ko.webp",
   "title-th": "assets/images/ui/mystery_box_IMG038_title-th.webp",
+  "loader": "assets/images/ui/mystery_box_IMG039_loader.webp",
   "sounds": {
     "bgm": "assets/music/mystery_box_BGM001_pawprints.mp3",
     "aim": "assets/sounds/mystery_box_SFX021_aim.wav",
