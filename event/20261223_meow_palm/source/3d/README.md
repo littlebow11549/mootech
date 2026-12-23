@@ -6,3 +6,5 @@
 - `meow_palm_SRC005_targets`：木箱、金箱、老鼠與碎裂原稿及模型。
 - `meow_palm_SRC010_fit`：練武場與老鼠座標試接副本、三視角及檢查結果。
 - `meow_palm_SRC011_arenas`：美式街頭與森林 3D 場景、生成原稿與走位試接截圖。
+- `meow_palm_SRC017_arenas`：三場精修 GLB、建模原稿、場景動效與巡場對照。
+- `meow_palm_SRC018_impacts`：箱體與老鼠精修、形變、巨靈命中圖集、碎片動效及有聲驗證。

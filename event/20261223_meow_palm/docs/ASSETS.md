@@ -28,10 +28,10 @@
 | SFX002 | [meow_palm_SFX002_coin-in.mp3](../assets/sounds/meow_palm_SFX002_coin-in.mp3) | 投幣成功、紋章換 CREDIT（候選，待試聽） | 0.731 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.coin.files.0` |
 | SFX003 | [meow_palm_SFX003_round-start.mp3](../assets/sounds/meow_palm_SFX003_round-start.mp3) | START 開局（候選，待試聽） | 0.549 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.start.files.0` |
 | SFX004 | [meow_palm_SFX004_palm-whoosh.mp3](../assets/sounds/meow_palm_SFX004_palm-whoosh.mp3) | 每次出掌（候選，待試聽） | 0.392 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.whoosh.files.0` |
-| SFX005 | [meow_palm_SFX005_crate-break-1.mp3](../assets/sounds/meow_palm_SFX005_crate-break-1.mp3) | 木箱破 1（候選，待試聽） | 0.549 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.wood.files.0` |
-| SFX006 | [meow_palm_SFX006_crate-break-2.mp3](../assets/sounds/meow_palm_SFX006_crate-break-2.mp3) | 木箱破 2（候選，待試聽） | 0.549 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.wood.files.1` |
-| SFX007 | [meow_palm_SFX007_crate-break-3.mp3](../assets/sounds/meow_palm_SFX007_crate-break-3.mp3) | 木箱破 3（候選，待試聽） | 0.549 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.wood.files.2` |
-| SFX008 | [meow_palm_SFX008_gold-chime.mp3](../assets/sounds/meow_palm_SFX008_gold-chime.mp3) | 金箱加成（候選，待試聽） | 0.549 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.gold.files.0` |
+| SFX005 | [meow_palm_SFX005_crate-break-1.mp3](../assets/sounds/meow_palm_SFX005_crate-break-1.mp3) | 木箱破 1（候選，待試聽） | 0.549 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.wood.files.0`、`sounds.woodTail.files.0` |
+| SFX006 | [meow_palm_SFX006_crate-break-2.mp3](../assets/sounds/meow_palm_SFX006_crate-break-2.mp3) | 木箱破 2（候選，待試聽） | 0.549 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.wood.files.1`、`sounds.woodTail.files.1` |
+| SFX007 | [meow_palm_SFX007_crate-break-3.mp3](../assets/sounds/meow_palm_SFX007_crate-break-3.mp3) | 木箱破 3（候選，待試聽） | 0.549 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.wood.files.2`、`sounds.woodTail.files.2` |
+| SFX008 | [meow_palm_SFX008_gold-chime.mp3](../assets/sounds/meow_palm_SFX008_gold-chime.mp3) | 金箱加成（候選，待試聽） | 0.549 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.gold.files.0`、`sounds.goldTail.files.0` |
 | SFX009 | [meow_palm_SFX009_mouse-squeak.mp3](../assets/sounds/meow_palm_SFX009_mouse-squeak.mp3) | 誤打老鼠（候選，待試聽） | 0.392 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.rat.files.0` |
 | SFX010 | [meow_palm_SFX010_palm-wave.mp3](../assets/sounds/meow_palm_SFX010_palm-wave.mp3) | 喵掌波（候選，待試聽） | 0.549 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.wave.files.0` |
 | SFX011 | [meow_palm_SFX011_meow-beam.mp3](../assets/sounds/meow_palm_SFX011_meow-beam.mp3) | 喵光波（候選，待試聽） | 1.332 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.beam.files.0` |
@@ -85,6 +85,10 @@
 | 圖片 | [source/images/meow_palm_SRC012_logo](../source/images/meow_palm_SRC012_logo) | 底部半月刀光四語字標、設計原稿與機台試接截圖 | 10 |
 | 圖片 | [source/images/meow_palm_SRC013_records](../source/images/meow_palm_SRC013_records) | 遊戲紀錄獎盃主圖、四語查詢與單局明細試接、畫面證據 | 13 |
 | 圖片 | [source/images/meow_palm_SRC014_shop](../source/images/meow_palm_SRC014_shop) | 遊戲幣商城主圖、三種方案、四語隔離試接及測試畫面 | 28 |
+| 視覺特效 | [source/effects/meow_palm_SRC015_reveal](../source/effects/meow_palm_SRC015_reveal) | 結算、鉸鏈寶箱與三階紋章揭曉原稿、隔離試接與動態驗證 | 42 |
+| 視覺特效 | [source/effects/meow_palm_SRC016_vault](../source/effects/meow_palm_SRC016_vault) | 紋章收藏、累積換獎與 CREDIT 轉換原稿、隔離試接及有聲驗證 | 21 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC017_arenas](../source/3d/meow_palm_SRC017_arenas) | 三場精修 GLB、建模原稿、場景動效與巡場對照 | 12 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC018_impacts](../source/3d/meow_palm_SRC018_impacts) | 箱體與老鼠精修、形變、巨靈命中圖集、碎片動效及有聲驗證 | 11 |
 
 ## 製作／替換驗收
 
