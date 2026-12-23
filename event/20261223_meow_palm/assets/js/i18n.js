@@ -208,18 +208,14 @@ const zhOn = () => { try { return sessionStorage.getItem(ZH) === '1'; } catch (e
 // The language of the CMS page around the game, null when there is none. The game has no language setting of its own. Its Chinese is the staff preview.
 function hosted() {
   try {
-    if (parent === window) return null; const site = parent.V7I18N, l = String((site && site.current && site.current()) || parent.document.documentElement.lang || '').slice(0, 2).toLowerCase();
+    if (parent === window) return null; const l = String(parent.document.documentElement.lang || '').slice(0, 2).toLowerCase();
     return l === 'zh' || PUBLIC.includes(l) ? l : null;
   } catch (e) { return null; /* cross-origin host */ }
 }
-function initial() {
-  const asked = new URLSearchParams(location.search).get('lang');
-  if (PUBLIC.includes(asked)) return asked;
-  const site = hosted(); if (site) return site;
-  return 'en';
-}
-let base = initial();
-export const getLocale = () => zhOn() ? 'zh' : base;
+// The page's own language wins over ?lang=: CMS pages shown in Chinese still ask for lang=en.
+let inside = hosted(), base = inside;
+if (!base) { const asked = new URLSearchParams(location.search).get('lang'); base = PUBLIC.includes(asked) ? asked : 'en'; }
+export const getLocale = () => !inside && zhOn() ? 'zh' : base;
 // Names that belong to art under review; the published names stay as written above.
 export function rename(key, names) { Object.assign(TEXT[key], names); }
 export function t(key, vars = {}) {
@@ -238,4 +234,6 @@ addEventListener('keydown', e => {
   apply();
 });
 // The CMS page calls applyLocale after its own language changes; the game goes on without a reload.
-window.EventI18n = { getLocale, t, applyLocale() { const l = hosted(); if (l && l !== base) { base = l; apply(); } } };
+window.EventI18n = { getLocale, t, applyLocale() { const l = hosted(); if (l && l !== base) { inside = base = l; apply(); } } };
+// Not every CMS version calls it, so the page's language is watched as well.
+try { if (parent !== window) new MutationObserver(() => window.EventI18n.applyLocale()).observe(parent.document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e) { /* cross-origin host */ }

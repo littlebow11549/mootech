@@ -161,6 +161,7 @@
 |---|---|---|
 | CODE001 | [assets/js/stages.js](../assets/js/stages.js) | 三張地圖的簡單幾何替代場景 |
 | CODE002 | [assets/js/scene.js](../assets/js/scene.js) | 箱子、老鼠、雙掌的替代模型與三招特效 |
+| CODE003 | [assets/js/overlay.js](../assets/js/overlay.js) | 第三人稱特效與喵喵的前後遮擋 |
 
 ## 製作原稿
 

@@ -5,6 +5,7 @@ import { ambience, surfaces } from './ambience.js';
 import { createImpact } from './impact.js';
 import { loadFlurry } from './flurry.js';
 import { createMoves } from './moves.js';
+import { createOverlay } from './overlay.js';
 import { createFighter } from './fighter.js';
 import { polar, GEO, loadModel } from './stages.js';
 const RAD = Math.PI / 180, { box } = GEO;
@@ -277,9 +278,10 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   let flurry = null; const flurryIn = loadFlurry(cfg.impact || {}).then(f => { flurry = f; });
   const moves = createMoves({ flurry: (...a) => flurry && flurry(...a), cfg, canvas, scene, camera, props, paws, project, spot, calm, onJab, flash: (p, kind, size) => { if (impact) impact.flash(p, kind, size); }, size: () => ({ W, H, scale: pxPerMetreAt1 }) });
   let maskOn = false;
+  const overlay = createOverlay({ renderer, scene, camera, props, canvases: [impact && impact.layer, moves.layer], palms: moves.palms });
   return {
     loadStage, useStage, update, strike, cast, pick, aim, loadBody, setThird, get third() { return third; }, get body() { return body; }, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
-    stand, render: () => { renderer.render(scene, camera); if (impact) impact.light(); moves.paint(); }, get moves() { return moves; }, get impact() { return !!impact; }, get air() { return stage && stage.air ? stage.air.value : null; },
+    stand, render: () => { scene.updateMatrixWorld(); if (impact) impact.light(); moves.paint(); if (overlay) overlay(third ? body.root : null); else renderer.render(scene, camera); }, get moves() { return moves; }, get impact() { return !!impact; }, get air() { return stage && stage.air ? stage.air.value : null; },
     // One step fewer pixels in the 3D picture; the interface above it is untouched. False once at the lowest.
     coarser() { const now = Math.min(devicePixelRatio || 1, detail); if (now <= cfg.quality.min) return false; detail = Math.max(cfg.quality.min, now - cfg.quality.step); resize(W, H); return true; }, get detail() { return Math.min(devicePixelRatio || 1, detail); },
     leave(id) { const x = live.get(id); if (x) x.leaving = 0; },

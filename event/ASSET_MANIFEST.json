@@ -9075,6 +9075,12 @@
       "id": "CODE002",
       "path": "assets/js/scene.js",
       "purpose": "箱子、老鼠、雙掌的替代模型與三招特效"
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "CODE003",
+      "path": "assets/js/overlay.js",
+      "purpose": "第三人稱特效與喵喵的前後遮擋"
     }
   ]
 }

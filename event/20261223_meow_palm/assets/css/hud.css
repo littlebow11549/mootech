@@ -92,7 +92,7 @@ body #hud[data-court] #hudTop .mp-face{clip-path:ellipse(8.35% 46.9% at 9.1% 50%
 #hud[data-court] #skills button:nth-child(3)::before{content:none}
 #hud[data-court] #btnPause::before{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;background:var(--rail-top) right 0 top calc(var(--bar)*-.06)/100cqw calc(var(--bar)*1.004) no-repeat}
 @media (hover:hover) and (pointer:fine){
-  body:not(.is-calm) #hud[data-court] :is(#skills button,#btnPause):enabled:hover{animation:none}
-  body:not(.is-calm) #hud[data-court]:has([data-skill=flurry]:enabled:hover) .mp-gold-dial{animation:mp-jelly .55s ease-out both}
-  body:not(.is-calm) #hud[data-court] :is(#skills button,#btnPause):enabled:hover::before{opacity:1;animation:mp-jelly .55s ease-out both}
+  body:not(.is-still) #hud[data-court] :is(#skills button,#btnPause):enabled:hover{animation:none}
+  body:not(.is-still) #hud[data-court]:has([data-skill=flurry]:enabled:hover) .mp-gold-dial{animation:mp-jelly .55s ease-out both}
+  body:not(.is-still) #hud[data-court] :is(#skills button,#btnPause):enabled:hover::before{opacity:1;animation:mp-jelly .55s ease-out both}
 }

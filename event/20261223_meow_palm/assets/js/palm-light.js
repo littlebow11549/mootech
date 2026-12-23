@@ -22,7 +22,8 @@ export function palmLight(camera, project) {
       }
     },
     clear(){ for(const l of layers){l.shot=null;l.update(null);}next=0; },
-    warm(draw){layers[0].warm(draw);}
+    warm(draw){layers[0].warm(draw);},
+    meshes:layers.map(l=>l.mesh)
   };
 }
 function makePalm(camera, project, index) {
@@ -101,5 +102,5 @@ function makePalm(camera, project, index) {
     extent.value.set(radius*2,radius*2*camera.aspect);
     mesh.visible=true;
   }
-  return { update, warm(draw){mesh.visible=true;draw();mesh.visible=false;} };
+  return { mesh, update, warm(draw){mesh.visible=true;draw();mesh.visible=false;} };
 }

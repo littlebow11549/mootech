@@ -305,5 +305,5 @@ function warm(draw){
   }
   foot16.position.set(0,-.3,-1.5);foot16.visible=true;projectile.warm(draw);foot16.visible=false;all.forEach(g=>scene.remove(g));
 }
-return { get body() { return body; }, set body(b) { body = b; clear16(); }, cast, shoot, step: step16, pose: pose16, paint: paint16, split: split16, clear: clear16, resize: resetSize16, warm, get active() { return move16 && move16.id; }, get foot() { return foot16; } };
+return { get body() { return body; }, set body(b) { body = b; clear16(); }, cast, shoot, step: step16, pose: pose16, paint: paint16, split: split16, clear: clear16, resize: resetSize16, warm, get active() { return move16 && move16.id; }, get foot() { return foot16; }, get layer() { return surface16; }, palms: projectile.meshes };
 }

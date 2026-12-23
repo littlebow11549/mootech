@@ -18,7 +18,7 @@ let store; try { store = localStorage; store.getItem('x'); } catch (e) { const m
 
 // Reduced motion follows the device until the player sets it here.
 const CALM = 'meow-palm:calm', device = matchMedia('(prefers-reduced-motion: reduce)'); let chosen = store.getItem(CALM);
-const calm = () => chosen == null ? device.matches : chosen === '1', showCalm = () => document.body.classList.toggle('is-calm', calm());
+const calm = () => chosen == null ? device.matches : chosen === '1', showCalm = () => { document.body.classList.toggle('is-calm', calm()); document.body.classList.toggle('is-still', chosen === '1'); };
 showCalm(); device.addEventListener('change', showCalm);
 const batch = query.get('trial') === '1' ? cfg.trial.latest : query.get('trial');
 const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.trial.hosts.includes(location.hostname) ? batch : null; k; k = cfg.trial[k].with) chain.push(k);
