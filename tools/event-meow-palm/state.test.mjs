@@ -40,6 +40,16 @@ test('a lost reply is retried under the same id and charges once', async () => {
   const l = bought(), sim = { delay: 0, fail: 'lost', once: true }; let n = 0; const ask = createIntents(createSimWallet(l, cfg, sim), () => 'u' + n++, 1000);
   assert.equal((await ask('insertCoin')).reason, 'network'); assert.ok((await ask('insertCoin')).ok); assert.deepEqual([l.state.coins, l.state.credit], [4, 1]);
 });
+test('records: each draw belongs to its own round, filters combine, replays add no entry', () => {
+  let now = 1000; const s = mem(), l = createLedger(s, cfg, () => now); l.buy('b', 'p5'); for (const i of [1, 2, 3]) l.insertCoin('c' + i);
+  l.openRound('a', 'street'); l.settle('a', 12, { counts: { wood: 2, gold: 1, rat: 0 }, combo: 3 }); now = 2000; l.openRound('b', 'gym'); l.settle('b', 18, {}); l.settle('b', 18, {});
+  const d = [l.draw('d1'), l.draw('d2'), l.draw('d3')]; l.draw('d2'); assert.ok(d.every(x => x.ok)); l.redeem('x', 'd2'); l.redeem('x', 'd2');
+  const [a, b] = l.history('rounds').list; assert.deepEqual([a.no, a.stage, a.score, a.combo, a.prizes.length], ['MP-0001', 'street', 12, 3, 1]); assert.deepEqual([b.no, b.draws, b.prizes.length], ['MP-0002', 2, 2]);
+  assert.equal(l.history('rounds', { since: 1500 }).list.length, 1); assert.equal(l.history('rounds', { until: 2000 }).list.length, 1); assert.equal(l.history('rounds', { stage: 'gym', no: '0001' }).list.length, 0); assert.equal(l.history('rounds', { stage: 'gym', no: '0001' }).total, 2);
+  assert.deepEqual(l.history('badges').list.map(x => [x.tier, x.state, x.no]), [['bronze', 'redeemed', 'MP-0002'], ['silver', 'kept', 'MP-0002']]);
+  const c = l.history('credit').list; assert.equal(c.reduce((n, x) => n + x.after - x.before, 0), l.state.credit); assert.equal(c.length, 6);
+  l.openRound('c', 'forest'); assert.equal(createLedger(s, cfg).history('rounds', { stage: 'forest' }).list[0].state, 'void');
+});
 test('a reload voids the open round', () => {
   const s = mem(), l = bought(s); l.insertCoin('1'); l.openRound('a');
   const again = createLedger(s, cfg); assert.equal(again.state.open, null); assert.equal(again.settle('a', 50).ok, false);

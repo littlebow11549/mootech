@@ -2,6 +2,10 @@
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
+## 2026-12-23｜喵來神掌試接 06、07，主選單與紀錄
+
+③⑤ Claude 在 `claude/meow-palm-architecture` 把第 07 批機台元件試接到主選單、投幣、選場，新增紀錄、收藏、玩法、設定頁，並重做文字樣式。玩法未動。試接美術只在本機 `?trial=1` 出現，待使用者確認；真實手機未測；不推 main、不發布。缺圖表與待決事項見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
+
 ## 2026-12-23｜喵來神掌機台試作 07
 
 ④ Codex 延續 881ac81 及 event-workflow，在 SRC008 交 17 個獨立元件、無字主圖與重製立體字標，見[交接](event/20261223_meow_palm/docs/ART_NEXT.md)。臨時套入四語，intake 81 項通過。未改遊戲程式，待美術確認與短螢幕實機驗收。

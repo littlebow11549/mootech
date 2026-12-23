@@ -1,7 +1,9 @@
 // Every tunable number for the prototype lives here.
 export const CONFIG = {
-  storageKey: 'meow-palm:sim2',
+  storageKey: 'meow-palm:sim3',
   wallet: { startCoins: 0, creditPerCoin: 1, creditPerRound: 1, packs: [{ id: 'p1', coins: 1 }, { id: 'p5', coins: 5 }, { id: 'p12', coins: 12 }], simDelayMs: 350, timeoutMs: 8000 },
+  // keep: ledger entries held in the browser. The service that replaces the simulation keeps its own history.
+  history: { prefix: 'MP-', keep: 1500 },
   round: { seconds: 60, pointsPerDraw: 10, minScore: 0 },
   score: { wood: 1, gold: 10, rat: -3 },
   mp: { max: 100, wood: 5, gold: 15, comboStep: 0.1, comboCap: 10, comboWindow: 2.0 },
@@ -62,7 +64,12 @@ export const CONFIG = {
     chip: { fit: 'slice', box: [118, 44], slice: [12, 14, 12, 14], file: null },
     coin: { fit: 'contain', box: [76, 76], replacesText: true, file: null },
     'coin-slot': { fit: 'contain', box: [300, 112], file: null },
+    'coin-lip': { fit: 'contain', box: [300, 112], file: null },
     start: { fit: 'contain', box: [172, 172], file: null },
+    'card-street': { fit: 'cover', box: [346, 230], file: null },
+    'card-gym': { fit: 'cover', box: [346, 230], file: null },
+    'card-forest': { fit: 'cover', box: [346, 230], file: null },
+    nav: { fit: 'slice', box: [390, 72], slice: [16, 24, 8, 24], file: null },
     'stage-frame': { fit: 'slice', box: [346, 249], slice: [28, 28, 28, 28], file: null },
     nameplate: { fit: 'slice', box: [194, 40], slice: [12, 24, 12, 24], file: null },
     'arrow-l': { fit: 'contain', box: [44, 64], file: null },
@@ -83,6 +90,17 @@ export const CONFIG = {
     panel: { fit: 'slice', box: [350, 420], slice: [28, 28, 28, 28], file: null },
     button: { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null },
     'button-quiet': { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null }
+  },
+  // Archived art under review. It fills empty slots only with ?trial=1 on these hosts, so a published page never asks
+  // for it. Once a picture is approved, export it to assets/images and name it in `file` above.
+  trial: {
+    hosts: ['127.0.0.1', 'localhost'],
+    from: [
+      { dir: 'source/images/meow_palm_SRC008_controls/png/', type: 'png', slots: ['marquee', 'deck', 'chip', 'coin', 'coin-slot', 'start', 'stage-frame', 'nameplate', 'arrow-l', 'arrow-r', 'hud-top', 'hud-bottom', 'time', 'pause', 'panel', 'button', 'button-quiet'] },
+      { dir: 'source/images/meow_palm_SRC008_controls/', type: 'webp', slots: ['keyart'] },
+      { dir: 'source/images/meow_palm_SRC090_trial/', type: 'webp', slots: ['card-street', 'card-gym', 'card-forest', 'portrait', 'skill-wave', 'skill-beam', 'skill-flurry', 'badge-bronze', 'badge-silver', 'badge-gold', 'prize-closed'] }
+    ],
+    title: { zh: 'source/images/meow_palm_SRC008_controls/png/title.zh.png', other: 'source/images/meow_palm_SRC008_controls/png/title.en.png' }
   },
   load: { tries: 2, timeoutMs: 20000 },
   // Candidate sounds, sources in docs/SOUND_SOURCES.md. Several files under one name play in turn.

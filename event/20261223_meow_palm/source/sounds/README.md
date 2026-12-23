@@ -3,3 +3,4 @@
 正式交付規格見 [素材清單](../../docs/ASSETS.md)。本目錄放可編輯來源、母帶、授權與關聯序列幀；網頁不可直接引用原稿。
 
 - `meow_palm_SRC001_effects`：自製合成音母檔 WAV（木箱破、老鼠、喵光波、空箱）；其餘來源見 docs/SOUND_SOURCES.md。
+- `meow_palm_SRC006_skills`：三招立體聲 WAV 母帶，與試播工程同版。

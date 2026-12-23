@@ -4,7 +4,7 @@ import { polar, kit, GEO, buildGreybox, loadModel } from './stages.js';
 const RAD = Math.PI / 180, { box, cyl, cone, ball } = GEO;
 const ease = x => 1 - Math.pow(1 - x, 3), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
-export async function createScene(canvas, cfg, { reduced = false, onJab = null } = {}) {
+export async function createScene(canvas, cfg, { calm = () => false, onJab = null } = {}) {
   const css = getComputedStyle(document.documentElement);
   const color = name => new THREE.Color(css.getPropertyValue('--ev-3d-' + name).trim());
   const { add } = kit(color), c = cfg.camera;
@@ -81,7 +81,7 @@ export async function createScene(canvas, cfg, { reduced = false, onJab = null }
     const x = live.get(target.id); if (!x) return null;
     if (kind === 'rat') { const p = x.rat.getWorldPosition(new THREE.Vector3()); flee(x); return p; }
     const at = x.g.position.clone(); if (x.rat) flee(x); remove(target.id);
-    const n = reduced ? 4 : 14;
+    const n = calm() ? 4 : 14;
     for (let i = 0; i < n; i++) {
       const a = i / n * Math.PI * 2, m = add(scene, box, i % 3 ? target.kind : target.kind + '-dark', [at.x + Math.cos(a) * 0.2, at.y + Math.sin(a) * 0.2, at.z], [0.34 * x.size, 0.08 * x.size, 0.13 * x.size], [a, a * 2, a]);
       toss(m, new THREE.Vector3(Math.cos(a) * 2.6, 1.8 + Math.sin(a) * 2.4, -0.8 - (i % 3)).applyAxisAngle(new THREE.Vector3(0, 1, 0), -target.yaw * RAD), 0.75);
@@ -112,7 +112,7 @@ export async function createScene(canvas, cfg, { reduced = false, onJab = null }
   function posePaw(p, dt) {
     let k = 0; const hold = 0.05, back = cfg.strike.recover;
     if (p.t >= 0) { p.t += dt; k = p.t < p.contact ? ease(p.t / p.contact) : p.t < p.contact + hold ? 1 : 1 - ease(clamp((p.t - p.contact - hold) / back, 0, 1)); if (p.t >= p.contact + hold + back) p.t = -1; }
-    p.root.position.copy(p.home).lerp(p.aim, k); if (!reduced && k === 0) p.root.position.y += Math.sin(clock * 2.2 + p.side) * 0.004;
+    p.root.position.copy(p.home).lerp(p.aim, k); if (!calm() && k === 0) p.root.position.y += Math.sin(clock * 2.2 + p.side) * 0.004;
     dir.copy(p.root.position).sub(p.shoulder); const len = dir.length(); p.root.quaternion.setFromUnitVectors(forward, dir.normalize()); p.arm.scale.z = len / 0.98;
   }
 
@@ -137,7 +137,7 @@ export async function createScene(canvas, cfg, { reduced = false, onJab = null }
     }
     if (play.beam >= 0) {
       const k = cfg.skills[1], t = play.beam += dt, b = cfg.bands[beamBand], u = clamp((t - k.impact) / k.sweep, 0, 1), end = clamp((t - k.impact - k.sweep) / 0.12, 0, 1), grow = clamp((t - k.impact * 0.6) / (k.impact * 0.4), 0, 1);
-      beam.visible = flare.visible = grow > 0 && end < 1; const from = camera.localToWorld(new THREE.Vector3(0, -0.12, -1.5)), to = new THREE.Vector3(...polar(-52 + 104 * u, b.r, b.y)), wide = (1 - end) * (reduced ? 1 : 1 + Math.sin(t * 60) * 0.06);
+      beam.visible = flare.visible = grow > 0 && end < 1; const from = camera.localToWorld(new THREE.Vector3(0, -0.12, -1.5)), to = new THREE.Vector3(...polar(-52 + 104 * u, b.r, b.y)), wide = (1 - end) * (calm() ? 1 : 1 + Math.sin(t * 60) * 0.06);
       to.lerpVectors(from, to, grow); beam.position.copy(from).lerp(to, 0.5); beam.lookAt(to); beamA.scale.set(b.size * 0.42 * wide, b.size * 0.42 * wide, from.distanceTo(to)); beamB.scale.set(b.size * 0.17 * wide, b.size * 0.17 * wide, from.distanceTo(to));
       flare.position.copy(to); flare.scale.setScalar(b.size * 0.62 * wide); if (t > k.freeze) play.beam = -1;
     }
@@ -163,14 +163,14 @@ export async function createScene(canvas, cfg, { reduced = false, onJab = null }
   let yaw = 0, clock = 0, trauma = 0, hitStop = 0;
   function update(dt, angle, frozen) {
     clock += dt; yaw = angle; trauma = Math.max(0, trauma - dt * 1.8);
-    const shake = reduced ? 0 : trauma * trauma * 0.02;
+    const shake = calm() ? 0 : trauma * trauma * 0.02;
     camera.rotation.set(c.pitch * RAD + Math.sin(clock * 51) * shake, -yaw + Math.sin(clock * 37) * shake * 0.6, 0); camera.updateMatrixWorld();
-    if (stage && stage.mixer && !reduced) stage.mixer.update(dt);
+    if (stage && stage.mixer && !calm()) stage.mixer.update(dt);
     for (const [id, x] of live) {
       if (!frozen) x.age += dt; let k = x.age < 0.18 ? ease(x.age / 0.18) : 1;
       if (x.leaving >= 0) { x.leaving += dt; k = 1 - x.leaving / 0.16; if (k <= 0) { remove(id); continue; } }
-      const bob = reduced || x.target.claimed ? 0 : Math.sin(x.age * 2.6 + id) * 0.05;
-      x.g.position.copy(x.base); x.g.position.y += bob - (1 - k) * x.size * 0.5; x.g.rotation.set(0.05, -x.target.yaw * RAD + x.spin, reduced ? 0 : Math.sin(x.age * 1.7 + id) * 0.06); x.g.scale.setScalar(Math.max(0.001, k * x.size));
+      const bob = calm() || x.target.claimed ? 0 : Math.sin(x.age * 2.6 + id) * 0.05;
+      x.g.position.copy(x.base); x.g.position.y += bob - (1 - k) * x.size * 0.5; x.g.rotation.set(0.05, -x.target.yaw * RAD + x.spin, calm() ? 0 : Math.sin(x.age * 1.7 + id) * 0.06); x.g.scale.setScalar(Math.max(0.001, k * x.size));
     }
     skills(dt);
     // Hit-stop holds the picture only; round time and scoring keep running.
@@ -204,7 +204,7 @@ export async function createScene(canvas, cfg, { reduced = false, onJab = null }
     render: () => renderer.render(scene, camera),
     leave(id) { const x = live.get(id); if (x) x.leaving = 0; },
     clear() { [...live.keys()].forEach(remove); bits.splice(0).forEach(b => scene.remove(b.m)); stars.splice(0).forEach(g => scene.remove(g)); wave.g.visible = beam.visible = flare.visible = palm.visible = false; prints.forEach(p => { p.t = -1; p.g.visible = false; }); jabs = []; play.wave = play.beam = play.flurry = gust.t = -1; paws.forEach(p => { p.t = -1; }); trauma = hitStop = 0; },
-    bump(kind) { trauma = Math.min(1, trauma + (kind === 'gold' ? 0.7 : 0.4)); if (!reduced) hitStop = kind === 'gold' ? 0.08 : 0.045; },
+    bump(kind) { trauma = Math.min(1, trauma + (kind === 'gold' ? 0.7 : 0.4)); if (!calm()) hitStop = kind === 'gold' ? 0.08 : 0.045; },
     get yaw() { return yaw / RAD; }, get stats() { return { ...renderer.info.render, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
     // Landscape still of a loaded stage for the select screen, drawn from the real scene.
     snapshot(id, target) {

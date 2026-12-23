@@ -72,6 +72,14 @@
 | 分類 | 原稿包 | 用途 | 檔案數 |
 |---|---|---|---|
 | 音效 | [source/sounds/meow_palm_SRC001_effects](../source/sounds/meow_palm_SRC001_effects) | 自製合成音母檔 WAV（木箱破、老鼠、喵光波、空箱）；其餘來源見 docs/SOUND_SOURCES.md | 6 |
+| 圖片 | [source/images/meow_palm_SRC007_miao](../source/images/meow_palm_SRC007_miao) | 喵喵核定造型、Tripo 四視圖、掌心、口型及綁骨規格 | 9 |
+| 圖片 | [source/images/meow_palm_SRC002_arcade](../source/images/meow_palm_SRC002_arcade) | 主選單、投幣、選場、紀錄、結算及四語介面試作 | 48 |
+| 視覺特效 | [source/effects/meow_palm_SRC003_waves](../source/effects/meow_palm_SRC003_waves) | 練武場招式整組試播工程，保留相依模型、音效、原始碼與影片 | 44 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC004_gym](../source/3d/meow_palm_SRC004_gym) | 練武場 v2 Blender 原稿、貼圖及輸出模型 | 9 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC005_targets](../source/3d/meow_palm_SRC005_targets) | 木箱、金箱、老鼠與碎裂原稿及模型 | 7 |
+| 音效 | [source/sounds/meow_palm_SRC006_skills](../source/sounds/meow_palm_SRC006_skills) | 三招立體聲 WAV 母帶，與試播工程同版 | 3 |
+| 圖片 | [source/images/meow_palm_SRC008_controls](../source/images/meow_palm_SRC008_controls) | 第 07 批機台元件、無字主圖、新版立體肉球字標與四語試套 | 43 |
+| 圖片 | [source/images/meow_palm_SRC090_trial](../source/images/meow_palm_SRC090_trial) | 從第 06 批合成圖裁出的暫代圖，只供本機試接，收到獨立圖即刪除 | 11 |
 
 ## 製作／替換驗收
 

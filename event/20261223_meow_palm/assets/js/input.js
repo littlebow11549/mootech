@@ -1,6 +1,6 @@
 // Horizontal drag turns, a tap strikes; one gesture is never both.
 // Port of the garden drag in event/20261222_mystery_box, kept free of DOM lookups for testing.
-export function createTurner(d, reduced = false) {
+export function createTurner(d, calm = () => false) {
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const s = { angle: 0, goal: 0 }; let g = null;
   return Object.assign(s, {
@@ -18,7 +18,7 @@ export function createTurner(d, reduced = false) {
     up(id, at) {
       if (!g || g.id !== id) return false;
       const was = g; g = null;
-      if (was.drag && !reduced) s.goal = clamp(s.goal + was.v * d.coast * Math.exp(-Math.max(0, at - was.at) / d.coastDecayMs), -d.limit, d.limit);
+      if (was.drag && !calm()) s.goal = clamp(s.goal + was.v * d.coast * Math.exp(-Math.max(0, at - was.at) / d.coastDecayMs), -d.limit, d.limit);
       return !was.drag;
     },
     cancel() { if (g && g.drag) s.goal = s.angle; g = null; },
@@ -26,7 +26,7 @@ export function createTurner(d, reduced = false) {
     set(rad) { s.goal = s.angle = clamp(rad, -d.limit, d.limit); },
     step(dt) {
       const rate = g && g.drag ? d.followDrag : d.followFree;
-      s.angle += (s.goal - s.angle) * (reduced ? 1 : 1 - Math.exp(-rate * dt));
+      s.angle += (s.goal - s.angle) * (calm() ? 1 : 1 - Math.exp(-rate * dt));
       if (Math.abs(s.goal - s.angle) < 0.001) s.angle = s.goal;
       return s.angle;
     }

@@ -1,11 +1,11 @@
 # 喵來神掌（Meow Fu Master）
 
-60 秒打箱遊戲：投幣、選圖、出掌得分、每 10 分抽寶一次。製作中，未發布；付款、餘額與抽寶結果都是模擬。
+60 秒打箱遊戲：投幣、選場、出掌得分、每 10 分抽寶一次。製作中，未發布；付款、餘額與抽寶結果都是模擬。
 
-- 試玩：在 repo 根目錄 `python3 -m http.server 8931`，開 `/event/20261223_meow_palm/`。加 `?dev=1&coins=5` 有測試幣。
+- 試玩：在 repo 根目錄 `python3 -m http.server 8931`，開 `/event/20261223_meow_palm/`。加 `?dev=1&coins=5` 有測試幣，再加 `&trial=1` 套上待確認的美術（只限本機）。
 - 目前進度、測試方法、待決事項：[docs/HANDOFF.md](docs/HANDOFF.md)
 - 給美術的規格（場景、道具、角色、介面圖）：[docs/STAGE_CONTRACT.md](docs/STAGE_CONTRACT.md)
-- 素材編號與用途：[docs/ASSETS.md](docs/ASSETS.md)；音效來源：[docs/SOUND_SOURCES.md](docs/SOUND_SOURCES.md)
+- 素材編號與用途：[docs/ASSETS.md](docs/ASSETS.md)；音效來源：[docs/SOUND_SOURCES.md](docs/SOUND_SOURCES.md)；字型來源：[docs/FONT_SOURCES.md](docs/FONT_SOURCES.md)
 
 換素材只改 `assets/js/config.js`：`stages`、`props`、`character` 放模型，`art` 放介面圖，`sounds` 放音效。沒填或載不到時會顯示替代品。
 

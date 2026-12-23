@@ -26,7 +26,7 @@
 - 買幣、投幣（點擊與拖曳；拖到別處餘額不變）、滑動選圖、連點 START 只扣 1 CREDIT、三張地圖開局到結算。
 - 滑鼠拖曳只轉向、不得分，會停在 52.7° 極限；點金箱得 10 分。
 - 42 分得 4 抽、留 2 分；空箱、銅章換 1 CREDIT、銀章收藏。
-- 規則測試 11 項通過，含重送不重複扣款、紋章不可重用、技能停錶、最後一秒判定。
+- 規則測試 12 項通過，含重送不重複扣款、紋章不可重用、技能停錶、最後一秒判定。
 
 ## 檔案
 
@@ -39,13 +39,14 @@
 | `assets/js/stages.js`、`scene.js`、`character.js` | 簡單幾何場景與 GLB 載入、3D 引擎、角色與口型介面 |
 | `assets/js/app.js`、`i18n.js` | 畫面流程、四語文字（繁中用 Ctrl+Alt+L 或遊戲中心帶 `?lang=zh`） |
 | `docs/STAGE_CONTRACT.md` | 給 Codex／Tripo 的接入規格 |
+| `assets/js/menu.js` | 商城、紀錄、明細、收藏、玩法、設定頁 |
 | `assets/js/art.js` | 把介面圖換到 `data-art` 位置 |
 | `assets/js/audio.js` | 音效；第一次操作後才下載，暫停與切背景時一起停 |
 | `tools/event-meow-palm/` | 測試工具；`make-sfx.py` 產生自製音效；`vendor-entry.js` 用 Vite 打包成 `vendor/three-gltf.min.js` |
 
 執行：在 repo 根目錄 `python3 -m http.server 8931`，開 `/event/20261223_meow_palm/`。加 `?dev=1&coins=5` 有測試控制 `window.MeowPalm`。
 測試：`node --test tools/event-meow-palm/state.test.mjs`；`OUT=/tmp/shots node tools/event-meow-palm/flow.cjs`；`OUT=/tmp/shots node tools/event-meow-palm/gestures.cjs`（後兩個要先開伺服器）。
-裝置測試：`node tools/event-meow-palm/devices.cjs http://127.0.0.1:8931 <輸出> <layout 360x640|embed|life|models|motion|touch|speed>`。
+裝置測試：`node tools/event-meow-palm/devices.cjs http://127.0.0.1:8931 <輸出> <layout 360x640|embed|life|models|motion|touch|speed|menu>`；前面加 `TRIAL=1` 會套試接美術。
 對位素材：`node tools/event-meow-palm/capture.cjs http://127.0.0.1:8931 <輸出> [stills|street|gym|forest]`。
 
 ## 2026-12-23 第二輪：原「還沒做」第 1～3 項
@@ -82,17 +83,44 @@
 - **更正**：倒數音效 SFX013 上一輪用的檔案在來源表查不到紀錄，已換成有紀錄的 `pres_ono_accent_v02`。
 - 與本活動無關、原本就有的問題：`20261222_porters_surprise` 沒有 `assets/css`，所以 `check-event-structure.cjs` 會列出一項缺少，`test_event_assets.py` 有一項失敗。未處理。
 
+## 2026-12-23 第四輪：試接美術 06、07，主選單與紀錄
+
+範圍：主選單、投幣、選場、遊戲紀錄。**戰鬥玩法沒有動。** 美術一律是試接，只在本機 `?trial=1` 出現，等使用者確認。
+
+- **機台主選單**：開場固定停在機台。底部五分頁：機台、紀錄、收藏、玩法、設定。商城改成整頁，結算可返回主選單。
+- **遊戲紀錄**：對局、紋章、CREDIT 三類；日期、場景、局號篩選；每頁 10 筆；每局明細含抽寶結果與紋章去向。帳本為每局編局號（MP-0001 起），並記錄每次抽寶屬於哪一局。查詢走 `wallet.history(kind, filter)`，接後端時換掉同名成員。資料仍是本機模擬。
+- **收藏**：兌換前先確認；回覆遺失時重試只入帳一次。
+- **設定**：語言（單獨開啟時才有，繁中只在內部預覽出現）、音效、減少動態。
+- **文字**：使用者退回原本的系統字型與看不清的面板文字。改為厚重斜體街機字，標題與大數字金面紅邊，按鈕奶油字深紅邊；19px 以下用直立字保持清楚；面板改深色字。字型為程式端暫選，見 `FONT_SOURCES.md`。
+- **測試**：規則 12 項；`menu` 28 項；`layout` 360×640、390×844 各四語，有無試接美術都跑過；`life`、`motion`、`touch`、`embed`、`models`、`speed`、`flow`、`gestures` 重跑通過。1440×900 這一輪沒有重跑。
+- 已套上的試接圖：`title`、`keyart`、`marquee`、`deck`、`chip`、`coin`、`coin-slot`、`start`、`stage-frame`、`nameplate`、`arrow-l/r`、`hud-top`、`hud-bottom`、`time`、`pause`、`panel`、`button`、`button-quiet`（SRC008）。
+
+**給 Codex 的缺圖（槽位）**
+
+| 槽位 | 狀況 |
+|---|---|
+| `coin-lip`、`nav`、`prize-empty` | 完全沒有 |
+| `card-street`、`card-gym`、`card-forest`、`portrait`、`skill-wave`、`skill-beam`、`skill-flurry`、`badge-gold`、`badge-silver`、`badge-bronze`、`prize-closed` | 目前從第 06 批合成圖裁出暫代，需要獨立圖 |
+| 沒有槽位 | 縮圖選取框、按鈕按下狀態、載入畫面、紀錄頁的 CREDIT／紋章分類與篩選列 |
+| `stages[]`、`props`、`character` | 三個場景、木箱、金箱、老鼠、雙掌、喵喵全身都未接正式模型 |
+
+`skill-beam` 的圖示仍是直線光束，喵光波已改為橫掃踢腿，圖示要跟著換。
+
 ## 還沒做／還沒驗
 
 1. 真實手機與手指操作、手機 GPU 幀率、手機喇叭的實際聽感。音效只量過波形與時間，沒有人耳聽過。
 2. 核定圖這一輪沒有收到附件，畫面未與核定圖比對。
 3. 韓文、泰文未經母語審校。
 4. 尚未接 CMS：各版活動選單、活動頁 iframe、遊戲中心零幣返回，待使用者同意發布時再做。
-5. 正式美術未到：場景、道具、介面圖由 GPT／Codex 製作中，喵大師由使用者安排 Tripo。目前畫面全是替代樣式。
-6. 交件檢查工具只用程式產生的測試檔試過，還沒檢查過真正的交件。
+5. 正式美術未到：見第四輪缺圖表。正式網頁目前仍是替代樣式。
+6. 玩法改版未動工（使用者指示先不動玩法）：自由走動、目標散布四面、喵光波橫掃弧形光刃、載入畫面、3-2-1 倒數。
+7. 伺服器帳務與紀錄、真實商城、累積換獎都未接。
 
 ## 待使用者決定
 
+- 第 07 批機台美術與這一輪的字型是否設為正式。
+- 英韓泰標題：遊戲現用 Meow Fu Master，第 06 批草案另有別的英文名。
+- 商城價格、抽獎機率、累積換獎門檻。
 - 16 個候選音效要不要用、哪幾個要換。
 - 抽數偏多：模擬每 1 CREDIT 平均得 8～18 抽，而紋章可換回 CREDIT，正式機率要很低，否則送出多於收進。目前抽寶是固定順序的測試結果。
 - 畫面滑滿一個寬度約轉 114°，是照搬波特的數值，需在手機上確認會不會太快。

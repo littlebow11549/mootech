@@ -15,19 +15,20 @@ export function createSimWallet(ledger, cfg, sim = {}) {
     get state() { return ledger.state; },
     buy: call((id, pack) => ledger.buy(id, pack)),
     insertCoin: call(id => ledger.insertCoin(id)),
-    openRound: call(id => ledger.openRound(id)),
+    openRound: call((id, stage) => ledger.openRound(id, stage)),
     draw: call(id => ledger.draw(id)),
     redeem: call((id, badge) => ledger.redeem(id, badge)),
-    settle: call((id, score) => ledger.settle(id, score))
+    settle: call((id, score, detail) => ledger.settle(id, score, detail)),
+    history: call((kind, filter) => ledger.history(kind, filter))
   };
 }
-// Keeps one id per intent until a definite answer arrives: a retry after a lost reply cannot charge twice.
+// Keeps one id per intent, and one per pack or badge, until a definite answer arrives: a retry after a lost reply cannot charge twice.
 export function createIntents(wallet, uid, timeoutMs) {
   const ids = {}, busy = {};
   return async (type, ...args) => {
     if (busy[type]) return { ok: false, reason: 'busy' };
     busy[type] = true;
-    const key = args.length ? type + ':' + args[0] : type, id = ids[key] || (ids[key] = uid());
+    const key = type === 'buy' || type === 'redeem' ? type + ':' + args[0] : type, id = ids[key] || (ids[key] = uid());
     try {
       const out = await Promise.race([wallet[type](id, ...args), new Promise(r => setTimeout(r, timeoutMs, { ok: false, reason: 'network' }))]);
       if (out.reason !== 'network') delete ids[key];

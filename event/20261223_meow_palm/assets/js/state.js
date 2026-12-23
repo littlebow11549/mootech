@@ -1,17 +1,19 @@
 // Rules and ledger only: no DOM, no Three.js, so node can test it.
-export function createLedger(storage, cfg) {
-  const fresh = coins => ({ coins, credit: 0, carry: 0, draws: 0, drawn: 0, badges: [], open: null, log: [] });
+export function createLedger(storage, cfg, now = () => Date.now()) {
+  // pool holds unspent draws with the round that earned them, oldest first.
+  const fresh = coins => ({ coins, credit: 0, carry: 0, rounds: 0, drawn: 0, pool: [], badges: [], open: null, log: [] });
   let s;
   try { s = JSON.parse(storage.getItem(cfg.storageKey)); } catch (e) { s = null; }
   if (!s || !Array.isArray(s.log)) s = fresh(cfg.wallet.startCoins);
   const save = () => { try { storage.setItem(cfg.storageKey, JSON.stringify(s)); } catch (e) { /* session only */ } };
   const find = (type, id) => s.log.find(e => e.type === type && e.id === id);
-  const write = (type, id, data) => { const e = { type, id, ...data }; s.log.push(e); if (s.log.length > 300) s.log.shift(); save(); return e; };
+  const write = (type, id, data) => { const e = { type, id, at: now(), ...data }; s.log.push(e); if (s.log.length > cfg.history.keep) s.log.shift(); save(); return e; };
+  const unspent = () => s.pool.reduce((n, p) => n + p.left, 0);
   // A round left open by a reload is closed unscored; it can never be settled later.
   if (s.open) { const id = s.open; s.open = null; write('void', id, {}); }
   save();
   return {
-    get state() { return { coins: s.coins, credit: s.credit, carry: s.carry, draws: s.draws, badges: s.badges.map(b => ({ ...b })), open: s.open }; },
+    get state() { return { coins: s.coins, credit: s.credit, carry: s.carry, draws: unspent(), badges: s.badges.map(b => ({ ...b })), open: s.open }; },
     // Every call repeats safely: the same id returns the first outcome and changes nothing.
     buy(id, packId) {
       const done = find('buy', id); if (done) return { ok: true, replay: true, ...done };
@@ -27,29 +29,29 @@ export function createLedger(storage, cfg) {
       s.coins -= 1; s.credit += cfg.wallet.creditPerCoin;
       return { ok: true, ...write('coin', id, { before, after: s.credit }) };
     },
-    openRound(id) {
+    openRound(id, stage = null) {
       const done = find('open', id); if (done && s.open === id) return { ok: true, replay: true, ...done };
       if (s.open || done) return { ok: false, reason: 'already-open' };
       if (s.credit < cfg.wallet.creditPerRound) return { ok: false, reason: 'no-credit' };
       const before = s.credit;
-      s.credit -= cfg.wallet.creditPerRound; s.open = id;
-      return { ok: true, ...write('open', id, { before, after: s.credit }) };
+      s.credit -= cfg.wallet.creditPerRound; s.open = id; s.rounds += 1;
+      return { ok: true, ...write('open', id, { no: cfg.history.prefix + String(s.rounds).padStart(4, '0'), stage, before, after: s.credit }) };
     },
-    settle(id, score) {
+    settle(id, score, detail = {}) {
       const done = find('settle', id);
       if (done) return { ok: true, replay: true, ...done };
       if (s.open !== id) return { ok: false, reason: 'not-open' };
       const total = score + s.carry, draws = Math.floor(total / cfg.round.pointsPerDraw);
-      s.carry = total % cfg.round.pointsPerDraw; s.draws += draws; s.open = null;
-      return { ok: true, replay: false, ...write('settle', id, { score, draws, carry: s.carry }) };
+      s.carry = total % cfg.round.pointsPerDraw; s.open = null; if (draws) s.pool.push({ round: id, left: draws });
+      return { ok: true, replay: false, ...write('settle', id, { score, draws, carry: s.carry, counts: detail.counts || null, combo: detail.combo || 0 }) };
     },
     // A draw is spent and its result fixed in one step; showing it again never draws again.
     draw(id) {
       const done = find('draw', id); if (done) return { ok: true, replay: true, ...done };
-      if (s.draws < 1) return { ok: false, reason: 'no-draw' };
+      const from = s.pool[0]; if (!from) return { ok: false, reason: 'no-draw' };
       const list = cfg.draw.testSequence, result = list[s.drawn % list.length], badge = result === 'empty' ? null : id;
-      s.draws -= 1; s.drawn += 1; if (badge) s.badges.push({ id: badge, tier: result, state: 'kept' });
-      return { ok: true, ...write('draw', id, { result, badge, left: s.draws }) };
+      from.left -= 1; if (!from.left) s.pool.shift(); s.drawn += 1; if (badge) s.badges.push({ id: badge, tier: result, state: 'kept' });
+      return { ok: true, ...write('draw', id, { round: from.round, result, badge, left: unspent() }) };
     },
     // Each badge converts once; the badge id is part of the check, so a second request finds it used.
     redeem(id, badgeId) {
@@ -57,6 +59,21 @@ export function createLedger(storage, cfg) {
       const b = s.badges.find(x => x.id === badgeId); if (!b || b.state !== 'kept') return { ok: false, reason: 'used' };
       const before = s.credit; b.state = 'redeemed'; s.credit += cfg.draw.credit[b.tier]; s.badges = s.badges.filter(x => x.state === 'kept');
       return { ok: true, ...write('redeem', id, { badge: badgeId, tier: b.tier, before, after: s.credit }) };
+    },
+    // Read only, oldest first. kind: 'rounds' | 'badges' | 'credit'; since/until are epoch ms, until excluded.
+    history(kind, { since = -Infinity, until = Infinity, stage = '', no = '' } = {}) {
+      const rounds = new Map(), won = new Map(), credit = [], text = no.trim().toUpperCase();
+      for (const e of s.log) {
+        const r = rounds.get(e.type === 'draw' ? e.round : e.id);
+        if (e.type === 'open') rounds.set(e.id, { id: e.id, no: e.no, stage: e.stage, at: e.at, state: 'open', score: null, prizes: [] });
+        else if (e.type === 'settle' && r) Object.assign(r, { state: 'done', score: e.score, draws: e.draws, carry: e.carry, counts: e.counts, combo: e.combo });
+        else if (e.type === 'void' && r) r.state = 'void';
+        else if (e.type === 'draw') { const p = { id: e.id, at: e.at, tier: e.badge ? e.result : null, state: e.badge ? 'kept' : 'empty', no: r && r.no, stage: r && r.stage }; if (e.badge) won.set(e.badge, p); if (r) r.prizes.push(p); }
+        else if (e.type === 'redeem' && won.has(e.badge)) Object.assign(won.get(e.badge), { state: 'redeemed', credit: e.after - e.before, redeemedAt: e.at });
+        if (e.type === 'coin' || e.type === 'open' || e.type === 'redeem') credit.push({ id: e.id, type: e.type, at: e.at, before: e.before, after: e.after, tier: e.tier, no: e.no || (won.get(e.badge) || {}).no, stage: e.stage || (won.get(e.badge) || {}).stage });
+      }
+      const all = kind === 'rounds' ? [...rounds.values()] : kind === 'badges' ? [...won.values()] : credit;
+      return { ok: true, total: all.length, list: all.filter(x => x.at >= since && x.at < until && (!stage || x.stage === stage) && (!text || (x.no || '').includes(text))) };
     },
     resetForTest(coins) { s = fresh(coins); save(); },
     get log() { return s.log; }
