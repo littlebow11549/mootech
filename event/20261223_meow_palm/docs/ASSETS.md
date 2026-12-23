@@ -108,6 +108,9 @@
 | IMG094 | [meow_palm_IMG094_stick-knob.webp](../assets/images/ui/meow_palm_IMG094_stick-knob.webp) | 移動搖桿球頭（SRC037） | 152×152 | 保留 alpha · webp | `art.stick-knob.file` |
 | IMG101 | [meow_palm_IMG101_view-lens.svg](../assets/images/ui/meow_palm_IMG101_view-lens.svg) | 視角鈕：光學鏡頭，切到後方視角（SRC043） | 96×96 | 透明 · svg | `viewKey.lens` |
 | IMG102 | [meow_palm_IMG102_view-aim.svg](../assets/images/ui/meow_palm_IMG102_view-aim.svg) | 視角鈕：準心，切回第一人稱（SRC043） | 96×96 | 透明 · svg | `viewKey.sight` |
+| IMG103 | [meow_palm_IMG103_tally-count.webp](../assets/images/ui/meow_palm_IMG103_tally-count.webp) | 結算計數列深藍織紋金屬底板 | 656×148 | 保留 alpha · webp | `art.tally-count.file` |
+| IMG104 | [meow_palm_IMG104_tally-draws.webp](../assets/images/ui/meow_palm_IMG104_tally-draws.webp) | 結算獲得抽數紅漆金邊底板 | 656×88 | 保留 alpha · webp | `art.tally-draws.file` |
+| IMG105 | [meow_palm_IMG105_tally-carry.webp](../assets/images/ui/meow_palm_IMG105_tally-carry.webp) | 結算保留分數深藍金邊底板 | 656×88 | 保留 alpha · webp | `art.tally-carry.file` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -267,6 +270,7 @@
 | 圖片 | [source/images/meow_palm_SRC047_mouse](../source/images/meow_palm_SRC047_mouse) | 銀灰老鼠核定造型、T-pose、表情 | 3 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC046_lady](../source/3d/meow_palm_SRC046_lady) | R2 核定修復美女貓高品質 GLB、無台座真骨架肉球、原稿、實際試接 | 16 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC047_mouse](../source/3d/meow_palm_SRC047_mouse) | R2 核定修復銀灰鼠高品質 GLB、形變及骨架雙工程、透明結算圖 | 6 |
+| 圖片 | [source/images/meow_palm_SRC049_menu_result](../source/images/meow_palm_SRC049_menu_result) | 主選單頂端延伸及結算五列深藍織紋／紅金底板、來源與三尺寸實際試接 | 11 |
 
 ## 製作／替換驗收
 
@@ -282,12 +286,3 @@
 |---|---|
 | `sounds.step.files.0` | `../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav` |
 | `sounds.jelly.files.0` | `../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav` |
-
-
-## SRC049 主選單與結算列補美術
-| IMG | 檔案 | 用途 | 尺寸 | 槽位 |
-|---|---|---|---|---|
-| IMG103 | [meow_palm_IMG103_tally-count.webp](../assets/images/ui/meow_palm_IMG103_tally-count.webp) | 結算計數列深藍織紋金屬底板 | 656×148 alpha | `art.tally-count.file` |
-| IMG104 | [meow_palm_IMG104_tally-draws.webp](../assets/images/ui/meow_palm_IMG104_tally-draws.webp) | 結算獲得抽數紅漆金邊底板 | 656×88 alpha | `art.tally-draws.file` |
-| IMG105 | [meow_palm_IMG105_tally-carry.webp](../assets/images/ui/meow_palm_IMG105_tally-carry.webp) | 結算保留分數深藍金邊底板 | 656×88 alpha | `art.tally-carry.file` |
-主選單補藍色速度線延伸到頂端。保留 Claude 已接入之 R2 140×140 IMG008。

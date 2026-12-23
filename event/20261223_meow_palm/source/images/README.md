@@ -16,3 +16,4 @@
 - `meow_palm_SRC048_items`：三款好道具核准造型與各三視圖。
 - `meow_palm_SRC046_lady`：白色美女貓核定造型、T-pose、動作及台座。
 - `meow_palm_SRC047_mouse`：銀灰老鼠核定造型、T-pose、表情。
+- `meow_palm_SRC049_menu_result`：主選單頂端延伸及結算五列深藍織紋／紅金底板、來源與三尺寸實際試接。
