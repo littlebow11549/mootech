@@ -1,0 +1,54 @@
+// Every tunable number for the prototype lives here.
+export const CONFIG = {
+  storageKey: 'meow-palm:sim2',
+  wallet: { startCoins: 0, creditPerCoin: 1, creditPerRound: 1, packs: [{ id: 'p1', coins: 1 }, { id: 'p5', coins: 5 }, { id: 'p12', coins: 12 }], simDelayMs: 350, timeoutMs: 8000 },
+  round: { seconds: 60, pointsPerDraw: 10, minScore: 0 },
+  score: { wood: 1, gold: 10, rat: -3 },
+  mp: { max: 100, wood: 5, gold: 15, comboStep: 0.1, comboCap: 10, comboWindow: 2.0 },
+  strike: { contact: { near: 0.09, mid: 0.12, far: 0.15 }, recover: 0.2, cooldown: 0.14 },
+  // Seconds from the cast. wave: one palm in a cone; beam: sweeps the fullest row; flurry: every crate on stage.
+  skills: [
+    { id: 'wave', cost: 20, freeze: 0.9, impact: 0.4, halfAngle: 15 },
+    { id: 'beam', cost: 50, freeze: 1.3, impact: 0.3, sweep: 0.7 },
+    { id: 'flurry', cost: 100, freeze: 2.0, impact: 0.35, sweep: 1.3 }
+  ],
+  // Horizontal drag, same numbers as event/20261222_porters_surprise: radians per canvas width,
+  // follow rates per second, release coast and per-pointer drag thresholds.
+  drag: { radPerWidth: 2, limit: 0.92, followDrag: 76, followFree: 25, velocityMs: 34, velocityMax: 4, coast: 0.052, coastDecayMs: 38, touchPx: 4, mousePx: 8, keyStep: 0.09 },
+  // Metres, Y up, camera looks down -Z at yaw 0; positive yaw turns right. Pitch never changes.
+  camera: { height: 1.55, pitch: -12, fov: 65, near: 0.2, far: 160 },
+  crosshair: { x: 0.5, y: 0.43 },
+  bands: {
+    near: { r: 3, y: 0.62, size: 0.8, yaws: [-42, -25, -8, 8, 25, 42] },
+    mid: { r: 5.6, y: 1.05, size: 0.85, yaws: [-46, -28, -10, 10, 28, 46] },
+    far: { r: 10, y: 1.85, size: 1.05, yaws: [-50, -39, -17, -5, 17, 39, 50] }
+  },
+  minHitPx: 44,
+  phases: [
+    { until: 10, every: 1.1, max: 3, life: 3.4, bands: ['near', 'mid'], gold: 0, rider: 0 },
+    { until: 25, every: 0.9, max: 4, life: 3.0, bands: ['near', 'mid'], gold: 0.12, rider: 0.2 },
+    { until: 40, every: 0.8, max: 5, life: 2.8, bands: ['near', 'mid', 'far'], gold: 0.12, rider: 0.2 },
+    { until: 50, every: 0.6, max: 6, life: 2.3, bands: ['near', 'mid', 'far'], gold: 0.13, rider: 0.18 },
+    { until: 60, every: 0.42, max: 8, life: 2.0, bands: ['near', 'mid', 'far'], gold: 0.2, rider: 0.15 }
+  ],
+  // Share of spawns placed near the current view, because portrait shows only about 33 degrees.
+  spawnNearView: { share: 0.65, within: 24 },
+  // Replayable placeholder results, one after another. Official odds are undecided and must come from the server.
+  draw: { testSequence: ['empty', 'bronze', 'silver', 'gold'], credit: { bronze: 1, silver: 2, gold: 3 } },
+  // Names the rig must expose; left is this game's role, right is the node or morph name inside the GLB.
+  character: {
+    glb: null,
+    bones: { jaw: 'jaw', head: 'head', upperArmL: 'upperArm_L', upperArmR: 'upperArm_R', handL: 'hand_L', handR: 'hand_R', palmL: 'palm_L', palmR: 'palm_R' },
+    mouth: { mouthClose: 'mouthClose', jawOpen: 'jawOpen', mouthWide: 'mouthWide', mouthRound: 'mouthRound' },
+    clips: { idle: 'idle', say: 'say', strike: 'strike' }
+  },
+  // glb: null draws the greybox. Set a path (relative to index.html) once the authored scene lands.
+  stages: [
+    { id: 'street', glb: null },
+    { id: 'gym', glb: null },
+    { id: 'forest', glb: null }
+  ],
+  // Shared models, same rule: null keeps the greybox. Origins are listed in docs/STAGE_CONTRACT.md.
+  props: { wood: null, gold: null, rat: null, pawL: null, pawR: null },
+  load: { tries: 2, timeoutMs: 20000 }
+};

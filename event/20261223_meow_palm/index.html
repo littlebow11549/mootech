@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Meow Fu Master</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-screen="coin">
+<main id="stage" class="mp-stage">
+  <canvas id="view" class="mp-view" tabindex="0" data-i18n-aria="aria.view"></canvas>
+
+  <div id="hud" class="mp-hud" hidden>
+    <div class="mp-top" id="hudTop">
+      <i class="mp-face" data-art="portrait" aria-hidden="true"></i>
+      <div class="mp-score"><small data-i18n="hud.score"></small><b id="score">0</b></div>
+      <div class="mp-time" id="hudTime" role="timer"><b id="time">01:00</b></div>
+      <div class="mp-combo" id="hudCombo"><b id="combo">0</b><small data-i18n="hud.combo"></small></div>
+      <button id="btnPause" class="mp-pause" type="button" data-i18n-aria="pause.button"><i></i><i></i></button>
+    </div>
+    <div id="cross" class="mp-cross" aria-hidden="true"></div>
+    <div id="edgeL" class="mp-edge mp-edge-l" hidden></div>
+    <div id="edgeR" class="mp-edge mp-edge-r" hidden></div>
+    <div class="mp-bottom" id="hudBottom">
+      <div class="mp-skills" id="skills"></div>
+      <div class="mp-mp" id="mpBar" role="progressbar" aria-label="MP" aria-valuemin="0" aria-valuemax="100"><span id="mpText">MP 0/100</span><div><i id="mpFill"></i></div></div>
+    </div>
+  </div>
+  <div id="pops" class="mp-pops" aria-hidden="true"></div>
+
+  <section id="coinScreen" class="mp-cabinet">
+    <header class="mp-marquee"><h1 data-i18n="title"></h1></header>
+    <div class="mp-keyart" id="keyart" data-art="keyart" aria-hidden="true"></div>
+    <div class="mp-wallet" data-wallet></div>
+    <div class="mp-deck">
+      <p id="coinNotice" class="mp-notice" role="status"></p>
+      <div class="mp-machine">
+        <div id="slot" class="mp-slot"><span data-i18n="coin.insert"></span><i></i></div>
+        <button id="coin" class="mp-coin" type="button" data-i18n-aria="coin.aria">M</button>
+      </div>
+      <button id="hubBack" class="mp-link" type="button" hidden data-i18n="coin.hub"></button>
+    </div>
+  </section>
+
+  <section id="selectScreen" class="mp-cabinet" hidden>
+    <header class="mp-marquee"><h2 data-i18n="select.title"></h2></header>
+    <div class="mp-wallet" data-wallet></div>
+    <div class="mp-carousel" id="carousel" tabindex="0" role="group" data-i18n-aria="select.title">
+      <div class="mp-window"><div class="mp-track" id="track"></div></div>
+      <button id="prev" class="mp-arrow mp-arrow-l" type="button" data-i18n-aria="select.prev"></button>
+      <button id="next" class="mp-arrow mp-arrow-r" type="button" data-i18n-aria="select.next"></button>
+      <strong id="stageName" class="mp-plate" aria-live="polite"></strong>
+    </div>
+    <div class="mp-thumbs" id="thumbs"></div>
+    <div class="mp-deck">
+      <p id="selectNotice" class="mp-notice" role="status"></p>
+      <button id="start" class="mp-start" type="button"><b data-i18n="select.start"></b><small>1 CREDIT</small></button>
+    </div>
+  </section>
+
+  <section id="shop" class="mp-sheet" role="dialog" aria-modal="true" aria-labelledby="shopTitle" hidden>
+    <div class="mp-panel">
+      <h2 id="shopTitle"></h2>
+      <div id="shopBuy"><p data-i18n="shop.test"></p><div class="mp-packs" id="packs"></div><h3 data-i18n="badges.title"></h3></div>
+      <div id="badges"></div>
+      <p id="shopNotice" class="mp-notice" role="status"></p>
+      <button id="shopClose" class="mp-link" type="button" data-i18n="shop.close"></button>
+    </div>
+  </section>
+
+  <section id="paused" class="mp-sheet" hidden><div class="mp-panel">
+    <h2 data-i18n="pause.title"></h2>
+    <button id="resume" class="mp-main" type="button" data-i18n="pause.resume"></button>
+  </div></section>
+
+  <section id="draw" class="mp-sheet" hidden><div class="mp-panel">
+    <h2 data-i18n="draw.title"></h2>
+    <p data-i18n="draw.test"></p>
+    <div id="prize" class="mp-prize" data-art="prize" data-result="closed"><i></i></div>
+    <p id="drawNotice" class="mp-notice" role="status"></p>
+    <button id="drawMain" class="mp-main" type="button"></button>
+    <button id="drawKeep" class="mp-link" type="button" hidden data-i18n="draw.keep"></button>
+    <p id="drawLeft"></p>
+  </div></section>
+
+  <section id="result" class="mp-sheet" hidden><div class="mp-panel">
+    <h2 data-i18n="result.title"></h2>
+    <div class="mp-final" id="finalScore">0</div>
+    <dl class="mp-lines">
+      <div><dt data-i18n="result.wood"></dt><dd id="rWood">0</dd></div>
+      <div><dt data-i18n="result.gold"></dt><dd id="rGold">0</dd></div>
+      <div><dt data-i18n="result.rat"></dt><dd id="rRat">0</dd></div>
+      <div><dt data-i18n="result.draws"></dt><dd id="rDraws">–</dd></div>
+      <div><dt data-i18n="result.carry"></dt><dd id="rCarry">–</dd></div>
+    </dl>
+    <p id="resultNotice" class="mp-notice" role="status"></p>
+    <button id="toDraw" class="mp-main" type="button" hidden></button>
+    <button id="again" class="mp-main" type="button" disabled></button>
+  </div></section>
+</main>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
