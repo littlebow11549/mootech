@@ -52,7 +52,7 @@
 | SFX018 | [porters_surprise_SFX018_win.wav](../assets/sounds/porters_surprise_SFX018_win.wav) | 全開獲獎（內嵌原音試聽） | 3.132 秒 | 音訊依音量配置；不得削波 · wav | `sounds.cue_win` |
 | SFX019 | [porters_surprise_SFX019_solo.wav](../assets/sounds/porters_surprise_SFX019_solo.wav) | 單開與挖寶獲獎（內嵌原音試聽） | 1.44 秒 | 音訊依音量配置；不得削波 · wav | `sounds.cue_solo` |
 | SFX020 | [porters_surprise_SFX020_back.wav](../assets/sounds/porters_surprise_SFX020_back.wav) | 返回庭院（內嵌原音試聽） | 0.332 秒 | 音訊依音量配置；不得削波 · wav | `sounds.cue_back` |
-| SFX021 | [porters_surprise_SFX021_aim.wav](../assets/sounds/porters_surprise_SFX021_aim.wav) | 庭園點地與行走腳步（使用者提供 滑鼠點擊位置.wav） | 0.267 秒 | 音訊依音量配置；不得削波 · wav | `sounds.aim`、`sounds.step`、`20261223_meow_palm:sounds.step.files.0` |
+| SFX021 | [porters_surprise_SFX021_aim.wav](../assets/sounds/porters_surprise_SFX021_aim.wav) | 庭園點地與行走腳步（使用者提供 滑鼠點擊位置.wav） | 0.267 秒 | 音訊依音量配置；不得削波 · wav | `sounds.aim`、`sounds.step`、`20261223_meow_palm:sounds.step.files.0`、`20261223_meow_palm:sounds.jelly.files.0` |
 | SFX022 | [porters_surprise_SFX022_found.wav](../assets/sounds/porters_surprise_SFX022_found.wav) | 作弊面板試開與測試挖寶（找到寶.wav） | 3.003 秒 | 音訊依音量配置；不得削波 · wav | `sounds.testFound` |
 | SFX023 | [porters_surprise_SFX023_button3026.wav](../assets/sounds/porters_surprise_SFX023_button3026.wav) | 一般庭園挖寶（button3026） | 2.194 秒 | 音訊依音量配置；不得削波 · wav | `sounds.found` |
 

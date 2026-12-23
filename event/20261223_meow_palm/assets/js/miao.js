@@ -182,13 +182,29 @@ export function director34(file, f, root) {
     a.time=Math.min(a.getClip().duration-1e-5,Math.max(0,time));
   }
   // The flying kick is the authored sweep taken off the ground: a leap carries it forward and the leg it stands on is drawn up.
-  const limb = {}; for (const [k,n] of Object.entries({thighL:'thighL',thighR:'thighR',shinL:'shinL',shinR:'shinR',footL:'footL',armL:'upper_armL',armR:'upper_armR',spine:'spine',chest:'chest'})) limb[k]=model.getObjectByName(n);
+  const limb = {}; for (const [k,n] of Object.entries({thighL:'thighL',thighR:'thighR',shinL:'shinL',shinR:'shinR',footL:'footL',armL:'upper_armL',armR:'upper_armR',spine:'spine',chest:'chest',neck:'neck',head:'head',clavicleL:'clavicleL',clavicleR:'clavicleR',earL:'earL',earR:'earR',tail1:'tail_01',tail2:'tail_02',tail3:'tail_03'})) limb[k]=model.getObjectByName(n);
   const posed=Object.values(limb).filter(Boolean).map(b=>[b,b.quaternion.clone()]);
   const bend=(b,angle,x,y,z)=>{ if(b&&angle) curl(b,angle,x,y,z); };
   // The shoulder of the hand that strikes turns in, and its arm goes out past the body where the camera sees it.
   function jab(shot) {
     if (!shot) return; const way=side==='L'?1:-1;
     bend(limb.spine,-way*.5*shot,0,1,0); bend(limb.spine,.16*shot,1,0,0); bend(side==='L'?limb.armL:limb.armR,way*.95*shot,0,1,0);
+  }
+  // Standing still: breathing as in the first-person view, weight from side to side, tail, a twitch of an ear and a glance now and then.
+  let restK=0, still=0;
+  const breath=t=>{const u=(t/f.breath.seconds)%1,i=f.breath.inhale;return .5-.5*Math.cos(Math.PI*(u<i?u/i:1+(u-i)/(1-i)));};
+  const glance=(t,from,hold,rise=.5)=>smooth((t-from)/rise)*(1-smooth((t-from-rise-hold)/rise));
+  const flick=(t,every,at)=>{const u=t%every-at;return u>0&&u<.42?Math.sin(u/.42*Math.PI*2)**2:0;};
+  function stand(k) {
+    const a=f.rest,t=clock,b=breath(t),shift=Math.sin(t*.92)*a.sway*k;
+    model.scale.set(f.scale*(1+a.swell*.4*b*k),f.scale*(1+a.swell*b*k),f.scale*(1+a.swell*.7*b*k));
+    if (k<.002) return;
+    bend(limb.spine,shift,0,0,1); bend(limb.chest,-a.chest*(b-.3)*k,1,0,0); bend(limb.chest,-shift*.6,0,0,1);
+    for (const [n,way] of [['L',1],['R',-1]]) { bend(limb['clavicle'+n],way*a.arms*.6*b*k,0,0,1); bend(limb['arm'+n],way*a.arms*b*k,0,0,1); }
+    const u=still<a.look[0]?0:(still-a.look[0])%a.look[1], look=(glance(u,0,.9)-glance(u,3.1,1.1))*a.turn*k;
+    bend(limb.neck,look*.4,0,1,0); bend(limb.head,look*.6,0,1,0); bend(limb.head,a.chest*.6*(b-.3)*k-Math.abs(look)*.12,1,0,0); bend(limb.head,-shift*.5-look*.16,0,0,1);
+    [limb.tail1,limb.tail2,limb.tail3].forEach((x,n)=>bend(x,Math.sin(t*1.9-n*.75)*a.tail*(.7+n*.25)*k,0,0,1));
+    bend(limb.earL,-a.ear*flick(t,5.3,1.4)*k,0,0,1); bend(limb.earR,a.ear*flick(t,6.7,4.1)*k,0,0,1);
   }
   function leap(calm) {
     model.rotation.set(0,0,0);
@@ -232,13 +248,14 @@ export function director34(file, f, root) {
     }
     // Travel and sweep already include tail follow-through in the GLB.
     const free=(1-running)*(1-sweep);
-    const sway=calm?0:Math.sin(clock*2.7)*.16;
+    const sway=calm?0:Math.sin(clock*2.7)*.16*(1-restK);
     curl(tail,(.24+sway)*free,0,1,0);
     curl(tail,.24*free,1,0,0);
     curl(tip,(.32-.56*sway)*free,0,1,0);
     root.position.set(x,ground,z);
     root.rotation.y=Math.PI-heading;
     settle(sweep);
+    const idle=!calm&&v<=.4&&aimT<=0&&kickT>1.3; still=idle?still+dt:0; restK+=((idle?1:0)-restK)*ease(dt,idle?3.5:16); stand(restK);
     jab(shot);
     leap(calm);
     contactShadows();

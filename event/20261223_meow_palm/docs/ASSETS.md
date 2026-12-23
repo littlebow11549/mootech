@@ -269,3 +269,4 @@
 | 槽位 | 所屬素材 |
 |---|---|
 | `sounds.step.files.0` | `../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav` |
+| `sounds.jelly.files.0` | `../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav` |

@@ -9,6 +9,8 @@ export const CONFIG = {
   // Hits in a row without a miss: [hits, times the MP of a crate] and [hits, extra loops of the flurry, 1.5 s each]. A palm that
   // breaks nothing, or a mouse, starts the count again.
   mp: { max: 100, wood: 5, gold: 10 }, combo: { mp: [[0, 1], [5, 1.25], [15, 1.5], [30, 2]], flurry: [[0, 0], [15, 1], [30, 2]], loop: 1.5 },
+  // First-person paws at rest: one breath in seconds, the share spent breathing in, then metres and radians at full breath.
+  breath: { seconds: 3.4, inhale: 0.42, rise: 0.03, out: 0.009, reach: 0.018, tilt: 0.07 },
   // The basic attack: one palm to the crosshair per tap. range in metres, cooldown between two shots, contact: seconds of flight to each row, beyond: seconds more for every metre past the last.
   strike: { range: 60, cooldown: 0.24, contact: { near: 0.15, mid: 0.18, far: 0.215 }, beyond: 0.009, recover: 0.2 },
   // Seconds from the cast. basic: fired through `strike`; beam: a blade leaves at `leave` and cuts the fullest row when it gets there; flurry: every crate on stage, and rain: the ones that keep coming while it lasts.
@@ -44,7 +46,9 @@ export const CONFIG = {
   fighter: {
     glb: 'assets/3d/models/meow_palm_3D009_miao-v10.glb', scale: 1.15, hit: 17 / 30, lead: 0.2, aimHold: 0.55, stride: 4.2,
     bones: { thighL: 'thighL', thighR: 'thighR', shinL: 'shinL', shinR: 'shinR', footL: 'footL', upperArmL: 'upper_armL', upperArmR: 'upper_armR', spine: 'spine', tail: 'tail_01', socketL: 'palm_socketL', socketR: 'palm_socketR' },
-    clips: { idle: 'Miao_Idle', palmL: 'Miao_Palm_L', palmR: 'Miao_Palm_R' }
+    clips: { idle: 'Miao_Idle', palmL: 'Miao_Palm_L', palmR: 'Miao_Palm_R' },
+    // Added on top of the standing clip while the cat neither walks nor strikes; radians, except swell (share of its height). look: first glance after so many seconds, then every so many.
+    rest: { swell: 0.022, chest: 0.075, arms: 0.09, sway: 0.04, tail: 0.3, ear: 0.55, turn: 0.42, look: [2.2, 7.5] }
   },
   bands: {
     near: { r: 3, y: 0.62, size: 0.8, yaws: [-62, -37, -12, 12, 37, 62] },
@@ -229,6 +233,8 @@ export const CONFIG = {
     tap: { files: ['assets/sounds/meow_palm_SFX001_ui-tap.mp3'], gain: 0.8 },
     // Porter's own footstep, from that event.
     step: { files: ['../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav'], gain: 0.57 },
+    // One per jelly wobble; its own name keeps it apart from the footsteps.
+    jelly: { files: ['../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav'], gain: 0.57 },
     coin: { files: ['assets/sounds/meow_palm_SFX002_coin-in.mp3'], gain: 0.8 },
     count: { files: ['assets/sounds/meow_palm_SFX025_count-tick.wav'], gain: .75 },
     start: { files: ['assets/sounds/meow_palm_SFX026_round-go.wav'], gain: .75 },
