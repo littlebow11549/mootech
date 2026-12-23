@@ -511,6 +511,8 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 #coinScreen::before { content: none !important; }
 #coinScreen { isolation: isolate; }
 #coinScreen > .mp-keyart { background: transparent !important; }
+/* A short screen lifts the picture, so the row of buttons passes under the cat's mouth. */
+@media (max-height: 740px) { #coinScreen { background-position: center -36px !important; } }
 #coinScreen > .mp-wallet { background: transparent; }
 #coinScreen #hubBack:not([hidden]) {
   min-height: 44px; margin-block: -6px 6px; padding-block: 4px; transform: translateY(-12px);
