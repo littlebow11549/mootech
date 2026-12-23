@@ -7296,6 +7296,13 @@
       "path": "source/3d/meow_palm_SRC023_environments",
       "purpose": "MP-02 三場 SRC023 精修候選、核定圖與 V7 同站位比對、實戰錄影及八方向巡檢",
       "files": 13
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC024_courts",
+      "purpose": "MP-02 SRC024 三座場景、核定介面試接、練武場命中畫面與有聲錄影",
+      "files": 19
     }
   ],
   "cleanup": {
