@@ -11,7 +11,8 @@ export function createLedger(storage, cfg, now = () => Date.now(), random = Math
   const fresh = coins => ({ coins, credit: 0, carry: 0, rounds: 0, drawn: 0, dry: 0, pool: [], badges: [], claims: {}, open: null, streak: 0, tickets: 0, log: [] });
   let s;
   try { s = JSON.parse(storage.getItem(cfg.storageKey)); } catch (e) { s = null; }
-  if (!s || !Array.isArray(s.log)) s = fresh(cfg.wallet.startCoins); s.claims = s.claims || {}; s.dry = s.dry || 0; s.streak = s.streak || 0; s.tickets = s.tickets || 0;
+  // A ledger that was opened but never used gets the starting coins as well, so a raised startCoins reaches earlier visitors.
+  if (!s || !Array.isArray(s.log) || (!s.log.length && !s.coins && !s.credit)) s = fresh(cfg.wallet.startCoins); s.claims = s.claims || {}; s.dry = s.dry || 0; s.streak = s.streak || 0; s.tickets = s.tickets || 0;
   const save = () => { try { storage.setItem(cfg.storageKey, JSON.stringify(s)); } catch (e) { /* session only */ } };
   const find = (type, id) => s.log.find(e => e.type === type && e.id === id);
   const write = (type, id, data) => { const e = { type, id, at: now(), ...data }; s.log.push(e); if (s.log.length > cfg.history.keep) s.log.shift(); save(); return e; };
@@ -36,6 +37,12 @@ export function createLedger(storage, cfg, now = () => Date.now(), random = Math
       if (!pack) return { ok: false, reason: 'no-pack' };
       const before = s.coins; s.coins += pack.coins;
       return { ok: true, ...write('buy', id, { pack: packId, before, after: s.coins }) };
+    },
+    // Gives the starting coins again to a player who has neither a coin nor a credit left. Badges, draws and records stay.
+    refill(id) {
+      const done = find('refill', id); if (done) return { ok: true, replay: true, ...done };
+      if (s.coins > 0 || s.credit > 0) return { ok: false, reason: 'not-empty' };
+      s.coins = cfg.wallet.startCoins; return { ok: true, ...write('refill', id, { before: 0, after: s.coins }) };
     },
     // Takes the orders the CMS shop left in its inbox, each one once, and returns how many coins came in.
     collect() {

@@ -1,7 +1,7 @@
 // Every tunable number for the prototype lives here.
 export const CONFIG = {
   storageKey: 'meow-palm:sim3',
-  wallet: { shop: 'cms', startCoins: 0, creditPerCoin: 1, creditPerRound: 1, packs: [{ id: 'p1', coins: 1 }, { id: 'p5', coins: 5 }, { id: 'p12', coins: 12 }], simDelayMs: 350, timeoutMs: 8000 },
+  wallet: { shop: 'cms', startCoins: 50, creditPerCoin: 1, creditPerRound: 1, packs: [{ id: 'p1', coins: 1 }, { id: 'p5', coins: 5 }, { id: 'p12', coins: 12 }], simDelayMs: 350, timeoutMs: 8000 },
   // keep: ledger entries held in the browser. The service that replaces the simulation keeps its own history.
   history: { prefix: 'MP-', keep: 1500 },
   round: { seconds: 60, countdown: 3, pointsPerDraw: 100, minScore: 0 },
