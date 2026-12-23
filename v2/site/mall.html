@@ -9,7 +9,7 @@
       (function () {
         var ua = navigator.userAgent || '';
         if (/iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|Opera Mini|IEMobile/i.test(ua)) {
-          var porter = new URLSearchParams(location.search).get('event') === 'mystery_box';
+          var porter = /^(porters_surprise|mystery_box)$/.test(new URLSearchParams(location.search).get('event'));
           location.replace('../site-mobile/' + (porter ? 'mall.html' : 'card-pack.html') + location.search + location.hash);
         }
       })();
@@ -226,6 +226,6 @@
     <script src="assets/js/data.js?v=porter21"></script>
     <script src="../../event/20261118_card_pack/assets/js/config.js?v=round50" data-mall-prize-source></script>
     <script src="assets/js/site.js?v=porter21"></script>
-  <script defer src="../../event/shared/mall-products.js?v=round50" data-selector-class="grid grid-cols-2 sm:grid-cols-4 gap-2" data-button-class="min-h-11 w-full rounded-full border border-border-soft bg-surface px-3 py-2 text-sm font-semibold leading-tight text-text-3 transition-[filter] duration-150 hover:brightness-110 [&.is-active]:border-transparent [&.is-active]:bg-[image:var(--g-primary)] [&.is-active]:text-on-primary"></script>
+  <script defer src="../../event/shared/mall-products.js?v=porter-name" data-selector-class="grid grid-cols-2 sm:grid-cols-4 gap-2" data-button-class="min-h-11 w-full rounded-full border border-border-soft bg-surface px-3 py-2 text-sm font-semibold leading-tight text-text-3 transition-[filter] duration-150 hover:brightness-110 [&.is-active]:border-transparent [&.is-active]:bg-[image:var(--g-primary)] [&.is-active]:text-on-primary"></script>
 </body>
 </html>

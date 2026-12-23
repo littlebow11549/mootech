@@ -5799,10 +5799,10 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D005",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D005_tile.jpg",
+      "path": "assets/3d/porter/porters_surprise_3D005_tile.jpg",
       "purpose": "庭院碎瓷地坪",
       "bytes": 2498864,
       "sha256": "1dfcf8a708980c90f17ad7303176b3b8df820a7ee68ca0aad24a976e79f7615a",
@@ -5814,286 +5814,240 @@
       "transparency": "不透明"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D006",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D006_garden-0cbb0db96c598fbc.bin",
+      "path": "assets/3d/porter/porters_surprise_3D006_garden-0cbb0db96c598fbc.bin",
       "purpose": "即時 3D 庭院 分片 1",
       "bytes": 2097152,
       "sha256": "0cbb0db96c598fbc0afa694bde5b07d823f1e7ca45c23258e09156764bbc8c7e",
-      "slots": [
-        "garden.0"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D007",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D007_garden-7eefe4af993813ac.bin",
+      "path": "assets/3d/porter/porters_surprise_3D007_garden-7eefe4af993813ac.bin",
       "purpose": "即時 3D 庭院 分片 2",
       "bytes": 2097152,
       "sha256": "7eefe4af993813acf605ff82e613fd3e76d2ba1843902aef1545b4b748845b31",
-      "slots": [
-        "garden.1"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D008",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D008_garden-6839f02decc73dff.bin",
+      "path": "assets/3d/porter/porters_surprise_3D008_garden-6839f02decc73dff.bin",
       "purpose": "即時 3D 庭院 分片 3",
       "bytes": 2097152,
       "sha256": "6839f02decc73dff9f124f5c73624ebf612c3bd7dcf22875be794069aaecea0d",
-      "slots": [
-        "garden.2"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D009",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D009_garden-30a4d17e736f1736.bin",
+      "path": "assets/3d/porter/porters_surprise_3D009_garden-30a4d17e736f1736.bin",
       "purpose": "即時 3D 庭院 分片 4",
       "bytes": 2097152,
       "sha256": "30a4d17e736f17363625161dd45e0287663502cddedb63200ade7b87b9aff225",
-      "slots": [
-        "garden.3"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D010",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D010_garden-f9aeb4720d1eb0cb.bin",
+      "path": "assets/3d/porter/porters_surprise_3D010_garden-f9aeb4720d1eb0cb.bin",
       "purpose": "即時 3D 庭院 分片 5",
       "bytes": 2097152,
       "sha256": "f9aeb4720d1eb0cb3d71674bfdf8a5f8b8dbb5cb34d27c364ed3324d905b8a4f",
-      "slots": [
-        "garden.4"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D011",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D011_garden-d7766b8394e74225.bin",
+      "path": "assets/3d/porter/porters_surprise_3D011_garden-d7766b8394e74225.bin",
       "purpose": "即時 3D 庭院 分片 6",
       "bytes": 2097152,
       "sha256": "d7766b8394e742253b9049a13c04e82014f92bd6157dce65e7861a81d79c96d6",
-      "slots": [
-        "garden.5"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D012",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D012_garden-8521b0fb9205f7b7.bin",
+      "path": "assets/3d/porter/porters_surprise_3D012_garden-8521b0fb9205f7b7.bin",
       "purpose": "即時 3D 庭院 分片 7",
       "bytes": 2097152,
       "sha256": "8521b0fb9205f7b7947156aaef40646a0db91a936ce0e3e3070f1b755784ca77",
-      "slots": [
-        "garden.6"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D013",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D013_garden-d5d75a278abd299c.bin",
+      "path": "assets/3d/porter/porters_surprise_3D013_garden-d5d75a278abd299c.bin",
       "purpose": "即時 3D 庭院 分片 8",
       "bytes": 2097152,
       "sha256": "d5d75a278abd299ca72d9e9e46fabcf9b0737e02ba226083fee69ef2824a246b",
-      "slots": [
-        "garden.7"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D014",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D014_garden-19265e14ef35dc5f.bin",
+      "path": "assets/3d/porter/porters_surprise_3D014_garden-19265e14ef35dc5f.bin",
       "purpose": "即時 3D 庭院 分片 9",
       "bytes": 2097152,
       "sha256": "19265e14ef35dc5f5791e54722684699b8b09816be174e2e142e2d2e15f6a1f7",
-      "slots": [
-        "garden.8"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D015",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D015_garden-1a15cd19b96a5072.bin",
+      "path": "assets/3d/porter/porters_surprise_3D015_garden-1a15cd19b96a5072.bin",
       "purpose": "即時 3D 庭院 分片 10",
       "bytes": 2097152,
       "sha256": "1a15cd19b96a507244cf01a8966c493b9baf3b63d4149ba64c5be3c80fffd51e",
-      "slots": [
-        "garden.9"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D016",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D016_garden-b64c304a4e0d4de9.bin",
+      "path": "assets/3d/porter/porters_surprise_3D016_garden-b64c304a4e0d4de9.bin",
       "purpose": "即時 3D 庭院 分片 11",
       "bytes": 2097152,
       "sha256": "b64c304a4e0d4de9891acf185a2f0193f771864e7d0bf6343496a3aecd20a6b2",
-      "slots": [
-        "garden.10"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D017",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D017_garden-fda8dfe0de0fcb05.bin",
+      "path": "assets/3d/porter/porters_surprise_3D017_garden-fda8dfe0de0fcb05.bin",
       "purpose": "即時 3D 庭院 分片 12",
       "bytes": 2097152,
       "sha256": "fda8dfe0de0fcb05ef4f6100d057f584910be2bae3387f8e66f3d1f765c91704",
-      "slots": [
-        "garden.11"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D018",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D018_garden-af9b4e67b1041936.bin",
+      "path": "assets/3d/porter/porters_surprise_3D018_garden-af9b4e67b1041936.bin",
       "purpose": "即時 3D 庭院 分片 13",
       "bytes": 584982,
       "sha256": "af9b4e67b10419363ae83665afde770dc26c5984cf08b7a624a7c6fdab7fd4c6",
-      "slots": [
-        "garden.12"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D019",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D019_dog-40f22167bb77e3a2.bin",
+      "path": "assets/3d/porter/porters_surprise_3D019_dog-40f22167bb77e3a2.bin",
       "purpose": "核准 T 字 GLB 分片 1",
       "bytes": 2097152,
       "sha256": "40f22167bb77e3a2f52004b64404cb0b2cd4dc913aac4875513b40584f8102af",
-      "slots": [
-        "dog.0"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D020",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D020_dog-51fddb0d354a546f.bin",
+      "path": "assets/3d/porter/porters_surprise_3D020_dog-51fddb0d354a546f.bin",
       "purpose": "核准 T 字 GLB 分片 2",
       "bytes": 2097152,
       "sha256": "51fddb0d354a546ffdabcc365b1789f17825cd5b94cc3c4de23803da82ada7e4",
-      "slots": [
-        "dog.1"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D021",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D021_dog-5301ec1e26511c81.bin",
+      "path": "assets/3d/porter/porters_surprise_3D021_dog-5301ec1e26511c81.bin",
       "purpose": "核准 T 字 GLB 分片 3",
       "bytes": 2097152,
       "sha256": "5301ec1e26511c81f647373b40fb7b89fbde66b72841f1234052e17765df205c",
-      "slots": [
-        "dog.2"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D022",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D022_dog-25d8cd622951161e.bin",
+      "path": "assets/3d/porter/porters_surprise_3D022_dog-25d8cd622951161e.bin",
       "purpose": "核准 T 字 GLB 分片 4",
       "bytes": 2097152,
       "sha256": "25d8cd622951161e54ee1a5969832649f6a08629f4a21136ab66223c81b84744",
-      "slots": [
-        "dog.3"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D023",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D023_dog-f5f82de10f81195a.bin",
+      "path": "assets/3d/porter/porters_surprise_3D023_dog-f5f82de10f81195a.bin",
       "purpose": "核准 T 字 GLB 分片 5",
       "bytes": 2097152,
       "sha256": "f5f82de10f81195ac5c1253d59a5265aa59ae855c2385f0fdbb71804fedf4446",
-      "slots": [
-        "dog.4"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D024",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D024_dog-acba4b48f3319146.bin",
+      "path": "assets/3d/porter/porters_surprise_3D024_dog-acba4b48f3319146.bin",
       "purpose": "核准 T 字 GLB 分片 6",
       "bytes": 2097152,
       "sha256": "acba4b48f33191464c3d05afe87bb306f919be5139d167df73071281dd2e1f5d",
-      "slots": [
-        "dog.5"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D025",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D025_dog-8c458d306bb56fce.bin",
+      "path": "assets/3d/porter/porters_surprise_3D025_dog-8c458d306bb56fce.bin",
       "purpose": "核准 T 字 GLB 分片 7",
       "bytes": 2097152,
       "sha256": "8c458d306bb56fcece6a3c559c468230ac2f068badbe9c2bf85bb1062187bdf2",
-      "slots": [
-        "dog.6"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D026",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D026_dog-548fb93075df41d2.bin",
+      "path": "assets/3d/porter/porters_surprise_3D026_dog-548fb93075df41d2.bin",
       "purpose": "核准 T 字 GLB 分片 8",
       "bytes": 2097152,
       "sha256": "548fb93075df41d29d338bf082f836871a28d4d3a88479c2a51823ab3513921b",
-      "slots": [
-        "dog.7"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D027",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D027_dog-cb5da876fbfedac0.bin",
+      "path": "assets/3d/porter/porters_surprise_3D027_dog-cb5da876fbfedac0.bin",
       "purpose": "核准 T 字 GLB 分片 9",
       "bytes": 2097152,
       "sha256": "cb5da876fbfedac05b2d39396f673f5f6954429c232f4dde5f85f50b5815a6ef",
-      "slots": [
-        "dog.8"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "3D028",
       "category": "3d",
-      "path": "assets/3d/porter/mystery_box_3D028_dog-de27e4b1340c1737.bin",
+      "path": "assets/3d/porter/porters_surprise_3D028_dog-de27e4b1340c1737.bin",
       "purpose": "核准 T 字 GLB 分片 10",
       "bytes": 1466972,
       "sha256": "de27e4b1340c17379783a2e73ac4fb3f4ffb51aab5b878566daf73849d4081e5",
-      "slots": [
-        "dog.9"
-      ]
+      "slots": []
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG031",
       "category": "images",
-      "path": "assets/3d/porter/mystery_box_IMG031_title.png",
+      "path": "assets/3d/porter/porters_surprise_IMG031_title.png",
       "purpose": "紅橘英文遊戲標題",
       "bytes": 1718062,
       "sha256": "09bd634591b2ba343f33000fdc8a0ad537758d4d84efdca0d286e8ba4efed8ad",
@@ -6105,10 +6059,10 @@
       "transparency": "保留 alpha"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG032",
       "category": "images",
-      "path": "assets/images/share/mystery_box_IMG032_porter-garden.webp",
+      "path": "assets/images/share/porters_surprise_IMG032_porter-garden.webp",
       "purpose": "波特庭院活動卡及桌面活動主視覺",
       "bytes": 208890,
       "sha256": "bcfb9bec3d7e451474b610b897fd8bff6fc68b7c1e46a3b1dd3e9ba57ad82a79",
@@ -6120,10 +6074,10 @@
       "transparency": "不透明"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG033",
       "category": "images",
-      "path": "assets/images/ui/mystery_box_IMG033_peek.webp",
+      "path": "assets/images/ui/porters_surprise_IMG033_peek.webp",
       "purpose": "玩法視窗小波特",
       "bytes": 34010,
       "sha256": "d8ac369f75bc10ae3156749a0f3993b6c312df343383e89943ef6b6be31e0414",
@@ -6135,10 +6089,10 @@
       "transparency": "保留 alpha"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG035",
       "category": "images",
-      "path": "assets/images/ui/mystery_box_IMG035_collectibles.webp",
+      "path": "assets/images/ui/porters_surprise_IMG035_collectibles.webp",
       "purpose": "九格透明獎品圖集",
       "bytes": 163176,
       "sha256": "95bb946fac245c3bae3fbe0e1e386f296e0720b80b3a4c133937c84ec82c8cbb",
@@ -6150,10 +6104,10 @@
       "transparency": "保留 alpha"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG036",
       "category": "images",
-      "path": "assets/images/ui/mystery_box_IMG036_title-zh.webp",
+      "path": "assets/images/ui/porters_surprise_IMG036_title-zh.webp",
       "purpose": "繁體中文標題",
       "bytes": 127100,
       "sha256": "4d20017d55f9ecfa122868cd97f3f87d61fbda469fcf21b652b7bf748c6daef3",
@@ -6165,10 +6119,10 @@
       "transparency": "保留 alpha"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG037",
       "category": "images",
-      "path": "assets/images/ui/mystery_box_IMG037_title-ko.webp",
+      "path": "assets/images/ui/porters_surprise_IMG037_title-ko.webp",
       "purpose": "韓文標題",
       "bytes": 125378,
       "sha256": "7a5ba605953dbf141bb6743ad5c1af96f8ed88897ac8d2156e4482ef12d8a060",
@@ -6180,10 +6134,10 @@
       "transparency": "保留 alpha"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG038",
       "category": "images",
-      "path": "assets/images/ui/mystery_box_IMG038_title-th.webp",
+      "path": "assets/images/ui/porters_surprise_IMG038_title-th.webp",
       "purpose": "泰文標題",
       "bytes": 147408,
       "sha256": "9a8f2dbfbbd8f9ecf73648dcd17d225a7934489bc1d7a254d698b8f2d856f649",
@@ -6195,10 +6149,10 @@
       "transparency": "保留 alpha"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX001",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX001_bark.wav",
+      "path": "assets/sounds/porters_surprise_SFX001_bark.wav",
       "purpose": "摸波特後的雙聲回應（使用者提供 xm4081.wav）",
       "bytes": 327246,
       "sha256": "52b13a58af65fc3d8c2eaf2543cf927b485835b3f18a9166e107f2955b538eba",
@@ -6208,10 +6162,10 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX010",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX010_tap.wav",
+      "path": "assets/sounds/porters_surprise_SFX010_tap.wav",
       "purpose": "按鍵與滑入（內嵌原音試聽）",
       "bytes": 19384,
       "sha256": "ed6055c95a6e1b676416c0b988118f0115834b6d16477f892f1a6898613da54d",
@@ -6221,10 +6175,10 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX011",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX011_pick.wav",
+      "path": "assets/sounds/porters_surprise_SFX011_pick.wav",
       "purpose": "選中泡泡（內嵌原音試聽）",
       "bytes": 34860,
       "sha256": "8766e8afa3ff72565c5ae487c94495e977691e68f489130b74fe2d0c25e76d69",
@@ -6234,10 +6188,10 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX012",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX012_begin.wav",
+      "path": "assets/sounds/porters_surprise_SFX012_begin.wav",
       "purpose": "開獎起拍（內嵌原音試聽）",
       "bytes": 61484,
       "sha256": "9f6d78a02738169ae9fe1c877f32fd8c6d1a87900b606b05783efa10ff488a26",
@@ -6247,10 +6201,10 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX013",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX013_lift.wav",
+      "path": "assets/sounds/porters_surprise_SFX013_lift.wav",
       "purpose": "泡泡上升（內嵌原音試聽）",
       "bytes": 174592,
       "sha256": "c584a0f7a55b6fce0c60ae1af9b82374f94c7a19891be22ffd4e83022b3d5502",
@@ -6260,10 +6214,10 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX014",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX014_orbit.wav",
+      "path": "assets/sounds/porters_surprise_SFX014_orbit.wav",
       "purpose": "七顆環繞（內嵌原音試聽）",
       "bytes": 239956,
       "sha256": "fd72cb74a978ccf70e5fc6438f6c7c397079c6a6c66edb3b5c4f9be0fd899dc8",
@@ -6273,10 +6227,10 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX015",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX015_settle.wav",
+      "path": "assets/sounds/porters_surprise_SFX015_settle.wav",
       "purpose": "排列定位（內嵌原音試聽）",
       "bytes": 175732,
       "sha256": "da4c6861ad9a0df4cf66f2feead9e46df003576c13f410316feab607eb8d9445",
@@ -6286,10 +6240,10 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX016",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX016_wind.wav",
+      "path": "assets/sounds/porters_surprise_SFX016_wind.wav",
       "purpose": "爆開前蓄力（內嵌原音試聽）",
       "bytes": 40084,
       "sha256": "4aae133884b4713dab522cee45c4e1d00e5a1defe1da2b041280ab21824327a1",
@@ -6299,10 +6253,10 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX017",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX017_pop.wav",
+      "path": "assets/sounds/porters_surprise_SFX017_pop.wav",
       "purpose": "泡泡爆開（內嵌原音試聽）",
       "bytes": 45704,
       "sha256": "92ea5fedbe2ead333035ec466d8d2da7ee5c6933e8344dd5dfa9c6b801b56516",
@@ -6312,10 +6266,10 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX018",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX018_win.wav",
+      "path": "assets/sounds/porters_surprise_SFX018_win.wav",
       "purpose": "全開獲獎（內嵌原音試聽）",
       "bytes": 400952,
       "sha256": "3eb0ae0ad6b14d69f3667b8692b650b32a135aac8f3fe8459d5ef04ccf91bf18",
@@ -6325,10 +6279,10 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX019",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX019_solo.wav",
+      "path": "assets/sounds/porters_surprise_SFX019_solo.wav",
       "purpose": "單開與挖寶獲獎（內嵌原音試聽）",
       "bytes": 184364,
       "sha256": "ab8ff5fb0bae638d908877cbd5b3cbf56404fc861e1e24bcd6a5a7bb6c4328d2",
@@ -6338,10 +6292,10 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX020",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX020_back.wav",
+      "path": "assets/sounds/porters_surprise_SFX020_back.wav",
       "purpose": "返回庭院（內嵌原音試聽）",
       "bytes": 42480,
       "sha256": "27fee7ab7f77d1d25d7ddf776aae5a55311913b23873daed876a4c6eca6636e3",
@@ -6351,10 +6305,10 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "BGM001",
       "category": "music",
-      "path": "assets/music/mystery_box_BGM001_pawprints.mp3",
+      "path": "assets/music/porters_surprise_BGM001_pawprints.mp3",
       "purpose": "庭園背景配樂 Pawprints in Starlight（Suno B 版）",
       "bytes": 2278268,
       "sha256": "2622fca98b49037006a8ffef3fd6d9668b2692f9ca8637da27a6398025c3a10b",
@@ -6364,23 +6318,24 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX021",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX021_aim.wav",
+      "path": "assets/sounds/porters_surprise_SFX021_aim.wav",
       "purpose": "庭園點地與行走腳步（使用者提供 滑鼠點擊位置.wav）",
       "bytes": 47128,
       "sha256": "1baa721d7e98ce0add76962caccb51b772bea6a75166c78a03e33a2ea68bb544",
       "durationSeconds": 0.267,
       "slots": [
-        "sounds.aim"
+        "sounds.aim",
+        "sounds.step"
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX022",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX022_found.wav",
+      "path": "assets/sounds/porters_surprise_SFX022_found.wav",
       "purpose": "作弊面板試開與測試挖寶（找到寶.wav）",
       "bytes": 264908,
       "sha256": "d8b9be1819e09cce5bb10dc335a3ff4167897c198197bddc5fe7eca419e75f29",
@@ -6390,10 +6345,10 @@
       ]
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG039",
       "category": "images",
-      "path": "assets/images/ui/mystery_box_IMG039_loader.webp",
+      "path": "assets/images/ui/porters_surprise_IMG039_loader.webp",
       "purpose": "讀取頁星星泡泡，遊戲原材質 12 格",
       "bytes": 228244,
       "sha256": "4c0e2ab82a0d94682e4223d081be643ce42cc19a2955334a30e1fe3caac5b1b2",
@@ -6405,10 +6360,10 @@
       "transparency": "保留 alpha"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG040",
       "category": "images",
-      "path": "assets/images/mall/mystery_box_IMG040_mall-single.webp",
+      "path": "assets/images/mall/porters_surprise_IMG040_mall-single.webp",
       "purpose": "商城方案 1 抽",
       "bytes": 112552,
       "sha256": "fa54cc8b005efcb2895c944285377be918be17918744db37211e0f73a84f635f",
@@ -6420,10 +6375,10 @@
       "transparency": "不透明"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG041",
       "category": "images",
-      "path": "assets/images/mall/mystery_box_IMG041_mall-ten.webp",
+      "path": "assets/images/mall/porters_surprise_IMG041_mall-ten.webp",
       "purpose": "商城方案 10 抽",
       "bytes": 119918,
       "sha256": "1058c2c58508bd1a9e364d5114ff276598766fbe1bd000c177deacc83862cc37",
@@ -6435,10 +6390,10 @@
       "transparency": "不透明"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG042",
       "category": "images",
-      "path": "assets/images/mall/mystery_box_IMG042_mall-value.webp",
+      "path": "assets/images/mall/porters_surprise_IMG042_mall-value.webp",
       "purpose": "商城方案 30 抽",
       "bytes": 117480,
       "sha256": "89a11831a14cdf1161e22e3d85cc32c5d69a5153a1ff63012ad6a98d6aa74e9d",
@@ -6450,10 +6405,10 @@
       "transparency": "不透明"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG043",
       "category": "images",
-      "path": "assets/images/mall/mystery_box_IMG043_mall-vip.webp",
+      "path": "assets/images/mall/porters_surprise_IMG043_mall-vip.webp",
       "purpose": "商城方案 50 抽",
       "bytes": 125372,
       "sha256": "35ee5e7bd87718f6e89c59fae3d367f9b28422100f945b60c733160f945064e1",
@@ -6465,115 +6420,115 @@
       "transparency": "不透明"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG044",
       "category": "images",
-      "path": "assets/images/icons/mystery_box_IMG044_stamp.webp",
+      "path": "assets/images/icons/porters_surprise_IMG044_stamp.webp",
       "purpose": "爪印章・挖寶",
       "bytes": 19700,
       "sha256": "9200fbdd3772bf21b324fed95cf8ac69c17c20d3bbdf466c64e229f057ec507c",
       "slots": [
-        "prize.stamp"
+        "defaultContent.prizes.0.icon"
       ],
       "width": 192,
       "height": 192,
       "transparency": "保留 alpha"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG045",
       "category": "images",
-      "path": "assets/images/icons/mystery_box_IMG045_diamond.webp",
+      "path": "assets/images/icons/porters_surprise_IMG045_diamond.webp",
       "purpose": "紫鑽・二獎",
       "bytes": 16960,
       "sha256": "96f9b82f5d19e8cac2c3083d2264fc765477fd4834826cfa459f8836530be893",
       "slots": [
-        "prize.diamond"
+        "defaultContent.prizes.1.icon"
       ],
       "width": 192,
       "height": 192,
       "transparency": "保留 alpha"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG046",
       "category": "images",
-      "path": "assets/images/icons/mystery_box_IMG046_gold-gift.webp",
+      "path": "assets/images/icons/porters_surprise_IMG046_gold-gift.webp",
       "purpose": "黃禮物・普獎",
       "bytes": 18414,
       "sha256": "140c67bd667d252bd69c6eb7ea4c436dc933ab939a915bb33f23cd85992304bd",
       "slots": [
-        "prize.gold-gift"
+        "defaultContent.prizes.2.icon"
       ],
       "width": 192,
       "height": 192,
       "transparency": "保留 alpha"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG047",
       "category": "images",
-      "path": "assets/images/icons/mystery_box_IMG047_ticket.webp",
+      "path": "assets/images/icons/porters_surprise_IMG047_ticket.webp",
       "purpose": "票券・大獎",
       "bytes": 19318,
       "sha256": "950a8dae999b84f386567550bd1d8086c8bacf7d3dbf8cb9ef0728d2e89a7853",
       "slots": [
-        "prize.ticket"
+        "defaultContent.prizes.3.icon"
       ],
       "width": 192,
       "height": 192,
       "transparency": "保留 alpha"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG048",
       "category": "images",
-      "path": "assets/images/icons/mystery_box_IMG048_heart.webp",
+      "path": "assets/images/icons/porters_surprise_IMG048_heart.webp",
       "purpose": "愛心・再抽一次",
       "bytes": 15642,
       "sha256": "9337bcfc429df4d8897483ba4f0e65dac239ad74914c4ed41ed702b4d57a3895",
       "slots": [
-        "prize.heart"
+        "defaultContent.prizes.4.icon"
       ],
       "width": 192,
       "height": 192,
       "transparency": "保留 alpha"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG049",
       "category": "images",
-      "path": "assets/images/icons/mystery_box_IMG049_coins.webp",
+      "path": "assets/images/icons/porters_surprise_IMG049_coins.webp",
       "purpose": "金幣・遊戲幣",
       "bytes": 19594,
       "sha256": "34c7ed49ef43c96672c6cb5c1cdbf3986e16495a10f08e8dfac21a9e13bf988d",
       "slots": [
-        "prize.coins"
+        "defaultContent.prizes.5.icon"
       ],
       "width": 192,
       "height": 192,
       "transparency": "保留 alpha"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "IMG050",
       "category": "images",
-      "path": "assets/images/icons/mystery_box_IMG050_green-gift.webp",
+      "path": "assets/images/icons/porters_surprise_IMG050_green-gift.webp",
       "purpose": "綠禮物・普獎",
       "bytes": 16600,
       "sha256": "d8b786c0c6a79798425329bf31998cab4d5aee13e96da8ada601ab98f05b3af5",
       "slots": [
-        "prize.green-gift"
+        "defaultContent.prizes.6.icon"
       ],
       "width": 192,
       "height": 192,
       "transparency": "保留 alpha"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "SFX023",
       "category": "sounds",
-      "path": "assets/sounds/mystery_box_SFX023_button3026.wav",
+      "path": "assets/sounds/porters_surprise_SFX023_button3026.wav",
       "purpose": "一般庭園挖寶（button3026）",
       "bytes": 193636,
       "sha256": "9dfa4ea9d691b3fe2b49b0540d97542ff50537d11ad24b2ecf3ca396e2389838",
@@ -7093,7 +7048,7 @@
       "purpose": "補充樹底中央金屬掛鉤，配合3–12禮物與既有鉤子座標；掛環與鉤心對位"
     },
     {
-      "event": "20261222_mystery_box",
+      "event": "20261222_porters_surprise",
       "id": "CODE006",
       "path": "index.html",
       "purpose": "即時庭院、七泡泡、風場、步行與尋寶試玩"
