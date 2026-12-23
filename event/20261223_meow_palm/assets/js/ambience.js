@@ -1,7 +1,7 @@
 // Moving light, water and dust of the authored stages, from source/3d/meow_palm_SRC017_arenas/ambience.js; the shaders are unchanged.
 // They look up nodes and materials by name, so use it only with those models. Call once per stage; the caller advances the
 // returned clock while that stage is shown, running and allowed to move.
-export function ambience(root,id){
+export function ambience(root,id,art=null,maps=null){
   const time={value:0};
   const gymFloor=`
     float t=pos14.z+.38*pos14.x;
@@ -89,7 +89,16 @@ export function ambience(root,id){
     }
     const [v24,f24]=id==='gym'?light24(name,mat):finish23(id,name,mat);
     if(id==='gym'&&frag===gymFloor)frag='';
-    vertex+=v24;frag+=f24;
+    vertex+=v24;
+    let surface;
+    if(art){
+      const [v29,f29]=art.light29(id,name,mat);
+      const [v31,f31]=art.finish31(id,name,mat);
+      const [detail,relief]=art.relief31(id,name,mat,maps);
+      surface=detail;
+      vertex+=v29+v31;
+      frag+=(id==='gym' && (f29 || name==='Sunroom') ? '' : f24)+f29+f31+relief;
+    }else frag+=f24;
     if(!vertex&&!frag&&!falls)return;
     o.material=mat.clone();
     o.material.customProgramCacheKey=()=>id+name+mat.name;
@@ -97,7 +106,9 @@ export function ambience(root,id){
       s.uniforms.time14=time;
       const head='uniform float time14; varying vec3 pos14;\n';
       s.vertexShader=head+s.vertexShader.replace('#include <project_vertex>',vertex+'\npos14=(modelMatrix*vec4(transformed,1.)).xyz;\n#include <project_vertex>');
-      s.fragmentShader=head+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+frag);
+      if(surface) s.uniforms.surface31={value:surface};
+      const detailHead=(surface?'uniform sampler2D surface31;\n':'')+(art?.noise || '');
+      s.fragmentShader=head+detailHead+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+frag);
       if(falls)s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',water);
     };
   });

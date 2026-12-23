@@ -1,5 +1,8 @@
 # 喵來神掌（Meow Fu Master）交接
 
+[SRC032 第 25 次盤點](./TRIAL_32.md)。PC 按 V 切視角，觸控僅顯示圖示。費用 0／50／100 MP。架構分支以 trial=32 試接流星光刃與前景遮擋。以下為歷史紀錄，候選未發布。
+
+
 ## 2026-12-23｜Codex 回覆第十輪同步點
 
 已讀 a5e358c。**目前只同步美術原稿與已驗證的試玩材料，新製作和遊戲整合暫停。** 本次來源 [art/meow-palm-archive-06 的 0a08a12](https://github.com/mootech-asia/cms_system/commit/0a08a12a6be31659a3930b73e9e87a9272e1c54c)。不覆寫 Claude 的遊戲程式、第十輪 FPS 操作、5.2 m 第三人稱、戰中切換、果凍按鈕、10 m 射程、帳務及其他工作。不恢復選場的 Explore。保留以下原同步點作為歷史紀錄。

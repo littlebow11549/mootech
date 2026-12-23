@@ -1,0 +1,16 @@
+#gatePic[data-court] { background-size:cover;background-position:center 34% }
+#gatePic[data-court] .mp-pic { display:none }
+#gatePic[data-court=gym] { background-image:url('gym.webp') }
+#gatePic[data-court=street] { background-image:url('street.webp') }
+#gatePic[data-court=forest] { background-image:url('forest.webp') }
+#gatePic[data-court]::after { background:linear-gradient(#07142e36,#07142e05 25%,#0306172b 49%,#050a1caa) }
+#gate #gateKeys {
+  max-width:94%;padding:6px 10px;bottom:calc(161px + env(safe-area-inset-bottom,0px));
+  background:var(--blue29) padding-box,var(--steel29) border-box;
+  color:#fff3d3;border:2px solid transparent;font-size:clamp(11px,1.7dvh,14px);line-height:1.36;
+}
+@media(max-height:760px){
+  #gate[data-mode=ready] .mp-hex:has(~#gateKeys:not([hidden])){transform:translateY(-22px) scale(.78)}
+}
+#hud[data-court]~#pops .mp-pop:is(.is-wood,.is-gold)::before,
+#hud[data-court]~#pops .mp-pop:is(.is-wood,.is-gold)::after{content:none}

@@ -31,6 +31,7 @@ function createMusic(cfg, on){
 
 export function createAudio(cfg, store, { onPlay = null } = {}) {
   const music = createMusic(cfg, () => on), KEY = 'meow-palm:sound', bank = {}, turn = {}, lastAt = {}, live = new Set(); let ctx = null, out = null, on = store.getItem(KEY) !== '0', loading = null;
+  let duel = null;
   async function load() {
     const files = [...new Set(Object.values(cfg.sounds).flatMap(s => s.files))];
     await Promise.all(files.map(async f => { try { const r = await fetch(f); if (r.ok) bank[f] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { /* a missing sound stays silent */ } }));
@@ -50,7 +51,12 @@ export function createAudio(cfg, store, { onPlay = null } = {}) {
       if (!ctx || !on || ctx.state !== 'running' || !bank[file]) return;
       // Many crates can break in one frame; copies closer than 25 ms only add loudness.
       const at = ctx.currentTime + delay; if (at - (lastAt[name] ?? -1) < 0.025) return; lastAt[name] = at;
-      const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = bank[file]; src.playbackRate.value = rate; g.gain.value = level; src.connect(g).connect(out); live.add(src); src.onended = () => live.delete(src); src.start(at);
+      const src = ctx.createBufferSource(), g = ctx.createGain();
+      if (name === 'duelHit') {
+        if (duel) { duel.g.gain.setTargetAtTime(0, at, .004); duel.src.stop(at + .017); }
+        duel = { src, g };
+      }
+      src.buffer = bank[file]; src.playbackRate.value = rate; g.gain.value = level; src.connect(g).connect(out); live.add(src); src.onended = () => live.delete(src); src.start(at);
     },
     stopAll() { for (const s of live) try { s.stop(); } catch (e) { /* already ended */ } live.clear(); }
   };

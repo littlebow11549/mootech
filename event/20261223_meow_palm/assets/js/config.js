@@ -13,7 +13,7 @@ export const CONFIG = {
   // clock 'run' keeps the round clock going during the skill; without it the clock waits. cooldown is optional.
   skills: [
     { id: 'wave', cost: 0, basic: true },
-    { id: 'beam', cost: 0, freeze: 1.3, impact: 0.3, sweep: 0.7, clock: 'run' },
+    { id: 'beam', cost: 50, freeze: 1.3, impact: 0.3, sweep: 0.7 },
     { id: 'flurry', cost: 100, freeze: 2.0, impact: 0.35, sweep: 1.3 }
   ],
   // Finger drag: the view goes where the finger goes. radians per canvas width, follow rates per second, release coast
@@ -150,6 +150,7 @@ export const CONFIG = {
   trial: {
     hosts: ['127.0.0.1', 'localhost'], latest: '13',
     // Korean and Thai names and their wordmarks still need a native check; the published ones stay in English.
+    '32': { courts32: true },
     '09': { title: { ko: 'source/images/meow_palm_SRC012_logo/title.ko.webp', th: 'source/images/meow_palm_SRC012_logo/title.th.webp' }, names: { ko: '냥냥펀치 마스터', th: 'เหมียวฝ่ามือเทพ' } },
     // The rewards and their prices are samples for looking at the vault, not decided ones.
     '13': { from: [{ dir: 'source/effects/meow_palm_SRC016_vault/', type: 'webp', cut: 'reward-', slots: ['reward-glove', 'reward-belt'] }],

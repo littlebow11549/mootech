@@ -24,6 +24,12 @@ const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.t
 const trial = chain.length ? chain.map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])] }), {}) : null;
 if (trial) { if (trial.names) rename('title', trial.names); if (trial.rewards && !cfg.rewards.list.length) cfg.rewards = trial.rewards; }
 
+// Only local preview sessions load files under source/.
+if (trial?.courts32) {
+  const { prepare } = await import('../../source/3d/meow_palm_SRC032_trial/preview.js');
+  cfg.preview32 = await prepare(cfg);
+}
+
 // First or third person: a choice kept for the next visit, used by the next stage entered.
 const VIEW = 'meow-palm:view', views = cfg.views.list; let seen = views.includes(store.getItem(VIEW)) ? store.getItem(VIEW) : cfg.views.start;
 function viewButtons(host) {
@@ -179,7 +185,7 @@ async function swapView() {
   catch (e) { console.warn('Meow Palm: the third-person view is not available', e); } finally { swapping = false; viewKey(); }
 }
 // The key names the view it leads to.
-const viewKey = () => { const to = seen === 'third' ? 'first' : 'third'; $('viewKey').textContent = t('mode.' + to); $('viewKey').dataset.to = to; };
+const viewKey = () => { const to = seen === 'third' ? 'first' : 'third'; $('viewKey').setAttribute('aria-label', t('mode.' + to)); $('viewKey').dataset.to = to; };
 $('viewKey').addEventListener('click', () => { swapView(); $('view').focus({ preventScroll: true }); });
 // --- the mouse. Captured: moving it moves the aim and the crosshair stays put. Not captured (refused, or before the first click):
 // the crosshair rides on the cursor and the view turns while it is near a side.
@@ -212,6 +218,7 @@ function look(dt, solids, held = false) {
 let now = { mode: 'load', id: cfg.stages[0].id, p: 0 }, visit = 0, retry = null, charging = false, count = 0;
 function gate(more) {
   const was = now; now = { ...now, ...more }; const { mode, id } = now, percent = Math.round(Math.min(1, Math.max(0, now.p || 0)) * 100), on = m => mode !== m;
+  if (cfg.preview32) $('gatePic').dataset.court = id;
   if (was.id !== id || !$('gatePic').firstChild) { $('gatePic').replaceChildren(card(id)); card.paint(); }
   $('gate').dataset.mode = mode; $('gateTitle').textContent = t('load.' + { load: 'title', failed: 'failed', ready: 'ready' }[mode], { stage: t('stage.' + id) });
   $('gateBar').hidden = $('gatePercent').hidden = on('load'); $('gateBar').setAttribute('aria-valuenow', percent); $('gateBar').firstChild.style.transform = `scaleX(${percent / 100})`; $('gatePercent').textContent = percent + '%';
@@ -450,7 +457,7 @@ if (dev) window.MeowPalm = {
 apply(); toCoin(); const pictures = art.refresh();
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
-  view = await createScene(canvas, cfg, { calm, onJab: () => audio.play('whoosh', { gain: 0.7, rate: 1.25 }) });
+  view = await createScene(canvas, cfg, { calm, onJab: heavy => cfg.preview32 ? audio.play('duelHit', { gain: heavy ? 1.18 : 1 }) : audio.play('whoosh', { gain: 0.7, rate: 1.25 }) });
   const picture = gone => { lost = gone; if (gone) { pause(); } else resize(); quitView(); if (screen === 'select') say('selectNotice', gone ? 'view.lost' : 'select.hint'); };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); picture(true); }); canvas.addEventListener('webglcontextrestored', () => picture(false));
   new ResizeObserver(resize).observe($('stage')); resize(); balances(); requestAnimationFrame(frame);

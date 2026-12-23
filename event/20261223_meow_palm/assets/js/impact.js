@@ -6,7 +6,7 @@ const { box } = GEO, ease = x => 1 - Math.pow(1 - x, 3), clamp = (x, a, b) => Ma
 // env: { files: { star, arc }, canvas, scene, camera, props, live, project, drop, size() -> { W, H, scale }, calm }. Null when a sheet cannot be read.
 // A ring of splinters leaves the actual striking paw visible through its centre.
 
-function finish25(mat,kind,matrices=null,heat=null){
+function finish25(mat,kind,matrices=null,heat=null,art=null){
   const gold=kind==='gold',steel=mat.name==='Steel rivets',base=mat.name==='Recessed oak';
   const dark=/Walnut|Bronze/.test(mat.name),trim=mat.name==='Burnished edge';
   mat.customProgramCacheKey=()=>mat.name+'27'+!!matrices;
@@ -70,6 +70,7 @@ function finish25(mat,kind,matrices=null,heat=null){
           ${base?'outgoingLight*=.53;':''}
         `}
         ${dark?'outgoingLight*=.17;':''}
+        ${gold&&art?art.gold(dark):''}
         if(board.w>.5){
           float saw=sin(uv.y*260.+sin(uv.x*60.)*2.);
           outgoingLight=${gold?'vec3(1.,.48,.03)':'vec3(.42,.144,.037)'}*(.21+.51*key+.25*chip)*(.85+.21*saw);
@@ -97,7 +98,7 @@ function finish25(mat,kind,matrices=null,heat=null){
   };
 }
 
-function fractureSystem25(scene,camera,props){
+function fractureSystem25(scene,camera,props,art){
   const active=[],V=THREE.Vector3,Q=THREE.Quaternion;
   function drop(i){
     const {root}=active.splice(i,1)[0];
@@ -116,7 +117,7 @@ function fractureSystem25(scene,camera,props){
     root.traverse(m=>{
       if(!m.isMesh)return;
       m.frustumCulled=false;m.castShadow=false;
-      m.material=m.material.clone();finish25(m.material,x.target.kind,matrices,heat);
+      m.material=m.material.clone();finish25(m.material,x.target.kind,matrices,heat,art);
     });
     const blocks=matrices.map((matrix,i)=>{
       const pivot=new V(i%6<3?-.24:.24,(i%3-1)*.30,i<6?-.25:.25);
@@ -156,11 +157,12 @@ function fractureSystem25(scene,camera,props){
   return {start,step,clear(){while(active.length)drop(0)}};
 }
 
-export async function createImpact({ files, canvas, scene, camera, props, live, project, drop, size, calm }) {
+export async function createImpact({ art, files, canvas, scene, camera, props, live, project, drop, size, calm }) {
 const star15=new Image(), arc15=new Image();
 star15.src=files.star;arc15.src=files.arc;
 try { await Promise.all([star15.decode(),arc15.decode()]); } catch (e) { console.warn('Meow Palm: hit sheets failed, using the stand-in', e); return null; }
 let W=0,H=0,pxPerMetreAt1=0,drawn=false;
+const paintHit=art?.hitSheets(star15,arc15);
 const layer15=document.createElement('canvas'), ctx15=layer15.getContext('2d');
 layer15.className='mp-hits';layer15.style.mixBlendMode='normal';layer15.hidden=true;
 layer15.setAttribute('aria-hidden','true');canvas.after(layer15);
@@ -172,7 +174,7 @@ for(const name of ['wood','gold','rat'])props[name]?.traverse(o=>{
   mats15[m.name]=m;
   if(m.map)m.map.anisotropy=4;
   if(name==='rat')return;
-  finish25(m,name);
+  finish25(m,name,null,null,art);
 });
 const shadeGeo15=new THREE.CircleGeometry(1,28);
 const shadeMat15=new THREE.MeshBasicMaterial({color:0x100c20,transparent:true,depthWrite:false,opacity:.77});
@@ -249,7 +251,7 @@ function flee15(x){
   face15(m,0,1);
   mice15.push({m,right,t:0,start:m.position.clone(),q:m.quaternion.clone(),size:m.scale.clone()});
 }
-const fractured=fractureSystem25(scene,camera,props);
+const fractured=fractureSystem25(scene,camera,props,art);
 // Two independent waves. Needle-like shards reach the silhouette during hit
 // stop, then the actual frame and panels tumble away using the original UVs.
 function splinters24(c,r,t,gold){
@@ -370,7 +372,7 @@ function light15(){
       c.fill();c.restore();
     }
   }
-  c.globalCompositeOperation="screen";for(const {p,gold,t,size} of flashes15){
+  c.globalCompositeOperation="screen";for(const {p,gold,t,size,beam} of flashes15){
     const at=project(p);if(!at.front)continue;
     const r=Math.min(W*.92,pxPerMetreAt1*size/camera.position.distanceTo(p));
     c.save();c.translate(at.x*W,at.y*H);
@@ -378,7 +380,8 @@ function light15(){
       c.globalAlpha=alpha;
       c.drawImage(img,img.width/9*index,0,img.width/9,img.height,-w/2,-h/2,w,h);
     }
-    if(t<.36){
+    if(paintHit)paintHit(c,sheet,W,r,t,gold,beam);
+    else if(t<.36){
       splinters24(c,r,t,gold); const span=(gold?2.12:1.42)*r;
       sheet(star15,Math.min(8,Math.floor(t/.04)),span,span,gold?.17:.037);
       if(gold)sheet(arc15,Math.min(8,Math.floor(t/.04)),span*1.5,span*1.5*290/384,.93);
@@ -392,7 +395,7 @@ function light15(){
       if(k>=1)continue;
       const dist=r*(.37+(.6+.93*u)*ease(k));
       c.save();c.translate(Math.cos(a)*dist,Math.sin(a)*dist+r*t*t*2.7);c.rotate(a);
-      c.globalAlpha=1-k*k;c.fillStyle=gold?'#ffe65b':'#ffa13d';
+      c.globalAlpha=1-k*k;c.fillStyle=art&&beam?'#88f6ff':gold?'#ffe65b':'#ffa13d';
       const l=r*(.05+.26*u)*(1-k),w=r*.012;
       c.beginPath();c.moveTo(-l,0);c.lineTo(0,-w);c.lineTo(w*2,0);c.lineTo(0,w);c.fill();
       c.fillStyle='#fffddd';c.fillRect(-l*.33,-w*.4,l*.4,w*.8);c.restore();
@@ -401,6 +404,6 @@ function light15(){
   }
 }
 // A hit light without shards, for a crate that a skill has already taken apart.
-const flash = (point, kind, size) => { flashes15.push({ p: point.clone(), gold: kind === 'gold', size, t: 0 }); };
-return { flash, shade: shade15, watch: watch15, flee: flee15, smash: break15, move: move15, clear: clean15, light: light15 };
+const flash = (point, kind, size) => { flashes15.push({ p: point.clone(), gold: kind === 'gold', size, t: 0, beam:true }); };
+return { layer:layer15, flash, shade: shade15, watch: watch15, flee: flee15, smash: break15, move: move15, clear: clean15, light: light15 };
 }
