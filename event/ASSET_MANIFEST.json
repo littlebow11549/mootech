@@ -9841,6 +9841,13 @@
       "path": "source/images/meow_palm_SRC050_full_screen",
       "purpose": "核准全畫面主選單及結算背景母稿、連續布局及實際繁中試接",
       "files": 7
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "category": "3d",
+      "path": "source/3d/porters_surprise_SRC001_paw_bark",
+      "purpose": "原骨架加四掌肉球、原叫聲嘴部形變、實際點擊與音訊同步驗證",
+      "files": 10
     }
   ],
   "cleanup": {
@@ -9987,6 +9994,12 @@
       "id": "CODE004",
       "path": "assets/js/world/world.js",
       "purpose": "三場景的風、流水、植栽、浮塵與飛鳥（SRC033／036）"
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "CODE007",
+      "path": "assets/js/porter-details.js",
+      "purpose": "現有皮膚四掌肉球幾何及原叫聲音量包絡"
     }
   ]
 }

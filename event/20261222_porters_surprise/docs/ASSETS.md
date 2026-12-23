@@ -99,6 +99,7 @@
 | 編號 | 程式來源 | 用途 |
 |---|---|---|
 | CODE006 | [index.html](../index.html) | 即時庭院、七泡泡、風場、步行與尋寶試玩 |
+| CODE007 | [assets/js/porter-details.js](../assets/js/porter-details.js) | 現有皮膚四掌肉球幾何及原叫聲音量包絡 |
 
 ## 製作原稿
 
@@ -106,6 +107,7 @@
 
 | 分類 | 原稿包 | 用途 | 檔案數 |
 |---|---|---|---|
+| 3D 物件與貼圖 | [source/3d/porters_surprise_SRC001_paw_bark](../source/3d/porters_surprise_SRC001_paw_bark) | 原骨架加四掌肉球、原叫聲嘴部形變、實際點擊與音訊同步驗證 | 10 |
 
 ## 製作／替換驗收
 

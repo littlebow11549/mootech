@@ -487,7 +487,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
  -->
 <script type="application/octet-stream" id="bundle"></script>
-<script type="module">const $=s=>document.querySelector(s);
+<script type="module">import { addPorterPawPads, isPawPadSurface, barkOpening } from "./assets/js/porter-details.js";
+const $=s=>document.querySelector(s);
 const roamCopy={"en": ["Walk", "Tap to walk or drag to steer.\nLook for glints in the garden.", "Tap the gold paw to return", "Digging…", "You found a garden treasure!", "Swipe sideways to look around. Choose Walk to explore. Tap the gold paw to return.", "Preparing the garden…", "All glints explored. Enjoy your walk!"], "zh-Hant": ["散步", "點地面或拖曳帶波特散步\n找找庭院裡的閃光", "點金色腳印回去抽泡泡", "波特正在挖寶…", "找到庭院寶物了！", "左右滑動環顧庭院，按「散步」探索。點金色腳印回來繼續抽。", "正在準備庭院…", "閃光都找過了，繼續散散步吧！"], "ko": ["산책", "땅을 누르거나 드래그해서\n정원의 반짝임을 찾아보세요.", "금색 발자국을 눌러 돌아가기", "땅을 파는 중…", "정원의 보물을 찾았어요!", "좌우로 밀어 둘러보세요. 산책을 누르고 금색 발자국으로 돌아오세요.", "정원 준비 중…", "모두 찾아봤어요. 산책을 즐겨요!"], "th": ["เดิน", "แตะพื้นหรือลากเพื่อเดิน\nมองหาแสงวิบวับในสวน", "แตะรอยเท้าสีทองเพื่อกลับ", "กำลังขุด…", "พบสมบัติในสวนแล้ว!", "ปัดซ้ายขวาเพื่อมองรอบ ๆ แตะเดินเพื่อสำรวจ แตะรอยเท้าสีทองเพื่อกลับ", "กำลังเตรียมสวน…", "สำรวจครบแล้ว เดินเล่นต่อได้เลย!"]};
 const copy={
  'zh-Hant':['狗狗波特的驚喜','點選一顆泡泡，或一次全開','開啟 1 顆','全開 7 顆','玩法','紀錄','剩餘 7 次','再玩一次','跳過','關閉','請先點一顆泡泡','已選第 # 顆泡泡','恭喜獲得 7 件驚喜！','泡泡','音效','語言','點一顆星星泡泡，再按「開啟 1 顆」。也可以直接按「全開 7 顆」，一次揭曉全部獎品。這是試玩版，每輪有 7 次機會，獎品僅供示意。','還沒有開啟紀錄','剩餘 # 次','獲得','爪印金章|紫鑽|紅禮盒|星星票券|紅心|金幣|綠禮盒'],
@@ -769,8 +770,9 @@ function initAudio(){
  if(!ac)ac=new AudioContext();
  if(ac.state!=='running')ac.resume().catch(()=>{/* A user gesture may be required. */})
 }
+let barkVoice=null;
 function stopSounds(){
- soundEpoch++;
+ barkVoice=null;soundEpoch++;
  if(!ac)return;
  const t=ac.currentTime;
  for(const {src,g} of tones){
@@ -790,8 +792,8 @@ function playCue(id,speed=1,volume=1){
  g.gain.value=id==='porter-bark'?.79:volume;
  src.buffer=samples.get(id);src.playbackRate.value=speed;
  src.connect(g).connect(ac.destination);tones.add(voice);
- src.onended=()=>{tones.delete(voice);src.disconnect();g.disconnect()};
- src.start()
+ src.onended=()=>{if(barkVoice?.src===src)barkVoice=null;tones.delete(voice);src.disconnect();g.disconnect()};
+ src.start();if(id==='porter-bark')barkVoice={src,start:ac.currentTime,rate:speed}
 }
 function playRange(before,after,singleSlot){
  const list=singleSlot<0?tracks.all:tracks.single;
@@ -2576,7 +2578,7 @@ function addGuardHairs(T, coat){
   const i=idx[k],j=idx[k+1],l=idx[k+2];
   load(A,i);load(B,j);load(C,l);
   const {x,y,z}=A, ax=Math.abs(x);
-  if(y<.028|| (y>.674&&z>.072&&ax<.112&&y<.894))continue;
+  if(y<.028||isPawPadSurface(A)|| (y>.674&&z>.072&&ax<.112&&y<.894))continue;
   const crown=y>.89, chest=y>.325&&y<.695&&z>.071&&ax<.16;
   const tail=y<.35&&z<-.034;
   const area=n.crossVectors(B.sub(A),C.sub(A)).length();
@@ -2679,7 +2681,7 @@ function markTail(T,geometry) {
 // Angles below are relative to the original GLB, not Euler offsets in Mixamo axes.
 function makePorterIdle(T, root) {
  const tau=2*Math.PI, deg=tau/360, {sin,cos}=Math;
- const u={value:new T.Vector4()}, bones=new Map(), turn=new T.Quaternion(), euler=new T.Euler();
+ const u={value:new T.Vector4()}, jaw={value:0}, bones=new Map(), turn=new T.Quaternion(), euler=new T.Euler();
  root.updateMatrixWorld(true);
  root.traverse(o=>{
   if(o.isBone){
@@ -2697,7 +2699,7 @@ function makePorterIdle(T, root) {
  }
  function clear(){
   for(const {o,rot,scale} of bones.values()){o.quaternion.copy(rot);o.scale.copy(scale)}
-  u.value.set(0,0,0,0)
+  u.value.set(0,0,0,0);jaw.value=0
  }
  const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
  function pose(seconds,overhead,focus=0,dig=0,act={front:0,yaw:0,nod:0,pitch:0,roll:0,blink:0,left:0,right:0,wave:0,bend:0}){
@@ -2730,11 +2732,11 @@ function makePorterIdle(T, root) {
    const high=smooth(lift/85);
    const reach=dig*(-20+14*s*sin(10*a))-11-2*follow-5*interest;
    rotate(side+'Arm',reach*(1-high)+17*high,-s*12*high,s*(lift-74-1.6*breath));
-   rotate(side+'ForeArm',(-22-3*follow-10*interest-3*spring)*(1-high)+12*high,0,
+   rotate(side+'ForeArm',(-22-3*follow-10*interest-3*spring)*(1-high)-33*high,0,
      s*(act.bend-24-2*interest+act.wave*high+22*high));
-   rotate(side+'Hand',4+2*follow,0,-s*4);
+   rotate(side+'Hand',4+2*follow-105*high,0,-s*4);
   }
-  u.value.set(1,Math.max(blink,act.blink),6*a+2.18+.64*sin(2*a-.55)+.31*sin(3*a),.84+.13*interest+.06*sin(2*a))
+  u.value.set(1,Math.max(blink,act.blink),6*a+2.18+.64*sin(2*a-.55)+.31*sin(3*a),.84+.13*interest+.06*sin(2*a));jaw.value=act.jaw||0
  }
  // The original rig has no tail or eyelid joints. The rest-space surface
  // drives the deformation before skinning and keeps the PBR maps intact.
@@ -2743,8 +2745,8 @@ function makePorterIdle(T, root) {
   mat.customProgramCacheKey=()=> 'porter-idle-5';
   mat.onBeforeCompile=(shader,renderer)=>{
    base.call(mat,shader,renderer);
-   shader.uniforms.porterMotion=u;
-   const shared='uniform vec4 porterMotion;\nvarying vec3 porterRest; varying vec3 softCoat;\n';
+   shader.uniforms.porterMotion=u;shader.uniforms.porterJaw=jaw;
+   const shared='uniform vec4 porterMotion; uniform float porterJaw;\nvarying vec3 porterRest; varying vec3 softCoat;\n';
    shader.vertexShader="attribute float tailWeight;"+shared+shader.vertexShader
    .replace('#include <beginnormal_vertex>',`
     #include <beginnormal_vertex>
@@ -2780,7 +2782,13 @@ function makePorterIdle(T, root) {
     transformed.y-=closeAmount*(position.y-.817)*.32;
     transformed.z+=.0017*closeAmount;
     float ear=smoothstep(.876,.96,position.y)*smoothstep(.075,.143,abs(position.x));
-    transformed.y+=ear*porterMotion.x*.0045*sin(position.x*17.+porterMotion.w*15.);`);
+    transformed.y+=ear*porterMotion.x*.0045*sin(position.x*17.+porterMotion.w*15.);
+    // Real lower muzzle and tongue vertices move with the existing head skin.
+    // Leave nose, eyes, upper lip and cheek silhouette stationary.
+    float mouthPart=smoothstep(.657,.682,position.y)*(1.-smoothstep(.716,.743,position.y))
+      *smoothstep(.136,.178,position.z)*(1.-smoothstep(.041,.077,abs(position.x)));
+    transformed.y-=porterJaw*.036*mouthPart;
+    transformed.z+=porterJaw*.005*mouthPart;`);
    shader.fragmentShader=shared+shader.fragmentShader.replace('#include <map_fragment>',`
     #include <map_fragment>
     // Wavy grooves in the ruff. Use rest-space coordinates on the skinned
@@ -2845,8 +2853,8 @@ function makePorterIdle(T, root) {
  }
  const sources=[];
  root.traverse(o=>{if(o.isSkinnedMesh)sources.push(o)});
- for(const mesh of sources){markTail(T,mesh.geometry);addGuardHairs(T,mesh)}
- return {pose,clear}
+ for(const mesh of sources){markTail(T,mesh.geometry);addGuardHairs(T,mesh);addPorterPawPads(T,mesh)}
+ return {pose,clear,setJaw:value=>{jaw.value=value||0}}
 }
 // Preview only. Read the original file in memory, without exporting or modifying the rig.
 const panel=(()=>{
@@ -2898,6 +2906,7 @@ const panel=(()=>{
     }
     mixer.update(dt);place()
    }
+   idle.setJaw(journey.expressions.gesture().jaw)
   }
  };
  function setAction(key){
@@ -3013,7 +3022,10 @@ function makeExpressions(){
   }
  }
  function gesture(){
-  const out={pitch:0,yaw:0,roll:0,nod:0,blink:0,left:0,right:0,wave:0,bend:0,front:0};
+  const out={pitch:0,yaw:0,roll:0,nod:0,blink:0,left:0,right:0,wave:0,bend:0,front:0,jaw:0};
+  // Follow the original recording, not a guessed animation delay.
+  if(barkVoice&&ac)out.jaw=barkOpening((ac.currentTime-barkVoice.start)*barkVoice.rate);
+  else if(!live&&answer>0)out.jaw=barkOpening(answer-.38);
   if(reduced.matches)return out;
   if(answer){
    // Ticklish shiver, squint, face camera, bark and recoil.
