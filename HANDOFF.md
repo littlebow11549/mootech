@@ -3,6 +3,9 @@
 
 # cms_system — Codex／Claude 交接
 
+[SRC033 第 26 次盤點](event/20261223_meow_palm/docs/WORLD_33.md)　架構分支以 trial=33 試接練武場、街頭、森林。含有聲錄影、固定岸邊鏡頭及材質清單。保留 SRC032 的視角與 MP 規則。待真機與使用者驗收，未發布。
+
+
 [SRC032 第 25 次盤點](event/20261223_meow_palm/docs/TRIAL_32.md)。PC 按 V 切視角，觸控僅顯示圖示。費用 0／50／100 MP。架構分支以 trial=32 試接流星光刃與前景遮擋。以下為歷史紀錄，候選未發布。
 
 

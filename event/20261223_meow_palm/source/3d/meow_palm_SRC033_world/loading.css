@@ -1,0 +1,3 @@
+#gatePic[data-court=gym] { background-image:url('./gym.webp') }
+#gatePic[data-court=street] { background-image:url('./street.webp') }
+#gatePic[data-court=forest] { background-image:url('./forest.webp') }

@@ -8704,6 +8704,13 @@
       "path": "source/3d/meow_palm_SRC032_trial",
       "purpose": "SRC032 三場載入圖、流星喵光波、前景遮擋、雙視角與有聲戰鬥試接",
       "files": 20
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC033_world",
+      "purpose": "SRC033 三場貼圖與環境動態、風場植栽、流動河床及有聲遊戲畫面",
+      "files": 31
     }
   ],
   "cleanup": {

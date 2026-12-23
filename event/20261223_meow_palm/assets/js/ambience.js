@@ -90,14 +90,20 @@ export function ambience(root,id,art=null,maps=null){
     const [v24,f24]=id==='gym'?light24(name,mat):finish23(id,name,mat);
     if(id==='gym'&&frag===gymFloor)frag='';
     vertex+=v24;
-    let surface;
+    let surface, surface33;
     if(art){
+      const pass = art.coat?.(id,name,mat,maps);
       const [v29,f29]=art.light29(id,name,mat);
       const [v31,f31]=art.finish31(id,name,mat);
       const [detail,relief]=art.relief31(id,name,mat,maps);
       surface=detail;
       vertex+=v29+v31;
       frag+=(id==='gym' && (f29 || name==='Sunroom') ? '' : f24)+f29+f31+relief;
+      if(pass&&(pass.wind||pass.tint)){
+        vertex = (pass.replaceMotion ? "" : vertex) + pass.wind;
+        frag += "\n{\n" + pass.tint + "\n}\n";
+        if(pass.map) surface33 = pass.map;
+      }
     }else frag+=f24;
     if(!vertex&&!frag&&!falls)return;
     o.material=mat.clone();
@@ -105,13 +111,15 @@ export function ambience(root,id,art=null,maps=null){
     o.material.onBeforeCompile=s=>{
       s.uniforms.time14=time;
       const head='uniform float time14; varying vec3 pos14;\n';
-      s.vertexShader=head+s.vertexShader.replace('#include <project_vertex>',vertex+'\npos14=(modelMatrix*vec4(transformed,1.)).xyz;\n#include <project_vertex>');
+      s.vertexShader=head+(art?.breeze||'')+s.vertexShader.replace('#include <project_vertex>',vertex+'\npos14=(modelMatrix*vec4(transformed,1.)).xyz;\n#include <project_vertex>');
       if(surface) s.uniforms.surface31={value:surface};
-      const detailHead=(surface?'uniform sampler2D surface31;\n':'')+(art?.noise || '');
+      if(surface33) s.uniforms.surface33={value:surface33};
+      const detailHead=(surface33?"uniform sampler2D surface33;\n":"")+(surface?'uniform sampler2D surface31;\n':'')+(art?.noise || '');
       s.fragmentShader=head+detailHead+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+frag);
       if(falls)s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',water);
     };
   });
+  art?.plant?.(root,id,time,maps);
   return time;
 }
 // Extra light responses on top of SRC017. World metres keep the projected light fixed during a turn.

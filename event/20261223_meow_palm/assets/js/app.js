@@ -28,6 +28,10 @@ if (trial) { if (trial.names) rename('title', trial.names); if (trial.rewards &&
 if (trial?.courts32) {
   const { prepare } = await import('../../source/3d/meow_palm_SRC032_trial/preview.js');
   cfg.preview32 = await prepare(cfg);
+  if (trial.world33) {
+    const { world } = await import("../../source/3d/meow_palm_SRC033_world/world.js");
+    cfg.preview32 = world(cfg.preview32);
+  }
 }
 
 // First or third person: a choice kept for the next visit, used by the next stage entered.
