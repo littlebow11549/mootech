@@ -1,0 +1,58 @@
+#draw,#result{position:absolute;inset:0;padding:0;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;background:#050d22;overflow:auto;isolation:isolate}
+#draw{background:url(@arena) center top/100% 94% no-repeat,#050d22}
+#draw h2,#result h2{color:#ffdf82;font-size:clamp(22px,7vw,32px);line-height:1.25;font-style:italic;font-weight:1000;letter-spacing:.03em;text-shadow:0 2px #973300,0 4px 5px #000;margin:0}
+#draw h2{position:absolute;top:4%;width:64%;left:18%}
+#drawLeft{position:absolute;top:11%;color:#fff;font-weight:800;font-size:16px;text-shadow:0 1px 4px black;margin:0}
+#fx12{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;z-index:-1}
+#fx12:not([hidden])+#prize{display:none}
+#prize{position:absolute;top:28%;width:100%}
+#draw .tray12,#result .tray12{width:100%;background:url(@deck) top center/100% 100% no-repeat;padding:22px 10% max(18px,env(safe-area-inset-bottom));display:grid;justify-items:center;align-content:center;gap:7px}
+#draw .tray12{position:absolute;top:71%;min-height:29%;background-color:#071632}
+#draw .tray12 p{font-size:12px;line-height:1.4;color:#d7e3fa;margin:0;text-wrap:balance}
+#draw #drawNotice{font-size:clamp(17px,4.9vw,22px);color:#ffe394;font-weight:950;min-height:1.35em;line-height:1.28;margin:0;text-wrap:balance}
+#draw .actions12{width:100%;display:flex;gap:7px;align-items:center;justify-content:center}
+#draw button,#result button,#launch12{font:850 17px system-ui;color:#fff;background:url(@red) center/100% 100% no-repeat;border:0;padding:0 9px;cursor:pointer;min-height:52px;text-shadow:0 1px 3px #6b0c00;width:100%;margin:0;text-decoration:none;line-height:1.23}
+#draw #drawKeep,#result #again[data-art=button-quiet],#draw #skip12{color:#50280d;background:url(@quiet) center/100% 100% no-repeat;text-shadow:none}
+#draw #drawKeep{width:33%;flex-shrink:0}
+#draw #skip12{width:64%}
+#draw.rolling12 .actions12{display:none}
+#result button:disabled,#draw button:disabled{filter:saturate(.45) brightness(.82)}
+#result{background:linear-gradient(#06112b00 27%,#050f25 59%),url(@arena) center top/100% auto no-repeat,#050f25;justify-content:space-between}
+#result .hero12{flex:none;width:100%;height:33.33vw;max-height:160px;display:grid;align-content:center;justify-items:center;padding-right:48%;background:url(@champion) center top/100% 100% no-repeat;border-bottom:2px solid #eeaf52}
+#result h2{font-size:clamp(19px,5vw,24px)}
+#result #finalScore{font-size:clamp(47px,14vw,70px);line-height:1.08;color:#fff4b8;font-weight:1000;font-style:italic;text-shadow:0 3px #af4404,0 5px #5b1700,0 0 18px #ffaf2566}
+#result .mp-lines{width:83%;margin:10px 0;display:grid;gap:4px}
+#result .mp-lines div{display:flex;align-items:center;justify-content:space-between;padding:6px 4%;background:#091a38ed;border-bottom:1px solid #385681;gap:8px}
+#result .mp-lines dt{color:#f4f6ff;font-size:16px;text-align:left;font-weight:650}
+#result .mp-lines dd{color:#ffdb82;font-weight:900;font-size:21px;margin:0}
+#result .mp-lines div:nth-child(4){background:#532029;border-block:1px solid #db913e;margin-top:9px}
+#result #rDraws{font-size:32px}
+#resultNotice:empty{display:none}
+#resultNotice{font-size:14px;min-height:0;margin:0 0 4px}
+#ratio12{font-size:14px;color:#ffdf91;font-weight:700;margin:0}
+#result .tray12{padding-block:24px}
+#result .mp-lines div:nth-child(4) dt{color:#ffdf91}
+@media(max-height:710px){
+#draw .tray12{gap:4px;padding:16px 8% 12px}
+#draw .tray12 p{font-size:11px}
+#draw button,#result button{min-height:46px;font-size:15px}
+#result .hero12{height:min(33.33vw,21vh);background-size:cover;background-position:center 30%}
+#result .mp-lines div{padding-block:3px}
+#result .mp-lines dt{font-size:14px}
+#result .tray12{padding-block:17px}
+#result .mp-lines{gap:1px}
+}
+#result .mp-lines{width:84%;gap:7px}
+#result .mp-lines div:nth-child(-n+3){padding-left:2%;border-radius:10px;background:linear-gradient(100deg,#102444,#07162fe8)}
+#result .mp-lines div:nth-child(-n+3) dt{display:flex;align-items:center;gap:9px}
+#result .mp-lines div:nth-child(-n+3) dt::before{content:'';width:clamp(48px,8.4vh,76px);aspect-ratio:1;flex:none;background:center/contain no-repeat;filter:drop-shadow(0 4px 3px #0006)}
+#result .mp-lines div:first-child dt::before{background-image:url(@wood)}
+#result .mp-lines div:nth-child(2) dt::before{background-image:url(@gold)}
+#result .mp-lines div:nth-child(3) dt::before{background-image:url(@mouse);background-size:135%}
+#result .mp-lines div:nth-child(-n+3) dd{font-size:26px;font-style:italic;color:#fff}
+#result .mp-lines div:nth-child(-n+3) dd::before{content:'× ';color:#89a0ba;font-size:14px}
+#result #finalScore{font-variant-numeric:tabular-nums}
+@media(max-height:745px){#result .mp-lines{gap:3px;margin-block:6px}#result .mp-lines div:nth-child(-n+3) dt::before{width:6.4vh}#result .mp-lines div:nth-child(4){margin-top:2px}#result .mp-lines div:nth-child(-n+3) dd{font-size:20px}}
+/* Reserve the second action while the score and carry are still counting. */
+#result .tray12:has(#again:disabled) #toDraw[hidden]{display:block!important;visibility:hidden}
+#result .tray12:has(#again:disabled) #again{visibility:hidden}
