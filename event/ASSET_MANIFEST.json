@@ -7883,8 +7883,8 @@
       "category": "effects",
       "path": "assets/effects/meow_palm_VFX001_hit-star.webp",
       "purpose": "命中星爆，橫排 9 格",
-      "bytes": 240736,
-      "sha256": "a791c6d42fae36548774a1afcdeb62c5111c94607a0e9b19d857264013be0f8d",
+      "bytes": 222398,
+      "sha256": "b18dffce6328ac5de7d00dd7eee9fed04ad9caf0481884a08ab83197bd01a298",
       "width": 2448,
       "height": 272,
       "transparency": "保留 alpha",
@@ -7973,8 +7973,8 @@
       "category": "effects",
       "path": "assets/effects/meow_palm_VFX007_clash.webp",
       "purpose": "喵亂打・橘紅三向交鋒放射爆光，23 格",
-      "bytes": 1044556,
-      "sha256": "1971e2fce3f6fab25b84243499b8347604525d1e15c615b2407a2373d82d07be",
+      "bytes": 995672,
+      "sha256": "9bd3248ec908601848b469b03aab2e7dd9cde632a9220b5dec833f834146c5e5",
       "width": 2240,
       "height": 1896,
       "transparency": "保留 alpha",
@@ -8014,10 +8014,25 @@
     },
     {
       "event": "20261223_meow_palm",
+      "id": "VFX010",
+      "path": "assets/effects/meow_palm_VFX010_meteor.webp",
+      "category": "effects",
+      "purpose": "喵光波命中時落下的藍色流星，14 格 4×4，每格 40 毫秒（SRC032 原檔）",
+      "slots": [
+        "impact.meteor"
+      ],
+      "bytes": 31506,
+      "sha256": "6ef65f6bdba82e0ab0ea1829d3b804e20154fa6c378ab1753e070af52aa67f1c",
+      "width": 2048,
+      "height": 2048,
+      "transparency": "保留 alpha"
+    },
+    {
+      "event": "20261223_meow_palm",
       "id": "3D009",
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D009_miao-v10.glb",
-      "purpose": "第三人稱喵喵（SRC035 V10 候選，走跑與踢腿由程式擺姿勢）",
+      "purpose": "第三人稱喵喵（SRC035 V10 候選，走跑用原稿動作，飛踢由程式擺姿勢）",
       "bytes": 1293860,
       "sha256": "46f4f29499ce1c049c6b98373498fbacd7bdf292030de091f9a7e07a637b82f8",
       "slots": [

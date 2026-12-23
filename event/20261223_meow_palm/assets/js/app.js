@@ -358,7 +358,7 @@ const set = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent
 function skillButtons() {
   $('skills').replaceChildren(...cfg.skills.map(k => {
     const b = document.createElement('button'), i = document.createElement('i'), s = document.createElement('small'); b.type = 'button'; b.className = 'mp-skill'; b.dataset.skill = k.id;
-    i.dataset.art = 'skill-' + k.id; i.textContent = t('skill.' + k.id); s.textContent = k.cost; const key = document.createElement('em'); key.className = 'mp-key'; key.setAttribute('aria-hidden', 'true'); key.textContent = k.basic ? t('key.click') : cfg.skills.indexOf(k) + 1; b.append(i, s, key); b.setAttribute('aria-label', `${t('skill.' + k.id)}, ${k.cost} MP`);
+    i.dataset.art = 'skill-' + k.id; i.textContent = t('skill.' + k.id); s.textContent = k.cost; const key = document.createElement('em'); key.className = 'mp-key'; key.setAttribute('aria-hidden', 'true'); key.textContent = k.basic ? t('key.click') : cfg.skills.indexOf(k) + 1; b.append(i, s, key); if (k.id === 'flurry') { const more = document.createElement('strong'); more.id = 'flurryMore'; more.className = 'mp-more'; b.append(more); } b.setAttribute('aria-label', `${t('skill.' + k.id)}, ${k.cost} MP`);
     // The basic attack answers on touch, and the same finger still turns the view.
     if (k.basic) {
       b.addEventListener('pointerdown', e => { if (e.button !== 0) return; if (e.pointerType !== 'mouse' && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, $('view').clientWidth, e.pointerType === 'touch')) b.setPointerCapture(e.pointerId); cast(k.id); });
@@ -387,7 +387,7 @@ function hud() {
   const left = Math.max(0, Math.ceil(cfg.round.seconds - round.t - 1e-6));
   set($('score'), round.score); set($('time'), `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`); set($('combo'), round.combo);
   $('hudCombo').classList.toggle('is-off', round.combo < 2); $('hudTime').classList.toggle('is-last', left <= 10);
-  const mp = Math.floor(round.mp + 1e-6); $('mpFill').style.transform = `scaleX(${round.mp / cfg.mp.max})`; set($('mpText'), `MP ${mp}/${cfg.mp.max}`); $('mpBar').setAttribute('aria-valuenow', mp);
+  const mp = Math.floor(round.mp + 1e-6); $('mpFill').style.transform = `scaleX(${round.mp / cfg.mp.max})`; const more = round.bonus(); set($('mpText'), more.mp > 1 ? `MP ×${more.mp}` : `MP ${mp}/${cfg.mp.max}`); $('mpBar').classList.toggle('is-more', more.mp > 1); set($('flurryMore'), more.flurry ? `+${more.flurry}s` : ''); $('mpBar').setAttribute('aria-valuenow', mp);
   [...$('skills').children].forEach((b, i) => { const k = cfg.skills[i], rest = k.cooldown ? round.wait(k.id) / k.cooldown : 0; b.disabled = !k.basic && (round.mp < k.cost || round.freeze > 0 || rest > 0); b.style.setProperty('--rest', rest.toFixed(3)); });
   const half = Math.atan(Math.tan(cfg.camera.fov * Math.PI / 360) * view.camera.aspect) * 180 / Math.PI, off = round.targets.map(x => seenFrom(seat(), locate(x, cfg)).yaw);
   $('edgeL').hidden = !off.some(d => d < -half); $('edgeR').hidden = !off.some(d => d > half);
@@ -414,15 +414,15 @@ function onHit(e) {
 function hitAt(x, y) {
   if (screen !== 'play' || round.freeze > 0 || (lastStrike >= 0 && round.t - lastStrike < cfg.strike.cooldown)) return null;
   const p = view.aim(x, y, cfg.crosshair.assist, cfg.strike.range), claim = p.id && !p.short && round.strike(p.id, p.part, seat()); lastStrike = round.t;
-  if (p.short) tooFar(p);
-  view.strike(p.rayPoint || p.point, claim ? claim.at - round.t : cfg.strike.contact.far); audio.play('wave', { rate: 1.45, gain: 0.5 }); return { ...p, claimed: !!claim };
+  if (p.short) tooFar(p); else if (!claim) round.miss();
+  view.strike(p.rayPoint || p.point, claim ? claim.at - round.t : cfg.strike.contact.near + cfg.strike.beyond * p.point.distanceTo(view.camera.position)); audio.play('wave', { rate: 1.45, gain: 0.5 }); return { ...p, claimed: !!claim };
 }
 const fire = () => hitAt(mouse.x, mouse.y);
 // The crosshair tells what a shot would hit right now.
 let aimedAt = 0, farAt = -9;
 function sight() { if (clock < aimedAt && clock > aimedAt - 1) return; aimedAt = clock + 0.08; const p = view.aim(mouse.x, mouse.y, cfg.crosshair.assist, cfg.strike.range); $('cross').dataset.on = p.id && !p.short ? p.part : ''; }
 function tooFar(p) { if (clock - farAt < 0.7 && clock >= farAt) return; farAt = clock; const el = document.createElement('span'); el.className = 'mp-pop is-far'; el.textContent = t('hud.far', { n: Math.max(0.1, p.short).toFixed(1) }); $('pops').append(el); setTimeout(() => el.remove(), 720); }
-function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id === id).basic) return fire(); const r = round.skill(id, seat()); if (r) { points.begin(); view.cast(id, r.band, r.hits); audio.play(id); if (id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); hud(); } }
+function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id === id).basic) return fire(); const r = round.skill(id, seat()); if (r) { points.begin(); view.cast(id, r.band, r.hits, r.seconds); audio.play(id); if (id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); hud(); } }
 {
   const el = $('view'), live = () => screen === 'play' || screen === 'ready';
   el.addEventListener('pointerdown', e => {

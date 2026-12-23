@@ -14,6 +14,7 @@ const { createTurner } = await load('input.js');
 const mem = () => { const m = {}; return { getItem: k => m[k] ?? null, setItem: (k, v) => { m[k] = v; } }; };
 const put = (r, id, kind, yaw = 0, band = 'near') => { const x = { id, kind, yaw, band, born: 0, dies: 99, claimed: false }; r.targets.push(x); return x; };
 const quiet = { ...cfg, phases: [{ until: 60, every: 999, max: 0, life: 1, bands: ['near'], kinds: { wood: 1 } }] };
+quiet.skills = cfg.skills.map(k => ({ ...k, rain: null }));
 
 const bought = (s = mem(), pack = 'p5') => { const l = createLedger(s, cfg); l.buy('b', pack); return l; };
 test('buy, coin, double start and zero credit; repeating an id changes nothing', () => {
@@ -74,7 +75,7 @@ test('mouse floors at zero and breaks combo; combo speeds up MP only', () => {
   const r = createRound(quiet);
   put(r, 1, 'wood').rider = true; r.strike(1, 'rat'); r.tick(0.2); assert.equal(r.score, 0); assert.equal(r.targets.length, 1); r.targets.length = 0;
   put(r, 2, 'wood'); r.strike(2); r.tick(0.2); put(r, 3, 'wood'); r.strike(3); r.tick(0.2);
-  assert.deepEqual([r.score, r.combo, r.mp], [2, 2, 21]);
+  assert.deepEqual([r.score, r.combo, r.mp], [2, 2, 2 * cfg.mp.wood]);
 });
 test('one target scores once', () => { const r = createRound(quiet); put(r, 1, 'gold'); assert.ok(r.strike(1)); assert.equal(r.strike(1), null); r.tick(1); assert.equal(r.score, 10); });
 test('skills spare mice, are charged once and stop the clock', () => {
@@ -82,11 +83,11 @@ test('skills spare mice, are charged once and stop the clock', () => {
   put(r, 1, 'wood'); put(r, 2, 'wood', 9).rider = true; put(r, 3, 'wood', 36).band = 'far';
   r.mp = 50; const k = r.skill('beam', 0); assert.equal(k.hits.length, 2); assert.equal(r.mp, 0); assert.equal(r.skill('beam', 0), null);
   r.tick(1); assert.equal(r.t, 0); assert.deepEqual([r.score, r.counts.rat], [2, 0]); r.tick(0.4); assert.equal(r.freeze, 0);
-  r.mp = 100; const t = r.t; assert.equal(r.skill('flurry', 0).hits.length, 1); assert.equal(r.mp, 0); r.tick(1.9); assert.equal(r.t, t); r.tick(0.2); assert.ok(Math.abs(r.t - t - 0.1) < 1e-6);
+  r.mp = 100; const t = r.t; assert.equal(r.skill('flurry', 0).hits.length, 1); assert.equal(r.mp, 0); r.tick(4.9); assert.equal(r.t, t); r.tick(0.2); assert.ok(Math.abs(r.t - t - 0.1) < 1e-6);
 });
 test('crates broken by a skill score and build combo but give no MP; a palm hit still does', () => {
   for (const [id, cost] of [['beam', 50], ['flurry', 100]]) {
-    const r = createRound(quiet); r.mp = 100; put(r, 1, 'wood'); put(r, 2, 'gold', 9); assert.equal(r.skill(id, 0).hits.length, 2); for (let i = 0; i < 80; i++) r.tick(1 / 30);
+    const r = createRound(quiet); r.mp = 100; put(r, 1, 'wood'); put(r, 2, 'gold', 9); assert.equal(r.skill(id, 0).hits.length, 2); for (let i = 0; i < 170; i++) r.tick(1 / 30);
     assert.deepEqual([r.score, r.best, r.mp], [11, 2, 100 - cost]); r.mp = 0; put(r, 3, 'wood'); r.strike(3); r.tick(0.2); assert.ok(r.mp > 0);
   }
 });
@@ -105,7 +106,7 @@ test('walking: every crate starts inside the stage, off the player and apart, th
     while (!r.over) {
       if (rng() < 0.05) { w.push(rng() * 2 - 1, rng() * 2 - 1); turn = (rng() * 2 - 1) * 200; } yaw += turn / 30; w.step(1 / 30, yaw * Math.PI / 180, r.targets);
       for (const e of r.tick(1 / 30, { x: w.x, z: w.z, yaw })) if (e.type === 'spawn') { const x = e.target; seen++; home.set(x.id, [x.x, x.z].join()); assert.ok(Math.abs(x.x) <= 9.6501 && Math.abs(x.z) <= 9.6501); assert.ok(far(x, w) >= 1.5, 'too close'); for (const o of r.targets) if (o !== x) assert.ok(far(x, o) > 0.9, 'overlap ' + far(x, o)); }
-      for (const x of r.targets) assert.equal([x.x, x.z].join(), home.get(x.id)); if (rng() < 0.1 && r.targets[0]) { const at = { x: w.x, z: w.z, yaw }; if (Math.abs(seenFrom(at, r.targets[0]).yaw) > 90) behind++; const k = r.strike(r.targets[0].id, 'box', at); if (k) assert.ok(k.at - r.t >= cfg.strike.contact.near - 1e-9 && k.at - r.t <= cfg.strike.contact.far + 1e-9); }
+      for (const x of r.targets) assert.equal([x.x, x.z].join(), home.get(x.id)); if (rng() < 0.1 && r.targets[0]) { const at = { x: w.x, z: w.z, yaw }; if (Math.abs(seenFrom(at, r.targets[0]).yaw) > 90) behind++; const k = r.strike(r.targets[0].id, 'box', at); if (k) assert.ok(k.at - r.t >= cfg.strike.contact.near - 1e-9 && k.at - r.t <= cfg.strike.contact.far + 18 * cfg.strike.beyond); }
     }
     assert.ok(r.score > 0);
   }
@@ -177,7 +178,7 @@ test('CMS orders: each id is taken once, odd amounts are dropped, the inbox is e
 test('a palm in the air lands on time by distance, and one still flying when a skill starts lands during it and gives its MP', () => {
   const r = createRound(quiet, Math.random, area), at = { x: 0, z: 0, yaw: 0 }, add = (id, x, z) => { const t = { id, kind: 'wood', band: 'near', yaw: 0, x, z, dies: 99, claimed: false }; r.targets.push(t); };
   add(1, 0, -8); add(2, 0, 3); const k = r.strike(1, 'box', at); assert.ok(k.at - r.t > cfg.strike.contact.mid && k.at - r.t < cfg.strike.contact.far);
-  r.mp = 100; const s = r.skill('flurry', at); assert.deepEqual(s.hits.map(h => h.target.id), [2]); for (let i = 0; i < 70; i++) r.tick(1 / 30, at); assert.deepEqual([r.score, r.mp], [2, cfg.mp.wood]);
+  r.mp = 100; const s = r.skill('flurry', at); assert.deepEqual(s.hits.map(h => h.target.id), [2]); for (let i = 0; i < 170; i++) r.tick(1 / 30, at); assert.deepEqual([r.score, r.mp], [2, cfg.mp.wood]);
 });
 test('walking: something is always ahead to shoot at, and some crates come up behind', () => {
   let behind = 0, seen = 0, none = 0, ticks = 0;
@@ -192,9 +193,9 @@ test('prizes follow the odds and a gold badge comes within every 50 draws', () =
   const n = { gold: 0, silver: 0, bronze: 0, empty: 0 }; let dry = 0, most = 0; for (let i = 0; i < 6000; i++) { const x = l.draw('d' + i).result; n[x]++; dry = x === 'gold' ? 0 : dry + 1; most = Math.max(most, dry); }
   assert.equal(most, live.draw.guarantee.within - 1); assert.ok(n.silver > 240 && n.silver < 360 && n.bronze > 400 && n.bronze < 560 && n.gold > 150 && n.gold < 240, JSON.stringify(n));
 });
-test('basic attack: one crate, 10 m, no MP; the kick takes 50 MP and gives none; the flurry takes 100', () => {
+test('basic attack: one crate, anywhere on the stage, no MP; the kick takes 50 MP and gives none; the flurry takes 100', () => {
   const r = createRound(quiet); put(r, 1, 'wood'); put(r, 2, 'wood', 5);
-  assert.deepEqual(cfg.skills.map(k => k.cost), [0, 50, 100]); assert.equal(r.skill('wave'), null); assert.equal(r.strike(1, 'box', { x: 0, z: 15, yaw: 0 }), null);
+  assert.deepEqual(cfg.skills.map(k => k.cost), [0, 50, 100]); assert.equal(r.skill('wave'), null); assert.ok(cfg.strike.range > 2 * Math.hypot(9.65, 9.65)); { const q = createRound(quiet); put(q, 1, 'wood'); const k = q.strike(1, 'box', { x: 0, z: 15, yaw: 0 }); assert.ok(k && k.at - q.t > cfg.strike.contact.far); }
   assert.ok(r.strike(1)); assert.equal(r.strike(1), null); r.tick(0.3); assert.deepEqual([r.score, r.mp], [1, cfg.mp.wood]);
   r.mp = 49; assert.equal(r.skill('beam'), null); r.mp = 50; assert.equal(r.skill('beam').hits.length, 1); r.tick(1.4); assert.deepEqual([r.score, r.mp], [2, 0]);
   assert.equal(r.skill('flurry'), null); r.mp = 100; assert.ok(r.skill('flurry')); assert.equal(r.mp, 0);
@@ -214,4 +215,17 @@ test('open all: one answer, every draw its own entry, a repeat gives the same ba
   const again = l.drawAll('x'); assert.equal(again.replay, true); assert.deepEqual(again.list.map(e => e.result), r.list.map(e => e.result)); assert.equal(l.state.badges.length, kept);
   assert.equal(l.drawAll('y').reason, 'no-draw'); assert.equal(l.history('rounds').list[0].prizes.length, 6);
   assert.equal(l.redeem('m', r.list.find(e => e.badge).badge).ok, true);
+});
+
+test('hits in a row: MP counts faster in steps, a shot at nothing or a mouse starts again, waiting does not', () => {
+  const r = createRound(quiet); let id = 1; const one = () => { put(r, id, 'wood'); const mp = r.mp; r.strike(id++); r.tick(0.3); return +(r.mp - mp).toFixed(6); };
+  const got = Array.from({ length: 6 }, one); assert.deepEqual(got, [...Array(5).fill(cfg.mp.wood), cfg.mp.wood * cfg.combo.mp[1][1]]); r.tick(5); assert.equal(r.combo, 6);
+  put(r, 50, 'wood'); r.strike(50); assert.equal(r.miss(), false); r.tick(0.3); assert.equal(r.combo, 7); assert.equal(r.miss(), true); assert.deepEqual([r.combo, r.best, r.bonus().mp], [0, 7, 1]); r.mp = 0; assert.equal(one(), cfg.mp.wood);
+});
+test('the flurry keeps crates coming, breaks them all and lasts longer after fifteen and thirty hits', () => {
+  for (const [combo, seconds] of [[0, 5], [15, 6.5], [30, 8]]) {
+    const r = createRound({ ...quiet, skills: cfg.skills }, seeded(3)); r.combo = combo; r.mp = 100; const k = r.skill('flurry', 0), before = r.t; assert.equal(k.seconds, seconds); let n = 0, hits = 0, time = 0;
+    while (r.freeze > 0) { for (const e of r.tick(1 / 60, 0)) { if (e.type === 'spawn') n++; if (e.type === 'hit') hits++; } time += 1 / 60; }
+    assert.ok(Math.abs(time - seconds) < 0.04 && n >= 6 && hits === n && !r.targets.some(x => x.claimed), JSON.stringify({ time, n, hits })); assert.ok(r.t - before < 0.02 && r.mp === 0);
+  }
 });

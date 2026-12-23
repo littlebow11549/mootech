@@ -102,7 +102,7 @@ const TEXT = {
   "rules.walk": { en: "Use the stick to move. Crates can also appear beside and behind you; the arrows at the edges show which way to turn.", ko: "스틱으로 이동하세요. 상자는 옆이나 뒤에도 나타나며, 화면 가장자리의 화살표가 방향을 알려 줍니다.", th: "ใช้แท่งบังคับเพื่อเดิน กล่องอาจโผล่ด้านข้างหรือด้านหลัง ลูกศรที่ขอบจอจะบอกทิศทาง", zh: "用搖桿走動。箱子也會出現在左右和背後，畫面兩側的箭頭會提示方向。" },
   "rules.mp": { en: "Break crates with Palm Wave to build MP for Meow Beam (50) and Cat Flurry (100).", ko: "냥장풍으로 상자를 부수면 냥광파(50)와 냥난타(100)에 쓸 MP를 얻습니다.", th: "ทำลายกล่องด้วยคลื่นฝ่ามือเพื่อสะสม MP สำหรับลำแสงเหมียว (50) และรัวฝ่ามือ (100)", zh: "喵掌波打碎箱子可累積 MP，供喵光波（50）和喵亂打（100）使用。" },
   "rules.skills": { en: "Skills", ko: "스킬", th: "ท่าไม้ตาย", zh: "招式" },
-  "rules.wave": { en: "Single target, 10 m range", ko: "단일 대상, 사거리 10m", th: "เป้าหมายเดียว ระยะ 10 เมตร", zh: "瞄準單一目標，射程 10 公尺" },
+  "rules.wave": { en: "Fires where you aim, any distance", ko: "조준한 곳으로 발사, 거리 제한 없음", th: "ยิงไปตามเป้าเล็ง ไม่จำกัดระยะ", zh: "瞄到哪打到哪，不限距離" },
   "rules.beam": { en: "Cuts through a whole row of crates", ko: "한 줄의 상자를 한 번에 베기", th: "ฟันกล่องทั้งแถวในครั้งเดียว", zh: "一次切開整排箱子" },
   "rules.flurry": { en: "Rapid palms across the whole view", ko: "화면 전체를 연속으로 타격", th: "รัวฝ่ามือทั่วทั้งจอ", zh: "全畫面連續出掌" },
   "rules.prizes": { en: "Prizes", ko: "보상", th: "รางวัล", zh: "寶物" },

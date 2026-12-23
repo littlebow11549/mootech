@@ -6,15 +6,17 @@ export const CONFIG = {
   history: { prefix: 'MP-', keep: 1500 },
   round: { seconds: 60, countdown: 3, pointsPerDraw: 10, minScore: 0 },
   score: { wood: 1, gold: 10, rat: -3 },
-  mp: { max: 100, wood: 10, gold: 20, comboStep: 0.1, comboCap: 5, comboWindow: 2.0 },
-  // The basic attack: one palm to the crosshair per tap. range in metres, cooldown between two shots, contact: seconds of flight to each row.
-  strike: { range: 10, cooldown: 0.24, contact: { near: 0.15, mid: 0.18, far: 0.215 }, recover: 0.2 },
-  // Seconds from the cast. basic: fired through `strike`; beam: sweeps the fullest row; flurry: every crate on stage.
+  // Hits in a row without a miss: [hits, times the MP of a crate] and [hits, extra loops of the flurry, 1.5 s each]. A palm that
+  // breaks nothing, or a mouse, starts the count again.
+  mp: { max: 100, wood: 5, gold: 10 }, combo: { mp: [[0, 1], [5, 1.25], [15, 1.5], [30, 2]], flurry: [[0, 0], [15, 1], [30, 2]], loop: 1.5 },
+  // The basic attack: one palm to the crosshair per tap. range in metres, cooldown between two shots, contact: seconds of flight to each row, beyond: seconds more for every metre past the last.
+  strike: { range: 60, cooldown: 0.24, contact: { near: 0.15, mid: 0.18, far: 0.215 }, beyond: 0.009, recover: 0.2 },
+  // Seconds from the cast. basic: fired through `strike`; beam: a blade leaves at `leave` and cuts the fullest row when it gets there; flurry: every crate on stage, and rain: the ones that keep coming while it lasts.
   // clock 'run' keeps the round clock going during the skill; without it the clock waits. cooldown is optional.
   skills: [
     { id: 'wave', cost: 0, basic: true },
-    { id: 'beam', cost: 50, freeze: 1.3, impact: 0.3, sweep: 0.7 },
-    { id: 'flurry', cost: 100, freeze: 2.0, impact: 0.35, sweep: 1.3 }
+    { id: 'beam', cost: 50, freeze: 1.3, leave: 0.3, impact: 0.5, sweep: 0.2 },
+    { id: 'flurry', cost: 100, freeze: 5.0, impact: 0.35, sweep: 4.25, rain: { first: 0.4, every: 0.45, stop: 0.8, hit: 0.28, yaws: [-26, -16, -7, 7, 16, 26], bands: ['near', 'mid', 'far'] } }
   ],
   // Finger drag: the view goes where the finger goes. radians per canvas width, follow rates per second, release coast
   // (0: the view stops with the finger) and per-pointer drag thresholds.
@@ -112,7 +114,8 @@ export const CONFIG = {
     angle: 'assets/effects/meow_palm_VFX004_angle.webp',
     flare: 'assets/effects/meow_palm_VFX005_flare.webp',
     orb: 'assets/effects/meow_palm_VFX006_orb.webp',
-    clash: 'assets/effects/meow_palm_VFX007_clash.webp'
+    clash: 'assets/effects/meow_palm_VFX007_clash.webp',
+    meteor: 'assets/effects/meow_palm_VFX010_meteor.webp'
   },
   // Shared models. Origins are listed in docs/STAGE_CONTRACT.md.
   props: { wood: 'assets/3d/models/meow_palm_3D004_wood.glb', gold: 'assets/3d/models/meow_palm_3D005_gold.glb', rat: 'assets/3d/models/meow_palm_3D006_rat.glb', pawL: 'assets/3d/models/meow_palm_3D007_paw-l.glb', pawR: 'assets/3d/models/meow_palm_3D008_paw-r.glb' },

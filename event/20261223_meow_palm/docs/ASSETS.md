@@ -135,6 +135,7 @@
 | VFX007 | [meow_palm_VFX007_clash.webp](../assets/effects/meow_palm_VFX007_clash.webp) | 喵亂打・橘紅三向交鋒放射爆光，23 格 | 2240×1896 | 保留 alpha · webp | `impact.clash` |
 | VFX008 | [meow_palm_VFX008_speed-lines.webp](../assets/effects/meow_palm_VFX008_speed-lines.webp) | 首頁主視覺背景的速度線，13 格直排，1.08 秒循環 | 640×4680 | 保留 alpha · webp | `speed.lines` |
 | VFX009 | [meow_palm_VFX009_speed-mask.webp](../assets/effects/meow_palm_VFX009_speed-mask.webp) | 首頁速度線的遮罩，只留藍色背景、避開喵大師與木箱 | 512×520 | 保留 alpha · webp | `speed.mask` |
+| VFX010 | [meow_palm_VFX010_meteor.webp](../assets/effects/meow_palm_VFX010_meteor.webp) | 喵光波命中時落下的藍色流星，14 格 4×4，每格 40 毫秒（SRC032 原檔） | 2048×2048 | 保留 alpha · webp | `impact.meteor` |
 
 ### 3D 物件與貼圖 — `assets/3d/`
 
@@ -148,7 +149,7 @@
 | 3D006 | [meow_palm_3D006_rat.glb](../assets/3d/models/meow_palm_3D006_rat.glb) | 老鼠，含眨眼與受驚形變（SRC018，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.rat` |
 | 3D007 | [meow_palm_3D007_paw-l.glb](../assets/3d/models/meow_palm_3D007_paw-l.glb) | 第一人稱左掌（SRC003 原檔） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.pawL` |
 | 3D008 | [meow_palm_3D008_paw-r.glb](../assets/3d/models/meow_palm_3D008_paw-r.glb) | 第一人稱右掌（SRC003 原檔） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.pawR` |
-| 3D009 | [meow_palm_3D009_miao-v10.glb](../assets/3d/models/meow_palm_3D009_miao-v10.glb) | 第三人稱喵喵（SRC035 V10 候選，走跑與踢腿由程式擺姿勢） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `fighter.glb` |
+| 3D009 | [meow_palm_3D009_miao-v10.glb](../assets/3d/models/meow_palm_3D009_miao-v10.glb) | 第三人稱喵喵（SRC035 V10 候選，走跑用原稿動作，飛踢由程式擺姿勢） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `fighter.glb` |
 | 3D010 | [meow_palm_3D010_asphalt-02.webp](../assets/3d/textures/meow_palm_3D010_asphalt-02.webp) | 街頭球場瀝青近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · webp | `surfaces.asphalt_02` |
 | 3D011 | [meow_palm_3D011_bark-brown-01.webp](../assets/3d/textures/meow_palm_3D011_bark-brown-01.webp) | 森林樹皮近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · webp | `surfaces.bark_brown_01` |
 | 3D012 | [meow_palm_3D012_forest-leaves-03.webp](../assets/3d/textures/meow_palm_3D012_forest-leaves-03.webp) | 森林落葉近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · webp | `surfaces.forest_leaves_03` |

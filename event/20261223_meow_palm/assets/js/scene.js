@@ -222,7 +222,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     if(hot)hot.value=calm()?0:hot.value*Math.exp(-13*dt);
   }
 
-  function cast(id, band, hits = []) { if (third && id === 'beam') body.kick(); moves.cast(id, band, hits); }
+  function cast(id, band, hits = [], seconds = 0) { if (third && id === 'beam') body.kick(); moves.cast(id, band, hits, seconds); }
 
   const ahead = new THREE.Vector3(), forwardOf = cam => ahead.set(0, 0, -1).applyQuaternion(cam.quaternion);
   let yaw = 0, clock = 0, trauma = 0, hitStop = 0;
@@ -235,7 +235,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     if (stage && stage.air && stage.air.lod) stage.air.lod(camera.position);
     if (stage && stage.air && !still() && !frozen) stage.air.value += dt;
     for (const [id, x] of live) {
-      if (!frozen) x.age += dt; let k = x.age < 0.18 ? ease(x.age / 0.18) : 1;
+      if (!frozen || x.target.claimed) x.age += dt; let k = x.age < 0.18 ? ease(x.age / 0.18) : 1;
       if (x.leaving >= 0) { x.leaving += dt; k = 1 - x.leaving / 0.16; if (k <= 0) { remove(id); continue; } }
       // Walking away from a crate keeps its tap area at the minimum finger size.
       if (free) { const r = grow(x.size, Math.max(1, x.g.position.distanceTo(camera.position))); for (const a of x.areas) if (a.userData.part === 'box' && r > x.k) a.scale.set(r, r, 1); }
@@ -272,7 +272,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   function pick(x, y) {
     ndc.set(x * 2 - 1, 1 - y * 2); camera.updateMatrixWorld(); scene.updateMatrixWorld(); ray.setFromCamera(ndc, camera); ray.near = third ? back : 0;
     const h = ray.intersectObjects([...hitAreas.filter(o => open(live.get(o.userData.id))), ...(stage ? stage.colliders : [])], false)[0];
-    if (!h) return { id: null, point: ray.ray.at(9, new THREE.Vector3()) };
+    if (!h) return { id: null, point: ray.ray.at(40, new THREE.Vector3()) };
     if (h.object.userData.id == null) return { id: null, blocked: true, point: h.point };
     const l = live.get(h.object.userData.id), part = h.object.userData.part;
     return { id: l.target.id, part, rayPoint: h.point, point: (part === 'rat' ? l.rat : l.g).getWorldPosition(new THREE.Vector3()) };
@@ -284,8 +284,8 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   function resize(w, h) { W = w; H = h; if (moves) moves.resize(); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, detail)); renderer.setSize(w, h, false); camera.fov = c.fov; camera.aspect = w / h; camera.setViewOffset(w, h, 0, c.lower * h, w, h); camera.updateProjectionMatrix(); pxPerMetreAt1 = h / (2 * Math.tan(c.fov * RAD / 2)); }
   const impact = cfg.impact ? await createImpact({ files: cfg.impact, canvas, scene, camera, props, live, project, drop, calm, size: () => ({ W, H, scale: pxPerMetreAt1 }) }) : null;
   // Its pictures come with the first stage, not before the menu.
-  let flurry = null, flurryJob = null; const flurryIn = () => flurryJob || (flurryJob = loadFlurry(cfg.impact || {}).then(f => { flurry = f; }));
-  const moves = createMoves({ flurry: (...a) => flurry && flurry(...a), cfg, canvas, scene, camera, props, paws, project, spot, calm, onJab, flash: (p, kind, size) => { if (impact) impact.flash(p, kind, size); }, size: () => ({ W, H, scale: pxPerMetreAt1 }) });
+  let flurry = null, meteor = null, flurryJob = null; const picture = async src => { if (!src) return null; const i = new Image(); i.src = src; try { await i.decode(); return i; } catch (e) { console.warn('Picture unavailable', src); return null; } }; const flurryIn = () => flurryJob || (flurryJob = Promise.all([loadFlurry(cfg.impact || {}).then(f => { flurry = f; }), picture(cfg.impact && cfg.impact.meteor).then(i => { meteor = i; })]));
+  const moves = createMoves({ flurry: (...a) => flurry && flurry(...a), meteor: () => meteor, cfg, canvas, scene, camera, props, paws, project, spot, calm, onJab, flash: (p, kind, size) => { if (impact) impact.flash(p, kind, size); }, size: () => ({ W, H, scale: pxPerMetreAt1 }) });
   let maskOn = false;
   const overlay = createOverlay({ renderer, scene, camera, props, canvases: [impact && impact.layer, moves.layer], palms: moves.palms });
   return {

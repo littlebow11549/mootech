@@ -103,3 +103,9 @@ body #hud[data-court] #hudTop .mp-face{clip-path:ellipse(8.35% 46.9% at 9.1% 50%
   #hud[data-court] #skills button>.mp-key{display:grid;place-items:center;position:absolute;z-index:2;left:7%;top:3%;min-width:1.75em;height:1.7em;padding:0 .4em;box-sizing:border-box;border:1px solid #fff9;border-radius:5px;color:#fff;background:#120f1be6;box-shadow:0 2px 0 #0009;font:800 max(12px,min(3.2cqw,1.9dvh))/1 var(--ev-font-text);pointer-events:none}
   #hud[data-court] #skills button:disabled>.mp-key{color:#c9c4d6;border-color:#fff5}
 }
+
+/* what hits in a row are worth: MP counts faster, the flurry lasts longer */
+#hud[data-court] #mpBar.is-more #mpText{color:#ffd32a}
+#hud[data-court] #mpBar.is-more #mpFill{filter:saturate(1.3) brightness(1.18) drop-shadow(0 0 4px #7fe9ff)}
+#hud[data-court] #skills button>.mp-more{display:grid;place-items:center;position:absolute;z-index:2;right:5%;top:3%;height:1.7em;padding:0 .45em;border-radius:5px;color:#2b1303;background:#ffd32a;font:italic 900 min(3cqw,12px)/1 "MP Display Latin",sans-serif}
+#skills .mp-more:empty,#hud[data-court] #skills button>.mp-more:empty{display:none}
