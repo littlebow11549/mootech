@@ -5,8 +5,8 @@ import { readFileSync } from 'node:fs';
 const url = f => 'data:text/javascript;base64,' + Buffer.from(readFileSync(new URL('../../event/20261223_meow_palm/assets/js/' + f, import.meta.url), 'utf8').replace(/from '\.\/([\w-]+\.js)'/g, (_, k) => `from '${url(k)}'`)).toString('base64');
 const load = f => import(url(f));
 const { CONFIG: live } = await load('config.js');
-// Bookkeeping is checked with ten points a draw against a fixed order of prizes; `live` keeps the real odds.
-const cfg = { ...live, round: { ...live.round, pointsPerDraw: 10 }, draw: { ...live.draw, testSequence: ['empty', 'bronze', 'silver', 'gold'] } };
+// Bookkeeping is checked from an empty purse, with ten points a draw against a fixed order of prizes; `live` keeps the real odds.
+const cfg = { ...live, wallet: { ...live.wallet, startCoins: 0 }, round: { ...live.round, pointsPerDraw: 10 }, draw: { ...live.draw, testSequence: ['empty', 'bronze', 'silver', 'gold'] } };
 const { challenge, createLedger, createRound, seenFrom, seeded } = await load('state.js');
 const { createSimWallet, createIntents } = await load('wallet.js');
 const { createWalker } = await load('walk.js');
@@ -17,6 +17,13 @@ const quiet = { ...cfg, phases: [{ until: 60, every: 999, max: 0, life: 1, bands
 quiet.skills = cfg.skills.map(k => ({ ...k, rain: null }));
 
 const bought = (s = mem(), pack = 'p5') => { const l = createLedger(s, cfg); l.buy('b', pack); return l; };
+test('a new player starts with 50 coins; an unused older ledger is raised to that, a used one is left alone', () => {
+  const at = l => l.state.coins, box = mem(), key = live.storageKey;
+  assert.equal(at(createLedger(box, live)), 50); assert.equal(at(createLedger(box, live)), 50);
+  const unused = mem(); createLedger(unused, cfg); assert.equal(at(createLedger(unused, live)), 50);
+  const spent = mem(), l = createLedger(spent, cfg); l.buy('b', 'p1'); l.insertCoin('c'); assert.equal(at(l), 0); assert.equal(at(createLedger(spent, live)), 0);
+  const saved = JSON.parse(spent.getItem(key)); assert.equal(saved.credit, 1);
+});
 test('buy, coin, double start and zero credit; repeating an id changes nothing', () => {
   const l = createLedger(mem(), cfg);
   assert.equal(l.insertCoin('c0').reason, 'no-coin'); assert.equal(l.openRound('a').reason, 'no-credit');
