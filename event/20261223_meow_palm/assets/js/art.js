@@ -7,7 +7,7 @@ function rule(name, slot, img) {
   if (slot.fit === 'slice') {
     const k = img.naturalWidth / slot.box[0];
     css = `${at} { ${bare} border-image: ${url} ${slot.slice.map(n => Math.round(n * k)).join(' ')} fill / ${slot.slice.map(n => n + 'px').join(' ')} / 0 stretch !important; }`;
-  } else css = `${at} { ${slot.fit === 'cover' ? bare.replace('border-radius: 0 !important; ', '') : bare} background: ${url} center / ${slot.fit} no-repeat border-box !important; } ${at} > i, ${at} > canvas, ${at}::before, ${at}::after { visibility: hidden !important; }`;
+  } else css = `${at} { ${slot.fit === 'cover' ? bare.replace('border-radius: 0 !important; ', '') : bare} background: ${url} ${slot.at || 'center'} / ${slot.fit} no-repeat border-box !important; } ${at} > i, ${at} > canvas, ${at}::before, ${at}::after { visibility: hidden !important; }`;
   if (slot.replacesText) css += ` ${at} { color: transparent !important; }`;
   return css + ` :where(button${at}:disabled) { filter: saturate(.35) brightness(.75); }`;
 }
@@ -16,7 +16,7 @@ export function createArt(slots, locale, trial = null) {
   const load = src => cache[src] || (cache[src] = new Promise(done => { const i = new Image(); i.onload = () => done(i); i.onerror = () => { failed.push(src); console.warn('Meow Palm: picture failed, using the stand-in', src); done(null); }; i.src = src; }));
   const tryout = (name, lang) => {
     if (!trial) return null; if (name === 'title') return trial.title[lang] || trial.title.other;
-    const g = trial.from.find(x => x.slots.includes(name)); return g ? `${g.dir}${name.replace(g.cut || '', '')}.${g.type}` : null;
+    const g = trial.from.find(x => x.slots.includes(name)); return g ? `${g.dir}${g.name || name.replace(g.cut || '', '')}.${g.type}` : null;
   };
   async function refresh() {
     const mine = ++turn, lang = locale(), ready = new Set();

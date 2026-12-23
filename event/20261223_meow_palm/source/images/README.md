@@ -6,3 +6,5 @@
 - `meow_palm_SRC002_arcade`：主選單、投幣、選場、紀錄、結算及四語介面試作。
 - `meow_palm_SRC008_controls`：第 07 批機台元件、無字主圖、新版立體肉球字標與四語試套。
 - `meow_palm_SRC009_arcade`：機台金屬件、音效開關、選關圖、招式、紋章、四語試套與介面對照。
+- `meow_palm_SRC012_logo`：底部半月刀光四語字標、設計原稿與機台試接截圖。
+- `meow_palm_SRC013_records`：遊戲紀錄獎盃主圖、四語查詢與單局明細試接、畫面證據。

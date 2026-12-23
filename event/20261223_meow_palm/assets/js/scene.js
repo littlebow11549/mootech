@@ -1,5 +1,6 @@
 import * as THREE from './vendor/three-gltf.min.js';
 import { createCharacter } from './character.js';
+import { locate } from './state.js';
 import { polar, kit, GEO, buildGreybox, loadModel } from './stages.js';
 const RAD = Math.PI / 180, { box, cyl, cone, ball } = GEO;
 const ease = x => 1 - Math.pow(1 - x, 3), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -37,16 +38,21 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     const y = H - top - height; renderer.setViewport(0, y, W, height); renderer.setScissor(0, y, W, height); renderer.setScissorTest(true); renderer.render(lobby, lens); renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H);
   }
   function useStage(id) {
-    stage = stages[id]; for (const k in stages) stages[k].root.visible = k === id;
+    stage = stages[id]; stand(0, 0); for (const k in stages) stages[k].root.visible = k === id;
     scene.background = color(id + '-sky'); scene.fog.color.copy(scene.background);
     hemi.color.copy(color(id + '-sky')); hemi.groundColor.copy(color(id + '-ground')); sun.color.copy(color(id + '-sun'));
     hemi.visible = sun.visible = !stage.lights;
   }
 
+  // Where the player is and how far the view tilts; `free` means the stage can be walked and turned all round.
+  let pitch = c.pitch, free = false;
+  function stand(x, z, tilt = null) { camera.position.set(x, c.height, z); free = tilt != null; pitch = free ? tilt : c.pitch; }
+
   // --- targets
   const live = new Map(), bits = [], hitAreas = [];
   const invisible = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   const anchorPos = (band, yaw) => new THREE.Vector3(...polar(yaw, cfg.bands[band].r, cfg.bands[band].y));
+  const spot = x => { locate(x, cfg); return new THREE.Vector3(x.x, cfg.bands[x.band].y, x.z); };
   function crate(g, kind) {
     if (props[kind]) return g.add(props[kind].clone(true));
     const gold = kind === 'gold', trim = gold ? 'gold-dark' : 'wood-dark';
@@ -65,8 +71,8 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   const grow = (size, r) => Math.max(1.12, cfg.minHitPx / (size * pxPerMetreAt1 / r));
   function area(x, parent, part, p, s) { const m = add(parent, box, invisible, p, s); m.receiveShadow = false; m.userData = { id: x.target.id, part }; hitAreas.push(m); x.areas.push(m); }
   function build(target) {
-    const b = cfg.bands[target.band], g = new THREE.Group(), x = { g, target, size: b.size, base: anchorPos(target.band, target.yaw), areas: [], age: 0, leaving: -1, spin: (target.id % 2 ? 1 : -1) * 0.3 };
-    crate(g, target.kind); const k = grow(b.size, b.r); area(x, g, 'box', [0, 0, 0], [k, k, 1]);
+    const b = cfg.bands[target.band], g = new THREE.Group(), x = { g, target, size: b.size, base: spot(target), areas: [], age: 0, leaving: -1, spin: (target.id % 2 ? 1 : -1) * 0.3 };
+    crate(g, target.kind); const k = grow(b.size, b.r); area(x, g, 'box', [0, 0, 0], [k, k, 1]); x.k = k;
     if (target.rider) { x.rat = mouse(); x.rat.position.y = 0.5; g.add(x.rat); area(x, x.rat, 'rat', [0, 0.22, 0], [0.56 * Math.max(1, k * 0.9), 0.5, 0.4]); }
     g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
   }
@@ -127,17 +133,17 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   // Thin at the paws and wide at the row, so the beam covers what it hits and not the player's view.
   const taper = new THREE.CylinderGeometry(1, 0.1, 1, 20, 1, true).rotateX(Math.PI / 2), beam = new THREE.Group(), beamHot = fx('palm-fx', 0.95); beam.visible = false; scene.add(beam);
   const beamA = add(beam, taper, fx('beam-fx', 0.7), [0, 0, 0], [0.4, 0.4, 1]), beamB = add(beam, taper, beamHot, [0, 0, 0], [0.17, 0.17, 1]), flare = add(scene, ball, fx('beam-fx', 0.55), [0, 0, 0], [0.5, 0.5, 0.5]); flare.visible = false;
-  const play = { wave: -1, beam: -1, flurry: -1 }; let beamBand = 'near', jabs = [];
+  const play = { wave: -1, beam: -1, flurry: -1 }; let beamBand = 'near', jabs = [], castYaw = 0;
   function skills(dt) {
     if (play.wave >= 0) {
       // Same clock as the rules: the print passes each row exactly when that row breaks.
       const w = cfg.skills[0], t = play.wave += dt, reach = cfg.bands.far.r, d = reach * (t - w.launch) / (w.impact - w.launch), out = clamp((t - w.impact) / 0.25, 0, 1);
       wave.g.visible = d > 1.2 && out < 1; wave.m.opacity = 0.8 * (1 - out); const at = Math.min(d, reach * 1.3);
-      wave.g.scale.setScalar(at * (0.07 + 0.11 * Math.min(1, at / reach))); wave.g.position.set(...polar(yaw / RAD, at, 0.9 + at * 0.09)); wave.g.rotation.y = -yaw; if (out >= 1) play.wave = -1;
+      wave.g.scale.setScalar(at * (0.07 + 0.11 * Math.min(1, at / reach))); wave.g.position.set(...polar(castYaw / RAD, at, 0.9 + at * 0.09)).add(new THREE.Vector3(camera.position.x, 0, camera.position.z)); wave.g.rotation.y = -castYaw; if (out >= 1) play.wave = -1;
     }
     if (play.beam >= 0) {
       const k = cfg.skills[1], t = play.beam += dt, b = cfg.bands[beamBand], u = clamp((t - k.impact) / k.sweep, 0, 1), end = clamp((t - k.impact - k.sweep) / 0.12, 0, 1), grow = clamp((t - k.impact * 0.6) / (k.impact * 0.4), 0, 1);
-      beam.visible = flare.visible = grow > 0 && end < 1; const from = camera.localToWorld(new THREE.Vector3(0, -0.12, -1.5)), to = new THREE.Vector3(...polar(-52 + 104 * u, b.r, b.y)), wide = (1 - end) * (calm() ? 1 : 1 + Math.sin(t * 60) * 0.06);
+      beam.visible = flare.visible = grow > 0 && end < 1; const from = camera.localToWorld(new THREE.Vector3(0, -0.12, -1.5)), to = new THREE.Vector3(...polar((free ? castYaw / RAD : 0) - 52 + 104 * u, b.r, b.y)).add(new THREE.Vector3(camera.position.x, 0, camera.position.z)), wide = (1 - end) * (calm() ? 1 : 1 + Math.sin(t * 60) * 0.06);
       to.lerpVectors(from, to, grow); beam.position.copy(from).lerp(to, 0.5); beam.lookAt(to); beamA.scale.set(b.size * 0.42 * wide, b.size * 0.42 * wide, from.distanceTo(to)); beamB.scale.set(b.size * 0.17 * wide, b.size * 0.17 * wide, from.distanceTo(to));
       flare.position.copy(to); flare.scale.setScalar(b.size * 0.62 * wide); if (t > k.freeze) play.beam = -1;
     }
@@ -152,23 +158,26 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     strike(point, JAB); const p = prints[nextPrint = (nextPrint + 1) % prints.length], far = point.distanceTo(camera.position);
     p.t = 0; p.size = far * 0.085; p.g.position.copy(point).lerp(camera.position, 0.7 / far); p.g.lookAt(camera.position); if (onJab) onJab();
   }
+  const inFront = p => camera.worldToLocal(p.clone()).z < -0.5;
   // Slaps land on the crates that break, a contact early; the gaps between them are filled around the view.
   function planJabs(hits) {
-    const k = cfg.skills[2], list = hits.map(h => ({ at: Math.max(0, h.at - JAB), point: anchorPos(h.target.band, h.target.yaw) })), end = k.impact + k.sweep;
+    const k = cfg.skills[2], list = hits.map(h => ({ at: Math.max(0, h.at - JAB), point: spot(h.target) })).filter(j => !free || inFront(j.point)), end = k.impact + k.sweep;
     for (let t = 0.12, i = 1; t < end; t += 0.1, i++) if (!list.some(j => Math.abs(j.at - t) < 0.07)) list.push({ at: t, point: camera.localToWorld(new THREE.Vector3(((i * 37) % 11 / 10 - 0.5) * 1.7, ((i * 53) % 9 / 8 - 0.35) * 1.5, -4)) });
     return list.sort((a, b) => a.at - b.at);
   }
-  function cast(id, band, hits = []) { play[id] = 0; if (band) beamBand = band; if (id === 'flurry') jabs = planJabs(hits); else for (const p of paws) { p.t = 0; p.contact = 0.16; p.aim.set(p.side * 0.11, -0.02, -1.35); } }
+  function cast(id, band, hits = []) { play[id] = 0; castYaw = yaw; if (band) beamBand = band; if (id === 'flurry') jabs = planJabs(hits); else for (const p of paws) { p.t = 0; p.contact = 0.16; p.aim.set(p.side * 0.11, -0.02, -1.35); } }
 
   let yaw = 0, clock = 0, trauma = 0, hitStop = 0;
   function update(dt, angle, frozen) {
     clock += dt; yaw = angle; trauma = Math.max(0, trauma - dt * 1.8);
     const shake = calm() ? 0 : trauma * trauma * 0.02;
-    camera.rotation.set(c.pitch * RAD + Math.sin(clock * 51) * shake, -yaw + Math.sin(clock * 37) * shake * 0.6, 0); camera.updateMatrixWorld();
+    camera.rotation.set(pitch * RAD + Math.sin(clock * 51) * shake, -yaw + Math.sin(clock * 37) * shake * 0.6, 0); camera.updateMatrixWorld();
     if (stage && stage.mixer && !calm()) stage.mixer.update(dt);
     for (const [id, x] of live) {
       if (!frozen) x.age += dt; let k = x.age < 0.18 ? ease(x.age / 0.18) : 1;
       if (x.leaving >= 0) { x.leaving += dt; k = 1 - x.leaving / 0.16; if (k <= 0) { remove(id); continue; } }
+      // Walking away from a crate keeps its tap area at the minimum finger size.
+      if (free) { const r = grow(x.size, Math.max(1, x.g.position.distanceTo(camera.position))); for (const a of x.areas) if (a.userData.part === 'box' && r > x.k) a.scale.set(r, r, 1); }
       const bob = calm() || x.target.claimed ? 0 : Math.sin(x.age * 2.6 + id) * 0.05;
       x.g.position.copy(x.base); x.g.position.y += bob - (1 - k) * x.size * 0.5; x.g.rotation.set(0.05, -x.target.yaw * RAD + x.spin, calm() ? 0 : Math.sin(x.age * 1.7 + id) * 0.06); x.g.scale.setScalar(Math.max(0.001, k * x.size));
     }
@@ -201,7 +210,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   let maskOn = false;
   return {
     character, renderLobby, loadStage, useStage, update, strike, cast, pick, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
-    render: () => renderer.render(scene, camera),
+    stand, render: () => renderer.render(scene, camera),
     leave(id) { const x = live.get(id); if (x) x.leaving = 0; },
     clear() { [...live.keys()].forEach(remove); bits.splice(0).forEach(b => scene.remove(b.m)); stars.splice(0).forEach(g => scene.remove(g)); wave.g.visible = beam.visible = flare.visible = palm.visible = false; prints.forEach(p => { p.t = -1; p.g.visible = false; }); jabs = []; play.wave = play.beam = play.flurry = gust.t = -1; paws.forEach(p => { p.t = -1; }); trauma = hitStop = 0; },
     bump(kind) { trauma = Math.min(1, trauma + (kind === 'gold' ? 0.7 : 0.4)); if (!calm()) hitStop = kind === 'gold' ? 0.08 : 0.045; },

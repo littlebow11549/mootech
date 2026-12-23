@@ -41,9 +41,9 @@ const TEXT = {
   "history.all": { en: "All stages", ko: "전체 스테이지", th: "ทุกด่าน", zh: "全部場景" },
   "history.no": { en: "Round no.", ko: "게임 번호", th: "เลขรอบ", zh: "局號" },
   "history.search": { en: "Search", ko: "검색", th: "ค้นหา", zh: "查詢" },
-  "history.reset": { en: "Clear filters", ko: "조건 지우기", th: "ล้างตัวกรอง", zh: "清除條件" },
+  "history.reset": { en: "Reset", ko: "초기화", th: "รีเซ็ต", zh: "重設" },
   "history.count": { en: "Rounds", ko: "게임 수", th: "จำนวนรอบ", zh: "局數" },
-  "history.best": { en: "Best score", ko: "최고 점수", th: "คะแนนสูงสุด", zh: "最高分" },
+  "history.best": { en: "Best score", ko: "최고 점수", th: "คะแนนสูงสุด", zh: "區間最高分" },
   "history.won": { en: "Won", ko: "획득", th: "ได้รับ", zh: "獲得" },
   "history.kept": { en: "Kept", ko: "보관 중", th: "เก็บไว้", zh: "收藏中" },
   "history.redeemed": { en: "Converted", ko: "전환 완료", th: "แลกแล้ว", zh: "已兌換" },
@@ -59,17 +59,24 @@ const TEXT = {
   "history.coin": { en: "Coin inserted", ko: "코인 투입", th: "หยอดเหรียญ", zh: "投幣" },
   "history.open": { en: "Round started", ko: "게임 시작", th: "เริ่มเล่น", zh: "開局" },
   "history.redeem": { en: "Badge converted", ko: "배지 전환", th: "แลกเหรียญตรา", zh: "紋章兌換" },
+  "records.sample": { en: "Sample data", ko: "예시 데이터", th: "ข้อมูลตัวอย่าง", zh: "示例資料" },
+  "records.list": { en: "Matches", ko: "경기 목록", th: "รายการเล่น", zh: "對戰列表" },
+  "records.exit": { en: "Cabinet", ko: "메인으로", th: "กลับหน้าหลัก", zh: "回機台" },
+  "records.back": { en: "Back to list", ko: "목록으로", th: "กลับไปที่รายการ", zh: "返回列表" },
+  "detail.before": { en: "Previous carry", ko: "이전 이월 점수", th: "คะแนนยกมา", zh: "前局餘分" },
+  "detail.after": { en: "Points carried over", ko: "다음 이월 점수", th: "คะแนนยกไป", zh: "留給下一局" },
+  "detail.empty": { en: "Empty chest", ko: "빈 상자", th: "หีบว่าง", zh: "空箱" },
   "records.title": { en: "Record pages", ko: "기록 페이지", th: "หน้าประวัติ", zh: "紀錄分頁" },
   "records.previous": { en: "Previous", ko: "이전", th: "ก่อนหน้า", zh: "上一頁" },
   "records.next": { en: "Next", ko: "다음", th: "ถัดไป", zh: "下一頁" },
   "detail.title": { en: "Round details", ko: "게임 상세", th: "รายละเอียดรอบ", zh: "本局明細" },
   "detail.score": { en: "Score", ko: "점수", th: "คะแนน", zh: "分數" },
-  "detail.draws": { en: "Draws", ko: "뽑기", th: "สิทธิ์สุ่ม", zh: "抽數" },
+  "detail.draws": { en: "Draws earned", ko: "획득한 뽑기", th: "สิทธิ์สุ่มที่ได้", zh: "獲得抽數" },
   "detail.time": { en: "Time", ko: "시간", th: "เวลา", zh: "時間" },
   "detail.combo": { en: "Best combo", ko: "최고 콤보", th: "คอมโบสูงสุด", zh: "最高連擊" },
   "detail.prizes": { en: "Draw results", ko: "뽑기 결과", th: "ผลการสุ่ม", zh: "抽寶結果" },
   "detail.none": { en: "No draws from this round.", ko: "이 게임에서 얻은 뽑기가 없습니다.", th: "รอบนี้ไม่ได้สิทธิ์สุ่ม", zh: "這一局沒有抽寶次數。" },
-  "detail.left": { en: "Not opened yet: {n}", ko: "아직 열지 않음: {n}", th: "ยังไม่ได้เปิด: {n}", zh: "還沒打開：{n} 次" },
+  "detail.left": { en: "Not opened yet", ko: "아직 열지 않음", th: "ยังไม่ได้เปิด", zh: "還沒打開" },
   "detail.void": { en: "This round was interrupted, so no score was saved.", ko: "게임이 중단되어 점수가 저장되지 않았습니다.", th: "รอบนี้ถูกขัดจังหวะ จึงไม่มีการบันทึกคะแนน", zh: "這一局中途中斷，沒有留下分數。" },
   "collection.note": { en: "Convert a badge to CREDIT now, or keep it for later.", ko: "배지를 지금 CREDIT로 바꾸거나 보관할 수 있습니다.", th: "แลกเหรียญตราเป็น CREDIT ตอนนี้ หรือเก็บไว้ก่อนก็ได้", zh: "紋章可以現在換成 CREDIT，也可以先收藏。" },
   "collection.worth": { en: "Worth {n} CREDIT", ko: "{n} CREDIT 상당", th: "มีค่า {n} CREDIT", zh: "可換 {n} CREDIT" },
@@ -81,6 +88,7 @@ const TEXT = {
   "rules.title": { en: "How to play", ko: "게임 방법", th: "วิธีเล่น", zh: "玩法說明" },
   "rules.start": { en: "Insert 1 coin for 1 CREDIT, choose a stage and press START. Each round uses 1 CREDIT.", ko: "코인 1개를 넣으면 1 CREDIT이 됩니다. 스테이지를 고르고 시작을 누르세요. 한 판에 1 CREDIT이 사용됩니다.", th: "หยอด 1 เหรียญได้ 1 CREDIT เลือกด่านแล้วกดเริ่ม แต่ละรอบใช้ 1 CREDIT", zh: "投 1 枚遊戲幣得 1 CREDIT，選好場景按開始，每局使用 1 CREDIT。" },
   "rules.play": { en: "Drag left or right to look around and tap a crate to strike. You have {n} seconds.", ko: "좌우로 드래그해 둘러보고 상자를 탭해 치세요. 제한 시간은 {n}초입니다.", th: "ลากซ้ายขวาเพื่อมองรอบๆ แล้วแตะกล่องเพื่อตบ มีเวลา {n} วินาที", zh: "左右拖曳轉動視角，點箱子出掌，時間 {n} 秒。" },
+  "rules.walk": { en: "On a stage you can walk, use the stick to move and drag to look all around.", ko: "걸을 수 있는 스테이지에서는 스틱으로 움직이고 드래그해 사방을 둘러보세요.", th: "ในด่านที่เดินได้ ใช้แท่งบังคับเพื่อเดิน และลากเพื่อมองรอบทิศ", zh: "可以走動的場景，用搖桿移動，拖曳畫面看四周。" },
   "rules.mp": { en: "Crates you break by hand fill MP. Skills spend it.", ko: "직접 부순 상자가 MP를 채우고, 스킬은 MP를 사용합니다.", th: "ทุบกล่องด้วยมือเพื่อเติม MP แล้วใช้ MP ปล่อยท่า", zh: "用手掌打碎箱子會累積 MP，出招會消耗 MP。" },
   "rules.skills": { en: "Skills", ko: "스킬", th: "ท่าไม้ตาย", zh: "招式" },
   "rules.wave": { en: "One giant palm straight ahead", ko: "정면으로 날리는 거대한 한 방", th: "ฝ่ามือยักษ์พุ่งตรงไปข้างหน้า", zh: "往正前方打出一記巨掌" },
@@ -98,6 +106,8 @@ const TEXT = {
   "select.hint": { en: "Break as many crates as you can in 60 seconds. Leave the mice alone.", ko: "60초 동안 상자를 많이 부수세요. 쥐는 건드리지 마세요.", th: "ทุบกล่องให้ได้มากที่สุดใน 60 วินาที อย่าตบหนู", zh: "60 秒內盡量打箱子，別打到老鼠。" },
   "select.loading": { en: "Loading stage… {p}%", ko: "스테이지 불러오는 중… {p}%", th: "กำลังโหลดด่าน… {p}%", zh: "載入場景中… {p}%" },
   "select.failed": { en: "This stage could not load. No CREDIT was used. Try again.", ko: "스테이지를 불러오지 못했습니다. CREDIT은 차감되지 않았습니다. 다시 시도하세요.", th: "โหลดด่านไม่สำเร็จ ไม่มีการหัก CREDIT โปรดลองอีกครั้ง", zh: "場景載入失敗，沒有扣 CREDIT，請再試一次。" },
+  "tour.open": { en: "Explore", ko: "둘러보기", th: "สำรวจ", zh: "自由走動" },
+  "tour.back": { en: "Stages", ko: "스테이지", th: "เลือกด่าน", zh: "回選關" },
   "view.failed": { en: "This device cannot show the 3D view. No CREDIT was used. Reload to try again.", ko: "이 기기에서 3D 화면을 표시할 수 없습니다. CREDIT은 차감되지 않았습니다. 새로고침해 주세요.", th: "อุปกรณ์นี้แสดงภาพ 3 มิติไม่ได้ ไม่มีการหัก CREDIT โปรดโหลดใหม่", zh: "這台裝置無法顯示 3D 畫面，沒有扣 CREDIT，請重新整理。" },
   "view.lost": { en: "The picture was interrupted. Your round is on hold and will come back shortly.", ko: "화면이 잠시 끊겼습니다. 게임은 멈춰 있으며 곧 다시 표시됩니다.", th: "ภาพหยุดชั่วคราว เกมถูกพักไว้และจะกลับมาในอีกสักครู่", zh: "畫面中斷，這一局已暫停，稍後會自動恢復。" },
   "stage.street": { en: "STREET", ko: "스트리트", th: "สตรีต", zh: "美式街頭" },
@@ -167,6 +177,8 @@ export function setLocale(l) {
   const url = new URL(location.href); url.searchParams.delete('lang'); history.replaceState(history.state, '', url); apply();
 }
 export const getLocale = () => zhOn() ? 'zh' : base;
+// Names that belong to art under review; the published names stay as written above.
+export function rename(key, names) { Object.assign(TEXT[key], names); }
 export function t(key, vars = {}) {
   const e = TEXT[key]; if (!e) return key;
   return (e[getLocale()] || e.en).replace(/\{(\w+)\}/g, (_, k) => vars[k]);

@@ -57,6 +57,14 @@ input, select { font: inherit; color: inherit; }
 .mp-pop.is-gold { font-size: 46px; } .mp-pop.is-rat { color: #ffb9b0; }
 @keyframes mp-pop { from { transform: scale(.6); } 18% { transform: scale(1.15); } 60% { opacity: 1; } to { transform: translateY(-46px); opacity: 0; } }
 
+/* --- walking: the stick clears the 156 px deck, or sits lower while exploring without one */
+.mp-stick { position: absolute; left: 5%; bottom: calc(172px + env(safe-area-inset-bottom, 0px)); width: 82px; height: 82px; display: grid; place-items: center; border: 2px solid var(--ev-line-stick); border-radius: 50%; background: var(--ev-fill-stick); box-shadow: 0 2px 6px #0005; touch-action: none; cursor: grab; }
+.mp-stick b { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--ev-line-knob); background: var(--ev-fill-knob); box-shadow: 0 2px 5px #04091b; }
+[data-screen=tour] .mp-stick { bottom: 9%; }
+.mp-tour, .mp-tourback { min-height: 44px; padding: 6px 10px; border: 1px solid var(--ev-line-tour); border-radius: 12px; background: var(--ev-fill-tour); box-shadow: 0 2px 4px #0008; color: var(--ev-color-tour); font-size: 14px; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.mp-tour { position: absolute; right: 5%; bottom: 26px; max-width: 25%; } .mp-tour:disabled { filter: saturate(.4) brightness(.75); }
+.mp-tourback { position: absolute; left: 18px; top: calc(22px + env(safe-area-inset-top, 0px)); }
+
 /* --- cabinet screens: gold-on-navy, after the archived arcade style sheet */
 .mp-cabinet { position: absolute; inset: 0 0 var(--mp-nav); display: flex; flex-direction: column; background: var(--ev-fill-leather); }
 /* The coin screen leaves its picture area open to the canvas behind it. */
@@ -78,7 +86,7 @@ input, select { font: inherit; color: inherit; }
 button.mp-chip { cursor: pointer; }
 .mp-plus { width: 44px; height: 40px; margin-left: 2px; border: 0; border-radius: 9px; background: var(--ev-fill-red); font-family: var(--ev-font-text); font-style: normal; font-size: 32px; line-height: 1; padding: 0 0 5px; font-weight: 900; cursor: pointer; }
 .mp-chip:has(.mp-plus[hidden]) { padding-right: 12px; }
-.mp-deck { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; padding: 8px 16px 14px; background: var(--ev-fill-leather); border: 3px solid var(--ev-line-gold); border-radius: 18px; }
+.mp-deck { position: relative; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; padding: 8px 16px 14px; background: var(--ev-fill-leather); border: 3px solid var(--ev-line-gold); border-radius: 18px; }
 .mp-notice { min-height: 38px; margin-bottom: 5px; display: grid; place-items: center; font-size: 14px; line-height: 1.35; text-align: center; text-wrap: balance; }
 #coinNotice { white-space: pre-line; text-align: center; }
 .mp-machine { position: relative; width: min(100%, 300px); height: 172px; }
@@ -182,6 +190,28 @@ body .mp-soundslot #btnSound { width: 44px; height: 44px; flex-basis: 44px; curs
 /* Set from the device preference or the switch in Settings. */
 .is-calm .mp-pop { animation-name: mp-fade; } .is-calm .mp-prize.is-open i { animation: none; } .is-calm :is(.mp-mp i, .mp-track, .mp-coin.is-in, .mp-switch i) { transition: none; }
 @keyframes mp-fade { 60% { opacity: 1; } to { opacity: 0; } }
+
+/* --- records: trophy banner, filter strip, list on navy, cabinet deck at the bottom */
+.mp-entry { flex: 0 1 24%; min-width: 68px; height: 44px; padding: 0 4px 2px; border: 0; border-radius: 12px; background: var(--ev-fill-red); font-size: 15px; font-weight: 900; text-shadow: 0 1px 3px #400; white-space: nowrap; cursor: pointer; } #coinScreen .mp-wallet { gap: 4px; padding-inline: 10px; }
+@media (max-width: 370px) { #coinScreen .mp-chip { gap: 4px; padding-left: 6px; } #coinScreen .mp-chip.is-credit { padding: 0 6px; } #coinScreen .mp-wallet { padding-inline: 5px; } }
+.mp-sample { background: #283d63; border-radius: 5px; padding: 2px 7px; font-size: 13px; line-height: 1.35; font-weight: 700; color: #eaf5ff; }
+.mp-page > .mp-sample { justify-self: center; }
+#menuScreen[data-look=records] { bottom: 0; background: #07132b; }
+[data-look=records] #menuHead { aspect-ratio: 3; height: auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 0 50% 0 5%; border: 0; border-bottom: 2px solid #f7bf62; border-radius: 0; text-align: left; box-shadow: 0 2px #f7bf62; }
+[data-look=records] #menuTitle { margin: 3px 0 3px -8px; padding: 2px 8px; font-size: min(6.3vw, 31px); white-space: nowrap; } .mp-sub { font-size: 15px; line-height: 1.35; font-weight: 700; white-space: nowrap; }
+[data-look=records] #menuBody { gap: 0; padding: 0 4% 12px; }
+[data-look=records] .mp-kinds { margin: 0 -4.35%; padding: 10px 4% 0; border: 0; border-radius: 0; background: #13284c; } [data-look=records] .mp-kinds button { font-size: 17px; } [data-look=records] .mp-kinds [aria-pressed=false] { background: #07172f; }
+[data-look=records] .mp-filters { margin: 0 -4.35%; padding: 10px 4% 12px; grid-template-columns: 1fr 1fr auto; gap: 7px; background: #13284c; border-bottom: 1px solid #304774; }
+[data-look=records] .mp-dates { grid-column: 1 / -1; display: flex; align-items: center; gap: 5px; } [data-look=records] .mp-dates input { flex: 1; width: 0; }
+[data-look=records] .mp-filters :is(input, select), .mp-reset { height: 44px; padding: 0 7px; border: 1px solid #50688e; border-radius: 7px; background: #07172f; } .mp-filters input::placeholder { color: #c0cfe7; opacity: 1; } .mp-reset { min-width: 44px; padding: 0 11px; font-weight: 700; color: #ffdb83; cursor: pointer; }
+[data-look=records] [data-results] { gap: 0; } [data-look=records] .mp-page h3 { margin: 14px 0 10px; font: 700 16px/1.4 var(--ev-font-text); color: #ffdb83; } [data-look=records] .mp-stats { margin: 12px 0; }
+[data-look=records] .mp-list { gap: 7px; } [data-look=records] .mp-row { gap: 10px; min-height: 80px; padding: 8px; border: 0; border-radius: 10px; background: #102649; box-shadow: inset 0 1px #334f79; } [data-look=records] .mp-row.is-link:active { background: #284570; }
+[data-look=records] .mp-row .mp-pic { width: 23%; height: 64px; border: 0; border-radius: 6px; } [data-look=records] .mp-info b { font-size: 16px; } [data-look=records] .mp-info small, .mp-points small { font-size: 13px; color: #b8cdec; }
+.mp-points { flex: none; text-align: right; } .mp-points small { display: block; } .mp-won { flex: none; width: 13%; min-width: 40px; display: grid; justify-items: center; } .mp-won .mp-emblem { width: 44px; height: 44px; } .mp-won small { font-size: 13px; line-height: 1.2; color: #ffdb83; }
+[data-look=records] .is-scene { margin-top: 15px; } [data-look=records] .is-scene em { font-size: 34px; } [data-look=records] .is-scene b { font-size: 18px; }
+[data-look=records] .mp-lines { margin: 9px 0 0; padding: 0 6px 8px; border-bottom: 1px solid #345079; } [data-look=records] .mp-lines div { padding: 3px 0; font-size: 16px; } [data-look=records] .mp-lines dt { color: #fff; } [data-look=records] .mp-lines dd { color: #ffe29c; }
+[data-look=records] [data-page=detail] .mp-amount b { font: 700 17px/1.4 var(--ev-font-text); color: #ffe08b; background: none; filter: none; }
+.mp-recordsfoot { flex: none; padding: 14px 0 max(10px, env(safe-area-inset-bottom)); display: grid; justify-items: center; background: var(--ev-fill-leather); border-top: 3px solid var(--ev-line-gold); } .mp-recordsfoot .mp-main { width: 58%; min-height: 54px; }
 
 /* --- batch 08 cabinet: arched sign, slanted deck and a button face that sits above its base */
 [data-trial="08"] .mp-marquee h2 { padding-top: 14px; }

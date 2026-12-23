@@ -1,10 +1,11 @@
 import { CONFIG as cfg } from './config.js';
-import { createLedger, createRound, seeded } from './state.js';
+import { createLedger, createRound, locate, seenFrom, seeded } from './state.js';
 import { createSimWallet, createIntents } from './wallet.js';
 import { createTurner } from './input.js';
+import { createWalker } from './walk.js';
 import { createAudio } from './audio.js';
 import { createArt } from './art.js';
-import { t, apply, getLocale } from './i18n.js';
+import { t, apply, rename, getLocale } from './i18n.js';
 import { createMenu } from './menu.js';
 
 const $ = id => document.getElementById(id);
@@ -16,14 +17,14 @@ let store; try { store = localStorage; store.getItem('x'); } catch (e) { const m
 const CALM = 'meow-palm:calm', device = matchMedia('(prefers-reduced-motion: reduce)'); let chosen = store.getItem(CALM);
 const calm = () => chosen == null ? device.matches : chosen === '1', showCalm = () => document.body.classList.toggle('is-calm', calm());
 showCalm(); device.addEventListener('change', showCalm);
-const batch = query.get('trial') === '1' ? cfg.trial.base : query.get('trial'), trialBase = cfg.trial[cfg.trial.base];
-const trial = ['07', '08'].includes(batch) && cfg.trial.hosts.includes(location.hostname) ? { ...trialBase, from: [...cfg.trial[batch].from, ...trialBase.from] } : null;
-if (trial) { document.body.dataset.trial = batch; for (const s of cfg.stages) s.glb = s.glb || trial.stages[s.id] || null; for (const k in trial.props) cfg.props[k] = cfg.props[k] || trial.props[k]; }
+const batch = query.get('trial') === '1' ? cfg.trial.latest : query.get('trial');
+const trial = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.trial.hosts.includes(location.hostname) ? [batch, cfg.trial[batch].with, cfg.trial.base].filter(Boolean).map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])], stages: { ...b.stages, ...a.stages }, walk: { ...b.walk, ...a.walk } })) : null;
+if (trial) { document.body.dataset.trial = batch === '07' ? '07' : '08'; if (trial.names) rename('title', trial.names); for (const s of cfg.stages) { s.glb = s.glb || trial.stages[s.id] || null; s.walk = s.walk || trial.walk[s.id] || null; } for (const k in trial.props) cfg.props[k] = cfg.props[k] || trial.props[k]; }
 
 const ledger = createLedger(store, cfg), sim = {};
 if (dev && query.has('coins')) ledger.resetForTest(Math.max(0, parseInt(query.get('coins'), 10) || 0));
 const wallet = createSimWallet(ledger, cfg, sim), ask = createIntents(wallet, uid, cfg.wallet.timeoutMs);
-const art = createArt(cfg.art, getLocale, trial), turner = createTurner(cfg.drag, calm), heard = [], audio = createAudio(cfg, store, { onPlay: dev ? e => { if (heard) heard.push({ at: clock, ...e }); } : null });
+const art = createArt(cfg.art, getLocale, trial), turner = createTurner(cfg.drag, calm), walker = createWalker(cfg.walk), heard = [], audio = createAudio(cfg, store, { onPlay: dev ? e => { if (heard) heard.push({ at: clock, ...e }); } : null });
 
 // Flow: coin (home) -> select -> play <-> paused -> result -> draw -> select or coin. Menu pages open from the bottom tabs.
 let view = null, failed = false, screen = 'coin', stageAt = 0, round = null, roundId = null, lastStrike = -1, starting = false, saved = null;
@@ -32,7 +33,8 @@ const notes = { coinNotice: ['coin.hint'], selectNotice: ['select.hint'], result
 function say(id, key, vars) { notes[id] = key ? [key, vars] : null; $(id).textContent = key ? t(key, vars) : ''; }
 const soundTo = slot => { if (!slot.contains(soundKey)) slot.append(soundKey); }, soundKey = $('btnSound');
 function show(name) {
-  screen = name; document.body.dataset.screen = name;
+  screen = name; document.body.dataset.screen = name; walker.stop(); stick.release();
+  $('tourBack').hidden = name !== 'tour'; $('stick').hidden = !walker.area || (name !== 'tour' && name !== 'play');
   $('nav').hidden = !['coin', 'select', 'menu'].includes(name); $('menuScreen').hidden = name !== 'menu'; if (name !== 'menu') { menu.close(); menu.tabs('home'); }
   $('coinScreen').hidden = name !== 'coin'; $('selectScreen').hidden = name !== 'select';
   $('paused').hidden = name !== 'paused'; $('result').hidden = name !== 'result'; $('draw').hidden = name !== 'draw';
@@ -41,13 +43,25 @@ function show(name) {
   $('soundTop').hidden = name !== 'coin' && name !== 'select'; if (name !== 'menu') soundTo($(name === 'paused' ? 'soundPause' : 'soundTop'));
 }
 
+// --- the stick: its own finger, so the other hand can turn the view and strike at the same time
+const stick = (() => {
+  const el = $('stick'), knob = el.firstElementChild; let id = null;
+  const release = () => { id = null; knob.style.translate = ''; walker.push(0, 0); };
+  const steer = e => { if (e.pointerId !== id) return; const b = el.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2, r = Math.max(b.width * 0.32, Math.hypot(x, y)); walker.push(x / r, -y / r); knob.style.translate = `${x / r * 24}px ${y / r * 24}px`; };
+  el.addEventListener('pointerdown', e => { if (id !== null || e.button !== 0) return; id = e.pointerId; el.setPointerCapture(id); steer(e); });
+  el.addEventListener('pointermove', steer); for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(type, e => { if (e.pointerId === id) release(); });
+  return { release };
+})();
+
 // --- balances
 const wallets = [...document.querySelectorAll('[data-wallet]')].map(host => {
   const coins = document.createElement('div'), credit = document.createElement('button'), plus = document.createElement('button');
   coins.className = 'mp-chip'; coins.dataset.art = credit.dataset.art = 'chip'; coins.append(document.createElement('i'), document.createElement('b')); coins.firstChild.dataset.art = 'coin'; plus.type = credit.type = 'button';
   plus.className = 'mp-plus'; plus.textContent = '+'; plus.addEventListener('click', () => go('shop')); plus.hidden = fromHub; coins.append(plus);
   credit.className = 'mp-chip is-credit'; credit.append('CREDIT', document.createElement('b')); credit.addEventListener('click', () => { if (screen === 'select' && !starting) toCoin(); });
-  host.append(coins, credit); return { coins, credit, plus };
+  // The records entry sits between the two counters on the machine itself.
+  const entry = document.createElement('button'); entry.type = 'button'; entry.className = 'mp-entry'; entry.dataset.art = 'button'; entry.dataset.i18n = 'nav.history'; entry.addEventListener('click', () => go('history'));
+  host.append(coins, ...(host.closest('#coinScreen') ? [entry] : []), credit); return { coins, credit, plus };
 });
 function balances() {
   const s = wallet.state;
@@ -56,7 +70,7 @@ function balances() {
     w.coins.setAttribute('aria-label', `${t('wallet.coins')} ${s.coins}`); w.plus.setAttribute('aria-label', t('wallet.add')); w.credit.setAttribute('aria-label', `${t('wallet.credit')}: ${s.credit}`);
   }
   const n = s.credit; $('slotText').textContent = t(n ? 'select.title' : 'coin.insert'); $('slot').disabled = failed || (!n && s.coins < 1);
-  $('coin').disabled = failed || s.coins < 1; $('start').disabled = failed || !view || starting; $('hubBack').hidden = !fromHub;
+  $('coin').disabled = failed || s.coins < 1; $('start').disabled = $('tour').disabled = failed || !view || starting; $('hubBack').hidden = !fromHub;
 }
 const coinHint = () => say('coinNotice', failed ? 'view.failed' : wallet.state.credit > 0 ? 'coin.ready' : wallet.state.coins > 0 ? 'coin.hint' : fromHub ? 'coin.emptyHub' : 'coin.empty', { n: wallet.state.credit });
 function toCoin() { show('coin'); $('coin').classList.remove('is-in'); coinHint(); balances(); }
@@ -104,7 +118,7 @@ cfg.stages.forEach((s, i) => {
 });
 function place(animate = true, offset = 0) {
   const track = $('track'); track.classList.toggle('is-drag', !animate); track.style.transform = `translateX(calc(${-stageAt * 100}% + ${offset}px))`;
-  $('stageName').textContent = t('stage.' + cfg.stages[stageAt].id);
+  $('stageName').textContent = t('stage.' + cfg.stages[stageAt].id); $('tour').hidden = !cfg.stages[stageAt].walk;
   [...$('thumbs').children].forEach((b, i) => { b.setAttribute('aria-pressed', i === stageAt); b.lastChild.textContent = t('stage.' + cfg.stages[i].id); });
 }
 function choose(i) { if (starting) return; stageAt = (i + N) % N; place(); }
@@ -127,6 +141,23 @@ function choose(i) { if (starting) return; stageAt = (i + N) % N; place(); }
 }
 $('prev').addEventListener('click', () => choose(stageAt - 1)); $('next').addEventListener('click', () => choose(stageAt + 1));
 
+// Puts the player at the centre of a loaded stage, walking and turning all round where the stage allows it.
+function enterStage(id) {
+  const area = cfg.stages.find(s => s.id === id).walk; view.useStage(id); walker.enter(area); turner.range(area ? Infinity : undefined, area ? cfg.walk.pitch : null); turner.set(0); view.stand(0, 0, area ? turner.pitch : null);
+}
+const seat = () => ({ x: walker.x, z: walker.z, yaw: view.yaw });
+// One step of looking and walking. A skill holds the player in place but not the view.
+function look(dt, solids, held = false) {
+  const angle = turner.step(dt); if (walker.area) { turner.tiltBy(walker.tilt * dt); if (!held) walker.step(dt, angle, solids); view.stand(walker.x, walker.z, turner.pitch); } return angle;
+}
+// A walk around the stage: no round, no wallet call, so no CREDIT.
+async function tour() {
+  if (starting || !view || screen !== 'select' || lost) return; const id = cfg.stages[stageAt].id; starting = true; balances(); say('selectNotice', 'select.loading', { p: 0 });
+  try { await view.loadStage(id, p => say('selectNotice', 'select.loading', { p: Math.round(p * 100) })); } catch (e) { say('selectNotice', 'select.failed'); return; } finally { starting = false; balances(); }
+  if (screen !== 'select') return; view.clear(); enterStage(id); show('tour'); last = performance.now(); $('view').focus({ preventScroll: true });
+}
+$('tour').addEventListener('click', tour); $('tourBack').addEventListener('click', () => { if (screen === 'tour') toSelect(); });
+
 // CREDIT is taken only after the stage is on screen and ready.
 async function start() {
   if (starting || !view || screen !== 'select') return;
@@ -135,12 +166,12 @@ async function start() {
   const id = cfg.stages[stageAt].id; starting = true; balances(); say('selectNotice', 'select.loading', { p: 0 });
   try { await view.loadStage(id, p => say('selectNotice', 'select.loading', { p: Math.round(p * 100) })); }
   catch (e) { starting = false; balances(); say('selectNotice', 'select.failed'); return; }
-  view.clear(); view.useStage(id); turner.set(0); view.update(0.001, 0, true); view.render();
+  view.clear(); enterStage(id); view.update(0.001, 0, true); view.render();
   const r = await ask('openRound', id); starting = false;
   if (!r.ok) { balances(); say('selectNotice', r.reason === 'network' ? 'net.retry' : 'select.failed'); return; }
   // A retry after a lost reply answers with the stage the round was opened on.
-  if (r.stage && r.stage !== id) { stageAt = cfg.stages.findIndex(s => s.id === r.stage); place(false); starting = true; try { await view.loadStage(r.stage); view.useStage(r.stage); } catch (e) { say('selectNotice', 'net.retry'); return; } finally { starting = false; } }
-  roundId = r.intent; round = createRound(cfg, seed == null ? Math.random : seeded(seed)); lastStrike = -1; saved = null;
+  if (r.stage && r.stage !== id) { stageAt = cfg.stages.findIndex(s => s.id === r.stage); place(false); starting = true; try { await view.loadStage(r.stage); enterStage(r.stage); } catch (e) { say('selectNotice', 'net.retry'); return; } finally { starting = false; } }
+  roundId = r.intent; round = createRound(cfg, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null;
   audio.play('start'); tickAt = 10;
   show('play'); balances(); hud(); last = performance.now(); $('view').focus({ preventScroll: true });
   if (document.hidden) pause();
@@ -210,7 +241,7 @@ function hud() {
   $('hudCombo').classList.toggle('is-off', round.combo < 2); $('hudTime').classList.toggle('is-last', left <= 10);
   const mp = Math.floor(round.mp + 1e-6); $('mpFill').style.transform = `scaleX(${round.mp / cfg.mp.max})`; set($('mpText'), `MP ${mp}/${cfg.mp.max}`); $('mpBar').setAttribute('aria-valuenow', mp);
   [...$('skills').children].forEach((b, i) => { b.disabled = round.mp < cfg.skills[i].cost || round.freeze > 0; });
-  const half = Math.atan(Math.tan(cfg.camera.fov * Math.PI / 360) * view.camera.aspect) * 180 / Math.PI, off = round.targets.map(x => x.yaw - view.yaw);
+  const half = Math.atan(Math.tan(cfg.camera.fov * Math.PI / 360) * view.camera.aspect) * 180 / Math.PI, off = round.targets.map(x => seenFrom(seat(), locate(x, cfg)).yaw);
   $('edgeL').hidden = !off.some(d => d < -half); $('edgeR').hidden = !off.some(d => d > half);
 }
 function onHit(e) {
@@ -221,32 +252,34 @@ function onHit(e) {
 }
 function hitAt(x, y) {
   if (screen !== 'play' || round.freeze > 0 || (lastStrike >= 0 && round.t - lastStrike < cfg.strike.cooldown)) return null;
-  const p = view.pick(x, y), claim = p.id && round.strike(p.id, p.part); lastStrike = round.t;
+  const p = view.pick(x, y), claim = p.id && round.strike(p.id, p.part, seat()); lastStrike = round.t;
   view.strike(p.point, claim ? claim.at - round.t : 0.12); audio.play('whoosh'); return { ...p, claimed: !!claim };
 }
-function cast(id) { if (screen !== 'play') return; const r = round.skill(id, view.yaw); if (r) { view.cast(id, r.band, r.hits); audio.play(id, { delay: id === 'wave' ? r.skill.launch : 0 }); hud(); } }
+function cast(id) { if (screen !== 'play') return; const r = round.skill(id, seat()); if (r) { view.cast(id, r.band, r.hits); audio.play(id, { delay: id === 'wave' ? r.skill.launch : 0 }); hud(); } }
 {
   const el = $('view'), box = () => el.getBoundingClientRect();
-  el.addEventListener('pointerdown', e => { if (screen === 'play' && e.isPrimary && e.button === 0 && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointerdown', e => { if ((screen === 'play' || screen === 'tour') && (e.isPrimary || walker.area) && e.button === 0 && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) el.setPointerCapture(e.pointerId); });
   el.addEventListener('pointermove', e => turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp));
   el.addEventListener('pointerup', e => { if (turner.up(e.pointerId, e.timeStamp)) { const b = box(); hitAt((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); } });
   el.addEventListener('pointercancel', () => turner.cancel());
   el.addEventListener('lostpointercapture', e => { if (turner.active === e.pointerId) turner.cancel(); });
   addEventListener('keydown', e => {
-    if (e.key === 'Escape') { if (menu.asking) menu.closeConfirm(); else if (screen === 'menu') menu.back(); else screen === 'paused' ? resume() : pause(); return; }
-    if (screen !== 'play' || e.ctrlKey || e.altKey || e.metaKey) return; const n = '123'.indexOf(e.key);
+    if (e.key === 'Escape') { if (menu.asking) menu.closeConfirm(); else if (screen === 'menu') menu.back(); else if (screen === 'tour') toSelect(); else screen === 'paused' ? resume() : pause(); return; }
+    if ((screen !== 'play' && screen !== 'tour') || e.ctrlKey || e.altKey || e.metaKey) return; const n = '123'.indexOf(e.key);
+    if (walker.key(e.code, true)) { e.preventDefault(); return; }
     if (e.key === 'ArrowLeft') turner.nudge(-cfg.drag.keyStep); else if (e.key === 'ArrowRight') turner.nudge(cfg.drag.keyStep);
     else if (e.key === ' ' && e.target === el) hitAt(cfg.crosshair.x, cfg.crosshair.y); else if (n >= 0) cast(cfg.skills[n].id); else return;
     e.preventDefault();
   });
+  addEventListener('keyup', e => walker.key(e.code, false)); addEventListener('blur', () => { walker.stop(); stick.release(); });
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); }); addEventListener('blur', pause);
 
 function step(dt) {
   if (screen !== 'play') return;
-  const angle = turner.step(dt), frozen = round.freeze > 0;
+  const frozen = round.freeze > 0, angle = look(dt, round.targets, frozen);
   view.update(dt, angle, frozen);
-  for (const e of round.tick(dt, view.yaw)) { if (e.type === 'spawn') view.spawn(e.target); else if (e.type === 'leave') view.leave(e.target.id); else if (e.type === 'hit') onHit(e); }
+  for (const e of round.tick(dt, seat())) { if (e.type === 'spawn') view.spawn(e.target); else if (e.type === 'leave') view.leave(e.target.id); else if (e.type === 'hit') onHit(e); }
   clock += dt; const left = Math.ceil(cfg.round.seconds - round.t); if (left <= tickAt && left > 0) { tickAt = left - 1; audio.play('last'); }
   hud(); if (round.over) finish();
 }
@@ -254,31 +287,32 @@ function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
   if (manual || !view || document.hidden || lost) return;
   // Menus cover the canvas, so nothing is drawn there; a paused round keeps its last picture.
-  if (screen === 'play') { step(dt); view.render(); } else if (dirty && screen === 'paused') { view.render(); dirty = false; }
+  if (screen === 'play') { step(dt); view.render(); } else if (screen === 'tour') { view.update(dt, look(dt, []), false); view.render(); } else if (dirty && screen === 'paused') { view.render(); dirty = false; }
   else if (screen === 'coin' && !art.has('keyart') && (!calm() || dirty)) { view.renderLobby(dt, $('keyart').offsetTop, $('keyart').offsetHeight); dirty = false; }
 }
-function resize() { if (!view) return; const el = $('stage'); view.resize(el.clientWidth, el.clientHeight); dirty = true; if (screen === 'play' || screen === 'paused') view.render(); }
+function resize() { if (!view) return; const el = $('stage'); view.resize(el.clientWidth, el.clientHeight); dirty = true; if (['play', 'paused', 'tour'].includes(screen)) view.render(); }
 
 document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); menu.tabs('home'); menu.refresh(); balances(); place(false); againLabel(); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (round && view) hud(); });
 apply(); toCoin(); const pictures = art.refresh();
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
   view = await createScene(canvas, cfg, { calm, onJab: () => audio.play('whoosh', { gain: 0.7, rate: 1.25 }) });
-  const picture = gone => { lost = gone; if (gone) pause(); else resize(); $('resume').disabled = gone; say('pauseNotice', gone ? 'view.lost' : null); if (screen === 'select') say('selectNotice', gone ? 'view.lost' : 'select.hint'); };
+  const picture = gone => { lost = gone; if (gone) { pause(); if (screen === 'tour') toSelect(); } else resize(); $('resume').disabled = gone; say('pauseNotice', gone ? 'view.lost' : null); if (screen === 'select') say('selectNotice', gone ? 'view.lost' : 'select.hint'); };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); picture(true); }); canvas.addEventListener('webglcontextrestored', () => picture(false));
   new ResizeObserver(resize).observe($('stage')); resize(); balances(); requestAnimationFrame(frame);
   await pictures;
+  const busy = () => starting || ['play', 'paused', 'tour'].includes(screen);
   // Cards show the real stage; one that fails to load stays blank and is retried on START.
   for (let i = 0; i < N; i++) {
-    await new Promise(r => setTimeout(r, 0)); if (screen === 'play' || starting) { i--; await new Promise(r => setTimeout(r, 300)); continue; }
+    await new Promise(r => setTimeout(r, 0)); if (busy()) { i--; await new Promise(r => setTimeout(r, 300)); continue; }
     const id = cfg.stages[i].id; if (art.has('card-' + id)) continue;
-    try { await view.loadStage(id); if (screen === 'play' || starting) { i--; continue; } const c = document.createElement('canvas'); c.width = 680; c.height = 440; view.snapshot(id, c); shots[id] = c; card.paint(); } catch (e) { /* retried on START */ }
+    try { await view.loadStage(id); if (busy()) { i--; continue; } const c = document.createElement('canvas'); c.width = 680; c.height = 440; view.snapshot(id, c); shots[id] = c; card.paint(); } catch (e) { /* retried on START */ }
   }
   document.body.dataset.cards = 'ready';
 } catch (e) { failed = true; if (dev) console.error(e); say('selectNotice', 'view.failed'); coinHint(); balances(); }
 
 // Deterministic control for tests and camera captures; never exposed without ?dev=1.
 if (dev) window.MeowPalm = {
-  cfg, ledger, wallet, sim, menu, calm, turner, audio, art, heard, get clock() { return clock; }, get view() { return view; }, get round() { return round; }, get screen() { return screen; }, get stage() { return cfg.stages[stageAt].id; },
+  cfg, ledger, wallet, sim, menu, calm, turner, walker, audio, art, heard, get clock() { return clock; }, get view() { return view; }, get round() { return round; }, get screen() { return screen; }, get stage() { return cfg.stages[stageAt].id; },
   manual(on) { manual = on; }, seed(n) { seed = n; }, step(dt) { step(dt); view.render(); }, hitAt, cast, choose
 };

@@ -1,5 +1,6 @@
 // The only door to money-like state. The page awaits these calls and never edits balances itself,
-// so a CMS service can replace createSimWallet by offering the same members.
+// so a CMS service can replace createSimWallet by offering the same members. history() answers with source: 'server'
+// there and 'sample' here; the records page labels everything that is not from the server, and never mixes the two.
 export function createSimWallet(ledger, cfg, sim = {}) {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   // sim.fail: 'refused' never reaches the ledger; 'lost' is recorded but the reply is dropped.

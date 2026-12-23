@@ -31,6 +31,8 @@
       <div class="mp-mp" id="mpBar" role="progressbar" aria-label="MP" aria-valuemin="0" aria-valuemax="100"><span id="mpText">MP 0/100</span><div><i id="mpFill"></i></div></div>
     </div>
   </div>
+  <div id="stick" class="mp-stick" data-art="stick" aria-hidden="true"><b data-art="stick-knob"></b></div>
+  <button id="tourBack" class="mp-tourback" type="button" data-i18n="tour.back" hidden></button>
   <div id="pops" class="mp-pops" aria-hidden="true"></div>
 
   <section id="coinScreen" class="mp-cabinet">
@@ -61,6 +63,7 @@
     <div class="mp-thumbs" id="thumbs"></div>
     <div class="mp-deck" data-art="deck">
       <p id="selectNotice" class="mp-notice" role="status"></p>
+      <button id="tour" class="mp-tour" type="button" data-i18n="tour.open" hidden></button>
       <button id="start" data-art="start" class="mp-start" type="button"><b data-i18n="select.start"></b><small>1 CREDIT</small></button>
     </div>
   </section>
@@ -68,8 +71,9 @@
   <div id="soundTop" class="mp-soundslot"><button id="btnSound" type="button" aria-pressed="true" data-i18n-aria="sound.label"></button></div>
 
   <section id="menuScreen" class="mp-cabinet" hidden>
-    <header class="mp-marquee" data-art="marquee"><button id="menuBack" class="mp-back" type="button" data-i18n-aria="nav.back"></button><h2 id="menuTitle" tabindex="-1"></h2></header>
+    <header id="menuHead" class="mp-marquee" data-art="marquee"><button id="menuBack" class="mp-back" type="button" data-i18n-aria="nav.back"></button><small id="menuSample" class="mp-sample" data-i18n="records.sample" hidden></small><h2 id="menuTitle" tabindex="-1"></h2><p id="menuSub" class="mp-sub" hidden></p></header>
     <div id="menuBody" class="mp-page"></div>
+    <footer id="recordsFoot" class="mp-recordsfoot" data-art="records-deck" hidden><button id="recordsBack" class="mp-main" type="button" data-art="button"></button></footer>
   </section>
 
   <nav id="nav" class="mp-nav" data-art="nav" data-i18n-aria="nav.label"></nav>

@@ -17,7 +17,7 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
   const $ = id => document.getElementById(id), body = $('menuBody');
   let page = null, back = 'home', notice = null, turn = 0;
   const F = { kind: 'rounds', from: '', to: '', stage: '', no: '' };
-  let found = null, detail = null, keepScroll = 0, pager = null, draft = { ...F };
+  let found = null, source = 'sample', detail = null, slow = 0, keepScroll = 0, pager = null, draft = { ...F };
 
   $('nav').append(...Object.keys(ICON).map(k => {
     const b = h('button', { type: 'button', on: () => go(k) }, h('span')); b.dataset.tab = k;
@@ -31,6 +31,7 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
   const say = (key, vars) => { notice = key ? [key, vars] : null; const p = body.querySelector('[data-notice]'); if (p) p.textContent = key ? t(key, vars) : ''; };
   const noticeLine = () => h('p', { className: 'mp-notice', role: 'status', 'data-notice': '' }, notice ? t(...notice) : '');
   const emblem = tier => h('i', { className: 'mp-emblem', 'data-tier': tier || 'empty', 'data-art': tier ? 'badge-' + tier : 'prize-empty', 'aria-hidden': 'true' });
+  const chest = () => h('i', { className: 'mp-emblem', 'data-tier': 'empty', 'data-art': 'prize-closed', 'aria-hidden': 'true' });
   const button = (label, on, quiet) => h('button', { type: 'button', className: 'mp-main' + (quiet ? ' is-quiet' : ''), 'data-art': quiet ? 'button-quiet' : 'button', on }, label);
 
   // --- history
@@ -41,54 +42,67 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
     found = { state: 'loading' }; results();
     const money = F.kind === 'credit', filter = { ...(F.from && { since: dayStart(F.from) }), ...(F.to && { until: dayStart(F.to, 1) }), ...(!money && { stage: F.stage, no: F.no }) };
     const r = await Promise.race([wallet.history(F.kind, filter), new Promise(f => setTimeout(f, cfg.wallet.timeoutMs, { ok: false }))]).catch(() => ({ ok: false }));
-    if (mine !== turn) return; found = r.ok ? { state: 'done', ...r } : { state: 'failed' }; if (page === 'history') results();
+    // A server reply is shown only as server records; anything else keeps its sample label.
+    if (mine !== turn) return; if (r.ok) { source = r.source === 'server' ? 'server' : 'sample'; r.list = r.list.filter(x => source !== 'server' || x.source === 'server'); }
+    found = r.ok ? { state: 'done', ...r } : { state: 'failed' }; if (page === 'history') results();
   }
   function row(x) {
     if (F.kind === 'credit') { const d = x.after - x.before; return h('div', { className: 'mp-row' }, h('div', { className: 'mp-info' }, h('b', {}, t('history.' + x.type)), x.no && h('small', {}, x.no), h('small', {}, when(x.at))), h('div', { className: 'mp-amount' + (d < 0 ? ' is-out' : '') }, h('b', {}, (d < 0 ? '−' : '+') + Math.abs(d)), h('small', {}, `${x.before} → ${x.after}`))); }
     if (F.kind === 'badges') return h('div', { className: 'mp-row' }, emblem(x.tier), h('div', { className: 'mp-info' }, h('b', {}, t('badge.' + x.tier)), x.no && h('small', {}, x.no), h('small', {}, when(x.at))), h('span', { className: 'mp-state', 'data-state': x.state }, t('history.' + x.state) + (x.credit ? ` +${x.credit}` : '')));
-    return h('button', { type: 'button', className: 'mp-row is-link', on: () => { detail = x; keepScroll = body.scrollTop; go('detail'); } }, card(x.stage), h('div', { className: 'mp-info' }, h('b', {}, t('stage.' + x.stage)), h('small', {}, x.no), h('small', {}, when(x.at))), x.state === 'done' ? h('em', {}, String(x.score)) : h('span', { className: 'mp-state' }, t('history.void')));
+    const best = TIERS.find(k => x.prizes.some(p => p.tier === k)), more = x.prizes.filter(p => p.tier).length, left = (x.draws || 0) - x.prizes.length, b = h('button', { type: 'button', className: 'mp-row is-link', on: () => { detail = x; keepScroll = body.scrollTop; go('detail'); } }, card(x.stage), h('div', { className: 'mp-info' }, h('b', {}, t('stage.' + x.stage)), h('small', {}, when(x.at)), h('small', {}, x.no)),
+      x.state === 'done' ? h('div', { className: 'mp-points' }, h('em', {}, String(x.score)), h('small', {}, t('detail.score'))) : h('span', { className: 'mp-state' }, t('history.void')),
+      h('span', { className: 'mp-won' }, x.draws ? best || !left ? emblem(best) : chest() : '', more > 1 && h('small', {}, '×' + more))); b.dataset.round = x.id; return b;
   }
   function results() {
     const box = body.querySelector('[data-results]'); if (!box) return; const s = found ? found.state : 'loading', list = box.querySelector('[data-list]');
     box.setAttribute('aria-busy', s === 'loading'); let top = null, msg = null;
     if (s === 'done') {
       const a = found.list;
-      top = F.kind === 'rounds' ? [[a.length, 'history.count'], [Math.max(0, ...a.map(x => x.score || 0)), 'history.best']]
-        : F.kind === 'badges' ? [[a.length, 'history.won'], [a.filter(x => x.state === 'kept').length, 'history.kept'], [a.filter(x => x.state === 'redeemed').length, 'history.redeemed']]
+      top = F.kind === 'rounds' ? null : F.kind === 'badges' ? [[a.length, 'history.won'], [a.filter(x => x.state === 'kept').length, 'history.kept'], [a.filter(x => x.state === 'redeemed').length, 'history.redeemed']]
           : [[a.reduce((n, x) => n + Math.max(0, x.after - x.before), 0), 'history.in'], [a.reduce((n, x) => n + Math.max(0, x.before - x.after), 0), 'history.out']];
       if (!a.length) { top = null; msg = found.total ? 'history.nothing' : 'history.empty'; }
     } else msg = 'history.' + s;
-    box.querySelector('[data-stats]').replaceChildren(...(top ? [stats(top)] : []));
+    const rounds = s === 'done' && F.kind === 'rounds' && found.list.length ? found.list : null; sub(rounds ? `${t('history.best')} ${Math.max(...rounds.map(x => x.score || 0))}` : '');
+    box.querySelector('[data-stats]').replaceChildren(...(top ? [stats(top)] : rounds ? [h('h3', {}, `${t('records.list')} · ${rounds.length}`)] : []));
     box.querySelector('[data-message]').replaceChildren(...(msg ? [h('p', {}, t(msg)), s === 'failed' && button(t('history.retry'), search, true)].filter(Boolean) : []));
     list.replaceChildren(...pager.slice(s === 'done' ? found.list : []).map(row)); card.paint();
   }
+  // Filters apply as they change; typing waits for a short pause so each key does not ask the server.
+  function soon(ms = 250) { clearTimeout(slow); slow = setTimeout(() => { if (page === 'history') search(); }, ms); }
+  const sub = text => { $('menuSub').textContent = text; $('menuSub').hidden = !text; };
   function history() {
-    draft = { ...F }; const field = (k, el) => h('label', {}, h('span', {}, t('history.' + k)), el), money = F.kind === 'credit';
-    const input = (k, type) => { const el = h('input', { type, value: draft[k], maxLength: type === 'text' ? 16 : undefined, autocomplete: 'off', placeholder: type === 'text' ? cfg.history.prefix : null }); el.dataset.filter = k; el.addEventListener('input', () => { draft[k] = el.value; }); return el; };
-    const stage = h('select', {}, h('option', { value: '' }, t('history.all')), cfg.stages.map(s => h('option', { value: s.id }, t('stage.' + s.id)))); stage.value = draft.stage; stage.dataset.filter = 'stage'; stage.addEventListener('change', () => { draft.stage = stage.value; });
-    const form = h('form', { className: 'mp-filters' }, field('from', input('from', 'date')), field('to', input('to', 'date')), !money && field('stage', stage), !money && field('no', input('no', 'text')),
-      button(t('history.reset'), () => { Object.assign(F, { from: '', to: '', stage: '', no: '' }); render(); search(); }, true), h('button', { type: 'submit', className: 'mp-main', 'data-art': 'button' }, t('history.search')));
-    form.addEventListener('submit', e => { e.preventDefault(); search(); });
+    draft = { ...F }; const field = (k, el) => { el.setAttribute('aria-label', t('history.' + k)); return el; }, money = F.kind === 'credit';
+    const input = (k, type) => { const el = h('input', { type, value: draft[k], maxLength: type === 'text' ? 16 : undefined, autocomplete: 'off', placeholder: type === 'text' ? t('history.no') : null }); el.dataset.filter = k; el.addEventListener('input', () => { draft[k] = el.value; soon(); }); return el; };
+    const stage = h('select', {}, h('option', { value: '' }, t('history.all')), cfg.stages.map(s => h('option', { value: s.id }, t('stage.' + s.id)))); stage.value = draft.stage; stage.dataset.filter = 'stage'; stage.addEventListener('change', () => { draft.stage = stage.value; soon(0); });
+    const reset = h('button', { type: 'button', className: 'mp-reset', on: () => { Object.assign(F, { from: '', to: '', stage: '', no: '' }); render(); search(); } }, t('history.reset'));
+    const form = h('form', { className: 'mp-filters' }, !money && field('stage', stage), !money && field('no', input('no', 'text')), !money && reset,
+      h('div', { className: 'mp-dates' }, field('from', input('from', 'date')), h('span', { 'aria-hidden': 'true' }, '–'), field('to', input('to', 'date')), money && reset));
+    form.addEventListener('submit', e => { e.preventDefault(); soon(0); });
     const list = h('div', { className: 'mp-list', 'data-list': '' });
     const out = [h('div', { className: 'mp-kinds', role: 'group' }, ['rounds', 'badges', 'credit'].map(k => { const b = h('button', { type: 'button', on: () => { Object.assign(F, draft, { kind: k }); render(); search(); } }, t('history.' + k)); b.setAttribute('aria-pressed', F.kind === k); b.dataset.kind = k; return b; })),
       form, h('div', { 'data-results': '' }, h('div', { 'data-stats': '' }), h('div', { className: 'mp-message', role: 'status', 'data-message': '' }), list)];
     pager = window.createRecordPager(list, t, results); return out;
   }
+  // Prizes come from the draws recorded against this round. CREDIT shows only on a badge that has its conversion receipt.
   function details() {
-    const x = detail, n = x.prizes.length, left = (x.draws || 0) - n;
-    return [card(x.stage), x.state === 'done' ? stats([[x.score, 'detail.score'], [x.draws, 'detail.draws']]) : h('p', { className: 'mp-message' }, t('detail.void')),
-      h('dl', { className: 'mp-lines mp-card-box' }, line('history.no', x.no), line('detail.time', when(x.at)), line('history.stage', t('stage.' + x.stage)), ...(x.counts ? [line('result.wood', x.counts.wood), line('result.gold', x.counts.gold), line('result.rat', x.counts.rat), line('detail.combo', x.combo), line('result.carry', x.carry)] : [])),
-      ...(x.state === 'done' ? [h('h3', {}, t('detail.prizes')), !x.draws && h('p', { className: 'mp-message' }, t('detail.none')), h('div', { className: 'mp-list' }, x.prizes.map(p => h('div', { className: 'mp-row' }, emblem(p.tier), h('div', { className: 'mp-info' }, h('b', {}, t(p.tier ? 'badge.' + p.tier : 'draw.empty')), h('small', {}, when(p.at))), p.tier && h('span', { className: 'mp-state', 'data-state': p.state }, t('history.' + p.state) + (p.credit ? ` +${p.credit}` : ''))))), left > 0 && h('p', { className: 'mp-message' }, t('detail.left', { n: left }))] : [])].filter(Boolean);
+    const x = detail, left = (x.draws || 0) - x.prizes.length, blank = x.prizes.filter(p => !p.tier).length; sub(x.no);
+    const prize = (icon, name, note, value) => h('div', { className: 'mp-row' }, icon, h('div', { className: 'mp-info' }, h('b', {}, name), note && h('small', {}, note)), h('div', { className: 'mp-amount' }, h('b', {}, value)));
+    return [h('div', { className: 'mp-row is-scene' }, card(x.stage), h('div', { className: 'mp-info' }, h('b', {}, t('stage.' + x.stage)), h('small', {}, when(x.at))), x.state === 'done' ? h('em', {}, String(x.score)) : h('span', { className: 'mp-state' }, t('history.void'))),
+      x.state !== 'done' && h('p', { className: 'mp-message' }, t('detail.void')),
+      x.state === 'done' && h('dl', { className: 'mp-lines' }, x.carryIn != null && line('detail.before', x.carryIn), line('detail.score', x.score), line('detail.draws', x.draws), line('detail.after', x.carry), ...(x.counts ? [line('result.wood', x.counts.wood), line('result.gold', x.counts.gold), line('result.rat', x.counts.rat), line('detail.combo', x.combo)] : [])),
+      ...(x.state === 'done' ? [h('h3', {}, t('detail.prizes')), !x.draws && h('p', { className: 'mp-message' }, t('detail.none')), h('div', { className: 'mp-list' },
+        x.prizes.filter(p => p.tier).map(p => prize(emblem(p.tier), t('badge.' + p.tier), t('history.' + p.state), p.receipt ? `+${p.credit} CREDIT` : '× 1')),
+        blank > 0 && prize(emblem(), t('detail.empty'), '', '× ' + blank), left > 0 && prize(chest(), t('detail.left'), '', '× ' + left))] : [])].filter(Boolean);
   }
 
   // --- badges: every conversion is confirmed first
   let asking = null;
   function collection() {
     const mine = wallet.state.badges;
-    return [h('p', { className: 'mp-message' }, t('collection.note')), h('div', { className: 'mp-list' }, TIERS.map(k => {
+    return [source !== 'server' && h('small', { className: 'mp-sample' }, t('records.sample')), h('p', { className: 'mp-message' }, t('collection.note')), h('div', { className: 'mp-list' }, TIERS.map(k => {
       const set = mine.filter(b => b.tier === k), b = h('button', { type: 'button', className: 'mp-small', 'data-art': 'button', disabled: !set.length, on: () => confirm(set[0]) }, t('collection.convert')); b.dataset.convert = k; b.setAttribute('aria-label', `${t('collection.convert')} ${t('badge.' + k)}`);
       return h('div', { className: 'mp-row' }, emblem(k), h('div', { className: 'mp-info' }, h('b', {}, t('badge.' + k)), h('small', {}, t('collection.worth', { n: cfg.draw.credit[k] }))), h('em', {}, '×' + set.length), b);
-    })), noticeLine()];
+    })), noticeLine()].filter(Boolean);
   }
   function confirm(badge) { asking = badge; $('confirmArt').dataset.art = 'badge-' + badge.tier; $('confirmArt').parentNode.dataset.result = badge.tier; confirmText(); $('confirmNotice').textContent = ''; $('confirm').hidden = false; $('confirmNo').focus(); }
   const confirmText = () => { if (asking) $('confirmText').textContent = `${t('badge.' + asking.tier)} → ${cfg.draw.credit[asking.tier]} CREDIT`; };
@@ -112,7 +126,7 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
   }
   function rules() {
     const s = cfg.score, sign = n => (n > 0 ? '+' : '−') + Math.abs(n);
-    return [h('div', { className: 'mp-card-box' }, h('p', {}, t('rules.start')), h('p', {}, t('rules.play', { n: cfg.round.seconds })), h('p', {}, t('rules.mp'))),
+    return [h('div', { className: 'mp-card-box' }, h('p', {}, t('rules.start')), h('p', {}, t('rules.play', { n: cfg.round.seconds })), cfg.stages.some(x => x.walk) && h('p', {}, t('rules.walk')), h('p', {}, t('rules.mp'))),
       stats([[sign(s.wood), 'result.wood'], [sign(s.gold), 'result.gold'], [sign(s.rat), 'result.rat']]), h('h3', {}, t('rules.skills')),
       h('div', { className: 'mp-list' }, cfg.skills.map(k => h('div', { className: 'mp-row' }, h('i', { className: 'mp-dial', 'data-skill': k.id, 'data-art': 'skill-' + k.id }), h('div', { className: 'mp-info' }, h('b', {}, `${t('skill.' + k.id)} · ${k.cost} MP`), h('small', {}, t('rules.' + k.id)))))),
       h('h3', {}, t('rules.prizes')), h('p', { className: 'mp-message' }, t('rules.draw', { n: cfg.round.pointsPerDraw })),
@@ -125,11 +139,17 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
       h('div', { className: 'mp-card-box mp-setting' }, h('b', {}, t('sound.label')), slot), h('div', { className: 'mp-card-box mp-setting' }, h('b', {}, t('settings.calm')), toggle)].filter(Boolean);
   }
 
-  const PAGES = { shop: ['shop.title', shop, null], history: ['history.title', history, 'history'], detail: ['detail.title', details, 'history'], collection: ['badges.title', collection, 'collection'], rules: ['rules.title', rules, 'rules'], settings: ['settings.title', settings, 'settings'] };
-  function render() { const [title, build, tab] = PAGES[page]; $('menuTitle').textContent = t(title); body.replaceChildren(...build()); body.dataset.page = page; tabs(tab); card.paint(); }
-  function open(name, from) { const returning = name === 'history' && page === 'detail' && found; notice = null; page = name; if (from) back = from; render(); if (name === 'history') { if (returning) { results(); body.scrollTop = keepScroll; return; } search(); } body.scrollTop = 0; $('menuTitle').focus({ preventScroll: true }); }
+  const PAGES = { shop: ['shop.title', shop, null], history: ['history.title', history, 'history'], detail: ['history.title', details, 'history'], collection: ['badges.title', collection, 'collection'], rules: ['rules.title', rules, 'rules'], settings: ['settings.title', settings, 'settings'] };
+  function render() {
+    const [title, build, tab] = PAGES[page], records = tab === 'history'; $('menuTitle').textContent = t(title); sub('');
+    // Records fill the screen under their own banner and leave by the button at the bottom; the tabs come back with the other pages.
+    $('menuScreen').dataset.look = records ? 'records' : ''; $('menuHead').dataset.art = records ? 'records-hero' : 'marquee'; $('nav').hidden = records; $('menuBack').hidden = records; $('recordsFoot').hidden = !records;
+    $('recordsBack').textContent = t(page === 'detail' ? 'records.back' : 'records.exit'); $('menuSample').hidden = !records || source === 'server';
+    body.replaceChildren(...build()); body.dataset.page = page; tabs(tab); card.paint();
+  }
+  function open(name, from) { const returning = name === 'history' && page === 'detail' && found; notice = null; page = name; if (from) back = from; render(); if (name === 'history') { if (returning) { results(); body.scrollTop = keepScroll; const was = body.querySelector(`[data-round="${CSS.escape(detail.id)}"]`); if (was) was.focus({ preventScroll: true }); return; } search(); } body.scrollTop = 0; $('menuTitle').focus({ preventScroll: true }); }
   function goBack() { go(page === 'detail' ? 'history' : page === 'shop' ? back : 'home'); }
-  $('menuBack').addEventListener('click', goBack);
+  for (const id of ['menuBack', 'recordsBack']) $(id).addEventListener('click', goBack);
   return {
     open, back: goBack, tabs, close() { page = null; turn++; closeConfirm(); }, get page() { return page; }, get asking() { return !!asking; }, closeConfirm,
     refresh() { if (!page) return; const y = body.scrollTop; render(); if (page === 'history') results(); confirmText(); body.scrollTop = y; }

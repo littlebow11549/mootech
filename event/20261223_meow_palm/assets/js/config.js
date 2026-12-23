@@ -18,8 +18,11 @@ export const CONFIG = {
   // Horizontal drag, same numbers as event/20261222_porters_surprise: radians per canvas width,
   // follow rates per second, release coast and per-pointer drag thresholds.
   drag: { radPerWidth: 2, limit: 0.92, followDrag: 76, followFree: 25, velocityMs: 34, velocityMax: 4, coast: 0.052, coastDecayMs: 38, touchPx: 4, mousePx: 8, keyStep: 0.09 },
-  // Metres, Y up, camera looks down -Z at yaw 0; positive yaw turns right. Pitch never changes.
+  // Metres, Y up, camera looks down -Z at yaw 0; positive yaw turns right. Pitch changes only on a stage that can be walked.
   camera: { height: 1.55, pitch: -12, fov: 65, near: 0.2, far: 160 },
+  // Stages with a `walk` area. speed in metres a second; clear: how close the player gets to a crate; minReach and minGap:
+  // a new crate's distance from the player and from the others; pitch in degrees (perWidth: per canvas width dragged).
+  walk: { speed: 3.6, clear: 0.87, minReach: 1.6, minGap: 1.25, keyPitch: 58, pitch: { min: -43, max: 28, start: -6, perWidth: 75 } },
   crosshair: { x: 0.5, y: 0.43 },
   bands: {
     near: { r: 3, y: 0.62, size: 0.8, yaws: [-42, -25, -8, 8, 25, 42] },
@@ -46,10 +49,11 @@ export const CONFIG = {
     clips: { idle: 'idle', say: 'say', strike: 'strike' }
   },
   // glb: null draws the greybox. Set a path (relative to index.html) once the authored scene lands.
+  // walk: null turns on the spot; { bound, crates } lets the player walk, in metres each way from the centre.
   stages: [
-    { id: 'street', glb: null },
-    { id: 'gym', glb: null },
-    { id: 'forest', glb: null }
+    { id: 'street', glb: null, walk: null },
+    { id: 'gym', glb: null, walk: null },
+    { id: 'forest', glb: null, walk: null }
   ],
   // Shared models, same rule: null keeps the greybox. Origins are listed in docs/STAGE_CONTRACT.md.
   props: { wood: null, gold: null, rat: null, pawL: null, pawR: null },
@@ -71,6 +75,10 @@ export const CONFIG = {
     'card-forest': { fit: 'cover', box: [346, 230], file: null },
     'sound-on': { fit: '36px', box: [44, 44], file: null }, 'sound-off': { fit: '36px', box: [44, 44], file: null },
     nav: { fit: 'slice', box: [390, 72], slice: [16, 24, 8, 24], file: null },
+    // The records banner keeps its text on the left half; records-deck is the deck picture seen from the top at full width.
+    'records-hero': { fit: 'cover', box: [390, 130], file: null },
+    'records-deck': { fit: '100% auto', at: 'top', box: [390, 78], file: null },
+    stick: { fit: 'contain', box: [82, 82], file: null }, 'stick-knob': { fit: 'contain', box: [38, 38], file: null },
     'stage-frame': { fit: 'slice', box: [346, 249], slice: [28, 28, 28, 28], file: null },
     nameplate: { fit: 'slice', box: [194, 40], slice: [12, 24, 12, 24], file: null },
     'arrow-l': { fit: 'contain', box: [44, 64], file: null },
@@ -92,10 +100,10 @@ export const CONFIG = {
     button: { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null },
     'button-quiet': { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null }
   },
-  // Archived art under review. It fills empty slots only with ?trial=08 or 07 on these hosts, so a published page never asks
+  // Archived art under review. It fills empty slots only with ?trial=10, 09, 08 or 07 on these hosts, so a published page never asks
   // for it. Once a picture is approved, export it to assets/images and name it in `file` above.
   trial: {
-    hosts: ['127.0.0.1', 'localhost'], base: '08',
+    hosts: ['127.0.0.1', 'localhost'], base: '08', latest: '10',
     '08': {
       from: [
         { dir: 'source/images/meow_palm_SRC009_arcade/webp/', type: 'webp', slots: ['marquee', 'deck', 'coin', 'coin-slot', 'start', 'stage-frame', 'arrow-l', 'arrow-r', 'portrait', 'skill-wave', 'skill-beam', 'skill-flurry', 'badge-bronze', 'badge-silver', 'badge-gold', 'prize-closed', 'prize-empty'] },
@@ -108,7 +116,17 @@ export const CONFIG = {
       stages: { gym: 'source/3d/meow_palm_SRC010_fit/Gym.glb' },
       props: { wood: 'source/3d/meow_palm_SRC005_targets/models/Crate_Wood.glb', gold: 'source/3d/meow_palm_SRC005_targets/models/Crate_Gold.glb', rat: 'source/3d/meow_palm_SRC010_fit/Mouse_Peek.glb', pawL: 'source/effects/meow_palm_SRC003_waves/Waves/art/Paw_L.glb', pawR: 'source/effects/meow_palm_SRC003_waves/Waves/art/Paw_R.glb' }
     },
-    // Batch 07 replaces these pictures; everything else is shared with 08.
+    // Each other batch lists only what it adds to 08, or replaces. ko and th names are drafts that still need a native check.
+    '09': {
+      title: { zh: 'source/images/meow_palm_SRC012_logo/title.zh.webp', ko: 'source/images/meow_palm_SRC012_logo/title.ko.webp', th: 'source/images/meow_palm_SRC012_logo/title.th.webp', other: 'source/images/meow_palm_SRC012_logo/title.en.webp' },
+      names: { ko: '냥냥펀치 마스터', th: 'เหมียวฝ่ามือเทพ' },
+      stages: { street: 'source/3d/meow_palm_SRC011_arenas/street.glb', forest: 'source/3d/meow_palm_SRC011_arenas/forest.glb' },
+      walk: { street: { bound: 8.9, crates: 9.65 }, forest: { bound: 9.4, crates: 9.65 } }
+    },
+    '10': { with: '09', from: [
+      { dir: 'source/images/meow_palm_SRC013_records/', type: 'webp', name: 'champion', slots: ['records-hero'] },
+      { dir: 'source/images/meow_palm_SRC009_arcade/webp/', type: 'webp', name: 'deck', slots: ['records-deck'] }
+    ] },
     '07': { from: [{ dir: 'source/images/meow_palm_SRC008_controls/png/', type: 'png', slots: ['marquee', 'deck', 'coin', 'coin-slot', 'start', 'stage-frame', 'arrow-l', 'arrow-r'] }] }
   },
   load: { tries: 2, timeoutMs: 20000 },
