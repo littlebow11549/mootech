@@ -3,6 +3,8 @@
 
 # cms_system — Codex／Claude 交接
 
+[SRC028 第 21 次盤點](event/20261223_meow_palm/docs/FPS_28.md)。原配置，準心單發與橫掃踢腿皆免 MP，金色喵亂打 100 MP。候選未發布。
+
 [SRC027 練武場近身打擊與第 20 次盤點](event/20261223_meow_palm/docs/GYM_27.md)。以 8a1fc7c 試接毛流、板材、金屬與命中破碎。待驗收，未發布。
 
 [練武場打擊、原聲帶與第 19 次盤點](event/20261223_meow_palm/docs/STRIKE_25.md)。保留先前候選與四首配樂。
