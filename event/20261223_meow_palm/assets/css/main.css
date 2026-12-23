@@ -213,6 +213,40 @@ body .mp-soundslot #btnSound { width: 44px; height: 44px; flex-basis: 44px; curs
 [data-look=records] [data-page=detail] .mp-amount b { font: 700 17px/1.4 var(--ev-font-text); color: #ffe08b; background: none; filter: none; }
 .mp-recordsfoot { flex: none; padding: 14px 0 max(10px, env(safe-area-inset-bottom)); display: grid; justify-items: center; background: var(--ev-fill-leather); border-top: 3px solid var(--ev-line-gold); } .mp-recordsfoot .mp-main { width: 58%; min-height: 54px; }
 
+/* --- coin shop: counter banner, purse strip, packs or receipt, cabinet deck at the bottom */
+#menuScreen[data-look=shop] { bottom: 0; background: var(--ev-color-shop); }
+[data-look=shop] #menuHead { aspect-ratio: 3; height: auto; display: flex; align-items: center; padding: 0 56% 0 0; border: 0; border-bottom: 2px solid var(--ev-line-shop); border-radius: 0; text-align: left; }
+[data-look=shop] #menuTitle { padding: 2px 8px 2px 14px; font-size: min(6.3vw, 30px); white-space: nowrap; }
+[data-look=shop] #menuBody { gap: 14px; padding: 0 4% 14px; text-align: center; }
+.mp-purse { display: flex; justify-content: space-between; margin: 0 -4.35%; padding: 9px 5%; background: var(--ev-color-purse); border-bottom: 1px solid var(--ev-line-purse); font-size: 15px; font-weight: 700; } .mp-purse span { display: flex; align-items: center; gap: 7px; } .mp-purse b { font-size: 22px; font-variant-numeric: tabular-nums; color: var(--ev-color-label); } .mp-purse .mp-coinface { width: 29px; height: 29px; }
+[data-look=shop] .mp-message { color: #dfecff; } [data-look=shop] .mp-message[data-note="shop.fail"] { color: var(--ev-color-bad); font-weight: 700; }
+.mp-offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mp-offer { display: grid; align-content: space-between; padding: 0; overflow: hidden; border: 1px solid var(--ev-line-offer); border-radius: 12px; background: var(--ev-color-offer); box-shadow: 0 5px 10px #020819; cursor: pointer; } .mp-offer:active { scale: .97; }
+.mp-offer strong { display: grid; place-items: center; min-height: 46px; padding: 0 4px 2px; background: var(--ev-fill-red); font-size: clamp(16px, 4.4vw, 19px); line-height: 1.2; text-shadow: var(--ev-red-rim); }
+.mp-packart { position: relative; display: block; width: 100%; aspect-ratio: 1; } .mp-packart::before { content: ""; position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle, var(--ev-color-gold) 58%, var(--ev-color-gold-deep) 60% 66%, var(--ev-color-gold) 68%); }
+#shopBadges { justify-self: center; width: 72%; }
+[data-look=shop] #menuBody:has(.mp-receipt) { grid-template-rows: auto 1fr; align-content: stretch; } .mp-receipt { display: grid; justify-items: center; align-content: center; padding-top: 6px; } .mp-receipt .mp-packart { width: min(41%, 155px); margin: 6px 0; border-radius: 22%; }
+.mp-receipt strong { font: italic 900 25px/1.4 var(--ev-font-display); color: var(--ev-color-label); } .mp-receipt p { margin-top: 6px; max-width: 95%; color: #cfe0fc; text-wrap: balance; } .mp-receipt b { font-size: 22px; font-variant-numeric: tabular-nums; }
+[data-look=shop] .mp-receipt[data-mode=ok] h3 { color: var(--ev-color-good); } [data-look=shop] .mp-receipt[data-mode=error] h3 { color: var(--ev-color-bad); }
+#shopFoot { gap: 8px; } #shopFoot small { font-size: 14px; font-weight: 700; color: #e0eeff; } #shopActs { display: flex; justify-content: center; gap: 10px; width: 100%; min-height: 54px; padding: 0 9%; } #shopActs .mp-main { flex: 1; width: auto; max-width: 62%; padding-inline: 8px; font-size: 19px; }
+@media (min-height: 760px) { [data-look=shop] #menuBody { gap: 20px; } }
+@media (max-height: 680px) { [data-look=shop] #menuBody { gap: 9px; } .mp-receipt .mp-packart { width: 30%; } }
+
+/* --- loading, failed load and countdown. The countdown lets drags and the pause button through. */
+.mp-gate { position: absolute; inset: 0; display: grid; place-items: center; background: var(--ev-color-shop); overflow: hidden; } .mp-gate[data-mode=ready] { background: var(--ev-color-gate); pointer-events: none; }
+.mp-gatepic { position: absolute; inset: 0; } .mp-gatepic::after { content: ""; position: absolute; inset: 0; background: var(--ev-color-gate); } .mp-gatepic .mp-pic { height: 100%; } .mp-gate[data-mode=ready] .mp-gatepic { display: none; }
+.mp-hex { position: relative; width: min(86%, 336px); min-height: 196px; margin-top: -60px; padding: 46px 34px 26px; display: grid; justify-items: center; align-content: center; gap: 14px; text-align: center; isolation: isolate; }
+.mp-hex::before, .mp-hex::after, .mp-hex h2::before, .mp-hex h2::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ev-fill-hexrim); clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%); }
+.mp-hex::after { inset: 4px 5px; background: var(--ev-fill-hex); }
+.mp-hex h2 { position: absolute; top: -22px; left: 50%; translate: -50% 0; width: 75%; height: 55px; display: grid; place-items: center; padding: 0 22px 2px; font: italic 900 22px/1.15 var(--ev-font-display); white-space: nowrap; color: var(--ev-color-on-main); text-shadow: var(--ev-red-rim); }
+.mp-hex h2::before { background: var(--ev-line-hex); } .mp-hex h2::after { inset: 2px 2.5px; background: var(--ev-fill-hextitle); }
+.mp-hexbar { width: 100%; max-width: 238px; height: 24px; padding: 3px 4px; background: var(--ev-fill-hexwell) padding-box, linear-gradient(var(--ev-line-hex) 0 0); clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%); border: 1px solid transparent; } .mp-hexbar i { display: block; height: 100%; background: var(--ev-fill-hexbar); transform: scaleX(0); transform-origin: left; transition: transform .15s; clip-path: inherit; }
+.mp-hexnote { font-size: 21px; font-variant-numeric: tabular-nums; } .mp-hex p { font-size: 16px; line-height: 1.5; text-wrap: balance; } .mp-hex .mp-main { max-width: 230px; }
+.mp-hexcount { font: italic 900 88px/1 var(--ev-font-display); color: var(--ev-color-count); text-shadow: 0 4px 0 var(--ev-rim-deep), 0 6px 10px #000; animation: mp-count .35s ease-out; }
+@keyframes mp-count { from { transform: scale(1.7); opacity: 0; } }
+.mp-gate [hidden] { display: none; }
+.is-calm .mp-hexcount { animation: none; } .is-calm .mp-hexbar i { transition: none; }
+
 /* --- batch 08 cabinet: arched sign, slanted deck and a button face that sits above its base */
 [data-trial="08"] .mp-marquee h2 { padding-top: 14px; }
 [data-trial="08"] .mp-deck { padding-top: 16px; } [data-trial="08"] .mp-deck .mp-notice { width: 78%; }

@@ -6,7 +6,7 @@ function rule(name, slot, img) {
   const at = `[data-art="${name}"]`, url = `url("${img.src}")`; let css;
   if (slot.fit === 'slice') {
     const k = img.naturalWidth / slot.box[0];
-    css = `${at} { ${bare} border-image: ${url} ${slot.slice.map(n => Math.round(n * k)).join(' ')} fill / ${slot.slice.map(n => n + 'px').join(' ')} / 0 stretch !important; }`;
+    css = `${at} { ${bare} border-image: ${url} ${slot.slice.map(n => Math.round(n * k)).join(' ')} fill / ${slot.slice.map(n => n + 'px').join(' ')} / 0 stretch !important; } ${at}::before, ${at}::after { visibility: hidden; }`;
   } else css = `${at} { ${slot.fit === 'cover' ? bare.replace('border-radius: 0 !important; ', '') : bare} background: ${url} ${slot.at || 'center'} / ${slot.fit} no-repeat border-box !important; } ${at} > i, ${at} > canvas, ${at}::before, ${at}::after { visibility: hidden !important; }`;
   if (slot.replacesText) css += ` ${at} { color: transparent !important; }`;
   return css + ` :where(button${at}:disabled) { filter: saturate(.35) brightness(.75); }`;

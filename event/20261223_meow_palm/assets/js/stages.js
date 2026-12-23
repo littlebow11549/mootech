@@ -64,11 +64,12 @@ export function buildGreybox(id, color) {
 export async function loadModel(url, opt, onProgress = () => {}) {
   let last;
   for (let i = 0; i < opt.tries; i++) {
-    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), opt.timeoutMs);
+    // The limit is on silence, not on the whole download: a slow line may take as long as it keeps moving.
+    const stop = new AbortController(); let timer; const wait = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(), opt.timeoutMs); }; wait();
     try {
       const res = await fetch(url, { signal: stop.signal }); if (!res.ok) throw new Error('HTTP ' + res.status);
       const total = +res.headers.get('content-length') || 0, parts = []; let got = 0;
-      for (const reader = res.body.getReader(); ;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; if (total) onProgress(Math.min(1, got / total)); }
+      for (const reader = res.body.getReader(); ;) { const { done, value } = await reader.read(); if (done) break; wait(); parts.push(value); got += value.length; if (total) onProgress(Math.min(1, got / total)); }
       const data = await new Blob(parts).arrayBuffer();
       const gltf = await new THREE.GLTFLoader().parseAsync(data, new URL('.', new URL(url, document.baseURI)).href);
       const colliders = [];

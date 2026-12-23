@@ -4,7 +4,7 @@ export const CONFIG = {
   wallet: { startCoins: 0, creditPerCoin: 1, creditPerRound: 1, packs: [{ id: 'p1', coins: 1 }, { id: 'p5', coins: 5 }, { id: 'p12', coins: 12 }], simDelayMs: 350, timeoutMs: 8000 },
   // keep: ledger entries held in the browser. The service that replaces the simulation keeps its own history.
   history: { prefix: 'MP-', keep: 1500 },
-  round: { seconds: 60, pointsPerDraw: 10, minScore: 0 },
+  round: { seconds: 60, countdown: 3, pointsPerDraw: 10, minScore: 0 },
   score: { wood: 1, gold: 10, rat: -3 },
   mp: { max: 100, wood: 5, gold: 15, comboStep: 0.1, comboCap: 10, comboWindow: 2.0 },
   strike: { contact: { near: 0.09, mid: 0.12, far: 0.15 }, recover: 0.2, cooldown: 0.14 },
@@ -78,6 +78,11 @@ export const CONFIG = {
     // The records banner keeps its text on the left half; records-deck is the deck picture seen from the top at full width.
     'records-hero': { fit: 'cover', box: [390, 130], file: null },
     'records-deck': { fit: '100% auto', at: 'top', box: [390, 78], file: null },
+    // Coin shop: the banner keeps its title on the left; one picture for each pack id in wallet.packs.
+    'shop-hero': { fit: 'cover', box: [390, 130], file: null },
+    'pack-p1': { fit: 'cover', box: [116, 116], file: null }, 'pack-p5': { fit: 'cover', box: [116, 116], file: null }, 'pack-p12': { fit: 'cover', box: [116, 116], file: null },
+    // Loading and countdown share one frame with a title plate across its top edge.
+    'gate-panel': { fit: 'slice', box: [336, 196], slice: [44, 30, 30, 30], file: null }, 'gate-title': { fit: 'slice', box: [253, 55], slice: [12, 24, 12, 24], file: null },
     stick: { fit: 'contain', box: [82, 82], file: null }, 'stick-knob': { fit: 'contain', box: [38, 38], file: null },
     'stage-frame': { fit: 'slice', box: [346, 249], slice: [28, 28, 28, 28], file: null },
     nameplate: { fit: 'slice', box: [194, 40], slice: [12, 24, 12, 24], file: null },
@@ -100,10 +105,10 @@ export const CONFIG = {
     button: { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null },
     'button-quiet': { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null }
   },
-  // Archived art under review. It fills empty slots only with ?trial=10, 09, 08 or 07 on these hosts, so a published page never asks
+  // Archived art under review. It fills empty slots only with ?trial=11, 10, 09, 08 or 07 on these hosts, so a published page never asks
   // for it. Once a picture is approved, export it to assets/images and name it in `file` above.
   trial: {
-    hosts: ['127.0.0.1', 'localhost'], base: '08', latest: '10',
+    hosts: ['127.0.0.1', 'localhost'], base: '08', latest: '11',
     '08': {
       from: [
         { dir: 'source/images/meow_palm_SRC009_arcade/webp/', type: 'webp', slots: ['marquee', 'deck', 'coin', 'coin-slot', 'start', 'stage-frame', 'arrow-l', 'arrow-r', 'portrait', 'skill-wave', 'skill-beam', 'skill-flurry', 'badge-bronze', 'badge-silver', 'badge-gold', 'prize-closed', 'prize-empty'] },
@@ -127,9 +132,14 @@ export const CONFIG = {
       { dir: 'source/images/meow_palm_SRC013_records/', type: 'webp', name: 'champion', slots: ['records-hero'] },
       { dir: 'source/images/meow_palm_SRC009_arcade/webp/', type: 'webp', name: 'deck', slots: ['records-deck'] }
     ] },
+    '11': { with: '10', from: [
+      { dir: 'source/images/meow_palm_SRC014_shop/', type: 'webp', name: 'counter', slots: ['shop-hero'] },
+      { dir: 'source/images/meow_palm_SRC014_shop/', type: 'webp', cut: 'pack-', slots: ['pack-p1', 'pack-p5', 'pack-p12'] }
+    ] },
     '07': { from: [{ dir: 'source/images/meow_palm_SRC008_controls/png/', type: 'png', slots: ['marquee', 'deck', 'coin', 'coin-slot', 'start', 'stage-frame', 'arrow-l', 'arrow-r'] }] }
   },
-  load: { tries: 2, timeoutMs: 20000 },
+  // timeoutMs: how long a download may stay silent. minMs keeps the loading screen from flashing past when the stage is already in memory.
+  load: { tries: 2, timeoutMs: 20000, minMs: 600 },
   // Candidate sounds, sources in docs/SOUND_SOURCES.md. Several files under one name play in turn.
   volume: 0.8,
   sounds: {

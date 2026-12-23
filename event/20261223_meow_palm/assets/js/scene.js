@@ -21,8 +21,13 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
 
   // --- stages and shared models
   let W = 390, H = 844; const stages = {}, props = {}; let stage = null;
-  async function loadStage(id, onProgress) {
-    if (stages[id]) return stages[id];
+  // Callers asking for the same stage share one download; the latest caller gets the progress.
+  const coming = {};
+  function loadStage(id, onProgress) {
+    if (stages[id]) return Promise.resolve(stages[id]); const c = coming[id] || (coming[id] = {}); c.report = onProgress || c.report;
+    return c.job || (c.job = fetchStage(id, p => { if (c.report) c.report(p); }).finally(() => { delete coming[id]; }));
+  }
+  async function fetchStage(id, onProgress) {
     const def = cfg.stages.find(s => s.id === id), s = def.glb ? await loadModel(def.glb, cfg.load, onProgress) : buildGreybox(id, color);
     s.root.visible = false; scene.add(s.root); s.root.updateMatrixWorld(true);
     if (s.clips && s.clips.length) { s.mixer = new THREE.AnimationMixer(s.root); s.clips.forEach(k => s.mixer.clipAction(k).play()); }
@@ -212,6 +217,8 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     character, renderLobby, loadStage, useStage, update, strike, cast, pick, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
     stand, render: () => renderer.render(scene, camera),
     leave(id) { const x = live.get(id); if (x) x.leaving = 0; },
+    // Draws each kind of target once behind the loading screen, so the first one in a round does not stall on shaders and textures.
+    warm() { ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); live.get(-1 - i).g.scale.setScalar(1); }); renderer.render(scene, camera); remove(-1); remove(-2); },
     clear() { [...live.keys()].forEach(remove); bits.splice(0).forEach(b => scene.remove(b.m)); stars.splice(0).forEach(g => scene.remove(g)); wave.g.visible = beam.visible = flare.visible = palm.visible = false; prints.forEach(p => { p.t = -1; p.g.visible = false; }); jabs = []; play.wave = play.beam = play.flurry = gust.t = -1; paws.forEach(p => { p.t = -1; }); trauma = hitStop = 0; },
     bump(kind) { trauma = Math.min(1, trauma + (kind === 'gold' ? 0.7 : 0.4)); if (!calm()) hitStop = kind === 'gold' ? 0.08 : 0.045; },
     get yaw() { return yaw / RAD; }, get stats() { return { ...renderer.info.render, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },

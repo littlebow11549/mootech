@@ -115,14 +115,28 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
     if (r.ok) play('coin'); closeConfirm(); notice = r.ok ? ['draw.converted', r] : ['draw.used']; if (page === 'collection') render();
   });
 
-  // --- shop (simulated)
+  // --- shop: list -> review -> wait -> ok, or error while the answer is unknown, or back to the list after a definite no.
+  // An unanswered purchase stays open until it is settled, so the next attempt asks about the same one.
+  const deal = { mode: 'list', pack: null, before: 0, after: 0, note: '' };
+  const count = p => t(p.coins === 1 ? 'shop.pack1' : 'shop.pack', { n: p.coins }), packArt = p => h('i', { className: 'mp-packart', 'data-art': 'pack-' + p.id, 'aria-hidden': 'true' });
+  function deals(mode, more) { Object.assign(deal, { note: '' }, more, { mode }); if (page !== 'shop') return; render(); body.scrollTop = 0; $('menuTitle').focus({ preventScroll: true }); }
+  async function buy() {
+    if (deal.mode !== 'review' && deal.mode !== 'error') return; deals('wait'); const r = await ask('buy', deal.pack.id);
+    if (r.ok) { play('coin'); deals('ok', { before: r.before, after: r.after }); } else if (r.reason === 'network') deals('error'); else deals('list', { note: 'shop.fail' });
+    onBalance();
+  }
   function shop() {
-    const packs = cfg.wallet.packs.map(p => h('button', { type: 'button', className: 'mp-row is-link mp-pack', 'data-pack': p.id, on: async () => {
-      const all = [...body.querySelectorAll('.mp-pack')]; all.forEach(b => { b.disabled = true; }); say('shop.busy');
-      const r = await ask('buy', p.id); body.querySelectorAll('.mp-pack').forEach(b => { b.disabled = false; }); onBalance(); if (r.ok) play('coin');
-      const have = body.querySelector('[data-have]'); if (have) have.textContent = t('shop.have', { n: wallet.state.coins }); say(r.ok ? 'shop.done' : 'net.retry', r);
-    } }, h('i', { className: 'mp-coinface', 'data-art': 'coin' }), h('div', { className: 'mp-info' }, h('b', {}, t(p.coins === 1 ? 'shop.pack1' : 'shop.pack', { n: p.coins })))));
-    return [h('div', { className: 'mp-card-box is-gold' }, h('i', { className: 'mp-coinface', 'data-art': 'coin' }), h('b', { 'data-have': '' }, t('shop.have', { n: wallet.state.coins })), h('p', {}, t('shop.test'))), h('div', { className: 'mp-list' }, packs), noticeLine(), h('button', { type: 'button', id: 'shopClose', className: 'mp-main is-quiet', 'data-art': 'button-quiet', on: () => goBack() }, t('shop.back'))];
+    const { mode, pack } = deal, s = wallet.state, coins = mode === 'wait' || mode === 'error' ? deal.before : s.coins;
+    const act = (key, on, quiet, id) => { const b = button(t(key), on, quiet); if (id) b.id = id; return b; }, leave = (quiet) => act('nav.back', goBack, quiet, 'shopClose');
+    $('shopTest').hidden = !wallet.simulated;
+    $('shopActs').replaceChildren(...{ list: () => [leave()], wait: () => [], review: () => [act('common.cancel', () => deals('list', { note: 'shop.canceled' }), true, 'shopCancel'), act('shop.buy', buy, false, 'shopBuy')],
+      error: () => [leave(true), act('shop.retry', buy, false, 'shopBuy')], ok: () => [act('shop.more', () => deals('list'), true, 'shopMore'), leave()] }[mode]());
+    return [h('div', { className: 'mp-purse' }, h('span', {}, h('i', { className: 'mp-coinface', 'data-art': 'coin' }), t('wallet.coins'), h('b', { 'data-have': '' }, String(coins))), h('span', {}, 'CREDIT', h('b', {}, String(s.credit).padStart(2, '0')))),
+      ...(mode === 'list' ? [h('p', { className: 'mp-message', role: 'status', 'data-note': deal.note }, t(deal.note || (coins ? 'shop.hint' : 'shop.empty'))), h('h3', {}, t('shop.select')),
+        h('div', { className: 'mp-offers' }, cfg.wallet.packs.map(p => h('button', { type: 'button', className: 'mp-offer', 'data-pack': p.id, on: () => deals('review', { pack: p, before: wallet.state.coins }) }, packArt(p), h('strong', { 'data-art': 'button' }, count(p))))),
+        act('shop.badges', () => go('collection'), true, 'shopBadges')]
+      : [h('div', { className: 'mp-receipt', role: 'status', 'data-mode': mode }, h('h3', {}, t('shop.' + mode)), packArt(pack), h('strong', {}, (mode === 'error' ? '' : '+ ') + count(pack)),
+        mode === 'error' ? h('p', {}, t('shop.check')) : [h('p', {}, t('shop.balance')), h('b', {}, `${deal.before} → ${mode === 'ok' ? deal.after : deal.before + pack.coins}`)])])];
   }
   function rules() {
     const s = cfg.score, sign = n => (n > 0 ? '+' : '−') + Math.abs(n);
@@ -141,17 +155,17 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
 
   const PAGES = { shop: ['shop.title', shop, null], history: ['history.title', history, 'history'], detail: ['history.title', details, 'history'], collection: ['badges.title', collection, 'collection'], rules: ['rules.title', rules, 'rules'], settings: ['settings.title', settings, 'settings'] };
   function render() {
-    const [title, build, tab] = PAGES[page], records = tab === 'history'; $('menuTitle').textContent = t(title); sub('');
-    // Records fill the screen under their own banner and leave by the button at the bottom; the tabs come back with the other pages.
-    $('menuScreen').dataset.look = records ? 'records' : ''; $('menuHead').dataset.art = records ? 'records-hero' : 'marquee'; $('nav').hidden = records; $('menuBack').hidden = records; $('recordsFoot').hidden = !records;
+    const [title, build, tab] = PAGES[page], records = tab === 'history', store = page === 'shop', full = records || store; $('menuTitle').textContent = t(title); sub('');
+    // Records and the shop fill the screen under their own banner and leave by the buttons at the bottom; the tabs come back with the other pages.
+    $('menuScreen').dataset.look = records ? 'records' : store ? 'shop' : ''; $('menuHead').dataset.art = records ? 'records-hero' : store ? 'shop-hero' : 'marquee'; $('nav').hidden = $('menuBack').hidden = full; $('recordsFoot').hidden = !records; $('shopFoot').hidden = !store;
     $('recordsBack').textContent = t(page === 'detail' ? 'records.back' : 'records.exit'); $('menuSample').hidden = !records || source === 'server';
     body.replaceChildren(...build()); body.dataset.page = page; tabs(tab); card.paint();
   }
-  function open(name, from) { const returning = name === 'history' && page === 'detail' && found; notice = null; page = name; if (from) back = from; render(); if (name === 'history') { if (returning) { results(); body.scrollTop = keepScroll; const was = body.querySelector(`[data-round="${CSS.escape(detail.id)}"]`); if (was) was.focus({ preventScroll: true }); return; } search(); } body.scrollTop = 0; $('menuTitle').focus({ preventScroll: true }); }
+  function open(name, from) { const returning = name === 'history' && page === 'detail' && found; notice = null; page = name; if (from) back = from; if (name === 'shop' && deal.mode !== 'error') Object.assign(deal, { mode: 'list', note: '' }); render(); if (name === 'history') { if (returning) { results(); body.scrollTop = keepScroll; const was = body.querySelector(`[data-round="${CSS.escape(detail.id)}"]`); if (was) was.focus({ preventScroll: true }); return; } search(); } body.scrollTop = 0; $('menuTitle').focus({ preventScroll: true }); }
   function goBack() { go(page === 'detail' ? 'history' : page === 'shop' ? back : 'home'); }
   for (const id of ['menuBack', 'recordsBack']) $(id).addEventListener('click', goBack);
   return {
-    open, back: goBack, tabs, close() { page = null; turn++; closeConfirm(); }, get page() { return page; }, get asking() { return !!asking; }, closeConfirm,
+    open, back: goBack, tabs, close() { page = null; turn++; closeConfirm(); }, get page() { return page; }, get asking() { return !!asking; }, get locked() { return page === 'shop' && deal.mode === 'wait'; }, closeConfirm,
     refresh() { if (!page) return; const y = body.scrollTop; render(); if (page === 'history') results(); confirmText(); body.scrollTop = y; }
   };
 }

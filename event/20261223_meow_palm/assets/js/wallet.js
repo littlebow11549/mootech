@@ -3,10 +3,11 @@
 // there and 'sample' here; the records page labels everything that is not from the server, and never mixes the two.
 export function createSimWallet(ledger, cfg, sim = {}) {
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  // sim.fail: 'refused' never reaches the ledger; 'lost' is recorded but the reply is dropped.
+  // sim.fail: 'declined' is a definite no; 'refused' never reaches the ledger; 'lost' is recorded but the reply is dropped.
   const call = run => async (...args) => {
     await wait(sim.delay ?? cfg.wallet.simDelayMs);
     const mode = sim.fail; if (sim.once) sim.fail = null;
+    if (mode === 'declined') return { ok: false, reason: 'declined' };
     if (mode === 'refused') return { ok: false, reason: 'network' };
     const out = run(...args);
     return mode === 'lost' ? { ok: false, reason: 'network' } : out;

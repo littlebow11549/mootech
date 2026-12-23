@@ -35,6 +35,19 @@
   <button id="tourBack" class="mp-tourback" type="button" data-i18n="tour.back" hidden></button>
   <div id="pops" class="mp-pops" aria-hidden="true"></div>
 
+  <section id="gate" class="mp-gate" hidden>
+    <div id="gatePic" class="mp-gatepic" aria-hidden="true"></div>
+    <div class="mp-hex" data-art="gate-panel">
+      <h2 id="gateTitle" data-art="gate-title"></h2>
+      <div id="gateBar" class="mp-hexbar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <b id="gatePercent" class="mp-hexnote"></b>
+      <b id="gateCount" class="mp-hexcount" aria-live="assertive"></b>
+      <p id="gateText" role="alert"></p>
+      <button id="gateRetry" class="mp-main" data-art="button" type="button" data-i18n="load.retry"></button>
+    </div>
+    <button id="gateBack" class="mp-tourback" type="button" data-i18n="tour.back"></button>
+  </section>
+
   <section id="coinScreen" class="mp-cabinet">
     <header class="mp-marquee is-home" data-art="marquee"><h1 data-art="title" data-i18n="title"></h1></header>
     <div class="mp-keyart" id="keyart" data-art="keyart" aria-hidden="true"></div>
@@ -74,6 +87,7 @@
     <header id="menuHead" class="mp-marquee" data-art="marquee"><button id="menuBack" class="mp-back" type="button" data-i18n-aria="nav.back"></button><small id="menuSample" class="mp-sample" data-i18n="records.sample" hidden></small><h2 id="menuTitle" tabindex="-1"></h2><p id="menuSub" class="mp-sub" hidden></p></header>
     <div id="menuBody" class="mp-page"></div>
     <footer id="recordsFoot" class="mp-recordsfoot" data-art="records-deck" hidden><button id="recordsBack" class="mp-main" type="button" data-art="button"></button></footer>
+    <footer id="shopFoot" class="mp-recordsfoot" data-art="records-deck" hidden><small id="shopTest" data-i18n="shop.test"></small><div id="shopActs"></div></footer>
   </section>
 
   <nav id="nav" class="mp-nav" data-art="nav" data-i18n-aria="nav.label"></nav>

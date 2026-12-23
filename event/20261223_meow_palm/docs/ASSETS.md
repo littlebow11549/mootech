@@ -84,6 +84,7 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC011_arenas](../source/3d/meow_palm_SRC011_arenas) | 美式街頭與森林 3D 場景、生成原稿與走位試接截圖 | 13 |
 | 圖片 | [source/images/meow_palm_SRC012_logo](../source/images/meow_palm_SRC012_logo) | 底部半月刀光四語字標、設計原稿與機台試接截圖 | 10 |
 | 圖片 | [source/images/meow_palm_SRC013_records](../source/images/meow_palm_SRC013_records) | 遊戲紀錄獎盃主圖、四語查詢與單局明細試接、畫面證據 | 13 |
+| 圖片 | [source/images/meow_palm_SRC014_shop](../source/images/meow_palm_SRC014_shop) | 遊戲幣商城主圖、三種方案、四語隔離試接及測試畫面 | 28 |
 
 ## 製作／替換驗收
 

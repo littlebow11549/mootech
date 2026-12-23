@@ -3,7 +3,7 @@ const { chromium } = require('playwright'); const OUT=process.env.OUT; require('
 const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.stack.slice(0,400)));p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,300))});p.on('response',r=>{if(r.status()>=400)errs.push(r.status()+r.url())});
 await p.goto('http://127.0.0.1:8931/event/20261223_meow_palm/?dev=1&lang=en');await p.waitForFunction(()=>document.body.dataset.cards==='ready',null,{timeout:90000}).catch(e=>errs.push('cards '+e.message.slice(0,80)));
 await p.screenshot({path:OUT+'/a_coin.png'});
-await p.tap('.mp-plus >> visible=true');await p.tap('[data-pack=p12]');await p.waitForTimeout(700);await p.screenshot({path:OUT+'/b_shop.png'});await p.tap('#shopClose');
+await p.tap('.mp-plus >> visible=true');await p.tap('[data-pack=p12]');await p.tap('#shopBuy');await p.waitForSelector('[data-mode=ok]');await p.screenshot({path:OUT+'/b_shop.png'});await p.tap('#shopClose');
 await p.tap('#coin');await p.waitForFunction(()=>MeowPalm.screen==='select',null,{timeout:15000});await p.waitForTimeout(400);await p.screenshot({path:OUT+'/c_select.png'});
 for(const i of [0,1,2]){ if(i){await p.evaluate(()=>{MeowPalm.ledger.insertCoin('x'+Math.random())});} 
  await p.evaluate(i=>MeowPalm.choose(i),i);await p.evaluate(()=>MeowPalm.manual(true));await p.tap('#start');await p.waitForFunction(()=>MeowPalm.screen==='play',null,{timeout:30000});

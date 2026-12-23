@@ -23,6 +23,11 @@
   --ev-fill-panel: linear-gradient(#fffdf6, #f6e3bf); --ev-fill-card: linear-gradient(#162d54dd, #081327f2); --ev-fill-well: linear-gradient(#01020c, #141321); --ev-fill-nav: linear-gradient(#283d65, #091431 45%, #060b19);
   --ev-fill-stick: radial-gradient(#05153133 44%, #0b1328b0 70%); --ev-line-stick: #ffdc97bb; --ev-fill-knob: radial-gradient(at 35% 20%, #fcf8df, #ff5540 22%, #9a1018 60%, #370812); --ev-line-knob: #ffe399;
   --ev-fill-tour: linear-gradient(#263852, #071126); --ev-line-tour: #f3c67b; --ev-color-tour: #ffe19b;
+  /* Loading and countdown frame, taken from the archived round states (meow_palm_SRC003_waves, Status.js). */
+  --ev-fill-hexrim: linear-gradient(#8b8ca0, #fffced 33%, #727386 67%, #d3bfa2); --ev-fill-hex: linear-gradient(#1b3458, #121e38, #070e21); --ev-fill-hextitle: linear-gradient(#fc462c, #aa0b18, #6d0616); --ev-line-hex: #ffe6b1;
+  --ev-fill-hexwell: linear-gradient(#020817, #0b1628); --ev-fill-hexbar: linear-gradient(#c7ffff, #10ecff, #008fd6); --ev-color-count: #ffca23; --ev-color-gate: #030a1ca8;
+  /* Coin shop, taken from its archived style sheet (meow_palm_SRC014_shop). */
+  --ev-color-shop: #08152d; --ev-color-purse: #182d53; --ev-color-offer: #040d24; --ev-line-offer: #b49157; --ev-line-shop: #df9341; --ev-line-purse: #3e5479; --ev-color-good: #95ffcc; --ev-color-bad: #ffa48c;
   --ev-line-card: #61749a; --ev-line-gold: #f1bb61; --ev-line-chip: #d3bc97; --ev-line-nav: #b8b5bd;
   --ev-3d-lobby: #1c3a86; --ev-3d-pad: #ee8f97; --ev-3d-mouth: #7c2430;
   --ev-3d-dark: #1d1a1a; --ev-3d-wood: #c0803f; --ev-3d-wood-dark: #8a5626; --ev-3d-gold: #ffc22e; --ev-3d-gold-dark: #b87a08;
