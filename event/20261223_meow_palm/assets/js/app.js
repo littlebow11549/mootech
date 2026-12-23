@@ -22,7 +22,7 @@ showCalm(); device.addEventListener('change', showCalm);
 const batch = query.get('trial') === '1' ? cfg.trial.latest : query.get('trial');
 const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.trial.hosts.includes(location.hostname) ? batch : null; k; k = cfg.trial[k].with) chain.push(k);
 const trial = chain.length ? [...chain, cfg.trial.base].map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])], stages: { ...b.stages, ...a.stages }, walk: { ...b.walk, ...a.walk }, props: { ...b.props, ...a.props }, rewards: a.rewards || b.rewards })) : null;
-if (trial) { document.body.dataset.trial = batch === '07' ? '07' : '08'; if (trial.names) rename('title', trial.names); if (trial.rewards && !cfg.rewards.list.length) cfg.rewards = trial.rewards; for (const s of cfg.stages) { s.glb = s.glb || trial.stages[s.id] || null; s.walk = s.walk || trial.walk[s.id] || null; s.ambience = s.ambience || !!trial.ambience; } cfg.impact = cfg.impact || trial.impact || null; for (const k in trial.props) cfg.props[k] = cfg.props[k] || trial.props[k]; }
+if (trial) { document.body.dataset.trial = batch === '07' ? '07' : '08'; if (trial.names) rename('title', trial.names); if (trial.rewards && !cfg.rewards.list.length) cfg.rewards = trial.rewards; for (const s of cfg.stages) { s.glb = s.glb || trial.stages[s.id] || null; s.walk = s.walk || trial.walk[s.id] || null; s.ambience = s.ambience || !!trial.ambience; } cfg.impact = cfg.impact || trial.impact || null; cfg.moves = cfg.moves || !!trial.moves; for (const k in trial.props) cfg.props[k] = cfg.props[k] || trial.props[k]; }
 
 const ledger = createLedger(store, cfg), sim = {};
 if (dev && query.has('coins')) ledger.resetForTest(Math.max(0, parseInt(query.get('coins'), 10) || 0));
@@ -311,7 +311,7 @@ function hitAt(x, y) {
   const p = view.pick(x, y), claim = p.id && round.strike(p.id, p.part, seat()); lastStrike = round.t;
   view.strike(p.point, claim ? claim.at - round.t : 0.12); audio.play('whoosh'); return { ...p, claimed: !!claim };
 }
-function cast(id) { if (screen !== 'play') return; const r = round.skill(id, seat()); if (r) { view.cast(id, r.band, r.hits); audio.play(id, { delay: id === 'wave' ? r.skill.launch : 0 }); hud(); } }
+function cast(id) { if (screen !== 'play') return; const r = round.skill(id, seat()); if (r) { view.cast(id, r.band, r.hits); audio.play(id, { delay: id === 'wave' ? r.skill.launch : 0 }); if (view.moves && id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); if (view.moves && id === 'wave') audio.play('whoosh', { gain: 0.76, rate: 0.79 }); hud(); } }
 {
   const el = $('view'), box = () => el.getBoundingClientRect();
   el.addEventListener('pointerdown', e => { if (['play', 'ready', 'tour'].includes(screen) && (e.isPrimary || walker.area) && e.button === 0 && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) el.setPointerCapture(e.pointerId); });

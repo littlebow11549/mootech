@@ -62,6 +62,8 @@ export const CONFIG = {
   // Shared models, same rule: null keeps the greybox. Origins are listed in docs/STAGE_CONTRACT.md.
   // Hit pictures for impact.js: { star, arc }, nine tiles each. Null keeps the plain shards.
   impact: null,
+  // true: the authored skills of moves.js. false keeps the plain ones in scene.js.
+  moves: false,
   props: { wood: null, gold: null, rat: null, pawL: null, pawR: null },
   // Interface pictures. file: null keeps the CSS stand-in. box is the CSS size on a 390x844 screen; draw at 2x or 3x.
   // contain keeps proportions, cover crops the edges, slice is a stretching frame whose [top, right, bottom, left]
@@ -119,10 +121,10 @@ export const CONFIG = {
     button: { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null },
     'button-quiet': { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null }
   },
-  // Archived art under review. It fills empty slots only with ?trial=15 down to 07 on these hosts, so a published page never asks
+  // Archived art under review. It fills empty slots only with ?trial=16 down to 07 on these hosts, so a published page never asks
   // for it. Once a picture is approved, export it to assets/images and name it in `file` above.
   trial: {
-    hosts: ['127.0.0.1', 'localhost'], base: '08', latest: '15',
+    hosts: ['127.0.0.1', 'localhost'], base: '08', latest: '16',
     '08': {
       from: [
         { dir: 'source/images/meow_palm_SRC009_arcade/webp/', type: 'webp', slots: ['marquee', 'deck', 'coin', 'coin-slot', 'start', 'stage-frame', 'arrow-l', 'arrow-r', 'portrait', 'skill-wave', 'skill-beam', 'skill-flurry', 'badge-bronze', 'badge-silver', 'badge-gold', 'prize-closed', 'prize-empty'] },
@@ -168,6 +170,7 @@ export const CONFIG = {
       walk: { gym: { bound: { x: 7.65, north: 8.85, south: 4.72 }, crates: { x: 8.1, north: 9.73, south: 4.84 }, gear: [{ x: 3.025, z: -11.19 }, { x: 6.22, z: -9.16 }, { x: 8.81, z: -6.01 }, { x: 6.3, z: -8.5, back: true }] } } },
     '15': { with: '14', impact: { star: 'source/3d/meow_palm_SRC018_impacts/fx/kaiju_hit_star.webp', arc: 'source/3d/meow_palm_SRC018_impacts/fx/kaiju_center_arc.webp' },
       props: { wood: 'source/3d/meow_palm_SRC018_impacts/Crate_Wood.glb', gold: 'source/3d/meow_palm_SRC018_impacts/Crate_Gold.glb', rat: 'source/3d/meow_palm_SRC018_impacts/Mouse_Peek.glb' } },
+    '16': { with: '15', moves: true },
     '07': { from: [{ dir: 'source/images/meow_palm_SRC008_controls/png/', type: 'png', slots: ['marquee', 'deck', 'coin', 'coin-slot', 'start', 'stage-frame', 'arrow-l', 'arrow-r'] }] }
   },
   // timeoutMs: how long a download may stay silent. minMs keeps the loading screen from flashing past when the stage is already in memory.

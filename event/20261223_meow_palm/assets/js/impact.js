@@ -213,5 +213,7 @@ function light15(){
     c.restore();
   }
 }
-return { shade: shade15, watch: watch15, flee: flee15, smash: break15, move: move15, clear: clean15, light: light15 };
+// A hit light without shards, for a crate that a skill has already taken apart.
+const flash = (point, kind, size) => { flashes15.push({ p: point.clone(), gold: kind === 'gold', size, t: 0 }); };
+return { flash, shade: shade15, watch: watch15, flee: flee15, smash: break15, move: move15, clear: clean15, light: light15 };
 }

@@ -3,6 +3,7 @@ import { createCharacter } from './character.js';
 import { locate } from './state.js';
 import { ambience } from './ambience.js';
 import { createImpact } from './impact.js';
+import { createMoves } from './moves.js';
 import { polar, kit, GEO, buildGreybox, loadModel } from './stages.js';
 const RAD = Math.PI / 180, { box, cyl, cone, ball } = GEO;
 const ease = x => 1 - Math.pow(1 - x, 3), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -96,6 +97,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     const x = live.get(target.id); if (!x) return null;
     if (kind === 'rat') { const p = x.rat.getWorldPosition(new THREE.Vector3()); flee(x); return p; }
     const at = x.g.position.clone(); if (x.rat) flee(x); remove(target.id);
+    if (moves && moves.split(x, kind, at)) return at;
     if (impact) { impact.smash(x, kind, at); return at; }
     const n = calm() ? 4 : 14;
     for (let i = 0; i < n; i++) {
@@ -175,7 +177,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     for (let t = 0.12, i = 1; t < end; t += 0.1, i++) if (!list.some(j => Math.abs(j.at - t) < 0.07)) list.push({ at: t, point: camera.localToWorld(new THREE.Vector3(((i * 37) % 11 / 10 - 0.5) * 1.7, ((i * 53) % 9 / 8 - 0.35) * 1.5, -4)) });
     return list.sort((a, b) => a.at - b.at);
   }
-  function cast(id, band, hits = []) { play[id] = 0; castYaw = yaw; if (band) beamBand = band; if (id === 'flurry') jabs = planJabs(hits); else for (const p of paws) { p.t = 0; p.contact = 0.16; p.aim.set(p.side * 0.11, -0.02, -1.35); } }
+  function cast(id, band, hits = []) { if (moves) return moves.cast(id, band, hits); play[id] = 0; castYaw = yaw; if (band) beamBand = band; if (id === 'flurry') jabs = planJabs(hits); else for (const p of paws) { p.t = 0; p.contact = 0.16; p.aim.set(p.side * 0.11, -0.02, -1.35); } }
 
   let yaw = 0, clock = 0, trauma = 0, hitStop = 0;
   function update(dt, angle, frozen) {
@@ -193,7 +195,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
       x.g.position.copy(x.base); x.g.position.y += bob - (1 - k) * x.size * 0.5; x.g.rotation.set(0.05, -x.target.yaw * RAD + x.spin * (impact ? 0.69 : 1), calm() ? 0 : Math.sin(x.age * 1.7 + id) * 0.06); x.g.scale.setScalar(Math.max(0.001, k * x.size));
       if (impact) { x.shadow.scale.set(x.size * k * 1.21, x.size * k * 0.96, 1); impact.watch(x); }
     }
-    skills(dt);
+    if (moves) moves.step(dt); else skills(dt);
     // Hit-stop holds the picture only; round time and scoring keep running.
     const whole = dt, held = Math.min(hitStop, dt); hitStop -= held; dt -= held;
     if (impact) impact.move(dt, whole);
@@ -203,7 +205,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
       b.m.rotation.x += dt * 9; b.m.rotation.z += dt * 6; b.m.scale.copy(b.s).multiplyScalar(Math.min(1, b.life / 0.3));
     }
     for (let i = stars.length - 1; i >= 0; i--) { const g = stars[i], u = g.userData; u.t += dt; const k = u.t / 0.22; if (k >= 1) { scene.remove(g); stars.splice(i, 1); } else g.scale.setScalar(u.size * (0.4 + ease(k) * 0.9)); }
-    paws.forEach(p => posePaw(p, dt));
+    paws.forEach(p => posePaw(p, dt)); if (moves) moves.pose();
     if (gust.t >= 0) { gust.t += dt; const k = gust.t / gust.time; palm.visible = k < 1 && !impact; if (k >= 1) gust.t = -1; palm.position.lerpVectors(gust.from, gust.to, Math.min(1, k)); palm.lookAt(camera.position); palm.scale.setScalar(0.1 + 0.3 * k); }
   }
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -219,17 +221,18 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   }
   const project = v => { const p = v.clone().project(camera); return { x: (p.x + 1) / 2, y: (1 - p.y) / 2, front: p.z < 1 }; };
   const idle = on => { for (const p of paws) p.root.visible = !on; };
-  function resize(w, h) { W = w; H = h; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); camera.fov = c.fov; camera.aspect = w / h; camera.updateProjectionMatrix(); pxPerMetreAt1 = h / (2 * Math.tan(c.fov * RAD / 2)); }
+  function resize(w, h) { W = w; H = h; if (moves) moves.resize(); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); camera.fov = c.fov; camera.aspect = w / h; camera.updateProjectionMatrix(); pxPerMetreAt1 = h / (2 * Math.tan(c.fov * RAD / 2)); }
   const impact = cfg.impact ? await createImpact({ files: cfg.impact, canvas, scene, camera, props, live, project, drop, calm, size: () => ({ W, H, scale: pxPerMetreAt1 }) }) : null;
+  const moves = cfg.moves ? createMoves({ cfg, canvas, scene, camera, props, paws, project, spot, calm, onJab, flash: (p, kind, size) => { if (impact) impact.flash(p, kind, size); else burst(p, size); }, size: () => ({ W, H, scale: pxPerMetreAt1 }) }) : null;
   let maskOn = false;
   return {
     character, renderLobby, loadStage, useStage, update, strike, cast, pick, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
-    stand, render: () => { renderer.render(scene, camera); if (impact) impact.light(); }, get impact() { return !!impact; }, get air() { return stage && stage.air ? stage.air.value : null; },
+    stand, render: () => { renderer.render(scene, camera); if (impact) impact.light(); if (moves) moves.paint(); }, get moves() { return moves; }, get impact() { return !!impact; }, get air() { return stage && stage.air ? stage.air.value : null; },
     leave(id) { const x = live.get(id); if (x) x.leaving = 0; },
     // Draws each kind of target, and every side of a stage that can be walked, once behind the loading screen, so that
     // neither the first crate nor the first turn stalls on shaders and textures.
-    warm() { ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); live.get(-1 - i).g.scale.setScalar(1); }); for (const turn of free ? [0, 1, 2, 3] : [0]) { camera.rotation.set(0, turn * Math.PI / 2, 0); renderer.render(scene, camera); } remove(-1); remove(-2); },
-    clear() { [...live.keys()].forEach(remove); bits.splice(0).forEach(b => scene.remove(b.m)); if (impact) impact.clear(); stars.splice(0).forEach(g => scene.remove(g)); wave.g.visible = beam.visible = flare.visible = palm.visible = false; prints.forEach(p => { p.t = -1; p.g.visible = false; }); jabs = []; play.wave = play.beam = play.flurry = gust.t = -1; paws.forEach(p => { p.t = -1; }); trauma = hitStop = 0; },
+    warm() { ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); live.get(-1 - i).g.scale.setScalar(1); }); for (const turn of free ? [0, 1, 2, 3] : [0]) { camera.rotation.set(0, turn * Math.PI / 2, 0); renderer.render(scene, camera); } if (moves) moves.warm(() => renderer.render(scene, camera)); remove(-1); remove(-2); },
+    clear() { [...live.keys()].forEach(remove); bits.splice(0).forEach(b => scene.remove(b.m)); if (impact) impact.clear(); if (moves) moves.clear(); stars.splice(0).forEach(g => scene.remove(g)); wave.g.visible = beam.visible = flare.visible = palm.visible = false; prints.forEach(p => { p.t = -1; p.g.visible = false; }); jabs = []; play.wave = play.beam = play.flurry = gust.t = -1; paws.forEach(p => { p.t = -1; }); trauma = hitStop = 0; },
     bump(kind) { trauma = Math.min(1, trauma + (kind === 'gold' ? 0.7 : 0.4)); if (!calm()) hitStop = kind === 'gold' ? 0.08 : 0.045; },
     get yaw() { return yaw / RAD; }, get stats() { return { ...renderer.info.render, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
     // Landscape still of a loaded stage for the select screen, drawn from the real scene.
