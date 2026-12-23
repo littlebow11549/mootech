@@ -1,0 +1,189 @@
+{
+  "score": {
+    "triangles": 888,
+    "bbox_m": [
+      0.72,
+      0.684761,
+      0.244545
+    ],
+    "origin_center": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "material": {
+      "doubleSided": true,
+      "name": "score_PBR_512_atlas",
+      "normalTexture": {
+        "index": 0,
+        "scale": 0.6499999761581421
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      }
+    },
+    "embedded_images": [
+      [
+        "score_Normal",
+        [
+          512,
+          512
+        ],
+        "PNG"
+      ],
+      [
+        "score_BaseColor",
+        [
+          512,
+          512
+        ],
+        "PNG"
+      ],
+      [
+        "score_MetallicRoughness",
+        [
+          512,
+          512
+        ],
+        "PNG"
+      ]
+    ],
+    "size_bytes": 263272,
+    "sha256": "1c764a4ad8a5bc354156d8ba32a508bf494a0aae41a57e864cc537180c55f9c5"
+  },
+  "time": {
+    "triangles": 2464,
+    "bbox_m": [
+      0.631501,
+      0.72,
+      0.278589
+    ],
+    "origin_center": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "material": {
+      "doubleSided": true,
+      "name": "time_PBR_512_atlas",
+      "normalTexture": {
+        "index": 0,
+        "scale": 0.6499999761581421
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      }
+    },
+    "embedded_images": [
+      [
+        "time_Normal",
+        [
+          512,
+          512
+        ],
+        "PNG"
+      ],
+      [
+        "time_BaseColor",
+        [
+          512,
+          512
+        ],
+        "PNG"
+      ],
+      [
+        "time_MetallicRoughness",
+        [
+          512,
+          512
+        ],
+        "PNG"
+      ]
+    ],
+    "size_bytes": 365796,
+    "sha256": "fc1dfb75efa73b9a5f4261f6ab7b996b459991174438658e28733bc7d4d8dbf7"
+  },
+  "mp": {
+    "triangles": 1324,
+    "bbox_m": [
+      0.36,
+      0.72,
+      0.36
+    ],
+    "origin_center": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "material": {
+      "doubleSided": true,
+      "emissiveFactor": [
+        1,
+        1,
+        1
+      ],
+      "emissiveTexture": {
+        "index": 0
+      },
+      "name": "mp_PBR_512_atlas",
+      "normalTexture": {
+        "index": 1,
+        "scale": 0.6499999761581421
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 2
+        },
+        "metallicRoughnessTexture": {
+          "index": 3
+        }
+      }
+    },
+    "embedded_images": [
+      [
+        "mp_Emissive",
+        [
+          512,
+          512
+        ],
+        "PNG"
+      ],
+      [
+        "mp_Normal",
+        [
+          512,
+          512
+        ],
+        "PNG"
+      ],
+      [
+        "mp_BaseColor",
+        [
+          512,
+          512
+        ],
+        "PNG"
+      ],
+      [
+        "mp_MetallicRoughness",
+        [
+          512,
+          512
+        ],
+        "PNG"
+      ]
+    ],
+    "size_bytes": 377796,
+    "sha256": "ca990aa296ed1f83f41bd8d165924a91e194811210365544ab82446a1ca2529f"
+  }
+}

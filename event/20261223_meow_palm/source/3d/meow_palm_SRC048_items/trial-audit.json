@@ -1,0 +1,170 @@
+[
+  {
+    "label": "street",
+    "ready": [
+      [
+        "time",
+        true,
+        true
+      ],
+      [
+        "mp",
+        true,
+        true
+      ],
+      [
+        "score",
+        true,
+        true
+      ],
+      [
+        "lady",
+        false,
+        false
+      ]
+    ],
+    "normalItem": {
+      "id": "mp",
+      "t": 6.699999999999992,
+      "x": 0,
+      "z": -5.2
+    },
+    "fixture": [
+      {
+        "x": 0.2564920257870857,
+        "y": 0.24252277968099112,
+        "front": true
+      },
+      {
+        "x": 0.5,
+        "y": 0.24252277968099112,
+        "front": true
+      },
+      {
+        "x": 0.7435079742129143,
+        "y": 0.24252277968099112,
+        "front": true
+      }
+    ],
+    "errors": [],
+    "requests": [
+      "time.glb",
+      "mp.glb",
+      "score.glb"
+    ],
+    "bad": [],
+    "screen": "play"
+  },
+  {
+    "label": "gym",
+    "ready": [
+      [
+        "time",
+        true,
+        true
+      ],
+      [
+        "mp",
+        true,
+        true
+      ],
+      [
+        "score",
+        true,
+        true
+      ],
+      [
+        "lady",
+        false,
+        false
+      ]
+    ],
+    "normalItem": {
+      "id": "mp",
+      "t": 6.699999999999992,
+      "x": 0,
+      "z": -5.2
+    },
+    "fixture": [
+      {
+        "x": 0.2564920257870857,
+        "y": 0.24252277968099112,
+        "front": true
+      },
+      {
+        "x": 0.5,
+        "y": 0.24252277968099112,
+        "front": true
+      },
+      {
+        "x": 0.7435079742129143,
+        "y": 0.24252277968099112,
+        "front": true
+      }
+    ],
+    "errors": [],
+    "requests": [
+      "time.glb",
+      "mp.glb",
+      "score.glb"
+    ],
+    "bad": [],
+    "screen": "play"
+  },
+  {
+    "label": "forest",
+    "ready": [
+      [
+        "time",
+        true,
+        true
+      ],
+      [
+        "mp",
+        true,
+        true
+      ],
+      [
+        "score",
+        true,
+        true
+      ],
+      [
+        "lady",
+        false,
+        false
+      ]
+    ],
+    "normalItem": {
+      "id": "mp",
+      "t": 6.699999999999992,
+      "x": 0,
+      "z": -5.2
+    },
+    "fixture": [
+      {
+        "x": 0.2564920257870857,
+        "y": 0.24252277968099112,
+        "front": true
+      },
+      {
+        "x": 0.5,
+        "y": 0.24252277968099112,
+        "front": true
+      },
+      {
+        "x": 0.7435079742129143,
+        "y": 0.24252277968099112,
+        "front": true
+      }
+    ],
+    "errors": [],
+    "requests": [
+      "time.glb",
+      "mp.glb",
+      "score.glb"
+    ],
+    "bad": [],
+    "screen": "play"
+  }
+]
