@@ -255,6 +255,7 @@
 | 圖片 | [source/images/meow_palm_SRC039_hud](../source/images/meow_palm_SRC039_hud) | 三場無字上下框、三招透明按鈕一般與按下態 | 19 |
 | 音效 | [source/sounds/meow_palm_SRC041_bell](../source/sounds/meow_palm_SRC041_bell) | 開局倒數與開戰雙鐘 | 4 |
 | 音效 | [source/sounds/meow_palm_SRC042_crate-smash](../source/sounds/meow_palm_SRC042_crate-smash) | 木箱破裂原音（使用者提供，ElevenLabs 製作），剪成 SFX005、SFX006 | 1 |
+| 圖片 | [source/images/meow_palm_SRC043_viewkey](../source/images/meow_palm_SRC043_viewkey) | 視角切換雙態光學鏡頭、準心及實測證據；未發布 | 7 |
 
 ## 製作／替換驗收
 

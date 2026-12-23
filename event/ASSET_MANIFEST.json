@@ -9668,6 +9668,13 @@
       "path": "source/sounds/meow_palm_SRC042_crate-smash",
       "purpose": "木箱破裂原音（使用者提供，ElevenLabs 製作），剪成 SFX005、SFX006",
       "files": 1
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC043_viewkey",
+      "purpose": "視角切換雙態光學鏡頭及第一人稱準心、可編輯 SVG 與實測證據；本機 trial43",
+      "files": 7
     }
   ],
   "cleanup": {

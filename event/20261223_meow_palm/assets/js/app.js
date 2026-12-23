@@ -25,6 +25,7 @@ const batch = query.get('trial') === '1' ? cfg.trial.latest : query.get('trial')
 const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.trial.hosts.includes(location.hostname) ? batch : null; k; k = cfg.trial[k].with) chain.push(k);
 const trial = chain.length ? chain.map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])] }), {}) : null;
 if (trial) { if (trial.names) rename('title', trial.names); if (trial.rewards && !cfg.rewards.list.length) cfg.rewards = trial.rewards; }
+if (trial?.viewIcon43) { const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = new URL('../../source/images/meow_palm_SRC043_viewkey/viewkey.css', import.meta.url).href; document.head.append(link); }
 
 // First or third person: a choice kept for the next visit, used by the next stage entered.
 const VIEW = 'meow-palm:view', views = cfg.views.list; let seen = views.includes(store.getItem(VIEW)) ? store.getItem(VIEW) : cfg.views.start; const behind = () => seen !== 'first', nextView = () => views[(views.indexOf(seen) + 1) % views.length];

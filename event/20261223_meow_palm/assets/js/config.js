@@ -203,6 +203,7 @@ export const CONFIG = {
   // give `from` pictures (they fill empty slots), title and names (they replace the published ones) or rewards; `with` adds another batch.
   trial: {
     hosts: ['127.0.0.1', 'localhost'], latest: '13',
+    '43': { viewIcon43: true },
     // Painted countdown digits, still waiting for approval.
     '37': { from: [{ dir: 'source/images/meow_palm_SRC037_cabinet/webp/', type: 'webp', slots: ['count-1', 'count-2', 'count-3'] }] },
     // Korean and Thai names and their wordmarks still need a native check; the published ones stay in English.
