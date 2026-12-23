@@ -8,6 +8,25 @@ export async function createImpact({ files, canvas, scene, camera, props, live, 
 const star15=new Image(), arc15=new Image();
 star15.src=files.star;arc15.src=files.arc;
 try { await Promise.all([star15.decode(),arc15.decode()]); } catch (e) { console.warn('Meow Palm: hit sheets failed, using the stand-in', e); return null; }
+// Keep the keyed frames and original alpha. Compute the warm palette once,
+// outside the render loop. The unmodified blue sheets are reserved for cuts.
+function amber(original){
+  const surface=document.createElement('canvas');
+  surface.width=original.width; surface.height=original.height;
+  const paint=surface.getContext('2d');
+  paint.drawImage(original,0,0);
+  const frame=paint.getImageData(0,0,surface.width,surface.height), data=frame.data;
+  for(let i=0;i<data.length;i+=4){
+    if(!data[i+3])continue;
+    const hot=data[i]/255, mid=data[i+1], peak=data[i+2];
+    data[i]=Math.min(255,peak*1.22);
+    data[i+1]=mid*(.57+.37*hot);
+    data[i+2]=peak*(.018+.68*hot**3);
+  }
+  paint.putImageData(frame,0,0);
+  return surface;
+}
+const palmStar=amber(star15),palmArc=amber(arc15);
 let W=0,H=0,pxPerMetreAt1=0,drawn=false;
 const layer15=document.createElement('canvas'), ctx15=layer15.getContext('2d');
 layer15.className='mp-hits';layer15.hidden=true;
@@ -122,7 +141,7 @@ function break15(x,kind,at){
       pieces15.push({m,v,t:0,life:.72+u*.31,spin:8+u*10,scale:m.scale.x,settled:false});
     }
   }
-  flashes15.push({p:at.clone(),gold,t:0,size});
+  flashes15.push({p:at.clone(),gold,t:0,size,beam:false});
 }
 function move15(dt,elapsed){
   for(let i=mice15.length-1;i>=0;i--){
@@ -161,9 +180,9 @@ function clean15(){
 // Giant battle view.js k-slice / kjWave expressed in local canvas coordinates.
 // The same camera projection as the nine-frame star keeps these on the crate.
 const cut = new Path2D('M0 73 L23 48 4 50 49 29 36 33 88 9 72 25 100 8 86 47 64 65 79 62 39 90Z');
-function recoil(c, span, age, gold) {
+function recoil(c, span, age, gold, beam) {
   const wave = age / .64;
-  const edge = gold ? '#ffba32' : '#ff752e';
+  const edge = beam ? '#35cfff' : gold ? '#ffba32' : '#ff752e';
   c.save();
   c.rotate(-.07);
   const radius = span * (.28 + 1.02 * ease(wave)) * .48;
@@ -186,7 +205,7 @@ function recoil(c, span, age, gold) {
   const streak = c.createLinearGradient(4,0,92,0);
   streak.addColorStop(0,'#ff752e00');
   streak.addColorStop(.30, edge);
-  streak.addColorStop(.61,'#fff1aa');
+  streak.addColorStop(.61,beam?'#e2ffff':'#fff1aa');
   streak.addColorStop(.76,'#ffffff55');
   streak.addColorStop(1,'#ffffff00');
   c.fillStyle = streak;
@@ -219,7 +238,7 @@ function light15(){
       c.fill();c.restore();
     }
   }
-  for(const {p,gold,t,size} of flashes15){
+  for(const {p,gold,t,size,beam} of flashes15){
     const at=project(p);if(!at.front)continue;
     const r=Math.min(W*.92,pxPerMetreAt1*size/camera.position.distanceTo(p));
     c.save();c.translate(at.x*W,at.y*H);
@@ -231,20 +250,20 @@ function light15(){
     const diameter = Math.min(W*(gold ? .51 : .42), Math.max(.23*W, r*1.72));
     if(t<.36){
       const span=diameter;
-      sheet(star15,Math.min(8,Math.floor(t/.04)),span,span,1);
-      if(gold)sheet(arc15,Math.min(8,Math.floor(t/.04)),span*1.3,span*1.3*290/384,.94);
+      sheet(beam?star15:palmStar,Math.min(8,Math.floor(t/.04)),span,span,1);
+      if(gold)sheet(beam?arc15:palmArc,Math.min(8,Math.floor(t/.04)),span*1.3,span*1.3*290/384,.94);
       c.globalAlpha=1;
       const glow=c.createRadialGradient(0,0,0,0,0,r*(.6+t*2));
-      glow.addColorStop(0,gold?'#fffada':'#ffe5b1');glow.addColorStop(.39,gold?'#ffb119aa':'#ff672776');glow.addColorStop(1,'#ff662000');
+      glow.addColorStop(0,beam?'#c7f9ff':gold?'#fffada':'#ffe5b1');glow.addColorStop(.39,beam?'#06aeffbb':gold?'#ffb119aa':'#ff672776');glow.addColorStop(1,'#ff662000');
       c.fillStyle=glow;c.globalAlpha=.52*Math.max(0,1-t*5.5);c.fillRect(-r*2,-r*2,r*4,r*4);
     }
-    recoil(c, diameter*1.33, t, gold);
+    recoil(c, diameter*1.33, t, gold, beam);
     for(let i=0;i<(gold?18:12);i++){
       const a=i*2.4,u=.5+.5*Math.sin(i*76.3),k=t/(.23+.32*u);
       if(k>=1)continue;
       const dist=r*(.19+(.6+.93*u)*ease(k));
       c.save();c.translate(Math.cos(a)*dist,Math.sin(a)*dist+r*t*t*2.7);c.rotate(a);
-      c.globalAlpha=1-k*k;c.fillStyle=gold?'#ffe65b':'#ffa13d';
+      c.globalAlpha=1-k*k;c.fillStyle=beam?'#88f6ff':gold?'#ffe65b':'#ffa13d';
       const l=r*(.05+.26*u)*(1-k),w=r*.012;
       c.beginPath();c.moveTo(-l,0);c.lineTo(0,-w);c.lineTo(w*2,0);c.lineTo(0,w);c.fill();
       c.fillStyle='#fffddd';c.fillRect(-l*.33,-w*.4,l*.4,w*.8);c.restore();
@@ -253,6 +272,6 @@ function light15(){
   }
 }
 // A hit light without shards, for a crate that a skill has already taken apart.
-const flash = (point, kind, size) => { flashes15.push({ p: point.clone(), gold: kind === 'gold', size, t: 0 }); };
+const flash = (point, kind, size) => { flashes15.push({ p: point.clone(), gold: kind === 'gold', size, t: 0, beam: true }); };
 return { flash, shade: shade15, watch: watch15, flee: flee15, smash: break15, move: move15, clear: clean15, light: light15 };
 }

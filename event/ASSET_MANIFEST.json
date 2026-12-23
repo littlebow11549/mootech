@@ -8559,6 +8559,13 @@
       "path": "source/effects/meow_palm_SRC030_contact",
       "purpose": "SRC030 五份喵亂打 GIF 原稿、轉檔工具、喵掌波深度與濾色測試、有聲實戰及試玩包",
       "files": 14
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC031_courts",
+      "purpose": "SRC031 三場環境精修、六組材質、喵掌波擴散與命中分色、返回與加幣按鈕、試玩包",
+      "files": 22
     }
   ],
   "cleanup": {

@@ -3,6 +3,8 @@
 
 # cms_system — Codex／Claude 交接
 
+[SRC031 第 24 次盤點](event/20261223_meow_palm/docs/COURTS_31.md)。對照 Claude 8b2bffd。三場精修、橘色喵掌波持續放大、藍色喵光波、返回鍵與加幣鍵。0／50／100 MP。暫停新製作，候選未發布。
+
 [SRC030 第 23 次盤點](event/20261223_meow_palm/docs/CONTACT_30.md)。單發喵掌波改用深度測試與 Screen 濾色。喵亂打使用五份指定動效與巨靈命中原音，含黑白閃光。0／50／100 MP，候選待驗。
 
 [SRC029 第 22 次盤點](event/20261223_meow_palm/docs/SCENES_29.md)。三場、金箱、倒數、返回選場與搖桿。按鍵由左至右為 0、50、100 MP。候選待驗。

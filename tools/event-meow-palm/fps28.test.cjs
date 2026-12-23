@@ -5,7 +5,7 @@ const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--enabl
 try{
 const p=await b.newPage({viewport:{width:450,height:800},deviceScaleFactor:1.2,hasTouch:true});
 p.on('pageerror',e=>console.log(String(e).slice(-200)));
-await p.route('http://localhost:3917/**',r=>r.fulfill({path:path.resolve(process.argv[2]),contentType:'text/html'}));await p.goto('http://localhost:3917/?dev=1');
+await require('./trial-page.cjs')(p,process.argv[2]);
 await p.waitForFunction(()=>window.MeowPalm?.view);
 await p.evaluate(()=>{window.m=MeowPalm;window.v=m.view;m.manual(true);m.seed(5268);m.choose(1)});
 await p.tap('#coin');await p.waitForFunction(()=>m.screen==='select');await p.evaluate(()=>m.choose(1));await p.tap('#start');await p.waitForFunction(()=>m.screen==='play');

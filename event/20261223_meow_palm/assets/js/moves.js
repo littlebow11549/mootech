@@ -38,12 +38,13 @@ let move16=null,limits16=null,dirty16=false;
 function shoot(point, duration) {
   // A projectile, never a melee reach. Save the muzzle when fired, not every frame.
   const source = paws[1].root.getWorldPosition(new THREE.Vector3());
-  move16 = {id:'wave', shot:true, source, t:0, hits:[], point:point.clone(), duration, config:{freeze:duration+.025}};
+  projectile.fire(source,point.clone(),duration);
+  move16 = {id:'wave', shot:true, t:0, hits:[], point:point.clone(), duration, config:{freeze:duration+.025}};
   limits16 = null;
 }
 function resetSize16(){limits16=null;}
 function clear16(){
-  recoil(null);projectile.update(null);
+  recoil(null);projectile.clear();
   move16=null;foot16.visible=false;limits16=null;
   for(const hand of paws)hand.root.scale.setScalar(1);
   for(const h of halves16)scene.remove(h.g);
@@ -90,6 +91,7 @@ function cast(id,band,hits){
   limits16=null;
 }
 function step16(dt){
+  projectile.advance(dt);
   for(let i=halves16.length-1;i>=0;i--){
     const h=halves16[i],t=h.t+=dt;
     if(t>.67){scene.remove(h.g);halves16.splice(i,1);continue;}
@@ -111,7 +113,7 @@ function step16(dt){
 }
 function pose16(){
   foot16.visible=false;
-  projectile.update(move16);
+
   for(const p of paws)p.root.scale.setScalar(1);
   const a=move16;if(!a||calm())return;
   const t=a.t;

@@ -6,7 +6,8 @@ event=root/'event/20261223_meow_palm'
 src=event/'source'
 env=src/'3d/meow_palm_SRC024_courts'
 prev=src/'3d/meow_palm_SRC023_environments'
-stages29='--stages29' in sys.argv[2:]
+courts31='--courts31' in sys.argv[2:]
+stages29=courts31 or '--stages29' in sys.argv[2:]
 fps28=stages29 or '--fps28' in sys.argv[2:]
 gym27=fps28 or '--gym27' in sys.argv[2:]
 strike25=gym27 or '--strike25' in sys.argv[2:]
@@ -62,7 +63,7 @@ with tempfile.TemporaryDirectory() as folder:
           ('local.multiplyScalar(1.5 / Math.max(1.5, -local.z))','local.multiplyScalar(.98 / Math.max(.98, -local.z))'))
     patch('scene',('x.spin * (impact ? 0.69 : 1)','x.spin * (impact ? .23 : 1)'),('Math.sin(x.age * 1.7 + id) * 0.06','Math.sin(x.age*1.7+id)*.118'),('new THREE.Vector3(side * 0.275, -0.563','new THREE.Vector3(side * 0.271, -0.569'))
     patch('impact',('export async function createImpact',(env/'contact.js').read_text()+'\nexport async function createImpact'),
-          ('const span=diameter;', 'splinters24(c,r,t,gold); const span=diameter;'),
+          ('const span=diameter;', 'if(!beam)splinters24(c,r,t,gold); const span=diameter;'),
           ('const dist=r*(.19+', 'const dist=r*(.24+'),
 ('vec3(1.06,1.,.92)','vec3(1.32,1.23,1.18)'),('outgoingLight*=.58+.29*smoothstep(-.25,.32,h);','outgoingLight*=vec3(1.42,.89,.32)*(.44+.51*smoothstep(-.32,.37,h));'),
           ('(.11+.26*key+rim*.26)','(.024+.66*key+rim*.49)'),('vec3(1.,.87,.48)*glint*.31','vec3(1.,.82,.38)*glint*.55'),
@@ -126,7 +127,7 @@ CONFIG.phases.forEach((p,i)=>Object.assign(p,{max:[7,8,9,10,12][i],every:[.4,.36
 for(const s of new Set(Object.values(CONFIG.sounds)))s.files=s.files.map(u=>bank24[u]||u);
 for(const o of CONFIG.trial['15']?[CONFIG.trial['08'].props,CONFIG.trial['15'].props,CONFIG.trial['15'].impact]:[CONFIG.props,CONFIG.impact])for(const k in o)o[k]=bank24[o[k]]||o[k];""",file=f)
         for k in ('gym','street','forest'):
-            model=(src/'3d/meow_palm_SRC029_light' if stages29 else env)/(k+'.glb')
+            model=(src/'3d/meow_palm_SRC031_courts' if courts31 else src/'3d/meow_palm_SRC029_light' if stages29 else env)/(k+'.glb')
             field='CONFIG.trial["14"].stages.'+k if legacy else 'CONFIG.stages.find(o=>o.id==="'+k+'").glb'
             print(field+'='+json.dumps(uri(model if model.exists() else prev/model.name))+';',file=f)
     if strike25:
@@ -140,6 +141,22 @@ for(const o of CONFIG.trial['15']?[CONFIG.trial['08'].props,CONFIG.trial['15'].p
     if stages29:
         from stages29 import install as light_stages
         light_stages(src,js,patch)
+    if courts31:
+        art31=src/'3d/meow_palm_SRC031_courts'
+        maps={p.stem:uri(p) for p in sorted((art31/'maps').glob('*.jpg'))}
+        patch('scene',('s.air = ambience(s.root, id);','s.air = await ambience(s.root, id);'))
+        with (js/'ambience.js').open('a') as f:
+            print((art31/'maps.js').read_text().replace('__DETAIL_MAPS_31__',json.dumps(maps)),file=f)
+            print((src/'3d/meow_palm_SRC031_courts/finish.js').read_text(),file=f)
+        patch('ambience',
+              ('export function ambience(root,id){','export async function ambience(root,id){const maps=await surfaces31(root,id);'),
+              ('s.uniforms.time14=time;',"""s.uniforms.time14=time;
+      if(surface){s.uniforms.surface31={value:surface};s.fragmentShader='uniform sampler2D surface31;\\n'+s.fragmentShader;}"""),
+              ('if(!vertex&&!frag&&!falls)return;', """const [v31,f31]=finish31(id,name,mat);
+    vertex+=v31;
+    const [surface,relief]=relief31(id,name,mat,maps);
+    frag+=f31+relief;
+    if(!vertex&&!frag&&!falls)return;"""))
     code=subprocess.check_output(['esbuild',str(js/'app.js'),'--bundle','--format=esm','--minify','--legal-comments=inline'],text=True)
     page=page.replace('<script type="module" src="assets/js/app.js"></script>', '<script type="module">'+code.replace('</script','<\\/script')+'</script>')
     out.write_text(page+'\n<!-- '+(js/'vendor/THREE-LICENSE.txt').read_text()+' -->')

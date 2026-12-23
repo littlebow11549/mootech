@@ -9,7 +9,7 @@ fs.mkdirSync(dir,{recursive:true});
  const p=await b.newPage({viewport:{width:450,height:800},deviceScaleFactor:process.argv.includes('--reference')?2:1.2});
  p.on('pageerror',e=>errors.push(String(e)));
  p.on('console',m=>{if(m.type()==="error"||m.text().includes('using the stand-in')){console.log(m.text().slice(0,480));errors.push(m.text())}});
- await p.route('http://localhost:3917/**',r=>r.fulfill({path:html,contentType:'text/html'}));await p.goto('http://localhost:3917/?dev=1');
+ await require('./trial-page.cjs')(p,process.argv[2]);
  await p.waitForFunction(()=>window.MeowPalm?.view);
  await p.evaluate(i=>{window.m=MeowPalm;window.v=m.view;m.manual(true);m.seed(224);m.choose(i)},index);
  await p.click('#coin');await p.waitForFunction(()=>m.screen==='select');await p.evaluate(i=>m.choose(i),index);await p.click('#start');
