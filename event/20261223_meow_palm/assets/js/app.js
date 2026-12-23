@@ -386,9 +386,10 @@ async function dress() {
 }
 function hud() {
   $('score').toggleAttribute('data-long', round.score >= 1000); if (round.combo >= 10) $('combo').dataset.long = round.combo >= 100 ? 3 : ''; else delete $('combo').dataset.long;
-  const left = Math.max(0, Math.ceil(cfg.round.seconds - round.t - 1e-6));
+  const left = Math.max(0, Math.ceil(cfg.round.seconds - round.played() - 1e-6));
   set($('score'), round.score); set($('time'), `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`); set($('combo'), round.combo);
-  $('hudCombo').classList.toggle('is-off', round.combo < 2); $('hudTime').classList.toggle('is-last', left <= 10);
+  $('hudCombo').classList.toggle('is-off', round.combo < 2); $('hudTime').classList.toggle('is-last', left <= 10); $('hudTime').classList.toggle('is-held', round.bonus > 0);
+  $('bonus').hidden = !round.bonus; if (round.bonus) { set($('bonusLeft'), Math.ceil(round.bonus - 1e-6)); $('bonusFill').style.transform = `scaleX(${round.bonus / cfg.bonus.seconds})`; }
   const mp = Math.floor(round.mp + 1e-6); $('mpFill').style.transform = `scaleX(${round.mp / cfg.mp.max})`; set($('mpText'), `MP ${mp}/${cfg.mp.max}`); $('mpBar').setAttribute('aria-valuenow', mp);
   [...$('skills').children].forEach((b, i) => { const k = cfg.skills[i], rest = k.cooldown ? round.wait(k.id) / k.cooldown : 0; b.disabled = !k.basic && (round.mp < k.cost || round.freeze > 0 || rest > 0); b.style.setProperty('--rest', rest.toFixed(3)); });
   const half = Math.atan(Math.tan(cfg.camera.fov * Math.PI / 360) * view.camera.aspect) * 180 / Math.PI, off = round.targets.map(x => seenFrom(seat(), locate(x, cfg)).yaw);
@@ -454,12 +455,16 @@ function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); }); addEventListener('blur', pause);
 
+function bonusOpens() {
+  const el = document.createElement('span'); el.className = 'mp-pop mp-bonus-call'; el.textContent = t('hud.bonus'); el.addEventListener('animationend', () => el.remove(), { once: true }); $('pops').append(el);
+  audio.play('start', { gain: 0.8, rate: 1.12 }); audio.play('gold', { delay: 0.12 });
+}
 function step(dt) {
   if (screen === 'ready') return countdown(dt); if (screen !== 'play') return;
   const frozen = round.freeze > 0, angle = look(dt, round.targets, frozen);
   view.update(dt, angle, frozen);
-  for (const e of round.tick(dt, seat())) { if (e.type === 'spawn') view.spawn(e.target); else if (e.type === 'leave') view.leave(e.target.id); else if (e.type === 'hit') onHit(e); }
-  clock += dt; const left = Math.ceil(cfg.round.seconds - round.t); if (left <= tickAt && left > 0) { tickAt = left - 1; audio.play('last'); }
+  for (const e of round.tick(dt, seat())) { if (e.type === 'spawn') view.spawn(e.target); else if (e.type === 'leave') view.leave(e.target.id); else if (e.type === 'hit') onHit(e); else if (e.type === 'bonus' && e.on) bonusOpens(); }
+  clock += dt; const left = Math.ceil(cfg.round.seconds - round.played()); if (left <= tickAt && left > 0 && !round.bonus) { tickAt = left - 1; audio.play('last'); }
   hud(); sight(); if (round.over) finish();
 }
 let pace = 0, paced = 0;

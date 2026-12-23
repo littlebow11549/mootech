@@ -103,3 +103,4 @@ body #hud[data-court] #hudTop .mp-face{clip-path:ellipse(8.35% 46.9% at 9.1% 50%
   #hud[data-court] #skills button>.mp-key{display:grid;place-items:center;position:absolute;z-index:2;left:7%;top:3%;min-width:1.75em;height:1.7em;padding:0 .4em;box-sizing:border-box;border:1px solid #fff9;border-radius:5px;color:#fff;background:#120f1be6;box-shadow:0 2px 0 #0009;font:800 max(12px,min(3.2cqw,1.9dvh))/1 var(--ev-font-text);pointer-events:none}
   #hud[data-court] #skills button:disabled>.mp-key{color:#c9c4d6;border-color:#fff5}
 }
+#hud[data-court] .mp-bonus{top:calc(var(--bar) + 8px + env(safe-area-inset-top,0px))}
