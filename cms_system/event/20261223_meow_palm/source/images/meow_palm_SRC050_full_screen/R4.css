@@ -1,0 +1,13 @@
+/* SRC050 — one continuous full-height key-art image behind each screen.
+   The cabinet, title and tally art remain independent interactive UI elements. */
+#coinScreen::before { content: none !important; }
+#coinScreen { isolation: isolate; }
+#coinScreen > .mp-keyart { background: transparent !important; }
+#coinScreen > .mp-wallet { background: transparent; }
+#coinScreen #hubBack:not([hidden]) {
+  min-height: 32px; margin-bottom: 12px; padding-block: 4px; transform: translateY(-12px);
+}
+#result .mp-resulthead { background: transparent; border-bottom-color: transparent; }
+#result #toHome:not([hidden]) {
+  min-height: 32px; margin-bottom: 12px; padding-block: 4px; transform: translateY(-12px);
+}

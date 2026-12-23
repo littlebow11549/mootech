@@ -5,7 +5,7 @@ const sheets = {
   angle: [4,2,50,7], flare: [5,2,90,10], orb: [5,3,40,15], clash: [4,6,40,23]
 };
 // start, sheet, x, y, width, playback rate
-const blows = [
+const first = [
   [.025,'flare',.48,.50,.57,1],
   [.095,'angle',.24,.34,.46,1],
   [.182,'cross',.76,.65,.49,1],
@@ -27,12 +27,23 @@ const recoil = [[0,0,0,1],[.12,-.0105,.0038,1.03],[.28,.0098,-.0042,1.03],
   [.45,-.0072,.0028,1.024],[.61,.0042,-.0018,1.014],[.80,-.0018,.0009,1.006],[1,0,0,1]];
 // Giant clash's 255 ms recoil profile, mirrored and scaled per accent.
 // The camera and the effect field move together. Input, HUD and aim stay fixed.
-const shakes = [
+const jolts = [
   [.095, .98], [.278,-1.23], [.455,.94], [.618,-1.24], [.776,1.03],
   [.862,-1.48], [1.04,2.32], [1.36,-2.04], [1.6,1.96], [1.74,-2.8]
 ];
-export function recoilAt(time) {
-  const beat = shakes.findLast(([at]) => time>=at);
+// The authored 1.5 seconds of blows play `loops` times, every second time mirrored and every third upside down, and end on its closing palm.
+const LOOP = 1.5, BIG = 1.04, plans = {};
+export const loopsFor = seconds => Math.max(1, Math.round((seconds - 0.5) / LOOP));
+export function plan(loops) {
+  if (plans[loops]) return plans[loops]; const times = Array.from({ length: loops }, (_, k) => k), extra = LOOP * (loops - 1);
+  return plans[loops] = { loops, end: 2 + extra, close: 1.64 + extra,
+    blows: times.flatMap(k => first.filter(b => !k || (b[0] > .09 && b[0] - .095 < LOOP)).map(([at, name, x, y, ...rest]) => [at + k * LOOP, name, k % 3 === 1 && name !== 'clash' ? 1 - x : x, k % 3 === 2 && name !== 'clash' ? .98 - y : y, ...rest])).sort((a, b) => a[0] - b[0]),
+    shakes: [...times.flatMap(k => jolts.filter(([at]) => at < 1.59).map(([at, force]) => [at + k * LOOP, k % 2 ? -force : force])), [1.6 + extra, 1.96], [1.74 + extra, -2.8]],
+    // When each palm lands, and whether it is a heavy one.
+    beats: [...times.flatMap(k => [.095,.182,.278,.365,.455,.536,.618,.697,.776,.862,1.04,1.36].map(at => [at + k * LOOP, at >= BIG])), [1.6 + extra, true], [1.74 + extra, true]] };
+}
+export function recoilAt(time, loops = 1) {
+  const beat = plan(loops).shakes.findLast(([at]) => time>=at);
   if (!beat) return null;
   const [at,force]=beat, u=(time-at)/.255;
   if (u >= 1) return null;
@@ -40,8 +51,8 @@ export function recoilAt(time) {
   const [x,y,z]=a.slice(1).map((x,k) => x+(b[k+1]-x)*(u-a[0])/(b[0]-a[0]));
   return [x*force,y*force,1+(z-1)*Math.abs(force)];
 }
-export function flashAt(time) {
-  const ms = Math.round((time-1.04)*1000);
+export function flashAt(time, loops = 1) {
+  const k = Math.min(loops - 1, Math.max(0, Math.floor((time - BIG) / LOOP))), ms = Math.round((time - BIG - k * LOOP) * 1000);
   return ms<0 || ms>=90 ? null : ms>=30 && ms<60 ? '#fff' : '#000';
 }
 export async function loadFlurry(files) {
@@ -52,10 +63,11 @@ export async function loadFlurry(files) {
     try { await image.decode(); atlas[name] = image; }
     catch (error) { console.warn('Flurry sheet unavailable',name,error); }
   }));
-  return function paint(c,t,w,top,end,speed,stamp) {
-    const height=end-top, u=Math.min(1,t/.095,(2-t)/.24);
+  return function paint(c,t,w,top,end,speed,stamp,loops=1) {
+    const { blows, end: END, close: CLOSE } = plan(loops);
+    const height=end-top, u=Math.min(1,t/.095,(END-t)/.24);
     c.save();
-    const motion=recoilAt(t);
+    const motion=recoilAt(t,loops);
     if(motion){
       const [x,y,zoom]=motion;
       c.translate(w*(.5+x),top+height*(.5+y));
@@ -72,7 +84,7 @@ export async function loadFlurry(files) {
     // new impact at its first frame and leaves room for the expanding sparks.
     for (let i=1;i<blows.length;i++){
       const [start,,x,y]=blows[i],age=t-start;
-      if(age<-.056 || age>.132 || start===1.04) continue;
+      if(age<-.056 || age>.132 || blows[i][1]==='clash') continue;
       const [, ,prevX,prevY]=blows[i-1];
       const ax=prevX*w, ay=top+prevY*height, dx=x*w-ax, dy=top+y*height-ay;
       const len=Math.hypot(dx,dy);
@@ -107,8 +119,8 @@ export async function loadFlurry(files) {
       c.drawImage(img,f%cols*sw,Math.floor(f/cols)*sh,sw,sh,px-dw/2,py-dh/2,dw,dh);
     }
     // A single gold signature follows the third strike. No extra damage events.
-    if(t>1.64) {
-      const burst=Math.min(1,(t-1.64)/.32);
+    if(t>CLOSE) {
+      const burst=Math.min(1,(t-CLOSE)/.32);
       const light=c.createRadialGradient(w*.5,top+height*.47,0,w*.5,top+height*.47,w*.84);
       light.addColorStop(0,'#ffde64');light.addColorStop(.47,'#ff660877');light.addColorStop(1,'#ff400000');
       c.globalAlpha=Math.sin(Math.PI*burst);c.fillStyle=light;c.fillRect(0,top,w,height);
@@ -120,7 +132,7 @@ export async function loadFlurry(files) {
         c.beginPath();c.moveTo(r,0);c.lineTo(r+length,-w*.009);c.lineTo(r+length*.84,0);c.fill();
       }
       c.restore();
-      const k=Math.min(1,(t-1.64)/.11);
+      const k=Math.min(1,(t-CLOSE)/.11);
       c.globalCompositeOperation='source-over';c.globalAlpha=k*u;
       stamp(w*.5,top+height*.47,w*(.32+.28*(1-k)**2),-.165,true);
     }

@@ -1,0 +1,73 @@
+[
+  {
+    "label": "failure",
+    "ready": [
+      [
+        "time",
+        false,
+        true
+      ],
+      [
+        "mp",
+        true,
+        true
+      ],
+      [
+        "score",
+        true,
+        true
+      ],
+      [
+        "lady",
+        false,
+        false
+      ]
+    ],
+    "retry": [
+      [
+        "time",
+        false,
+        true
+      ],
+      [
+        "mp",
+        true,
+        true
+      ],
+      [
+        "score",
+        true,
+        true
+      ],
+      [
+        "lady",
+        false,
+        false
+      ]
+    ],
+    "firstRequests": [
+      "time.glb",
+      "mp.glb",
+      "score.glb",
+      "time.glb"
+    ],
+    "errors": [],
+    "requests": [
+      "time.glb",
+      "mp.glb",
+      "score.glb",
+      "time.glb"
+    ],
+    "bad": [
+      [
+        503,
+        "http://127.0.0.1:8182/event/20261223_meow_palm/source/3d/meow_palm_SRC048_items/time.glb"
+      ],
+      [
+        503,
+        "http://127.0.0.1:8182/event/20261223_meow_palm/source/3d/meow_palm_SRC048_items/time.glb"
+      ]
+    ],
+    "screen": "play"
+  }
+]

@@ -9,12 +9,11 @@
 | 編號 | 用途 | 來源 |
 |---|---|---|
 | SFX001 ui-tap | 按鈕 | 沿用 `endless_war_sfx_ui_tap_v01.wav` |
-| SFX002 coin-in | 投幣成功、紋章換 CREDIT | 沿用 `endless_war_sfx_pickup_key_v01.wav` |
+| SFX002 coin-in | 投幣成功、買到遊戲幣、紋章換 CREDIT | 硬幣落下，SFX Kit by Wyzowl（CC0），原檔在 `source/sounds/meow_palm_SRC045_coin-drop/`；原本誤用撿鑰匙的鈴聲 |
 | SFX003 round-start | START 開局 | 沿用 `endless_war_sfx_ui_confirm_v01.wav` |
 | SFX004 palm-whoosh | 每次出掌、喵亂打每一掌 | 沿用 `endless_war_sfx_hero_dodge_v01.wav` |
-| SFX005 crate-break-1 | 木箱破（三個輪流；金箱也用，音調較高） | 新製 |
-| SFX006 crate-break-2 | 同上 | 新製 |
-| SFX007 crate-break-3 | 同上 | 新製 |
+| SFX005 crate-break-1 | 木箱破（兩個輪流；金箱也用，音調較低） | 使用者提供的 ElevenLabs「Wooden crate smashed apart」第一下，原檔在 `source/sounds/meow_palm_SRC042_crate-smash` |
+| SFX006 crate-break-2 | 同上 | 同一檔第二下 |
 | SFX008 gold-chime | 金箱加成 | 沿用 `endless_war_sfx_pickup_shard_v02.wav` |
 | SFX009 mouse-squeak | 誤打老鼠 | 新製 |
 | SFX010 palm-wave | 喵掌波 | 沿用 `endless_war_sfx_wy_atk_v03.wav` |

@@ -7,21 +7,18 @@ export function h(tag, props = {}, ...kids) {
   for (const [k, v] of Object.entries(props)) if (v != null) k === 'on' ? el.addEventListener('click', v) : k in el && k !== 'list' ? el[k] = v : el.setAttribute(k, v);
   el.append(...kids.flat().filter(k => k != null && k !== false)); return el;
 }
-const ICON = {
-  home: 'M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10', history: 'M3 5v5h5M4 10a9 9 0 1 1 1 8M12 7v6l4 2', collection: 'M2 9h20v4H2zM4 13v8h16v-8M12 9V21M12 9C-1 8 8 -3 12 9C25 8 16 -3 12 9',
-  rules: 'M3 4q4 -2 9 1 5 -3 9 -1v15q-4 -2 -9 1 -5 -3 -9 -1zM12 5v15', settings: 'M3 6h6m5 0h7M3 12h11m5 0h2M3 18h3m5 0h10M9 4h5v4H9zM14 10h5v4h-5zM6 16h5v4H6z'
-};
+const TABS = ['home', 'history', 'collection', 'rules', 'settings'];
 const TIERS = ['gold', 'silver', 'bronze'];
 
-export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm, setCalm, soundSlot, play }) {
+export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm, setCalm, play }) {
   const $ = id => document.getElementById(id), body = $('menuBody');
   let page = null, back = 'home', notice = null, turn = 0;
   const F = { kind: 'rounds', from: '', to: '', stage: '', no: '' };
   let found = null, source = 'sample', detail = null, slow = 0, keepScroll = 0, pager = null, draft = { ...F };
 
-  $('nav').append(...Object.keys(ICON).map(k => {
+  $('nav').append(...TABS.map((k, at) => {
     const b = h('button', { type: 'button', on: () => go(k) }, h('span')); b.dataset.tab = k;
-    b.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`); return b;
+    b.insertAdjacentHTML('afterbegin', `<i data-art="tab-${k}" aria-hidden="true"></i><i data-art="tab-${k}-on" class="is-on" aria-hidden="true"></i><em class="mp-tile" style="--at:${at}" aria-hidden="true"><em data-art="nav"></em></em>`); return b;
   }));
   function tabs(on) { for (const b of $('nav').children) { b.lastChild.textContent = t('nav.' + b.dataset.tab); b.toggleAttribute('aria-current', b.dataset.tab === on); } }
 
@@ -50,7 +47,7 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
   function row(x) {
     if (F.kind === 'credit') { const d = x.after - x.before; return h('div', { className: 'mp-row' }, h('div', { className: 'mp-info' }, h('b', {}, t('history.' + x.type)), x.no && h('small', {}, x.no), h('small', {}, when(x.at))), h('div', { className: 'mp-amount' + (d < 0 ? ' is-out' : '') }, h('b', {}, (d < 0 ? '−' : '+') + Math.abs(d)), h('small', {}, `${x.before} → ${x.after}`))); }
     if (F.kind === 'badges') return h('div', { className: 'mp-row' }, emblem(x.tier), h('div', { className: 'mp-info' }, h('b', {}, t('badge.' + x.tier)), x.no && h('small', {}, x.no), h('small', {}, when(x.at))), h('span', { className: 'mp-state', 'data-state': x.state }, outcome(x), x.credit ? ` +${x.credit}` : ''));
-    const best = TIERS.find(k => x.prizes.some(p => p.tier === k)), more = x.prizes.filter(p => p.tier).length, left = (x.draws || 0) - x.prizes.length, b = h('button', { type: 'button', className: 'mp-row is-link', on: () => { detail = x; keepScroll = body.scrollTop; go('detail'); } }, card(x.stage), h('div', { className: 'mp-info' }, h('b', {}, t('stage.' + x.stage)), h('small', {}, when(x.at)), h('small', {}, x.no)),
+    const best = TIERS.find(k => x.prizes.some(p => p.tier === k)), more = x.prizes.filter(p => p.tier).length, left = (x.draws || 0) - x.prizes.length, b = h('button', { type: 'button', className: 'mp-row is-link', on: () => { detail = x; keepScroll = body.scrollTop; go('detail'); } }, card(x.stage), h('div', { className: 'mp-info' }, h('b', {}, t('stage.' + x.stage)), h('small', {}, when(x.at)), h('small', {}, x.no, x.mode === 'challenge' && h('mark', {}, t('challenge.name')))),
       x.state === 'done' ? h('div', { className: 'mp-points' }, h('em', {}, String(x.score)), h('small', {}, t('detail.score'))) : h('span', { className: 'mp-state' }, t('history.void')),
       h('span', { className: 'mp-won' }, x.draws ? best || !left ? emblem(best) : chest() : '', more > 1 && h('small', {}, '×' + more))); b.dataset.round = x.id; return b;
   }
@@ -90,7 +87,7 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
     const prize = (icon, name, note, value) => h('div', { className: 'mp-row' }, icon, h('div', { className: 'mp-info' }, h('b', {}, name), note && h('small', {}, note)), h('div', { className: 'mp-amount' }, h('b', {}, value)));
     return [h('div', { className: 'mp-row is-scene' }, card(x.stage), h('div', { className: 'mp-info' }, h('b', {}, t('stage.' + x.stage)), h('small', {}, when(x.at))), x.state === 'done' ? h('em', {}, String(x.score)) : h('span', { className: 'mp-state' }, t('history.void'))),
       x.state !== 'done' && h('p', { className: 'mp-message' }, t('detail.void')),
-      x.state === 'done' && h('dl', { className: 'mp-lines' }, x.carryIn != null && line('detail.before', x.carryIn), line('detail.score', x.score), x.view && line('mode.label', t('mode.' + x.view)), line('detail.draws', x.draws), line('detail.after', x.carry), ...(x.counts ? [line('result.wood', x.counts.wood), line('result.gold', x.counts.gold), line('result.rat', x.counts.rat), line('detail.combo', x.combo)] : [])),
+      x.state === 'done' && h('dl', { className: 'mp-lines' }, x.carryIn != null && line('detail.before', x.carryIn), line('detail.score', x.score), x.mode === 'challenge' && line('challenge.pick', t('challenge.open')), x.view && line('mode.label', t('mode.' + x.view)), line('detail.draws', x.draws), line('detail.after', x.carry), ...(x.counts ? [line('result.wood', x.counts.wood), line('result.gold', x.counts.gold), line('result.rat', x.counts.rat), line('detail.combo', x.combo)] : [])),
       ...(x.state === 'done' ? [h('h3', {}, t('detail.prizes')), !x.draws && h('p', { className: 'mp-message' }, t('detail.none')), h('div', { className: 'mp-list' },
         x.prizes.filter(p => p.tier).map(p => prize(emblem(p.tier), t('badge.' + p.tier), outcome(p), p.credit ? `+${p.credit} CREDIT` : '× 1')),
         blank > 0 && prize(emblem(), t('detail.empty'), '', '× ' + blank), left > 0 && prize(chest(), t('detail.left'), '', '× ' + left))] : [])].filter(Boolean);
@@ -120,9 +117,11 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
         mode === 'error' ? h('p', {}, t('shop.check')) : [h('p', {}, t('shop.balance')), h('b', {}, `${deal.before} → ${mode === 'ok' ? deal.after : deal.before + pack.coins}`)])])];
   }
   function rules() {
-    const s = cfg.score, sign = n => (n > 0 ? '+' : '−') + Math.abs(n);
-    return [h('div', { className: 'mp-card-box' }, h('p', {}, t('rules.start')), h('p', {}, t('rules.play', { n: cfg.round.seconds })), cfg.stages.some(x => x.walk) && h('p', {}, t('rules.walk')), matchMedia('(pointer: fine)').matches && h('p', { id: 'ruleKeys', className: 'mp-keys' }, t('keys.play')), h('p', {}, t('rules.mp')), h('p', {}, t('rules.bonus', { combo: cfg.bonus.over, n: cfg.bonus.seconds }))),
-      stats([[sign(s.wood), 'result.wood'], [sign(s.gold), 'result.gold'], [sign(s.rat), 'result.rat']]), h('h3', {}, t('rules.skills')),
+    const items = cfg.items.list.filter(i => i.shown), s = cfg.score, sign = n => (n > 0 ? '+' : '−') + Math.abs(n);
+    return [h('div', { className: 'mp-card-box' }, h('p', {}, t('rules.start')), h('p', {}, t('rules.play', { n: cfg.round.seconds })), cfg.stages.some(x => x.walk) && h('p', {}, t('rules.walk')), matchMedia('(pointer: fine)').matches && h('p', { id: 'ruleKeys', className: 'mp-keys' }, t('keys.play')), h('p', {}, t('rules.mp')), h('p', {}, t('rules.bonus', { combo: cfg.bonus.over, n: cfg.bonus.seconds })), h('p', {}, t('rules.challenge', { n: cfg.challenge.coins, x: cfg.challenge.score }))),
+      stats([[sign(s.wood), 'result.wood'], [sign(s.gold), 'result.gold'], [sign(s.rat), 'result.rat']]),
+      ...(items.length ? [h('h3', {}, t('rules.items')), h('p', { className: 'mp-message' }, t('rules.itemsHow') + (items.some(i => i.penalty) ? ' ' + t('rules.itemsLady') : '')), stats(items.map(i => [i.seconds ? t('pop.time', { n: i.seconds }) : i.mp ? `+${i.mp} MP` : sign(i.points), 'item.' + i.id]))] : []),
+      h('h3', {}, t('rules.skills')),
       h('div', { className: 'mp-list' }, cfg.skills.map(k => h('div', { className: 'mp-row' }, h('i', { className: 'mp-dial', 'data-skill': k.id, 'data-art': 'skill-' + k.id }), h('div', { className: 'mp-info' }, h('b', {}, `${t('skill.' + k.id)} · ${k.cost + ' MP'}`), h('small', {}, t('rules.' + k.id)))))),
       h('h3', {}, t('rules.prizes')), h('p', { className: 'mp-message' }, t('rules.draw', { n: cfg.round.pointsPerDraw })),
       h('div', { className: 'mp-tiers' }, TIERS.map(k => h('div', {}, emblem(k), h('b', {}, t('badge.' + k)), h('small', {}, `${cfg.draw.credit[k]} CREDIT`), h('small', { 'data-odds': k }, `${cfg.draw.odds[k]}%`)))),
@@ -130,12 +129,10 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
   }
   function settings() {
     const toggle = h('button', { type: 'button', className: 'mp-switch', role: 'switch', id: 'calmSwitch', on: () => { setCalm(!calm()); state(); } }, h('i')); toggle.setAttribute('aria-label', t('settings.calm'));
-    // Both rows are the sound row of the pause panel: name, ON or OFF, and the control.
-    const line = (key, control, more = '') => h('div', { className: 'mp-soundrow' + more, 'data-art': 'chip' }, h('b', {}, t(key)), h('output'), control), slot = h('span', { className: 'mp-soundslot' }), sound = line('sound.label', slot, ' is-sound'), still = line('settings.calm', toggle);
-    const show = (row, on) => { row.querySelector('output').textContent = t(on ? 'sound.on' : 'sound.off'); row.classList.toggle('is-off', !on); }, state = () => { toggle.setAttribute('aria-checked', calm()); show(still, calm()); };
-    state(); soundSlot(slot); const key = slot.querySelector('button'); show(sound, key.getAttribute('aria-pressed') === 'true');
-    for (const [row, control] of [[sound, key], [still, toggle]]) row.addEventListener('click', e => { if (!control.contains(e.target)) control.click(); });
-    return [sound, still];
+    // Built like the sound row of the pause panel: name, ON or OFF, and the control. The sound switch itself is on the home screen.
+    const row = h('div', { className: 'mp-soundrow', 'data-art': 'chip' }, h('b', {}, t('settings.calm')), h('output'), toggle);
+    const state = () => { toggle.setAttribute('aria-checked', calm()); row.querySelector('output').textContent = t(calm() ? 'sound.on' : 'sound.off'); row.classList.toggle('is-off', !calm()); };
+    state(); row.addEventListener('click', e => { if (!toggle.contains(e.target)) toggle.click(); }); return [row];
   }
 
   const PAGES = { shop: ['shop.title', shop, null], history: ['history.title', history, 'history'], detail: ['history.title', details, 'history'], rules: ['rules.title', rules, 'rules'], settings: ['settings.title', settings, 'settings'] };

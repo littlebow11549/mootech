@@ -5,15 +5,16 @@ import { readFileSync } from 'node:fs';
 const url = f => 'data:text/javascript;base64,' + Buffer.from(readFileSync(new URL('../../event/20261223_meow_palm/assets/js/' + f, import.meta.url), 'utf8').replace(/from '\.\/([\w-]+\.js)'/g, (_, k) => `from '${url(k)}'`)).toString('base64');
 const load = f => import(url(f));
 const { CONFIG: live } = await load('config.js');
-// Bookkeeping is checked against a fixed order of prizes; `live` keeps the real odds.
-const cfg = { ...live, draw: { ...live.draw, testSequence: ['empty', 'bronze', 'silver', 'gold'] } };
-const { createLedger, createRound, seenFrom, seeded } = await load('state.js');
+// Bookkeeping is checked with ten points a draw against a fixed order of prizes; `live` keeps the real odds.
+const cfg = { ...live, round: { ...live.round, pointsPerDraw: 10 }, draw: { ...live.draw, testSequence: ['empty', 'bronze', 'silver', 'gold'] } };
+const { challenge, createLedger, createRound, seenFrom, seeded } = await load('state.js');
 const { createSimWallet, createIntents } = await load('wallet.js');
 const { createWalker } = await load('walk.js');
 const { createTurner } = await load('input.js');
 const mem = () => { const m = {}; return { getItem: k => m[k] ?? null, setItem: (k, v) => { m[k] = v; } }; };
 const put = (r, id, kind, yaw = 0, band = 'near') => { const x = { id, kind, yaw, band, born: 0, dies: 99, claimed: false }; r.targets.push(x); return x; };
 const quiet = { ...cfg, phases: [{ until: 60, every: 999, max: 0, life: 1, bands: ['near'], kinds: { wood: 1 } }] };
+quiet.skills = cfg.skills.map(k => ({ ...k, rain: null }));
 
 const bought = (s = mem(), pack = 'p5') => { const l = createLedger(s, cfg); l.buy('b', pack); return l; };
 test('buy, coin, double start and zero credit; repeating an id changes nothing', () => {
@@ -74,7 +75,7 @@ test('mouse floors at zero and breaks combo; combo speeds up MP only', () => {
   const r = createRound(quiet);
   put(r, 1, 'wood').rider = true; r.strike(1, 'rat'); r.tick(0.2); assert.equal(r.score, 0); assert.equal(r.targets.length, 1); r.targets.length = 0;
   put(r, 2, 'wood'); r.strike(2); r.tick(0.2); put(r, 3, 'wood'); r.strike(3); r.tick(0.2);
-  assert.deepEqual([r.score, r.combo, r.mp], [2, 2, 21]);
+  assert.deepEqual([r.score, r.combo, r.mp], [2, 2, 2 * cfg.mp.wood]);
 });
 test('one target scores once', () => { const r = createRound(quiet); put(r, 1, 'gold'); assert.ok(r.strike(1)); assert.equal(r.strike(1), null); r.tick(1); assert.equal(r.score, 10); });
 test('skills spare mice, are charged once and stop the clock', () => {
@@ -82,11 +83,11 @@ test('skills spare mice, are charged once and stop the clock', () => {
   put(r, 1, 'wood'); put(r, 2, 'wood', 9).rider = true; put(r, 3, 'wood', 36).band = 'far';
   r.mp = 50; const k = r.skill('beam', 0); assert.equal(k.hits.length, 2); assert.equal(r.mp, 0); assert.equal(r.skill('beam', 0), null);
   r.tick(1); assert.equal(r.t, 0); assert.deepEqual([r.score, r.counts.rat], [2, 0]); r.tick(0.4); assert.equal(r.freeze, 0);
-  r.mp = 100; const t = r.t; assert.equal(r.skill('flurry', 0).hits.length, 1); assert.equal(r.mp, 0); r.tick(1.9); assert.equal(r.t, t); r.tick(0.2); assert.ok(Math.abs(r.t - t - 0.1) < 1e-6);
+  r.mp = 100; const t = r.t; assert.equal(r.skill('flurry', 0).hits.length, 1); assert.equal(r.mp, 0); r.tick(4.9); assert.equal(r.t, t); r.tick(0.2); assert.ok(Math.abs(r.t - t - 0.1) < 1e-6);
 });
 test('crates broken by a skill score and build combo but give no MP; a palm hit still does', () => {
   for (const [id, cost] of [['beam', 50], ['flurry', 100]]) {
-    const r = createRound(quiet); r.mp = 100; put(r, 1, 'wood'); put(r, 2, 'gold', 9); assert.equal(r.skill(id, 0).hits.length, 2); for (let i = 0; i < 80; i++) r.tick(1 / 30);
+    const r = createRound(quiet); r.mp = 100; put(r, 1, 'wood'); put(r, 2, 'gold', 9); assert.equal(r.skill(id, 0).hits.length, 2); for (let i = 0; i < 170; i++) r.tick(1 / 30);
     assert.deepEqual([r.score, r.best, r.mp], [11, 2, 100 - cost]); r.mp = 0; put(r, 3, 'wood'); r.strike(3); r.tick(0.2); assert.ok(r.mp > 0);
   }
 });
@@ -105,7 +106,7 @@ test('walking: every crate starts inside the stage, off the player and apart, th
     while (!r.over) {
       if (rng() < 0.05) { w.push(rng() * 2 - 1, rng() * 2 - 1); turn = (rng() * 2 - 1) * 200; } yaw += turn / 30; w.step(1 / 30, yaw * Math.PI / 180, r.targets);
       for (const e of r.tick(1 / 30, { x: w.x, z: w.z, yaw })) if (e.type === 'spawn') { const x = e.target; seen++; home.set(x.id, [x.x, x.z].join()); assert.ok(Math.abs(x.x) <= 9.6501 && Math.abs(x.z) <= 9.6501); if (!e.swap) assert.ok(far(x, w) >= 1.5, 'too close'); for (const o of r.targets) if (o !== x) assert.ok(far(x, o) > 0.9, 'overlap ' + far(x, o)); }
-      for (const x of r.targets) assert.equal([x.x, x.z].join(), home.get(x.id)); if (rng() < 0.1 && r.targets[0]) { const at = { x: w.x, z: w.z, yaw }; if (Math.abs(seenFrom(at, r.targets[0]).yaw) > 90) behind++; const k = r.strike(r.targets[0].id, 'box', at); if (k) assert.ok(k.at - r.t >= cfg.strike.contact.near - 1e-9 && k.at - r.t <= cfg.strike.contact.far + 1e-9); }
+      for (const x of r.targets) assert.equal([x.x, x.z].join(), home.get(x.id)); if (rng() < 0.1 && r.targets[0]) { const at = { x: w.x, z: w.z, yaw }; if (Math.abs(seenFrom(at, r.targets[0]).yaw) > 90) behind++; const k = r.strike(r.targets[0].id, 'box', at); if (k) assert.ok(k.at - r.t >= cfg.strike.contact.near - 1e-9 && k.at - r.t <= cfg.strike.contact.far + 18 * cfg.strike.beyond); }
     }
     assert.ok(r.score > 0);
   }
@@ -144,7 +145,7 @@ test('simulated output per round (information for reward tuning)', () => {
   for (const [label, rate, gap] of [['casual', 0.55, 0.75], ['steady', 0.75, 0.5], ['expert', 0.95, 0.3]]) {
     let sum = 0, n = 300;
     for (let i = 0; i < n; i++) { const rng = seeded(i + 1), r = createRound(cfg, rng); let next = 1; while (!r.over) { r.tick(1 / 30, 0); if (r.t >= next) { next = r.t + gap; const x = r.targets.find(x => x.kind !== 'rat' && !x.claimed); if (x && rng() < rate) r.strike(x.id); } } sum += r.score; }
-    console.log(`${label}: average score ${(sum / n).toFixed(1)}, draws per CREDIT ${(sum / n / 10).toFixed(1)}`);
+    console.log(`${label}: average score ${(sum / n).toFixed(1)}, draws per CREDIT ${(sum / n / live.round.pointsPerDraw).toFixed(1)}`);
   }
 });
 
@@ -177,7 +178,7 @@ test('CMS orders: each id is taken once, odd amounts are dropped, the inbox is e
 test('a palm in the air lands on time by distance, and one still flying when a skill starts lands during it and gives its MP', () => {
   const r = createRound(quiet, Math.random, area), at = { x: 0, z: 0, yaw: 0 }, add = (id, x, z) => { const t = { id, kind: 'wood', band: 'near', yaw: 0, x, z, dies: 99, claimed: false }; r.targets.push(t); };
   add(1, 0, -8); add(2, 0, 3); const k = r.strike(1, 'box', at); assert.ok(k.at - r.t > cfg.strike.contact.mid && k.at - r.t < cfg.strike.contact.far);
-  r.mp = 100; const s = r.skill('flurry', at); assert.deepEqual(s.hits.map(h => h.target.id), [2]); for (let i = 0; i < 70; i++) r.tick(1 / 30, at); assert.deepEqual([r.score, r.mp], [2, cfg.mp.wood]);
+  r.mp = 100; const s = r.skill('flurry', at); assert.deepEqual(s.hits.map(h => h.target.id), [2]); for (let i = 0; i < 170; i++) r.tick(1 / 30, at); assert.deepEqual([r.score, r.mp], [2, cfg.mp.wood]);
 });
 test('walking: something is always ahead to shoot at, and some crates come up behind', () => {
   let behind = 0, seen = 0, none = 0, ticks = 0;
@@ -188,13 +189,13 @@ test('walking: something is always ahead to shoot at, and some crates come up be
   assert.ok(behind / seen > 0.05 && none / ticks < 0.05, `${behind}/${seen} behind, ${none}/${ticks} empty`);
 });
 test('prizes follow the odds and a gold badge comes within every 50 draws', () => {
-  const l = createLedger(mem(), { ...live, history: { ...live.history, keep: 5 } }, () => 0, seeded(7)); l.buy('b', 'p1'); l.insertCoin('c'); l.openRound('r', 'gym'); l.settle('r', 60000, {});
+  const l = createLedger(mem(), { ...live, history: { ...live.history, keep: 5 } }, () => 0, seeded(7)); l.buy('b', 'p1'); l.insertCoin('c'); l.openRound('r', 'gym'); l.settle('r', 600000, {});
   const n = { gold: 0, silver: 0, bronze: 0, empty: 0 }; let dry = 0, most = 0; for (let i = 0; i < 6000; i++) { const x = l.draw('d' + i).result; n[x]++; dry = x === 'gold' ? 0 : dry + 1; most = Math.max(most, dry); }
   assert.equal(most, live.draw.guarantee.within - 1); assert.ok(n.silver > 240 && n.silver < 360 && n.bronze > 400 && n.bronze < 560 && n.gold > 150 && n.gold < 240, JSON.stringify(n));
 });
-test('basic attack: one crate, 10 m, no MP; the kick takes 50 MP and gives none; the flurry takes 100', () => {
+test('basic attack: one crate, anywhere on the stage, no MP; the kick takes 50 MP and gives none; the flurry takes 100', () => {
   const r = createRound(quiet); put(r, 1, 'wood'); put(r, 2, 'wood', 5);
-  assert.deepEqual(cfg.skills.map(k => k.cost), [0, 50, 100]); assert.equal(r.skill('wave'), null); assert.equal(r.strike(1, 'box', { x: 0, z: 15, yaw: 0 }), null);
+  assert.deepEqual(cfg.skills.map(k => k.cost), [0, 50, 100]); assert.equal(r.skill('wave'), null); assert.ok(cfg.strike.range > 2 * Math.hypot(9.65, 9.65)); { const q = createRound(quiet); put(q, 1, 'wood'); const k = q.strike(1, 'box', { x: 0, z: 15, yaw: 0 }); assert.ok(k && k.at - q.t > cfg.strike.contact.far); }
   assert.ok(r.strike(1)); assert.equal(r.strike(1), null); r.tick(0.3); assert.deepEqual([r.score, r.mp], [1, cfg.mp.wood]);
   r.mp = 49; assert.equal(r.skill('beam'), null); r.mp = 50; assert.equal(r.skill('beam').hits.length, 1); r.tick(1.4); assert.deepEqual([r.score, r.mp], [2, 0]);
   assert.equal(r.skill('flurry'), null); r.mp = 100; assert.ok(r.skill('flurry')); assert.equal(r.mp, 0);
@@ -216,6 +217,25 @@ test('open all: one answer, every draw its own entry, a repeat gives the same ba
   assert.equal(l.redeem('m', r.list.find(e => e.badge).badge).ok, true);
 });
 
+test('hits in a row: MP counts faster in steps, a shot at nothing or a mouse starts again, waiting does not', () => {
+  const r = createRound(quiet); let id = 1; const one = () => { put(r, id, 'wood'); const mp = r.mp; r.strike(id++); r.tick(0.3); return +(r.mp - mp).toFixed(6); };
+  const got = Array.from({ length: 6 }, one); assert.deepEqual(got, [...Array(5).fill(cfg.mp.wood), cfg.mp.wood * cfg.combo.mp[1][1]]); r.tick(5); assert.equal(r.combo, 6);
+  put(r, 50, 'wood'); r.strike(50); assert.equal(r.miss(), false); r.tick(0.3); assert.equal(r.combo, 7); assert.equal(r.miss(), true); assert.deepEqual([r.combo, r.best, r.worth().mp], [0, 7, 1]); r.mp = 0; assert.equal(one(), cfg.mp.wood);
+});
+test('the flurry keeps crates coming, breaks them all and lasts longer after fifteen and thirty hits', () => {
+  for (const [combo, seconds] of [[0, 5], [15, 6.5], [30, 8]]) {
+    const r = createRound({ ...quiet, skills: cfg.skills }, seeded(3)); r.combo = combo; r.mp = 100; const k = r.skill('flurry', 0), before = r.t; assert.equal(k.seconds, seconds); let n = 0, hits = 0, time = 0;
+    while (r.freeze > 0) { for (const e of r.tick(1 / 60, 0)) { if (e.type === 'spawn') n++; if (e.type === 'hit') hits++; } time += 1 / 60; }
+    assert.ok(Math.abs(time - seconds) < 0.04 && n >= 6 && hits === n && !r.targets.some(x => x.claimed), JSON.stringify({ time, n, hits })); assert.ok(r.t - before < 0.02 && r.mp === 0);
+  }
+});
+
+test('a short touch strikes even when the finger slides a little; a real drag, a long press or a mouse drag does not', () => {
+  const run = (dx, ms, touch = true) => { const t = createTurner(cfg.drag); t.down(1, 100, 100, 0, 390, touch); t.move(1, 100 + dx, 100, ms / 2); return t.up(1, ms); };
+  assert.equal(run(0, 90), true); assert.equal(run(12, 120), true); assert.equal(run(40, 120), false); assert.equal(run(12, 500), false); assert.equal(run(12, 120, false), false);
+  const t = createTurner(cfg.drag); t.down(1, 100, 100, 0, 390, true); t.move(1, 160, 100, 60); t.move(1, 102, 100, 120); assert.equal(t.up(1, 140), false);
+});
+
 test('bonus: past 100 in a row the clock stops for ten seconds, every crate is golden, once a round', () => {
   const c = structuredClone(cfg), r = createRound(c, seeded(5)); r.tick(20); r.targets.length = 0;
   const chain = n => { for (let i = 0; i < n; i++) { put(r, 5000 + i + r.best * 1000, 'wood'); r.strike(5000 + i + r.best * 1000); r.tick(0.16); } };
@@ -235,3 +255,53 @@ test('a golden crate leaves sooner than a wooden one, in the round and in the bo
   for (let n = 1; n <= 20; n++) { const r = createRound(cfg, seeded(n), area); while (!r.over) for (const e of r.tick(1 / 30, { x: 0, z: 0, yaw: 0 })) if (e.type === 'spawn') stay[e.target.kind].add(+(e.target.dies - e.target.born).toFixed(3)); }
   assert.ok(stay.gold.size && Math.max(...stay.gold) < Math.min(...stay.wood), `${[...stay.gold]} against ${[...stay.wood]}`); assert.ok(cfg.bonus.phase.life * cfg.goldLife < Math.min(...stay.wood));
 });
+
+test('100 points a draw: 137 gives one and keeps 37, 63 more give the next', () => {
+  assert.equal(live.round.pointsPerDraw, 100); const l = createLedger(mem(), live); l.buy('b', 'p5'); l.insertCoin('1'); l.insertCoin('2'); l.openRound('a'); let x = l.settle('a', 137); assert.deepEqual([x.draws, x.carry], [1, 37]); l.openRound('b'); x = l.settle('b', 63); assert.deepEqual([x.draws, x.carry], [1, 0]);
+});
+test('trade all: every listed badge once, one answer, a repeat pays nothing more', () => {
+  const s = mem(), l = bought(s); l.insertCoin('1'); l.openRound('a'); l.settle('a', 80); l.drawAll('d'); const had = l.state.badges.map(b => b.id), worth = l.state.badges.reduce((n, b) => n + cfg.draw.credit[b.tier], 0), before = l.state.credit; assert.equal(had.length, 6);
+  assert.equal(l.redeemAll('x', [...had, 'nope']).reason, 'used'); assert.equal(l.state.credit, before);
+  const r = l.redeemAll('x', had); assert.deepEqual([r.ok, r.before, r.after, r.list.length], [true, before, before + worth, 6]); assert.equal(l.redeemAll('x', had).replay, true); assert.equal(l.redeemAll('y', had).reason, 'used'); assert.equal(l.redeem('z', had[0]).ok, false);
+  const again = createLedger(s, cfg); assert.deepEqual([again.state.credit, again.state.badges.length], [before + worth, 0]); const h = l.history('badges').list; assert.ok(h.every(b => b.state === 'redeemed')); assert.equal(h.reduce((n, b) => n + b.credit, 0), worth);
+});
+test('trade all: a lost reply asked again pays once', async () => {
+  const l = bought(), sim = { delay: 0 }; let n = 0; const ask = createIntents(createSimWallet(l, cfg, sim), () => 'u' + n++, 1000); l.insertCoin('1'); l.openRound('a'); l.settle('a', 40); l.drawAll('d'); const ids = l.state.badges.map(b => b.id), before = l.state.credit;
+  sim.fail = 'lost'; assert.equal((await ask('redeemAll', ids)).reason, 'network'); sim.fail = null; const r = await ask('redeemAll', ids); assert.ok(r.ok && r.replay); assert.equal(l.state.credit, before + 6);
+});
+{
+  const items = o => ({ ...cfg, items: { ...cfg.items, first: [1, 1], every: [1, 1], list: cfg.items.list.filter(i => o.includes(i.id)).map(i => ({ ...i, ready: true })) } });
+  const wait = (r, id) => { for (let i = 0; i < 200; i++) { const e = r.tick(0.05).find(e => e.type === 'spawn' && e.target.item); if (e) { assert.equal(e.target.kind, id); return e.target; } } assert.fail('no ' + id); };
+  const hit = (r, x) => { assert.ok(r.strike(x.id)); for (let i = 0; i < 20; i++) { const e = r.tick(0.05).find(e => e.type === 'hit' && e.target === x); if (e) return e; } assert.fail('no hit'); };
+  test('challenge: ten coins in a row give one ticket, a round in between starts again', () => {
+    const m = {}, box = { getItem: k => m[k] ?? null, setItem: (k, v) => { m[k] = v; } }, L = createLedger(box, cfg, () => 0, seeded(1)), n = cfg.challenge.coins; L.resetForTest(40); const put = (k, tag) => { let r; for (let i = 0; i < k; i++) r = L.insertCoin(tag + i); return r; };
+    put(n - 1, 'a'); assert.deepEqual([L.state.streak, L.state.tickets], [n - 1, 0]); assert.equal(L.openRound('x', 'street', 'challenge').reason, 'no-ticket'); assert.equal(L.state.credit, n - 1);
+    assert.ok(L.openRound('r1', 'street').ok); assert.equal(L.state.streak, 0); L.settle('r1', 5); const last = put(n, 'b'); assert.equal(last.ticket, true); assert.deepEqual([L.state.streak, L.state.tickets], [0, 1]); L.insertCoin('b' + (n - 1)); assert.deepEqual([L.state.streak, L.state.tickets], [0, 1]);
+    assert.ok(L.openRound('r2', 'gym', 'normal').ok); assert.equal(L.state.tickets, 1); L.settle('r2', 5); const again = createLedger(box, cfg, () => 0, seeded(1)); assert.equal(again.state.tickets, 1);
+    assert.equal(again.openRound('r3', 'gym', 'challenge').mode, 'challenge'); assert.equal(again.openRound('r3', 'gym', 'challenge').replay, true); assert.equal(again.state.tickets, 0); again.settle('r3', 300); assert.equal(again.openRound('r4', 'gym', 'challenge').reason, 'no-ticket'); assert.deepEqual(again.history('rounds').list.map(x => x.mode), ['normal', 'normal', 'challenge']);
+  });
+  test('challenge: fewer crates, gone sooner, worth more; the normal rules stay as they are', () => {
+    const before = JSON.stringify(cfg), hard = challenge(cfg), run = c => { let n = 0, most = 0; const r = createRound({ ...c, items: null }, seeded(3)); while (!r.over) { n += r.tick(1 / 30).filter(e => e.type === 'spawn').length; most = Math.max(most, r.targets.length); } return [n, most]; }, a = run(cfg), b = run(hard);
+    assert.ok(b[0] < a[0] * 0.6 && b[1] < a[1], a + ' ' + b); assert.equal(hard.score.wood, cfg.score.wood * cfg.challenge.score); assert.equal(hard.score.rat, cfg.score.rat); assert.equal(JSON.stringify(cfg), before); console.log('crates normal', a, 'challenge', b);
+  });
+  test('items: none without a model, and the crates come exactly as before', () => {
+    const run = c => { const r = createRound(c, seeded(5)), out = []; while (!r.over) r.tick(1 / 30).forEach(e => out.push(e.type + (e.target ? e.target.kind + e.target.id : ''))); return out.join(); }; const plain = { ...cfg }; delete plain.items; assert.equal(run(cfg), run(plain)); assert.ok(!/time|lady/.test(run(cfg)));
+  });
+  test('items: a missing model leaves the others their share', () => {
+    const share = missing => { let n = 0; for (let s = 1; s <= 400; s++) { const r = createRound({ ...cfg, items: { ...cfg.items, list: cfg.items.list.map(i => ({ ...i, ready: i.id !== missing })) } }, seeded(s)); while (!r.over) n += r.tick(0.1).filter(e => e.type === 'spawn' && e.target.item && e.target.item.id !== 'lady').length; } return n / 400; };
+    const all = share(''), some = share('lady'); assert.ok(Math.abs(all - some) < 0.35, all + ' ' + some); assert.ok(some > 2 && some < 7, String(some)); console.log('good items per round', all, some);
+  });
+  test('items: seconds, MP and points are given once', () => {
+    let r = createRound(items(['time']), seeded(1)), x = wait(r, 'time'), left = 60 - r.played(), t = r.t; hit(r, x); assert.ok(Math.abs(60 - r.played() - (left + 5 - (r.t - t))) < 1e-6); while (!r.over) r.tick(0.1); assert.ok(Math.abs(r.t - 65) < 0.11 || r.t > 65);
+    r = createRound(items(['mp']), seeded(1)); hit(r, wait(r, 'mp')); assert.deepEqual([r.mp, r.score], [30, 0]); r.mp = 90; hit(r, wait(r, 'mp')); assert.equal(r.mp, 100);
+    r = createRound(items(['score']), seeded(1)); const e = hit(r, wait(r, 'score')); assert.deepEqual([e.points, e.delta, r.score], [20, 20, 20]);
+  });
+  test('items: Miss Meow costs points down to zero and the combo; skills leave her alone and take the rest', () => {
+    let r = createRound(items(['lady']), seeded(1)), x = wait(r, 'lady'); r.score = 50; r.combo = 9; hit(r, x); assert.deepEqual([r.score, r.combo], [30, 0]); x = wait(r, 'lady'); r.score = 5; hit(r, x); assert.equal(r.score, 0);
+    x = wait(r, 'lady'); r.mp = 100; assert.ok(!r.skill('flurry').hits.some(h => h.target === x));
+    r = createRound(items(['score']), seeded(1)); x = wait(r, 'score'); r.mp = 100; assert.ok(r.skill('flurry').hits.some(h => h.target === x));
+  });
+  test('items: limits per round hold, one at a time, none in bonus time, clear of the crates', () => {
+    for (let seed = 1; seed <= 12; seed++) { const c = items(['time', 'mp', 'score', 'lady']), n = {}, area = { crates: 9.65, gear: [] }, r = createRound(c, seeded(seed), area); while (!r.over) { const spawned = r.tick(1 / 30, { x: 1, z: -2, yaw: 40 }).filter(e => e.type === 'spawn' && e.target.item); if (r.targets.some(x => x.item)) assert.ok(r.targets.filter(x => x.item).length === 1); for (const e of spawned) { n[e.target.kind] = (n[e.target.kind] || 0) + 1; assert.ok(!r.bonus); for (const o of r.targets) if (o !== e.target) assert.ok(Math.hypot(o.x - e.target.x, o.z - e.target.z) >= cfg.walk.minTouch - 1e-9); } } assert.ok(Object.keys(n).length); for (const i of c.items.list) assert.ok((n[i.id] || 0) <= i.perRound); }
+  });
+}

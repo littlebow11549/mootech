@@ -1,0 +1,4 @@
+page.waitForFunction: Target page, context or browser has been closed
+    at /workspace/scratch/sync31/tools/event-meow-palm/cabinet37.test.cjs:24:9 {
+  log: []
+}

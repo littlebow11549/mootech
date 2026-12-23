@@ -4,44 +4,55 @@ export const CONFIG = {
   wallet: { shop: 'cms', startCoins: 0, creditPerCoin: 1, creditPerRound: 1, packs: [{ id: 'p1', coins: 1 }, { id: 'p5', coins: 5 }, { id: 'p12', coins: 12 }], simDelayMs: 350, timeoutMs: 8000 },
   // keep: ledger entries held in the browser. The service that replaces the simulation keeps its own history.
   history: { prefix: 'MP-', keep: 1500 },
-  round: { seconds: 60, countdown: 3, pointsPerDraw: 10, minScore: 0 },
+  round: { seconds: 60, countdown: 3, pointsPerDraw: 100, minScore: 0 },
   score: { wood: 1, gold: 10, rat: -3 },
-  mp: { max: 100, wood: 10, gold: 20, comboStep: 0.1, comboCap: 5, comboWindow: 2.0 },
-  // The basic attack: one palm to the crosshair per tap. range in metres, cooldown between two shots, contact: seconds of flight to each row.
+  // Challenge mode: `coins` inserted in a row, with no round between them, give one ticket, and one round spends it. In that round crates score
+  // `score` times as much; every, max and life stretch the times between crates, the number standing and how long they stay; rain stretches the times
+  // between the crates that keep coming during the flurry, rider is added to the share of mice, bonusOver is the combo that opens bonus time.
+  // linger: ms the machine waits for the next coin, call: ms the news stays up.
+  challenge: { coins: 10, score: 3, every: 3, max: 0.4, life: 0.55, rain: 2.2, rider: 0.08, bonusOver: 40, linger: 1500, call: 1700 },
+  // Hits in a row without a miss: [hits, times the MP of a crate] and [hits, extra loops of the flurry, 1.5 s each]. A palm that
+  // breaks nothing, or a mouse, starts the count again.
+  mp: { max: 100, wood: 5, gold: 10 }, combo: { mp: [[0, 1], [5, 1.25], [15, 1.5], [30, 2]], flurry: [[0, 0], [15, 1], [30, 2]], loop: 1.5 },
   // First-person paws at rest: one breath in seconds, the share spent breathing in, then metres and radians at full breath.
   breath: { seconds: 3.4, inhale: 0.42, rise: 0.03, out: 0.009, reach: 0.018, tilt: 0.07 },
-  strike: { range: 10, cooldown: 0.24, contact: { near: 0.15, mid: 0.18, far: 0.215 }, recover: 0.2 },
-  // Seconds from the cast. basic: fired through `strike`; beam: sweeps the fullest row; flurry: every crate on stage.
+  // The basic attack: one palm to the crosshair per tap. range in metres, cooldown between two shots, contact: seconds of flight to each row, beyond: seconds more for every metre past the last.
+  strike: { range: 60, cooldown: 0.24, contact: { near: 0.15, mid: 0.18, far: 0.215 }, beyond: 0.009, recover: 0.2 },
+  // Seconds from the cast. basic: fired through `strike`; beam: a blade leaves at `leave` and cuts the fullest row when it gets there; flurry: every crate on stage, and rain: the ones that keep coming while it lasts.
   // clock 'run' keeps the round clock going during the skill; without it the clock waits. cooldown is optional.
   skills: [
     { id: 'wave', cost: 0, basic: true },
-    { id: 'beam', cost: 50, freeze: 1.3, impact: 0.3, sweep: 0.7 },
-    { id: 'flurry', cost: 100, freeze: 2.0, impact: 0.35, sweep: 1.3 }
+    { id: 'beam', cost: 50, freeze: 1.3, leave: 0.3, impact: 0.5, sweep: 0.2 },
+    { id: 'flurry', cost: 100, freeze: 5.0, impact: 0.35, sweep: 4.25, rain: { first: 0.4, every: 0.45, stop: 0.8, hit: 0.28, yaws: [-26, -16, -7, 7, 16, 26], bands: ['near', 'mid', 'far'] } }
   ],
   // Finger drag: the view goes where the finger goes. radians per canvas width, follow rates per second, release coast
   // (0: the view stops with the finger) and per-pointer drag thresholds.
-  drag: { radPerWidth: 2, limit: 0.92, followDrag: 76, followFree: 25, velocityMs: 34, velocityMax: 4, coast: 0, coastDecayMs: 38, touchPx: 4, mousePx: 8, keyStep: 0.09 },
+  drag: { radPerWidth: 2, limit: 0.92, followDrag: 76, followFree: 25, velocityMs: 34, velocityMax: 4, coast: 0, coastDecayMs: 38, touchPx: 4, mousePx: 8, keyStep: 0.09,
+    // A short touch strikes even when the finger slid a little: at most this far and this long. aim: seconds the crosshair stays where it struck.
+    tap: { px: 16, ms: 280, aim: 0.45 } },
   // Mouse, captured by the page: radians of view per px moved; `jump` drops the false leaps some browsers report.
   // Where it cannot be captured the crosshair rides on the cursor, and within `edge` of a side the view turns up to `rate` radians a second.
   mouse: { radPerPx: 0.0024, jump: 260, edge: 0.24, rate: 2.6 },
   // Metres, Y up, camera looks down -Z at yaw 0; positive yaw turns right. Pitch changes only on a stage that can be walked.
   camera: { lower: 0.154, height: 1.55, pitch: -12, fov: 88, near: 0.2, far: 160 },
   // Pixels of the 3D picture per CSS px. A device that averages over `slow` ms a frame for `frames` frames drops one step, down to `min`.
-  quality: { max: 2, min: 1, step: 0.25, slow: 26, frames: 60 },
+  quality: { max: 2, min: 1, step: 0.25, slow: 26, frames: 60, far: 5.5 },
   // Stages with a `walk` area. speed in metres a second; clear: how close the player gets to a crate; minReach and minGap:
   // a new crate's distance from the player and from the others; pitch in degrees (perWidth: per canvas width dragged).
   // step: metres walked for one footfall sound.
   walk: { speed: 3.6, step: 1, clear: 0.87, minReach: 1.6, minGap: 1.25, minTouch: 0.95, gearClear: 0.89, gearGap: 1.08, keyPitch: 58, pitch: { min: -43, max: 28, start: -8, perWidth: 75 } },
   // assist: CSS px around the crosshair in which the nearest crate still counts as aimed at.
-  crosshair: { x: 0.5, y: 0.43, assist: 30 },
+  crosshair: { x: 0.5, y: 0.43, assist: 14 },
   // Three ways to see the same round: 'first' through the cat's eyes, 'head' close over its head, 'third' with the whole cat in view. Both cameras stand straight behind it, high enough that the head stays under the crosshair. Rules, reach and crosshair are shared.
   // third, in metres: how far behind, to the right of and above the ground the camera sits; `edge` is how far it may
   // go past the crates' limits, `wall` is kept from scenery, `low` from the floor; `lift` raises it when there is no room behind.
+  // Pictures of the round key that switches the view: `lens` leads behind the cat, `sight` back to its eyes.
+  viewKey: { lens: 'assets/images/ui/meow_palm_IMG101_view-lens.svg', sight: 'assets/images/ui/meow_palm_IMG102_view-aim.svg' },
   views: { list: ['first', 'head', 'third'], start: 'first', head: { back: 1.4, side: 0, height: 2.3, edge: 1.6, wall: 0.25, low: 0.35, lift: 0.5 }, third: { back: 3.8, side: 0, height: 2.2, edge: 1.6, wall: 0.25, low: 0.35, lift: 0.9 } },
   // The cat in the third-person view. hit: second of the palm clip in which it lands; lead: how much of the clip runs before that; stride: radians a metre.
   fighter: {
-    glb: 'assets/3d/models/meow_palm_3D009_miao-v7.glb', scale: 1.15, hit: 17 / 30, lead: 0.2, aimHold: 0.55, stride: 4.2,
-    bones: { thighL: 'thighL', thighR: 'thighR', shinL: 'shinL', shinR: 'shinR', footL: 'footL', upperArmL: 'upper_armL', upperArmR: 'upper_armR', spine: 'spine', tail: 'tail_01', tail2: 'tail_02', tail3: 'tail_03', chest: 'chest', neck: 'neck', head: 'head', clavicleL: 'clavicleL', clavicleR: 'clavicleR', earL: 'earL', earR: 'earR', socketL: 'palm_socketL', socketR: 'palm_socketR' },
+    glb: 'assets/3d/models/meow_palm_3D009_miao-v10.glb', scale: 1.15, hit: 17 / 30, lead: 0.2, aimHold: 0.55, stride: 4.2,
+    bones: { thighL: 'thighL', thighR: 'thighR', shinL: 'shinL', shinR: 'shinR', footL: 'footL', upperArmL: 'upper_armL', upperArmR: 'upper_armR', spine: 'spine', tail: 'tail_01', socketL: 'palm_socketL', socketR: 'palm_socketR' },
     clips: { idle: 'Miao_Idle', palmL: 'Miao_Palm_L', palmR: 'Miao_Palm_R' },
     // Added on top of the standing clip while the cat neither walks nor strikes; radians, except swell (share of its height). look: first glance after so many seconds, then every so many.
     rest: { swell: 0.022, chest: 0.075, arms: 0.09, sway: 0.04, tail: 0.3, ear: 0.55, turn: 0.42, look: [2.2, 7.5] }
@@ -52,6 +63,18 @@ export const CONFIG = {
     far: { r: 10, y: 1.85, size: 1.05, yaws: [-50, -39, -17, -5, 17, 39, 50] }
   },
   minHitPx: 44,
+  // Things that come up at random between the crates. An item without `glb` is not in the game and not in the rules, only its turn passes.
+  // wait: ms a stage waits for item models still on their way. first, every: seconds, drawn between the two; one at a time. weight: share among the items; perRound: how often at most;
+  // size: metres, y: height of its middle, r and yaws: metres from the player and degrees off the view, so it always comes up in sight (nearer by `closer` in front of a wall), life: seconds on stage. seconds, mp, points: what hitting it gives. glow, glowSize, glowUp: colour, reach and height above the middle, in metres, of the light around it; lit: share of its own colours it gives off. penalty: ends the combo too,
+  // is never picked by the aim assist and skills pass it by. clips: names in the GLB, `hit` plays for `hurt` seconds before it leaves.
+  items: { wait: 3000, first: [6, 9], every: [6, 10], closer: [1, 0.8, 0.62], list: [
+    { id: 'time', glow: 0xff7a2e, glowSize: 1.05, lit: 0.42, glb: 'assets/3d/models/meow_palm_3D034_item-time.glb', weight: 1, perRound: 2, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 4.5, seconds: 5, sound: ['gold', 1.2] },
+    { id: 'mp', glow: 0x35c4ff, glowSize: 1.05, lit: 0.42, glb: 'assets/3d/models/meow_palm_3D035_item-mp.glb', weight: 1.2, perRound: 3, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 4.5, mp: 30, sound: ['gold', 1] },
+    { id: 'score', glow: 0xffc62e, glowSize: 1.05, lit: 0.42, glb: 'assets/3d/models/meow_palm_3D036_item-score.glb', weight: 1.2, perRound: 3, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 4, points: 20, sound: ['gold', 0.85] },
+    { id: 'lady', glow: 0xff6fb4, glowSize: 1.3, glowUp: 0.1, lit: 0.12, glb: 'assets/3d/models/meow_palm_3D037_item-lady.glb', weight: 1.6, perRound: 4, size: 1.5, y: 0.75, r: 4.4, yaws: [-8, -3, 3, 8], life: 5, points: -20, penalty: true, wide: 0.56, hurt: 0.7, clips: { idle: 'Lady_Pose', hit: 'Lady_Hit' }, sound: ['rat', 0.8] }
+  ] },
+  // Hitting a mouse. pattern: ms on, off, on for the phone's motor; px and ms: how far and how long the picture jolts.
+  buzz: { pattern: [70, 40, 110], px: 9, ms: 360 },
   // A golden crate stays this share of the time a wooden one would.
   goldLife: 0.6,
   // Once the combo passes `over`, the round clock stops for `seconds` and every crate is golden. perRound: how often in one round.
@@ -82,8 +105,6 @@ export const CONFIG = {
     { id: 'gym', glb: 'assets/3d/models/meow_palm_3D002_stage-gym.glb', walk: { bound: { x: 7.65, north: 8.85, south: 4.72 }, crates: { x: 8.1, north: 9.73, south: 4.84 }, gear: [{ x: 3.025, z: -11.19 }, { x: 6.22, z: -9.16 }, { x: 8.81, z: -6.01 }, { x: 6.3, z: -8.5, back: true }] }, ambience: true },
     { id: 'forest', glb: 'assets/3d/models/meow_palm_3D003_stage-forest.glb', walk: { bound: 9.4, crates: 9.65 }, ambience: true }
   ],
-  // Moving lines behind the key visual on the home screen; the mask leaves out the cat and the crate of that picture.
-  speed: { lines: 'assets/effects/meow_palm_VFX008_speed-lines.webp', mask: 'assets/effects/meow_palm_VFX009_speed-mask.webp' },
   // Close-up surface maps of the stages, by the names ambience.js uses. One left out keeps the plain material.
   surfaces: {
     asphalt_02: 'assets/3d/textures/meow_palm_3D010_asphalt-02.webp',
@@ -120,28 +141,33 @@ export const CONFIG = {
     angle: 'assets/effects/meow_palm_VFX004_angle.webp',
     flare: 'assets/effects/meow_palm_VFX005_flare.webp',
     orb: 'assets/effects/meow_palm_VFX006_orb.webp',
-    clash: 'assets/effects/meow_palm_VFX007_clash.webp'
+    clash: 'assets/effects/meow_palm_VFX007_clash.webp',
+    meteor: 'assets/effects/meow_palm_VFX010_meteor.webp'
   },
   // Shared models. Origins are listed in docs/STAGE_CONTRACT.md.
-  props: { wood: 'assets/3d/models/meow_palm_3D004_wood.glb', gold: 'assets/3d/models/meow_palm_3D005_gold.glb', rat: 'assets/3d/models/meow_palm_3D006_rat.glb', pawL: 'assets/3d/models/meow_palm_3D007_paw-l.glb', pawR: 'assets/3d/models/meow_palm_3D008_paw-r.glb' },
+  props: { wood: 'assets/3d/models/meow_palm_3D004_wood.glb', gold: 'assets/3d/models/meow_palm_3D005_gold.glb', rat: 'assets/3d/models/meow_palm_3D006_rat.glb', pawL: 'assets/3d/models/meow_palm_3D007_paw-l.glb', pawR: 'assets/3d/models/meow_palm_3D008_paw-r.glb',
+    // The hind leg of the kick in first person, and the crates seen from further away than quality.far.
+    kickFoot: 'assets/3d/models/meow_palm_3D029_kick-foot.glb', woodFar: 'assets/3d/models/meow_palm_3D030_wood-far.glb', goldFar: 'assets/3d/models/meow_palm_3D031_gold-far.glb' },
+  // Lighter paws, fetched only once the picture has turned out to be slow.
+  lite: { pawL: 'assets/3d/models/meow_palm_3D032_paw-l-lite.glb', pawR: 'assets/3d/models/meow_palm_3D033_paw-r-lite.glb' },
   // Interface pictures. file: null: no picture yet, the CSS drawing stays. box is the CSS size on a 390x844 screen; draw at 2x or 3x.
   // contain keeps proportions, cover crops the edges, slice is a stretching frame whose [top, right, bottom, left]
   // edges (CSS px) never stretch. replacesText: the picture carries the word, the page keeps it for screen readers.
   art: {
     title: { fit: 'contain', box: [278, 120], replacesText: true, file: { en: 'assets/images/title/meow_palm_IMG043_title-en.webp', ko: 'assets/images/title/meow_palm_IMG043_title-en.webp', th: 'assets/images/title/meow_palm_IMG043_title-en.webp', zh: 'assets/images/title/meow_palm_IMG046_title-zh.webp' } },
-    keyart: { fit: 'cover', box: [390, 396], file: 'assets/images/ui/meow_palm_IMG001_keyart.webp' },
+    keyart: { fit: 'cover', at: 'center top', box: [390, 780], file: 'assets/images/ui/meow_palm_IMG001_keyart.webp' },
     marquee: { fit: 'slice', box: [390, 143], slice: [24, 40, 24, 40], file: 'assets/images/ui/meow_palm_IMG002_marquee.webp' },
     deck: { fit: 'slice', box: [390, 238], slice: [24, 40, 24, 40], file: 'assets/images/ui/meow_palm_IMG003_deck.webp' },
     chip: { fit: 'slice', box: [118, 44], slice: [12, 14, 12, 14], file: 'assets/images/ui/meow_palm_IMG034_chip.webp' },
     coin: { fit: 'contain', box: [76, 76], replacesText: true, file: 'assets/images/ui/meow_palm_IMG014_coin.webp' },
     'coin-slot': { fit: 'contain', box: [300, 112], file: 'assets/images/ui/meow_palm_IMG015_coin-slot.webp' },
-    'coin-lip': { fit: 'contain', box: [300, 112], file: null },
     start: { fit: 'contain', box: [172, 172], file: 'assets/images/ui/meow_palm_IMG016_start.webp' },
     'card-street': { fit: 'cover', box: [346, 230], file: 'assets/images/ui/meow_palm_IMG029_card-street.webp' },
     'card-gym': { fit: 'cover', box: [346, 230], file: 'assets/images/ui/meow_palm_IMG030_card-gym.webp' },
     'card-forest': { fit: 'cover', box: [346, 230], file: 'assets/images/ui/meow_palm_IMG031_card-forest.webp' },
     'sound-on': { fit: '36px', box: [44, 44], file: 'assets/images/ui/meow_palm_IMG032_sound-on.webp' }, 'sound-off': { fit: '36px', box: [44, 44], file: 'assets/images/ui/meow_palm_IMG033_sound-off.webp' },
-    nav: { fit: 'slice', box: [390, 72], slice: [16, 24, 8, 24], file: null },
+    nav: { fit: 'slice', box: [390, 72], slice: [16, 24, 8, 24], file: 'assets/images/ui/meow_palm_IMG080_nav.webp' },
+    'tab-home': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG081_tab-home.webp' }, 'tab-home-on': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG082_tab-home-on.webp' }, 'tab-history': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG083_tab-history.webp' }, 'tab-history-on': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG084_tab-history-on.webp' }, 'tab-collection': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG085_tab-collection.webp' }, 'tab-collection-on': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG086_tab-collection-on.webp' }, 'tab-rules': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG087_tab-rules.webp' }, 'tab-rules-on': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG088_tab-rules-on.webp' }, 'tab-settings': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG089_tab-settings.webp' }, 'tab-settings-on': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG090_tab-settings-on.webp' },
     // The records banner keeps its text on the left half; records-deck is the deck picture seen from the top at full width.
     'records-hero': { fit: 'cover', box: [390, 130], file: 'assets/images/ui/meow_palm_IMG009_banner.webp' },
     'records-deck': { fit: '100% auto', at: 'top', box: [390, 78], file: 'assets/images/ui/meow_palm_IMG003_deck.webp' },
@@ -149,16 +175,21 @@ export const CONFIG = {
     'shop-hero': { fit: 'cover', box: [390, 130], file: 'assets/images/ui/meow_palm_IMG010_shop-hero.webp' },
     'pack-p1': { fit: 'cover', box: [116, 116], file: 'assets/images/ui/meow_palm_IMG011_pack-p1.webp' }, 'pack-p5': { fit: 'cover', box: [116, 116], file: 'assets/images/ui/meow_palm_IMG012_pack-p5.webp' }, 'pack-p12': { fit: 'cover', box: [116, 116], file: 'assets/images/ui/meow_palm_IMG013_pack-p12.webp' },
     // Loading and countdown share one frame with a title plate across its top edge.
-    'gate-panel': { fit: 'slice', box: [336, 196], slice: [44, 30, 30, 30], file: null }, 'gate-title': { fit: 'slice', box: [253, 55], slice: [12, 24, 12, 24], file: null },
+    'gate-panel': { fit: 'slice', box: [336, 196], slice: [44, 30, 30, 30], file: 'assets/images/ui/meow_palm_IMG091_gate-panel.webp' }, 'gate-title': { fit: 'slice', box: [253, 55], slice: [12, 24, 12, 24], file: 'assets/images/ui/meow_palm_IMG092_gate-title.webp' },
+    // Countdown digits, drawn with their glow and no frame. Without a file the page's own numerals show.
+    'count-3': { fit: 'contain', box: [377, 187], replacesText: true, file: null }, 'count-2': { fit: 'contain', box: [377, 187], replacesText: true, file: null }, 'count-1': { fit: 'contain', box: [377, 187], replacesText: true, file: null },
     // Loaded on demand by group. Results: banner, backdrop, three counters. Draw: backdrop and the opening chest, 17 square frames of one camera.
-    'result-hero': { group: 'result', fit: 'cover', box: [390, 130], file: 'assets/images/ui/meow_palm_IMG009_banner.webp' }, 'result-stage': { group: 'result', fit: '100% auto', at: 'top', box: [390, 552], file: 'assets/images/ui/meow_palm_IMG005_arena.webp' },
+    'tally-count': { group: 'result', fit: '100% 100%', box: [328, 74], file: 'assets/images/ui/meow_palm_IMG103_tally-count.webp' },
+    'tally-draws': { group: 'result', fit: '100% 100%', box: [328, 44], file: 'assets/images/ui/meow_palm_IMG104_tally-draws.webp' },
+    'tally-carry': { group: 'result', fit: '100% 100%', box: [328, 44], file: 'assets/images/ui/meow_palm_IMG105_tally-carry.webp' },
+    'result-full': { group: 'result', fit: 'cover', at: 'center top', box: [390, 844], file: 'assets/images/ui/meow_palm_IMG106_result-full.webp' },
     'count-wood': { group: 'result', fit: 'contain', box: [70, 70], file: 'assets/images/ui/meow_palm_IMG006_count-wood.webp' }, 'count-gold': { group: 'result', fit: 'contain', box: [70, 70], file: 'assets/images/ui/meow_palm_IMG007_count-gold.webp' }, 'count-rat': { group: 'result', fit: '135%', box: [70, 70], file: 'assets/images/ui/meow_palm_IMG008_count-rat.webp' },
     'draw-stage': { group: 'result', fit: '100% 94%', at: 'top', box: [390, 844], file: 'assets/images/ui/meow_palm_IMG005_arena.webp' }, chest: { group: 'result', frames: 17, box: [240, 240], file: ['assets/images/chest/meow_palm_IMG047_chest-00.webp', 'assets/images/chest/meow_palm_IMG048_chest-01.webp', 'assets/images/chest/meow_palm_IMG049_chest-02.webp', 'assets/images/chest/meow_palm_IMG050_chest-03.webp', 'assets/images/chest/meow_palm_IMG051_chest-04.webp', 'assets/images/chest/meow_palm_IMG052_chest-05.webp', 'assets/images/chest/meow_palm_IMG053_chest-06.webp', 'assets/images/chest/meow_palm_IMG054_chest-07.webp', 'assets/images/chest/meow_palm_IMG055_chest-08.webp', 'assets/images/chest/meow_palm_IMG056_chest-09.webp', 'assets/images/chest/meow_palm_IMG057_chest-10.webp', 'assets/images/chest/meow_palm_IMG058_chest-11.webp', 'assets/images/chest/meow_palm_IMG059_chest-12.webp', 'assets/images/chest/meow_palm_IMG060_chest-13.webp', 'assets/images/chest/meow_palm_IMG061_chest-14.webp', 'assets/images/chest/meow_palm_IMG062_chest-15.webp', 'assets/images/chest/meow_palm_IMG063_chest-16.webp'] },
     tray: { fit: '100% 100%', box: [390, 245], file: 'assets/images/ui/meow_palm_IMG003_deck.webp' },
     // Badge vault: cabinet with three stands, backdrop for a trade, one picture for each reward id.
     'vault-shelf': { group: 'vault', fit: 'cover', box: [390, 195], file: 'assets/images/ui/meow_palm_IMG004_vault-shelf.webp' }, 'vault-stage': { group: 'vault', fit: '100% 100%', box: [390, 665], file: 'assets/images/ui/meow_palm_IMG005_arena.webp' },
     'reward-glove': { group: 'vault', fit: 'contain', box: [90, 90], file: null }, 'reward-belt': { group: 'vault', fit: 'contain', box: [90, 90], file: null },
-    stick: { fit: 'contain', box: [82, 82], file: null }, 'stick-knob': { fit: 'contain', box: [38, 38], file: null },
+    stick: { fit: 'contain', box: [82, 82], file: 'assets/images/ui/meow_palm_IMG093_stick.webp' }, 'stick-knob': { fit: 'contain', box: [38, 38], file: 'assets/images/ui/meow_palm_IMG094_stick-knob.webp' },
     'stage-frame': { fit: 'slice', box: [346, 249], slice: [28, 28, 28, 28], file: 'assets/images/ui/meow_palm_IMG017_stage-frame.webp' },
     nameplate: { fit: 'slice', box: [194, 40], slice: [12, 24, 12, 24], file: 'assets/images/ui/meow_palm_IMG035_nameplate.webp' },
     'arrow-l': { fit: 'contain', box: [44, 64], file: 'assets/images/ui/meow_palm_IMG018_arrow-l.webp' },
@@ -173,6 +204,8 @@ export const CONFIG = {
     portrait: { fit: 'contain', box: [46, 46], file: 'assets/images/ui/meow_palm_IMG020_portrait.webp' },
     time: { fit: 'contain', box: [104, 44], file: 'assets/images/ui/meow_palm_IMG038_time.webp' },
     pause: { fit: 'contain', box: [44, 44], file: 'assets/images/ui/meow_palm_IMG039_pause.webp' },
+    'rail-face-street': { group: 'rail', fit: 'cover', box: [71, 70], file: 'assets/images/ui/meow_palm_IMG098_rail-face-street.webp' }, 'rail-face-gym': { group: 'rail', fit: 'cover', box: [71, 70], file: 'assets/images/ui/meow_palm_IMG099_rail-face-gym.webp' }, 'rail-face-forest': { group: 'rail', fit: 'cover', box: [71, 70], file: 'assets/images/ui/meow_palm_IMG100_rail-face-forest.webp' },
+    'skill-wave-pressed': { fit: 'contain', box: [76, 76], file: 'assets/images/ui/meow_palm_IMG095_skill-wave-pressed.webp' }, 'skill-beam-pressed': { fit: 'contain', box: [76, 76], file: 'assets/images/ui/meow_palm_IMG096_skill-beam-pressed.webp' }, 'skill-flurry-pressed': { fit: 'contain', box: [76, 76], file: 'assets/images/ui/meow_palm_IMG097_skill-flurry-pressed.webp' },
     'skill-wave': { fit: 'contain', box: [76, 76], replacesText: true, file: 'assets/images/ui/meow_palm_IMG021_skill-wave.webp' },
     'skill-beam': { fit: 'contain', box: [76, 76], replacesText: true, file: 'assets/images/ui/meow_palm_IMG022_skill-beam.webp' },
     'skill-flurry': { fit: 'contain', box: [76, 76], replacesText: true, file: 'assets/images/ui/meow_palm_IMG075_skill-flurry-gold.webp' },
@@ -189,6 +222,8 @@ export const CONFIG = {
   // give `from` pictures (they fill empty slots), title and names (they replace the published ones) or rewards; `with` adds another batch.
   trial: {
     hosts: ['127.0.0.1', 'localhost'], latest: '13',
+    // Painted countdown digits, still waiting for approval.
+    '37': { from: [{ dir: 'source/images/meow_palm_SRC037_cabinet/webp/', type: 'webp', slots: ['count-1', 'count-2', 'count-3'] }] },
     // Korean and Thai names and their wordmarks still need a native check; the published ones stay in English.
     '09': { title: { ko: 'source/images/meow_palm_SRC012_logo/title.ko.webp', th: 'source/images/meow_palm_SRC012_logo/title.th.webp' }, names: { ko: '냥냥펀치 마스터', th: 'เหมียวฝ่ามือเทพ' } },
     // The rewards and their prices are samples for looking at the vault, not decided ones.
@@ -217,20 +252,20 @@ export const CONFIG = {
     gym: { src: 'assets/music/meow_palm_BGM003_gym.mp3', start: 0.21446, end: 63.31919, level: 0.38 },
     forest: { src: 'assets/music/meow_palm_BGM004_forest.mp3', start: 0.41923, end: 61.66158, level: 0.38 }
   },
+  // Fetched with the page, so the first coin is heard.
+  soundsFirst: ['coin', 'tap'],
   sounds: {
     tap: { files: ['assets/sounds/meow_palm_SFX001_ui-tap.mp3'], gain: 0.8 },
     // Porter's own footstep, from that event.
     step: { files: ['../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav'], gain: 0.57 },
     // One per jelly wobble; its own name keeps it apart from the footsteps.
     jelly: { files: ['../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav'], gain: 0.57 },
-    coin: { files: ['assets/sounds/meow_palm_SFX002_coin-in.mp3'], gain: 0.8 },
-    start: { files: ['assets/sounds/meow_palm_SFX003_round-start.mp3'], gain: 1 },
+    coin: { files: ['assets/sounds/meow_palm_SFX002_coin-in.mp3'], gain: 1 },
+    count: { files: ['assets/sounds/meow_palm_SFX025_count-tick.wav'], gain: .75 },
+    start: { files: ['assets/sounds/meow_palm_SFX026_round-go.wav'], gain: .75 },
     whoosh: { files: ['assets/sounds/meow_palm_SFX004_palm-whoosh.mp3'], gain: 0.4 },
-    wood: { files: ['assets/sounds/meow_palm_SFX005_crate-break-1.mp3', 'assets/sounds/meow_palm_SFX006_crate-break-2.mp3', 'assets/sounds/meow_palm_SFX007_crate-break-3.mp3'], gain: 0.75 },
+    wood: { files: ['assets/sounds/meow_palm_SFX005_crate-break-1.mp3', 'assets/sounds/meow_palm_SFX006_crate-break-2.mp3'], gain: 0.55 },
     gold: { files: ['assets/sounds/meow_palm_SFX008_gold-chime.mp3'], gain: 0.9 },
-    // The same recordings again as a late echo; own names, so the echo never mutes the next hit.
-    woodTail: { files: ['assets/sounds/meow_palm_SFX005_crate-break-1.mp3', 'assets/sounds/meow_palm_SFX006_crate-break-2.mp3', 'assets/sounds/meow_palm_SFX007_crate-break-3.mp3'], gain: 0.75 },
-    goldTail: { files: ['assets/sounds/meow_palm_SFX008_gold-chime.mp3'], gain: 0.9 },
     rat: { files: ['assets/sounds/meow_palm_SFX009_mouse-squeak.mp3'], gain: 0.7 },
     wave: { files: ['assets/sounds/meow_palm_SFX010_palm-wave.mp3'], gain: 0.9 },
     impact: { files: ['assets/sounds/meow_palm_SFX017_impact-1.wav', 'assets/sounds/meow_palm_SFX018_impact-2.wav'], gain: 0.75 },

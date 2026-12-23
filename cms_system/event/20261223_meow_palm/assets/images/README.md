@@ -2,14 +2,14 @@
 
 完整編號、用途、尺寸與程式引用見 [素材製作清單](../../docs/ASSETS.md)。
 
-- `IMG001` — `meow_palm_IMG001_keyart.webp`：主視覺喵喵；780×792。
+- `IMG001` — `meow_palm_IMG001_keyart.webp`：全畫面連續機台主選單主視覺；780×1560。
 - `IMG002` — `meow_palm_IMG002_marquee.webp`：拱形招牌；780×286。
 - `IMG003` — `meow_palm_IMG003_deck.webp`：底部操作台（投幣、選場、紀錄、結算共用）；780×476。
 - `IMG004` — `meow_palm_IMG004_vault-shelf.webp`：紋章收藏櫃；1200×600。
 - `IMG005` — `meow_palm_IMG005_arena.webp`：結算、抽寶、兌換背景；960×1357。
 - `IMG006` — `meow_palm_IMG006_count-wood.webp`：結算木箱小圖；260×260。
 - `IMG007` — `meow_palm_IMG007_count-gold.webp`：結算金箱小圖；260×260。
-- `IMG008` — `meow_palm_IMG008_count-rat.webp`：結算老鼠小圖；260×260。
+- `IMG008` — `meow_palm_IMG008_count-rat.webp`：結算用老鼠小圖（SRC047 R2）；140×140。
 - `IMG009` — `meow_palm_IMG009_banner.webp`：結算與紀錄橫幅；1200×400。
 - `IMG010` — `meow_palm_IMG010_shop-hero.webp`：商城橫幅；1200×400。
 - `IMG011` — `meow_palm_IMG011_pack-p1.webp`：1 枚方案圖；384×384。
@@ -22,8 +22,8 @@
 - `IMG018` — `meow_palm_IMG018_arrow-l.webp`：左箭頭；88×128。
 - `IMG019` — `meow_palm_IMG019_arrow-r.webp`：右箭頭；88×128。
 - `IMG020` — `meow_palm_IMG020_portrait.webp`：喵喵頭像；92×92。
-- `IMG021` — `meow_palm_IMG021_skill-wave.webp`：喵掌波圖示；152×152。
-- `IMG022` — `meow_palm_IMG022_skill-beam.webp`：喵光波圖示；152×152。
+- `IMG021` — `meow_palm_IMG021_skill-wave.webp`：喵掌波按鈕，一般（SRC039）；288×288。
+- `IMG022` — `meow_palm_IMG022_skill-beam.webp`：喵光波按鈕，一般（SRC039）；288×288。
 - `IMG024` — `meow_palm_IMG024_badge-bronze.webp`：銅喵紋章；232×232。
 - `IMG025` — `meow_palm_IMG025_badge-silver.webp`：銀喵紋章；232×232。
 - `IMG026` — `meow_palm_IMG026_badge-gold.webp`：金喵紋章；232×232。
@@ -62,18 +62,45 @@
 - `IMG061` — `meow_palm_IMG061_chest-14.webp`：開箱序列第 14 格（共 17 格，0 關、16 全開）；480×480。
 - `IMG062` — `meow_palm_IMG062_chest-15.webp`：開箱序列第 15 格（共 17 格，0 關、16 全開）；480×480。
 - `IMG063` — `meow_palm_IMG063_chest-16.webp`：開箱序列第 16 格（共 17 格，0 關、16 全開）；480×480。
-- `IMG064` — `meow_palm_IMG064_mall-single.webp`：CMS 商城方案 1 枚（p1 左右延伸底色）；768×512。
-- `IMG065` — `meow_palm_IMG065_mall-ten.webp`：CMS 商城方案 12 枚（p5 左右延伸底色）；768×512。
-- `IMG066` — `meow_palm_IMG066_mall-value.webp`：CMS 商城方案 30 枚（p12 左右延伸底色）；768×512。
-- `IMG067` — `meow_palm_IMG067_mall-vip.webp`：CMS 商城方案 50 枚（SRC014 原稿右上櫃台區原寸裁切）；768×512。
-- `IMG068` — `meow_palm_IMG068_cover.webp`：CMS 活動卡與活動頁主圖（主視覺原稿裁切）；1280×832。
-- `IMG069` — `meow_palm_IMG069_rail-top-street.webp`：街頭戰鬥畫面上方計分框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）；941×168。
-- `IMG070` — `meow_palm_IMG070_rail-bottom-street.webp`：街頭戰鬥畫面下方招式框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）；941×358。
-- `IMG071` — `meow_palm_IMG071_rail-top-gym.webp`：練武場戰鬥畫面上方計分框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）；941×168。
-- `IMG072` — `meow_palm_IMG072_rail-bottom-gym.webp`：練武場戰鬥畫面下方招式框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）；941×358。
-- `IMG073` — `meow_palm_IMG073_rail-top-forest.webp`：森林戰鬥畫面上方計分框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）；941×168。
-- `IMG074` — `meow_palm_IMG074_rail-bottom-forest.webp`：森林戰鬥畫面下方招式框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）；941×358。
-- `IMG075` — `meow_palm_IMG075_skill-flurry-gold.webp`：喵亂打立體金色三掌圖示（SRC028）；384×384。
+- `IMG064` — `meow_palm_IMG064_mall-single.webp`：CMS 商城方案 1 枚（SRC037）；768×512。
+- `IMG065` — `meow_palm_IMG065_mall-ten.webp`：CMS 商城方案 12 枚（SRC037）；768×512。
+- `IMG066` — `meow_palm_IMG066_mall-value.webp`：CMS 商城方案 30 枚（SRC037）；768×512。
+- `IMG067` — `meow_palm_IMG067_mall-vip.webp`：CMS 商城方案 50 枚（SRC037）；768×512。
+- `IMG068` — `meow_palm_IMG068_cover.webp`：CMS 活動卡與活動頁主圖（SRC037）；1280×832。
+- `IMG069` — `meow_palm_IMG069_rail-top-street.webp`：美式街頭戰鬥上框，無字（SRC039）；941×168。
+- `IMG070` — `meow_palm_IMG070_rail-bottom-street.webp`：美式街頭戰鬥下框，無字無招式鈕（SRC039）；941×358。
+- `IMG071` — `meow_palm_IMG071_rail-top-gym.webp`：練武場戰鬥上框，無字（SRC039）；941×168。
+- `IMG072` — `meow_palm_IMG072_rail-bottom-gym.webp`：練武場戰鬥下框，無字無招式鈕（SRC039）；941×358。
+- `IMG073` — `meow_palm_IMG073_rail-top-forest.webp`：森林戰鬥上框，無字（SRC039）；941×168。
+- `IMG074` — `meow_palm_IMG074_rail-bottom-forest.webp`：森林戰鬥下框，無字無招式鈕（SRC039）；941×358。
+- `IMG075` — `meow_palm_IMG075_skill-flurry-gold.webp`：喵亂打按鈕，一般（SRC039）；288×288。
 - `IMG076` — `meow_palm_IMG076_load-gym.webp`：練武場載入畫面（SRC033）；780×1688。
 - `IMG077` — `meow_palm_IMG077_load-street.webp`：街頭載入畫面（SRC033）；780×1688。
 - `IMG078` — `meow_palm_IMG078_load-forest.webp`：森林載入畫面（SRC033）；780×1688。
+- `IMG098` — `meow_palm_IMG098_rail-face-street.webp`：戰鬥上框頭像（street，SRC002 核定稿裁切）；170×168。
+- `IMG099` — `meow_palm_IMG099_rail-face-gym.webp`：戰鬥上框頭像（gym，SRC002 核定稿裁切）；170×168。
+- `IMG100` — `meow_palm_IMG100_rail-face-forest.webp`：戰鬥上框頭像（forest，SRC002 核定稿裁切）；170×168。
+- `IMG095` — `meow_palm_IMG095_skill-wave-pressed.webp`：喵掌波按鈕，按下（SRC039）；288×288。
+- `IMG096` — `meow_palm_IMG096_skill-beam-pressed.webp`：喵光波按鈕，按下（SRC039）；288×288。
+- `IMG097` — `meow_palm_IMG097_skill-flurry-pressed.webp`：喵亂打按鈕，按下（SRC039）；288×288。
+- `IMG080` — `meow_palm_IMG080_nav.webp`：底部五分頁金屬底板（SRC037）；1170×216。
+- `IMG081` — `meow_palm_IMG081_tab-home.webp`：分頁圖示 home（SRC037）；128×128。
+- `IMG082` — `meow_palm_IMG082_tab-home-on.webp`：分頁圖示 home（選中）（SRC037）；128×128。
+- `IMG083` — `meow_palm_IMG083_tab-history.webp`：分頁圖示 history（SRC037）；128×128。
+- `IMG084` — `meow_palm_IMG084_tab-history-on.webp`：分頁圖示 history（選中）（SRC037）；128×128。
+- `IMG085` — `meow_palm_IMG085_tab-collection.webp`：分頁圖示 collection（SRC037）；128×128。
+- `IMG086` — `meow_palm_IMG086_tab-collection-on.webp`：分頁圖示 collection（選中）（SRC037）；128×128。
+- `IMG087` — `meow_palm_IMG087_tab-rules.webp`：分頁圖示 rules（SRC037）；128×128。
+- `IMG088` — `meow_palm_IMG088_tab-rules-on.webp`：分頁圖示 rules（選中）（SRC037）；128×128。
+- `IMG089` — `meow_palm_IMG089_tab-settings.webp`：分頁圖示 settings（SRC037）；128×128。
+- `IMG090` — `meow_palm_IMG090_tab-settings-on.webp`：分頁圖示 settings（選中）（SRC037）；128×128。
+- `IMG091` — `meow_palm_IMG091_gate-panel.webp`：載入與失敗框（SRC037）；1008×588。
+- `IMG092` — `meow_palm_IMG092_gate-title.webp`：載入與失敗的紅色標題牌（SRC037）；759×165。
+- `IMG093` — `meow_palm_IMG093_stick.webp`：移動搖桿底座（SRC037）；246×246。
+- `IMG094` — `meow_palm_IMG094_stick-knob.webp`：移動搖桿球頭（SRC037）；152×152。
+- `IMG101` — `meow_palm_IMG101_view-lens.svg`：視角鈕：光學鏡頭，切到後方視角（SRC043）；96×96。
+- `IMG102` — `meow_palm_IMG102_view-aim.svg`：視角鈕：準心，切回第一人稱（SRC043）；96×96。
+- `IMG103` — `meow_palm_IMG103_tally-count.webp`：結算計數列深藍織紋金屬底板；656×148。
+- `IMG104` — `meow_palm_IMG104_tally-draws.webp`：結算獲得抽數紅漆金邊底板；656×88。
+- `IMG105` — `meow_palm_IMG105_tally-carry.webp`：結算保留分數深藍金邊底板；656×88。
+- `IMG106` — `meow_palm_IMG106_result-full.webp`：全畫面連續結算得分舞台主視覺；780×1482。

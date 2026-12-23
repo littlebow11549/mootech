@@ -1,0 +1,139 @@
+[
+  {
+    "lang": "en",
+    "w": 390,
+    "h": 844,
+    "pct": "0%",
+    "vals": {
+      "pct": "0%",
+      "aria": "0",
+      "border": "none",
+      "titleBorder": "none",
+      "panelPseudo": "none",
+      "titlePseudo": "none",
+      "rect": {
+        "x": 79.984375,
+        "y": 449.984375,
+        "width": 230,
+        "height": 8,
+        "top": 449.984375,
+        "right": 309.984375,
+        "bottom": 457.984375,
+        "left": 79.984375
+      },
+      "title": "LOADING"
+    },
+    "states": [
+      "head",
+      "third",
+      "first"
+    ],
+    "screen": "play",
+    "errors": [],
+    "bad": [
+      [
+        404,
+        "http://127.0.0.1:8181/event/20261223_meow_palm/version.json"
+      ]
+    ]
+  },
+  {
+    "lang": "ko",
+    "w": 360,
+    "h": 640,
+    "pct": "0%",
+    "vals": {
+      "pct": "0%",
+      "aria": "0",
+      "border": "none",
+      "titleBorder": "none",
+      "panelPseudo": "none",
+      "titlePseudo": "none",
+      "rect": {
+        "x": 65,
+        "y": 346.453125,
+        "width": 230,
+        "height": 8,
+        "top": 346.453125,
+        "right": 295,
+        "bottom": 354.453125,
+        "left": 65
+      },
+      "title": "불러오는 중"
+    },
+    "screen": "play",
+    "errors": [],
+    "bad": [
+      [
+        404,
+        "http://127.0.0.1:8181/event/20261223_meow_palm/version.json"
+      ]
+    ]
+  },
+  {
+    "lang": "th",
+    "w": 390,
+    "h": 844,
+    "pct": "0%",
+    "vals": {
+      "pct": "0%",
+      "aria": "0",
+      "border": "none",
+      "titleBorder": "none",
+      "panelPseudo": "none",
+      "titlePseudo": "none",
+      "rect": {
+        "x": 79.984375,
+        "y": 449.984375,
+        "width": 230,
+        "height": 8,
+        "top": 449.984375,
+        "right": 309.984375,
+        "bottom": 457.984375,
+        "left": 79.984375
+      },
+      "title": "กำลังโหลด"
+    },
+    "screen": "play",
+    "errors": [],
+    "bad": [
+      [
+        404,
+        "http://127.0.0.1:8181/event/20261223_meow_palm/version.json"
+      ]
+    ]
+  },
+  {
+    "lang": "zh-TW",
+    "w": 390,
+    "h": 844,
+    "pct": "0%",
+    "vals": {
+      "pct": "0%",
+      "aria": "0",
+      "border": "none",
+      "titleBorder": "none",
+      "panelPseudo": "none",
+      "titlePseudo": "none",
+      "rect": {
+        "x": 79.984375,
+        "y": 449.984375,
+        "width": 230,
+        "height": 8,
+        "top": 449.984375,
+        "right": 309.984375,
+        "bottom": 457.984375,
+        "left": 79.984375
+      },
+      "title": "LOADING"
+    },
+    "screen": "play",
+    "errors": [],
+    "bad": [
+      [
+        404,
+        "http://127.0.0.1:8181/event/20261223_meow_palm/version.json"
+      ]
+    ]
+  }
+]

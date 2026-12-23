@@ -1,0 +1,134 @@
+[
+  {
+    "w": 390,
+    "h": 844,
+    "trial": "",
+    "states": [
+      {
+        "seen": "first",
+        "next": "head",
+        "label": "只露頭",
+        "width": 52,
+        "height": 52,
+        "x": 318.5,
+        "y": 620,
+        "icon": "radial-gradient(circle at 45% 46%, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1px, rgba(0, 0, 0, 0) 2px), radial-gradient(circle at 50% 56%, rgb(2, 39, 76) 0px, rgb(2, 39, 76) 3px, rgb(50, 205, 238) 4px, rgb(25, 55, 96) 5px, rgb(16, 19, 44) 6px, rgb(184, 132, 38) 7px, rgba(0, 0, 0, 0) 8px), linear-gradient(rgb(255, 249, 218), rgb(255, 237, 171) 43%, rgb(255, 189, 56) 54%, rgb(255, 234, 130))",
+        "clip": "polygon(0px 24%, 23% 24%, 32% 4%, 68% 4%, 77% 24%, 100% 24%, 100% 95%, 0px 95%)",
+        "model": "assets/3d/models/meow_palm_3D009_miao-v10.glb"
+      },
+      {
+        "seen": "head",
+        "next": "third",
+        "label": "看全身",
+        "width": 52,
+        "height": 52,
+        "x": 318.5,
+        "y": 620,
+        "icon": "radial-gradient(circle at 45% 46%, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1px, rgba(0, 0, 0, 0) 2px), radial-gradient(circle at 50% 56%, rgb(2, 39, 76) 0px, rgb(2, 39, 76) 3px, rgb(50, 205, 238) 4px, rgb(25, 55, 96) 5px, rgb(16, 19, 44) 6px, rgb(184, 132, 38) 7px, rgba(0, 0, 0, 0) 8px), linear-gradient(rgb(255, 249, 218), rgb(255, 237, 171) 43%, rgb(255, 189, 56) 54%, rgb(255, 234, 130))",
+        "clip": "polygon(0px 24%, 23% 24%, 32% 4%, 68% 4%, 77% 24%, 100% 24%, 100% 95%, 0px 95%)",
+        "model": "assets/3d/models/meow_palm_3D009_miao-v10.glb"
+      },
+      {
+        "seen": "third",
+        "next": "first",
+        "label": "第一人稱",
+        "width": 52,
+        "height": 52,
+        "x": 318.5,
+        "y": 620,
+        "icon": "radial-gradient(circle, rgb(255, 252, 189) 0px, rgb(255, 252, 189) 2px, rgba(0, 0, 0, 0) 2.5px, rgba(0, 0, 0, 0) 7px, rgb(255, 242, 169) 7.5px, rgb(255, 242, 169) 9px, rgba(0, 0, 0, 0) 9.5px), linear-gradient(rgb(255, 239, 158), rgb(255, 223, 85)), linear-gradient(rgb(255, 239, 158), rgb(255, 223, 85))",
+        "clip": "none",
+        "model": "assets/3d/models/meow_palm_3D009_miao-v10.glb"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "trial": "43",
+    "states": [
+      {
+        "seen": "first",
+        "next": "head",
+        "label": "只露頭",
+        "width": 52,
+        "height": 52,
+        "x": 318.5,
+        "y": 620,
+        "icon": "url(\"http://127.0.0.1:3942/event/20261223_meow_palm/source/images/meow_palm_SRC043_viewkey/viewfinder.svg\")",
+        "clip": "none",
+        "model": "assets/3d/models/meow_palm_3D009_miao-v10.glb"
+      },
+      {
+        "seen": "head",
+        "next": "third",
+        "label": "看全身",
+        "width": 52,
+        "height": 52,
+        "x": 318.5,
+        "y": 620,
+        "icon": "url(\"http://127.0.0.1:3942/event/20261223_meow_palm/source/images/meow_palm_SRC043_viewkey/viewfinder.svg\")",
+        "clip": "none",
+        "model": "assets/3d/models/meow_palm_3D009_miao-v10.glb"
+      },
+      {
+        "seen": "third",
+        "next": "first",
+        "label": "第一人稱",
+        "width": 52,
+        "height": 52,
+        "x": 318.5,
+        "y": 620,
+        "icon": "url(\"http://127.0.0.1:3942/event/20261223_meow_palm/source/images/meow_palm_SRC043_viewkey/aim.svg\")",
+        "clip": "none",
+        "model": "assets/3d/models/meow_palm_3D009_miao-v10.glb"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 360,
+    "h": 640,
+    "trial": "43",
+    "states": [
+      {
+        "seen": "first",
+        "next": "head",
+        "label": "只露頭",
+        "width": 52,
+        "height": 52,
+        "x": 290,
+        "y": 416,
+        "icon": "url(\"http://127.0.0.1:3942/event/20261223_meow_palm/source/images/meow_palm_SRC043_viewkey/viewfinder.svg\")",
+        "clip": "none",
+        "model": "assets/3d/models/meow_palm_3D009_miao-v10.glb"
+      },
+      {
+        "seen": "head",
+        "next": "third",
+        "label": "看全身",
+        "width": 52,
+        "height": 52,
+        "x": 290,
+        "y": 416,
+        "icon": "url(\"http://127.0.0.1:3942/event/20261223_meow_palm/source/images/meow_palm_SRC043_viewkey/viewfinder.svg\")",
+        "clip": "none",
+        "model": "assets/3d/models/meow_palm_3D009_miao-v10.glb"
+      },
+      {
+        "seen": "third",
+        "next": "first",
+        "label": "第一人稱",
+        "width": 52,
+        "height": 52,
+        "x": 290,
+        "y": 416,
+        "icon": "url(\"http://127.0.0.1:3942/event/20261223_meow_palm/source/images/meow_palm_SRC043_viewkey/aim.svg\")",
+        "clip": "none",
+        "model": "assets/3d/models/meow_palm_3D009_miao-v10.glb"
+      }
+    ],
+    "errors": []
+  }
+]

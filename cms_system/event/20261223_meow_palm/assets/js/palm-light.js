@@ -93,10 +93,10 @@ function makePalm(camera, project, index) {
     if(!end.front||!start.front)return;
     const u=travel.value=Math.min(1,shot.t/shot.duration);
     const spread=expansion.value=Math.max(0,(shot.t-shot.duration)/dissolve);
-    const distance=.26+.74*(1-(1-u)**1.55);
-    const x=start.x+(end.x-start.x)*distance, y=start.y+(end.y-start.y)*distance;
-    // Grow right through impact. Dissolve only controls radiance, never size.
-    const radius=.142+.234*u+.184*spread;
+    // It flies through the world and grows all the way. Its last size follows how large a crate looks at that distance, so the target stays in sight.
+    const now=shot.source.clone().lerp(shot.point,u), at=project(now), x=at.x, y=at.y, far=shot.point.distanceTo(camera.position);
+    const crate=.525/(2*far*Math.tan(camera.fov*Math.PI/360)*camera.aspect), last=Math.min(.27,Math.max(.12,2*crate)), first=Math.min(.09,last*.5);
+    const radius=first+(last-first)*u+last*.4*spread;
     centre.value.set(x*2-1,1-2*y);
     axis.value.set((start.x-end.x)*camera.aspect,end.y-start.y).normalize();
     extent.value.set(radius*2,radius*2*camera.aspect);

@@ -9,3 +9,12 @@
 - `meow_palm_SRC012_logo`：底部半月刀光四語字標、設計原稿與機台試接截圖。
 - `meow_palm_SRC013_records`：遊戲紀錄獎盃主圖、四語查詢與單局明細試接、畫面證據。
 - `meow_palm_SRC014_shop`：遊戲幣商城主圖、三種方案、四語隔離試接及測試畫面。
+- `meow_palm_SRC037_cabinet`：投幣遮罩、機台介面、五分頁雙態、商城四方案與活動封面。
+- `meow_palm_SRC039_hud`：三場無字上下框、三招透明按鈕一般與按下態。
+- `meow_palm_SRC043_viewkey`：視角切換雙態光學鏡頭及第一人稱準心、可編輯 SVG 與實測證據；已套用為 IMG101、IMG102。
+- `meow_palm_SRC044_loading-view`：已核准無框載入與深藍視角鍵：共用 CSS 原稿、對照、三場四語及回選關／重試／切換證據。
+- `meow_palm_SRC048_items`：三款好道具核准造型與各三視圖。
+- `meow_palm_SRC046_lady`：白色美女貓核定造型、T-pose、動作及台座。
+- `meow_palm_SRC047_mouse`：銀灰老鼠核定造型、T-pose、表情。
+- `meow_palm_SRC049_menu_result`：主選單頂端延伸及結算五列深藍織紋／紅金底板、來源與三尺寸實際試接。
+- `meow_palm_SRC050_full_screen`：核准全畫面主選單及結算背景母稿、連續布局及實際繁中試接。

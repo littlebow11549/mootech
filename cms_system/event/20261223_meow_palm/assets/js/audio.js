@@ -31,9 +31,14 @@ function createMusic(cfg, on){
 
 export function createAudio(cfg, store, { onPlay = null } = {}) {
   const music = createMusic(cfg, () => on), KEY = 'meow-palm:sound', bank = {}, turn = {}, lastAt = {}, live = new Set(); let ctx = null, out = null, on = store.getItem(KEY) !== '0', loading = null;
+  // Sounds the very first touch may ask for are fetched before it; decoding has to wait for the touch.
+  const get = f => fetch(f).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null), early = {}, jobs = {};
+  for (const n of cfg.soundsFirst) for (const f of cfg.sounds[n].files) early[f] = get(f);
+  // A missing sound stays silent.
+  const ready = f => jobs[f] || (jobs[f] = (early[f] || get(f)).then(b => b && ctx.decodeAudioData(b)).then(b => { if (b) bank[f] = b; }).catch(() => {}));
   async function load() {
     const files = [...new Set(Object.values(cfg.sounds).flatMap(s => s.files))];
-    await Promise.all(files.map(async f => { try { const r = await fetch(f); if (r.ok) bank[f] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { /* a missing sound stays silent */ } }));
+    await Promise.all(files.map(ready));
   }
   return {
     score(key) { music.select(key, ctx, out); }, get playing() { return music.playing; },
@@ -44,13 +49,18 @@ export function createAudio(cfg, store, { onPlay = null } = {}) {
       music.unlock(ctx, out); if (ctx.state !== 'running' && !document.hidden) ctx.resume().catch(() => {});
     },
     set(v) { on = !!v; try { store.setItem(KEY, on ? '1' : '0'); } catch (e) { /* session only */ } if (out) out.gain.setTargetAtTime(on ? cfg.volume : 0, ctx.currentTime, 0.015); if (on && ctx) music.unlock(ctx, out); },
-    play(name, { gain = 1, rate = 1, delay = 0 } = {}) {
+    // late: seconds the sound may still come when the first touch has only just woken the audio.
+    play(name, { gain = 1, rate = 1, delay = 0, late = 0 } = {}) {
       const s = cfg.sounds[name]; if (!s) return; const n = turn[name] = ((turn[name] ?? -1) + 1) % s.files.length, file = s.files[n], level = s.gain * gain;
       if (onPlay) onPlay({ name, file, gain: level, rate, delay });
+      const start = () => {
       if (!ctx || !on || ctx.state !== 'running' || !bank[file]) return;
       // Many crates can break in one frame; copies closer than 25 ms only add loudness.
       const at = ctx.currentTime + delay; if (at - (lastAt[name] ?? -1) < 0.025) return; lastAt[name] = at;
       const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = bank[file]; src.playbackRate.value = rate; g.gain.value = level; src.connect(g).connect(out); live.add(src); src.onended = () => live.delete(src); src.start(at);
+      };
+      if (!late || !ctx || (ctx.state === 'running' && bank[file])) return start();
+      const until = performance.now() + late * 1000; Promise.all([ready(file), ctx.state === 'running' ? null : ctx.resume()]).then(() => { if (performance.now() < until) start(); }, () => {});
     },
     stopAll() { for (const s of live) try { s.stop(); } catch (e) { /* already ended */ } live.clear(); }
   };

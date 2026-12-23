@@ -1,6 +1,7 @@
 import { createPoints } from './points.js';
+import { createBuzz } from './buzz.js';
 import { CONFIG as cfg } from './config.js';
-import { createLedger, createRound, locate, seenFrom, seeded } from './state.js';
+import { challenge, createLedger, createRound, locate, seenFrom, seeded } from './state.js';
 import { createSimWallet, createIntents } from './wallet.js';
 import { createTurner } from './input.js';
 import { createWalker } from './walk.js';
@@ -20,6 +21,7 @@ let store; try { store = localStorage; store.getItem('x'); } catch (e) { const m
 const CALM = 'meow-palm:calm', device = matchMedia('(prefers-reduced-motion: reduce)'); let chosen = store.getItem(CALM);
 const calm = () => chosen == null ? device.matches : chosen === '1', showCalm = () => { document.body.classList.toggle('is-calm', calm()); document.body.classList.toggle('is-still', chosen === '1'); };
 showCalm(); device.addEventListener('change', showCalm);
+for (const i of cfg.items.list) i.shown = !!i.glb;
 const batch = query.get('trial') === '1' ? cfg.trial.latest : query.get('trial');
 const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.trial.hosts.includes(location.hostname) ? batch : null; k; k = cfg.trial[k].with) chain.push(k);
 const trial = chain.length ? chain.map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])] }), {}) : null;
@@ -82,16 +84,29 @@ function balances() {
   const n = s.credit; $('slotText').textContent = t(n ? 'select.title' : 'coin.insert'); $('slot').disabled = failed || (!n && s.coins < 1);
   $('coin').disabled = failed || s.coins < 1; $('start').disabled = failed || !view || starting; $('hubBack').hidden = !fromHub;
 }
+// Coins in a row toward challenge mode; a round in between starts the count again.
+{ const host = $('streak').lastChild; for (let i = 0; i < cfg.challenge.coins; i++) { const c = document.createElement('i'); c.dataset.art = 'coin'; host.append(c); } }
+function streakView() {
+  const n = wallet.state.streak, on = n > 0 && !failed; $('streak').hidden = !on; $('coinNotice').hidden = on; if (!on) return;
+  $('streak').firstChild.textContent = t('challenge.left', { n: cfg.challenge.coins - n }); [...$('streak').lastChild.children].forEach((c, i) => c.classList.toggle('is-on', i < n));
+}
+// The mode of the next round. A ticket is offered first, and can be kept for later.
+let wanted = 'challenge'; const modeNow = () => wallet.state.tickets > 0 ? wanted : 'normal';
+function modesView() {
+  const on = wallet.state.tickets > 0 && !failed; $('modes').hidden = !on; $('selectNotice').hidden = on; $('modes').lastElementChild.textContent = t('challenge.tag', { n: cfg.challenge.score });
+  for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === modeNow());
+}
+for (const b of $('modes').children) b.addEventListener('click', () => { if (starting) return; wanted = b.dataset.mode; modesView(); });
 const coinHint = () => say('coinNotice', failed ? 'view.failed' : wallet.state.credit > 0 ? 'coin.ready' : wallet.state.coins > 0 ? 'coin.hint' : fromHub ? 'coin.emptyHub' : 'coin.empty', { n: wallet.state.credit });
-function toCoin() { show('coin'); $('coin').classList.remove('is-in'); coinHint(); balances(); }
-function toSelect() { show('select'); say('selectNotice', failed ? 'view.failed' : 'select.hint'); balances(); place(false); }
+function toCoin() { clearTimeout(onward); show('coin'); $('coin').classList.remove('is-in', 'is-next'); $('coinDrop').hidden = true; coinHint(); streakView(); balances(); }
+function toSelect() { clearTimeout(onward); $('unlocked').hidden = true; show('select'); say('selectNotice', failed ? 'view.failed' : 'select.hint'); modesView(); balances(); place(false); }
 
 // --- menu pages. A stage picture is the finished card, or a snapshot of the current stage until one exists.
 const shots = {};
 function card(id) { const box = document.createElement('div'), c = document.createElement('canvas'); c.width = 680; c.height = 440; c.dataset.stage = id; box.className = 'mp-pic'; box.dataset.art = 'card-' + id; box.append(c); return box; }
 card.paint = () => document.querySelectorAll('.mp-pic canvas').forEach(c => { const from = shots[c.dataset.stage]; if (from && !c.dataset.done) { c.getContext('2d').drawImage(from, 0, 0, c.width, c.height); c.dataset.done = '1'; } });
 const menu = createMenu({
-  cfg, wallet, ask, card, go, calm, onBalance: balances, soundSlot: soundTo, play: name => audio.play(name),
+  cfg, wallet, ask, card, go, calm, onBalance: balances, play: name => audio.play(name),
   setCalm(on) { chosen = on ? '1' : '0'; try { store.setItem(CALM, chosen); } catch (e) { /* this visit only */ } showCalm(); }
 });
 // The vault returns to wherever it was opened: the draw, the shop, or one of the two machine screens.
@@ -112,12 +127,22 @@ function go(name) { if (name === 'shop' && !ownShop && !(starting || inserting |
 $('selectBack').addEventListener('click', () => go('home'));
 
 // --- coin: tap, or drag into the slot. Releasing anywhere else changes nothing.
-let inserting = false;
-async function insert() {
-  const coin = $('coin'); if (coin.disabled || inserting) return; inserting = true;
-  coin.disabled = true; coin.classList.add('is-in'); $('slot').classList.add('is-busy'); say('coinNotice', 'coin.busy');
-  const r = await ask('insertCoin'); $('slot').classList.remove('is-busy'); coin.classList.remove('is-in');
-  if (r.ok) { audio.play('coin'); if (view) { await new Promise(f => setTimeout(f, calm() ? 0 : 520)); } inserting = false; toSelect(); } else { inserting = false; balances(); say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); }
+// After a coin the machine waits a moment for the next one, then goes on to the stages.
+let inserting = false, onward = 0;
+// Plays the coin into the slot, or back out of it, and resolves when it is through. A page in the background gets no animation events, so a timer ends it too.
+function dropCoin(from, back = false) {
+  const box = $('coinDrop'); box.hidden = true; box.classList.toggle('is-back', back); box.style.setProperty('--x', (back ? 0 : from.x) + 'px'); box.style.setProperty('--y', (back ? 0 : from.y) + 'px'); void box.offsetWidth; box.hidden = false;
+  return new Promise(done => { box.firstElementChild.addEventListener('animationend', done, { once: true }); setTimeout(done, calm() ? 30 : 1100); });
+}
+async function insert(from = { x: 0, y: 0 }) {
+  const coin = $('coin'); if (coin.disabled || inserting) return; inserting = true; clearTimeout(onward);
+  coin.disabled = true; coin.classList.add('is-in'); $('slot').classList.add('is-busy'); if ($('streak').hidden) say('coinNotice', 'coin.busy');
+  const [r] = await Promise.all([ask('insertCoin'), dropCoin(from)]); $('slot').classList.remove('is-busy'); if (!r.ok) await dropCoin(from, true);
+  $('coinDrop').hidden = true; coin.classList.remove('is-in', 'is-next'); if (r.ok) { void coin.offsetWidth; coin.classList.add('is-next'); }
+  if (r.ok) { audio.play('coin', { late: 1.5 }); balances(); streakView();
+    if (r.ticket) { wanted = 'challenge'; $('unlocked').lastChild.textContent = t('challenge.how', { n: cfg.challenge.score }); $('unlocked').hidden = false; audio.play('badge'); await new Promise(f => setTimeout(f, cfg.challenge.call)); inserting = false; return toSelect(); }
+    inserting = false; onward = setTimeout(() => { if (screen === 'coin' && !inserting) toSelect(); }, wallet.state.coins > 0 ? cfg.challenge.linger : 520);
+  } else { inserting = false; balances(); $('streak').hidden = true; $('coinNotice').hidden = false; say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); }
 }
 $('slot').addEventListener('click', () => { if (inserting) return; wallet.state.credit > 0 ? toSelect() : insert(); });
 {
@@ -129,7 +154,7 @@ $('slot').addEventListener('click', () => { if (inserting) return; wallet.state.
     if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.hypot(dx, dy) > 8) drag.moved = true;
     if (drag.moved) { coin.style.translate = `${dx}px ${dy}px`; slot.classList.toggle('is-over', over(e)); }
   });
-  coin.addEventListener('pointerup', e => { if (!drag) return; const moved = drag.moved, hit = over(e); end(); if (moved) { suppress = true; hit ? insert() : say('coinNotice', 'coin.returned'); } });
+  coin.addEventListener('pointerup', e => { if (!drag) return; const moved = drag.moved, hit = over(e), from = { x: e.clientX - drag.x, y: e.clientY - drag.y }; end(); if (moved) { suppress = true; hit ? insert(from) : say('coinNotice', 'coin.returned'); } });
   coin.addEventListener('pointercancel', () => { if (drag) { suppress = true; end(); say('coinNotice', 'coin.returned'); } });
   coin.addEventListener('click', () => { if (suppress) { suppress = false; return; } insert(); });
 }
@@ -167,7 +192,7 @@ $('prev').addEventListener('click', () => choose(stageAt - 1)); $('next').addEve
 
 // Puts the player at the centre of a loaded stage, walking and turning all round where the stage allows it.
 function enterStage(id) {
-  const area = cfg.stages.find(s => s.id === id).walk; view.useStage(id); dress(); view.setThird(behind(), area, seen); walker.enter(area); turner.range(area ? Infinity : undefined, area ? cfg.walk.pitch : null); turner.set(0); view.stand(0, 0, area ? turner.pitch : null);
+  const area = cfg.stages.find(s => s.id === id).walk; view.useStage(id); view.keepOnly(id); dress(); view.setThird(behind(), area, seen); walker.enter(area); turner.range(area ? Infinity : undefined, area ? cfg.walk.pitch : null); turner.set(0); view.stand(0, 0, area ? turner.pitch : null);
 }
 // Switches the view in the middle of a round. The cat is one more download, made once; the first person stays until it is in.
 let swapping = false;
@@ -178,11 +203,12 @@ async function swapView() {
 }
 // The key names the view it leads to.
 const viewKey = () => { const to = nextView(); $('viewKey').setAttribute('aria-label', t('mode.' + to)); $('viewKey').dataset.to = to; };
+for (const [k, src] of Object.entries(cfg.viewKey)) $('viewKey').style.setProperty('--' + k, `url("${new URL(src, document.baseURI).href}")`);
 $('viewKey').addEventListener('click', () => { swapView(); $('view').focus({ preventScroll: true }); });
 // --- the mouse. Captured: moving it moves the aim and the crosshair stays put. Not captured (refused, or before the first click):
 // the crosshair rides on the cursor and the view turns while it is near a side. Dragging with the right button turns it either way.
 const mouse = (() => {
-  const el = $('view'), c = cfg.crosshair, m = cfg.mouse, s = { x: c.x, y: c.y }; let push = 0, tip = 0, drag = null;
+  const el = $('view'), c = cfg.crosshair, m = cfg.mouse, s = { x: c.x, y: c.y }; let push = 0, tip = 0, drag = null, stay = 0;
   const put = (x, y) => { s.x = x; s.y = y; $('cross').style.left = x * 100 + '%'; $('cross').style.top = y * 100 + '%'; }, held = () => document.pointerLockElement === el;
   let lostAt = -1e9, hand = matchMedia('(pointer: fine)').matches; addEventListener('pointerdown', e => { hand = e.pointerType === 'mouse'; }, true);
   const near = v => Math.sign(v - 0.5) * Math.max(0, Math.abs(v - 0.5) - 0.5 + m.edge) / m.edge;
@@ -193,7 +219,7 @@ const mouse = (() => {
     get justLost() { return performance.now() - lostAt < 400; },
     capture() { if (held() || !hand || !walker.area || !el.requestPointerLock) return; try { const p = el.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* the cursor aims instead */ } },
     release() { push = tip = 0; put(c.x, c.y); if (held()) document.exitPointerLock(); },
-    centre() { push = tip = 0; put(c.x, c.y); }, away() { push = tip = 0; },
+    centre() { push = tip = stay = 0; put(c.x, c.y); }, away() { push = tip = 0; },
     // The crosshair waits where it is during a right-button drag.
     grab(e) { push = tip = 0; drag = held() ? null : { x: e.clientX, y: e.clientY }; }, drop() { drag = null; },
     pull(e) { if (!drag) return; if (!(e.buttons & 2)) { drag = null; return; } turner.look((e.clientX - drag.x) * m.radPerPx, (drag.y - e.clientY) * m.radPerPx); drag = { x: e.clientX, y: e.clientY }; },
@@ -201,7 +227,10 @@ const mouse = (() => {
       if (held()) { const { movementX: x, movementY: y } = e; if (Math.hypot(x, y) < m.jump) turner.look(x * m.radPerPx, -y * m.radPerPx); return; }
       if (drag) return; const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height; put(x, y); push = near(x); tip = near(y);
     },
-    step(dt) { if (push || tip) turner.look(push * m.rate * dt, -tip * m.rate * 0.5 * dt); }
+    // A finger strikes where it touches; the crosshair shows the place, stays for the next tap and goes back to the middle after a while or with a swipe.
+    at(e) { const b = el.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height]; },
+    mark(x, y) { put(x, y); stay = cfg.drag.tap.aim; },
+    step(dt) { if (stay > 0 && (stay -= dt) <= 0) put(c.x, c.y); if (push || tip) turner.look(push * m.rate * dt, -tip * m.rate * 0.5 * dt); }
   });
 })();
 const seat = () => ({ x: walker.x, z: walker.z, yaw: view.yaw });
@@ -241,20 +270,20 @@ function leaveGate() { if (screen !== 'load' || charging) return; visit++; start
 $('gateBack').addEventListener('click', leaveGate); $('gateRetry').addEventListener('click', () => { if (screen === 'load' && now.mode === 'failed') retry(); });
 
 // `unanswered`: the last request to open a round got no reply, so its CREDIT may already be gone; START then asks about that same round.
-let unanswered = false;
+let unanswered = false, hard = false;
 // CREDIT is taken only after the stage is loaded and drawn once behind the gate; the countdown follows.
 function start() {
   if (starting || !view || screen !== 'select') return;
   if (lost) { say('selectNotice', 'view.lost'); return; }
   if (!unanswered && wallet.state.credit < cfg.wallet.creditPerRound) { toCoin(); return; }
-  const id = cfg.stages[stageAt].id;
+  const id = cfg.stages[stageAt].id, mode = modeNow();
   reach(id, async () => {
-    view.warm(); view.update(0.001, 0, true); view.render(); charging = true; gate(); const r = await ask('openRound', id); charging = false; unanswered = r.reason === 'network';
-    const refuse = key => { starting = false; toSelect(); say('selectNotice', key); };
-    if (!r.ok) return refuse(r.reason === 'network' ? 'net.retry' : 'select.failed');
+    view.warm(); view.update(0.001, 0, true); view.render(); charging = true; gate(); const r = await ask('openRound', id, mode); charging = false; unanswered = r.reason === 'network';
+    const refuse = key => { starting = false; toSelect(); $('modes').hidden = true; $('selectNotice').hidden = false; say('selectNotice', key, { n: cfg.challenge.coins }); };
+    if (!r.ok) return refuse(r.reason === 'network' ? 'net.retry' : r.reason === 'no-ticket' ? 'challenge.none' : 'select.failed');
     // A retry after a lost reply answers with the stage the round was opened on.
     if (r.stage && r.stage !== id) { stageAt = cfg.stages.findIndex(s => s.id === r.stage); place(false); charging = true; gate({ id: r.stage, p: 0 }); try { await view.loadStage(r.stage, p => gate({ p })); enterStage(r.stage); } catch (e) { return refuse('net.retry'); } finally { charging = false; } }
-    starting = false; roundId = r.intent; round = createRound(cfg, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
+    starting = false; roundId = r.intent; hard = r.mode === 'challenge'; round = createRound(hard ? challenge(cfg) : cfg, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
     // The results screen and the chest download now, while the round is played.
     art.want('result'); reveal.load(); if (walker.area) view.loadBody().catch(() => {}); viewKey();
     // Under manual control the clock is the caller's, so there is no countdown to wait for.
@@ -266,7 +295,7 @@ $('start').addEventListener('click', start);
 // Right after a quick swipe the browser may drop the click of the next tap, so a finger lifted on START counts by itself. A click that still follows finds the screen already changed.
 $('start').addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || !e.isPrimary || $('start').disabled) return; const b = $('start').getBoundingClientRect(); if (e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom) start(); });
 // The player can already look around; walking and striking wait for the whistle.
-function tally(sound) { const n = String(Math.ceil(count)), el = $('gateCount'); gate({ mode: 'ready' }); if (el.textContent !== n || sound) { el.textContent = n; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; if (sound) audio.play('last'); } }
+function tally(sound) { const n = String(Math.ceil(count)), el = $('gateCount'); gate({ mode: 'ready' }); if (el.textContent !== n || sound) { el.textContent = n; el.dataset.art = 'count-' + n; el.classList.toggle('is-pic', art.has('count-' + n)); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; if (sound) audio.play('count'); } }
 function countdown(dt) { const was = Math.ceil(count); count = Math.max(0, count - dt); view.update(dt, look(dt, [], true), false); if (count <= 0) whistle(); else if (Math.ceil(count) < was) tally(true); }
 function whistle() { count = 0; audio.play('start'); show('play'); hud(); }
 
@@ -322,6 +351,7 @@ function againLabel() {
   $('again').textContent = t(!saved ? 'result.retry' : wallet.state.credit > 0 ? 'result.next' : 'result.coin'); }
 const ratio = () => { $('resultRatio').textContent = t('result.ratio', { n: cfg.round.pointsPerDraw }); }; ratio();
 function finish() {
+  $('resultMode').hidden = !hard; $('resultMode').textContent = t('challenge.tag', { n: cfg.challenge.score });
   turner.cancel(); $('finalScore').textContent = 0; $('rDraws').textContent = $('rCarry').textContent = '–';
   $('rWood').textContent = round.counts.wood; $('rGold').textContent = round.counts.gold; $('rRat').textContent = round.counts.rat;
   points.begin(); view.clear(); $('pops').replaceChildren(); audio.play('end'); show('result'); settle();
@@ -353,14 +383,14 @@ const soundButton = () => { $('btnSound').setAttribute('aria-pressed', audio.on)
 $('soundRow').addEventListener('click', e => { if (!soundKey.contains(e.target)) soundKey.click(); });
 $('btnSound').addEventListener('click', () => { audio.set(!audio.on); soundButton(); if (audio.on && screen !== 'paused') audio.play('tap'); });
 for (const type of ['pointerup', 'keydown']) addEventListener(type, () => { if (screen !== 'paused') audio.unlock(); }, true);
-// Heard exactly when the wobble is seen. A navigation key moves two parts at once and still sounds once.
-addEventListener('animationstart', e => { if (e.animationName === 'mp-jelly') audio.play('jelly'); });
+// Heard exactly when the wobble is seen, and quickened with it.
+addEventListener('animationstart', e => { if (e.animationName === 'mp-jelly') audio.play('jelly', { rate: 1.3 }); });
 addEventListener('click', e => { if (!['ready', 'play', 'paused'].includes(screen) && e.target.closest('.mp-plus,.mp-link,.mp-arrow,.mp-thumb,.mp-main,.mp-back,.mp-nav button,.mp-kinds button,.mp-small,.mp-switch,.mp-row.is-link,.mp-offer,.mp-tierpick,.mp-tourback,.is-credit')) audio.play('tap'); }, true);
 const set = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent = v; };
 function skillButtons() {
   $('skills').replaceChildren(...cfg.skills.map(k => {
     const b = document.createElement('button'), i = document.createElement('i'), s = document.createElement('small'); b.type = 'button'; b.className = 'mp-skill'; b.dataset.skill = k.id;
-    i.dataset.art = 'skill-' + k.id; i.textContent = t('skill.' + k.id); s.textContent = k.cost; const key = document.createElement('em'); key.className = 'mp-key'; key.setAttribute('aria-hidden', 'true'); key.textContent = k.basic ? t('key.click') : cfg.skills.indexOf(k) + 1; b.append(i, s, key); b.setAttribute('aria-label', `${t('skill.' + k.id)}, ${k.cost} MP`);
+    i.dataset.art = 'skill-' + k.id; i.textContent = t('skill.' + k.id); s.textContent = k.cost; const key = document.createElement('em'); key.className = 'mp-key'; key.setAttribute('aria-hidden', 'true'); key.textContent = k.basic ? t('key.click') : cfg.skills.indexOf(k) + 1; const down = document.createElement('i'); down.dataset.art = 'skill-' + k.id + '-pressed'; down.className = 'is-down'; b.append(i, down, s, key); if (k.id === 'flurry') { const more = document.createElement('strong'); more.id = 'flurryMore'; more.className = 'mp-more'; b.append(more); } b.setAttribute('aria-label', `${t('skill.' + k.id)}, ${k.cost} MP`);
     // The basic attack answers on touch, and the same finger still turns the view.
     if (k.basic) {
       b.addEventListener('pointerdown', e => { if (e.button !== 0) return; if (e.pointerType !== 'mouse' && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, $('view').clientWidth, e.pointerType === 'touch')) b.setPointerCapture(e.pointerId); cast(k.id); });
@@ -370,76 +400,81 @@ function skillButtons() {
     b.addEventListener('click', e => { if (!k.basic || !e.detail) cast(k.id); $('view').focus({ preventScroll: true }); }); return b;
   }));
 }
-// Both pictures or nothing: without the mask the lines would cross the cat.
-async function speedLines() {
-  const el = $('speed');
-  try {
-    await Promise.all(['lines', 'mask'].map(async k => { const img = new Image(); img.src = cfg.speed[k]; await img.decode(); el.style.setProperty('--speed-' + k, `url("${img.src}")`); }));
-    el.hidden = false;
-  } catch (e) { console.warn('Meow Palm: speed lines failed', e); }
-}
 // The frames of the stage being played; until they are in, or without them, the plain ones show.
 async function dress() {
-  const id = cfg.stages[stageAt].id, [top, bottom, gold] = await Promise.all([art.picture('rail-top-' + id), art.picture('rail-bottom-' + id), art.picture('skill-flurry')]), el = $('hud');
+  const id = cfg.stages[stageAt].id, [top, bottom, face] = await Promise.all(['top', 'bottom', 'face'].map(k => art.picture(`rail-${k}-${id}`))), el = $('hud');
   if (cfg.stages[stageAt].id !== id) return; if (!top || !bottom) { delete el.dataset.court; return; }
-  el.dataset.court = id; for (const [k, img] of [['top', top], ['bottom', bottom], ['flurry', gold]]) el.style.setProperty('--rail-' + k, img ? `url("${img.src}")` : 'none');
+  el.dataset.court = id; for (const [k, img] of [['top', top], ['bottom', bottom], ['face', face]]) el.style.setProperty('--rail-' + k, img ? `url("${img.src}")` : 'none');
 }
 function hud() {
   $('score').toggleAttribute('data-long', round.score >= 1000); if (round.combo >= 10) $('combo').dataset.long = round.combo >= 100 ? 3 : ''; else delete $('combo').dataset.long;
   const left = Math.max(0, Math.ceil(cfg.round.seconds - round.played() - 1e-6));
   set($('score'), round.score); set($('time'), `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`); set($('combo'), round.combo);
   $('hudCombo').classList.toggle('is-off', round.combo < 2); $('hudTime').classList.toggle('is-last', left <= 10); $('hudTime').classList.toggle('is-held', round.bonus > 0);
+  $('modeTag').hidden = !hard || round.bonus > 0; if (hard) set($('modeTag'), t('challenge.tag', { n: cfg.challenge.score }));
   $('bonus').hidden = !round.bonus; if (round.bonus) { set($('bonusLeft'), Math.ceil(round.bonus - 1e-6)); $('bonusFill').style.transform = `scaleX(${round.bonus / cfg.bonus.seconds})`; }
-  const mp = Math.floor(round.mp + 1e-6); $('mpFill').style.transform = `scaleX(${round.mp / cfg.mp.max})`; set($('mpText'), `MP ${mp}/${cfg.mp.max}`); $('mpBar').setAttribute('aria-valuenow', mp);
+  const mp = Math.floor(round.mp + 1e-6); $('mpFill').style.transform = `scaleX(${round.mp / cfg.mp.max})`; const more = round.worth(); set($('mpText'), more.mp > 1 ? `MP ×${more.mp}` : `MP ${mp}/${cfg.mp.max}`); $('mpBar').classList.toggle('is-more', more.mp > 1); set($('flurryMore'), more.flurry ? `+${more.flurry}s` : ''); $('mpBar').setAttribute('aria-valuenow', mp);
   [...$('skills').children].forEach((b, i) => { const k = cfg.skills[i], rest = k.cooldown ? round.wait(k.id) / k.cooldown : 0; b.disabled = !k.basic && (round.mp < k.cost || round.freeze > 0 || rest > 0); b.style.setProperty('--rest', rest.toFixed(3)); });
   const half = Math.atan(Math.tan(cfg.camera.fov * Math.PI / 360) * view.camera.aspect) * 180 / Math.PI, off = round.targets.map(x => seenFrom(seat(), locate(x, cfg)).yaw);
   $('edgeL').hidden = !off.some(d => d < -half); $('edgeR').hidden = !off.some(d => d > half);
 }
-// With the authored hits the crack is followed by a quiet late echo.
+// The hit of the giants' duel in Endless War, and under it the crate that breaks.
 function crack(kind) {
   if (kind === 'rat') return audio.play('rat'); const gold = kind === 'gold';
-  if (!view.impact) { audio.play('wood', { rate: gold ? 1.15 : 1 }); if (gold) audio.play('gold'); return; }
-  audio.play('impact', { gain: gold ? 0.88 : 0.72, rate: gold ? 0.88 : 1.05 }); audio.play(gold ? 'chisel' : 'crack', { delay: 0.046 });
-  audio.play('wood', { rate: gold ? 0.73 : 1, gain: gold ? 0.66 : 0.94 }); if (gold) audio.play('gold', { delay: 0.022 });
-  audio.play(gold ? 'goldTail' : 'woodTail', { delay: gold ? 0.23 : 0.185, rate: gold ? 1.63 : 1.78, gain: 0.19 });
+  audio.play('duelHit', { gain: 1.45 }); audio.play('wood', { rate: gold ? 0.86 : 1, gain: gold ? 0.8 : 1 });
+  if (gold) { audio.play('chisel', { delay: 0.046 }); audio.play('gold', { delay: 0.022 }); }
 }
-const points = createPoints($('pops'));
+const points = createPoints($('pops')), buzz = createBuzz(cfg.buzz, () => document.querySelectorAll('#view,.mp-hits,.mp-moves,#hud'), calm);
 function onHit(e) {
   const at = view.hit(e.target, e.kind); if (!at) return;
+  // The blows of the flurry carry the hit sound themselves.
   if (view.moves?.active === 'flurry') {
-    if (e.kind === 'gold') audio.play('gold', { gain: .42 });
-  } else crack(e.kind);
+    if (e.kind === 'gold') audio.play('gold', { gain: .42 }); if (e.kind !== 'rat') audio.play('wood', { gain: 0.55 });
+  } else if (!e.item) crack(e.kind);
+  if (e.item) { audio.play(e.item.sound[0], { rate: e.item.sound[1] }); if (e.seconds) { tickAt = 10; e.note = t('pop.time', { n: e.seconds }); } else if (e.item.mp) e.note = `+${e.item.mp} MP`; }
   const p = view.project(at);
   points.hit(e, p, round.freeze > 0);
-  if (e.kind !== 'rat') view.bump(e.kind);
+  view.bump(e.points < 0 ? 'rat' : e.kind); if (e.points < 0) buzz();
 }
 // One energy palm at a point of the picture: the crosshair in play, any point for tests.
 function hitAt(x, y) {
   if (screen !== 'play' || round.freeze > 0 || (lastStrike >= 0 && round.t - lastStrike < cfg.strike.cooldown)) return null;
   const p = view.aim(x, y, cfg.crosshair.assist, cfg.strike.range), claim = p.id && !p.short && round.strike(p.id, p.part, seat()); lastStrike = round.t;
-  if (p.short) tooFar(p);
-  view.strike(p.rayPoint || p.point, claim ? claim.at - round.t : cfg.strike.contact.far); audio.play('wave', { rate: 1.45, gain: 0.5 }); return { ...p, claimed: !!claim };
+  if (p.short) tooFar(p); else if (!claim) round.miss();
+  view.strike(p.rayPoint || p.point, claim ? claim.at - round.t : cfg.strike.contact.near + cfg.strike.beyond * p.point.distanceTo(view.camera.position)); audio.play('wave', { rate: 1.45, gain: 0.5 }); return { ...p, claimed: !!claim };
 }
 const fire = () => hitAt(mouse.x, mouse.y);
+// A tap during the short pause between two palms is kept and struck as soon as the paw is ready.
+let kept = null;
+// The crosshair moves with the palm that leaves for it, so it never marks a place nothing flies to.
+function tapFire(e) { const at = mouse.at(e); if (screen === 'play' && round.freeze <= 0 && lastStrike >= 0 && round.t - lastStrike < cfg.strike.cooldown) kept = at; else { mouse.mark(...at); fire(); } }
 // The crosshair tells what a shot would hit right now.
 let aimedAt = 0, farAt = -9;
 function sight() { if (clock < aimedAt && clock > aimedAt - 1) return; aimedAt = clock + 0.08; const p = view.aim(mouse.x, mouse.y, cfg.crosshair.assist, cfg.strike.range); $('cross').dataset.on = p.id && !p.short ? p.part : ''; }
 function tooFar(p) { if (clock - farAt < 0.7 && clock >= farAt) return; farAt = clock; const el = document.createElement('span'); el.className = 'mp-pop is-far'; el.textContent = t('hud.far', { n: Math.max(0.1, p.short).toFixed(1) }); $('pops').append(el); setTimeout(() => el.remove(), 720); }
-function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id === id).basic) return fire(); const r = round.skill(id, seat()); if (r) { points.begin(); view.cast(id, r.band, r.hits); audio.play(id); if (id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); hud(); } }
+function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id === id).basic) return fire(); const r = round.skill(id, seat()); if (r) { points.begin(); view.cast(id, r.band, r.hits, r.seconds); audio.play(id); if (id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); hud(); } }
 {
   const el = $('view'), live = () => screen === 'play' || screen === 'ready';
   el.addEventListener('pointerdown', e => {
     if (!live()) return;
     if (e.pointerType === 'mouse') return;
-    mouse.centre(); if (e.button === 0 && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) el.setPointerCapture(e.pointerId);
+    if (e.button !== 0) return;
+    // The first finger on an empty screen: whatever is still held lost its end, so it must not block this one.
+    if (e.isPrimary) turner.cancel();
+    // A second finger strikes at once while the first one turns the view.
+    if (turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) { try { el.setPointerCapture(e.pointerId); } catch (err) { /* already lifted */ } } else tapFire(e);
   });
   // Mouse buttons come from mousedown: pointerdown is silent for a second button while the first is held.
   el.addEventListener('mousedown', e => { if (!live() || !mouse.hand) return; if (e.button === 0) { mouse.over(e); mouse.capture(); fire(); } else if (e.button === 2) mouse.grab(e); });
   addEventListener('mousemove', e => { if (live()) mouse.pull(e); }); addEventListener('mouseup', e => { if (e.button === 2) mouse.drop(); }); addEventListener('contextmenu', e => { if (live()) e.preventDefault(); });
-  el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp); else if (live()) mouse.over(e); });
+  el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') { turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp); if (turner.swiping && turner.active === e.pointerId) mouse.centre(); } else if (live()) mouse.over(e); });
   el.addEventListener('pointerleave', () => mouse.away());
-  el.addEventListener('pointerup', e => { if (turner.up(e.pointerId, e.timeStamp)) fire(); });
-  el.addEventListener('pointercancel', () => turner.cancel());
+  el.addEventListener('pointerup', e => { if (turner.up(e.pointerId, e.timeStamp)) tapFire(e); });
+  el.addEventListener('pointercancel', e => { if (turner.active === e.pointerId) turner.cancel(); });
+  // iOS may take a swipe for its own (page, selection, back) and cancel it; claiming the touch keeps it with the game.
+  for (const type of ['touchstart', 'touchmove']) el.addEventListener(type, e => { if (live() && e.cancelable) e.preventDefault(); }, { passive: false });
+  // An end that arrives elsewhere still ends the gesture.
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, e => { if (e.target !== el && turner.active === e.pointerId) turner.cancel(); }, true);
   el.addEventListener('lostpointercapture', e => { if (turner.active === e.pointerId) turner.cancel(); });
   addEventListener('keydown', e => {
     if (e.key === 'Escape') { if (mouse.justLost) return; if (screen === 'vault') vault.escape(); else if (screen === 'menu') menu.back(); else if (screen === 'load') leaveGate(); else if (screen !== 'paused') pause(); else if (leaving && !ending) { leaving = false; quitView(); } else resume(); return; }
@@ -465,27 +500,29 @@ function step(dt) {
   view.update(dt, angle, frozen);
   for (const e of round.tick(dt, seat())) { if (e.type === 'spawn') view.spawn(e.target); else if (e.type === 'leave') view.leave(e.target.id); else if (e.type === 'hit') onHit(e); else if (e.type === 'bonus' && e.on) bonusOpens(); }
   clock += dt; const left = Math.ceil(cfg.round.seconds - round.played()); if (left <= tickAt && left > 0 && !round.bonus) { tickAt = left - 1; audio.play('last'); }
-  hud(); sight(); if (round.over) finish();
+  if (kept && round.t - lastStrike >= cfg.strike.cooldown) { const [x, y] = kept; kept = null; mouse.mark(x, y); hitAt(x, y); }
+  hud(); sight(); if (round.over) { kept = null; finish(); }
 }
 let pace = 0, paced = 0;
 function frame(now) {
   requestAnimationFrame(frame); const gap = Math.max(0, now - last), dt = Math.min(0.1, gap / 1000); last = now;
   // A long gap is a pause or a hidden tab, not a slow picture.
-  if (gap < 250 && !manual && ['play', 'ready'].includes(screen)) { pace += gap; if (++paced >= cfg.quality.frames) { if (pace / paced > cfg.quality.slow && view) view.coarser(); pace = paced = 0; } }
+  // A picture far too slow is not watched for the whole count: it loses detail at once and more of it.
+  if (gap < 250 && !manual && ['play', 'ready'].includes(screen)) { pace += gap; const crawl = ++paced >= cfg.quality.frames / 4 && pace / paced > cfg.quality.slow * 1.6; if (crawl || paced >= cfg.quality.frames) { if (pace / paced > cfg.quality.slow && view) view.coarser(crawl ? 2 : 1); pace = paced = 0; } }
   if (manual || !view || document.hidden || lost) return;
   // Menus cover the canvas, so nothing is drawn there; a paused round keeps its last picture.
   if (screen === 'play' || screen === 'ready') { step(dt); view.render(); } else if (dirty && screen === 'paused') { view.render(); dirty = false; }
 }
 function resize() { if (!view) return; const el = $('stage'); view.resize(el.clientWidth, el.clientHeight); dirty = true; if (['ready', 'play', 'paused'].includes(screen)) view.render(); }
 
-document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); menu.tabs('home'); menu.refresh(); vault.refresh(); quitView(); viewKey(); soundButton(); ratio(); gate(); balances(); place(false); againLabel(); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (prize && prize.haul && !notes.drawNotice) tellHaul(); if (round && view) hud(); });
+document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); menu.tabs('home'); menu.refresh(); vault.refresh(); quitView(); viewKey(); soundButton(); ratio(); gate(); balances(); if (screen === 'coin') streakView(); if (screen === 'select') modesView(); place(false); againLabel(); if (hard) $('resultMode').textContent = t('challenge.tag', { n: cfg.challenge.score }); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (prize && prize.haul && !notes.drawNotice) tellHaul(); if (round && view) hud(); });
 // Deterministic control for tests and camera captures; never exposed without ?dev=1.
 if (dev) window.MeowPalm = {
   cfg, ledger, wallet, sim, menu, vault, reveal, calm, turner, walker, audio, art, heard, get clock() { return clock; }, get view() { return view; }, get round() { return round; }, get screen() { return screen; }, get count() { return count; }, get stage() { return cfg.stages[stageAt].id; },
   manual(on) { manual = on; }, seed(n) { seed = n; }, step(dt) { step(dt); view.render(); }, hitAt, fire, get seen() { return seen; }, set seen(v) { seen = v; }, cast, choose
 };
 
-apply(); toCoin(); const pictures = art.refresh(); pictures.then(() => art.has('keyart') && speedLines());
+apply(); toCoin(); const pictures = art.refresh();
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
   view = await createScene(canvas, cfg, { calm, still: () => chosen === '1', onJab: heavy => audio.play('duelHit', { gain: heavy ? 1.18 : 1 }) });

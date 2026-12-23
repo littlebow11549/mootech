@@ -1,0 +1,56 @@
+{
+  "lang": "zh-Hant",
+  "screen": "result",
+  "vals": [
+    "450",
+    "1",
+    "0",
+    "0",
+    "4",
+    "50"
+  ],
+  "loaded": [
+    [
+      "tally-count",
+      true
+    ],
+    [
+      "tally-draws",
+      true
+    ],
+    [
+      "tally-carry",
+      true
+    ],
+    [
+      "result-full",
+      true
+    ],
+    [
+      "count-rat",
+      true
+    ]
+  ],
+  "homeBg": "url(\"http://127.0.0.1:8192/event/20261223_meow_palm/assets/images/ui/meow_palm_IMG001_keyart.webp\")",
+  "buttons": [
+    [
+      "toDraw",
+      true
+    ],
+    [
+      "again",
+      true
+    ],
+    [
+      "toHome",
+      true
+    ]
+  ],
+  "safeHome": {
+    "linkBottom": 731,
+    "deckBottom": 772,
+    "gap": 41
+  },
+  "errs": [],
+  "bad": []
+}

@@ -7,10 +7,12 @@ export function createTurner(d, calm = () => false) {
     // limit: radians either way, Infinity to turn all round. pitch: { min, max, start, perWidth } in degrees, or null to keep it level.
     range(limit = d.limit, pitch = null) { s.limit = limit; tilt = pitch; s.pitch = pitch ? pitch.start : 0; },
     tiltBy(deg) { if (tilt) s.pitch = clamp(s.pitch + deg, tilt.min, tilt.max); },
+    // Past what a tap may slide: this finger is turning the view.
+    get swiping() { return !!(g && g.drag && g.far > (g.short ? g.short.px : 0)); },
     get dragging() { return !!(g && g.drag); }, get active() { return g ? g.id : null; },
-    down(id, x, y, at, width, touch) { if (g) return false; g = { id, x, y, last: x, lastY: y, at, width, v: 0, drag: false, px: touch ? d.touchPx : d.mousePx }; return true; },
+    down(id, x, y, at, width, touch) { if (g) return false; g = { id, x, y, last: x, lastY: y, at, since: at, far: 0, short: touch && d.tap, width, v: 0, drag: false, px: touch ? d.touchPx : d.mousePx }; return true; },
     move(id, x, y, at) {
-      if (!g || g.id !== id) return;
+      if (!g || g.id !== id) return; g.far = Math.max(g.far, Math.hypot(x - g.x, y - g.y));
       if (!g.drag) { if (Math.hypot(x - g.x, y - g.y) < g.px) return; g.drag = true; s.goal = s.angle; }
       // Steps between neighbouring events keep the finger anchored after reversing at a turn limit.
       const delta = (x - g.last) * d.radPerWidth / g.width, ms = Math.max(4, at - g.at);
@@ -22,7 +24,7 @@ export function createTurner(d, calm = () => false) {
       if (!g || g.id !== id) return false;
       const was = g; g = null;
       if (was.drag && !calm()) s.goal = clamp(s.goal + was.v * d.coast * Math.exp(-Math.max(0, at - was.at) / d.coastDecayMs), -s.limit, s.limit);
-      return !was.drag;
+      return !was.drag || !!was.short && was.far <= was.short.px && at - was.since <= was.short.ms;
     },
     cancel() { if (g && g.drag) s.goal = s.angle; g = null; },
     // A captured mouse: no smoothing, so the aim is where the hand is. Radians, right and up positive.

@@ -3,6 +3,17 @@
 
 # cms_system — Codex／Claude 交接
 
+[SRC048 三件好道具細緻貼圖版](event/20261223_meow_palm/source/3d/meow_palm_SRC048_items/README.md)　使用者 21:48 指示先交；時間／MP／加分三件 2464／1324／888面、512 PBR 貼圖，三場局部驗證已完成，已接入遊戲，實體手機驗收待辦。
+
+[SRC044 載入與視角鍵修正](event/20261223_meow_palm/source/images/meow_palm_SRC044_loading-view/README.md)　使用者確認無大框／無紅牌載入和深藍雙態視角鍵；已套入本架構分支 main.css，待 Claude 發布時更新 build，三場四語、回選關／失敗重試／三視角重驗，正常正式站及手機仍待驗；本次未推 main。
+
+[SRC043 視角切換 ICON 修正](event/20261223_meow_palm/source/images/meow_palm_SRC043_viewkey/README.md)　重新設計光學鏡頭與第一人稱準心，保留金屬圓框與三視角。架構本機 trial=43；未發布。
+
+[第37批精修 R2](event/20261223_meow_palm/docs/CABINET_37_R2.md)　候選倒數精修與三場/四語試接、有聲實戰、V10/流星待接；未發布。
+
+[第 37 批補件](event/20261223_meow_palm/docs/CABINET_37.md)　SRC037、038、039、041。機台、商城、戰鬥框、招式按鈕、踢腿腳模、低面模型與倒數音。架構分支本機 trial=37，未發布。
+
+
 [SRC036 第 29 次盤點](event/20261223_meow_palm/docs/FIELD_36.md)　本機 trial=36 接入喵喵 V10、三場環境與載入圖，附有聲實戰、雙指測試和六槽缺圖表。舊試玩 32～35 已撤，待真機與使用者驗收，未發布。
 
 

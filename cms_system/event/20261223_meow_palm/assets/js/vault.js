@@ -1,4 +1,4 @@
-// Badge vault: the collection on its shelf, one badge for CREDIT, or whole sets for a reward.
+// Badge vault: the collection on its shelf, one badge or all of them for CREDIT, or whole sets for a reward.
 // home -> review -> wait -> show -> done; error while the answer is unknown, used after a definite no.
 // Nothing is shown as traded before the wallet confirms it, and an unanswered trade stays open: the next try asks about the same one.
 import { t } from './i18n.js';
@@ -8,12 +8,13 @@ import { runShow } from './trade-show.js';
 const TIERS = ['gold', 'silver', 'bronze'];
 export function createVault({ cfg, wallet, ask, art, audio, calm, onBalance, leave }) {
   const $ = id => document.getElementById(id), root = $('vault'), body = $('vaultBody');
-  const idle = () => ({ mode: 'home', tier: null, reward: null, id: null, before: 0, after: 0, done: null, direct: false });
+  const idle = () => ({ mode: 'home', tier: null, reward: null, id: null, all: null, before: 0, after: 0, done: null, direct: false });
   let deal = idle(), opened = false, fresh = null, skip = null, stage = null;
   const kept = tier => wallet.state.badges.filter(b => b.tier === tier && b.state === 'kept');
   const sets = () => Math.min(...TIERS.map(k => Math.floor(kept(k).length / cfg.rewards.perTier)));
   const face = name => h('i', { className: 'mp-emblem', 'data-tier': name.startsWith('badge-') ? name.slice(6) : 'empty', 'data-art': name, 'aria-hidden': 'true' });
-  const goal = () => deal.reward ? 'reward-' + deal.reward.id : 'badge-' + deal.tier, worth = () => cfg.draw.credit[deal.tier];
+  const goal = () => deal.reward ? 'reward-' + deal.reward.id : 'badge-' + deal.tier, value = list => list.reduce((n, b) => n + cfg.draw.credit[b.tier], 0), worth = () => deal.all ? value(deal.all) : cfg.draw.credit[deal.tier];
+  const everything = () => TIERS.flatMap(kept);
   const act = (id, key, on, quiet) => { const b = h('button', { type: 'button', className: 'mp-main' + (quiet ? ' is-quiet' : ''), 'data-art': quiet ? 'button-quiet' : 'button', on }, t(key)); b.id = id; return b; };
   const credit = n => { $('vaultCredit').textContent = String(n).padStart(2, '0'); };
   const units = n => t(n === 1 ? 'vault.unit1' : 'vault.unit');
@@ -31,8 +32,8 @@ export function createVault({ cfg, wallet, ask, art, audio, calm, onBalance, lea
   }
   // What leaves the collection, and what comes back for it.
   function terms() {
-    const { reward, tier, before } = deal;
-    return [h('h3', {}, t('vault.review')), h('div', { className: 'mp-take' }, (reward ? TIERS : [tier]).map(k => h('div', {}, face('badge-' + k), h('strong', {}, `${t('tier.' + k)} × ${reward ? reward.sets * cfg.rewards.perTier : 1}`)))), h('span', { className: 'mp-down', 'aria-hidden': 'true' }),
+    const { reward, tier, before, all } = deal, many = k => reward ? reward.sets * cfg.rewards.perTier : all ? all.filter(b => b.tier === k).length : 1;
+    return [h('h3', {}, t('vault.review')), h('div', { className: 'mp-take' }, (reward ? TIERS : all ? TIERS.filter(many) : [tier]).map(k => h('div', {}, face('badge-' + k), h('strong', {}, `${t('tier.' + k)} × ${many(k)}`)))), h('span', { className: 'mp-down', 'aria-hidden': 'true' }),
       reward ? face(goal()) : h('b', { className: 'mp-gain' }, `+${worth()} CREDIT`), h('strong', { className: 'mp-change' }, reward ? t('reward.' + reward.id) : `${before} → ${before + worth()}`), h('p', {}, t('vault.spent'))];
   }
   // The film plays on this canvas and its last frame stays as the receipt picture, so it is kept across renders.
@@ -47,14 +48,14 @@ export function createVault({ cfg, wallet, ask, art, audio, calm, onBalance, lea
     credit(['review', 'wait', 'error', 'show'].includes(mode) ? before : mode === 'done' && !deal.reward ? after : wallet.state.credit);
     $('vaultNote').textContent = wallet.simulated ? t(cfg.rewards.sample ? 'vault.sample' : 'records.sample') : ''; $('vaultNote').hidden = !wallet.simulated; $('vaultStage').hidden = !scene;
     body.replaceChildren(...(!scene ? home() : [h('div', { className: 'mp-trade', 'data-mode': mode }, ...(mode === 'review' ? terms() : mode === 'show' || mode === 'done' ? film() : [h('h3', { role: 'status' }, t({ wait: 'vault.working', error: 'vault.unsure', used: 'vault.used' }[mode])), face(goal())]))]));
-    $('vaultActs').replaceChildren(...{ home: () => [act('vaultClose', 'nav.back', back)], review: () => [act('vaultCancel', 'common.cancel', back, true), act('vaultConfirm', 'common.confirm', confirm)], wait: () => [], error: () => [act('vaultLeave', 'nav.back', out, true), act('vaultConfirm', 'vault.retry', confirm)],
+    $('vaultActs').replaceChildren(...{ home: () => { const all = everything(); if (all.length < 2) return [act('vaultClose', 'nav.back', back)]; const b = act('vaultAll', 'vault.all', () => review({ all, tier: all[0].tier })); b.textContent = t('vault.all', { n: value(all) }); return [act('vaultClose', 'nav.back', back, true), b]; }, review: () => [act('vaultCancel', 'common.cancel', back, true), act('vaultConfirm', 'common.confirm', confirm)], wait: () => [], error: () => [act('vaultLeave', 'nav.back', out, true), act('vaultConfirm', 'vault.retry', confirm)],
       used: () => [act('vaultEnd', 'nav.back', back)], show: () => [act('vaultSkip', 'draw.skip', () => skip && skip(), true)], done: () => [act('vaultEnd', 'draw.done', back)] }[mode]());
   }
   const turn = (mode, more) => { Object.assign(deal, more, { mode }); render(); body.scrollTop = 0; $('vaultTitle').focus({ preventScroll: true }); };
   const review = more => { fresh = null; turn('review', { ...idle(), before: wallet.state.credit, ...more }); };
   async function confirm() {
     if (deal.mode !== 'review' && deal.mode !== 'error') return; const mine = deal; turn('wait');
-    const r = await (mine.reward ? ask('claim', mine.reward.id) : ask('redeem', mine.id));
+    const r = await (mine.reward ? ask('claim', mine.reward.id) : mine.all ? ask('redeemAll', mine.all.map(b => b.id)) : ask('redeem', mine.id));
     if (!r.ok) { onBalance(); if (r.reason === 'network') return turn('error'); if (mine.done) mine.done(r); return turn('used'); }
     onBalance(); if (mine.done) mine.done(r); turn('show', mine.reward ? { after: mine.before } : { before: r.before, after: r.after });
     const names = mine.reward ? TIERS.map(k => 'badge-' + k).concat(goal()) : [goal()], late = new Promise(f => setTimeout(f, 4000, []));

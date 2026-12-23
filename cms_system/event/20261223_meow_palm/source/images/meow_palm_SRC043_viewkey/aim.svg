@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="25" y1="8" x2="74" y2="89" gradientUnits="userSpaceOnUse"><stop stop-color="#fff6d8"/><stop offset=".23" stop-color="#ffe2a0"/><stop offset=".48" stop-color="#a46a30"/><stop offset=".69" stop-color="#ffe7ad"/><stop offset="1" stop-color="#a34a22"/></linearGradient>
+    <radialGradient id="glass" cx=".36" cy=".23" r=".86"><stop stop-color="#48c7e7"/><stop offset=".38" stop-color="#165687"/><stop offset="1" stop-color="#071729"/></radialGradient>
+  </defs>
+  <circle cx="48" cy="48" r="32.5" fill="#190f1c" stroke="#381622" stroke-width="5"/>
+  <circle cx="48" cy="48" r="30" fill="url(#gold)" stroke="#a45930" stroke-width="1.6"/>
+  <circle cx="48" cy="48" r="25" fill="url(#glass)" stroke="#132741" stroke-width="3"/>
+  <path d="M48 9V31M48 65v22M9 48h22m34 0h22" stroke="#361321" stroke-width="12" stroke-linecap="round"/>
+  <path d="M48 9V31M48 65v22M9 48h22m34 0h22" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M48 10v17M10 48h17" stroke="#fff7d9" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="48" cy="48" r="11.5" stroke="#84edff" stroke-width="3"/>
+  <circle cx="48" cy="48" r="4.8" fill="#e9fcff"/>
+  <path d="M31 35a21 21 0 0 1 17-9" stroke="#f0ffff" opacity=".55" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
