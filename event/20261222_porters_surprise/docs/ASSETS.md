@@ -119,3 +119,7 @@
 
 | 槽位 | 所屬素材 |
 |---|---|
+
+
+## SRC001 波特掌肉球與叫聲對嘴
+CODE007：assets/js/porter-details.js 真實 SkinnedMesh 四掌肉球及 SFX001 音量包絡；原 3D019–028 分片、SFX001 及既有 rig 不動。來源、測試及預覽見 source/3d/porters_surprise_SRC001_paw_bark/。

@@ -1,0 +1,38 @@
+--- porter-lips/index-candidate.html	2026-12-23 23:12:23.774445801 +0800
++++ porter-lips/runtime/event/20261222_porters_surprise/index.html	2026-12-23 23:12:36.166272443 +0800
+@@ -3026,6 +3026,7 @@
+   // Follow the original recording, not a guessed animation delay.
+   if(barkVoice&&ac)out.jaw=barkOpening((ac.currentTime-barkVoice.start)*barkVoice.rate);
+   else if(!live&&answer>0)out.jaw=barkOpening(answer-.38);
++  if(window.__porterQAOverride!==undefined)out.jaw=window.__porterQAOverride;
+   if(reduced.matches)return out;
+   if(answer){
+    // Ticklish shiver, squint, face camera, bark and recoil.
+@@ -3105,7 +3106,7 @@
+   }
+   return out
+  }
+- return {frame,gesture,tickle,resetReply,beginDraw,get greeting(){return answer},get idleIndex(){return cycle},get prizeIndex(){return variant}}
++ return {frame,gesture,tickle,resetReply,beginDraw,qaReply(t){answer=t},get greeting(){return answer},get idleIndex(){return cycle},get prizeIndex(){return variant}}
+ }
+ // The disc is clear of the raised flower beds. All distances use garden world units.
+ function createJourney(){
+@@ -3588,7 +3589,17 @@
+ window.addEventListener('resize',fit);
+ await panel.load();$('progress').value=100;panel.show(false);$('#showRig').hidden=true;
+ mode='idle';fit();
+-// TEST_HOOK
++// TEST_HOOK local only
++window.__porterQA={
++ get jaw(){return journey.expressions.gesture().jaw},
++ get barkTime(){return barkVoice&&ac?(ac.currentTime-barkVoice.start)*barkVoice.rate:null},
++ get greeting(){return journey.expressions.greeting},
++ get pads(){let out=[];for(const root of [scene,water])root.traverse(o=>{if(o.name==='Porter_20_paw_pads')out.push({vertices:o.geometry.attributes.position.count,isSkinned:o.isSkinnedMesh,skin:o.skeleton.bones.length})});return out},
++ get mode(){return mode},get audio(){return {state:ac?.state,live}},
++ freeze(){active=false},
++ advance(){journey.expressions.frame(.4)},
++ pose(reply,jaw){journey.expressions.qaReply(reply);window.__porterQAOverride=jaw;paint(timeline,waterTime)},
++};
+ requestAnimationFrame(tick);
+ 
+ }catch(error){console.error(error);mode='error';render();$('progress').hidden=true;
