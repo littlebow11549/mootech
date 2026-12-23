@@ -1,6 +1,8 @@
 import * as THREE from './vendor/three-gltf.min.js';
 import { createCharacter } from './character.js';
 import { locate } from './state.js';
+import { ambience } from './ambience.js';
+import { createImpact } from './impact.js';
 import { polar, kit, GEO, buildGreybox, loadModel } from './stages.js';
 const RAD = Math.PI / 180, { box, cyl, cone, ball } = GEO;
 const ease = x => 1 - Math.pow(1 - x, 3), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -31,6 +33,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     const def = cfg.stages.find(s => s.id === id), s = def.glb ? await loadModel(def.glb, cfg.load, onProgress) : buildGreybox(id, color);
     s.root.visible = false; scene.add(s.root); s.root.updateMatrixWorld(true);
     if (s.clips && s.clips.length) { s.mixer = new THREE.AnimationMixer(s.root); s.clips.forEach(k => s.mixer.clipAction(k).play()); }
+    if (def.ambience && def.glb) s.air = ambience(s.root, id);
     return stages[id] = s;
   }
   const loadProps = () => Promise.all(Object.entries(cfg.props).filter(([, url]) => url).map(async ([k, url]) => { try { props[k] = (await loadModel(url, cfg.load)).root; } catch (e) { console.warn('Meow Palm: ' + k + ' model failed, using the stand-in', e); } }));
@@ -79,12 +82,13 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     const b = cfg.bands[target.band], g = new THREE.Group(), x = { g, target, size: b.size, base: spot(target), areas: [], age: 0, leaving: -1, spin: (target.id % 2 ? 1 : -1) * 0.3 };
     crate(g, target.kind); const k = grow(b.size, b.r); area(x, g, 'box', [0, 0, 0], [k, k, 1]); x.k = k;
     if (target.rider) { x.rat = mouse(); x.rat.position.y = 0.5; g.add(x.rat); area(x, x.rat, 'rat', [0, 0.22, 0], [0.56 * Math.max(1, k * 0.9), 0.5, 0.4]); }
-    g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
+    if (impact) x.shadow = impact.shade(x.base); g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
   }
   const drop = (x, list) => list.forEach(a => { hitAreas.splice(hitAreas.indexOf(a), 1); x.areas.splice(x.areas.indexOf(a), 1); });
-  function remove(id) { const x = live.get(id); if (x) { scene.remove(x.g); drop(x, x.areas.slice()); live.delete(id); } }
+  function remove(id) { const x = live.get(id); if (x) { scene.remove(x.g); if (x.shadow) scene.remove(x.shadow); drop(x, x.areas.slice()); live.delete(id); } }
   const toss = (m, v, life) => bits.push({ m, v, life, s: m.scale.clone() });
   function flee(x) {
+    if (impact) return impact.flee(x);
     const at = x.rat.getWorldPosition(new THREE.Vector3()), m = x.rat; drop(x, x.areas.filter(a => a.userData.part === 'rat'));
     x.g.remove(m); m.position.copy(at); m.scale.setScalar(x.size); scene.add(m); x.rat = null; toss(m, new THREE.Vector3(1.6, 3, -0.5), 0.8);
   }
@@ -92,6 +96,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     const x = live.get(target.id); if (!x) return null;
     if (kind === 'rat') { const p = x.rat.getWorldPosition(new THREE.Vector3()); flee(x); return p; }
     const at = x.g.position.clone(); if (x.rat) flee(x); remove(target.id);
+    if (impact) { impact.smash(x, kind, at); return at; }
     const n = calm() ? 4 : 14;
     for (let i = 0; i < n; i++) {
       const a = i / n * Math.PI * 2, m = add(scene, box, i % 3 ? target.kind : target.kind + '-dark', [at.x + Math.cos(a) * 0.2, at.y + Math.sin(a) * 0.2, at.z], [0.34 * x.size, 0.08 * x.size, 0.13 * x.size], [a, a * 2, a]);
@@ -178,17 +183,20 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     const shake = calm() ? 0 : trauma * trauma * 0.02;
     camera.rotation.set(pitch * RAD + Math.sin(clock * 51) * shake, -yaw + Math.sin(clock * 37) * shake * 0.6, 0); camera.updateMatrixWorld();
     if (stage && stage.mixer && !calm()) stage.mixer.update(dt);
+    if (stage && stage.air && !calm() && !frozen) stage.air.value += dt;
     for (const [id, x] of live) {
       if (!frozen) x.age += dt; let k = x.age < 0.18 ? ease(x.age / 0.18) : 1;
       if (x.leaving >= 0) { x.leaving += dt; k = 1 - x.leaving / 0.16; if (k <= 0) { remove(id); continue; } }
       // Walking away from a crate keeps its tap area at the minimum finger size.
       if (free) { const r = grow(x.size, Math.max(1, x.g.position.distanceTo(camera.position))); for (const a of x.areas) if (a.userData.part === 'box' && r > x.k) a.scale.set(r, r, 1); }
       const bob = calm() || x.target.claimed ? 0 : Math.sin(x.age * 2.6 + id) * 0.05;
-      x.g.position.copy(x.base); x.g.position.y += bob - (1 - k) * x.size * 0.5; x.g.rotation.set(0.05, -x.target.yaw * RAD + x.spin, calm() ? 0 : Math.sin(x.age * 1.7 + id) * 0.06); x.g.scale.setScalar(Math.max(0.001, k * x.size));
+      x.g.position.copy(x.base); x.g.position.y += bob - (1 - k) * x.size * 0.5; x.g.rotation.set(0.05, -x.target.yaw * RAD + x.spin * (impact ? 0.69 : 1), calm() ? 0 : Math.sin(x.age * 1.7 + id) * 0.06); x.g.scale.setScalar(Math.max(0.001, k * x.size));
+      if (impact) { x.shadow.scale.set(x.size * k * 1.21, x.size * k * 0.96, 1); impact.watch(x); }
     }
     skills(dt);
     // Hit-stop holds the picture only; round time and scoring keep running.
-    const held = Math.min(hitStop, dt); hitStop -= held; dt -= held;
+    const whole = dt, held = Math.min(hitStop, dt); hitStop -= held; dt -= held;
+    if (impact) impact.move(dt, whole);
     for (let i = bits.length - 1; i >= 0; i--) {
       const b = bits[i]; b.life -= dt; if (b.life <= 0) { scene.remove(b.m); bits.splice(i, 1); continue; }
       b.v.y -= 11 * dt; b.m.position.addScaledVector(b.v, dt); if (b.m.position.y < 0.05 && b.v.y < 0) { b.m.position.y = 0.05; b.v.y *= -0.35; b.v.x *= 0.6; b.v.z *= 0.6; }
@@ -196,7 +204,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     }
     for (let i = stars.length - 1; i >= 0; i--) { const g = stars[i], u = g.userData; u.t += dt; const k = u.t / 0.22; if (k >= 1) { scene.remove(g); stars.splice(i, 1); } else g.scale.setScalar(u.size * (0.4 + ease(k) * 0.9)); }
     paws.forEach(p => posePaw(p, dt));
-    if (gust.t >= 0) { gust.t += dt; const k = gust.t / gust.time; palm.visible = k < 1; if (k >= 1) gust.t = -1; palm.position.lerpVectors(gust.from, gust.to, Math.min(1, k)); palm.lookAt(camera.position); palm.scale.setScalar(0.1 + 0.3 * k); }
+    if (gust.t >= 0) { gust.t += dt; const k = gust.t / gust.time; palm.visible = k < 1 && !impact; if (k >= 1) gust.t = -1; palm.position.lerpVectors(gust.from, gust.to, Math.min(1, k)); palm.lookAt(camera.position); palm.scale.setScalar(0.1 + 0.3 * k); }
   }
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   // The nearest surface wins, so scenery in front of a crate stops the palm.
@@ -212,14 +220,16 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   const project = v => { const p = v.clone().project(camera); return { x: (p.x + 1) / 2, y: (1 - p.y) / 2, front: p.z < 1 }; };
   const idle = on => { for (const p of paws) p.root.visible = !on; };
   function resize(w, h) { W = w; H = h; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); camera.fov = c.fov; camera.aspect = w / h; camera.updateProjectionMatrix(); pxPerMetreAt1 = h / (2 * Math.tan(c.fov * RAD / 2)); }
+  const impact = cfg.impact ? await createImpact({ files: cfg.impact, canvas, scene, camera, props, live, project, drop, calm, size: () => ({ W, H, scale: pxPerMetreAt1 }) }) : null;
   let maskOn = false;
   return {
     character, renderLobby, loadStage, useStage, update, strike, cast, pick, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
-    stand, render: () => renderer.render(scene, camera),
+    stand, render: () => { renderer.render(scene, camera); if (impact) impact.light(); }, get impact() { return !!impact; }, get air() { return stage && stage.air ? stage.air.value : null; },
     leave(id) { const x = live.get(id); if (x) x.leaving = 0; },
-    // Draws each kind of target once behind the loading screen, so the first one in a round does not stall on shaders and textures.
-    warm() { ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); live.get(-1 - i).g.scale.setScalar(1); }); renderer.render(scene, camera); remove(-1); remove(-2); },
-    clear() { [...live.keys()].forEach(remove); bits.splice(0).forEach(b => scene.remove(b.m)); stars.splice(0).forEach(g => scene.remove(g)); wave.g.visible = beam.visible = flare.visible = palm.visible = false; prints.forEach(p => { p.t = -1; p.g.visible = false; }); jabs = []; play.wave = play.beam = play.flurry = gust.t = -1; paws.forEach(p => { p.t = -1; }); trauma = hitStop = 0; },
+    // Draws each kind of target, and every side of a stage that can be walked, once behind the loading screen, so that
+    // neither the first crate nor the first turn stalls on shaders and textures.
+    warm() { ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); live.get(-1 - i).g.scale.setScalar(1); }); for (const turn of free ? [0, 1, 2, 3] : [0]) { camera.rotation.set(0, turn * Math.PI / 2, 0); renderer.render(scene, camera); } remove(-1); remove(-2); },
+    clear() { [...live.keys()].forEach(remove); bits.splice(0).forEach(b => scene.remove(b.m)); if (impact) impact.clear(); stars.splice(0).forEach(g => scene.remove(g)); wave.g.visible = beam.visible = flare.visible = palm.visible = false; prints.forEach(p => { p.t = -1; p.g.visible = false; }); jabs = []; play.wave = play.beam = play.flurry = gust.t = -1; paws.forEach(p => { p.t = -1; }); trauma = hitStop = 0; },
     bump(kind) { trauma = Math.min(1, trauma + (kind === 'gold' ? 0.7 : 0.4)); if (!calm()) hitStop = kind === 'gold' ? 0.08 : 0.045; },
     get yaw() { return yaw / RAD; }, get stats() { return { ...renderer.info.render, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
     // Landscape still of a loaded stage for the select screen, drawn from the real scene.

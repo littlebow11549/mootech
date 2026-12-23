@@ -6599,7 +6599,8 @@
       "sha256": "c7f180e7b2d2dba3d6ad5919e46e9d8f7a761812191c9a7be0129b20d28759ee",
       "durationSeconds": 0.549,
       "slots": [
-        "sounds.wood.files.0"
+        "sounds.wood.files.0",
+        "sounds.woodTail.files.0"
       ]
     },
     {
@@ -6612,7 +6613,8 @@
       "sha256": "04c8392444ebf767942498e42889397fbac5844307d9e2ad0c3fbfa2bb4faf1a",
       "durationSeconds": 0.549,
       "slots": [
-        "sounds.wood.files.1"
+        "sounds.wood.files.1",
+        "sounds.woodTail.files.1"
       ]
     },
     {
@@ -6625,7 +6627,8 @@
       "sha256": "bcf43aa8c6092b7c818172513385a2d1d2bea7b734dc6ec5eefea2a90bb3e8b8",
       "durationSeconds": 0.549,
       "slots": [
-        "sounds.wood.files.2"
+        "sounds.wood.files.2",
+        "sounds.woodTail.files.2"
       ]
     },
     {
@@ -6638,7 +6641,8 @@
       "sha256": "bdbaeb0e1fc6d552a3facf9a0333ed46e8bcbbf09d10edd02207826f06c317ac",
       "durationSeconds": 0.549,
       "slots": [
-        "sounds.gold.files.0"
+        "sounds.gold.files.0",
+        "sounds.goldTail.files.0"
       ]
     },
     {

@@ -41,18 +41,21 @@
 | `assets/js/state.js` | 帳本與回合規則，不碰畫面 |
 | `assets/js/wallet.js` | 模擬交易；接正式後端時換掉 `createSimWallet`，成員名稱不變 |
 | `assets/js/input.js` | 波特拖曳手感；可走動的場景加上下俯仰與 360 度 |
-| `assets/js/walk.js` | 走位：搖桿、WASD、邊界、不穿箱子。不碰畫面 |
+| `assets/js/walk.js` | 走位：搖桿、WASD、四邊不同的邊界、避開器材與箱子。不碰畫面 |
+| `assets/js/reveal.js`、`trade-show.js` | 結算跑分與開箱演出、兌換與換獎演出；繪圖沿用 SRC015、SRC016 |
+| `assets/js/vault.js` | 收藏櫃：單枚換 CREDIT、成套換獎、確認、重試 |
+| `assets/js/ambience.js`、`impact.js` | 場景動效、箱鼠材質與命中演出；沿用 SRC017、SRC018 |
 | `assets/js/stages.js`、`scene.js`、`character.js` | 簡單幾何場景與 GLB 載入、3D 引擎、角色與口型介面 |
 | `assets/js/app.js`、`i18n.js` | 畫面流程、四語文字（繁中用 Ctrl+Alt+L 或遊戲中心帶 `?lang=zh`） |
 | `docs/STAGE_CONTRACT.md` | 給 Codex／Tripo 的接入規格 |
-| `assets/js/menu.js` | 商城、紀錄、明細、收藏、玩法、設定頁 |
+| `assets/js/menu.js` | 商城、紀錄、明細、玩法、設定頁 |
 | `assets/js/art.js` | 把介面圖換到 `data-art` 位置 |
 | `assets/js/audio.js` | 音效；第一次操作後才下載，暫停與切背景時一起停 |
 | `tools/event-meow-palm/` | 測試工具；`make-sfx.py` 產生自製音效；`vendor-entry.js` 用 Vite 打包成 `vendor/three-gltf.min.js` |
 
 執行：在 repo 根目錄 `python3 -m http.server 8931`，開 `/event/20261223_meow_palm/`。加 `?dev=1&coins=5` 有測試控制 `window.MeowPalm`。
 測試：`node --test tools/event-meow-palm/state.test.mjs`；`OUT=/tmp/shots node tools/event-meow-palm/flow.cjs`；`OUT=/tmp/shots node tools/event-meow-palm/gestures.cjs`（後兩個要先開伺服器）。
-裝置測試：`node tools/event-meow-palm/devices.cjs http://127.0.0.1:8931 <輸出> <layout 360x640|embed|life|models|motion|touch|speed|menu|shop|gate|walk>`；前面加 `TRIAL=11`（`walk` 一定要加） 會套試接美術。
+裝置測試：`node tools/event-meow-palm/devices.cjs http://127.0.0.1:8931 <輸出> <layout 360x640|embed|life|models|motion|touch|speed|menu|shop|gate|prize|walk|impact>`；前面加 `TRIAL=15`（`walk`、`impact` 一定要加） 會套試接美術。
 對位素材：`node tools/event-meow-palm/capture.cjs http://127.0.0.1:8931 <輸出> [stills|street|gym|forest]`。
 
 ## 2026-12-23 第二輪：原「還沒做」第 1～3 項
@@ -172,6 +175,22 @@
 | 載入背景（尚無槽位） | 390×844 → 780×1688，三個場景各一 | 缺；目前把 `card-*` 橫圖放大當背景，會偏糊 |
 | 倒數音效 | 每秒一聲、開始一聲 | 缺；目前借用現有音效 |
 
+## 2026-12-23 第七輪：試接美術 12～15，結算、抽寶、收藏、三場精修與打擊
+
+已併入 `origin/art/meow-palm-archive-06` 的 `606054d5`。美術仍是試接，只在本機 `?trial=15`（`?trial=1` 相同）出現；`12`～`14` 可單看各批。
+
+- **結算**：全畫面，分數跑分，列木箱、金箱、誤擊、獲得抽數、留到下一局。沒存成功時直接顯示分數，只給重試。
+- **抽寶**：抽取結果先由錢包定案，才播 17 格開箱；播完才說出結果，跳過只跳演出。連點只開一箱。圖載不到或減少動態時改用靜態畫面。
+- **收藏**：獨立一頁，從底部分頁、商城、抽寶都能進，離開回到原處。單枚換 CREDIT 或成套換獎，都先確認；收到回覆才顯示入帳。沒收到回覆就停在同一筆，離開再回來也還在，重試只入帳一次。
+- **換獎**：`wallet` 新增 `claim`，扣章與記獎品同一步完成，舊的紋章先扣，有領取上限。紀錄頁會寫每枚紋章換了什麼。`config.js` 的 `rewards.list` 正式是空的，該區塊不出現；拳套 1 組、腰帶 3 組是試接示例，不是定案。
+- **三個場景**：換成 SRC017，練武場也能走。`walk` 支援四邊不同的邊界與器材避讓，玩家和箱子都不會進到沙袋與角落器材。場景動效在暫停、必殺停格、減少動態時停住。
+- **打擊**：SRC018 的箱鼠、碎片、星爆、電弧、表情與延遲尾音。只在規則回報命中時播放，不影響計分。和原稿的差別：畫面上沒有光效時收起光效層；圖集載不到時退回簡單碎片。
+- **載入**：可走動的場景會先在載入畫面後面畫四個方向，避免第一次轉身頓一下。未實機量測。
+- **測試**（本機 Chromium 模擬）：規則 21 項；套 15：`prize` 30、`impact` 11、`walk` 20、`gate` 19、`menu` 27、`shop` 16、`life` 15、`touch` 8、`motion` 2、`embed` 20、`speed` 3、`layout` 360×560／360×640／1440×900 各四語 73；套 13：`layout` 390×844 73；無試接：`prize` 28、`menu` 27、`gate` 19、`life` 15、`speed` 3、`flow`、`gestures`。`intake`、`capture`、`models` 沒跑。
+- **面數**：每一格畫面約 11 萬（練武場）到 20 萬（森林）三角面，含陰影重畫，超過規格的 6 萬。
+
+第 16 批（SRC019 三招、16b 近身普攻與密集補箱）與 MP-01 V7（SRC020、021）已併入原稿，**還沒接進遊戲**。16b 會改玩法：普攻限 3.2 公尺、箱子 7～12 個、木箱 10／金箱 20 MP，要使用者決定。
+
 ## 還沒做／還沒驗
 
 1. 真實手機與手指操作、手機 GPU 幀率、手機喇叭的實際聽感。音效只量過波形與時間，沒有人耳聽過。
@@ -179,14 +198,15 @@
 3. 韓文、泰文未經母語審校。
 4. 尚未接 CMS：各版活動選單、活動頁 iframe、遊戲中心零幣返回，待使用者同意發布時再做。
 5. 正式美術未確認：缺件以第五輪的表為準。正式網頁目前仍是替代樣式。
-6. 玩法改版未動工：自由走動已試接（練武場除外）。還沒做：目標出現在背後、喵光波橫掃弧形光刃。
-7. 伺服器帳務與紀錄、真實商城、累積換獎都未接。
+6. 玩法改版未動工：三個場景自由走動已試接。還沒做：目標出現在背後、喵光波橫掃弧形光刃（SRC019 已交）、16b 的近身普攻與補箱節奏。
+7. 伺服器帳務與紀錄、真實商城都未接；抽寶、兌換、換獎目前是本機模擬帳本。
 
 ## 待使用者決定
 
-- 試接的 08～11 批美術、自由走動，以及這一輪的字型是否設為正式。
+- 試接的 08～15 批美術、自由走動，以及這一輪的字型是否設為正式。
 - 英韓泰標題：遊戲現用 Meow Fu Master，第 06 批草案另有別的英文名。
-- 商城價格、抽獎機率、累積換獎門檻。
+- 商城價格、抽獎機率、累積換獎的獎品、門檻與每人上限。
+- 要不要採用 16b 的玩法數值。
 - 16 個候選音效要不要用、哪幾個要換。
 - 抽數偏多：模擬每 1 CREDIT 平均得 8～18 抽，而紋章可換回 CREDIT，正式機率要很低，否則送出多於收進。目前抽寶是固定順序的測試結果。
 - 畫面滑滿一個寬度約轉 114°，是照搬波特的數值，需在手機上確認會不會太快。

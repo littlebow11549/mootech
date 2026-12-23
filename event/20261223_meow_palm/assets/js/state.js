@@ -1,10 +1,11 @@
 // Rules and ledger only: no DOM, no Three.js, so node can test it.
+import { edges, inGear } from './walk.js';
 export function createLedger(storage, cfg, now = () => Date.now()) {
   // pool holds unspent draws with the round that earned them, oldest first.
-  const fresh = coins => ({ coins, credit: 0, carry: 0, rounds: 0, drawn: 0, pool: [], badges: [], open: null, log: [] });
+  const fresh = coins => ({ coins, credit: 0, carry: 0, rounds: 0, drawn: 0, pool: [], badges: [], claims: {}, open: null, log: [] });
   let s;
   try { s = JSON.parse(storage.getItem(cfg.storageKey)); } catch (e) { s = null; }
-  if (!s || !Array.isArray(s.log)) s = fresh(cfg.wallet.startCoins);
+  if (!s || !Array.isArray(s.log)) s = fresh(cfg.wallet.startCoins); s.claims = s.claims || {};
   const save = () => { try { storage.setItem(cfg.storageKey, JSON.stringify(s)); } catch (e) { /* session only */ } };
   const find = (type, id) => s.log.find(e => e.type === type && e.id === id);
   const write = (type, id, data) => { const e = { type, id, at: now(), ...data }; s.log.push(e); if (s.log.length > cfg.history.keep) s.log.shift(); save(); return e; };
@@ -13,7 +14,7 @@ export function createLedger(storage, cfg, now = () => Date.now()) {
   if (s.open) { const id = s.open; s.open = null; write('void', id, {}); }
   save();
   return {
-    get state() { return { coins: s.coins, credit: s.credit, carry: s.carry, draws: unspent(), badges: s.badges.map(b => ({ ...b })), open: s.open }; },
+    get state() { return { coins: s.coins, credit: s.credit, carry: s.carry, draws: unspent(), badges: s.badges.map(b => ({ ...b })), claims: { ...s.claims }, open: s.open }; },
     // Every call repeats safely: the same id returns the first outcome and changes nothing.
     buy(id, packId) {
       const done = find('buy', id); if (done) return { ok: true, replay: true, ...done };
@@ -60,6 +61,16 @@ export function createLedger(storage, cfg, now = () => Date.now()) {
       const before = s.credit; b.state = 'redeemed'; s.credit += cfg.draw.credit[b.tier]; s.badges = s.badges.filter(x => x.state === 'kept');
       return { ok: true, ...write('redeem', id, { badge: badgeId, tier: b.tier, before, after: s.credit }) };
     },
+    // Trades sets of badges for a reward. The badges leave and the reward is recorded in one step, oldest badges first.
+    claim(id, rewardId) {
+      const done = find('claim', id); if (done) return { ok: true, replay: true, ...done };
+      const { perTier, list } = cfg.rewards, reward = list.find(x => x.id === rewardId), had = s.claims[rewardId] || 0;
+      if (!reward || had >= reward.limit) return { ok: false, reason: 'used' };
+      const spent = Object.keys(cfg.draw.credit).flatMap(tier => s.badges.filter(b => b.tier === tier && b.state === 'kept').slice(0, reward.sets * perTier).map(b => b.id));
+      if (spent.length < reward.sets * perTier * Object.keys(cfg.draw.credit).length) return { ok: false, reason: 'missing' };
+      s.badges = s.badges.filter(b => !spent.includes(b.id)); s.claims[rewardId] = had + 1;
+      return { ok: true, ...write('claim', id, { reward: rewardId, spent }) };
+    },
     // Read only, oldest first. source says where a record comes from: this ledger is a stand-in, so all of its records are samples. kind: 'rounds' | 'badges' | 'credit'; since/until are epoch ms, until excluded.
     history(kind, { since = -Infinity, until = Infinity, stage = '', no = '' } = {}) {
       const rounds = new Map(), won = new Map(), credit = [], text = no.trim().toUpperCase();
@@ -70,6 +81,7 @@ export function createLedger(storage, cfg, now = () => Date.now()) {
         else if (e.type === 'void' && r) r.state = 'void';
         else if (e.type === 'draw') { const p = { id: e.id, at: e.at, tier: e.badge ? e.result : null, state: e.badge ? 'kept' : 'empty', no: r && r.no, stage: r && r.stage }; if (e.badge) won.set(e.badge, p); if (r) r.prizes.push(p); }
         else if (e.type === 'redeem' && won.has(e.badge)) Object.assign(won.get(e.badge), { state: 'redeemed', credit: e.after - e.before, redeemedAt: e.at, receipt: e.id });
+        else if (e.type === 'claim') for (const b of e.spent) if (won.has(b)) Object.assign(won.get(b), { state: 'claimed', reward: e.reward, claimedAt: e.at, receipt: e.id });
         if (e.type === 'coin' || e.type === 'open' || e.type === 'redeem') credit.push({ id: e.id, type: e.type, at: e.at, before: e.before, after: e.after, tier: e.tier, no: e.no || (won.get(e.badge) || {}).no, stage: e.stage || (won.get(e.badge) || {}).stage });
       }
       const all = kind === 'rounds' ? [...rounds.values()] : kind === 'badges' ? [...won.values()] : credit;
@@ -95,7 +107,7 @@ export function locate(x, cfg) {
 export const seenFrom = (at, x) => ({ r: Math.hypot(x.x - at.x, x.z - at.z), yaw: wrap(Math.atan2(x.x - at.x, at.z - x.z) / RAD - at.yaw) });
 const viewer = v => typeof v === 'number' ? { x: 0, z: 0, yaw: v } : v;
 
-// area: null for a stage that only turns, or { crates } (metres from the centre a crate may stand) for one that can be walked.
+// area: null for a stage that only turns, or { crates, gear } for one that can be walked: how far from the centre a crate may stand, and what it keeps clear of.
 export function createRound(cfg, rng = Math.random, area = null) {
   const r = { t: 0, score: 0, mp: 0, combo: 0, best: 0, freeze: 0, over: false, counts: { wood: 0, gold: 0, rat: 0 }, targets: [] };
   const limit = cfg.round.seconds;
@@ -110,12 +122,12 @@ export function createRound(cfg, rng = Math.random, area = null) {
   // On a walkable stage a crate starts from where the player looks, then keeps that spot. The wanted direction is
   // turned in small steps until the crate is inside the stage, off the player and clear of the others.
   function stand(yaw, band, at) {
-    let best = null, most = -Infinity; const { minGap, minReach } = cfg.walk;
+    let best = null, most = -Infinity; const { minGap, minReach, gearGap } = cfg.walk, side = edges(area.crates);
     for (let i = 0; i < 24; i++) {
       const turned = yaw + Math.ceil(i / 2) * (i % 2 ? -15 : 15), dx = Math.sin(turned * RAD), dz = -Math.cos(turned * RAD);
-      const wall = (p, d) => Math.abs(d) < 1e-6 ? Infinity : (Math.sign(d) * area.crates - p) / d, r = Math.min(cfg.bands[band].r, wall(at.x, dx), wall(at.z, dz));
+      const wall = (p, d, lo, hi) => Math.abs(d) < 1e-6 ? Infinity : ((d < 0 ? -lo : hi) - p) / d, r = Math.min(cfg.bands[band].r, wall(at.x, dx, side.x, side.x), wall(at.z, dz, side.north, side.south));
       if (r < minReach) continue;
-      const x = at.x + dx * r, z = at.z + dz * r, gap = Math.min(minGap, ...gaps(x, z)); if (gap - 0.002 * i > most) { most = gap - 0.002 * i; best = { x, z, yaw: wrap(turned) }; }
+      const x = at.x + dx * r, z = at.z + dz * r; if (inGear(area, x, z, gearGap)) continue; const gap = Math.min(minGap, ...gaps(x, z)); if (gap - 0.002 * i > most) { most = gap - 0.002 * i; best = { x, z, yaw: wrap(turned) }; }
       if (gap >= minGap) break;
     }
     return best;

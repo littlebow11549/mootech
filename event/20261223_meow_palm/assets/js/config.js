@@ -22,7 +22,7 @@ export const CONFIG = {
   camera: { height: 1.55, pitch: -12, fov: 65, near: 0.2, far: 160 },
   // Stages with a `walk` area. speed in metres a second; clear: how close the player gets to a crate; minReach and minGap:
   // a new crate's distance from the player and from the others; pitch in degrees (perWidth: per canvas width dragged).
-  walk: { speed: 3.6, clear: 0.87, minReach: 1.6, minGap: 1.25, keyPitch: 58, pitch: { min: -43, max: 28, start: -6, perWidth: 75 } },
+  walk: { speed: 3.6, clear: 0.87, minReach: 1.6, minGap: 1.25, gearClear: 0.89, gearGap: 1.08, keyPitch: 58, pitch: { min: -43, max: 28, start: -6, perWidth: 75 } },
   crosshair: { x: 0.5, y: 0.43 },
   bands: {
     near: { r: 3, y: 0.62, size: 0.8, yaws: [-42, -25, -8, 8, 25, 42] },
@@ -41,6 +41,9 @@ export const CONFIG = {
   spawnNearView: { share: 0.65, within: 24 },
   // Replayable placeholder results, one after another. Official odds are undecided and must come from the server.
   draw: { testSequence: ['empty', 'bronze', 'silver', 'gold'], credit: { bronze: 1, silver: 2, gold: 3 } },
+  // Rewards for collected badges. One set is `perTier` badges of every tier; each entry: { id, sets, limit }, with its picture in
+  // art['reward-<id>'] and its name in i18n 'reward.<id>'. Items and prices are undecided, so the list is empty and the section hidden.
+  rewards: { perTier: 1, list: [] },
   // Names the rig must expose; left is this game's role, right is the node or morph name inside the GLB.
   character: {
     glb: null,
@@ -49,13 +52,16 @@ export const CONFIG = {
     clips: { idle: 'idle', say: 'say', strike: 'strike' }
   },
   // glb: null draws the greybox. Set a path (relative to index.html) once the authored scene lands.
-  // walk: null turns on the spot; { bound, crates } lets the player walk, in metres each way from the centre.
+  // walk: null turns on the spot; { bound, crates, gear } lets the player walk, see walk.js.
+  // ambience: true for a stage model that ambience.js knows.
   stages: [
-    { id: 'street', glb: null, walk: null },
-    { id: 'gym', glb: null, walk: null },
-    { id: 'forest', glb: null, walk: null }
+    { id: 'street', glb: null, walk: null, ambience: false },
+    { id: 'gym', glb: null, walk: null, ambience: false },
+    { id: 'forest', glb: null, walk: null, ambience: false }
   ],
   // Shared models, same rule: null keeps the greybox. Origins are listed in docs/STAGE_CONTRACT.md.
+  // Hit pictures for impact.js: { star, arc }, nine tiles each. Null keeps the plain shards.
+  impact: null,
   props: { wood: null, gold: null, rat: null, pawL: null, pawR: null },
   // Interface pictures. file: null keeps the CSS stand-in. box is the CSS size on a 390x844 screen; draw at 2x or 3x.
   // contain keeps proportions, cover crops the edges, slice is a stretching frame whose [top, right, bottom, left]
@@ -83,6 +89,14 @@ export const CONFIG = {
     'pack-p1': { fit: 'cover', box: [116, 116], file: null }, 'pack-p5': { fit: 'cover', box: [116, 116], file: null }, 'pack-p12': { fit: 'cover', box: [116, 116], file: null },
     // Loading and countdown share one frame with a title plate across its top edge.
     'gate-panel': { fit: 'slice', box: [336, 196], slice: [44, 30, 30, 30], file: null }, 'gate-title': { fit: 'slice', box: [253, 55], slice: [12, 24, 12, 24], file: null },
+    // Loaded on demand by group. Results: banner, backdrop, three counters. Draw: backdrop and the opening chest, 17 square frames of one camera.
+    'result-hero': { group: 'result', fit: 'cover', box: [390, 130], file: null }, 'result-stage': { group: 'result', fit: '100% auto', at: 'top', box: [390, 552], file: null },
+    'count-wood': { group: 'result', fit: 'contain', box: [70, 70], file: null }, 'count-gold': { group: 'result', fit: 'contain', box: [70, 70], file: null }, 'count-rat': { group: 'result', fit: '135%', box: [70, 70], file: null },
+    'draw-stage': { group: 'result', fit: '100% 94%', at: 'top', box: [390, 844], file: null }, chest: { group: 'result', frames: 17, box: [240, 240], file: null },
+    tray: { fit: '100% 100%', box: [390, 245], file: null },
+    // Badge vault: cabinet with three stands, backdrop for a trade, one picture for each reward id.
+    'vault-shelf': { group: 'vault', fit: 'cover', box: [390, 195], file: null }, 'vault-stage': { group: 'vault', fit: '100% 100%', box: [390, 665], file: null },
+    'reward-glove': { group: 'vault', fit: 'contain', box: [90, 90], file: null }, 'reward-belt': { group: 'vault', fit: 'contain', box: [90, 90], file: null },
     stick: { fit: 'contain', box: [82, 82], file: null }, 'stick-knob': { fit: 'contain', box: [38, 38], file: null },
     'stage-frame': { fit: 'slice', box: [346, 249], slice: [28, 28, 28, 28], file: null },
     nameplate: { fit: 'slice', box: [194, 40], slice: [12, 24, 12, 24], file: null },
@@ -105,10 +119,10 @@ export const CONFIG = {
     button: { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null },
     'button-quiet': { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null }
   },
-  // Archived art under review. It fills empty slots only with ?trial=11, 10, 09, 08 or 07 on these hosts, so a published page never asks
+  // Archived art under review. It fills empty slots only with ?trial=15 down to 07 on these hosts, so a published page never asks
   // for it. Once a picture is approved, export it to assets/images and name it in `file` above.
   trial: {
-    hosts: ['127.0.0.1', 'localhost'], base: '08', latest: '11',
+    hosts: ['127.0.0.1', 'localhost'], base: '08', latest: '15',
     '08': {
       from: [
         { dir: 'source/images/meow_palm_SRC009_arcade/webp/', type: 'webp', slots: ['marquee', 'deck', 'coin', 'coin-slot', 'start', 'stage-frame', 'arrow-l', 'arrow-r', 'portrait', 'skill-wave', 'skill-beam', 'skill-flurry', 'badge-bronze', 'badge-silver', 'badge-gold', 'prize-closed', 'prize-empty'] },
@@ -136,6 +150,24 @@ export const CONFIG = {
       { dir: 'source/images/meow_palm_SRC014_shop/', type: 'webp', name: 'counter', slots: ['shop-hero'] },
       { dir: 'source/images/meow_palm_SRC014_shop/', type: 'webp', cut: 'pack-', slots: ['pack-p1', 'pack-p5', 'pack-p12'] }
     ] },
+    '12': { with: '11', from: [
+      { dir: 'source/effects/meow_palm_SRC015_reveal/', type: 'webp', name: 'arena', slots: ['result-stage', 'draw-stage', 'vault-stage'] },
+      { dir: 'source/effects/meow_palm_SRC015_reveal/lids/', type: 'webp', name: 'lid{n}', slots: ['chest'] },
+      { dir: 'source/effects/meow_palm_SRC015_reveal/', type: 'webp', name: 'Crate_Wood', slots: ['count-wood'] }, { dir: 'source/effects/meow_palm_SRC015_reveal/', type: 'webp', name: 'Crate_Gold', slots: ['count-gold'] }, { dir: 'source/effects/meow_palm_SRC015_reveal/', type: 'webp', name: 'Mouse_Peek', slots: ['count-rat'] },
+      { dir: 'source/images/meow_palm_SRC013_records/', type: 'webp', name: 'champion', slots: ['result-hero'] },
+      { dir: 'source/images/meow_palm_SRC009_arcade/webp/', type: 'webp', name: 'deck', slots: ['tray'] }
+    ] },
+    // The rewards and their prices are samples for looking at the vault, not decided ones.
+    '13': { with: '12', from: [
+      { dir: 'source/effects/meow_palm_SRC016_vault/', type: 'webp', name: 'cabinet', slots: ['vault-shelf'] },
+      { dir: 'source/effects/meow_palm_SRC016_vault/', type: 'webp', cut: 'reward-', slots: ['reward-glove', 'reward-belt'] }
+    ], rewards: { perTier: 1, sample: true, list: [{ id: 'glove', sets: 1, limit: 1 }, { id: 'belt', sets: 3, limit: 1 }] } },
+    // The gym can be walked too; its hanging bags and corner racks are kept clear.
+    '14': { with: '13', ambience: true,
+      stages: { gym: 'source/3d/meow_palm_SRC017_arenas/gym.glb', street: 'source/3d/meow_palm_SRC017_arenas/street.glb', forest: 'source/3d/meow_palm_SRC017_arenas/forest.glb' },
+      walk: { gym: { bound: { x: 7.65, north: 8.85, south: 4.72 }, crates: { x: 8.1, north: 9.73, south: 4.84 }, gear: [{ x: 3.025, z: -11.19 }, { x: 6.22, z: -9.16 }, { x: 8.81, z: -6.01 }, { x: 6.3, z: -8.5, back: true }] } } },
+    '15': { with: '14', impact: { star: 'source/3d/meow_palm_SRC018_impacts/fx/kaiju_hit_star.webp', arc: 'source/3d/meow_palm_SRC018_impacts/fx/kaiju_center_arc.webp' },
+      props: { wood: 'source/3d/meow_palm_SRC018_impacts/Crate_Wood.glb', gold: 'source/3d/meow_palm_SRC018_impacts/Crate_Gold.glb', rat: 'source/3d/meow_palm_SRC018_impacts/Mouse_Peek.glb' } },
     '07': { from: [{ dir: 'source/images/meow_palm_SRC008_controls/png/', type: 'png', slots: ['marquee', 'deck', 'coin', 'coin-slot', 'start', 'stage-frame', 'arrow-l', 'arrow-r'] }] }
   },
   // timeoutMs: how long a download may stay silent. minMs keeps the loading screen from flashing past when the stage is already in memory.
@@ -149,6 +181,9 @@ export const CONFIG = {
     whoosh: { files: ['assets/sounds/meow_palm_SFX004_palm-whoosh.mp3'], gain: 0.4 },
     wood: { files: ['assets/sounds/meow_palm_SFX005_crate-break-1.mp3', 'assets/sounds/meow_palm_SFX006_crate-break-2.mp3', 'assets/sounds/meow_palm_SFX007_crate-break-3.mp3'], gain: 0.75 },
     gold: { files: ['assets/sounds/meow_palm_SFX008_gold-chime.mp3'], gain: 0.9 },
+    // The same recordings again as a late echo; own names, so the echo never mutes the next hit.
+    woodTail: { files: ['assets/sounds/meow_palm_SFX005_crate-break-1.mp3', 'assets/sounds/meow_palm_SFX006_crate-break-2.mp3', 'assets/sounds/meow_palm_SFX007_crate-break-3.mp3'], gain: 0.75 },
+    goldTail: { files: ['assets/sounds/meow_palm_SFX008_gold-chime.mp3'], gain: 0.9 },
     rat: { files: ['assets/sounds/meow_palm_SFX009_mouse-squeak.mp3'], gain: 0.7 },
     wave: { files: ['assets/sounds/meow_palm_SFX010_palm-wave.mp3'], gain: 0.9 },
     beam: { files: ['assets/sounds/meow_palm_SFX011_meow-beam.mp3'], gain: 0.6 },

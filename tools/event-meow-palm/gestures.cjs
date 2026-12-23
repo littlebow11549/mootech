@@ -13,5 +13,5 @@ console.log('drag yaw',y0,await p.evaluate(()=>[+MeowPalm.view.yaw.toFixed(1),Me
 await p.evaluate(()=>{const M=MeowPalm;M.manual(true);M.turner.set(0);M.round.targets.length=0;M.view.clear();const x={id:900,kind:'gold',band:'mid',yaw:10,rider:false,born:0,dies:999,claimed:false};M.round.targets.push(x);M.view.spawn(x);for(let i=0;i<20;i++)M.step(.03)});
 const g=await p.evaluate(()=>{const M=MeowPalm,q=M.view.project(M.view.anchorPos('mid',10));return[q.x*390,q.y*844]});await p.mouse.click(g[0],g[1]);await p.evaluate(()=>{for(let i=0;i<8;i++)MeowPalm.step(.03)});console.log('tap gold score',await p.evaluate(()=>MeowPalm.round.score));
 await p.evaluate(()=>{MeowPalm.round.score=42;MeowPalm.round.t=59.99;MeowPalm.step(.05)});await p.waitForTimeout(700);await p.screenshot({path:OUT+'/a.png'});
-await p.click('#toDraw');await p.waitForTimeout(200);for(const act of ['#drawMain','#drawMain','#drawMain','#drawMain','#drawKeep']){await p.click(act);await p.waitForTimeout(600);await p.screenshot({path:OUT+`/b${Date.now()}.png`});}
+await p.click('#toDraw');await p.waitForTimeout(200);for(const act of ['#drawMain','#drawMain','#drawKeep','#vaultClose','#drawMain']){await p.click(act);await p.waitForTimeout(600);await p.screenshot({path:OUT+`/b${Date.now()}.png`});}
 console.log('after draws',JSON.stringify(await st()));console.log(errs);await b.close()})();

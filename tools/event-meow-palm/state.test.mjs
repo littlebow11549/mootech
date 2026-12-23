@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-const load = f => import('data:text/javascript;base64,' + Buffer.from(readFileSync(new URL('../../event/20261223_meow_palm/assets/js/' + f, import.meta.url))).toString('base64'));
+// The game files are .js without a package type, so each is loaded as a data URL, with its own imports inlined the same way.
+const url = f => 'data:text/javascript;base64,' + Buffer.from(readFileSync(new URL('../../event/20261223_meow_palm/assets/js/' + f, import.meta.url), 'utf8').replace(/from '\.\/([\w-]+\.js)'/g, (_, k) => `from '${url(k)}'`)).toString('base64');
+const load = f => import(url(f));
 const { CONFIG: cfg } = await load('config.js');
 const { createLedger, createRound, seenFrom, seeded } = await load('state.js');
 const { createSimWallet, createIntents } = await load('wallet.js');
@@ -108,6 +110,20 @@ test('walking: every crate starts inside the stage, off the player and apart, th
   }
   assert.ok(seen > 2000 && behind > 0, `${seen} crates`);
 });
+const gym = cfg.trial['14'].walk.gym;
+test('walking: the gym keeps its own edges, and neither player nor crate ends up in the equipment', () => {
+  let seen = 0, reached = { x: 0, north: 0, south: 0 };
+  for (let n = 1; n <= 60; n++) {
+    const rng = seeded(n), r = createRound(cfg, rng, gym), w = createWalker(cfg.walk); let yaw = 0, turn = 0; w.enter(gym);
+    while (!r.over) {
+      if (rng() < 0.04) { w.push(rng() * 2 - 1, rng() * 2 - 1); turn = (rng() * 2 - 1) * 200; } yaw += turn / 30; w.step(1 / 30, yaw * Math.PI / 180, r.targets);
+      assert.ok(Math.abs(w.x) <= 7.65 && w.z >= -8.85 && w.z <= 4.72); reached = { x: Math.max(reached.x, Math.abs(w.x)), north: Math.max(reached.north, -w.z), south: Math.max(reached.south, w.z) };
+      for (const g of gym.gear) assert.ok(g.back ? !(Math.abs(w.x) > g.x && w.z < g.z) : Math.hypot(Math.abs(w.x) - g.x, w.z - g.z) >= 0.89, `player in gear at ${w.x},${w.z}`);
+      for (const e of r.tick(1 / 30, { x: w.x, z: w.z, yaw })) if (e.type === 'spawn') { const x = e.target; seen++; assert.ok(Math.abs(x.x) <= 8.1001 && x.z >= -9.7301 && x.z <= 4.8401, `${x.x},${x.z}`); assert.ok(far(x, w) >= 1.5); for (const g of gym.gear) assert.ok(g.back ? !(Math.abs(x.x) > g.x && x.z < g.z) : Math.hypot(Math.abs(x.x) - g.x, x.z - g.z) >= 1.08, `crate in gear at ${x.x},${x.z}`); }
+    }
+  }
+  assert.ok(seen > 2000 && reached.x === 7.65 && reached.south === 4.72 && reached.north > 8, JSON.stringify([seen, reached]));
+});
 test('walking: skills aim from where the player stands and looks', () => {
   const r = createRound(quiet, Math.random, area), at = { x: 4, z: 3, yaw: 90 }, add = (id, x, z) => r.targets.push({ id, kind: 'wood', band: 'near', yaw: 0, x, z, dies: 99, claimed: false }); r.mp = 100;
   add(1, 8, 3); add(2, 4, -2); add(3, -1, 3); assert.deepEqual(r.skill('wave', at).hits.map(h => h.target.id), [1]); for (let i = 0; i < 40; i++) r.tick(1 / 30, at);
@@ -127,3 +143,22 @@ test('simulated output per round (information for reward tuning)', () => {
     console.log(`${label}: average score ${(sum / n).toFixed(1)}, draws per CREDIT ${(sum / n / 10).toFixed(1)}`);
   }
 });
+
+const sets = { ...cfg, rewards: { perTier: 1, list: [{ id: 'one', sets: 1, limit: 1 }, { id: 'two', sets: 2, limit: 2 }] } };
+function stocked(n, s = mem()) { const l = createLedger(s, sets); l.buy('b', 'p5'); l.insertCoin('c'); l.openRound('r', 'gym'); l.settle('r', n * 10); for (let i = 0; i < n; i++) l.draw('d' + i); return l; }
+test('a reward takes whole sets once, oldest first, and the badges stay on record', () => {
+  const l = stocked(8), before = l.state.credit; assert.equal(l.state.badges.length, 6);
+  const got = l.claim('k1', 'one'); assert.deepEqual([got.ok, [...got.spent].sort()], [true, ['d1', 'd2', 'd3']]); assert.equal(l.claim('k1', 'one').replay, true);
+  assert.equal(l.claim('k2', 'one').reason, 'used'); assert.equal(l.claim('k3', 'two').reason, 'missing'); assert.equal(l.claim('k4', 'nothing').reason, 'used');
+  assert.deepEqual([l.state.badges.length, l.state.credit, l.state.claims], [3, before, { one: 1 }]); assert.equal(l.redeem('x', 'd3').reason, 'used');
+  assert.deepEqual(l.history('badges').list.map(x => [x.state, x.reward]), [['claimed', 'one'], ['claimed', 'one'], ['claimed', 'one'], ['kept', undefined], ['kept', undefined], ['kept', undefined]]);
+});
+test('a claim whose reply was lost is asked again under the same id; no rewards are offered by default', async () => {
+  const l = stocked(4), sim = { delay: 0, fail: 'lost', once: true }, ask = createIntents(createSimWallet(l, sets, sim), () => String(++stockId), 1000);
+  assert.equal((await ask('claim', 'one')).reason, 'network'); const again = await ask('claim', 'one'); assert.deepEqual([again.ok, again.replay], [true, true]);
+  assert.equal(l.log.filter(e => e.type === 'claim').length, 1); assert.equal(cfg.rewards.list.length, 0);
+});
+test('a ledger saved before rewards existed still opens', () => {
+  const s = mem(), l = stocked(4, s), old = JSON.parse(s.getItem(cfg.storageKey)); delete old.claims; s.setItem(cfg.storageKey, JSON.stringify(old)); assert.deepEqual(createLedger(s, sets).state.claims, {}); assert.equal(createLedger(s, sets).claim('k', 'one').ok, true); assert.ok(l);
+});
+let stockId = 0;

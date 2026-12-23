@@ -1,4 +1,4 @@
-// Menu pages behind the bottom tabs: shop, history, round detail, badge collection, rules, settings.
+// Menu pages behind the bottom tabs: shop, history, round detail, rules, settings. The badge vault is a screen of its own (vault.js).
 // Balances and records come only from the wallet; this file never changes them itself.
 import { t, getLocale, setLocale, canChoose, locales } from './i18n.js';
 
@@ -46,9 +46,10 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
     if (mine !== turn) return; if (r.ok) { source = r.source === 'server' ? 'server' : 'sample'; r.list = r.list.filter(x => source !== 'server' || x.source === 'server'); }
     found = r.ok ? { state: 'done', ...r } : { state: 'failed' }; if (page === 'history') results();
   }
+  const outcome = x => t('history.' + x.state) + (x.reward ? ` · ${t('reward.' + x.reward)}` : '');
   function row(x) {
     if (F.kind === 'credit') { const d = x.after - x.before; return h('div', { className: 'mp-row' }, h('div', { className: 'mp-info' }, h('b', {}, t('history.' + x.type)), x.no && h('small', {}, x.no), h('small', {}, when(x.at))), h('div', { className: 'mp-amount' + (d < 0 ? ' is-out' : '') }, h('b', {}, (d < 0 ? '−' : '+') + Math.abs(d)), h('small', {}, `${x.before} → ${x.after}`))); }
-    if (F.kind === 'badges') return h('div', { className: 'mp-row' }, emblem(x.tier), h('div', { className: 'mp-info' }, h('b', {}, t('badge.' + x.tier)), x.no && h('small', {}, x.no), h('small', {}, when(x.at))), h('span', { className: 'mp-state', 'data-state': x.state }, t('history.' + x.state) + (x.credit ? ` +${x.credit}` : '')));
+    if (F.kind === 'badges') return h('div', { className: 'mp-row' }, emblem(x.tier), h('div', { className: 'mp-info' }, h('b', {}, t('badge.' + x.tier)), x.no && h('small', {}, x.no), h('small', {}, when(x.at))), h('span', { className: 'mp-state', 'data-state': x.state }, outcome(x), x.credit ? ` +${x.credit}` : ''));
     const best = TIERS.find(k => x.prizes.some(p => p.tier === k)), more = x.prizes.filter(p => p.tier).length, left = (x.draws || 0) - x.prizes.length, b = h('button', { type: 'button', className: 'mp-row is-link', on: () => { detail = x; keepScroll = body.scrollTop; go('detail'); } }, card(x.stage), h('div', { className: 'mp-info' }, h('b', {}, t('stage.' + x.stage)), h('small', {}, when(x.at)), h('small', {}, x.no)),
       x.state === 'done' ? h('div', { className: 'mp-points' }, h('em', {}, String(x.score)), h('small', {}, t('detail.score'))) : h('span', { className: 'mp-state' }, t('history.void')),
       h('span', { className: 'mp-won' }, x.draws ? best || !left ? emblem(best) : chest() : '', more > 1 && h('small', {}, '×' + more))); b.dataset.round = x.id; return b;
@@ -58,7 +59,7 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
     box.setAttribute('aria-busy', s === 'loading'); let top = null, msg = null;
     if (s === 'done') {
       const a = found.list;
-      top = F.kind === 'rounds' ? null : F.kind === 'badges' ? [[a.length, 'history.won'], [a.filter(x => x.state === 'kept').length, 'history.kept'], [a.filter(x => x.state === 'redeemed').length, 'history.redeemed']]
+      top = F.kind === 'rounds' ? null : F.kind === 'badges' ? [[a.length, 'history.won'], [a.filter(x => x.state === 'kept').length, 'history.kept'], [a.filter(x => x.state !== 'kept').length, 'history.redeemed']]
           : [[a.reduce((n, x) => n + Math.max(0, x.after - x.before), 0), 'history.in'], [a.reduce((n, x) => n + Math.max(0, x.before - x.after), 0), 'history.out']];
       if (!a.length) { top = null; msg = found.total ? 'history.nothing' : 'history.empty'; }
     } else msg = 'history.' + s;
@@ -91,29 +92,9 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
       x.state !== 'done' && h('p', { className: 'mp-message' }, t('detail.void')),
       x.state === 'done' && h('dl', { className: 'mp-lines' }, x.carryIn != null && line('detail.before', x.carryIn), line('detail.score', x.score), line('detail.draws', x.draws), line('detail.after', x.carry), ...(x.counts ? [line('result.wood', x.counts.wood), line('result.gold', x.counts.gold), line('result.rat', x.counts.rat), line('detail.combo', x.combo)] : [])),
       ...(x.state === 'done' ? [h('h3', {}, t('detail.prizes')), !x.draws && h('p', { className: 'mp-message' }, t('detail.none')), h('div', { className: 'mp-list' },
-        x.prizes.filter(p => p.tier).map(p => prize(emblem(p.tier), t('badge.' + p.tier), t('history.' + p.state), p.receipt ? `+${p.credit} CREDIT` : '× 1')),
+        x.prizes.filter(p => p.tier).map(p => prize(emblem(p.tier), t('badge.' + p.tier), outcome(p), p.credit ? `+${p.credit} CREDIT` : '× 1')),
         blank > 0 && prize(emblem(), t('detail.empty'), '', '× ' + blank), left > 0 && prize(chest(), t('detail.left'), '', '× ' + left))] : [])].filter(Boolean);
   }
-
-  // --- badges: every conversion is confirmed first
-  let asking = null;
-  function collection() {
-    const mine = wallet.state.badges;
-    return [source !== 'server' && h('small', { className: 'mp-sample' }, t('records.sample')), h('p', { className: 'mp-message' }, t('collection.note')), h('div', { className: 'mp-list' }, TIERS.map(k => {
-      const set = mine.filter(b => b.tier === k), b = h('button', { type: 'button', className: 'mp-small', 'data-art': 'button', disabled: !set.length, on: () => confirm(set[0]) }, t('collection.convert')); b.dataset.convert = k; b.setAttribute('aria-label', `${t('collection.convert')} ${t('badge.' + k)}`);
-      return h('div', { className: 'mp-row' }, emblem(k), h('div', { className: 'mp-info' }, h('b', {}, t('badge.' + k)), h('small', {}, t('collection.worth', { n: cfg.draw.credit[k] }))), h('em', {}, '×' + set.length), b);
-    })), noticeLine()].filter(Boolean);
-  }
-  function confirm(badge) { asking = badge; $('confirmArt').dataset.art = 'badge-' + badge.tier; $('confirmArt').parentNode.dataset.result = badge.tier; confirmText(); $('confirmNotice').textContent = ''; $('confirm').hidden = false; $('confirmNo').focus(); }
-  const confirmText = () => { if (asking) $('confirmText').textContent = `${t('badge.' + asking.tier)} → ${cfg.draw.credit[asking.tier]} CREDIT`; };
-  function closeConfirm() { if (!asking || $('confirmYes').disabled) return; $('confirm').hidden = true; asking = null; $('menuTitle').focus({ preventScroll: true }); }
-  $('confirmNo').addEventListener('click', closeConfirm);
-  $('confirmYes').addEventListener('click', async () => {
-    const both = [$('confirmYes'), $('confirmNo')]; both.forEach(b => { b.disabled = true; }); $('confirmNotice').textContent = t('shop.busy');
-    const r = await ask('redeem', asking.id); both.forEach(b => { b.disabled = false; }); onBalance();
-    if (r.reason === 'network') { $('confirmNotice').textContent = t('net.retry'); return; }
-    if (r.ok) play('coin'); closeConfirm(); notice = r.ok ? ['draw.converted', r] : ['draw.used']; if (page === 'collection') render();
-  });
 
   // --- shop: list -> review -> wait -> ok, or error while the answer is unknown, or back to the list after a definite no.
   // An unanswered purchase stays open until it is settled, so the next attempt asks about the same one.
@@ -153,7 +134,7 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
       h('div', { className: 'mp-card-box mp-setting' }, h('b', {}, t('sound.label')), slot), h('div', { className: 'mp-card-box mp-setting' }, h('b', {}, t('settings.calm')), toggle)].filter(Boolean);
   }
 
-  const PAGES = { shop: ['shop.title', shop, null], history: ['history.title', history, 'history'], detail: ['history.title', details, 'history'], collection: ['badges.title', collection, 'collection'], rules: ['rules.title', rules, 'rules'], settings: ['settings.title', settings, 'settings'] };
+  const PAGES = { shop: ['shop.title', shop, null], history: ['history.title', history, 'history'], detail: ['history.title', details, 'history'], rules: ['rules.title', rules, 'rules'], settings: ['settings.title', settings, 'settings'] };
   function render() {
     const [title, build, tab] = PAGES[page], records = tab === 'history', store = page === 'shop', full = records || store; $('menuTitle').textContent = t(title); sub('');
     // Records and the shop fill the screen under their own banner and leave by the buttons at the bottom; the tabs come back with the other pages.
@@ -165,7 +146,7 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
   function goBack() { go(page === 'detail' ? 'history' : page === 'shop' ? back : 'home'); }
   for (const id of ['menuBack', 'recordsBack']) $(id).addEventListener('click', goBack);
   return {
-    open, back: goBack, tabs, close() { page = null; turn++; closeConfirm(); }, get page() { return page; }, get asking() { return !!asking; }, get locked() { return page === 'shop' && deal.mode === 'wait'; }, closeConfirm,
-    refresh() { if (!page) return; const y = body.scrollTop; render(); if (page === 'history') results(); confirmText(); body.scrollTop = y; }
+    open, back: goBack, tabs, close() { page = null; turn++; }, get page() { return page; }, get locked() { return page === 'shop' && deal.mode === 'wait'; },
+    refresh() { if (!page) return; const y = body.scrollTop; render(); if (page === 'history') results(); body.scrollTop = y; }
   };
 }
