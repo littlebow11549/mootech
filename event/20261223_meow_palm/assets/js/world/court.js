@@ -76,7 +76,8 @@ export function court(p,id,n,m,maps){
     p.tint=`
       vec3 timber=texture2D(surface33,vec2(pos14.x*.28,pos14.y+pos14.z)*.69).rgb;
       float varnish=clamp(.98+1.53*(timber.b-.27)+.69*(timber.r-.5),.41,1.45);
-      diffuseColor.rgb*=varnish;
+      float trophyGold=max(smoothstep(.04,.18,diffuseColor.g-diffuseColor.b)*smoothstep(.12,.30,diffuseColor.r),smoothstep(.20,.40,min(diffuseColor.r,diffuseColor.g))*smoothstep(-.03,.13,diffuseColor.b-diffuseColor.r));
+      diffuseColor.rgb*=mix(varnish,1.,${n==='Champions'?'trophyGold':'0.'});
     `;
   }else if(m.name==='Concrete'||n==='Vault31'||n==='Steelwork29'){
     p.map=maps.concrete_floor_02;

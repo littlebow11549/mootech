@@ -8632,6 +8632,21 @@
     },
     {
       "event": "20261223_meow_palm",
+      "id": "3D038",
+      "category": "3d",
+      "path": "assets/3d/textures/meow_palm_3D038_prop-material-atlas.webp",
+      "purpose": "三場景細節貼圖：皮革、拉絲金屬、消光金屬與帆布（SRC051 R2）",
+      "bytes": 362356,
+      "sha256": "7e89a902b1341fb75985b33afc67a311870103cd7e696016a23070bcc34c4674",
+      "width": 1024,
+      "height": 1024,
+      "transparency": "不透明",
+      "slots": [
+        "world.maps.prop_material_atlas"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
       "id": "IMG076",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG076_load-gym.webp",
@@ -9843,6 +9858,13 @@
       "files": 7
     },
     {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC051_surface_detail",
+      "purpose": "三場景細緻貼圖母稿、138 primitive 全量盤點及 54 個 runtime mesh 遊戲驗證",
+      "files": 10
+    },
+    {
       "event": "20261222_porters_surprise",
       "category": "3d",
       "path": "source/3d/porters_surprise_SRC001_paw_bark",
@@ -9994,6 +10016,12 @@
       "id": "CODE004",
       "path": "assets/js/world/world.js",
       "purpose": "三場景的風、流水、植栽、浮塵與飛鳥（SRC033／036）"
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "CODE005",
+      "path": "assets/js/world/detail-textures.js",
+      "purpose": "54 個場景材質表面真實位圖投影細節（SRC051）"
     },
     {
       "event": "20261222_porters_surprise",

@@ -1,10 +1,11 @@
 import {grove} from './flora.js';
 import {plant,breeze} from './living.js';
 import {court} from './court.js';
+import {detailCoat} from './detail-textures.js';
 import {beds} from './trees.js';
 const keys={
-  gym:['wool_boucle','weathered_planks','concrete_floor_02'],
-  street:['concrete_floor_02','rusty_metal_03'],
+  gym:['prop_material_atlas','wool_boucle','weathered_planks','concrete_floor_02'],
+  street:['prop_material_atlas','weathered_planks','concrete_floor_02','rusty_metal_03'],
   forest:['forest_ground_04','mossy_rock']
 };
 // The moving world of the three stages, from source/3d/meow_palm_SRC033_world and the distance levels of meow_palm_SRC036_field.
@@ -32,6 +33,12 @@ export function world(files) {
 }
 
 function coat(id,n,m,maps){
+  const p=baseCoat(id,n,m,maps);
+  const q=detailCoat(id,n,m,maps);
+  if(q?.map){if(q.baseMap&&!p.map)p.map=q.baseMap;p.detailMap=q.map;p.detailLabel=q.label;p.tint+='\n{\n'+q.tint+'\n}\n';}
+  return p;
+}
+function baseCoat(id,n,m,maps){
   const p={wind:'',tint:'',replaceMotion:false,map:null};
   if(id!=='forest')return court(p,id,n,m,maps);
   if(/^(Garden_leaves|Bell31|Orchids|Undergrowth|Roots_leaves|Falls_leaves|Vines|Canopy29)$/.test(n)){

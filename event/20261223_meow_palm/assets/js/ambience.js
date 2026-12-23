@@ -100,11 +100,13 @@ export function ambience(root,id,maps={},art=null){
       frag+="\n{\n"+pass.tint+"\n}\n";
     }
     if(!vertex&&!frag&&!falls)return;
+    if(pass?.detailLabel)o.userData.surfaceDetail=pass.detailLabel;
     o.material=mat.clone();
     o.material.customProgramCacheKey=()=>id+name+mat.name;
     o.material.onBeforeCompile=s=>{
       s.uniforms.time14=time;
       if(surface){s.uniforms.surface31={value:surface};s.fragmentShader='uniform sampler2D surface31;\n'+s.fragmentShader;}
+      if(pass?.detailMap){s.uniforms.surface34={value:pass.detailMap};s.fragmentShader='uniform sampler2D surface34;\n'+s.fragmentShader;}
       if(pass?.map){s.uniforms.surface33={value:pass.map};s.fragmentShader="uniform sampler2D surface33;\n"+s.fragmentShader;}
       const head='uniform float time14; varying vec3 pos14;\n';
       s.vertexShader=head+(art?.breeze||"")+s.vertexShader.replace('#include <project_vertex>',vertex+'\npos14=(modelMatrix*vec4(transformed,1.)).xyz;\n#include <project_vertex>');
