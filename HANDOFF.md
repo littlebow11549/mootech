@@ -703,4 +703,4 @@ v4 波特試玩採用 E26～28。每次載入重排 10 處，單開計 1、全�
 - 舊網址由 `scripts/stage-pages.py` 在部署時產生轉址頁，repo 內不留舊資料夾。`littlebow11549/games` 遊戲中心（`assets/js/hub.js`）仍連舊網址，靠轉址運作，下次改該 repo 時更新。
 - 玩家暫存鍵沒有改，試玩次數保留。
 - 進行中的其他分支若還改舊路徑，合併時要搬到新資料夾。
-- `CLAUDE.md` 鐵則 5、6：新活動開在 `event/` 並用正式名稱；做好必須備份到 `littlebow11549/mootech` 並附 commit。
+- `CLAUDE.md` 鐵則 5、6：新活動開在 `event/` 並用正式名稱；必須備份到 `littlebow11549/mootech` 並附 commit；新遊戲等使用者說 OK、製作完成後才一次備份。
