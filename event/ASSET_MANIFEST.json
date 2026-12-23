@@ -8768,21 +8768,6 @@
     },
     {
       "event": "20261223_meow_palm",
-      "id": "IMG079",
-      "category": "images",
-      "path": "assets/images/ui/meow_palm_IMG079_coin-lip.webp",
-      "purpose": "投幣口前緣，蓋住落下的硬幣（SRC037）",
-      "bytes": 3656,
-      "sha256": "689d2d4825cac3ff863de30de5e18695fc0a92196f08a889035c3697961ad4b3",
-      "width": 900,
-      "height": 336,
-      "transparency": "保留 alpha",
-      "slots": [
-        "art.coin-lip.file"
-      ]
-    },
-    {
-      "event": "20261223_meow_palm",
       "id": "IMG080",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG080_nav.webp",

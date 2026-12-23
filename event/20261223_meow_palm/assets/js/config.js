@@ -161,7 +161,6 @@ export const CONFIG = {
     chip: { fit: 'slice', box: [118, 44], slice: [12, 14, 12, 14], file: 'assets/images/ui/meow_palm_IMG034_chip.webp' },
     coin: { fit: 'contain', box: [76, 76], replacesText: true, file: 'assets/images/ui/meow_palm_IMG014_coin.webp' },
     'coin-slot': { fit: 'contain', box: [300, 112], file: 'assets/images/ui/meow_palm_IMG015_coin-slot.webp' },
-    'coin-lip': { fit: 'contain', box: [300, 112], file: 'assets/images/ui/meow_palm_IMG079_coin-lip.webp' },
     start: { fit: 'contain', box: [172, 172], file: 'assets/images/ui/meow_palm_IMG016_start.webp' },
     'card-street': { fit: 'cover', box: [346, 230], file: 'assets/images/ui/meow_palm_IMG029_card-street.webp' },
     'card-gym': { fit: 'cover', box: [346, 230], file: 'assets/images/ui/meow_palm_IMG030_card-gym.webp' },

@@ -3,7 +3,7 @@ const variant=process.argv[2]||'base',trial=variant!=='base',targetLang=process.
 const out=(process.env.OUT||process.cwd())+'/'+variant;
 fs.mkdirSync(out,{recursive:true});
 const base='http://127.0.0.1:3932/event/20261223_meow_palm/?dev=1&coins=5&shop=page'+(trial?'&trial=37':'');
-const slots=['coin-lip','nav','gate-panel','gate-title','stick','stick-knob'];
+const slots=['nav','gate-panel','gate-title','stick','stick-knob'];
 const results=[];
 async function run(browser,lang,width,height){
  const mobile=width<600;
@@ -27,7 +27,7 @@ async function run(browser,lang,width,height){
  const detect=el=>{const [x,y,w,h]=rect(el);return el.contains(document.elementFromPoint(x+w/2,y+h/2));};
  const bounds=(a,b)=>{const [x,y,w,h]=rect(a),[u,v,W,H]=rect(b);return x>=u-1&&y>=v-1&&x+w<=u+W+1&&y+h<=v+H+1};
  const nav=[...document.querySelectorAll('#nav button')].map(b=>({tab:b.dataset.tab,label:b.innerText,inside:bounds(b.querySelector('span'),b)&&(getComputedStyle(b.querySelector('svg')).display==='none'&&getComputedStyle(b,'::before').backgroundImage.includes(b.dataset.tab+(b.hasAttribute('aria-current')?'-on':'')+'.webp')||bounds(b.querySelector('svg'),b)),click:detect(b),area:rect(b)}));
- const slot=get('#slot'),lip=get('[data-art="coin-lip"]'),notice=get('#coinNotice');
+ const slot=get('#slot'),notice=get('#coinNotice');
  return {nav,lang:EventI18n.getLocale(),loaded:slots.filter(s=>MeowPalm.art.has(s)),lipCSS:getComputedStyle(lip).backgroundImage.split('/').pop(),navCSS:getComputedStyle(get('#nav')).borderImageSource.split('/').pop(),slot:rect(slot),lip:rect(lip),pointer:getComputedStyle(lip).pointerEvents,click:detect(slot)&&detect(get('#coin')),label:rect(get('#slotText')),notice:rect(notice),noticeInside:bounds(notice,notice.parentElement),navBox:rect(get('#nav')),coinBox:rect(get('#coin')),artFailures:MeowPalm.art.failed,slotLabel:slot.innerText};
  },slots);
  Object.assign(row,data);await screenshot('home');

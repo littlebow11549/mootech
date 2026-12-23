@@ -98,7 +98,7 @@ function modesView() {
 }
 for (const b of $('modes').children) b.addEventListener('click', () => { if (starting) return; wanted = b.dataset.mode; modesView(); });
 const coinHint = () => say('coinNotice', failed ? 'view.failed' : wallet.state.credit > 0 ? 'coin.ready' : wallet.state.coins > 0 ? 'coin.hint' : fromHub ? 'coin.emptyHub' : 'coin.empty', { n: wallet.state.credit });
-function toCoin() { clearTimeout(onward); show('coin'); $('coin').classList.remove('is-in'); coinHint(); streakView(); balances(); }
+function toCoin() { clearTimeout(onward); show('coin'); $('coin').classList.remove('is-in', 'is-next'); $('coinDrop').hidden = true; coinHint(); streakView(); balances(); }
 function toSelect() { clearTimeout(onward); $('unlocked').hidden = true; show('select'); say('selectNotice', failed ? 'view.failed' : 'select.hint'); modesView(); balances(); place(false); }
 
 // --- menu pages. A stage picture is the finished card, or a snapshot of the current stage until one exists.
@@ -129,10 +129,16 @@ $('selectBack').addEventListener('click', () => go('home'));
 // --- coin: tap, or drag into the slot. Releasing anywhere else changes nothing.
 // After a coin the machine waits a moment for the next one, then goes on to the stages.
 let inserting = false, onward = 0;
-async function insert() {
+// Plays the coin into the slot, or back out of it, and resolves when it is through. A page in the background gets no animation events, so a timer ends it too.
+function dropCoin(from, back = false) {
+  const box = $('coinDrop'); box.hidden = true; box.classList.toggle('is-back', back); box.style.setProperty('--x', (back ? 0 : from.x) + 'px'); box.style.setProperty('--y', (back ? 0 : from.y) + 'px'); void box.offsetWidth; box.hidden = false;
+  return new Promise(done => { box.firstElementChild.addEventListener('animationend', done, { once: true }); setTimeout(done, calm() ? 30 : 1100); });
+}
+async function insert(from = { x: 0, y: 0 }) {
   const coin = $('coin'); if (coin.disabled || inserting) return; inserting = true; clearTimeout(onward);
   coin.disabled = true; coin.classList.add('is-in'); $('slot').classList.add('is-busy'); if ($('streak').hidden) say('coinNotice', 'coin.busy');
-  const r = await ask('insertCoin'); $('slot').classList.remove('is-busy'); coin.classList.remove('is-in');
+  const [r] = await Promise.all([ask('insertCoin'), dropCoin(from)]); $('slot').classList.remove('is-busy'); if (!r.ok) await dropCoin(from, true);
+  $('coinDrop').hidden = true; coin.classList.remove('is-in', 'is-next'); if (r.ok) { void coin.offsetWidth; coin.classList.add('is-next'); }
   if (r.ok) { audio.play('coin', { late: 1.5 }); balances(); streakView();
     if (r.ticket) { wanted = 'challenge'; $('unlocked').lastChild.textContent = t('challenge.how', { n: cfg.challenge.score }); $('unlocked').hidden = false; audio.play('badge'); await new Promise(f => setTimeout(f, cfg.challenge.call)); inserting = false; return toSelect(); }
     inserting = false; onward = setTimeout(() => { if (screen === 'coin' && !inserting) toSelect(); }, wallet.state.coins > 0 ? cfg.challenge.linger : 520);
@@ -148,7 +154,7 @@ $('slot').addEventListener('click', () => { if (inserting) return; wallet.state.
     if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.hypot(dx, dy) > 8) drag.moved = true;
     if (drag.moved) { coin.style.translate = `${dx}px ${dy}px`; slot.classList.toggle('is-over', over(e)); }
   });
-  coin.addEventListener('pointerup', e => { if (!drag) return; const moved = drag.moved, hit = over(e); end(); if (moved) { suppress = true; hit ? insert() : say('coinNotice', 'coin.returned'); } });
+  coin.addEventListener('pointerup', e => { if (!drag) return; const moved = drag.moved, hit = over(e), from = { x: e.clientX - drag.x, y: e.clientY - drag.y }; end(); if (moved) { suppress = true; hit ? insert(from) : say('coinNotice', 'coin.returned'); } });
   coin.addEventListener('pointercancel', () => { if (drag) { suppress = true; end(); say('coinNotice', 'coin.returned'); } });
   coin.addEventListener('click', () => { if (suppress) { suppress = false; return; } insert(); });
 }

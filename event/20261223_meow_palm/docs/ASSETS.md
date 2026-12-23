@@ -91,7 +91,6 @@
 | IMG095 | [meow_palm_IMG095_skill-wave-pressed.webp](../assets/images/ui/meow_palm_IMG095_skill-wave-pressed.webp) | 喵掌波按鈕，按下（SRC039） | 288×288 | 保留 alpha · webp | `art.skill-wave-pressed.file` |
 | IMG096 | [meow_palm_IMG096_skill-beam-pressed.webp](../assets/images/ui/meow_palm_IMG096_skill-beam-pressed.webp) | 喵光波按鈕，按下（SRC039） | 288×288 | 保留 alpha · webp | `art.skill-beam-pressed.file` |
 | IMG097 | [meow_palm_IMG097_skill-flurry-pressed.webp](../assets/images/ui/meow_palm_IMG097_skill-flurry-pressed.webp) | 喵亂打按鈕，按下（SRC039） | 288×288 | 保留 alpha · webp | `art.skill-flurry-pressed.file` |
-| IMG079 | [meow_palm_IMG079_coin-lip.webp](../assets/images/ui/meow_palm_IMG079_coin-lip.webp) | 投幣口前緣，蓋住落下的硬幣（SRC037） | 900×336 | 保留 alpha · webp | `art.coin-lip.file` |
 | IMG080 | [meow_palm_IMG080_nav.webp](../assets/images/ui/meow_palm_IMG080_nav.webp) | 底部五分頁金屬底板（SRC037） | 1170×216 | 不透明 · webp | `art.nav.file` |
 | IMG081 | [meow_palm_IMG081_tab-home.webp](../assets/images/ui/meow_palm_IMG081_tab-home.webp) | 分頁圖示 home（SRC037） | 128×128 | 保留 alpha · webp | `art.tab-home.file` |
 | IMG082 | [meow_palm_IMG082_tab-home-on.webp](../assets/images/ui/meow_palm_IMG082_tab-home-on.webp) | 分頁圖示 home（選中）（SRC037） | 128×128 | 保留 alpha · webp | `art.tab-home-on.file` |
