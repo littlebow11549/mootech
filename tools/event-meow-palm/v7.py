@@ -3,6 +3,16 @@ import json,base64,sys,re,mimetypes,shutil,subprocess,tempfile
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 event=root/'event/20261223_meow_palm'
+# V7 and SRC023 predate the architecture's integrated batch 15. Avoid applying its effects twice.
+snapshot=tempfile.TemporaryDirectory()
+base='dece82bcf73106dba20455fcfac740972f41da86'
+relative=event.relative_to(root)
+archive=subprocess.check_output(['git','archive',base,str(relative/'index.html'),
+                                str(relative/'assets'),'event/shared'],cwd=root)
+subprocess.run(['tar','-xf','-','-C',snapshot.name],input=archive,check=True)
+snapshot_event=Path(snapshot.name)/relative
+(snapshot_event/'source').symlink_to(event/'source',target_is_directory=True)
+event=snapshot_event
 src=event/'source'
 v7=src/'3d/meow_palm_SRC021_v7_trial'
 out=Path(sys.argv[1]).resolve()

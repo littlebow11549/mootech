@@ -92,6 +92,7 @@
 | 視覺特效 | [source/effects/meow_palm_SRC019_skills](../source/effects/meow_palm_SRC019_skills) | 三招走位試接、半月刀光、切箱與速度線、有聲動態驗證 | 5 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC020_miao_mp01](../source/3d/meow_palm_SRC020_miao_mp01) | MP-01 V7 喵喵手機候選 GLB、可編輯 Blender、原始 H3.5 4K 高模無損六段、重匯驗證與交接（不直接載入） | 12 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC021_v7_trial](../source/3d/meow_palm_SRC021_v7_trial) | MP-01 V7 獨立候選、角色控制、測試語音與實戰錄影、近景檢查 | 11 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC023_environments](../source/3d/meow_palm_SRC023_environments) | MP-02 三場 SRC023 精修候選、核定圖與 V7 同站位比對、實戰錄影及八方向巡檢 | 13 |
 
 ## 製作／替換驗收
 

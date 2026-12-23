@@ -10,3 +10,4 @@
 - `meow_palm_SRC018_impacts`：箱體與老鼠精修、形變、巨靈命中圖集、碎片動效及有聲驗證。
 - `meow_palm_SRC020_miao_mp01`：MP-01 V7 喵喵手機候選 GLB、可編輯 Blender、原始 H3.5 4K 高模無損六段、重匯驗證與交接（不直接載入）。
 - `meow_palm_SRC021_v7_trial`：MP-01 V7 獨立候選、角色控制、測試語音與實戰錄影、近景檢查。
+- [meow_palm_SRC023_environments](../../docs/SCENES_23.md) 收錄三場精修、核定圖及 V7 實機對照、戰鬥錄影和試玩包。
