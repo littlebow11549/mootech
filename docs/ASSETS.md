@@ -1274,6 +1274,7 @@
 | IMG1325 | 兔比熱門分類火焰造型校樣，漂流版待審（source） | [v4/source/images/icons/cms_v7_IMG1325_icon-hot_v2.png](../v4/source/images/icons/cms_v7_IMG1325_icon-hot_v2.png) | 1024×1024；透明 | 標準前綴編號 |
 | IMG1369 | 兔比漂流宇宙 A9 航線選擇提案，390 px 手機參考圖（reference） | [docs/art-requests/previews/a9-voyage/select-390.jpg](../docs/art-requests/previews/a9-voyage/select-390.jpg) | 390×844；不透明 | 相容路徑：已提交審議的文件與原型以此路徑連結介面稿。 |
 | IMG1368 | 兔比漂流宇宙 A9 航線選擇提案，1440 px 桌機參考圖（reference） | [docs/art-requests/previews/a9-voyage/select-1440.jpg](../docs/art-requests/previews/a9-voyage/select-1440.jpg) | 1440×810；不透明 | 相容路徑：已提交審議的文件與原型以此路徑連結介面稿。 |
+| IMG1695 | 喵來神掌隨機道具需求單：道具在手機畫面的大小（臨時造型）（reference） | [docs/art-requests/previews/meow-palm-items-size.jpg](../docs/art-requests/previews/meow-palm-items-size.jpg) | 1950×633；不透明 | 相容路徑：需求單 docs/art-requests/meow-palm-items.md 連結此圖。 |
 | IMG1370 | A9 Grand Roulette 漂流宇宙兔比封面原稿（source） | [v4/source/images/games/cms_v7_IMG1370_game-cover-grand-roulette.png](../v4/source/images/games/cms_v7_IMG1370_game-cover-grand-roulette.png) | 1024×1365；不透明 | 標準前綴編號 |
 | IMG1371 | A9 Grand Roulette 漂流宇宙兔比封面交付檔（runtime） | [v4/site/assets/images/games/cms_v7_IMG1371_game-cover-grand-roulette.webp](../v4/site/assets/images/games/cms_v7_IMG1371_game-cover-grand-roulette.webp) | 480×640；不透明 | 標準前綴編號 |
 | IMG1401 | A10 累積獎池兔比代表樣，手搭 GRAND 牌緣（source） | [v4/source/images/jackpot/cms_v7_IMG1401_jackpot.png](../v4/source/images/jackpot/cms_v7_IMG1401_jackpot.png) | 1200×1500；透明 | 標準前綴編號 |

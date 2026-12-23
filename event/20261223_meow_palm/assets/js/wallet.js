@@ -21,6 +21,7 @@ export function createSimWallet(ledger, cfg, sim = {}) {
     draw: call(id => ledger.draw(id)),
     drawAll: call(id => ledger.drawAll(id)),
     redeem: call((id, badge) => ledger.redeem(id, badge)),
+    redeemAll: call((id, badges) => ledger.redeemAll(id, badges)),
     claim: call((id, reward) => ledger.claim(id, reward)),
     settle: call((id, score, detail) => ledger.settle(id, score, detail)),
     history: call((kind, filter) => ledger.history(kind, filter))

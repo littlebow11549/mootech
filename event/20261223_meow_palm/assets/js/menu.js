@@ -117,9 +117,11 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
         mode === 'error' ? h('p', {}, t('shop.check')) : [h('p', {}, t('shop.balance')), h('b', {}, `${deal.before} → ${mode === 'ok' ? deal.after : deal.before + pack.coins}`)])])];
   }
   function rules() {
-    const s = cfg.score, sign = n => (n > 0 ? '+' : '−') + Math.abs(n);
+    const items = cfg.items.list.filter(i => i.shown), s = cfg.score, sign = n => (n > 0 ? '+' : '−') + Math.abs(n);
     return [h('div', { className: 'mp-card-box' }, h('p', {}, t('rules.start')), h('p', {}, t('rules.play', { n: cfg.round.seconds })), cfg.stages.some(x => x.walk) && h('p', {}, t('rules.walk')), matchMedia('(pointer: fine)').matches && h('p', { id: 'ruleKeys', className: 'mp-keys' }, t('keys.play')), h('p', {}, t('rules.mp')), h('p', {}, t('rules.bonus', { combo: cfg.bonus.over, n: cfg.bonus.seconds }))),
-      stats([[sign(s.wood), 'result.wood'], [sign(s.gold), 'result.gold'], [sign(s.rat), 'result.rat']]), h('h3', {}, t('rules.skills')),
+      stats([[sign(s.wood), 'result.wood'], [sign(s.gold), 'result.gold'], [sign(s.rat), 'result.rat']]),
+      ...(items.length ? [h('h3', {}, t('rules.items')), h('p', { className: 'mp-message' }, t('rules.itemsHow')), stats(items.map(i => [i.seconds ? t('pop.time', { n: i.seconds }) : i.mp ? `+${i.mp} MP` : sign(i.points), 'item.' + i.id]))] : []),
+      h('h3', {}, t('rules.skills')),
       h('div', { className: 'mp-list' }, cfg.skills.map(k => h('div', { className: 'mp-row' }, h('i', { className: 'mp-dial', 'data-skill': k.id, 'data-art': 'skill-' + k.id }), h('div', { className: 'mp-info' }, h('b', {}, `${t('skill.' + k.id)} · ${k.cost + ' MP'}`), h('small', {}, t('rules.' + k.id)))))),
       h('h3', {}, t('rules.prizes')), h('p', { className: 'mp-message' }, t('rules.draw', { n: cfg.round.pointsPerDraw })),
       h('div', { className: 'mp-tiers' }, TIERS.map(k => h('div', {}, emblem(k), h('b', {}, t('badge.' + k)), h('small', {}, `${cfg.draw.credit[k]} CREDIT`), h('small', { 'data-odds': k }, `${cfg.draw.odds[k]}%`)))),

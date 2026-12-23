@@ -91,7 +91,7 @@ function contour24(own){
   });
 }
 
-export async function createScene(canvas, cfg, { calm = () => false, still = calm, onJab = null } = {}) {
+export async function createScene(canvas, cfg, { calm = () => false, still = calm, onJab = null, demo = null } = {}) {
   const css = getComputedStyle(document.documentElement);
   const color = name => new THREE.Color(css.getPropertyValue('--ev-3d-' + name).trim());
   const c = cfg.camera;
@@ -115,7 +115,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   }
   async function fetchStage(id, onProgress) {
     const sheets = flurryIn(), def = cfg.stages.find(s => s.id === id), pictures = def.ambience ? surfaces(id, cfg.surfaces || {}) : null, s = await loadModel(def.glb, cfg.load, onProgress);
-    await sheets;
+    await sheets; await goodsIn();
     s.root.visible = false; scene.add(s.root); s.root.updateMatrixWorld(true);
     if (s.clips && s.clips.length) { s.mixer = new THREE.AnimationMixer(s.root); s.clips.forEach(k => s.mixer.clipAction(k).play()); }
     if (def.ambience) {
@@ -130,6 +130,11 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   await Promise.all(Object.entries(cfg.props).map(async ([k, url]) => {
     for (let wait = 2000; !props[k]; wait = Math.min(30000, wait * 2)) try { props[k] = (await loadModel(url, cfg.load)).root; } catch (e) { console.warn('Meow Palm: ' + k + ' model failed, trying again', e); await new Promise(r => setTimeout(r, wait)); }
   }));
+  // Models of the items; one that does not arrive is left out of the game.
+  const goods = {}; let goodsJob = null;
+  const goodsIn = () => goodsJob || (goodsJob = Promise.all((cfg.items ? cfg.items.list : []).filter(i => i.glb || demo).map(async i => {
+    try { goods[i.id] = await (demo ? demo(i) : loadModel(i.glb, cfg.load)); i.ready = true; } catch (e) { console.warn('Meow Palm: item ' + i.id + ' failed to load', e); }
+  })));
   // Gives back the memory of every other stage; coming back to one reads it again from the browser's cache.
   function keepOnly(id) {
     for (const k in stages) {
@@ -168,7 +173,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   const live = new Map(), hitAreas = [];
   const invisible = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   const anchorPos = (band, yaw) => new THREE.Vector3(...polar(yaw, cfg.bands[band].r, cfg.bands[band].y));
-  const spot = x => { locate(x, cfg); return new THREE.Vector3(x.x, cfg.bands[x.band].y, x.z); };
+  const spot = x => { locate(x, cfg); return new THREE.Vector3(x.x, x.item ? x.item.y : cfg.bands[x.band].y, x.z); };
   let pxPerMetreAt1 = 660;
   const grow = (size, r) => Math.max(1.12, cfg.minHitPx / (size * pxPerMetreAt1 / r));
   function area(x, parent, part, p, s) { const m = new THREE.Mesh(box, invisible); m.position.set(...p); m.scale.set(...s); parent.add(m); m.userData = { id: x.target.id, part }; hitAreas.push(m); x.areas.push(m); }
@@ -178,7 +183,17 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     const model = props[kind + 'Far']; if (matched.has(kind)) return model; matched.add(kind); const own = {};
     props[kind].traverse(o => { if (o.isMesh) own[o.material.name] = o.material; }); model.traverse(o => { if (o.isMesh && own[o.material.name]) o.material = own[o.material.name]; }); return model;
   }
+  // An item keeps the size it was modelled in: its own scale undoes that of the group. A character stands on its feet, a thing floats around its middle.
+  function buildItem(target) {
+    const item = target.item, { root, clips } = goods[item.id], g = new THREE.Group(), x = { g, target, item, size: item.size, base: spot(target), areas: [], age: 0, leaving: -1, spin: 0, near: new THREE.Group() };
+    // Only one item is on stage at a time, so its model needs no copy.
+    root.scale.setScalar(1 / item.size); root.position.y = item.penalty ? -item.y / item.size : 0; x.near.add(root); x.far = x.near; g.add(x.near);
+    x.k = item.penalty ? Infinity : grow(item.size, cfg.bands[target.band].r); area(x, g, 'box', [0, 0, 0], item.penalty ? [item.wide, 1, item.wide] : [x.k, x.k, 1]);
+    if (clips && clips.length && item.clips) { x.mixer = new THREE.AnimationMixer(root); x.play = (name, once) => { const c = clips.find(c => c.name === name); if (!c) return; const a = x.mixer.clipAction(c); x.mixer.stopAllAction(); if (once) { a.setLoop(THREE.LoopRepeat, 1); a.clampWhenFinished = true; } a.reset().play(); }; x.play(item.clips.idle); x.mixer.update(0); }
+    if (impact) { x.shadow = impact.shade(x.base); x.shadow.position.y = stage === stages.gym ? 0.098 : 0.056; } g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
+  }
   function build(target) {
+    if (target.item) return buildItem(target);
     const b = cfg.bands[target.band], g = new THREE.Group(), x = { g, target, size: b.size, base: spot(target), areas: [], age: 0, leaving: -1, spin: (target.id % 2 ? 1 : -1) * 0.3 };
     x.near = props[target.kind].clone(true); x.far = distant(target.kind).clone(true); x.far.visible = false; g.add(x.near, x.far); const k = grow(b.size, b.r); area(x, g, 'box', [0, 0, 0], [k, k, 1]); x.k = k;
     if (target.rider) { x.rat = new THREE.Group(); x.rat.add(props.rat.clone(true)); x.rat.position.y = 0.5; g.add(x.rat); area(x, x.rat, 'rat', [0, 0.22, 0], [0.56 * Math.max(1, k * 0.9), 0.5, 0.4]); }
@@ -189,6 +204,10 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   function flee(x) { if (impact) return impact.flee(x); drop(x, x.areas.filter(a => a.userData.part === 'rat')); x.g.remove(x.rat); x.rat = null; }
   function hit(target, kind) {
     const x = live.get(target.id); if (!x) return null;
+    if (x.item) {
+      const p = x.g.position.clone(); drop(x, x.areas.slice()); if (impact) impact.flash(p, x.item.penalty ? 'wood' : 'gold', 0.6);
+      if (x.item.penalty) { x.hurt = x.item.hurt; if (x.play) x.play(x.item.clips.hit, true); } else { x.leaving = 0; x.taken = true; } return p;
+    }
     if (kind === 'rat') { const p = x.rat.getWorldPosition(new THREE.Vector3()); flee(x); return p; }
     const at = x.g.position.clone(); if (x.rat) flee(x); remove(target.id);
     if (moves.split(x, kind, at)) return at;
@@ -243,6 +262,13 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
 
   const ahead = new THREE.Vector3(), forwardOf = cam => ahead.set(0, 0, -1).applyQuaternion(cam.quaternion);
   let yaw = 0, clock = 0, trauma = 0, hitStop = 0;
+  // Things turn on the spot and rise when taken; a character stands still, facing the player.
+  function turnItem(x, dt, k) {
+    const facing = Math.atan2(camera.position.x - x.g.position.x, camera.position.z - x.g.position.z);
+    if (x.item.penalty) { x.g.position.y = x.base.y - (1 - k) * x.size * 0.5; if (x.hurt > 0 && (x.hurt -= dt) <= 0) x.leaving = 0; }
+    else if (x.taken) x.g.position.y = x.base.y + x.leaving * 2.4;
+    x.g.rotation.set(0, facing + (calm() || x.item.penalty ? 0 : x.taken ? x.leaving * 18 : Math.sin(x.age * 2.2) * 0.62), 0); if (x.mixer && !calm()) x.mixer.update(dt);
+  }
   function update(dt, angle, frozen) {
     clock += dt; yaw = angle; trauma = Math.max(0, trauma - dt * 1.8);
     const shake = calm() ? 0 : trauma * trauma * 0.02;
@@ -253,16 +279,16 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     if (stage && stage.air && !still() && !frozen) stage.air.value += dt;
     for (const [id, x] of live) {
       if (!frozen || x.target.claimed) x.age += dt; let k = x.age < 0.18 ? ease(x.age / 0.18) : 1;
-      if (x.leaving >= 0) { x.leaving += dt; k = 1 - x.leaving / 0.16; if (k <= 0) { remove(id); continue; } }
+      if (x.leaving >= 0) { x.leaving += dt; k = 1 - x.leaving / (x.taken ? 0.34 : 0.16); if (k <= 0) { remove(id); continue; } }
       // Walking away from a crate keeps its tap area at the minimum finger size.
       if (free) { const r = grow(x.size, Math.max(1, x.g.position.distanceTo(camera.position))); for (const a of x.areas) if (a.userData.part === 'box' && r > x.k) a.scale.set(r, r, 1); }
       // Switches a little later coming back, so a crate at the edge does not flicker between the two.
-      const away = x.g.position.distanceTo(camera.position) > cfg.quality.far - (x.far.visible ? 0.4 : 0); x.far.visible = away; x.near.visible = !away;
+      const away = !x.item && x.g.position.distanceTo(camera.position) > cfg.quality.far - (x.far.visible ? 0.4 : 0); x.far.visible = away; x.near.visible = !away;
       const bob = calm() || x.target.claimed ? 0 : Math.sin(x.age * 2.6 + id) * 0.05;
-      x.g.position.copy(x.base); x.g.position.y += bob - (1 - k) * x.size * 0.5; x.g.rotation.set(0.05, -x.target.yaw * RAD + x.spin * (impact ? 0.69 : 1), calm() ? 0 : Math.sin(x.age * 1.7 + id) * 0.157); if (impact && x.target.kind === 'gold') x.g.rotation.set(-0.052, -x.target.yaw * RAD - 0.382 + (calm() ? 0 : 0.061 * Math.sin(x.age * 1.33)), 0.181 + (calm() ? 0 : 0.029 * Math.sin(x.age * 2.1))); x.g.scale.setScalar(Math.max(0.001, k * x.size));
+      x.g.position.copy(x.base); x.g.position.y += bob - (1 - k) * x.size * 0.5; x.g.rotation.set(0.05, -x.target.yaw * RAD + x.spin * (impact ? 0.69 : 1), calm() ? 0 : Math.sin(x.age * 1.7 + id) * 0.157); if (x.item) turnItem(x, dt, k); else if (impact && x.target.kind === 'gold') x.g.rotation.set(-0.052, -x.target.yaw * RAD - 0.382 + (calm() ? 0 : 0.061 * Math.sin(x.age * 1.33)), 0.181 + (calm() ? 0 : 0.029 * Math.sin(x.age * 2.1))); x.g.scale.setScalar(Math.max(0.001, k * x.size));
       // Crates between the camera and the cat would hide both the cat and the aim.
       if (third) { sight.copy(x.g.position).sub(camera.position); const deep = sight.dot(forwardOf(camera)); x.g.visible = deep > back * 0.8 || sight.length() > back + 1; } else x.g.visible = true;
-      if (impact) { x.shadow.scale.set(x.size * k * 1.21, x.size * k * 0.96, 1); impact.watch(x); }
+      if (impact) { if (!x.item) impact.watch(x); x.shadow.scale.set(x.size * k * 1.21, x.size * k * 0.96, 1); }
     }
     moves.step(dt);
     // Hit-stop holds the picture only; round time and scoring keep running.
@@ -282,7 +308,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   function nearest(x, y, assist) {
     const p = pick(x, y); if (p.id) return p; const wall = p.blocked ? p.point.distanceTo(camera.position) : Infinity; let best = null, least = assist;
     for (const l of live.values()) {
-      if (!open(l) || !l.g.visible) continue; const far = l.g.position.distanceTo(camera.position); if (far > wall + 0.6 || (third && far < back)) continue;
+      if (!open(l) || !l.g.visible || (l.item && l.item.penalty)) continue; const far = l.g.position.distanceTo(camera.position); if (far > wall + 0.6 || (third && far < back)) continue;
       const s = project(l.g.position); if (!s.front) continue; const half = l.size * 0.46 * pxPerMetreAt1 / far, d = Math.hypot(Math.max(0, Math.abs(s.x - x) * W - half), Math.max(0, Math.abs(s.y - y) * H - half) * 0.6);
       if (d < least) { least = d; best = l; }
     }
@@ -311,7 +337,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   let maskOn = false;
   const overlay = createOverlay({ renderer, scene, camera, props, canvases: [impact && impact.layer, moves.layer], palms: moves.palms });
   return {
-    loadStage, useStage, keepOnly, update, strike, cast, pick, aim, loadBody, setThird, get third() { return third; }, get body() { return body; }, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
+    loadStage, useStage, keepOnly, update, strike, cast, pick, aim, loadBody, setThird, get third() { return third; }, get body() { return body; }, project, where: id => project(live.get(id).g.getWorldPosition(new THREE.Vector3())), hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
     stand, render: () => { scene.updateMatrixWorld(); if (impact) impact.light(); moves.paint(); if (overlay) overlay(third ? body.root : null); else renderer.render(scene, camera); }, get moves() { return moves; }, get impact() { return !!impact; }, get air() { return stage && stage.air ? stage.air.value : null; },
     // One step fewer pixels in the 3D picture; the interface above it is untouched. False once at the lowest.
     coarser(steps = 1) { lighten(); const now = Math.min(devicePixelRatio || 1, detail); if (now <= cfg.quality.min) return false; detail = Math.max(cfg.quality.min, now - steps * cfg.quality.step); resize(W, H); return true; }, get detail() { return Math.min(devicePixelRatio || 1, detail); },

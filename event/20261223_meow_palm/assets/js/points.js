@@ -28,8 +28,8 @@ export function createPoints(host) {
       for (const motion of node.getAnimations()) motion.currentTime = 96;
     }
     node.classList.toggle('is-gold', gold);
-    node.classList.toggle('is-rat', e.kind === 'rat');
-    node.textContent = (total < 0 ? '−' : '+') + Math.abs(total);
+    node.classList.toggle('is-rat', e.points < 0);
+    node.textContent = e.note && !sweeping ? e.note : (total < 0 ? '−' : '+') + Math.abs(total);
   }
   return { begin, hit };
 }

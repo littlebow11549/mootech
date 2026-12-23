@@ -4,7 +4,7 @@ export const CONFIG = {
   wallet: { shop: 'cms', startCoins: 0, creditPerCoin: 1, creditPerRound: 1, packs: [{ id: 'p1', coins: 1 }, { id: 'p5', coins: 5 }, { id: 'p12', coins: 12 }], simDelayMs: 350, timeoutMs: 8000 },
   // keep: ledger entries held in the browser. The service that replaces the simulation keeps its own history.
   history: { prefix: 'MP-', keep: 1500 },
-  round: { seconds: 60, countdown: 3, pointsPerDraw: 10, minScore: 0 },
+  round: { seconds: 60, countdown: 3, pointsPerDraw: 100, minScore: 0 },
   score: { wood: 1, gold: 10, rat: -3 },
   // Hits in a row without a miss: [hits, times the MP of a crate] and [hits, extra loops of the flurry, 1.5 s each]. A palm that
   // breaks nothing, or a mouse, starts the count again.
@@ -58,6 +58,16 @@ export const CONFIG = {
     far: { r: 10, y: 1.85, size: 1.05, yaws: [-50, -39, -17, -5, 17, 39, 50] }
   },
   minHitPx: 44,
+  // Things that come up at random between the crates. An item without `glb` is not in the game and not in the rules; ?items=demo plays with
+  // plain stand-ins. first, every: seconds, drawn between the two; one at a time. weight: share among the items; perRound: how often at most;
+  // size: metres, y: height of its middle, r and yaws: metres from the player and degrees off the view, so it always comes up in sight (nearer by `closer` in front of a wall), life: seconds on stage. seconds, mp, points: what hitting it gives. penalty: ends the combo too,
+  // is never picked by the aim assist and skills pass it by. clips: names in the GLB, `hit` plays for `hurt` seconds before it leaves.
+  items: { first: [6, 9], every: [6, 10], closer: [1, 0.8, 0.62], list: [
+    { id: 'time', glb: null, weight: 1, perRound: 2, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 4.5, seconds: 5, sound: ['gold', 1.2] },
+    { id: 'mp', glb: null, weight: 1.2, perRound: 3, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 4.5, mp: 30, sound: ['gold', 1] },
+    { id: 'score', glb: null, weight: 1.2, perRound: 3, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 4, points: 20, sound: ['gold', 0.85] },
+    { id: 'lady', glb: null, weight: 1.6, perRound: 4, size: 2, y: 1, r: 4.4, yaws: [-8, -3, 3, 8], life: 5, points: -20, penalty: true, wide: 0.42, hurt: 0.7, clips: { idle: 'Lady_Idle', hit: 'Lady_Hit' }, sound: ['rat', 0.8] }
+  ] },
   // Hitting a mouse. pattern: ms on, off, on for the phone's motor; px and ms: how far and how long the picture jolts.
   buzz: { pattern: [70, 40, 110], px: 9, ms: 360 },
   // A golden crate stays this share of the time a wooden one would.
