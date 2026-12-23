@@ -74,3 +74,6 @@
 - `IMG073` — `meow_palm_IMG073_rail-top-forest.webp`：森林戰鬥畫面上方計分框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）；941×168。
 - `IMG074` — `meow_palm_IMG074_rail-bottom-forest.webp`：森林戰鬥畫面下方招式框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）；941×358。
 - `IMG075` — `meow_palm_IMG075_skill-flurry-gold.webp`：喵亂打立體金色三掌圖示（SRC028）；384×384。
+- `IMG076` — `meow_palm_IMG076_load-gym.webp`：練武場載入畫面（SRC033）；780×1688。
+- `IMG077` — `meow_palm_IMG077_load-street.webp`：街頭載入畫面（SRC033）；780×1688。
+- `IMG078` — `meow_palm_IMG078_load-forest.webp`：森林載入畫面（SRC033）；780×1688。

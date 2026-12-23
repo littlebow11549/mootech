@@ -82,6 +82,9 @@
 | IMG073 | [meow_palm_IMG073_rail-top-forest.webp](../assets/images/ui/meow_palm_IMG073_rail-top-forest.webp) | 森林戰鬥畫面上方計分框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住） | 941×168 | 不透明 · webp | `art.rail-top-forest.file` |
 | IMG074 | [meow_palm_IMG074_rail-bottom-forest.webp](../assets/images/ui/meow_palm_IMG074_rail-bottom-forest.webp) | 森林戰鬥畫面下方招式框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住） | 941×358 | 不透明 · webp | `art.rail-bottom-forest.file` |
 | IMG075 | [meow_palm_IMG075_skill-flurry-gold.webp](../assets/images/ui/meow_palm_IMG075_skill-flurry-gold.webp) | 喵亂打立體金色三掌圖示（SRC028） | 384×384 | 不透明 · webp | `art.skill-flurry.file` |
+| IMG076 | [meow_palm_IMG076_load-gym.webp](../assets/images/ui/meow_palm_IMG076_load-gym.webp) | 練武場載入畫面（SRC033） | 780×1688 | 不透明 · webp | `world.posters.gym` |
+| IMG077 | [meow_palm_IMG077_load-street.webp](../assets/images/ui/meow_palm_IMG077_load-street.webp) | 街頭載入畫面（SRC033） | 780×1688 | 不透明 · webp | `world.posters.street` |
+| IMG078 | [meow_palm_IMG078_load-forest.webp](../assets/images/ui/meow_palm_IMG078_load-forest.webp) | 森林載入畫面（SRC033） | 780×1688 | 不透明 · webp | `world.posters.forest` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -152,6 +155,19 @@
 | 3D013 | [meow_palm_3D013_leather-white.jpg](../assets/3d/textures/meow_palm_3D013_leather-white.jpg) | 練武場皮革近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.leather_white` |
 | 3D014 | [meow_palm_3D014_red-brick-03.jpg](../assets/3d/textures/meow_palm_3D014_red-brick-03.jpg) | 練武場與街頭磚牆近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.red_brick_03` |
 | 3D015 | [meow_palm_3D015_rubberized-track.jpg](../assets/3d/textures/meow_palm_3D015_rubberized-track.jpg) | 練武場地墊近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.rubberized_track` |
+| 3D016 | [meow_palm_3D016_concrete-floor-02.webp](../assets/3d/textures/meow_palm_3D016_concrete-floor-02.webp) | 練武場地墊與街頭水泥近看細節（RG 法線、B 明暗），SRC033，Poly Haven CC0 | 1024×1024 | 不透明 · webp | `world.maps.concrete_floor_02` |
+| 3D017 | [meow_palm_3D017_fern-02.webp](../assets/3d/textures/meow_palm_3D017_fern-02.webp) | 森林蕨類植栽貼圖，SRC033，Poly Haven CC0 | 1024×1024 | 透明 · webp | `world.maps.fern_02` |
+| 3D018 | [meow_palm_3D018_flower-gazania.webp](../assets/3d/textures/meow_palm_3D018_flower-gazania.webp) | 森林花朵植栽貼圖，SRC033，Poly Haven CC0 | 1024×1024 | 透明 · webp | `world.maps.flower_gazania` |
+| 3D019 | [meow_palm_3D019_forest-ground-04.webp](../assets/3d/textures/meow_palm_3D019_forest-ground-04.webp) | 森林地表落葉細節（RG 法線、B 明暗），SRC033，Poly Haven CC0 | 1024×1024 | 不透明 · webp | `world.maps.forest_ground_04` |
+| 3D020 | [meow_palm_3D020_grass-medium-02.webp](../assets/3d/textures/meow_palm_3D020_grass-medium-02.webp) | 森林草叢植栽貼圖，SRC033，Poly Haven CC0 | 1024×1024 | 透明 · webp | `world.maps.grass_medium_02` |
+| 3D021 | [meow_palm_3D021_mossy-rock.webp](../assets/3d/textures/meow_palm_3D021_mossy-rock.webp) | 森林苔岩與場印細節（RG 法線、B 明暗），SRC033，Poly Haven CC0 | 1024×1024 | 不透明 · webp | `world.maps.mossy_rock` |
+| 3D022 | [meow_palm_3D022_periwinkle-plant.webp](../assets/3d/textures/meow_palm_3D022_periwinkle-plant.webp) | 森林長春花植栽貼圖，SRC033，Poly Haven CC0 | 1024×1024 | 透明 · webp | `world.maps.periwinkle_plant` |
+| 3D023 | [meow_palm_3D023_river-small-rocks-diff.webp](../assets/3d/textures/meow_palm_3D023_river-small-rocks-diff.webp) | 溪底河石顏色，SRC033，Poly Haven CC0 | 1024×1024 | 不透明 · webp | `world.maps.river_small_rocks_diff` |
+| 3D024 | [meow_palm_3D024_river-small-rocks-nor-gl.webp](../assets/3d/textures/meow_palm_3D024_river-small-rocks-nor-gl.webp) | 溪水流紋法線，SRC033，Poly Haven CC0 | 1024×1024 | 不透明 · webp | `world.maps.river_small_rocks_nor_gl` |
+| 3D025 | [meow_palm_3D025_rusty-metal-03.webp](../assets/3d/textures/meow_palm_3D025_rusty-metal-03.webp) | 街頭鏽蝕金屬細節（RG 法線、B 明暗），SRC033，Poly Haven CC0 | 1024×1024 | 不透明 · webp | `world.maps.rusty_metal_03` |
+| 3D026 | [meow_palm_3D026_weathered-planks.webp](../assets/3d/textures/meow_palm_3D026_weathered-planks.webp) | 練武場木板細節（RG 法線、B 明暗），SRC033，Poly Haven CC0 | 1024×1024 | 不透明 · webp | `world.maps.weathered_planks` |
+| 3D027 | [meow_palm_3D027_wool-boucle.webp](../assets/3d/textures/meow_palm_3D027_wool-boucle.webp) | 練武場旗布織紋（RG 法線、B 明暗），SRC033，Poly Haven CC0 | 1024×1269 | 不透明 · webp | `world.maps.wool_boucle` |
+| 3D028 | [meow_palm_3D028_flora.bin](../assets/3d/models/meow_palm_3D028_flora.bin) | 森林四種植栽的網格資料（SRC033） | 依原交付規格 | 音訊依音量配置；不得削波 · bin | `world.flora` |
 
 ## 程式生成的動態／3D 物件
 
@@ -162,6 +178,7 @@
 | CODE001 | [assets/js/stages.js](../assets/js/stages.js) | 三張地圖的簡單幾何替代場景 |
 | CODE002 | [assets/js/scene.js](../assets/js/scene.js) | 箱子、老鼠、雙掌的替代模型與三招特效 |
 | CODE003 | [assets/js/overlay.js](../assets/js/overlay.js) | 第三人稱特效與喵喵的前後遮擋 |
+| CODE004 | [assets/js/world/world.js](../assets/js/world/world.js) | 三場景的風、流水、植栽、浮塵與飛鳥（SRC033／036） |
 
 ## 製作原稿
 

@@ -73,6 +73,18 @@ export function createLedger(storage, cfg, now = () => Date.now(), random = Math
       from.left -= 1; if (!from.left) s.pool.shift(); s.drawn += 1; if (badge) s.badges.push({ id: badge, tier: result, state: 'kept' });
       return { ok: true, ...write('draw', id, { round: from.round, result, badge, left: unspent() }) };
     },
+    // Spends every draw in one step and one answer. Each keeps its own entry, so badges and records read as if drawn one by one.
+    drawAll(id) {
+      const mine = () => s.log.filter(e => e.type === 'draw' && e.batch === id).map(e => ({ ...e })), had = mine(); if (had.length) return { ok: true, replay: true, list: had, left: unspent() };
+      if (!s.pool.length) return { ok: false, reason: 'no-draw' };
+      const list = [];
+      for (let i = 0; s.pool.length; i++) {
+        const from = s.pool[0], one = id + ':' + i, result = roll(), badge = result === 'empty' ? null : one;
+        from.left -= 1; if (!from.left) s.pool.shift(); s.drawn += 1; if (badge) s.badges.push({ id: badge, tier: result, state: 'kept' });
+        list.push({ ...write('draw', one, { batch: id, round: from.round, result, badge, left: unspent() }) });
+      }
+      return { ok: true, list, left: 0 };
+    },
     // Each badge converts once; the badge id is part of the check, so a second request finds it used.
     redeem(id, badgeId) {
       const done = find('redeem', id); if (done) return { ok: true, replay: true, ...done };

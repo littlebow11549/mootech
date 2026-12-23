@@ -79,6 +79,17 @@ export function createReveal({ draw, canvas: c, skip, score: view, audio, calm, 
   const tiers={empty:['#99b0cc',0],bronze:['#ff672d',1],silver:['#47cdff',2],gold:['#ffb015',3]};
   // Seconds from the tap: the three knocks, and when the lid flies open.
   const KNOCKS=[.1,.5,.9],burstAt=n=>1.5+.1*n;
+  // Every badge of an open-all, best in the middle, each with how many there are.
+  function bunch(cx,cy,grow,time){
+    const kinds=['gold','silver','bronze'].filter(k=>haul[k]),many=kinds.length;
+    const at=many===3?[0,-.315,.315]:many===2?[-.2,.2]:[0],font=getComputedStyle(c).fontFamily;
+    kinds.map((key,i)=>[key,i]).reverse().forEach(([key,i])=>{
+      const size=unit*(many===1?.42:i?.25:.33)*grow,mx=cx+at[i]*unit*Math.min(1,grow),mid=cy+(i&&many===3?unit*.055:0);
+      medal(key,mx,mid,size,time-i*.12);
+      g.save();g.globalAlpha=clamp((time+.05-i*.12)*4);g.font='italic 900 '+unit*(i?.078:.095)+'px '+font;g.textAlign='center';g.textBaseline='middle';
+      g.lineJoin='round';g.lineWidth=unit*.022;g.strokeStyle='#1c0b2e';g.fillStyle='#fff3c4';const label='×'+haul[key],ly=mid+size*.62;g.strokeText(label,mx,ly);g.fillText(label,mx,ly);g.restore();
+    });
+  }
   function paint(key,time){
     const [col,n]=tiers[key]||tiers.gold,opening=key!=='closed';
     const burst=burstAt(n),age=time-burst,k=opening?ease((age-.3)/.5):0,lift=opening?ease((age-.24)/.4):0;
@@ -140,7 +151,7 @@ export function createReveal({ draw, canvas: c, skip, score: view, audio, calm, 
     g.restore();
     if(n&&fly>0&&opening){
       const size=unit*(.379+n*.027)*(ease(fly)+.12*Math.sin(pi*fly));
-      medal(key,x,my,size,age-.42);
+      if(haul)bunch(x,my,ease(fly)+.12*Math.sin(pi*fly),age-.42);else medal(key,x,my,size,age-.42);
     }
   }
   function timeline(duration,draw,cues){
@@ -162,15 +173,17 @@ export function createReveal({ draw, canvas: c, skip, score: view, audio, calm, 
   }
   document.addEventListener('visibilitychange',()=>{if(step){cancelAnimationFrame(frame);if(!document.hidden)frame=requestAnimationFrame(step)}});
   skip.addEventListener('click',()=>{if(step){cancelAnimationFrame(frame);step(0,true)}});
-  let still='closed';
+  let still='closed',haul=null;
   new ResizeObserver(()=>{if(!c.clientWidth)return;fit();if(!step&&images)paint(still,still==='closed'?0:5)}).observe(c);
   // film: the canvas shows the chest; plain: the page's own prize picture does; wait: neither yet.
   const mode=name=>{draw.dataset.show=name};
   async function reset(){
-    still='closed';mode(images?'film':'wait');const film=await ready();
+    still='closed';haul=null;mode(images?'film':'wait');const film=await ready();
     if(step||draw.dataset.show!=='wait'&&!images)return;mode(film?'film':'plain');if(film&&c.clientWidth){fit();paint(still,still==='closed'?0:5)}
   }
-  async function play(key){
+  // all: how many of each tier an open-all brought; key is then the best of them.
+  async function play(key,all=null){
+    haul=all;
     if(!await ready()){mode('plain');audio.play(key==='empty'?'empty':'badge');return}
     mode('film');still=key;fit();const n=tiers[key][1],b=burstAt(n);
     const cues=[...KNOCKS.map((at,i)=>[at,'crack',.62+.12*i,.7+.15*i]),[b-.16,'whoosh',1.25],[b,'impact',.8,.6],[b+(n?.32:.2),n?'badge':'empty',n?.78+.1*n:1]];

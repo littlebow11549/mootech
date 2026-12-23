@@ -290,16 +290,25 @@ const reveal = createReveal({
     return lids && badges.every(Boolean) ? { ...Object.fromEntries(lids.map((img, i) => ['lid' + i, img])), ...Object.fromEntries(tiers.map((k, i) => [k, badges[i]])) } : null;
   }
 });
-let prize = null, opening = false;
+// allOut: an open-all whose answer has not come; asking again gets the same badges.
+let prize = null, opening = false, allOut = false;
 function openDraw() { prize = null; show('draw'); drawView(); say('drawNotice', 'draw.ready'); reveal.reset(); }
 function drawView() {
   if (opening) return;
   const left = wallet.state.draws; $('prize').dataset.result = prize ? prize.result : 'closed'; $('prize').classList.toggle('is-open', !!prize); $('prize').firstChild.dataset.art = !prize ? 'prize-closed' : prize.badge ? 'badge-' + prize.result : 'prize-empty';
-  $('drawLeft').textContent = t('draw.left', { n: left }); const badge = prize && prize.badge && !prize.settled; $('drawKeep').hidden = !badge; $('drawMain').disabled = $('drawKeep').disabled = false;
+  $('drawLeft').textContent = t('draw.left', { n: left }); const badge = prize && prize.badge && !prize.settled; const all = allOut || !badge && left > 1, kept = prize && prize.haul && prize.badge; $('drawKeep').hidden = !badge && !kept; $('drawKeep').textContent = t(kept ? 'draw.vault' : 'draw.keep'); $('drawAll').hidden = !all; $('drawAll').textContent = t('draw.all', { n: left || '' }); $('drawMain').hidden = allOut; $('drawMain').disabled = $('drawKeep').disabled = $('drawAll').disabled = false;
   $('drawMain').textContent = badge ? t('draw.convert', { n: cfg.draw.credit[prize.result] }) : t(left > 0 ? 'draw.open' : 'draw.done');
 }
 $('toDraw').addEventListener('click', openDraw);
-$('drawKeep').addEventListener('click', () => { if (opening) return; prize.settled = true; say('drawNotice', 'draw.kept'); toVault(prize.result); });
+$('drawKeep').addEventListener('click', () => { if (opening) return; prize.settled = true; if (!prize.haul) say('drawNotice', 'draw.kept'); toVault(prize.result); });
+// Everything at once: the badges are already in the vault when the chest opens.
+$('drawAll').addEventListener('click', async () => {
+  if (opening) return; opening = true; $('drawMain').disabled = $('drawKeep').disabled = $('drawAll').disabled = true; say('drawNotice', 'draw.busy');
+  const r = await ask('drawAll'); allOut = !r.ok && r.reason === 'network'; let haul = null;
+  if (r.ok) { haul = { gold: 0, silver: 0, bronze: 0, empty: 0 }; for (const x of r.list) haul[x.result] += 1; const best = Object.keys(haul).find(k => haul[k]); await reveal.play(best, haul); prize = { result: best, badge: best !== 'empty', settled: true, haul }; }
+  opening = false; drawView(); balances(); if (!r.ok) say('drawNotice', allOut ? 'net.retry' : 'draw.none'); else if (!prize.badge) say('drawNotice', 'draw.empty'); else tellHaul();
+});
+function tellHaul() { notes.drawNotice = null; $('drawNotice').textContent = Object.entries(prize.haul).filter(([, n]) => n).map(([k, n]) => t('haul.' + k, { n })).join(t('haul.join')); }
 $('drawMain').addEventListener('click', async () => {
   if (opening) return; const mine = prize;
   if (mine && mine.badge && !mine.settled) { vaultFrom = 'draw'; show('vault'); vault.trade(mine.result, mine.badge, r => { mine.settled = true; say('drawNotice', r.ok ? 'draw.converted' : 'draw.used', r); }); return; }
@@ -349,7 +358,7 @@ const set = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent
 function skillButtons() {
   $('skills').replaceChildren(...cfg.skills.map(k => {
     const b = document.createElement('button'), i = document.createElement('i'), s = document.createElement('small'); b.type = 'button'; b.className = 'mp-skill'; b.dataset.skill = k.id;
-    i.dataset.art = 'skill-' + k.id; i.textContent = t('skill.' + k.id); s.textContent = k.cost; b.append(i, s); b.setAttribute('aria-label', `${t('skill.' + k.id)}, ${k.cost} MP`);
+    i.dataset.art = 'skill-' + k.id; i.textContent = t('skill.' + k.id); s.textContent = k.cost; const key = document.createElement('em'); key.className = 'mp-key'; key.setAttribute('aria-hidden', 'true'); key.textContent = k.basic ? t('key.click') : cfg.skills.indexOf(k) + 1; b.append(i, s, key); b.setAttribute('aria-label', `${t('skill.' + k.id)}, ${k.cost} MP`);
     // The basic attack answers on touch, and the same finger still turns the view.
     if (k.basic) {
       b.addEventListener('pointerdown', e => { if (e.button !== 0) return; if (e.pointerType !== 'mouse' && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, $('view').clientWidth, e.pointerType === 'touch')) b.setPointerCapture(e.pointerId); cast(k.id); });
@@ -462,7 +471,7 @@ function frame(now) {
 }
 function resize() { if (!view) return; const el = $('stage'); view.resize(el.clientWidth, el.clientHeight); dirty = true; if (['ready', 'play', 'paused'].includes(screen)) view.render(); }
 
-document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); menu.tabs('home'); menu.refresh(); vault.refresh(); quitView(); viewKey(); soundButton(); ratio(); gate(); balances(); place(false); againLabel(); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (round && view) hud(); });
+document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); menu.tabs('home'); menu.refresh(); vault.refresh(); quitView(); viewKey(); soundButton(); ratio(); gate(); balances(); place(false); againLabel(); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (prize && prize.haul && !notes.drawNotice) tellHaul(); if (round && view) hud(); });
 // Deterministic control for tests and camera captures; never exposed without ?dev=1.
 if (dev) window.MeowPalm = {
   cfg, ledger, wallet, sim, menu, vault, reveal, calm, turner, walker, audio, art, heard, get clock() { return clock; }, get view() { return view; }, get round() { return round; }, get screen() { return screen; }, get count() { return count; }, get stage() { return cfg.stages[stageAt].id; },

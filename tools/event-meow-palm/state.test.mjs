@@ -207,3 +207,11 @@ test('a free, untimed kick never stretches the round, however often it is used; 
     assert.equal(r.freeze, 0);
   }
 });
+
+test('open all: one answer, every draw its own entry, a repeat gives the same badges', () => {
+  const l = bought(); l.insertCoin('c'); l.openRound('a'); l.settle('a', 60);
+  const r = l.drawAll('x'); assert.equal(r.list.length, 6); assert.equal(l.state.draws, 0); const kept = l.state.badges.length; assert.equal(kept, r.list.filter(e => e.badge).length);
+  const again = l.drawAll('x'); assert.equal(again.replay, true); assert.deepEqual(again.list.map(e => e.result), r.list.map(e => e.result)); assert.equal(l.state.badges.length, kept);
+  assert.equal(l.drawAll('y').reason, 'no-draw'); assert.equal(l.history('rounds').list[0].prizes.length, 6);
+  assert.equal(l.redeem('m', r.list.find(e => e.badge).badge).ok, true);
+});
