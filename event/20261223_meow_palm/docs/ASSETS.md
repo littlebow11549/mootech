@@ -200,6 +200,9 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC031_courts](../source/3d/meow_palm_SRC031_courts) | SRC031 三場環境精修、六組材質、喵掌波擴散與命中分色、返回與加幣按鈕、試玩包 | 22 |
 | 視覺特效 | [source/effects/meow_palm_SRC040_speed-lines](../source/effects/meow_palm_SRC040_speed-lines) | SRC040 首頁主視覺速度線原稿（使用者提供的 13 格 GIF） | 1 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC032_trial](../source/3d/meow_palm_SRC032_trial) | SRC032 三場載入圖、流星喵光波、前景遮擋、雙視角與有聲戰鬥試接 | 20 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC033_world](../source/3d/meow_palm_SRC033_world) | SRC033 三場貼圖與環境動態、風場植栽、流動河床及有聲遊戲畫面 | 31 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC034_miao](../source/3d/meow_palm_SRC034_miao) | SRC034 喵喵 MP-01 V9 連續掌面、眼皮眉毛、走跑橫掃及驗證錄影 | 15 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC035_stride](../source/3d/meow_palm_SRC035_stride) | SRC035 喵喵 MP-01 V10 髖踝、尾部、步態、橫掃與足底接觸驗證 | 16 |
 
 ## 製作／替換驗收
 

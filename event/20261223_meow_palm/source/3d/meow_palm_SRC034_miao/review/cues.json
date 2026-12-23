@@ -1,0 +1,166 @@
+{
+  "cues": [
+    {
+      "at": 2.8000000000000003,
+      "name": "wave",
+      "file": "assets/sounds/meow_palm_SFX010_palm-wave.mp3",
+      "gain": 0.45,
+      "rate": 1.45,
+      "delay": 0
+    },
+    {
+      "at": 2.92,
+      "name": "impact",
+      "file": "assets/sounds/meow_palm_SFX017_impact-1.wav",
+      "gain": 0.54,
+      "rate": 1.05,
+      "delay": 0
+    },
+    {
+      "at": 2.9659999999999997,
+      "name": "crack",
+      "file": "assets/sounds/meow_palm_SFX019_wood-crack.wav",
+      "gain": 0.51,
+      "rate": 1,
+      "delay": 0.046
+    },
+    {
+      "at": 2.92,
+      "name": "wood",
+      "file": "assets/sounds/meow_palm_SFX005_crate-break-1.mp3",
+      "gain": 0.705,
+      "rate": 1,
+      "delay": 0
+    },
+    {
+      "at": 3.105,
+      "name": "woodTail",
+      "file": "assets/sounds/meow_palm_SFX005_crate-break-1.mp3",
+      "gain": 0.14250000000000002,
+      "rate": 1.78,
+      "delay": 0.185
+    },
+    {
+      "at": 3.48,
+      "name": "beam",
+      "file": "assets/sounds/meow_palm_SFX011_meow-beam.mp3",
+      "gain": 0.6,
+      "rate": 1,
+      "delay": 0
+    },
+    {
+      "at": 3.74,
+      "name": "whoosh",
+      "file": "assets/sounds/meow_palm_SFX004_palm-whoosh.mp3",
+      "gain": 0.376,
+      "rate": 0.73,
+      "delay": 0.26
+    },
+    {
+      "at": 4,
+      "name": "impact",
+      "file": "assets/sounds/meow_palm_SFX018_impact-2.wav",
+      "gain": 0.54,
+      "rate": 1.05,
+      "delay": 0
+    },
+    {
+      "at": 4.046,
+      "name": "crack",
+      "file": "assets/sounds/meow_palm_SFX019_wood-crack.wav",
+      "gain": 0.51,
+      "rate": 1,
+      "delay": 0.046
+    },
+    {
+      "at": 4,
+      "name": "wood",
+      "file": "assets/sounds/meow_palm_SFX006_crate-break-2.mp3",
+      "gain": 0.705,
+      "rate": 1,
+      "delay": 0
+    },
+    {
+      "at": 4.185,
+      "name": "woodTail",
+      "file": "assets/sounds/meow_palm_SFX006_crate-break-2.mp3",
+      "gain": 0.14250000000000002,
+      "rate": 1.78,
+      "delay": 0.185
+    },
+    {
+      "at": 4.04,
+      "name": "impact",
+      "file": "assets/sounds/meow_palm_SFX017_impact-1.wav",
+      "gain": 0.54,
+      "rate": 1.05,
+      "delay": 0
+    },
+    {
+      "at": 4.086,
+      "name": "crack",
+      "file": "assets/sounds/meow_palm_SFX019_wood-crack.wav",
+      "gain": 0.51,
+      "rate": 1,
+      "delay": 0.046
+    },
+    {
+      "at": 4.04,
+      "name": "wood",
+      "file": "assets/sounds/meow_palm_SFX007_crate-break-3.mp3",
+      "gain": 0.705,
+      "rate": 1,
+      "delay": 0
+    },
+    {
+      "at": 4.225,
+      "name": "woodTail",
+      "file": "assets/sounds/meow_palm_SFX007_crate-break-3.mp3",
+      "gain": 0.14250000000000002,
+      "rate": 1.78,
+      "delay": 0.185
+    },
+    {
+      "at": 4.16,
+      "name": "impact",
+      "file": "assets/sounds/meow_palm_SFX018_impact-2.wav",
+      "gain": 0.54,
+      "rate": 1.05,
+      "delay": 0
+    },
+    {
+      "at": 4.206,
+      "name": "crack",
+      "file": "assets/sounds/meow_palm_SFX019_wood-crack.wav",
+      "gain": 0.51,
+      "rate": 1,
+      "delay": 0.046
+    },
+    {
+      "at": 4.16,
+      "name": "wood",
+      "file": "assets/sounds/meow_palm_SFX005_crate-break-1.mp3",
+      "gain": 0.705,
+      "rate": 1,
+      "delay": 0
+    },
+    {
+      "at": 4.345,
+      "name": "woodTail",
+      "file": "assets/sounds/meow_palm_SFX005_crate-break-1.mp3",
+      "gain": 0.14250000000000002,
+      "rate": 1.78,
+      "delay": 0.185
+    }
+  ],
+  "music": {
+    "src": "assets/music/meow_palm_BGM003_gym.mp3",
+    "start": 0.21446,
+    "end": 63.31919,
+    "level": 0.38
+  },
+  "volume": 0.8,
+  "score": 4,
+  "z": -1.5025825741812744,
+  "frames": 142
+}

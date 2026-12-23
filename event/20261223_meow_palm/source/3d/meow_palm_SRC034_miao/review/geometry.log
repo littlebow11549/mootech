@@ -1,0 +1,829 @@
+16:53:30 | INFO: Data are loaded, start creating Blender stuff
+16:53:30 | INFO: Blender create Mesh node EyeLid_L
+16:53:30 | INFO: Blender create Mesh node EyeLid_R
+16:53:30 | INFO: Blender create Mesh node Sphere
+16:53:30 | INFO: Blender create Mesh node Miao_WhiskerCurves
+16:53:30 | INFO: Blender create Mesh node Miao_MobileMesh
+16:53:31 | INFO: glTF import finished in 0.69s
+BONES ['root', 'hips', 'spine', 'chest', 'neck', 'head', 'ear.L', 'ear.R', 'clavicle.L', 'upper_arm.L', 'forearm.L', 'hand.L', 'finger01.L', 'finger02.L', 'finger03.L', 'finger04.L', 'palm_socket.L', 'clavicle.R', 'upper_arm.R', 'forearm.R', 'hand.R', 'finger01.R', 'finger02.R', 'finger03.R', 'finger04.R', 'palm_socket.R', 'tail_01', 'tail_02', 'tail_03', 'thigh.L', 'shin.L', 'foot.L', 'thigh.R', 'shin.R', 'foot.R']
+ACTIONS ['Miao_Charge_Miao_Rig', 'Miao_Digits_Miao_Rig', 'Miao_Idle_Miao_Rig', 'Miao_Mouth_Demo_Miao_MobileMesh', 'Miao_Palm_L_Miao_Rig', 'Miao_Palm_R_Miao_Rig', 'Miao_Paw_Test_L_Miao_Rig', 'Miao_Paw_Test_R_Miao_Rig', 'Miao_Run_Miao_Rig', 'Miao_Sweep_Miao_Rig', 'Miao_Walk_Miao_Rig']
+MORPHS ['Basis', 'jawOpen', 'mouthWide', 'mouthRound', 'mouthClose', 'blinkL', 'browL', 'blinkR', 'browR']
+FINGERS EyeLid_L Counter()
+FINGERS EyeLid_R Counter()
+FINGERS Miao_Palate Counter()
+FINGERS Miao_Whiskers Counter()
+FINGERS Miao_MobileMesh Counter({'hand.R': 128, 'hand.L': 126, 'finger01.R': 80, 'finger03.L': 80, 'finger01.L': 79, 'finger03.R': 78, 'finger02.L': 73, 'finger02.R': 69, 'finger04.R': 58, 'finger04.L': 57})
+FINGERS Icosphere Counter()
+WRIST Miao_Charge_Miao_Rig@1 0
+SCAN Miao_Charge_Miao_Rig@1 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@2 0
+SCAN Miao_Charge_Miao_Rig@2 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@3 0
+SCAN Miao_Charge_Miao_Rig@3 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@4 0
+SCAN Miao_Charge_Miao_Rig@4 791 [(('head', 'head'), 781), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@5 0
+SCAN Miao_Charge_Miao_Rig@5 799 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@6 0
+SCAN Miao_Charge_Miao_Rig@6 795 [(('head', 'head'), 785), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@7 0
+SCAN Miao_Charge_Miao_Rig@7 795 [(('head', 'head'), 785), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@8 0
+SCAN Miao_Charge_Miao_Rig@8 800 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Charge_Miao_Rig@9 0
+SCAN Miao_Charge_Miao_Rig@9 800 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Charge_Miao_Rig@10 0
+SCAN Miao_Charge_Miao_Rig@10 800 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Charge_Miao_Rig@11 0
+SCAN Miao_Charge_Miao_Rig@11 800 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Charge_Miao_Rig@12 0
+SCAN Miao_Charge_Miao_Rig@12 802 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('spine', 'spine'), 2), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Charge_Miao_Rig@13 0
+SCAN Miao_Charge_Miao_Rig@13 802 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('spine', 'spine'), 2), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Charge_Miao_Rig@14 0
+SCAN Miao_Charge_Miao_Rig@14 805 [(('head', 'head'), 791), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('chest', 'chest'), 2), (('spine', 'spine'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@15 0
+SCAN Miao_Charge_Miao_Rig@15 811 [(('head', 'head'), 792), (('neck', 'neck'), 5), (('chest', 'chest'), 4), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('hips', 'hips'), 1)]
+WRIST Miao_Charge_Miao_Rig@16 0
+SCAN Miao_Charge_Miao_Rig@16 812 [(('head', 'head'), 792), (('neck', 'neck'), 5), (('chest', 'chest'), 4), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3), (('hips', 'hips'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@17 0
+SCAN Miao_Charge_Miao_Rig@17 816 [(('head', 'head'), 792), (('hips', 'hips'), 5), (('neck', 'neck'), 5), (('chest', 'chest'), 4), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('thigh.R', 'thigh.R'), 1)]
+WRIST Miao_Charge_Miao_Rig@18 0
+SCAN Miao_Charge_Miao_Rig@18 814 [(('head', 'head'), 792), (('neck', 'neck'), 5), (('chest', 'chest'), 4), (('spine', 'spine'), 4), (('hips', 'hips'), 3), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('thigh.R', 'thigh.R'), 1)]
+WRIST Miao_Charge_Miao_Rig@19 0
+SCAN Miao_Charge_Miao_Rig@19 816 [(('head', 'head'), 792), (('neck', 'neck'), 5), (('chest', 'chest'), 4), (('spine', 'spine'), 4), (('hips', 'hips'), 3), (('ear.R', 'ear.R'), 3), (('foot.R', 'shin.R'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@20 0
+SCAN Miao_Charge_Miao_Rig@20 816 [(('head', 'head'), 792), (('neck', 'neck'), 5), (('chest', 'chest'), 4), (('spine', 'spine'), 4), (('hips', 'hips'), 3), (('ear.R', 'ear.R'), 3), (('foot.R', 'shin.R'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@21 0
+SCAN Miao_Charge_Miao_Rig@21 822 [(('head', 'head'), 792), (('thigh.R', 'thigh.R'), 6), (('neck', 'neck'), 5), (('hips', 'hips'), 4), (('chest', 'chest'), 4), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3), (('foot.R', 'shin.R'), 2)]
+WRIST Miao_Charge_Miao_Rig@22 0
+SCAN Miao_Charge_Miao_Rig@22 826 [(('head', 'head'), 792), (('hips', 'thigh.R'), 6), (('neck', 'neck'), 5), (('chest', 'chest'), 4), (('spine', 'spine'), 4), (('hips', 'hips'), 3), (('thigh.R', 'thigh.R'), 3), (('ear.R', 'ear.R'), 3)]
+WRIST Miao_Charge_Miao_Rig@23 0
+SCAN Miao_Charge_Miao_Rig@23 845 [(('head', 'head'), 792), (('thigh.L', 'thigh.L'), 13), (('hips', 'thigh.L'), 6), (('hips', 'thigh.R'), 6), (('neck', 'neck'), 5), (('chest', 'chest'), 4), (('spine', 'spine'), 4), (('hips', 'hips'), 3)]
+WRIST Miao_Charge_Miao_Rig@24 0
+SCAN Miao_Charge_Miao_Rig@24 856 [(('head', 'head'), 792), (('thigh.L', 'thigh.L'), 15), (('hips', 'hips'), 10), (('hips', 'thigh.L'), 6), (('hips', 'thigh.R'), 6), (('neck', 'neck'), 5), (('foot.R', 'shin.R'), 4), (('chest', 'chest'), 4)]
+WRIST Miao_Charge_Miao_Rig@25 0
+SCAN Miao_Charge_Miao_Rig@25 872 [(('head', 'head'), 792), (('hips', 'thigh.R'), 18), (('hips', 'hips'), 13), (('thigh.L', 'thigh.L'), 11), (('hips', 'thigh.L'), 7), (('thigh.R', 'thigh.R'), 6), (('neck', 'neck'), 5), (('foot.R', 'shin.R'), 4)]
+WRIST Miao_Charge_Miao_Rig@26 0
+SCAN Miao_Charge_Miao_Rig@26 916 [(('head', 'head'), 792), (('hips', 'thigh.R'), 28), (('hips', 'thigh.L'), 22), (('hips', 'hips'), 18), (('thigh.L', 'thigh.L'), 14), (('foot.R', 'shin.R'), 10), (('thigh.R', 'thigh.R'), 6), (('neck', 'neck'), 5)]
+WRIST Miao_Charge_Miao_Rig@27 0
+SCAN Miao_Charge_Miao_Rig@27 923 [(('head', 'head'), 792), (('hips', 'thigh.L'), 30), (('hips', 'thigh.R'), 30), (('hips', 'hips'), 17), (('thigh.L', 'thigh.L'), 12), (('foot.R', 'shin.R'), 11), (('thigh.R', 'thigh.R'), 6), (('neck', 'neck'), 5)]
+WRIST Miao_Charge_Miao_Rig@28 0
+SCAN Miao_Charge_Miao_Rig@28 963 [(('head', 'head'), 792), (('hips', 'thigh.L'), 39), (('hips', 'thigh.R'), 36), (('hips', 'hips'), 27), (('foot.R', 'shin.R'), 24), (('thigh.L', 'thigh.L'), 11), (('thigh.R', 'thigh.R'), 8), (('neck', 'neck'), 5)]
+WRIST Miao_Charge_Miao_Rig@29 0
+SCAN Miao_Charge_Miao_Rig@29 988 [(('head', 'head'), 792), (('hips', 'thigh.R'), 44), (('hips', 'thigh.L'), 41), (('foot.R', 'shin.R'), 32), (('hips', 'hips'), 27), (('thigh.L', 'thigh.L'), 18), (('thigh.R', 'thigh.R'), 8), (('neck', 'neck'), 5)]
+WRIST Miao_Charge_Miao_Rig@30 0
+SCAN Miao_Charge_Miao_Rig@30 991 [(('head', 'head'), 792), (('hips', 'thigh.R'), 44), (('hips', 'thigh.L'), 38), (('foot.R', 'shin.R'), 36), (('hips', 'hips'), 25), (('thigh.L', 'thigh.L'), 19), (('thigh.R', 'thigh.R'), 12), (('neck', 'neck'), 5)]
+WRIST Miao_Charge_Miao_Rig@31 0
+SCAN Miao_Charge_Miao_Rig@31 1000 [(('head', 'head'), 792), (('hips', 'thigh.R'), 50), (('hips', 'thigh.L'), 38), (('foot.R', 'shin.R'), 34), (('hips', 'hips'), 29), (('thigh.L', 'thigh.L'), 19), (('thigh.R', 'thigh.R'), 13), (('neck', 'neck'), 5)]
+WRIST Miao_Charge_Miao_Rig@32 0
+SCAN Miao_Charge_Miao_Rig@32 991 [(('head', 'head'), 792), (('hips', 'thigh.R'), 46), (('hips', 'thigh.L'), 40), (('foot.R', 'shin.R'), 33), (('hips', 'hips'), 27), (('thigh.L', 'thigh.L'), 19), (('thigh.R', 'thigh.R'), 9), (('neck', 'neck'), 5)]
+WRIST Miao_Charge_Miao_Rig@33 0
+SCAN Miao_Charge_Miao_Rig@33 942 [(('head', 'head'), 791), (('hips', 'thigh.L'), 36), (('hips', 'thigh.R'), 34), (('hips', 'hips'), 28), (('foot.R', 'shin.R'), 13), (('thigh.L', 'thigh.L'), 10), (('thigh.R', 'thigh.R'), 8), (('neck', 'neck'), 5)]
+WRIST Miao_Charge_Miao_Rig@34 0
+SCAN Miao_Charge_Miao_Rig@34 909 [(('head', 'head'), 789), (('hips', 'thigh.R'), 30), (('hips', 'thigh.L'), 20), (('hips', 'hips'), 18), (('thigh.L', 'thigh.L'), 14), (('foot.R', 'shin.R'), 10), (('thigh.R', 'thigh.R'), 7), (('neck', 'neck'), 5)]
+WRIST Miao_Charge_Miao_Rig@35 0
+SCAN Miao_Charge_Miao_Rig@35 859 [(('head', 'head'), 789), (('thigh.L', 'thigh.L'), 15), (('hips', 'hips'), 13), (('hips', 'thigh.R'), 10), (('hips', 'thigh.L'), 7), (('thigh.R', 'thigh.R'), 5), (('neck', 'neck'), 5), (('foot.R', 'shin.R'), 4)]
+WRIST Miao_Charge_Miao_Rig@36 0
+SCAN Miao_Charge_Miao_Rig@36 835 [(('head', 'head'), 789), (('thigh.L', 'thigh.L'), 13), (('hips', 'thigh.L'), 6), (('hips', 'thigh.R'), 6), (('neck', 'neck'), 5), (('hips', 'hips'), 3), (('foot.R', 'shin.R'), 3), (('thigh.R', 'thigh.R'), 3)]
+WRIST Miao_Charge_Miao_Rig@37 0
+SCAN Miao_Charge_Miao_Rig@37 815 [(('head', 'head'), 789), (('thigh.R', 'thigh.R'), 5), (('neck', 'neck'), 5), (('hips', 'hips'), 3), (('hips', 'thigh.R'), 3), (('ear.R', 'ear.R'), 3), (('hips', 'thigh.L'), 2), (('foot.R', 'shin.R'), 2)]
+WRIST Miao_Charge_Miao_Rig@38 0
+SCAN Miao_Charge_Miao_Rig@38 807 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('hips', 'hips'), 4), (('ear.R', 'ear.R'), 3), (('foot.R', 'shin.R'), 2), (('ear.L', 'head'), 2), (('thigh.R', 'thigh.R'), 1), (('chest', 'chest'), 1)]
+WRIST Miao_Charge_Miao_Rig@39 0
+SCAN Miao_Charge_Miao_Rig@39 805 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('hips', 'hips'), 4), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('thigh.R', 'thigh.R'), 1), (('chest', 'chest'), 1)]
+WRIST Miao_Charge_Miao_Rig@40 0
+SCAN Miao_Charge_Miao_Rig@40 797 [(('head', 'head'), 785), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('hips', 'hips'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@41 0
+SCAN Miao_Charge_Miao_Rig@41 795 [(('head', 'head'), 785), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@42 0
+SCAN Miao_Charge_Miao_Rig@42 799 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@43 0
+SCAN Miao_Charge_Miao_Rig@43 791 [(('head', 'head'), 781), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@44 0
+SCAN Miao_Charge_Miao_Rig@44 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@45 0
+SCAN Miao_Charge_Miao_Rig@45 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Charge_Miao_Rig@46 0
+SCAN Miao_Charge_Miao_Rig@46 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@1 0
+SCAN Miao_Digits_Miao_Rig@1 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@2 0
+SCAN Miao_Digits_Miao_Rig@2 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@3 0
+SCAN Miao_Digits_Miao_Rig@3 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@4 0
+SCAN Miao_Digits_Miao_Rig@4 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@5 0
+SCAN Miao_Digits_Miao_Rig@5 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@6 0
+SCAN Miao_Digits_Miao_Rig@6 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@7 0
+SCAN Miao_Digits_Miao_Rig@7 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@8 0
+SCAN Miao_Digits_Miao_Rig@8 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@9 0
+SCAN Miao_Digits_Miao_Rig@9 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@10 0
+SCAN Miao_Digits_Miao_Rig@10 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@11 0
+SCAN Miao_Digits_Miao_Rig@11 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@12 0
+SCAN Miao_Digits_Miao_Rig@12 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@13 0
+SCAN Miao_Digits_Miao_Rig@13 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@14 0
+SCAN Miao_Digits_Miao_Rig@14 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@15 0
+SCAN Miao_Digits_Miao_Rig@15 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@16 0
+SCAN Miao_Digits_Miao_Rig@16 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@17 0
+SCAN Miao_Digits_Miao_Rig@17 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@18 0
+SCAN Miao_Digits_Miao_Rig@18 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@19 0
+SCAN Miao_Digits_Miao_Rig@19 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@20 0
+SCAN Miao_Digits_Miao_Rig@20 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@21 0
+SCAN Miao_Digits_Miao_Rig@21 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@22 0
+SCAN Miao_Digits_Miao_Rig@22 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@23 0
+SCAN Miao_Digits_Miao_Rig@23 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@24 0
+SCAN Miao_Digits_Miao_Rig@24 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@25 0
+SCAN Miao_Digits_Miao_Rig@25 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@26 0
+SCAN Miao_Digits_Miao_Rig@26 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@27 0
+SCAN Miao_Digits_Miao_Rig@27 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@28 0
+SCAN Miao_Digits_Miao_Rig@28 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@29 0
+SCAN Miao_Digits_Miao_Rig@29 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@30 0
+SCAN Miao_Digits_Miao_Rig@30 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@31 0
+SCAN Miao_Digits_Miao_Rig@31 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@32 0
+SCAN Miao_Digits_Miao_Rig@32 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@33 0
+SCAN Miao_Digits_Miao_Rig@33 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@34 0
+SCAN Miao_Digits_Miao_Rig@34 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@35 0
+SCAN Miao_Digits_Miao_Rig@35 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@36 0
+SCAN Miao_Digits_Miao_Rig@36 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@37 0
+SCAN Miao_Digits_Miao_Rig@37 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@38 0
+SCAN Miao_Digits_Miao_Rig@38 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@39 0
+SCAN Miao_Digits_Miao_Rig@39 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@40 0
+SCAN Miao_Digits_Miao_Rig@40 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@41 0
+SCAN Miao_Digits_Miao_Rig@41 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@42 0
+SCAN Miao_Digits_Miao_Rig@42 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@43 0
+SCAN Miao_Digits_Miao_Rig@43 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@44 0
+SCAN Miao_Digits_Miao_Rig@44 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@45 0
+SCAN Miao_Digits_Miao_Rig@45 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@46 0
+SCAN Miao_Digits_Miao_Rig@46 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@47 0
+SCAN Miao_Digits_Miao_Rig@47 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@48 0
+SCAN Miao_Digits_Miao_Rig@48 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@49 0
+SCAN Miao_Digits_Miao_Rig@49 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@50 0
+SCAN Miao_Digits_Miao_Rig@50 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@51 0
+SCAN Miao_Digits_Miao_Rig@51 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@52 0
+SCAN Miao_Digits_Miao_Rig@52 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@53 0
+SCAN Miao_Digits_Miao_Rig@53 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@54 0
+SCAN Miao_Digits_Miao_Rig@54 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@55 0
+SCAN Miao_Digits_Miao_Rig@55 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@56 0
+SCAN Miao_Digits_Miao_Rig@56 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@57 0
+SCAN Miao_Digits_Miao_Rig@57 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@58 0
+SCAN Miao_Digits_Miao_Rig@58 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@59 0
+SCAN Miao_Digits_Miao_Rig@59 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@60 0
+SCAN Miao_Digits_Miao_Rig@60 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Digits_Miao_Rig@61 0
+SCAN Miao_Digits_Miao_Rig@61 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@1 0
+SCAN Miao_Idle_Miao_Rig@1 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@2 0
+SCAN Miao_Idle_Miao_Rig@2 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@3 0
+SCAN Miao_Idle_Miao_Rig@3 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@4 0
+SCAN Miao_Idle_Miao_Rig@4 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@5 0
+SCAN Miao_Idle_Miao_Rig@5 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@6 0
+SCAN Miao_Idle_Miao_Rig@6 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@7 0
+SCAN Miao_Idle_Miao_Rig@7 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@8 0
+SCAN Miao_Idle_Miao_Rig@8 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@9 0
+SCAN Miao_Idle_Miao_Rig@9 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@10 0
+SCAN Miao_Idle_Miao_Rig@10 798 [(('head', 'head'), 788), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@11 0
+SCAN Miao_Idle_Miao_Rig@11 798 [(('head', 'head'), 788), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@12 0
+SCAN Miao_Idle_Miao_Rig@12 800 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@13 0
+SCAN Miao_Idle_Miao_Rig@13 800 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@14 0
+SCAN Miao_Idle_Miao_Rig@14 800 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@15 0
+SCAN Miao_Idle_Miao_Rig@15 800 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@16 0
+SCAN Miao_Idle_Miao_Rig@16 802 [(('head', 'head'), 792), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@17 0
+SCAN Miao_Idle_Miao_Rig@17 800 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@18 0
+SCAN Miao_Idle_Miao_Rig@18 800 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@19 0
+SCAN Miao_Idle_Miao_Rig@19 802 [(('head', 'head'), 792), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@20 0
+SCAN Miao_Idle_Miao_Rig@20 800 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@21 0
+SCAN Miao_Idle_Miao_Rig@21 800 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@22 0
+SCAN Miao_Idle_Miao_Rig@22 800 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@23 0
+SCAN Miao_Idle_Miao_Rig@23 800 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@24 0
+SCAN Miao_Idle_Miao_Rig@24 800 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@25 0
+SCAN Miao_Idle_Miao_Rig@25 797 [(('head', 'head'), 787), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@26 0
+SCAN Miao_Idle_Miao_Rig@26 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@27 0
+SCAN Miao_Idle_Miao_Rig@27 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@28 0
+SCAN Miao_Idle_Miao_Rig@28 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@29 0
+SCAN Miao_Idle_Miao_Rig@29 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@30 0
+SCAN Miao_Idle_Miao_Rig@30 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@31 0
+SCAN Miao_Idle_Miao_Rig@31 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@32 0
+SCAN Miao_Idle_Miao_Rig@32 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@33 0
+SCAN Miao_Idle_Miao_Rig@33 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@34 0
+SCAN Miao_Idle_Miao_Rig@34 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@35 0
+SCAN Miao_Idle_Miao_Rig@35 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@36 0
+SCAN Miao_Idle_Miao_Rig@36 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@37 0
+SCAN Miao_Idle_Miao_Rig@37 796 [(('head', 'head'), 785), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@38 0
+SCAN Miao_Idle_Miao_Rig@38 798 [(('head', 'head'), 786), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('tail_03', 'tail_03'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@39 0
+SCAN Miao_Idle_Miao_Rig@39 798 [(('head', 'head'), 787), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@40 0
+SCAN Miao_Idle_Miao_Rig@40 797 [(('head', 'head'), 786), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@41 0
+SCAN Miao_Idle_Miao_Rig@41 799 [(('head', 'head'), 788), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@42 0
+SCAN Miao_Idle_Miao_Rig@42 801 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@43 0
+SCAN Miao_Idle_Miao_Rig@43 800 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@44 0
+SCAN Miao_Idle_Miao_Rig@44 799 [(('head', 'head'), 788), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@45 0
+SCAN Miao_Idle_Miao_Rig@45 801 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@46 0
+SCAN Miao_Idle_Miao_Rig@46 801 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@47 0
+SCAN Miao_Idle_Miao_Rig@47 801 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@48 0
+SCAN Miao_Idle_Miao_Rig@48 802 [(('head', 'head'), 791), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@49 0
+SCAN Miao_Idle_Miao_Rig@49 797 [(('head', 'head'), 786), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@50 0
+SCAN Miao_Idle_Miao_Rig@50 797 [(('head', 'head'), 786), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@51 0
+SCAN Miao_Idle_Miao_Rig@51 797 [(('head', 'head'), 786), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@52 0
+SCAN Miao_Idle_Miao_Rig@52 800 [(('head', 'head'), 788), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('tail_03', 'tail_03'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@53 0
+SCAN Miao_Idle_Miao_Rig@53 792 [(('head', 'head'), 781), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('tail_03', 'tail_03'), 1)]
+WRIST Miao_Idle_Miao_Rig@54 0
+SCAN Miao_Idle_Miao_Rig@54 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@55 0
+SCAN Miao_Idle_Miao_Rig@55 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@56 0
+SCAN Miao_Idle_Miao_Rig@56 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@57 0
+SCAN Miao_Idle_Miao_Rig@57 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@58 0
+SCAN Miao_Idle_Miao_Rig@58 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@59 0
+SCAN Miao_Idle_Miao_Rig@59 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@60 0
+SCAN Miao_Idle_Miao_Rig@60 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Idle_Miao_Rig@61 0
+SCAN Miao_Idle_Miao_Rig@61 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@1 0
+SCAN Miao_Palm_L_Miao_Rig@1 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@2 0
+SCAN Miao_Palm_L_Miao_Rig@2 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@3 0
+SCAN Miao_Palm_L_Miao_Rig@3 797 [(('head', 'head'), 787), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@4 0
+SCAN Miao_Palm_L_Miao_Rig@4 795 [(('head', 'head'), 785), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@5 0
+SCAN Miao_Palm_L_Miao_Rig@5 801 [(('head', 'head'), 791), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@6 0
+SCAN Miao_Palm_L_Miao_Rig@6 799 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@7 0
+SCAN Miao_Palm_L_Miao_Rig@7 801 [(('head', 'head'), 791), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@8 0
+SCAN Miao_Palm_L_Miao_Rig@8 804 [(('head', 'head'), 791), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('spine', 'spine'), 2), (('ear.L', 'head'), 2), (('hips', 'hips'), 1)]
+WRIST Miao_Palm_L_Miao_Rig@9 0
+SCAN Miao_Palm_L_Miao_Rig@9 809 [(('head', 'head'), 792), (('neck', 'neck'), 5), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3), (('hips', 'hips'), 2), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Palm_L_Miao_Rig@10 0
+SCAN Miao_Palm_L_Miao_Rig@10 812 [(('head', 'head'), 792), (('neck', 'neck'), 5), (('chest', 'chest'), 4), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3), (('hips', 'hips'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@11 0
+SCAN Miao_Palm_L_Miao_Rig@11 811 [(('head', 'head'), 792), (('neck', 'neck'), 5), (('spine', 'spine'), 4), (('chest', 'chest'), 3), (('ear.R', 'ear.R'), 3), (('hips', 'hips'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@12 0
+SCAN Miao_Palm_L_Miao_Rig@12 809 [(('head', 'head'), 794), (('spine', 'spine'), 4), (('chest', 'chest'), 3), (('ear.R', 'ear.R'), 3), (('neck', 'neck'), 2), (('ear.L', 'head'), 2), (('hips', 'hips'), 1)]
+WRIST Miao_Palm_L_Miao_Rig@13 0
+SCAN Miao_Palm_L_Miao_Rig@13 813 [(('head', 'head'), 792), (('upper_arm.L', 'upper_arm.L'), 5), (('spine', 'spine'), 4), (('chest', 'chest'), 3), (('ear.R', 'ear.R'), 3), (('forearm.L', 'spine'), 2), (('neck', 'neck'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@14 0
+SCAN Miao_Palm_L_Miao_Rig@14 842 [(('head', 'head'), 797), (('upper_arm.L', 'upper_arm.L'), 17), (('clavicle.L', 'upper_arm.L'), 6), (('chest', 'upper_arm.L'), 5), (('chest', 'chest'), 4), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3), (('forearm.L', 'spine'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@15 0
+SCAN Miao_Palm_L_Miao_Rig@15 871 [(('head', 'head'), 796), (('clavicle.L', 'upper_arm.L'), 28), (('upper_arm.L', 'upper_arm.L'), 15), (('spine', 'spine'), 13), (('chest', 'upper_arm.L'), 6), (('chest', 'chest'), 3), (('ear.R', 'ear.R'), 3), (('neck', 'neck'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@16 0
+SCAN Miao_Palm_L_Miao_Rig@16 900 [(('head', 'head'), 795), (('clavicle.L', 'upper_arm.L'), 31), (('upper_arm.L', 'upper_arm.L'), 25), (('spine', 'spine'), 20), (('chest', 'chest'), 9), (('chest', 'upper_arm.L'), 6), (('forearm.L', 'spine'), 3), (('ear.R', 'ear.R'), 3)]
+WRIST Miao_Palm_L_Miao_Rig@17 0
+SCAN Miao_Palm_L_Miao_Rig@17 938 [(('head', 'head'), 794), (('clavicle.L', 'upper_arm.L'), 31), (('upper_arm.L', 'upper_arm.L'), 25), (('spine', 'spine'), 23), (('chest', 'chest'), 15), (('neck', 'upper_arm.L'), 15), (('forearm.L', 'spine'), 9), (('chest', 'upper_arm.L'), 8)]
+WRIST Miao_Palm_L_Miao_Rig@18 0
+SCAN Miao_Palm_L_Miao_Rig@18 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Palm_L_Miao_Rig@19 0
+SCAN Miao_Palm_L_Miao_Rig@19 973 [(('head', 'head'), 794), (('spine', 'spine'), 29), (('neck', 'upper_arm.L'), 29), (('upper_arm.L', 'upper_arm.L'), 23), (('chest', 'upper_arm.L'), 23), (('clavicle.L', 'upper_arm.L'), 20), (('chest', 'chest'), 17), (('forearm.L', 'spine'), 11)]
+WRIST Miao_Palm_L_Miao_Rig@20 0
+SCAN Miao_Palm_L_Miao_Rig@20 990 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 44), (('spine', 'spine'), 29), (('chest', 'upper_arm.L'), 24), (('clavicle.L', 'upper_arm.L'), 23), (('upper_arm.L', 'upper_arm.L'), 20), (('chest', 'chest'), 17), (('forearm.L', 'spine'), 11)]
+WRIST Miao_Palm_L_Miao_Rig@21 0
+SCAN Miao_Palm_L_Miao_Rig@21 978 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 46), (('spine', 'spine'), 33), (('clavicle.L', 'upper_arm.L'), 24), (('upper_arm.L', 'upper_arm.L'), 21), (('chest', 'chest'), 17), (('chest', 'upper_arm.L'), 12), (('forearm.L', 'spine'), 7)]
+WRIST Miao_Palm_L_Miao_Rig@22 0
+SCAN Miao_Palm_L_Miao_Rig@22 972 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 46), (('spine', 'spine'), 27), (('clavicle.L', 'upper_arm.L'), 23), (('upper_arm.L', 'upper_arm.L'), 20), (('chest', 'chest'), 17), (('chest', 'upper_arm.L'), 11), (('forearm.L', 'spine'), 7)]
+WRIST Miao_Palm_L_Miao_Rig@23 0
+SCAN Miao_Palm_L_Miao_Rig@23 944 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 41), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 23), (('clavicle.L', 'upper_arm.L'), 20), (('chest', 'chest'), 13), (('chest', 'upper_arm.L'), 5), (('forearm.R', 'spine'), 5)]
+WRIST Miao_Palm_L_Miao_Rig@24 0
+SCAN Miao_Palm_L_Miao_Rig@24 911 [(('head', 'head'), 792), (('neck', 'upper_arm.L'), 29), (('clavicle.L', 'upper_arm.L'), 22), (('upper_arm.L', 'upper_arm.L'), 21), (('spine', 'spine'), 16), (('chest', 'chest'), 5), (('chest', 'upper_arm.L'), 5), (('forearm.R', 'spine'), 5)]
+WRIST Miao_Palm_L_Miao_Rig@25 0
+SCAN Miao_Palm_L_Miao_Rig@25 895 [(('head', 'head'), 790), (('clavicle.L', 'upper_arm.L'), 37), (('upper_arm.L', 'upper_arm.L'), 25), (('neck', 'upper_arm.L'), 13), (('spine', 'spine'), 9), (('chest', 'upper_arm.L'), 5), (('chest', 'chest'), 4), (('forearm.R', 'spine'), 3)]
+WRIST Miao_Palm_L_Miao_Rig@26 0
+SCAN Miao_Palm_L_Miao_Rig@26 865 [(('head', 'head'), 790), (('clavicle.L', 'upper_arm.L'), 37), (('upper_arm.L', 'upper_arm.L'), 18), (('chest', 'upper_arm.L'), 3), (('spine', 'spine'), 3), (('forearm.R', 'spine'), 3), (('ear.R', 'ear.R'), 3), (('forearm.L', 'spine'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@27 0
+SCAN Miao_Palm_L_Miao_Rig@27 813 [(('head', 'head'), 790), (('upper_arm.L', 'upper_arm.L'), 6), (('spine', 'spine'), 4), (('clavicle.L', 'upper_arm.L'), 3), (('ear.R', 'ear.R'), 3), (('forearm.L', 'spine'), 2), (('neck', 'neck'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@28 0
+SCAN Miao_Palm_L_Miao_Rig@28 805 [(('head', 'head'), 790), (('upper_arm.L', 'upper_arm.L'), 4), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3), (('neck', 'neck'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@29 0
+SCAN Miao_Palm_L_Miao_Rig@29 796 [(('head', 'head'), 789), (('ear.R', 'ear.R'), 3), (('neck', 'neck'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@30 0
+SCAN Miao_Palm_L_Miao_Rig@30 797 [(('head', 'head'), 790), (('ear.R', 'ear.R'), 3), (('neck', 'neck'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@31 0
+SCAN Miao_Palm_L_Miao_Rig@31 800 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@32 0
+SCAN Miao_Palm_L_Miao_Rig@32 800 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Palm_L_Miao_Rig@33 0
+SCAN Miao_Palm_L_Miao_Rig@33 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_L_Miao_Rig@34 0
+SCAN Miao_Palm_L_Miao_Rig@34 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_R_Miao_Rig@1 0
+SCAN Miao_Palm_R_Miao_Rig@1 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_R_Miao_Rig@2 0
+SCAN Miao_Palm_R_Miao_Rig@2 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_R_Miao_Rig@3 0
+SCAN Miao_Palm_R_Miao_Rig@3 797 [(('head', 'head'), 787), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_R_Miao_Rig@4 0
+SCAN Miao_Palm_R_Miao_Rig@4 795 [(('head', 'head'), 785), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_R_Miao_Rig@5 0
+SCAN Miao_Palm_R_Miao_Rig@5 802 [(('head', 'head'), 791), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Palm_R_Miao_Rig@6 0
+SCAN Miao_Palm_R_Miao_Rig@6 800 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Palm_R_Miao_Rig@7 0
+SCAN Miao_Palm_R_Miao_Rig@7 802 [(('head', 'head'), 791), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Palm_R_Miao_Rig@8 0
+SCAN Miao_Palm_R_Miao_Rig@8 803 [(('head', 'head'), 791), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('hips', 'hips'), 1), (('chest', 'chest'), 1)]
+WRIST Miao_Palm_R_Miao_Rig@9 0
+SCAN Miao_Palm_R_Miao_Rig@9 806 [(('head', 'head'), 792), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('hips', 'hips'), 2), (('chest', 'chest'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_R_Miao_Rig@10 0
+SCAN Miao_Palm_R_Miao_Rig@10 812 [(('head', 'head'), 792), (('neck', 'neck'), 5), (('chest', 'chest'), 4), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3), (('hips', 'hips'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_R_Miao_Rig@11 0
+SCAN Miao_Palm_R_Miao_Rig@11 821 [(('head', 'head'), 791), (('chest', 'chest'), 8), (('neck', 'neck'), 5), (('forearm.R', 'upper_arm.R'), 3), (('spine', 'spine'), 3), (('ear.R', 'ear.R'), 3), (('hips', 'hips'), 2), (('upper_arm.R', 'upper_arm.R'), 2)]
+WRIST Miao_Palm_R_Miao_Rig@12 0
+SCAN Miao_Palm_R_Miao_Rig@12 816 [(('head', 'head'), 791), (('neck', 'neck'), 6), (('chest', 'chest'), 5), (('spine', 'spine'), 3), (('ear.R', 'ear.R'), 3), (('clavicle.R', 'neck'), 2), (('clavicle.R', 'clavicle.R'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_R_Miao_Rig@13 0
+SCAN Miao_Palm_R_Miao_Rig@13 810 [(('head', 'head'), 791), (('neck', 'neck'), 5), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3), (('chest', 'chest'), 2), (('forearm.R', 'spine'), 2), (('ear.L', 'head'), 2), (('chest', 'upper_arm.R'), 1)]
+WRIST Miao_Palm_R_Miao_Rig@14 0
+SCAN Miao_Palm_R_Miao_Rig@14 838 [(('head', 'head'), 793), (('spine', 'spine'), 16), (('upper_arm.R', 'upper_arm.R'), 11), (('neck', 'neck'), 5), (('chest', 'upper_arm.R'), 4), (('chest', 'chest'), 3), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_R_Miao_Rig@15 0
+SCAN Miao_Palm_R_Miao_Rig@15 883 [(('head', 'head'), 799), (('upper_arm.R', 'upper_arm.R'), 26), (('spine', 'spine'), 15), (('clavicle.R', 'upper_arm.R'), 10), (('chest', 'upper_arm.R'), 8), (('chest', 'chest'), 7), (('forearm.R', 'spine'), 7), (('neck', 'neck'), 5)]
+WRIST Miao_Palm_R_Miao_Rig@16 0
+SCAN Miao_Palm_R_Miao_Rig@16 905 [(('head', 'head'), 800), (('clavicle.R', 'upper_arm.R'), 37), (('upper_arm.R', 'upper_arm.R'), 20), (('spine', 'spine'), 13), (('chest', 'chest'), 10), (('forearm.R', 'spine'), 9), (('neck', 'neck'), 5), (('chest', 'upper_arm.R'), 3)]
+WRIST Miao_Palm_R_Miao_Rig@17 0
+SCAN Miao_Palm_R_Miao_Rig@17 919 [(('head', 'head'), 809), (('clavicle.R', 'upper_arm.R'), 23), (('upper_arm.R', 'upper_arm.R'), 19), (('neck', 'upper_arm.R'), 13), (('spine', 'spine'), 12), (('chest', 'chest'), 11), (('forearm.R', 'spine'), 9), (('chest', 'upper_arm.R'), 7)]
+WRIST Miao_Palm_R_Miao_Rig@18 0
+SCAN Miao_Palm_R_Miao_Rig@18 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Palm_R_Miao_Rig@19 0
+SCAN Miao_Palm_R_Miao_Rig@19 959 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 32), (('upper_arm.R', 'upper_arm.R'), 26), (('spine', 'spine'), 22), (('forearm.R', 'spine'), 15), (('clavicle.R', 'upper_arm.R'), 14), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 10)]
+WRIST Miao_Palm_R_Miao_Rig@20 0
+SCAN Miao_Palm_R_Miao_Rig@20 960 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 34), (('upper_arm.R', 'upper_arm.R'), 25), (('spine', 'spine'), 23), (('forearm.R', 'spine'), 16), (('chest', 'chest'), 12), (('clavicle.R', 'upper_arm.R'), 12), (('chest', 'upper_arm.R'), 10)]
+WRIST Miao_Palm_R_Miao_Rig@21 0
+SCAN Miao_Palm_R_Miao_Rig@21 955 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 35), (('upper_arm.R', 'upper_arm.R'), 24), (('spine', 'spine'), 22), (('forearm.R', 'spine'), 14), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Palm_R_Miao_Rig@22 0
+SCAN Miao_Palm_R_Miao_Rig@22 960 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 33), (('spine', 'spine'), 27), (('upper_arm.R', 'upper_arm.R'), 23), (('chest', 'chest'), 13), (('clavicle.R', 'upper_arm.R'), 13), (('forearm.R', 'spine'), 13), (('chest', 'upper_arm.R'), 11)]
+WRIST Miao_Palm_R_Miao_Rig@23 0
+SCAN Miao_Palm_R_Miao_Rig@23 940 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 33), (('upper_arm.R', 'upper_arm.R'), 26), (('spine', 'spine'), 19), (('clavicle.R', 'upper_arm.R'), 12), (('forearm.R', 'spine'), 12), (('chest', 'chest'), 9), (('head', 'neck'), 5)]
+WRIST Miao_Palm_R_Miao_Rig@24 0
+SCAN Miao_Palm_R_Miao_Rig@24 909 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 29), (('upper_arm.R', 'upper_arm.R'), 18), (('spine', 'spine'), 17), (('clavicle.R', 'upper_arm.R'), 13), (('forearm.R', 'spine'), 8), (('chest', 'chest'), 5), (('neck', 'neck'), 5)]
+WRIST Miao_Palm_R_Miao_Rig@25 0
+SCAN Miao_Palm_R_Miao_Rig@25 891 [(('head', 'head'), 803), (('clavicle.R', 'upper_arm.R'), 21), (('spine', 'spine'), 19), (('upper_arm.R', 'upper_arm.R'), 14), (('neck', 'upper_arm.R'), 14), (('neck', 'neck'), 5), (('chest', 'upper_arm.R'), 4), (('chest', 'chest'), 3)]
+WRIST Miao_Palm_R_Miao_Rig@26 0
+SCAN Miao_Palm_R_Miao_Rig@26 885 [(('head', 'head'), 802), (('clavicle.R', 'upper_arm.R'), 30), (('spine', 'spine'), 21), (('upper_arm.R', 'upper_arm.R'), 20), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Palm_R_Miao_Rig@27 0
+SCAN Miao_Palm_R_Miao_Rig@27 825 [(('head', 'head'), 803), (('upper_arm.R', 'upper_arm.R'), 5), (('neck', 'neck'), 5), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3), (('forearm.R', 'spine'), 2), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Palm_R_Miao_Rig@28 0
+SCAN Miao_Palm_R_Miao_Rig@28 810 [(('head', 'head'), 799), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Palm_R_Miao_Rig@29 0
+SCAN Miao_Palm_R_Miao_Rig@29 805 [(('head', 'head'), 794), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Palm_R_Miao_Rig@30 0
+SCAN Miao_Palm_R_Miao_Rig@30 800 [(('head', 'head'), 789), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Palm_R_Miao_Rig@31 0
+SCAN Miao_Palm_R_Miao_Rig@31 799 [(('head', 'head'), 788), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Palm_R_Miao_Rig@32 0
+SCAN Miao_Palm_R_Miao_Rig@32 797 [(('head', 'head'), 787), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_R_Miao_Rig@33 0
+SCAN Miao_Palm_R_Miao_Rig@33 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Palm_R_Miao_Rig@34 0
+SCAN Miao_Palm_R_Miao_Rig@34 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Paw_Test_L_Miao_Rig@1 0
+SCAN Miao_Paw_Test_L_Miao_Rig@1 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@2 0
+SCAN Miao_Paw_Test_L_Miao_Rig@2 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@3 0
+SCAN Miao_Paw_Test_L_Miao_Rig@3 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@4 0
+SCAN Miao_Paw_Test_L_Miao_Rig@4 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@5 0
+SCAN Miao_Paw_Test_L_Miao_Rig@5 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@6 0
+SCAN Miao_Paw_Test_L_Miao_Rig@6 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@7 0
+SCAN Miao_Paw_Test_L_Miao_Rig@7 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@8 0
+SCAN Miao_Paw_Test_L_Miao_Rig@8 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@9 0
+SCAN Miao_Paw_Test_L_Miao_Rig@9 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@10 0
+SCAN Miao_Paw_Test_L_Miao_Rig@10 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@11 0
+SCAN Miao_Paw_Test_L_Miao_Rig@11 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@12 0
+SCAN Miao_Paw_Test_L_Miao_Rig@12 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@13 0
+SCAN Miao_Paw_Test_L_Miao_Rig@13 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@14 0
+SCAN Miao_Paw_Test_L_Miao_Rig@14 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@15 0
+SCAN Miao_Paw_Test_L_Miao_Rig@15 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@16 0
+SCAN Miao_Paw_Test_L_Miao_Rig@16 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@17 0
+SCAN Miao_Paw_Test_L_Miao_Rig@17 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@18 0
+SCAN Miao_Paw_Test_L_Miao_Rig@18 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@19 0
+SCAN Miao_Paw_Test_L_Miao_Rig@19 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@20 0
+SCAN Miao_Paw_Test_L_Miao_Rig@20 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@21 0
+SCAN Miao_Paw_Test_L_Miao_Rig@21 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@22 0
+SCAN Miao_Paw_Test_L_Miao_Rig@22 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@23 0
+SCAN Miao_Paw_Test_L_Miao_Rig@23 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@24 0
+SCAN Miao_Paw_Test_L_Miao_Rig@24 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@25 0
+SCAN Miao_Paw_Test_L_Miao_Rig@25 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@26 0
+SCAN Miao_Paw_Test_L_Miao_Rig@26 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@27 0
+SCAN Miao_Paw_Test_L_Miao_Rig@27 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@28 0
+SCAN Miao_Paw_Test_L_Miao_Rig@28 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@29 0
+SCAN Miao_Paw_Test_L_Miao_Rig@29 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@30 0
+SCAN Miao_Paw_Test_L_Miao_Rig@30 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@31 0
+SCAN Miao_Paw_Test_L_Miao_Rig@31 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_L_Miao_Rig@32 0
+SCAN Miao_Paw_Test_L_Miao_Rig@32 960 [(('head', 'head'), 794), (('neck', 'upper_arm.L'), 27), (('spine', 'spine'), 25), (('upper_arm.L', 'upper_arm.L'), 21), (('clavicle.L', 'upper_arm.L'), 21), (('chest', 'upper_arm.L'), 21), (('chest', 'chest'), 16), (('forearm.L', 'spine'), 13)]
+WRIST Miao_Paw_Test_R_Miao_Rig@1 0
+SCAN Miao_Paw_Test_R_Miao_Rig@1 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@2 0
+SCAN Miao_Paw_Test_R_Miao_Rig@2 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@3 0
+SCAN Miao_Paw_Test_R_Miao_Rig@3 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@4 0
+SCAN Miao_Paw_Test_R_Miao_Rig@4 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@5 0
+SCAN Miao_Paw_Test_R_Miao_Rig@5 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@6 0
+SCAN Miao_Paw_Test_R_Miao_Rig@6 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@7 0
+SCAN Miao_Paw_Test_R_Miao_Rig@7 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@8 0
+SCAN Miao_Paw_Test_R_Miao_Rig@8 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@9 0
+SCAN Miao_Paw_Test_R_Miao_Rig@9 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@10 0
+SCAN Miao_Paw_Test_R_Miao_Rig@10 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@11 0
+SCAN Miao_Paw_Test_R_Miao_Rig@11 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@12 0
+SCAN Miao_Paw_Test_R_Miao_Rig@12 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@13 0
+SCAN Miao_Paw_Test_R_Miao_Rig@13 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@14 0
+SCAN Miao_Paw_Test_R_Miao_Rig@14 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@15 0
+SCAN Miao_Paw_Test_R_Miao_Rig@15 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@16 0
+SCAN Miao_Paw_Test_R_Miao_Rig@16 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@17 0
+SCAN Miao_Paw_Test_R_Miao_Rig@17 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@18 0
+SCAN Miao_Paw_Test_R_Miao_Rig@18 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@19 0
+SCAN Miao_Paw_Test_R_Miao_Rig@19 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@20 0
+SCAN Miao_Paw_Test_R_Miao_Rig@20 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@21 0
+SCAN Miao_Paw_Test_R_Miao_Rig@21 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@22 0
+SCAN Miao_Paw_Test_R_Miao_Rig@22 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@23 0
+SCAN Miao_Paw_Test_R_Miao_Rig@23 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@24 0
+SCAN Miao_Paw_Test_R_Miao_Rig@24 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@25 0
+SCAN Miao_Paw_Test_R_Miao_Rig@25 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@26 0
+SCAN Miao_Paw_Test_R_Miao_Rig@26 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@27 0
+SCAN Miao_Paw_Test_R_Miao_Rig@27 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@28 0
+SCAN Miao_Paw_Test_R_Miao_Rig@28 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@29 0
+SCAN Miao_Paw_Test_R_Miao_Rig@29 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@30 0
+SCAN Miao_Paw_Test_R_Miao_Rig@30 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@31 0
+SCAN Miao_Paw_Test_R_Miao_Rig@31 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Paw_Test_R_Miao_Rig@32 0
+SCAN Miao_Paw_Test_R_Miao_Rig@32 952 [(('head', 'head'), 806), (('neck', 'upper_arm.R'), 27), (('spine', 'spine'), 24), (('upper_arm.R', 'upper_arm.R'), 23), (('forearm.R', 'spine'), 16), (('clavicle.R', 'upper_arm.R'), 13), (('chest', 'chest'), 12), (('chest', 'upper_arm.R'), 9)]
+WRIST Miao_Run_Miao_Rig@1 0
+SCAN Miao_Run_Miao_Rig@1 1375 [(('head', 'head'), 801), (('hips', 'thigh.L'), 237), (('foot.R', 'shin.R'), 111), (('hips', 'hips'), 93), (('foot.R', 'thigh.R'), 29), (('shin.R', 'shin.R'), 26), (('thigh.L', 'thigh.L'), 24), (('spine', 'spine'), 19)]
+WRIST Miao_Run_Miao_Rig@2 0
+SCAN Miao_Run_Miao_Rig@2 1309 [(('head', 'head'), 800), (('hips', 'thigh.L'), 197), (('foot.R', 'shin.R'), 97), (('hips', 'hips'), 89), (('foot.R', 'thigh.R'), 49), (('thigh.L', 'thigh.L'), 28), (('spine', 'spine'), 20), (('chest', 'chest'), 9)]
+WRIST Miao_Run_Miao_Rig@3 0
+SCAN Miao_Run_Miao_Rig@3 1292 [(('head', 'head'), 799), (('hips', 'thigh.L'), 154), (('foot.R', 'shin.R'), 130), (('hips', 'hips'), 81), (('thigh.L', 'thigh.L'), 52), (('foot.R', 'thigh.R'), 30), (('spine', 'spine'), 16), (('chest', 'chest'), 8)]
+WRIST Miao_Run_Miao_Rig@4 0
+SCAN Miao_Run_Miao_Rig@4 1125 [(('head', 'head'), 801), (('foot.R', 'shin.R'), 162), (('hips', 'thigh.L'), 69), (('hips', 'hips'), 26), (('thigh.L', 'thigh.L'), 20), (('spine', 'spine'), 12), (('tail_03', 'tail_03'), 9), (('chest', 'chest'), 6)]
+WRIST Miao_Run_Miao_Rig@5 0
+SCAN Miao_Run_Miao_Rig@5 969 [(('head', 'head'), 799), (('foot.R', 'shin.R'), 132), (('tail_03', 'tail_03'), 8), (('shin.R', 'shin.R'), 6), (('neck', 'neck'), 5), (('hips', 'hips'), 4), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3)]
+WRIST Miao_Run_Miao_Rig@6 0
+SCAN Miao_Run_Miao_Rig@6 979 [(('head', 'head'), 805), (('foot.R', 'shin.R'), 105), (('hips', 'thigh.R'), 22), (('shin.R', 'shin.R'), 15), (('hips', 'hips'), 6), (('neck', 'neck'), 5), (('tail_03', 'tail_03'), 4), (('thigh.R', 'thigh.R'), 4)]
+WRIST Miao_Run_Miao_Rig@7 0
+SCAN Miao_Run_Miao_Rig@7 1045 [(('head', 'head'), 803), (('hips', 'thigh.R'), 138), (('thigh.R', 'thigh.R'), 44), (('hips', 'hips'), 31), (('foot.R', 'shin.R'), 8), (('neck', 'neck'), 5), (('chest', 'spine'), 3), (('ear.R', 'ear.R'), 3)]
+WRIST Miao_Run_Miao_Rig@8 0
+SCAN Miao_Run_Miao_Rig@8 1190 [(('head', 'head'), 805), (('hips', 'thigh.R'), 195), (('foot.L', 'shin.L'), 94), (('thigh.R', 'thigh.R'), 38), (('hips', 'hips'), 36), (('shin.L', 'shin.L'), 5), (('chest', 'chest'), 4), (('foot.L', 'foot.L'), 3)]
+WRIST Miao_Run_Miao_Rig@9 0
+SCAN Miao_Run_Miao_Rig@9 1293 [(('head', 'head'), 803), (('hips', 'thigh.R'), 233), (('foot.L', 'shin.L'), 138), (('hips', 'hips'), 54), (('thigh.R', 'thigh.R'), 27), (('shin.L', 'shin.L'), 9), (('foot.L', 'foot.L'), 8), (('chest', 'chest'), 7)]
+WRIST Miao_Run_Miao_Rig@10 0
+SCAN Miao_Run_Miao_Rig@10 1313 [(('head', 'head'), 806), (('hips', 'thigh.R'), 233), (('foot.L', 'shin.L'), 113), (('hips', 'hips'), 57), (('foot.L', 'thigh.L'), 41), (('thigh.R', 'thigh.R'), 28), (('shin.L', 'shin.L'), 9), (('chest', 'chest'), 7)]
+WRIST Miao_Run_Miao_Rig@11 0
+SCAN Miao_Run_Miao_Rig@11 1286 [(('head', 'head'), 811), (('hips', 'thigh.R'), 201), (('foot.L', 'shin.L'), 111), (('hips', 'hips'), 47), (('thigh.R', 'thigh.R'), 40), (('foot.L', 'thigh.L'), 36), (('chest', 'chest'), 12), (('shin.L', 'shin.L'), 8)]
+WRIST Miao_Run_Miao_Rig@12 0
+SCAN Miao_Run_Miao_Rig@12 1246 [(('head', 'head'), 807), (('hips', 'thigh.R'), 174), (('foot.L', 'shin.L'), 85), (('foot.L', 'thigh.L'), 71), (('thigh.R', 'thigh.R'), 42), (('hips', 'hips'), 32), (('shin.L', 'shin.L'), 7), (('chest', 'chest'), 7)]
+WRIST Miao_Run_Miao_Rig@13 0
+SCAN Miao_Run_Miao_Rig@13 1228 [(('head', 'head'), 804), (('hips', 'thigh.R'), 166), (('foot.L', 'shin.L'), 120), (('foot.L', 'thigh.L'), 45), (('thigh.R', 'thigh.R'), 37), (('hips', 'hips'), 28), (('chest', 'chest'), 7), (('shin.L', 'shin.L'), 5)]
+WRIST Miao_Run_Miao_Rig@14 0
+SCAN Miao_Run_Miao_Rig@14 1081 [(('head', 'head'), 805), (('foot.L', 'shin.L'), 162), (('hips', 'thigh.R'), 58), (('thigh.R', 'thigh.R'), 18), (('hips', 'hips'), 11), (('shin.L', 'shin.L'), 6), (('foot.L', 'thigh.L'), 5), (('chest', 'chest'), 4)]
+WRIST Miao_Run_Miao_Rig@15 0
+SCAN Miao_Run_Miao_Rig@15 976 [(('head', 'head'), 803), (('foot.L', 'shin.L'), 136), (('shin.L', 'shin.L'), 7), (('thigh.R', 'thigh.R'), 7), (('neck', 'neck'), 5), (('hips', 'hips'), 4), (('chest', 'spine'), 3), (('ear.R', 'ear.R'), 3)]
+WRIST Miao_Run_Miao_Rig@16 0
+SCAN Miao_Run_Miao_Rig@16 973 [(('head', 'head'), 805), (('foot.L', 'shin.L'), 99), (('hips', 'hips'), 14), (('hips', 'thigh.L'), 14), (('thigh.L', 'thigh.L'), 11), (('shin.L', 'shin.L'), 9), (('neck', 'neck'), 5), (('foot.L', 'foot.L'), 4)]
+WRIST Miao_Run_Miao_Rig@17 0
+SCAN Miao_Run_Miao_Rig@17 1076 [(('head', 'head'), 799), (('hips', 'thigh.L'), 163), (('hips', 'hips'), 59), (('thigh.L', 'thigh.L'), 21), (('foot.R', 'shin.R'), 6), (('neck', 'neck'), 5), (('spine', 'spine'), 4), (('foot.L', 'shin.L'), 3)]
+WRIST Miao_Run_Miao_Rig@18 0
+SCAN Miao_Run_Miao_Rig@18 1267 [(('head', 'head'), 801), (('hips', 'thigh.L'), 210), (('hips', 'hips'), 93), (('foot.R', 'shin.R'), 93), (('thigh.L', 'thigh.L'), 28), (('spine', 'spine'), 12), (('shin.R', 'shin.R'), 8), (('chest', 'chest'), 6)]
+WRIST Miao_Run_Miao_Rig@19 0
+SCAN Miao_Run_Miao_Rig@19 1378 [(('head', 'head'), 798), (('hips', 'thigh.L'), 260), (('foot.R', 'shin.R'), 139), (('hips', 'hips'), 86), (('thigh.L', 'thigh.L'), 27), (('shin.R', 'shin.R'), 22), (('spine', 'spine'), 16), (('chest', 'chest'), 8)]
+WRIST Miao_Run_Miao_Rig@20 0
+SCAN Miao_Run_Miao_Rig@20 1401 [(('head', 'head'), 799), (('hips', 'thigh.L'), 281), (('foot.R', 'shin.R'), 117), (('hips', 'hips'), 88), (('foot.R', 'thigh.R'), 32), (('thigh.L', 'thigh.L'), 24), (('spine', 'spine'), 20), (('shin.R', 'shin.R'), 13)]
+WRIST Miao_Run_Miao_Rig@21 0
+SCAN Miao_Run_Miao_Rig@21 1375 [(('head', 'head'), 801), (('hips', 'thigh.L'), 237), (('foot.R', 'shin.R'), 111), (('hips', 'hips'), 93), (('foot.R', 'thigh.R'), 29), (('shin.R', 'shin.R'), 26), (('thigh.L', 'thigh.L'), 24), (('spine', 'spine'), 19)]
+WRIST Miao_Sweep_Miao_Rig@1 0
+SCAN Miao_Sweep_Miao_Rig@1 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Sweep_Miao_Rig@2 0
+SCAN Miao_Sweep_Miao_Rig@2 797 [(('head', 'head'), 787), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Sweep_Miao_Rig@3 0
+SCAN Miao_Sweep_Miao_Rig@3 804 [(('head', 'head'), 794), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Sweep_Miao_Rig@4 0
+SCAN Miao_Sweep_Miao_Rig@4 817 [(('head', 'head'), 806), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2), (('chest', 'chest'), 1)]
+WRIST Miao_Sweep_Miao_Rig@5 0
+SCAN Miao_Sweep_Miao_Rig@5 827 [(('head', 'head'), 807), (('neck', 'neck'), 5), (('head', 'neck'), 4), (('ear.R', 'ear.R'), 3), (('hips', 'thigh.L'), 2), (('hips', 'hips'), 2), (('ear.L', 'head'), 2), (('thigh.R', 'thigh.R'), 1)]
+WRIST Miao_Sweep_Miao_Rig@6 0
+SCAN Miao_Sweep_Miao_Rig@6 936 [(('head', 'head'), 825), (('hips', 'hips'), 54), (('thigh.L', 'thigh.L'), 18), (('hips', 'thigh.L'), 7), (('thigh.R', 'thigh.R'), 5), (('spine', 'spine'), 5), (('neck', 'neck'), 5), (('tail_03', 'tail_03'), 4)]
+WRIST Miao_Sweep_Miao_Rig@7 0
+SCAN Miao_Sweep_Miao_Rig@7 1372 [(('head', 'head'), 826), (('hips', 'hips'), 291), (('hips', 'thigh.L'), 104), (('spine', 'spine'), 65), (('forearm.L', 'spine'), 28), (('chest', 'spine'), 16), (('hips', 'thigh.R'), 10), (('neck', 'neck'), 8)]
+WRIST Miao_Sweep_Miao_Rig@8 0
+SCAN Miao_Sweep_Miao_Rig@8 1479 [(('head', 'head'), 824), (('hips', 'hips'), 284), (('hips', 'thigh.L'), 129), (('chest', 'spine'), 61), (('spine', 'spine'), 35), (('chest', 'chest'), 32), (('forearm.L', 'spine'), 29), (('spine', 'upper_arm.L'), 25)]
+WRIST Miao_Sweep_Miao_Rig@9 0
+SCAN Miao_Sweep_Miao_Rig@9 1378 [(('head', 'head'), 825), (('hips', 'hips'), 179), (('hips', 'thigh.L'), 155), (('spine', 'upper_arm.L'), 44), (('chest', 'chest'), 32), (('spine', 'spine'), 32), (('forearm.L', 'spine'), 24), (('chest', 'spine'), 23)]
+WRIST Miao_Sweep_Miao_Rig@10 0
+SCAN Miao_Sweep_Miao_Rig@10 1421 [(('head', 'head'), 821), (('hips', 'thigh.L'), 177), (('hips', 'hips'), 168), (('spine', 'upper_arm.L'), 41), (('spine', 'spine'), 39), (('chest', 'chest'), 36), (('forearm.L', 'spine'), 23), (('tail_03', 'tail_03'), 22)]
+WRIST Miao_Sweep_Miao_Rig@11 0
+SCAN Miao_Sweep_Miao_Rig@11 1311 [(('head', 'head'), 806), (('hips', 'thigh.L'), 166), (('hips', 'hips'), 122), (('spine', 'thigh.L'), 49), (('spine', 'spine'), 32), (('spine', 'upper_arm.L'), 30), (('chest', 'chest'), 28), (('chest', 'spine'), 27)]
+WRIST Miao_Sweep_Miao_Rig@12 0
+SCAN Miao_Sweep_Miao_Rig@12 1448 [(('head', 'head'), 803), (('hips', 'thigh.L'), 135), (('hips', 'hips'), 105), (('spine', 'thigh.L'), 81), (('foot.L', 'hand.L'), 66), (('chest', 'spine'), 62), (('spine', 'spine'), 46), (('finger01.L', 'foot.L'), 25)]
+WRIST Miao_Sweep_Miao_Rig@13 0
+SCAN Miao_Sweep_Miao_Rig@13 1313 [(('head', 'head'), 794), (('hips', 'thigh.L'), 116), (('hips', 'hips'), 89), (('spine', 'thigh.L'), 88), (('chest', 'spine'), 87), (('finger01.L', 'foot.L'), 27), (('hips', 'shin.L'), 24), (('thigh.L', 'thigh.L'), 23)]
+WRIST Miao_Sweep_Miao_Rig@14 0
+SCAN Miao_Sweep_Miao_Rig@14 1193 [(('head', 'head'), 799), (('spine', 'thigh.L'), 96), (('hips', 'thigh.L'), 86), (('hips', 'hips'), 75), (('chest', 'spine'), 59), (('hips', 'shin.L'), 37), (('thigh.L', 'thigh.L'), 13), (('spine', 'spine'), 8)]
+WRIST Miao_Sweep_Miao_Rig@15 0
+SCAN Miao_Sweep_Miao_Rig@15 1215 [(('head', 'head'), 808), (('spine', 'thigh.L'), 98), (('hips', 'hips'), 91), (('hips', 'thigh.L'), 81), (('hips', 'shin.L'), 47), (('thigh.L', 'thigh.L'), 28), (('chest', 'spine'), 24), (('head', 'neck'), 13)]
+WRIST Miao_Sweep_Miao_Rig@16 0
+SCAN Miao_Sweep_Miao_Rig@16 1280 [(('head', 'head'), 809), (('hips', 'hips'), 99), (('spine', 'thigh.L'), 83), (('hips', 'thigh.L'), 65), (('hips', 'tail_03'), 43), (('hips', 'shin.L'), 38), (('spine', 'spine'), 36), (('head', 'neck'), 27)]
+WRIST Miao_Sweep_Miao_Rig@17 0
+SCAN Miao_Sweep_Miao_Rig@17 1281 [(('head', 'head'), 807), (('hips', 'hips'), 97), (('spine', 'thigh.L'), 63), (('hips', 'thigh.L'), 55), (('spine', 'spine'), 46), (('hips', 'shin.L'), 45), (('shin.L', 'spine'), 39), (('hips', 'tail_03'), 31)]
+WRIST Miao_Sweep_Miao_Rig@18 0
+SCAN Miao_Sweep_Miao_Rig@18 1355 [(('head', 'head'), 799), (('hips', 'hips'), 145), (('hips', 'thigh.L'), 59), (('hips', 'shin.L'), 52), (('spine', 'thigh.L'), 52), (('shin.L', 'spine'), 51), (('spine', 'spine'), 48), (('hips', 'tail_03'), 32)]
+WRIST Miao_Sweep_Miao_Rig@19 0
+SCAN Miao_Sweep_Miao_Rig@19 1472 [(('head', 'head'), 800), (('hips', 'hips'), 182), (('hips', 'shin.L'), 119), (('shin.L', 'spine'), 59), (('spine', 'thigh.L'), 57), (('spine', 'spine'), 49), (('hips', 'thigh.L'), 47), (('hips', 'tail_03'), 33)]
+WRIST Miao_Sweep_Miao_Rig@20 0
+SCAN Miao_Sweep_Miao_Rig@20 1506 [(('head', 'head'), 795), (('hips', 'hips'), 206), (('hips', 'shin.L'), 117), (('shin.L', 'spine'), 58), (('spine', 'thigh.L'), 58), (('spine', 'spine'), 53), (('hips', 'thigh.L'), 42), (('hips', 'tail_03'), 34)]
+WRIST Miao_Sweep_Miao_Rig@21 0
+SCAN Miao_Sweep_Miao_Rig@21 1556 [(('head', 'head'), 798), (('hips', 'hips'), 208), (('hips', 'shin.L'), 123), (('spine', 'thigh.L'), 60), (('spine', 'spine'), 58), (('hips', 'thigh.L'), 57), (('shin.L', 'spine'), 48), (('hips', 'tail_03'), 38)]
+WRIST Miao_Sweep_Miao_Rig@22 0
+SCAN Miao_Sweep_Miao_Rig@22 1540 [(('head', 'head'), 799), (('hips', 'hips'), 220), (('hips', 'shin.L'), 151), (('spine', 'spine'), 58), (('spine', 'thigh.L'), 49), (('hips', 'thigh.L'), 45), (('hips', 'tail_03'), 37), (('hips', 'thigh.R'), 34)]
+WRIST Miao_Sweep_Miao_Rig@23 0
+SCAN Miao_Sweep_Miao_Rig@23 1470 [(('head', 'head'), 799), (('hips', 'shin.L'), 176), (('hips', 'hips'), 172), (('hips', 'thigh.L'), 71), (('spine', 'spine'), 58), (('hips', 'thigh.R'), 34), (('hips', 'tail_03'), 32), (('head', 'neck'), 26)]
+WRIST Miao_Sweep_Miao_Rig@24 0
+SCAN Miao_Sweep_Miao_Rig@24 1471 [(('head', 'head'), 799), (('hips', 'shin.L'), 184), (('hips', 'hips'), 172), (('hips', 'thigh.L'), 100), (('spine', 'spine'), 53), (('hips', 'thigh.R'), 34), (('head', 'neck'), 26), (('hips', 'tail_03'), 24)]
+WRIST Miao_Sweep_Miao_Rig@25 0
+SCAN Miao_Sweep_Miao_Rig@25 1422 [(('head', 'head'), 800), (('hips', 'hips'), 171), (('hips', 'shin.L'), 143), (('hips', 'thigh.L'), 117), (('spine', 'spine'), 44), (('head', 'neck'), 34), (('hips', 'thigh.R'), 22), (('hips', 'tail_03'), 21)]
+WRIST Miao_Sweep_Miao_Rig@26 0
+SCAN Miao_Sweep_Miao_Rig@26 1340 [(('head', 'head'), 799), (('hips', 'hips'), 164), (('hips', 'thigh.L'), 143), (('hips', 'shin.L'), 82), (('spine', 'spine'), 38), (('head', 'neck'), 31), (('thigh.L', 'thigh.L'), 21), (('neck', 'neck'), 12)]
+WRIST Miao_Sweep_Miao_Rig@27 0
+SCAN Miao_Sweep_Miao_Rig@27 1306 [(('head', 'head'), 809), (('hips', 'thigh.L'), 157), (('hips', 'hips'), 155), (('hips', 'shin.L'), 61), (('thigh.L', 'thigh.L'), 32), (('head', 'neck'), 26), (('spine', 'spine'), 15), (('hips', 'tail_03'), 10)]
+WRIST Miao_Sweep_Miao_Rig@28 0
+SCAN Miao_Sweep_Miao_Rig@28 1345 [(('head', 'head'), 816), (('hips', 'thigh.L'), 207), (('hips', 'hips'), 105), (('thigh.L', 'thigh.L'), 98), (('hips', 'shin.L'), 47), (('head', 'neck'), 28), (('spine', 'spine'), 12), (('tail_03', 'tail_03'), 8)]
+WRIST Miao_Sweep_Miao_Rig@29 0
+SCAN Miao_Sweep_Miao_Rig@29 1179 [(('head', 'head'), 817), (('hips', 'thigh.L'), 151), (('thigh.L', 'thigh.L'), 70), (('hips', 'hips'), 50), (('hips', 'shin.L'), 33), (('head', 'neck'), 28), (('spine', 'spine'), 8), (('tail_03', 'tail_03'), 6)]
+WRIST Miao_Sweep_Miao_Rig@30 0
+SCAN Miao_Sweep_Miao_Rig@30 996 [(('head', 'head'), 817), (('thigh.L', 'thigh.L'), 49), (('hips', 'thigh.L'), 47), (('hips', 'hips'), 29), (('head', 'neck'), 18), (('hips', 'shin.L'), 10), (('neck', 'neck'), 7), (('tail_03', 'tail_03'), 5)]
+WRIST Miao_Sweep_Miao_Rig@31 0
+SCAN Miao_Sweep_Miao_Rig@31 908 [(('head', 'head'), 810), (('hips', 'thigh.L'), 40), (('thigh.L', 'thigh.L'), 25), (('hips', 'hips'), 17), (('chest', 'head'), 5), (('neck', 'neck'), 4), (('ear.R', 'ear.R'), 3), (('head', 'neck'), 2)]
+WRIST Miao_Sweep_Miao_Rig@32 0
+SCAN Miao_Sweep_Miao_Rig@32 860 [(('head', 'head'), 807), (('hips', 'thigh.L'), 20), (('head', 'neck'), 12), (('hips', 'hips'), 5), (('thigh.L', 'thigh.L'), 4), (('chest', 'head'), 4), (('neck', 'neck'), 3), (('ear.R', 'ear.R'), 3)]
+WRIST Miao_Sweep_Miao_Rig@33 0
+SCAN Miao_Sweep_Miao_Rig@33 828 [(('head', 'head'), 797), (('hips', 'thigh.L'), 15), (('hips', 'hips'), 9), (('ear.R', 'ear.R'), 3), (('neck', 'neck'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Sweep_Miao_Rig@34 0
+SCAN Miao_Sweep_Miao_Rig@34 804 [(('head', 'head'), 788), (('hips', 'hips'), 9), (('ear.R', 'ear.R'), 3), (('neck', 'neck'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Sweep_Miao_Rig@35 0
+SCAN Miao_Sweep_Miao_Rig@35 796 [(('head', 'head'), 789), (('ear.R', 'ear.R'), 3), (('neck', 'neck'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Sweep_Miao_Rig@36 0
+SCAN Miao_Sweep_Miao_Rig@36 800 [(('head', 'head'), 790), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Sweep_Miao_Rig@37 0
+SCAN Miao_Sweep_Miao_Rig@37 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Sweep_Miao_Rig@38 0
+SCAN Miao_Sweep_Miao_Rig@38 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Sweep_Miao_Rig@39 0
+SCAN Miao_Sweep_Miao_Rig@39 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Sweep_Miao_Rig@40 0
+SCAN Miao_Sweep_Miao_Rig@40 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Walk_Miao_Rig@1 0
+SCAN Miao_Walk_Miao_Rig@1 998 [(('head', 'head'), 797), (('hips', 'thigh.L'), 119), (('thigh.L', 'thigh.L'), 29), (('hips', 'hips'), 28), (('foot.R', 'shin.R'), 7), (('neck', 'neck'), 5), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3)]
+WRIST Miao_Walk_Miao_Rig@2 0
+SCAN Miao_Walk_Miao_Rig@2 1008 [(('head', 'head'), 797), (('hips', 'thigh.L'), 99), (('foot.R', 'shin.R'), 45), (('thigh.L', 'thigh.L'), 26), (('hips', 'hips'), 24), (('neck', 'neck'), 5), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3)]
+WRIST Miao_Walk_Miao_Rig@3 0
+SCAN Miao_Walk_Miao_Rig@3 972 [(('head', 'head'), 798), (('foot.R', 'shin.R'), 53), (('hips', 'thigh.L'), 42), (('thigh.L', 'thigh.L'), 37), (('hips', 'hips'), 22), (('neck', 'neck'), 5), (('shin.R', 'shin.R'), 4), (('spine', 'spine'), 4)]
+WRIST Miao_Walk_Miao_Rig@4 0
+SCAN Miao_Walk_Miao_Rig@4 913 [(('head', 'head'), 798), (('foot.R', 'shin.R'), 49), (('hips', 'thigh.L'), 23), (('hips', 'hips'), 12), (('thigh.L', 'thigh.L'), 12), (('neck', 'neck'), 5), (('shin.R', 'shin.R'), 4), (('spine', 'spine'), 3)]
+WRIST Miao_Walk_Miao_Rig@5 0
+SCAN Miao_Walk_Miao_Rig@5 882 [(('head', 'head'), 798), (('foot.R', 'shin.R'), 44), (('thigh.L', 'thigh.L'), 13), (('hips', 'hips'), 7), (('hips', 'thigh.L'), 6), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('foot.R', 'foot.R'), 2)]
+WRIST Miao_Walk_Miao_Rig@6 0
+SCAN Miao_Walk_Miao_Rig@6 837 [(('head', 'head'), 791), (('foot.R', 'shin.R'), 26), (('neck', 'neck'), 5), (('hips', 'hips'), 4), (('foot.R', 'foot.R'), 3), (('ear.R', 'ear.R'), 3), (('hips', 'thigh.L'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Walk_Miao_Rig@7 0
+SCAN Miao_Walk_Miao_Rig@7 813 [(('head', 'head'), 791), (('neck', 'neck'), 5), (('foot.R', 'shin.R'), 4), (('hips', 'hips'), 3), (('ear.R', 'ear.R'), 3), (('foot.R', 'foot.R'), 2), (('ear.L', 'head'), 2), (('shin.R', 'shin.R'), 1)]
+WRIST Miao_Walk_Miao_Rig@8 0
+SCAN Miao_Walk_Miao_Rig@8 823 [(('head', 'head'), 789), (('hips', 'thigh.R'), 10), (('hips', 'hips'), 7), (('neck', 'neck'), 5), (('thigh.R', 'thigh.R'), 4), (('ear.R', 'ear.R'), 3), (('foot.R', 'shin.R'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Walk_Miao_Rig@9 0
+SCAN Miao_Walk_Miao_Rig@9 862 [(('head', 'head'), 791), (('hips', 'thigh.R'), 32), (('thigh.R', 'thigh.R'), 15), (('hips', 'hips'), 12), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('foot.R', 'shin.R'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Walk_Miao_Rig@10 0
+SCAN Miao_Walk_Miao_Rig@10 957 [(('head', 'head'), 790), (('hips', 'thigh.R'), 117), (('thigh.R', 'thigh.R'), 27), (('hips', 'hips'), 13), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Walk_Miao_Rig@11 0
+SCAN Miao_Walk_Miao_Rig@11 1009 [(('head', 'head'), 790), (('hips', 'thigh.R'), 138), (('thigh.R', 'thigh.R'), 48), (('hips', 'hips'), 26), (('ear.R', 'ear.R'), 3), (('neck', 'neck'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Walk_Miao_Rig@12 0
+SCAN Miao_Walk_Miao_Rig@12 1038 [(('head', 'head'), 796), (('hips', 'thigh.R'), 151), (('thigh.R', 'thigh.R'), 50), (('hips', 'hips'), 32), (('ear.R', 'ear.R'), 3), (('clavicle.R', 'upper_arm.R'), 2), (('neck', 'neck'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Walk_Miao_Rig@13 0
+SCAN Miao_Walk_Miao_Rig@13 1031 [(('head', 'head'), 796), (('hips', 'thigh.R'), 149), (('thigh.R', 'thigh.R'), 40), (('hips', 'hips'), 31), (('ear.R', 'ear.R'), 3), (('hips', 'tail_03'), 2), (('chest', 'chest'), 2), (('neck', 'neck'), 2)]
+WRIST Miao_Walk_Miao_Rig@14 0
+SCAN Miao_Walk_Miao_Rig@14 1041 [(('head', 'head'), 796), (('hips', 'thigh.R'), 154), (('thigh.R', 'thigh.R'), 46), (('hips', 'hips'), 29), (('foot.L', 'shin.L'), 3), (('ear.R', 'ear.R'), 3), (('hips', 'tail_03'), 2), (('chest', 'chest'), 2)]
+WRIST Miao_Walk_Miao_Rig@15 0
+SCAN Miao_Walk_Miao_Rig@15 1021 [(('head', 'head'), 796), (('hips', 'thigh.R'), 150), (('thigh.R', 'thigh.R'), 38), (('hips', 'hips'), 21), (('foot.L', 'shin.L'), 3), (('ear.R', 'ear.R'), 3), (('foot.L', 'foot.L'), 2), (('chest', 'chest'), 2)]
+WRIST Miao_Walk_Miao_Rig@16 0
+SCAN Miao_Walk_Miao_Rig@16 954 [(('head', 'head'), 796), (('hips', 'thigh.R'), 110), (('thigh.R', 'thigh.R'), 26), (('hips', 'hips'), 10), (('ear.R', 'ear.R'), 3), (('foot.L', 'shin.L'), 2), (('chest', 'chest'), 2), (('neck', 'neck'), 2)]
+WRIST Miao_Walk_Miao_Rig@17 0
+SCAN Miao_Walk_Miao_Rig@17 952 [(('head', 'head'), 796), (('hips', 'thigh.R'), 88), (('thigh.R', 'thigh.R'), 26), (('foot.L', 'shin.L'), 21), (('hips', 'hips'), 10), (('ear.R', 'ear.R'), 3), (('foot.L', 'foot.L'), 2), (('chest', 'chest'), 2)]
+WRIST Miao_Walk_Miao_Rig@18 0
+SCAN Miao_Walk_Miao_Rig@18 927 [(('head', 'head'), 797), (('foot.L', 'shin.L'), 49), (('hips', 'thigh.R'), 40), (('thigh.R', 'thigh.R'), 18), (('hips', 'hips'), 12), (('ear.R', 'ear.R'), 3), (('foot.L', 'foot.L'), 2), (('chest', 'chest'), 2)]
+WRIST Miao_Walk_Miao_Rig@19 0
+SCAN Miao_Walk_Miao_Rig@19 900 [(('head', 'head'), 797), (('foot.L', 'shin.L'), 45), (('hips', 'thigh.R'), 22), (('thigh.R', 'thigh.R'), 16), (('hips', 'hips'), 8), (('ear.R', 'ear.R'), 3), (('foot.L', 'foot.L'), 2), (('chest', 'chest'), 2)]
+WRIST Miao_Walk_Miao_Rig@20 0
+SCAN Miao_Walk_Miao_Rig@20 853 [(('head', 'head'), 797), (('foot.L', 'shin.L'), 21), (('hips', 'thigh.R'), 10), (('thigh.R', 'thigh.R'), 8), (('hips', 'hips'), 6), (('ear.R', 'ear.R'), 3), (('foot.L', 'foot.L'), 2), (('clavicle.R', 'upper_arm.R'), 2)]
+WRIST Miao_Walk_Miao_Rig@21 0
+SCAN Miao_Walk_Miao_Rig@21 815 [(('head', 'head'), 790), (('thigh.R', 'thigh.R'), 8), (('hips', 'hips'), 3), (('foot.L', 'shin.L'), 3), (('ear.R', 'ear.R'), 3), (('foot.L', 'foot.L'), 2), (('neck', 'neck'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Walk_Miao_Rig@22 0
+SCAN Miao_Walk_Miao_Rig@22 810 [(('head', 'head'), 790), (('hips', 'hips'), 5), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('hips', 'thigh.L'), 2), (('tail_03', 'tail_03'), 2), (('ear.L', 'head'), 2), (('thigh.R', 'thigh.R'), 1)]
+WRIST Miao_Walk_Miao_Rig@23 0
+SCAN Miao_Walk_Miao_Rig@23 830 [(('head', 'head'), 789), (('thigh.L', 'thigh.L'), 13), (('hips', 'hips'), 7), (('hips', 'thigh.L'), 6), (('tail_03', 'tail_03'), 5), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Walk_Miao_Rig@24 0
+SCAN Miao_Walk_Miao_Rig@24 882 [(('head', 'head'), 791), (('hips', 'thigh.L'), 43), (('thigh.L', 'thigh.L'), 18), (('hips', 'hips'), 17), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('tail_03', 'tail_03'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Walk_Miao_Rig@25 0
+SCAN Miao_Walk_Miao_Rig@25 1006 [(('head', 'head'), 791), (('hips', 'thigh.L'), 132), (('hips', 'hips'), 37), (('thigh.L', 'thigh.L'), 29), (('neck', 'neck'), 5), (('tail_02', 'tail_02'), 3), (('ear.R', 'ear.R'), 3), (('foot.R', 'shin.R'), 2)]
+WRIST Miao_Walk_Miao_Rig@26 0
+SCAN Miao_Walk_Miao_Rig@26 1024 [(('head', 'head'), 791), (('hips', 'thigh.L'), 146), (('hips', 'hips'), 52), (('thigh.L', 'thigh.L'), 21), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('foot.R', 'shin.R'), 2), (('ear.L', 'head'), 2)]
+WRIST Miao_Walk_Miao_Rig@27 0
+SCAN Miao_Walk_Miao_Rig@27 1078 [(('head', 'head'), 796), (('hips', 'thigh.L'), 171), (('hips', 'hips'), 60), (('thigh.L', 'thigh.L'), 34), (('neck', 'neck'), 5), (('foot.R', 'shin.R'), 4), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST Miao_Walk_Miao_Rig@28 0
+SCAN Miao_Walk_Miao_Rig@28 1091 [(('head', 'head'), 797), (('hips', 'thigh.L'), 164), (('hips', 'hips'), 66), (('thigh.L', 'thigh.L'), 39), (('foot.R', 'shin.R'), 6), (('neck', 'neck'), 5), (('spine', 'spine'), 3), (('ear.R', 'ear.R'), 3)]
+WRIST Miao_Walk_Miao_Rig@29 0
+SCAN Miao_Walk_Miao_Rig@29 1099 [(('head', 'head'), 799), (('hips', 'thigh.L'), 179), (('hips', 'hips'), 61), (('thigh.L', 'thigh.L'), 33), (('foot.R', 'shin.R'), 7), (('neck', 'neck'), 5), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3)]
+WRIST Miao_Walk_Miao_Rig@30 0
+SCAN Miao_Walk_Miao_Rig@30 1066 [(('head', 'head'), 797), (('hips', 'thigh.L'), 159), (('hips', 'hips'), 57), (('thigh.L', 'thigh.L'), 28), (('foot.R', 'shin.R'), 7), (('neck', 'neck'), 5), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3)]
+WRIST Miao_Walk_Miao_Rig@31 0
+SCAN Miao_Walk_Miao_Rig@31 998 [(('head', 'head'), 797), (('hips', 'thigh.L'), 119), (('thigh.L', 'thigh.L'), 29), (('hips', 'hips'), 28), (('foot.R', 'shin.R'), 7), (('neck', 'neck'), 5), (('spine', 'spine'), 4), (('ear.R', 'ear.R'), 3)]
+WRIST (0, 0, 0) 0
+SCAN (0, 0, 0) 789 [(('head', 'head'), 779), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST (0.79, 0.13, 0) 0
+SCAN (0.79, 0.13, 0) 804 [(('head', 'head'), 794), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST (0.16, 0, 0.72) 0
+SCAN (0.16, 0, 0.72) 777 [(('head', 'head'), 767), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST (0.55, 0.39, 0) 0
+SCAN (0.55, 0.39, 0) 793 [(('head', 'head'), 783), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST (0.42, 0.33, 0.1) 0
+SCAN (0.42, 0.33, 0.1) 730 [(('head', 'head'), 720), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+WRIST (0.86, 0.12, 0) 0
+SCAN (0.86, 0.12, 0) 813 [(('head', 'head'), 803), (('neck', 'neck'), 5), (('ear.R', 'ear.R'), 3), (('ear.L', 'head'), 2)]
+STANCE_MAX_M 2.1328913660979965e-07
+SWEEP_X_M -0.08534263074398041 0.26574456691741943
+ISOLATE L 1 5 [0.46914, 0.0, 0.0, 0.0]
+ISOLATE L 2 13 [0.0, 0.45059, 0.0, 0.0]
+ISOLATE L 3 20 [0.0, 0.0, 0.45059, 0.0]
+ISOLATE L 4 28 [0.0, 0.0, 0.0, 0.46914]
+ISOLATE R 1 5 [0.46914, 0.0, 0.0, 0.0]
+ISOLATE R 2 13 [0.0, 0.45059, 0.0, 0.0]
+ISOLATE R 3 20 [0.0, 0.0, 0.45059, 0.0]
+ISOLATE R 4 28 [0.0, 0.0, 0.0, 0.46914]
+FACE blinkL 487 0.014941045083105564 0.14377009868621826
+FACE blinkR 487 -0.14298968017101288 -0.016199791803956032
+FACE browL 191 0.012912387028336525 0.13942378759384155
+FACE browR 196 -0.1406668871641159 -0.013306591659784317
+Blender 4.3.2
+
+Blender quit
