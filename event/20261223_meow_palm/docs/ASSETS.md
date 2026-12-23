@@ -124,7 +124,7 @@
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
 | SFX001 | [meow_palm_SFX001_ui-tap.mp3](../assets/sounds/meow_palm_SFX001_ui-tap.mp3) | 按鈕（候選，待試聽） | 0.183 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.tap.files.0` |
-| SFX002 | [meow_palm_SFX002_coin-in.mp3](../assets/sounds/meow_palm_SFX002_coin-in.mp3) | 投幣成功、買到遊戲幣、紋章換 CREDIT：硬幣落下（SRC044，CC0） | 0.731 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.coin.files.0` |
+| SFX002 | [meow_palm_SFX002_coin-in.mp3](../assets/sounds/meow_palm_SFX002_coin-in.mp3) | 投幣成功、買到遊戲幣、紋章換 CREDIT：硬幣落下（SRC045，CC0） | 0.731 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.coin.files.0` |
 | SFX004 | [meow_palm_SFX004_palm-whoosh.mp3](../assets/sounds/meow_palm_SFX004_palm-whoosh.mp3) | 每次出掌（候選，待試聽） | 0.392 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.whoosh.files.0` |
 | SFX005 | [meow_palm_SFX005_crate-break-1.mp3](../assets/sounds/meow_palm_SFX005_crate-break-1.mp3) | 木箱破（使用者提供，第 一 下） | 0.758 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.wood.files.0` |
 | SFX006 | [meow_palm_SFX006_crate-break-2.mp3](../assets/sounds/meow_palm_SFX006_crate-break-2.mp3) | 木箱破（使用者提供，第 二 下） | 0.549 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.wood.files.1` |
@@ -256,7 +256,8 @@
 | 音效 | [source/sounds/meow_palm_SRC041_bell](../source/sounds/meow_palm_SRC041_bell) | 開局倒數與開戰雙鐘 | 4 |
 | 音效 | [source/sounds/meow_palm_SRC042_crate-smash](../source/sounds/meow_palm_SRC042_crate-smash) | 木箱破裂原音（使用者提供，ElevenLabs 製作），剪成 SFX005、SFX006 | 1 |
 | 圖片 | [source/images/meow_palm_SRC043_viewkey](../source/images/meow_palm_SRC043_viewkey) | 視角切換雙態光學鏡頭及第一人稱準心、可編輯 SVG 與實測證據；已套用為 IMG101、IMG102 | 7 |
-| 音效 | [source/sounds/meow_palm_SRC044_coin-drop](../source/sounds/meow_palm_SRC044_coin-drop) | 硬幣落下原音（SFX Kit by Wyzowl，CC0），輸出為 SFX002 | 2 |
+| 音效 | [source/sounds/meow_palm_SRC045_coin-drop](../source/sounds/meow_palm_SRC045_coin-drop) | 硬幣落下原音（SFX Kit by Wyzowl，CC0），輸出為 SFX002 | 2 |
+| 圖片 | [source/images/meow_palm_SRC044_loading-view](../source/images/meow_palm_SRC044_loading-view) | 已核准無框載入與深藍視角鍵：共用 CSS 原稿、對照、三場四語及回選關／重試／切換證據 | 12 |
 
 ## 製作／替換驗收
 

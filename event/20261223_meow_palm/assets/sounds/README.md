@@ -3,7 +3,7 @@
 完整編號、用途、尺寸與程式引用見 [素材製作清單](../../docs/ASSETS.md)。
 
 - `SFX001` — `meow_palm_SFX001_ui-tap.mp3`：按鈕（候選，待試聽）；0.183 秒。
-- `SFX002` — `meow_palm_SFX002_coin-in.mp3`：投幣成功、買到遊戲幣、紋章換 CREDIT：硬幣落下（SRC044，CC0）；0.731 秒。
+- `SFX002` — `meow_palm_SFX002_coin-in.mp3`：投幣成功、買到遊戲幣、紋章換 CREDIT：硬幣落下（SRC045，CC0）；0.731 秒。
 - `SFX004` — `meow_palm_SFX004_palm-whoosh.mp3`：每次出掌（候選，待試聽）；0.392 秒。
 - `SFX005` — `meow_palm_SFX005_crate-break-1.mp3`：木箱破（使用者提供，第 一 下）；0.758 秒。
 - `SFX006` — `meow_palm_SFX006_crate-break-2.mp3`：木箱破（使用者提供，第 二 下）；0.549 秒。

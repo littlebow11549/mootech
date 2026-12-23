@@ -6603,7 +6603,7 @@
       "id": "SFX002",
       "category": "sounds",
       "path": "assets/sounds/meow_palm_SFX002_coin-in.mp3",
-      "purpose": "投幣成功、買到遊戲幣、紋章換 CREDIT：硬幣落下（SRC044，CC0）",
+      "purpose": "投幣成功、買到遊戲幣、紋章換 CREDIT：硬幣落下（SRC045，CC0）",
       "bytes": 12164,
       "sha256": "afda26a7f90f393b7a6e9f6751168190deb895c6b3299708d8a28fa85586ab5d",
       "durationSeconds": 0.731,
@@ -9679,9 +9679,16 @@
     {
       "event": "20261223_meow_palm",
       "category": "sounds",
-      "path": "source/sounds/meow_palm_SRC044_coin-drop",
+      "path": "source/sounds/meow_palm_SRC045_coin-drop",
       "purpose": "硬幣落下原音（SFX Kit by Wyzowl，CC0），輸出為 SFX002",
       "files": 2
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC044_loading-view",
+      "purpose": "已核准無框載入與深藍視角鍵：共用 CSS 原稿、對照、三場四語及回選關／重試／切換證據",
+      "files": 12
     }
   ],
   "cleanup": {

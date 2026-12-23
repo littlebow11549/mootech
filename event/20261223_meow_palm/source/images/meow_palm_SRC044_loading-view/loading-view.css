@@ -1,0 +1,79 @@
+/* SRC044: a quiet, unframed load/failure overlay over the authored stage poster.
+   Keep all live translated labels, progress, retry, Back and countdown wiring. */
+#stage #gate:is([data-mode=load],[data-mode=failed]) .mp-gatepic::after {
+  background: radial-gradient(ellipse at 50% 49%, #030c18b8 0%, #06122185 30%, #03101d25 72%, #030b1866 100%);
+}
+#stage #gate:is([data-mode=load],[data-mode=failed]) .mp-hex {
+  width: min(76%, 304px);
+  min-height: 0;
+  padding: 12px 0;
+  margin-top: -9%;
+  gap: 12px;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  filter: none;
+}
+#stage #gate:is([data-mode=load],[data-mode=failed]) :is(.mp-hex,#gateTitle)::before,
+#stage #gate:is([data-mode=load],[data-mode=failed]) :is(.mp-hex,#gateTitle)::after {
+  display: none !important;
+}
+#stage #gate:is([data-mode=load],[data-mode=failed]) #gateTitle {
+  position: static;
+  translate: none;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  filter: none;
+  font: italic 900 clamp(17px, 5vw, 23px)/1.25 var(--ev-font-display);
+  color: #fff3d8;
+  letter-spacing: .065em;
+  white-space: normal;
+  text-wrap: balance;
+  text-shadow: 0 2px 3px #020813, 0 0 8px #000;
+}
+#stage #gate[data-mode=load] #gatePercent {
+  order: 1;
+  font: italic 900 clamp(42px, 13vw, 62px)/1 "MP Display Latin", sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #fff1bb;
+  letter-spacing: -.02em;
+  text-shadow: 0 2px 0 #493c25, 0 4px 12px #030c1c;
+}
+#stage #gate[data-mode=load] #gateBar {
+  order: 2;
+  width: min(100%, 230px);
+  height: 8px;
+  padding: 1px;
+  border: 1px solid #a6b9d4b5;
+  border-radius: 5px;
+  overflow: hidden;
+  clip-path: none;
+  background: #061222ca;
+  box-shadow: 0 1px 5px #000b, inset 0 1px 2px #000;
+}
+#stage #gate[data-mode=load] #gateBar i {
+  border-radius: 3px;
+  clip-path: none;
+  background: linear-gradient(90deg,#2494d1,#77daef 78%,#edfeff);
+  box-shadow: 0 0 6px #70d6ff99;
+}
+#stage #gate[data-mode=failed] #gateText {
+  color: #fff8ed;
+  text-shadow: 0 1px 4px #000;
+  line-height: 1.5;
+}
+@media(prefers-reduced-motion:reduce) {
+  #stage #gate[data-mode=load] #gateBar i {transition:none}
+}
+/* SRC044: retain SRC043's actual optical artwork; redesign only its enamel inset.
+   Neutral midnight blue with a cool silver-blue highlight, no red. */
+#stage #viewKey::before {
+  background: radial-gradient(ellipse at 33% 10%,#cfebff70,transparent 46%),
+    linear-gradient(155deg,#527caa 0%,#233e60 30%,#101d34 57%,#071322 82%,#284d6b);
+  box-shadow: inset 0 0 2px 1px #789cb8, inset 0 -3px 5px #030b19, 0 1px 1px #010617;
+}

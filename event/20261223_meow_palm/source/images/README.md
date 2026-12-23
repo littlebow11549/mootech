@@ -12,3 +12,4 @@
 - `meow_palm_SRC037_cabinet`：投幣遮罩、機台介面、五分頁雙態、商城四方案與活動封面。
 - `meow_palm_SRC039_hud`：三場無字上下框、三招透明按鈕一般與按下態。
 - `meow_palm_SRC043_viewkey`：視角切換雙態光學鏡頭及第一人稱準心、可編輯 SVG 與實測證據；已套用為 IMG101、IMG102。
+- `meow_palm_SRC044_loading-view`：已核准無框載入與深藍視角鍵：共用 CSS 原稿、對照、三場四語及回選關／重試／切換證據。

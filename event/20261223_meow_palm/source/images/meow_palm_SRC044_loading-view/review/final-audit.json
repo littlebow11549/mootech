@@ -1,0 +1,33 @@
+{
+  "l": {
+    "title": "載入練武場",
+    "lang": "zh-Hant",
+    "border": "none",
+    "pseudo": "none",
+    "aria": "0"
+  },
+  "f": {
+    "title": "載入失敗",
+    "lang": "zh-Hant",
+    "border": "none",
+    "pseudo": "none",
+    "aria": "0"
+  },
+  "states": [
+    "head",
+    "third",
+    "first"
+  ],
+  "screen": "play",
+  "errors": [],
+  "bad": [
+    [
+      503,
+      "http://127.0.0.1:8181/event/20261223_meow_palm/assets/3d/models/meow_palm_3D002_stage-gym.glb"
+    ],
+    [
+      503,
+      "http://127.0.0.1:8181/event/20261223_meow_palm/assets/3d/models/meow_palm_3D002_stage-gym.glb"
+    ]
+  ]
+}
