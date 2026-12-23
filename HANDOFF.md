@@ -465,7 +465,7 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 - 2026-12-24／Claude：使用者貼 MengTo/Skills 介紹並說「幫我充實技能庫／研究他的方法／然後歸檔」。
   **工單**：中央派單，總監指派 ①設計系統，工作分支 `claude/brave-hamilton-4bqlpj`，承辦為本對話代辦（未派代理）。
   **技能前查**：既有 ui-craft 全部參考檔標題與相近章節、games 共用技能庫 E01～E42，無 MengTo 紀錄。
-  **成果**：ui-craft 新增第二十五層、來源 36 與 `references/evidence-method.md`；研究筆記收入 games 共用技能庫 E43（方法與逐作評估）。
+  **成果**：ui-craft 新增第二十五層、來源 36 與 `references/evidence-method.md`；研究筆記收入 games 共用技能庫 E44（方法與逐作評估）。
   核實原庫 310 份、12 類、MIT；讀了 23 份，其餘未讀，未執行其腳本、未取素材。
   **實測**：卡包活動 390×844 以步進時鐘拍開 10 包 32 格，間隔全為 50ms，兩次狀態切換時間相同。
   **看到但沒改，待使用者決定**：卡片 700ms 才升起、950ms 直接切到結果頁、「Seal torn」早於撕開；
