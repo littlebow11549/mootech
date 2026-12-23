@@ -2,9 +2,13 @@
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
-## 2026-12-23｜喵來神掌試接 06、07，主選單與紀錄
+## 2026-12-23｜喵來神掌試接 07、08，主選單與紀錄
 
-③⑤ Claude 在 `claude/meow-palm-architecture` 把第 07 批機台元件試接到主選單、投幣、選場，新增紀錄、收藏、玩法、設定頁，並重做文字樣式。玩法未動。試接美術只在本機 `?trial=1` 出現，待使用者確認；真實手機未測；不推 main、不發布。缺圖表與待決事項見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
+③⑤ Claude 在 `claude/meow-palm-architecture` 把第 08 批機台元件與練武場模型試接到主選單、投幣、選場，新增紀錄、收藏、玩法、設定頁，並重做文字樣式。玩法未動。試接美術只在本機 `?trial=08` 或 `07` 出現，待使用者確認；真實手機未測；不推 main、不發布。缺圖表與待決事項見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
+
+## 2026-12-23｜喵來神掌 07、08 隔離試接
+
+④ Codex 依 event-workflow 與 d731b15 歸檔 SRC009、010，保留正式程式及原稿。見[雙版本、收件與缺槽](event/20261223_meow_palm/docs/ART_TRIAL.md)。07、08 已試跑練武場，08 驗證 143 項通過、13 提醒、0 不合格。待三個模型、手機效能、視覺確認及 Claude 接線。
 
 ## 2026-12-23｜喵來神掌機台試作 07
 

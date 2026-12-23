@@ -16,7 +16,9 @@ let store; try { store = localStorage; store.getItem('x'); } catch (e) { const m
 const CALM = 'meow-palm:calm', device = matchMedia('(prefers-reduced-motion: reduce)'); let chosen = store.getItem(CALM);
 const calm = () => chosen == null ? device.matches : chosen === '1', showCalm = () => document.body.classList.toggle('is-calm', calm());
 showCalm(); device.addEventListener('change', showCalm);
-const trial = query.get('trial') === '1' && cfg.trial.hosts.includes(location.hostname) ? cfg.trial : null;
+const batch = query.get('trial') === '1' ? cfg.trial.base : query.get('trial'), trialBase = cfg.trial[cfg.trial.base];
+const trial = ['07', '08'].includes(batch) && cfg.trial.hosts.includes(location.hostname) ? { ...trialBase, from: [...cfg.trial[batch].from, ...trialBase.from] } : null;
+if (trial) { document.body.dataset.trial = batch; for (const s of cfg.stages) s.glb = s.glb || trial.stages[s.id] || null; for (const k in trial.props) cfg.props[k] = cfg.props[k] || trial.props[k]; }
 
 const ledger = createLedger(store, cfg), sim = {};
 if (dev && query.has('coins')) ledger.resetForTest(Math.max(0, parseInt(query.get('coins'), 10) || 0));
@@ -190,7 +192,7 @@ $('hubBack').addEventListener('click', () => { history.length > 1 ? history.back
 function pause() { if (screen === 'play' && !manual) { turner.cancel(); if (audio.context) audio.context.suspend(); show('paused'); $('resume').focus(); } }
 function resume() { if (screen === 'paused' && !lost) { audio.unlock(); show('play'); last = performance.now(); $('view').focus({ preventScroll: true }); } }
 $('btnPause').addEventListener('click', () => pause()); $('resume').addEventListener('click', resume);
-const soundButton = () => $('btnSound').setAttribute('aria-pressed', audio.on); soundButton();
+const soundButton = () => { $('btnSound').setAttribute('aria-pressed', audio.on); $('btnSound').dataset.art = audio.on ? 'sound-on' : 'sound-off'; }; soundButton();
 $('btnSound').addEventListener('click', () => { audio.set(!audio.on); soundButton(); if (audio.on && screen !== 'paused') audio.play('tap'); });
 for (const type of ['pointerup', 'keydown']) addEventListener(type, () => { if (screen !== 'paused') audio.unlock(); }, true);
 addEventListener('click', e => { if (screen !== 'play' && screen !== 'paused' && e.target.closest('.mp-plus,.mp-link,.mp-arrow,.mp-thumb,.mp-main,.mp-back,.mp-nav button,.mp-kinds button,.mp-small,.mp-switch,.mp-row.is-link:not(.mp-pack),.is-credit')) audio.play('tap'); }, true);

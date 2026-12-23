@@ -4,3 +4,4 @@
 
 - `meow_palm_SRC004_gym`：練武場 v2 Blender 原稿、貼圖及輸出模型。
 - `meow_palm_SRC005_targets`：木箱、金箱、老鼠與碎裂原稿及模型。
+- `meow_palm_SRC010_fit`：練武場與老鼠座標試接副本、三視角及檢查結果。

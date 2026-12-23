@@ -5,4 +5,4 @@
 - `meow_palm_SRC007_miao`：喵喵核定造型、Tripo 四視圖、掌心、口型及綁骨規格。
 - `meow_palm_SRC002_arcade`：主選單、投幣、選場、紀錄、結算及四語介面試作。
 - `meow_palm_SRC008_controls`：第 07 批機台元件、無字主圖、新版立體肉球字標與四語試套。
-- `meow_palm_SRC090_trial`：從第 06 批合成圖裁出的暫代圖，只供本機試接，收到獨立圖即刪除。
+- `meow_palm_SRC009_arcade`：機台金屬件、音效開關、選關圖、招式、紋章、四語試套與介面對照。

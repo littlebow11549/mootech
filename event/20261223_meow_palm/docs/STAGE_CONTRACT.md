@@ -86,6 +86,7 @@
 | `coin-lip` | 投幣口前緣，蓋在硬幣前面，讓硬幣看起來掉進去；其餘透明 | 300×112 | 600×224 | 固定比例，與 `coin-slot` 同一畫布 |
 | `card-street`、`card-gym`、`card-forest` | 場景圖：選場大卡、縮圖、紀錄明細共用。圖內不要字 | 346×230 | 692×460 | 填滿，邊緣會裁切 |
 | `nav` | 底部五分頁底板 | 390×72 | 780×144 | 可拉伸框，邊 16／24／8／24 |
+| `sound-on`、`sound-off` | 音效開關的開、關兩張 | 36×36 | 72×72 | 固定比例，點擊區 44×44 |
 | `chip` | 遊戲幣、CREDIT 數字底板 | 118×44 | 236×88 | 可拉伸框，邊 12／14／12／14 |
 | `coin` | 遊戲幣（大硬幣和數字旁小硬幣共用） | 76×76 | 152×152 | 固定比例 |
 | `coin-slot` | 投幣機台，含投幣口；INSERT COIN 由程式疊字，在上半部 | 300×112 | 600×224 | 固定比例 |
@@ -115,9 +116,9 @@
 
 ## 試接未確認的美術
 
-`config.js` 的 `trial` 列出 `source/` 裡待確認的圖。只有在本機（127.0.0.1／localhost）且網址加 `?trial=1` 才會套上；正式網頁不會要求這些檔。
+`config.js` 的 `trial` 列出 `source/` 裡待確認的圖。只有在本機（127.0.0.1／localhost）且網址加 `?trial=08` 或 `?trial=07` 才會套上圖片和模型（`?trial=1` 等於 08）；正式網頁不會要求這些檔。
 使用者確認後，把圖輸出到 `assets/images/`，填進 `art` 的 `file`，並從 `trial` 移除。
-`source/images/meow_palm_SRC090_trial/` 是用 `tools/event-meow-palm/cut-trial.py` 從第 06 批合成圖裁出的 11 張暫代圖，解析度與邊緣都不是正式品質，收到獨立圖就刪除。
+第 08 批的拱形招牌與梯形面板需要另外調整文字位置，寫在 `main.css` 的 `[data-trial="08"]`；08 定案後改成基本樣式。
 
 文字樣式由程式用 `--ev-font-*`、`--ev-fill-sun`、`--ev-gold-rim`、`--ev-red-rim` 控制，字型見 [FONT_SOURCES.md](FONT_SOURCES.md)。
 

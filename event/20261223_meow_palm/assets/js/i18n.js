@@ -6,7 +6,7 @@ const TEXT = {
   "wallet.credit": { en: "CREDIT. Tap to insert another coin", ko: "CREDIT. 탭하면 코인을 더 넣을 수 있습니다", th: "CREDIT แตะเพื่อหยอดเหรียญเพิ่ม", zh: "CREDIT，點一下可再投幣" },
   "coin.insert": { en: "INSERT COIN", ko: "코인 투입", th: "หยอดเหรียญ", zh: "投幣" },
   "coin.aria": { en: "Insert one coin", ko: "코인 1개 넣기", th: "หยอด 1 เหรียญ", zh: "投入一枚遊戲幣" },
-  "coin.hint": { en: "Drag the coin into the slot, or tap it. 1 coin = 1 CREDIT.", ko: "코인을 투입구로 끌거나 탭하세요. 코인 1개 = 1 CREDIT.", th: "ลากเหรียญใส่ช่องหรือแตะเหรียญ 1 เหรียญ = 1 CREDIT", zh: "把幣拖進投幣口，或點一下。1 枚＝1 CREDIT。" },
+  "coin.hint": { en: "Tap the coin or drag it in\n1 COIN = 1 CREDIT", ko: "코인을 탭하거나 끌어서 넣으세요\n코인 1개 = 1 CREDIT", th: "แตะเหรียญหรือลากไปที่ช่องหยอด\n1 เหรียญ = 1 CREDIT", zh: "點一下遊戲幣，或拖進投幣口\n1 枚遊戲幣 = 1 CREDIT" },
   "coin.busy": { en: "Checking the coin…", ko: "코인 확인 중…", th: "กำลังตรวจสอบเหรียญ…", zh: "確認投幣中…" },
   "coin.returned": { en: "Coin returned. Your balance has not changed.", ko: "코인이 반환되었습니다. 잔액은 그대로입니다.", th: "คืนเหรียญแล้ว ยอดคงเหลือไม่เปลี่ยน", zh: "已退幣，餘額不變。" },
   "coin.empty": { en: "No coins left. Tap + to get more.", ko: "코인이 없습니다. + 를 눌러 받으세요.", th: "เหรียญหมดแล้ว แตะ + เพื่อรับเพิ่ม", zh: "沒有遊戲幣了，點「+」購買。" },

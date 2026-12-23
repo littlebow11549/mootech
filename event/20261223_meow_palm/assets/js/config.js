@@ -69,6 +69,7 @@ export const CONFIG = {
     'card-street': { fit: 'cover', box: [346, 230], file: null },
     'card-gym': { fit: 'cover', box: [346, 230], file: null },
     'card-forest': { fit: 'cover', box: [346, 230], file: null },
+    'sound-on': { fit: '36px', box: [44, 44], file: null }, 'sound-off': { fit: '36px', box: [44, 44], file: null },
     nav: { fit: 'slice', box: [390, 72], slice: [16, 24, 8, 24], file: null },
     'stage-frame': { fit: 'slice', box: [346, 249], slice: [28, 28, 28, 28], file: null },
     nameplate: { fit: 'slice', box: [194, 40], slice: [12, 24, 12, 24], file: null },
@@ -91,16 +92,24 @@ export const CONFIG = {
     button: { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null },
     'button-quiet': { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null }
   },
-  // Archived art under review. It fills empty slots only with ?trial=1 on these hosts, so a published page never asks
+  // Archived art under review. It fills empty slots only with ?trial=08 or 07 on these hosts, so a published page never asks
   // for it. Once a picture is approved, export it to assets/images and name it in `file` above.
   trial: {
-    hosts: ['127.0.0.1', 'localhost'],
-    from: [
-      { dir: 'source/images/meow_palm_SRC008_controls/png/', type: 'png', slots: ['marquee', 'deck', 'chip', 'coin', 'coin-slot', 'start', 'stage-frame', 'nameplate', 'arrow-l', 'arrow-r', 'hud-top', 'hud-bottom', 'time', 'pause', 'panel', 'button', 'button-quiet'] },
-      { dir: 'source/images/meow_palm_SRC008_controls/', type: 'webp', slots: ['keyart'] },
-      { dir: 'source/images/meow_palm_SRC090_trial/', type: 'webp', slots: ['card-street', 'card-gym', 'card-forest', 'portrait', 'skill-wave', 'skill-beam', 'skill-flurry', 'badge-bronze', 'badge-silver', 'badge-gold', 'prize-closed'] }
-    ],
-    title: { zh: 'source/images/meow_palm_SRC008_controls/png/title.zh.png', other: 'source/images/meow_palm_SRC008_controls/png/title.en.png' }
+    hosts: ['127.0.0.1', 'localhost'], base: '08',
+    '08': {
+      from: [
+        { dir: 'source/images/meow_palm_SRC009_arcade/webp/', type: 'webp', slots: ['marquee', 'deck', 'coin', 'coin-slot', 'start', 'stage-frame', 'arrow-l', 'arrow-r', 'portrait', 'skill-wave', 'skill-beam', 'skill-flurry', 'badge-bronze', 'badge-silver', 'badge-gold', 'prize-closed', 'prize-empty'] },
+        { dir: 'source/images/meow_palm_SRC009_arcade/cards/', type: 'webp', cut: 'card-', slots: ['card-street', 'card-gym', 'card-forest'] },
+        { dir: 'source/images/meow_palm_SRC009_arcade/sound/', type: 'webp', cut: 'sound-', slots: ['sound-on', 'sound-off'] },
+        { dir: 'source/images/meow_palm_SRC008_controls/png/', type: 'png', slots: ['chip', 'nameplate', 'hud-top', 'hud-bottom', 'time', 'pause', 'panel', 'button', 'button-quiet'] },
+        { dir: 'source/images/meow_palm_SRC008_controls/', type: 'webp', slots: ['keyart'] }
+      ],
+      title: { zh: 'source/images/meow_palm_SRC008_controls/png/title.zh.png', other: 'source/images/meow_palm_SRC008_controls/png/title.en.png' },
+      stages: { gym: 'source/3d/meow_palm_SRC010_fit/Gym.glb' },
+      props: { wood: 'source/3d/meow_palm_SRC005_targets/models/Crate_Wood.glb', gold: 'source/3d/meow_palm_SRC005_targets/models/Crate_Gold.glb', rat: 'source/3d/meow_palm_SRC010_fit/Mouse_Peek.glb', pawL: 'source/effects/meow_palm_SRC003_waves/Waves/art/Paw_L.glb', pawR: 'source/effects/meow_palm_SRC003_waves/Waves/art/Paw_R.glb' }
+    },
+    // Batch 07 replaces these pictures; everything else is shared with 08.
+    '07': { from: [{ dir: 'source/images/meow_palm_SRC008_controls/png/', type: 'png', slots: ['marquee', 'deck', 'coin', 'coin-slot', 'start', 'stage-frame', 'arrow-l', 'arrow-r'] }] }
   },
   load: { tries: 2, timeoutMs: 20000 },
   // Candidate sounds, sources in docs/SOUND_SOURCES.md. Several files under one name play in turn.

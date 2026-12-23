@@ -16,7 +16,7 @@ export function createArt(slots, locale, trial = null) {
   const load = src => cache[src] || (cache[src] = new Promise(done => { const i = new Image(); i.onload = () => done(i); i.onerror = () => { failed.push(src); console.warn('Meow Palm: picture failed, using the stand-in', src); done(null); }; i.src = src; }));
   const tryout = (name, lang) => {
     if (!trial) return null; if (name === 'title') return trial.title[lang] || trial.title.other;
-    const g = trial.from.find(x => x.slots.includes(name)); return g ? `${g.dir}${name}.${g.type}` : null;
+    const g = trial.from.find(x => x.slots.includes(name)); return g ? `${g.dir}${name.replace(g.cut || '', '')}.${g.type}` : null;
   };
   async function refresh() {
     const mine = ++turn, lang = locale(), ready = new Set();

@@ -80,6 +80,7 @@ button.mp-chip { cursor: pointer; }
 .mp-chip:has(.mp-plus[hidden]) { padding-right: 12px; }
 .mp-deck { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; padding: 8px 16px 14px; background: var(--ev-fill-leather); border: 3px solid var(--ev-line-gold); border-radius: 18px; }
 .mp-notice { min-height: 38px; margin-bottom: 5px; display: grid; place-items: center; font-size: 14px; line-height: 1.35; text-align: center; text-wrap: balance; }
+#coinNotice { white-space: pre-line; text-align: center; }
 .mp-machine { position: relative; width: min(100%, 300px); height: 172px; }
 .mp-slot { position: absolute; inset: 0 0 60px; width: 100%; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; border-radius: 14px; border: 3px solid var(--ev-line-chip); background: var(--ev-fill-well); font-size: 22px; line-height: 1.2; color: var(--ev-color-label); text-align: center; cursor: pointer; }
 .mp-slot i { width: 128px; height: 20px; border-radius: 6px; background: #000; border: 2px solid var(--ev-line-gold); }
@@ -181,3 +182,11 @@ body .mp-soundslot #btnSound { width: 44px; height: 44px; flex-basis: 44px; curs
 /* Set from the device preference or the switch in Settings. */
 .is-calm .mp-pop { animation-name: mp-fade; } .is-calm .mp-prize.is-open i { animation: none; } .is-calm :is(.mp-mp i, .mp-track, .mp-coin.is-in, .mp-switch i) { transition: none; }
 @keyframes mp-fade { 60% { opacity: 1; } to { opacity: 0; } }
+
+/* --- batch 08 cabinet: arched sign, slanted deck and a button face that sits above its base */
+[data-trial="08"] .mp-marquee h2 { padding-top: 14px; }
+[data-trial="08"] .mp-deck { padding-top: 16px; } [data-trial="08"] .mp-deck .mp-notice { width: 78%; }
+[data-trial="08"] .mp-slot span { translate: 0 3px; font-size: 20px; }
+[data-trial="08"] .mp-start { padding-bottom: 24px; } [data-trial="08"] .mp-start b { font-size: 32px; } [data-trial="08"] .mp-start small { font-size: 15px; }
+@media (max-height: 800px) { [data-trial="08"] .mp-start { padding-bottom: 18px; } [data-trial="08"] .mp-start b { font-size: 24px; } }
+@media (max-height: 740px) { [data-trial="08"] .mp-marquee h2 { padding-top: 8px; font-size: 23px; } [data-trial="08"] .mp-deck { padding-top: 10px; } [data-trial="08"] .mp-start { padding-bottom: 22px; } [data-trial="08"] .mp-start b { font-size: 18px; line-height: 1; } [data-trial="08"] .mp-start small { font-size: 12px; } }

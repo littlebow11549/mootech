@@ -46,7 +46,7 @@
 
 執行：在 repo 根目錄 `python3 -m http.server 8931`，開 `/event/20261223_meow_palm/`。加 `?dev=1&coins=5` 有測試控制 `window.MeowPalm`。
 測試：`node --test tools/event-meow-palm/state.test.mjs`；`OUT=/tmp/shots node tools/event-meow-palm/flow.cjs`；`OUT=/tmp/shots node tools/event-meow-palm/gestures.cjs`（後兩個要先開伺服器）。
-裝置測試：`node tools/event-meow-palm/devices.cjs http://127.0.0.1:8931 <輸出> <layout 360x640|embed|life|models|motion|touch|speed|menu>`；前面加 `TRIAL=1` 會套試接美術。
+裝置測試：`node tools/event-meow-palm/devices.cjs http://127.0.0.1:8931 <輸出> <layout 360x640|embed|life|models|motion|touch|speed|menu>`；前面加 `TRIAL=08` 會套試接美術。
 對位素材：`node tools/event-meow-palm/capture.cjs http://127.0.0.1:8931 <輸出> [stills|street|gym|forest]`。
 
 ## 2026-12-23 第二輪：原「還沒做」第 1～3 項
@@ -83,28 +83,30 @@
 - **更正**：倒數音效 SFX013 上一輪用的檔案在來源表查不到紀錄，已換成有紀錄的 `pres_ono_accent_v02`。
 - 與本活動無關、原本就有的問題：`20261222_porters_surprise` 沒有 `assets/css`，所以 `check-event-structure.cjs` 會列出一項缺少，`test_event_assets.py` 有一項失敗。未處理。
 
-## 2026-12-23 第四輪：試接美術 06、07，主選單與紀錄
+## 2026-12-23 第四輪：試接美術 07、08，主選單與紀錄
 
-範圍：主選單、投幣、選場、遊戲紀錄。**戰鬥玩法沒有動。** 美術一律是試接，只在本機 `?trial=1` 出現，等使用者確認。
+範圍：主選單、投幣、選場、遊戲紀錄。**戰鬥玩法沒有動。** 美術一律是試接，只在本機 `?trial=08`（或 07）出現，等使用者確認。已併入 `origin/art/meow-palm-archive-06` 的 `42344b7b`。
 
 - **機台主選單**：開場固定停在機台。底部五分頁：機台、紀錄、收藏、玩法、設定。商城改成整頁，結算可返回主選單。
 - **遊戲紀錄**：對局、紋章、CREDIT 三類；日期、場景、局號篩選；每頁 10 筆；每局明細含抽寶結果與紋章去向。帳本為每局編局號（MP-0001 起），並記錄每次抽寶屬於哪一局。查詢走 `wallet.history(kind, filter)`，接後端時換掉同名成員。資料仍是本機模擬。
 - **收藏**：兌換前先確認；回覆遺失時重試只入帳一次。
 - **設定**：語言（單獨開啟時才有，繁中只在內部預覽出現）、音效、減少動態。
 - **文字**：使用者退回原本的系統字型與看不清的面板文字。改為厚重斜體街機字，標題與大數字金面紅邊，按鈕奶油字深紅邊；19px 以下用直立字保持清楚；面板改深色字。字型為程式端暫選，見 `FONT_SOURCES.md`。
-- **測試**：規則 12 項；`menu` 28 項；`layout` 360×640、390×844 各四語，有無試接美術都跑過；`life`、`motion`、`touch`、`embed`、`models`、`speed`、`flow`、`gestures` 重跑通過。1440×900 這一輪沒有重跑。
-- 已套上的試接圖：`title`、`keyart`、`marquee`、`deck`、`chip`、`coin`、`coin-slot`、`start`、`stage-frame`、`nameplate`、`arrow-l/r`、`hud-top`、`hud-bottom`、`time`、`pause`、`panel`、`button`、`button-quiet`（SRC008）。
+- **測試**（本機 Chromium 模擬）：規則 12 項、`menu` 28 項、`layout` 360×640 與 390×844 各四語、`life`，都在無試接與 08 兩種狀態通過；1440×900、`touch`、`speed` 只跑 08；`embed`、`models` 只跑無試接；`flow`、`gestures`、`motion` 在換成 08 之前跑過。07 只看過投幣與選場截圖。
+- **已套上的試接美術**：第 08 批 28 個圖片槽全部、三張選場圖、音效開關兩張；模型有練武場、木箱、金箱、老鼠、左右喵掌。
+- **效能**：套上模型後約 16 萬三角面，超過建議的 6 萬。CPU 降速 6 倍時每格程式中位 12.8 ms，不含手機 GPU，必須實機確認。
+- `tools/event-meow-palm/art-trial.py` 在這個環境缺 esbuild，沒有重跑；它靠文字取代改程式，這一輪改過的檔案可能讓它失效。要看試接直接用 `?trial=`。
 
 **給 Codex 的缺圖（槽位）**
 
 | 槽位 | 狀況 |
 |---|---|
-| `coin-lip`、`nav`、`prize-empty` | 完全沒有 |
-| `card-street`、`card-gym`、`card-forest`、`portrait`、`skill-wave`、`skill-beam`、`skill-flurry`、`badge-gold`、`badge-silver`、`badge-bronze`、`prize-closed` | 目前從第 06 批合成圖裁出暫代，需要獨立圖 |
-| 沒有槽位 | 縮圖選取框、按鈕按下狀態、載入畫面、紀錄頁的 CREDIT／紋章分類與篩選列 |
-| `stages[]`、`props`、`character` | 三個場景、木箱、金箱、老鼠、雙掌、喵喵全身都未接正式模型 |
-
-`skill-beam` 的圖示仍是直線光束，喵光波已改為橫掃踢腿，圖示要跟著換。
+| `coin-lip` | 沒有。目前硬幣縮小淡出，不會有掉進投幣口後方的效果 |
+| `nav` | 沒有。底部五分頁用樣式代替，和 08 的紅色金屬機台不是同一套 |
+| 沒有槽位 | 縮圖選取框、返回鈕、五個分頁圖示、按鈕按下狀態、載入畫面、紀錄頁的分類與篩選列。確認要畫再開槽位 |
+| `stages[id=street].glb`、`stages[id=forest].glb` | 沒有模型，進場後仍是簡單幾何 |
+| `character.glb` | 等 Tripo |
+| `panel`、`button`、`hud-top`、`hud-bottom`、`nameplate` | 仍是第 07 批，和 08 的機台材質不同，請確認要不要一起換 |
 
 ## 還沒做／還沒驗
 
@@ -112,13 +114,13 @@
 2. 核定圖這一輪沒有收到附件，畫面未與核定圖比對。
 3. 韓文、泰文未經母語審校。
 4. 尚未接 CMS：各版活動選單、活動頁 iframe、遊戲中心零幣返回，待使用者同意發布時再做。
-5. 正式美術未到：見第四輪缺圖表。正式網頁目前仍是替代樣式。
+5. 正式美術未確認：見第四輪缺圖表。正式網頁目前仍是替代樣式。
 6. 玩法改版未動工（使用者指示先不動玩法）：自由走動、目標散布四面、喵光波橫掃弧形光刃、載入畫面、3-2-1 倒數。
 7. 伺服器帳務與紀錄、真實商城、累積換獎都未接。
 
 ## 待使用者決定
 
-- 第 07 批機台美術與這一輪的字型是否設為正式。
+- 機台美術用 07 還是 08，以及這一輪的字型是否設為正式。
 - 英韓泰標題：遊戲現用 Meow Fu Master，第 06 批草案另有別的英文名。
 - 商城價格、抽獎機率、累積換獎門檻。
 - 16 個候選音效要不要用、哪幾個要換。

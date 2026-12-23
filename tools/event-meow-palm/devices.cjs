@@ -10,7 +10,7 @@ const check = (name, ok, note = '') => { results.push(ok); console.log(ok ? 'PAS
     if (o.lang === 'zh') await c.addInitScript(() => sessionStorage.setItem('event-zh-preview', '1')); if (o.init) await c.addInitScript(o.init);
     const p = await c.newPage(); p.on('pageerror', e => errors.push(e.message)); if (o.config) await p.route('**/js/config.js', async r => { const res = await r.fetch(); await r.fulfill({ response: res, body: o.config(await res.text()) }); }); if (o.route) await o.route(p);
     if (o.embed) { await p.route('**/embed.html', r => r.fulfill({ contentType: 'text/html', body: `<html lang="${o.lang || 'en'}"><body style="margin:0"><iframe id="f" src="${PAGE}?dev=1&coins=5" style="width:100%;height:${o.embed}px;border:0"></iframe></body></html>` })); await p.goto(base + '/embed.html'); }
-    else await p.goto(`${base}${PAGE}?dev=1&coins=${o.coins ?? 5}${process.env.TRIAL && o.trial !== false ? '&trial=1' : ''}${o.lang && o.lang !== 'zh' ? '&lang=' + o.lang : ''}`);
+    else await p.goto(`${base}${PAGE}?dev=1&coins=${o.coins ?? 5}${process.env.TRIAL && o.trial !== false ? '&trial=' + process.env.TRIAL : ''}${o.lang && o.lang !== 'zh' ? '&lang=' + o.lang : ''}`);
     const f = o.embed ? await (await p.waitForSelector('#f')).contentFrame() : p.mainFrame(); if (o.wait !== false) await f.waitForFunction(() => document.body.dataset.cards === 'ready', null, { timeout: 60000 }); return { p, f, c };
   }
   const start = async (f, i = 0) => { await f.click('#coin'); await f.waitForFunction(() => MeowPalm.screen === 'select', null, { timeout: 15000 }); await f.evaluate(i => MeowPalm.choose(i), i); await f.click('#start'); await f.waitForFunction(() => MeowPalm.screen === 'play', null, { timeout: 20000 }); };
