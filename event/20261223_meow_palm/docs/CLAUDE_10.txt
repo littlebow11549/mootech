@@ -1,0 +1,7 @@
+請接續 mootech-asia/cms_system 的《喵來神掌》架構。先保留現有工作，再 fetch origin art/meow-palm-archive-06，從該分支取得第 09 批 b610f5f 及第 10 批 SRC013。先讀 event/20261223_meow_palm/docs/ 的 ART_HANDOFF.md、STAGE_CONTRACT.md、ART_TRIAL.md、ART_09.md、ART_10.md。
+
+試接 SRC011 的 street.glb、forest.glb，以及 SRC012 的繁中、英文、韓文、泰文獨立 Logo，保留肉球與底部半月刀光。韓泰字標待校對。參考 tools/event-meow-palm/walk09.js，確認移動中能轉向與命中、箱子固定在場內、自由參觀返回不扣 CREDIT。練武場目前仍是定點轉向。
+
+第 10 批在投幣頁增加紀錄入口。請參考 SRC013 試接日期、場景、局號查詢與明細。示例資料不可上線，真實紀錄由你接入，先確認局號與抽寶、紋章、兌換的關聯。若目前只有共用抽數池，不可推測獎品屬於哪一局。查詢唯讀，不觸發抽獎、扣款或重複入帳。
+
+你負責架構與資料接線，Codex 負責美術。保留原稿比例與圖層，不自行重畫。缺件請列槽位、尺寸及狀態。回報四語手機截圖、試接結果與待確認事項。暫不發布、不推 main。

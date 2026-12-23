@@ -6,6 +6,11 @@
 
 ③⑤ Claude 在 `claude/meow-palm-architecture` 把第 08 批機台元件與練武場模型試接到主選單、投幣、選場，新增紀錄、收藏、玩法、設定頁，並重做文字樣式。玩法未動。試接美術只在本機 `?trial=08` 或 `07` 出現，待使用者確認；真實手機未測；不推 main、不發布。缺圖表與待決事項見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
 
+## 喵來神掌第 10 批｜遊戲紀錄查詢
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC013，沿用第 09 批隔離試接。參閱[第 10 批接線](event/20261223_meow_palm/docs/ART_10.md)。示例資料待 Claude 接入真實紀錄，未修改正式遊戲。
+
+
 ## 2026-12-23｜喵來神掌第 09 批
 
 ④ Codex 在 art/meow-palm-archive-06 依 event-workflow、design-production-3d 及 h5-game-production 試作兩座 3D 場景、自由走位及四語機台字標。見[素材、試接與驗收](event/20261223_meow_palm/docs/ART_09.md)。未改正式遊戲。待韓泰校對、視覺與真機驗收。
