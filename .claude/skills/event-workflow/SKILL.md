@@ -18,6 +18,10 @@ description: "在 cms_system 的 event/ 底下新增或修改任何活動頁（�
 
 人物、主持人與吉祥物動畫另必讀 `../character-motion-rabbit/SKILL.md`，統一依兔比完整角色流程製作，使用者指定的製作方法與工作順序優先。Christmas Star 開獎期待依 2026-12-07 指示恢復兔比全畫面 DIS 補間。
 
+## 新活動必備入口美術包（每次開工）
+
+按 [CLAUDE.md 主題美術與設計品質鐵則第 13 條](../../../CLAUDE.md) 及[遊戲中心上架包 §0.1](https://github.com/littlebow11549/games/blob/070c50a54dfe4dc596c6055744a5693e084b6c96/docs/GAME_DEV_PROCESS.md)：規劃之初在三份美術單與交付勾選表逐列登記六槽（無字 icon、獨立手機／電腦主視覺、繁中／英／日真透明官方 logo），標出既有可復用原稿及缺件，並列齊玩法內素材、分享圖、獎品／動效／操作狀態。CMS 自身語系依舊規，不將遊戲中心語系混用。先代表樣確認，再量產，按 AR-063／064 量測與實際套版驗收；缺件不得跳過。原圖按各 repo 路徑契約歸檔，正式壓縮與程式整合分開交接。
+
 ## 第 0 步：開資料夾
 
 - 命名 `event/YYYYMMDD_event_name[_N]`（英文小寫底線；同日同名才加 `_2` 起的編號），並在 `event/README.md` 活動列表加一列。
