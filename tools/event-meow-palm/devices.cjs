@@ -273,7 +273,7 @@ const check = (name, ok, note = '') => { results.push(ok); console.log(ok ? 'PAS
         await f.click('#vaultEnd'); check(`${lang}: nothing left to trade`, !await f.locator('#vaultAll').count()); await c.close();
       }
     },
-    // Every item on stage in turn, with the stand-ins of ?items=demo; and the page as published has none.
+    // Every item on stage in turn; then only the ones with a model, and one that arrives late.
     async items() {
       for (const lang of ['en', 'ko', 'th', 'zh']) for (const third of lang === 'en' ? [false, true] : [false]) {
         const { p, f, c } = await page({ coins: 3, lang }), shot = n => p.screenshot({ path: path.join(out, `items_${lang}${third ? '3' : ''}_${n}.png`) });
