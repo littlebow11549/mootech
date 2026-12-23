@@ -8457,6 +8457,13 @@
       "path": "source/effects/meow_palm_SRC028_fps",
       "purpose": "SRC028 金色喵亂打重畫稿、免 MP 單發與 50 MP 橫掃、實機截圖與有聲試玩包",
       "files": 6
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC029_light",
+      "purpose": "SRC029 三場光影、風與流水、金箱、機台倒數與操作介面、有聲場景及試玩包",
+      "files": 28
     }
   ],
   "cleanup": {

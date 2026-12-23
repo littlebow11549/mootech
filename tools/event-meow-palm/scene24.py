@@ -6,7 +6,8 @@ event=root/'event/20261223_meow_palm'
 src=event/'source'
 env=src/'3d/meow_palm_SRC024_courts'
 prev=src/'3d/meow_palm_SRC023_environments'
-fps28='--fps28' in sys.argv[2:]
+stages29='--stages29' in sys.argv[2:]
+fps28=stages29 or '--fps28' in sys.argv[2:]
 gym27=fps28 or '--gym27' in sys.argv[2:]
 strike25=gym27 or '--strike25' in sys.argv[2:]
 out=Path(sys.argv[1]).resolve()
@@ -111,6 +112,9 @@ function hud() {
         page=page.replace('<body data-screen=', '<body data-trial="08" data-screen=')
         from gym27 import embed
         embed(src,js,uri,files,strike25)
+        if stages29:
+            gold,=[k for k in files if k.endswith('_gold.glb') and '/models/' in k]
+            files[gold]=uri(src/'3d/meow_palm_SRC029_light/Crate_Gold.glb')
     for p in list((src/'3d/meow_palm_SRC018_impacts/fx').glob('*.webp'))+list((src/'3d/meow_palm_SRC018_impacts').glob('*.glb'))+list((src/'effects/meow_palm_SRC003_waves/Waves/art').glob('Paw_?.glb')):
         if not legacy:break
         replacement=src/'3d/meow_palm_SRC025_strike'/p.name
@@ -124,7 +128,7 @@ CONFIG.phases.forEach((p,i)=>Object.assign(p,{max:[7,8,9,10,12][i],every:[.4,.36
 for(const s of new Set(Object.values(CONFIG.sounds)))s.files=s.files.map(u=>bank24[u]||u);
 for(const o of CONFIG.trial['15']?[CONFIG.trial['08'].props,CONFIG.trial['15'].props,CONFIG.trial['15'].impact]:[CONFIG.props,CONFIG.impact])for(const k in o)o[k]=bank24[o[k]]||o[k];""",file=f)
         for k in ('gym','street','forest'):
-            model=env/(k+'.glb')
+            model=(src/'3d/meow_palm_SRC029_light' if stages29 else env)/(k+'.glb')
             field='CONFIG.trial["14"].stages.'+k if legacy else 'CONFIG.stages.find(o=>o.id==="'+k+'").glb'
             print(field+'='+json.dumps(uri(model if model.exists() else prev/model.name))+';',file=f)
     if strike25:
@@ -135,6 +139,9 @@ for(const o of CONFIG.trial['15']?[CONFIG.trial['08'].props,CONFIG.trial['15'].p
         integrate(src,js,patch,gym27,strike25)
         if fps28:
             patch('config',("CONFIG.storageKey='mp-gym27'", "CONFIG.storageKey='mp-fps28'"))
+    if stages29:
+        from stages29 import install as light_stages
+        light_stages(src,js,patch)
     code=subprocess.check_output(['esbuild',str(js/'app.js'),'--bundle','--format=esm','--minify','--legal-comments=inline'],text=True)
     page=page.replace('<script type="module" src="assets/js/app.js"></script>', '<script type="module">'+code.replace('</script','<\\/script')+'</script>')
     out.write_text(page+'\n<!-- '+(js/'vendor/THREE-LICENSE.txt').read_text()+' -->')

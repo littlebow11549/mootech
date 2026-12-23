@@ -3,6 +3,8 @@
 
 # cms_system — Codex／Claude 交接
 
+[SRC029 第 22 次盤點](event/20261223_meow_palm/docs/SCENES_29.md)。三場、金箱、倒數、返回選場與搖桿。按鍵由左至右為 0、50、100 MP。候選待驗。
+
 [SRC028 第 21 次盤點](event/20261223_meow_palm/docs/FPS_28.md)。原配置，準心單發免 MP，橫掃踢腿 50 MP，金色喵亂打 100 MP。候選未發布。
 
 [SRC027 練武場近身打擊與第 20 次盤點](event/20261223_meow_palm/docs/GYM_27.md)。以 8a1fc7c 試接毛流、板材、金屬與命中破碎。待驗收，未發布。
