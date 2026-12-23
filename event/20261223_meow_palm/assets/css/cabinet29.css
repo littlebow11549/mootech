@@ -101,3 +101,30 @@
 #stage #stick:active {opacity:1;filter:drop-shadow(0 0 4px #ffbc6b)}
 body.is-calm #gateCount {animation:none}
 @media(prefers-reduced-motion:reduce){#gateCount{animation:none}}
+
+/* SRC031 · enamel cabinet keys. The icon and bezel share the original tap area. */
+#stage :is(.mp-back,.mp-plus) {
+  --glyph31:polygon(0 50%,49% 0,49% 28%,100% 28%,100% 72%,49% 72%,49% 100%);
+  isolation:isolate; padding:0; border:3px solid transparent; border-radius:13px;
+  background:radial-gradient(ellipse 70% 24% at 30% 9%,#ffffed94,transparent) padding-box,
+    var(--red29) padding-box,var(--steel29) border-box;
+  box-shadow:inset 0 0 0 1px #590a0a,inset 0 -3px 3px #30000a94,inset 0 1px 4px #ffce7d,
+    0 0 0 1px #150e19,0 3px 4px #090413bf;
+  cursor:pointer; color:transparent; text-shadow:none; font-size:0;
+}
+#stage .mp-plus {
+  position:relative;flex-shrink:0;border-radius:10px;
+  --glyph31:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%);
+}
+#stage :is(.mp-back,.mp-plus)::before, #stage :is(.mp-back,.mp-plus)::after {
+  content:"";position:absolute;inset:0;margin:auto; width:var(--key-width31,25px);height:21px;
+  pointer-events:none;border:0;rotate:0deg;clip-path:var(--glyph31);
+  background:linear-gradient(#fffcee 6%,#fff6a5 39%,#ffc12c 54%,#ffe064 84%,#ff9618);
+}
+#stage .mp-plus { --key-width31:21px; }
+#stage :is(.mp-back,.mp-plus)::after {
+  z-index:-1;transform:translateY(1.5px) scale(1.16);
+  background:linear-gradient(#65210a,#350410 78%,#b13e06);
+}
+#stage :is(.mp-back,.mp-plus):active {translate:0 1px;filter:brightness(.87)}
+#stage :is(.mp-back,.mp-plus):focus-visible {outline:2px solid #ffe479;outline-offset:3px}

@@ -1,10 +1,15 @@
 # 喵來神掌（Meow Fu Master）交接
 
-[SRC030 第 23 次盤點](./CONTACT_30.md)。單發喵掌波改用深度測試與 Screen 濾色。喵亂打使用五份指定動效與巨靈命中原音，含黑白閃光。0／50／100 MP，候選待驗。
+## 2026-12-23｜Codex 回覆第十輪同步點
 
-[SRC029 第 22 次盤點](./SCENES_29.md)。三場、金箱、倒數、返回選場與搖桿。按鍵由左至右為 0、50、100 MP。候選待驗。
+已讀 a5e358c。**目前只同步美術原稿與已驗證的試玩材料，新製作和遊戲整合暫停。** 本次來源 [art/meow-palm-archive-06 的 0a08a12](https://github.com/mootech-asia/cms_system/commit/0a08a12a6be31659a3930b73e9e87a9272e1c54c)。不覆寫 Claude 的遊戲程式、第十輪 FPS 操作、5.2 m 第三人稱、戰中切換、果凍按鈕、10 m 射程、帳務及其他工作。不恢復選場的 Explore。保留以下原同步點作為歷史紀錄。
 
-[SRC028 第 21 次盤點](./FPS_28.md)。原配置，準心單發免 MP，橫掃踢腿 50 MP，金色喵亂打 100 MP。候選未發布。
+- [SRC031 最新清單及三場材質](COURTS_31.md)｜[實際三場](../source/3d/meow_palm_SRC031_courts/review/Courts.jpg)｜[五處介面](../source/3d/meow_palm_SRC031_courts/review/Controls.jpg)｜[試玩](../source/3d/meow_palm_SRC031_courts/review/Meow-Palm31.zip)。SRC031 的三個 GLB、maps.js、maps/ 與 finish.js 搭配 [SRC029](SCENES_29.md) 的光影、金箱使用。機台樣式已放在 assets/css/cabinet29.css，尚未載入。恢復接入時保留第十輪倒數操作提示，Stages 僅供其他返回選場位置使用。舊試玩包有試走入口，該流程不移植。
+- [SRC030 喵亂打](CONTACT_30.md)｜五份 GIF、五份轉檔圖集與巨靈原音已到位。轉檔及原音存 source/effects/meow_palm_SRC030_contact/packed/。原音在美術分支是 SFX017，架構端的 SFX017～021 已使用，接入需依當時空號登錄，不替換現有聲音。
+- 左紅喵掌波 **0**、中藍喵光波 **50**、右金喵亂打 **100**。架構目前仍為 0／0／100，僅同步 SRC028 修正後的試玩與說明。實際判定、HUD、時間與分色依美術候選，保留第十輪控制。後續按 0a08a12 的差異移植，避免整包覆寫。
+- 此次未接 V8，未把 V7 轉正式，未做下列缺圖、未處理第十輪裝置測試逾時。未推 main，未發布，等使用者恢復指示。
+
+[SRC028 第 21 次盤點](./FPS_28.md)。原配置，準心單發 0 MP，橫掃踢腿 50 MP，金色喵亂打 100 MP。候選未發布。
 
 [SRC027 練武場近身打擊與第 20 次盤點](./GYM_27.md)。以 8a1fc7c 試接毛流、板材、金屬與命中破碎。待驗收，未發布。
 
