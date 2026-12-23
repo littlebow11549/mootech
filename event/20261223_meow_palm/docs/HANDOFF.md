@@ -50,7 +50,7 @@
 2. 三招的畫面效果還沒在新版逐一看過；沒有音效。
 3. 未測：真實手機與手指操作、360 與 1440 寬、短 iframe、切到背景、黑屏恢復、GLB 載入成功與失敗、減少動態、降速效能、三語版面（只看過英文，以及韓文的結算與抽寶）。
 4. 尚未接 CMS：各版活動選單、活動頁 iframe、遊戲中心零幣返回，待使用者同意發布時再做。
-5. 尚未登錄 `event/ASSET_MANIFEST.json` 與 `event/README.md`，缺活動 README。
+5. 尚未登錄 `event/ASSET_MANIFEST.json` 與 `event/README.md`，缺活動 README。`scripts/event-assets.py check` 在此分支會中斷：它只讀 `window.EVENT_CONFIG` 格式，而本活動的 `config.js` 是 ES module（`export`）。合併 main 前必須先解決，做法是讓腳本支援 module，或加一份相容設定。
 6. 招式按鈕目前是文字佔位，頭像、標題、紋章也是佔位，等 Codex 美術。
 
 ## 待使用者決定
