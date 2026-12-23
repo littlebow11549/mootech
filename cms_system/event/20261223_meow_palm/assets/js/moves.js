@@ -177,7 +177,8 @@ function paint16(){
   const [top,end]=limits16,t=a?a.t:0,mid=W/2,s=W/390;
   dirty16=true;
   c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);
-  c.save();c.beginPath();c.rect(0,top,W,end-top);c.clip();
+  // The rails have slanted edges, so the picture runs on behind them to the edges of the screen.
+  c.save();c.beginPath();c.rect(0,0,W,H);c.clip();
   const stick=document.getElementById('stick');
   if(stick?.offsetWidth){
     c.beginPath();c.rect(0,0,W,H);
@@ -245,7 +246,7 @@ function paint16(){
     else mark(mid,cy,W*.122,0,a.id==='flurry');
     c.restore();return;
   }
-  c.fillStyle='rgba(12,6,39,'+(.2*envelope)+')';c.fillRect(0,top,W,end-top);
+  c.fillStyle='rgba(12,6,39,'+(.2*envelope)+')';c.fillRect(0,0,W,H);
   if(a.id==='beam'){
     const sw=smooth16((t-.25)/.405),lift=smooth16(t/.29);
     const toe=foot16.position.clone().applyMatrix4(camera.projectionMatrix);

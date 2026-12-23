@@ -76,7 +76,7 @@ export async function loadFlurry(files) {
     }
     const shade=c.createRadialGradient(w*.5,top+height*.48,0,w*.5,top+height*.48,height*.7);
     shade.addColorStop(0,'#200e19b8');shade.addColorStop(1,'#030009ff');
-    c.globalAlpha=u;c.fillStyle=shade;c.fillRect(0,top,w,height);
+    c.globalAlpha=u;c.fillStyle=shade;c.fillRect(-w,-height,w*3,height*3);
     const active=blows.findLast(b=>b[0]<=t);
     if(active) speed(active[2]*w,top+active[3]*height, t*5.7, u*.67);
     c.globalCompositeOperation='screen';
@@ -123,7 +123,7 @@ export async function loadFlurry(files) {
       const burst=Math.min(1,(t-CLOSE)/.32);
       const light=c.createRadialGradient(w*.5,top+height*.47,0,w*.5,top+height*.47,w*.84);
       light.addColorStop(0,'#ffde64');light.addColorStop(.47,'#ff660877');light.addColorStop(1,'#ff400000');
-      c.globalAlpha=Math.sin(Math.PI*burst);c.fillStyle=light;c.fillRect(0,top,w,height);
+      c.globalAlpha=Math.sin(Math.PI*burst);c.fillStyle=light;c.fillRect(-w,-height,w*3,height*3);
       c.save();c.translate(w*.5,top+height*.47);
       for(let i=0;i<46;i++){
         c.rotate(2.39996);

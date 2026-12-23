@@ -117,6 +117,7 @@ export const CONFIG = {
   // Planting, running water and finish of the stages, and the pictures of the loading screen.
   world: {
     maps: {
+      prop_material_atlas: 'assets/3d/textures/meow_palm_3D038_prop-material-atlas.webp',
       concrete_floor_02: 'assets/3d/textures/meow_palm_3D016_concrete-floor-02.webp',
       fern_02: 'assets/3d/textures/meow_palm_3D017_fern-02.webp',
       flower_gazania: 'assets/3d/textures/meow_palm_3D018_flower-gazania.webp',
