@@ -1,5 +1,10 @@
-# SRC047 老鼠 Tripo 原始模型收件
+# SRC047 銀灰老鼠｜遊戲候選 R1
 
-經授權生成並下載的 H3.5 多視角原始 GLB 已按原位元完整保存在私有工作交付庫；原檔超過普通 Git 單檔上限，未將其誤當遊戲模型。原始大小 157539144 bytes；SHA256 `3219c7d2d2fab3e9d180fd33eff9b3ef4c0cd3075894d9f5f3755b2d77ba0574`；4925908 triangles，3 張 4K PBR 貼圖，尚無 skin/clip。
+使用者核定中款：銀灰柔毛、圓耳大眼。Tripo H3.5 原始 GLB 157539144 bytes、SHA256 `3219c7d2d2fab3e9d180fd33eff9b3ef4c0cd3075894d9f5f3755b2d77ba0574`，原始位元已在私有交付庫保存。
 
-**不可接入此收件版本。** 低面化初版出現 UV 失真，正在重新優化貼圖與幾何。須符合 3000 tris／512²、以 Blink、Startled 依序形變（runtime 無骨架），另保存可編輯工程。
+- `rat.glb`：2807 tris，0 skin，512² PNG 色彩/法線；.37317×.50×.26054m，+Y up／+Z front／腳底中心。形變順序固定 Blink、Startled，與 impact.js 契約一致。保留核定 T-pose。
+- `rat-rig-source.blend`：可編輯原始骨架；`rat-morph.blend`：遊戲版形變原稿，不帶骨架。兩個工程分開保留。
+- `count-rat.png`：140×140 透明實際模型頭部圖，供結算圖更新。
+- 共同技術與三場試接證據見 ../meow_palm_SRC046_lady/。
+
+Claude 接入時直接替換 props.rat、結算圖片，保留扣分、出生機率、判定及動畫控制。未動 runtime/main；尚待實際手機與完整遊戲驗收。

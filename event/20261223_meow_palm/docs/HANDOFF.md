@@ -415,3 +415,10 @@
 - 金箱停留＝木箱 × `goldLife`（0.6）：4.2 秒對 2.5 秒。
 - 抽數模擬（站定不動、不含紋章換 CREDIT，每 1 CREDIT）：普通 33 → 57 抽，熟練 48 → 92 抽，生手 4 抽不變（箭頭右邊是有 BONUS）。這是程式模擬，不是真人數據；正式獎率還沒依此調整。
 - 還沒驗：真手機、Safari、實際連打到 101 的手感、BONUS 期間暫停再回來、道場與森林的 BONUS 畫面。
+
+
+## 2026-12-23 22:23｜SRC046／047 角色 R1 美術交付
+- 美女貓：核定白毛紅結；`source/3d/meow_palm_SRC046_lady/lady.glb`、可編輯 `lady-rig.blend`，23,758 tris／1024²、18 joints、20 肉球、Lady_Idle 2.0s／Lady_Hit .7083s、2m 台座全高。三場本地正常入口後固定試接已畫面確認。
+- 老鼠：`source/3d/meow_palm_SRC047_mouse/rat.glb`、`rat-morph.blend`、`rat-rig-source.blend`，2,807 tris／512²、runtime 無骨架、Blink/Startled 順序固定、`count-rat.png` 140×140 透明。
+- Claude：請以此次 source GLB 候選接入，按原規則更新 items.list[].glb、props.rat、結算小圖；美術未改程式或 main。三場瀏覽器 390×844 皆載入，未驗實體 Android/iPhone／整局或有聲錄影，請勿標記已完成正式站驗收。
+- 順序後續：先完成波特肉球與點擊叫聲時嘴部同步；再盤點街場、體育場、森林所有未貼圖道具（重點座椅、獎杯），保留已核准造型。SRC048 好道具發光精修仍待交付。

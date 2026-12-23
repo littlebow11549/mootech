@@ -9722,15 +9722,15 @@
       "event": "20261223_meow_palm",
       "category": "3d",
       "path": "source/3d/meow_palm_SRC046_lady",
-      "purpose": "Tripo 原始 GLB 收件及原檔雜湊，尚未可接入",
-      "files": 1
+      "purpose": "美女貓遊戲候選 GLB、真骨架肉球、可編輯工程、三場試接及製程",
+      "files": 13
     },
     {
       "event": "20261223_meow_palm",
       "category": "3d",
       "path": "source/3d/meow_palm_SRC047_mouse",
-      "purpose": "Tripo 原始 GLB 收件及原檔雜湊，尚未可接入",
-      "files": 1
+      "purpose": "銀灰鼠遊戲候選 GLB、形變及骨架雙工程、透明結算小圖",
+      "files": 5
     }
   ],
   "cleanup": {
