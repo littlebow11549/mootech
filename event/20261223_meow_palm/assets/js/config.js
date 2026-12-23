@@ -155,7 +155,7 @@ export const CONFIG = {
   // edges (CSS px) never stretch. replacesText: the picture carries the word, the page keeps it for screen readers.
   art: {
     title: { fit: 'contain', box: [278, 120], replacesText: true, file: { en: 'assets/images/title/meow_palm_IMG043_title-en.webp', ko: 'assets/images/title/meow_palm_IMG043_title-en.webp', th: 'assets/images/title/meow_palm_IMG043_title-en.webp', zh: 'assets/images/title/meow_palm_IMG046_title-zh.webp' } },
-    keyart: { fit: 'cover', box: [390, 396], file: 'assets/images/ui/meow_palm_IMG001_keyart.webp' },
+    keyart: { fit: 'cover', at: 'center top', box: [390, 780], file: 'assets/images/ui/meow_palm_IMG001_keyart.webp' },
     marquee: { fit: 'slice', box: [390, 143], slice: [24, 40, 24, 40], file: 'assets/images/ui/meow_palm_IMG002_marquee.webp' },
     deck: { fit: 'slice', box: [390, 238], slice: [24, 40, 24, 40], file: 'assets/images/ui/meow_palm_IMG003_deck.webp' },
     chip: { fit: 'slice', box: [118, 44], slice: [12, 14, 12, 14], file: 'assets/images/ui/meow_palm_IMG034_chip.webp' },
@@ -182,7 +182,7 @@ export const CONFIG = {
     'tally-count': { group: 'result', fit: '100% 100%', box: [328, 74], file: 'assets/images/ui/meow_palm_IMG103_tally-count.webp' },
     'tally-draws': { group: 'result', fit: '100% 100%', box: [328, 44], file: 'assets/images/ui/meow_palm_IMG104_tally-draws.webp' },
     'tally-carry': { group: 'result', fit: '100% 100%', box: [328, 44], file: 'assets/images/ui/meow_palm_IMG105_tally-carry.webp' },
-    'result-hero': { group: 'result', fit: 'cover', box: [390, 130], file: 'assets/images/ui/meow_palm_IMG009_banner.webp' }, 'result-stage': { group: 'result', fit: '100% auto', at: 'top', box: [390, 552], file: 'assets/images/ui/meow_palm_IMG005_arena.webp' },
+    'result-full': { group: 'result', fit: 'cover', at: 'center top', box: [390, 844], file: 'assets/images/ui/meow_palm_IMG106_result-full.webp' },
     'count-wood': { group: 'result', fit: 'contain', box: [70, 70], file: 'assets/images/ui/meow_palm_IMG006_count-wood.webp' }, 'count-gold': { group: 'result', fit: 'contain', box: [70, 70], file: 'assets/images/ui/meow_palm_IMG007_count-gold.webp' }, 'count-rat': { group: 'result', fit: '135%', box: [70, 70], file: 'assets/images/ui/meow_palm_IMG008_count-rat.webp' },
     'draw-stage': { group: 'result', fit: '100% 94%', at: 'top', box: [390, 844], file: 'assets/images/ui/meow_palm_IMG005_arena.webp' }, chest: { group: 'result', frames: 17, box: [240, 240], file: ['assets/images/chest/meow_palm_IMG047_chest-00.webp', 'assets/images/chest/meow_palm_IMG048_chest-01.webp', 'assets/images/chest/meow_palm_IMG049_chest-02.webp', 'assets/images/chest/meow_palm_IMG050_chest-03.webp', 'assets/images/chest/meow_palm_IMG051_chest-04.webp', 'assets/images/chest/meow_palm_IMG052_chest-05.webp', 'assets/images/chest/meow_palm_IMG053_chest-06.webp', 'assets/images/chest/meow_palm_IMG054_chest-07.webp', 'assets/images/chest/meow_palm_IMG055_chest-08.webp', 'assets/images/chest/meow_palm_IMG056_chest-09.webp', 'assets/images/chest/meow_palm_IMG057_chest-10.webp', 'assets/images/chest/meow_palm_IMG058_chest-11.webp', 'assets/images/chest/meow_palm_IMG059_chest-12.webp', 'assets/images/chest/meow_palm_IMG060_chest-13.webp', 'assets/images/chest/meow_palm_IMG061_chest-14.webp', 'assets/images/chest/meow_palm_IMG062_chest-15.webp', 'assets/images/chest/meow_palm_IMG063_chest-16.webp'] },
     tray: { fit: '100% 100%', box: [390, 245], file: 'assets/images/ui/meow_palm_IMG003_deck.webp' },

@@ -286,3 +286,9 @@
 |---|---|
 | `sounds.step.files.0` | `../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav` |
 | `sounds.jelly.files.0` | `../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav` |
+
+
+## SRC050 全畫面主視覺 R4 已核定
+- IMG001 全畫面連續機台主選單主視覺：780×1560，`art.keyart.file`，[WebP](../assets/images/ui/meow_palm_IMG001_keyart.webp)。
+- IMG106 全畫面連續結算得分舞台主視覺：780×1482，`art.result-full.file`，[WebP](../assets/images/ui/meow_palm_IMG106_result-full.webp)。
+SRC049 五列底板保留，舊拼接主選單背景與分離的結算橫幅移除。

@@ -6772,15 +6772,16 @@
       "id": "IMG001",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG001_keyart.webp",
-      "purpose": "主視覺喵喵",
-      "bytes": 242734,
-      "sha256": "2d0bfa454c738638cdf17f95ddbf234a70978e61f5639b2b669186603b10aaf1",
+      "purpose": "全畫面連續機台主選單主視覺",
+      "bytes": 265240,
+      "sha256": "29723b63eef0e93c5f180b627731830f91e63d27ebdc828b352a363a996453b6",
       "width": 780,
-      "height": 792,
+      "height": 1560,
       "transparency": "不透明",
       "slots": [
         "art.keyart.file"
-      ]
+      ],
+      "frames": 1
     },
     {
       "event": "20261223_meow_palm",
@@ -6841,7 +6842,6 @@
       "height": 1357,
       "transparency": "不透明",
       "slots": [
-        "art.result-stage.file",
         "art.draw-stage.file",
         "art.vault-stage.file"
       ]
@@ -6903,8 +6903,7 @@
       "height": 400,
       "transparency": "不透明",
       "slots": [
-        "art.records-hero.file",
-        "art.result-hero.file"
+        "art.records-hero.file"
       ]
     },
     {
@@ -9068,6 +9067,22 @@
       "slots": [
         "art.tally-carry.file"
       ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG106",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG106_result-full.webp",
+      "purpose": "全畫面連續結算得分舞台主視覺",
+      "bytes": 159610,
+      "sha256": "89e21b2e80c43c9074e3c31ef2c28a80e077dfe1c6fd1bf28e5088b1f0036bab",
+      "width": 780,
+      "height": 1482,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "art.result-full.file"
+      ]
     }
   ],
   "sources": [
@@ -9819,6 +9834,13 @@
       "path": "source/images/meow_palm_SRC049_menu_result",
       "purpose": "主選單頂端延伸及結算五列深藍織紋／紅金底板、來源與三尺寸實際試接",
       "files": 11
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC050_full_screen",
+      "purpose": "核准全畫面主選單及結算背景母稿、連續布局及實際繁中試接",
+      "files": 7
     }
   ],
   "cleanup": {

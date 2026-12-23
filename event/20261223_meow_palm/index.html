@@ -67,10 +67,10 @@
     <button id="gateBack" class="mp-tourback" type="button" data-i18n="tour.back"></button>
   </section>
 
-  <section id="coinScreen" class="mp-cabinet">
+  <section id="coinScreen" class="mp-cabinet" data-art="keyart">
     <div id="unlocked" class="mp-unlocked" role="status" hidden><b data-i18n="challenge.open"></b><span></span></div>
     <header class="mp-marquee is-home" data-art="marquee"><h1 data-art="title" data-i18n="title"></h1></header>
-    <div class="mp-keyart" id="keyart" data-art="keyart" aria-hidden="true"></div>
+    <div class="mp-keyart" id="keyart" aria-hidden="true"></div>
     <div class="mp-wallet" data-wallet></div>
     <div class="mp-deck" data-art="deck">
       <p id="coinNotice" class="mp-notice" role="status"></p>
@@ -138,9 +138,8 @@
     <div class="mp-vaultmid"><i id="vaultStage" class="mp-backdrop" data-art="vault-stage" aria-hidden="true" hidden></i><div id="vaultBody" class="mp-vaultbody"></div></div>
     <footer class="mp-tray" data-art="tray"><small id="vaultNote"></small><div id="vaultActs" class="mp-acts"></div></footer>
   </section>
-  <section id="result" class="mp-scene" hidden>
-    <i class="mp-backdrop" data-art="result-stage" aria-hidden="true"></i>
-    <header class="mp-resulthead" data-art="result-hero"><h2 data-i18n="result.title"></h2><small id="resultMode" class="mp-modetag" hidden></small><div class="mp-final" id="finalScore">0</div></header>
+  <section id="result" class="mp-scene" data-art="result-full" hidden>
+    <header class="mp-resulthead"><h2 data-i18n="result.title"></h2><small id="resultMode" class="mp-modetag" hidden></small><div class="mp-final" id="finalScore">0</div></header>
     <dl class="mp-tally">
       <div class="is-count" data-art="tally-count"><dt><i data-art="count-wood" aria-hidden="true"></i><span data-i18n="result.wood"></span></dt><dd id="rWood">0</dd></div>
       <div class="is-count" data-art="tally-count"><dt><i data-art="count-gold" aria-hidden="true"></i><span data-i18n="result.gold"></span></dt><dd id="rGold">0</dd></div>
