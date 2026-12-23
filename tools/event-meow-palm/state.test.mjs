@@ -59,6 +59,12 @@ test('skill needs MP, stops the clock, spares mice and is charged once', () => {
   r.tick(0.5); assert.ok(Math.abs(r.t - 0.1) < 1e-6);
   r.mp = 100; assert.equal(r.skill('flurry', 0).hits.length, 1); assert.equal(r.mp, 0);
 });
+test('crates broken by a skill score and build combo but give no MP; a palm hit still does', () => {
+  for (const [id, cost] of [['wave', 20], ['beam', 50], ['flurry', 100]]) {
+    const r = createRound(quiet); r.mp = 100; put(r, 1, 'wood'); put(r, 2, 'gold', 9); assert.equal(r.skill(id, 0).hits.length, 2); for (let i = 0; i < 80; i++) r.tick(1 / 30);
+    assert.deepEqual([r.score, r.best, r.mp], [11, 2, 100 - cost]); put(r, 3, 'wood'); r.strike(3); r.tick(0.2); assert.ok(r.mp > 100 - cost);
+  }
+});
 test('last second: contact inside 60s counts, later contact does not', () => {
   for (const [at, want] of [[59.85, 1], [59.95, 0]]) { const r = createRound(quiet); r.tick(at); put(r, 1, 'wood'); r.strike(1); r.tick(0.05); r.tick(5); assert.ok(r.over); assert.equal(r.score, want); }
 });

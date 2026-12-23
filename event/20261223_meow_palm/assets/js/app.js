@@ -26,6 +26,8 @@ function show(name) {
   $('coinScreen').hidden = name !== 'coin'; $('selectScreen').hidden = name !== 'select';
   $('paused').hidden = name !== 'paused'; $('result').hidden = name !== 'result'; $('draw').hidden = name !== 'draw';
   $('hud').hidden = name !== 'play' && name !== 'paused'; dirty = true;
+  // One switch, moved to where the current screen shows it.
+  $('soundTop').hidden = name !== 'coin' && name !== 'select'; const slot = $(name === 'paused' ? 'soundPause' : 'soundTop'); if (!slot.contains($('btnSound'))) slot.append($('btnSound'));
 }
 
 // --- balances
@@ -190,7 +192,7 @@ function pause() { if (screen === 'play' && !manual) { turner.cancel(); if (audi
 function resume() { if (screen === 'paused' && !lost) { audio.unlock(); show('play'); last = performance.now(); $('view').focus({ preventScroll: true }); } }
 $('btnPause').addEventListener('click', () => pause()); $('resume').addEventListener('click', resume);
 const soundButton = () => $('btnSound').setAttribute('aria-pressed', audio.on); soundButton();
-$('btnSound').addEventListener('click', () => { audio.set(!audio.on); soundButton(); });
+$('btnSound').addEventListener('click', () => { audio.set(!audio.on); soundButton(); if (audio.on && screen !== 'paused') audio.play('tap'); });
 for (const type of ['pointerup', 'keydown']) addEventListener(type, () => { if (screen !== 'paused') audio.unlock(); }, true);
 addEventListener('click', e => { if (screen !== 'play' && screen !== 'paused' && e.target.closest('.mp-plus,.mp-pack,.mp-link,.mp-arrow,.mp-thumb,.mp-main,.is-credit')) audio.play('tap'); }, true);
 const set = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent = v; };

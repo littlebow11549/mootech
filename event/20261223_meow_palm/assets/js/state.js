@@ -87,7 +87,8 @@ export function createRound(cfg, rng = Math.random) {
     return target;
   }
   // part: 'box' breaks the crate, 'rat' hits the mouse on top and leaves the crate standing.
-  function score(target, part = 'box') {
+  // Crates broken by a skill score and build combo but give no MP, so a skill cannot pay for the next one.
+  function score(target, part = 'box', bySkill = false) {
     const kind = part === 'rat' ? 'rat' : target.kind, before = r.score, mpBefore = r.mp;
     if (kind === 'rat') { target.rider = false; target.claimed = false; r.combo = 0; }
     else r.targets.splice(r.targets.indexOf(target), 1);
@@ -98,7 +99,7 @@ export function createRound(cfg, rng = Math.random) {
       r.best = Math.max(r.best, r.combo);
       comboUntil = r.t + cfg.mp.comboWindow;
       const bonus = 1 + cfg.mp.comboStep * Math.min(r.combo - 1, cfg.mp.comboCap);
-      r.mp = Math.min(cfg.mp.max, r.mp + cfg.mp[kind] * bonus);
+      if (!bySkill) r.mp = Math.min(cfg.mp.max, r.mp + cfg.mp[kind] * bonus);
     }
     return { type: 'hit', target, kind, points: cfg.score[kind], delta: r.score - before, mpDelta: r.mp - mpBefore };
   }
@@ -134,7 +135,7 @@ export function createRound(cfg, rng = Math.random) {
       if (r.freeze > 0) {
         const used = Math.min(r.freeze, dt); r.freeze -= used; dt -= used; cast.t += used;
         const done = r.freeze <= 1e-9;
-        cast.hits = cast.hits.filter(h => { if (!done && h.at > cast.t) return true; events.push(score(h.target)); return false; });
+        cast.hits = cast.hits.filter(h => { if (!done && h.at > cast.t) return true; events.push(score(h.target, 'box', true)); return false; });
         if (!done) return events;
         r.freeze = 0; cast = null; events.push({ type: 'thaw' });
       }

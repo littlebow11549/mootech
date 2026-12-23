@@ -23,6 +23,7 @@ const check = (name, ok, note = '') => { results.push(ok); console.log(ok ? 'PAS
       if ((el.tagName === 'BUTTON' || own) && !el.closest('.mp-panel') && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 1 || r.bottom > s.bottom + 1)) bad.push('outside stage ' + id);
       if (el.tagName === 'BUTTON' && (r.width < 43.5 || r.height < 39.5)) bad.push(`small button ${id} ${Math.round(r.width)}x${Math.round(r.height)}`);
     }
+    const sound = document.getElementById('btnSound'), head = document.querySelector('.mp-cabinet:not([hidden]) .mp-marquee > *'); if (['coin', 'select'].includes(MeowPalm.screen)) { if (!seen(sound)) bad.push('no sound switch'); else { const g = document.createRange(), q = sound.getBoundingClientRect(); g.selectNodeContents(head); for (const r of g.getClientRects()) if (r.right > q.left + 4 && r.bottom > q.top && r.top < q.bottom) bad.push('title under sound switch'); } }
     const ids = { coin: ['coinNotice', 'coin'], select: ['stageName', 'thumbs', 'start'] }[MeowPalm.screen] || []; for (let i = 1; i < ids.length; i++) { const a = document.getElementById(ids[i - 1]).getBoundingClientRect(), c = document.getElementById(ids[i]).getBoundingClientRect(); if (a.bottom > c.top + 1) bad.push(ids[i - 1] + ' overlaps ' + ids[i]); }
     return [...new Set(bad)];
   });
@@ -43,6 +44,9 @@ const check = (name, ok, note = '') => { results.push(ok); console.log(ok ? 'PAS
       check('embed 390x420 keeps 560 px stage and scrolls', JSON.stringify(await box()) === '[420,560,560]', await box()); await tour(f, n => p.screenshot({ path: path.join(out, n + '.png') }), 'embed420_th');
     },
     async life() {
+      const m = await page({}), on = () => m.f.evaluate(() => [document.getElementById('btnSound').getAttribute('aria-pressed'), localStorage.getItem('meow-palm:sound')].join()); await m.f.click('#btnSound'); check('coin screen: switch turns sound off', await on() === 'false,0', await on()); await m.p.screenshot({ path: path.join(out, 'life_coin-off.png') });
+      await m.f.click('#coin'); await m.f.waitForFunction(() => MeowPalm.screen === 'select', null, { timeout: 15000 }); check('select screen: still off', await on() === 'false,0', await on()); await m.f.click('#btnSound'); check('select screen: switch turns sound on', await on() === 'true,1', await on());
+      await m.f.click('#start'); await m.f.waitForFunction(() => MeowPalm.screen === 'play', null, { timeout: 20000 }); check('in play: no switch in the top row', !(await m.f.isVisible('#btnSound'))); await m.f.click('#btnPause'); check('pause panel: same switch, same state', await m.f.isVisible('#soundPause #btnSound') && await on() === 'true,1'); await m.c.close();
       const { p, f, c } = await page({}); await start(f); await p.waitForTimeout(700); const st = () => f.evaluate(() => ({ s: MeowPalm.screen, t: +MeowPalm.round.t.toFixed(3), a: MeowPalm.audio.context && MeowPalm.audio.context.state, n: MeowPalm.audio.loaded }));
       const hide = v => f.evaluate(v => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => v }); document.dispatchEvent(new Event('visibilitychange')); }, v);
       check('16 sounds decode after the first gesture', (await st()).n === 16 && (await st()).a === 'running', await st());
