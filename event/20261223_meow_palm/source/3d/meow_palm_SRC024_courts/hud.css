@@ -52,11 +52,6 @@ body[data-trial] #hud #hudTop .mp-face{clip-path:ellipse(8.35% 46.9% at 9.1% 50%
 #hud #hudTop #hudCombo{inset:15.8% 26.9% 32% 65.8%;background:linear-gradient(#172339,#0e1627);border-radius:26%}
 #hud #hudTop .mp-score{background:linear-gradient(#18253a,#0d1424)}
 #hud #hudTop #time{font:900 min(5.75cqw,3.13dvh)/1 "MP Display Latin",sans-serif;letter-spacing:-.035em;transform:scaleX(.86);-webkit-text-stroke:.025em #fff}
-#pops .mp-pop:is(.is-wood,.is-gold):not([data-range]){font:italic 1000 clamp(34px,10vw,48px)/1 "MP Display Latin",sans-serif;letter-spacing:-.08em;color:#ffec65;-webkit-text-stroke:6px #330b08;rotate:-14deg;text-shadow:1px 3px 0 #a21907;filter:drop-shadow(0 0 2px #ff9200);isolation:isolate}
-#pops .mp-pop:is(.is-wood,.is-gold):not([data-range])::before,#pops .mp-pop:is(.is-wood,.is-gold):not([data-range])::after{
-  content:"";position:absolute;inset:-.65em -.95em;z-index:-2;background:#ffe35e;
-  clip-path:polygon(0 57%,26% 49%,9% 19%,35% 36%,40% 3%,48% 25%,67% 0,62% 25%,95% 9%,79% 37%,100% 38%,79% 53%,98% 74%,69% 65%,76% 94%,54% 71%,39% 100%,38% 74%,16% 86%,27% 64%)}
-#pops .mp-pop:is(.is-wood,.is-gold):not([data-range])::after{z-index:-1;scale:.88;background:radial-gradient(ellipse,#ffcf23 14%,#f96100 39%,#b61604 64%)}
 #pops .mp-pop[data-range]{font-size:18px}
 #hud #hudTop #time{font:900 min(5.94cqw,3.32dvh)/1 "MP Led",sans-serif;letter-spacing:.018em;transform:scaleX(.94) skew(-11deg);-webkit-text-stroke:.039em #fff}
 #hud #hudTop #combo{font-size:min(7.6cqw,4.2dvh)}

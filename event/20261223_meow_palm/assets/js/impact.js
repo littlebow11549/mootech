@@ -150,7 +150,7 @@ function move15(dt,elapsed){
     }
     m.scale.setScalar(a.scale*clamp((a.life-t)/.21,0,1));
   }
-  for(let i=flashes15.length-1;i>=0;i--)if((flashes15[i].t+=elapsed)>.56)flashes15.splice(i,1);
+  for(let i=flashes15.length-1;i>=0;i--)if((flashes15[i].t+=elapsed)>.64)flashes15.splice(i,1);
 }
 function clean15(){
   for(const a of [...pieces15,...mice15])scene.remove(a.m);
@@ -158,6 +158,42 @@ function clean15(){
   ctx15.clearRect(0,0,layer15.width,layer15.height);layer15.hidden=true;drawn=false;
 }
 // Original giantHitStar cadence (8 steps over 320ms, last tile held to 360ms).
+// Giant battle view.js k-slice / kjWave expressed in local canvas coordinates.
+// The same camera projection as the nine-frame star keeps these on the crate.
+const cut = new Path2D('M0 73 L23 48 4 50 49 29 36 33 88 9 72 25 100 8 86 47 64 65 79 62 39 90Z');
+function recoil(c, span, age, gold) {
+  const wave = age / .64;
+  const edge = gold ? '#ffba32' : '#ff752e';
+  c.save();
+  c.rotate(-.07);
+  const radius = span * (.28 + 1.02 * ease(wave)) * .48;
+  c.globalAlpha = .7 * Math.min(1, wave/.2) * (1-wave);
+  c.lineWidth = Math.max(1, .013*span*(1-wave));
+  c.strokeStyle = edge;
+  c.shadowColor = edge;
+  c.shadowBlur = 9;
+  c.beginPath();
+  c.ellipse(0, 0, radius, radius/2.9, 0, 0, Math.PI*2);
+  c.stroke();
+  c.restore();
+  if (age >= .48) return;
+  const u = age / .48, k = ease(u);
+  c.save();
+  c.globalAlpha = .92 * Math.min(u/.29, (1-u)/.71);
+  c.rotate(-Math.PI/10);
+  c.scale(span*(.32+.76*k)/100, span*.00165);
+  c.translate(-75+31*k, -40-21*k);
+  const streak = c.createLinearGradient(4,0,92,0);
+  streak.addColorStop(0,'#ff752e00');
+  streak.addColorStop(.30, edge);
+  streak.addColorStop(.61,'#fff1aa');
+  streak.addColorStop(.76,'#ffffff55');
+  streak.addColorStop(1,'#ffffff00');
+  c.fillStyle = streak;
+  c.fill(cut);
+  c.restore();
+}
+
 function light15(){
   // The overlay covers the whole view, so it is left out of the page while nothing on it is lit.
   const lit=!calm()&&(flashes15.length>0||[...live.values()].some(x=>x.target.kind==='gold'&&x.leaving<0));
@@ -191,16 +227,19 @@ function light15(){
       c.globalAlpha=alpha;
       c.drawImage(img,img.width/9*index,0,img.width/9,img.height,-w/2,-h/2,w,h);
     }
+    if (at.x < -.45 || at.x > 1.45 || at.y < -.35 || at.y > 1.35) { c.restore(); continue; }
+    const diameter = Math.min(W*(gold ? .51 : .42), Math.max(.23*W, r*1.72));
     if(t<.36){
-      const span=(gold?2.25:1.84)*r;
-      sheet(star15,Math.min(8,Math.floor(t/.04)),span,span,gold?.78:.85);
-      if(gold)sheet(arc15,Math.min(8,Math.floor(t/.04)),span*1.5,span*1.5*290/384,.93);
+      const span=diameter;
+      sheet(star15,Math.min(8,Math.floor(t/.04)),span,span,1);
+      if(gold)sheet(arc15,Math.min(8,Math.floor(t/.04)),span*1.3,span*1.3*290/384,.94);
       c.globalAlpha=1;
       const glow=c.createRadialGradient(0,0,0,0,0,r*(.6+t*2));
       glow.addColorStop(0,gold?'#fffada':'#ffe5b1');glow.addColorStop(.39,gold?'#ffb119aa':'#ff672776');glow.addColorStop(1,'#ff662000');
-      c.fillStyle=glow;c.globalAlpha=Math.max(0,1-t*4.8);c.fillRect(-r*2,-r*2,r*4,r*4);
+      c.fillStyle=glow;c.globalAlpha=.52*Math.max(0,1-t*5.5);c.fillRect(-r*2,-r*2,r*4,r*4);
     }
-    for(let i=0;i<(gold?34:22);i++){
+    recoil(c, diameter*1.33, t, gold);
+    for(let i=0;i<(gold?18:12);i++){
       const a=i*2.4,u=.5+.5*Math.sin(i*76.3),k=t/(.23+.32*u);
       if(k>=1)continue;
       const dist=r*(.19+(.6+.93*u)*ease(k));

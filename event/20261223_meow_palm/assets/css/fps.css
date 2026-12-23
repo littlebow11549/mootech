@@ -17,13 +17,35 @@ body[data-fps] #hud[data-court] #hudBottom .mp-gold-dial {
   box-shadow:inset 0 0 4px #ff9e0977;
 }
 body[data-fps] #hud[data-court] #hudBottom .mp-gold-dial {
-  inset:6.55% auto auto 68.25%;
-  width:20.05%;
-  height:53%;
+  /* Measured on the 941 x 357 rail. The label overlaps the last 14px of the lens. */
+  inset:6.72% auto auto 67.91%;
+  width:20.62%;
+  height:54.34%;
+  clip-path:inset(0 0 8.3% 0);
+  overflow:hidden;
+  background-position:center;
+  background-size:100% 100%;
+  box-shadow:inset 0 0 0 2px #20130e,inset 0 0 6px #cb7216;
 }
-body[data-fps] #hud #skills button[data-skill="flurry"]:disabled::after {background:none}
-body[data-fps] #hud #skills button[data-skill="flurry"]:enabled::after {box-shadow:0 0 9px #ffc530,inset 0 0 8px #ffce26}
-body[data-fps] #hud #skills button[data-skill="flurry"]:disabled i {filter:none}
+/* Keep the highlight and press state on the glass, never on the hitbox. */
+body[data-fps] #hud[data-court] #skills button[data-skill="flurry"]::after {content:none}
+body[data-fps] #hud[data-court]:has([data-skill="flurry"]:disabled) .mp-gold-dial {
+  filter:brightness(.72) saturate(.84);
+}
+body[data-fps] #hud[data-court]:has([data-skill="flurry"]:enabled) .mp-gold-dial {
+  box-shadow:inset 0 0 0 2px #3e1a06,inset 0 0 4px 3px #ffb92e,inset 0 0 12px #ff7c04;
+}
+body[data-fps] #hud[data-court]:has([data-skill="flurry"]:active:enabled) .mp-gold-dial {
+  background-size:92% 92%;
+  filter:brightness(1.34);
+}
+/* Restore the same blue energy mark used on the centre plate. */
+body[data-fps] #hud[data-court] #hudBottom::after {
+  content:"";visibility:visible!important;position:absolute;pointer-events:none;inset:0;
+  background:var(--rail) center bottom / 100% 467.84% no-repeat;
+  clip-path:inset(58.55% 51.3% 29.55% 43.2%);
+  transform:translateX(28.45%);
+}
 body[data-fps] #hud[data-court] #skills button:is([data-skill="wave"],[data-skill="beam"]) small {
   position:absolute;
   display:grid;

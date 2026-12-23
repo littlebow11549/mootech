@@ -60,11 +60,9 @@ with tempfile.TemporaryDirectory() as folder:
           ('camera.add(root);','root.scale.setScalar(1.26);camera.add(root);'),
           ('sun.position.set(-4, 16, 2)','sun.position.set(9, 14, 3)'),
           ('local.multiplyScalar(1.5 / Math.max(1.5, -local.z))','local.multiplyScalar(.98 / Math.max(.98, -local.z))'))
-    patch('app',('Math.max(0.18, p.y - 0.104)','Math.max(0.18, p.y - .108)'),('Math.min(0.9, Math.max(0.1, p.x))','Math.min(.82,Math.max(.18,p.x+(p.x>.5?-.065:.065)))'))
     patch('scene',('x.spin * (impact ? 0.69 : 1)','x.spin * (impact ? .23 : 1)'),('Math.sin(x.age * 1.7 + id) * 0.06','Math.sin(x.age*1.7+id)*.118'),('new THREE.Vector3(side * 0.275, -0.563','new THREE.Vector3(side * 0.271, -0.569'))
     patch('impact',('export async function createImpact',(env/'contact.js').read_text()+'\nexport async function createImpact'),
-          ('const span=(gold?2.25:1.84)*r;', 'splinters24(c,r,t,gold); const span=(gold?2.12:1.42)*r;'),
-          ('gold?.78:.85','gold?.29:.026'),('c.globalAlpha=Math.max(0,1-t*4.8)','c.globalAlpha=.28*Math.max(0,1-t*4.8)'),
+          ('const span=diameter;', 'splinters24(c,r,t,gold); const span=diameter;'),
           ('const dist=r*(.19+', 'const dist=r*(.24+'),
 ('vec3(1.06,1.,.92)','vec3(1.32,1.23,1.18)'),('outgoingLight*=.58+.29*smoothstep(-.25,.32,h);','outgoingLight*=vec3(1.42,.89,.32)*(.44+.51*smoothstep(-.32,.37,h));'),
           ('(.11+.26*key+rim*.26)','(.024+.66*key+rim*.49)'),('vec3(1.,.87,.48)*glint*.31','vec3(1.,.82,.38)*glint*.55'),

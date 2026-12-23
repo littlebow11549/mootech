@@ -18,3 +18,4 @@
 - `SFX014` — `meow_palm_SFX014_round-end.mp3`：時間到（候選，待試聽）；3.03 秒。
 - `SFX015` — `meow_palm_SFX015_badge.mp3`：抽到紋章（候選，待試聽）；1.541 秒。
 - `SFX016` — `meow_palm_SFX016_empty-box.mp3`：抽到空箱（候選，待試聽）；0.731 秒。
+- `SFX017` — `meow_palm_SFX017_duel-green-orb.mp3`：喵亂打・巨靈鬥氣綠寶玉命中原音；0.34 秒。

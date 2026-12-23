@@ -61,7 +61,15 @@ export const CONFIG = {
   ],
   // Shared models, same rule: null keeps the greybox. Origins are listed in docs/STAGE_CONTRACT.md.
   // Hit pictures for impact.js: { star, arc }, nine tiles each. Null keeps the plain shards.
-  impact: { star: 'assets/effects/meow_palm_VFX001_hit-star.webp', arc: 'assets/effects/meow_palm_VFX002_center-arc.webp' },
+  impact: {
+    star: 'assets/effects/meow_palm_VFX001_hit-star.webp',
+    arc: 'assets/effects/meow_palm_VFX002_center-arc.webp',
+    cross: 'assets/effects/meow_palm_VFX003_cross.webp',
+    angle: 'assets/effects/meow_palm_VFX004_angle.webp',
+    flare: 'assets/effects/meow_palm_VFX005_flare.webp',
+    orb: 'assets/effects/meow_palm_VFX006_orb.webp',
+    clash: 'assets/effects/meow_palm_VFX007_clash.webp'
+  },
   // true: the authored skills of moves.js. false keeps the plain ones in scene.js.
   moves: true,
   props: { wood: 'assets/3d/models/meow_palm_3D004_wood.glb', gold: 'assets/3d/models/meow_palm_3D005_gold.glb', rat: 'assets/3d/models/meow_palm_3D006_rat.glb', pawL: 'assets/3d/models/meow_palm_3D007_paw-l.glb', pawR: 'assets/3d/models/meow_palm_3D008_paw-r.glb' },
@@ -160,6 +168,7 @@ export const CONFIG = {
     rat: { files: ['assets/sounds/meow_palm_SFX009_mouse-squeak.mp3'], gain: 0.7 },
     wave: { files: ['assets/sounds/meow_palm_SFX010_palm-wave.mp3'], gain: 0.9 },
     beam: { files: ['assets/sounds/meow_palm_SFX011_meow-beam.mp3'], gain: 0.6 },
+    duelHit: { files: ['assets/sounds/meow_palm_SFX017_duel-green-orb.mp3'], gain: .55 },
     flurry: { files: ['assets/sounds/meow_palm_SFX012_flurry-open.mp3'], gain: 0.7 },
     last: { files: ['assets/sounds/meow_palm_SFX013_last-ten.mp3'], gain: 0.55 },
     end: { files: ['assets/sounds/meow_palm_SFX014_round-end.mp3'], gain: 0.7 },

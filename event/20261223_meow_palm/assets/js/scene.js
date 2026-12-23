@@ -3,6 +3,7 @@ import { createCharacter } from './character.js';
 import { locate } from './state.js';
 import { ambience } from './ambience.js';
 import { createImpact } from './impact.js';
+import { loadFlurry } from './flurry.js';
 import { createMoves } from './moves.js';
 import { polar, kit, GEO, buildGreybox, loadModel } from './stages.js';
 const RAD = Math.PI / 180, { box, cyl, cone, ball } = GEO;
@@ -223,7 +224,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   const idle = on => { for (const p of paws) p.root.visible = !on; };
   function resize(w, h) { W = w; H = h; if (moves) moves.resize(); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); camera.fov = c.fov; camera.aspect = w / h; camera.updateProjectionMatrix(); pxPerMetreAt1 = h / (2 * Math.tan(c.fov * RAD / 2)); }
   const impact = cfg.impact ? await createImpact({ files: cfg.impact, canvas, scene, camera, props, live, project, drop, calm, size: () => ({ W, H, scale: pxPerMetreAt1 }) }) : null;
-  const moves = cfg.moves ? createMoves({ cfg, canvas, scene, camera, props, paws, project, spot, calm, onJab, flash: (p, kind, size) => { if (impact) impact.flash(p, kind, size); else burst(p, size); }, size: () => ({ W, H, scale: pxPerMetreAt1 }) }) : null;
+  const moves = cfg.moves ? createMoves({ flurry: await loadFlurry(cfg.impact), cfg, canvas, scene, camera, props, paws, project, spot, calm, onJab, flash: (p, kind, size) => { if (impact) impact.flash(p, kind, size); else burst(p, size); }, size: () => ({ W, H, scale: pxPerMetreAt1 }) }) : null;
   let maskOn = false;
   return {
     character, renderLobby, loadStage, useStage, update, strike, cast, pick, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,

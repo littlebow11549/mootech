@@ -1,4 +1,5 @@
 const {chromium}=require('playwright'),path=require('path');
+require('node:fs').mkdirSync(process.argv[3],{recursive:true});
 (async()=>{
 const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--no-sandbox']});
 try{
@@ -42,6 +43,36 @@ assert.deepEqual(await p.evaluate(()=>{
  return [m.round.targets.filter(t=>t.claimed).length,Math.hypot(m.walker.x-x,m.walker.z-z)>.001,m.round.freeze,m.hitAt(.1,.1)===null];
 }),[1,true,0,true]);
 await snap('Palm');
+if (process.argv.includes('--depth')) {
+ const report=await p.evaluate(()=>{
+   const light=v.camera.getObjectByName('PalmLight'),gl=v.renderer.getContext();
+   const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+   function pixels(){
+     v.render();
+     const out=new Uint8Array(w*h*4);
+     gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,out);
+     return out;
+   }
+   const shot=pixels();
+   light.visible=false;
+   const noShot=pixels();
+   light.visible=true;light.material.depthTest=false;
+   const through=pixels();
+   light.material.depthTest=true;v.render();
+   let occluded=0,lit=0,darker=0;
+   for(let i=0;i<shot.length;i+=4){
+     if(through[i]-noShot[i]>5 && shot[i]===noShot[i])occluded++;
+     if(shot[i]-noShot[i]>5)lit++;
+     if(shot[i]+2<noShot[i])darker++;
+   }
+   return {occluded,lit,darker};
+ });
+ console.log('Foreground mask and screen RGB',report);
+ assert(report.occluded>100 && report.lit>100 && report.darker===0);
+ await p.evaluate(()=>m.step(.036));await snap('Flight');
+ await p.evaluate(()=>m.step(.08));await snap('Contact');
+}
+
 await p.keyboard.up('KeyW');
 assert(await p.evaluate(()=>{m.step(.18);return m.round.mp>0}));
 await p.mouse.move(215,330);await p.mouse.down();await p.mouse.move(335,330,{steps:3});await p.mouse.up();

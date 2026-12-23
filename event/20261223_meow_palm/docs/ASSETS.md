@@ -104,6 +104,7 @@
 | SFX014 | [meow_palm_SFX014_round-end.mp3](../assets/sounds/meow_palm_SFX014_round-end.mp3) | 時間到（候選，待試聽） | 3.03 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.end.files.0` |
 | SFX015 | [meow_palm_SFX015_badge.mp3](../assets/sounds/meow_palm_SFX015_badge.mp3) | 抽到紋章（候選，待試聽） | 1.541 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.badge.files.0` |
 | SFX016 | [meow_palm_SFX016_empty-box.mp3](../assets/sounds/meow_palm_SFX016_empty-box.mp3) | 抽到空箱（候選，待試聽） | 0.731 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.empty.files.0` |
+| SFX017 | [meow_palm_SFX017_duel-green-orb.mp3](../assets/sounds/meow_palm_SFX017_duel-green-orb.mp3) | 喵亂打・巨靈鬥氣綠寶玉命中原音 | 0.34 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.duelHit.files.0` |
 
 ### 視覺特效 — `assets/effects/`
 
@@ -111,6 +112,11 @@
 |---|---|---|---|---|---|
 | VFX001 | [meow_palm_VFX001_hit-star.webp](../assets/effects/meow_palm_VFX001_hit-star.webp) | 命中星爆，橫排 9 格 | 2448×272 | 保留 alpha · webp | `impact.star` |
 | VFX002 | [meow_palm_VFX002_center-arc.webp](../assets/effects/meow_palm_VFX002_center-arc.webp) | 命中電弧，橫排 9 格 | 3456×290 | 保留 alpha · webp | `impact.arc` |
+| VFX003 | [meow_palm_VFX003_cross.webp](../assets/effects/meow_palm_VFX003_cross.webp) | 喵亂打・黃色交叉撞擊轉藍白星芒，15 格 | 1500×900 | 保留 alpha · webp | `impact.cross` |
+| VFX004 | [meow_palm_VFX004_angle.webp](../assets/effects/meow_palm_VFX004_angle.webp) | 喵亂打・金黃斜角星芒瞬爆，7 格 | 1240×600 | 保留 alpha · webp | `impact.angle` |
+| VFX005 | [meow_palm_VFX005_flare.webp](../assets/effects/meow_palm_VFX005_flare.webp) | 喵亂打・金白多芒交叉爆閃，10 格 | 1210×460 | 保留 alpha · webp | `impact.flare` |
+| VFX006 | [meow_palm_VFX006_orb.webp](../assets/effects/meow_palm_VFX006_orb.webp) | 喵亂打・寶玉命中黃球炸裂金碎光，15 格 | 1800×1080 | 保留 alpha · webp | `impact.orb` |
+| VFX007 | [meow_palm_VFX007_clash.webp](../assets/effects/meow_palm_VFX007_clash.webp) | 喵亂打・橘紅三向交鋒放射爆光，23 格 | 2240×1896 | 保留 alpha · webp | `impact.clash` |
 
 ### 3D 物件與貼圖 — `assets/3d/`
 
@@ -169,6 +175,7 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC027_gym](../source/3d/meow_palm_SRC027_gym) | SRC027 練武場雙掌毛流、木箱與金箱材質、命中碎片、實戰錄影及試玩包 | 14 |
 | 視覺特效 | [source/effects/meow_palm_SRC028_fps](../source/effects/meow_palm_SRC028_fps) | SRC028 金色喵亂打重畫稿、免 MP 單發與 50 MP 橫掃、實機截圖與有聲試玩包 | 6 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC029_light](../source/3d/meow_palm_SRC029_light) | SRC029 三場光影、風與流水、金箱、機台倒數與操作介面、有聲場景及試玩包 | 28 |
+| 視覺特效 | [source/effects/meow_palm_SRC030_contact](../source/effects/meow_palm_SRC030_contact) | SRC030 五份喵亂打 GIF 原稿、轉檔工具、喵掌波深度與濾色測試、有聲實戰及試玩包 | 14 |
 
 ## 製作／替換驗收
 

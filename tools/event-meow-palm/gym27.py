@@ -54,7 +54,6 @@ def integrate(src,js,patch,active,strike):
       ('(.61-a.age)/.41','(.55-a.age)/.456'),('let d=dt;', 'let d=dt*(a.age<.077?.63:1);'),
       ('color:0xffd0a2','color:0xffdfad,emissive:0x481402'),
       ('const dist=r*(.24+','const dist=r*(.37+'),
-      ('gold?.24:.014','gold?.17:.037'),
       ("layer15.className='mp-hits';","layer15.className='mp-hits';layer15.style.mixBlendMode='normal';"),
       ('c.lineWidth=sz*.25','c.lineWidth=sz*.194'),
       ('c.font="italic 1000 "+sz+"px system-ui"', """c.font='italic 1000 '+sz+'px "MP Display Latin",sans-serif'"""),
