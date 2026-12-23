@@ -321,7 +321,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     lighten, get light() { return lightened; },
     warm() { ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); const x = live.get(-1 - i); x.g.scale.setScalar(1); x.far.visible = true; }); for (const turn of free ? [0, 1, 2, 3] : [0]) { camera.rotation.set(0, turn * Math.PI / 2, 0); renderer.render(scene, camera); } moves.warm(() => renderer.render(scene, camera)); remove(-1); remove(-2); },
     clear() { [...live.keys()].forEach(remove); if (impact) impact.clear(); moves.clear(); paws.forEach(p => { p.t = -1; const hot = p.root.children[0].impactLight; if (hot) hot.value = 0; }); trauma = hitStop = 0; },
-    bump(kind) { trauma = Math.min(1, trauma + (kind === 'gold' ? 0.7 : 0.4)); if (!calm()) hitStop = kind === 'gold' ? 0.08 : 0.045; },
+    bump(kind) { trauma = Math.min(1, trauma + (kind === 'rat' ? 1 : kind === 'gold' ? 0.7 : 0.4)); if (!calm()) hitStop = kind === 'wood' ? 0.045 : 0.08; },
     get yaw() { return yaw / RAD; }, get stats() { return { ...renderer.info.render, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
     // Landscape still of a loaded stage for the select screen, drawn from the real scene.
     snapshot(id, target) {

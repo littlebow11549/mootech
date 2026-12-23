@@ -9,6 +9,4 @@
 - `VFX005` — `meow_palm_VFX005_flare.webp`：喵亂打・金白多芒交叉爆閃，10 格；1210×460。
 - `VFX006` — `meow_palm_VFX006_orb.webp`：喵亂打・寶玉命中黃球炸裂金碎光，15 格；1800×1080。
 - `VFX007` — `meow_palm_VFX007_clash.webp`：喵亂打・橘紅三向交鋒放射爆光，23 格；2240×1896。
-- `VFX008` — `meow_palm_VFX008_speed-lines.webp`：首頁主視覺背景的速度線，13 格直排，1.08 秒循環；640×4680。
-- `VFX009` — `meow_palm_VFX009_speed-mask.webp`：首頁速度線的遮罩，只留藍色背景、避開喵大師與木箱；512×520。
 - `VFX010` — `meow_palm_VFX010_meteor.webp`：喵光波命中時落下的藍色流星，14 格 4×4，每格 40 毫秒（SRC032 原檔）；2048×2048。

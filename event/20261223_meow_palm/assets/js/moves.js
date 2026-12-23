@@ -53,7 +53,10 @@ let move16=null,limits16=null,dirty16=false;
 // The basic attack: one palm of light flies from where the paw was when it fired to the point; duration is how long it takes.
 function shoot(point,duration,from=null){projectile.fire(from?from().clone():paws[1].root.getWorldPosition(new THREE.Vector3()),point.clone(),duration);}
 function resetSize16(){limits16=null;}
+const veil16=document.getElementById('flash');
+function veil(tone){if(!veil16)return;veil16.hidden=!tone;if(tone)veil16.style.background=tone;}
 function clear16(){
+  veil(null);
   recoil(null);projectile.clear();wave.clear();
   move16=null;foot16.visible=false;limits16=null;
   for(const hand of paws)hand.root.scale.setScalar(1);
@@ -160,6 +163,7 @@ function paint16(){
   const c=brush16,a=move16;
   recoil(a?.id==='flurry'?a.t:null,a?.loops);
   ({W,H,scale:pxPerMetreAt1}=size());
+  if(!a||a.id!=='flurry')veil(null);
   if(!a){if(dirty16){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,surface16.width,surface16.height);surface16.hidden=true;}dirty16=false;return;}
   surface16.hidden=false;
   const d=Math.min(devicePixelRatio||1,2);
@@ -292,7 +296,7 @@ function paint16(){
   if(a.id==='flurry'){
     flurry(c,t,W,top,end,speed,mark,a.loops);
     const tone=flashAt(t,a.loops);
-    if(tone){c.fillStyle=tone;c.fillRect(0,top,W,end-top);}
+    veil(tone);
   }
   c.restore();
 }

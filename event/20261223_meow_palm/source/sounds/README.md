@@ -6,3 +6,4 @@
 - `meow_palm_SRC006_skills`：三招立體聲 WAV 母帶，與試播工程同版。
 - `meow_palm_SRC041_bell`：開局倒數與開戰雙鐘。
 - `meow_palm_SRC042_crate-smash`：木箱破裂原音（使用者提供，ElevenLabs 製作），剪成 SFX005、SFX006。
+- `meow_palm_SRC044_coin-drop`：硬幣落下原音（SFX Kit by Wyzowl，CC0），輸出為 SFX002。

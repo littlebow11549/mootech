@@ -58,6 +58,8 @@ export const CONFIG = {
     far: { r: 10, y: 1.85, size: 1.05, yaws: [-50, -39, -17, -5, 17, 39, 50] }
   },
   minHitPx: 44,
+  // Hitting a mouse. pattern: ms on, off, on for the phone's motor; px and ms: how far and how long the picture jolts.
+  buzz: { pattern: [70, 40, 110], px: 9, ms: 360 },
   // A golden crate stays this share of the time a wooden one would.
   goldLife: 0.6,
   // Once the combo passes `over`, the round clock stops for `seconds` and every crate is golden. perRound: how often in one round.
@@ -88,8 +90,6 @@ export const CONFIG = {
     { id: 'gym', glb: 'assets/3d/models/meow_palm_3D002_stage-gym.glb', walk: { bound: { x: 7.65, north: 8.85, south: 4.72 }, crates: { x: 8.1, north: 9.73, south: 4.84 }, gear: [{ x: 3.025, z: -11.19 }, { x: 6.22, z: -9.16 }, { x: 8.81, z: -6.01 }, { x: 6.3, z: -8.5, back: true }] }, ambience: true },
     { id: 'forest', glb: 'assets/3d/models/meow_palm_3D003_stage-forest.glb', walk: { bound: 9.4, crates: 9.65 }, ambience: true }
   ],
-  // Moving lines behind the key visual on the home screen; the mask leaves out the cat and the crate of that picture.
-  speed: { lines: 'assets/effects/meow_palm_VFX008_speed-lines.webp', mask: 'assets/effects/meow_palm_VFX009_speed-mask.webp' },
   // Close-up surface maps of the stages, by the names ambience.js uses. One left out keeps the plain material.
   surfaces: {
     asphalt_02: 'assets/3d/textures/meow_palm_3D010_asphalt-02.webp',
@@ -235,13 +235,15 @@ export const CONFIG = {
     gym: { src: 'assets/music/meow_palm_BGM003_gym.mp3', start: 0.21446, end: 63.31919, level: 0.38 },
     forest: { src: 'assets/music/meow_palm_BGM004_forest.mp3', start: 0.41923, end: 61.66158, level: 0.38 }
   },
+  // Fetched with the page, so the first coin is heard.
+  soundsFirst: ['coin', 'tap'],
   sounds: {
     tap: { files: ['assets/sounds/meow_palm_SFX001_ui-tap.mp3'], gain: 0.8 },
     // Porter's own footstep, from that event.
     step: { files: ['../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav'], gain: 0.57 },
     // One per jelly wobble; its own name keeps it apart from the footsteps.
     jelly: { files: ['../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav'], gain: 0.57 },
-    coin: { files: ['assets/sounds/meow_palm_SFX002_coin-in.mp3'], gain: 0.8 },
+    coin: { files: ['assets/sounds/meow_palm_SFX002_coin-in.mp3'], gain: 1 },
     count: { files: ['assets/sounds/meow_palm_SFX025_count-tick.wav'], gain: .75 },
     start: { files: ['assets/sounds/meow_palm_SFX026_round-go.wav'], gain: .75 },
     whoosh: { files: ['assets/sounds/meow_palm_SFX004_palm-whoosh.mp3'], gain: 0.4 },

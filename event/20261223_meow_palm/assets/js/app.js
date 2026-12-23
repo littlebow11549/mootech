@@ -1,5 +1,5 @@
-import { createSpeed } from './speed.js';
 import { createPoints } from './points.js';
+import { createBuzz } from './buzz.js';
 import { CONFIG as cfg } from './config.js';
 import { createLedger, createRound, locate, seenFrom, seeded } from './state.js';
 import { createSimWallet, createIntents } from './wallet.js';
@@ -118,7 +118,7 @@ async function insert() {
   const coin = $('coin'); if (coin.disabled || inserting) return; inserting = true;
   coin.disabled = true; coin.classList.add('is-in'); $('slot').classList.add('is-busy'); say('coinNotice', 'coin.busy');
   const r = await ask('insertCoin'); $('slot').classList.remove('is-busy'); coin.classList.remove('is-in');
-  if (r.ok) { audio.play('coin'); if (view) { await new Promise(f => setTimeout(f, calm() ? 0 : 520)); } inserting = false; toSelect(); } else { inserting = false; balances(); say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); }
+  if (r.ok) { audio.play('coin', { late: 1.5 }); if (view) { await new Promise(f => setTimeout(f, calm() ? 0 : 520)); } inserting = false; toSelect(); } else { inserting = false; balances(); say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); }
 }
 $('slot').addEventListener('click', () => { if (inserting) return; wallet.state.credit > 0 ? toSelect() : insert(); });
 {
@@ -375,14 +375,6 @@ function skillButtons() {
     b.addEventListener('click', e => { if (!k.basic || !e.detail) cast(k.id); $('view').focus({ preventScroll: true }); }); return b;
   }));
 }
-// All three pictures or nothing: without the mask the lines would cross the cat.
-async function speedLines() {
-  const el = $('speed');
-  try {
-    const [picture, lines, mask] = await Promise.all([art.picture('keyart'), ...['lines', 'mask'].map(async k => { const img = new Image(); img.src = cfg.speed[k]; await img.decode(); return img; })]);
-    if (!picture) return; el.hidden = false; createSpeed(el, { picture, lines, mask, calm, active: () => screen === 'coin' && !document.hidden });
-  } catch (e) { console.warn('Meow Palm: speed lines failed', e); }
-}
 // The frames of the stage being played; until they are in, or without them, the plain ones show.
 async function dress() {
   const id = cfg.stages[stageAt].id, [top, bottom, face] = await Promise.all(['top', 'bottom', 'face'].map(k => art.picture(`rail-${k}-${id}`))), el = $('hud');
@@ -406,7 +398,7 @@ function crack(kind) {
   audio.play('duelHit', { gain: 1.45 }); audio.play('wood', { rate: gold ? 0.86 : 1, gain: gold ? 0.8 : 1 });
   if (gold) { audio.play('chisel', { delay: 0.046 }); audio.play('gold', { delay: 0.022 }); }
 }
-const points = createPoints($('pops'));
+const points = createPoints($('pops')), buzz = createBuzz(cfg.buzz, () => document.querySelectorAll('#view,.mp-hits,.mp-moves,#hud'), calm);
 function onHit(e) {
   const at = view.hit(e.target, e.kind); if (!at) return;
   // The blows of the flurry carry the hit sound themselves.
@@ -415,7 +407,7 @@ function onHit(e) {
   } else crack(e.kind);
   const p = view.project(at);
   points.hit(e, p, round.freeze > 0);
-  if (e.kind !== 'rat') view.bump(e.kind);
+  view.bump(e.kind); if (e.kind === 'rat') buzz();
 }
 // One energy palm at a point of the picture: the crosshair in play, any point for tests.
 function hitAt(x, y) {
@@ -503,7 +495,7 @@ if (dev) window.MeowPalm = {
   manual(on) { manual = on; }, seed(n) { seed = n; }, step(dt) { step(dt); view.render(); }, hitAt, fire, get seen() { return seen; }, set seen(v) { seen = v; }, cast, choose
 };
 
-apply(); toCoin(); const pictures = art.refresh(); pictures.then(() => art.has('keyart') && speedLines());
+apply(); toCoin(); const pictures = art.refresh();
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
   view = await createScene(canvas, cfg, { calm, still: () => chosen === '1', onJab: heavy => audio.play('duelHit', { gain: heavy ? 1.18 : 1 }) });

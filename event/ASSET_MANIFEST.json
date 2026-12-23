@@ -6603,9 +6603,9 @@
       "id": "SFX002",
       "category": "sounds",
       "path": "assets/sounds/meow_palm_SFX002_coin-in.mp3",
-      "purpose": "投幣成功、紋章換 CREDIT（候選，待試聽）",
-      "bytes": 9135,
-      "sha256": "78eeb07d100038f639f67d5b50273f862dc8f6c9d07211749c8c7ce14b027eba",
+      "purpose": "投幣成功、買到遊戲幣、紋章換 CREDIT：硬幣落下（SRC044，CC0）",
+      "bytes": 12164,
+      "sha256": "afda26a7f90f393b7a6e9f6751168190deb895c6b3299708d8a28fa85586ab5d",
       "durationSeconds": 0.731,
       "slots": [
         "sounds.coin.files.0"
@@ -7952,36 +7952,6 @@
       "slots": [
         "impact.clash"
       ]
-    },
-    {
-      "event": "20261223_meow_palm",
-      "id": "VFX008",
-      "path": "assets/effects/meow_palm_VFX008_speed-lines.webp",
-      "category": "effects",
-      "purpose": "首頁主視覺背景的速度線，13 格直排，1.08 秒循環",
-      "slots": [
-        "speed.lines"
-      ],
-      "bytes": 199932,
-      "sha256": "af5b7fdd4787da1d886d7701e8409be133bca28d17d19b7257810e62175f0d5a",
-      "width": 640,
-      "height": 4680,
-      "transparency": "保留 alpha"
-    },
-    {
-      "event": "20261223_meow_palm",
-      "id": "VFX009",
-      "path": "assets/effects/meow_palm_VFX009_speed-mask.webp",
-      "category": "effects",
-      "purpose": "首頁速度線的遮罩，只留藍色背景、避開喵大師與木箱",
-      "slots": [
-        "speed.mask"
-      ],
-      "bytes": 10526,
-      "sha256": "671d3166291b9d647629a309a731d3444a4983b56e8e69e51d4d97167f1dbb2d",
-      "width": 512,
-      "height": 520,
-      "transparency": "保留 alpha"
     },
     {
       "event": "20261223_meow_palm",
@@ -9626,7 +9596,7 @@
       "event": "20261223_meow_palm",
       "category": "effects",
       "path": "source/effects/meow_palm_SRC040_speed-lines",
-      "purpose": "SRC040 首頁主視覺速度線原稿（使用者提供的 13 格 GIF）",
+      "purpose": "SRC040 首頁主視覺速度線原稿（使用者提供的 13 格 GIF）；使用者 2026-12-23 指示先拿掉，目前未使用",
       "files": 1
     },
     {
@@ -9705,6 +9675,13 @@
       "path": "source/images/meow_palm_SRC043_viewkey",
       "purpose": "視角切換雙態光學鏡頭及第一人稱準心、可編輯 SVG 與實測證據；已套用為 IMG101、IMG102",
       "files": 7
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "sounds",
+      "path": "source/sounds/meow_palm_SRC044_coin-drop",
+      "purpose": "硬幣落下原音（SFX Kit by Wyzowl，CC0），輸出為 SFX002",
+      "files": 2
     }
   ],
   "cleanup": {

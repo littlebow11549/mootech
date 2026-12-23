@@ -9,7 +9,7 @@
 <script>
 // The browser may still hold the files of the last release: ask past its store, and open the new version under its own address.
 (() => {
-  const BUILD = 'c73ad850d0';
+  const BUILD = 'fae93bb2b0';
   fetch('version.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(n => {
     const to = new URL(location.href); if (!n || !n.version || n.version === BUILD || to.searchParams.get('build') === n.version) return;
     if (document.body && !['coin', 'load', ''].includes(document.body.dataset.screen || '')) return;
@@ -17,12 +17,12 @@
   }).catch(() => {});
 })();
 </script>
-<script type="importmap">{"imports":{"./assets/js/ambience.js":"./assets/js/ambience.js?v=c73ad850d0","./assets/js/app.js":"./assets/js/app.js?v=c73ad850d0","./assets/js/art.js":"./assets/js/art.js?v=c73ad850d0","./assets/js/audio.js":"./assets/js/audio.js?v=c73ad850d0","./assets/js/config.js":"./assets/js/config.js?v=c73ad850d0","./assets/js/fighter.js":"./assets/js/fighter.js?v=c73ad850d0","./assets/js/flurry.js":"./assets/js/flurry.js?v=c73ad850d0","./assets/js/i18n.js":"./assets/js/i18n.js?v=c73ad850d0","./assets/js/impact.js":"./assets/js/impact.js?v=c73ad850d0","./assets/js/input.js":"./assets/js/input.js?v=c73ad850d0","./assets/js/menu.js":"./assets/js/menu.js?v=c73ad850d0","./assets/js/miao.js":"./assets/js/miao.js?v=c73ad850d0","./assets/js/moves.js":"./assets/js/moves.js?v=c73ad850d0","./assets/js/overlay.js":"./assets/js/overlay.js?v=c73ad850d0","./assets/js/palm-light.js":"./assets/js/palm-light.js?v=c73ad850d0","./assets/js/points.js":"./assets/js/points.js?v=c73ad850d0","./assets/js/reveal.js":"./assets/js/reveal.js?v=c73ad850d0","./assets/js/scene.js":"./assets/js/scene.js?v=c73ad850d0","./assets/js/speed.js":"./assets/js/speed.js?v=c73ad850d0","./assets/js/stages.js":"./assets/js/stages.js?v=c73ad850d0","./assets/js/state.js":"./assets/js/state.js?v=c73ad850d0","./assets/js/trade-show.js":"./assets/js/trade-show.js?v=c73ad850d0","./assets/js/vault.js":"./assets/js/vault.js?v=c73ad850d0","./assets/js/vendor/meshopt_decoder.min.js":"./assets/js/vendor/meshopt_decoder.min.js?v=c73ad850d0","./assets/js/vendor/three-gltf.min.js":"./assets/js/vendor/three-gltf.min.js?v=c73ad850d0","./assets/js/walk.js":"./assets/js/walk.js?v=c73ad850d0","./assets/js/wallet.js":"./assets/js/wallet.js?v=c73ad850d0","./assets/js/wave.js":"./assets/js/wave.js?v=c73ad850d0","./assets/js/world/court.js":"./assets/js/world/court.js?v=c73ad850d0","./assets/js/world/distant.js":"./assets/js/world/distant.js?v=c73ad850d0","./assets/js/world/flora.js":"./assets/js/world/flora.js?v=c73ad850d0","./assets/js/world/living.js":"./assets/js/world/living.js?v=c73ad850d0","./assets/js/world/trees.js":"./assets/js/world/trees.js?v=c73ad850d0","./assets/js/world/variants.js":"./assets/js/world/variants.js?v=c73ad850d0","./assets/js/world/world.js":"./assets/js/world/world.js?v=c73ad850d0"}}</script>
+<script type="importmap">{"imports":{"./assets/js/ambience.js":"./assets/js/ambience.js?v=fae93bb2b0","./assets/js/app.js":"./assets/js/app.js?v=fae93bb2b0","./assets/js/art.js":"./assets/js/art.js?v=fae93bb2b0","./assets/js/audio.js":"./assets/js/audio.js?v=fae93bb2b0","./assets/js/buzz.js":"./assets/js/buzz.js?v=fae93bb2b0","./assets/js/config.js":"./assets/js/config.js?v=fae93bb2b0","./assets/js/fighter.js":"./assets/js/fighter.js?v=fae93bb2b0","./assets/js/flurry.js":"./assets/js/flurry.js?v=fae93bb2b0","./assets/js/i18n.js":"./assets/js/i18n.js?v=fae93bb2b0","./assets/js/impact.js":"./assets/js/impact.js?v=fae93bb2b0","./assets/js/input.js":"./assets/js/input.js?v=fae93bb2b0","./assets/js/menu.js":"./assets/js/menu.js?v=fae93bb2b0","./assets/js/miao.js":"./assets/js/miao.js?v=fae93bb2b0","./assets/js/moves.js":"./assets/js/moves.js?v=fae93bb2b0","./assets/js/overlay.js":"./assets/js/overlay.js?v=fae93bb2b0","./assets/js/palm-light.js":"./assets/js/palm-light.js?v=fae93bb2b0","./assets/js/points.js":"./assets/js/points.js?v=fae93bb2b0","./assets/js/reveal.js":"./assets/js/reveal.js?v=fae93bb2b0","./assets/js/scene.js":"./assets/js/scene.js?v=fae93bb2b0","./assets/js/stages.js":"./assets/js/stages.js?v=fae93bb2b0","./assets/js/state.js":"./assets/js/state.js?v=fae93bb2b0","./assets/js/trade-show.js":"./assets/js/trade-show.js?v=fae93bb2b0","./assets/js/vault.js":"./assets/js/vault.js?v=fae93bb2b0","./assets/js/vendor/meshopt_decoder.min.js":"./assets/js/vendor/meshopt_decoder.min.js?v=fae93bb2b0","./assets/js/vendor/three-gltf.min.js":"./assets/js/vendor/three-gltf.min.js?v=fae93bb2b0","./assets/js/walk.js":"./assets/js/walk.js?v=fae93bb2b0","./assets/js/wallet.js":"./assets/js/wallet.js?v=fae93bb2b0","./assets/js/wave.js":"./assets/js/wave.js?v=fae93bb2b0","./assets/js/world/court.js":"./assets/js/world/court.js?v=fae93bb2b0","./assets/js/world/distant.js":"./assets/js/world/distant.js?v=fae93bb2b0","./assets/js/world/flora.js":"./assets/js/world/flora.js?v=fae93bb2b0","./assets/js/world/living.js":"./assets/js/world/living.js?v=fae93bb2b0","./assets/js/world/trees.js":"./assets/js/world/trees.js?v=fae93bb2b0","./assets/js/world/variants.js":"./assets/js/world/variants.js?v=fae93bb2b0","./assets/js/world/world.js":"./assets/js/world/world.js?v=fae93bb2b0"}}</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/meow_palm_FNT001_display-latin.woff2">
-<link rel="stylesheet" href="assets/css/theme.css?v=c73ad850d0">
-<link rel="stylesheet" href="assets/css/main.css?v=c73ad850d0">
-<link rel="stylesheet" href="assets/css/hud.css?v=c73ad850d0">
-<link rel="stylesheet" href="assets/css/cabinet29.css?v=c73ad850d0">
+<link rel="stylesheet" href="assets/css/theme.css?v=fae93bb2b0">
+<link rel="stylesheet" href="assets/css/main.css?v=fae93bb2b0">
+<link rel="stylesheet" href="assets/css/hud.css?v=fae93bb2b0">
+<link rel="stylesheet" href="assets/css/cabinet29.css?v=fae93bb2b0">
 <link rel="stylesheet" href="../shared/buttons/buttons.css">
 </head>
 <body data-screen="coin">
@@ -50,6 +50,7 @@
   <div id="stick" class="mp-stick" data-art="stick" aria-hidden="true"><b data-art="stick-knob"></b></div>
   <button id="viewKey" class="mp-tourback mp-viewkey" type="button" hidden></button>
   <div id="pops" class="mp-pops" aria-hidden="true"></div>
+  <div id="flash" class="mp-flash" aria-hidden="true" hidden></div>
 
   <section id="gate" class="mp-gate" hidden>
     <div id="gatePic" class="mp-gatepic" aria-hidden="true"></div>
@@ -67,7 +68,7 @@
 
   <section id="coinScreen" class="mp-cabinet">
     <header class="mp-marquee is-home" data-art="marquee"><h1 data-art="title" data-i18n="title"></h1></header>
-    <div class="mp-keyart" id="keyart" data-art="keyart" aria-hidden="true"><canvas id="speed" class="mp-speed" hidden></canvas></div>
+    <div class="mp-keyart" id="keyart" data-art="keyart" aria-hidden="true"></div>
     <div class="mp-wallet" data-wallet></div>
     <div class="mp-deck" data-art="deck">
       <p id="coinNotice" class="mp-notice" role="status"></p>
@@ -153,6 +154,6 @@
   </section>
 </main>
 <script src="../shared/records/pager.js"></script>
-<script type="module" src="assets/js/app.js?v=c73ad850d0"></script>
+<script type="module" src="assets/js/app.js?v=fae93bb2b0"></script>
 </body>
 </html>
