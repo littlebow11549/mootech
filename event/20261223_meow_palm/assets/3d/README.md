@@ -7,7 +7,7 @@
 - `3D003` — `meow_palm_3D003_stage-forest.glb`：森林場景模型（SRC024，合併重複頂點）；依原交付規格。
 - `3D004` — `meow_palm_3D004_wood.glb`：木箱與斷裂碎片（SRC025，合併重複頂點）；依原交付規格。
 - `3D005` — `meow_palm_3D005_gold.glb`：金箱與斷裂碎片（SRC025，合併重複頂點）；依原交付規格。
-- `3D006` — `meow_palm_3D006_rat.glb`：銀灰老鼠，眨眼與受驚形變（SRC047 R1，待換高品質版）；依原交付規格。
+- `3D006` — `meow_palm_3D006_rat.glb`：銀灰老鼠，眨眼與受驚形變（SRC047 R2）；依原交付規格。
 - `3D007` — `meow_palm_3D007_paw-l.glb`：第一人稱左掌（SRC003 原檔）；依原交付規格。
 - `3D008` — `meow_palm_3D008_paw-r.glb`：第一人稱右掌（SRC003 原檔）；依原交付規格。
 - `3D009` — `meow_palm_3D009_miao-v10.glb`：第三人稱喵喵（SRC035 V10 候選，走跑用原稿動作，飛踢由程式擺姿勢）；依原交付規格。
@@ -38,4 +38,4 @@
 - `3D034` — `meow_palm_3D034_item-time.glb`：加時間道具：紅色鬧鐘，打到加 5 秒（SRC048）；依原交付規格。
 - `3D035` — `meow_palm_3D035_item-mp.glb`：加 MP 道具：藍色能量晶體，打到加 30 MP（SRC048）；依原交付規格。
 - `3D036` — `meow_palm_3D036_item-score.glb`：加分數道具：星形向上箭頭，打到加 20 分（SRC048）；依原交付規格。
-- `3D037` — `meow_palm_3D037_item-lady.glb`：白色美女貓與台座，擺姿勢與受驚動畫，誤打扣 20 分（SRC046 R1，待換高品質版）；依原交付規格。
+- `3D037` — `meow_palm_3D037_item-lady.glb`：白色美女貓，擺姿勢與受驚動畫，誤打扣 20 分（SRC046 R2）；依原交付規格。

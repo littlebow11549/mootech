@@ -71,7 +71,7 @@ export const CONFIG = {
     { id: 'time', glow: 0xff7a2e, glowSize: 1.05, lit: 0.42, glb: 'assets/3d/models/meow_palm_3D034_item-time.glb', weight: 1, perRound: 2, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 4.5, seconds: 5, sound: ['gold', 1.2] },
     { id: 'mp', glow: 0x35c4ff, glowSize: 1.05, lit: 0.42, glb: 'assets/3d/models/meow_palm_3D035_item-mp.glb', weight: 1.2, perRound: 3, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 4.5, mp: 30, sound: ['gold', 1] },
     { id: 'score', glow: 0xffc62e, glowSize: 1.05, lit: 0.42, glb: 'assets/3d/models/meow_palm_3D036_item-score.glb', weight: 1.2, perRound: 3, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 4, points: 20, sound: ['gold', 0.85] },
-    { id: 'lady', glow: 0xff6fb4, glowSize: 1.3, glowUp: 0.1, lit: 0.12, glb: 'assets/3d/models/meow_palm_3D037_item-lady.glb', weight: 1.6, perRound: 4, size: 1.5, y: 0.75, r: 4.4, yaws: [-8, -3, 3, 8], life: 5, points: -20, penalty: true, wide: 0.5, hurt: 0.7, clips: { idle: 'Lady_Pose', hit: 'Lady_Hit' }, sound: ['rat', 0.8] }
+    { id: 'lady', glow: 0xff6fb4, glowSize: 1.3, glowUp: 0.1, lit: 0.12, glb: 'assets/3d/models/meow_palm_3D037_item-lady.glb', weight: 1.6, perRound: 4, size: 1.5, y: 0.75, r: 4.4, yaws: [-8, -3, 3, 8], life: 5, points: -20, penalty: true, wide: 0.56, hurt: 0.7, clips: { idle: 'Lady_Pose', hit: 'Lady_Hit' }, sound: ['rat', 0.8] }
   ] },
   // Hitting a mouse. pattern: ms on, off, on for the phone's motor; px and ms: how far and how long the picture jolts.
   buzz: { pattern: [70, 40, 110], px: 9, ms: 360 },

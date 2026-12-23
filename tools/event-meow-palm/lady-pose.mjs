@@ -1,13 +1,13 @@
 // Writes Lady_Pose, five looping seconds of posing, into a lady GLB with the skeleton of source/3d/meow_palm_SRC046_lady: hand on
 // the hip and hip sway, a stroke past the ear, a look over the shoulder with a tail swish, a blown kiss. The feet stay planted.
 // npm i @gltf-transform/core@4 @gltf-transform/extensions@4 three@0.170, then: node lady-pose.mjs <in.glb> <out.glb>
-import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import * as T from 'three';import fs from 'fs';
-const [src,out]=process.argv.slice(2);const io=new NodeIO().registerExtensions(ALL_EXTENSIONS),d=await io.read(src),r=d.getRoot();
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {MeshoptDecoder,MeshoptEncoder} from 'meshoptimizer';import * as T from 'three';import fs from 'fs';
+const [src,out]=process.argv.slice(2);await MeshoptDecoder.ready;await MeshoptEncoder.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder,'meshopt.encoder':MeshoptEncoder}),d=await io.read(src),r=d.getRoot();
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),joints=r.listSkins()[0].listJoints(),B={},of=new Map();
 for(const j of joints){const o=new T.Object3D();o.name=j.getName();o.position.fromArray(j.getTranslation());o.quaternion.fromArray(j.getRotation());o.scale.fromArray(j.getScale());B[o.name]=o;of.set(j,o)}
 const top=new T.Object3D();for(const j of joints){const p=j.getParentNode();(of.get(p)||top).add(of.get(j))}
 top.updateMatrixWorld(true);const rest={};for(const k in B)rest[k]={q:B[k].quaternion.clone(),p:B[k].position.clone(),w:B[k].getWorldQuaternion(new T.Quaternion())};
-const FOOT={L:B['Foot.L'].getWorldPosition(V()),R:B['Foot.R'].getWorldPosition(V())};console.log('feet',FOOT.L.toArray().map(x=>x.toFixed(3)).join());
+const BASE=B.Root.position.y;const FOOT={L:B['Foot.L'].getWorldPosition(V()),R:B['Foot.R'].getWorldPosition(V())};console.log('feet',FOOT.L.toArray().map(x=>x.toFixed(3)).join());
 // Rest of the tail and hands as in the waving clip.
 const wave=r.listAnimations().find(a=>a.getName()==='Lady_Idle'),first=(n,path)=>{const c=wave.listChannels().find(c=>c.getTargetNode().getName()===n&&c.getTargetPath()===path);return c.getSampler().getOutput().getElement(0,[])};
 const handR=new T.Quaternion().fromArray(first('Hand.R','rotation')),tail0=new T.Quaternion().fromArray(first('TailBase','rotation')),tip0=new T.Quaternion().fromArray(first('TailTip','rotation'));
@@ -40,7 +40,7 @@ for(let n=0;n<=END*rate;n++){const t=n/rate;times.push(t);const g=k=>at(t,o=>o[k
  // The feet stay: only the part above the ankles leans, and the whole body turns on its toes.
  B.Root.quaternion.copy(Q(0,yaw,0));B.Hips.position.x+=hx;B.Hips.position.y-=Math.abs(hx)*.14;B.Hips.quaternion.copy(Q(0,0,roll));B.Spine.quaternion.copy(Q(-.03,g('tw'),g('sp')*1.35-roll*.55));B.Head.quaternion.copy(Q(g('hn'),g('hy'),g('hz')));
  top.updateMatrixWorld(true);const by=B.Root.matrixWorld.clone();
- for(const s of ['L','R']){const th=B['Thigh.'+s],sh=B['Shin.'+s],ft=B['Foot.'+s];const f0=FOOT[s].clone().sub(V(0,.8,0)).applyMatrix4(by),p=wp(th),a=.18,b=.097,v=f0.clone().sub(p),D=Math.min(v.length(),(a+b)*.998);v.normalize();const x=(a*a-b*b+D*D)/(2*D),h=Math.sqrt(Math.max(0,a*a-x*x)),fwd=V(0,0,1).applyQuaternion(wq(B.Root)),side=fwd.sub(v.clone().multiplyScalar(fwd.dot(v))).normalize(),knee=p.clone().addScaledVector(v,x).addScaledVector(side,h);point(th,p,knee);point(sh,wp(sh),p.clone().addScaledVector(v,D));ft.quaternion.copy(wq(sh).invert()).multiply(wq(B.Root)).multiply(rest['Foot.'+s].w);ft.updateMatrixWorld(true)}
+ for(const s of ['L','R']){const th=B['Thigh.'+s],sh=B['Shin.'+s],ft=B['Foot.'+s];const f0=FOOT[s].clone().sub(V(0,BASE,0)).applyMatrix4(by),p=wp(th),a=.18,b=.097,v=f0.clone().sub(p),D=Math.min(v.length(),(a+b)*.998);v.normalize();const x=(a*a-b*b+D*D)/(2*D),h=Math.sqrt(Math.max(0,a*a-x*x)),fwd=V(0,0,1).applyQuaternion(wq(B.Root)),side=fwd.sub(v.clone().multiplyScalar(fwd.dot(v))).normalize(),knee=p.clone().addScaledVector(v,x).addScaledVector(side,h);point(th,p,knee);point(sh,wp(sh),p.clone().addScaledVector(v,D));ft.quaternion.copy(wq(sh).invert()).multiply(wq(B.Root)).multiply(rest['Foot.'+s].w);ft.updateMatrixWorld(true)}
  const inBody=v=>v.sub(V(0,.8,0)).applyMatrix4(by),turned=v=>v.applyQuaternion(wq(B.Root));const lean=V(hx*.9,0,0);
  arm('L',inBody(g3('L').add(lean)),turned(V(1,.1,-.55)));const r3=g3('R');arm('R',inBody(r3.clone().add(lean)),turned(V(-1,-.75,-.25)));
  B['Hand.L'].quaternion.copy(rest['Hand.L'].q);B['Hand.R'].quaternion.copy(rest['Hand.R'].q).slerp(handR,Math.max(0,Math.min(1,g('palm'))));
@@ -50,6 +50,6 @@ const buf=r.listBuffers()[0],inp=d.createAccessor().setType('SCALAR').setArray(n
 for(const j of joints){const k=j.getName(),q=track[k].q;for(let i=1;i<q.length;i++)if(q[i].dot(q[i-1])<0)q[i].set(-q[i].x,-q[i].y,-q[i].z,-q[i].w);const add=(path,type,arr)=>{const o=d.createAccessor().setType(type).setArray(new Float32Array(arr)).setBuffer(buf),s=d.createAnimationSampler().setInput(inp).setOutput(o).setInterpolation('LINEAR');anim.addSampler(s).addChannel(d.createAnimationChannel().setTargetNode(j).setTargetPath(path).setSampler(s))};
  add('rotation','VEC4',q.flatMap(x=>x.toArray()));add('translation','VEC3',track[k].p.flatMap(x=>x.toArray()))}
 // She stands on the ground: no plinth, and 1.5 m tall instead of 1.2 so the crates do not hide her.
-const base=.8,k=1.5/1.2;for(const n of r.listNodes())if(/^(Rose_Plinth|Medallion_)/.test(n.getName()))n.dispose();for(const m of r.listMeshes())if(!m.listParents().some(p=>p.propertyType==='Node'))m.dispose();for(const m of r.listMaterials())if(!m.listParents().some(p=>p.propertyType==='Primitive'))m.dispose();
+const base=BASE,k=1.5/1.2;for(const n of r.listNodes())if(/^(Rose_Plinth|Medallion_)/.test(n.getName()))n.dispose();for(const m of r.listMeshes())if(!m.listParents().some(p=>p.propertyType==='Node'))m.dispose();for(const m of r.listMaterials())if(!m.listParents().some(p=>p.propertyType==='Primitive'))m.dispose();
 r.listNodes().find(n=>n.getName()==='lady_Rig').setTranslation([0,-base*k,0]).setScale([k,k,k]);
 fs.mkdirSync(out.replace(/\/[^/]*$/,''),{recursive:true});fs.writeFileSync(out,await io.writeBinary(d));console.log('pose',times.length,'frames; hand reach',times.length);

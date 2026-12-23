@@ -9,7 +9,7 @@
 - `IMG005` — `meow_palm_IMG005_arena.webp`：結算、抽寶、兌換背景；960×1357。
 - `IMG006` — `meow_palm_IMG006_count-wood.webp`：結算木箱小圖；260×260。
 - `IMG007` — `meow_palm_IMG007_count-gold.webp`：結算金箱小圖；260×260。
-- `IMG008` — `meow_palm_IMG008_count-rat.webp`：結算老鼠圖（SRC047）；140×140。
+- `IMG008` — `meow_palm_IMG008_count-rat.webp`：結算用老鼠小圖（SRC047 R2）；140×140。
 - `IMG009` — `meow_palm_IMG009_banner.webp`：結算與紀錄橫幅；1200×400。
 - `IMG010` — `meow_palm_IMG010_shop-hero.webp`：商城橫幅；1200×400。
 - `IMG011` — `meow_palm_IMG011_pack-p1.webp`：1 枚方案圖；384×384。

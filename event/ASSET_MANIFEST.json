@@ -6881,9 +6881,9 @@
       "id": "IMG008",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG008_count-rat.webp",
-      "purpose": "結算老鼠圖（SRC047）",
-      "bytes": 13640,
-      "sha256": "defa135f98dd5b189392d7107d19324a62fd4fdfeaff8e251e233f4fb6dd8fea",
+      "purpose": "結算用老鼠小圖（SRC047 R2）",
+      "bytes": 5170,
+      "sha256": "561ebbb456eb416cc8b3185ea977c91cd4aac76f6975670adf9cd0c7d1a5792d",
       "width": 140,
       "height": 140,
       "transparency": "保留 alpha",
@@ -7817,9 +7817,9 @@
       "id": "3D006",
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D006_rat.glb",
-      "purpose": "銀灰老鼠，眨眼與受驚形變（SRC047 R1，待換高品質版）",
-      "bytes": 481952,
-      "sha256": "b007deab91bc98c187ccf7cab3f3e9daf86344bbb15cfd037a5d52db457af872",
+      "purpose": "銀灰老鼠，眨眼與受驚形變（SRC047 R2）",
+      "bytes": 1825892,
+      "sha256": "fa26003a001e799ad8cb34c4a3e9c0f9188f1b5f0cf93e284030ffe7616e5ace",
       "slots": [
         "props.rat"
       ]
@@ -8624,12 +8624,12 @@
       "id": "3D037",
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D037_item-lady.glb",
-      "purpose": "白色美女貓與台座，擺姿勢與受驚動畫，誤打扣 20 分（SRC046 R1，待換高品質版）",
+      "purpose": "白色美女貓，擺姿勢與受驚動畫，誤打扣 20 分（SRC046 R2）",
       "slots": [
         "items.list.3.glb"
       ],
-      "bytes": 1674984,
-      "sha256": "859cc6cacbbc73a6368bab2aac8c065d5098383e484cc145aca90b51bd86f423"
+      "bytes": 2436436,
+      "sha256": "a9511ad4f3ca74bbaf0ee9a555e4d163c8e1463ba72c5b8accd09f1d35f3d192"
     },
     {
       "event": "20261223_meow_palm",
