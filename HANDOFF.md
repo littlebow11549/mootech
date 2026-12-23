@@ -3,6 +3,8 @@
 
 # cms_system — Codex／Claude 交接
 
+[MP-02 三場實機對照與待修項目](event/20261223_meow_palm/docs/SCENES_23.md)。以核定預覽圖為最低標準，對照波特實際遊戲。SRC023 僅供試接，未驗收，未發布。
+
 [喵來神掌 MP-01 V7 試玩、錄影與缺項](event/20261223_meow_palm/docs/MP01_V7_TRIAL.md)。SRC021 為隔離候選，沿用 SRC020 原稿，尚未核定或發布。
 
 ## 2026-12-23｜喵來神掌試接 11 商城，載入畫面與開局倒數

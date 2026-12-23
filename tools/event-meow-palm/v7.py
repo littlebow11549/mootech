@@ -36,6 +36,18 @@ with tempfile.TemporaryDirectory() as tmp:
     import impact15,skills16
     impact15.prepare(event,js,models,uri)
     skills16.prepare(event,js)
+    if '--scene23' in sys.argv:
+        env=src/'3d/meow_palm_SRC023_environments'
+        models.update({k:env/(k+'.glb') for k in ('gym','street','forest')})
+        ambience=(src/'3d/meow_palm_SRC017_arenas/ambience.js').read_text()
+        hook='if(!vertex&&!frag&&!falls)return;'
+        assert ambience.count(hook)==1
+        ambience=ambience.replace(hook,'const [v23,f23]=finish23(id,name,mat);vertex+=v23;frag+=f23;'+hook)
+        edit('scene',('export async function createScene',(env/'lighting.js').read_text()+'\n'+ambience+'\nexport async function createScene'),
+             ('side * 0.2, -0.17, -1.05','side * 0.278, -0.375, -1.05'),
+             ('s.root.visible = false;', 's.envClock=ambience14(s.root,id);s.root.visible = false;'),
+             ('clock += dt; yaw = angle;', 'if(stage&&!frozen&&!calm())stage.envClock.value+=dt;clock += dt; yaw = angle;'))
+
     edit('scene',('const css =','let reduced=calm();const css ='),('clock += dt; yaw = angle;', 'reduced=calm();clock += dt; yaw = angle;'),
          ('h.target.position||anchorPos(h.target.band,h.target.yaw)','spot(h.target)'),
          ('const release=a.config.launch','const release=.16'),
@@ -79,6 +91,7 @@ CONFIG.bands.near.yaws=[-62,-37,-12,12,37,62];
 CONFIG.phases.forEach((p,i)=>Object.assign(p,{max:[7,8,9,10,12][i],every:[.4,.36,.32,.28,.24][i],life:4.2}));
 Object.assign(CONFIG.skills[0],{launch:17/30,impact:17/30,freeze:1.14});
 """,file=f)
+        if '--scene23' in sys.argv:print("CONFIG.storageKey='mp-env23';CONFIG.camera.fov=88;CONFIG.walk.pitch.start=-12;",file=f)
         print('CONFIG.character.glb="'+uri(next((src/'3d/meow_palm_SRC020_miao_mp01').glob('*.glb')))+'";CONFIG.character.voice="'+uri(v7/'call.mp3')+'";',file=f)
         for k,p in models.items():
             field=f"CONFIG.stages.find(s=>s.id==='{k}').glb" if k in ('gym','street','forest') else 'CONFIG.props.'+k
