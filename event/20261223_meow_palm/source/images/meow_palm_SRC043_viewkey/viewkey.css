@@ -1,0 +1,12 @@
+/* SRC: illustrated optical icon; preserve the stage's existing circular metal
+   rim, lacquer inset, active feedback, pointer visibility and hit target. */
+#stage #viewKey::after {
+  inset: 8px;
+  clip-path: none;
+  background: url("viewfinder.svg") center/contain no-repeat;
+}
+#stage #viewKey[data-to="first"]::after {
+  inset: 8px;
+  clip-path: none;
+  background: url("aim.svg") center/contain no-repeat;
+}
