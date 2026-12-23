@@ -8711,6 +8711,13 @@
       "path": "source/3d/meow_palm_SRC033_world",
       "purpose": "SRC033 三場貼圖與環境動態、風場植栽、流動河床及有聲遊戲畫面",
       "files": 31
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC034_miao",
+      "purpose": "SRC034 喵喵 MP-01 V9 連續掌面、眼皮眉毛、走跑橫掃及驗證錄影",
+      "files": 15
     }
   ],
   "cleanup": {

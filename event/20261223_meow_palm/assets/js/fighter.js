@@ -8,6 +8,7 @@ const X = new THREE.Vector3(1, 0, 0);
 // The rig has standing and palm clips but none for walking or kicking, so both of those are posed on the leg bones here.
 export async function createFighter(cfg, color, onProgress) {
   const f = cfg.fighter, root = new THREE.Group(), file = f.glb ? await loadModel(f.glb, cfg.load, onProgress).catch(e => { console.warn('Meow Palm: fighter model failed, using the stand-in', e); return null; }) : null;
+  if (file && f.director34) return f.director34(file, f, root);
   const stand = file ? null : await createCharacter({ ...cfg, character: { ...cfg.character, glb: null } }, color), model = file ? file.root : stand.root;
   model.scale.setScalar(file ? f.scale : f.scale * 0.72); root.add(model); model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
   const bone = {}, missing = []; for (const k in f.bones) { bone[k] = file && model.getObjectByName(f.bones[k]) || null; if (file && !bone[k]) missing.push(f.bones[k]); }

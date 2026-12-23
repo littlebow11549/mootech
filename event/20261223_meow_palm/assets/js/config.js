@@ -150,6 +150,7 @@ export const CONFIG = {
   trial: {
     hosts: ['127.0.0.1', 'localhost'], latest: '13',
     // Korean and Thai names and their wordmarks still need a native check; the published ones stay in English.
+    '34': { with: '33', miao34: true },
     '33': { with: '32', world33: true },
     '32': { courts32: true },
     '09': { title: { ko: 'source/images/meow_palm_SRC012_logo/title.ko.webp', th: 'source/images/meow_palm_SRC012_logo/title.th.webp' }, names: { ko: '냥냥펀치 마스터', th: 'เหมียวฝ่ามือเทพ' } },

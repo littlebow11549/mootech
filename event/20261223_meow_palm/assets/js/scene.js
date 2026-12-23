@@ -140,7 +140,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   let third = false, body = null, bodyJob = null, back = 0, room = null; const here = new THREE.Vector3(), sight = new THREE.Vector3(), lookBack = new THREE.Raycaster();
   function loadBody(onProgress) { return bodyJob || (bodyJob = createFighter(cfg, color, onProgress).then(b => { body = b; b.root.visible = false; scene.add(b.root); return b; }, e => { bodyJob = null; throw e; })); }
   // area: the walk area of the stage; the camera stays inside its edges.
-  function setThird(on, area) { room = area ? edges(area.crates) : null; third = !!(on && body); if (body) { body.root.visible = third; body.place(here.x, here.z, yaw); } for (const p of paws) p.root.visible = !third; moves.body = third ? body : null; }
+  function setThird(on, area) { room = area ? edges(area.crates) : null; third = !!(on && body); if (body) { if (third) body.floor?.(stage.root); body.root.visible = third; body.place(here.x, here.z, yaw); } for (const p of paws) p.root.visible = !third; moves.body = third ? body : null; }
   function follow() {
     const v = cfg.views.third; sight.set(0, 0, 1).applyQuaternion(camera.quaternion); back = v.back; const eye = here.y;
     const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion), start = new THREE.Vector3(here.x, eye, here.z);
