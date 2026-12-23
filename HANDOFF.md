@@ -2,6 +2,10 @@
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
+## 2026-12-23｜喵來神掌 07、08 隔離試接
+
+④ Codex 依 event-workflow 與 d731b15 歸檔 SRC009、010，保留正式程式及原稿。見[雙版本、收件與缺槽](event/20261223_meow_palm/docs/ART_TRIAL.md)。07、08 已試跑練武場，08 驗證 143 項通過、13 提醒、0 不合格。待三個模型、手機效能、視覺確認及 Claude 接線。
+
 ## 2026-12-23｜喵來神掌機台試作 07
 
 ④ Codex 延續 881ac81 及 event-workflow，在 SRC008 交 17 個獨立元件、無字主圖與重製立體字標，見[交接](event/20261223_meow_palm/docs/ART_NEXT.md)。臨時套入四語，intake 81 項通過。未改遊戲程式，待美術確認與短螢幕實機驗收。

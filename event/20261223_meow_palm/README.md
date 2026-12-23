@@ -11,3 +11,4 @@
 
 - [第 06 批美術歸檔與試播](docs/ART_HANDOFF.md)
 - [美術 07 試套與交接](docs/ART_NEXT.md)
+- [第 07、08 批隔離試接及未交槽位](docs/ART_TRIAL.md)

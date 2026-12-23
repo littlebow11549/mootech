@@ -7194,6 +7194,20 @@
       "path": "source/images/meow_palm_SRC008_controls",
       "purpose": "第 07 批機台元件、無字主圖、新版立體肉球字標與四語試套",
       "files": 43
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC009_arcade",
+      "purpose": "機台金屬件、音效開關、選關圖、招式、紋章、四語試套與介面對照",
+      "files": 58
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC010_fit",
+      "purpose": "練武場與老鼠座標試接副本、三視角及檢查結果",
+      "files": 7
     }
   ],
   "cleanup": {

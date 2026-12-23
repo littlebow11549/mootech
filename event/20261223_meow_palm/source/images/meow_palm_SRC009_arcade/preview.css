@@ -1,0 +1,40 @@
+/* 僅供試套。保留遊戲原有事件及按鈕操作區。 */
+.mp-arrow{z-index:2;filter:drop-shadow(0 3px 4px #10091ebd)}
+.mp-plate{z-index:1;color:#fff8dd;text-shadow:0 2px 2px #000}
+.mp-marquee h2{padding-top:18px;font-size:clamp(24px,7.8vw,32px);letter-spacing:.035em;font-weight:1000;color:#ffe37e;text-shadow:0 2px #b94d00,0 4px #8b1604,0 6px #360905,0 8px 4px #0008}
+.mp-start{padding-bottom:18px;text-shadow:0 2px 2px #75060a,0 1px 5px #4b0000}
+.mp-start small{color:#fff1bd;font-size:14px}
+.mp-notice{width:80%;font-size:13px;font-weight:650;text-shadow:0 1px 4px #000;line-height:1.3;min-height:40px}
+.mp-plus{background:linear-gradient(#ff4a32,#ce0011 58%,#84000b);border:2px solid #ffe1a1;box-shadow:inset 0 2px 2px #ffaca2,0 2px 3px #040814}
+.mp-slot span{max-width:56%;font-weight:900;text-shadow:0 1px 6px #e56d27;font-size:17px}
+.mp-thumb[aria-pressed=true]{box-shadow:0 0 8px #ffad23}
+.mp-thumb[aria-pressed=true] span{background:linear-gradient(#fff49a,#ffb728)}
+@media(max-height:740px){
+.mp-start{padding-bottom:13px}.mp-start small{font-size:12px}
+.mp-marquee h2{padding-top:7px;font-size:22px}
+}
+@media(max-height:650px){
+#coinScreen .mp-machine{height:136px;width:234px}
+#coinScreen .mp-slot{bottom:48px}
+#coinScreen .mp-coin{width:60px;height:60px;margin-left:-30px}
+#coinScreen .mp-slot span{font-size:14px}
+#selectScreen .mp-thumbs{padding-block:4px}
+#selectScreen .mp-start{width:108px;height:108px}
+#selectScreen .mp-start b{font-size:20px}
+#selectScreen .mp-notice{font-size:12px}
+.mp-deck{padding-top:8px;padding-bottom:8px}
+}
+.mp-stage .mp-soundslot #btnSound {--ev-control-tint:none;--ev-control-size:36px}
+.mp-stage .mp-soundslot #btnSound[aria-pressed=false]::before{background-image:url("./sound/off.webp")}
+.mp-stage .mp-soundslot #btnSound:active::before{scale:.9}
+.mp-stage .mp-soundslot #btnSound::before{background-image:url("./sound/on.webp");filter:drop-shadow(0 2px 2px #070510bd)}
+.mp-stage .mp-deck {padding-top:20px;padding-bottom:calc(17px + env(safe-area-inset-bottom,0px))}
+.mp-deck #coinNotice,.mp-deck #selectNotice{width:76%;line-height:1.24;min-height:38px;text-align:center;white-space:pre-line;text-wrap:balance;font-size:13px;color:#fffaf0;margin-bottom:1px;text-shadow:0 1px 3px #020412}
+.mp-deck #coinNotice{display:block;color:#ffdb6d;font-weight:900;letter-spacing:.035em}
+.mp-deck #coinNotice::first-line{color:white;font-weight:650;letter-spacing:0}
+@media(max-width:365px){.mp-deck #coinNotice,.mp-deck #selectNotice{font-size:12px}}
+@media(max-height:650px){
+.mp-stage .mp-deck{padding-top:15px;padding-bottom:calc(13px + env(safe-area-inset-bottom,0px))}
+.mp-deck #coinNotice,.mp-deck #selectNotice{font-size:12px;min-height:34px}
+}
+@media(max-height:650px){#coinScreen #keyart{background-position:50% 25%!important}}
