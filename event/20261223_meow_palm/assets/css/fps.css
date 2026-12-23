@@ -1,0 +1,44 @@
+/* SRC028 keeps the rim, plate, controls and input bounds from the original HUD. */
+body[data-fps] {
+  --gold-art:url("../../source/effects/meow_palm_SRC028_fps/Flurry-Gold.webp");
+}
+.mp-gold-dial { display:none; }
+body[data-fps] [data-art="skill-flurry"] {position:relative}
+body[data-fps] [data-art="skill-flurry"]::after,
+body[data-fps] #hud[data-court] #hudBottom .mp-gold-dial {
+  content:"";
+  visibility:visible!important;
+  position:absolute;
+  display:block;
+  inset:8%;
+  pointer-events:none;
+  border-radius:50%;
+  background:#100702 var(--gold-art) 50% 12% / 108% 108% no-repeat;
+  box-shadow:inset 0 0 4px #ff9e0977;
+}
+body[data-fps] #hud[data-court] #hudBottom .mp-gold-dial {
+  inset:6.55% auto auto 68.25%;
+  width:20.05%;
+  height:53%;
+}
+body[data-fps] #hud #skills button[data-skill="flurry"]:disabled::after {background:none}
+body[data-fps] #hud #skills button[data-skill="flurry"]:enabled::after {box-shadow:0 0 9px #ffc530,inset 0 0 8px #ffce26}
+body[data-fps] #hud #skills button[data-skill="flurry"]:disabled i {filter:none}
+body[data-fps] #hud[data-court] #skills button:is([data-skill="wave"],[data-skill="beam"]) small {
+  position:absolute;
+  display:grid;
+  place-items:center;
+  inset:76.7% auto auto 48%;
+  width:25%;
+  height:14.1%;
+  margin:0;
+  padding:0;
+  opacity:1;
+  border:0;
+  border-radius:2px;
+  color:#fff9ef;
+  background:linear-gradient(#24222a,#100e15 60%,#17151b);
+  font:italic 900 min(4.1cqw,2.44dvh)/1 "MP Display Latin",sans-serif;
+  text-shadow:1px 1px 1px #000;
+}
+body[data-fps] #hud[data-court] #skills button[data-skill="beam"] small {left:43.5%}

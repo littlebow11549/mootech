@@ -217,7 +217,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     if (!h) return { id: null, point: ray.ray.at(9, new THREE.Vector3()) };
     if (h.object.userData.id == null) return { id: null, blocked: true, point: h.point };
     const l = live.get(h.object.userData.id), part = h.object.userData.part;
-    return { id: l.target.id, part, point: (part === 'rat' ? l.rat : l.g).getWorldPosition(new THREE.Vector3()) };
+    return { id: l.target.id, part, rayPoint: h.point, point: (part === 'rat' ? l.rat : l.g).getWorldPosition(new THREE.Vector3()) };
   }
   const project = v => { const p = v.clone().project(camera); return { x: (p.x + 1) / 2, y: (1 - p.y) / 2, front: p.z < 1 }; };
   const idle = on => { for (const p of paws) p.root.visible = !on; };

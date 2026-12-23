@@ -1,3 +1,4 @@
+import { installFPS } from './fps.js';
 import { CONFIG as cfg } from './config.js';
 import { createLedger, createRound, locate, seenFrom, seeded } from './state.js';
 import { createSimWallet, createIntents } from './wallet.js';
@@ -23,6 +24,8 @@ const batch = query.get('trial') === '1' ? cfg.trial.latest : query.get('trial')
 const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.trial.hosts.includes(location.hostname) ? batch : null; k; k = cfg.trial[k].with) chain.push(k);
 const trial = chain.length ? chain.map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])] }), {}) : null;
 if (trial) { if (trial.names) rename('title', trial.names); if (trial.rewards && !cfg.rewards.list.length) cfg.rewards = trial.rewards; }
+
+if (trial?.fps) installFPS(cfg, rename);
 
 const ledger = createLedger(store, cfg), sim = {};
 if (dev && query.has('coins')) ledger.resetForTest(Math.max(0, parseInt(query.get('coins'), 10) || 0));
@@ -319,10 +322,19 @@ function onHit(e) {
 }
 function hitAt(x, y) {
   if (screen !== 'play' || round.freeze > 0 || (lastStrike >= 0 && round.t - lastStrike < cfg.strike.cooldown)) return null;
+  if (cfg.fps) {
+    const p = view.pick(cfg.crosshair.x, cfg.crosshair.y);
+    const claim = p.id && round.strike(p.id, p.part, seat());
+    lastStrike = round.t;
+    const flight = claim ? claim.at - round.t : cfg.strike.contact.far;
+    view.moves.shoot(p.rayPoint || p.point, flight);
+    audio.play('wave', { rate: 1.45, gain: .5 });
+    return { ...p, claimed: !!claim };
+  }
   const p = view.pick(x, y), claim = p.id && round.strike(p.id, p.part, seat()); lastStrike = round.t;
   view.strike(p.point, claim ? claim.at - round.t : 0.12); audio.play('whoosh'); return { ...p, claimed: !!claim };
 }
-function cast(id) { if (screen !== 'play') return; const r = round.skill(id, seat()); if (r) { view.cast(id, r.band, r.hits); audio.play(id, { delay: id === 'wave' ? r.skill.launch : 0 }); if (view.moves && id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); if (view.moves && id === 'wave') audio.play('whoosh', { gain: 0.76, rate: 0.79 }); hud(); } }
+function cast(id) { if (screen !== 'play') return; if (cfg.fps && id === 'wave') return hitAt(cfg.crosshair.x, cfg.crosshair.y); const r = round.skill(id, seat()); if (r) { view.cast(id, r.band, r.hits); audio.play(id, { delay: id === 'wave' ? r.skill.launch : 0 }); if (view.moves && id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); if (view.moves && id === 'wave') audio.play('whoosh', { gain: 0.76, rate: 0.79 }); hud(); } }
 {
   const el = $('view'), box = () => el.getBoundingClientRect();
   el.addEventListener('pointerdown', e => { if (['play', 'ready', 'tour'].includes(screen) && (e.isPrimary || walker.area) && e.button === 0 && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) el.setPointerCapture(e.pointerId); });
@@ -333,6 +345,11 @@ function cast(id) { if (screen !== 'play') return; const r = round.skill(id, sea
   addEventListener('keydown', e => {
     if (e.key === 'Escape') { if (screen === 'vault') vault.escape(); else if (screen === 'menu') menu.back(); else if (screen === 'tour') toSelect(); else if (screen === 'load') leaveGate(); else screen === 'paused' ? resume() : pause(); return; }
     if (!['play', 'ready', 'tour'].includes(screen) || e.ctrlKey || e.altKey || e.metaKey) return; const n = '123'.indexOf(e.key);
+    if (cfg.fps && (e.key === '1' || e.code === 'Space')) {
+      e.preventDefault();
+      if (!e.repeat) cast('wave');
+      return;
+    }
     if (walker.key(e.code, true)) { e.preventDefault(); return; }
     if (e.key === 'ArrowLeft') turner.nudge(-cfg.drag.keyStep); else if (e.key === 'ArrowRight') turner.nudge(cfg.drag.keyStep);
     else if (e.key === ' ' && e.target === el) hitAt(cfg.crosshair.x, cfg.crosshair.y); else if (n >= 0) cast(cfg.skills[n].id); else return;

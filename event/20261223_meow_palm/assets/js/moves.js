@@ -32,6 +32,10 @@ const surface16=document.createElement('canvas'),brush16=surface16.getContext('2
 surface16.className='mp-moves';surface16.hidden=true;
 surface16.setAttribute('aria-hidden','true');(document.querySelector('.mp-hits')||canvas).after(surface16);
 let move16=null,limits16=null,dirty16=false;
+function shoot(point, duration) {
+  move16 = {id:'wave', shot:true, t:0, hits:[], point:point.clone(), duration, config:{freeze:duration+.025}};
+  limits16 = null;
+}
 function resetSize16(){limits16=null;}
 function clear16(){
   move16=null;foot16.visible=false;limits16=null;
@@ -117,6 +121,12 @@ function pose16(){
   for(const p of paws)p.root.scale.setScalar(1);
   const a=move16;if(!a||calm())return;
   const t=a.t;
+  if(a.shot){
+    const hand=paws[1].root, push=smooth16(t/.064)*(1-smooth16((t-.064)/(a.duration-.04)));
+    hand.position.x-=.068*push;hand.position.y+=.113*push;hand.position.z-=.16*push;
+    hand.rotateZ(.41*push);hand.rotateX(-.22*push);
+    return;
+  }
   if(a.id==='beam'){
     // Chamber the left hind leg, rotate at the hip, extend across the body and fold back.
     const up=smooth16(t/.29),sweep=smooth16((t-.25)/.405),back=smooth16((t-.69)/.46);
@@ -290,7 +300,22 @@ function paint16(){
       c.restore();
     }
   }
-  if(a.id==='wave'){
+  if(a.shot){
+    const [tx,ty,front]=screen(a.point);
+    const [ox,oy]=screen(paws[1].root.getWorldPosition(new THREE.Vector3()));
+    const u=sat16(t/a.duration), r=W*(.117-.078*u);
+    if(front && u<1 && !calm()){
+      const x=ox+(tx-ox)*u,y=oy+(ty-oy)*u;
+      c.save();c.globalAlpha=smooth16(t/.027);
+      glow(x,y,r*1.85,accent,.85);
+      for(let k=-2;k<=2;k++){
+        const length=Math.min(u,.22+.145*Math.cos(k*1.8));
+        taper(x+k*r*.32,y-k*r*.14,(ox-tx)*length,(oy-ty)*length,r*.12,'#ff9f29aa');
+        taper(x+k*r*.32,y-k*r*.14,(ox-tx)*length*.88,(oy-ty)*length*.88,r*.042,'#fffad0');
+      }
+      mark(x,y,r,-.38+.2*u,false);c.restore();
+    }
+  }else if(a.id==='wave'){
     const release=a.config.launch,launch=smooth16((t-.09)/.155),travel=sat16((t-release)/.36);
     const origin=screen(paws[1].root.getWorldPosition(new THREE.Vector3()));
     const x=origin[0]*(1-launch)+mid*launch,y=origin[1]*(1-launch)+cy*launch;
@@ -373,5 +398,5 @@ function warm(draw){
   }
   foot16.position.set(0,-.3,-1.5);foot16.visible=true;draw();foot16.visible=false;all.forEach(g=>scene.remove(g));
 }
-return { cast, step: step16, pose: pose16, paint: paint16, split: split16, clear: clear16, resize: resetSize16, warm, get active() { return move16 && move16.id; }, get foot() { return foot16; } };
+return { shoot, cast, step: step16, pose: pose16, paint: paint16, split: split16, clear: clear16, resize: resetSize16, warm, get active() { return move16 && move16.id; }, get foot() { return foot16; } };
 }

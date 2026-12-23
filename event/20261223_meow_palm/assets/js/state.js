@@ -180,6 +180,7 @@ export function createRound(cfg, rng = Math.random, area = null) {
     strike(id, part = 'box', view = 0) {
       const target = r.targets.find(x => x.id === id);
       if (!target || target.claimed || r.over || r.freeze > 0 || (part === 'rat' && !target.rider)) return null;
+      if (cfg.strike.range && seenFrom(viewer(view), locate(target, cfg)).r > cfg.strike.range) return null;
       target.claimed = true;
       const at = r.t + contactTime(seenFrom(viewer(view), locate(target, cfg)).r);
       contacts.push({ at, target, part });
@@ -187,6 +188,7 @@ export function createRound(cfg, rng = Math.random, area = null) {
     },
     // Skills break crates only; a mouse on top jumps clear without a penalty.
     skill(id, view = 0) {
+      if (cfg.fps && id === 'wave') return null; // FPS shots always go through the reticle and strike queue.
       const k = cfg.skills.find(x => x.id === id);
       if (!k || r.over || r.freeze > 0 || r.mp < k.cost) return null;
       const at = viewer(view), edge = Math.max(...rows.flatMap(b => b.yaws)), reach = rows.at(-1).r;
