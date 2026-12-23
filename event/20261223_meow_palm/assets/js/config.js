@@ -41,6 +41,9 @@ export const CONFIG = {
   spawnNearView: { share: 0.65, within: 24 },
   // Replayable placeholder results, one after another. Official odds are undecided and must come from the server.
   draw: { testSequence: ['empty', 'bronze', 'silver', 'gold'], credit: { bronze: 1, silver: 2, gold: 3 } },
+  // Rewards for collected badges. One set is `perTier` badges of every tier; each entry: { id, sets, limit }, with its picture in
+  // art['reward-<id>'] and its name in i18n 'reward.<id>'. Items and prices are undecided, so the list is empty and the section hidden.
+  rewards: { perTier: 1, list: [] },
   // Names the rig must expose; left is this game's role, right is the node or morph name inside the GLB.
   character: {
     glb: null,
@@ -83,6 +86,14 @@ export const CONFIG = {
     'pack-p1': { fit: 'cover', box: [116, 116], file: null }, 'pack-p5': { fit: 'cover', box: [116, 116], file: null }, 'pack-p12': { fit: 'cover', box: [116, 116], file: null },
     // Loading and countdown share one frame with a title plate across its top edge.
     'gate-panel': { fit: 'slice', box: [336, 196], slice: [44, 30, 30, 30], file: null }, 'gate-title': { fit: 'slice', box: [253, 55], slice: [12, 24, 12, 24], file: null },
+    // Loaded on demand by group. Results: banner, backdrop, three counters. Draw: backdrop and the opening chest, 17 square frames of one camera.
+    'result-hero': { group: 'result', fit: 'cover', box: [390, 130], file: null }, 'result-stage': { group: 'result', fit: '100% auto', at: 'top', box: [390, 552], file: null },
+    'count-wood': { group: 'result', fit: 'contain', box: [70, 70], file: null }, 'count-gold': { group: 'result', fit: 'contain', box: [70, 70], file: null }, 'count-rat': { group: 'result', fit: '135%', box: [70, 70], file: null },
+    'draw-stage': { group: 'result', fit: '100% 94%', at: 'top', box: [390, 844], file: null }, chest: { group: 'result', frames: 17, box: [240, 240], file: null },
+    tray: { fit: '100% 100%', box: [390, 245], file: null },
+    // Badge vault: cabinet with three stands, backdrop for a trade, one picture for each reward id.
+    'vault-shelf': { group: 'vault', fit: 'cover', box: [390, 195], file: null }, 'vault-stage': { group: 'vault', fit: '100% 100%', box: [390, 665], file: null },
+    'reward-glove': { group: 'vault', fit: 'contain', box: [90, 90], file: null }, 'reward-belt': { group: 'vault', fit: 'contain', box: [90, 90], file: null },
     stick: { fit: 'contain', box: [82, 82], file: null }, 'stick-knob': { fit: 'contain', box: [38, 38], file: null },
     'stage-frame': { fit: 'slice', box: [346, 249], slice: [28, 28, 28, 28], file: null },
     nameplate: { fit: 'slice', box: [194, 40], slice: [12, 24, 12, 24], file: null },
@@ -105,10 +116,10 @@ export const CONFIG = {
     button: { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null },
     'button-quiet': { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null }
   },
-  // Archived art under review. It fills empty slots only with ?trial=11, 10, 09, 08 or 07 on these hosts, so a published page never asks
+  // Archived art under review. It fills empty slots only with ?trial=13 down to 07 on these hosts, so a published page never asks
   // for it. Once a picture is approved, export it to assets/images and name it in `file` above.
   trial: {
-    hosts: ['127.0.0.1', 'localhost'], base: '08', latest: '11',
+    hosts: ['127.0.0.1', 'localhost'], base: '08', latest: '13',
     '08': {
       from: [
         { dir: 'source/images/meow_palm_SRC009_arcade/webp/', type: 'webp', slots: ['marquee', 'deck', 'coin', 'coin-slot', 'start', 'stage-frame', 'arrow-l', 'arrow-r', 'portrait', 'skill-wave', 'skill-beam', 'skill-flurry', 'badge-bronze', 'badge-silver', 'badge-gold', 'prize-closed', 'prize-empty'] },
@@ -136,6 +147,18 @@ export const CONFIG = {
       { dir: 'source/images/meow_palm_SRC014_shop/', type: 'webp', name: 'counter', slots: ['shop-hero'] },
       { dir: 'source/images/meow_palm_SRC014_shop/', type: 'webp', cut: 'pack-', slots: ['pack-p1', 'pack-p5', 'pack-p12'] }
     ] },
+    '12': { with: '11', from: [
+      { dir: 'source/effects/meow_palm_SRC015_reveal/', type: 'webp', name: 'arena', slots: ['result-stage', 'draw-stage', 'vault-stage'] },
+      { dir: 'source/effects/meow_palm_SRC015_reveal/lids/', type: 'webp', name: 'lid{n}', slots: ['chest'] },
+      { dir: 'source/effects/meow_palm_SRC015_reveal/', type: 'webp', name: 'Crate_Wood', slots: ['count-wood'] }, { dir: 'source/effects/meow_palm_SRC015_reveal/', type: 'webp', name: 'Crate_Gold', slots: ['count-gold'] }, { dir: 'source/effects/meow_palm_SRC015_reveal/', type: 'webp', name: 'Mouse_Peek', slots: ['count-rat'] },
+      { dir: 'source/images/meow_palm_SRC013_records/', type: 'webp', name: 'champion', slots: ['result-hero'] },
+      { dir: 'source/images/meow_palm_SRC009_arcade/webp/', type: 'webp', name: 'deck', slots: ['tray'] }
+    ] },
+    // The rewards and their prices are samples for looking at the vault, not decided ones.
+    '13': { with: '12', from: [
+      { dir: 'source/effects/meow_palm_SRC016_vault/', type: 'webp', name: 'cabinet', slots: ['vault-shelf'] },
+      { dir: 'source/effects/meow_palm_SRC016_vault/', type: 'webp', cut: 'reward-', slots: ['reward-glove', 'reward-belt'] }
+    ], rewards: { perTier: 1, sample: true, list: [{ id: 'glove', sets: 1, limit: 1 }, { id: 'belt', sets: 3, limit: 1 }] } },
     '07': { from: [{ dir: 'source/images/meow_palm_SRC008_controls/png/', type: 'png', slots: ['marquee', 'deck', 'coin', 'coin-slot', 'start', 'stage-frame', 'arrow-l', 'arrow-r'] }] }
   },
   // timeoutMs: how long a download may stay silent. minMs keeps the loading screen from flashing past when the stage is already in memory.

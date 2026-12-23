@@ -1,10 +1,10 @@
 // Rules and ledger only: no DOM, no Three.js, so node can test it.
 export function createLedger(storage, cfg, now = () => Date.now()) {
   // pool holds unspent draws with the round that earned them, oldest first.
-  const fresh = coins => ({ coins, credit: 0, carry: 0, rounds: 0, drawn: 0, pool: [], badges: [], open: null, log: [] });
+  const fresh = coins => ({ coins, credit: 0, carry: 0, rounds: 0, drawn: 0, pool: [], badges: [], claims: {}, open: null, log: [] });
   let s;
   try { s = JSON.parse(storage.getItem(cfg.storageKey)); } catch (e) { s = null; }
-  if (!s || !Array.isArray(s.log)) s = fresh(cfg.wallet.startCoins);
+  if (!s || !Array.isArray(s.log)) s = fresh(cfg.wallet.startCoins); s.claims = s.claims || {};
   const save = () => { try { storage.setItem(cfg.storageKey, JSON.stringify(s)); } catch (e) { /* session only */ } };
   const find = (type, id) => s.log.find(e => e.type === type && e.id === id);
   const write = (type, id, data) => { const e = { type, id, at: now(), ...data }; s.log.push(e); if (s.log.length > cfg.history.keep) s.log.shift(); save(); return e; };
@@ -13,7 +13,7 @@ export function createLedger(storage, cfg, now = () => Date.now()) {
   if (s.open) { const id = s.open; s.open = null; write('void', id, {}); }
   save();
   return {
-    get state() { return { coins: s.coins, credit: s.credit, carry: s.carry, draws: unspent(), badges: s.badges.map(b => ({ ...b })), open: s.open }; },
+    get state() { return { coins: s.coins, credit: s.credit, carry: s.carry, draws: unspent(), badges: s.badges.map(b => ({ ...b })), claims: { ...s.claims }, open: s.open }; },
     // Every call repeats safely: the same id returns the first outcome and changes nothing.
     buy(id, packId) {
       const done = find('buy', id); if (done) return { ok: true, replay: true, ...done };
@@ -60,6 +60,16 @@ export function createLedger(storage, cfg, now = () => Date.now()) {
       const before = s.credit; b.state = 'redeemed'; s.credit += cfg.draw.credit[b.tier]; s.badges = s.badges.filter(x => x.state === 'kept');
       return { ok: true, ...write('redeem', id, { badge: badgeId, tier: b.tier, before, after: s.credit }) };
     },
+    // Trades sets of badges for a reward. The badges leave and the reward is recorded in one step, oldest badges first.
+    claim(id, rewardId) {
+      const done = find('claim', id); if (done) return { ok: true, replay: true, ...done };
+      const { perTier, list } = cfg.rewards, reward = list.find(x => x.id === rewardId), had = s.claims[rewardId] || 0;
+      if (!reward || had >= reward.limit) return { ok: false, reason: 'used' };
+      const spent = Object.keys(cfg.draw.credit).flatMap(tier => s.badges.filter(b => b.tier === tier && b.state === 'kept').slice(0, reward.sets * perTier).map(b => b.id));
+      if (spent.length < reward.sets * perTier * Object.keys(cfg.draw.credit).length) return { ok: false, reason: 'missing' };
+      s.badges = s.badges.filter(b => !spent.includes(b.id)); s.claims[rewardId] = had + 1;
+      return { ok: true, ...write('claim', id, { reward: rewardId, spent }) };
+    },
     // Read only, oldest first. source says where a record comes from: this ledger is a stand-in, so all of its records are samples. kind: 'rounds' | 'badges' | 'credit'; since/until are epoch ms, until excluded.
     history(kind, { since = -Infinity, until = Infinity, stage = '', no = '' } = {}) {
       const rounds = new Map(), won = new Map(), credit = [], text = no.trim().toUpperCase();
@@ -70,6 +80,7 @@ export function createLedger(storage, cfg, now = () => Date.now()) {
         else if (e.type === 'void' && r) r.state = 'void';
         else if (e.type === 'draw') { const p = { id: e.id, at: e.at, tier: e.badge ? e.result : null, state: e.badge ? 'kept' : 'empty', no: r && r.no, stage: r && r.stage }; if (e.badge) won.set(e.badge, p); if (r) r.prizes.push(p); }
         else if (e.type === 'redeem' && won.has(e.badge)) Object.assign(won.get(e.badge), { state: 'redeemed', credit: e.after - e.before, redeemedAt: e.at, receipt: e.id });
+        else if (e.type === 'claim') for (const b of e.spent) if (won.has(b)) Object.assign(won.get(b), { state: 'claimed', reward: e.reward, claimedAt: e.at, receipt: e.id });
         if (e.type === 'coin' || e.type === 'open' || e.type === 'redeem') credit.push({ id: e.id, type: e.type, at: e.at, before: e.before, after: e.after, tier: e.tier, no: e.no || (won.get(e.badge) || {}).no, stage: e.stage || (won.get(e.badge) || {}).stage });
       }
       const all = kind === 'rounds' ? [...rounds.values()] : kind === 'badges' ? [...won.values()] : credit;

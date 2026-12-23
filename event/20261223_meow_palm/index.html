@@ -92,15 +92,6 @@
 
   <nav id="nav" class="mp-nav" data-art="nav" data-i18n-aria="nav.label"></nav>
 
-  <section id="confirm" class="mp-sheet" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden><div class="mp-panel" data-art="panel">
-    <h2 id="confirmTitle" data-i18n="collection.confirm"></h2>
-    <div class="mp-prize"><i id="confirmArt"></i></div>
-    <p id="confirmText"></p><p data-i18n="collection.once"></p>
-    <p id="confirmNotice" class="mp-notice" role="status"></p>
-    <button id="confirmYes" data-art="button" class="mp-main" type="button" data-i18n="common.confirm"></button>
-    <button id="confirmNo" data-art="button-quiet" class="mp-main is-quiet" type="button" data-i18n="common.cancel"></button>
-  </div></section>
-
   <section id="paused" class="mp-sheet" hidden><div class="mp-panel" data-art="panel">
     <h2 data-i18n="pause.title"></h2>
     <p id="pauseNotice" role="status"></p>
@@ -108,31 +99,41 @@
     <p class="mp-soundrow"><span data-i18n="sound.label"></span><span id="soundPause" class="mp-soundslot"></span></p>
   </div></section>
 
-  <section id="draw" class="mp-sheet" hidden><div class="mp-panel" data-art="panel">
-    <h2 data-i18n="draw.title"></h2>
-    <p data-i18n="draw.test"></p>
+  <section id="draw" class="mp-scene" data-show="wait" hidden>
+    <i class="mp-backdrop" data-art="draw-stage" aria-hidden="true"></i>
+    <canvas id="drawFilm" class="mp-drawfilm" aria-hidden="true"></canvas>
+    <header class="mp-drawhead"><h2 data-i18n="draw.title"></h2><p id="drawLeft"></p></header>
     <div id="prize" class="mp-prize" data-result="closed"><i data-art="prize-closed"></i></div>
-    <p id="drawNotice" class="mp-notice" role="status"></p>
-    <button id="drawMain" data-art="button" class="mp-main" type="button"></button>
-    <button id="drawKeep" class="mp-link" type="button" hidden data-i18n="draw.keep"></button>
-    <p id="drawLeft"></p>
-  </div></section>
-
-  <section id="result" class="mp-sheet" hidden><div class="mp-panel" data-art="panel">
-    <h2 data-i18n="result.title"></h2>
-    <div class="mp-final" id="finalScore">0</div>
-    <dl class="mp-lines">
-      <div><dt data-i18n="result.wood"></dt><dd id="rWood">0</dd></div>
-      <div><dt data-i18n="result.gold"></dt><dd id="rGold">0</dd></div>
-      <div><dt data-i18n="result.rat"></dt><dd id="rRat">0</dd></div>
-      <div><dt data-i18n="result.draws"></dt><dd id="rDraws">–</dd></div>
+    <footer class="mp-tray" data-art="tray">
+      <p id="drawNotice" class="mp-drawnote" role="status"></p>
+      <button id="drawSkip" data-art="button-quiet" class="mp-main is-quiet" type="button" hidden data-i18n="draw.skip"></button>
+      <div class="mp-acts"><button id="drawMain" data-art="button" class="mp-main" type="button"></button><button id="drawKeep" data-art="button-quiet" class="mp-main is-quiet" type="button" hidden data-i18n="draw.keep"></button></div>
+      <small data-i18n="draw.test"></small>
+    </footer>
+  </section>
+  <section id="vault" class="mp-scene mp-vault" aria-labelledby="vaultTitle" hidden>
+    <header class="mp-vaulthead"><h2 id="vaultTitle" tabindex="-1" data-i18n="vault.title"></h2><span class="mp-chip is-credit" data-art="chip">CREDIT<b id="vaultCredit">00</b></span></header>
+    <div class="mp-vaultmid"><i id="vaultStage" class="mp-backdrop" data-art="vault-stage" aria-hidden="true" hidden></i><div id="vaultBody" class="mp-vaultbody"></div></div>
+    <footer class="mp-tray" data-art="tray"><small id="vaultNote"></small><div id="vaultActs" class="mp-acts"></div></footer>
+  </section>
+  <section id="result" class="mp-scene" hidden>
+    <i class="mp-backdrop" data-art="result-stage" aria-hidden="true"></i>
+    <header class="mp-resulthead" data-art="result-hero"><h2 data-i18n="result.title"></h2><div class="mp-final" id="finalScore">0</div></header>
+    <dl class="mp-tally">
+      <div class="is-count"><dt><i data-art="count-wood" aria-hidden="true"></i><span data-i18n="result.wood"></span></dt><dd id="rWood">0</dd></div>
+      <div class="is-count"><dt><i data-art="count-gold" aria-hidden="true"></i><span data-i18n="result.gold"></span></dt><dd id="rGold">0</dd></div>
+      <div class="is-count"><dt><i data-art="count-rat" aria-hidden="true"></i><span data-i18n="result.rat"></span></dt><dd id="rRat">0</dd></div>
+      <div class="is-draws"><dt data-i18n="result.draws"></dt><dd id="rDraws">–</dd></div>
       <div><dt data-i18n="result.carry"></dt><dd id="rCarry">–</dd></div>
     </dl>
-    <p id="resultNotice" class="mp-notice" role="status"></p>
-    <button id="toDraw" data-art="button" class="mp-main" type="button" hidden></button>
-    <button id="again" data-art="button" class="mp-main" type="button" disabled></button>
-    <button id="toHome" class="mp-link" type="button" data-i18n="nav.toHome"></button>
-  </div></section>
+    <footer class="mp-tray" data-art="tray">
+      <p id="resultRatio" class="mp-ratio"></p>
+      <p id="resultNotice" role="status"></p>
+      <button id="toDraw" data-art="button" class="mp-main" type="button" hidden></button>
+      <button id="again" data-art="button" class="mp-main" type="button" disabled></button>
+      <button id="toHome" class="mp-link" type="button" data-i18n="nav.toHome"></button>
+    </footer>
+  </section>
 </main>
 <script src="../shared/records/pager.js"></script>
 <script type="module" src="assets/js/app.js"></script>

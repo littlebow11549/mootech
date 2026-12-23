@@ -28,6 +28,10 @@
   --ev-fill-hexwell: linear-gradient(#020817, #0b1628); --ev-fill-hexbar: linear-gradient(#c7ffff, #10ecff, #008fd6); --ev-color-count: #ffca23; --ev-color-gate: #030a1ca8;
   /* Coin shop, taken from its archived style sheet (meow_palm_SRC014_shop). */
   --ev-color-shop: #08152d; --ev-color-purse: #182d53; --ev-color-offer: #040d24; --ev-line-offer: #b49157; --ev-line-shop: #df9341; --ev-line-purse: #3e5479; --ev-color-good: #95ffcc; --ev-color-bad: #ffa48c;
+  /* Results, draw and badge vault, taken from their archived style sheets (meow_palm_SRC015_reveal, meow_palm_SRC016_vault). */
+  --ev-color-scene: #050d22; --ev-fill-scene: radial-gradient(ellipse at 50% 60%, #24447b, #07142e 60%, #050d22); --ev-color-note: #ffdf91; --ev-fill-resultfade: linear-gradient(#06112b00 27%, #050f25 59%);
+  --ev-color-tally: #091a38ed; --ev-fill-tally: linear-gradient(100deg, #102444, #07162fe8); --ev-line-tally: #385681; --ev-color-draws: #532029; --ev-color-times: #89a0ba;
+  --ev-color-vaulthead: #07152de8; --ev-fill-vault: linear-gradient(#172c53, #061328 60%); --ev-fill-dim: linear-gradient(#030b21aa, #07122b77 52%, #050d21ef 88%); --ev-color-tier-gold: #ffdda0; --ev-color-tier-silver: #bce8ff; --ev-color-tier-bronze: #ffb487;
   --ev-line-card: #61749a; --ev-line-gold: #f1bb61; --ev-line-chip: #d3bc97; --ev-line-nav: #b8b5bd;
   --ev-3d-lobby: #1c3a86; --ev-3d-pad: #ee8f97; --ev-3d-mouth: #7c2430;
   --ev-3d-dark: #1d1a1a; --ev-3d-wood: #c0803f; --ev-3d-wood-dark: #8a5626; --ev-3d-gold: #ffc22e; --ev-3d-gold-dark: #b87a08;

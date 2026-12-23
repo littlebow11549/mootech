@@ -127,3 +127,22 @@ test('simulated output per round (information for reward tuning)', () => {
     console.log(`${label}: average score ${(sum / n).toFixed(1)}, draws per CREDIT ${(sum / n / 10).toFixed(1)}`);
   }
 });
+
+const sets = { ...cfg, rewards: { perTier: 1, list: [{ id: 'one', sets: 1, limit: 1 }, { id: 'two', sets: 2, limit: 2 }] } };
+function stocked(n, s = mem()) { const l = createLedger(s, sets); l.buy('b', 'p5'); l.insertCoin('c'); l.openRound('r', 'gym'); l.settle('r', n * 10); for (let i = 0; i < n; i++) l.draw('d' + i); return l; }
+test('a reward takes whole sets once, oldest first, and the badges stay on record', () => {
+  const l = stocked(8), before = l.state.credit; assert.equal(l.state.badges.length, 6);
+  const got = l.claim('k1', 'one'); assert.deepEqual([got.ok, [...got.spent].sort()], [true, ['d1', 'd2', 'd3']]); assert.equal(l.claim('k1', 'one').replay, true);
+  assert.equal(l.claim('k2', 'one').reason, 'used'); assert.equal(l.claim('k3', 'two').reason, 'missing'); assert.equal(l.claim('k4', 'nothing').reason, 'used');
+  assert.deepEqual([l.state.badges.length, l.state.credit, l.state.claims], [3, before, { one: 1 }]); assert.equal(l.redeem('x', 'd3').reason, 'used');
+  assert.deepEqual(l.history('badges').list.map(x => [x.state, x.reward]), [['claimed', 'one'], ['claimed', 'one'], ['claimed', 'one'], ['kept', undefined], ['kept', undefined], ['kept', undefined]]);
+});
+test('a claim whose reply was lost is asked again under the same id; no rewards are offered by default', async () => {
+  const l = stocked(4), sim = { delay: 0, fail: 'lost', once: true }, ask = createIntents(createSimWallet(l, sets, sim), () => String(++stockId), 1000);
+  assert.equal((await ask('claim', 'one')).reason, 'network'); const again = await ask('claim', 'one'); assert.deepEqual([again.ok, again.replay], [true, true]);
+  assert.equal(l.log.filter(e => e.type === 'claim').length, 1); assert.equal(cfg.rewards.list.length, 0);
+});
+test('a ledger saved before rewards existed still opens', () => {
+  const s = mem(), l = stocked(4, s), old = JSON.parse(s.getItem(cfg.storageKey)); delete old.claims; s.setItem(cfg.storageKey, JSON.stringify(old)); assert.deepEqual(createLedger(s, sets).state.claims, {}); assert.equal(createLedger(s, sets).claim('k', 'one').ok, true); assert.ok(l);
+});
+let stockId = 0;

@@ -16,9 +16,9 @@ input, select { font: inherit; color: inherit; }
 .mp-top, .mp-time, .mp-main, .mp-small, .mp-emblem, .mp-coinface { border: 1px solid transparent; }
 
 /* --- lettering: the slanted display face for titles, buttons and big numbers; under 19 px the upright text face stays readable */
-:is(.mp-marquee h1, .mp-marquee h2, .mp-panel h2, .mp-page h3, .mp-main, .mp-small, .mp-kinds button, .mp-slot, .mp-plate, .mp-start, .mp-stats b, .mp-row em, .mp-amount b, .mp-chip, .mp-final, .mp-score b, .mp-time, .mp-combo b, .mp-pop) { font-family: var(--ev-font-display); font-style: italic; font-weight: 900; }
-:is(.mp-main, .mp-small, .mp-kinds [aria-pressed=true], .mp-start, .mp-plus):not(.is-quiet) { text-shadow: var(--ev-red-rim); }
-:is(.mp-slot span, .mp-stats b, .mp-final, .mp-row em, .mp-amount b) { color: transparent; background: var(--ev-fill-sun) text; filter: var(--ev-gold-rim); }
+:is(.mp-marquee h1, .mp-marquee h2, .mp-panel h2, .mp-scene :is(h2, h3), .mp-gain, .mp-drawnote, .mp-page h3, .mp-main, .mp-small, .mp-kinds button, .mp-slot, .mp-plate, .mp-start, .mp-stats b, .mp-row em, .mp-amount b, .mp-chip, .mp-final, .mp-score b, .mp-time, .mp-combo b, .mp-pop) { font-family: var(--ev-font-display); font-style: italic; font-weight: 900; }
+:is(.mp-main, .mp-small, .mp-kinds [aria-pressed=true], .mp-start, .mp-plus):not(.is-quiet, [data-art=button-quiet]) { text-shadow: var(--ev-red-rim); }
+:is(.mp-slot span, .mp-stats b, .mp-final, .mp-scene :is(h2, h3), .mp-gain, .mp-row em, .mp-amount b) { color: transparent; background: var(--ev-fill-sun) text; filter: var(--ev-gold-rim); }
 .mp-slot span, .mp-stats b, .mp-row em, .mp-final { padding-inline: .12em; }
 
 /* --- in play. Rects below are the art masks: bar 8-66 px from the top, deck 156 px at the bottom. */
@@ -170,10 +170,10 @@ button.mp-chip { cursor: pointer; }
 /* --- sheets */
 [data-tier=bronze], [data-result=bronze] { --tier: #b8763c; } [data-tier=silver], [data-result=silver] { --tier: #b7c0cc; } [data-tier=gold], [data-result=gold] { --tier: var(--ev-color-gold); }
 .mp-prize { height: 148px; display: grid; place-items: center; }
-.mp-prize i { width: 116px; height: 116px; } .mp-prize[data-result=closed] i, .mp-prize[data-result=empty] i { border-radius: 12px; background: var(--ev-3d-wood); border: 10px solid var(--ev-3d-wood-dark); } .mp-prize[data-result=empty] i { background: var(--ev-color-ink); }
+.mp-prize i { width: 116px; height: 116px; border-radius: 50%; background: var(--tier); } .mp-prize[data-result=closed] i, .mp-prize[data-result=empty] i { border-radius: 12px; background: var(--ev-3d-wood); border: 10px solid var(--ev-3d-wood-dark); } .mp-prize[data-result=empty] i { background: var(--ev-color-ink); }
 .mp-prize[data-result=bronze] i { box-shadow: 0 0 0 4px #fff, 0 0 0 9px var(--tier); } .mp-prize[data-result=silver] i { box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--tier), 0 0 0 12px #fff, 0 0 0 16px var(--tier); } .mp-prize[data-result=gold] i { width: 100px; height: 100px; box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--tier), 0 0 0 12px #fff, 0 0 0 16px var(--tier), 0 0 0 20px #fff, 0 0 0 24px var(--tier); }
 .mp-prize.is-open i { animation: mp-open .45s cubic-bezier(.2, 1.4, .4, 1); } @keyframes mp-open { from { transform: scale(.4); } }
-.mp-main.is-quiet, #toDraw:not([hidden]) + #again { background: linear-gradient(#fffaf0, #f3cfa0); color: var(--ev-color-main-deep); text-shadow: 0 1px 0 #fff; } .mp-panel .mp-main + .mp-main { margin-top: 8px; }
+.mp-main.is-quiet, .mp-small[data-art=button-quiet], #toDraw:not([hidden]) + #again { background: linear-gradient(#fffaf0, #f3cfa0); color: var(--ev-color-main-deep); text-shadow: 0 1px 0 #fff; } .mp-panel .mp-main + .mp-main { margin-top: 8px; }
 .mp-sheet { position: absolute; inset: 0; display: grid; align-items: center; padding: 16px 20px; background: #05070dcc; }
 .mp-panel { max-height: 100%; overflow: auto; padding: 20px; border: 2px solid var(--ev-line-gold); border-radius: 18px; background: var(--ev-fill-panel); color: var(--ev-color-panel-ink); text-align: center; }
 .mp-panel h2 { color: var(--ev-color-main); margin-bottom: 8px; font-size: 27px; line-height: 1.2; text-wrap: balance; } .mp-panel p { text-wrap: balance; font-size: 16px; line-height: 1.5; color: var(--ev-color-panel-muted); }
@@ -231,6 +231,59 @@ body .mp-soundslot #btnSound { width: 44px; height: 44px; flex-basis: 44px; curs
 #shopFoot { gap: 8px; } #shopFoot small { font-size: 14px; font-weight: 700; color: #e0eeff; } #shopActs { display: flex; justify-content: center; gap: 10px; width: 100%; min-height: 54px; padding: 0 9%; } #shopActs .mp-main { flex: 1; width: auto; max-width: 62%; padding-inline: 8px; font-size: 19px; }
 @media (min-height: 760px) { [data-look=shop] #menuBody { gap: 20px; } }
 @media (max-height: 680px) { [data-look=shop] #menuBody { gap: 9px; } .mp-receipt .mp-packart { width: 30%; } }
+
+/* --- results, draw and badge vault: full screens on a stage picture with the cabinet tray below. Percentages follow the archived
+   sheets (meow_palm_SRC015_reveal, meow_palm_SRC016_vault); the canvases place the chest and its light by the same ones. */
+.mp-scene { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden auto; background: var(--ev-color-scene); text-align: center; isolation: isolate; }
+.mp-scene :is(h2, h3) { margin: 0; padding: 2px .2em; line-height: 1.25; text-wrap: balance; } .mp-scene h2 { font-size: clamp(22px, 7vw, 32px); } .mp-scene h2:focus { outline: none; }
+.mp-backdrop { position: absolute; inset: 0; z-index: -2; background: var(--ev-fill-scene); }
+.mp-tray { flex: none; width: 100%; padding: 22px 10% max(18px, env(safe-area-inset-bottom)); display: grid; justify-items: center; align-content: center; gap: 7px; background: var(--ev-fill-leather); border-top: 3px solid var(--ev-line-gold); }
+.mp-tray small, .mp-ratio { font-size: 14px; line-height: 1.4; text-wrap: balance; color: var(--ev-color-muted); } .mp-tray .mp-main { font-size: clamp(17px, 4.9vw, 20px); padding-inline: 8px; }
+.mp-acts { width: 100%; display: flex; justify-content: center; gap: 8px; min-height: 52px; }
+
+/* The film sits between the backdrop and the words. Before it is ready nothing stands there; without it the plain prize does. */
+.mp-drawfilm { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; } #draw:not([data-show=film]) .mp-drawfilm { visibility: hidden; } #draw:not([data-show=plain]) .mp-prize { visibility: hidden; }
+.mp-drawhead { padding: 7% 18% 0; } .mp-drawhead p { margin-top: 10px; font-size: 16px; font-weight: 800; text-shadow: 0 1px 4px #000; }
+#draw .mp-prize { flex: 1; height: auto; min-height: 148px; } #draw .mp-tray { min-height: 29%; }
+.mp-drawnote { min-height: 1.35em; font-size: clamp(18px, 5.1vw, 23px); line-height: 1.28; text-wrap: balance; color: var(--ev-color-note); text-shadow: var(--ev-red-rim); }
+#drawKeep { flex: 0 0 33%; } #drawSkip { width: 64%; } #draw.is-rolling .mp-acts { display: none; }
+
+.mp-resulthead { flex: none; aspect-ratio: 3; max-height: 21vh; width: 100%; padding-right: 48%; display: grid; align-content: center; justify-items: center; border-bottom: 2px solid var(--ev-line-shop); }
+#result h2 { font-size: clamp(19px, 5.4vw, 25px); } #result .mp-final { font-size: clamp(46px, 14vw, 68px); line-height: 1.05; }
+#result::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ev-fill-resultfade); }
+.mp-tally { flex: 1; width: 84%; margin: 10px auto; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+.mp-tally div { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 4%; border-bottom: 1px solid var(--ev-line-tally); background: var(--ev-color-tally); }
+.mp-tally dt { display: flex; align-items: center; gap: 10px; font-size: 16px; line-height: 1.3; text-align: left; } .mp-tally dd { margin: 0; font-size: 22px; font-variant-numeric: tabular-nums; color: var(--ev-color-note); }
+.mp-tally .is-count { padding-left: 2%; border: 0; border-radius: 10px; background: var(--ev-fill-tally); } .mp-tally i { flex: none; width: clamp(40px, 8.2vh, 74px); aspect-ratio: 1; border: 1px solid transparent; filter: drop-shadow(0 4px 3px #0006); }
+.mp-tally i:is([data-art=count-wood], [data-art=count-gold], [data-art=count-rat]) { border-radius: 10px; background: var(--ev-3d-wood); } .mp-tally i[data-art=count-gold] { background: var(--ev-3d-gold); } .mp-tally i[data-art=count-rat] { border-radius: 50%; background: var(--ev-3d-rat); }
+.mp-tally .is-count dd { font: italic 900 27px/1 var(--ev-font-display); color: #fff; } .mp-tally .is-count dd::before { content: "×"; margin-right: 5px; font: 700 16px/1 var(--ev-font-text); color: var(--ev-color-times); }
+.mp-tally .is-draws { margin-top: 6px; border-block: 1px solid var(--ev-line-shop); background: var(--ev-color-draws); } .mp-tally .is-draws :is(dt, dd) { color: var(--ev-color-note); } .mp-tally .is-draws dd { font-size: 32px; line-height: 1.1; }
+.mp-ratio { color: var(--ev-color-note); font-weight: 700; } #resultNotice { font-size: 15px; line-height: 1.4; text-wrap: balance; } #resultNotice:empty { display: none; }
+#result .mp-tray { padding-bottom: max(26px, env(safe-area-inset-bottom)); } #result .mp-link { min-height: 44px; padding-block: 2px; margin-bottom: -4px; }
+/* Both buttons keep their room while the score is still counting. */
+#result:has(#again:disabled) .mp-tray #toDraw[hidden] { display: block !important; visibility: hidden; } #result:has(#again:disabled) #again { visibility: hidden; }
+#result:has(#again:disabled) .mp-tray #toHome[hidden] { display: block !important; visibility: hidden; }
+
+.mp-vaulthead { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 12px 5%; background: var(--ev-color-vaulthead); border-bottom: 1px solid var(--ev-line-offer); } .mp-scene .mp-vaulthead h2 { font-size: clamp(20px, 6vw, 27px); white-space: nowrap; }
+.mp-vault { background: var(--ev-fill-vault); } .mp-vaultmid { position: relative; flex: 1; min-height: 0; display: flex; isolation: isolate; } .mp-vaultbody { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ev-line-gold) transparent; } .mp-vaultbody > * { flex-shrink: 0; } .mp-vault .mp-tray { padding-block: 18px max(14px, env(safe-area-inset-bottom)); }
+.mp-shelf { position: relative; flex: none; display: flex; width: min(100%, 60vh); margin: 12px auto 0; padding: 0 1%; } .mp-shelfpic { position: absolute; inset: 0 0 auto; aspect-ratio: 2; border-block: 3px solid var(--ev-line-gold); background: var(--ev-fill-well); }
+.mp-tierpick { position: relative; flex: 1; min-width: 0; padding: 0 2px; border: 0; background: none; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+.mp-tierpick .mp-emblem { width: 83%; height: auto; aspect-ratio: 1; margin-top: 25%; filter: drop-shadow(0 6px 4px #000b); } .mp-tierpick strong { margin-top: 50%; font-size: clamp(13px, 3.7vw, 16px); line-height: 1.3; color: var(--ev-color-tier-gold); }
+.mp-tierpick[data-tier=silver] strong { color: var(--ev-color-tier-silver); } .mp-tierpick[data-tier=bronze] strong { color: var(--ev-color-tier-bronze); }
+.mp-tierpick > b { width: 94%; min-height: 44px; margin-top: 6px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 12px; background: var(--ev-fill-red); font-size: 15px; font-weight: 800; text-shadow: var(--ev-red-rim); }
+.mp-tierpick:disabled { cursor: default; } .mp-tierpick:disabled :is(.mp-emblem, b) { filter: saturate(.2) brightness(.54); } .mp-tierpick:active:not(:disabled) { scale: .97; }
+.mp-vault .mp-message { padding: 10px 5px; font-size: 15px; color: var(--ev-color-muted); }
+.mp-rewards { flex: 1; margin: 0 4%; padding: 10px 0 14px; display: flex; flex-direction: column; justify-content: center; gap: 8px; border-top: 1px solid var(--ev-line-purse); } .mp-rewards h3 { font-size: 23px; } .mp-rewards > p { font-size: 14px; color: var(--ev-color-muted); }
+.mp-reward { display: flex; align-items: center; gap: 10px; padding: 7px 9px; border: 1px solid var(--ev-line-purse); border-radius: 13px; background: var(--ev-color-tally); text-align: left; } .mp-reward .mp-emblem { width: 76px; height: 76px; } .mp-reward > div { flex: 1; min-width: 0; line-height: 1.3; }
+.mp-reward small { display: block; margin-top: 3px; font-size: 14px; font-weight: 700; color: var(--ev-color-note); } .mp-reward meter { display: block; width: 100%; height: 14px; } .mp-reward meter::-webkit-meter-bar { border: 0; background: var(--ev-color-ink); } .mp-reward meter::-webkit-meter-optimum-value { background: var(--ev-fill-sun); }
+.mp-reward .mp-small:disabled { filter: saturate(.35) brightness(.9); } .mp-reward .mp-small { width: 31%; min-width: 0; padding-inline: 4px; font-size: 16px; line-height: 1.2; }
+.mp-trade { position: relative; flex: 1; min-height: 330px; padding: 12px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; } .mp-trade:not([data-mode=show], [data-mode=done])::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ev-fill-dim); }
+.mp-trade h3 { max-width: 88%; font-size: clamp(20px, 5.9vw, 26px); } .mp-trade > .mp-emblem { width: min(44%, 23vh); height: auto; aspect-ratio: 1; } .mp-take { width: 94%; display: flex; justify-content: center; } .mp-take div { width: 33%; display: grid; justify-items: center; gap: 5px; font-size: 14px; text-shadow: 0 2px 3px #000; } .mp-take .mp-emblem { width: min(90%, 14vh); height: auto; aspect-ratio: 1; }
+.mp-down { width: 16px; height: 12px; background: var(--ev-color-gold); clip-path: polygon(0 0, 100% 0, 50% 100%); } .mp-gain { font-size: clamp(25px, 7vw, 34px); line-height: 1.25; padding-inline: .15em; } .mp-change { font-size: 21px; font-variant-numeric: tabular-nums; } .mp-trade p { max-width: 88%; font-size: 16px; line-height: 1.45; text-wrap: balance; text-shadow: 0 1px 4px #000; }
+.mp-film { position: absolute; inset: 0; display: grid; place-items: center; } .mp-film canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .mp-film .mp-emblem { width: min(44%, 23vh); height: auto; aspect-ratio: 1; } .mp-award { position: absolute; bottom: 6%; width: 97%; display: grid; justify-items: center; } .mp-award p { font-size: 18px; font-weight: 800; }
+@media (max-height: 765px) { .mp-vaulthead { padding-block: 6px; } .mp-shelf { width: min(100%, 55vh); margin-top: 5px; } .mp-vault .mp-message { padding: 4px; } .mp-rewards { padding: 5px 0; gap: 4px; } .mp-rewards h3 { font-size: 20px; } .mp-reward { padding: 5px; } .mp-reward .mp-emblem { width: 60px; height: 60px; } .mp-tierpick > b { margin-top: 2px; } .mp-trade { gap: 7px; } .mp-vault .mp-tray { padding-block: 13px 9px; } }
+@media (max-height: 745px) { .mp-scene .mp-main { min-height: 46px; } .mp-acts { min-height: 46px; } .mp-tally { gap: 3px; margin-block: 6px; } .mp-tally div { padding-block: 3px; } .mp-tally i { width: 6.2vh; } .mp-tally dt { font-size: 15px; } .mp-tally .is-count dd { font-size: 21px; } .mp-tally .is-draws { margin-top: 2px; } .mp-tally .is-draws dd { font-size: 26px; } .mp-tray { padding-block: 14px 8px; gap: 4px; } #result .mp-tray { padding-bottom: 18px; } }
+@keyframes mp-stored { 0% { filter: brightness(1.8) drop-shadow(0 0 18px var(--ev-color-note)); transform: translateY(-18px); } 60% { transform: translateY(3px); } } body:not(.is-calm) .is-new .mp-emblem { animation: mp-stored .58s ease-out; }
 
 /* --- loading, failed load and countdown. The countdown lets drags and the pause button through. */
 .mp-gate { position: absolute; inset: 0; display: grid; place-items: center; background: var(--ev-color-shop); overflow: hidden; } .mp-gate[data-mode=ready] { background: var(--ev-color-gate); pointer-events: none; }
