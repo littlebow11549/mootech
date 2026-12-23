@@ -8,3 +8,5 @@
 - 素材編號與用途：[docs/ASSETS.md](docs/ASSETS.md)；音效來源：[docs/SOUND_SOURCES.md](docs/SOUND_SOURCES.md)
 
 換素材只改 `assets/js/config.js`：`stages`、`props`、`character` 放模型，`art` 放介面圖，`sounds` 放音效。沒填或載不到時會顯示替代品。
+
+- [第 06 批美術歸檔與試播](docs/ART_HANDOFF.md)

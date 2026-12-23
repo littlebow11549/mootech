@@ -1,0 +1,20 @@
+# 喵來神掌｜美術歸檔 06
+
+本目錄為 ④ Codex 美術交接。Claude 在架構分支接入，沿用該分支的 STAGE_CONTRACT.md，走位與橫掃踢腿以最新需求為準。原稿及試作不可直接作為正式站載入路徑。
+
+1. [開啟機台預覽](../source/images/meow_palm_SRC002_arcade/Arcade/Arcade.html) · [介面串接表](../source/images/meow_palm_SRC002_arcade/Arcade/README.md) · [四語字串](../source/images/meow_palm_SRC002_arcade/Arcade/Strings.json)
+2. [招式試播](../source/effects/meow_palm_SRC003_waves/Waves/Preview.html) · [喵掌波與踢腿光刃](../source/effects/meow_palm_SRC003_waves/Waves/review/Waves.mp4) · [喵亂打 V3](../source/effects/meow_palm_SRC003_waves/FlurryV3-Impact.mp4)
+3. [32 項盤點](Meow-Palm-Art-Plan.md) · [第 06 批交接原文](Claude-06.md) · [檔案校驗](ART_SHA256SUMS)
+
+| 原稿組 | 內容 | 檔數 |
+|---|---|---:|
+| [meow_palm_SRC007_miao](../source/images/meow_palm_SRC007_miao/) | 喵喵核定造型、Tripo 四視圖、掌心、口型及綁骨規格 | 9 |
+| [meow_palm_SRC002_arcade](../source/images/meow_palm_SRC002_arcade/) | 主選單、投幣、選場、紀錄、結算及四語介面試作 | 48 |
+| [meow_palm_SRC003_waves](../source/effects/meow_palm_SRC003_waves/) | 練武場招式整組試播工程，保留相依模型、音效、原始碼與影片 | 44 |
+| [meow_palm_SRC004_gym](../source/3d/meow_palm_SRC004_gym/) | 練武場 v2 Blender 原稿、貼圖及輸出模型 | 9 |
+| [meow_palm_SRC005_targets](../source/3d/meow_palm_SRC005_targets/) | 木箱、金箱、老鼠與碎裂原稿及模型 | 7 |
+| [meow_palm_SRC006_skills](../source/sounds/meow_palm_SRC006_skills/) | 三招立體聲 WAV 母帶，與試播工程同版 | 3 |
+
+先對照機台與紀錄，再接入戰鬥。Waves/art 包含第一人稱雙掌與同版模型。以 SRC004、005、006 作為修改來源。投幣、紀錄與獎勵為模擬，主圖尚需拆字，後腳為暫用模型。街頭和森林只有選場及構圖，未交可走動場景。Tripo 全身模型及動作、自由走位仍待製作或驗收。正式版本經確認才輸出至 assets 並登錄。
+
+在活動目錄執行 `sha256sum -c docs/ART_SHA256SUMS` 可核對本批歸檔。

@@ -7145,6 +7145,48 @@
       "path": "source/sounds/meow_palm_SRC001_effects",
       "purpose": "自製合成音母檔 WAV（木箱破、老鼠、喵光波、空箱）；其餘來源見 docs/SOUND_SOURCES.md",
       "files": 6
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC007_miao",
+      "purpose": "喵喵核定造型、Tripo 四視圖、掌心、口型及綁骨規格",
+      "files": 9
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC002_arcade",
+      "purpose": "主選單、投幣、選場、紀錄、結算及四語介面試作",
+      "files": 48
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "effects",
+      "path": "source/effects/meow_palm_SRC003_waves",
+      "purpose": "練武場招式整組試播工程，保留相依模型、音效、原始碼與影片",
+      "files": 44
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC004_gym",
+      "purpose": "練武場 v2 Blender 原稿、貼圖及輸出模型",
+      "files": 9
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC005_targets",
+      "purpose": "木箱、金箱、老鼠與碎裂原稿及模型",
+      "files": 7
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "sounds",
+      "path": "source/sounds/meow_palm_SRC006_skills",
+      "purpose": "三招立體聲 WAV 母帶，與試播工程同版",
+      "files": 3
     }
   ],
   "cleanup": {

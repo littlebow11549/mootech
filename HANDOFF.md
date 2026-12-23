@@ -2,6 +2,11 @@
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
+## 2026-12-23｜喵來神掌美術歸檔 06
+
+④ Codex 在 art/meow-palm-archive-06 依 Claude 0a92fd2 及 event-workflow 歸檔[六組原稿](event/20261223_meow_palm/docs/ART_HANDOFF.md)。限 source、文件及登錄，保留 Claude 程式及其 SRC001 音效。
+第 06 批 93 檔逐一比對，歸檔 124 項校驗及兩層素材檢查通過。待接線與實機驗收，下一批補介面獨立圖。
+
 ## 2026-12-23｜五款抽獎活動改為每輪 50 抽並上架遊戲中心
 
 使用者「改成預設都有５０抽，抽完可以重來的機制」、「放到遊戲中心」。總監交 ③ 互動動效與 ⑤ 多語，⑥ 複核。沿用 event-workflow，既有主按鈕美術不換。
