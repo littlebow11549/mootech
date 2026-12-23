@@ -166,6 +166,7 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC024_courts](../source/3d/meow_palm_SRC024_courts) | MP-02 SRC024 三座場景、核定介面試接、練武場命中畫面與有聲錄影 | 19 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC025_strike](../source/3d/meow_palm_SRC025_strike) | SRC025 雙掌毛流、箱體斷面、練武場打擊音效、有聲實戰與試玩包 | 18 |
 | 背景音樂 | [source/music/meow_palm_SRC026_suno](../source/music/meow_palm_SRC026_suno) | SRC026 選單與三場景配樂、共用原聲帶封面及來源 | 13 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC027_gym](../source/3d/meow_palm_SRC027_gym) | SRC027 練武場雙掌毛流、木箱與金箱材質、命中碎片、實戰錄影及試玩包 | 14 |
 
 ## 製作／替換驗收
 

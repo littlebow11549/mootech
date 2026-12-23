@@ -3,7 +3,9 @@
 
 # cms_system — Codex／Claude 交接
 
-[練武場打擊、原聲帶與第 19 次盤點](event/20261223_meow_palm/docs/STRIKE_25.md)。SRC025、026 為目前試接版，待驗收，未發布。
+[SRC027 練武場近身打擊與第 20 次盤點](event/20261223_meow_palm/docs/GYM_27.md)。以 8a1fc7c 試接毛流、板材、金屬與命中破碎。待驗收，未發布。
+
+[練武場打擊、原聲帶與第 19 次盤點](event/20261223_meow_palm/docs/STRIKE_25.md)。保留先前候選與四首配樂。
 
 [MP-02 練武場實戰與三場核定介面試接](event/20261223_meow_palm/docs/SCENES_24.md)。SRC024 取代 SRC023 作為目前場景比較版本，保留前版，不發布。
 

@@ -6,6 +6,8 @@ event=root/'event/20261223_meow_palm'
 src=event/'source'
 env=src/'3d/meow_palm_SRC024_courts'
 prev=src/'3d/meow_palm_SRC023_environments'
+gym27='--gym27' in sys.argv[2:]
+strike25=gym27 or '--strike25' in sys.argv[2:]
 out=Path(sys.argv[1]).resolve()
 if root in out.parents or out.exists(): raise ValueError('Choose a fresh HTML file outside Git')
 def uri(p):
@@ -94,16 +96,23 @@ function hud() {
   $('score').toggleAttribute('data-long',round.score>=1000);
   $('combo').toggleAttribute('data-long',round.combo>=10);
 '''))
-    pics={}
+    # Since 8a1fc7c the runtime slots use assets/ directly.
+    pics={str(p.relative_to(event)):uri(p) for p in (event/'assets/images').rglob('*.webp')}
+    legacy='CONFIG.trial[' in (js/'config.js').read_text() or "latest: '15'" in (js/'config.js').read_text()
     for d in list((src/'images').glob('*'))+list((src/'effects').glob('*')):
-        if not re.search(r'SRC0(08|09|12|13|14|15|16)_',d.name):continue
+        if not legacy or not re.search(r'SRC0(08|09|12|13|14|15|16)_',d.name):continue
         for p in d.rglob('*'):
             if (p.suffix=='.webp' or (p.suffix=='.png' and p.parent.name=='png')) and 'review' not in p.parts:
                 pics[str(p.relative_to(event))]=uri(p)
     patch('art',('i.src = src;', 'i.src = ('+json.dumps(pics)+')[src]||src;'))
-    strike25='--strike25' in sys.argv[2:]
+
     files={str(p.relative_to(event)):uri(p) for p in (event/'assets/sounds').glob('*.mp3')}
+    if not legacy:
+        page=page.replace('<body data-screen=', '<body data-trial="08" data-screen=')
+        from gym27 import embed
+        embed(src,js,uri,files,strike25)
     for p in list((src/'3d/meow_palm_SRC018_impacts/fx').glob('*.webp'))+list((src/'3d/meow_palm_SRC018_impacts').glob('*.glb'))+list((src/'effects/meow_palm_SRC003_waves/Waves/art').glob('Paw_?.glb')):
+        if not legacy:break
         replacement=src/'3d/meow_palm_SRC025_strike'/p.name
         files[str(p.relative_to(event))]=uri(replacement if strike25 and replacement.is_file() else p)
     with (js/'config.js').open('a') as f:
@@ -113,13 +122,17 @@ CONFIG.strike.range=3.2;Object.assign(CONFIG.mp,{wood:10,gold:20,comboCap:5});
 CONFIG.bands.near.yaws=[-62,-37,-12,12,37,62];
 CONFIG.phases.forEach((p,i)=>Object.assign(p,{max:[7,8,9,10,12][i],every:[.4,.36,.32,.28,.24][i],life:4.2}));
 for(const s of new Set(Object.values(CONFIG.sounds)))s.files=s.files.map(u=>bank24[u]||u);
-for(const o of [CONFIG.trial['08'].props,CONFIG.trial['15'].props,CONFIG.trial['15'].impact])for(const k in o)o[k]=bank24[o[k]]||o[k];""",file=f)
+for(const o of CONFIG.trial['15']?[CONFIG.trial['08'].props,CONFIG.trial['15'].props,CONFIG.trial['15'].impact]:[CONFIG.props,CONFIG.impact])for(const k in o)o[k]=bank24[o[k]]||o[k];""",file=f)
         for k in ('gym','street','forest'):
             model=env/(k+'.glb')
-            print('CONFIG.trial["14"].stages.'+k+'='+json.dumps(uri(model if model.exists() else prev/model.name))+';',file=f)
+            field='CONFIG.trial["14"].stages.'+k if legacy else 'CONFIG.stages.find(o=>o.id==="'+k+'").glb'
+            print(field+'='+json.dumps(uri(model if model.exists() else prev/model.name))+';',file=f)
     if strike25:
         from strike25 import install
         install(src,js,patch,uri)
+    if not legacy:
+        from gym27 import integrate
+        integrate(src,js,patch,gym27,strike25)
     code=subprocess.check_output(['esbuild',str(js/'app.js'),'--bundle','--format=esm','--minify','--legal-comments=inline'],text=True)
     page=page.replace('<script type="module" src="assets/js/app.js"></script>', '<script type="module">'+code.replace('</script','<\\/script')+'</script>')
     out.write_text(page+'\n<!-- '+(js/'vendor/THREE-LICENSE.txt').read_text()+' -->')

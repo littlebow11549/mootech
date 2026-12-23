@@ -8443,6 +8443,13 @@
       "path": "source/music/meow_palm_SRC026_suno",
       "purpose": "SRC026 選單與三場景配樂、共用原聲帶封面及來源",
       "files": 13
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC027_gym",
+      "purpose": "SRC027 練武場雙掌毛流、木箱與金箱材質、命中碎片、實戰錄影及試玩包",
+      "files": 14
     }
   ],
   "cleanup": {
