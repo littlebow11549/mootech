@@ -1,8 +1,8 @@
 // Moving light, water and dust of the authored stages, from source/3d/meow_palm_SRC017_arenas/ambience.js; the shaders are unchanged.
 // They look up nodes and materials by name, so use it only with those models. Call once per stage; the caller advances the
 // returned clock while that stage is shown, running and allowed to move.
-export function ambience(root,id,images={}){
-  const maps=textures31(root,images);
+export function ambience(root,id,images={},art=null){
+  const maps=art?images:textures31(root,images);
   const time={value:0};
   const gymFloor=`
     float t=pos14.z+.38*pos14.x;
@@ -94,18 +94,25 @@ export function ambience(root,id,images={}){
     vertex+=v24+mv29;frag+=id==='gym'&&(paint29||name==='Sunroom')?paint29:f24+paint29;
     const [v31,f31]=finish31(id,name,mat),[surface,detail]=relief31(id,name,mat,maps);
     vertex+=v31;frag+=f31+detail;
+    const pass=art?.coat(id,name,mat,maps);
+    if(pass&&(pass.wind||pass.tint)) {
+      vertex=(pass.replaceMotion?"":vertex)+pass.wind;
+      frag+="\n{\n"+pass.tint+"\n}\n";
+    }
     if(!vertex&&!frag&&!falls)return;
     o.material=mat.clone();
     o.material.customProgramCacheKey=()=>id+name+mat.name;
     o.material.onBeforeCompile=s=>{
       s.uniforms.time14=time;
       if(surface){s.uniforms.surface31={value:surface};s.fragmentShader='uniform sampler2D surface31;\n'+s.fragmentShader;}
+      if(pass?.map){s.uniforms.surface33={value:pass.map};s.fragmentShader="uniform sampler2D surface33;\n"+s.fragmentShader;}
       const head='uniform float time14; varying vec3 pos14;\n';
-      s.vertexShader=head+s.vertexShader.replace('#include <project_vertex>',vertex+'\npos14=(modelMatrix*vec4(transformed,1.)).xyz;\n#include <project_vertex>');
+      s.vertexShader=head+(art?.breeze||"")+s.vertexShader.replace('#include <project_vertex>',vertex+'\npos14=(modelMatrix*vec4(transformed,1.)).xyz;\n#include <project_vertex>');
       s.fragmentShader=head+noise29+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+frag);
       if(falls)s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',water);
     };
   });
+  art?.plant(root,id,time,maps);
   return time;
 }
 // Extra light responses on top of SRC017. World metres keep the projected light fixed during a turn.
@@ -455,7 +462,7 @@ export async function surfaces(id,files){
   return out;
 }
 // The small vendor build has no TextureLoader, so the class is taken from a map of the model.
-function textures31(root,images){
+export function textures31(root,images){
   let Texture;const out={};
   root.traverse(o=>{if(o.material?.map?.isTexture)Texture=o.material.map.constructor;});
   if(Texture)for(const [key,img] of Object.entries(images)){const map=out[key]=new Texture(img);map.wrapS=map.wrapT=1000;map.anisotropy=4;map.needsUpdate=true;}

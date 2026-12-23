@@ -162,6 +162,7 @@ export const CONFIG = {
   // give `from` pictures (they fill empty slots), title and names (they replace the published ones) or rewards; `with` adds another batch.
   trial: {
     hosts: ['127.0.0.1', 'localhost'], latest: '13',
+    '36': { field36: true },
     // Korean and Thai names and their wordmarks still need a native check; the published ones stay in English.
     '09': { title: { ko: 'source/images/meow_palm_SRC012_logo/title.ko.webp', th: 'source/images/meow_palm_SRC012_logo/title.th.webp' }, names: { ko: '냥냥펀치 마스터', th: 'เหมียวฝ่ามือเทพ' } },
     // The rewards and their prices are samples for looking at the vault, not decided ones.

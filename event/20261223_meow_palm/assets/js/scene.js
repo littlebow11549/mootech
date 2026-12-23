@@ -116,7 +116,11 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     await flurryIn;
     s.root.visible = false; scene.add(s.root); s.root.updateMatrixWorld(true);
     if (s.clips && s.clips.length) { s.mixer = new THREE.AnimationMixer(s.root); s.clips.forEach(k => s.mixer.clipAction(k).play()); }
-    if (def.ambience) s.air = ambience(s.root, id, await pictures);
+    if (def.ambience) {
+      const art = cfg.field36, images = await pictures;
+      const maps = art ? await art.surfaces31(s.root, id, images) : images;
+      s.air = ambience(s.root, id, maps, art);
+    }
     return stages[id] = s;
   }
   // Crates, mouse and paws are in every round, so a file that did not come is asked for again until it does; START stays off meanwhile.
@@ -136,11 +140,11 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   // The same ground shade as the crates, under the cat; it stays down while the body bobs.
   let bodyShade = null;
   function shadeBody() {
-    if (!impact) return; if (!bodyShade) { bodyShade = impact.shade(here); bodyShade.scale.set(0.98, 0.82, 1); }
+    if (!impact || body?.floor) return; if (!bodyShade) { bodyShade = impact.shade(here); bodyShade.scale.set(0.98, 0.82, 1); }
     bodyShade.visible = third; bodyShade.position.set(here.x - 0.09, stage === stages.gym ? 0.098 : 0.056, here.z + 0.05);
   }
   // area: the walk area of the stage; the camera stays inside its edges.
-  function setThird(on, area) { room = area ? edges(area.crates) : null; third = !!(on && body); if (body) { body.root.visible = third; body.place(here.x, here.z, yaw); } for (const p of paws) p.root.visible = !third; moves.body = third ? body : null; shadeBody(); }
+  function setThird(on, area) { room = area ? edges(area.crates) : null; third = !!(on && body); if (body) { if (third) body.floor?.(stage.root); body.root.visible = third; body.place(here.x, here.z, yaw); } for (const p of paws) p.root.visible = !third; moves.body = third ? body : null; shadeBody(); }
   function follow() {
     const v = cfg.views.third; sight.set(0, 0, 1).applyQuaternion(camera.quaternion); back = v.back; const eye = here.y;
     const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion), start = new THREE.Vector3(here.x, eye, here.z);
@@ -222,6 +226,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     const shake = calm() ? 0 : trauma * trauma * 0.02;
     camera.rotation.set(pitch * RAD + Math.sin(clock * 51) * shake, -yaw + Math.sin(clock * 37) * shake * 0.6, 0); camera.updateMatrixWorld();
     if (third) { body.update(dt, here.x, here.z, yaw, calm()); shadeBody(); follow(); }
+    stage?.air?.lod?.(camera.position);
     if (stage && stage.mixer && !calm()) stage.mixer.update(dt);
     if (stage && stage.air && !calm() && !frozen) stage.air.value += dt;
     for (const [id, x] of live) {
@@ -279,7 +284,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   let maskOn = false;
   return {
     loadStage, useStage, update, strike, cast, pick, aim, loadBody, setThird, get third() { return third; }, get body() { return body; }, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
-    stand, render: () => { renderer.render(scene, camera); if (impact) impact.light(); moves.paint(); }, get moves() { return moves; }, get impact() { return !!impact; }, get air() { return stage && stage.air ? stage.air.value : null; },
+    stand, render: () => { renderer.render(scene, camera); if (impact) impact.light(); moves.paint(); }, get moves() { return moves; }, get impact() { return !!impact; }, get plantLOD() { return stage?.air?.lod; }, get air() { return stage && stage.air ? stage.air.value : null; },
     // One step fewer pixels in the 3D picture; the interface above it is untouched. False once at the lowest.
     coarser() { const now = Math.min(devicePixelRatio || 1, detail); if (now <= cfg.quality.min) return false; detail = Math.max(cfg.quality.min, now - cfg.quality.step); resize(W, H); return true; }, get detail() { return Math.min(devicePixelRatio || 1, detail); },
     leave(id) { const x = live.get(id); if (x) x.leaving = 0; },

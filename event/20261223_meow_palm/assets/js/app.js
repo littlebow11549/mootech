@@ -24,6 +24,7 @@ const batch = query.get('trial') === '1' ? cfg.trial.latest : query.get('trial')
 const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.trial.hosts.includes(location.hostname) ? batch : null; k; k = cfg.trial[k].with) chain.push(k);
 const trial = chain.length ? chain.map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])] }), {}) : null;
 if (trial) { if (trial.names) rename('title', trial.names); if (trial.rewards && !cfg.rewards.list.length) cfg.rewards = trial.rewards; }
+if (trial?.field36) (await import('../../source/3d/meow_palm_SRC036_field/field.js')).install(cfg);
 
 // First or third person: a choice kept for the next visit, used by the next stage entered.
 const VIEW = 'meow-palm:view', views = cfg.views.list; let seen = views.includes(store.getItem(VIEW)) ? store.getItem(VIEW) : cfg.views.start;
@@ -216,7 +217,10 @@ function look(dt, solids, held = false) {
 let now = { mode: 'load', id: cfg.stages[0].id, p: 0 }, visit = 0, retry = null, charging = false, count = 0;
 function gate(more) {
   const was = now; now = { ...now, ...more }; const { mode, id } = now, percent = Math.round(Math.min(1, Math.max(0, now.p || 0)) * 100), on = m => mode !== m;
-  if (was.id !== id || !$('gatePic').firstChild) { $('gatePic').replaceChildren(card(id)); card.paint(); }
+  if (was.id !== id || !$('gatePic').firstChild) {
+    const panel = $('gatePic'); panel.replaceChildren(card(id)); card.paint();
+    cfg.field36?.poster(panel, id);
+  }
   $('gate').dataset.mode = mode; $('gateTitle').textContent = t('load.' + { load: 'title', failed: 'failed', ready: 'ready' }[mode], { stage: t('stage.' + id) });
   $('gateBar').hidden = $('gatePercent').hidden = on('load'); $('gateBar').setAttribute('aria-valuenow', percent); $('gateBar').firstChild.style.transform = `scaleX(${percent / 100})`; $('gatePercent').textContent = percent + '%';
   $('gateText').hidden = $('gateRetry').hidden = on('failed'); $('gateText').textContent = mode === 'failed' ? t('select.failed') : ''; $('gateBack').hidden = mode === 'ready' || charging; $('gateCount').hidden = on('ready'); $('gateKeys').hidden = on('ready') || !mouse.hand; $('gateKeys').textContent = t('keys.play');

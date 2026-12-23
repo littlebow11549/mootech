@@ -7,6 +7,7 @@ const X = new THREE.Vector3(1, 0, 0);
 // The rig has standing and palm clips but none for walking or kicking, so both of those are posed on the leg bones here.
 export async function createFighter(cfg, onProgress) {
   const f = cfg.fighter, root = new THREE.Group(), file = await loadModel(f.glb, cfg.load, onProgress), model = file.root;
+  if (f.director36) return f.director36(file, f, root);
   model.scale.setScalar(f.scale); root.add(model); model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
   const bone = {}, missing = []; for (const k in f.bones) { bone[k] = model.getObjectByName(f.bones[k]) || null; if (!bone[k]) missing.push(f.bones[k]); }
   const clean = Object.values(bone).filter(Boolean).map(b => [b, b.quaternion.clone()]);
