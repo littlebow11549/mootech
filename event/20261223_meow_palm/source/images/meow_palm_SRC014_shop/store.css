@@ -1,0 +1,37 @@
+#store11{box-sizing:border-box;width:min(96vw,436px);max-width:none;max-height:96dvh;padding:0;border:1px solid #c39254;border-radius:21px;overflow:auto;overscroll-behavior:contain;background:#08152d;color:white;font:16px system-ui,sans-serif;box-shadow:0 16px 60px #000a;scrollbar-width:thin}
+#store11::backdrop{background:#020817dc}
+#store11 *{box-sizing:border-box}
+#store11 :is(h2,h3,p){margin:0;line-height:1.35}
+#store11 button{color:white;font:800 16px system-ui;cursor:pointer;border:none;padding:0;min-height:44px;background:none}
+#store11 button:focus-visible{outline:3px solid #8af6ff;outline-offset:2px}
+#store11 button:active{transform:scale(.97)}
+#store11 header{aspect-ratio:3;background:url(@counter) center/cover;display:flex;align-items:center;border-bottom:2px solid #df9341}
+#store11 h2{font-style:italic;font-size:clamp(20px,6vw,27px);padding-left:4%;color:#ffe388;font-weight:1000;text-shadow:0 2px #9a3101,0 4px 5px #000}
+.wallet11,.wallet11 span{display:flex;align-items:center;gap:7px}
+.wallet11{justify-content:space-between;background:#182d53;padding:11px 5%;border-bottom:1px solid #3e5479;font-size:14px;font-weight:800}
+.wallet11 b{color:#ffda73;font-size:22px;font-variant-numeric:tabular-nums}
+.wallet11 img{width:29px}
+.body11{text-align:center;padding:20px 4% 15px}
+#store11 h3{font-size:20px;font-weight:900;color:#ffe291}
+#store11 .tip11{font-size:15px;color:#dfecff;margin-bottom:16px}
+.offers11{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px auto}
+#store11 .offers11 button{background:#040d24;border-radius:12px;overflow:hidden;border:1px solid #b49157;box-shadow:0 5px 10px #020819}
+.offers11 img{width:100%;display:block}
+.offers11 strong{display:grid;place-items:center;background:url(@button) center/100% 100% no-repeat;min-height:44px;text-shadow:0 2px 2px #560008;font-size:clamp(14px,4vw,18px)}
+#store11 .collection11{background:url(@quiet) center/100% 100% no-repeat;width:72%;min-height:50px}
+#store11 footer{padding:19px 7% 18px;background:url(@deck) center top/100% auto;text-align:center}
+#store11 small{font-weight:650;display:block;color:#e0eeff;font-size:13px}
+#store11 footer div{display:flex;gap:10px;justify-content:center;margin-top:9px}
+#store11 footer button{background:url(@quiet) center/100% 100% no-repeat;width:46%;height:52px;text-shadow:0 1px 3px #040514}
+#store11 footer .primary11{background-image:url(@button)}
+#store11 footer button:only-child{width:67%}
+.receipt11 img{display:block;width:min(41%,155px);margin:6px auto;border-radius:22%}
+.receipt11 strong{font-size:24px;font-style:italic;color:#ffda71}
+#store11 .receipt11 p{font-size:15px;color:#cfe0fc;margin:9px auto 3px;max-width:95%}
+.receipt11 b{font-size:21px}
+#store11[data-state=ok] h3{color:#95ffcc}
+#store11[data-state=error] h3{color:#ffa48c}
+#store11[data-state=wait] footer div{height:52px}
+@media(max-height:680px){.body11{padding-block:11px}.receipt11 img{width:30%}#store11 .tip11{margin-bottom:7px}.offers11{margin:8px auto}#store11 footer{padding-block:14px}}
+#store11 footer button:not(.primary11),#store11 .collection11{color:#421e0b;text-shadow:0 1px #fff9e9}
+#store11[data-state=list] .tip11[data-failed]{color:#ffb196;font-weight:800}
