@@ -167,7 +167,7 @@ $('prev').addEventListener('click', () => choose(stageAt - 1)); $('next').addEve
 
 // Puts the player at the centre of a loaded stage, walking and turning all round where the stage allows it.
 function enterStage(id) {
-  const area = cfg.stages.find(s => s.id === id).walk; view.useStage(id); dress(); view.setThird(behind(), area, seen); walker.enter(area); turner.range(area ? Infinity : undefined, area ? cfg.walk.pitch : null); turner.set(0); view.stand(0, 0, area ? turner.pitch : null);
+  const area = cfg.stages.find(s => s.id === id).walk; view.useStage(id); view.keepOnly(id); dress(); view.setThird(behind(), area, seen); walker.enter(area); turner.range(area ? Infinity : undefined, area ? cfg.walk.pitch : null); turner.set(0); view.stand(0, 0, area ? turner.pitch : null);
 }
 // Switches the view in the middle of a round. The cat is one more download, made once; the first person stays until it is in.
 let swapping = false;

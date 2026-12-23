@@ -38,7 +38,7 @@ export const CONFIG = {
   views: { list: ['first', 'head', 'third'], start: 'first', head: { back: 1.4, side: 0, height: 2.3, edge: 1.6, wall: 0.25, low: 0.35, lift: 0.5 }, third: { back: 3.8, side: 0, height: 2.2, edge: 1.6, wall: 0.25, low: 0.35, lift: 0.9 } },
   // The cat in the third-person view. hit: second of the palm clip in which it lands; lead: how much of the clip runs before that; stride: radians a metre.
   fighter: {
-    glb: 'assets/3d/models/meow_palm_3D009_miao-v7.glb', scale: 1.15, hit: 17 / 30, lead: 0.2, aimHold: 0.55, stride: 4.2,
+    glb: 'assets/3d/models/meow_palm_3D009_miao-v10.glb', scale: 1.15, hit: 17 / 30, lead: 0.2, aimHold: 0.55, stride: 4.2,
     bones: { thighL: 'thighL', thighR: 'thighR', shinL: 'shinL', shinR: 'shinR', footL: 'footL', upperArmL: 'upper_armL', upperArmR: 'upper_armR', spine: 'spine', tail: 'tail_01', socketL: 'palm_socketL', socketR: 'palm_socketR' },
     clips: { idle: 'Miao_Idle', palmL: 'Miao_Palm_L', palmR: 'Miao_Palm_R' }
   },

@@ -114,8 +114,8 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     return c.job || (c.job = fetchStage(id, p => { if (c.report) c.report(p); }).finally(() => { delete coming[id]; }));
   }
   async function fetchStage(id, onProgress) {
-    const def = cfg.stages.find(s => s.id === id), pictures = def.ambience ? surfaces(id, cfg.surfaces || {}) : null, s = await loadModel(def.glb, cfg.load, onProgress);
-    await flurryIn;
+    const sheets = flurryIn(), def = cfg.stages.find(s => s.id === id), pictures = def.ambience ? surfaces(id, cfg.surfaces || {}) : null, s = await loadModel(def.glb, cfg.load, onProgress);
+    await sheets;
     s.root.visible = false; scene.add(s.root); s.root.updateMatrixWorld(true);
     if (s.clips && s.clips.length) { s.mixer = new THREE.AnimationMixer(s.root); s.clips.forEach(k => s.mixer.clipAction(k).play()); }
     if (def.ambience) {
@@ -130,6 +130,13 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   await Promise.all(Object.entries(cfg.props).map(async ([k, url]) => {
     for (let wait = 2000; !props[k]; wait = Math.min(30000, wait * 2)) try { props[k] = (await loadModel(url, cfg.load)).root; } catch (e) { console.warn('Meow Palm: ' + k + ' model failed, trying again', e); await new Promise(r => setTimeout(r, wait)); }
   }));
+  // Gives back the memory of every other stage; coming back to one reads it again from the browser's cache.
+  function keepOnly(id) {
+    for (const k in stages) {
+      if (k === id) continue; const { root, mixer } = stages[k]; delete stages[k]; scene.remove(root); if (mixer) mixer.stopAllAction();
+      root.traverse(o => { if (o.geometry && o.geometry !== GEO.box) o.geometry.dispose(); for (const m of [].concat(o.material || [])) { if (m.map) m.map.dispose(); m.dispose(); } });
+    }
+  }
   function useStage(id) {
     stage = stages[id]; stand(0, 0); for (const k in stages) stages[k].root.visible = k === id;
     scene.background = color(id + '-sky'); scene.fog.color.copy(scene.background);
@@ -140,14 +147,8 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   // Third person: the cat stands where the player is and the camera follows behind it. `back` is the room it has there.
   let from = cfg.views.third, third = false, body = null, bodyJob = null, back = 0, room = null; const here = new THREE.Vector3(), sight = new THREE.Vector3(), lookBack = new THREE.Raycaster();
   function loadBody(onProgress) { return bodyJob || (bodyJob = createFighter(cfg, onProgress).then(b => { body = b; b.root.visible = false; scene.add(b.root); return b; }, e => { bodyJob = null; throw e; })); }
-  // The same ground shade as the crates, under the cat; it stays down while the body bobs.
-  let bodyShade = null;
-  function shadeBody() {
-    if (!impact) return; if (!bodyShade) { bodyShade = impact.shade(here); bodyShade.scale.set(0.98, 0.82, 1); }
-    bodyShade.visible = third; bodyShade.position.set(here.x - 0.09, stage === stages.gym ? 0.098 : 0.056, here.z + 0.05);
-  }
   // area: the walk area of the stage; the camera stays inside its edges.
-  function setThird(on, area, mode = 'third') { from = cfg.views[mode] || cfg.views.third; room = area ? edges(area.crates) : null; third = !!(on && body); if (body) { body.root.visible = third; body.place(here.x, here.z, yaw); } for (const p of paws) p.root.visible = !third; moves.body = third ? body : null; shadeBody(); }
+  function setThird(on, area, mode = 'third') { from = cfg.views[mode] || cfg.views.third; room = area ? edges(area.crates) : null; third = !!(on && body); if (body) { body.root.visible = third; body.place(here.x, here.z, yaw); } for (const p of paws) p.root.visible = !third; moves.body = third ? body : null; if (third) body.floor(stage.root); }
   function follow() {
     const v = from; sight.set(0, 0, 1).applyQuaternion(camera.quaternion); back = v.back; const eye = here.y;
     const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion), start = new THREE.Vector3(here.x, eye, here.z);
@@ -199,17 +200,18 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     root.scale.setScalar(1.39);camera.add(root);
     return { root, side, t: -1, contact: 0.1, home: new THREE.Vector3(side * 0.337, -0.646, -1.02), shoulder: new THREE.Vector3(side * 0.791, -1.104, -0.614), aim: new THREE.Vector3() };
   });
-  const forward = new THREE.Vector3(0, 0, -1), dir = new THREE.Vector3(); let turn = 1;
-  // One paw after the other pushes out along the aim, for the flurry.
-  function swat(point, contact) {
-    camera.updateMatrixWorld(); const local = camera.worldToLocal(point.clone()), paw = (Math.abs(local.x) < 0.05 ? turn : local.x) > 0 ? paws[1] : paws[0]; turn = -paw.side;
-    local.multiplyScalar(0.98 / Math.max(0.98, -local.z)); paw.aim.copy(local); paw.aim.y -= 0.09; paw.aim.x -= paw.side * 0.01; paw.t = 0; paw.contact = contact; return paw;
+  const forward = new THREE.Vector3(0, 0, -1), dir = new THREE.Vector3();
+  // A paw pushes out towards the aim and stops short of it, so the crosshair and the palm of light stay in the open.
+  function swat(point, contact, paw) {
+    camera.updateMatrixWorld(); const local = camera.worldToLocal(point.clone());
+    local.multiplyScalar(0.98 / Math.max(0.98, -local.z)); paw.aim.copy(local); paw.aim.lerp(paw.home, 0.5); paw.aim.z = -1.16; paw.t = 0; paw.contact = contact; return paw;
   }
-  // The basic attack. flight: seconds until the palm reaches the point.
+  // The basic attack, one hand after the other. flight: seconds until the palm reaches the point.
   let hand = 'L';
   function strike(point, flight) {
-    if (third) { const side = hand = hand === 'L' ? 'R' : 'L'; body.strike(side, 0.05); moves.shoot(point, flight, () => body.palm(side)); return side; }
-    moves.shoot(point, flight); return 'R';
+    const side = hand = hand === 'L' ? 'R' : 'L';
+    if (third) { body.strike(side, 0.05); moves.shoot(point, flight, () => body.palm(side)); return side; }
+    const paw = paws[side === 'L' ? 0 : 1]; if (!calm()) swat(point, 0.05, paw); moves.shoot(point, flight, () => paw.root.getWorldPosition(new THREE.Vector3())); return side;
   }
   function posePaw(p, dt) {
     let k = 0; const hold = 0.082, back = cfg.strike.recover;
@@ -228,7 +230,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     clock += dt; yaw = angle; trauma = Math.max(0, trauma - dt * 1.8);
     const shake = calm() ? 0 : trauma * trauma * 0.02;
     camera.rotation.set(pitch * RAD + Math.sin(clock * 51) * shake, -yaw + Math.sin(clock * 37) * shake * 0.6, 0); camera.updateMatrixWorld();
-    if (third) { body.update(dt, here.x, here.z, yaw, calm()); shadeBody(); follow(); }
+    if (third) { body.update(dt, here.x, here.z, yaw, calm()); follow(); }
     if (stage && stage.mixer && !still()) stage.mixer.update(dt);
     if (stage && stage.air && stage.air.lod) stage.air.lod(camera.position);
     if (stage && stage.air && !still() && !frozen) stage.air.value += dt;
@@ -282,12 +284,12 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   function resize(w, h) { W = w; H = h; if (moves) moves.resize(); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, detail)); renderer.setSize(w, h, false); camera.fov = c.fov; camera.aspect = w / h; camera.setViewOffset(w, h, 0, c.lower * h, w, h); camera.updateProjectionMatrix(); pxPerMetreAt1 = h / (2 * Math.tan(c.fov * RAD / 2)); }
   const impact = cfg.impact ? await createImpact({ files: cfg.impact, canvas, scene, camera, props, live, project, drop, calm, size: () => ({ W, H, scale: pxPerMetreAt1 }) }) : null;
   // Its pictures come with the first stage, not before the menu.
-  let flurry = null; const flurryIn = loadFlurry(cfg.impact || {}).then(f => { flurry = f; });
+  let flurry = null, flurryJob = null; const flurryIn = () => flurryJob || (flurryJob = loadFlurry(cfg.impact || {}).then(f => { flurry = f; }));
   const moves = createMoves({ flurry: (...a) => flurry && flurry(...a), cfg, canvas, scene, camera, props, paws, project, spot, calm, onJab, flash: (p, kind, size) => { if (impact) impact.flash(p, kind, size); }, size: () => ({ W, H, scale: pxPerMetreAt1 }) });
   let maskOn = false;
   const overlay = createOverlay({ renderer, scene, camera, props, canvases: [impact && impact.layer, moves.layer], palms: moves.palms });
   return {
-    loadStage, useStage, update, strike, cast, pick, aim, loadBody, setThird, get third() { return third; }, get body() { return body; }, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
+    loadStage, useStage, keepOnly, update, strike, cast, pick, aim, loadBody, setThird, get third() { return third; }, get body() { return body; }, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
     stand, render: () => { scene.updateMatrixWorld(); if (impact) impact.light(); moves.paint(); if (overlay) overlay(third ? body.root : null); else renderer.render(scene, camera); }, get moves() { return moves; }, get impact() { return !!impact; }, get air() { return stage && stage.air ? stage.air.value : null; },
     // One step fewer pixels in the 3D picture; the interface above it is untouched. False once at the lowest.
     coarser() { const now = Math.min(devicePixelRatio || 1, detail); if (now <= cfg.quality.min) return false; detail = Math.max(cfg.quality.min, now - cfg.quality.step); resize(W, H); return true; }, get detail() { return Math.min(devicePixelRatio || 1, detail); },
