@@ -16,6 +16,7 @@ export function createSimWallet(ledger, cfg, sim = {}) {
     simulated: true,
     get state() { return ledger.state; },
     buy: call((id, pack) => ledger.buy(id, pack)),
+    refill: call(id => ledger.refill(id)),
     insertCoin: call(id => ledger.insertCoin(id)),
     openRound: call((id, stage, mode) => ledger.openRound(id, stage, mode)),
     draw: call(id => ledger.draw(id)),

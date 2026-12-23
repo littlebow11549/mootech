@@ -75,13 +75,15 @@ const wallets = [...document.querySelectorAll('[data-wallet]')].map(host => {
   const entry = document.createElement('button'); entry.type = 'button'; entry.className = 'mp-entry'; entry.dataset.art = 'button'; entry.dataset.i18n = 'nav.history'; entry.addEventListener('click', () => go('history'));
   host.append(coins, ...(host.closest('#coinScreen') ? [entry] : []), credit); return { coins, credit, plus };
 });
+// The Game Center has no shop, so there the slot hands out the starting coins again once everything is spent.
+const spent = () => fromHub && wallet.state.coins < 1 && wallet.state.credit < 1;
 function balances() {
   const s = wallet.state;
   for (const w of wallets) {
     w.coins.querySelector('b').textContent = s.coins; w.credit.querySelector('b').textContent = String(s.credit).padStart(2, '0');
     w.coins.setAttribute('aria-label', `${t('wallet.coins')} ${s.coins}`); w.plus.setAttribute('aria-label', t('wallet.add')); w.credit.setAttribute('aria-label', `${t('wallet.credit')}: ${s.credit}`);
   }
-  const n = s.credit; $('slotText').textContent = t(n ? 'select.title' : 'coin.insert'); $('slot').disabled = failed || (!n && s.coins < 1);
+  const n = s.credit; $('slotText').textContent = spent() ? t('coin.refill', { n: cfg.wallet.startCoins }) : t(n ? 'select.title' : 'coin.insert'); $('slot').disabled = failed || (!n && s.coins < 1 && !spent());
   $('coin').disabled = failed || s.coins < 1; $('start').disabled = failed || !view || starting; $('hubBack').hidden = !fromHub;
 }
 // Coins in a row toward challenge mode; a round in between starts the count again.
@@ -97,7 +99,7 @@ function modesView() {
   for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === modeNow());
 }
 for (const b of $('modes').children) b.addEventListener('click', () => { if (starting) return; wanted = b.dataset.mode; modesView(); });
-const coinHint = () => say('coinNotice', failed ? 'view.failed' : wallet.state.credit > 0 ? 'coin.ready' : wallet.state.coins > 0 ? 'coin.hint' : fromHub ? 'coin.emptyHub' : 'coin.empty', { n: wallet.state.credit });
+const coinHint = () => say('coinNotice', failed ? 'view.failed' : wallet.state.credit > 0 ? 'coin.ready' : wallet.state.coins > 0 ? 'coin.hint' : fromHub ? 'coin.emptyHub' : 'coin.empty', { n: spent() ? cfg.wallet.startCoins : wallet.state.credit });
 function toCoin() { clearTimeout(onward); show('coin'); $('coin').classList.remove('is-in', 'is-next'); $('coinDrop').hidden = true; coinHint(); streakView(); balances(); }
 function toSelect() { clearTimeout(onward); $('unlocked').hidden = true; show('select'); say('selectNotice', failed ? 'view.failed' : 'select.hint'); modesView(); balances(); place(false); }
 
@@ -144,7 +146,11 @@ async function insert(from = { x: 0, y: 0 }) {
     inserting = false; onward = setTimeout(() => { if (screen === 'coin' && !inserting) toSelect(); }, wallet.state.coins > 0 ? cfg.challenge.linger : 520);
   } else { inserting = false; balances(); $('streak').hidden = true; $('coinNotice').hidden = false; say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); }
 }
-$('slot').addEventListener('click', () => { if (inserting) return; wallet.state.credit > 0 ? toSelect() : insert(); });
+async function refill() {
+  inserting = true; $('slot').classList.add('is-busy'); const r = await ask('refill'); $('slot').classList.remove('is-busy'); inserting = false;
+  balances(); if (r.ok) { audio.play('badge'); coinHint(); } else say('coinNotice', 'net.retry');
+}
+$('slot').addEventListener('click', () => { if (inserting) return; if (spent()) return refill(); wallet.state.credit > 0 ? toSelect() : insert(); });
 {
   const coin = $('coin'), slot = $('slot'); let drag = null, suppress = false;
   const over = e => { const b = slot.getBoundingClientRect(); return e.clientX > b.left && e.clientX < b.right && e.clientY > b.top - 20 && e.clientY < b.bottom; };

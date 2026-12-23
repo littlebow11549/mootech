@@ -38,6 +38,12 @@ export function createLedger(storage, cfg, now = () => Date.now(), random = Math
       const before = s.coins; s.coins += pack.coins;
       return { ok: true, ...write('buy', id, { pack: packId, before, after: s.coins }) };
     },
+    // Gives the starting coins again to a player who has neither a coin nor a credit left. Badges, draws and records stay.
+    refill(id) {
+      const done = find('refill', id); if (done) return { ok: true, replay: true, ...done };
+      if (s.coins > 0 || s.credit > 0) return { ok: false, reason: 'not-empty' };
+      s.coins = cfg.wallet.startCoins; return { ok: true, ...write('refill', id, { before: 0, after: s.coins }) };
+    },
     // Takes the orders the CMS shop left in its inbox, each one once, and returns how many coins came in.
     collect() {
       const { orders: key, amounts } = cfg.mall.coinOrders; let list, got = 0;

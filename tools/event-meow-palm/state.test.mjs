@@ -24,6 +24,12 @@ test('a new player starts with 50 coins; an unused older ledger is raised to tha
   const spent = mem(), l = createLedger(spent, cfg); l.buy('b', 'p1'); l.insertCoin('c'); assert.equal(at(l), 0); assert.equal(at(createLedger(spent, live)), 0);
   const saved = JSON.parse(spent.getItem(key)); assert.equal(saved.credit, 1);
 });
+test('refill: only with no coin and no credit, once per id, and nothing else changes', () => {
+  const box = mem(), l = createLedger(box, live); assert.equal(l.refill('r0').reason, 'not-empty');
+  for (let i = 0; i < 50; i++) l.insertCoin('c' + i); assert.equal(l.refill('r0').reason, 'not-empty');
+  for (let i = 0; i < 50; i++) { l.openRound('o' + i); l.settle('o' + i, i ? 0 : 250); } const before = l.state;
+  assert.ok(l.refill('r1').ok); assert.ok(l.refill('r1').replay); assert.deepEqual(l.state, { ...before, coins: 50 }); assert.ok(before.draws > 0);
+});
 test('buy, coin, double start and zero credit; repeating an id changes nothing', () => {
   const l = createLedger(mem(), cfg);
   assert.equal(l.insertCoin('c0').reason, 'no-coin'); assert.equal(l.openRound('a').reason, 'no-credit');
