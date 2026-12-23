@@ -12,12 +12,7 @@ body #hud[data-court] :is(#hudTop,#hudBottom)::before,body #hud[data-court] #hud
   content:"";position:absolute;inset:0;visibility:visible!important;pointer-events:none;
   background:var(--rail-top) center top/100% 100.4% no-repeat;
 }
-#hud[data-court] #hudTop::before{clip-path:polygon(0 0,12% 0,16% 13%,95% 13%,100% 0,100% 80%,0 80%)}
-#hud[data-court=street] #hudTop::before{clip-path:polygon(0 0,12% 0,16% 14%,92% 14%,100% 24%,100% 72%,91% 83%,0 83%)}
-#hud[data-court=forest] #hudTop::before{clip-path:polygon(0 0,22% 0,23% 14%,90% 14%,100% 0,100% 75%,90% 85%,0 83%)}
-#hud[data-court] #hudTop .mp-face{position:absolute;inset:0;width:100%;height:100%;clip-path:ellipse(8.35% 46.9% at 9.1% 50%)!important}
-body #hud[data-court] #hudBottom::before{background:var(--rail-bottom) center bottom/100% 100.2% no-repeat;clip-path:polygon(0 18%,9% 1%,90% 1%,100% 18%,100% 100%,0 100%)}
-#hud[data-court=forest] #hudBottom::before{clip-path:polygon(0 2%,100% 2%,100% 100%,0 100%)}
+body #hud[data-court] #hudBottom::before{background:var(--rail-bottom) center bottom/100% 100% no-repeat}
 #hud[data-court] #hudTop :is(b,small),#hud[data-court] #mpText{font-family:"MP Display Latin",sans-serif;font-style:italic;font-weight:950;color:#fff7e9;line-height:1;text-align:center;letter-spacing:-.04em;text-shadow:-1px -1px 1px #120608,1px 2px 1px #100709,0 0 4px #000;white-space:nowrap}
 #hud[data-court] #hudTop :is(.mp-score,#hudCombo,#hudTime){display:grid;align-items:center;justify-items:center;position:absolute}
 #hud[data-court] #hudTop .mp-score{inset:15% 65.7% 24% 18%;grid-template-rows:34% 66%;background:linear-gradient(#192339,#0b1628);clip-path:polygon(0 0,100% 0,91% 50%,100% 100%,0 100%)}
@@ -33,20 +28,15 @@ body #hud[data-court] #hudTop #hudTime{inset:25% 39.1% 34% 39.2%;height:auto;bac
 #hud[data-court] #hudTop #hudCombo:has(b[data-long]) b{font-size:min(4.3cqw,2.4dvh)}
 #hud[data-court] #hudTop #hudCombo:has(b[data-long='3']) b{font-size:min(3.3cqw,1.85dvh)}
 #hud[data-court] #btnPause{position:absolute;right:0;top:6%;width:12.7%;height:78%;min-height:44px;min-width:44px;pointer-events:auto}
-#hud[data-court] #btnPause i,#hud[data-court] #skills :is(i,small){opacity:0}
+#hud[data-court] #btnPause i{opacity:0}
 #hud[data-court] #skills{position:absolute;inset:1% 5% 24%;display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;justify-items:center}
 #hud[data-court] #skills button{width:95%;height:100%;position:relative;pointer-events:auto;display:block}
-#hud[data-court] #skills button>*{display:none}
-#hud[data-court] #skills button::after{content:"";position:absolute;inset:4% 9% 19%;border-radius:50%}
-#hud[data-court] #skills button:disabled::after{background:#060b2833}
-#hud[data-court] #skills button:enabled:active::after{box-shadow:inset 0 0 22px #fff5aa}
 #hud[data-court] #mpBar{position:absolute;inset:80% 8.2% 8.9%;margin:0;height:auto;display:grid;grid-template-columns:29% 1fr;gap:1%;padding:0;border:none;background:var(--ink);border-radius:8px}
 #hud[data-court] #mpText{font-size:min(4.1cqw,2.3dvh);min-width:0;letter-spacing:-.04em}
 #hud[data-court] #mpBar div{height:89%;background:#0c1220;overflow:hidden;border-radius:12px;transform:skew(-16deg);box-shadow:inset 0 1px 3px #000,0 0 2px #84cafa}
 #hud[data-court] #mpFill{background:repeating-linear-gradient(110deg,transparent 0 6px,#00caec66 6px 10px),linear-gradient(#baffff,#1cecff 35%,#00bdec 71%,#067af3);box-shadow:0 0 9px cyan}
 #hud[data-court] #cross{width:26px;height:26px;box-shadow:0 1px 3px #000,inset 0 0 2px #000}
 #hud[data-court] #cross:before{content:"";position:absolute;inset:-6px;background:linear-gradient(white,white) center/2px 100% no-repeat,linear-gradient(white,white) center/100% 2px no-repeat;mask:radial-gradient(circle,transparent 8px,black 9px);filter:drop-shadow(0 1px 1px #000)}
-body #hud[data-court] #hudTop .mp-face{clip-path:ellipse(8.35% 46.9% at 9.1% 50%)!important}
 #hud[data-court] #hudTop #hudCombo{inset:15.8% 26.9% 32% 65.8%;background:linear-gradient(#172339,#0e1627);border-radius:26%}
 #hud[data-court] #hudTop .mp-score{background:linear-gradient(#18253a,#0d1424)}
 #hud[data-court] #hudTop #time{font:900 min(5.75cqw,3.13dvh)/1 "MP Display Latin",sans-serif;letter-spacing:-.035em;transform:scaleX(.86);-webkit-text-stroke:.025em #fff}
@@ -54,47 +44,17 @@ body #hud[data-court] #hudTop .mp-face{clip-path:ellipse(8.35% 46.9% at 9.1% 50%
 #hud[data-court] #hudTop #combo{font-size:min(7.6cqw,4.2dvh)}
 #hud[data-court] #hudTop .mp-score b{font-size:min(6.95cqw,3.8dvh)}
 #hud[data-court] #hudTop .mp-score:has(b[data-long]) b{font-size:min(4.7cqw,2.7dvh)}
-/* The gold flurry dial lies over the older one drawn into the deck. */
 #hud[data-court] #skills{z-index:1}
-.mp-gold-dial{display:none}
-#hud[data-court] .mp-gold-dial{display:block;position:absolute;inset:6.72% auto auto 67.91%;width:20.62%;height:54.34%;border-radius:50%;clip-path:inset(0 0 8.3% 0);overflow:hidden;pointer-events:none;background:#100702 var(--rail-flurry) center/100% 100% no-repeat;box-shadow:inset 0 0 0 2px #20130e,inset 0 0 6px #cb7216}
-#hud[data-court] #skills button[data-skill=flurry]::after{content:none}
-#hud[data-court]:has([data-skill=flurry]:disabled) .mp-gold-dial{filter:brightness(.72) saturate(.84)}
-#hud[data-court]:has([data-skill=flurry]:enabled) .mp-gold-dial{box-shadow:inset 0 0 0 2px #3e1a06,inset 0 0 4px 3px #ffb92e,inset 0 0 12px #ff7c04}
-#hud[data-court]:has([data-skill=flurry]:active:enabled) .mp-gold-dial{background-size:92% 92%;filter:brightness(1.34)}
-/* The blue energy mark of the centre plate, repeated on the third. */
-#hud[data-court] #hudBottom::after{content:"";visibility:visible!important;position:absolute;inset:0;pointer-events:none;background:var(--rail-bottom) center bottom/100% 100.2% no-repeat;clip-path:inset(58.55% 51.3% 29.55% 43.2%);transform:translateX(28.45%)}
-#hud[data-court] #skills button:is([data-skill="wave"],[data-skill="beam"]) small {
-  position:absolute;
-  display:grid;
-  place-items:center;
-  inset:76.7% auto auto 48%;
-  width:25%;
-  height:14.1%;
-  margin:0;
-  padding:0;
-  opacity:1;
-  border:0;
-  border-radius:2px;
-  color:#fff9ef;
-  background:linear-gradient(#24222a,#100e15 60%,#17151b);
-  font:italic 900 min(4.1cqw,2.44dvh)/1 "MP Display Latin",sans-serif;
-  text-shadow:1px 1px 1px #000;
-}
-#hud[data-court] #skills button[data-skill="beam"] small {left:43.5%}
 /* Labels follow the language; only the counters use the Latin face. */
 #hud[data-court] #hudTop .mp-score small{font-family:var(--ev-font-display)}
 
-/* The dials and the pause key are drawn into the frames, so a copy cut out of the same picture lies over each and wobbles under the mouse. */
+/* The pause key is drawn into the frame, so a copy cut out of the same picture lies over it and wobbles under the mouse. */
 #hud[data-court]{--deck:min(38cqw,23dvh);--bar:min(17.8cqw,10dvh)}
-#hud[data-court] #skills button::before{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;clip-path:ellipse(41% 40% at 50% 43%);background:var(--rail-bottom) calc(-5.75cqw - var(--i,0)*30cqw) calc(var(--deck)*-.012)/100cqw calc(var(--deck)*1.002) no-repeat}
-#hud[data-court] #skills button:nth-child(2){--i:1}
-#hud[data-court] #skills button:nth-child(3)::before{content:none}
 #hud[data-court] #btnPause::before{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;background:var(--rail-top) right 0 top calc(var(--bar)*-.06)/100cqw calc(var(--bar)*1.004) no-repeat}
 @media (hover:hover) and (pointer:fine){
   body:not(.is-still) #hud[data-court] :is(#skills button,#btnPause):enabled:hover{animation:none}
-  body:not(.is-still) #hud[data-court]:has([data-skill=flurry]:enabled:hover) .mp-gold-dial{animation:mp-jelly .55s ease-out both}
-  body:not(.is-still) #hud[data-court] :is(#skills button,#btnPause):enabled:hover::before{opacity:1;animation:mp-jelly .55s ease-out both}
+  body:not(.is-still) #hud[data-court] #btnPause:enabled:hover::before{opacity:1;animation:mp-jelly .55s ease-out both}
+  body:not(.is-still) #hud[data-court] #skills button:enabled:hover>i{animation:mp-jelly .55s ease-out both}
 }
 
 /* Which key casts it, for players with a mouse and keyboard. */
@@ -109,3 +69,21 @@ body #hud[data-court] #hudTop .mp-face{clip-path:ellipse(8.35% 46.9% at 9.1% 50%
 #hud[data-court] #mpBar.is-more #mpFill{filter:saturate(1.3) brightness(1.18) drop-shadow(0 0 4px #7fe9ff)}
 #hud[data-court] #skills button>.mp-more{display:grid;place-items:center;position:absolute;z-index:2;right:5%;top:3%;height:1.7em;padding:0 .45em;border-radius:5px;color:#2b1303;background:#ffd32a;font:italic 900 min(3cqw,12px)/1 "MP Display Latin",sans-serif}
 #skills .mp-more:empty,#hud[data-court] #skills button>.mp-more:empty{display:none}
+
+/* Frames without lettering, and the three dials as pictures of their own: SRC039. */
+body #hud[data-court] #hudTop .mp-face{position:absolute;inset:0;width:100%;height:100%}
+body #hud[data-court] #hudTop .mp-face::before{background:var(--rail-face) left top/18.07% 100% no-repeat;clip-path:ellipse(8.35% 46.9% at 9.1% 50%)}
+body #hud[data-court] #hudTop :is(#hudTime,#hudCombo,.mp-score),body #hud[data-court] #hudBottom #mpBar{background:none!important;box-shadow:none!important;border-radius:0;clip-path:none}
+body #hud[data-court] #hudTop #hudTime{inset:27% 39.1% 30% 39.2%}
+body #hud[data-court] #hudTop .mp-score{inset:16% 65.2% 25% 18.1%}
+body #hud[data-court] #hudTop #hudCombo{inset:15% 26.2% 31% 65.5%}
+body #hud[data-court] #hudTop #hudCombo small{position:absolute;width:auto;max-width:168%;left:101%;top:48%;font:italic 900 min(3.67cqw,2.07dvh)/1.06 var(--ev-font-display);opacity:1;overflow:visible;transform:translateY(-50%) rotate(-7deg)}
+body #hud[data-court] #hudBottom #mpBar{inset:79.5% 8.8% 8.9% 8.4%;grid-template-columns:30% 1fr}
+body #hud[data-court] #mpText{font-size:min(3.95cqw,2.2dvh)}
+body #hud[data-court] #hudTop #btnPause:active::after{content:"";position:absolute;inset:20% 20% 18%;border-radius:24%;background:#ffe9b934}
+#hud[data-court] #skills button>i{display:block;position:absolute;top:0;left:50%;translate:-50% 0;height:87%;width:auto;aspect-ratio:1;margin:0;pointer-events:none;clip-path:inset(0 0 12.5%)!important;overflow:hidden}
+#hud[data-court] #skills button>i.is-down{opacity:0}
+#hud[data-court] #skills button:enabled:active>i{opacity:0}
+#hud[data-court] #skills button:enabled:active>i.is-down{opacity:1}
+#hud[data-court] #skills button:disabled>i{filter:brightness(.73) saturate(.8)}
+#hud[data-court] #skills button[data-skill]>small{position:absolute;display:grid;place-items:center;inset:76.7% auto auto 40%;width:36%;height:16.2%;margin:0;padding:0;border:0;background:none;opacity:1;color:#fffaf0;font:italic 900 min(4.08cqw,2.4dvh)/1 "MP Display Latin",sans-serif;text-shadow:1px 1px 1px #000}

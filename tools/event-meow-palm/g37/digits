@@ -1,0 +1,22 @@
+ const digits=['','M14 27L51 4H83L60 107H22L39 39L12 52Z','M10 37Q19 -1 65 2Q108 2 92 36Q87 52 44 78L93 74L81 105H-3L4 80Q55 43 58 38Q67 22 48 27L42 37Z','M12 33L22 8Q52 -1 81 5Q104 11 92 34Q88 44 70 50Q93 55 82 80Q69 118 -2 104L5 75Q46 87 50 69Q52 61 18 65L24 45Q58 46 60 34Q63 22 12 33Z'];
+ for(let n=1;n<=3;n++){
+  init(350,174);
+  c.save();c.translate(175,87);c.rotate(-.145);
+  for(let i=0;i<60;i++){
+   const x=(random()-.5)*268,y=(random()-.5)*104;
+   path(`M${x} ${y}l${random()*33} -4l-8 2Z`,i%3?'#ffbe43bc':'#ff660074');
+  }
+  path('M-171 37L-94 8L-110 6L83 -30L155 -33L96 -16L140 -18L48 12L-153 48L-89 26Z',grad('270003 980000 37030a',-22,36));
+  path('M-167 38L-56 6L-96 9L158 -35L-20 13L-139 41L-65 18Z',grad('ff4900 8b0011 f42501 ffe884',0,0,-155,156));
+  path('M-164 43Q52 13 156 -48Q102 0 -164 43', '#ffca29');path('M-154 41Q66 8 153 -46Q71 10 -154 41','#fffad9');
+  c.restore();
+  c.save();c.translate(129,25);c.transform(1,-.045,-.035,1,0,0);
+  const d=digits[n];c.lineJoin='round';
+  c.save();c.translate(-3,9);paint(new Path2D(d),'#37050a','#21000a',12);c.restore();
+  for(let i=8;i>=0;i--){c.save();c.translate(-i*.32,i);path(d,'#800d00',i===0?'#27000a':grad('a61b00 f57801 6d0002 ab0b00',0,105),10);c.restore()}
+  path(d,grad('fffef2 ffee84 ffc12a ff7e00 b82300',3,109),grad('ffffdb fffbb8 ffbc09 df4b00',3,108),3);
+  c.clip(new Path2D(d));path('M0 8H100V26L-2 69Z','#fffacf40');path('M0 75L106 23V26L0 79Z','#fffcef35');
+  c.restore();glint(194,25,32);glint(153,130,23);
+  for(const [x,y] of [[194,25],[153,130]]){c.save();c.translate(x,y);path('M0 -12L1 -1L19 0L1 1L0 12L-1 1L-19 0L-1 -1Z','#ffffed');c.restore()}
+  save('count-'+n);
+ }

@@ -6612,19 +6612,6 @@
     },
     {
       "event": "20261223_meow_palm",
-      "id": "SFX003",
-      "category": "sounds",
-      "path": "assets/sounds/meow_palm_SFX003_round-start.mp3",
-      "purpose": "START 開局（候選，待試聽）",
-      "bytes": 6941,
-      "sha256": "8cb0f9a1c55c3be95d55ddee8439fe1d31d45ebf052a5d26f319263162741ba6",
-      "durationSeconds": 0.549,
-      "slots": [
-        "sounds.start.files.0"
-      ]
-    },
-    {
-      "event": "20261223_meow_palm",
       "id": "SFX004",
       "category": "sounds",
       "path": "assets/sounds/meow_palm_SFX004_palm-whoosh.mp3",
@@ -7106,11 +7093,11 @@
       "id": "IMG021",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG021_skill-wave.webp",
-      "purpose": "喵掌波圖示",
-      "bytes": 11064,
-      "sha256": "862f4197d1d9bcc3fc1241a8a5e5efdd682705e86a5b1555c272b16bead7943e",
-      "width": 152,
-      "height": 152,
+      "purpose": "喵掌波按鈕，一般（SRC039）",
+      "bytes": 25090,
+      "sha256": "a0f4c0480fd52accce0f7cf2275e65797fd78eb6b47db469bc58b3dcf74ccf22",
+      "width": 288,
+      "height": 288,
       "transparency": "保留 alpha",
       "slots": [
         "art.skill-wave.file"
@@ -7121,11 +7108,11 @@
       "id": "IMG022",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG022_skill-beam.webp",
-      "purpose": "喵光波圖示",
-      "bytes": 11062,
-      "sha256": "1cb9727220e9109a27f89db80df7f6a7e1d594b4ab38f9c3f967569ca1d03fca",
-      "width": 152,
-      "height": 152,
+      "purpose": "喵光波按鈕，一般（SRC039）",
+      "bytes": 23482,
+      "sha256": "e0b5fb3584fd57465905dda728eddeaac33e5df879f43d342e1ba81889a8efe0",
+      "width": 288,
+      "height": 288,
       "transparency": "保留 alpha",
       "slots": [
         "art.skill-beam.file"
@@ -7711,9 +7698,9 @@
       "id": "IMG064",
       "category": "images",
       "path": "assets/images/mall/meow_palm_IMG064_mall-single.webp",
-      "purpose": "CMS 商城方案 1 枚（p1 左右延伸底色）",
-      "bytes": 22884,
-      "sha256": "cd6e41b17f9ea87524da5bc8d7433520fbcc2dfa5e072d8234a27d3da77e56b7",
+      "purpose": "CMS 商城方案 1 枚（SRC037）",
+      "bytes": 62698,
+      "sha256": "b1452b1822d59295806bb52f42f50acf8395cb7c6231ac1df5f4b18456de528f",
       "width": 768,
       "height": 512,
       "transparency": "不透明",
@@ -7726,9 +7713,9 @@
       "id": "IMG065",
       "category": "images",
       "path": "assets/images/mall/meow_palm_IMG065_mall-ten.webp",
-      "purpose": "CMS 商城方案 12 枚（p5 左右延伸底色）",
-      "bytes": 27888,
-      "sha256": "f901bd554b05cd4e34cff14f16f4223a426951cc814329dccc79ffc103f8368e",
+      "purpose": "CMS 商城方案 12 枚（SRC037）",
+      "bytes": 81822,
+      "sha256": "45f76d02c6add5c84455808269167fd3e26079cfd30cb60513b8f1c6d283c33d",
       "width": 768,
       "height": 512,
       "transparency": "不透明",
@@ -7741,9 +7728,9 @@
       "id": "IMG066",
       "category": "images",
       "path": "assets/images/mall/meow_palm_IMG066_mall-value.webp",
-      "purpose": "CMS 商城方案 30 枚（p12 左右延伸底色）",
-      "bytes": 31658,
-      "sha256": "8aeaeaab90ac29a1cd802bbe647a2a202448c4434aa98f3eff518a8df4519799",
+      "purpose": "CMS 商城方案 30 枚（SRC037）",
+      "bytes": 74618,
+      "sha256": "e9d3172c044ef557a1a8731d1e4b4ea0bc39306327fdd5def966b665a5a8bc1e",
       "width": 768,
       "height": 512,
       "transparency": "不透明",
@@ -7756,9 +7743,9 @@
       "id": "IMG067",
       "category": "images",
       "path": "assets/images/mall/meow_palm_IMG067_mall-vip.webp",
-      "purpose": "CMS 商城方案 50 枚（SRC014 原稿右上櫃台區原寸裁切）",
-      "bytes": 100566,
-      "sha256": "ea5ec6313098c15259ae8a6aa5a5b0ca68454c1b4068294416f6f33a277dcb2c",
+      "purpose": "CMS 商城方案 50 枚（SRC037）",
+      "bytes": 116914,
+      "sha256": "5548d8255804c026c70e1a88eba5584824572e7724ffff7205271177e068ec69",
       "width": 768,
       "height": 512,
       "transparency": "不透明",
@@ -7771,9 +7758,9 @@
       "id": "IMG068",
       "category": "images",
       "path": "assets/images/share/meow_palm_IMG068_cover.webp",
-      "purpose": "CMS 活動卡與活動頁主圖（主視覺原稿裁切）",
-      "bytes": 211708,
-      "sha256": "c8237dcba530550f535a8c305f3d0956f7690f54911eff432e4fb25d4b3497ec",
+      "purpose": "CMS 活動卡與活動頁主圖（SRC037）",
+      "bytes": 413260,
+      "sha256": "d60f5b59ac48d4af67c670f22cc7b9f330d03debbd0e9b322d7fcc5702a6130c",
       "width": 1280,
       "height": 832,
       "transparency": "不透明",
@@ -8261,15 +8248,41 @@
     },
     {
       "event": "20261223_meow_palm",
+      "id": "SFX025",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX025_count-tick.wav",
+      "purpose": "開局倒數 3、2、1（SRC041）",
+      "bytes": 27386,
+      "sha256": "174d3738dd7f16e746ef083270a18743c506fbea42e3b4277d46f7ca571883eb",
+      "durationSeconds": 0.31,
+      "slots": [
+        "sounds.count.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX026",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX026_round-go.wav",
+      "purpose": "戰鬥開始（SRC041）",
+      "bytes": 92654,
+      "sha256": "d49b377c79513502fd7cbb7dde505691a953ee3de4931fd3461609885431a578",
+      "durationSeconds": 1.05,
+      "slots": [
+        "sounds.start.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
       "id": "IMG069",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG069_rail-top-street.webp",
-      "purpose": "街頭戰鬥畫面上方計分框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）",
-      "bytes": 46412,
-      "sha256": "e74dc75fd720aa3b2f2322e9c4b48b9a793afb1f6ada68e9cfcf35f1d5345d79",
+      "purpose": "美式街頭戰鬥上框，無字（SRC039）",
+      "bytes": 58720,
+      "sha256": "d5da07c6e851aee228c81e6620166d460c82cd52bbc14f0ecf8f70092433406b",
       "width": 941,
       "height": 168,
-      "transparency": "不透明",
+      "transparency": "保留 alpha",
       "slots": [
         "art.rail-top-street.file"
       ]
@@ -8279,12 +8292,12 @@
       "id": "IMG070",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG070_rail-bottom-street.webp",
-      "purpose": "街頭戰鬥畫面下方招式框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）",
-      "bytes": 103638,
-      "sha256": "be3638e985e4bfee16f6e43d5547c0a18cd153ec5c734e011b65de2ba3bd6e27",
+      "purpose": "美式街頭戰鬥下框，無字無招式鈕（SRC039）",
+      "bytes": 140102,
+      "sha256": "668154103af1342bc52bb14bc4ce9d0be271ffa84962eba0f067df51a98b84d8",
       "width": 941,
       "height": 358,
-      "transparency": "不透明",
+      "transparency": "保留 alpha",
       "slots": [
         "art.rail-bottom-street.file"
       ]
@@ -8294,12 +8307,12 @@
       "id": "IMG071",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG071_rail-top-gym.webp",
-      "purpose": "練武場戰鬥畫面上方計分框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）",
-      "bytes": 56124,
-      "sha256": "9cba65a76cec0969213b7aa1c8a5c211018193acc179e31757e238d175bb3682",
+      "purpose": "練武場戰鬥上框，無字（SRC039）",
+      "bytes": 49374,
+      "sha256": "45669d464bcfcf7f3d6240d825e294aa9af4ae6d7c14f01a67fc03d2b920be0a",
       "width": 941,
       "height": 168,
-      "transparency": "不透明",
+      "transparency": "保留 alpha",
       "slots": [
         "art.rail-top-gym.file"
       ]
@@ -8309,12 +8322,12 @@
       "id": "IMG072",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG072_rail-bottom-gym.webp",
-      "purpose": "練武場戰鬥畫面下方招式框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）",
-      "bytes": 105806,
-      "sha256": "8257e1c60eeab71092b66ab1c0d7195d1037410f9dfc2b724598a8a2e6749be8",
+      "purpose": "練武場戰鬥下框，無字無招式鈕（SRC039）",
+      "bytes": 121720,
+      "sha256": "260a655d44e2c5cca7da06fd1a24e1d0bca40e6ffe85f07572b8e2e60984a017",
       "width": 941,
       "height": 358,
-      "transparency": "不透明",
+      "transparency": "保留 alpha",
       "slots": [
         "art.rail-bottom-gym.file"
       ]
@@ -8324,12 +8337,12 @@
       "id": "IMG073",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG073_rail-top-forest.webp",
-      "purpose": "森林戰鬥畫面上方計分框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）",
-      "bytes": 63070,
-      "sha256": "47d64a45c656924c0640451a207028c6d3685445b4e5c57bbb55813709d01e6e",
+      "purpose": "森林戰鬥上框，無字（SRC039）",
+      "bytes": 47630,
+      "sha256": "1bcdd8a60aaae38fe5773058c0ce10502766f48b32af5e6eff7af6b7aa782f99",
       "width": 941,
       "height": 168,
-      "transparency": "不透明",
+      "transparency": "保留 alpha",
       "slots": [
         "art.rail-top-forest.file"
       ]
@@ -8339,12 +8352,12 @@
       "id": "IMG074",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG074_rail-bottom-forest.webp",
-      "purpose": "森林戰鬥畫面下方招式框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）",
-      "bytes": 94820,
-      "sha256": "4afd506ce14091f56ae8d9db5c01330cfe3ac5871dbf7717d14d6289009df0ab",
+      "purpose": "森林戰鬥下框，無字無招式鈕（SRC039）",
+      "bytes": 125758,
+      "sha256": "01a1e09743505d49bca54a7dc09b55c58884f3d659d87435d8faf9666ff0d821",
       "width": 941,
       "height": 358,
-      "transparency": "不透明",
+      "transparency": "保留 alpha",
       "slots": [
         "art.rail-bottom-forest.file"
       ]
@@ -8354,12 +8367,12 @@
       "id": "IMG075",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG075_skill-flurry-gold.webp",
-      "purpose": "喵亂打立體金色三掌圖示（SRC028）",
-      "bytes": 37782,
-      "sha256": "e521e2512e8199b93ef78b537fe4b3e63c4690c16ceedf08a6516afa04743d69",
-      "width": 384,
-      "height": 384,
-      "transparency": "不透明",
+      "purpose": "喵亂打按鈕，一般（SRC039）",
+      "bytes": 29500,
+      "sha256": "87ca91355e1b88684d3abd0de69abdf7641fa2305c2d4e301ec3813363f05f4b",
+      "width": 288,
+      "height": 288,
+      "transparency": "保留 alpha",
       "slots": [
         "art.skill-flurry.file"
       ]
@@ -8558,6 +8571,66 @@
     },
     {
       "event": "20261223_meow_palm",
+      "id": "3D029",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D029_kick-foot.glb",
+      "purpose": "第一人稱喵光波左後腳（SRC038）",
+      "bytes": 1153452,
+      "sha256": "b54bb57b83068dc497ea1b9ead197ae76ddbe330e389a8fc326d8ce9f18b2cdf",
+      "slots": [
+        "props.kickFoot"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D030",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D030_wood-far.glb",
+      "purpose": "遠處木箱（SRC038）",
+      "bytes": 461120,
+      "sha256": "1fff825ff06e80bdf242d45d1953576a88279f584480003869785c635e352b5f",
+      "slots": [
+        "props.woodFar"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D031",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D031_gold-far.glb",
+      "purpose": "遠處金箱（SRC038）",
+      "bytes": 231376,
+      "sha256": "28c162fc89d670376f064400b792203405c032dcd6c3fc80f5e8be4f1f564fd0",
+      "slots": [
+        "props.goldFar"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D032",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D032_paw-l-lite.glb",
+      "purpose": "精簡左掌，畫面變慢時換上（SRC038）",
+      "bytes": 374492,
+      "sha256": "1805d530c7c5f6a9d5ea9b543ab69196b95531b4cd3adae0facca7bf4d477d6d",
+      "slots": [
+        "lite.pawL"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D033",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D033_paw-r-lite.glb",
+      "purpose": "精簡右掌，畫面變慢時換上（SRC038）",
+      "bytes": 374492,
+      "sha256": "40fc8e7ffd82d2150ebd1944a4de61b5822839b6705e9808f5bc084630163199",
+      "slots": [
+        "lite.pawR"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
       "id": "IMG076",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG076_load-gym.webp",
@@ -8599,6 +8672,336 @@
       "transparency": "不透明",
       "slots": [
         "world.posters.forest"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG098",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG098_rail-face-street.webp",
+      "purpose": "戰鬥上框頭像（street，SRC002 核定稿裁切）",
+      "bytes": 10654,
+      "sha256": "09a204b8be66061785b7b673bccff9e6e2043529fa6c838b72706b3b7772eff7",
+      "width": 170,
+      "height": 168,
+      "transparency": "不透明",
+      "slots": [
+        "art.rail-face-street.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG099",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG099_rail-face-gym.webp",
+      "purpose": "戰鬥上框頭像（gym，SRC002 核定稿裁切）",
+      "bytes": 11066,
+      "sha256": "ea4eebb6dc939fc9dd1fd329f5f76f97ddc881548e269ef59bdf6e862d19cd8f",
+      "width": 170,
+      "height": 168,
+      "transparency": "不透明",
+      "slots": [
+        "art.rail-face-gym.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG100",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG100_rail-face-forest.webp",
+      "purpose": "戰鬥上框頭像（forest，SRC002 核定稿裁切）",
+      "bytes": 12346,
+      "sha256": "33b43d2ce1c58fd362dede1dec0f2dae179c88a83fe031b3426def28642952c4",
+      "width": 170,
+      "height": 168,
+      "transparency": "不透明",
+      "slots": [
+        "art.rail-face-forest.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG095",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG095_skill-wave-pressed.webp",
+      "purpose": "喵掌波按鈕，按下（SRC039）",
+      "bytes": 27706,
+      "sha256": "2daba8a02e11c40157fef777493d3d0f9d854fbb4110038d8fa26c21e8ae1575",
+      "width": 288,
+      "height": 288,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.skill-wave-pressed.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG096",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG096_skill-beam-pressed.webp",
+      "purpose": "喵光波按鈕，按下（SRC039）",
+      "bytes": 26792,
+      "sha256": "7ffb73d2349f3915e7be3d48bc3c078f24d53cecf3b60ae3f80b4bb4049cfa4b",
+      "width": 288,
+      "height": 288,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.skill-beam-pressed.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG097",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG097_skill-flurry-pressed.webp",
+      "purpose": "喵亂打按鈕，按下（SRC039）",
+      "bytes": 31006,
+      "sha256": "eeef19c833a6c3fea6e11364d9c841ea1a915f00e122c499391b509feb834a27",
+      "width": 288,
+      "height": 288,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.skill-flurry-pressed.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG079",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG079_coin-lip.webp",
+      "purpose": "投幣口前緣，蓋住落下的硬幣（SRC037）",
+      "bytes": 3656,
+      "sha256": "689d2d4825cac3ff863de30de5e18695fc0a92196f08a889035c3697961ad4b3",
+      "width": 900,
+      "height": 336,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.coin-lip.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG080",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG080_nav.webp",
+      "purpose": "底部五分頁金屬底板（SRC037）",
+      "bytes": 62750,
+      "sha256": "32cbaf37194a1050b1a6b81d58b8627adb0715ab6c24bbc7114bb76fcf847607",
+      "width": 1170,
+      "height": 216,
+      "transparency": "不透明",
+      "slots": [
+        "art.nav.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG081",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG081_tab-home.webp",
+      "purpose": "分頁圖示 home（SRC037）",
+      "bytes": 7730,
+      "sha256": "3acd82bf148a4c8068a84b240d85d3d36b9f5083dc3b4c0b8dd66fe0f53da280",
+      "width": 128,
+      "height": 128,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.tab-home.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG082",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG082_tab-home-on.webp",
+      "purpose": "分頁圖示 home（選中）（SRC037）",
+      "bytes": 7626,
+      "sha256": "19e2b466a7a1f70918343f3cfc1461e16cdf962fd65a00cb1a0fa6443b9bf37d",
+      "width": 128,
+      "height": 128,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.tab-home-on.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG083",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG083_tab-history.webp",
+      "purpose": "分頁圖示 history（SRC037）",
+      "bytes": 7636,
+      "sha256": "667a1ff98bf3a537ac6a53ca16544d919bd41b80364a8fcf3c15fc23b716a801",
+      "width": 128,
+      "height": 128,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.tab-history.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG084",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG084_tab-history-on.webp",
+      "purpose": "分頁圖示 history（選中）（SRC037）",
+      "bytes": 7318,
+      "sha256": "2a8bc4a13c2490beeea2b5f6bb8f9119d607cd770debb30332f1fa92842e866a",
+      "width": 128,
+      "height": 128,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.tab-history-on.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG085",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG085_tab-collection.webp",
+      "purpose": "分頁圖示 collection（SRC037）",
+      "bytes": 8406,
+      "sha256": "22993172ee6faf40e70b30ca12b42f117358c1bc8b6339a73c83f3e619b27b16",
+      "width": 128,
+      "height": 128,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.tab-collection.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG086",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG086_tab-collection-on.webp",
+      "purpose": "分頁圖示 collection（選中）（SRC037）",
+      "bytes": 8100,
+      "sha256": "2295d066c13ae6bc609e0a4f3811ef29a60775cbd99fde6760cc24814b06a75e",
+      "width": 128,
+      "height": 128,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.tab-collection-on.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG087",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG087_tab-rules.webp",
+      "purpose": "分頁圖示 rules（SRC037）",
+      "bytes": 8226,
+      "sha256": "e5562413dc4a72efc9b4ab5d784471da5bac79e5c041e9cde139e9b549eaa7b8",
+      "width": 128,
+      "height": 128,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.tab-rules.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG088",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG088_tab-rules-on.webp",
+      "purpose": "分頁圖示 rules（選中）（SRC037）",
+      "bytes": 8298,
+      "sha256": "4376227cb74d8d66cfe16a120d42a0972fc960d8c8a002dd8088195523436abc",
+      "width": 128,
+      "height": 128,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.tab-rules-on.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG089",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG089_tab-settings.webp",
+      "purpose": "分頁圖示 settings（SRC037）",
+      "bytes": 5466,
+      "sha256": "dfce8e25e8ea9073caced3f5b70faa2a0471bc767fe31bff779838fdd113abd1",
+      "width": 128,
+      "height": 128,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.tab-settings.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG090",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG090_tab-settings-on.webp",
+      "purpose": "分頁圖示 settings（選中）（SRC037）",
+      "bytes": 6298,
+      "sha256": "7350a12ff71f4b1deba8730811b38ea7804ef1c89c63e8a790aa21dd9a2e28e3",
+      "width": 128,
+      "height": 128,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.tab-settings-on.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG091",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG091_gate-panel.webp",
+      "purpose": "載入與失敗框（SRC037）",
+      "bytes": 151706,
+      "sha256": "bbc1d4ee2144e0a1a9fd5862d8ddbf4ba8b78508287416349e2c64b2ed242ff6",
+      "width": 1008,
+      "height": 588,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.gate-panel.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG092",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG092_gate-title.webp",
+      "purpose": "載入與失敗的紅色標題牌（SRC037）",
+      "bytes": 14582,
+      "sha256": "4aa0ae4560f93f18c617100a073a7a5d650229c133a7f43b381a3413ea693d28",
+      "width": 759,
+      "height": 165,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.gate-title.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG093",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG093_stick.webp",
+      "purpose": "移動搖桿底座（SRC037）",
+      "bytes": 19708,
+      "sha256": "4a8d6a1df72aed677d045769aeff3efe082ebcd85f40d05505d818d3444685e3",
+      "width": 246,
+      "height": 246,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.stick.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG094",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG094_stick-knob.webp",
+      "purpose": "移動搖桿球頭（SRC037）",
+      "bytes": 11190,
+      "sha256": "532e35f513ce2bb8030ff916d5ee08a68c53edc32715f3b1ec02ac410b366d73",
+      "width": 152,
+      "height": 152,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.stick-knob.file"
       ]
     }
   ],
@@ -9246,6 +9649,34 @@
       "path": "source/3d/meow_palm_SRC036_field",
       "purpose": "SRC036 喵喵 V10 三場走跑轉向、移動出掌、遠景花床與觸控短測",
       "files": 16
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC037_cabinet",
+      "purpose": "投幣遮罩、機台介面、五分頁雙態、商城四方案與活動封面",
+      "files": 41
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC038_mobile",
+      "purpose": "喵光波第一人稱後腳、遠距木金箱及低面雙掌",
+      "files": 14
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC039_hud",
+      "purpose": "三場無字上下框、三招透明按鈕一般與按下態",
+      "files": 19
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "sounds",
+      "path": "source/sounds/meow_palm_SRC041_bell",
+      "purpose": "開局倒數與開戰雙鐘",
+      "files": 4
     }
   ],
   "cleanup": {

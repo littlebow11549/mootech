@@ -7,10 +7,7 @@ export function h(tag, props = {}, ...kids) {
   for (const [k, v] of Object.entries(props)) if (v != null) k === 'on' ? el.addEventListener('click', v) : k in el && k !== 'list' ? el[k] = v : el.setAttribute(k, v);
   el.append(...kids.flat().filter(k => k != null && k !== false)); return el;
 }
-const ICON = {
-  home: 'M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10', history: 'M3 5v5h5M4 10a9 9 0 1 1 1 8M12 7v6l4 2', collection: 'M2 9h20v4H2zM4 13v8h16v-8M12 9V21M12 9C-1 8 8 -3 12 9C25 8 16 -3 12 9',
-  rules: 'M3 4q4 -2 9 1 5 -3 9 -1v15q-4 -2 -9 1 -5 -3 -9 -1zM12 5v15', settings: 'M3 6h6m5 0h7M3 12h11m5 0h2M3 18h3m5 0h10M9 4h5v4H9zM14 10h5v4h-5zM6 16h5v4H6z'
-};
+const TABS = ['home', 'history', 'collection', 'rules', 'settings'];
 const TIERS = ['gold', 'silver', 'bronze'];
 
 export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm, setCalm, soundSlot, play }) {
@@ -19,9 +16,9 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
   const F = { kind: 'rounds', from: '', to: '', stage: '', no: '' };
   let found = null, source = 'sample', detail = null, slow = 0, keepScroll = 0, pager = null, draft = { ...F };
 
-  $('nav').append(...Object.keys(ICON).map(k => {
+  $('nav').append(...TABS.map(k => {
     const b = h('button', { type: 'button', on: () => go(k) }, h('span')); b.dataset.tab = k;
-    b.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`); return b;
+    b.insertAdjacentHTML('afterbegin', `<i data-art="tab-${k}" aria-hidden="true"></i><i data-art="tab-${k}-on" class="is-on" aria-hidden="true"></i>`); return b;
   }));
   function tabs(on) { for (const b of $('nav').children) { b.lastChild.textContent = t('nav.' + b.dataset.tab); b.toggleAttribute('aria-current', b.dataset.tab === on); } }
 

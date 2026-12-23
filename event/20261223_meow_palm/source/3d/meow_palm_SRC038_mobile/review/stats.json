@@ -1,0 +1,32 @@
+{
+  "goldFar.glb": {
+    "bytes": 740876,
+    "triangles": 7688,
+    "errors": 0,
+    "warnings": 0
+  },
+  "kickFoot.glb": {
+    "bytes": 1308892,
+    "triangles": 7816,
+    "errors": 0,
+    "warnings": 0
+  },
+  "pawLFar.glb": {
+    "bytes": 818328,
+    "triangles": 14493,
+    "errors": 0,
+    "warnings": 0
+  },
+  "pawRFar.glb": {
+    "bytes": 818328,
+    "triangles": 14493,
+    "errors": 0,
+    "warnings": 0
+  },
+  "woodFar.glb": {
+    "bytes": 934672,
+    "triangles": 6564,
+    "errors": 0,
+    "warnings": 0
+  }
+}

@@ -1,0 +1,48 @@
+390-zh AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(data.nav.every(b=>b.inside&&b.click&&b.area[2]>=44&&b.area[3]>=44))
+ [] []
+360-zh AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(data.nav.every(b=>b.inside&&b.click&&b.area[2]>=44&&b.area[3]>=44))
+ [] []
+1440-zh AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(data.nav.every(b=>b.inside&&b.click&&b.area[2]>=44&&b.area[3]>=44))
+ [] []
+390-en AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(data.nav.every(b=>b.inside&&b.click&&b.area[2]>=44&&b.area[3]>=44))
+ [] []
+360-en AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(data.nav.every(b=>b.inside&&b.click&&b.area[2]>=44&&b.area[3]>=44))
+ [] []
+1440-en AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(data.nav.every(b=>b.inside&&b.click&&b.area[2]>=44&&b.area[3]>=44))
+ [] []
+390-ko AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(data.nav.every(b=>b.inside&&b.click&&b.area[2]>=44&&b.area[3]>=44))
+ [] []
+360-ko AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(data.nav.every(b=>b.inside&&b.click&&b.area[2]>=44&&b.area[3]>=44))
+ [] []
+1440-ko AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(data.nav.every(b=>b.inside&&b.click&&b.area[2]>=44&&b.area[3]>=44))
+ [] []
+390-th AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(data.nav.every(b=>b.inside&&b.click&&b.area[2]>=44&&b.area[3]>=44))
+ [] []
+360-th AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(data.nav.every(b=>b.inside&&b.click&&b.area[2]>=44&&b.area[3]>=44))
+ [] []
+1440-th AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(data.nav.every(b=>b.inside&&b.click&&b.area[2]>=44&&b.area[3]>=44))
+ [] []

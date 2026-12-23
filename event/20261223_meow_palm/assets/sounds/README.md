@@ -4,7 +4,6 @@
 
 - `SFX001` — `meow_palm_SFX001_ui-tap.mp3`：按鈕（候選，待試聽）；0.183 秒。
 - `SFX002` — `meow_palm_SFX002_coin-in.mp3`：投幣成功、紋章換 CREDIT（候選，待試聽）；0.731 秒。
-- `SFX003` — `meow_palm_SFX003_round-start.mp3`：START 開局（候選，待試聽）；0.549 秒。
 - `SFX004` — `meow_palm_SFX004_palm-whoosh.mp3`：每次出掌（候選，待試聽）；0.392 秒。
 - `SFX005` — `meow_palm_SFX005_crate-break-1.mp3`：木箱破 1（候選，待試聽）；0.549 秒。
 - `SFX006` — `meow_palm_SFX006_crate-break-2.mp3`：木箱破 2（候選，待試聽）；0.549 秒。
@@ -24,3 +23,5 @@
 - `SFX020` — `meow_palm_SFX020_gold-chisel-1.wav`：金箱敲擊 1（SRC025）；1.2 秒。
 - `SFX021` — `meow_palm_SFX021_gold-chisel-2.wav`：金箱敲擊 2（SRC025）；2.0 秒。
 - `SFX024` — `meow_palm_SFX024_duel-green-orb.mp3`：喵亂打・巨靈鬥氣綠寶玉命中原音；0.34 秒。
+- `SFX025` — `meow_palm_SFX025_count-tick.wav`：開局倒數 3、2、1（SRC041）；0.31 秒。
+- `SFX026` — `meow_palm_SFX026_round-go.wav`：戰鬥開始（SRC041）；1.05 秒。

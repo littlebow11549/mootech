@@ -26,37 +26,20 @@
   background:linear-gradient(117deg,transparent 10%,#fff2 12%,transparent 17%,transparent 76%,#fff1 82%,transparent 86%),var(--red29);
   box-shadow:inset 0 0 7px #ff9e44;
 }
-#gate[data-mode=ready] .mp-hex {
-  margin-top:-6%;width:min(95%,390px);height:230px;min-height:0;padding:0;
-  display:grid;place-items:center;
+/* The countdown stands free in the air: no panel, no plate, no disc. */
+#stage #gate[data-mode=ready] .mp-hex {margin-top:-6%;width:min(96%,390px);height:200px;min-height:0;padding:0;display:grid;place-items:center;border-image:none!important;background:none!important}
+#stage #gate[data-mode=ready] #gateTitle {
+  border-image:none!important;background:none!important;top:-10px;width:95%;height:42px;padding:0;
+  font-size:clamp(21px,6.7vw,27px);letter-spacing:.06em;transform:skew(-9deg) rotate(-4deg);
+  text-shadow:0 2px #4f1103,0 4px #16030a,0 4px 7px #000;-webkit-text-stroke:3px #270409;paint-order:stroke fill;
 }
-#gate[data-mode=ready] .mp-hex::before,#gate[data-mode=ready] .mp-hex::after {
-  clip-path:polygon(0 0,39% 22%,50% 0,61% 22%,100% 0,94% 30%,99% 29%,92% 61%,96% 61%,89% 93%,56% 100%,44% 100%,11% 93%,4% 61%,8% 61%,1% 29%,6% 30%);
-}
-#gate[data-mode=ready] .mp-hex::before {inset:64px 1% 68px;background:var(--metal29)}
-#gate[data-mode=ready] .mp-hex::after {
-  inset:68px 2.7% 72px;
-  background:linear-gradient(#ffda70,#e93a13 29%,#ff9d4d 30%,#700611 31%,#bf0910 60%,#ffb658 61%,#670009 63%,#ae1008);
-}
-#gate[data-mode=ready] #gateTitle {top:0;width:65%;height:49px;padding:0 15px 2px}
+#stage #gate[data-mode=ready] :is(.mp-hex,#gateTitle)::before,#stage #gate[data-mode=ready] :is(.mp-hex,#gateTitle)::after {display:none}
 #gateCount {
-  position:relative;isolation:isolate;display:grid;place-content:center;
-  width:174px;height:174px;margin-top:16px;padding:0 8px 0 0;
-  border-radius:50%;font:italic 1000 99px/1 "MP Display Latin",sans-serif;
+  display:grid;place-content:center;width:min(96vw,377px);aspect-ratio:350/174;margin-top:27px;
+  font:italic 1000 min(38vw,148px)/1 "MP Display Latin",sans-serif;
   color:#ffdb39;-webkit-text-stroke:1px #fff6a8;
   text-shadow:0 2px #f9a305,0 4px #ff7800,0 6px #a33100,0 8px #500d00,0 11px 6px #010310;
   animation:count29 .26s cubic-bezier(.18,1.26,.46,1);
-}
-#gateCount::before,#gateCount::after {content:"";position:absolute;border-radius:50%;z-index:-1}
-#gateCount::before {
-  inset:-7px;background:var(--steel29);
-  box-shadow:inset 0 0 0 2px #4a2922,inset 0 0 0 3px #fff9,inset 0 0 0 6px #0007,inset 0 0 0 7px #fff6,0 0 18px #ffb11596;
-}
-#gateCount::after {
-  inset:6px;border:3px solid #120c16;
-  background:radial-gradient(circle,#152e53 0%,#0d1830 55%,#030611 60%,#fc9448 60.7%,#270404 62%,transparent 63%),
-    repeating-conic-gradient(#ffe692 0deg 3deg,#ff9011 4deg 5deg,#44150b 5deg 8deg);
-  box-shadow:inset 0 0 0 3px #091020,inset 0 0 6px 3px #9f1901,0 0 1px 1px #fff;
 }
 @keyframes count29{from{transform:scale(1.28);filter:brightness(1.9)} to{transform:scale(1)}}
 #gateBar {background:linear-gradient(#080e20,#101f3a) padding-box,var(--metal29) border-box;border:2px solid transparent}
@@ -79,26 +62,10 @@
 }
 #stage :is(#tourBack,#gateBack):active {transform:translateY(2px) skew(-6deg);filter:brightness(1.25)}
 /* The base stays fixed under two fingers. Only the enamel cap follows input. */
-#stage #stick {
-  opacity:.91;isolation:isolate;border:0;background:var(--steel29);
-  box-shadow:inset 0 0 0 1px #180f19,inset 0 0 0 2px #fffc,0 3px 6px #030517bd;
-}
-#stage #stick::before,#stage #stick::after {
-  content:"";position:absolute;inset:5px;z-index:-1;border-radius:50%;
-  background:radial-gradient(#03050c 30%,#0a142b 49%,#364869 51%,#1b2d50 55%,#060b19 67%);
-  box-shadow:0 0 0 1px #2b1b18,inset 0 0 0 1px #080818,inset 0 0 4px #baceff;
-}
-#stage #stick::after {
-  inset:7px;background:linear-gradient(#ffe8b6,#fff,#d4ab73);
-  clip-path:polygon(50% 1%,58% 12%,42% 12%,50% 1%,50% 50%,99% 50%,88% 58%,88% 42%,99% 50%,50% 50%,50% 99%,42% 88%,58% 88%,50% 99%,50% 50%,1% 50%,12% 42%,12% 58%,1% 50%,50% 50%,50% 1%);
-  box-shadow:none;
-}
-#stage #stick b {
-  width:42px;height:42px;border:3px solid transparent;
-  background:radial-gradient(ellipse at 34% 17%,#fffef0 0%,#ffc58f 7%,#ff2820 25%,#b10a0d 51%,#60030b 71%,#f23312 89%) padding-box,var(--steel29) border-box;
-  box-shadow:inset 0 0 0 1px #711206,0 0 0 2px #170c17,0 4px 6px 2px #01020bd9;
-}
-#stage #stick:active {opacity:1;filter:drop-shadow(0 0 4px #ffbc6b)}
+#stage #stick {opacity:.91;filter:drop-shadow(0 3px 3px #040617aa)}
+#stage #stick b {width:38px;height:38px;filter:drop-shadow(1px 3px 2px #020616)}
+#stage #stick.is-held {opacity:1}
+#stage #stick.is-held b {filter:brightness(1.2) drop-shadow(1px 3px 3px #020616)}
 body.is-calm #gateCount {animation:none}
 @media(prefers-reduced-motion:reduce){#gateCount{animation:none}}
 

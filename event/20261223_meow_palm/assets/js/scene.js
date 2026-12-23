@@ -172,9 +172,15 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   let pxPerMetreAt1 = 660;
   const grow = (size, r) => Math.max(1.12, cfg.minHitPx / (size * pxPerMetreAt1 / r));
   function area(x, parent, part, p, s) { const m = new THREE.Mesh(box, invisible); m.position.set(...p); m.scale.set(...s); parent.add(m); m.userData = { id: x.target.id, part }; hitAreas.push(m); x.areas.push(m); }
+  // The lighter crate shares the materials of the full one.
+  const matched = new Set();
+  function distant(kind) {
+    const model = props[kind + 'Far']; if (matched.has(kind)) return model; matched.add(kind); const own = {};
+    props[kind].traverse(o => { if (o.isMesh) own[o.material.name] = o.material; }); model.traverse(o => { if (o.isMesh && own[o.material.name]) o.material = own[o.material.name]; }); return model;
+  }
   function build(target) {
     const b = cfg.bands[target.band], g = new THREE.Group(), x = { g, target, size: b.size, base: spot(target), areas: [], age: 0, leaving: -1, spin: (target.id % 2 ? 1 : -1) * 0.3 };
-    g.add(props[target.kind].clone(true)); const k = grow(b.size, b.r); area(x, g, 'box', [0, 0, 0], [k, k, 1]); x.k = k;
+    x.near = props[target.kind].clone(true); x.far = distant(target.kind).clone(true); x.far.visible = false; g.add(x.near, x.far); const k = grow(b.size, b.r); area(x, g, 'box', [0, 0, 0], [k, k, 1]); x.k = k;
     if (target.rider) { x.rat = new THREE.Group(); x.rat.add(props.rat.clone(true)); x.rat.position.y = 0.5; g.add(x.rat); area(x, x.rat, 'rat', [0, 0.22, 0], [0.56 * Math.max(1, k * 0.9), 0.5, 0.4]); }
     if (impact) { x.shadow = impact.shade(x.base); x.shadow.position.y = stage === stages.gym ? 0.098 : 0.056; x.shadow.position.x -= 0.14 * x.base.y; x.shadow.position.z += 0.09 * x.base.y; } g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
   }
@@ -200,6 +206,13 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     root.scale.setScalar(1.39);camera.add(root);
     return { root, side, t: -1, contact: 0.1, home: new THREE.Vector3(side * 0.337, -0.646, -1.02), shoulder: new THREE.Vector3(side * 0.791, -1.104, -0.614), aim: new THREE.Vector3() };
   });
+  // Swaps in the lighter paws, once, when the picture has turned out to be slow.
+  let lightened = false;
+  async function lighten() {
+    if (lightened) return; lightened = true;
+    try { const list = await Promise.all([cfg.lite.pawL, cfg.lite.pawR].map(url => loadModel(url, cfg.load))); list.forEach(({ root }, i) => { contour24(root); const old = paws[i].root.children[0]; paws[i].root.remove(old); paws[i].root.add(root); }); }
+    catch (e) { lightened = false; console.warn('Meow Palm: lighter paws failed to load', e); }
+  }
   const forward = new THREE.Vector3(0, 0, -1), dir = new THREE.Vector3();
   // A paw pushes out towards the aim and stops short of it, so the crosshair and the palm of light stay in the open.
   function swat(point, contact, paw) {
@@ -239,6 +252,8 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
       if (x.leaving >= 0) { x.leaving += dt; k = 1 - x.leaving / 0.16; if (k <= 0) { remove(id); continue; } }
       // Walking away from a crate keeps its tap area at the minimum finger size.
       if (free) { const r = grow(x.size, Math.max(1, x.g.position.distanceTo(camera.position))); for (const a of x.areas) if (a.userData.part === 'box' && r > x.k) a.scale.set(r, r, 1); }
+      // Switches a little later coming back, so a crate at the edge does not flicker between the two.
+      const away = x.g.position.distanceTo(camera.position) > cfg.quality.far - (x.far.visible ? 0.4 : 0); x.far.visible = away; x.near.visible = !away;
       const bob = calm() || x.target.claimed ? 0 : Math.sin(x.age * 2.6 + id) * 0.05;
       x.g.position.copy(x.base); x.g.position.y += bob - (1 - k) * x.size * 0.5; x.g.rotation.set(0.05, -x.target.yaw * RAD + x.spin * (impact ? 0.69 : 1), calm() ? 0 : Math.sin(x.age * 1.7 + id) * 0.157); if (impact && x.target.kind === 'gold') x.g.rotation.set(-0.052, -x.target.yaw * RAD - 0.382 + (calm() ? 0 : 0.061 * Math.sin(x.age * 1.33)), 0.181 + (calm() ? 0 : 0.029 * Math.sin(x.age * 2.1))); x.g.scale.setScalar(Math.max(0.001, k * x.size));
       // Crates between the camera and the cat would hide both the cat and the aim.
@@ -292,11 +307,12 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     loadStage, useStage, keepOnly, update, strike, cast, pick, aim, loadBody, setThird, get third() { return third; }, get body() { return body; }, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
     stand, render: () => { scene.updateMatrixWorld(); if (impact) impact.light(); moves.paint(); if (overlay) overlay(third ? body.root : null); else renderer.render(scene, camera); }, get moves() { return moves; }, get impact() { return !!impact; }, get air() { return stage && stage.air ? stage.air.value : null; },
     // One step fewer pixels in the 3D picture; the interface above it is untouched. False once at the lowest.
-    coarser() { const now = Math.min(devicePixelRatio || 1, detail); if (now <= cfg.quality.min) return false; detail = Math.max(cfg.quality.min, now - cfg.quality.step); resize(W, H); return true; }, get detail() { return Math.min(devicePixelRatio || 1, detail); },
+    coarser() { lighten(); const now = Math.min(devicePixelRatio || 1, detail); if (now <= cfg.quality.min) return false; detail = Math.max(cfg.quality.min, now - cfg.quality.step); resize(W, H); return true; }, get detail() { return Math.min(devicePixelRatio || 1, detail); },
     leave(id) { const x = live.get(id); if (x) x.leaving = 0; },
     // Draws each kind of target, and every side of a stage that can be walked, once behind the loading screen, so that
     // neither the first crate nor the first turn stalls on shaders and textures.
-    warm() { ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); live.get(-1 - i).g.scale.setScalar(1); }); for (const turn of free ? [0, 1, 2, 3] : [0]) { camera.rotation.set(0, turn * Math.PI / 2, 0); renderer.render(scene, camera); } moves.warm(() => renderer.render(scene, camera)); remove(-1); remove(-2); },
+    lighten, get light() { return lightened; },
+    warm() { ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); const x = live.get(-1 - i); x.g.scale.setScalar(1); x.far.visible = true; }); for (const turn of free ? [0, 1, 2, 3] : [0]) { camera.rotation.set(0, turn * Math.PI / 2, 0); renderer.render(scene, camera); } moves.warm(() => renderer.render(scene, camera)); remove(-1); remove(-2); },
     clear() { [...live.keys()].forEach(remove); if (impact) impact.clear(); moves.clear(); paws.forEach(p => { p.t = -1; const hot = p.root.children[0].impactLight; if (hot) hot.value = 0; }); trauma = hitStop = 0; },
     bump(kind) { trauma = Math.min(1, trauma + (kind === 'gold' ? 0.7 : 0.4)); if (!calm()) hitStop = kind === 'gold' ? 0.08 : 0.045; },
     get yaw() { return yaw / RAD; }, get stats() { return { ...renderer.info.render, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },

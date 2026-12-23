@@ -266,7 +266,7 @@ $('start').addEventListener('click', start);
 // Right after a quick swipe the browser may drop the click of the next tap, so a finger lifted on START counts by itself. A click that still follows finds the screen already changed.
 $('start').addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || !e.isPrimary || $('start').disabled) return; const b = $('start').getBoundingClientRect(); if (e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom) start(); });
 // The player can already look around; walking and striking wait for the whistle.
-function tally(sound) { const n = String(Math.ceil(count)), el = $('gateCount'); gate({ mode: 'ready' }); if (el.textContent !== n || sound) { el.textContent = n; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; if (sound) audio.play('last'); } }
+function tally(sound) { const n = String(Math.ceil(count)), el = $('gateCount'); gate({ mode: 'ready' }); if (el.textContent !== n || sound) { el.textContent = n; el.dataset.art = 'count-' + n; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; if (sound) audio.play('count'); } }
 function countdown(dt) { const was = Math.ceil(count); count = Math.max(0, count - dt); view.update(dt, look(dt, [], true), false); if (count <= 0) whistle(); else if (Math.ceil(count) < was) tally(true); }
 function whistle() { count = 0; audio.play('start'); show('play'); hud(); }
 
@@ -358,7 +358,7 @@ const set = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent
 function skillButtons() {
   $('skills').replaceChildren(...cfg.skills.map(k => {
     const b = document.createElement('button'), i = document.createElement('i'), s = document.createElement('small'); b.type = 'button'; b.className = 'mp-skill'; b.dataset.skill = k.id;
-    i.dataset.art = 'skill-' + k.id; i.textContent = t('skill.' + k.id); s.textContent = k.cost; const key = document.createElement('em'); key.className = 'mp-key'; key.setAttribute('aria-hidden', 'true'); key.textContent = k.basic ? t('key.click') : cfg.skills.indexOf(k) + 1; b.append(i, s, key); if (k.id === 'flurry') { const more = document.createElement('strong'); more.id = 'flurryMore'; more.className = 'mp-more'; b.append(more); } b.setAttribute('aria-label', `${t('skill.' + k.id)}, ${k.cost} MP`);
+    i.dataset.art = 'skill-' + k.id; i.textContent = t('skill.' + k.id); s.textContent = k.cost; const key = document.createElement('em'); key.className = 'mp-key'; key.setAttribute('aria-hidden', 'true'); key.textContent = k.basic ? t('key.click') : cfg.skills.indexOf(k) + 1; const down = document.createElement('i'); down.dataset.art = 'skill-' + k.id + '-pressed'; down.className = 'is-down'; b.append(i, down, s, key); if (k.id === 'flurry') { const more = document.createElement('strong'); more.id = 'flurryMore'; more.className = 'mp-more'; b.append(more); } b.setAttribute('aria-label', `${t('skill.' + k.id)}, ${k.cost} MP`);
     // The basic attack answers on touch, and the same finger still turns the view.
     if (k.basic) {
       b.addEventListener('pointerdown', e => { if (e.button !== 0) return; if (e.pointerType !== 'mouse' && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, $('view').clientWidth, e.pointerType === 'touch')) b.setPointerCapture(e.pointerId); cast(k.id); });
@@ -378,9 +378,9 @@ async function speedLines() {
 }
 // The frames of the stage being played; until they are in, or without them, the plain ones show.
 async function dress() {
-  const id = cfg.stages[stageAt].id, [top, bottom, gold] = await Promise.all([art.picture('rail-top-' + id), art.picture('rail-bottom-' + id), art.picture('skill-flurry')]), el = $('hud');
+  const id = cfg.stages[stageAt].id, [top, bottom, face] = await Promise.all(['top', 'bottom', 'face'].map(k => art.picture(`rail-${k}-${id}`))), el = $('hud');
   if (cfg.stages[stageAt].id !== id) return; if (!top || !bottom) { delete el.dataset.court; return; }
-  el.dataset.court = id; for (const [k, img] of [['top', top], ['bottom', bottom], ['flurry', gold]]) el.style.setProperty('--rail-' + k, img ? `url("${img.src}")` : 'none');
+  el.dataset.court = id; for (const [k, img] of [['top', top], ['bottom', bottom], ['face', face]]) el.style.setProperty('--rail-' + k, img ? `url("${img.src}")` : 'none');
 }
 function hud() {
   $('score').toggleAttribute('data-long', round.score >= 1000); if (round.combo >= 10) $('combo').dataset.long = round.combo >= 100 ? 3 : ''; else delete $('combo').dataset.long;

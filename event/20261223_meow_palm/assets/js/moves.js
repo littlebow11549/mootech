@@ -10,30 +10,39 @@ const { box } = GEO, ease = x => 1 - Math.pow(1 - x, 3), clamp = (x, a, b) => Ma
 // env: spot(target) world place of a crate, flash(point, kind, size) the hit light, size() -> { W, H, scale }, onJab for each slap.
 // The paws' own size on screen.
 const PAW=1.39;
+// The hind leg of the first-person kick, drawn at the depth of the paws. The striped coat runs on from the ankle in the leg's own coordinates.
+function coat(model){
+  model.traverse(o=>{
+    if(!o.isMesh)return;
+    o.renderOrder=990;
+    // Among the see-through things and last, so the light of the blade never tints it.
+    const mat=o.material=o.material.clone();mat.transparent=true;const fur=mat.name==='Miao_Mobile_PBR';
+    if(fur&&mat.normalScale)mat.normalScale.multiplyScalar(.52);
+    mat.customProgramCacheKey=()=>fur?'hind38-fur':'hind38-pads';
+    mat.onBeforeCompile=s=>{
+      s.vertexShader='varying vec3 leg38;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nleg38=position;gl_Position.z=mix(-gl_Position.w,gl_Position.z,.095);');
+      if(!fur)return;
+      s.fragmentShader='varying vec3 leg38;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+        float root=leg38.z;
+        float a=atan(leg38.y,leg38.x);
+        float stripe=cos((root-.137)*41.+.84*sin(a*2.+root*3.)+.21*sin(7.*a-5.*root));
+        float wave=a+.019*cos(7.*a+root*17.)+.011*sin(9.*a+root*24.);
+        float strand=sin(121.*wave+12.*root)*.064+sin(213.*wave-46.*root)*.077+.054*sin(336.*wave+.29);
+        float highlight=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),2.3);
+        vec3 tone=mix(vec3(.97,.229,.017),vec3(.34,.047,.006),smoothstep(-.34,.68,stripe+strand));
+        float wrap=.66+.33*dot(normal,normalize(vec3(.45,.77,.55)));
+        vec3 light=vec3(1.,.72,.42)*.17*highlight;
+        outgoingLight=mix(outgoingLight,tone*(1.+strand)*wrap,smoothstep(.048,.166,root)) + light;
+        #include <opaque_fragment>`);
+    };
+  });
+}
 export function createMoves({ flurry, meteor, cfg, canvas, scene, camera, props, paws, project, spot, flash, size, calm, onJab }) {
 // body: the cat of the third-person view, or null; its palms and foot are then where the pictures start.
 let W=390,H=844,pxPerMetreAt1=660,body=null;
 const sat16=x=>clamp(x,0,1), smooth16=x=>sat16(x)**2*(3-2*sat16(x));
 const tau16=Math.PI*2, halves16=[], material16=new Map();
-const foot16=(props.pawL||paws[0].root).clone(true);
-// Repose the distal section of the archived paw in model space, including the four pads.
-// Ankle pivot and gradual bend leave the proximal shaft attached to the hip.
-foot16.updateMatrixWorld(true);
-foot16.traverse(o=>{
-  if(!o.isMesh)return;
-  const geo=o.geometry=o.geometry.clone(),v=geo.attributes.position,n=geo.attributes.normal;
-  const q=new THREE.Vector3(),axis=new THREE.Vector3(1,0,0),inv=o.matrixWorld.clone().invert();
-  for(let i=0;i<v.count;i++){
-    q.fromBufferAttribute(v,i).applyMatrix4(o.matrixWorld);
-    const angle=-1.16*smooth16((.245-q.z)/.237);
-    q.z-=.107;q.y*=1.08;q.applyAxisAngle(axis,angle);q.z+=.107;
-    q.applyMatrix4(inv);v.setXYZ(i,q.x,q.y,q.z);
-    q.fromBufferAttribute(n,i).transformDirection(o.matrixWorld).applyAxisAngle(axis,angle).transformDirection(inv);
-    n.setXYZ(i,q.x,q.y,q.z);
-  }
-  geo.computeBoundingSphere();
-});
-foot16.name='KickFootPreview';foot16.visible=false;camera.add(foot16);
+const foot16=props.kickFoot;coat(foot16);foot16.name='MiaoKickFoot';foot16.visible=false;camera.add(foot16);
 const surface16=document.createElement('canvas'),brush16=surface16.getContext('2d');
 surface16.className='mp-moves';surface16.hidden=true;
 surface16.setAttribute('aria-hidden','true');(document.querySelector('.mp-hits')||canvas).after(surface16);
