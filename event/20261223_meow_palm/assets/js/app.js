@@ -29,7 +29,9 @@ if (trial?.courts32) {
   const { prepare } = await import('../../source/3d/meow_palm_SRC032_trial/preview.js');
   cfg.preview32 = await prepare(cfg);
   if (trial.miao34) {
-    const { director34, url } = await import("../../source/3d/meow_palm_SRC034_miao/motion.js");
+    const { director34, url } = trial.stride35
+      ? await import("../../source/3d/meow_palm_SRC035_stride/motion.js")
+      : await import("../../source/3d/meow_palm_SRC034_miao/motion.js");
     cfg.fighter = { ...cfg.fighter, glb: url, director34 };
     cfg.views.third = { ...cfg.views.third, back: 2.65, side: 0.40, height: 1.44 };
   }

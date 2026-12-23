@@ -19,3 +19,4 @@
 - `meow_palm_SRC032_trial`　SRC032 三場載入圖、流星喵光波、前景遮擋、雙視角與有聲戰鬥試接。
 - `meow_palm_SRC033_world`　SRC033 三場貼圖與環境動態、風場植栽、流動河床及有聲遊戲畫面。
 - `meow_palm_SRC034_miao`　SRC034 喵喵 MP-01 V9 連續掌面、眼皮眉毛、走跑橫掃及驗證錄影。
+- `meow_palm_SRC035_stride`　SRC035 喵喵 MP-01 V10 髖踝、尾部、步態、橫掃與足底接觸驗證。

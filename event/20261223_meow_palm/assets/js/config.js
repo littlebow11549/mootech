@@ -150,6 +150,7 @@ export const CONFIG = {
   trial: {
     hosts: ['127.0.0.1', 'localhost'], latest: '13',
     // Korean and Thai names and their wordmarks still need a native check; the published ones stay in English.
+    '35': { with: '34', stride35: true },
     '34': { with: '33', miao34: true },
     '33': { with: '32', world33: true },
     '32': { courts32: true },
