@@ -24,3 +24,30 @@
 #gateCount[data-tick="2"]{--tick37:url(webp/count-2.webp)}
 #gateCount[data-tick="1"]{--tick37:url(webp/count-1.webp)}
 #stage #gate[data-mode=ready] #gateCount::before,#stage #gate[data-mode=ready] #gateCount::after{display:none}
+
+/* Countdown polish: keep the existing gold/red illustrated numerals, let the
+   arena remain visible. Only the ready state is affected; loading/error keep
+   their SRC037 metal frame. All labels still use the live locale strings. */
+#stage #gate[data-mode=ready] {
+  background:radial-gradient(ellipse at 50% 43%,#07101c05 12%,#07081738 100%);
+}
+#stage #gate[data-mode=ready] .mp-hex {
+  height:176px; width:min(88%,336px); margin-top:-18%; gap:0;
+}
+#stage #gate[data-mode=ready] #gateTitle {
+  top:-2px; height:32px; font-size:clamp(18px,5.6vw,24px);
+  letter-spacing:.025em; transform:skew(-6deg);
+  -webkit-text-stroke:2.5px #270409;
+}
+#stage #gate[data-mode=ready] #gateCount {
+  width:min(82vw,316px); margin-top:28px;
+  animation:count37Float .20s cubic-bezier(.2,.85,.35,1);
+}
+@keyframes count37Float {
+  from { transform:scale(1.12); opacity:.82; }
+  to { transform:scale(1); opacity:1; }
+}
+body.is-calm #stage #gate[data-mode=ready] #gateCount { animation:none }
+@media(prefers-reduced-motion:reduce) {
+  #stage #gate[data-mode=ready] #gateCount { animation:none }
+}
