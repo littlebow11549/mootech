@@ -1,3 +1,4 @@
+import { createSpeed } from './speed.js';
 import { createPoints } from './points.js';
 import { CONFIG as cfg } from './config.js';
 import { createLedger, createRound, locate, seenFrom, seeded } from './state.js';
@@ -182,7 +183,7 @@ $('viewKey').addEventListener('click', () => { swapView(); $('view').focus({ pre
 // --- the mouse. Captured: moving it moves the aim and the crosshair stays put. Not captured (refused, or before the first click):
 // the crosshair rides on the cursor and the view turns while it is near a side. Dragging with the right button turns it either way.
 const mouse = (() => {
-  const el = $('view'), c = cfg.crosshair, m = cfg.mouse, s = { x: c.x, y: c.y }; let push = 0, tip = 0, drag = null;
+  const el = $('view'), c = cfg.crosshair, m = cfg.mouse, s = { x: c.x, y: c.y }; let push = 0, tip = 0, drag = null, stay = 0;
   const put = (x, y) => { s.x = x; s.y = y; $('cross').style.left = x * 100 + '%'; $('cross').style.top = y * 100 + '%'; }, held = () => document.pointerLockElement === el;
   let lostAt = -1e9, hand = matchMedia('(pointer: fine)').matches; addEventListener('pointerdown', e => { hand = e.pointerType === 'mouse'; }, true);
   const near = v => Math.sign(v - 0.5) * Math.max(0, Math.abs(v - 0.5) - 0.5 + m.edge) / m.edge;
@@ -193,7 +194,7 @@ const mouse = (() => {
     get justLost() { return performance.now() - lostAt < 400; },
     capture() { if (held() || !hand || !walker.area || !el.requestPointerLock) return; try { const p = el.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* the cursor aims instead */ } },
     release() { push = tip = 0; put(c.x, c.y); if (held()) document.exitPointerLock(); },
-    centre() { push = tip = 0; put(c.x, c.y); }, away() { push = tip = 0; },
+    centre() { push = tip = stay = 0; put(c.x, c.y); }, away() { push = tip = 0; },
     // The crosshair waits where it is during a right-button drag.
     grab(e) { push = tip = 0; drag = held() ? null : { x: e.clientX, y: e.clientY }; }, drop() { drag = null; },
     pull(e) { if (!drag) return; if (!(e.buttons & 2)) { drag = null; return; } turner.look((e.clientX - drag.x) * m.radPerPx, (drag.y - e.clientY) * m.radPerPx); drag = { x: e.clientX, y: e.clientY }; },
@@ -201,7 +202,9 @@ const mouse = (() => {
       if (held()) { const { movementX: x, movementY: y } = e; if (Math.hypot(x, y) < m.jump) turner.look(x * m.radPerPx, -y * m.radPerPx); return; }
       if (drag) return; const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height; put(x, y); push = near(x); tip = near(y);
     },
-    step(dt) { if (push || tip) turner.look(push * m.rate * dt, -tip * m.rate * 0.5 * dt); }
+    // A finger strikes where it touches; the crosshair shows the place and goes back to the middle.
+    tap(e) { const b = el.getBoundingClientRect(); put((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); stay = cfg.drag.tap.aim; },
+    step(dt) { if (stay > 0 && (stay -= dt) <= 0) put(c.x, c.y); if (push || tip) turner.look(push * m.rate * dt, -tip * m.rate * 0.5 * dt); }
   });
 })();
 const seat = () => ({ x: walker.x, z: walker.z, yaw: view.yaw });
@@ -368,12 +371,12 @@ function skillButtons() {
     b.addEventListener('click', e => { if (!k.basic || !e.detail) cast(k.id); $('view').focus({ preventScroll: true }); }); return b;
   }));
 }
-// Both pictures or nothing: without the mask the lines would cross the cat.
+// All three pictures or nothing: without the mask the lines would cross the cat.
 async function speedLines() {
   const el = $('speed');
   try {
-    await Promise.all(['lines', 'mask'].map(async k => { const img = new Image(); img.src = cfg.speed[k]; await img.decode(); el.style.setProperty('--speed-' + k, `url("${img.src}")`); }));
-    el.hidden = false;
+    const [picture, lines, mask] = await Promise.all([art.picture('keyart'), ...['lines', 'mask'].map(async k => { const img = new Image(); img.src = cfg.speed[k]; await img.decode(); return img; })]);
+    if (!picture) return; el.hidden = false; createSpeed(el, { picture, lines, mask, calm, active: () => screen === 'coin' && !document.hidden });
   } catch (e) { console.warn('Meow Palm: speed lines failed', e); }
 }
 // The frames of the stage being played; until they are in, or without them, the plain ones show.
@@ -418,6 +421,9 @@ function hitAt(x, y) {
   view.strike(p.rayPoint || p.point, claim ? claim.at - round.t : cfg.strike.contact.near + cfg.strike.beyond * p.point.distanceTo(view.camera.position)); audio.play('wave', { rate: 1.45, gain: 0.5 }); return { ...p, claimed: !!claim };
 }
 const fire = () => hitAt(mouse.x, mouse.y);
+// A tap during the short pause between two palms is kept and struck as soon as the paw is ready.
+let kept = null;
+function tapFire(e) { mouse.tap(e); if (screen === 'play' && lastStrike >= 0 && round.t - lastStrike < cfg.strike.cooldown) kept = [mouse.x, mouse.y]; else fire(); }
 // The crosshair tells what a shot would hit right now.
 let aimedAt = 0, farAt = -9;
 function sight() { if (clock < aimedAt && clock > aimedAt - 1) return; aimedAt = clock + 0.08; const p = view.aim(mouse.x, mouse.y, cfg.crosshair.assist, cfg.strike.range); $('cross').dataset.on = p.id && !p.short ? p.part : ''; }
@@ -428,14 +434,16 @@ function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id
   el.addEventListener('pointerdown', e => {
     if (!live()) return;
     if (e.pointerType === 'mouse') return;
-    mouse.centre(); if (e.button === 0 && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) el.setPointerCapture(e.pointerId);
+    if (e.button !== 0) return;
+    // A second finger strikes at once while the first one turns the view.
+    if (turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) { mouse.centre(); el.setPointerCapture(e.pointerId); } else tapFire(e);
   });
   // Mouse buttons come from mousedown: pointerdown is silent for a second button while the first is held.
   el.addEventListener('mousedown', e => { if (!live() || !mouse.hand) return; if (e.button === 0) { mouse.over(e); mouse.capture(); fire(); } else if (e.button === 2) mouse.grab(e); });
   addEventListener('mousemove', e => { if (live()) mouse.pull(e); }); addEventListener('mouseup', e => { if (e.button === 2) mouse.drop(); }); addEventListener('contextmenu', e => { if (live()) e.preventDefault(); });
   el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp); else if (live()) mouse.over(e); });
   el.addEventListener('pointerleave', () => mouse.away());
-  el.addEventListener('pointerup', e => { if (turner.up(e.pointerId, e.timeStamp)) fire(); });
+  el.addEventListener('pointerup', e => { if (turner.up(e.pointerId, e.timeStamp)) tapFire(e); });
   el.addEventListener('pointercancel', () => turner.cancel());
   el.addEventListener('lostpointercapture', e => { if (turner.active === e.pointerId) turner.cancel(); });
   addEventListener('keydown', e => {
@@ -458,7 +466,8 @@ function step(dt) {
   view.update(dt, angle, frozen);
   for (const e of round.tick(dt, seat())) { if (e.type === 'spawn') view.spawn(e.target); else if (e.type === 'leave') view.leave(e.target.id); else if (e.type === 'hit') onHit(e); }
   clock += dt; const left = Math.ceil(cfg.round.seconds - round.t); if (left <= tickAt && left > 0) { tickAt = left - 1; audio.play('last'); }
-  hud(); sight(); if (round.over) finish();
+  if (kept && round.t - lastStrike >= cfg.strike.cooldown) { const [x, y] = kept; kept = null; hitAt(x, y); }
+  hud(); sight(); if (round.over) { kept = null; finish(); }
 }
 let pace = 0, paced = 0;
 function frame(now) {

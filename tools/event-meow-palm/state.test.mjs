@@ -229,3 +229,9 @@ test('the flurry keeps crates coming, breaks them all and lasts longer after fif
     assert.ok(Math.abs(time - seconds) < 0.04 && n >= 6 && hits === n && !r.targets.some(x => x.claimed), JSON.stringify({ time, n, hits })); assert.ok(r.t - before < 0.02 && r.mp === 0);
   }
 });
+
+test('a short touch strikes even when the finger slides a little; a real drag, a long press or a mouse drag does not', () => {
+  const run = (dx, ms, touch = true) => { const t = createTurner(cfg.drag); t.down(1, 100, 100, 0, 390, touch); t.move(1, 100 + dx, 100, ms / 2); return t.up(1, ms); };
+  assert.equal(run(0, 90), true); assert.equal(run(12, 120), true); assert.equal(run(40, 120), false); assert.equal(run(12, 500), false); assert.equal(run(12, 120, false), false);
+  const t = createTurner(cfg.drag); t.down(1, 100, 100, 0, 390, true); t.move(1, 160, 100, 60); t.move(1, 102, 100, 120); assert.equal(t.up(1, 140), false);
+});

@@ -20,7 +20,9 @@ export const CONFIG = {
   ],
   // Finger drag: the view goes where the finger goes. radians per canvas width, follow rates per second, release coast
   // (0: the view stops with the finger) and per-pointer drag thresholds.
-  drag: { radPerWidth: 2, limit: 0.92, followDrag: 76, followFree: 25, velocityMs: 34, velocityMax: 4, coast: 0, coastDecayMs: 38, touchPx: 4, mousePx: 8, keyStep: 0.09 },
+  drag: { radPerWidth: 2, limit: 0.92, followDrag: 76, followFree: 25, velocityMs: 34, velocityMax: 4, coast: 0, coastDecayMs: 38, touchPx: 4, mousePx: 8, keyStep: 0.09,
+    // A short touch strikes even when the finger slid a little: at most this far and this long. aim: seconds the crosshair stays where it struck.
+    tap: { px: 16, ms: 280, aim: 0.45 } },
   // Mouse, captured by the page: radians of view per px moved; `jump` drops the false leaps some browsers report.
   // Where it cannot be captured the crosshair rides on the cursor, and within `edge` of a side the view turns up to `rate` radians a second.
   mouse: { radPerPx: 0.0024, jump: 260, edge: 0.24, rate: 2.6 },

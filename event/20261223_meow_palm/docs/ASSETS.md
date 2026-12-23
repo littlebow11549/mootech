@@ -251,7 +251,7 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC034_miao](../source/3d/meow_palm_SRC034_miao) | SRC034 喵喵 MP-01 V9 連續掌面、眼皮眉毛、走跑橫掃及驗證錄影 | 15 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC035_stride](../source/3d/meow_palm_SRC035_stride) | SRC035 喵喵 MP-01 V10 髖踝、尾部、步態、橫掃與足底接觸驗證 | 16 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC036_field](../source/3d/meow_palm_SRC036_field) | SRC036 喵喵 V10 三場走跑轉向、移動出掌、遠景花床與觸控短測 | 16 |
-| 圖片 | [source/images/meow_palm_SRC037_cabinet](../source/images/meow_palm_SRC037_cabinet) | 投幣遮罩、機台介面、五分頁雙態、商城四方案與活動封面 | 41 |
+| 圖片 | [source/images/meow_palm_SRC037_cabinet](../source/images/meow_palm_SRC037_cabinet) | 投幣遮罩、機台介面、五分頁雙態、商城四方案與活動封面 | 270 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC038_mobile](../source/3d/meow_palm_SRC038_mobile) | 喵光波第一人稱後腳、遠距木金箱及低面雙掌 | 14 |
 | 圖片 | [source/images/meow_palm_SRC039_hud](../source/images/meow_palm_SRC039_hud) | 三場無字上下框、三招透明按鈕一般與按下態 | 19 |
 | 音效 | [source/sounds/meow_palm_SRC041_bell](../source/sounds/meow_palm_SRC041_bell) | 開局倒數與開戰雙鐘 | 4 |
