@@ -1,0 +1,9 @@
+#langs,#back09,#tour{position:absolute;z-index:5;color:#ffe19b;font:bold 13px system-ui;border:1px solid #f3c67b;border-radius:12px;background:linear-gradient(#263852,#071126);box-shadow:0 2px 4px #0008;padding:7px}
+#langs{top:9px;left:7px;font-size:11px;width:61px;padding:5px 1px}
+#back09{top:22px;left:18px;display:none}
+#tour{bottom:7%;right:4%}
+#stick{display:none;position:absolute;left:5%;bottom:24%;z-index:4;width:82px;height:82px;border:2px solid #ffdc97bb;border-radius:50%;touch-action:none;background:radial-gradient(#05153133 44%,#0b1328b0 70%);box-shadow:0 2px 6px #0005;place-items:center}
+#stick i{width:38px;height:38px;border-radius:50%;border:2px solid #ffe399;background:radial-gradient(at 35% 20%,#fcf8df,#ff5540 22%,#9a1018 60%,#370812);box-shadow:0 2px 5px #04091b}
+body[data-walk=true]:is([data-screen=play],[data-screen=tour]) #stick{display:grid}
+body[data-screen=tour] #stick{bottom:9%}
+body[data-screen=tour] #back09{display:block}
