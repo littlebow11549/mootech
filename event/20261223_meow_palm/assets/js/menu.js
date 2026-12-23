@@ -16,9 +16,9 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
   const F = { kind: 'rounds', from: '', to: '', stage: '', no: '' };
   let found = null, source = 'sample', detail = null, slow = 0, keepScroll = 0, pager = null, draft = { ...F };
 
-  $('nav').append(...TABS.map(k => {
+  $('nav').append(...TABS.map((k, at) => {
     const b = h('button', { type: 'button', on: () => go(k) }, h('span')); b.dataset.tab = k;
-    b.insertAdjacentHTML('afterbegin', `<i data-art="tab-${k}" aria-hidden="true"></i><i data-art="tab-${k}-on" class="is-on" aria-hidden="true"></i>`); return b;
+    b.insertAdjacentHTML('afterbegin', `<i data-art="tab-${k}" aria-hidden="true"></i><i data-art="tab-${k}-on" class="is-on" aria-hidden="true"></i><em class="mp-tile" style="--at:${at}" aria-hidden="true"><em data-art="nav"></em></em>`); return b;
   }));
   function tabs(on) { for (const b of $('nav').children) { b.lastChild.textContent = t('nav.' + b.dataset.tab); b.toggleAttribute('aria-current', b.dataset.tab === on); } }
 

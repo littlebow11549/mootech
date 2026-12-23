@@ -52,9 +52,13 @@ body #hud[data-court] #hudTop #hudTime{inset:25% 39.1% 34% 39.2%;height:auto;bac
 #hud[data-court]{--deck:min(38cqw,23dvh);--bar:min(17.8cqw,10dvh)}
 #hud[data-court] #btnPause::before{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;background:var(--rail-top) right 0 top calc(var(--bar)*-.06)/100cqw calc(var(--bar)*1.004) no-repeat}
 @media (hover:hover) and (pointer:fine){
-  body:not(.is-still) #hud[data-court] :is(#skills button,#btnPause):enabled:hover{animation:none}
-  body:not(.is-still) #hud[data-court] #btnPause:enabled:hover::before{opacity:1;animation:mp-jelly .55s ease-out both}
-  body:not(.is-still) #hud[data-court] #skills button:enabled:hover>i{animation:mp-jelly .55s ease-out both}
+  body:not(.is-still) #hud[data-court] #btnPause:enabled:hover{animation:none}
+  body:not(.is-still) #hud[data-court] #btnPause:enabled:hover::before{opacity:1;animation:mp-jelly .42s ease-out both}
+  body:not(.is-still) #hud[data-court] #skills button:enabled:hover{animation:mp-jelly .42s ease-out both}
+  /* The cost plate is drawn into the frame too: a copy of it goes with its dial. */
+  #hud[data-court] #skills button:enabled:hover{isolation:isolate;transform-origin:50% 96%}
+  #hud[data-court] #skills button:enabled:hover::before{content:"";display:block;position:absolute;z-index:-1;inset:0;pointer-events:none;background:var(--rail-bottom) calc(-5.75cqw - var(--at)*30cqw) calc(var(--deck)*-.01)/100cqw var(--deck) no-repeat;clip-path:polygon(20.5% 85.5%,26% 75%,74.5% 75%,80% 85.5%,74.5% 96%,26% 96%)}
+  #hud[data-court] #skills button{--at:0} #hud[data-court] #skills button:nth-child(2){--at:1} #hud[data-court] #skills button:nth-child(3){--at:2}
 }
 
 /* Which key casts it, for players with a mouse and keyboard. */
