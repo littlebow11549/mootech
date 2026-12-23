@@ -1,7 +1,7 @@
 import { createPoints } from './points.js';
 import { createBuzz } from './buzz.js';
 import { CONFIG as cfg } from './config.js';
-import { createLedger, createRound, locate, seenFrom, seeded } from './state.js';
+import { challenge, createLedger, createRound, locate, seenFrom, seeded } from './state.js';
 import { createSimWallet, createIntents } from './wallet.js';
 import { createTurner } from './input.js';
 import { createWalker } from './walk.js';
@@ -84,9 +84,22 @@ function balances() {
   const n = s.credit; $('slotText').textContent = t(n ? 'select.title' : 'coin.insert'); $('slot').disabled = failed || (!n && s.coins < 1);
   $('coin').disabled = failed || s.coins < 1; $('start').disabled = failed || !view || starting; $('hubBack').hidden = !fromHub;
 }
+// Coins in a row toward challenge mode; a round in between starts the count again.
+{ const host = $('streak').lastChild; for (let i = 0; i < cfg.challenge.coins; i++) { const c = document.createElement('i'); c.dataset.art = 'coin'; host.append(c); } }
+function streakView() {
+  const n = wallet.state.streak, on = n > 0 && !failed; $('streak').hidden = !on; $('coinNotice').hidden = on; if (!on) return;
+  $('streak').firstChild.textContent = t('challenge.left', { n: cfg.challenge.coins - n }); [...$('streak').lastChild.children].forEach((c, i) => c.classList.toggle('is-on', i < n));
+}
+// The mode of the next round. A ticket is offered first, and can be kept for later.
+let wanted = 'challenge'; const modeNow = () => wallet.state.tickets > 0 ? wanted : 'normal';
+function modesView() {
+  const on = wallet.state.tickets > 0 && !failed; $('modes').hidden = !on; $('selectNotice').hidden = on; $('modes').lastElementChild.textContent = t('challenge.tag', { n: cfg.challenge.score });
+  for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === modeNow());
+}
+for (const b of $('modes').children) b.addEventListener('click', () => { if (starting) return; wanted = b.dataset.mode; modesView(); });
 const coinHint = () => say('coinNotice', failed ? 'view.failed' : wallet.state.credit > 0 ? 'coin.ready' : wallet.state.coins > 0 ? 'coin.hint' : fromHub ? 'coin.emptyHub' : 'coin.empty', { n: wallet.state.credit });
-function toCoin() { show('coin'); $('coin').classList.remove('is-in'); coinHint(); balances(); }
-function toSelect() { show('select'); say('selectNotice', failed ? 'view.failed' : 'select.hint'); balances(); place(false); }
+function toCoin() { clearTimeout(onward); show('coin'); $('coin').classList.remove('is-in'); coinHint(); streakView(); balances(); }
+function toSelect() { clearTimeout(onward); $('unlocked').hidden = true; show('select'); say('selectNotice', failed ? 'view.failed' : 'select.hint'); modesView(); balances(); place(false); }
 
 // --- menu pages. A stage picture is the finished card, or a snapshot of the current stage until one exists.
 const shots = {};
@@ -114,12 +127,16 @@ function go(name) { if (name === 'shop' && !ownShop && !(starting || inserting |
 $('selectBack').addEventListener('click', () => go('home'));
 
 // --- coin: tap, or drag into the slot. Releasing anywhere else changes nothing.
-let inserting = false;
+// After a coin the machine waits a moment for the next one, then goes on to the stages.
+let inserting = false, onward = 0;
 async function insert() {
-  const coin = $('coin'); if (coin.disabled || inserting) return; inserting = true;
-  coin.disabled = true; coin.classList.add('is-in'); $('slot').classList.add('is-busy'); say('coinNotice', 'coin.busy');
+  const coin = $('coin'); if (coin.disabled || inserting) return; inserting = true; clearTimeout(onward);
+  coin.disabled = true; coin.classList.add('is-in'); $('slot').classList.add('is-busy'); if ($('streak').hidden) say('coinNotice', 'coin.busy');
   const r = await ask('insertCoin'); $('slot').classList.remove('is-busy'); coin.classList.remove('is-in');
-  if (r.ok) { audio.play('coin', { late: 1.5 }); if (view) { await new Promise(f => setTimeout(f, calm() ? 0 : 520)); } inserting = false; toSelect(); } else { inserting = false; balances(); say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); }
+  if (r.ok) { audio.play('coin', { late: 1.5 }); balances(); streakView();
+    if (r.ticket) { wanted = 'challenge'; $('unlocked').lastChild.textContent = t('challenge.how', { n: cfg.challenge.score }); $('unlocked').hidden = false; audio.play('badge'); await new Promise(f => setTimeout(f, cfg.challenge.call)); inserting = false; return toSelect(); }
+    inserting = false; onward = setTimeout(() => { if (screen === 'coin' && !inserting) toSelect(); }, wallet.state.coins > 0 ? cfg.challenge.linger : 520);
+  } else { inserting = false; balances(); $('streak').hidden = true; $('coinNotice').hidden = false; say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); }
 }
 $('slot').addEventListener('click', () => { if (inserting) return; wallet.state.credit > 0 ? toSelect() : insert(); });
 {
@@ -247,20 +264,20 @@ function leaveGate() { if (screen !== 'load' || charging) return; visit++; start
 $('gateBack').addEventListener('click', leaveGate); $('gateRetry').addEventListener('click', () => { if (screen === 'load' && now.mode === 'failed') retry(); });
 
 // `unanswered`: the last request to open a round got no reply, so its CREDIT may already be gone; START then asks about that same round.
-let unanswered = false;
+let unanswered = false, hard = false;
 // CREDIT is taken only after the stage is loaded and drawn once behind the gate; the countdown follows.
 function start() {
   if (starting || !view || screen !== 'select') return;
   if (lost) { say('selectNotice', 'view.lost'); return; }
   if (!unanswered && wallet.state.credit < cfg.wallet.creditPerRound) { toCoin(); return; }
-  const id = cfg.stages[stageAt].id;
+  const id = cfg.stages[stageAt].id, mode = modeNow();
   reach(id, async () => {
-    view.warm(); view.update(0.001, 0, true); view.render(); charging = true; gate(); const r = await ask('openRound', id); charging = false; unanswered = r.reason === 'network';
-    const refuse = key => { starting = false; toSelect(); say('selectNotice', key); };
-    if (!r.ok) return refuse(r.reason === 'network' ? 'net.retry' : 'select.failed');
+    view.warm(); view.update(0.001, 0, true); view.render(); charging = true; gate(); const r = await ask('openRound', id, mode); charging = false; unanswered = r.reason === 'network';
+    const refuse = key => { starting = false; toSelect(); $('modes').hidden = true; $('selectNotice').hidden = false; say('selectNotice', key, { n: cfg.challenge.coins }); };
+    if (!r.ok) return refuse(r.reason === 'network' ? 'net.retry' : r.reason === 'no-ticket' ? 'challenge.none' : 'select.failed');
     // A retry after a lost reply answers with the stage the round was opened on.
     if (r.stage && r.stage !== id) { stageAt = cfg.stages.findIndex(s => s.id === r.stage); place(false); charging = true; gate({ id: r.stage, p: 0 }); try { await view.loadStage(r.stage, p => gate({ p })); enterStage(r.stage); } catch (e) { return refuse('net.retry'); } finally { charging = false; } }
-    starting = false; roundId = r.intent; round = createRound(cfg, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
+    starting = false; roundId = r.intent; hard = r.mode === 'challenge'; round = createRound(hard ? challenge(cfg) : cfg, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
     // The results screen and the chest download now, while the round is played.
     art.want('result'); reveal.load(); if (walker.area) view.loadBody().catch(() => {}); viewKey();
     // Under manual control the clock is the caller's, so there is no countdown to wait for.
@@ -328,6 +345,7 @@ function againLabel() {
   $('again').textContent = t(!saved ? 'result.retry' : wallet.state.credit > 0 ? 'result.next' : 'result.coin'); }
 const ratio = () => { $('resultRatio').textContent = t('result.ratio', { n: cfg.round.pointsPerDraw }); }; ratio();
 function finish() {
+  $('resultMode').hidden = !hard; $('resultMode').textContent = t('challenge.tag', { n: cfg.challenge.score });
   turner.cancel(); $('finalScore').textContent = 0; $('rDraws').textContent = $('rCarry').textContent = '–';
   $('rWood').textContent = round.counts.wood; $('rGold').textContent = round.counts.gold; $('rRat').textContent = round.counts.rat;
   points.begin(); view.clear(); $('pops').replaceChildren(); audio.play('end'); show('result'); settle();
@@ -387,6 +405,7 @@ function hud() {
   const left = Math.max(0, Math.ceil(cfg.round.seconds - round.played() - 1e-6));
   set($('score'), round.score); set($('time'), `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`); set($('combo'), round.combo);
   $('hudCombo').classList.toggle('is-off', round.combo < 2); $('hudTime').classList.toggle('is-last', left <= 10); $('hudTime').classList.toggle('is-held', round.bonus > 0);
+  $('modeTag').hidden = !hard || round.bonus > 0; if (hard) set($('modeTag'), t('challenge.tag', { n: cfg.challenge.score }));
   $('bonus').hidden = !round.bonus; if (round.bonus) { set($('bonusLeft'), Math.ceil(round.bonus - 1e-6)); $('bonusFill').style.transform = `scaleX(${round.bonus / cfg.bonus.seconds})`; }
   const mp = Math.floor(round.mp + 1e-6); $('mpFill').style.transform = `scaleX(${round.mp / cfg.mp.max})`; const more = round.worth(); set($('mpText'), more.mp > 1 ? `MP ×${more.mp}` : `MP ${mp}/${cfg.mp.max}`); $('mpBar').classList.toggle('is-more', more.mp > 1); set($('flurryMore'), more.flurry ? `+${more.flurry}s` : ''); $('mpBar').setAttribute('aria-valuenow', mp);
   [...$('skills').children].forEach((b, i) => { const k = cfg.skills[i], rest = k.cooldown ? round.wait(k.id) / k.cooldown : 0; b.disabled = !k.basic && (round.mp < k.cost || round.freeze > 0 || rest > 0); b.style.setProperty('--rest', rest.toFixed(3)); });
@@ -490,7 +509,7 @@ function frame(now) {
 }
 function resize() { if (!view) return; const el = $('stage'); view.resize(el.clientWidth, el.clientHeight); dirty = true; if (['ready', 'play', 'paused'].includes(screen)) view.render(); }
 
-document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); menu.tabs('home'); menu.refresh(); vault.refresh(); quitView(); viewKey(); soundButton(); ratio(); gate(); balances(); place(false); againLabel(); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (prize && prize.haul && !notes.drawNotice) tellHaul(); if (round && view) hud(); });
+document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); menu.tabs('home'); menu.refresh(); vault.refresh(); quitView(); viewKey(); soundButton(); ratio(); gate(); balances(); if (screen === 'coin') streakView(); if (screen === 'select') modesView(); place(false); againLabel(); if (hard) $('resultMode').textContent = t('challenge.tag', { n: cfg.challenge.score }); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (prize && prize.haul && !notes.drawNotice) tellHaul(); if (round && view) hud(); });
 // Deterministic control for tests and camera captures; never exposed without ?dev=1.
 if (dev) window.MeowPalm = {
   cfg, ledger, wallet, sim, menu, vault, reveal, calm, turner, walker, audio, art, heard, get clock() { return clock; }, get view() { return view; }, get round() { return round; }, get screen() { return screen; }, get count() { return count; }, get stage() { return cfg.stages[stageAt].id; },

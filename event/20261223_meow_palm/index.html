@@ -9,7 +9,7 @@
 <script>
 // The browser may still hold the files of the last release: ask past its store, and open the new version under its own address.
 (() => {
-  const BUILD = '0ec7737b41';
+  const BUILD = '977ef390f7';
   fetch('version.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(n => {
     const to = new URL(location.href); if (!n || !n.version || n.version === BUILD || to.searchParams.get('build') === n.version) return;
     if (document.body && !['coin', 'load', ''].includes(document.body.dataset.screen || '')) return;
@@ -17,12 +17,12 @@
   }).catch(() => {});
 })();
 </script>
-<script type="importmap">{"imports":{"./assets/js/ambience.js":"./assets/js/ambience.js?v=0ec7737b41","./assets/js/app.js":"./assets/js/app.js?v=0ec7737b41","./assets/js/art.js":"./assets/js/art.js?v=0ec7737b41","./assets/js/audio.js":"./assets/js/audio.js?v=0ec7737b41","./assets/js/buzz.js":"./assets/js/buzz.js?v=0ec7737b41","./assets/js/config.js":"./assets/js/config.js?v=0ec7737b41","./assets/js/fighter.js":"./assets/js/fighter.js?v=0ec7737b41","./assets/js/flurry.js":"./assets/js/flurry.js?v=0ec7737b41","./assets/js/glow.js":"./assets/js/glow.js?v=0ec7737b41","./assets/js/i18n.js":"./assets/js/i18n.js?v=0ec7737b41","./assets/js/impact.js":"./assets/js/impact.js?v=0ec7737b41","./assets/js/input.js":"./assets/js/input.js?v=0ec7737b41","./assets/js/menu.js":"./assets/js/menu.js?v=0ec7737b41","./assets/js/miao.js":"./assets/js/miao.js?v=0ec7737b41","./assets/js/moves.js":"./assets/js/moves.js?v=0ec7737b41","./assets/js/overlay.js":"./assets/js/overlay.js?v=0ec7737b41","./assets/js/palm-light.js":"./assets/js/palm-light.js?v=0ec7737b41","./assets/js/points.js":"./assets/js/points.js?v=0ec7737b41","./assets/js/reveal.js":"./assets/js/reveal.js?v=0ec7737b41","./assets/js/scene.js":"./assets/js/scene.js?v=0ec7737b41","./assets/js/stages.js":"./assets/js/stages.js?v=0ec7737b41","./assets/js/state.js":"./assets/js/state.js?v=0ec7737b41","./assets/js/trade-show.js":"./assets/js/trade-show.js?v=0ec7737b41","./assets/js/vault.js":"./assets/js/vault.js?v=0ec7737b41","./assets/js/vendor/meshopt_decoder.min.js":"./assets/js/vendor/meshopt_decoder.min.js?v=0ec7737b41","./assets/js/vendor/three-gltf.min.js":"./assets/js/vendor/three-gltf.min.js?v=0ec7737b41","./assets/js/walk.js":"./assets/js/walk.js?v=0ec7737b41","./assets/js/wallet.js":"./assets/js/wallet.js?v=0ec7737b41","./assets/js/wave.js":"./assets/js/wave.js?v=0ec7737b41","./assets/js/world/court.js":"./assets/js/world/court.js?v=0ec7737b41","./assets/js/world/distant.js":"./assets/js/world/distant.js?v=0ec7737b41","./assets/js/world/flora.js":"./assets/js/world/flora.js?v=0ec7737b41","./assets/js/world/living.js":"./assets/js/world/living.js?v=0ec7737b41","./assets/js/world/trees.js":"./assets/js/world/trees.js?v=0ec7737b41","./assets/js/world/variants.js":"./assets/js/world/variants.js?v=0ec7737b41","./assets/js/world/world.js":"./assets/js/world/world.js?v=0ec7737b41"}}</script>
+<script type="importmap">{"imports":{"./assets/js/ambience.js":"./assets/js/ambience.js?v=977ef390f7","./assets/js/app.js":"./assets/js/app.js?v=977ef390f7","./assets/js/art.js":"./assets/js/art.js?v=977ef390f7","./assets/js/audio.js":"./assets/js/audio.js?v=977ef390f7","./assets/js/buzz.js":"./assets/js/buzz.js?v=977ef390f7","./assets/js/config.js":"./assets/js/config.js?v=977ef390f7","./assets/js/fighter.js":"./assets/js/fighter.js?v=977ef390f7","./assets/js/flurry.js":"./assets/js/flurry.js?v=977ef390f7","./assets/js/glow.js":"./assets/js/glow.js?v=977ef390f7","./assets/js/i18n.js":"./assets/js/i18n.js?v=977ef390f7","./assets/js/impact.js":"./assets/js/impact.js?v=977ef390f7","./assets/js/input.js":"./assets/js/input.js?v=977ef390f7","./assets/js/menu.js":"./assets/js/menu.js?v=977ef390f7","./assets/js/miao.js":"./assets/js/miao.js?v=977ef390f7","./assets/js/moves.js":"./assets/js/moves.js?v=977ef390f7","./assets/js/overlay.js":"./assets/js/overlay.js?v=977ef390f7","./assets/js/palm-light.js":"./assets/js/palm-light.js?v=977ef390f7","./assets/js/points.js":"./assets/js/points.js?v=977ef390f7","./assets/js/reveal.js":"./assets/js/reveal.js?v=977ef390f7","./assets/js/scene.js":"./assets/js/scene.js?v=977ef390f7","./assets/js/stages.js":"./assets/js/stages.js?v=977ef390f7","./assets/js/state.js":"./assets/js/state.js?v=977ef390f7","./assets/js/trade-show.js":"./assets/js/trade-show.js?v=977ef390f7","./assets/js/vault.js":"./assets/js/vault.js?v=977ef390f7","./assets/js/vendor/meshopt_decoder.min.js":"./assets/js/vendor/meshopt_decoder.min.js?v=977ef390f7","./assets/js/vendor/three-gltf.min.js":"./assets/js/vendor/three-gltf.min.js?v=977ef390f7","./assets/js/walk.js":"./assets/js/walk.js?v=977ef390f7","./assets/js/wallet.js":"./assets/js/wallet.js?v=977ef390f7","./assets/js/wave.js":"./assets/js/wave.js?v=977ef390f7","./assets/js/world/court.js":"./assets/js/world/court.js?v=977ef390f7","./assets/js/world/distant.js":"./assets/js/world/distant.js?v=977ef390f7","./assets/js/world/flora.js":"./assets/js/world/flora.js?v=977ef390f7","./assets/js/world/living.js":"./assets/js/world/living.js?v=977ef390f7","./assets/js/world/trees.js":"./assets/js/world/trees.js?v=977ef390f7","./assets/js/world/variants.js":"./assets/js/world/variants.js?v=977ef390f7","./assets/js/world/world.js":"./assets/js/world/world.js?v=977ef390f7"}}</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/meow_palm_FNT001_display-latin.woff2">
-<link rel="stylesheet" href="assets/css/theme.css?v=0ec7737b41">
-<link rel="stylesheet" href="assets/css/main.css?v=0ec7737b41">
-<link rel="stylesheet" href="assets/css/hud.css?v=0ec7737b41">
-<link rel="stylesheet" href="assets/css/cabinet29.css?v=0ec7737b41">
+<link rel="stylesheet" href="assets/css/theme.css?v=977ef390f7">
+<link rel="stylesheet" href="assets/css/main.css?v=977ef390f7">
+<link rel="stylesheet" href="assets/css/hud.css?v=977ef390f7">
+<link rel="stylesheet" href="assets/css/cabinet29.css?v=977ef390f7">
 <link rel="stylesheet" href="../shared/buttons/buttons.css">
 </head>
 <body data-screen="coin">
@@ -38,6 +38,7 @@
       <button id="btnPause" data-art="pause" class="mp-pause" type="button" data-i18n-aria="pause.button"><i></i><i></i></button>
     </div>
     <div id="bonus" class="mp-bonus" role="status" hidden><span data-i18n="hud.bonus"></span><b id="bonusLeft"></b><i><i id="bonusFill"></i></i></div>
+    <div id="modeTag" class="mp-modetag" hidden></div>
     <div id="cross" class="mp-cross" aria-hidden="true"></div>
     <div id="edgeL" class="mp-edge mp-edge-l" hidden></div>
     <div id="edgeR" class="mp-edge mp-edge-r" hidden></div>
@@ -67,11 +68,13 @@
   </section>
 
   <section id="coinScreen" class="mp-cabinet">
+    <div id="unlocked" class="mp-unlocked" role="status" hidden><b data-i18n="challenge.open"></b><span></span></div>
     <header class="mp-marquee is-home" data-art="marquee"><h1 data-art="title" data-i18n="title"></h1></header>
     <div class="mp-keyart" id="keyart" data-art="keyart" aria-hidden="true"></div>
     <div class="mp-wallet" data-wallet></div>
     <div class="mp-deck" data-art="deck">
       <p id="coinNotice" class="mp-notice" role="status"></p>
+      <div id="streak" class="mp-notice mp-streak" role="status" hidden><b></b><span aria-hidden="true"></span></div>
       <div class="mp-machine">
         <button id="slot" data-art="coin-slot" class="mp-slot" type="button"><span id="slotText"></span><i></i></button>
         <button id="coin" data-art="coin" class="mp-coin" type="button" data-i18n-aria="coin.aria"></button>
@@ -94,6 +97,7 @@
     <div class="mp-thumbs" id="thumbs"></div>
     <div class="mp-deck" data-art="deck">
       <p id="selectNotice" class="mp-notice" role="status"></p>
+      <div id="modes" class="mp-modes" role="group" data-i18n-aria="challenge.pick" hidden><button type="button" data-mode="normal" data-i18n="challenge.normal"></button><button type="button" data-mode="challenge"></button></div>
       <button id="start" data-art="start" class="mp-start" type="button"><b data-i18n="select.start"></b><small>1 CREDIT</small></button>
     </div>
   </section>
@@ -136,7 +140,7 @@
   </section>
   <section id="result" class="mp-scene" hidden>
     <i class="mp-backdrop" data-art="result-stage" aria-hidden="true"></i>
-    <header class="mp-resulthead" data-art="result-hero"><h2 data-i18n="result.title"></h2><div class="mp-final" id="finalScore">0</div></header>
+    <header class="mp-resulthead" data-art="result-hero"><h2 data-i18n="result.title"></h2><small id="resultMode" class="mp-modetag" hidden></small><div class="mp-final" id="finalScore">0</div></header>
     <dl class="mp-tally">
       <div class="is-count"><dt><i data-art="count-wood" aria-hidden="true"></i><span data-i18n="result.wood"></span></dt><dd id="rWood">0</dd></div>
       <div class="is-count"><dt><i data-art="count-gold" aria-hidden="true"></i><span data-i18n="result.gold"></span></dt><dd id="rGold">0</dd></div>
@@ -154,6 +158,6 @@
   </section>
 </main>
 <script src="../shared/records/pager.js"></script>
-<script type="module" src="assets/js/app.js?v=0ec7737b41"></script>
+<script type="module" src="assets/js/app.js?v=977ef390f7"></script>
 </body>
 </html>

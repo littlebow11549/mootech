@@ -1,11 +1,17 @@
 // Rules and ledger only: no DOM, no Three.js, so node can test it.
 import { edges, inGear } from './walk.js';
+// The rules of a challenge round, made from the normal ones.
+export function challenge(cfg) {
+  const c = cfg.challenge, fewer = p => ({ ...p, every: p.every * c.every, max: Math.max(2, Math.round(p.max * c.max)), life: p.life * c.life, rider: p.rider && p.rider + c.rider });
+  return { ...cfg, score: { ...cfg.score, wood: cfg.score.wood * c.score, gold: cfg.score.gold * c.score }, phases: cfg.phases.map(fewer), skills: cfg.skills.map(k => k.rain ? { ...k, rain: { ...k.rain, every: k.rain.every * c.rain } } : k), bonus: { ...cfg.bonus, over: c.bonusOver },
+    spawn: { ...cfg.spawn, few: 1, ahead: { ...cfg.spawn.ahead, count: 1 } } };
+}
 export function createLedger(storage, cfg, now = () => Date.now(), random = Math.random) {
   // pool holds unspent draws with the round that earned them, oldest first.
-  const fresh = coins => ({ coins, credit: 0, carry: 0, rounds: 0, drawn: 0, dry: 0, pool: [], badges: [], claims: {}, open: null, log: [] });
+  const fresh = coins => ({ coins, credit: 0, carry: 0, rounds: 0, drawn: 0, dry: 0, pool: [], badges: [], claims: {}, open: null, streak: 0, tickets: 0, log: [] });
   let s;
   try { s = JSON.parse(storage.getItem(cfg.storageKey)); } catch (e) { s = null; }
-  if (!s || !Array.isArray(s.log)) s = fresh(cfg.wallet.startCoins); s.claims = s.claims || {}; s.dry = s.dry || 0;
+  if (!s || !Array.isArray(s.log)) s = fresh(cfg.wallet.startCoins); s.claims = s.claims || {}; s.dry = s.dry || 0; s.streak = s.streak || 0; s.tickets = s.tickets || 0;
   const save = () => { try { storage.setItem(cfg.storageKey, JSON.stringify(s)); } catch (e) { /* session only */ } };
   const find = (type, id) => s.log.find(e => e.type === type && e.id === id);
   const write = (type, id, data) => { const e = { type, id, at: now(), ...data }; s.log.push(e); if (s.log.length > cfg.history.keep) s.log.shift(); save(); return e; };
@@ -22,7 +28,7 @@ export function createLedger(storage, cfg, now = () => Date.now(), random = Math
   if (s.open) { const id = s.open; s.open = null; write('void', id, {}); }
   save();
   return {
-    get state() { return { coins: s.coins, credit: s.credit, carry: s.carry, draws: unspent(), dry: s.dry, badges: s.badges.map(b => ({ ...b })), claims: { ...s.claims }, open: s.open }; },
+    get state() { return { coins: s.coins, credit: s.credit, carry: s.carry, draws: unspent(), dry: s.dry, badges: s.badges.map(b => ({ ...b })), claims: { ...s.claims }, open: s.open, streak: s.streak, tickets: s.tickets }; },
     // Every call repeats safely: the same id returns the first outcome and changes nothing.
     buy(id, packId) {
       const done = find('buy', id); if (done) return { ok: true, replay: true, ...done };
@@ -46,16 +52,18 @@ export function createLedger(storage, cfg, now = () => Date.now(), random = Math
       const done = find('coin', id); if (done) return { ok: true, replay: true, ...done };
       if (s.coins < 1) return { ok: false, reason: 'no-coin' };
       const before = s.credit;
-      s.coins -= 1; s.credit += cfg.wallet.creditPerCoin;
-      return { ok: true, ...write('coin', id, { before, after: s.credit }) };
+      s.coins -= 1; s.credit += cfg.wallet.creditPerCoin; s.streak += 1;
+      const won = s.streak >= cfg.challenge.coins; if (won) { s.streak = 0; s.tickets += 1; }
+      return { ok: true, ...write('coin', id, { before, after: s.credit, ...(won && { ticket: true }) }) };
     },
-    openRound(id, stage = null) {
+    openRound(id, stage = null, mode = 'normal') {
       const done = find('open', id); if (done && s.open === id) return { ok: true, replay: true, ...done };
       if (s.open || done) return { ok: false, reason: 'already-open' };
       if (s.credit < cfg.wallet.creditPerRound) return { ok: false, reason: 'no-credit' };
+      if (mode === 'challenge' && s.tickets < 1) return { ok: false, reason: 'no-ticket' };
       const before = s.credit;
-      s.credit -= cfg.wallet.creditPerRound; s.open = id; s.rounds += 1;
-      return { ok: true, ...write('open', id, { no: cfg.history.prefix + String(s.rounds).padStart(4, '0'), stage, before, after: s.credit }) };
+      s.credit -= cfg.wallet.creditPerRound; s.open = id; s.rounds += 1; s.streak = 0; if (mode === 'challenge') s.tickets -= 1;
+      return { ok: true, ...write('open', id, { no: cfg.history.prefix + String(s.rounds).padStart(4, '0'), stage, mode, before, after: s.credit }) };
     },
     settle(id, score, detail = {}) {
       const done = find('settle', id);
@@ -114,7 +122,7 @@ export function createLedger(storage, cfg, now = () => Date.now(), random = Math
       const rounds = new Map(), won = new Map(), credit = [], text = no.trim().toUpperCase();
       for (const e of s.log) {
         const r = rounds.get(e.type === 'draw' ? e.round : e.id);
-        if (e.type === 'open') rounds.set(e.id, { id: e.id, no: e.no, stage: e.stage, at: e.at, state: 'open', score: null, prizes: [] });
+        if (e.type === 'open') rounds.set(e.id, { id: e.id, no: e.no, stage: e.stage, mode: e.mode || 'normal', at: e.at, state: 'open', score: null, prizes: [] });
         else if (e.type === 'settle' && r) Object.assign(r, { state: 'done', score: e.score, draws: e.draws, carryIn: e.carryIn, carry: e.carry, counts: e.counts, combo: e.combo, view: e.view });
         else if (e.type === 'void' && r) r.state = 'void';
         else if (e.type === 'draw') { const p = { id: e.id, at: e.at, tier: e.badge ? e.result : null, state: e.badge ? 'kept' : 'empty', no: r && r.no, stage: r && r.stage }; if (e.badge) won.set(e.badge, p); if (r) r.prizes.push(p); }

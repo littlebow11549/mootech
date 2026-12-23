@@ -17,7 +17,7 @@ export function createSimWallet(ledger, cfg, sim = {}) {
     get state() { return ledger.state; },
     buy: call((id, pack) => ledger.buy(id, pack)),
     insertCoin: call(id => ledger.insertCoin(id)),
-    openRound: call((id, stage) => ledger.openRound(id, stage)),
+    openRound: call((id, stage, mode) => ledger.openRound(id, stage, mode)),
     draw: call(id => ledger.draw(id)),
     drawAll: call(id => ledger.drawAll(id)),
     redeem: call((id, badge) => ledger.redeem(id, badge)),

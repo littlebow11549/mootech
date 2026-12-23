@@ -7,7 +7,7 @@ const load = f => import(url(f));
 const { CONFIG: live } = await load('config.js');
 // Bookkeeping is checked with ten points a draw against a fixed order of prizes; `live` keeps the real odds.
 const cfg = { ...live, round: { ...live.round, pointsPerDraw: 10 }, draw: { ...live.draw, testSequence: ['empty', 'bronze', 'silver', 'gold'] } };
-const { createLedger, createRound, seenFrom, seeded } = await load('state.js');
+const { challenge, createLedger, createRound, seenFrom, seeded } = await load('state.js');
 const { createSimWallet, createIntents } = await load('wallet.js');
 const { createWalker } = await load('walk.js');
 const { createTurner } = await load('input.js');
@@ -273,6 +273,17 @@ test('trade all: a lost reply asked again pays once', async () => {
   const items = o => ({ ...cfg, items: { ...cfg.items, first: [1, 1], every: [1, 1], list: cfg.items.list.filter(i => o.includes(i.id)).map(i => ({ ...i, ready: true })) } });
   const wait = (r, id) => { for (let i = 0; i < 200; i++) { const e = r.tick(0.05).find(e => e.type === 'spawn' && e.target.item); if (e) { assert.equal(e.target.kind, id); return e.target; } } assert.fail('no ' + id); };
   const hit = (r, x) => { assert.ok(r.strike(x.id)); for (let i = 0; i < 20; i++) { const e = r.tick(0.05).find(e => e.type === 'hit' && e.target === x); if (e) return e; } assert.fail('no hit'); };
+  test('challenge: ten coins in a row give one ticket, a round in between starts again', () => {
+    const m = {}, box = { getItem: k => m[k] ?? null, setItem: (k, v) => { m[k] = v; } }, L = createLedger(box, cfg, () => 0, seeded(1)), n = cfg.challenge.coins; L.resetForTest(40); const put = (k, tag) => { let r; for (let i = 0; i < k; i++) r = L.insertCoin(tag + i); return r; };
+    put(n - 1, 'a'); assert.deepEqual([L.state.streak, L.state.tickets], [n - 1, 0]); assert.equal(L.openRound('x', 'street', 'challenge').reason, 'no-ticket'); assert.equal(L.state.credit, n - 1);
+    assert.ok(L.openRound('r1', 'street').ok); assert.equal(L.state.streak, 0); L.settle('r1', 5); const last = put(n, 'b'); assert.equal(last.ticket, true); assert.deepEqual([L.state.streak, L.state.tickets], [0, 1]); L.insertCoin('b' + (n - 1)); assert.deepEqual([L.state.streak, L.state.tickets], [0, 1]);
+    assert.ok(L.openRound('r2', 'gym', 'normal').ok); assert.equal(L.state.tickets, 1); L.settle('r2', 5); const again = createLedger(box, cfg, () => 0, seeded(1)); assert.equal(again.state.tickets, 1);
+    assert.equal(again.openRound('r3', 'gym', 'challenge').mode, 'challenge'); assert.equal(again.openRound('r3', 'gym', 'challenge').replay, true); assert.equal(again.state.tickets, 0); again.settle('r3', 300); assert.equal(again.openRound('r4', 'gym', 'challenge').reason, 'no-ticket'); assert.deepEqual(again.history('rounds').list.map(x => x.mode), ['normal', 'normal', 'challenge']);
+  });
+  test('challenge: fewer crates, gone sooner, worth more; the normal rules stay as they are', () => {
+    const before = JSON.stringify(cfg), hard = challenge(cfg), run = c => { let n = 0, most = 0; const r = createRound({ ...c, items: null }, seeded(3)); while (!r.over) { n += r.tick(1 / 30).filter(e => e.type === 'spawn').length; most = Math.max(most, r.targets.length); } return [n, most]; }, a = run(cfg), b = run(hard);
+    assert.ok(b[0] < a[0] * 0.6 && b[1] < a[1], a + ' ' + b); assert.equal(hard.score.wood, cfg.score.wood * cfg.challenge.score); assert.equal(hard.score.rat, cfg.score.rat); assert.equal(JSON.stringify(cfg), before); console.log('crates normal', a, 'challenge', b);
+  });
   test('items: none without a model, and the crates come exactly as before', () => {
     const run = c => { const r = createRound(c, seeded(5)), out = []; while (!r.over) r.tick(1 / 30).forEach(e => out.push(e.type + (e.target ? e.target.kind + e.target.id : ''))); return out.join(); }; const plain = { ...cfg }; delete plain.items; assert.equal(run(cfg), run(plain)); assert.ok(!/time|lady/.test(run(cfg)));
   });

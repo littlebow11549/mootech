@@ -6,6 +6,11 @@ export const CONFIG = {
   history: { prefix: 'MP-', keep: 1500 },
   round: { seconds: 60, countdown: 3, pointsPerDraw: 100, minScore: 0 },
   score: { wood: 1, gold: 10, rat: -3 },
+  // Challenge mode: `coins` inserted in a row, with no round between them, give one ticket, and one round spends it. In that round crates score
+  // `score` times as much; every, max and life stretch the times between crates, the number standing and how long they stay; rain stretches the times
+  // between the crates that keep coming during the flurry, rider is added to the share of mice, bonusOver is the combo that opens bonus time.
+  // linger: ms the machine waits for the next coin, call: ms the news stays up.
+  challenge: { coins: 10, score: 3, every: 3, max: 0.4, life: 0.55, rain: 2.2, rider: 0.08, bonusOver: 40, linger: 1500, call: 1700 },
   // Hits in a row without a miss: [hits, times the MP of a crate] and [hits, extra loops of the flurry, 1.5 s each]. A palm that
   // breaks nothing, or a mouse, starts the count again.
   mp: { max: 100, wood: 5, gold: 10 }, combo: { mp: [[0, 1], [5, 1.25], [15, 1.5], [30, 2]], flurry: [[0, 0], [15, 1], [30, 2]], loop: 1.5 },
