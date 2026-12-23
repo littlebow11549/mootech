@@ -8575,8 +8575,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D029_kick-foot.glb",
       "purpose": "第一人稱喵光波左後腳（SRC038）",
-      "bytes": 1153452,
-      "sha256": "b54bb57b83068dc497ea1b9ead197ae76ddbe330e389a8fc326d8ce9f18b2cdf",
+      "bytes": 496044,
+      "sha256": "a95cc653e65fd1ab770a66ca0bba671cb6e49be031605fecbf28638adf2a891d",
       "slots": [
         "props.kickFoot"
       ]
@@ -8586,9 +8586,9 @@
       "id": "3D030",
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D030_wood-far.glb",
-      "purpose": "遠處木箱（SRC038）",
-      "bytes": 461120,
-      "sha256": "1fff825ff06e80bdf242d45d1953576a88279f584480003869785c635e352b5f",
+      "purpose": "遠處木箱，貼圖沿用近處木箱（SRC038）",
+      "bytes": 262172,
+      "sha256": "5e5e77ff505cd0cc7d008c67fa528aaff0ace3518769acb1596a0c2c2e1dbb7d",
       "slots": [
         "props.woodFar"
       ]

@@ -193,7 +193,7 @@
 | 3D027 | [meow_palm_3D027_wool-boucle.webp](../assets/3d/textures/meow_palm_3D027_wool-boucle.webp) | 練武場旗布織紋（RG 法線、B 明暗），SRC033，Poly Haven CC0 | 1024×1269 | 不透明 · webp | `world.maps.wool_boucle` |
 | 3D028 | [meow_palm_3D028_flora.bin](../assets/3d/models/meow_palm_3D028_flora.bin) | 森林四種植栽的網格資料（SRC033） | 依原交付規格 | 音訊依音量配置；不得削波 · bin | `world.flora` |
 | 3D029 | [meow_palm_3D029_kick-foot.glb](../assets/3d/models/meow_palm_3D029_kick-foot.glb) | 第一人稱喵光波左後腳（SRC038） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.kickFoot` |
-| 3D030 | [meow_palm_3D030_wood-far.glb](../assets/3d/models/meow_palm_3D030_wood-far.glb) | 遠處木箱（SRC038） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.woodFar` |
+| 3D030 | [meow_palm_3D030_wood-far.glb](../assets/3d/models/meow_palm_3D030_wood-far.glb) | 遠處木箱，貼圖沿用近處木箱（SRC038） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.woodFar` |
 | 3D031 | [meow_palm_3D031_gold-far.glb](../assets/3d/models/meow_palm_3D031_gold-far.glb) | 遠處金箱（SRC038） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.goldFar` |
 | 3D032 | [meow_palm_3D032_paw-l-lite.glb](../assets/3d/models/meow_palm_3D032_paw-l-lite.glb) | 精簡左掌，畫面變慢時換上（SRC038） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `lite.pawL` |
 | 3D033 | [meow_palm_3D033_paw-r-lite.glb](../assets/3d/models/meow_palm_3D033_paw-r-lite.glb) | 精簡右掌，畫面變慢時換上（SRC038） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `lite.pawR` |

@@ -92,7 +92,7 @@ const shots = {};
 function card(id) { const box = document.createElement('div'), c = document.createElement('canvas'); c.width = 680; c.height = 440; c.dataset.stage = id; box.className = 'mp-pic'; box.dataset.art = 'card-' + id; box.append(c); return box; }
 card.paint = () => document.querySelectorAll('.mp-pic canvas').forEach(c => { const from = shots[c.dataset.stage]; if (from && !c.dataset.done) { c.getContext('2d').drawImage(from, 0, 0, c.width, c.height); c.dataset.done = '1'; } });
 const menu = createMenu({
-  cfg, wallet, ask, card, go, calm, onBalance: balances, soundSlot: soundTo, play: name => audio.play(name),
+  cfg, wallet, ask, card, go, calm, onBalance: balances, play: name => audio.play(name),
   setCalm(on) { chosen = on ? '1' : '0'; try { store.setItem(CALM, chosen); } catch (e) { /* this visit only */ } showCalm(); }
 });
 // The vault returns to wherever it was opened: the draw, the shop, or one of the two machine screens.
@@ -269,7 +269,7 @@ $('start').addEventListener('click', start);
 // Right after a quick swipe the browser may drop the click of the next tap, so a finger lifted on START counts by itself. A click that still follows finds the screen already changed.
 $('start').addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || !e.isPrimary || $('start').disabled) return; const b = $('start').getBoundingClientRect(); if (e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom) start(); });
 // The player can already look around; walking and striking wait for the whistle.
-function tally(sound) { const n = String(Math.ceil(count)), el = $('gateCount'); gate({ mode: 'ready' }); if (el.textContent !== n || sound) { el.textContent = n; el.dataset.art = 'count-' + n; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; if (sound) audio.play('count'); } }
+function tally(sound) { const n = String(Math.ceil(count)), el = $('gateCount'); gate({ mode: 'ready' }); if (el.textContent !== n || sound) { el.textContent = n; el.dataset.art = 'count-' + n; el.classList.toggle('is-pic', art.has('count-' + n)); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; if (sound) audio.play('count'); } }
 function countdown(dt) { const was = Math.ceil(count); count = Math.max(0, count - dt); view.update(dt, look(dt, [], true), false); if (count <= 0) whistle(); else if (Math.ceil(count) < was) tally(true); }
 function whistle() { count = 0; audio.play('start'); show('play'); hud(); }
 

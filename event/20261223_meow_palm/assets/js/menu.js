@@ -10,7 +10,7 @@ export function h(tag, props = {}, ...kids) {
 const TABS = ['home', 'history', 'collection', 'rules', 'settings'];
 const TIERS = ['gold', 'silver', 'bronze'];
 
-export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm, setCalm, soundSlot, play }) {
+export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm, setCalm, play }) {
   const $ = id => document.getElementById(id), body = $('menuBody');
   let page = null, back = 'home', notice = null, turn = 0;
   const F = { kind: 'rounds', from: '', to: '', stage: '', no: '' };
@@ -127,12 +127,10 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
   }
   function settings() {
     const toggle = h('button', { type: 'button', className: 'mp-switch', role: 'switch', id: 'calmSwitch', on: () => { setCalm(!calm()); state(); } }, h('i')); toggle.setAttribute('aria-label', t('settings.calm'));
-    // Both rows are the sound row of the pause panel: name, ON or OFF, and the control.
-    const line = (key, control, more = '') => h('div', { className: 'mp-soundrow' + more, 'data-art': 'chip' }, h('b', {}, t(key)), h('output'), control), slot = h('span', { className: 'mp-soundslot' }), sound = line('sound.label', slot, ' is-sound'), still = line('settings.calm', toggle);
-    const show = (row, on) => { row.querySelector('output').textContent = t(on ? 'sound.on' : 'sound.off'); row.classList.toggle('is-off', !on); }, state = () => { toggle.setAttribute('aria-checked', calm()); show(still, calm()); };
-    state(); soundSlot(slot); const key = slot.querySelector('button'); show(sound, key.getAttribute('aria-pressed') === 'true');
-    for (const [row, control] of [[sound, key], [still, toggle]]) row.addEventListener('click', e => { if (!control.contains(e.target)) control.click(); });
-    return [sound, still];
+    // Built like the sound row of the pause panel: name, ON or OFF, and the control. The sound switch itself is on the home screen.
+    const row = h('div', { className: 'mp-soundrow', 'data-art': 'chip' }, h('b', {}, t('settings.calm')), h('output'), toggle);
+    const state = () => { toggle.setAttribute('aria-checked', calm()); row.querySelector('output').textContent = t(calm() ? 'sound.on' : 'sound.off'); row.classList.toggle('is-off', !calm()); };
+    state(); row.addEventListener('click', e => { if (!toggle.contains(e.target)) toggle.click(); }); return [row];
   }
 
   const PAGES = { shop: ['shop.title', shop, null], history: ['history.title', history, 'history'], detail: ['history.title', details, 'history'], rules: ['rules.title', rules, 'rules'], settings: ['settings.title', settings, 'settings'] };

@@ -35,12 +35,13 @@
 }
 #stage #gate[data-mode=ready] :is(.mp-hex,#gateTitle)::before,#stage #gate[data-mode=ready] :is(.mp-hex,#gateTitle)::after {display:none}
 #gateCount {
-  display:grid;place-content:center;width:min(96vw,377px);aspect-ratio:350/174;margin-top:27px;
+  display:grid;place-content:center;min-width:120px;height:187px;margin-top:27px;
   font:italic 1000 min(38vw,148px)/1 "MP Display Latin",sans-serif;
   color:#ffdb39;-webkit-text-stroke:1px #fff6a8;
   text-shadow:0 2px #f9a305,0 4px #ff7800,0 6px #a33100,0 8px #500d00,0 11px 6px #010310;
   animation:count29 .26s cubic-bezier(.18,1.26,.46,1);
 }
+#gateCount.is-pic {width:min(96vw,377px);height:auto;aspect-ratio:350/174}
 @keyframes count29{from{transform:scale(1.28);filter:brightness(1.9)} to{transform:scale(1)}}
 #gateBar {background:linear-gradient(#080e20,#101f3a) padding-box,var(--metal29) border-box;border:2px solid transparent}
 #gateBar i {background:repeating-linear-gradient(115deg,#ffffff14 0 5px,transparent 5px 9px),linear-gradient(#bdfaff,#19eaff 25%,#007beb 90%,#40c9ff)}
