@@ -1,4 +1,4 @@
-// How the cat moves, from source/3d/meow_palm_SRC035_stride/motion.js; the flying kick is posed here on the same bones.
+// How the cat moves, from source/3d/meow_palm_SRC035_stride/motion.js; the leap of the kick is added here.
 import * as T from './vendor/three-gltf.min.js';
 const sat = t => Math.min(1, Math.max(0, t));
 const smooth = t => sat(t) ** 2 * (3 - 2 * sat(t));
@@ -58,7 +58,7 @@ export function director34(file, f, root) {
   const mix = new T.AnimationMixer(model);
   model.traverse(o => { if (o.morphTargetDictionary) faces.push(o); });
   const missing = [];
-  for (const k of ['Idle','Walk','Run','Palm_L','Palm_R']) {
+  for (const k of ['Idle','Walk','Run','Sweep','Palm_L','Palm_R']) {
     const clip = file.clips.find(c => c.name === 'Miao_' + k);
     if (!clip) { missing.push(k); continue; }
     const first = Math.min(...clip.tracks.map(t => t.times[0]));
@@ -168,7 +168,7 @@ export function director34(file, f, root) {
   function kick() {
     kickT=0;
     shotT=Infinity;
-    aimT=1.3;
+    aimT=actions.Sweep.getClip().duration;
   }
   function blend(k,time,weight) {
     const a=actions[k];
@@ -181,8 +181,7 @@ export function director34(file, f, root) {
     a.setEffectiveWeight(weight);
     a.time=Math.min(a.getClip().duration-1e-5,Math.max(0,time));
   }
-  // The flying kick: a run-up crouch, a leap turned side on, the left leg driven out towards the crates with the slash,
-  // and a landing on both feet. Seconds match the freeze, impact and sweep of the beam in the settings.
+  // The flying kick is the authored sweep taken off the ground: a leap carries it forward and the leg it stands on is drawn up.
   const limb = {}; for (const [k,n] of Object.entries({thighL:'thighL',thighR:'thighR',shinL:'shinL',shinR:'shinR',footL:'footL',armL:'upper_armL',armR:'upper_armR',spine:'spine',chest:'chest'})) limb[k]=model.getObjectByName(n);
   const posed=Object.values(limb).filter(Boolean).map(b=>[b,b.quaternion.clone()]);
   const bend=(b,angle,x,y,z)=>{ if(b&&angle) curl(b,angle,x,y,z); };
@@ -194,15 +193,11 @@ export function director34(file, f, root) {
   function leap(calm) {
     model.rotation.set(0,0,0);
     if (kickT>1.3) return;
-    const t=kickT, dip=smooth(t/.09)*(1-smooth((t-.09)/.12))+.8*smooth((t-.86)/.1)*(1-smooth((t-.98)/.26)), air=smooth((t-.08)/.2)*(1-smooth((t-.72)/.2)), out=smooth((t-.17)/.14)*(1-smooth((t-.66)/.2)), across=smooth((t-.25)/.4);
-    const rise=t>.1&&t<.92?Math.sin(Math.PI*(t-.1)/.82):0;
-    bend(limb.thighL,-.75*dip,1,0,0); bend(limb.thighR,-.75*dip,1,0,0); bend(limb.shinL,1.35*dip,1,0,0); bend(limb.shinR,1.35*dip,1,0,0); bend(limb.spine,.35*dip,1,0,0);
-    bend(limb.thighL,1.12*out,0,0,1); bend(limb.shinL,.95*(air-out),1,0,0); bend(limb.thighL,-.9*(air-out),1,0,0);
-    bend(limb.thighR,-1.25*air,1,0,0); bend(limb.shinR,1.95*air,1,0,0);
-    bend(limb.armL,.75*air,0,0,1); bend(limb.armR,-.95*air,0,0,1); bend(limb.armR,.5*air,1,0,0);
+    const t=kickT, air=smooth((t-.08)/.2)*(1-smooth((t-.72)/.2)), rise=t>.1&&t<.92?Math.sin(Math.PI*(t-.1)/.82):0;
+    bend(limb.thighR,-.8*air,1,0,0); bend(limb.shinR,1.25*air,1,0,0);
     if (calm) return;
-    model.rotation.order='YXZ'; model.rotation.y=-air*(.3+.75*across); model.rotation.z=.62*out;
-    model.position.y+=.5*rise-.13*dip; model.position.x-=.2*out; model.position.z+=.5*rise;
+    model.rotation.order='YXZ'; model.rotation.z=.2*air;
+    model.position.y+=.46*rise; model.position.z+=.4*rise;
   }
   function update(dt,x,z,yaw,calm) {
     const dx=x-x0, dz=z-z0, d=Math.hypot(dx,dz), v=dt>0?d/dt:0;
@@ -213,12 +208,13 @@ export function director34(file, f, root) {
     running=smooth(speed/.39);
     const fast=smooth((speed-1.02)/1.19), backward=Math.cos(going-heading)<-.2;
     phase=(phase+(backward?-1:1)*Math.min(d,.32)/(f.scale*(.424+.476*fast))+1)%1;
-    const kicking=smooth(kickT/.09)*(1-smooth((kickT-1.07)/.23)), sweep=0;
+    const kicking=smooth(kickT/.09)*(1-smooth((kickT-1.07)/.23)), sweep=kicking;
     const shot=smooth(shotT/contact)*(1-smooth((shotT-contact-.07)/.19))*(1-kicking);
     const time=shotT<contact?f.hit-f.lead*(1-shotT/contact):f.hit+(shotT-contact)*1.44;
     blend('Idle',clock%actions.Idle.getClip().duration,(1-running)*(1-sweep));
     blend('Walk',phase*actions.Walk.getClip().duration,running*(1-fast)*(1-sweep));
     blend('Run',phase*actions.Run.getClip().duration,running*fast*(1-sweep));
+    blend('Sweep',kickT,sweep);
     for (const hand of ['L','R']) blend('Palm_'+hand,time,side===hand?shot:0);
     // The mixer writes a bone only when its clip changes it, so last frame's leap is taken off first.
     for (const [b,own] of posed) b.quaternion.copy(own);

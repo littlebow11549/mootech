@@ -233,11 +233,8 @@ export const CONFIG = {
     count: { files: ['assets/sounds/meow_palm_SFX025_count-tick.wav'], gain: .75 },
     start: { files: ['assets/sounds/meow_palm_SFX026_round-go.wav'], gain: .75 },
     whoosh: { files: ['assets/sounds/meow_palm_SFX004_palm-whoosh.mp3'], gain: 0.4 },
-    wood: { files: ['assets/sounds/meow_palm_SFX005_crate-break-1.mp3', 'assets/sounds/meow_palm_SFX006_crate-break-2.mp3', 'assets/sounds/meow_palm_SFX007_crate-break-3.mp3'], gain: 0.75 },
+    wood: { files: ['assets/sounds/meow_palm_SFX005_crate-break-1.mp3', 'assets/sounds/meow_palm_SFX006_crate-break-2.mp3'], gain: 0.55 },
     gold: { files: ['assets/sounds/meow_palm_SFX008_gold-chime.mp3'], gain: 0.9 },
-    // The same recordings again as a late echo; own names, so the echo never mutes the next hit.
-    woodTail: { files: ['assets/sounds/meow_palm_SFX005_crate-break-1.mp3', 'assets/sounds/meow_palm_SFX006_crate-break-2.mp3', 'assets/sounds/meow_palm_SFX007_crate-break-3.mp3'], gain: 0.75 },
-    goldTail: { files: ['assets/sounds/meow_palm_SFX008_gold-chime.mp3'], gain: 0.9 },
     rat: { files: ['assets/sounds/meow_palm_SFX009_mouse-squeak.mp3'], gain: 0.7 },
     wave: { files: ['assets/sounds/meow_palm_SFX010_palm-wave.mp3'], gain: 0.9 },
     impact: { files: ['assets/sounds/meow_palm_SFX017_impact-1.wav', 'assets/sounds/meow_palm_SFX018_impact-2.wav'], gain: 0.75 },

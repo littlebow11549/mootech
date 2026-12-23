@@ -395,19 +395,18 @@ function hud() {
   const half = Math.atan(Math.tan(cfg.camera.fov * Math.PI / 360) * view.camera.aspect) * 180 / Math.PI, off = round.targets.map(x => seenFrom(seat(), locate(x, cfg)).yaw);
   $('edgeL').hidden = !off.some(d => d < -half); $('edgeR').hidden = !off.some(d => d > half);
 }
-// With the authored hits the crack is followed by a quiet late echo.
+// The hit of the giants' duel in Endless War, and under it the crate that breaks.
 function crack(kind) {
   if (kind === 'rat') return audio.play('rat'); const gold = kind === 'gold';
-  if (!view.impact) { audio.play('wood', { rate: gold ? 1.15 : 1 }); if (gold) audio.play('gold'); return; }
-  audio.play('impact', { gain: gold ? 0.88 : 0.72, rate: gold ? 0.88 : 1.05 }); audio.play(gold ? 'chisel' : 'crack', { delay: 0.046 });
-  audio.play('wood', { rate: gold ? 0.73 : 1, gain: gold ? 0.66 : 0.94 }); if (gold) audio.play('gold', { delay: 0.022 });
-  audio.play(gold ? 'goldTail' : 'woodTail', { delay: gold ? 0.23 : 0.185, rate: gold ? 1.63 : 1.78, gain: 0.19 });
+  audio.play('duelHit', { gain: 1.45 }); audio.play('wood', { rate: gold ? 0.86 : 1, gain: gold ? 0.8 : 1 });
+  if (gold) { audio.play('chisel', { delay: 0.046 }); audio.play('gold', { delay: 0.022 }); }
 }
 const points = createPoints($('pops'));
 function onHit(e) {
   const at = view.hit(e.target, e.kind); if (!at) return;
+  // The blows of the flurry carry the hit sound themselves.
   if (view.moves?.active === 'flurry') {
-    if (e.kind === 'gold') audio.play('gold', { gain: .42 });
+    if (e.kind === 'gold') audio.play('gold', { gain: .42 }); if (e.kind !== 'rat') audio.play('wood', { gain: 0.55 });
   } else crack(e.kind);
   const p = view.project(at);
   points.hit(e, p, round.freeze > 0);
@@ -435,6 +434,8 @@ function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id
     if (!live()) return;
     if (e.pointerType === 'mouse') return;
     if (e.button !== 0) return;
+    // The first finger on an empty screen: whatever is still held lost its end, so it must not block this one.
+    if (e.isPrimary) turner.cancel();
     // A second finger strikes at once while the first one turns the view.
     if (turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) { mouse.centre(); el.setPointerCapture(e.pointerId); } else tapFire(e);
   });
@@ -444,7 +445,11 @@ function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id
   el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp); else if (live()) mouse.over(e); });
   el.addEventListener('pointerleave', () => mouse.away());
   el.addEventListener('pointerup', e => { if (turner.up(e.pointerId, e.timeStamp)) tapFire(e); });
-  el.addEventListener('pointercancel', () => turner.cancel());
+  el.addEventListener('pointercancel', e => { if (turner.active === e.pointerId) turner.cancel(); });
+  // iOS may take a swipe for its own (page, selection, back) and cancel it; claiming the touch keeps it with the game.
+  for (const type of ['touchstart', 'touchmove']) el.addEventListener(type, e => { if (live() && e.cancelable) e.preventDefault(); }, { passive: false });
+  // An end that arrives elsewhere still ends the gesture.
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, e => { if (e.target !== el && turner.active === e.pointerId) turner.cancel(); }, true);
   el.addEventListener('lostpointercapture', e => { if (turner.active === e.pointerId) turner.cancel(); });
   addEventListener('keydown', e => {
     if (e.key === 'Escape') { if (mouse.justLost) return; if (screen === 'vault') vault.escape(); else if (screen === 'menu') menu.back(); else if (screen === 'load') leaveGate(); else if (screen !== 'paused') pause(); else if (leaving && !ending) { leaving = false; quitView(); } else resume(); return; }
@@ -473,7 +478,8 @@ let pace = 0, paced = 0;
 function frame(now) {
   requestAnimationFrame(frame); const gap = Math.max(0, now - last), dt = Math.min(0.1, gap / 1000); last = now;
   // A long gap is a pause or a hidden tab, not a slow picture.
-  if (gap < 250 && !manual && ['play', 'ready'].includes(screen)) { pace += gap; if (++paced >= cfg.quality.frames) { if (pace / paced > cfg.quality.slow && view) view.coarser(); pace = paced = 0; } }
+  // A picture far too slow is not watched for the whole count: it loses detail at once and more of it.
+  if (gap < 250 && !manual && ['play', 'ready'].includes(screen)) { pace += gap; const crawl = ++paced >= cfg.quality.frames / 4 && pace / paced > cfg.quality.slow * 1.6; if (crawl || paced >= cfg.quality.frames) { if (pace / paced > cfg.quality.slow && view) view.coarser(crawl ? 2 : 1); pace = paced = 0; } }
   if (manual || !view || document.hidden || lost) return;
   // Menus cover the canvas, so nothing is drawn there; a paused round keeps its last picture.
   if (screen === 'play' || screen === 'ready') { step(dt); view.render(); } else if (dirty && screen === 'paused') { view.render(); dirty = false; }

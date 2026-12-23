@@ -43,7 +43,7 @@ let W=390,H=844,pxPerMetreAt1=660,body=null;
 const sat16=x=>clamp(x,0,1), smooth16=x=>sat16(x)**2*(3-2*sat16(x));
 const tau16=Math.PI*2, halves16=[], material16=new Map();
 const foot16=props.kickFoot;coat(foot16);foot16.name='MiaoKickFoot';foot16.visible=false;camera.add(foot16);
-const surface16=document.createElement('canvas'),brush16=surface16.getContext('2d');
+const edge16=new THREE.Vector3(),surface16=document.createElement('canvas'),brush16=surface16.getContext('2d');
 surface16.className='mp-moves';surface16.hidden=true;
 surface16.setAttribute('aria-hidden','true');(document.querySelector('.mp-hits')||canvas).after(surface16);
 const projectile=palmLight(camera,project), wave=createWave(scene,camera), look=new THREE.Vector3(), foot=new THREE.Vector3();
@@ -258,6 +258,15 @@ function paint16(){
     }
   }
   if(a.id==='beam'){
+    // Three shooting stars ride the leading edge of the blade, one after the other, and turn with it.
+    const stars=meteor(),shine=stars?wave.power:0;
+    if(shine>.02)for(let i=0;i<3;i++){
+      const frame=Math.floor((wave.age-i*.11)/.04),u=[-.53,.12,.74][i];if(frame<0||frame>=14)continue;
+      const [x,y,front]=screen(wave.edge(u,edge16)),[x0,y0]=screen(wave.edge(u-.2,edge16)),[x1,y1]=screen(wave.edge(u+.2,edge16));if(!front)continue;
+      const w=Math.min(W*1.1,Math.hypot(x1-x0,y1-y0)*3.5);
+      c.save();c.translate(x,y);c.rotate(Math.atan2(y1-y0,x1-x0)-2.17);c.scale(w/512,w/512);c.globalAlpha=shine*.94;c.globalCompositeOperation='lighter';
+      c.drawImage(stars,512*(frame%4),512*Math.floor(frame/4),512,512,-130,-468,512,512);c.restore();
+    }
     for(const h of a.hits){
       // Fourteen frames of 40 ms; the fourth lands on the crate as it splits.
       const drops=meteor(),age=t-h.at+.12,frame=Math.floor(age/.04);

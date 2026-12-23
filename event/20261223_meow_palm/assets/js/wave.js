@@ -61,6 +61,9 @@ export function createWave(scene, camera) {
       }
       if (s.t > s.leave + 0.1 && !size) { s = null; hide(); }
     },
+    // A point of the leading edge, u from -1 to 1, in the world; age: seconds since the blade left.
+    get age() { return s ? s.t - s.leave : -1; }, get power() { return blade.mesh.visible ? blade.power.value : 0; },
+    edge(u, out) { blade.mesh.updateMatrixWorld(true); return blade.mesh.localToWorld(out.set(u, 0.62 - 0.8 * u * u, 0)); },
     clear() { s = null; hide(); }, get flying() { return !!s && blade.mesh.visible; }, get at() { return blade.mesh.position; },
     warm(draw) { for (const p of parts) p.mesh.visible = true; draw(); hide(); }
   };

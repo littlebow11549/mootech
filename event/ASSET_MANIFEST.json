@@ -6628,13 +6628,12 @@
       "id": "SFX005",
       "category": "sounds",
       "path": "assets/sounds/meow_palm_SFX005_crate-break-1.mp3",
-      "purpose": "木箱破 1（候選，待試聽）",
-      "bytes": 6941,
-      "sha256": "c7f180e7b2d2dba3d6ad5919e46e9d8f7a761812191c9a7be0129b20d28759ee",
-      "durationSeconds": 0.549,
+      "purpose": "木箱破（使用者提供，第 一 下）",
+      "bytes": 12582,
+      "sha256": "f57703d81e66f96b86b413043618369d62be9a4ecbea5509192f8d93e20324d5",
+      "durationSeconds": 0.758,
       "slots": [
-        "sounds.wood.files.0",
-        "sounds.woodTail.files.0"
+        "sounds.wood.files.0"
       ]
     },
     {
@@ -6642,27 +6641,12 @@
       "id": "SFX006",
       "category": "sounds",
       "path": "assets/sounds/meow_palm_SFX006_crate-break-2.mp3",
-      "purpose": "木箱破 2（候選，待試聽）",
-      "bytes": 6941,
-      "sha256": "04c8392444ebf767942498e42889397fbac5844307d9e2ad0c3fbfa2bb4faf1a",
+      "purpose": "木箱破（使用者提供，第 二 下）",
+      "bytes": 9239,
+      "sha256": "81e013d7fe09dd11e29d68849ccc30278395aeb22dfa15f1af8b3c6c124e49b1",
       "durationSeconds": 0.549,
       "slots": [
-        "sounds.wood.files.1",
-        "sounds.woodTail.files.1"
-      ]
-    },
-    {
-      "event": "20261223_meow_palm",
-      "id": "SFX007",
-      "category": "sounds",
-      "path": "assets/sounds/meow_palm_SFX007_crate-break-3.mp3",
-      "purpose": "木箱破 3（候選，待試聽）",
-      "bytes": 6941,
-      "sha256": "bcf43aa8c6092b7c818172513385a2d1d2bea7b734dc6ec5eefea2a90bb3e8b8",
-      "durationSeconds": 0.549,
-      "slots": [
-        "sounds.wood.files.2",
-        "sounds.woodTail.files.2"
+        "sounds.wood.files.1"
       ]
     },
     {
@@ -6675,8 +6659,7 @@
       "sha256": "bdbaeb0e1fc6d552a3facf9a0333ed46e8bcbbf09d10edd02207826f06c317ac",
       "durationSeconds": 0.549,
       "slots": [
-        "sounds.gold.files.0",
-        "sounds.goldTail.files.0"
+        "sounds.gold.files.0"
       ]
     },
     {
@@ -8020,8 +8003,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D009_miao-v10.glb",
       "purpose": "第三人稱喵喵（SRC035 V10 候選，走跑用原稿動作，飛踢由程式擺姿勢）",
-      "bytes": 1293860,
-      "sha256": "46f4f29499ce1c049c6b98373498fbacd7bdf292030de091f9a7e07a637b82f8",
+      "bytes": 1331356,
+      "sha256": "debc25a8f60f4d559efb06e1d688b2746ebddcdb9da69269977f1fa2073650b3",
       "slots": [
         "fighter.glb"
       ]
@@ -8238,7 +8221,7 @@
       "id": "SFX024",
       "category": "sounds",
       "path": "assets/sounds/meow_palm_SFX024_duel-green-orb.mp3",
-      "purpose": "喵亂打・巨靈鬥氣綠寶玉命中原音",
+      "purpose": "命中音・巨靈鬥氣綠寶玉命中原音（普攻、光波、亂打共用）",
       "bytes": 4432,
       "sha256": "588b9f8fc988164486a2968df2dc1f60a65a3b05c90e3a6c2c8e4e9284a0a7e6",
       "durationSeconds": 0.34,
@@ -9677,6 +9660,13 @@
       "path": "source/sounds/meow_palm_SRC041_bell",
       "purpose": "開局倒數與開戰雙鐘",
       "files": 4
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "sounds",
+      "path": "source/sounds/meow_palm_SRC042_crate-smash",
+      "purpose": "木箱破裂原音（使用者提供，ElevenLabs 製作），剪成 SFX005、SFX006",
+      "files": 1
     }
   ],
   "cleanup": {
