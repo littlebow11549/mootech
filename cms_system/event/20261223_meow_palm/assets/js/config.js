@@ -8,6 +8,8 @@ export const CONFIG = {
   score: { wood: 1, gold: 10, rat: -3 },
   mp: { max: 100, wood: 10, gold: 20, comboStep: 0.1, comboCap: 5, comboWindow: 2.0 },
   // The basic attack: one palm to the crosshair per tap. range in metres, cooldown between two shots, contact: seconds of flight to each row.
+  // First-person paws at rest: one breath in seconds, the share spent breathing in, then metres and radians at full breath.
+  breath: { seconds: 3.4, inhale: 0.42, rise: 0.03, out: 0.009, reach: 0.018, tilt: 0.07 },
   strike: { range: 10, cooldown: 0.24, contact: { near: 0.15, mid: 0.18, far: 0.215 }, recover: 0.2 },
   // Seconds from the cast. basic: fired through `strike`; beam: sweeps the fullest row; flurry: every crate on stage.
   // clock 'run' keeps the round clock going during the skill; without it the clock waits. cooldown is optional.
@@ -39,8 +41,10 @@ export const CONFIG = {
   // The cat in the third-person view. hit: second of the palm clip in which it lands; lead: how much of the clip runs before that; stride: radians a metre.
   fighter: {
     glb: 'assets/3d/models/meow_palm_3D009_miao-v7.glb', scale: 1.15, hit: 17 / 30, lead: 0.2, aimHold: 0.55, stride: 4.2,
-    bones: { thighL: 'thighL', thighR: 'thighR', shinL: 'shinL', shinR: 'shinR', footL: 'footL', upperArmL: 'upper_armL', upperArmR: 'upper_armR', spine: 'spine', tail: 'tail_01', socketL: 'palm_socketL', socketR: 'palm_socketR' },
-    clips: { idle: 'Miao_Idle', palmL: 'Miao_Palm_L', palmR: 'Miao_Palm_R' }
+    bones: { thighL: 'thighL', thighR: 'thighR', shinL: 'shinL', shinR: 'shinR', footL: 'footL', upperArmL: 'upper_armL', upperArmR: 'upper_armR', spine: 'spine', tail: 'tail_01', tail2: 'tail_02', tail3: 'tail_03', chest: 'chest', neck: 'neck', head: 'head', clavicleL: 'clavicleL', clavicleR: 'clavicleR', earL: 'earL', earR: 'earR', socketL: 'palm_socketL', socketR: 'palm_socketR' },
+    clips: { idle: 'Miao_Idle', palmL: 'Miao_Palm_L', palmR: 'Miao_Palm_R' },
+    // Added on top of the standing clip while the cat neither walks nor strikes; radians, except swell (share of its height). look: first glance after so many seconds, then every so many.
+    rest: { swell: 0.022, chest: 0.075, arms: 0.09, sway: 0.04, tail: 0.3, ear: 0.55, turn: 0.42, look: [2.2, 7.5] }
   },
   bands: {
     near: { r: 3, y: 0.62, size: 0.8, yaws: [-62, -37, -12, 12, 37, 62] },
@@ -48,6 +52,10 @@ export const CONFIG = {
     far: { r: 10, y: 1.85, size: 1.05, yaws: [-50, -39, -17, -5, 17, 39, 50] }
   },
   minHitPx: 44,
+  // A golden crate stays this share of the time a wooden one would.
+  goldLife: 0.6,
+  // Once the combo passes `over`, the round clock stops for `seconds` and every crate is golden. perRound: how often in one round.
+  bonus: { over: 100, seconds: 10, perRound: 1, phase: { every: 0.3, max: 8, life: 4.2, bands: ['near', 'mid'], gold: 1, rider: 0 } },
   phases: [
     { until: 10, every: 0.4, max: 7, life: 4.2, bands: ['near', 'mid'], gold: 0, rider: 0 },
     { until: 25, every: 0.36, max: 8, life: 4.2, bands: ['near', 'mid'], gold: 0.12, rider: 0.2 },
@@ -213,6 +221,8 @@ export const CONFIG = {
     tap: { files: ['assets/sounds/meow_palm_SFX001_ui-tap.mp3'], gain: 0.8 },
     // Porter's own footstep, from that event.
     step: { files: ['../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav'], gain: 0.57 },
+    // One per jelly wobble; its own name keeps it apart from the footsteps.
+    jelly: { files: ['../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav'], gain: 0.57 },
     coin: { files: ['assets/sounds/meow_palm_SFX002_coin-in.mp3'], gain: 0.8 },
     start: { files: ['assets/sounds/meow_palm_SFX003_round-start.mp3'], gain: 1 },
     whoosh: { files: ['assets/sounds/meow_palm_SFX004_palm-whoosh.mp3'], gain: 0.4 },
