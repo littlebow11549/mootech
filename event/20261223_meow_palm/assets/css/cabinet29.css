@@ -42,7 +42,7 @@
   animation:count29 .26s cubic-bezier(.18,1.26,.46,1);
 }
 /* Drawn numerals: smaller, higher, and the arena stays in sight (after cabinet.css of source/images/meow_palm_SRC037_cabinet). */
-#gateCount.is-pic {width:min(82vw,316px);height:auto;aspect-ratio:350/174;margin-top:28px;animation:count37 .2s cubic-bezier(.2,.85,.35,1)}
+#gateCount.is-pic {width:min(82vw,316px);height:auto;aspect-ratio:350/174;margin-top:28px;color:transparent;-webkit-text-stroke:0;text-shadow:none;animation:count37 .2s cubic-bezier(.2,.85,.35,1)}
 #stage #gate[data-mode=ready]:has(.is-pic) {background:radial-gradient(ellipse at 50% 43%,#07101c05 12%,#07081738 100%)}
 #stage #gate[data-mode=ready] .mp-hex:has(.is-pic) {height:176px;width:min(88%,336px);margin-top:-18%}
 #stage #gate[data-mode=ready] .mp-hex:has(.is-pic) #gateTitle {top:-2px;height:32px;font-size:clamp(18px,5.6vw,24px);letter-spacing:.025em;transform:skew(-6deg)}
@@ -73,7 +73,7 @@
 #stage #stick.is-held {opacity:1}
 #stage #stick.is-held b {filter:brightness(1.2) drop-shadow(1px 3px 3px #020616)}
 body.is-calm #gateCount {animation:none}
-@media(prefers-reduced-motion:reduce){#gateCount{animation:none}}
+@media(prefers-reduced-motion:reduce){#gateCount,#gateCount.is-pic{animation:none}}
 
 /* SRC031 · enamel cabinet keys. The icon and bezel share the original tap area. */
 #stage :is(.mp-back,.mp-plus) {
