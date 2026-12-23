@@ -94,6 +94,8 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC021_v7_trial](../source/3d/meow_palm_SRC021_v7_trial) | MP-01 V7 獨立候選、角色控制、測試語音與實戰錄影、近景檢查 | 11 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC023_environments](../source/3d/meow_palm_SRC023_environments) | MP-02 三場 SRC023 精修候選、核定圖與 V7 同站位比對、實戰錄影及八方向巡檢 | 13 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC024_courts](../source/3d/meow_palm_SRC024_courts) | MP-02 SRC024 三座場景、核定介面試接、練武場命中畫面與有聲錄影 | 19 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC025_strike](../source/3d/meow_palm_SRC025_strike) | SRC025 雙掌毛流、箱體斷面、練武場打擊音效、有聲實戰與試玩包 | 18 |
+| 背景音樂 | [source/music/meow_palm_SRC026_suno](../source/music/meow_palm_SRC026_suno) | SRC026 選單與三場景配樂、共用原聲帶封面及來源 | 13 |
 
 ## 製作／替換驗收
 

@@ -7303,6 +7303,20 @@
       "path": "source/3d/meow_palm_SRC024_courts",
       "purpose": "MP-02 SRC024 三座場景、核定介面試接、練武場命中畫面與有聲錄影",
       "files": 19
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC025_strike",
+      "purpose": "SRC025 雙掌毛流、箱體斷面、練武場打擊音效、有聲實戰與試玩包",
+      "files": 18
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "music",
+      "path": "source/music/meow_palm_SRC026_suno",
+      "purpose": "SRC026 選單與三場景配樂、共用原聲帶封面及來源",
+      "files": 13
     }
   ],
   "cleanup": {

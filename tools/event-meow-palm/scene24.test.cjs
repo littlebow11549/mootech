@@ -6,9 +6,9 @@ fs.mkdirSync(dir,{recursive:true});
  let errors=[];
  try{
  for(const [index,id] of (process.argv.includes("--all")?[[1,"gym"],[0,"street"],[2,"forest"]]:[[1,"gym"]])){
- const p=await b.newPage({viewport:process.argv.includes('--reference')?{width:450,height:800}:{width:390,height:844},deviceScaleFactor:process.argv.includes('--reference')?2:1});
+ const p=await b.newPage({viewport:process.argv.includes('--reference')||process.argv.includes('--strike25')?{width:450,height:800}:{width:390,height:844},deviceScaleFactor:process.argv.includes('--reference')?2:1});
  p.on('pageerror',e=>errors.push(String(e)));
- p.on('console',m=>{if(m.type()==="error"||m.text().includes('using the stand-in')){console.log(m.text().slice(0,140));errors.push(m.text())}});
+ p.on('console',m=>{if(m.type()==="error"||m.text().includes('using the stand-in')){console.log(m.text().slice(-470));errors.push(m.text())}});
  await p.route('http://localhost:3917/**',r=>r.fulfill({path:html,contentType:'text/html'}));await p.goto('http://localhost:3917/?dev=1');
  await p.waitForFunction(()=>window.MeowPalm?.view);
  await p.evaluate(i=>{window.m=MeowPalm;window.v=m.view;m.manual(true);m.seed(5268);m.choose(i)},index);
@@ -30,7 +30,9 @@ fs.mkdirSync(dir,{recursive:true});
  }));
  if(await p.evaluate(()=>m.stage)!==id)throw Error(id);
  const shot=n=>p.screenshot({path:path.join(dir,id+n+'.jpg'),quality:95});
- await p.waitForTimeout(950);await shot('Play');
+ await p.waitForTimeout(950);
+ if(process.argv.includes('--strike25'))await p.waitForFunction(()=>m.audio.playing===m.stage);
+ await shot('Play');
  console.log(await p.evaluate(()=>[m.round.score,m.art.failed.length,getComputedStyle(document.getElementById('hudTop'),'::before').backgroundImage.slice(0,40)]));
  if(id==='gym'&&process.argv.includes('--movie'))await film(p,id);
  await p.evaluate(()=>{
@@ -78,13 +80,25 @@ async function film(p,id){
    await p.screenshot({path:path.join(dir,id+'F'+String(i).padStart(2,'0')+'.jpg'),quality:94});
  }
  const info=await p.evaluate(async()=>{
-   const ctx=new OfflineAudioContext(1,Math.ceil(trace.length/fps*44100),44100),bank={};
+   const ctx=new OfflineAudioContext(m.cfg.score25?2:1,Math.ceil(trace.length/fps*44100),44100),bank={};
+   if(m.cfg.score25){
+     const spec=m.cfg.score25[m.stage];
+     const track=ctx.createBufferSource(),gain=ctx.createGain();
+     track.buffer=await ctx.decodeAudioData(await (await fetch(spec.src)).arrayBuffer());
+     gain.gain.value=spec.level*m.cfg.volume;track.connect(gain).connect(ctx.destination);
+     track.loop=true;track.loopStart=spec.start;track.loopEnd=spec.end;track.start(0,553/24);
+   }
    for(const a of cues){
      const clip=bank[a.file]??=await ctx.decodeAudioData(await (await fetch(a.file)).arrayBuffer());
      const node=ctx.createBufferSource(),g=ctx.createGain();node.buffer=clip;node.playbackRate.value=a.rate;
-     g.gain.value=a.gain;node.connect(g).connect(ctx.destination);node.start(a.at);
+     g.gain.value=a.gain*(m.cfg.score25?m.cfg.volume:1);node.connect(g).connect(ctx.destination);node.start(a.at);
    }
-   const pcm=(await ctx.startRendering()).getChannelData(0);
+   const rendered=await ctx.startRendering();
+   let pcm=rendered.getChannelData(0);
+   if(rendered.numberOfChannels===2){
+     const left=pcm,right=rendered.getChannelData(1);pcm=new Float32Array(left.length*2);
+     for(let i=0;i<left.length;i++){pcm[i*2]=left[i];pcm[i*2+1]=right[i]}
+   }
    let raw='';for(let i=0;i<pcm.length;i+=8192)raw+=String.fromCharCode(...new Uint8Array(pcm.buffer,i*4,Math.min(8192,pcm.length-i)*4));
    return {trace,score:m.round.score,sounds:cues.map(({at,name})=>[at,name]),raw:btoa(raw)};
  });

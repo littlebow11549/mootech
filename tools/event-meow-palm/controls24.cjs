@@ -10,6 +10,7 @@ const {chromium}=require('playwright'),path=require('path'),assert=require('asse
     await page.waitForFunction(()=>window.MeowPalm?.view);
     await page.tap('#coin');
     await page.waitForFunction(()=>MeowPalm.screen==='select');
+    if(process.argv.includes('--strike25'))await page.waitForFunction(()=>MeowPalm.audio.playing==='menu');
     await page.tap('#start');
     await page.waitForFunction(()=>MeowPalm.screen==='play',null,{timeout:90000});
     assert.equal(await page.evaluate(()=>MeowPalm.stage),'gym');

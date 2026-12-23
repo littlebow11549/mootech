@@ -101,9 +101,11 @@ function hud() {
             if (p.suffix=='.webp' or (p.suffix=='.png' and p.parent.name=='png')) and 'review' not in p.parts:
                 pics[str(p.relative_to(event))]=uri(p)
     patch('art',('i.src = src;', 'i.src = ('+json.dumps(pics)+')[src]||src;'))
+    strike25='--strike25' in sys.argv[2:]
     files={str(p.relative_to(event)):uri(p) for p in (event/'assets/sounds').glob('*.mp3')}
     for p in list((src/'3d/meow_palm_SRC018_impacts/fx').glob('*.webp'))+list((src/'3d/meow_palm_SRC018_impacts').glob('*.glb'))+list((src/'effects/meow_palm_SRC003_waves/Waves/art').glob('Paw_?.glb')):
-        files[str(p.relative_to(event))]=uri(p)
+        replacement=src/'3d/meow_palm_SRC025_strike'/p.name
+        files[str(p.relative_to(event))]=uri(replacement if strike25 and replacement.is_file() else p)
     with (js/'config.js').open('a') as f:
         print('const bank24='+json.dumps(files)+';',file=f)
         print("""CONFIG.wallet.startCoins=5;CONFIG.storageKey='mp-courts24';CONFIG.camera.fov=88;CONFIG.walk.pitch.start=-8;
@@ -115,6 +117,9 @@ for(const o of [CONFIG.trial['08'].props,CONFIG.trial['15'].props,CONFIG.trial['
         for k in ('gym','street','forest'):
             model=env/(k+'.glb')
             print('CONFIG.trial["14"].stages.'+k+'='+json.dumps(uri(model if model.exists() else prev/model.name))+';',file=f)
+    if strike25:
+        from strike25 import install
+        install(src,js,patch,uri)
     code=subprocess.check_output(['esbuild',str(js/'app.js'),'--bundle','--format=esm','--minify','--legal-comments=inline'],text=True)
     page=page.replace('<script type="module" src="assets/js/app.js"></script>', '<script type="module">'+code.replace('</script','<\\/script')+'</script>')
     out.write_text(page+'\n<!-- '+(js/'vendor/THREE-LICENSE.txt').read_text()+' -->')

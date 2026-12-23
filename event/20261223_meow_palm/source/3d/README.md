@@ -12,3 +12,4 @@
 - `meow_palm_SRC021_v7_trial`：MP-01 V7 獨立候選、角色控制、測試語音與實戰錄影、近景檢查。
 - [meow_palm_SRC023_environments](../../docs/SCENES_23.md) 收錄三場精修、核定圖及 V7 實機對照、戰鬥錄影和試玩包。
 - [meow_palm_SRC024_courts](../../docs/SCENES_24.md) MP-02 SRC024 三座場景、核定介面試接、練武場命中畫面與有聲錄影。
+- [meow_palm_SRC025_strike](../../docs/STRIKE_25.md) SRC025 雙掌毛流、箱體斷面、練武場打擊音效、有聲實戰與試玩包。
