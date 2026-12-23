@@ -3,7 +3,7 @@ export function createAudio(cfg, store, { onPlay = null } = {}) {
   const KEY = 'meow-palm:sound', bank = {}, turn = {}, lastAt = {}, live = new Set(); let ctx = null, out = null, on = store.getItem(KEY) !== '0', loading = null;
   async function load() {
     const files = [...new Set(Object.values(cfg.sounds).flatMap(s => s.files))];
-    await Promise.all(files.map(async f => { try { const r = await fetch(cfg.soundPath + f); if (r.ok) bank[f] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { /* a missing sound stays silent */ } }));
+    await Promise.all(files.map(async f => { try { const r = await fetch(f); if (r.ok) bank[f] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { /* a missing sound stays silent */ } }));
   }
   return {
     get on() { return on; }, get ready() { return loading; }, get context() { return ctx; }, get loaded() { return Object.keys(bank).length; },

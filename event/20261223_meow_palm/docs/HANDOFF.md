@@ -39,6 +39,7 @@
 | `assets/js/stages.js`、`scene.js`、`character.js` | 簡單幾何場景與 GLB 載入、3D 引擎、角色與口型介面 |
 | `assets/js/app.js`、`i18n.js` | 畫面流程、四語文字（繁中用 Ctrl+Alt+L 或遊戲中心帶 `?lang=zh`） |
 | `docs/STAGE_CONTRACT.md` | 給 Codex／Tripo 的接入規格 |
+| `assets/js/art.js` | 把介面圖換到 `data-art` 位置 |
 | `assets/js/audio.js` | 音效；第一次操作後才下載，暫停與切背景時一起停 |
 | `tools/event-meow-palm/` | 測試工具；`make-sfx.py` 產生自製音效；`vendor-entry.js` 用 Vite 打包成 `vendor/three-gltf.min.js` |
 
@@ -55,7 +56,7 @@
 - 喵掌波：原本 0.1 秒就穿過箱子、0.4 秒才碎。改為掌印飛到哪一排、那一排才碎（近 0.23、中 0.29、遠 0.40 秒）。分數、MP、扇形範圍不變。
 - 喵光波：原本近端太粗，蓋住約半個畫面。改為掌前細、目標端粗的光束。
 - 喵亂打：原本掌打在隨機空處。改為每一掌落在碎掉的箱子上，並留下紫色掌印。
-- 16 個音效已接上，是**候選音，待使用者試聽**。來源與授權見 `source/sounds/README.md`。音量、檔名在 `config.js` 的 `sounds`。
+- 16 個音效已接上，是**候選音，待使用者試聽**。來源與授權見 `docs/SOUND_SOURCES.md`。音量、檔名在 `config.js` 的 `sounds`。
 - 音效開關（共用按鈕美術）在投幣、選圖畫面右上角與暫停面板，是同一顆，設定會記住。局內頂列沒有，因為核定畫面沒有這顆。為了不壓到標題，投幣與選圖的標題字由 9vw 縮為 8vw。
 - 招式打碎的箱子照樣計分、算連擊，但不回 MP；用手掌打碎才回（使用者 2026-12-23 決定）。
 
@@ -73,14 +74,22 @@
 
 測出並修正：道具或角色 GLB 載不到會讓整個遊戲開不了（改用簡單幾何並在 console 警告）；畫面中斷時「繼續」沒反應（改為鎖住並說明）；無法顯示 3D 的裝置仍會收幣（改為不收）；韓文斷字斷在字中間。
 
+## 2026-12-23 第三輪：等美術期間先完成的部分
+
+- **素材登錄**：16 個音效、母檔與程式生成項目已登錄，`event-assets.py check` 和 `tools/assets.py check` 通過。兩支檢查腳本現在能讀 ES module 的 `config.js`。
+- **介面圖換圖位置**：`config.js` 的 `art` 有 28 個位置，填檔案路徑就換圖，沒填或載不到維持替代樣式。規格表在 `STAGE_CONTRACT.md`「介面圖」。已用測試圖套滿全部位置看過投幣、選圖、局內、商城、結算、抽寶。
+- **交件檢查**：`tools/event-meow-palm/intake.cjs`，用法見 `STAGE_CONTRACT.md`「交件檢查」。
+- **更正**：倒數音效 SFX013 上一輪用的檔案在來源表查不到紀錄，已換成有紀錄的 `pres_ono_accent_v02`。
+- 與本活動無關、原本就有的問題：`20261222_porters_surprise` 沒有 `assets/css`，所以 `check-event-structure.cjs` 會列出一項缺少，`test_event_assets.py` 有一項失敗。未處理。
+
 ## 還沒做／還沒驗
 
 1. 真實手機與手指操作、手機 GPU 幀率、手機喇叭的實際聽感。音效只量過波形與時間，沒有人耳聽過。
 2. 核定圖這一輪沒有收到附件，畫面未與核定圖比對。
 3. 韓文、泰文未經母語審校。
 4. 尚未接 CMS：各版活動選單、活動頁 iframe、遊戲中心零幣返回，待使用者同意發布時再做。
-5. 尚未登錄 `event/ASSET_MANIFEST.json` 與 `event/README.md`，缺活動 README。`scripts/event-assets.py check` 在此分支會中斷：它只讀 `window.EVENT_CONFIG` 格式，而本活動的 `config.js` 是 ES module（`export`）。合併 main 前必須先解決，做法是讓腳本支援 module，或加一份相容設定。
-6. 招式按鈕目前是文字佔位，頭像、標題、紋章也是佔位，等 Codex 美術。
+5. 正式美術未到：場景、道具、介面圖由 GPT／Codex 製作中，喵大師由使用者安排 Tripo。目前畫面全是替代樣式。
+6. 交件檢查工具只用程式產生的測試檔試過，還沒檢查過真正的交件。
 
 ## 待使用者決定
 

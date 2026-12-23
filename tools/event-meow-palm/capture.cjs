@@ -5,7 +5,7 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
 const [base, out, only] = process.argv.slice(2), tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'mp-')), FPS = 30, W = 390, H = 844;
 const POSE = [['wood', 'near', -8, false], ['wood', 'mid', -10, true], ['gold', 'mid', 10, false], ['wood', 'far', -5, false], ['wood', 'near', 25, false], ['wood', 'far', 17, true]];
 const CLIPS = [['street', 'wave', 7, 36], ['gym', 'beam', 11, 38], ['forest', 'flurry', 5, 46]], SECONDS = 10;
-const sounds = path.join(__dirname, '../../event/20261223_meow_palm/assets/sounds/meow_palm_');
+const sounds = path.join(__dirname, '../../event/20261223_meow_palm') + '/';
 const probe = f => execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString().trim();
 
 (async () => {

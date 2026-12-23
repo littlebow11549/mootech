@@ -3,7 +3,8 @@ import { createLedger, createRound, seeded } from './state.js';
 import { createSimWallet, createIntents } from './wallet.js';
 import { createTurner } from './input.js';
 import { createAudio } from './audio.js';
-import { t, apply } from './i18n.js';
+import { createArt } from './art.js';
+import { t, apply, getLocale } from './i18n.js';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search), dev = query.get('dev') === '1', fromHub = query.get('from') === 'game-center';
@@ -14,7 +15,7 @@ let store; try { store = localStorage; store.getItem('x'); } catch (e) { const m
 const ledger = createLedger(store, cfg), sim = {};
 if (dev && query.has('coins')) ledger.resetForTest(Math.max(0, parseInt(query.get('coins'), 10) || 0));
 const wallet = createSimWallet(ledger, cfg, sim), ask = createIntents(wallet, uid, cfg.wallet.timeoutMs);
-const turner = createTurner(cfg.drag, reduced), heard = [], audio = createAudio(cfg, store, { onPlay: dev ? e => { if (heard) heard.push({ at: clock, ...e }); } : null });
+const art = createArt(cfg.art, getLocale), turner = createTurner(cfg.drag, reduced), heard = [], audio = createAudio(cfg, store, { onPlay: dev ? e => { if (heard) heard.push({ at: clock, ...e }); } : null });
 
 // Flow: coin -> select -> play <-> paused -> result -> select or coin. The shop is a sheet over coin and select.
 let view = null, failed = false, screen = 'coin', stageAt = 0, round = null, roundId = null, lastStrike = -1, starting = false, saved = null;
@@ -33,7 +34,7 @@ function show(name) {
 // --- balances
 const wallets = [...document.querySelectorAll('[data-wallet]')].map(host => {
   const coins = document.createElement('div'), credit = document.createElement('button'), plus = document.createElement('button');
-  coins.className = 'mp-chip'; coins.append(document.createElement('i'), document.createElement('b')); plus.type = credit.type = 'button';
+  coins.className = 'mp-chip'; coins.dataset.art = credit.dataset.art = 'chip'; coins.append(document.createElement('i'), document.createElement('b')); coins.firstChild.dataset.art = 'coin'; plus.type = credit.type = 'button';
   plus.className = 'mp-plus'; plus.textContent = '+'; plus.addEventListener('click', openShop); coins.append(plus);
   credit.className = 'mp-chip is-credit'; credit.append('CREDIT', document.createElement('b')); credit.addEventListener('click', () => { if (screen === 'select' && !starting) toCoin(); });
   host.append(coins, credit); return { coins, credit, plus };
@@ -57,14 +58,14 @@ function closeShop() { $('shop').hidden = true; if (screen === 'coin') coinHint(
 function packs() {
   $('shopBuy').hidden = fromHub; $('shopTitle').textContent = t(fromHub ? 'badges.title' : 'shop.title'); const mine = wallet.state.badges;
   $('badges').replaceChildren(...['gold', 'silver', 'bronze'].filter(k => mine.some(b => b.tier === k)).map(k => {
-    const row = document.createElement('div'), b = document.createElement('button'), set = mine.filter(x => x.tier === k); row.className = 'mp-badge'; row.dataset.tier = k; b.type = 'button';
-    row.append(document.createElement('i'), `${t('badge.' + k)} × ${set.length}`, b); b.textContent = t('draw.convert', { n: cfg.draw.credit[k] });
+    const row = document.createElement('div'), b = document.createElement('button'), set = mine.filter(x => x.tier === k); row.className = 'mp-badge'; row.dataset.tier = k; b.type = 'button'; b.dataset.art = 'button';
+    row.append(document.createElement('i'), `${t('badge.' + k)} × ${set.length}`, b); row.firstChild.dataset.art = 'badge-' + k; b.textContent = t('draw.convert', { n: cfg.draw.credit[k] });
     b.addEventListener('click', async () => { b.disabled = true; say('shopNotice', 'shop.busy'); const r = await ask('redeem', set[0].id); balances(); packs(); say('shopNotice', r.ok ? 'draw.converted' : r.reason === 'network' ? 'net.retry' : 'draw.used', r); });
     return row;
   }));
   if (!mine.length) { const p = document.createElement('p'); p.textContent = t('badges.none'); $('badges').append(p); }
   $('packs').replaceChildren(...cfg.wallet.packs.map(p => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'mp-pack'; b.dataset.pack = p.id; b.textContent = t(p.coins === 1 ? 'shop.pack1' : 'shop.pack', { n: p.coins });
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mp-pack'; b.dataset.art = 'button'; b.dataset.pack = p.id; b.textContent = t(p.coins === 1 ? 'shop.pack1' : 'shop.pack', { n: p.coins });
     b.addEventListener('click', async () => {
       const all = [...$('packs').children]; all.forEach(x => { x.disabled = true; }); say('shopNotice', 'shop.busy');
       const r = await ask('buy', p.id); [...$('packs').children].forEach(x => { x.disabled = false; });
@@ -159,7 +160,7 @@ async function settle() {
 let prize = null;
 function openDraw() { prize = null; show('draw'); drawView(); say('drawNotice'); }
 function drawView() {
-  const left = wallet.state.draws; $('prize').dataset.result = prize ? prize.result : 'closed'; $('prize').classList.toggle('is-open', !!prize);
+  const left = wallet.state.draws; $('prize').dataset.result = prize ? prize.result : 'closed'; $('prize').classList.toggle('is-open', !!prize); $('prize').firstChild.dataset.art = !prize ? 'prize-closed' : prize.badge ? 'badge-' + prize.result : 'prize-empty';
   $('drawLeft').textContent = t('draw.left', { n: left }); const badge = prize && prize.badge && !prize.settled; $('drawKeep').hidden = !badge; $('drawMain').disabled = $('drawKeep').disabled = false;
   $('drawMain').textContent = badge ? t('draw.convert', { n: cfg.draw.credit[prize.result] }) : t(left > 0 ? 'draw.open' : 'draw.done');
 }
@@ -173,7 +174,7 @@ $('drawMain').addEventListener('click', async () => {
   drawView(); balances(); say('drawNotice', !r.ok ? (r.reason === 'network' ? 'net.retry' : 'draw.used') : badge ? 'draw.converted' : r.badge ? 'badge.' + r.result : 'draw.empty', r);
 });
 function againLabel() {
-  const n = wallet.state.draws; $('toDraw').hidden = !saved || n < 1; $('toDraw').textContent = t('result.draw', { n });
+  const n = wallet.state.draws; $('toDraw').hidden = !saved || n < 1; $('toDraw').textContent = t('result.draw', { n }); $('again').dataset.art = $('toDraw').hidden ? 'button' : 'button-quiet';
   $('again').textContent = t(!saved ? 'result.retry' : wallet.state.credit > 0 ? 'result.next' : 'result.coin'); }
 function finish() {
   turner.cancel(); $('finalScore').textContent = round.score; $('rDraws').textContent = $('rCarry').textContent = '–';
@@ -258,7 +259,7 @@ function frame(now) {
 }
 function resize() { if (!view) return; const el = $('stage'); view.resize(el.clientWidth, el.clientHeight); dirty = true; if (screen === 'play' || screen === 'paused') view.render(); }
 
-document.addEventListener('ev:locale', () => { skillButtons(); packs(); balances(); place(false); againLabel(); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (round && view) hud(); });
+document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); packs(); balances(); place(false); againLabel(); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (round && view) hud(); });
 apply(); wallet.state.credit > 0 ? toSelect() : toCoin();
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
@@ -276,6 +277,6 @@ try {
 
 // Deterministic control for tests and camera captures; never exposed without ?dev=1.
 if (dev) window.MeowPalm = {
-  cfg, ledger, wallet, sim, turner, audio, heard, get clock() { return clock; }, get view() { return view; }, get round() { return round; }, get screen() { return screen; }, get stage() { return cfg.stages[stageAt].id; },
+  cfg, ledger, wallet, sim, turner, audio, art, heard, get clock() { return clock; }, get view() { return view; }, get round() { return round; }, get screen() { return screen; }, get stage() { return cfg.stages[stageAt].id; },
   manual(on) { manual = on; }, seed(n) { seed = n; }, step(dt) { step(dt); view.render(); }, hitAt, cast, choose
 };

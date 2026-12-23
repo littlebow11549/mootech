@@ -51,23 +51,56 @@ export const CONFIG = {
   ],
   // Shared models, same rule: null keeps the greybox. Origins are listed in docs/STAGE_CONTRACT.md.
   props: { wood: null, gold: null, rat: null, pawL: null, pawR: null },
+  // Interface pictures. file: null keeps the CSS stand-in. box is the CSS size on a 390x844 screen; draw at 2x or 3x.
+  // contain keeps proportions, cover crops the edges, slice is a stretching frame whose [top, right, bottom, left]
+  // edges (CSS px) never stretch. replacesText: the picture carries the word, the page keeps it for screen readers.
+  art: {
+    title: { fit: 'contain', box: [278, 120], replacesText: true, file: { en: null, ko: null, th: null, zh: null } },
+    keyart: { fit: 'cover', box: [390, 396], file: null },
+    marquee: { fit: 'slice', box: [390, 143], slice: [24, 40, 24, 40], file: null },
+    deck: { fit: 'slice', box: [390, 238], slice: [24, 40, 24, 40], file: null },
+    chip: { fit: 'slice', box: [118, 44], slice: [12, 14, 12, 14], file: null },
+    coin: { fit: 'contain', box: [76, 76], replacesText: true, file: null },
+    'coin-slot': { fit: 'contain', box: [300, 112], file: null },
+    start: { fit: 'contain', box: [172, 172], file: null },
+    'stage-frame': { fit: 'slice', box: [346, 249], slice: [28, 28, 28, 28], file: null },
+    nameplate: { fit: 'slice', box: [194, 40], slice: [12, 24, 12, 24], file: null },
+    'arrow-l': { fit: 'contain', box: [44, 64], file: null },
+    'arrow-r': { fit: 'contain', box: [44, 64], file: null },
+    'hud-top': { fit: 'slice', box: [374, 58], slice: [16, 24, 16, 24], file: null },
+    'hud-bottom': { fit: 'slice', box: [390, 156], slice: [28, 32, 16, 32], file: null },
+    portrait: { fit: 'contain', box: [46, 46], file: null },
+    time: { fit: 'contain', box: [104, 44], file: null },
+    pause: { fit: 'contain', box: [44, 44], file: null },
+    'skill-wave': { fit: 'contain', box: [76, 76], replacesText: true, file: null },
+    'skill-beam': { fit: 'contain', box: [76, 76], replacesText: true, file: null },
+    'skill-flurry': { fit: 'contain', box: [76, 76], replacesText: true, file: null },
+    'badge-bronze': { fit: 'contain', box: [116, 116], file: null },
+    'badge-silver': { fit: 'contain', box: [116, 116], file: null },
+    'badge-gold': { fit: 'contain', box: [116, 116], file: null },
+    'prize-closed': { fit: 'contain', box: [116, 116], file: null },
+    'prize-empty': { fit: 'contain', box: [116, 116], file: null },
+    panel: { fit: 'slice', box: [350, 420], slice: [28, 28, 28, 28], file: null },
+    button: { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null },
+    'button-quiet': { fit: 'slice', box: [310, 52], slice: [16, 24, 16, 24], file: null }
+  },
   load: { tries: 2, timeoutMs: 20000 },
-  // Candidate sounds, sources in source/sounds/README.md. Several files under one name play in turn.
-  volume: 0.8, soundPath: 'assets/sounds/meow_palm_',
+  // Candidate sounds, sources in docs/SOUND_SOURCES.md. Several files under one name play in turn.
+  volume: 0.8,
   sounds: {
-    tap: { files: ['SFX001_ui-tap.mp3'], gain: 0.8 },
-    coin: { files: ['SFX002_coin-in.mp3'], gain: 0.8 },
-    start: { files: ['SFX003_round-start.mp3'], gain: 1 },
-    whoosh: { files: ['SFX004_palm-whoosh.mp3'], gain: 0.4 },
-    wood: { files: ['SFX005_crate-break-1.mp3', 'SFX006_crate-break-2.mp3', 'SFX007_crate-break-3.mp3'], gain: 0.75 },
-    gold: { files: ['SFX008_gold-chime.mp3'], gain: 0.9 },
-    rat: { files: ['SFX009_mouse-squeak.mp3'], gain: 0.7 },
-    wave: { files: ['SFX010_palm-wave.mp3'], gain: 0.9 },
-    beam: { files: ['SFX011_meow-beam.mp3'], gain: 0.6 },
-    flurry: { files: ['SFX012_flurry-open.mp3'], gain: 0.7 },
-    last: { files: ['SFX013_last-ten.mp3'], gain: 0.55 },
-    end: { files: ['SFX014_round-end.mp3'], gain: 0.7 },
-    badge: { files: ['SFX015_badge.mp3'], gain: 0.8 },
-    empty: { files: ['SFX016_empty-box.mp3'], gain: 0.7 }
+    tap: { files: ['assets/sounds/meow_palm_SFX001_ui-tap.mp3'], gain: 0.8 },
+    coin: { files: ['assets/sounds/meow_palm_SFX002_coin-in.mp3'], gain: 0.8 },
+    start: { files: ['assets/sounds/meow_palm_SFX003_round-start.mp3'], gain: 1 },
+    whoosh: { files: ['assets/sounds/meow_palm_SFX004_palm-whoosh.mp3'], gain: 0.4 },
+    wood: { files: ['assets/sounds/meow_palm_SFX005_crate-break-1.mp3', 'assets/sounds/meow_palm_SFX006_crate-break-2.mp3', 'assets/sounds/meow_palm_SFX007_crate-break-3.mp3'], gain: 0.75 },
+    gold: { files: ['assets/sounds/meow_palm_SFX008_gold-chime.mp3'], gain: 0.9 },
+    rat: { files: ['assets/sounds/meow_palm_SFX009_mouse-squeak.mp3'], gain: 0.7 },
+    wave: { files: ['assets/sounds/meow_palm_SFX010_palm-wave.mp3'], gain: 0.9 },
+    beam: { files: ['assets/sounds/meow_palm_SFX011_meow-beam.mp3'], gain: 0.6 },
+    flurry: { files: ['assets/sounds/meow_palm_SFX012_flurry-open.mp3'], gain: 0.7 },
+    last: { files: ['assets/sounds/meow_palm_SFX013_last-ten.mp3'], gain: 0.55 },
+    end: { files: ['assets/sounds/meow_palm_SFX014_round-end.mp3'], gain: 0.7 },
+    badge: { files: ['assets/sounds/meow_palm_SFX015_badge.mp3'], gain: 0.8 },
+    empty: { files: ['assets/sounds/meow_palm_SFX016_empty-box.mp3'], gain: 0.7 }
   }
 };

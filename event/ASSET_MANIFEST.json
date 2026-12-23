@@ -6536,6 +6536,214 @@
       "slots": [
         "sounds.found"
       ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX001",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX001_ui-tap.mp3",
+      "purpose": "按鈕（候選，待試聽）",
+      "bytes": 2552,
+      "sha256": "70be32564fef93d5e1482d6f69f74e2bbe8862ee95cb49382e8cde69c1b9ff85",
+      "durationSeconds": 0.183,
+      "slots": [
+        "sounds.tap.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX002",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX002_coin-in.mp3",
+      "purpose": "投幣成功、紋章換 CREDIT（候選，待試聽）",
+      "bytes": 9135,
+      "sha256": "78eeb07d100038f639f67d5b50273f862dc8f6c9d07211749c8c7ce14b027eba",
+      "durationSeconds": 0.731,
+      "slots": [
+        "sounds.coin.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX003",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX003_round-start.mp3",
+      "purpose": "START 開局（候選，待試聽）",
+      "bytes": 6941,
+      "sha256": "8cb0f9a1c55c3be95d55ddee8439fe1d31d45ebf052a5d26f319263162741ba6",
+      "durationSeconds": 0.549,
+      "slots": [
+        "sounds.start.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX004",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX004_palm-whoosh.mp3",
+      "purpose": "每次出掌（候選，待試聽）",
+      "bytes": 5060,
+      "sha256": "2d782d35615253080a52b26ea9569f3c207d0465045f4aa8758524c248bc1af6",
+      "durationSeconds": 0.392,
+      "slots": [
+        "sounds.whoosh.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX005",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX005_crate-break-1.mp3",
+      "purpose": "木箱破 1（候選，待試聽）",
+      "bytes": 6941,
+      "sha256": "c7f180e7b2d2dba3d6ad5919e46e9d8f7a761812191c9a7be0129b20d28759ee",
+      "durationSeconds": 0.549,
+      "slots": [
+        "sounds.wood.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX006",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX006_crate-break-2.mp3",
+      "purpose": "木箱破 2（候選，待試聽）",
+      "bytes": 6941,
+      "sha256": "04c8392444ebf767942498e42889397fbac5844307d9e2ad0c3fbfa2bb4faf1a",
+      "durationSeconds": 0.549,
+      "slots": [
+        "sounds.wood.files.1"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX007",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX007_crate-break-3.mp3",
+      "purpose": "木箱破 3（候選，待試聽）",
+      "bytes": 6941,
+      "sha256": "bcf43aa8c6092b7c818172513385a2d1d2bea7b734dc6ec5eefea2a90bb3e8b8",
+      "durationSeconds": 0.549,
+      "slots": [
+        "sounds.wood.files.2"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX008",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX008_gold-chime.mp3",
+      "purpose": "金箱加成（候選，待試聽）",
+      "bytes": 6941,
+      "sha256": "bdbaeb0e1fc6d552a3facf9a0333ed46e8bcbbf09d10edd02207826f06c317ac",
+      "durationSeconds": 0.549,
+      "slots": [
+        "sounds.gold.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX009",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX009_mouse-squeak.mp3",
+      "purpose": "誤打老鼠（候選，待試聽）",
+      "bytes": 5060,
+      "sha256": "a82fee2b67a71a61316a3546b08991eaad5e5d528bf1d36a5c6e05f7742dbbe7",
+      "durationSeconds": 0.392,
+      "slots": [
+        "sounds.rat.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX010",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX010_palm-wave.mp3",
+      "purpose": "喵掌波（候選，待試聽）",
+      "bytes": 6941,
+      "sha256": "51058d25aab3f72e1361cdf8f8580581e59ec717cfad915f4ff9e8124601bb10",
+      "durationSeconds": 0.549,
+      "slots": [
+        "sounds.wave.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX011",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX011_meow-beam.mp3",
+      "purpose": "喵光波（候選，待試聽）",
+      "bytes": 16345,
+      "sha256": "faa8dbc0ea4f19754e830ced8283f43a44127c25038e2a6e9cda0bf60ec00c7d",
+      "durationSeconds": 1.332,
+      "slots": [
+        "sounds.beam.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX012",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX012_flurry-open.mp3",
+      "purpose": "喵亂打起手（候選，待試聽）",
+      "bytes": 9135,
+      "sha256": "a7466361816021f0a7b5c38aff46518b959e86cf4f34b9173fddfaba1466cff6",
+      "durationSeconds": 0.731,
+      "slots": [
+        "sounds.flurry.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX013",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX013_last-ten.mp3",
+      "purpose": "最後 10 秒倒數（候選，待試聽）",
+      "bytes": 3806,
+      "sha256": "ea84ce340ef7cf1a16a2fe042eb92d1b49325d64e943984e4b62335e3f0c3e64",
+      "durationSeconds": 0.287,
+      "slots": [
+        "sounds.last.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX014",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX014_round-end.mp3",
+      "purpose": "時間到（候選，待試聽）",
+      "bytes": 36720,
+      "sha256": "243f666fd42eca8daf8be1c6e16961b49e5446926262eaa2652bc0382b0d7e74",
+      "durationSeconds": 3.03,
+      "slots": [
+        "sounds.end.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX015",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX015_badge.mp3",
+      "purpose": "抽到紋章（候選，待試聽）",
+      "bytes": 18853,
+      "sha256": "f7ab57e3ec05c4fefc5a00a04ec99dde350b44cdbc0280ce662030335017fb36",
+      "durationSeconds": 1.541,
+      "slots": [
+        "sounds.badge.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX016",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX016_empty-box.mp3",
+      "purpose": "抽到空箱（候選，待試聽）",
+      "bytes": 9135,
+      "sha256": "a966276e61600f3a10c6a69e1393158619103a9c3fd0f095ae05b68e95246642",
+      "durationSeconds": 0.731,
+      "slots": [
+        "sounds.empty.files.0"
+      ]
     }
   ],
   "sources": [
@@ -6930,6 +7138,13 @@
       "path": "source/images/christmas_star_SRC011_rabbit-anticipation",
       "purpose": "兔比式雙向光流開獎期待，六個完整關鍵姿勢、三段時間軸、遮擋定位與無損逐格指紋",
       "files": 6
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "sounds",
+      "path": "source/sounds/meow_palm_SRC001_effects",
+      "purpose": "自製合成音母檔 WAV（木箱破、老鼠、喵光波、空箱）；其餘來源見 docs/SOUND_SOURCES.md",
+      "files": 6
     }
   ],
   "cleanup": {
@@ -7052,6 +7267,24 @@
       "id": "CODE006",
       "path": "index.html",
       "purpose": "即時庭院、七泡泡、風場、步行與尋寶試玩"
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "CODE001",
+      "path": "assets/js/stages.js",
+      "purpose": "三張地圖的簡單幾何替代場景"
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "CODE002",
+      "path": "assets/js/scene.js",
+      "purpose": "箱子、老鼠、雙掌的替代模型與三招特效"
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "CODE003",
+      "path": "assets/js/character.js",
+      "purpose": "喵大師替代模型、口型與出掌動作"
     }
   ]
 }

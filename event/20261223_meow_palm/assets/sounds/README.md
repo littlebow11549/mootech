@@ -1,3 +1,20 @@
-# 喵來神掌 · 音效
+# 20261223_meow_palm · 音效
 
-16 個 MP3（單聲道 44.1 kHz、96 kbps，共約 157 KB），用途與來源見 [來源表](../../source/sounds/README.md)。檔名與音量在 `assets/js/config.js` 的 `sounds`。
+完整編號、用途、尺寸與程式引用見 [素材製作清單](../../docs/ASSETS.md)。
+
+- `SFX001` — `meow_palm_SFX001_ui-tap.mp3`：按鈕（候選，待試聽）；0.183 秒。
+- `SFX002` — `meow_palm_SFX002_coin-in.mp3`：投幣成功、紋章換 CREDIT（候選，待試聽）；0.731 秒。
+- `SFX003` — `meow_palm_SFX003_round-start.mp3`：START 開局（候選，待試聽）；0.549 秒。
+- `SFX004` — `meow_palm_SFX004_palm-whoosh.mp3`：每次出掌（候選，待試聽）；0.392 秒。
+- `SFX005` — `meow_palm_SFX005_crate-break-1.mp3`：木箱破 1（候選，待試聽）；0.549 秒。
+- `SFX006` — `meow_palm_SFX006_crate-break-2.mp3`：木箱破 2（候選，待試聽）；0.549 秒。
+- `SFX007` — `meow_palm_SFX007_crate-break-3.mp3`：木箱破 3（候選，待試聽）；0.549 秒。
+- `SFX008` — `meow_palm_SFX008_gold-chime.mp3`：金箱加成（候選，待試聽）；0.549 秒。
+- `SFX009` — `meow_palm_SFX009_mouse-squeak.mp3`：誤打老鼠（候選，待試聽）；0.392 秒。
+- `SFX010` — `meow_palm_SFX010_palm-wave.mp3`：喵掌波（候選，待試聽）；0.549 秒。
+- `SFX011` — `meow_palm_SFX011_meow-beam.mp3`：喵光波（候選，待試聽）；1.332 秒。
+- `SFX012` — `meow_palm_SFX012_flurry-open.mp3`：喵亂打起手（候選，待試聽）；0.731 秒。
+- `SFX013` — `meow_palm_SFX013_last-ten.mp3`：最後 10 秒倒數（候選，待試聽）；0.287 秒。
+- `SFX014` — `meow_palm_SFX014_round-end.mp3`：時間到（候選，待試聽）；3.03 秒。
+- `SFX015` — `meow_palm_SFX015_badge.mp3`：抽到紋章（候選，待試聽）；1.541 秒。
+- `SFX016` — `meow_palm_SFX016_empty-box.mp3`：抽到空箱（候選，待試聽）；0.731 秒。

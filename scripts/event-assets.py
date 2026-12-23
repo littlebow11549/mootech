@@ -27,7 +27,7 @@ def describe(a):
 
 def configs():
     # Collect explicit configuration slots without running application side effects.
-    code = """const fs=require('fs'),vm=require('vm'); const out={};for(const n of fs.readdirSync('event').filter(n=>/^\\d{8}_/.test(n))){let c={window:{}};vm.runInNewContext(fs.readFileSync('event/'+n+'/assets/js/config.js','utf8'),c);out[n]=[];function walk(v,k){if(typeof v==='string'&&/\\.(webp|png|svg|jpg|jpeg|gif|mp3|wav|ogg|mp4|glb|gltf)([?#]|$)/.test(v))out[n].push({slot:k,value:v});else if(v&&typeof v==='object')for(const [a,b] of Object.entries(v))walk(b,k?k+'.'+a:a)}walk(c.window.EVENT_CONFIG,'')}console.log(JSON.stringify(out))"""
+    code = """const fs=require('fs'),vm=require('vm'); const out={};for(const n of fs.readdirSync('event').filter(n=>/^\\d{8}_/.test(n))){let c={window:{}};vm.runInNewContext(fs.readFileSync('event/'+n+'/assets/js/config.js','utf8').replace(/^export const CONFIG\\b/m,'window.EVENT_CONFIG'),c);out[n]=[];function walk(v,k){if(typeof v==='string'&&/\\.(webp|png|svg|jpg|jpeg|gif|mp3|wav|ogg|mp4|glb|gltf)([?#]|$)/.test(v))out[n].push({slot:k,value:v});else if(v&&typeof v==='object')for(const [a,b] of Object.entries(v))walk(b,k?k+'.'+a:a)}walk(c.window.EVENT_CONFIG,'')}console.log(JSON.stringify(out))"""
     return json.loads(subprocess.check_output(['node', '-e', code], cwd=ROOT, text=True))
 
 def slots_for(data):
