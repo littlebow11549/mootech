@@ -8302,6 +8302,243 @@
       "slots": [
         "art.skill-flurry.file"
       ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D016",
+      "category": "3d",
+      "path": "assets/3d/textures/meow_palm_3D016_concrete-floor-02.webp",
+      "purpose": "練武場地墊與街頭水泥近看細節（RG 法線、B 明暗），SRC033，Poly Haven CC0",
+      "bytes": 230716,
+      "sha256": "defcd9bfe68684abd9030e7ba292d91034a386272cd66b9a39b4e9edbb7be2bb",
+      "width": 1024,
+      "height": 1024,
+      "transparency": "不透明",
+      "slots": [
+        "world.maps.concrete_floor_02"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D017",
+      "category": "3d",
+      "path": "assets/3d/textures/meow_palm_3D017_fern-02.webp",
+      "purpose": "森林蕨類植栽貼圖，SRC033，Poly Haven CC0",
+      "bytes": 132264,
+      "sha256": "7554310f5c42f606934b62ba1d4ffa830d0016c6120388c07b45205f1dc372b6",
+      "width": 1024,
+      "height": 1024,
+      "transparency": "透明",
+      "slots": [
+        "world.maps.fern_02"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D018",
+      "category": "3d",
+      "path": "assets/3d/textures/meow_palm_3D018_flower-gazania.webp",
+      "purpose": "森林花朵植栽貼圖，SRC033，Poly Haven CC0",
+      "bytes": 264684,
+      "sha256": "22295135b364b9b57fd386f90025ecaec48ac25b372bd68229697d8899a5f949",
+      "width": 1024,
+      "height": 1024,
+      "transparency": "透明",
+      "slots": [
+        "world.maps.flower_gazania"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D019",
+      "category": "3d",
+      "path": "assets/3d/textures/meow_palm_3D019_forest-ground-04.webp",
+      "purpose": "森林地表落葉細節（RG 法線、B 明暗），SRC033，Poly Haven CC0",
+      "bytes": 463280,
+      "sha256": "564fe68c5176ab18b9d0803308a4a9db0a1cfe4eb72b8a93edef9f89353123ae",
+      "width": 1024,
+      "height": 1024,
+      "transparency": "不透明",
+      "slots": [
+        "world.maps.forest_ground_04"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D020",
+      "category": "3d",
+      "path": "assets/3d/textures/meow_palm_3D020_grass-medium-02.webp",
+      "purpose": "森林草叢植栽貼圖，SRC033，Poly Haven CC0",
+      "bytes": 126196,
+      "sha256": "58a7b9936f370134fac7de1d5c871bfbbc573ef36e53f0f4b112c6f8e366908a",
+      "width": 1024,
+      "height": 1024,
+      "transparency": "透明",
+      "slots": [
+        "world.maps.grass_medium_02"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D021",
+      "category": "3d",
+      "path": "assets/3d/textures/meow_palm_3D021_mossy-rock.webp",
+      "purpose": "森林苔岩與場印細節（RG 法線、B 明暗），SRC033，Poly Haven CC0",
+      "bytes": 267266,
+      "sha256": "a618cf32f5c6665d8af70ffd9d1f97906a3a5277dd557153b67922b60a007ce7",
+      "width": 1024,
+      "height": 1024,
+      "transparency": "不透明",
+      "slots": [
+        "world.maps.mossy_rock"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D022",
+      "category": "3d",
+      "path": "assets/3d/textures/meow_palm_3D022_periwinkle-plant.webp",
+      "purpose": "森林長春花植栽貼圖，SRC033，Poly Haven CC0",
+      "bytes": 180016,
+      "sha256": "b55f1dab27f2d4b50f0a1d9b091f2b06e34cbff7eb593cbb4931234637467ea4",
+      "width": 1024,
+      "height": 1024,
+      "transparency": "透明",
+      "slots": [
+        "world.maps.periwinkle_plant"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D023",
+      "category": "3d",
+      "path": "assets/3d/textures/meow_palm_3D023_river-small-rocks-diff.webp",
+      "purpose": "溪底河石顏色，SRC033，Poly Haven CC0",
+      "bytes": 336978,
+      "sha256": "ddf22690cf2b8dd5e0674a47e4647da3fed995cad4683f340e5e6eb9fc43968a",
+      "width": 1024,
+      "height": 1024,
+      "transparency": "不透明",
+      "slots": [
+        "world.maps.river_small_rocks_diff"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D024",
+      "category": "3d",
+      "path": "assets/3d/textures/meow_palm_3D024_river-small-rocks-nor-gl.webp",
+      "purpose": "溪水流紋法線，SRC033，Poly Haven CC0",
+      "bytes": 531728,
+      "sha256": "2ac279bb2d9c7b86ee47f0b77933656604cdc0f87d8b25056a9af1592b52f7ed",
+      "width": 1024,
+      "height": 1024,
+      "transparency": "不透明",
+      "slots": [
+        "world.maps.river_small_rocks_nor_gl"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D025",
+      "category": "3d",
+      "path": "assets/3d/textures/meow_palm_3D025_rusty-metal-03.webp",
+      "purpose": "街頭鏽蝕金屬細節（RG 法線、B 明暗），SRC033，Poly Haven CC0",
+      "bytes": 96196,
+      "sha256": "30701f4d26196080b4cb791a87fc9ff92d80717bc057fb851dab6b9cab4de91e",
+      "width": 1024,
+      "height": 1024,
+      "transparency": "不透明",
+      "slots": [
+        "world.maps.rusty_metal_03"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D026",
+      "category": "3d",
+      "path": "assets/3d/textures/meow_palm_3D026_weathered-planks.webp",
+      "purpose": "練武場木板細節（RG 法線、B 明暗），SRC033，Poly Haven CC0",
+      "bytes": 91598,
+      "sha256": "46a5c0665748ce223c84e6d87258fb4eff0ff59297c08930a639775db7a0035d",
+      "width": 1024,
+      "height": 1024,
+      "transparency": "不透明",
+      "slots": [
+        "world.maps.weathered_planks"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D027",
+      "category": "3d",
+      "path": "assets/3d/textures/meow_palm_3D027_wool-boucle.webp",
+      "purpose": "練武場旗布織紋（RG 法線、B 明暗），SRC033，Poly Haven CC0",
+      "bytes": 374142,
+      "sha256": "daee5b17a2c1339d603795f5e3af4a29af2a7d3e56bd49440a6561ff5825e5f1",
+      "width": 1024,
+      "height": 1269,
+      "transparency": "不透明",
+      "slots": [
+        "world.maps.wool_boucle"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D028",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D028_flora.bin",
+      "purpose": "森林四種植栽的網格資料（SRC033）",
+      "bytes": 484616,
+      "sha256": "3d64fbf6ca6b84c10a294773edd16d3457111335012f47b72d459d464b0e92ad",
+      "slots": [
+        "world.flora"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG076",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG076_load-gym.webp",
+      "purpose": "練武場載入畫面（SRC033）",
+      "bytes": 454718,
+      "sha256": "fc92073b7b6325aff7a7226ca296d6dbcb257417425a819cfa2a5ed73aa027e3",
+      "width": 780,
+      "height": 1688,
+      "transparency": "不透明",
+      "slots": [
+        "world.posters.gym"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG077",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG077_load-street.webp",
+      "purpose": "街頭載入畫面（SRC033）",
+      "bytes": 504530,
+      "sha256": "41a76e00ed88d561b02abd745f13cdf6bda0e8933eca7f92a8c09d6d09f6ddbb",
+      "width": 780,
+      "height": 1688,
+      "transparency": "不透明",
+      "slots": [
+        "world.posters.street"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG078",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG078_load-forest.webp",
+      "purpose": "森林載入畫面（SRC033）",
+      "bytes": 575880,
+      "sha256": "8e574a90fcfc55397dfcc1a3b4ca1dbb0bc9432e7893da9865cb68419d6371cf",
+      "width": 780,
+      "height": 1688,
+      "transparency": "不透明",
+      "slots": [
+        "world.posters.forest"
+      ]
     }
   ],
   "sources": [
@@ -9088,6 +9325,12 @@
       "id": "CODE003",
       "path": "assets/js/overlay.js",
       "purpose": "第三人稱特效與喵喵的前後遮擋"
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "CODE004",
+      "path": "assets/js/world/world.js",
+      "purpose": "三場景的風、流水、植栽、浮塵與飛鳥（SRC033／036）"
     }
   ]
 }

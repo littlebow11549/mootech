@@ -85,6 +85,25 @@ export const CONFIG = {
     red_brick_03: 'assets/3d/textures/meow_palm_3D014_red-brick-03.jpg',
     rubberized_track: 'assets/3d/textures/meow_palm_3D015_rubberized-track.jpg'
   },
+  // Planting, running water and finish of the stages, and the pictures of the loading screen.
+  world: {
+    maps: {
+      concrete_floor_02: 'assets/3d/textures/meow_palm_3D016_concrete-floor-02.webp',
+      fern_02: 'assets/3d/textures/meow_palm_3D017_fern-02.webp',
+      flower_gazania: 'assets/3d/textures/meow_palm_3D018_flower-gazania.webp',
+      forest_ground_04: 'assets/3d/textures/meow_palm_3D019_forest-ground-04.webp',
+      grass_medium_02: 'assets/3d/textures/meow_palm_3D020_grass-medium-02.webp',
+      mossy_rock: 'assets/3d/textures/meow_palm_3D021_mossy-rock.webp',
+      periwinkle_plant: 'assets/3d/textures/meow_palm_3D022_periwinkle-plant.webp',
+      river_small_rocks_diff: 'assets/3d/textures/meow_palm_3D023_river-small-rocks-diff.webp',
+      river_small_rocks_nor_gl: 'assets/3d/textures/meow_palm_3D024_river-small-rocks-nor-gl.webp',
+      rusty_metal_03: 'assets/3d/textures/meow_palm_3D025_rusty-metal-03.webp',
+      weathered_planks: 'assets/3d/textures/meow_palm_3D026_weathered-planks.webp',
+      wool_boucle: 'assets/3d/textures/meow_palm_3D027_wool-boucle.webp'
+    },
+    flora: 'assets/3d/models/meow_palm_3D028_flora.bin',
+    posters: { gym: 'assets/images/ui/meow_palm_IMG076_load-gym.webp', street: 'assets/images/ui/meow_palm_IMG077_load-street.webp', forest: 'assets/images/ui/meow_palm_IMG078_load-forest.webp' }
+  },
   // Hit pictures for impact.js, nine tiles each.
   impact: {
     star: 'assets/effects/meow_palm_VFX001_hit-star.webp',

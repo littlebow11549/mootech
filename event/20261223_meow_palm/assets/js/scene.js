@@ -1,7 +1,8 @@
 import * as THREE from './vendor/three-gltf.min.js';
 import { locate } from './state.js';
 import { edges } from './walk.js';
-import { ambience, surfaces } from './ambience.js';
+import { ambience, surfaces, textures31 } from './ambience.js';
+import { world } from './world/world.js';
 import { createImpact } from './impact.js';
 import { loadFlurry } from './flurry.js';
 import { createMoves } from './moves.js';
@@ -90,7 +91,7 @@ function contour24(own){
   });
 }
 
-export async function createScene(canvas, cfg, { calm = () => false, onJab = null } = {}) {
+export async function createScene(canvas, cfg, { calm = () => false, still = calm, onJab = null } = {}) {
   const css = getComputedStyle(document.documentElement);
   const color = name => new THREE.Color(css.getPropertyValue('--ev-3d-' + name).trim());
   const c = cfg.camera;
@@ -107,7 +108,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   // --- stages and shared models
   let W = 390, H = 844; const stages = {}, props = {}; let stage = null;
   // Callers asking for the same stage share one download; the latest caller gets the progress.
-  const coming = {};
+  const coming = {}, scenery = cfg.world ? world(cfg.world) : null;
   function loadStage(id, onProgress) {
     if (stages[id]) return Promise.resolve(stages[id]); const c = coming[id] || (coming[id] = {}); c.report = onProgress || c.report;
     return c.job || (c.job = fetchStage(id, p => { if (c.report) c.report(p); }).finally(() => { delete coming[id]; }));
@@ -117,7 +118,12 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     await flurryIn;
     s.root.visible = false; scene.add(s.root); s.root.updateMatrixWorld(true);
     if (s.clips && s.clips.length) { s.mixer = new THREE.AnimationMixer(s.root); s.clips.forEach(k => s.mixer.clipAction(k).play()); }
-    if (def.ambience) s.air = ambience(s.root, id, await pictures);
+    if (def.ambience) {
+      const base = textures31(s.root, await pictures); let art = null, maps = base;
+      // Without its pictures the stage is still there, only plainer.
+      if (scenery) try { maps = await scenery.dress(base, id); art = scenery; } catch (e) { console.warn('Meow Palm: planting and water of ' + id + ' failed to load', e); }
+      s.air = ambience(s.root, id, maps, art);
+    }
     return stages[id] = s;
   }
   // Crates, mouse and paws are in every round, so a file that did not come is asked for again until it does; START stays off meanwhile.
@@ -223,8 +229,9 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     const shake = calm() ? 0 : trauma * trauma * 0.02;
     camera.rotation.set(pitch * RAD + Math.sin(clock * 51) * shake, -yaw + Math.sin(clock * 37) * shake * 0.6, 0); camera.updateMatrixWorld();
     if (third) { body.update(dt, here.x, here.z, yaw, calm()); shadeBody(); follow(); }
-    if (stage && stage.mixer && !calm()) stage.mixer.update(dt);
-    if (stage && stage.air && !calm() && !frozen) stage.air.value += dt;
+    if (stage && stage.mixer && !still()) stage.mixer.update(dt);
+    if (stage && stage.air && stage.air.lod) stage.air.lod(camera.position);
+    if (stage && stage.air && !still() && !frozen) stage.air.value += dt;
     for (const [id, x] of live) {
       if (!frozen) x.age += dt; let k = x.age < 0.18 ? ease(x.age / 0.18) : 1;
       if (x.leaving >= 0) { x.leaving += dt; k = 1 - x.leaving / 0.16; if (k <= 0) { remove(id); continue; } }

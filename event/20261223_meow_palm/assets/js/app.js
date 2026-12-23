@@ -213,10 +213,15 @@ function look(dt, solids, held = false) {
   mouse.step(dt); const angle = turner.step(dt); if (walker.area) { turner.tiltBy(walker.tilt * dt); const { x, z } = walker; if (!held) walker.step(dt, angle, solids); footfall(Math.hypot(walker.x - x, walker.z - z)); view.stand(walker.x, walker.z, turner.pitch); } return angle;
 }
 // --- the gate: one frame for loading, a failed load and the countdown. `now` is what it shows.
+// The tall picture of the stage takes the place of the card once it is there.
+function poster(id) {
+  const src = cfg.world && cfg.world.posters[id], first = $('gatePic').firstChild; if (!src) return; const img = new Image(); img.alt = ''; img.src = src;
+  img.decode().then(() => { if ($('gatePic').firstChild === first) $('gatePic').replaceChildren(img); }, () => {});
+}
 let now = { mode: 'load', id: cfg.stages[0].id, p: 0 }, visit = 0, retry = null, charging = false, count = 0;
 function gate(more) {
   const was = now; now = { ...now, ...more }; const { mode, id } = now, percent = Math.round(Math.min(1, Math.max(0, now.p || 0)) * 100), on = m => mode !== m;
-  if (was.id !== id || !$('gatePic').firstChild) { $('gatePic').replaceChildren(card(id)); card.paint(); }
+  if (was.id !== id || !$('gatePic').firstChild) { $('gatePic').replaceChildren(card(id)); card.paint(); poster(id); }
   $('gate').dataset.mode = mode; $('gateTitle').textContent = t('load.' + { load: 'title', failed: 'failed', ready: 'ready' }[mode], { stage: t('stage.' + id) });
   $('gateBar').hidden = $('gatePercent').hidden = on('load'); $('gateBar').setAttribute('aria-valuenow', percent); $('gateBar').firstChild.style.transform = `scaleX(${percent / 100})`; $('gatePercent').textContent = percent + '%';
   $('gateText').hidden = $('gateRetry').hidden = on('failed'); $('gateText').textContent = mode === 'failed' ? t('select.failed') : ''; $('gateBack').hidden = mode === 'ready' || charging; $('gateCount').hidden = on('ready'); $('gateKeys').hidden = on('ready') || !mouse.hand; $('gateKeys').textContent = t('keys.play');
@@ -467,7 +472,7 @@ if (dev) window.MeowPalm = {
 apply(); toCoin(); const pictures = art.refresh(); pictures.then(() => art.has('keyart') && speedLines());
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
-  view = await createScene(canvas, cfg, { calm, onJab: heavy => audio.play('duelHit', { gain: heavy ? 1.18 : 1 }) });
+  view = await createScene(canvas, cfg, { calm, still: () => chosen === '1', onJab: heavy => audio.play('duelHit', { gain: heavy ? 1.18 : 1 }) });
   const picture = gone => { lost = gone; if (gone) { pause(); } else resize(); quitView(); if (screen === 'select') say('selectNotice', gone ? 'view.lost' : 'select.hint'); };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); picture(true); }); canvas.addEventListener('webglcontextrestored', () => picture(false));
   new ResizeObserver(resize).observe($('stage')); resize(); balances(); requestAnimationFrame(frame);
