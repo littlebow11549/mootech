@@ -469,3 +469,10 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .mp-unlocked b { padding: 0 .15em; font: italic 900 42px/1.15 var(--ev-font-display); color: transparent; background: var(--ev-fill-sun) text; filter: var(--ev-gold-rim); animation: mp-unlock .5s ease-out; } .mp-unlocked span { font-size: 19px; line-height: 1.45; white-space: pre-line; }
 @keyframes mp-unlock { from { transform: scale(2.1); opacity: 0; } 60% { transform: scale(.93); opacity: 1; } }
 .is-calm :is(.mp-unlocked b, .mp-streak i.is-on) { animation: none; }
+
+/* The sill of the drawn deck is about 34px high; the button and the coin stand on the blue above it. */
+.mp-deck { padding-bottom: 32px; }
+#selectScreen .mp-deck { padding-top: 14px; } .mp-start { width: 160px; height: 160px; }
+@media (max-height: 800px) { .mp-start { width: 128px; height: 128px; } }
+@media (max-height: 740px) { .mp-start { width: 104px; height: 104px; } #selectScreen .mp-deck { padding-top: 10px; } }
+@media (max-height: 600px) { .mp-start { width: 92px; height: 92px; padding-bottom: 18px; } .mp-start b { font-size: 16px; } .mp-start small { font-size: 11px; } #selectScreen .mp-thumb .mp-pic { aspect-ratio: 3.6; } #selectScreen .mp-carousel { min-height: 104px; } }
