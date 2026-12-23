@@ -7208,6 +7208,20 @@
       "path": "source/3d/meow_palm_SRC010_fit",
       "purpose": "練武場與老鼠座標試接副本、三視角及檢查結果",
       "files": 7
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC011_arenas",
+      "purpose": "美式街頭與森林 3D 場景、生成原稿與走位試接截圖",
+      "files": 13
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC012_logo",
+      "purpose": "底部半月刀光四語字標、設計原稿與機台試接截圖",
+      "files": 10
     }
   ],
   "cleanup": {
