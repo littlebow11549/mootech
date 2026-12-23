@@ -28,13 +28,14 @@ export const CONFIG = {
   quality: { max: 2, min: 1, step: 0.25, slow: 26, frames: 60 },
   // Stages with a `walk` area. speed in metres a second; clear: how close the player gets to a crate; minReach and minGap:
   // a new crate's distance from the player and from the others; pitch in degrees (perWidth: per canvas width dragged).
-  walk: { speed: 3.6, clear: 0.87, minReach: 1.6, minGap: 1.25, minTouch: 0.95, gearClear: 0.89, gearGap: 1.08, keyPitch: 58, pitch: { min: -43, max: 28, start: -8, perWidth: 75 } },
+  // step: metres walked for one footfall sound.
+  walk: { speed: 3.6, step: 1, clear: 0.87, minReach: 1.6, minGap: 1.25, minTouch: 0.95, gearClear: 0.89, gearGap: 1.08, keyPitch: 58, pitch: { min: -43, max: 28, start: -8, perWidth: 75 } },
   // assist: CSS px around the crosshair in which the nearest crate still counts as aimed at.
   crosshair: { x: 0.5, y: 0.43, assist: 30 },
   // Two ways to see the same round: 'first' through the cat's eyes, 'third' from behind it. Rules, reach and crosshair are shared.
   // third, in metres: how far behind, to the right of and above the ground the camera sits; `edge` is how far it may
   // go past the crates' limits, `wall` is kept from scenery, `low` from the floor; `lift` raises it when there is no room behind.
-  views: { list: ['first', 'third'], start: 'first', third: { back: 5.2, side: 0.6, height: 1.85, edge: 1.6, wall: 0.25, low: 0.35, lift: 0.9 } },
+  views: { list: ['first', 'third'], start: 'first', third: { back: 3.8, side: 0.6, height: 1.85, edge: 1.6, wall: 0.25, low: 0.35, lift: 0.9 } },
   // The cat in the third-person view. hit: second of the palm clip in which it lands; lead: how much of the clip runs before that; stride: radians a metre.
   fighter: {
     glb: 'assets/3d/models/meow_palm_3D009_miao-v7.glb', scale: 1.15, hit: 17 / 30, lead: 0.2, aimHold: 0.55, stride: 4.2,
@@ -198,6 +199,8 @@ export const CONFIG = {
   },
   sounds: {
     tap: { files: ['assets/sounds/meow_palm_SFX001_ui-tap.mp3'], gain: 0.8 },
+    // Porter's own footstep, from that event.
+    step: { files: ['../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav'], gain: 0.57 },
     coin: { files: ['assets/sounds/meow_palm_SFX002_coin-in.mp3'], gain: 0.8 },
     start: { files: ['assets/sounds/meow_palm_SFX003_round-start.mp3'], gain: 1 },
     whoosh: { files: ['assets/sounds/meow_palm_SFX004_palm-whoosh.mp3'], gain: 0.4 },

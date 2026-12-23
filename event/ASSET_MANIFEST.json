@@ -6328,7 +6328,8 @@
       "durationSeconds": 0.267,
       "slots": [
         "sounds.aim",
-        "sounds.step"
+        "sounds.step",
+        "20261223_meow_palm:sounds.step.files.0"
       ]
     },
     {

@@ -184,6 +184,10 @@ Chromium 音訊驗證含 22 個短音、循環背景曲、靜音與恢復。Thre
 
 未發布：使用者要求先暫停並與 Codex 同步。內容見 event/20261223_meow_palm/docs/HANDOFF.md 第十輪與同步點。
 
+## 2026-12-23｜喵來神掌第十、十一輪：標準 FPS 操作、SRC029～031、首頁速度線
+
+使用者指示直接推 main。內容與測試見 event/20261223_meow_palm/docs/HANDOFF.md 第十、十一輪。
+
 ## 2026-12-23｜喵來神掌第九輪：SRC024～028、兩種視角、配樂、回到選單
 
 使用者指示直接推 main。內容與測試見 event/20261223_meow_palm/docs/HANDOFF.md 第九輪。

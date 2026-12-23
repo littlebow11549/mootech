@@ -143,8 +143,6 @@ button.mp-chip { cursor: pointer; }
 .ev-record-pagination { display: flex; align-items: center; justify-content: center; gap: 14px; font-variant-numeric: tabular-nums; } .ev-record-pagination button { min-height: 44px; min-width: 84px; padding: 0 12px; border: 1px solid var(--ev-line-card); border-radius: 12px; background: var(--ev-fill-card); font-weight: 700; cursor: pointer; } .ev-record-pagination button:disabled { opacity: .45; cursor: default; }
 .mp-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; } .mp-tiers > div { display: grid; justify-items: center; align-content: start; gap: 4px; } .mp-tiers b { font-size: 15px; line-height: 1.35; } .mp-tiers small { font-size: 14px; color: var(--ev-color-muted); } .mp-tiers i { width: 68px; height: 68px; }
 .mp-small { flex: none; min-height: 44px; min-width: 76px; padding: 4px 12px; border-radius: 12px; font-size: 19px; }
-.mp-langs { display: grid; gap: 8px; margin-top: 10px; }
-.mp-setting { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
 .mp-switch { position: relative; flex: none; width: 64px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; } .mp-switch::before { content: ""; position: absolute; inset: 6px 0; border: 2px solid var(--ev-line-chip); border-radius: 16px; background: var(--ev-fill-well); } .mp-switch[aria-checked=true]::before { background: var(--ev-fill-red); }
 .mp-switch i { position: absolute; left: 5px; top: 11px; width: 22px; height: 22px; border-radius: 50%; background: var(--ev-line-chip); transition: translate .15s; } .mp-switch[aria-checked=true] i { translate: 32px 0; background: var(--ev-color-text); }
 
@@ -185,7 +183,7 @@ button.mp-chip { cursor: pointer; }
 .mp-panel h2 { color: var(--ev-color-main); margin-bottom: 8px; font-size: 27px; line-height: 1.2; text-wrap: balance; } .mp-panel p { text-wrap: balance; font-size: 16px; line-height: 1.5; color: var(--ev-color-panel-muted); }
 #pauseNotice:not(:empty) { margin-bottom: 12px; }
 .mp-soundrow { display: flex; align-items: center; gap: 10px; min-height: 56px; margin-top: 14px; padding: 4px 8px 4px 18px; border: 2px solid var(--ev-line-chip); border-radius: 12px; background: var(--ev-fill-well); color: var(--ev-color-label); cursor: pointer; }
-.mp-soundrow :is(b, output) { font: italic 900 19px/1.2 var(--ev-font-display); } .mp-soundrow b { flex: 1; text-align: left; } .mp-soundrow output { color: var(--ev-color-led); } .mp-soundrow .mp-soundslot { display: grid; } .mp-soundrow.is-off output { color: var(--ev-color-muted); }
+.mp-soundrow :is(b, output) { font: italic 900 19px/1.2 var(--ev-font-display); } .mp-soundrow b { flex: 1; text-align: left; } .mp-soundrow output { color: var(--ev-color-led); } .mp-soundrow .mp-soundslot { display: grid; } .mp-page .mp-soundrow { margin-top: 0; } .mp-soundrow.is-off output { color: var(--ev-color-muted); }
 /* 44 px to touch, 36 px of artwork: the picture sits 8 px from the top and 16 px from the right. */
 #soundTop { position: absolute; top: calc(4px + env(safe-area-inset-top, 0px)); right: 12px; }
 body .mp-soundslot #btnSound { width: 44px; height: 44px; flex-basis: 44px; cursor: pointer; }
@@ -306,7 +304,8 @@ body .mp-soundslot #btnSound { width: 44px; height: 44px; flex-basis: 44px; curs
 .mp-hexcount { font: italic 900 88px/1 var(--ev-font-display); color: var(--ev-color-count); text-shadow: 0 4px 0 var(--ev-rim-deep), 0 6px 10px #000; animation: mp-count .35s ease-out; }
 @keyframes mp-count { from { transform: scale(1.7); opacity: 0; } }
 .mp-gate [hidden] { display: none; }
-.mp-gatekeys, .mp-keys { white-space: pre-line; } .mp-gatekeys { position: absolute; left: 50%; bottom: calc(196px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; width: max-content; max-width: 88%; padding: 10px 16px; border: 1px solid var(--ev-line-tour); border-radius: 12px; background: var(--ev-fill-tour); color: var(--ev-color-tour); font-size: 15px; font-weight: 700; line-height: 1.6; text-align: center; }
+.mp-gatekeys, .mp-keys { white-space: pre-line; } .mp-gatekeys { position: absolute; left: 50%; top: calc(66px + env(safe-area-inset-top, 0px)); translate: -50% 0; width: max-content; max-width: 88%; padding: 8px 14px; border: 1px solid var(--ev-line-tour); border-radius: 12px; background: var(--ev-fill-tour); color: var(--ev-color-tour); font-size: 14px; font-weight: 700; line-height: 1.45; text-align: center; }
+@media (max-height: 630px) { .mp-gatekeys { display: none; } }
 .is-calm .mp-hexcount { animation: none; } .is-calm .mp-hexbar i { transition: none; }
 
 /* --- cabinet pictures: arched sign, slanted deck and a button face that sits above its base */

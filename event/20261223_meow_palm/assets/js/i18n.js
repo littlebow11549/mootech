@@ -98,7 +98,7 @@ const TEXT = {
   "rules.title": { en: "How to play", ko: "게임 방법", th: "วิธีเล่น", zh: "玩法說明" },
   "rules.start": { en: "Insert 1 coin for 1 CREDIT, choose a stage and press START. Each round uses 1 CREDIT.", ko: "코인 1개를 넣으면 1 CREDIT이 됩니다. 스테이지를 고르고 시작을 누르세요. 한 판에 1 CREDIT이 사용됩니다.", th: "หยอด 1 เหรียญได้ 1 CREDIT เลือกด่านแล้วกดเริ่ม แต่ละรอบใช้ 1 CREDIT", zh: "投 1 枚遊戲幣得 1 CREDIT，選好場景按開始，每局使用 1 CREDIT。" },
   "rules.play": { en: "Move with the stick. Drag to aim and tap the view or Palm Wave to fire once. You have {n} seconds.", ko: "스틱으로 이동하고 드래그해 조준하세요. 화면이나 냥장풍을 탭하면 한 발씩 발사합니다. 제한 시간은 {n}초입니다.", th: "ใช้จอยเพื่อเดิน ลากเพื่อเล็ง แตะหน้าจอหรือคลื่นฝ่ามือเพื่อยิงทีละนัด มีเวลา {n} วินาที", zh: "左手移動，拖曳畫面瞄準。點畫面或喵掌波單發射擊，限時 {n} 秒。" },
-  "keys.play": { en: "Mouse: aim · WASD: move\nLeft click: Palm Wave\nRight click: Meow Beam\n3: Cat Flurry · V: view · Esc: pause", ko: "마우스: 조준 · WASD: 이동\n왼쪽 클릭: 냥장풍\n오른쪽 클릭: 냥광파\n3: 냥난타 · V: 시점 · Esc: 일시정지", th: "เมาส์: เล็ง · WASD: เดิน\nคลิกซ้าย: คลื่นฝ่ามือ\nคลิกขวา: ลำแสงเหมียว\n3: รัวฝ่ามือ · V: มุมมอง · Esc: หยุด", zh: "滑鼠：瞄準・WASD：移動\n左鍵：喵掌波\n右鍵：喵光波\n3：喵亂打・V：切換視角・Esc：暫停" },
+  "keys.play": { en: "Mouse: aim · WASD: move\nLeft click: Palm Wave\nRight drag: turn the view\n2: Meow Beam · 3: Cat Flurry\nV: view · Esc: pause", ko: "마우스: 조준 · WASD: 이동\n왼쪽 클릭: 냥장풍\n오른쪽 드래그: 시점 회전\n2: 냥광파 · 3: 냥난타\nV: 시점 · Esc: 일시정지", th: "เมาส์: เล็ง · WASD: เดิน\nคลิกซ้าย: คลื่นฝ่ามือ\nลากเมาส์ขวา: หันมุมมอง\n2: ลำแสงเหมียว · 3: รัวฝ่ามือ\nV: มุมมอง · Esc: หยุด", zh: "滑鼠：瞄準・WASD：移動\n左鍵：喵掌波\n按住右鍵拖曳：轉動畫面\n2：喵光波・3：喵亂打\nV：切換視角・Esc：暫停" },
   "rules.walk": { en: "Use the stick to move. Crates can also appear beside and behind you; the arrows at the edges show which way to turn.", ko: "스틱으로 이동하세요. 상자는 옆이나 뒤에도 나타나며, 화면 가장자리의 화살표가 방향을 알려 줍니다.", th: "ใช้แท่งบังคับเพื่อเดิน กล่องอาจโผล่ด้านข้างหรือด้านหลัง ลูกศรที่ขอบจอจะบอกทิศทาง", zh: "用搖桿走動。箱子也會出現在左右和背後，畫面兩側的箭頭會提示方向。" },
   "rules.mp": { en: "Break crates with Palm Wave to build MP for Meow Beam (50) and Cat Flurry (100).", ko: "냥장풍으로 상자를 부수면 냥광파(50)와 냥난타(100)에 쓸 MP를 얻습니다.", th: "ทำลายกล่องด้วยคลื่นฝ่ามือเพื่อสะสม MP สำหรับลำแสงเหมียว (50) และรัวฝ่ามือ (100)", zh: "喵掌波打碎箱子可累積 MP，供喵光波（50）和喵亂打（100）使用。" },
   "rules.skills": { en: "Skills", ko: "스킬", th: "ท่าไม้ตาย", zh: "招式" },
@@ -109,7 +109,6 @@ const TEXT = {
   "rules.draw": { en: "Every {n} points earns one draw. Leftover points carry to the next round.", ko: "{n}점마다 뽑기 1회를 얻고, 남은 점수는 다음 판으로 넘어갑니다.", th: "ทุก {n} คะแนนได้สุ่ม 1 ครั้ง คะแนนที่เหลือยกไปรอบถัดไป", zh: "每 {n} 分可抽寶 1 次，剩下的分數留到下一局。" },
   "rules.odds": { en: "Empty crate {n}%. One {badge} is guaranteed within every {within} draws.", ko: "빈 상자 {n}%. {within}회 안에 {badge} 1개를 보장합니다.", th: "กล่องว่าง {n}% รับประกัน{badge} 1 ชิ้นภายใน {within} ครั้ง", zh: "空箱 {n}%。每 {within} 抽內保證出一枚{badge}。" },
   "settings.title": { en: "Settings", ko: "설정", th: "ตั้งค่า", zh: "設定" },
-  "settings.language": { en: "Language", ko: "언어", th: "ภาษา", zh: "語言" },
   "settings.calm": { en: "Reduce motion", ko: "움직임 줄이기", th: "ลดการเคลื่อนไหว", zh: "減少動態" },
   "mode.first": { en: "1st person", ko: "1인칭", th: "บุคคลที่ 1", zh: "第一人稱" },
   "mode.third": { en: "3rd person", ko: "3인칭", th: "บุคคลที่ 3", zh: "第三人稱" },
@@ -199,14 +198,14 @@ const TEXT = {
   "draw.none": { en: "No draws left", ko: "남은 뽑기가 없습니다", th: "ไม่มีสิทธิ์สุ่มแล้ว", zh: "抽數已用完" },
   "result.draw": { en: "Draw prizes ({n})", ko: "보상 뽑기 ({n})", th: "สุ่มรางวัล ({n})", zh: "去抽寶（{n} 次）" }
 };
-const KEY = 'meow-palm:locale', ZH = 'event-zh-preview', PUBLIC = ['en', 'ko', 'th'];
+const ZH = 'event-zh-preview', PUBLIC = ['en', 'ko', 'th'];
 const zhOn = () => { try { return sessionStorage.getItem(ZH) === '1'; } catch (e) { return false; } };
 {
   // The game center passes ?lang=zh for its Traditional Chinese players.
   const q = new URLSearchParams(location.search);
   if (q.get('from') === 'game-center') try { q.get('lang') === 'zh' ? sessionStorage.setItem(ZH, '1') : sessionStorage.removeItem(ZH); } catch (e) { /* default language */ }
 }
-// The language of the CMS page around the game, null when there is none. Its Chinese is the staff preview.
+// The language of the CMS page around the game, null when there is none. The game has no language setting of its own. Its Chinese is the staff preview.
 function hosted() {
   try {
     if (parent === window) return null; const site = parent.V7I18N, l = String((site && site.current && site.current()) || parent.document.documentElement.lang || '').slice(0, 2).toLowerCase();
@@ -217,19 +216,9 @@ function initial() {
   const asked = new URLSearchParams(location.search).get('lang');
   if (PUBLIC.includes(asked)) return asked;
   const site = hosted(); if (site) return site;
-  try { const l = localStorage.getItem(KEY); if (PUBLIC.includes(l)) return l; } catch (e) { /* default */ }
   return 'en';
 }
 let base = initial();
-// A host page that already speaks a public language decides it; the setting is offered only when the game stands alone.
-export const canChoose = () => !hosted();
-export const locales = () => (zhOn() ? ['zh'] : []).concat(PUBLIC);
-export function setLocale(l) {
-  if (l === getLocale() || !PUBLIC.includes(l)) return; base = l;
-  try { sessionStorage.removeItem(ZH); } catch (e) { /* this page only */ }
-  try { localStorage.setItem(KEY, l); } catch (e) { /* this page only */ }
-  const url = new URL(location.href); url.searchParams.delete('lang'); history.replaceState(history.state, '', url); apply();
-}
 export const getLocale = () => zhOn() ? 'zh' : base;
 // Names that belong to art under review; the published names stay as written above.
 export function rename(key, names) { Object.assign(TEXT[key], names); }

@@ -139,8 +139,14 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   // Third person: the cat stands where the player is and the camera follows behind it. `back` is the room it has there.
   let third = false, body = null, bodyJob = null, back = 0, room = null; const here = new THREE.Vector3(), sight = new THREE.Vector3(), lookBack = new THREE.Raycaster();
   function loadBody(onProgress) { return bodyJob || (bodyJob = createFighter(cfg, color, onProgress).then(b => { body = b; b.root.visible = false; scene.add(b.root); return b; }, e => { bodyJob = null; throw e; })); }
+  // The same ground shade as the crates, under the cat; it stays down while the body bobs.
+  let bodyShade = null;
+  function shadeBody() {
+    if (!impact) return; if (!bodyShade) { bodyShade = impact.shade(here); bodyShade.scale.set(0.98, 0.82, 1); }
+    bodyShade.visible = third; bodyShade.position.set(here.x - 0.09, stage === stages.gym ? 0.098 : 0.056, here.z + 0.05);
+  }
   // area: the walk area of the stage; the camera stays inside its edges.
-  function setThird(on, area) { room = area ? edges(area.crates) : null; third = !!(on && body); if (body) { body.root.visible = third; body.place(here.x, here.z, yaw); } for (const p of paws) p.root.visible = !third; moves.body = third ? body : null; }
+  function setThird(on, area) { room = area ? edges(area.crates) : null; third = !!(on && body); if (body) { body.root.visible = third; body.place(here.x, here.z, yaw); } for (const p of paws) p.root.visible = !third; moves.body = third ? body : null; shadeBody(); }
   function follow() {
     const v = cfg.views.third; sight.set(0, 0, 1).applyQuaternion(camera.quaternion); back = v.back; const eye = here.y;
     const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion), start = new THREE.Vector3(here.x, eye, here.z);
@@ -254,7 +260,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     clock += dt; yaw = angle; trauma = Math.max(0, trauma - dt * 1.8);
     const shake = calm() ? 0 : trauma * trauma * 0.02;
     camera.rotation.set(pitch * RAD + Math.sin(clock * 51) * shake, -yaw + Math.sin(clock * 37) * shake * 0.6, 0); camera.updateMatrixWorld();
-    if (third) { body.update(dt, here.x, here.z, yaw, calm()); follow(); }
+    if (third) { body.update(dt, here.x, here.z, yaw, calm()); shadeBody(); follow(); }
     if (stage && stage.mixer && !calm()) stage.mixer.update(dt);
     if (stage && stage.air && !calm() && !frozen) stage.air.value += dt;
     for (const [id, x] of live) {

@@ -23,6 +23,10 @@
 
 [喵來神掌 MP-01 V7 試玩、錄影與缺項](event/20261223_meow_palm/docs/MP01_V7_TRIAL.md)。SRC021 為隔離候選，沿用 SRC020 原稿，尚未核定或發布。
 
+## 2026-12-23｜喵來神掌接 SRC029～031，標準 FPS 操作上線
+
+③⑤ Claude 併入 `2906f29d`：三場景、光影、材質、喵掌波與喵亂打特效、倒數與返回鍵；喵光波改 50 MP；滑鼠瞄準、戰鬥中切視角、果凍按鈕；首頁主視覺加速度線。推 `claude/meow-palm-architecture` 與 main。真實手機未測。見[交接第十一輪](event/20261223_meow_palm/docs/HANDOFF.md)。
+
 ## 2026-12-23｜喵來神掌 Codex 原稿已同步
 
 已讀 Claude a5e358c，收錄 Codex 0a08a12 的 SRC028 修正、SRC029～031 三場、介面與特效。只交付素材，不變更第十輪行為，不推 main。[接收清單、分工及未驗項](event/20261223_meow_palm/docs/HANDOFF.md)。

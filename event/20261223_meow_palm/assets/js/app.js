@@ -180,9 +180,9 @@ async function swapView() {
 const viewKey = () => { const to = seen === 'third' ? 'first' : 'third'; $('viewKey').textContent = t('mode.' + to); $('viewKey').dataset.to = to; };
 $('viewKey').addEventListener('click', () => { swapView(); $('view').focus({ preventScroll: true }); });
 // --- the mouse. Captured: moving it moves the aim and the crosshair stays put. Not captured (refused, or before the first click):
-// the crosshair rides on the cursor and the view turns while it is near a side.
+// the crosshair rides on the cursor and the view turns while it is near a side. Dragging with the right button turns it either way.
 const mouse = (() => {
-  const el = $('view'), c = cfg.crosshair, m = cfg.mouse, s = { x: c.x, y: c.y }; let push = 0, tip = 0;
+  const el = $('view'), c = cfg.crosshair, m = cfg.mouse, s = { x: c.x, y: c.y }; let push = 0, tip = 0, drag = null;
   const put = (x, y) => { s.x = x; s.y = y; $('cross').style.left = x * 100 + '%'; $('cross').style.top = y * 100 + '%'; }, held = () => document.pointerLockElement === el;
   let lostAt = -1e9, hand = matchMedia('(pointer: fine)').matches; addEventListener('pointerdown', e => { hand = e.pointerType === 'mouse'; }, true);
   const near = v => Math.sign(v - 0.5) * Math.max(0, Math.abs(v - 0.5) - 0.5 + m.edge) / m.edge;
@@ -194,17 +194,23 @@ const mouse = (() => {
     capture() { if (held() || !hand || !walker.area || !el.requestPointerLock) return; try { const p = el.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* the cursor aims instead */ } },
     release() { push = tip = 0; put(c.x, c.y); if (held()) document.exitPointerLock(); },
     centre() { push = tip = 0; put(c.x, c.y); }, away() { push = tip = 0; },
+    // The crosshair waits where it is during a right-button drag.
+    grab(e) { push = tip = 0; drag = held() ? null : { x: e.clientX, y: e.clientY }; }, drop() { drag = null; },
+    pull(e) { if (!drag) return; if (!(e.buttons & 2)) { drag = null; return; } turner.look((e.clientX - drag.x) * m.radPerPx, (drag.y - e.clientY) * m.radPerPx); drag = { x: e.clientX, y: e.clientY }; },
     over(e) {
       if (held()) { const { movementX: x, movementY: y } = e; if (Math.hypot(x, y) < m.jump) turner.look(x * m.radPerPx, -y * m.radPerPx); return; }
-      const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height; put(x, y); push = near(x); tip = near(y);
+      if (drag) return; const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height; put(x, y); push = near(x); tip = near(y);
     },
     step(dt) { if (push || tip) turner.look(push * m.rate * dt, -tip * m.rate * 0.5 * dt); }
   });
 })();
 const seat = () => ({ x: walker.x, z: walker.z, yaw: view.yaw });
+// Feet are heard only while the player really moves: pushing against a wall is silent.
+let foot = 0;
+function footfall(moved) { if (moved < 0.002) { foot = cfg.walk.step * 0.7; return; } foot += moved; if (foot >= cfg.walk.step) { foot %= cfg.walk.step; audio.play('step'); } }
 // One step of looking and walking. A skill holds the player in place but not the view.
 function look(dt, solids, held = false) {
-  mouse.step(dt); const angle = turner.step(dt); if (walker.area) { turner.tiltBy(walker.tilt * dt); if (!held) walker.step(dt, angle, solids); view.stand(walker.x, walker.z, turner.pitch); } return angle;
+  mouse.step(dt); const angle = turner.step(dt); if (walker.area) { turner.tiltBy(walker.tilt * dt); const { x, z } = walker; if (!held) walker.step(dt, angle, solids); footfall(Math.hypot(walker.x - x, walker.z - z)); view.stand(walker.x, walker.z, turner.pitch); } return angle;
 }
 // --- the gate: one frame for loading, a failed load and the countdown. `now` is what it shows.
 let now = { mode: 'load', id: cfg.stages[0].id, p: 0 }, visit = 0, retry = null, charging = false, count = 0;
@@ -329,7 +335,7 @@ $('quit').addEventListener('click', async () => {
   try { if (await settle(true)) toCoin(); else finish(); } finally { ending = leaving = false; view.clear(); quitView(); }
 });
 $('btnPause').addEventListener('click', () => pause()); $('resume').addEventListener('click', resume);
-const soundButton = () => { $('btnSound').setAttribute('aria-pressed', audio.on); $('btnSound').dataset.art = audio.on ? 'sound-on' : 'sound-off'; $('soundState').textContent = t(audio.on ? 'sound.on' : 'sound.off'); $('soundRow').classList.toggle('is-off', !audio.on); }; soundButton();
+const soundButton = () => { $('btnSound').setAttribute('aria-pressed', audio.on); $('btnSound').dataset.art = audio.on ? 'sound-on' : 'sound-off'; for (const row of document.querySelectorAll('.mp-soundrow.is-sound')) { row.querySelector('output').textContent = t(audio.on ? 'sound.on' : 'sound.off'); row.classList.toggle('is-off', !audio.on); } }; soundButton();
 // The whole strip answers, not only the small key.
 $('soundRow').addEventListener('click', e => { if (!soundKey.contains(e.target)) soundKey.click(); });
 $('btnSound').addEventListener('click', () => { audio.set(!audio.on); soundButton(); if (audio.on && screen !== 'paused') audio.play('tap'); });
@@ -364,7 +370,7 @@ async function dress() {
   el.dataset.court = id; for (const [k, img] of [['top', top], ['bottom', bottom], ['flurry', gold]]) el.style.setProperty('--rail-' + k, img ? `url("${img.src}")` : 'none');
 }
 function hud() {
-  $('score').toggleAttribute('data-long', round.score >= 1000); $('combo').toggleAttribute('data-long', round.combo >= 10);
+  $('score').toggleAttribute('data-long', round.score >= 1000); if (round.combo >= 10) $('combo').dataset.long = round.combo >= 100 ? 3 : ''; else delete $('combo').dataset.long;
   const left = Math.max(0, Math.ceil(cfg.round.seconds - round.t - 1e-6));
   set($('score'), round.score); set($('time'), `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`); set($('combo'), round.combo);
   $('hudCombo').classList.toggle('is-off', round.combo < 2); $('hudTime').classList.toggle('is-last', left <= 10);
@@ -408,11 +414,14 @@ function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id
   const el = $('view'), live = () => screen === 'play' || screen === 'ready';
   el.addEventListener('pointerdown', e => {
     if (!live()) return;
-    if (e.pointerType === 'mouse') { if (e.button === 0) { mouse.over(e); mouse.capture(); fire(); } else if (e.button === 2) cast('beam'); return; }
+    if (e.pointerType === 'mouse') return;
     mouse.centre(); if (e.button === 0 && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) el.setPointerCapture(e.pointerId);
   });
+  // Mouse buttons come from mousedown: pointerdown is silent for a second button while the first is held.
+  el.addEventListener('mousedown', e => { if (!live() || !mouse.hand) return; if (e.button === 0) { mouse.over(e); mouse.capture(); fire(); } else if (e.button === 2) mouse.grab(e); });
+  addEventListener('mousemove', e => { if (live()) mouse.pull(e); }); addEventListener('mouseup', e => { if (e.button === 2) mouse.drop(); }); addEventListener('contextmenu', e => { if (live()) e.preventDefault(); });
   el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp); else if (live()) mouse.over(e); });
-  el.addEventListener('pointerleave', () => mouse.away()); el.addEventListener('contextmenu', e => e.preventDefault());
+  el.addEventListener('pointerleave', () => mouse.away());
   el.addEventListener('pointerup', e => { if (turner.up(e.pointerId, e.timeStamp)) fire(); });
   el.addEventListener('pointercancel', () => turner.cancel());
   el.addEventListener('lostpointercapture', e => { if (turner.active === e.pointerId) turner.cancel(); });
@@ -426,7 +435,7 @@ function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id
     else if (n >= 0) { if (!e.repeat) cast(cfg.skills[n].id); } else return;
     e.preventDefault();
   });
-  addEventListener('keyup', e => walker.key(e.code, false)); addEventListener('blur', () => { walker.stop(); stick.release(); });
+  addEventListener('keyup', e => walker.key(e.code, false)); addEventListener('blur', () => { walker.stop(); stick.release(); mouse.drop(); });
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); }); addEventListener('blur', pause);
 

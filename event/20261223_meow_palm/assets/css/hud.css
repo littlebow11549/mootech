@@ -31,6 +31,7 @@ body #hud[data-court] #hudTop #hudTime{inset:25% 39.1% 34% 39.2%;height:auto;bac
 #hud[data-court] #hudTop #hudCombo small{position:absolute;width:1px;overflow:hidden;opacity:0}
 #hud[data-court] #hudTop #combo{font-size:min(7.4cqw,4dvh);color:#ffd32a;transform:rotate(-6deg);font-style:normal}
 #hud[data-court] #hudTop #hudCombo:has(b[data-long]) b{font-size:min(4.3cqw,2.4dvh)}
+#hud[data-court] #hudTop #hudCombo:has(b[data-long='3']) b{font-size:min(3.3cqw,1.85dvh)}
 #hud[data-court] #btnPause{position:absolute;right:0;top:6%;width:12.7%;height:78%;min-height:44px;min-width:44px;pointer-events:auto}
 #hud[data-court] #btnPause i,#hud[data-court] #skills :is(i,small){opacity:0}
 #hud[data-court] #skills{position:absolute;inset:1% 5% 24%;display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;justify-items:center}

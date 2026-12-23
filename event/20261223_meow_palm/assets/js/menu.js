@@ -1,6 +1,6 @@
 // Menu pages behind the bottom tabs: shop, history, round detail, rules, settings. The badge vault is a screen of its own (vault.js).
 // Balances and records come only from the wallet; this file never changes them itself.
-import { t, getLocale, setLocale, canChoose, locales } from './i18n.js';
+import { t, getLocale } from './i18n.js';
 
 export function h(tag, props = {}, ...kids) {
   const el = document.createElement(tag);
@@ -11,7 +11,7 @@ const ICON = {
   home: 'M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10', history: 'M3 5v5h5M4 10a9 9 0 1 1 1 8M12 7v6l4 2', collection: 'M2 9h20v4H2zM4 13v8h16v-8M12 9V21M12 9C-1 8 8 -3 12 9C25 8 16 -3 12 9',
   rules: 'M3 4q4 -2 9 1 5 -3 9 -1v15q-4 -2 -9 1 -5 -3 -9 -1zM12 5v15', settings: 'M3 6h6m5 0h7M3 12h11m5 0h2M3 18h3m5 0h10M9 4h5v4H9zM14 10h5v4h-5zM6 16h5v4H6z'
 };
-const TIERS = ['gold', 'silver', 'bronze'], NAMES = { en: 'English', ko: '한국어', th: 'ไทย', zh: '繁體中文' };
+const TIERS = ['gold', 'silver', 'bronze'];
 
 export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm, setCalm, soundSlot, play }) {
   const $ = id => document.getElementById(id), body = $('menuBody');
@@ -129,10 +129,13 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
       h('p', { className: 'mp-message' }, t('rules.odds', { n: 100 - TIERS.reduce((n, k) => n + cfg.draw.odds[k], 0), within: cfg.draw.guarantee.within, badge: t('badge.' + cfg.draw.guarantee.tier) }))];
   }
   function settings() {
-    const toggle = h('button', { type: 'button', className: 'mp-switch', role: 'switch', id: 'calmSwitch', on: () => { setCalm(!calm()); toggle.setAttribute('aria-checked', calm()); } }, h('i')); toggle.setAttribute('aria-checked', calm()); toggle.setAttribute('aria-label', t('settings.calm'));
-    const slot = h('span', { className: 'mp-soundslot' }); soundSlot(slot);
-    return [canChoose() && h('div', { className: 'mp-card-box' }, h('h3', {}, t('settings.language')), h('div', { className: 'mp-langs' }, locales().map(l => { const b = button(NAMES[l], () => setLocale(l), l !== getLocale()); b.setAttribute('aria-pressed', l === getLocale()); b.dataset.lang = l; b.lang = l; return b; }))),
-      h('div', { className: 'mp-card-box mp-setting' }, h('b', {}, t('sound.label')), slot), h('div', { className: 'mp-card-box mp-setting' }, h('b', {}, t('settings.calm')), toggle)].filter(Boolean);
+    const toggle = h('button', { type: 'button', className: 'mp-switch', role: 'switch', id: 'calmSwitch', on: () => { setCalm(!calm()); state(); } }, h('i')); toggle.setAttribute('aria-label', t('settings.calm'));
+    // Both rows are the sound row of the pause panel: name, ON or OFF, and the control.
+    const line = (key, control, more = '') => h('div', { className: 'mp-soundrow' + more, 'data-art': 'chip' }, h('b', {}, t(key)), h('output'), control), slot = h('span', { className: 'mp-soundslot' }), sound = line('sound.label', slot, ' is-sound'), still = line('settings.calm', toggle);
+    const show = (row, on) => { row.querySelector('output').textContent = t(on ? 'sound.on' : 'sound.off'); row.classList.toggle('is-off', !on); }, state = () => { toggle.setAttribute('aria-checked', calm()); show(still, calm()); };
+    state(); soundSlot(slot); const key = slot.querySelector('button'); show(sound, key.getAttribute('aria-pressed') === 'true');
+    for (const [row, control] of [[sound, key], [still, toggle]]) row.addEventListener('click', e => { if (!control.contains(e.target)) control.click(); });
+    return [sound, still];
   }
 
   const PAGES = { shop: ['shop.title', shop, null], history: ['history.title', history, 'history'], detail: ['history.title', details, 'history'], rules: ['rules.title', rules, 'rules'], settings: ['settings.title', settings, 'settings'] };
