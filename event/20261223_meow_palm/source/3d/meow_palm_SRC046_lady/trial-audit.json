@@ -6,8 +6,8 @@
     "morphs": 1,
     "where": [
       {
-        "x": 0.3105190345951169,
-        "y": 0.33401942800334516,
+        "x": 0.31272279891058974,
+        "y": 0.3770066988570832,
         "front": true
       },
       {
@@ -18,11 +18,11 @@
     ],
     "render": {
       "frame": 8,
-      "calls": 124,
-      "triangles": 267724,
+      "calls": 104,
+      "triangles": 780124,
       "points": 0,
       "lines": 0,
-      "geometries": 92,
+      "geometries": 82,
       "textures": 18
     },
     "loaded": [
@@ -45,8 +45,8 @@
     "morphs": 1,
     "where": [
       {
-        "x": 0.3105190345951169,
-        "y": 0.33401942800334516,
+        "x": 0.31272279891058974,
+        "y": 0.3770066988570832,
         "front": true
       },
       {
@@ -57,11 +57,11 @@
     ],
     "render": {
       "frame": 8,
-      "calls": 118,
-      "triangles": 194213,
+      "calls": 108,
+      "triangles": 450413,
       "points": 0,
       "lines": 0,
-      "geometries": 129,
+      "geometries": 119,
       "textures": 20
     },
     "loaded": [
@@ -84,8 +84,8 @@
     "morphs": 1,
     "where": [
       {
-        "x": 0.3105190345951169,
-        "y": 0.33401942800334516,
+        "x": 0.31272279891058974,
+        "y": 0.3770066988570832,
         "front": true
       },
       {
@@ -96,11 +96,11 @@
     ],
     "render": {
       "frame": 8,
-      "calls": 142,
-      "triangles": 392110,
+      "calls": 122,
+      "triangles": 904510,
       "points": 0,
       "lines": 0,
-      "geometries": 138,
+      "geometries": 128,
       "textures": 25
     },
     "loaded": [
