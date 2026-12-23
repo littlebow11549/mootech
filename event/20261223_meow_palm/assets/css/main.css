@@ -10,6 +10,8 @@ h1, h2, p { margin: 0; }
 .mp-stage { --mp-nav: calc(72px + env(safe-area-inset-bottom, 0px)); position: relative; width: 100%; max-width: 480px; height: max(100dvh, 560px); margin: 0 auto; overflow: hidden; background: var(--ev-color-navy-deep); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .mp-view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 .mp-view:focus-visible { outline-offset: -3px; }
+/* Light of the hits, added onto the 3D picture below the controls. */
+.mp-hits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
 input, select { font: inherit; color: inherit; }
 
 /* A picture frame needs a border to be painted; these boxes have none of their own. */

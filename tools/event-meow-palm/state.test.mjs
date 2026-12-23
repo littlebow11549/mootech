@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-const load = f => import('data:text/javascript;base64,' + Buffer.from(readFileSync(new URL('../../event/20261223_meow_palm/assets/js/' + f, import.meta.url))).toString('base64'));
+// The game files are .js without a package type, so each is loaded as a data URL, with its own imports inlined the same way.
+const url = f => 'data:text/javascript;base64,' + Buffer.from(readFileSync(new URL('../../event/20261223_meow_palm/assets/js/' + f, import.meta.url), 'utf8').replace(/from '\.\/([\w-]+\.js)'/g, (_, k) => `from '${url(k)}'`)).toString('base64');
+const load = f => import(url(f));
 const { CONFIG: cfg } = await load('config.js');
 const { createLedger, createRound, seenFrom, seeded } = await load('state.js');
 const { createSimWallet, createIntents } = await load('wallet.js');
@@ -107,6 +109,20 @@ test('walking: every crate starts inside the stage, off the player and apart, th
     assert.ok(r.score > 0);
   }
   assert.ok(seen > 2000 && behind > 0, `${seen} crates`);
+});
+const gym = cfg.trial['14'].walk.gym;
+test('walking: the gym keeps its own edges, and neither player nor crate ends up in the equipment', () => {
+  let seen = 0, reached = { x: 0, north: 0, south: 0 };
+  for (let n = 1; n <= 60; n++) {
+    const rng = seeded(n), r = createRound(cfg, rng, gym), w = createWalker(cfg.walk); let yaw = 0, turn = 0; w.enter(gym);
+    while (!r.over) {
+      if (rng() < 0.04) { w.push(rng() * 2 - 1, rng() * 2 - 1); turn = (rng() * 2 - 1) * 200; } yaw += turn / 30; w.step(1 / 30, yaw * Math.PI / 180, r.targets);
+      assert.ok(Math.abs(w.x) <= 7.65 && w.z >= -8.85 && w.z <= 4.72); reached = { x: Math.max(reached.x, Math.abs(w.x)), north: Math.max(reached.north, -w.z), south: Math.max(reached.south, w.z) };
+      for (const g of gym.gear) assert.ok(g.back ? !(Math.abs(w.x) > g.x && w.z < g.z) : Math.hypot(Math.abs(w.x) - g.x, w.z - g.z) >= 0.89, `player in gear at ${w.x},${w.z}`);
+      for (const e of r.tick(1 / 30, { x: w.x, z: w.z, yaw })) if (e.type === 'spawn') { const x = e.target; seen++; assert.ok(Math.abs(x.x) <= 8.1001 && x.z >= -9.7301 && x.z <= 4.8401, `${x.x},${x.z}`); assert.ok(far(x, w) >= 1.5); for (const g of gym.gear) assert.ok(g.back ? !(Math.abs(x.x) > g.x && x.z < g.z) : Math.hypot(Math.abs(x.x) - g.x, x.z - g.z) >= 1.08, `crate in gear at ${x.x},${x.z}`); }
+    }
+  }
+  assert.ok(seen > 2000 && reached.x === 7.65 && reached.south === 4.72 && reached.north > 8, JSON.stringify([seen, reached]));
 });
 test('walking: skills aim from where the player stands and looks', () => {
   const r = createRound(quiet, Math.random, area), at = { x: 4, z: 3, yaw: 90 }, add = (id, x, z) => r.targets.push({ id, kind: 'wood', band: 'near', yaw: 0, x, z, dies: 99, claimed: false }); r.mp = 100;

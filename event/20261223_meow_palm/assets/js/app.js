@@ -21,8 +21,8 @@ const calm = () => chosen == null ? device.matches : chosen === '1', showCalm = 
 showCalm(); device.addEventListener('change', showCalm);
 const batch = query.get('trial') === '1' ? cfg.trial.latest : query.get('trial');
 const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.trial.hosts.includes(location.hostname) ? batch : null; k; k = cfg.trial[k].with) chain.push(k);
-const trial = chain.length ? [...chain, cfg.trial.base].map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])], stages: { ...b.stages, ...a.stages }, walk: { ...b.walk, ...a.walk }, rewards: a.rewards || b.rewards })) : null;
-if (trial) { document.body.dataset.trial = batch === '07' ? '07' : '08'; if (trial.names) rename('title', trial.names); if (trial.rewards && !cfg.rewards.list.length) cfg.rewards = trial.rewards; for (const s of cfg.stages) { s.glb = s.glb || trial.stages[s.id] || null; s.walk = s.walk || trial.walk[s.id] || null; } for (const k in trial.props) cfg.props[k] = cfg.props[k] || trial.props[k]; }
+const trial = chain.length ? [...chain, cfg.trial.base].map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])], stages: { ...b.stages, ...a.stages }, walk: { ...b.walk, ...a.walk }, props: { ...b.props, ...a.props }, rewards: a.rewards || b.rewards })) : null;
+if (trial) { document.body.dataset.trial = batch === '07' ? '07' : '08'; if (trial.names) rename('title', trial.names); if (trial.rewards && !cfg.rewards.list.length) cfg.rewards = trial.rewards; for (const s of cfg.stages) { s.glb = s.glb || trial.stages[s.id] || null; s.walk = s.walk || trial.walk[s.id] || null; s.ambience = s.ambience || !!trial.ambience; } cfg.impact = cfg.impact || trial.impact || null; for (const k in trial.props) cfg.props[k] = cfg.props[k] || trial.props[k]; }
 
 const ledger = createLedger(store, cfg), sim = {};
 if (dev && query.has('coins')) ledger.resetForTest(Math.max(0, parseInt(query.get('coins'), 10) || 0));
@@ -293,10 +293,17 @@ function hud() {
   const half = Math.atan(Math.tan(cfg.camera.fov * Math.PI / 360) * view.camera.aspect) * 180 / Math.PI, off = round.targets.map(x => seenFrom(seat(), locate(x, cfg)).yaw);
   $('edgeL').hidden = !off.some(d => d < -half); $('edgeR').hidden = !off.some(d => d > half);
 }
+// With the authored hits the crack is followed by a quiet late echo.
+function crack(kind) {
+  if (kind === 'rat') return audio.play('rat'); const gold = kind === 'gold';
+  if (!view.impact) { audio.play('wood', { rate: gold ? 1.15 : 1 }); if (gold) audio.play('gold'); return; }
+  audio.play('wood', { rate: gold ? 0.73 : 1, gain: gold ? 0.66 : 0.94 }); if (gold) audio.play('gold', { delay: 0.022 });
+  audio.play(gold ? 'goldTail' : 'woodTail', { delay: gold ? 0.23 : 0.185, rate: gold ? 1.63 : 1.78, gain: 0.19 });
+}
 function onHit(e) {
-  const at = view.hit(e.target, e.kind); if (!at) return; audio.play(e.kind === 'rat' ? 'rat' : 'wood', { rate: e.kind === 'gold' ? 1.15 : 1 }); if (e.kind === 'gold') audio.play('gold');
+  const at = view.hit(e.target, e.kind); if (!at) return; crack(e.kind);
   const p = view.project(at);
-  if (p.front && p.x > 0 && p.x < 1) { const el = document.createElement('span'); el.className = 'mp-pop is-' + e.kind; el.textContent = (e.points > 0 ? '+' : '−') + Math.abs(e.points); el.style.left = Math.min(0.9, Math.max(0.1, p.x)) * 100 + '%'; el.style.top = p.y * 100 + '%'; $('pops').append(el); el.addEventListener('animationend', () => el.remove()); }
+  if (p.front && p.x > 0 && p.x < 1) { const el = document.createElement('span'); el.className = 'mp-pop is-' + e.kind; el.textContent = (e.points > 0 ? '+' : '−') + Math.abs(e.points); el.style.left = Math.min(0.9, Math.max(0.1, p.x)) * 100 + '%'; el.style.top = (view.impact ? Math.max(0.18, p.y - 0.104) : p.y) * 100 + '%'; $('pops').append(el); el.addEventListener('animationend', () => el.remove()); }
   if (e.kind !== 'rat') view.bump(e.kind);
 }
 function hitAt(x, y) {
