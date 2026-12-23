@@ -550,6 +550,8 @@ export function createGarden(storage,random=Math.random){
    }
    write(s);return ids
   },
+  // A new round restores the dig allowance. Unused digs and guarantee progress carry over.
+  newRound(){write({...read(),dug:0})},
   dig(){
    const s={...read()};
    if(!s.ready||s.dug>=DIG_LIMIT)return false;
@@ -572,10 +574,10 @@ export function gardenPoints(random=Math.random){
  return points
 }
 const treasureCopy={
- en:['Hidden bubble!','Follow the golden sparkle to dig.','All 3 treasures found!','No hidden bubbles yet. Keep opening star bubbles!','Garden hunt','Digs used','Ready to dig','Draws toward guarantee','One hidden bubble unlocks within every 50 draws. Open all counts as 7. Walk to a golden sparkle to dig. Up to 3 digs per event. Reopening shuffles the 10 spots and keeps your progress on this browser.','Test controls','Open hidden bubble directly','Preview','Place a test bubble','Test only · No change to progress','Preview treasure!','Close'],
- 'zh-Hant':['有寶可挖！','走到金色閃光處，挖出隱藏泡泡。','已挖到全部 3 份寶物！','還沒有隱藏泡泡，回去抽星星泡泡吧！','庭園尋寶','已挖次數','可挖次數','保底進度','每 50 抽內必定解鎖一顆隱藏泡泡，全開算 7 抽。走到金色閃光處即可挖寶，每人本活動最多挖 3 次。重新開啟會重排 10 個位置，進度保留在本瀏覽器。','作弊操作','直接開啟隱藏泡泡','立即試開','放置測試泡泡','僅供測試，不影響尋寶進度','測試寶物已開啟！','關閉'],
- ko:['숨은 비눗방울!','금빛 반짝임을 따라가서 보물을 찾아보세요.','보물 3개를 모두 찾았어요!','아직 보물이 없어요. 별 비눗방울을 더 열어 보세요!','정원 보물찾기','찾은 보물','찾을 수 있는 보물','확정까지 진행도','최대 50회마다 숨은 비눗방울이 하나 열려요. 모두 열기는 7회입니다. 금빛 반짝임으로 걸어가세요. 이벤트당 최대 3회예요. 다시 열면 위치 10곳은 바뀌고 진행도는 이 브라우저에 유지돼요.','테스트 도구','숨은 비눗방울 바로 열기','바로 체험','테스트 비눗방울 배치','테스트는 진행도에 영향을 주지 않아요','테스트 보물 발견!','닫기'],
- th:['มีฟองลับ!','เดินไปที่ประกายสีทองเพื่อขุดสมบัติ','พบสมบัติครบ 3 ครั้งแล้ว!','ยังไม่มีฟองลับ ลองเปิดฟองดาวเพิ่ม!','ล่าสมบัติในสวน','ขุดแล้ว','ขุดได้','ความคืบหน้า','ปลดล็อกฟองลับภายในทุก 50 ครั้ง เปิดทั้งหมดนับเป็น 7 ครั้ง เดินไปที่ประกายสีทองเพื่อขุดได้สูงสุด 3 ครั้งต่อกิจกรรม เปิดใหม่จะสุ่ม 10 จุดอีกครั้งและบันทึกความคืบหน้าไว้ในเบราว์เซอร์นี้','เครื่องมือทดสอบ','เปิดฟองลับทันที','ทดลองเปิด','วางฟองทดสอบ','การทดสอบไม่กระทบความคืบหน้า','พบสมบัติทดสอบ!','ปิด']
+ en:['Hidden bubble!','Follow the golden sparkle to dig.','All 3 treasures found!','No hidden bubbles yet. Keep opening star bubbles!','Garden hunt','Digs used','Ready to dig','Draws toward guarantee','One hidden bubble unlocks within every 50 draws. Open all counts as 7. Walk to a golden sparkle to dig. Up to 3 digs per round. Reopening shuffles the 10 spots and keeps your progress on this browser.','Test controls','Open hidden bubble directly','Preview','Place a test bubble','Test only · No change to progress','Preview treasure!','Close'],
+ 'zh-Hant':['有寶可挖！','走到金色閃光處，挖出隱藏泡泡。','已挖到全部 3 份寶物！','還沒有隱藏泡泡，回去抽星星泡泡吧！','庭園尋寶','已挖次數','可挖次數','保底進度','每 50 抽內必定解鎖一顆隱藏泡泡，全開算 7 抽。走到金色閃光處即可挖寶，每輪最多挖 3 次，開新一輪重新計算。重新開啟會重排 10 個位置，進度保留在本瀏覽器。','作弊操作','直接開啟隱藏泡泡','立即試開','放置測試泡泡','僅供測試，不影響尋寶進度','測試寶物已開啟！','關閉'],
+ ko:['숨은 비눗방울!','금빛 반짝임을 따라가서 보물을 찾아보세요.','보물 3개를 모두 찾았어요!','아직 보물이 없어요. 별 비눗방울을 더 열어 보세요!','정원 보물찾기','찾은 보물','찾을 수 있는 보물','확정까지 진행도','최대 50회마다 숨은 비눗방울이 하나 열려요. 모두 열기는 7회입니다. 금빛 반짝임으로 걸어가세요. 라운드당 최대 3회예요. 다시 열면 위치 10곳은 바뀌고 진행도는 이 브라우저에 유지돼요.','테스트 도구','숨은 비눗방울 바로 열기','바로 체험','테스트 비눗방울 배치','테스트는 진행도에 영향을 주지 않아요','테스트 보물 발견!','닫기'],
+ th:['มีฟองลับ!','เดินไปที่ประกายสีทองเพื่อขุดสมบัติ','พบสมบัติครบ 3 ครั้งแล้ว!','ยังไม่มีฟองลับ ลองเปิดฟองดาวเพิ่ม!','ล่าสมบัติในสวน','ขุดแล้ว','ขุดได้','ความคืบหน้า','ปลดล็อกฟองลับภายในทุก 50 ครั้ง เปิดทั้งหมดนับเป็น 7 ครั้ง เดินไปที่ประกายสีทองเพื่อขุดได้สูงสุด 3 ครั้งต่อรอบ เปิดใหม่จะสุ่ม 10 จุดอีกครั้งและบันทึกความคืบหน้าไว้ในเบราว์เซอร์นี้','เครื่องมือทดสอบ','เปิดฟองลับทันที','ทดลองเปิด','วางฟองทดสอบ','การทดสอบไม่กระทบความคืบหน้า','พบสมบัติทดสอบ!','ปิด']
 };
 let gardenStorage;
 try{gardenStorage=window.localStorage}catch{}
@@ -668,17 +670,17 @@ $('#panelMore').onclick=()=>adjust(1);
 $('#btnReset').onclick=()=>adjust(0);
 $('#restart').onclick=()=>{
  if(mode!=='idle'||readDraws()>0){refreshDraws();return}
- writeDraws(roundDraws);playCue('begin');refreshDraws()
+ writeDraws(roundDraws);garden.newRound();updateGarden();playCue('begin');refreshDraws()
 };
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!testPanel.hidden)setPanel(false)});
 game.addEventListener('pointerdown',e=>{
  if(!testPanel.hidden&&!testPanel.contains(e.target))setPanel(false)
 },true);
 const drawCopy={
- en:['Out of draws! Start a new round','Continue','Prizes','A stamp unlocks a dig, guaranteed within 50 draws. Walk to the gold sparkle. Up to 3 digs.'],
- 'zh-Hant':['抽獎次數用完了，再玩一輪吧','繼續','獎品與用途','爪印章可挖寶，最晚 50 抽解鎖。走到金色閃光處挖掘，合計最多 3 次。'],
- ko:['기회가 없어요. 새 라운드를 시작하세요','계속','경품 안내','발도장을 얻거나 최대 50회 안에 발굴 기회를 얻어요. 금빛을 따라 총 3번까지 발굴해요.'],
- th:['สิทธิ์หมดแล้ว เริ่มรอบใหม่ได้เลย','ต่อไป','รางวัล','ได้ตราอุ้งเท้าหรือสุ่มครบ 50 ครั้งจะได้สิทธิ์ขุด เดินไปที่แสงสีทอง ขุดได้รวม 3 ครั้ง']
+ en:['Out of draws! Start a new round','Continue','Prizes','A stamp unlocks a dig, guaranteed within 50 draws. Walk to the gold sparkle. Up to 3 digs per round.'],
+ 'zh-Hant':['抽獎次數用完了，再玩一輪吧','繼續','獎品與用途','爪印章可挖寶，最晚 50 抽解鎖。走到金色閃光處挖掘，每輪最多 3 次。'],
+ ko:['기회가 없어요. 새 라운드를 시작하세요','계속','경품 안내','발도장을 얻거나 최대 50회 안에 발굴 기회를 얻어요. 금빛을 따라 라운드당 3번까지 발굴해요.'],
+ th:['สิทธิ์หมดแล้ว เริ่มรอบใหม่ได้เลย','ต่อไป','รางวัล','ได้ตราอุ้งเท้าหรือสุ่มครบ 50 ครั้งจะได้สิทธิ์ขุด เดินไปที่แสงสีทอง ขุดได้รอบละ 3 ครั้ง']
 };
 function shopURL(){
  const url=new URL('../../v2/site/mall.html',document.baseURI);
@@ -960,28 +962,28 @@ const bookCopy={
  en:{
   guide:'How to play',album:'Prize book',pick:'Pick a star',open:'Pick a bubble or open all visible bubbles. Each costs one draw. Hearts give one back.',
   walk:'Walk with Porter',roam:'Swipe to look around. Tap Walk to explore and the gold paw to return.',
-  hunt:'Find hidden bubbles',dig:'Unlock one within 50 draws. Walk to a gold sparkle to dig, up to 3 times.',
+  hunt:'Find hidden bubbles',dig:'Unlock one within 50 draws. Walk to a gold sparkle to dig, up to 3 times per round.',
   note:'10 spots shuffle on entry. Progress stays in this browser.',demo:'Free preview · Sample prizes only',
   latest:'Recent draws',one:'1 bubble',all:'7 bubbles',scope:'This visit · Up to 20 entries',hint:'Open a star bubble to start your collection.',ok:'Got it',more:'Garden progress'
  },
  'zh-Hant':{
   guide:'玩法指南',album:'獎品紀錄',pick:'挑一顆星星',open:'可單開或全開畫面上的泡泡，每顆扣 1 次，愛心補回 1 次。',
   walk:'陪波特散步',roam:'左右滑動看看庭園。按「散步」出發，點金色腳印回來。',
-  hunt:'尋找隱藏泡泡',dig:'每 50 抽內必得一顆。走到金色閃光處挖寶，活動期間最多挖 3 次。',
+  hunt:'尋找隱藏泡泡',dig:'每 50 抽內必得一顆。走到金色閃光處挖寶，每輪最多挖 3 次。',
   note:'每次進場重排 10 個藏寶點，進度存在這個瀏覽器。',demo:'免費試玩 · 獎品僅供示意',
   latest:'最近抽取',one:'單開 1 顆',all:'全開 7 顆',scope:'本次進場最近 20 筆紀錄',hint:'打開星星泡泡，收集第一份驚喜吧！',ok:'知道了',more:'尋寶進度'
  },
  ko:{
   guide:'게임 방법',album:'선물 기록',pick:'별 고르기',open:'하나 또는 보이는 전부를 열어요. 한 개당 1회 차감, 하트는 1회 추가돼요.',
   walk:'포터와 산책하기',roam:'좌우로 밀어 둘러보세요. 산책으로 출발하고 금색 발자국을 눌러 돌아오세요.',
-  hunt:'숨은 비눗방울 찾기',dig:'50회 내 하나씩! 금빛이 나는 곳에서 최대 3번 캐세요.',
+  hunt:'숨은 비눗방울 찾기',dig:'50회 내 하나씩! 금빛이 나는 곳에서 라운드당 최대 3번 캐세요.',
   note:'입장할 때마다 10곳이 바뀌며 진행도는 이 브라우저에 저장돼요.',demo:'무료 체험 · 선물은 모두 예시예요',
   latest:'최근 기록',one:'1개 열기',all:'7개 모두 열기',scope:'이번 방문의 최근 기록 20건',hint:'별 비눗방울을 열어 첫 선물을 만나 보세요!',ok:'확인',more:'보물찾기 진행도'
  },
  th:{
   guide:'วิธีเล่น',album:'สมุดรางวัล',pick:'เลือกดาว',open:'เปิดทีละฟองหรือทั้งหมดที่เห็น ใช้สิทธิ์ฟองละ 1 ครั้ง หัวใจเพิ่ม 1 ครั้ง',
   walk:'พาพอร์เตอร์เดินเล่น',roam:'ปัดเพื่อมองรอบสวน แตะเดินเพื่อออกสำรวจ แตะรอยเท้าสีทองเพื่อกลับ',
-  hunt:'ตามหาฟองลับ',dig:'ได้ฟองลับภายในทุก 50 ครั้ง เดินไปหาแสงสีทองเพื่อขุดได้สูงสุด 3 ครั้ง',
+  hunt:'ตามหาฟองลับ',dig:'ได้ฟองลับภายในทุก 50 ครั้ง เดินไปหาแสงสีทองเพื่อขุดได้สูงสุดรอบละ 3 ครั้ง',
   note:'สุ่มจุดซ่อน 10 จุดใหม่ทุกครั้งที่เข้า ความคืบหน้าเก็บไว้ในเบราว์เซอร์นี้',demo:'ทดลองเล่นฟรี · รางวัลเป็นเพียงตัวอย่าง',
   latest:'รายการล่าสุด',one:'เปิด 1 ฟอง',all:'เปิด 7 ฟอง',scope:'20 รายการล่าสุดในการเข้าครั้งนี้',hint:'เปิดฟองดาวเพื่อสะสมรางวัลชิ้นแรกกันเลย!',ok:'เข้าใจแล้ว',more:'ความคืบหน้า'
  }
