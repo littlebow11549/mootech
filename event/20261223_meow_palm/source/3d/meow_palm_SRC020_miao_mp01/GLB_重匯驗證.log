@@ -1,0 +1,14 @@
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender').
+12:15:08 | INFO: Data are loaded, start creating Blender stuff
+12:15:08 | INFO: Blender create Mesh node Miao_MobileMesh
+12:15:08 | INFO: glTF import finished in 0.35s
+SHAPES [('Basis', 26718), ('jawOpen', 26718), ('mouthWide', 26718), ('mouthRound', 26718), ('mouthClose', 26718)]
+FEET {'L': [0.11899994313716888, -0.01400000974535942, 0.07700003683567047], 'R': [-0.11899994313716888, -0.014000006020069122, 0.07700004428625107]} {'L': [0.1191348135471344, -0.014604993164539337, 0.07685893028974533], 'R': [-0.1191348135471344, -0.014605002477765083, 0.07685893774032593]} [('L', np.float64(0.000635693339802937)), ('R', np.float64(0.0006357057484495878))]
+PALM L [0.2067270129919052, -0.3302501142024994, 0.6794013977050781] [0.014100233092904091, -0.9998769164085388, 0.0068862829357385635] forward_dot 0.9998769164085388
+PALM R [-0.2067270427942276, -0.33025017380714417, 0.6794013977050781] [-0.014100233092904091, -0.9998769164085388, 0.0068862829357385635] forward_dot 0.9998769164085388
+WEIGHTS_MAX 4 UNWEIGHTED 0 MAX_SUM_ERR 1.2293457984924316e-07
+TOTAL 50234 26718 35
+MORPH_DELTAS {'jawOpen': {'moved_vertices': 609, 'max_displacement_m': 0.06733413809125646}, 'mouthWide': {'moved_vertices': 929, 'max_displacement_m': 0.029144624099600253}, 'mouthRound': {'moved_vertices': 613, 'max_displacement_m': 0.039194869520894696}, 'mouthClose': {'moved_vertices': 0, 'max_displacement_m': 0.0}}
+Blender 4.3.2
+
+Blender quit

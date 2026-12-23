@@ -7271,6 +7271,13 @@
       "path": "source/effects/meow_palm_SRC019_skills",
       "purpose": "三招走位試接、半月刀光、切箱與速度線、有聲動態驗證",
       "files": 5
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC020_miao_mp01",
+      "purpose": "MP-01 V7 喵喵手機候選 GLB、可編輯 Blender、原始 H3.5 4K 高模無損六段、重匯驗證與交接（不直接載入）",
+      "files": 12
     }
   ],
   "cleanup": {
