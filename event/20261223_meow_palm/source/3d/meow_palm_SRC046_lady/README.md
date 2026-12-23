@@ -1,5 +1,10 @@
-# SRC046 美女貓 Tripo 原始模型收件
+# SRC046 美女貓｜遊戲候選 R1
 
-經授權生成並下載的 H3.5 多視角原始 GLB 已按原位元完整保存在私有工作交付庫；原檔超過普通 Git 單檔上限，未將其誤當遊戲模型。原始大小 152602512 bytes；SHA256 `68cafdcbfe13441847f095797e3dc1d5a4a55b26f6d23cb1a0bb7a24a8d0404f`；4812268 triangles，3 張 4K PBR 貼圖，尚無 skin/clip。
+核定左款：白色長毛、琥珀眼、玫紅頸結。Tripo H3.5 原始 GLB 152602512 bytes、SHA256 `68cafdcbfe13441847f095797e3dc1d5a4a55b26f6d23cb1a0bb7a24a8d0404f`，原始位元已在私有交付庫保存（超過普通 Git 單檔限制）。
 
-**不可接入此收件版本。** 低面化初版出現 UV 失真，正在重新優化貼圖與幾何。須加入粉色手掌／腳掌肉球、0.8m 台座、真實骨架及 Lady_Idle／Lady_Hit，滿足 25k/1024² 規格。
+- `lady.glb`：+Y up、+Z front、台座底面原點、高 2m、寬 .83964m，23758 tris、1024² PNG 色彩/法線，18 joints，真實權重骨架；四掌共 20 個貼合表面粉色肉球，跟隨手/腳骨。Lady_Idle 2.0s、Lady_Hit .7083s。
+- `lady-rig.blend`：可編輯 T-pose、兩段 NLA 動作及台座。GLB 由幾何優先低面化、UV 重建、高面投影重烘焙產出，無新 Tripo 耗點。
+- `audit.json` 兩隻規格、SHA256；`trial-audit.json` 與 `three-stages.jpg`：架構 d96c2c7 本地試接，390×844 三場固定配置，實際遊戲 GLB 200、skin、morph 均成功，無 console pageerror/HTTP error。不是正式站／實體手機驗收，未涵蓋整局隨機規則、音效。
+- `lady-review.jpg` T-pose、招手及肉球模型近照。可編輯工程是重製起點；同目錄 Python 腳本留作製程紀錄（原始及中間 GLB 路徑需對應本機）。
+
+Claude 可將 lady.glb 複製至正式 assets/3d/models 及設定 items.list[].glb，維持 20 分扣分、連擊等已核定規則；此提交未改 config 或 main。模型屬候選，須再由遊戲驗收，不宣稱成品已上線。

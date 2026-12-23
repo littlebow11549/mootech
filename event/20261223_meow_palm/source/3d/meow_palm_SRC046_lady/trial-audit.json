@@ -1,0 +1,119 @@
+[
+  {
+    "label": "street",
+    "ready": true,
+    "skinned": 1,
+    "morphs": 1,
+    "where": [
+      {
+        "x": 0.3105190345951169,
+        "y": 0.33401942800334516,
+        "front": true
+      },
+      {
+        "x": 0.7369785153917827,
+        "y": 0.3320327724374943,
+        "front": true
+      }
+    ],
+    "render": {
+      "frame": 8,
+      "calls": 124,
+      "triangles": 267724,
+      "points": 0,
+      "lines": 0,
+      "geometries": 92,
+      "textures": 18
+    },
+    "loaded": [
+      [
+        200,
+        "rat.glb"
+      ],
+      [
+        200,
+        "lady.glb"
+      ]
+    ],
+    "errors": [],
+    "bad": []
+  },
+  {
+    "label": "gym",
+    "ready": true,
+    "skinned": 1,
+    "morphs": 1,
+    "where": [
+      {
+        "x": 0.3105190345951169,
+        "y": 0.33401942800334516,
+        "front": true
+      },
+      {
+        "x": 0.7369785153917827,
+        "y": 0.3320327724374943,
+        "front": true
+      }
+    ],
+    "render": {
+      "frame": 8,
+      "calls": 118,
+      "triangles": 194213,
+      "points": 0,
+      "lines": 0,
+      "geometries": 129,
+      "textures": 20
+    },
+    "loaded": [
+      [
+        200,
+        "rat.glb"
+      ],
+      [
+        200,
+        "lady.glb"
+      ]
+    ],
+    "errors": [],
+    "bad": []
+  },
+  {
+    "label": "forest",
+    "ready": true,
+    "skinned": 1,
+    "morphs": 1,
+    "where": [
+      {
+        "x": 0.3105190345951169,
+        "y": 0.33401942800334516,
+        "front": true
+      },
+      {
+        "x": 0.7369785153917827,
+        "y": 0.3320327724374943,
+        "front": true
+      }
+    ],
+    "render": {
+      "frame": 8,
+      "calls": 142,
+      "triangles": 392110,
+      "points": 0,
+      "lines": 0,
+      "geometries": 138,
+      "textures": 25
+    },
+    "loaded": [
+      [
+        200,
+        "rat.glb"
+      ],
+      [
+        200,
+        "lady.glb"
+      ]
+    ],
+    "errors": [],
+    "bad": []
+  }
+]

@@ -17,7 +17,7 @@
 | IMG005 | [meow_palm_IMG005_arena.webp](../assets/images/ui/meow_palm_IMG005_arena.webp) | 結算、抽寶、兌換背景 | 960×1357 | 不透明 · webp | `art.result-stage.file`、`art.draw-stage.file`、`art.vault-stage.file` |
 | IMG006 | [meow_palm_IMG006_count-wood.webp](../assets/images/ui/meow_palm_IMG006_count-wood.webp) | 結算木箱小圖 | 260×260 | 保留 alpha · webp | `art.count-wood.file` |
 | IMG007 | [meow_palm_IMG007_count-gold.webp](../assets/images/ui/meow_palm_IMG007_count-gold.webp) | 結算金箱小圖 | 260×260 | 保留 alpha · webp | `art.count-gold.file` |
-| IMG008 | [meow_palm_IMG008_count-rat.webp](../assets/images/ui/meow_palm_IMG008_count-rat.webp) | 結算老鼠小圖 | 260×260 | 保留 alpha · webp | `art.count-rat.file` |
+| IMG008 | [meow_palm_IMG008_count-rat.webp](../assets/images/ui/meow_palm_IMG008_count-rat.webp) | 結算老鼠圖（SRC047） | 140×140 | 保留 alpha · webp | `art.count-rat.file` |
 | IMG009 | [meow_palm_IMG009_banner.webp](../assets/images/ui/meow_palm_IMG009_banner.webp) | 結算與紀錄橫幅 | 1200×400 | 不透明 · webp | `art.records-hero.file`、`art.result-hero.file` |
 | IMG010 | [meow_palm_IMG010_shop-hero.webp](../assets/images/ui/meow_palm_IMG010_shop-hero.webp) | 商城橫幅 | 1200×400 | 不透明 · webp | `art.shop-hero.file` |
 | IMG011 | [meow_palm_IMG011_pack-p1.webp](../assets/images/ui/meow_palm_IMG011_pack-p1.webp) | 1 枚方案圖 | 384×384 | 不透明 · webp | `art.pack-p1.file` |
@@ -168,7 +168,7 @@
 | 3D003 | [meow_palm_3D003_stage-forest.glb](../assets/3d/models/meow_palm_3D003_stage-forest.glb) | 森林場景模型（SRC024，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `stages.2.glb` |
 | 3D004 | [meow_palm_3D004_wood.glb](../assets/3d/models/meow_palm_3D004_wood.glb) | 木箱與斷裂碎片（SRC025，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.wood` |
 | 3D005 | [meow_palm_3D005_gold.glb](../assets/3d/models/meow_palm_3D005_gold.glb) | 金箱與斷裂碎片（SRC025，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.gold` |
-| 3D006 | [meow_palm_3D006_rat.glb](../assets/3d/models/meow_palm_3D006_rat.glb) | 老鼠，含眨眼與受驚形變（SRC018，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.rat` |
+| 3D006 | [meow_palm_3D006_rat.glb](../assets/3d/models/meow_palm_3D006_rat.glb) | 銀灰老鼠，眨眼與受驚形變（SRC047 R1，待換高品質版） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.rat` |
 | 3D007 | [meow_palm_3D007_paw-l.glb](../assets/3d/models/meow_palm_3D007_paw-l.glb) | 第一人稱左掌（SRC003 原檔） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.pawL` |
 | 3D008 | [meow_palm_3D008_paw-r.glb](../assets/3d/models/meow_palm_3D008_paw-r.glb) | 第一人稱右掌（SRC003 原檔） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.pawR` |
 | 3D009 | [meow_palm_3D009_miao-v10.glb](../assets/3d/models/meow_palm_3D009_miao-v10.glb) | 第三人稱喵喵（SRC035 V10 候選，走跑用原稿動作，飛踢由程式擺姿勢） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `fighter.glb` |
@@ -199,6 +199,7 @@
 | 3D034 | [meow_palm_3D034_item-time.glb](../assets/3d/models/meow_palm_3D034_item-time.glb) | 加時間道具：紅色鬧鐘，打到加 5 秒（SRC048） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `items.list.0.glb` |
 | 3D035 | [meow_palm_3D035_item-mp.glb](../assets/3d/models/meow_palm_3D035_item-mp.glb) | 加 MP 道具：藍色能量晶體，打到加 30 MP（SRC048） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `items.list.1.glb` |
 | 3D036 | [meow_palm_3D036_item-score.glb](../assets/3d/models/meow_palm_3D036_item-score.glb) | 加分數道具：星形向上箭頭，打到加 20 分（SRC048） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `items.list.2.glb` |
+| 3D037 | [meow_palm_3D037_item-lady.glb](../assets/3d/models/meow_palm_3D037_item-lady.glb) | 白色美女貓與台座，擺姿勢與受驚動畫，誤打扣 20 分（SRC046 R1，待換高品質版） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `items.list.3.glb` |
 
 ## 程式生成的動態／3D 物件
 
@@ -265,8 +266,8 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC048_items](../source/3d/meow_palm_SRC048_items) | 三個低面數獎勵 GLB、512px PBR 原圖、Blender 工程與三場試接證據 | 16 |
 | 圖片 | [source/images/meow_palm_SRC046_lady](../source/images/meow_palm_SRC046_lady) | 白色美女貓核定造型、T-pose、動作及台座 | 4 |
 | 圖片 | [source/images/meow_palm_SRC047_mouse](../source/images/meow_palm_SRC047_mouse) | 銀灰老鼠核定造型、T-pose、表情 | 3 |
-| 3D 物件與貼圖 | [source/3d/meow_palm_SRC046_lady](../source/3d/meow_palm_SRC046_lady) | Tripo 原始 GLB 收件及原檔雜湊，尚未可接入 | 1 |
-| 3D 物件與貼圖 | [source/3d/meow_palm_SRC047_mouse](../source/3d/meow_palm_SRC047_mouse) | Tripo 原始 GLB 收件及原檔雜湊，尚未可接入 | 1 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC046_lady](../source/3d/meow_palm_SRC046_lady) | 美女貓遊戲候選 GLB、真骨架肉球、可編輯工程、三場試接及製程 | 13 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC047_mouse](../source/3d/meow_palm_SRC047_mouse) | 銀灰鼠遊戲候選 GLB、形變及骨架雙工程、透明結算小圖 | 5 |
 
 ## 製作／替換驗收
 

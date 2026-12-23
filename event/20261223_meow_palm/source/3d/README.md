@@ -23,5 +23,5 @@
 - `meow_palm_SRC036_field`：SRC036 喵喵 V10 三場走跑轉向、移動出掌、遠景花床與觸控短測。
 - `meow_palm_SRC038_mobile`：喵光波第一人稱後腳、遠距木金箱及低面雙掌。
 - `meow_palm_SRC048_items`：三個低面數獎勵 GLB、512px PBR 原圖、Blender 工程與三場試接證據。
-- `meow_palm_SRC046_lady`：Tripo 原始 GLB 收件及原檔雜湊，尚未可接入。
-- `meow_palm_SRC047_mouse`：Tripo 原始 GLB 收件及原檔雜湊，尚未可接入。
+- `meow_palm_SRC046_lady`：美女貓遊戲候選 GLB、真骨架肉球、可編輯工程、三場試接及製程。
+- `meow_palm_SRC047_mouse`：銀灰鼠遊戲候選 GLB、形變及骨架雙工程、透明結算小圖。

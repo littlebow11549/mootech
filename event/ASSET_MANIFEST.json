@@ -6881,11 +6881,11 @@
       "id": "IMG008",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG008_count-rat.webp",
-      "purpose": "結算老鼠小圖",
-      "bytes": 6412,
-      "sha256": "7ecc96cd9a3d4f3189ab3e4990274e4eeb8e0b1217b3af75d301688ed92ee71d",
-      "width": 260,
-      "height": 260,
+      "purpose": "結算老鼠圖（SRC047）",
+      "bytes": 13640,
+      "sha256": "defa135f98dd5b189392d7107d19324a62fd4fdfeaff8e251e233f4fb6dd8fea",
+      "width": 140,
+      "height": 140,
       "transparency": "保留 alpha",
       "slots": [
         "art.count-rat.file"
@@ -7817,9 +7817,9 @@
       "id": "3D006",
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D006_rat.glb",
-      "purpose": "老鼠，含眨眼與受驚形變（SRC018，合併重複頂點）",
-      "bytes": 126484,
-      "sha256": "b402454cf6b5f587f6b5ca5cbb1badfd72b4bddc1246bb9cd6971740b278b211",
+      "purpose": "銀灰老鼠，眨眼與受驚形變（SRC047 R1，待換高品質版）",
+      "bytes": 481952,
+      "sha256": "b007deab91bc98c187ccf7cab3f3e9daf86344bbb15cfd037a5d52db457af872",
       "slots": [
         "props.rat"
       ]
@@ -8618,6 +8618,18 @@
       "slots": [
         "items.list.2.glb"
       ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D037",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D037_item-lady.glb",
+      "purpose": "白色美女貓與台座，擺姿勢與受驚動畫，誤打扣 20 分（SRC046 R1，待換高品質版）",
+      "slots": [
+        "items.list.3.glb"
+      ],
+      "bytes": 1699316,
+      "sha256": "98dbe9589d9156e1ba0d3257e1dfb0616f87e8b9b32643aced7722a913e06dc9"
     },
     {
       "event": "20261223_meow_palm",
@@ -9758,15 +9770,15 @@
       "event": "20261223_meow_palm",
       "category": "3d",
       "path": "source/3d/meow_palm_SRC046_lady",
-      "purpose": "Tripo 原始 GLB 收件及原檔雜湊，尚未可接入",
-      "files": 1
+      "purpose": "美女貓遊戲候選 GLB、真骨架肉球、可編輯工程、三場試接及製程",
+      "files": 13
     },
     {
       "event": "20261223_meow_palm",
       "category": "3d",
       "path": "source/3d/meow_palm_SRC047_mouse",
-      "purpose": "Tripo 原始 GLB 收件及原檔雜湊，尚未可接入",
-      "files": 1
+      "purpose": "銀灰鼠遊戲候選 GLB、形變及骨架雙工程、透明結算小圖",
+      "files": 5
     }
   ],
   "cleanup": {

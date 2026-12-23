@@ -1,0 +1,100 @@
+{
+  "lady": {
+    "sha256": "ab5cd4762da94a7f7488c70b532e19d481c5ec9eb272d2e2bc45b5cd9cc202a3",
+    "bytes": 3487892,
+    "triangles": 23758,
+    "skins": 1,
+    "jointCount": 18,
+    "clipSeconds": {
+      "Lady_Idle": 2.0,
+      "Lady_Hit": 0.7083
+    },
+    "morphNames": [],
+    "positionBounds": {
+      "min": [
+        -0.4197980761528015,
+        0,
+        -0.41100001335144043
+      ],
+      "max": [
+        0.4198417663574219,
+        2,
+        0.41100001335144043
+      ],
+      "size": [
+        0.83964,
+        2,
+        0.822
+      ]
+    },
+    "images": [
+      {
+        "name": "lady-nearest",
+        "size": [
+          1024,
+          1024
+        ],
+        "mime": "image/png"
+      },
+      {
+        "name": "lady-new-normal",
+        "size": [
+          1024,
+          1024
+        ],
+        "mime": "image/png"
+      }
+    ],
+    "pawPadNodes": 20
+  },
+  "rat": {
+    "sha256": "7961d5e8325a11b05dbe325c09e782c15674cea8fb0879bd0df1400d85741829",
+    "bytes": 838924,
+    "triangles": 2807,
+    "skins": 0,
+    "jointCount": 0,
+    "clipSeconds": {},
+    "morphNames": [
+      [
+        "Blink",
+        "Startled"
+      ]
+    ],
+    "positionBounds": {
+      "min": [
+        -0.18715377151966095,
+        2.188864645091826e-09,
+        -0.17526978254318237
+      ],
+      "max": [
+        0.1860113888978958,
+        0.5,
+        0.08526977896690369
+      ],
+      "size": [
+        0.37317,
+        0.5,
+        0.26054
+      ]
+    },
+    "images": [
+      {
+        "name": "rat-nearest",
+        "size": [
+          512,
+          512
+        ],
+        "mime": "image/png"
+      },
+      {
+        "name": "rat-new-normal",
+        "size": [
+          512,
+          512
+        ],
+        "mime": "image/png"
+      }
+    ],
+    "pawPadNodes": 0
+  }
+}

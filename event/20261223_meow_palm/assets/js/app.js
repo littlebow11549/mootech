@@ -21,8 +21,7 @@ let store; try { store = localStorage; store.getItem('x'); } catch (e) { const m
 const CALM = 'meow-palm:calm', device = matchMedia('(prefers-reduced-motion: reduce)'); let chosen = store.getItem(CALM);
 const calm = () => chosen == null ? device.matches : chosen === '1', showCalm = () => { document.body.classList.toggle('is-calm', calm()); document.body.classList.toggle('is-still', chosen === '1'); };
 showCalm(); device.addEventListener('change', showCalm);
-// ?items=demo: the items with plain stand-ins, before their models are in config.js.
-const demo = query.get('items') === 'demo'; for (const i of cfg.items.list) i.shown = demo || !!i.glb;
+for (const i of cfg.items.list) i.shown = !!i.glb;
 const batch = query.get('trial') === '1' ? cfg.trial.latest : query.get('trial');
 const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.trial.hosts.includes(location.hostname) ? batch : null; k; k = cfg.trial[k].with) chain.push(k);
 const trial = chain.length ? chain.map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])] }), {}) : null;
@@ -500,8 +499,8 @@ if (dev) window.MeowPalm = {
 
 apply(); toCoin(); const pictures = art.refresh();
 try {
-  const standIns = demo ? (await import('./demo-items.js')).standIns(cfg) : null, { createScene } = await import('./scene.js'), canvas = $('view');
-  view = await createScene(canvas, cfg, { calm, demo: standIns, still: () => chosen === '1', onJab: heavy => audio.play('duelHit', { gain: heavy ? 1.18 : 1 }) });
+  const { createScene } = await import('./scene.js'), canvas = $('view');
+  view = await createScene(canvas, cfg, { calm, still: () => chosen === '1', onJab: heavy => audio.play('duelHit', { gain: heavy ? 1.18 : 1 }) });
   const picture = gone => { lost = gone; if (gone) { pause(); } else resize(); quitView(); if (screen === 'select') say('selectNotice', gone ? 'view.lost' : 'select.hint'); };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); picture(true); }); canvas.addEventListener('webglcontextrestored', () => picture(false));
   new ResizeObserver(resize).observe($('stage')); resize(); balances(); requestAnimationFrame(frame);

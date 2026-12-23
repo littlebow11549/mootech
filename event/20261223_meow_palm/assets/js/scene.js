@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three-gltf.min.js';
+import { createGlow } from './glow.js';
 import { locate } from './state.js';
 import { edges } from './walk.js';
 import { ambience, surfaces, textures31 } from './ambience.js';
@@ -91,7 +92,7 @@ function contour24(own){
   });
 }
 
-export async function createScene(canvas, cfg, { calm = () => false, still = calm, onJab = null, demo = null } = {}) {
+export async function createScene(canvas, cfg, { calm = () => false, still = calm, onJab = null } = {}) {
   const css = getComputedStyle(document.documentElement);
   const color = name => new THREE.Color(css.getPropertyValue('--ev-3d-' + name).trim());
   const c = cfg.camera;
@@ -130,10 +131,12 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   await Promise.all(Object.entries(cfg.props).map(async ([k, url]) => {
     for (let wait = 2000; !props[k]; wait = Math.min(30000, wait * 2)) try { props[k] = (await loadModel(url, cfg.load)).root; } catch (e) { console.warn('Meow Palm: ' + k + ' model failed, trying again', e); await new Promise(r => setTimeout(r, wait)); }
   }));
-  // Models of the items. One that does not arrive is left out of the round and asked for again with the next stage; ones without a model exist only in the demo.
+  // Models of the items. One that does not arrive is left out of the round and asked for again with the next stage.
   const goods = {}; let goodsJob = null;
-  const goodsIn = () => goodsJob || (goodsJob = Promise.all((cfg.items ? cfg.items.list : []).filter(i => !i.ready && (i.glb || demo)).map(async i => {
-    try { goods[i.id] = await (i.glb ? loadModel(i.glb, cfg.load) : demo(i)); i.ready = true; } catch (e) { console.warn('Meow Palm: item ' + i.id + ' failed to load', e); }
+  // An item gives off a share of its own colours, so it never sinks into the shade of a stage.
+  const lightUp = (root, share) => root.traverse(o => { const m = o.material; if (!share || !m || !m.emissive || m.emissiveMap) return; m.emissiveMap = m.map; m.emissive.set(m.map ? 0xffffff : m.color).multiplyScalar(share); m.needsUpdate = true; });
+  const goodsIn = () => goodsJob || (goodsJob = Promise.all((cfg.items ? cfg.items.list : []).filter(i => !i.ready && i.glb).map(async i => {
+    try { goods[i.id] = await loadModel(i.glb, cfg.load); lightUp(goods[i.id].root, i.lit || 0); i.ready = true; } catch (e) { console.warn('Meow Palm: item ' + i.id + ' failed to load', e); }
   })).finally(() => { goodsJob = null; }));
   // Gives back the memory of every other stage; coming back to one reads it again from the browser's cache.
   function keepOnly(id) {
@@ -202,6 +205,14 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   const drop = (x, list) => list.forEach(a => { hitAreas.splice(hitAreas.indexOf(a), 1); x.areas.splice(x.areas.indexOf(a), 1); });
   function remove(id) { const x = live.get(id); if (x) { scene.remove(x.g); if (x.shadow) scene.remove(x.shadow); drop(x, x.areas.slice()); live.delete(id); } }
   function flee(x) { if (impact) return impact.flee(x); drop(x, x.areas.filter(a => a.userData.part === 'rat')); x.g.remove(x.rat); x.rat = null; }
+  const glow = cfg.items ? createGlow(scene, camera) : null;
+  // One item is out at a time, so one light is enough.
+  function shine(dt) {
+    let lit = null; for (const x of live.values()) if (x.item && x.g.visible) lit = x; if (!lit) return glow.hide();
+    const { item } = lit, k = lit.leaving >= 0 ? Math.max(0, 1 - lit.leaving / 0.34) : ease(Math.min(1, lit.age / 0.35)); center.copy(lit.g.position); center.y += item.glowUp || 0;
+    glow.show(center, item.glow, item.glowSize, k, calm() ? 0 : dt);
+  }
+  const center = new THREE.Vector3();
   function hit(target, kind) {
     const x = live.get(target.id); if (!x) return null;
     if (x.item) {
@@ -290,6 +301,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
       if (third) { sight.copy(x.g.position).sub(camera.position); const deep = sight.dot(forwardOf(camera)); x.g.visible = deep > back * 0.8 || sight.length() > back + 1; } else x.g.visible = true;
       if (impact) { if (!x.item) impact.watch(x); x.shadow.scale.set(x.size * k * 1.21, x.size * k * 0.96, 1); }
     }
+    if (glow) shine(frozen ? 0 : dt);
     moves.step(dt);
     // Hit-stop holds the picture only; round time and scoring keep running.
     const whole = dt, held = Math.min(hitStop, dt); hitStop -= held; dt -= held;
@@ -345,7 +357,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     // Draws each kind of target, and every side of a stage that can be walked, once behind the loading screen, so that
     // neither the first crate nor the first turn stalls on shaders and textures.
     lighten, get light() { return lightened; },
-    warm() { const things = Object.values(goods).map(o => o.root).filter(o => !o.parent); things.forEach((o, i) => { o.scale.setScalar(1); o.position.set(camera.position.x + i - 1, 1.6, camera.position.z - 5); scene.add(o); }); ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); const x = live.get(-1 - i); x.g.scale.setScalar(1); x.far.visible = true; }); for (const turn of free ? [0, 1, 2, 3] : [0]) { camera.rotation.set(0, turn * Math.PI / 2, 0); renderer.render(scene, camera); } moves.warm(() => renderer.render(scene, camera)); remove(-1); remove(-2); things.forEach(o => { scene.remove(o); o.position.set(0, 0, 0); }); },
+    warm() { const things = Object.values(goods).map(o => o.root).filter(o => !o.parent); if (glow) glow.show(new THREE.Vector3(camera.position.x, 1.6, camera.position.z - 5), 0xffffff, 1, 1, 0); things.forEach((o, i) => { o.scale.setScalar(1); o.position.set(camera.position.x + i - 1, 1.6, camera.position.z - 5); scene.add(o); }); ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); const x = live.get(-1 - i); x.g.scale.setScalar(1); x.far.visible = true; }); for (const turn of free ? [0, 1, 2, 3] : [0]) { camera.rotation.set(0, turn * Math.PI / 2, 0); renderer.render(scene, camera); } moves.warm(() => renderer.render(scene, camera)); remove(-1); remove(-2); things.forEach(o => { scene.remove(o); o.position.set(0, 0, 0); }); if (glow) glow.hide(); },
     clear() { [...live.keys()].forEach(remove); if (impact) impact.clear(); moves.clear(); paws.forEach(p => { p.t = -1; const hot = p.root.children[0].impactLight; if (hot) hot.value = 0; }); trauma = hitStop = 0; },
     bump(kind) { trauma = Math.min(1, trauma + (kind === 'rat' ? 1 : kind === 'gold' ? 0.7 : 0.4)); if (!calm()) hitStop = kind === 'wood' ? 0.045 : 0.08; },
     get yaw() { return yaw / RAD; }, get stats() { return { ...renderer.info.render, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },

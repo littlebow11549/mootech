@@ -9,7 +9,7 @@
 <script>
 // The browser may still hold the files of the last release: ask past its store, and open the new version under its own address.
 (() => {
-  const BUILD = '3475674caf';
+  const BUILD = '0ec7737b41';
   fetch('version.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(n => {
     const to = new URL(location.href); if (!n || !n.version || n.version === BUILD || to.searchParams.get('build') === n.version) return;
     if (document.body && !['coin', 'load', ''].includes(document.body.dataset.screen || '')) return;
@@ -17,12 +17,12 @@
   }).catch(() => {});
 })();
 </script>
-<script type="importmap">{"imports":{"./assets/js/ambience.js":"./assets/js/ambience.js?v=3475674caf","./assets/js/app.js":"./assets/js/app.js?v=3475674caf","./assets/js/art.js":"./assets/js/art.js?v=3475674caf","./assets/js/audio.js":"./assets/js/audio.js?v=3475674caf","./assets/js/buzz.js":"./assets/js/buzz.js?v=3475674caf","./assets/js/config.js":"./assets/js/config.js?v=3475674caf","./assets/js/demo-items.js":"./assets/js/demo-items.js?v=3475674caf","./assets/js/fighter.js":"./assets/js/fighter.js?v=3475674caf","./assets/js/flurry.js":"./assets/js/flurry.js?v=3475674caf","./assets/js/i18n.js":"./assets/js/i18n.js?v=3475674caf","./assets/js/impact.js":"./assets/js/impact.js?v=3475674caf","./assets/js/input.js":"./assets/js/input.js?v=3475674caf","./assets/js/menu.js":"./assets/js/menu.js?v=3475674caf","./assets/js/miao.js":"./assets/js/miao.js?v=3475674caf","./assets/js/moves.js":"./assets/js/moves.js?v=3475674caf","./assets/js/overlay.js":"./assets/js/overlay.js?v=3475674caf","./assets/js/palm-light.js":"./assets/js/palm-light.js?v=3475674caf","./assets/js/points.js":"./assets/js/points.js?v=3475674caf","./assets/js/reveal.js":"./assets/js/reveal.js?v=3475674caf","./assets/js/scene.js":"./assets/js/scene.js?v=3475674caf","./assets/js/stages.js":"./assets/js/stages.js?v=3475674caf","./assets/js/state.js":"./assets/js/state.js?v=3475674caf","./assets/js/trade-show.js":"./assets/js/trade-show.js?v=3475674caf","./assets/js/vault.js":"./assets/js/vault.js?v=3475674caf","./assets/js/vendor/meshopt_decoder.min.js":"./assets/js/vendor/meshopt_decoder.min.js?v=3475674caf","./assets/js/vendor/three-gltf.min.js":"./assets/js/vendor/three-gltf.min.js?v=3475674caf","./assets/js/walk.js":"./assets/js/walk.js?v=3475674caf","./assets/js/wallet.js":"./assets/js/wallet.js?v=3475674caf","./assets/js/wave.js":"./assets/js/wave.js?v=3475674caf","./assets/js/world/court.js":"./assets/js/world/court.js?v=3475674caf","./assets/js/world/distant.js":"./assets/js/world/distant.js?v=3475674caf","./assets/js/world/flora.js":"./assets/js/world/flora.js?v=3475674caf","./assets/js/world/living.js":"./assets/js/world/living.js?v=3475674caf","./assets/js/world/trees.js":"./assets/js/world/trees.js?v=3475674caf","./assets/js/world/variants.js":"./assets/js/world/variants.js?v=3475674caf","./assets/js/world/world.js":"./assets/js/world/world.js?v=3475674caf"}}</script>
+<script type="importmap">{"imports":{"./assets/js/ambience.js":"./assets/js/ambience.js?v=0ec7737b41","./assets/js/app.js":"./assets/js/app.js?v=0ec7737b41","./assets/js/art.js":"./assets/js/art.js?v=0ec7737b41","./assets/js/audio.js":"./assets/js/audio.js?v=0ec7737b41","./assets/js/buzz.js":"./assets/js/buzz.js?v=0ec7737b41","./assets/js/config.js":"./assets/js/config.js?v=0ec7737b41","./assets/js/fighter.js":"./assets/js/fighter.js?v=0ec7737b41","./assets/js/flurry.js":"./assets/js/flurry.js?v=0ec7737b41","./assets/js/glow.js":"./assets/js/glow.js?v=0ec7737b41","./assets/js/i18n.js":"./assets/js/i18n.js?v=0ec7737b41","./assets/js/impact.js":"./assets/js/impact.js?v=0ec7737b41","./assets/js/input.js":"./assets/js/input.js?v=0ec7737b41","./assets/js/menu.js":"./assets/js/menu.js?v=0ec7737b41","./assets/js/miao.js":"./assets/js/miao.js?v=0ec7737b41","./assets/js/moves.js":"./assets/js/moves.js?v=0ec7737b41","./assets/js/overlay.js":"./assets/js/overlay.js?v=0ec7737b41","./assets/js/palm-light.js":"./assets/js/palm-light.js?v=0ec7737b41","./assets/js/points.js":"./assets/js/points.js?v=0ec7737b41","./assets/js/reveal.js":"./assets/js/reveal.js?v=0ec7737b41","./assets/js/scene.js":"./assets/js/scene.js?v=0ec7737b41","./assets/js/stages.js":"./assets/js/stages.js?v=0ec7737b41","./assets/js/state.js":"./assets/js/state.js?v=0ec7737b41","./assets/js/trade-show.js":"./assets/js/trade-show.js?v=0ec7737b41","./assets/js/vault.js":"./assets/js/vault.js?v=0ec7737b41","./assets/js/vendor/meshopt_decoder.min.js":"./assets/js/vendor/meshopt_decoder.min.js?v=0ec7737b41","./assets/js/vendor/three-gltf.min.js":"./assets/js/vendor/three-gltf.min.js?v=0ec7737b41","./assets/js/walk.js":"./assets/js/walk.js?v=0ec7737b41","./assets/js/wallet.js":"./assets/js/wallet.js?v=0ec7737b41","./assets/js/wave.js":"./assets/js/wave.js?v=0ec7737b41","./assets/js/world/court.js":"./assets/js/world/court.js?v=0ec7737b41","./assets/js/world/distant.js":"./assets/js/world/distant.js?v=0ec7737b41","./assets/js/world/flora.js":"./assets/js/world/flora.js?v=0ec7737b41","./assets/js/world/living.js":"./assets/js/world/living.js?v=0ec7737b41","./assets/js/world/trees.js":"./assets/js/world/trees.js?v=0ec7737b41","./assets/js/world/variants.js":"./assets/js/world/variants.js?v=0ec7737b41","./assets/js/world/world.js":"./assets/js/world/world.js?v=0ec7737b41"}}</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/meow_palm_FNT001_display-latin.woff2">
-<link rel="stylesheet" href="assets/css/theme.css?v=3475674caf">
-<link rel="stylesheet" href="assets/css/main.css?v=3475674caf">
-<link rel="stylesheet" href="assets/css/hud.css?v=3475674caf">
-<link rel="stylesheet" href="assets/css/cabinet29.css?v=3475674caf">
+<link rel="stylesheet" href="assets/css/theme.css?v=0ec7737b41">
+<link rel="stylesheet" href="assets/css/main.css?v=0ec7737b41">
+<link rel="stylesheet" href="assets/css/hud.css?v=0ec7737b41">
+<link rel="stylesheet" href="assets/css/cabinet29.css?v=0ec7737b41">
 <link rel="stylesheet" href="../shared/buttons/buttons.css">
 </head>
 <body data-screen="coin">
@@ -154,6 +154,6 @@
   </section>
 </main>
 <script src="../shared/records/pager.js"></script>
-<script type="module" src="assets/js/app.js?v=3475674caf"></script>
+<script type="module" src="assets/js/app.js?v=0ec7737b41"></script>
 </body>
 </html>
