@@ -2,6 +2,10 @@
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
+## 2026-12-23｜喵來神掌試接 11 商城，載入畫面與開局倒數
+
+③⑤ Claude 在 `claude/meow-palm-architecture` 併入第 11 批並試接商城，新增載入畫面（可取消、可重試）與 3-2-1 倒數，並修正開局扣款回覆遺失、慢速網路載入必失敗、滑動後 START 偶爾沒反應。美術只在本機 `?trial=11` 出現；購幣仍是模擬。模擬測試通過，真實手機未測；不推 main、不發布。缺件見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
+
 ## 2026-12-23｜喵來神掌試接 09、10，自由走動與紀錄版面
 
 ③⑤ Claude 在 `claude/meow-palm-architecture` 試接街頭、森林、四語字標與紀錄介面，新增自由走動、360 度轉向、移動中出掌及不扣 CREDIT 的參觀。只在本機 `?trial=10` 出現，正式設定未開。紀錄仍是本機模擬並標示例。模擬測試通過，真實手機未測；不推 main、不發布。缺件表見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
@@ -9,6 +13,10 @@
 ## 2026-12-23｜喵來神掌試接 07、08，主選單與紀錄
 
 ③⑤ Claude 在 `claude/meow-palm-architecture` 把第 08 批機台元件與練武場模型試接到主選單、投幣、選場，新增紀錄、收藏、玩法、設定頁，並重做文字樣式。玩法未動。試接美術只在本機 `?trial=08` 或 `07` 出現，待使用者確認；真實手機未測；不推 main、不發布。缺圖表與待決事項見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
+
+## 喵來神掌第 11 批｜購幣商城
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC014。見[商城試接與測試紀錄](event/20261223_meow_palm/docs/ART_11.md)。保留遊戲中心購幣分工，僅本機錢包試接，未改正式遊戲。
 
 ## 喵來神掌第 10 批｜遊戲紀錄查詢
 

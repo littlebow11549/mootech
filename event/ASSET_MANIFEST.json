@@ -7229,6 +7229,13 @@
       "path": "source/images/meow_palm_SRC013_records",
       "purpose": "遊戲紀錄獎盃主圖、四語查詢與單局明細試接、畫面證據",
       "files": 13
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC014_shop",
+      "purpose": "遊戲幣商城主圖、三種方案、四語隔離試接及測試畫面",
+      "files": 28
     }
   ],
   "cleanup": {
