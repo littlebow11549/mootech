@@ -37,13 +37,13 @@ const surface16=document.createElement('canvas'),brush16=surface16.getContext('2
 surface16.className='mp-moves';surface16.hidden=true;
 surface16.setAttribute('aria-hidden','true');(document.querySelector('.mp-hits')||canvas).after(surface16);
 const projectile=palmLight(camera,project);
-let move16=null,limits16=null,dirty16=false,shot=null;
+let move16=null,limits16=null,dirty16=false;
 // The basic attack: one palm of light flies from where the paw was when it fired to the point; duration is how long it takes.
-function shoot(point,duration,from=null){shot={shot:true,t:0,duration,point:point.clone(),source:from?from().clone():paws[1].root.getWorldPosition(new THREE.Vector3())};}
+function shoot(point,duration,from=null){projectile.fire(from?from().clone():paws[1].root.getWorldPosition(new THREE.Vector3()),point.clone(),duration);}
 function resetSize16(){limits16=null;}
 function clear16(){
-  recoil(null);projectile.update(null);
-  move16=null;foot16.visible=false;limits16=null;shot=null;
+  recoil(null);projectile.clear();
+  move16=null;foot16.visible=false;limits16=null;
   for(const hand of paws)hand.root.scale.setScalar(1);
   for(const h of halves16)scene.remove(h.g);
   halves16.length=0;
@@ -89,7 +89,7 @@ function cast(id,band,hits){
   limits16=null;
 }
 function step16(dt){
-  if(shot&&(shot.t+=dt)>shot.duration+.025)shot=null;
+  projectile.advance(dt);
   for(let i=halves16.length-1;i>=0;i--){
     const h=halves16[i],t=h.t+=dt;
     if(t>.67){scene.remove(h.g);halves16.splice(i,1);continue;}
@@ -112,7 +112,6 @@ function step16(dt){
 }
 function pose16(){
   foot16.visible=false;
-  projectile.update(shot);
   for(const p of paws)p.root.scale.setScalar(PAW);
   const a=move16;if(!a||body||calm())return;
   const t=a.t;

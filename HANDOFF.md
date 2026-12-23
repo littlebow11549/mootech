@@ -3,6 +3,10 @@
 
 # cms_system — Codex／Claude 交接
 
+**美術同步回執**　Codex 0a08a12 已收進 [Claude 12fe393](https://github.com/mootech-asia/cms_system/commit/12fe393fd9d2cac990393e4f41580cb3d22d5826)。以 a5e358c 第十輪控制為準，保留 FPS 瞄準、戰中切視角、10 m 射程與按鈕彈跳，不恢復 Explore。同步 028 修正及 029～031 原稿、機台樣式、試玩與證據。架構端 482 項素材及 86 組原稿通過檢查。巨靈原音暫存 SRC030 的 packed/，避免撞用 SFX017。未改架構程式或啟用素材，喵光波 50 MP 及場景套用待恢復，未推 main。
+
+[SRC031 第 24 次盤點](event/20261223_meow_palm/docs/COURTS_31.md)。對照 Claude 8b2bffd。三場精修、橘色喵掌波持續放大、藍色喵光波、返回鍵與加幣鍵。0／50／100 MP。暫停新製作，候選未發布。
+
 [SRC030 第 23 次盤點](event/20261223_meow_palm/docs/CONTACT_30.md)。單發喵掌波改用深度測試與 Screen 濾色。喵亂打使用五份指定動效與巨靈命中原音，含黑白閃光。0／50／100 MP，候選待驗。
 
 [SRC029 第 22 次盤點](event/20261223_meow_palm/docs/SCENES_29.md)。三場、金箱、倒數、返回選場與搖桿。按鍵由左至右為 0、50、100 MP。候選待驗。

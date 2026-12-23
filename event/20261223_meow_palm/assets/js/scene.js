@@ -2,7 +2,7 @@ import * as THREE from './vendor/three-gltf.min.js';
 import { createCharacter } from './character.js';
 import { locate } from './state.js';
 import { edges } from './walk.js';
-import { ambience } from './ambience.js';
+import { ambience, surfaces } from './ambience.js';
 import { createImpact } from './impact.js';
 import { loadFlurry } from './flurry.js';
 import { createMoves } from './moves.js';
@@ -113,11 +113,11 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     return c.job || (c.job = fetchStage(id, p => { if (c.report) c.report(p); }).finally(() => { delete coming[id]; }));
   }
   async function fetchStage(id, onProgress) {
-    const def = cfg.stages.find(s => s.id === id), s = def.glb ? await loadModel(def.glb, cfg.load, onProgress) : buildGreybox(id, color);
+    const def = cfg.stages.find(s => s.id === id), pictures = def.ambience && def.glb ? surfaces(id, cfg.surfaces || {}) : null, s = def.glb ? await loadModel(def.glb, cfg.load, onProgress) : buildGreybox(id, color);
     await flurryIn;
     s.root.visible = false; scene.add(s.root); s.root.updateMatrixWorld(true);
     if (s.clips && s.clips.length) { s.mixer = new THREE.AnimationMixer(s.root); s.clips.forEach(k => s.mixer.clipAction(k).play()); }
-    if (def.ambience && def.glb) s.air = ambience(s.root, id);
+    if (def.ambience && def.glb) s.air = ambience(s.root, id, await pictures);
     return stages[id] = s;
   }
   const loadProps = () => Promise.all(Object.entries(cfg.props).filter(([, url]) => url).map(async ([k, url]) => { try { props[k] = (await loadModel(url, cfg.load)).root; } catch (e) { console.warn('Meow Palm: ' + k + ' model failed, using the stand-in', e); } }));

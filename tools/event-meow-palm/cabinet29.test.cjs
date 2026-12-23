@@ -4,7 +4,7 @@ const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--enabl
 try{
 const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:1.4,hasTouch:true});
 p.setDefaultTimeout(100000);const issues=[];p.on("pageerror",e=>issues.push(String(e)));
-await p.route('http://localhost:3917/**',r=>r.fulfill({path:path.resolve(process.argv[2]),contentType:'text/html'}));await p.goto('http://localhost:3917/?dev=1&lang=en');
+await require('./trial-page.cjs')(p,process.argv[2],'dev=1&lang=en');
 await p.waitForFunction(()=>window.MeowPalm?.view);
 const assert=require('node:assert/strict');
 const shot=name=>p.screenshot({path:path.join(process.argv[3],name+'.jpg'),quality:96});

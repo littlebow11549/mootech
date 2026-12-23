@@ -1,7 +1,8 @@
 // Moving light, water and dust of the authored stages, from source/3d/meow_palm_SRC017_arenas/ambience.js; the shaders are unchanged.
 // They look up nodes and materials by name, so use it only with those models. Call once per stage; the caller advances the
 // returned clock while that stage is shown, running and allowed to move.
-export function ambience(root,id){
+export function ambience(root,id,images={}){
+  const maps=textures31(root,images);
   const time={value:0};
   const gymFloor=`
     float t=pos14.z+.38*pos14.x;
@@ -91,11 +92,14 @@ export function ambience(root,id){
     if(id==='gym'&&frag===gymFloor)frag='';
     const [mv29,paint29]=light29(id,name,mat);
     vertex+=v24+mv29;frag+=id==='gym'&&(paint29||name==='Sunroom')?paint29:f24+paint29;
+    const [v31,f31]=finish31(id,name,mat),[surface,detail]=relief31(id,name,mat,maps);
+    vertex+=v31;frag+=f31+detail;
     if(!vertex&&!frag&&!falls)return;
     o.material=mat.clone();
     o.material.customProgramCacheKey=()=>id+name+mat.name;
     o.material.onBeforeCompile=s=>{
       s.uniforms.time14=time;
+      if(surface){s.uniforms.surface31={value:surface};s.fragmentShader='uniform sampler2D surface31;\n'+s.fragmentShader;}
       const head='uniform float time14; varying vec3 pos14;\n';
       s.vertexShader=head+s.vertexShader.replace('#include <project_vertex>',vertex+'\npos14=(modelMatrix*vec4(transformed,1.)).xyz;\n#include <project_vertex>');
       s.fragmentShader=head+noise29+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+frag);
@@ -437,4 +441,141 @@ function outdoors29(id,name,mat){
    }
  }
  return [v,f];
+}
+// The close-up surfaces of SRC031 (source/3d/meow_palm_SRC031_courts): brick, rubber, leather, asphalt, bark and leaves.
+const uses31={gym:['rubberized_track','red_brick_03','leather_white'],street:['asphalt_02','red_brick_03'],forest:['forest_leaves_03','bark_brown_01']},cache31=new Map();
+// The pictures of one stage; one that cannot be fetched is left out and tried again next time.
+export async function surfaces(id,files){
+  const out={};
+  await Promise.all((uses31[id]||[]).map(async key=>{
+    if(!files[key])return;
+    if(!cache31.has(key)){const img=new Image();img.src=files[key];cache31.set(key,img.decode().then(()=>img));}
+    try{out[key]=await cache31.get(key);}catch(e){cache31.delete(key);console.warn('Meow Palm: surface '+key+' failed',e);}
+  }));
+  return out;
+}
+// The small vendor build has no TextureLoader, so the class is taken from a map of the model.
+function textures31(root,images){
+  let Texture;const out={};
+  root.traverse(o=>{if(o.material?.map?.isTexture)Texture=o.material.map.constructor;});
+  if(Texture)for(const [key,img] of Object.entries(images)){const map=out[key]=new Texture(img);map.wrapS=map.wrapT=1000;map.anisotropy=4;map.needsUpdate=true;}
+  return out;
+}
+// World coordinates. The game clock stops during pause, including the breeze.
+function finish31(id,name,mat){
+  let vertex='',pixel='';
+  if(name==='Foundry31'||name==='Kiln'){
+    pixel+=`
+      vec3 n31=abs(cross(dFdx(pos14),dFdy(pos14)));
+      vec2 facade=vec2(n31.x>n31.z?pos14.z:pos14.x,pos14.y);
+      diffuseColor.rgb*=.89+.18*noise29(facade*2.);`;
+  }
+  if(id==='gym'){
+    if(name==='Kiln')pixel+=`
+      float spots=exp(-1.33*length(vec2(mod(facade.x+1.41,2.82)-1.41,facade.y-2.54)));
+      diffuseColor.rgb=diffuseColor.rgb*(.29+2.6*spots)+vec3(.72,.26,.057)*spots;
+      diffuseColor.rgb*=.6+.4*smoothstep(0.,.9,pos14.y);`;
+    if(name==='Skylight31')pixel+=`
+      float tree31=smoothstep(.16,.72,noise29(pos14.xy*.73)+.28*noise29(pos14.xy*9.));
+      float daylight=smoothstep(4.88,6.59,pos14.y+tree31*.71);
+      diffuseColor.rgb=mix(vec3(.29,.11,.02),vec3(1.29,.73,.38),daylight);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.45,.63,.86),smoothstep(6.3,8.,pos14.y)*.89);`;
+    if(name==='Felt31')pixel+='diffuseColor.rgb*=.83+.27*cos(12.4*pos14.x);';
+    if(name==='Vault31'||name==='Champions'||name==='Felt31')pixel+=`
+      float back31=noise29(pos14.xy*49.);
+      float glint31=pow(max(0.,sin(7.1*pos14.x+.53*pos14.y)),8.);
+      diffuseColor.rgb*=(.78+.29*back31)*(.78+.53*smoothstep(0.,4.6,pos14.y));
+      diffuseColor.rgb+=vec3(.056,.035,.01)*glint31;`;
+    if(mat.name.startsWith('Indigo mat')||name==='ReturnMat')pixel+=`
+      vec2 floor31=pos14.xz;
+      float r31=length(vec2(floor31.x*1.11,floor31.y-4.8));
+      float rake=pow(max(0.,sin(floor31.x*2.22+.32)),6.)*smoothstep(1.,6.46,floor31.y);
+      float foot=length(vec2(max(0.,abs(floor31.x)-7.2),floor31.y-6.83));
+      float abrasion=noise29(floor31*vec2(37.,211.));
+      float stamp31=noise29(floor31*vec2(81.,49.));
+      diffuseColor.rgb*=.78+.26*stamp31+.14*abrasion;
+      diffuseColor.rgb*=.51+.49*smoothstep(.35,1.55,foot);
+      diffuseColor.rgb+=vec3(.092,.046,.022)*rake*(.47+.63*abrasion);
+      diffuseColor.rgb+=vec3(.026,.035,.053)*exp(-.33*r31);
+      diffuseColor.rgb*=1.-.17*smoothstep(7.42,10.01,abs(pos14.x));`;
+  }else if(id==='street'){
+    if(name==='Foundry31')pixel+=`
+      vec2 room=facade*vec2(.946,.58);
+      vec2 w=abs(fract(room)-.5);
+      float seed31=cell29(floor(room));
+      float lamp31=pow(seed31,3.);
+      float glass31=1.-smoothstep(.27,.29,max(w.x,w.y*.92));
+      vec3 window31=mix(vec3(.043,.058,.125),vec3(1.,.47,.149),lamp31);
+      window31*=.27+.73*smoothstep(.012,.04,min(w.x,w.y));
+      window31+=vec3(.067,.051,.078)*step(.19,w.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb,window31,glass31);
+      diffuseColor.rgb+=vec3(.28,.119,.058)*smoothstep(1.3,6.,pos14.y)*(.69+.35*seed31);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.324,.222,.356),.28);`;
+    if(name==='Terrain_tiles'||name==='Court_plain')pixel+=`
+      vec2 mac=pos14.xz;
+      float grit31=noise29(mac*111.);
+      float film31=noise29(mac*.85)+.19*noise29(mac*7.8)+.064*grit31;
+      float damp31=smoothstep(.71,.81,film31)*smoothstep(1.57,6.,length(mac));
+      vec3 reflected=reflect(normalize(pos14-cameraPosition),vec3(0.,1.,0.));
+      float shine31=pow(max(0.,dot(reflected,normalize(vec3(.31,.21,-1.)))),28.);
+      vec3 filmColor=vec3(.054,.051,.105)+vec3(.83,.31,.064)*shine31;
+      diffuseColor.rgb=mix(diffuseColor.rgb,filmColor,.47*damp31);
+      diffuseColor.rgb*=.76+.44*grit31;
+      diffuseColor.rgb+=vec3(.205,.073,.025)*shine31*(.28+damp31)*grit31;`;
+  }else if(id==='forest'){
+    if(name==='Bell31'){
+      vertex+=`float breeze31=sin(time14*2.25+position.x*.83+position.z*.89);
+       transformed.x+=position.y*(.14*breeze31+.047*sin(time14*4.68+position.z));
+       transformed.z+=position.y*.084*cos(.7*position.z+time14*2.42);`;
+      pixel+='diffuseColor.rgb*=.66+.54*smoothstep(.01,.26,pos14.y);';
+    }
+    if(name==='Water31')pixel+=`
+      vec2 river=pos14.xz-vec2(1.07,-11.64);
+      float ripple=noise29(river*vec2(4.,21.)-vec2(0.,time14*3.1));
+      float run31=noise29(river*vec2(7.,8.)-vec2(0.,time14*4.4));
+      float foam=pow(.5+.5*cos(length(river)*31.-time14*5.+run31*3.),6.);
+      float splash=1.-smoothstep(.67,1.64,length(river*vec2(.78,1.))+.16*run31);
+      diffuseColor.rgb=mix(vec3(.007,.086,.082),vec3(.18,.63,.72),ripple);
+      diffuseColor.rgb+=vec3(.73,1.,1.)*(splash*(.36+.41*foam)+pow(run31,9.)+.11*foam);`;
+    if(name==='Terrain_tiles'||name==='Rim31'||name==='Bell31'||name==='Bark31')pixel+=`
+      vec2 breezeUV=pos14.xz+vec2(.083*sin(time14*.8+pos14.z),.06*cos(time14+pos14.x));
+      float dapples=smoothstep(.46,.78,.63*noise29(breezeUV*1.12)+.37*noise29(breezeUV*3.21));
+      diffuseColor.rgb=diffuseColor.rgb*(.71+.92*dapples)+vec3(.164,.122,.031)*dapples;`;
+  }
+  return [vertex,pixel];
+}
+function relief31(id,name,mat,maps){
+  let key,coord,center,contrast;
+  const side='vec2(dot(pos14.xz,vec2(.81,.59)),pos14.y)';
+  if(id==='gym' && (/^Indigo mat/.test(mat.name)||name==='ReturnMat')){
+    key='rubberized_track'; coord='pos14.xz*.63';center=.574;contrast=.89;
+  }else if(name==='Kiln'||name==='Foundry31'||name==='Walls'){
+    key='red_brick_03';coord='vec2(axis31.x>axis31.z?pos14.z:pos14.x,pos14.y)*.47';center=.462;contrast=1.77;
+  }else if(id==='gym' && (mat.name==='Hide'||name==='SpeedBag'||name==='Pads')){
+    key='leather_white';coord=side+'*1.61';center=.603;contrast=1.29;
+  }else if(id==='street' && (name==='Terrain_tiles'||name==='Court_plain')){
+    key='asphalt_02';coord='pos14.xz*.23';center=.404;contrast=.97;
+  }else if(id==='forest' && name==='Terrain_tiles'){
+    key='forest_leaves_03';coord='pos14.xz*.39';center=.414;contrast=1.35;
+  }else if(id==='forest' && /^(Bark31|Tree29|Elders|Roots_tiles)$/.test(name)){
+    key='bark_brown_01';coord=name==='Bark31'?'vec2(pos14.z+pos14.y,pos14.x)*.62':side+'*vec2(.66,.32)';center=.479;contrast=1.51;
+  }else return [null,''];
+  if(!maps[key])return [null,''];
+  const floor=key==='forest_leaves_03';
+  return [maps[key],`
+    vec3 axis31=abs(cross(dFdx(pos14),dFdy(pos14)));
+    vec2 st31=${coord};
+    vec3 detail=texture2D(surface31,st31).rgb;
+    vec2 slope31=detail.rg*2.-1.;
+    float edge31=dot(slope31,vec2(.68,.49));
+    vec3 view31=normalize(cameraPosition-pos14);
+    float texture31=clamp(1.+(detail.b-${center})*${contrast}+edge31*.94,.21,2.);
+    ${floor?`
+      float mulch31=smoothstep(.28,.7,noise29(pos14.xz*.73)+.22*smoothstep(3.,10.,length(pos14.xz)));
+      diffuseColor.rgb*=mix(1.,texture31,.31+.68*mulch31);
+      diffuseColor.rgb+=vec3(.143,.068,.009)*mulch31*smoothstep(.54,.9,detail.b);`:`
+      diffuseColor.rgb*=texture31;
+      float gleam31=pow(max(0.,dot(view31,normalize(vec3(-.66,.34,.67)+vec3(slope31.x,0.,slope31.y)*.48))),21.);
+      diffuseColor.rgb+=vec3(.036,.029,.021)*gleam31*detail.b;`}
+  `];
 }

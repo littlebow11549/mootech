@@ -13,7 +13,7 @@ const ICON = {
 };
 const TIERS = ['gold', 'silver', 'bronze'], NAMES = { en: 'English', ko: '한국어', th: 'ไทย', zh: '繁體中文' };
 
-export function createMenu({ cfg, wallet, ask, viewButtons, card, go, onBalance, sound, calm, setCalm, soundSlot, play }) {
+export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm, setCalm, soundSlot, play }) {
   const $ = id => document.getElementById(id), body = $('menuBody');
   let page = null, back = 'home', notice = null, turn = 0;
   const F = { kind: 'rounds', from: '', to: '', stage: '', no: '' };
@@ -131,7 +131,7 @@ export function createMenu({ cfg, wallet, ask, viewButtons, card, go, onBalance,
   function settings() {
     const toggle = h('button', { type: 'button', className: 'mp-switch', role: 'switch', id: 'calmSwitch', on: () => { setCalm(!calm()); toggle.setAttribute('aria-checked', calm()); } }, h('i')); toggle.setAttribute('aria-checked', calm()); toggle.setAttribute('aria-label', t('settings.calm'));
     const slot = h('span', { className: 'mp-soundslot' }); soundSlot(slot);
-    return [h('div', { className: 'mp-card-box' }, h('h3', {}, t('mode.label')), viewButtons(h('div', { className: 'mp-views is-wide' }))), canChoose() && h('div', { className: 'mp-card-box' }, h('h3', {}, t('settings.language')), h('div', { className: 'mp-langs' }, locales().map(l => { const b = button(NAMES[l], () => setLocale(l), l !== getLocale()); b.setAttribute('aria-pressed', l === getLocale()); b.dataset.lang = l; b.lang = l; return b; }))),
+    return [canChoose() && h('div', { className: 'mp-card-box' }, h('h3', {}, t('settings.language')), h('div', { className: 'mp-langs' }, locales().map(l => { const b = button(NAMES[l], () => setLocale(l), l !== getLocale()); b.setAttribute('aria-pressed', l === getLocale()); b.dataset.lang = l; b.lang = l; return b; }))),
       h('div', { className: 'mp-card-box mp-setting' }, h('b', {}, t('sound.label')), slot), h('div', { className: 'mp-card-box mp-setting' }, h('b', {}, t('settings.calm')), toggle)].filter(Boolean);
   }
 

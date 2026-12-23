@@ -23,4 +23,4 @@
 - `SFX019` — `meow_palm_SFX019_wood-crack.wav`：木箱斷裂（SRC025）；0.3 秒。
 - `SFX020` — `meow_palm_SFX020_gold-chisel-1.wav`：金箱敲擊 1（SRC025）；1.2 秒。
 - `SFX021` — `meow_palm_SFX021_gold-chisel-2.wav`：金箱敲擊 2（SRC025）；2.0 秒。
-- `SFX017` — `meow_palm_SFX017_duel-green-orb.mp3`：喵亂打・巨靈鬥氣綠寶玉命中原音；0.34 秒。
+- `SFX024` — `meow_palm_SFX024_duel-green-orb.mp3`：喵亂打・巨靈鬥氣綠寶玉命中原音；0.34 秒。

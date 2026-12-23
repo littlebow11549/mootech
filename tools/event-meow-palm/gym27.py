@@ -60,7 +60,7 @@ def integrate(src,js,patch,active,strike):
       ('const sz=Math.min(34,Math.max(17,r*.43))','const sz=Math.min(37,Math.max(18,r*.51))'),
       ("c.globalCompositeOperation='screen';","c.globalCompositeOperation='source-over';"),
       ('for(let i=0;i<3;i++){\n      const a=Math.pow', 'c.globalCompositeOperation="screen";for(let i=0;i<3;i++){\n      const a=Math.pow'),
-      ('for(const {p,gold,t,size} of flashes15){','c.globalCompositeOperation="screen";for(const {p,gold,t,size} of flashes15){'))
+      ('for(const {p,gold,t,size,beam} of flashes15){','c.globalCompositeOperation="screen";for(const {p,gold,t,size,beam} of flashes15){'))
     patch('scene',
       ('if(hot)hot.value=calm()||p.t<p.contact?0:Math.exp(-13*(p.t-p.contact));',
        'if(hot)hot.value=calm()?0:hot.value*Math.exp(-13*dt);'),

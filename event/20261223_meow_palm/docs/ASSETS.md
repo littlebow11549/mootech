@@ -117,7 +117,7 @@
 | SFX019 | [meow_palm_SFX019_wood-crack.wav](../assets/sounds/meow_palm_SFX019_wood-crack.wav) | 木箱斷裂（SRC025） | 0.3 秒 | 音訊依音量配置；不得削波 · wav | `sounds.crack.files.0` |
 | SFX020 | [meow_palm_SFX020_gold-chisel-1.wav](../assets/sounds/meow_palm_SFX020_gold-chisel-1.wav) | 金箱敲擊 1（SRC025） | 1.2 秒 | 音訊依音量配置；不得削波 · wav | `sounds.chisel.files.0` |
 | SFX021 | [meow_palm_SFX021_gold-chisel-2.wav](../assets/sounds/meow_palm_SFX021_gold-chisel-2.wav) | 金箱敲擊 2（SRC025） | 2.0 秒 | 音訊依音量配置；不得削波 · wav | `sounds.chisel.files.1` |
-| SFX017 | [meow_palm_SFX017_duel-green-orb.mp3](../assets/sounds/meow_palm_SFX017_duel-green-orb.mp3) | 喵亂打・巨靈鬥氣綠寶玉命中原音 | 0.34 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.duelHit.files.0` |
+| SFX024 | [meow_palm_SFX024_duel-green-orb.mp3](../assets/sounds/meow_palm_SFX024_duel-green-orb.mp3) | 喵亂打・巨靈鬥氣綠寶玉命中原音 | 0.34 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.duelHit.files.0` |
 
 ### 視覺特效 — `assets/effects/`
 
@@ -130,6 +130,8 @@
 | VFX005 | [meow_palm_VFX005_flare.webp](../assets/effects/meow_palm_VFX005_flare.webp) | 喵亂打・金白多芒交叉爆閃，10 格 | 1210×460 | 保留 alpha · webp | `impact.flare` |
 | VFX006 | [meow_palm_VFX006_orb.webp](../assets/effects/meow_palm_VFX006_orb.webp) | 喵亂打・寶玉命中黃球炸裂金碎光，15 格 | 1800×1080 | 保留 alpha · webp | `impact.orb` |
 | VFX007 | [meow_palm_VFX007_clash.webp](../assets/effects/meow_palm_VFX007_clash.webp) | 喵亂打・橘紅三向交鋒放射爆光，23 格 | 2240×1896 | 保留 alpha · webp | `impact.clash` |
+| VFX008 | [meow_palm_VFX008_speed-lines.webp](../assets/effects/meow_palm_VFX008_speed-lines.webp) | 首頁主視覺背景的速度線，13 格直排，1.08 秒循環 | 640×4680 | 保留 alpha · webp | `speed.lines` |
+| VFX009 | [meow_palm_VFX009_speed-mask.webp](../assets/effects/meow_palm_VFX009_speed-mask.webp) | 首頁速度線的遮罩，只留藍色背景、避開喵大師與木箱 | 512×520 | 保留 alpha · webp | `speed.mask` |
 
 ### 3D 物件與貼圖 — `assets/3d/`
 
@@ -144,6 +146,12 @@
 | 3D007 | [meow_palm_3D007_paw-l.glb](../assets/3d/models/meow_palm_3D007_paw-l.glb) | 第一人稱左掌（SRC003 原檔） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.pawL` |
 | 3D008 | [meow_palm_3D008_paw-r.glb](../assets/3d/models/meow_palm_3D008_paw-r.glb) | 第一人稱右掌（SRC003 原檔） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.pawR` |
 | 3D009 | [meow_palm_3D009_miao-v7.glb](../assets/3d/models/meow_palm_3D009_miao-v7.glb) | 第三人稱喵喵（SRC020 V7 候選，走跑與踢腿由程式擺姿勢） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `fighter.glb` |
+| 3D010 | [meow_palm_3D010_asphalt-02.jpg](../assets/3d/textures/meow_palm_3D010_asphalt-02.jpg) | 街頭球場瀝青近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.asphalt_02` |
+| 3D011 | [meow_palm_3D011_bark-brown-01.jpg](../assets/3d/textures/meow_palm_3D011_bark-brown-01.jpg) | 森林樹皮近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.bark_brown_01` |
+| 3D012 | [meow_palm_3D012_forest-leaves-03.jpg](../assets/3d/textures/meow_palm_3D012_forest-leaves-03.jpg) | 森林落葉近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.forest_leaves_03` |
+| 3D013 | [meow_palm_3D013_leather-white.jpg](../assets/3d/textures/meow_palm_3D013_leather-white.jpg) | 練武場皮革近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.leather_white` |
+| 3D014 | [meow_palm_3D014_red-brick-03.jpg](../assets/3d/textures/meow_palm_3D014_red-brick-03.jpg) | 練武場與街頭磚牆近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.red_brick_03` |
+| 3D015 | [meow_palm_3D015_rubberized-track.jpg](../assets/3d/textures/meow_palm_3D015_rubberized-track.jpg) | 練武場地墊近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.rubberized_track` |
 
 ## 程式生成的動態／3D 物件
 
@@ -189,7 +197,9 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC027_gym](../source/3d/meow_palm_SRC027_gym) | SRC027 練武場雙掌毛流、木箱與金箱材質、命中碎片、實戰錄影及試玩包 | 14 |
 | 視覺特效 | [source/effects/meow_palm_SRC028_fps](../source/effects/meow_palm_SRC028_fps) | SRC028 金色喵亂打重畫稿、免 MP 單發與 50 MP 橫掃、實機截圖與有聲試玩包 | 6 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC029_light](../source/3d/meow_palm_SRC029_light) | SRC029 三場光影、風與流水、金箱、機台倒數與操作介面、有聲場景及試玩包 | 28 |
-| 視覺特效 | [source/effects/meow_palm_SRC030_contact](../source/effects/meow_palm_SRC030_contact) | SRC030 五份喵亂打 GIF 原稿、轉檔工具、喵掌波深度與濾色測試、有聲實戰及試玩包 | 14 |
+| 視覺特效 | [source/effects/meow_palm_SRC030_contact](../source/effects/meow_palm_SRC030_contact) | SRC030 五份喵亂打 GIF 原稿、轉檔工具、喵掌波深度與濾色測試、有聲實戰及試玩包、試接圖集與原音 | 20 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC031_courts](../source/3d/meow_palm_SRC031_courts) | SRC031 三場環境精修、六組材質、喵掌波擴散與命中分色、返回與加幣按鈕、試玩包 | 22 |
+| 視覺特效 | [source/effects/meow_palm_SRC032_speed-lines](../source/effects/meow_palm_SRC032_speed-lines) | SRC032 首頁主視覺速度線原稿（使用者提供的 13 格 GIF） | 1 |
 
 ## 製作／替換驗收
 

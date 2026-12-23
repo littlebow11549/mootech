@@ -111,7 +111,6 @@ const TEXT = {
   "settings.title": { en: "Settings", ko: "설정", th: "ตั้งค่า", zh: "設定" },
   "settings.language": { en: "Language", ko: "언어", th: "ภาษา", zh: "語言" },
   "settings.calm": { en: "Reduce motion", ko: "움직임 줄이기", th: "ลดการเคลื่อนไหว", zh: "減少動態" },
-  "mode.label": { en: "View", ko: "시점", th: "มุมมอง", zh: "視角" },
   "mode.first": { en: "1st person", ko: "1인칭", th: "บุคคลที่ 1", zh: "第一人稱" },
   "mode.third": { en: "3rd person", ko: "3인칭", th: "บุคคลที่ 3", zh: "第三人稱" },
   "select.title": { en: "SELECT STAGE", ko: "스테이지 선택", th: "เลือกด่าน", zh: "選擇場景" },

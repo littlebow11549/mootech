@@ -9,6 +9,8 @@ const check = (name, ok, note = '') => { results.push(ok); console.log(ok ? 'PAS
   async function page(o = {}) {
     const c = await b.newContext({ viewport: { width: o.w || 390, height: o.h || 844 }, hasTouch: !!o.touch, isMobile: !!o.touch, reducedMotion: o.reduced ? 'reduce' : 'no-preference' });
     if (o.lang === 'zh') await c.addInitScript(() => sessionStorage.setItem('event-zh-preview', '1')); if (o.init) await c.addInitScript(o.init);
+    // A captured pointer sends every click to the game picture, so only the mouse group lets it be captured.
+    if (!o.lock) await c.addInitScript(() => { Element.prototype.requestPointerLock = () => Promise.reject(new Error('refused')); });
     const p = await c.newPage(); p.on('pageerror', e => errors.push(e.message)); await p.route('**/js/config.js', async r => { const res = await r.fetch(), text = await res.text(), fixed = text.replace('  draw: { odds:', "  draw: { testSequence: ['empty', 'bronze', 'silver', 'gold'], odds:"); if (fixed === text) throw Error('draw config moved'); await r.fulfill({ response: res, body: o.config ? o.config(fixed) : fixed }); }); if (o.route) await o.route(p);
     if (o.embed) { await p.route('**/embed.html', r => r.fulfill({ contentType: 'text/html', body: `<html lang="${o.lang || 'en'}"><body style="margin:0"><iframe id="f" src="${PAGE}?dev=1&shop=page&coins=5" style="width:100%;height:${o.embed}px;border:0"></iframe></body></html>` })); await p.goto(base + '/embed.html'); }
     else await p.goto(`${base}${PAGE}?dev=1&shop=page&coins=${o.coins ?? 5}${process.env.TRIAL && o.trial !== false ? '&trial=' + process.env.TRIAL : ''}${o.lang && o.lang !== 'zh' ? '&lang=' + o.lang : ''}`);
@@ -212,9 +214,8 @@ const check = (name, ok, note = '') => { results.push(ok); console.log(ok ? 'PAS
     // Mouse as on a desktop page: captured or refused, and the view switched in the middle of a round.
     async mouse() {
       for (const lock of [true, false]) {
-        const { p, f, c } = await page({ coins: 3, lang: 'en' }), n = lock ? 'captured' : 'not captured', turned = a => ((a + 540) % 360) - 180;
+        const { p, f, c } = await page({ coins: 3, lang: 'en', lock }), n = lock ? 'captured' : 'not captured', turned = a => ((a + 540) % 360) - 180;
         const at = () => f.evaluate(() => { const s = document.getElementById('cross').style; return { yaw: MeowPalm.view.yaw, pitch: MeowPalm.turner.pitch, x: parseFloat(s.left), y: parseFloat(s.top), held: !!document.pointerLockElement }; }), shots = () => f.evaluate(() => MeowPalm.heard.filter(h => h.name === 'wave').length);
-        if (!lock) await f.evaluate(() => { Element.prototype.requestPointerLock = () => Promise.reject(new Error('refused')); });
         const box = await f.locator('#stage').boundingBox(), go = (x, y) => p.mouse.move(box.x + box.width * x, box.y + box.height * y, { steps: 4 }), shot = k => p.screenshot({ path: path.join(out, `mouse_${lock ? 'held' : 'free'}_${k}.png`) });
         await f.click('#coin'); await f.waitForFunction(() => MeowPalm.screen === 'select', null, { timeout: 15000 }); check(`${n}: no Explore or view buttons on the stage screen`, await f.locator('#tour, #views').count() === 0); await shot('select'); await f.evaluate(() => { MeowPalm.cfg.round.seconds = 400; });
         await f.click('#start'); await f.waitForFunction(() => MeowPalm.screen === 'ready', null, { timeout: 60000 }); await shot('ready'); await f.waitForFunction(() => MeowPalm.screen === 'play', null, { timeout: 60000 }); 

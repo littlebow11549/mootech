@@ -27,9 +27,6 @@ if (trial) { if (trial.names) rename('title', trial.names); if (trial.rewards &&
 
 // First or third person: a choice kept for the next visit, used by the next stage entered.
 const VIEW = 'meow-palm:view', views = cfg.views.list; let seen = views.includes(store.getItem(VIEW)) ? store.getItem(VIEW) : cfg.views.start;
-function viewButtons(host) {
-  host.replaceChildren(...views.map(v => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mp-viewpick'; b.dataset.view = v; b.textContent = t('mode.' + v); b.setAttribute('aria-pressed', v === seen); b.addEventListener('click', () => { if (starting) return; seen = v; store.setItem(VIEW, v); for (const o of document.querySelectorAll('.mp-viewpick')) o.setAttribute('aria-pressed', o.dataset.view === seen); }); return b; })); return host;
-}
 
 const ledger = createLedger(store, cfg), sim = {};
 if (dev && query.has('coins')) ledger.resetForTest(Math.max(0, parseInt(query.get('coins'), 10) || 0));
@@ -94,7 +91,7 @@ const shots = {};
 function card(id) { const box = document.createElement('div'), c = document.createElement('canvas'); c.width = 680; c.height = 440; c.dataset.stage = id; box.className = 'mp-pic'; box.dataset.art = 'card-' + id; box.append(c); return box; }
 card.paint = () => document.querySelectorAll('.mp-pic canvas').forEach(c => { const from = shots[c.dataset.stage]; if (from && !c.dataset.done) { c.getContext('2d').drawImage(from, 0, 0, c.width, c.height); c.dataset.done = '1'; } });
 const menu = createMenu({
-  cfg, wallet, ask, viewButtons, card, go, calm, onBalance: balances, soundSlot: soundTo, play: name => audio.play(name),
+  cfg, wallet, ask, card, go, calm, onBalance: balances, soundSlot: soundTo, play: name => audio.play(name),
   setCalm(on) { chosen = on ? '1' : '0'; try { store.setItem(CALM, chosen); } catch (e) { /* this visit only */ } showCalm(); }
 });
 // The vault returns to wherever it was opened: the draw, the shop, or one of the two machine screens.
@@ -352,6 +349,14 @@ function skillButtons() {
     b.addEventListener('click', e => { if (!k.basic || !e.detail) cast(k.id); $('view').focus({ preventScroll: true }); }); return b;
   }));
 }
+// Both pictures or nothing: without the mask the lines would cross the cat.
+async function speedLines() {
+  const el = $('speed');
+  try {
+    await Promise.all(['lines', 'mask'].map(async k => { const img = new Image(); img.src = cfg.speed[k]; await img.decode(); el.style.setProperty('--speed-' + k, `url("${img.src}")`); }));
+    el.hidden = false;
+  } catch (e) { console.warn('Meow Palm: speed lines failed', e); }
+}
 // The frames of the stage being played; until they are in, or without them, the plain ones show.
 async function dress() {
   const id = cfg.stages[stageAt].id, [top, bottom, gold] = await Promise.all([art.picture('rail-top-' + id), art.picture('rail-bottom-' + id), art.picture('skill-flurry')]), el = $('hud');
@@ -452,7 +457,7 @@ if (dev) window.MeowPalm = {
   manual(on) { manual = on; }, seed(n) { seed = n; }, step(dt) { step(dt); view.render(); }, hitAt, fire, get seen() { return seen; }, set seen(v) { seen = v; }, cast, choose
 };
 
-apply(); toCoin(); const pictures = art.refresh();
+apply(); toCoin(); const pictures = art.refresh(); pictures.then(() => art.has('keyart') && speedLines());
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
   view = await createScene(canvas, cfg, { calm, onJab: heavy => audio.play('duelHit', { gain: heavy ? 1.18 : 1 }) });

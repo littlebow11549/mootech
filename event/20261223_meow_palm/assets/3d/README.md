@@ -11,3 +11,9 @@
 - `3D007` — `meow_palm_3D007_paw-l.glb`：第一人稱左掌（SRC003 原檔）；依原交付規格。
 - `3D008` — `meow_palm_3D008_paw-r.glb`：第一人稱右掌（SRC003 原檔）；依原交付規格。
 - `3D009` — `meow_palm_3D009_miao-v7.glb`：第三人稱喵喵（SRC020 V7 候選，走跑與踢腿由程式擺姿勢）；依原交付規格。
+- `3D010` — `meow_palm_3D010_asphalt-02.jpg`：街頭球場瀝青近看細節（RG 法線、B 明暗），Poly Haven CC0；1024×1024。
+- `3D011` — `meow_palm_3D011_bark-brown-01.jpg`：森林樹皮近看細節（RG 法線、B 明暗），Poly Haven CC0；1024×1024。
+- `3D012` — `meow_palm_3D012_forest-leaves-03.jpg`：森林落葉近看細節（RG 法線、B 明暗），Poly Haven CC0；1024×1024。
+- `3D013` — `meow_palm_3D013_leather-white.jpg`：練武場皮革近看細節（RG 法線、B 明暗），Poly Haven CC0；1024×1024。
+- `3D014` — `meow_palm_3D014_red-brick-03.jpg`：練武場與街頭磚牆近看細節（RG 法線、B 明暗），Poly Haven CC0；1024×1024。
+- `3D015` — `meow_palm_3D015_rubberized-track.jpg`：練武場地墊近看細節（RG 法線、B 明暗），Poly Haven CC0；1024×1024。

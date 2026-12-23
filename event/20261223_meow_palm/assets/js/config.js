@@ -82,6 +82,17 @@ export const CONFIG = {
   ],
   // Shared models, same rule: null keeps the greybox. Origins are listed in docs/STAGE_CONTRACT.md.
   // Hit pictures for impact.js: { star, arc }, nine tiles each. Null keeps the plain shards.
+  // Moving lines behind the key visual on the home screen; the mask leaves out the cat and the crate of that picture.
+  speed: { lines: 'assets/effects/meow_palm_VFX008_speed-lines.webp', mask: 'assets/effects/meow_palm_VFX009_speed-mask.webp' },
+  // Close-up surface maps of the stages, by the names ambience.js uses. One left out keeps the plain material.
+  surfaces: {
+    asphalt_02: 'assets/3d/textures/meow_palm_3D010_asphalt-02.jpg',
+    bark_brown_01: 'assets/3d/textures/meow_palm_3D011_bark-brown-01.jpg',
+    forest_leaves_03: 'assets/3d/textures/meow_palm_3D012_forest-leaves-03.jpg',
+    leather_white: 'assets/3d/textures/meow_palm_3D013_leather-white.jpg',
+    red_brick_03: 'assets/3d/textures/meow_palm_3D014_red-brick-03.jpg',
+    rubberized_track: 'assets/3d/textures/meow_palm_3D015_rubberized-track.jpg'
+  },
   impact: {
     star: 'assets/effects/meow_palm_VFX001_hit-star.webp',
     arc: 'assets/effects/meow_palm_VFX002_center-arc.webp',
@@ -201,7 +212,7 @@ export const CONFIG = {
     crack: { files: ['assets/sounds/meow_palm_SFX019_wood-crack.wav'], gain: 0.51 },
     chisel: { files: ['assets/sounds/meow_palm_SFX020_gold-chisel-1.wav', 'assets/sounds/meow_palm_SFX021_gold-chisel-2.wav'], gain: 0.31 },
     beam: { files: ['assets/sounds/meow_palm_SFX011_meow-beam.mp3'], gain: 0.6 },
-    duelHit: { files: ['assets/sounds/meow_palm_SFX017_duel-green-orb.mp3'], gain: .55 },
+    duelHit: { files: ['assets/sounds/meow_palm_SFX024_duel-green-orb.mp3'], gain: .55 },
     flurry: { files: ['assets/sounds/meow_palm_SFX012_flurry-open.mp3'], gain: 0.7 },
     last: { files: ['assets/sounds/meow_palm_SFX013_last-ten.mp3'], gain: 0.55 },
     end: { files: ['assets/sounds/meow_palm_SFX014_round-end.mp3'], gain: 0.7 },
