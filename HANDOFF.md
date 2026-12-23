@@ -2,6 +2,10 @@
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
+## 喵來神掌第 13 批｜紋章收藏與兌換
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC016。見[試接、回執與有聲錄影](event/20261223_meow_palm/docs/ART_13.md)。獎品與門檻為展示設定，正式端仍由 Claude 接線。
+
 ## 喵來神掌第 12 批｜結算與抽寶
 
 ④ Codex 在 art/meow-palm-archive-06 歸檔 SRC015，含 Blender 箱體、17 格輸出、四語試接與有聲影片。見[第 12 批](event/20261223_meow_palm/docs/ART_12.md)。抽寶為既有測試序列，未改正式遊戲。

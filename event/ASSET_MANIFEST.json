@@ -7243,6 +7243,13 @@
       "path": "source/effects/meow_palm_SRC015_reveal",
       "purpose": "結算、鉸鏈寶箱與三階紋章揭曉原稿、隔離試接與動態驗證",
       "files": 42
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "effects",
+      "path": "source/effects/meow_palm_SRC016_vault",
+      "purpose": "紋章收藏、累積換獎與 CREDIT 轉換原稿、隔離試接及有聲驗證",
+      "files": 21
     }
   ],
   "cleanup": {
