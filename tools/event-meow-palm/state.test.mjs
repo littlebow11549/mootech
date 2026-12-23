@@ -132,7 +132,10 @@ test('walking: skills aim from where the player stands and looks', () => {
 });
 test('looking: all round and tilt only where allowed', () => {
   const t = createTurner(cfg.drag, () => true); const drag = (x, y) => { t.down(1, 0, 0, 0, 390, true); t.move(1, 10, 0, 10); t.move(1, x, y, 20); t.up(1, 30); t.step(1); };
-  drag(-900, 300); assert.ok(Math.abs(t.angle - cfg.drag.limit) < 1e-9 && t.pitch === 0); t.range(Infinity, cfg.walk.pitch); t.set(0); drag(-3000, 100); assert.ok(t.angle > 2 * Math.PI && t.pitch < cfg.walk.pitch.start); drag(-20, 9000); assert.equal(t.pitch, -43); t.range(); t.set(0); drag(-900, 0); assert.ok(t.angle <= cfg.drag.limit && t.pitch === 0);
+  drag(900, 300); assert.ok(Math.abs(t.angle - cfg.drag.limit) < 1e-9 && t.pitch === 0); t.range(Infinity, cfg.walk.pitch); t.set(0); drag(3000, 100); assert.ok(t.angle > 2 * Math.PI && t.pitch < cfg.walk.pitch.start); drag(20, 9000); assert.equal(t.pitch, -43); t.range(); t.set(0); drag(900, 0); assert.ok(t.angle > 0 && t.angle <= cfg.drag.limit && t.pitch === 0);
+});
+test('looking: a captured mouse moves the aim at once, right is right and up is up', () => {
+  const t = createTurner(cfg.drag); t.range(Infinity, cfg.walk.pitch); t.look(0.3, 0.1); assert.ok(Math.abs(t.angle - 0.3) < 1e-9 && t.pitch > cfg.walk.pitch.start); t.look(-0.5, -9); assert.ok(t.angle < 0 && t.pitch === cfg.walk.pitch.min);
 });
 test('last second: contact inside 60s counts, later contact does not', () => {
   for (const [at, want] of [[59.85, 1], [59.95, 0]]) { const r = createRound(quiet); r.tick(at); put(r, 1, 'wood'); r.strike(1); r.tick(0.05); r.tick(5); assert.ok(r.over); assert.equal(r.score, want); }

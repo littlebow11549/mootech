@@ -16,9 +16,12 @@ export const CONFIG = {
     { id: 'beam', cost: 0, freeze: 1.3, impact: 0.3, sweep: 0.7, clock: 'run' },
     { id: 'flurry', cost: 100, freeze: 2.0, impact: 0.35, sweep: 1.3 }
   ],
-  // Horizontal drag, same numbers as event/20261222_porters_surprise: radians per canvas width,
-  // follow rates per second, release coast and per-pointer drag thresholds.
-  drag: { radPerWidth: 2, limit: 0.92, followDrag: 76, followFree: 25, velocityMs: 34, velocityMax: 4, coast: 0.052, coastDecayMs: 38, touchPx: 4, mousePx: 8, keyStep: 0.09 },
+  // Finger drag: the view goes where the finger goes. radians per canvas width, follow rates per second, release coast
+  // (0: the view stops with the finger) and per-pointer drag thresholds.
+  drag: { radPerWidth: 2, limit: 0.92, followDrag: 76, followFree: 25, velocityMs: 34, velocityMax: 4, coast: 0, coastDecayMs: 38, touchPx: 4, mousePx: 8, keyStep: 0.09 },
+  // Mouse, captured by the page: radians of view per px moved; `jump` drops the false leaps some browsers report.
+  // Where it cannot be captured the crosshair rides on the cursor, and within `edge` of a side the view turns up to `rate` radians a second.
+  mouse: { radPerPx: 0.0024, jump: 260, edge: 0.24, rate: 2.6 },
   // Metres, Y up, camera looks down -Z at yaw 0; positive yaw turns right. Pitch changes only on a stage that can be walked.
   camera: { lower: 0.154, height: 1.55, pitch: -12, fov: 88, near: 0.2, far: 160 },
   // Pixels of the 3D picture per CSS px. A device that averages over `slow` ms a frame for `frames` frames drops one step, down to `min`.
@@ -31,7 +34,7 @@ export const CONFIG = {
   // Two ways to see the same round: 'first' through the cat's eyes, 'third' from behind it. Rules, reach and crosshair are shared.
   // third, in metres: how far behind, to the right of and above the ground the camera sits; `edge` is how far it may
   // go past the crates' limits, `wall` is kept from scenery, `low` from the floor; `lift` raises it when there is no room behind.
-  views: { list: ['first', 'third'], start: 'first', third: { back: 3.0, side: 0.45, height: 1.5, edge: 0.2, wall: 0.25, low: 0.35, lift: 0.9 } },
+  views: { list: ['first', 'third'], start: 'first', third: { back: 5.2, side: 0.6, height: 1.85, edge: 1.6, wall: 0.25, low: 0.35, lift: 0.9 } },
   // The cat in the third-person view. hit: second of the palm clip in which it lands; lead: how much of the clip runs before that; stride: radians a metre.
   fighter: {
     glb: 'assets/3d/models/meow_palm_3D009_miao-v7.glb', scale: 1.15, hit: 17 / 30, lead: 0.2, aimHold: 0.55, stride: 4.2,

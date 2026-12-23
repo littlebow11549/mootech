@@ -1,5 +1,5 @@
-// Horizontal drag turns, a tap strikes; one gesture is never both. Where the stage allows it, vertical drag tilts the view.
-// Port of the garden drag in event/20261222_mystery_box, kept free of DOM lookups for testing.
+// Drag to the right looks right, a tap strikes; one gesture is never both. Where the stage allows it, vertical drag tilts the view.
+// Free of DOM lookups for testing.
 export function createTurner(d, calm = () => false) {
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const s = { angle: 0, goal: 0, pitch: 0, limit: d.limit }; let g = null, tilt = null;
@@ -13,7 +13,7 @@ export function createTurner(d, calm = () => false) {
       if (!g || g.id !== id) return;
       if (!g.drag) { if (Math.hypot(x - g.x, y - g.y) < g.px) return; g.drag = true; s.goal = s.angle; }
       // Steps between neighbouring events keep the finger anchored after reversing at a turn limit.
-      const delta = (g.last - x) * d.radPerWidth / g.width, ms = Math.max(4, at - g.at);
+      const delta = (x - g.last) * d.radPerWidth / g.width, ms = Math.max(4, at - g.at);
       g.v += (clamp(delta * 1000 / ms, -d.velocityMax, d.velocityMax) - g.v) * (1 - Math.exp(-ms / d.velocityMs));
       if (tilt) s.tiltBy((g.lastY - y) * tilt.perWidth / g.width); g.last = x; g.lastY = y; g.at = at; s.goal = clamp(s.goal + delta, -s.limit, s.limit);
     },
@@ -25,6 +25,8 @@ export function createTurner(d, calm = () => false) {
       return !was.drag;
     },
     cancel() { if (g && g.drag) s.goal = s.angle; g = null; },
+    // A captured mouse: no smoothing, so the aim is where the hand is. Radians, right and up positive.
+    look(right, up) { s.goal = s.angle = clamp(s.angle + right, -s.limit, s.limit); if (tilt) s.tiltBy(up * 180 / Math.PI); },
     nudge(rad) { s.goal = clamp(s.goal + rad, -s.limit, s.limit); },
     set(rad) { s.goal = s.angle = clamp(rad, -s.limit, s.limit); },
     step(dt) {

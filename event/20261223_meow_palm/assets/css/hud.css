@@ -83,3 +83,14 @@ body #hud[data-court] #hudTop .mp-face{clip-path:ellipse(8.35% 46.9% at 9.1% 50%
 #hud[data-court] #skills button[data-skill="beam"] small {left:43.5%}
 /* Labels follow the language; only the counters use the Latin face. */
 #hud[data-court] #hudTop .mp-score small{font-family:var(--ev-font-display)}
+
+/* The dials and the pause key are drawn into the frames, so a copy cut out of the same picture lies over each and wobbles under the mouse. */
+#hud[data-court]{--deck:min(38cqw,23dvh);--bar:min(17.8cqw,10dvh)}
+#hud[data-court] #skills button::before{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;clip-path:ellipse(41% 40% at 50% 43%);background:var(--rail-bottom) calc(-5.75cqw - var(--i,0)*30cqw) calc(var(--deck)*-.012)/100cqw calc(var(--deck)*1.002) no-repeat}
+#hud[data-court] #skills button:nth-child(2){--i:1}
+#hud[data-court] #skills button:nth-child(3)::before{inset:7.4% auto auto 9.2%;width:20.05cqw;height:calc(var(--deck)*.53);clip-path:none;border-radius:50%;transform-origin:50% 96%;background:#100702 var(--rail-flurry) 50% 12%/108% 108% no-repeat}
+#hud[data-court] #btnPause::before{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;background:var(--rail-top) right 0 top calc(var(--bar)*-.06)/100cqw calc(var(--bar)*1.004) no-repeat}
+@media (hover:hover) and (pointer:fine){
+  body:not(.is-calm) #hud[data-court] :is(#skills button,#btnPause):enabled:hover{animation:none}
+  body:not(.is-calm) #hud[data-court] :is(#skills button,#btnPause):enabled:hover::before{opacity:1;animation:mp-jelly .55s ease-out both}
+}

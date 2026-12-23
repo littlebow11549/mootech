@@ -282,7 +282,12 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   // The nearest surface wins, so scenery in front of a crate stops the palm.
   const open = l => l && l.leaving < 0 && !l.target.claimed;
   // The crate under the crosshair, or the nearest one within `assist` pixels of it that nothing stands in front of. Height is forgiven more than direction.
-  function aim(x, y, assist) {
+  // `short`: metres missing to a crate that is farther than `range` from the player.
+  function aim(x, y, assist, range = Infinity) {
+    const p = nearest(x, y, assist); if (!p.id) return p;
+    const at = live.get(p.id).g.position, over = Math.hypot(at.x - here.x, at.z - here.z) - range; return over > 0 ? { ...p, short: over } : p;
+  }
+  function nearest(x, y, assist) {
     const p = pick(x, y); if (p.id) return p; const wall = p.blocked ? p.point.distanceTo(camera.position) : Infinity; let best = null, least = assist;
     for (const l of live.values()) {
       if (!open(l) || !l.g.visible) continue; const far = l.g.position.distanceTo(camera.position); if (far > wall + 0.6 || (third && far < back)) continue;

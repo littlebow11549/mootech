@@ -68,9 +68,9 @@ input, select { font: inherit; color: inherit; }
 .mp-cross[data-on=box] { border-color: var(--ev-color-gold); scale: 1.25; } .mp-cross[data-on=box]::after { background: var(--ev-color-gold); } .mp-cross[data-on=rat] { border-color: var(--ev-color-main); }
 .mp-views { position: absolute; left: 5%; bottom: 26px; width: 25%; display: grid; gap: 6px; } .mp-views.is-wide { position: static; width: auto; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 .mp-viewpick { min-height: 44px; padding: 4px 2px; border: 2px solid var(--ev-line-tour); border-radius: 12px; background: var(--ev-fill-tour); color: var(--ev-color-tour); font-size: 14px; font-weight: 700; line-height: 1.2; cursor: pointer; } .mp-viewpick[aria-pressed=true] { border-color: var(--ev-color-gold); background: var(--ev-color-gold); color: var(--ev-color-ink); }
-[data-screen=tour] .mp-stick { bottom: 9%; }
-.mp-tour, .mp-tourback { min-height: 44px; padding: 6px 10px; border: 1px solid var(--ev-line-tour); border-radius: 12px; background: var(--ev-fill-tour); box-shadow: 0 2px 4px #0008; color: var(--ev-color-tour); font-size: 14px; font-weight: 700; line-height: 1.2; cursor: pointer; }
-.mp-tour { position: absolute; right: 5%; bottom: 26px; max-width: 25%; } .mp-tour:disabled { filter: saturate(.4) brightness(.75); }
+.mp-tourback { min-height: 44px; padding: 6px 10px; border: 1px solid var(--ev-line-tour); border-radius: 12px; background: var(--ev-fill-tour); box-shadow: 0 2px 4px #0008; color: var(--ev-color-tour); font-size: 14px; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.mp-tourback.mp-viewkey { left: auto; top: auto; right: 5%; bottom: calc(172px + env(safe-area-inset-bottom, 0px)); min-width: 82px; }
+body:is([data-screen=play], [data-screen=ready]) .mp-view { cursor: none; outline: 0; }
 .mp-tourback { position: absolute; left: 18px; top: calc(22px + env(safe-area-inset-top, 0px)); }
 
 /* --- cabinet screens: gold-on-navy, after the archived arcade style sheet */
@@ -308,6 +308,7 @@ body .mp-soundslot #btnSound { width: 44px; height: 44px; flex-basis: 44px; curs
 .mp-hexcount { font: italic 900 88px/1 var(--ev-font-display); color: var(--ev-color-count); text-shadow: 0 4px 0 var(--ev-rim-deep), 0 6px 10px #000; animation: mp-count .35s ease-out; }
 @keyframes mp-count { from { transform: scale(1.7); opacity: 0; } }
 .mp-gate [hidden] { display: none; }
+.mp-gatekeys, .mp-keys { white-space: pre-line; } .mp-gatekeys { position: absolute; left: 50%; bottom: calc(196px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; width: max-content; max-width: 88%; padding: 10px 16px; border: 1px solid var(--ev-line-tour); border-radius: 12px; background: var(--ev-fill-tour); color: var(--ev-color-tour); font-size: 15px; font-weight: 700; line-height: 1.6; text-align: center; }
 .is-calm .mp-hexcount { animation: none; } .is-calm .mp-hexbar i { transition: none; }
 
 /* --- cabinet pictures: arched sign, slanted deck and a button face that sits above its base */
@@ -317,3 +318,11 @@ body .mp-soundslot #btnSound { width: 44px; height: 44px; flex-basis: 44px; curs
 .mp-start { padding-bottom: 24px; } .mp-start b { font-size: 32px; } .mp-start small { font-size: 15px; }
 @media (max-height: 800px) { .mp-start { padding-bottom: 18px; } .mp-start b { font-size: 24px; } }
 @media (max-height: 740px) { .mp-marquee h2 { padding-top: 8px; font-size: 23px; } .mp-deck { padding-top: 10px; } .mp-start { padding-bottom: 22px; } .mp-start b { font-size: 18px; line-height: 1; } .mp-start small { font-size: 12px; } }
+
+/* --- jelly under the mouse: squash, stretch, settle a little larger. The navigation keeps its tiles and moves what is in them. */
+@keyframes mp-jelly { 0% { scale: 1; } 24% { scale: calc(1 + var(--jelly) * 1.7) calc(1 - var(--jelly) * 1.2); } 46% { scale: calc(1 - var(--jelly) * .5) calc(1 + var(--jelly) * 1.6); } 66% { scale: calc(1 + var(--jelly) * 1.3) calc(1 + var(--jelly) * .3); } 84% { scale: calc(1 + var(--jelly) * .7) calc(1 + var(--jelly) * 1.1); } 100% { scale: calc(1 + var(--jelly)); } }
+@media (hover: hover) and (pointer: fine) {
+  .mp-stage { --jelly: .08; } .mp-stage :is(.mp-main, .mp-offer, .mp-tierpick, .mp-row, .mp-soundrow, .mp-slot, .mp-reset, select, input, .mp-recordsfoot button) { --jelly: .035; }
+  body:not(.is-calm) .mp-stage :is(button:enabled:not(.mp-nav button):hover, .mp-nav button:enabled:hover > *, .mp-soundrow:hover, select:hover, input:hover) { animation: mp-jelly .55s ease-out both; }
+  body:not(.is-calm) .mp-stage button:enabled:hover { z-index: 1; }
+}

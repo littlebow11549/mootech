@@ -43,10 +43,10 @@ const notes = { coinNotice: ['coin.hint'], selectNotice: ['select.hint'], result
 function say(id, key, vars) { notes[id] = key ? [key, vars] : null; $(id).textContent = key ? t(key, vars) : ''; }
 const soundTo = slot => { if (!slot.contains(soundKey)) slot.append(soundKey); }, soundKey = $('btnSound');
 function show(name) {
-  if (name !== 'paused') audio.score(['play', 'tour', 'ready'].includes(name) ? cfg.stages[stageAt].id : 'menu');
+  if (name !== 'paused') audio.score(['play', 'ready'].includes(name) ? cfg.stages[stageAt].id : 'menu');
   // A stick already held during the countdown keeps its hold when the clock starts.
   if (!(screen === 'ready' && name === 'play')) { walker.stop(); stick.release(); } screen = name; document.body.dataset.screen = name; $('gate').hidden = name !== 'load' && name !== 'ready';
-  $('tourBack').hidden = name !== 'tour'; $('stick').hidden = !walker.area || !['tour', 'ready', 'play'].includes(name);
+  $('stick').hidden = $('viewKey').hidden = !walker.area || !['ready', 'play'].includes(name); if (!['ready', 'play'].includes(name)) mouse.release();
   $('nav').hidden = !['coin', 'select', 'menu'].includes(name); $('menuScreen').hidden = name !== 'menu'; if (name !== 'menu') { menu.close(); menu.tabs('home'); }
   $('coinScreen').hidden = name !== 'coin'; $('selectScreen').hidden = name !== 'select';
   $('paused').hidden = name !== 'paused'; $('result').hidden = name !== 'result'; $('draw').hidden = name !== 'draw'; $('vault').hidden = name !== 'vault';
@@ -82,7 +82,7 @@ function balances() {
     w.coins.setAttribute('aria-label', `${t('wallet.coins')} ${s.coins}`); w.plus.setAttribute('aria-label', t('wallet.add')); w.credit.setAttribute('aria-label', `${t('wallet.credit')}: ${s.credit}`);
   }
   const n = s.credit; $('slotText').textContent = t(n ? 'select.title' : 'coin.insert'); $('slot').disabled = failed || (!n && s.coins < 1);
-  $('coin').disabled = failed || s.coins < 1; $('start').disabled = $('tour').disabled = failed || !view || starting; $('hubBack').hidden = !fromHub;
+  $('coin').disabled = failed || s.coins < 1; $('start').disabled = failed || !view || starting; $('hubBack').hidden = !fromHub;
 }
 const coinHint = () => say('coinNotice', failed ? 'view.failed' : wallet.state.credit > 0 ? 'coin.ready' : wallet.state.coins > 0 ? 'coin.hint' : fromHub ? 'coin.emptyHub' : 'coin.empty', { n: wallet.state.credit });
 function toCoin() { show('coin'); $('coin').classList.remove('is-in'); coinHint(); balances(); }
@@ -144,7 +144,7 @@ cfg.stages.forEach((s, i) => {
 });
 function place(animate = true, offset = 0) {
   const track = $('track'); track.classList.toggle('is-drag', !animate); track.style.transform = `translateX(calc(${-stageAt * 100}% + ${offset}px))`;
-  $('stageName').textContent = t('stage.' + cfg.stages[stageAt].id); $('tour').hidden = !cfg.stages[stageAt].walk;
+  $('stageName').textContent = t('stage.' + cfg.stages[stageAt].id);
   [...$('thumbs').children].forEach((b, i) => { b.setAttribute('aria-pressed', i === stageAt); b.lastChild.textContent = t('stage.' + cfg.stages[i].id); });
 }
 function choose(i) { if (starting) return; stageAt = (i + N) % N; place(); }
@@ -171,10 +171,42 @@ $('prev').addEventListener('click', () => choose(stageAt - 1)); $('next').addEve
 function enterStage(id) {
   const area = cfg.stages.find(s => s.id === id).walk; view.useStage(id); dress(); view.setThird(seen === 'third', area); walker.enter(area); turner.range(area ? Infinity : undefined, area ? cfg.walk.pitch : null); turner.set(0); view.stand(0, 0, area ? turner.pitch : null);
 }
+// Switches the view in the middle of a round. The cat is one more download, made once; the first person stays until it is in.
+let swapping = false;
+async function swapView() {
+  if (!['play', 'ready'].includes(screen) || !walker.area || swapping || round.freeze > 0) return; const to = seen === 'third' ? 'first' : 'third'; swapping = true;
+  try { if (to === 'third') await view.loadBody(); seen = to; store.setItem(VIEW, to); if (['play', 'ready', 'paused'].includes(screen)) { view.setThird(to === 'third', walker.area); view.stand(walker.x, walker.z, turner.pitch); dirty = true; } }
+  catch (e) { console.warn('Meow Palm: the third-person view is not available', e); } finally { swapping = false; viewKey(); }
+}
+// The key names the view it leads to.
+const viewKey = () => { const to = seen === 'third' ? 'first' : 'third'; $('viewKey').textContent = t('mode.' + to); $('viewKey').dataset.to = to; };
+$('viewKey').addEventListener('click', () => { swapView(); $('view').focus({ preventScroll: true }); });
+// --- the mouse. Captured: moving it moves the aim and the crosshair stays put. Not captured (refused, or before the first click):
+// the crosshair rides on the cursor and the view turns while it is near a side.
+const mouse = (() => {
+  const el = $('view'), c = cfg.crosshair, m = cfg.mouse, s = { x: c.x, y: c.y }; let push = 0, tip = 0;
+  const put = (x, y) => { s.x = x; s.y = y; $('cross').style.left = x * 100 + '%'; $('cross').style.top = y * 100 + '%'; }, held = () => document.pointerLockElement === el;
+  let lostAt = -1e9, hand = matchMedia('(pointer: fine)').matches; addEventListener('pointerdown', e => { hand = e.pointerType === 'mouse'; }, true);
+  const near = v => Math.sign(v - 0.5) * Math.max(0, Math.abs(v - 0.5) - 0.5 + m.edge) / m.edge;
+  document.addEventListener('pointerlockchange', () => { document.body.classList.toggle('is-held', held()); if (held()) { push = tip = 0; put(c.x, c.y); } else { lostAt = performance.now(); if (screen === 'play' || screen === 'ready') pause(); } });
+  return Object.assign(s, {
+    get held() { return held(); }, get hand() { return hand; },
+    // The browser itself uses Escape to let the mouse go; that press must not also close the pause panel.
+    get justLost() { return performance.now() - lostAt < 400; },
+    capture() { if (held() || !hand || !walker.area || !el.requestPointerLock) return; try { const p = el.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* the cursor aims instead */ } },
+    release() { push = tip = 0; put(c.x, c.y); if (held()) document.exitPointerLock(); },
+    centre() { push = tip = 0; put(c.x, c.y); }, away() { push = tip = 0; },
+    over(e) {
+      if (held()) { const { movementX: x, movementY: y } = e; if (Math.hypot(x, y) < m.jump) turner.look(x * m.radPerPx, -y * m.radPerPx); return; }
+      const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height; put(x, y); push = near(x); tip = near(y);
+    },
+    step(dt) { if (push || tip) turner.look(push * m.rate * dt, -tip * m.rate * 0.5 * dt); }
+  });
+})();
 const seat = () => ({ x: walker.x, z: walker.z, yaw: view.yaw });
 // One step of looking and walking. A skill holds the player in place but not the view.
 function look(dt, solids, held = false) {
-  const angle = turner.step(dt); if (walker.area) { turner.tiltBy(walker.tilt * dt); if (!held) walker.step(dt, angle, solids); view.stand(walker.x, walker.z, turner.pitch); } return angle;
+  mouse.step(dt); const angle = turner.step(dt); if (walker.area) { turner.tiltBy(walker.tilt * dt); if (!held) walker.step(dt, angle, solids); view.stand(walker.x, walker.z, turner.pitch); } return angle;
 }
 // --- the gate: one frame for loading, a failed load and the countdown. `now` is what it shows.
 let now = { mode: 'load', id: cfg.stages[0].id, p: 0 }, visit = 0, retry = null, charging = false, count = 0;
@@ -183,7 +215,7 @@ function gate(more) {
   if (was.id !== id || !$('gatePic').firstChild) { $('gatePic').replaceChildren(card(id)); card.paint(); }
   $('gate').dataset.mode = mode; $('gateTitle').textContent = t('load.' + { load: 'title', failed: 'failed', ready: 'ready' }[mode], { stage: t('stage.' + id) });
   $('gateBar').hidden = $('gatePercent').hidden = on('load'); $('gateBar').setAttribute('aria-valuenow', percent); $('gateBar').firstChild.style.transform = `scaleX(${percent / 100})`; $('gatePercent').textContent = percent + '%';
-  $('gateText').hidden = $('gateRetry').hidden = on('failed'); $('gateText').textContent = mode === 'failed' ? t('select.failed') : ''; $('gateBack').hidden = mode === 'ready' || charging; $('gateCount').hidden = on('ready');
+  $('gateText').hidden = $('gateRetry').hidden = on('failed'); $('gateText').textContent = mode === 'failed' ? t('select.failed') : ''; $('gateBack').hidden = mode === 'ready' || charging; $('gateCount').hidden = on('ready'); $('gateKeys').hidden = on('ready') || !mouse.hand; $('gateKeys').textContent = t('keys.play');
 }
 // Brings a stage up behind the loading screen, then runs `arrive`. Leaving first cancels it; a failed load waits for Retry or Back.
 async function reach(id, arrive) {
@@ -198,13 +230,6 @@ async function reach(id, arrive) {
 }
 function leaveGate() { if (screen !== 'load' || charging) return; visit++; starting = false; toSelect(); }
 $('gateBack').addEventListener('click', leaveGate); $('gateRetry').addEventListener('click', () => { if (screen === 'load' && now.mode === 'failed') retry(); });
-
-// A walk around the stage: no round, no wallet call, so no CREDIT.
-function tour() {
-  if (starting || !view || screen !== 'select' || lost) return;
-  reach(cfg.stages[stageAt].id, () => { starting = false; balances(); show('tour'); last = performance.now(); $('view').focus({ preventScroll: true }); });
-}
-$('tour').addEventListener('click', tour); $('tourBack').addEventListener('click', () => { if (screen === 'tour') toSelect(); });
 
 // `unanswered`: the last request to open a round got no reply, so its CREDIT may already be gone; START then asks about that same round.
 let unanswered = false;
@@ -222,9 +247,9 @@ function start() {
     if (r.stage && r.stage !== id) { stageAt = cfg.stages.findIndex(s => s.id === r.stage); place(false); charging = true; gate({ id: r.stage, p: 0 }); try { await view.loadStage(r.stage, p => gate({ p })); enterStage(r.stage); } catch (e) { return refuse('net.retry'); } finally { charging = false; } }
     starting = false; roundId = r.intent; round = createRound(cfg, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
     // The results screen and the chest download now, while the round is played.
-    art.want('result'); reveal.load();
+    art.want('result'); reveal.load(); if (walker.area) view.loadBody().catch(() => {}); viewKey();
     // Under manual control the clock is the caller's, so there is no countdown to wait for.
-    count = manual ? 0 : cfg.round.countdown; last = performance.now(); if (count > 0) { show('ready'); tally(true); } else whistle();
+    count = manual ? 0 : cfg.round.countdown; last = performance.now(); if (count > 0) { show('ready'); tally(true); } else whistle(); mouse.capture();
     balances(); hud(); $('view').focus({ preventScroll: true }); if (document.hidden || lost) pause();
   });
 }
@@ -293,7 +318,7 @@ $('hubBack').addEventListener('click', () => { history.length > 1 ? history.back
 // --- play
 // A suspended context keeps skill sounds in step with the frozen picture.
 function pause() { if ((screen === 'play' || screen === 'ready') && !manual) { count = Math.ceil(count); turner.cancel(); if (audio.context) audio.context.suspend(); leaving = false; quitView(); show('paused'); $('resume').focus(); } }
-function resume() { if (screen === 'paused' && !lost && !ending) { audio.unlock(); last = performance.now(); if (count > 0) { show('ready'); tally(true); } else show('play'); $('view').focus({ preventScroll: true }); } }
+function resume() { if (screen === 'paused' && !lost && !ending) { audio.unlock(); last = performance.now(); if (count > 0) { show('ready'); tally(true); } else show('play'); $('view').focus({ preventScroll: true }); mouse.capture(); } }
 // Leaving asks once. The score so far is settled like any other round, so its draws and record are kept.
 let leaving = false, ending = false;
 function quitView() {
@@ -311,7 +336,7 @@ const soundButton = () => { $('btnSound').setAttribute('aria-pressed', audio.on)
 $('soundRow').addEventListener('click', e => { if (!soundKey.contains(e.target)) soundKey.click(); });
 $('btnSound').addEventListener('click', () => { audio.set(!audio.on); soundButton(); if (audio.on && screen !== 'paused') audio.play('tap'); });
 for (const type of ['pointerup', 'keydown']) addEventListener(type, () => { if (screen !== 'paused') audio.unlock(); }, true);
-addEventListener('click', e => { if (!['ready', 'play', 'paused'].includes(screen) && e.target.closest('.mp-plus,.mp-link,.mp-arrow,.mp-thumb,.mp-main,.mp-back,.mp-nav button,.mp-kinds button,.mp-small,.mp-switch,.mp-row.is-link,.mp-offer,.mp-tierpick,.mp-tour,.mp-tourback,.is-credit')) audio.play('tap'); }, true);
+addEventListener('click', e => { if (!['ready', 'play', 'paused'].includes(screen) && e.target.closest('.mp-plus,.mp-link,.mp-arrow,.mp-thumb,.mp-main,.mp-back,.mp-nav button,.mp-kinds button,.mp-small,.mp-switch,.mp-row.is-link,.mp-offer,.mp-tierpick,.mp-tourback,.is-credit')) audio.play('tap'); }, true);
 const set = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent = v; };
 function skillButtons() {
   $('skills').replaceChildren(...cfg.skills.map(k => {
@@ -319,7 +344,7 @@ function skillButtons() {
     i.dataset.art = 'skill-' + k.id; i.textContent = t('skill.' + k.id); s.textContent = k.cost; b.append(i, s); b.setAttribute('aria-label', `${t('skill.' + k.id)}, ${k.cost} MP`);
     // The basic attack answers on touch, and the same finger still turns the view.
     if (k.basic) {
-      b.addEventListener('pointerdown', e => { if (e.button !== 0) return; if (turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, $('view').clientWidth, e.pointerType === 'touch')) b.setPointerCapture(e.pointerId); cast(k.id); });
+      b.addEventListener('pointerdown', e => { if (e.button !== 0) return; if (e.pointerType !== 'mouse' && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, $('view').clientWidth, e.pointerType === 'touch')) b.setPointerCapture(e.pointerId); cast(k.id); });
       b.addEventListener('pointermove', e => turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp)); b.addEventListener('pointerup', e => turner.up(e.pointerId, e.timeStamp));
       for (const type of ['pointercancel', 'lostpointercapture']) b.addEventListener(type, e => { if (turner.active === e.pointerId) turner.cancel(); }); b.addEventListener('contextmenu', e => e.preventDefault());
     }
@@ -363,23 +388,29 @@ function hitAt(x, y) {
   if (p.short) tooFar(p);
   view.strike(p.rayPoint || p.point, claim ? claim.at - round.t : cfg.strike.contact.far); audio.play('wave', { rate: 1.45, gain: 0.5 }); return { ...p, claimed: !!claim };
 }
-const fire = () => hitAt(cfg.crosshair.x, cfg.crosshair.y);
+const fire = () => hitAt(mouse.x, mouse.y);
 // The crosshair tells what a shot would hit right now.
 let aimedAt = 0, farAt = -9;
-function sight() { if (clock < aimedAt && clock > aimedAt - 1) return; aimedAt = clock + 0.08; const p = view.aim(cfg.crosshair.x, cfg.crosshair.y, cfg.crosshair.assist, cfg.strike.range); $('cross').dataset.on = p.id && !p.short ? p.part : ''; }
+function sight() { if (clock < aimedAt && clock > aimedAt - 1) return; aimedAt = clock + 0.08; const p = view.aim(mouse.x, mouse.y, cfg.crosshair.assist, cfg.strike.range); $('cross').dataset.on = p.id && !p.short ? p.part : ''; }
 function tooFar(p) { if (clock - farAt < 0.7 && clock >= farAt) return; farAt = clock; const el = document.createElement('span'); el.className = 'mp-pop is-far'; el.textContent = t('hud.far', { n: Math.max(0.1, p.short).toFixed(1) }); $('pops').append(el); setTimeout(() => el.remove(), 720); }
 function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id === id).basic) return fire(); const r = round.skill(id, seat()); if (r) { view.cast(id, r.band, r.hits); audio.play(id); if (id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); hud(); } }
 {
-  const el = $('view');
-  el.addEventListener('pointerdown', e => { if (['play', 'ready', 'tour'].includes(screen) && (e.isPrimary || walker.area) && e.button === 0 && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) el.setPointerCapture(e.pointerId); });
-  el.addEventListener('pointermove', e => turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp));
+  const el = $('view'), live = () => screen === 'play' || screen === 'ready';
+  el.addEventListener('pointerdown', e => {
+    if (!live()) return;
+    if (e.pointerType === 'mouse') { if (e.button === 0) { mouse.over(e); mouse.capture(); fire(); } else if (e.button === 2) cast('beam'); return; }
+    mouse.centre(); if (e.button === 0 && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp); else if (live()) mouse.over(e); });
+  el.addEventListener('pointerleave', () => mouse.away()); el.addEventListener('contextmenu', e => e.preventDefault());
   el.addEventListener('pointerup', e => { if (turner.up(e.pointerId, e.timeStamp)) fire(); });
   el.addEventListener('pointercancel', () => turner.cancel());
   el.addEventListener('lostpointercapture', e => { if (turner.active === e.pointerId) turner.cancel(); });
   addEventListener('keydown', e => {
-    if (e.key === 'Escape') { if (screen === 'vault') vault.escape(); else if (screen === 'menu') menu.back(); else if (screen === 'tour') toSelect(); else if (screen === 'load') leaveGate(); else if (screen !== 'paused') pause(); else if (leaving && !ending) { leaving = false; quitView(); } else resume(); return; }
-    if (!['play', 'ready', 'tour'].includes(screen) || e.ctrlKey || e.altKey || e.metaKey) return; const n = '123'.indexOf(e.key);
+    if (e.key === 'Escape') { if (mouse.justLost) return; if (screen === 'vault') vault.escape(); else if (screen === 'menu') menu.back(); else if (screen === 'load') leaveGate(); else if (screen !== 'paused') pause(); else if (leaving && !ending) { leaving = false; quitView(); } else resume(); return; }
+    if (!['play', 'ready'].includes(screen) || e.ctrlKey || e.altKey || e.metaKey) return; const n = '123'.indexOf(e.key);
     if (e.code === 'Space' && !e.target.closest('button')) { e.preventDefault(); if (!e.repeat) fire(); return; }
+    if (e.code === 'KeyV') { e.preventDefault(); if (!e.repeat) swapView(); return; }
     if (walker.key(e.code, true)) { e.preventDefault(); return; }
     if (e.key === 'ArrowLeft') turner.nudge(-cfg.drag.keyStep); else if (e.key === 'ArrowRight') turner.nudge(cfg.drag.keyStep);
     else if (n >= 0) { if (!e.repeat) cast(cfg.skills[n].id); } else return;
@@ -401,30 +432,30 @@ let pace = 0, paced = 0;
 function frame(now) {
   requestAnimationFrame(frame); const gap = Math.max(0, now - last), dt = Math.min(0.1, gap / 1000); last = now;
   // A long gap is a pause or a hidden tab, not a slow picture.
-  if (gap < 250 && !manual && ['play', 'ready', 'tour'].includes(screen)) { pace += gap; if (++paced >= cfg.quality.frames) { if (pace / paced > cfg.quality.slow && view) view.coarser(); pace = paced = 0; } }
+  if (gap < 250 && !manual && ['play', 'ready'].includes(screen)) { pace += gap; if (++paced >= cfg.quality.frames) { if (pace / paced > cfg.quality.slow && view) view.coarser(); pace = paced = 0; } }
   if (manual || !view || document.hidden || lost) return;
   // Menus cover the canvas, so nothing is drawn there; a paused round keeps its last picture.
-  if (screen === 'play' || screen === 'ready') { step(dt); view.render(); } else if (screen === 'tour') { view.update(dt, look(dt, []), false); view.render(); } else if (dirty && screen === 'paused') { view.render(); dirty = false; }
+  if (screen === 'play' || screen === 'ready') { step(dt); view.render(); } else if (dirty && screen === 'paused') { view.render(); dirty = false; }
   else if (screen === 'coin' && !art.has('keyart') && (!calm() || dirty)) { view.renderLobby(dt, $('keyart').offsetTop, $('keyart').offsetHeight); dirty = false; }
 }
-function resize() { if (!view) return; const el = $('stage'); view.resize(el.clientWidth, el.clientHeight); dirty = true; if (['ready', 'play', 'paused', 'tour'].includes(screen)) view.render(); }
+function resize() { if (!view) return; const el = $('stage'); view.resize(el.clientWidth, el.clientHeight); dirty = true; if (['ready', 'play', 'paused'].includes(screen)) view.render(); }
 
-document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); viewButtons($('views')); menu.tabs('home'); menu.refresh(); vault.refresh(); quitView(); soundButton(); ratio(); gate(); balances(); place(false); againLabel(); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (round && view) hud(); });
+document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); menu.tabs('home'); menu.refresh(); vault.refresh(); quitView(); viewKey(); soundButton(); ratio(); gate(); balances(); place(false); againLabel(); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (round && view) hud(); });
 // Deterministic control for tests and camera captures; never exposed without ?dev=1.
 if (dev) window.MeowPalm = {
   cfg, ledger, wallet, sim, menu, vault, reveal, calm, turner, walker, audio, art, heard, get clock() { return clock; }, get view() { return view; }, get round() { return round; }, get screen() { return screen; }, get count() { return count; }, get stage() { return cfg.stages[stageAt].id; },
   manual(on) { manual = on; }, seed(n) { seed = n; }, step(dt) { step(dt); view.render(); }, hitAt, fire, get seen() { return seen; }, set seen(v) { seen = v; }, cast, choose
 };
 
-apply(); viewButtons($('views')); toCoin(); const pictures = art.refresh();
+apply(); toCoin(); const pictures = art.refresh();
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
   view = await createScene(canvas, cfg, { calm, onJab: () => audio.play('whoosh', { gain: 0.7, rate: 1.25 }) });
-  const picture = gone => { lost = gone; if (gone) { pause(); if (screen === 'tour') toSelect(); } else resize(); quitView(); if (screen === 'select') say('selectNotice', gone ? 'view.lost' : 'select.hint'); };
+  const picture = gone => { lost = gone; if (gone) { pause(); } else resize(); quitView(); if (screen === 'select') say('selectNotice', gone ? 'view.lost' : 'select.hint'); };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); picture(true); }); canvas.addEventListener('webglcontextrestored', () => picture(false));
   new ResizeObserver(resize).observe($('stage')); resize(); balances(); requestAnimationFrame(frame);
   await pictures;
-  const busy = () => starting || ['load', 'ready', 'play', 'paused', 'tour'].includes(screen);
+  const busy = () => starting || ['load', 'ready', 'play', 'paused'].includes(screen);
   // Cards show the real stage; one that fails to load stays blank and is retried on START.
   for (let i = 0; i < N; i++) {
     await new Promise(r => setTimeout(r, 0)); if (busy()) { i--; await new Promise(r => setTimeout(r, 300)); continue; }

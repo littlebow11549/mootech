@@ -15,6 +15,10 @@
 
 [喵來神掌 MP-01 V7 試玩、錄影與缺項](event/20261223_meow_palm/docs/MP01_V7_TRIAL.md)。SRC021 為隔離候選，沿用 SRC020 原稿，尚未核定或發布。
 
+## 2026-12-23｜喵來神掌暫停開發，與 Codex 同步
+
+標準 FPS 操作、戰鬥中切視角、果凍按鈕在 `claude/meow-palm-architecture`，未推 main。喵掌波 0、喵光波 50、喵亂打 100 MP，以 Codex 版本為準；架構分支的喵光波仍是 0，SRC029／030 尚未併入。見[給 Codex 的同步點](event/20261223_meow_palm/docs/HANDOFF.md)。
+
 ## 2026-12-23｜喵來神掌整合 SRC024～028，兩種視角
 
 ③⑤ Claude 在 `claude/meow-palm-architecture` 併入 `bb60b302`：準心單發普攻、免費橫掃踢腿、100 MP 喵亂打、第一／第三人稱、三場與箱體精修、核定局內框、四首配樂、暫停面板「回到選單」。使用者指示推 main 試玩。真實手機未測。見[交接第九輪](event/20261223_meow_palm/docs/HANDOFF.md)。
