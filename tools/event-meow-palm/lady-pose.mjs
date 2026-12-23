@@ -49,4 +49,7 @@ for(let n=0;n<=END*rate;n++){const t=n/rate;times.push(t);const g=k=>at(t,o=>o[k
 const buf=r.listBuffers()[0],inp=d.createAccessor().setType('SCALAR').setArray(new Float32Array(times)).setBuffer(buf),anim=d.createAnimation('Lady_Pose');
 for(const j of joints){const k=j.getName(),q=track[k].q;for(let i=1;i<q.length;i++)if(q[i].dot(q[i-1])<0)q[i].set(-q[i].x,-q[i].y,-q[i].z,-q[i].w);const add=(path,type,arr)=>{const o=d.createAccessor().setType(type).setArray(new Float32Array(arr)).setBuffer(buf),s=d.createAnimationSampler().setInput(inp).setOutput(o).setInterpolation('LINEAR');anim.addSampler(s).addChannel(d.createAnimationChannel().setTargetNode(j).setTargetPath(path).setSampler(s))};
  add('rotation','VEC4',q.flatMap(x=>x.toArray()));add('translation','VEC3',track[k].p.flatMap(x=>x.toArray()))}
+// She stands on the ground: no plinth, and 1.5 m tall instead of 1.2 so the crates do not hide her.
+const base=.8,k=1.5/1.2;for(const n of r.listNodes())if(/^(Rose_Plinth|Medallion_)/.test(n.getName()))n.dispose();for(const m of r.listMeshes())if(!m.listParents().some(p=>p.propertyType==='Node'))m.dispose();for(const m of r.listMaterials())if(!m.listParents().some(p=>p.propertyType==='Primitive'))m.dispose();
+r.listNodes().find(n=>n.getName()==='lady_Rig').setTranslation([0,-base*k,0]).setScale([k,k,k]);
 fs.mkdirSync(out.replace(/\/[^/]*$/,''),{recursive:true});fs.writeFileSync(out,await io.writeBinary(d));console.log('pose',times.length,'frames; hand reach',times.length);

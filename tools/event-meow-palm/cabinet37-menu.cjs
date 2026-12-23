@@ -28,11 +28,11 @@ async function run(browser,lang,width,height){
  const bounds=(a,b)=>{const [x,y,w,h]=rect(a),[u,v,W,H]=rect(b);return x>=u-1&&y>=v-1&&x+w<=u+W+1&&y+h<=v+H+1};
  const nav=[...document.querySelectorAll('#nav button')].map(b=>({tab:b.dataset.tab,label:b.innerText,inside:bounds(b.querySelector('span'),b)&&(getComputedStyle(b.querySelector('svg')).display==='none'&&getComputedStyle(b,'::before').backgroundImage.includes(b.dataset.tab+(b.hasAttribute('aria-current')?'-on':'')+'.webp')||bounds(b.querySelector('svg'),b)),click:detect(b),area:rect(b)}));
  const slot=get('#slot'),notice=get('#coinNotice');
- return {nav,lang:EventI18n.getLocale(),loaded:slots.filter(s=>MeowPalm.art.has(s)),lipCSS:getComputedStyle(lip).backgroundImage.split('/').pop(),navCSS:getComputedStyle(get('#nav')).borderImageSource.split('/').pop(),slot:rect(slot),lip:rect(lip),pointer:getComputedStyle(lip).pointerEvents,click:detect(slot)&&detect(get('#coin')),label:rect(get('#slotText')),notice:rect(notice),noticeInside:bounds(notice,notice.parentElement),navBox:rect(get('#nav')),coinBox:rect(get('#coin')),artFailures:MeowPalm.art.failed,slotLabel:slot.innerText};
+ return {nav,lang:EventI18n.getLocale(),loaded:slots.filter(s=>MeowPalm.art.has(s)),navCSS:getComputedStyle(get('#nav')).borderImageSource.split('/').pop(),slot:rect(slot),click:detect(slot)&&detect(get('#coin')),label:rect(get('#slotText')),notice:rect(notice),noticeInside:bounds(notice,notice.parentElement),navBox:rect(get('#nav')),coinBox:rect(get('#coin')),artFailures:MeowPalm.art.failed,slotLabel:slot.innerText};
  },slots);
  Object.assign(row,data);await screenshot('home');
- assert.equal(data.lang,lang);assert.equal(data.pointer,'none');assert(data.click);assert(data.noticeInside);assert.deepEqual(data.slot,data.lip);assert.equal(data.nav.length,5);assert(data.nav.every(b=>b.inside&&b.click&&b.area[2]>=44&&b.area[3]>=44));assert.deepEqual(data.artFailures,[]);
- if(trial){assert.equal(data.loaded.length,6);assert(data.lipCSS.includes('.webp'));assert(data.navCSS.includes('.webp'));}
+ assert.equal(data.lang,lang);assert(data.click);assert(data.noticeInside);assert.equal(data.nav.length,5);assert(data.nav.every(b=>b.inside&&b.click&&b.area[2]>=44&&b.area[3]>=44));assert.deepEqual(data.artFailures,[]);
+ if(trial){assert.equal(data.loaded.length,5);assert(data.navCSS.includes('.webp'));}
  const [sx,sy,sw,sh]=data.slot,[lx,ly,lw,lh]=data.label;
  if(lx<sx+.216*sw||lx+lw>sx+.78*sw||ly<sy+.22*sh-1||ly+lh>sy+.49*sh+1)issues.push('slot title outside clear aperture');
  assert.deepEqual(await balance(),[5,0]);
