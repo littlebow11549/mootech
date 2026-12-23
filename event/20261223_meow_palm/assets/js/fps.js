@@ -3,7 +3,6 @@ export function installFPS(cfg, rename) {
   document.body.dataset.fps = '';
   cfg.fps = true;
   cfg.skills[0].cost = 0;
-  cfg.skills[1].cost = 0;
   const gold = document.createElement("i");
   gold.setAttribute("aria-hidden", "true");
   gold.className = "mp-gold-dial";
@@ -22,10 +21,10 @@ export function installFPS(cfg, rename) {
     th: 'ใช้จอยเพื่อเดิน ลากเพื่อเล็ง แตะหน้าจอหรือคลื่นฝ่ามือเพื่อยิงทีละนัด มีเวลา {n} วินาที'
   });
   rename('rules.mp', {
-    zh: '喵掌波打碎箱子可累積 MP，供喵亂打使用。',
-    en: 'Break crates with Palm Wave to build MP for Cat Flurry.',
-    ko: '냥장풍으로 상자를 부수면 세 번째 기술에 쓸 MP를 얻습니다.',
-    th: 'ทำลายกล่องด้วยคลื่นฝ่ามือเพื่อสะสม MP สำหรับท่าที่สาม'
+    zh: '喵掌波打碎箱子可累積 MP，供喵光波（50）和喵亂打（100）使用。',
+    en: 'Break crates with Palm Wave to build MP for the sweep kick (50) and Cat Flurry (100).',
+    ko: '냥장풍으로 상자를 부수면 두 번째(50)와 세 번째(100) 기술에 쓸 MP를 얻습니다.',
+    th: 'ทำลายกล่องด้วยคลื่นฝ่ามือเพื่อสะสม MP สำหรับท่าที่สอง (50) และท่าที่สาม (100)'
   });
   rename('rules.wave', {
     zh: '瞄準單一目標，射程 10 公尺', en: 'Single target, 10 m range',

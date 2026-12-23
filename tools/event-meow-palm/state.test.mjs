@@ -171,10 +171,10 @@ test('CMS orders: each id is taken once, odd amounts are dropped, the inbox is e
   assert.equal(createLedger(storage, cfg).state.coins, 13); box[key] = 'broken'; assert.equal(l.collect(), 0);
 });
 
-test('FPS single target, range, free kick and 100 MP flurry', () => {
+test('FPS single target, range, 50 MP kick and 100 MP flurry', () => {
   const fps = structuredClone(quiet);
   fps.fps = true;
-  fps.skills[0].cost = fps.skills[1].cost = 0;
+  fps.skills[0].cost = 0;
   fps.strike.range = 10;
   const r = createRound(fps);
   put(r, 1, 'wood'); put(r, 2, 'wood', 5);
@@ -182,7 +182,8 @@ test('FPS single target, range, free kick and 100 MP flurry', () => {
   assert.equal(r.strike(1, 'box', {x:0,z:15,yaw:0}), null);
   assert.ok(r.strike(1)); assert.equal(r.strike(1), null); r.tick(.3);
   assert.equal(r.score, 1); assert.equal(r.mp, fps.mp.wood);
-  r.mp = 0;
+  r.mp = 49; assert.equal(r.skill('beam'), null); assert.equal(r.mp, 49);
+  r.mp = 50;
   assert.equal(r.skill('beam').hits.length, 1);
   r.tick(1.4); assert.equal(r.score, 2); assert.equal(r.mp, 0);
   assert.equal(r.skill('flurry'), null);
