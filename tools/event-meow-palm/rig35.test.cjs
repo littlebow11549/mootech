@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
     const p=await b.newPage();
     await p.route('**/motion-check',r=>r.fulfill({contentType:'text/html',body:'<body></body>'}));
     await p.goto(process.argv[2]+'/event/20261223_meow_palm/motion-check');
-    const report=await p.evaluate(async()=>{
+    const report=await p.evaluate(async field=>{
       const {CONFIG}=await import('./assets/js/config.js');
       const {director34,url}=await import('./source/3d/meow_palm_SRC035_stride/motion.js');
       const T=await import('./assets/js/vendor/three-gltf.min.js');
@@ -21,7 +21,8 @@ const assert = require('node:assert/strict');
         }
         result.loops[name]=delta;
       }
-      const rig=director34({root:scene,clips:animations},CONFIG.fighter,new T.Group());
+      if(field)(await import('./source/3d/meow_palm_SRC036_field/field.js')).install(CONFIG);
+      const rig=(CONFIG.fighter.director36||director34)({root:scene,clips:animations},CONFIG.fighter,new T.Group());
       result.missing=rig.missing;
       // Track floor contact through real mixer cross-fades, including firing in stride.
       const skin=scene.getObjectByName('Miao_MobileMesh'),attr=skin.geometry.attributes.position;
@@ -64,8 +65,23 @@ const assert = require('node:assert/strict');
       result.floorByAction=floors;
       result.pivotDriftMM=Math.max(...support.map(pt=>pt.distanceTo(support[0])))*1000;
       result.frames=300;
+      if(field){
+        const deg=180/Math.PI,heading=()=>Math.PI-rig.root.rotation.y;
+        rig.place(0,0,179/deg);
+        rig.update(1/60,0,0,-179/deg,false);
+        const wrap=Math.abs(heading()*deg-179);
+        let peak=0;
+        for(let i=0;i<180;i++){
+          const old=heading();
+          if(i===30||i===89)rig.strike(i===30?'L':'R',.05);
+          rig.update(1/60,Math.sin(i*.04),-i*.02,i*2*Math.PI/135,false);
+          peak=Math.max(peak,Math.abs(heading()-old)*deg);
+        }
+        result.steering={wrap,peak};
+      }
       return result;
-    });
+    },process.argv[3]==='field36');
+    if(report.steering)assert.ok(report.steering.wrap<2&&report.steering.peak<=11/60*180/Math.PI+.0001);
     console.log(JSON.stringify(report,null,2));
     assert.deepEqual(report.missing,[]);
     assert.equal(report.clips,11);

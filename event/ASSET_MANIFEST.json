@@ -8941,6 +8941,13 @@
       "path": "source/3d/meow_palm_SRC035_stride",
       "purpose": "SRC035 喵喵 MP-01 V10 髖踝、尾部、步態、橫掃與足底接觸驗證",
       "files": 16
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC036_field",
+      "purpose": "SRC036 喵喵 V10 三場走跑轉向、移動出掌、遠景花床與觸控短測",
+      "files": 16
     }
   ],
   "cleanup": {
