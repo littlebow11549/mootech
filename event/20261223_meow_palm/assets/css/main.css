@@ -482,6 +482,7 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .mp-info mark { margin-left: 6px; padding: 0 6px; border-radius: 5px; background: var(--ev-fill-red); color: var(--ev-color-gold); font-weight: 900; }
 .mp-unlocked { position: absolute; z-index: 5; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding-bottom: 12%; text-align: center; background: radial-gradient(ellipse at 50% 42%, #0a1c48c9 20%, #050d22ee 80%); }
 .mp-unlocked b { padding: 0 .15em; font: italic 900 42px/1.15 var(--ev-font-display); color: transparent; background: var(--ev-fill-sun) text; filter: var(--ev-gold-rim); animation: mp-unlock .5s ease-out; } .mp-unlocked span { font-size: 19px; line-height: 1.45; white-space: pre-line; }
+#coinScreen:has(#unlocked:not([hidden])) ~ #soundTop { filter: brightness(0.25); }
 @keyframes mp-unlock { from { transform: scale(2.1); opacity: 0; } 60% { transform: scale(.93); opacity: 1; } }
 .is-calm :is(.mp-unlocked b, .mp-streak i.is-on) { animation: none; }
 

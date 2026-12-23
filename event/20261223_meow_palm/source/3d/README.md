@@ -25,3 +25,4 @@
 - `meow_palm_SRC048_items`：三個低面數獎勵 GLB、512px PBR 原圖、Blender 工程與三場試接證據。
 - `meow_palm_SRC046_lady`：R2 核定修復美女貓高品質 GLB、無台座真骨架肉球、原稿、實際試接。
 - `meow_palm_SRC047_mouse`：R2 核定修復銀灰鼠高品質 GLB、形變及骨架雙工程、透明結算圖。
+- `meow_palm_SRC051_surface_detail`：三場景細緻貼圖母稿、138 primitive 全量盤點及 54 個 runtime mesh 遊戲驗證。

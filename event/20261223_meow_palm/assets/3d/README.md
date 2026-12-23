@@ -39,3 +39,4 @@
 - `3D035` — `meow_palm_3D035_item-mp.glb`：加 MP 道具：藍色能量晶體，打到加 30 MP（SRC048）；依原交付規格。
 - `3D036` — `meow_palm_3D036_item-score.glb`：加分數道具：星形向上箭頭，打到加 20 分（SRC048）；依原交付規格。
 - `3D037` — `meow_palm_3D037_item-lady.glb`：白色美女貓，擺姿勢與受驚動畫，誤打扣 20 分（SRC046 R2）；依原交付規格。
+- `3D038` — `meow_palm_3D038_prop-material-atlas.webp`：三場景細節貼圖：皮革、拉絲金屬、消光金屬與帆布（SRC051 R2）；1024×1024。

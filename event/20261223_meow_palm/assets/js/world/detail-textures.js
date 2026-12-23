@@ -10,14 +10,11 @@ const atlas=(maps,tile,scale,mean,contrast,label,mask='1.',shine=0)=>{
   const [u,v]=[[0,.5],[.5,.5],[0,0],[.5,0]][tile];
   return {map:maps.prop_material_atlas,label,tint:`
     vec3 normalD=normalize(cross(dFdx(pos14),dFdy(pos14)));
-    vec3 wD=pow(abs(normalD),vec3(5.)); wD/=max(.001,wD.x+wD.y+wD.z);
-    vec2 aD=abs(fract(pos14.zy*${scale.toFixed(2)}*.5)*2.-1.);
-    vec2 bD=abs(fract(pos14.xz*${scale.toFixed(2)}*.5)*2.-1.);
-    vec2 cD=abs(fract(pos14.xy*${scale.toFixed(2)}*.5)*2.-1.);
+    // A facet has one normal, so its strongest axis is one flat projection: one texture read instead of three. The bias settles 45 degree facets.
+    vec3 wD=abs(normalD)*vec3(1.,.97,.94);
+    vec2 planeD=wD.x>max(wD.y,wD.z)?pos14.zy:wD.y>wD.z?pos14.xz:pos14.xy;
     vec2 cellD=vec2(${u.toFixed(2)},${v.toFixed(2)})+.016;
-    vec3 texD=texture2D(surface34,cellD+aD*.468).rgb*wD.x
-        +texture2D(surface34,cellD+bD*.468).rgb*wD.y
-        +texture2D(surface34,cellD+cD*.468).rgb*wD.z;
+    vec3 texD=texture2D(surface34,cellD+abs(fract(planeD*${scale.toFixed(2)}*.5)*2.-1.)*.468).rgb;
     float microD=clamp(1.+(dot(texD,vec3(.27,.55,.18))-${mean.toFixed(2)})*${contrast.toFixed(2)},.55,1.52);
     float useD=${mask};
     diffuseColor.rgb*=mix(1.,microD,useD);
@@ -32,11 +29,8 @@ const atlas=(maps,tile,scale,mean,contrast,label,mask='1.',shine=0)=>{
   `};
 };
 const organic=(map,label,scale,mean,contrast,mask='1.')=>({map,label,tint:`
-    vec3 nd=abs(normalize(cross(dFdx(pos14),dFdy(pos14))));
-    vec3 wd=pow(nd,vec3(5.)); wd/=max(.001,wd.x+wd.y+wd.z);
-    vec3 tx=texture2D(surface34,pos14.zy*${scale.toFixed(2)}).rgb*wd.x
-     +texture2D(surface34,pos14.xz*${scale.toFixed(2)}).rgb*wd.y
-     +texture2D(surface34,pos14.xy*${scale.toFixed(2)}).rgb*wd.z;
+    vec3 nd=abs(normalize(cross(dFdx(pos14),dFdy(pos14))))*vec3(1.,.97,.94);
+    vec3 tx=texture2D(surface34,(nd.x>max(nd.y,nd.z)?pos14.zy:nd.y>nd.z?pos14.xz:pos14.xy)*${scale.toFixed(2)}).rgb;
     float reliefD=clamp(1.+(dot(tx,vec3(.27,.55,.18))-${mean.toFixed(2)})*${contrast.toFixed(2)},.62,1.42);
     diffuseColor.rgb*=mix(1.,reliefD,${mask});
   `});
