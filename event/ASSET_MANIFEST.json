@@ -7236,6 +7236,13 @@
       "path": "source/images/meow_palm_SRC014_shop",
       "purpose": "遊戲幣商城主圖、三種方案、四語隔離試接及測試畫面",
       "files": 28
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "effects",
+      "path": "source/effects/meow_palm_SRC015_reveal",
+      "purpose": "結算、鉸鏈寶箱與三階紋章揭曉原稿、隔離試接與動態驗證",
+      "files": 42
     }
   ],
   "cleanup": {
