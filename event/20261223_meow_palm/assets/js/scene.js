@@ -211,11 +211,15 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     if (third) { const side = hand = hand === 'L' ? 'R' : 'L'; body.strike(side, 0.05); moves.shoot(point, flight, () => body.palm(side)); return side; }
     moves.shoot(point, flight); return 'R';
   }
+  // 0 empty, 1 full: in a little faster than out.
+  const breath = time => { const u = ((time / cfg.breath.seconds) % 1 + 1) % 1, i = cfg.breath.inhale; return 0.5 - 0.5 * Math.cos(Math.PI * (u < i ? u / i : 1 + (u - i) / (1 - i))); };
   function posePaw(p, dt) {
     let k = 0; const hold = 0.082, back = cfg.strike.recover;
     if (p.t >= 0) { p.t += dt; k = p.t < p.contact ? ease(p.t / p.contact) : p.t < p.contact + hold ? 1 : 1 - ease(clamp((p.t - p.contact - hold) / back, 0, 1)); if (p.t >= p.contact + hold + back) p.t = -1; }
-    p.root.position.copy(p.home).lerp(p.aim, k); if (!calm() && k === 0) p.root.position.y += Math.sin(clock * 2.2 + p.side) * 0.004;
-    dir.copy(p.root.position).sub(p.shoulder); p.root.quaternion.setFromUnitVectors(forward, dir.normalize());
+    // The breath fades out as the paw leaves for a strike and is back by the time it rests, so neither end jumps.
+    const b = calm() ? 0 : (breath(clock - (p.side > 0 ? 0.09 : 0)) - 0.35) * (1 - k), rest = cfg.breath;
+    p.root.position.copy(p.home).lerp(p.aim, k); p.root.position.x += p.side * rest.out * b; p.root.position.y += rest.rise * b; p.root.position.z -= rest.reach * b;
+    dir.copy(p.root.position).sub(p.shoulder); p.root.quaternion.setFromUnitVectors(forward, dir.normalize()); if (b) p.root.rotateX(rest.tilt * b);
     const hot=p.root.children[0].impactLight;
     if(hot)hot.value=calm()?0:hot.value*Math.exp(-13*dt);
   }
