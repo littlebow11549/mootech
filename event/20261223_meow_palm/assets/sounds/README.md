@@ -20,7 +20,7 @@
 - `SFX018` — `meow_palm_SFX018_impact-2.wav`：喵掌命中悶響 2（SRC025）；0.5 秒。
 - `SFX019` — `meow_palm_SFX019_wood-crack.wav`：木箱斷裂（SRC025）；0.3 秒。
 - `SFX020` — `meow_palm_SFX020_gold-chisel-1.wav`：金箱敲擊 1（SRC025）；1.2 秒。
-- `SFX021` — `meow_palm_SFX021_gold-chisel-2.wav`：金箱敲擊 2（SRC025）；2.0 秒。
+- `SFX021` — `meow_palm_SFX021_gold-chisel-2.wav`：金箱敲擊 2（SRC025）；2 秒。
 - `SFX024` — `meow_palm_SFX024_duel-green-orb.mp3`：命中音・巨靈鬥氣綠寶玉命中原音（普攻、光波、亂打共用）；0.34 秒。
 - `SFX025` — `meow_palm_SFX025_count-tick.wav`：開局倒數 3、2、1（SRC041）；0.31 秒。
 - `SFX026` — `meow_palm_SFX026_round-go.wav`：戰鬥開始（SRC041）；1.05 秒。

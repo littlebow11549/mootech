@@ -110,12 +110,12 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   // Callers asking for the same stage share one download; the latest caller gets the progress.
   const coming = {}, scenery = cfg.world ? world(cfg.world) : null;
   function loadStage(id, onProgress) {
-    if (stages[id]) return Promise.resolve(stages[id]); const c = coming[id] || (coming[id] = {}); c.report = onProgress || c.report;
+    if (stages[id]) { goodsIn(); return Promise.resolve(stages[id]); } const c = coming[id] || (coming[id] = {}); c.report = onProgress || c.report;
     return c.job || (c.job = fetchStage(id, p => { if (c.report) c.report(p); }).finally(() => { delete coming[id]; }));
   }
   async function fetchStage(id, onProgress) {
     const sheets = flurryIn(), def = cfg.stages.find(s => s.id === id), pictures = def.ambience ? surfaces(id, cfg.surfaces || {}) : null, s = await loadModel(def.glb, cfg.load, onProgress);
-    await sheets; await goodsIn();
+    const items = goodsIn(); await sheets; await Promise.race([items, new Promise(r => setTimeout(r, cfg.items ? cfg.items.wait : 0))]);
     s.root.visible = false; scene.add(s.root); s.root.updateMatrixWorld(true);
     if (s.clips && s.clips.length) { s.mixer = new THREE.AnimationMixer(s.root); s.clips.forEach(k => s.mixer.clipAction(k).play()); }
     if (def.ambience) {
@@ -130,11 +130,11 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   await Promise.all(Object.entries(cfg.props).map(async ([k, url]) => {
     for (let wait = 2000; !props[k]; wait = Math.min(30000, wait * 2)) try { props[k] = (await loadModel(url, cfg.load)).root; } catch (e) { console.warn('Meow Palm: ' + k + ' model failed, trying again', e); await new Promise(r => setTimeout(r, wait)); }
   }));
-  // Models of the items; one that does not arrive is left out of the game.
+  // Models of the items. One that does not arrive is left out of the round and asked for again with the next stage; ones without a model exist only in the demo.
   const goods = {}; let goodsJob = null;
-  const goodsIn = () => goodsJob || (goodsJob = Promise.all((cfg.items ? cfg.items.list : []).filter(i => i.glb || demo).map(async i => {
-    try { goods[i.id] = await (demo ? demo(i) : loadModel(i.glb, cfg.load)); i.ready = true; } catch (e) { console.warn('Meow Palm: item ' + i.id + ' failed to load', e); }
-  })));
+  const goodsIn = () => goodsJob || (goodsJob = Promise.all((cfg.items ? cfg.items.list : []).filter(i => !i.ready && (i.glb || demo)).map(async i => {
+    try { goods[i.id] = await (i.glb ? loadModel(i.glb, cfg.load) : demo(i)); i.ready = true; } catch (e) { console.warn('Meow Palm: item ' + i.id + ' failed to load', e); }
+  })).finally(() => { goodsJob = null; }));
   // Gives back the memory of every other stage; coming back to one reads it again from the browser's cache.
   function keepOnly(id) {
     for (const k in stages) {
@@ -345,7 +345,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     // Draws each kind of target, and every side of a stage that can be walked, once behind the loading screen, so that
     // neither the first crate nor the first turn stalls on shaders and textures.
     lighten, get light() { return lightened; },
-    warm() { ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); const x = live.get(-1 - i); x.g.scale.setScalar(1); x.far.visible = true; }); for (const turn of free ? [0, 1, 2, 3] : [0]) { camera.rotation.set(0, turn * Math.PI / 2, 0); renderer.render(scene, camera); } moves.warm(() => renderer.render(scene, camera)); remove(-1); remove(-2); },
+    warm() { const things = Object.values(goods).map(o => o.root).filter(o => !o.parent); things.forEach((o, i) => { o.scale.setScalar(1); o.position.set(camera.position.x + i - 1, 1.6, camera.position.z - 5); scene.add(o); }); ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); const x = live.get(-1 - i); x.g.scale.setScalar(1); x.far.visible = true; }); for (const turn of free ? [0, 1, 2, 3] : [0]) { camera.rotation.set(0, turn * Math.PI / 2, 0); renderer.render(scene, camera); } moves.warm(() => renderer.render(scene, camera)); remove(-1); remove(-2); things.forEach(o => { scene.remove(o); o.position.set(0, 0, 0); }); },
     clear() { [...live.keys()].forEach(remove); if (impact) impact.clear(); moves.clear(); paws.forEach(p => { p.t = -1; const hot = p.root.children[0].impactLight; if (hot) hot.value = 0; }); trauma = hitStop = 0; },
     bump(kind) { trauma = Math.min(1, trauma + (kind === 'rat' ? 1 : kind === 'gold' ? 0.7 : 0.4)); if (!calm()) hitStop = kind === 'wood' ? 0.045 : 0.08; },
     get yaw() { return yaw / RAD; }, get stats() { return { ...renderer.info.render, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },

@@ -270,11 +270,15 @@ test('trade all: a lost reply asked again pays once', async () => {
   sim.fail = 'lost'; assert.equal((await ask('redeemAll', ids)).reason, 'network'); sim.fail = null; const r = await ask('redeemAll', ids); assert.ok(r.ok && r.replay); assert.equal(l.state.credit, before + 6);
 });
 {
-  const items = o => ({ ...cfg, items: { ...cfg.items, first: [1, 1], every: [1, 1], list: cfg.items.list.map(i => ({ ...i, ready: o.includes(i.id) })) } });
+  const items = o => ({ ...cfg, items: { ...cfg.items, first: [1, 1], every: [1, 1], list: cfg.items.list.filter(i => o.includes(i.id)).map(i => ({ ...i, ready: true })) } });
   const wait = (r, id) => { for (let i = 0; i < 200; i++) { const e = r.tick(0.05).find(e => e.type === 'spawn' && e.target.item); if (e) { assert.equal(e.target.kind, id); return e.target; } } assert.fail('no ' + id); };
   const hit = (r, x) => { assert.ok(r.strike(x.id)); for (let i = 0; i < 20; i++) { const e = r.tick(0.05).find(e => e.type === 'hit' && e.target === x); if (e) return e; } assert.fail('no hit'); };
   test('items: none without a model, and the crates come exactly as before', () => {
     const run = c => { const r = createRound(c, seeded(5)), out = []; while (!r.over) r.tick(1 / 30).forEach(e => out.push(e.type + (e.target ? e.target.kind + e.target.id : ''))); return out.join(); }; const plain = { ...cfg }; delete plain.items; assert.equal(run(cfg), run(plain)); assert.ok(!/time|lady/.test(run(cfg)));
+  });
+  test('items: a missing model leaves the others their share', () => {
+    const share = missing => { let n = 0; for (let s = 1; s <= 400; s++) { const r = createRound({ ...cfg, items: { ...cfg.items, list: cfg.items.list.map(i => ({ ...i, ready: i.id !== missing })) } }, seeded(s)); while (!r.over) n += r.tick(0.1).filter(e => e.type === 'spawn' && e.target.item && e.target.item.id !== 'lady').length; } return n / 400; };
+    const all = share(''), some = share('lady'); assert.ok(Math.abs(all - some) < 0.35, all + ' ' + some); assert.ok(some > 2 && some < 7, String(some)); console.log('good items per round', all, some);
   });
   test('items: seconds, MP and points are given once', () => {
     let r = createRound(items(['time']), seeded(1)), x = wait(r, 'time'), left = 60 - r.played(), t = r.t; hit(r, x); assert.ok(Math.abs(60 - r.played() - (left + 5 - (r.t - t))) < 1e-6); while (!r.over) r.tick(0.1); assert.ok(Math.abs(r.t - 65) < 0.11 || r.t > 65);

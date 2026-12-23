@@ -3,7 +3,7 @@ import { createWave } from './wave.js';
 import { flashAt, loopsFor, plan, recoilAt } from './flurry.js';
 // The attacks as authored, from source/effects/meow_palm_SRC019_skills/moves.js: the energy palm, here the basic attack, the kick with
 // its half-moon blade that slices a row, and the chasing slaps, each with its speed lines. Only wiring differs from the source.
-// The round has already decided what breaks and when; this shows it. The kicking leg is a stand-in made from the left paw.
+// The round has already decided what breaks and when; this shows it.
 import * as THREE from './vendor/three-gltf.min.js';
 import { GEO } from './stages.js';
 const { box } = GEO, ease = x => 1 - Math.pow(1 - x, 3), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), forward = new THREE.Vector3(0, 0, -1);

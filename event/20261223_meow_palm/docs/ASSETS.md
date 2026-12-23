@@ -141,7 +141,7 @@
 | SFX018 | [meow_palm_SFX018_impact-2.wav](../assets/sounds/meow_palm_SFX018_impact-2.wav) | 喵掌命中悶響 2（SRC025） | 0.5 秒 | 音訊依音量配置；不得削波 · wav | `sounds.impact.files.1` |
 | SFX019 | [meow_palm_SFX019_wood-crack.wav](../assets/sounds/meow_palm_SFX019_wood-crack.wav) | 木箱斷裂（SRC025） | 0.3 秒 | 音訊依音量配置；不得削波 · wav | `sounds.crack.files.0` |
 | SFX020 | [meow_palm_SFX020_gold-chisel-1.wav](../assets/sounds/meow_palm_SFX020_gold-chisel-1.wav) | 金箱敲擊 1（SRC025） | 1.2 秒 | 音訊依音量配置；不得削波 · wav | `sounds.chisel.files.0` |
-| SFX021 | [meow_palm_SFX021_gold-chisel-2.wav](../assets/sounds/meow_palm_SFX021_gold-chisel-2.wav) | 金箱敲擊 2（SRC025） | 2.0 秒 | 音訊依音量配置；不得削波 · wav | `sounds.chisel.files.1` |
+| SFX021 | [meow_palm_SFX021_gold-chisel-2.wav](../assets/sounds/meow_palm_SFX021_gold-chisel-2.wav) | 金箱敲擊 2（SRC025） | 2 秒 | 音訊依音量配置；不得削波 · wav | `sounds.chisel.files.1` |
 | SFX024 | [meow_palm_SFX024_duel-green-orb.mp3](../assets/sounds/meow_palm_SFX024_duel-green-orb.mp3) | 命中音・巨靈鬥氣綠寶玉命中原音（普攻、光波、亂打共用） | 0.34 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.duelHit.files.0` |
 | SFX025 | [meow_palm_SFX025_count-tick.wav](../assets/sounds/meow_palm_SFX025_count-tick.wav) | 開局倒數 3、2、1（SRC041） | 0.31 秒 | 音訊依音量配置；不得削波 · wav | `sounds.count.files.0` |
 | SFX026 | [meow_palm_SFX026_round-go.wav](../assets/sounds/meow_palm_SFX026_round-go.wav) | 戰鬥開始（SRC041） | 1.05 秒 | 音訊依音量配置；不得削波 · wav | `sounds.start.files.0` |
@@ -196,6 +196,9 @@
 | 3D031 | [meow_palm_3D031_gold-far.glb](../assets/3d/models/meow_palm_3D031_gold-far.glb) | 遠處金箱（SRC038） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.goldFar` |
 | 3D032 | [meow_palm_3D032_paw-l-lite.glb](../assets/3d/models/meow_palm_3D032_paw-l-lite.glb) | 精簡左掌，畫面變慢時換上（SRC038） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `lite.pawL` |
 | 3D033 | [meow_palm_3D033_paw-r-lite.glb](../assets/3d/models/meow_palm_3D033_paw-r-lite.glb) | 精簡右掌，畫面變慢時換上（SRC038） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `lite.pawR` |
+| 3D034 | [meow_palm_3D034_item-time.glb](../assets/3d/models/meow_palm_3D034_item-time.glb) | 加時間道具：紅色鬧鐘，打到加 5 秒（SRC048） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `items.list.0.glb` |
+| 3D035 | [meow_palm_3D035_item-mp.glb](../assets/3d/models/meow_palm_3D035_item-mp.glb) | 加 MP 道具：藍色能量晶體，打到加 30 MP（SRC048） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `items.list.1.glb` |
+| 3D036 | [meow_palm_3D036_item-score.glb](../assets/3d/models/meow_palm_3D036_item-score.glb) | 加分數道具：星形向上箭頭，打到加 20 分（SRC048） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `items.list.2.glb` |
 
 ## 程式生成的動態／3D 物件
 
@@ -258,6 +261,12 @@
 | 圖片 | [source/images/meow_palm_SRC043_viewkey](../source/images/meow_palm_SRC043_viewkey) | 視角切換雙態光學鏡頭及第一人稱準心、可編輯 SVG 與實測證據；已套用為 IMG101、IMG102 | 7 |
 | 音效 | [source/sounds/meow_palm_SRC045_coin-drop](../source/sounds/meow_palm_SRC045_coin-drop) | 硬幣落下原音（SFX Kit by Wyzowl，CC0），輸出為 SFX002 | 2 |
 | 圖片 | [source/images/meow_palm_SRC044_loading-view](../source/images/meow_palm_SRC044_loading-view) | 已核准無框載入與深藍視角鍵：共用 CSS 原稿、對照、三場四語及回選關／重試／切換證據 | 12 |
+| 圖片 | [source/images/meow_palm_SRC048_items](../source/images/meow_palm_SRC048_items) | 三款好道具核准造型與各三視圖 | 5 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC048_items](../source/3d/meow_palm_SRC048_items) | 三個低面數獎勵 GLB、512px PBR 原圖、Blender 工程與三場試接證據 | 16 |
+| 圖片 | [source/images/meow_palm_SRC046_lady](../source/images/meow_palm_SRC046_lady) | 白色美女貓核定造型、T-pose、動作及台座 | 4 |
+| 圖片 | [source/images/meow_palm_SRC047_mouse](../source/images/meow_palm_SRC047_mouse) | 銀灰老鼠核定造型、T-pose、表情 | 3 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC046_lady](../source/3d/meow_palm_SRC046_lady) | Tripo 原始 GLB 收件及原檔雜湊，尚未可接入 | 1 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC047_mouse](../source/3d/meow_palm_SRC047_mouse) | Tripo 原始 GLB 收件及原檔雜湊，尚未可接入 | 1 |
 
 ## 製作／替換驗收
 

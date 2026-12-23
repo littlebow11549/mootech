@@ -1,6 +1,6 @@
 # 喵來神掌｜隨機道具、美女貓、老鼠改版：設計稿與建模需求
 
-- 狀態：**已認領；C 三道具細緻貼圖版 GLB 已提交，待 Claude 接入；A/B T-pose 已確認、模型待交**
+- 狀態：**已認領；C 三道具已接入遊戲（3D034～036）；A/B 造型已定案，遊戲用模型待交**
 - 主責：④ 美術（Kevin／Codex）；接入：Claude
 - 程式：道具規則已完成，缺模型所以正式站不會出現。試玩用 `?items=demo`，畫面上是臨時造型，只供看大小與位置，**不是設計方向**。
 
@@ -22,7 +22,7 @@
 
 ## SRC048 交件（2026-12-23 21:48）
 
-三件道具先交 [原稿及驗證](../../event/20261223_meow_palm/source/3d/meow_palm_SRC048_items/README.md)，已做三場 local preview。正式 glb 槽維持 null，Claude 按收件規格接入；可選 GLB 失敗後重試及 guide 狀態見 README。貓與鼠不在本次提交。
+三件道具先交 [原稿及驗證](../../event/20261223_meow_palm/source/3d/meow_palm_SRC048_items/README.md)，已做三場 local preview。已接入正式入口，貼圖以無損 WebP 壓縮，三件共約 0.6 MB；載入失敗會在下一次進場景時重試。貓與鼠不在本次提交。
 
 ## 第一階段：設計稿
 

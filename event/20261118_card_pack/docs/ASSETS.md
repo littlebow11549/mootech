@@ -43,7 +43,7 @@
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-| BGM001 | [card_pack_BGM001_bgm.wav](../assets/music/card_pack_BGM001_bgm.wav) | 活動背景音樂 | 30.0 秒 | 音訊依音量配置；不得削波 · wav | `sounds.bgm` |
+| BGM001 | [card_pack_BGM001_bgm.wav](../assets/music/card_pack_BGM001_bgm.wav) | 活動背景音樂 | 30 秒 | 音訊依音量配置；不得削波 · wav | `sounds.bgm` |
 
 ### 音效 — `assets/sounds/`
 

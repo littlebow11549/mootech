@@ -35,3 +35,6 @@
 - `3D031` — `meow_palm_3D031_gold-far.glb`：遠處金箱（SRC038）；依原交付規格。
 - `3D032` — `meow_palm_3D032_paw-l-lite.glb`：精簡左掌，畫面變慢時換上（SRC038）；依原交付規格。
 - `3D033` — `meow_palm_3D033_paw-r-lite.glb`：精簡右掌，畫面變慢時換上（SRC038）；依原交付規格。
+- `3D034` — `meow_palm_3D034_item-time.glb`：加時間道具：紅色鬧鐘，打到加 5 秒（SRC048）；依原交付規格。
+- `3D035` — `meow_palm_3D035_item-mp.glb`：加 MP 道具：藍色能量晶體，打到加 30 MP（SRC048）；依原交付規格。
+- `3D036` — `meow_palm_3D036_item-score.glb`：加分數道具：星形向上箭頭，打到加 20 分（SRC048）；依原交付規格。

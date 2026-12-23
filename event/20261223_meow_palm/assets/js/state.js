@@ -152,7 +152,8 @@ export function createRound(cfg, rng = Math.random, area = null) {
   const played = () => r.t - r.extra; let due = false;
   let nextId = 1, nextSpawn = cfg.spawn.first, cast = null; const tier = list => list.reduce((v, [from, x]) => r.combo >= from ? x : v, 0), again = {};
   // Only items whose model has arrived take part; without any the crates come exactly as before.
-  const kit = cfg.items ? cfg.items.list.filter(i => i.ready) : [], used = {}, between = ([a, b]) => a + rng() * (b - a); let nextItem = kit.length ? between(cfg.items.first) : Infinity;
+  // An item whose model is missing still takes its turn, unseen, so that the others keep their share.
+  const kit = cfg.items && cfg.items.list.some(i => i.ready) ? cfg.items.list : [], used = {}, between = ([a, b]) => a + rng() * (b - a); let nextItem = kit.length ? between(cfg.items.first) : Infinity;
   const contacts = [], rows = Object.entries(cfg.bands).map(([id, b]) => ({ id, ...b })).sort((a, b) => a.r - b.r);
   const rowAt = d => rows.reduce((a, b) => Math.abs(b.r - d) < Math.abs(a.r - d) ? b : a).id;
   // Seconds from the shot to the hit, read between the rows.
@@ -210,8 +211,8 @@ export function createRound(cfg, rng = Math.random, area = null) {
   function spawnItem(at) {
     const list = kit.filter(i => (used[i.id] || 0) < i.perRound); if (!list.length) return null;
     let n = rng() * list.reduce((v, i) => v + i.weight, 0); const item = list.find(i => (n -= i.weight) < 0) || list.at(-1);
-    const spot = clear(item, at); if (!spot) return null;
-    used[item.id] = (used[item.id] || 0) + 1;
+    const spot = item.ready && clear(item, at); if (item.ready && !spot) return null;
+    used[item.id] = (used[item.id] || 0) + 1; if (!item.ready) return { passed: true };
     const target = { id: nextId++, kind: item.id, item, rider: false, band: rowAt(item.r), ...spot, born: r.t, dies: r.t + item.life, claimed: false }; r.targets.push(locate(target, cfg)); return target;
   }
   function take(target) {
@@ -311,7 +312,7 @@ export function createRound(cfg, rng = Math.random, area = null) {
       const phase = r.bonus ? cfg.bonus.phase : cfg.phases.find(p => played() < p.until);
       if (r.t >= nextSpawn) { nextSpawn = r.t + (area && crates() < cfg.spawn.few ? cfg.spawn.refill : phase.every); if (crates() < phase.max) { const target = spawn(phase, viewer(view)); if (target) events.push({ type: 'spawn', target }); } }
       // None during bonus time, and one that found no room tries again a second later.
-      if (r.t >= nextItem) { const target = r.bonus || r.targets.some(x => x.item) ? null : spawnItem(viewer(view)); nextItem = r.t + (target ? between(cfg.items.every) : 1); if (target) events.push({ type: 'spawn', target }); }
+      if (r.t >= nextItem) { const target = r.bonus || r.targets.some(x => x.item) ? null : spawnItem(viewer(view)); nextItem = r.t + (target ? between(cfg.items.every) : 1); if (target && !target.passed) events.push({ type: 'spawn', target }); }
       return events;
     }
   });

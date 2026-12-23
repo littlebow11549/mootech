@@ -3,7 +3,7 @@
 
 # cms_system — Codex／Claude 交接
 
-[SRC048 三件好道具細緻貼圖版](event/20261223_meow_palm/source/3d/meow_palm_SRC048_items/README.md)　使用者 21:48 指示先交；時間／MP／加分三件 2464／1324／888面、512 PBR 貼圖，三場局部驗證已完成，Claude 接入及手機驗收待辦；無其他 runtime 變更，不推 main。
+[SRC048 三件好道具細緻貼圖版](event/20261223_meow_palm/source/3d/meow_palm_SRC048_items/README.md)　使用者 21:48 指示先交；時間／MP／加分三件 2464／1324／888面、512 PBR 貼圖，三場局部驗證已完成，已接入遊戲，實體手機驗收待辦。
 
 [SRC044 載入與視角鍵修正](event/20261223_meow_palm/source/images/meow_palm_SRC044_loading-view/README.md)　使用者確認無大框／無紅牌載入和深藍雙態視角鍵；已套入本架構分支 main.css，待 Claude 發布時更新 build，三場四語、回選關／失敗重試／三視角重驗，正常正式站及手機仍待驗；本次未推 main。
 
