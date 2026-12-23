@@ -6,4 +6,5 @@
 - `meow_palm_SRC015_reveal`：結算、鉸鏈寶箱與三階紋章揭曉原稿、隔離試接與動態驗證。
 - `meow_palm_SRC016_vault`：紋章收藏、累積換獎與 CREDIT 轉換原稿、隔離試接及有聲驗證。
 - `meow_palm_SRC019_skills`：三招走位試接、半月刀光、切箱與速度線、有聲動態驗證。
-- `meow_palm_SRC028_fps`：SRC028 金色喵亂打重畫稿、零 MP 雙招、實機截圖與有聲試玩包。
+- `meow_palm_SRC028_fps`　SRC028 金色喵亂打重畫稿、免 MP 單發與 50 MP 橫掃、實機截圖與有聲試玩包。
+- `meow_palm_SRC030_contact`　SRC030 五份喵亂打 GIF 原稿、轉檔工具、喵掌波深度與濾色測試、有聲實戰及試玩包。
