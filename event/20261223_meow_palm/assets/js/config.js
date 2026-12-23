@@ -37,7 +37,7 @@ export const CONFIG = {
   // step: metres walked for one footfall sound.
   walk: { speed: 3.6, step: 1, clear: 0.87, minReach: 1.6, minGap: 1.25, minTouch: 0.95, gearClear: 0.89, gearGap: 1.08, keyPitch: 58, pitch: { min: -43, max: 28, start: -8, perWidth: 75 } },
   // assist: CSS px around the crosshair in which the nearest crate still counts as aimed at.
-  crosshair: { x: 0.5, y: 0.43, assist: 30 },
+  crosshair: { x: 0.5, y: 0.43, assist: 14 },
   // Three ways to see the same round: 'first' through the cat's eyes, 'head' close over its head, 'third' with the whole cat in view. Both cameras stand straight behind it, high enough that the head stays under the crosshair. Rules, reach and crosshair are shared.
   // third, in metres: how far behind, to the right of and above the ground the camera sits; `edge` is how far it may
   // go past the crates' limits, `wall` is kept from scenery, `low` from the floor; `lift` raises it when there is no room behind.

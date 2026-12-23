@@ -202,7 +202,7 @@ const mouse = (() => {
       if (held()) { const { movementX: x, movementY: y } = e; if (Math.hypot(x, y) < m.jump) turner.look(x * m.radPerPx, -y * m.radPerPx); return; }
       if (drag) return; const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height; put(x, y); push = near(x); tip = near(y);
     },
-    // A finger strikes where it touches; the crosshair shows the place and goes back to the middle.
+    // A finger strikes where it touches; the crosshair shows the place, stays for the next tap and goes back to the middle after a while or with a swipe.
     tap(e) { const b = el.getBoundingClientRect(); put((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); stay = cfg.drag.tap.aim; },
     step(dt) { if (stay > 0 && (stay -= dt) <= 0) put(c.x, c.y); if (push || tip) turner.look(push * m.rate * dt, -tip * m.rate * 0.5 * dt); }
   });
@@ -440,12 +440,12 @@ function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id
     // The first finger on an empty screen: whatever is still held lost its end, so it must not block this one.
     if (e.isPrimary) turner.cancel();
     // A second finger strikes at once while the first one turns the view.
-    if (turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) { mouse.centre(); try { el.setPointerCapture(e.pointerId); } catch (err) { /* already lifted */ } } else tapFire(e);
+    if (turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) { try { el.setPointerCapture(e.pointerId); } catch (err) { /* already lifted */ } } else tapFire(e);
   });
   // Mouse buttons come from mousedown: pointerdown is silent for a second button while the first is held.
   el.addEventListener('mousedown', e => { if (!live() || !mouse.hand) return; if (e.button === 0) { mouse.over(e); mouse.capture(); fire(); } else if (e.button === 2) mouse.grab(e); });
   addEventListener('mousemove', e => { if (live()) mouse.pull(e); }); addEventListener('mouseup', e => { if (e.button === 2) mouse.drop(); }); addEventListener('contextmenu', e => { if (live()) e.preventDefault(); });
-  el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp); else if (live()) mouse.over(e); });
+  el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') { turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp); if (turner.swiping && turner.active === e.pointerId) mouse.centre(); } else if (live()) mouse.over(e); });
   el.addEventListener('pointerleave', () => mouse.away());
   el.addEventListener('pointerup', e => { if (turner.up(e.pointerId, e.timeStamp)) tapFire(e); });
   el.addEventListener('pointercancel', e => { if (turner.active === e.pointerId) turner.cancel(); });

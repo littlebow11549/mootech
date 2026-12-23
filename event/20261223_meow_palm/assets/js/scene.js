@@ -286,12 +286,15 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
       const s = project(l.g.position); if (!s.front) continue; const half = l.size * 0.46 * pxPerMetreAt1 / far, d = Math.hypot(Math.max(0, Math.abs(s.x - x) * W - half), Math.max(0, Math.abs(s.y - y) * H - half) * 0.6);
       if (d < least) { least = d; best = l; }
     }
-    return best ? { id: best.target.id, part: 'box', point: best.g.getWorldPosition(new THREE.Vector3()) } : p;
+    if (!best) return p; const point = best.g.getWorldPosition(new THREE.Vector3());
+    // The palm still goes to the crosshair itself, as deep as the crate it reaches.
+    return { id: best.target.id, part: 'box', point, rayPoint: ray.ray.at(point.distanceTo(ray.ray.origin), new THREE.Vector3()) };
   }
   function pick(x, y) {
     ndc.set(x * 2 - 1, 1 - y * 2); camera.updateMatrixWorld(); scene.updateMatrixWorld(); ray.setFromCamera(ndc, camera); ray.near = third ? back : 0;
     const h = ray.intersectObjects([...hitAreas.filter(o => open(live.get(o.userData.id))), ...(stage ? stage.colliders : [])], false)[0];
-    if (!h) return { id: null, point: ray.ray.at(40, new THREE.Vector3()) };
+    // The floor is no collider, so a shot at it ends where the line of sight meets it; one at the sky ends far off.
+    if (!h) { const { origin: o, direction: d } = ray.ray, reach = d.y < 0 ? Math.min(40, -o.y / d.y) : 40; return { id: null, point: ray.ray.at(reach, new THREE.Vector3()) }; }
     if (h.object.userData.id == null) return { id: null, blocked: true, point: h.point };
     const l = live.get(h.object.userData.id), part = h.object.userData.part;
     return { id: l.target.id, part, rayPoint: h.point, point: (part === 'rat' ? l.rat : l.g).getWorldPosition(new THREE.Vector3()) };
