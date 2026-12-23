@@ -1,0 +1,26 @@
+#nav button{border:0;gap:1px;position:relative;padding:4px 0;line-height:1.2;color:#eff5ff;text-shadow:0 1px 3px #000}
+#nav button svg{display:none}
+#nav button:before{content:"";height:29px;width:30px;background:var(--off) center/contain no-repeat;filter:drop-shadow(0 1px 1px #020209)}
+#nav button[aria-current]{color:#ffe790;box-shadow:none;background:radial-gradient(ellipse,#ff621943,transparent 70%)}
+#nav button[aria-current]:before,#nav button:active:before{background-image:var(--on)}
+#nav button:active:before{transform:scale(.89)}
+#nav button:focus-visible{outline-offset:-6px}
+#stage #stick{filter:drop-shadow(0 3px 3px #040617aa)}
+#stage #stick b{width:38px;height:38px;filter:drop-shadow(1px 3px 2px #020616)}
+#stage #stick.is-held b{filter:brightness(1.2) drop-shadow(1px 3px 3px #020616)}
+#stage .mp-lip{z-index:1}
+#stage .mp-slot.is-over~.mp-lip,#stage .mp-slot.is-busy~.mp-lip{filter:brightness(1.23)}
+@media(max-height:720px){#nav button:before{height:23px}}
+#nav [data-tab="home"]{--off:url(webp/home.webp);--on:url(webp/home-on.webp)}
+#nav [data-tab="history"]{--off:url(webp/history.webp);--on:url(webp/history-on.webp)}
+#nav [data-tab="collection"]{--off:url(webp/collection.webp);--on:url(webp/collection-on.webp)}
+#nav [data-tab="rules"]{--off:url(webp/rules.webp);--on:url(webp/rules-on.webp)}
+#nav [data-tab="settings"]{--off:url(webp/settings.webp);--on:url(webp/settings-on.webp)}
+#stage #gate[data-mode=ready] .mp-hex, #stage #gate[data-mode=ready] #gateTitle{border-image:none!important;background:none!important;filter:none}
+#stage #gate[data-mode=ready] .mp-hex{height:200px;padding:0}
+#stage #gate[data-mode=ready] #gateTitle{top:-10px;width:95%;height:42px;padding:0;font-size:clamp(21px,6.7vw,27px);letter-spacing:.06em;transform:skew(-9deg) rotate(-4deg);text-shadow:0 2px #4f1103,0 4px #16030a,0 4px 7px #000;-webkit-text-stroke:3px #270409;paint-order:stroke fill}
+#stage #gate[data-mode=ready] #gateCount{width:min(96vw,377px);height:auto;aspect-ratio:350/174;color:transparent;-webkit-text-stroke:0;text-shadow:none;margin-top:27px;padding:0;background:var(--tick37) center/contain no-repeat;filter:drop-shadow(0 6px 5px #19010888)}
+#gateCount[data-tick="3"]{--tick37:url(webp/count-3.webp)}
+#gateCount[data-tick="2"]{--tick37:url(webp/count-2.webp)}
+#gateCount[data-tick="1"]{--tick37:url(webp/count-1.webp)}
+#stage #gate[data-mode=ready] #gateCount::before,#stage #gate[data-mode=ready] #gateCount::after{display:none}

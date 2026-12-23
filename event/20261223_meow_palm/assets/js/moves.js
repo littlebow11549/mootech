@@ -14,9 +14,10 @@ export function createMoves({ flurry, cfg, canvas, scene, camera, props, paws, p
 let W=390,H=844,pxPerMetreAt1=660,body=null;
 const sat16=x=>clamp(x,0,1), smooth16=x=>sat16(x)**2*(3-2*sat16(x));
 const tau16=Math.PI*2, halves16=[], material16=new Map();
-const foot16=(props.pawL||paws[0].root).clone(true);
+const foot16=props.kickFoot||(props.pawL||paws[0].root).clone(true);
 // Repose the distal section of the archived paw in model space, including the four pads.
 // Ankle pivot and gradual bend leave the proximal shaft attached to the hip.
+if(!props.kickFoot){
 foot16.updateMatrixWorld(true);
 foot16.traverse(o=>{
   if(!o.isMesh)return;
@@ -32,7 +33,8 @@ foot16.traverse(o=>{
   }
   geo.computeBoundingSphere();
 });
-foot16.name='KickFootPreview';foot16.visible=false;camera.add(foot16);
+}else cfg.mobile38?.foot?.(foot16);
+foot16.name=props.kickFoot?'MiaoKickFoot':'KickFootPreview';foot16.visible=false;camera.add(foot16);
 const surface16=document.createElement('canvas'),brush16=surface16.getContext('2d');
 surface16.className='mp-moves';surface16.hidden=true;
 surface16.setAttribute('aria-hidden','true');(document.querySelector('.mp-hits')||canvas).after(surface16);

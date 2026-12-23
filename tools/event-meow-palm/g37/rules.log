@@ -1,0 +1,40 @@
+✔ buy, coin, double start and zero credit; repeating an id changes nothing (3.560977ms)
+✔ 12 points gives 1 draw and carries 2; 8 more gives another and carries 0; replay adds nothing (1.326295ms)
+✔ each draw and each badge is used once (0.521261ms)
+casual: average score 82.2, draws per CREDIT 8.2
+steady: average score 162.3, draws per CREDIT 16.2
+expert: average score 331.4, draws per CREDIT 33.1
+✔ a lost reply is retried under the same id and charges once (9.028325ms)
+✔ records: each draw belongs to its own round, filters combine, replays add no entry (1.154277ms)
+✔ records: reading changes nothing, sample rows say so, a badge pays once and keeps its receipt (0.995383ms)
+✔ a reload voids the open round (0.857782ms)
+✔ mouse floors at zero and breaks combo; combo speeds up MP only (0.832324ms)
+✔ one target scores once (0.380106ms)
+✔ skills spare mice, are charged once and stop the clock (1.436272ms)
+✔ crates broken by a skill score and build combo but give no MP; a palm hit still does (0.784399ms)
+✔ walking: stick and keys agree, diagonals are no faster, walls and crates hold, stepping back is free (3.15639ms)
+✔ walking: every crate starts inside the stage, off the player and apart, then never moves; hits land from anywhere (660.495418ms)
+✔ walking: the gym keeps its own edges, and neither player nor crate ends up in the equipment (456.386652ms)
+✔ walking: skills aim from where the player stands and looks (0.642198ms)
+✔ looking: all round and tilt only where allowed (0.537861ms)
+✔ looking: a captured mouse moves the aim at once, right is right and up is up (0.11143ms)
+✔ last second: contact inside 60s counts, later contact does not (0.124477ms)
+✔ simulated output per round (information for reward tuning) (1810.469383ms)
+✔ a reward takes whole sets once, oldest first, and the badges stay on record (3.500691ms)
+✔ a claim whose reply was lost is asked again under the same id; no rewards are offered by default (13.971612ms)
+✔ a ledger saved before rewards existed still opens (2.022789ms)
+✔ CMS orders: each id is taken once, odd amounts are dropped, the inbox is emptied (0.493906ms)
+✔ a palm in the air lands on time by distance, and one still flying when a skill starts lands during it and gives its MP (0.687319ms)
+✔ walking: something is always ahead to shoot at, and some crates come up behind (182.740956ms)
+✔ prizes follow the odds and a gold badge comes within every 50 draws (1832.200885ms)
+✔ basic attack: one crate, 10 m, no MP; the kick takes 50 MP and gives none; the flurry takes 100 (0.486141ms)
+✔ a free, untimed kick never stretches the round, however often it is used; the flurry holds the clock (34.638163ms)
+✔ open all: one answer, every draw its own entry, a repeat gives the same badges (1.082943ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5165.03516
