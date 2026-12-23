@@ -1,5 +1,8 @@
 # 喵來神掌｜美術歸檔 06
 
+[喵來神掌 MP-01 V7 試玩、錄影與缺項](MP01_V7_TRIAL.md)。SRC021 為隔離候選，沿用 SRC020 原稿，尚未核定或發布。
+
+
 本目錄為 ④ Codex 美術交接。Claude 在架構分支接入，沿用該分支的 STAGE_CONTRACT.md，走位與橫掃踢腿以最新需求為準。原稿及試作不可直接作為正式站載入路徑。
 
 1. [開啟機台預覽](../source/images/meow_palm_SRC002_arcade/Arcade/Arcade.html) · [介面串接表](../source/images/meow_palm_SRC002_arcade/Arcade/README.md) · [四語字串](../source/images/meow_palm_SRC002_arcade/Arcade/Strings.json)

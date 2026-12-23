@@ -1,5 +1,8 @@
 # 喵來神掌（Meow Fu Master）交接
 
+[喵來神掌 MP-01 V7 試玩、錄影與缺項](MP01_V7_TRIAL.md)。SRC021 為隔離候選，沿用 SRC020 原稿，尚未核定或發布。
+
+
 更新：2026-12-23。分支 `claude/meow-palm-architecture`，repo `mootech-asia/cms_system`，資料夾 `event/20261223_meow_palm/`。
 **不發布、不推 main、不接真實金流。** 使用者說 OK、製作完成後，才一次備份到 `littlebow11549/mootech`。
 

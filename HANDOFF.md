@@ -2,6 +2,9 @@
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
+
+[喵來神掌 MP-01 V7 試玩、錄影與缺項](event/20261223_meow_palm/docs/MP01_V7_TRIAL.md)。SRC021 為隔離候選，沿用 SRC020 原稿，尚未核定或發布。
+
 ## 2026-12-23｜喵來神掌試接 11 商城，載入畫面與開局倒數
 
 ③⑤ Claude 在 `claude/meow-palm-architecture` 併入第 11 批並試接商城，新增載入畫面（可取消、可重試）與 3-2-1 倒數，並修正開局扣款回覆遺失、慢速網路載入必失敗、滑動後 START 偶爾沒反應。美術只在本機 `?trial=11` 出現；購幣仍是模擬。模擬測試通過，真實手機未測；不推 main、不發布。缺件見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
