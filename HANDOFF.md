@@ -2,6 +2,10 @@
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
+## 喵來神掌第 10 批｜遊戲紀錄查詢
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC013，沿用第 09 批隔離試接。參閱[第 10 批接線](event/20261223_meow_palm/docs/ART_10.md)。示例資料待 Claude 接入真實紀錄，未修改正式遊戲。
+
 ## 2026-12-23｜喵來神掌第 09 批
 
 ④ Codex 在 art/meow-palm-archive-06 依 event-workflow、design-production-3d 及 h5-game-production 試作兩座 3D 場景、自由走位及四語機台字標。見[素材、試接與驗收](event/20261223_meow_palm/docs/ART_09.md)。未改正式遊戲。待韓泰校對、視覺與真機驗收。
