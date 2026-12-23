@@ -123,7 +123,7 @@ export function createMenu({ cfg, wallet, ask, viewButtons, card, go, onBalance,
     const s = cfg.score, sign = n => (n > 0 ? '+' : '−') + Math.abs(n);
     return [h('div', { className: 'mp-card-box' }, h('p', {}, t('rules.start')), h('p', {}, t('rules.play', { n: cfg.round.seconds })), cfg.stages.some(x => x.walk) && h('p', {}, t('rules.walk')), h('p', {}, t('rules.mp'))),
       stats([[sign(s.wood), 'result.wood'], [sign(s.gold), 'result.gold'], [sign(s.rat), 'result.rat']]), h('h3', {}, t('rules.skills')),
-      h('div', { className: 'mp-list' }, [{ id: 'attack' }, ...cfg.skills].map(k => h('div', { className: 'mp-row' }, h('i', { className: 'mp-dial', 'data-skill': k.id, 'data-art': k.cost ? 'skill-' + k.id : k.id }), h('div', { className: 'mp-info' }, h('b', {}, `${t('skill.' + k.id)} · ${k.cost ? k.cost + ' MP' : t('rules.basic')}`), h('small', {}, t('rules.' + k.id)))))),
+      h('div', { className: 'mp-list' }, cfg.skills.map(k => h('div', { className: 'mp-row' }, h('i', { className: 'mp-dial', 'data-skill': k.id, 'data-art': 'skill-' + k.id }), h('div', { className: 'mp-info' }, h('b', {}, `${t('skill.' + k.id)} · ${k.cost + ' MP'}`), h('small', {}, t('rules.' + k.id)))))),
       h('h3', {}, t('rules.prizes')), h('p', { className: 'mp-message' }, t('rules.draw', { n: cfg.round.pointsPerDraw })),
       h('div', { className: 'mp-tiers' }, TIERS.map(k => h('div', {}, emblem(k), h('b', {}, t('badge.' + k)), h('small', {}, `${cfg.draw.credit[k]} CREDIT`), h('small', { 'data-odds': k }, `${cfg.draw.odds[k]}%`)))),
       h('p', { className: 'mp-message' }, t('rules.odds', { n: 100 - TIERS.reduce((n, k) => n + cfg.draw.odds[k], 0), within: cfg.draw.guarantee.within, badge: t('badge.' + cfg.draw.guarantee.tier) }))];

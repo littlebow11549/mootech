@@ -32,7 +32,6 @@
 | IMG020 | [meow_palm_IMG020_portrait.webp](../assets/images/ui/meow_palm_IMG020_portrait.webp) | 喵喵頭像 | 92×92 | 保留 alpha · webp | `art.portrait.file` |
 | IMG021 | [meow_palm_IMG021_skill-wave.webp](../assets/images/ui/meow_palm_IMG021_skill-wave.webp) | 喵掌波圖示 | 152×152 | 保留 alpha · webp | `art.skill-wave.file` |
 | IMG022 | [meow_palm_IMG022_skill-beam.webp](../assets/images/ui/meow_palm_IMG022_skill-beam.webp) | 喵光波圖示 | 152×152 | 保留 alpha · webp | `art.skill-beam.file` |
-| IMG023 | [meow_palm_IMG023_skill-flurry.webp](../assets/images/ui/meow_palm_IMG023_skill-flurry.webp) | 喵亂打圖示 | 152×152 | 保留 alpha · webp | `art.skill-flurry.file` |
 | IMG024 | [meow_palm_IMG024_badge-bronze.webp](../assets/images/ui/meow_palm_IMG024_badge-bronze.webp) | 銅喵紋章 | 232×232 | 保留 alpha · webp | `art.badge-bronze.file`、`mall.defaultContent.prizes.2.icon` |
 | IMG025 | [meow_palm_IMG025_badge-silver.webp](../assets/images/ui/meow_palm_IMG025_badge-silver.webp) | 銀喵紋章 | 232×232 | 保留 alpha · webp | `art.badge-silver.file`、`mall.defaultContent.prizes.1.icon` |
 | IMG026 | [meow_palm_IMG026_badge-gold.webp](../assets/images/ui/meow_palm_IMG026_badge-gold.webp) | 金喵紋章 | 232×232 | 保留 alpha · webp | `art.badge-gold.file`、`mall.defaultContent.prizes.0.icon` |
@@ -76,13 +75,22 @@
 | IMG066 | [meow_palm_IMG066_mall-value.webp](../assets/images/mall/meow_palm_IMG066_mall-value.webp) | CMS 商城方案 30 枚（p12 左右延伸底色） | 768×512 | 不透明 · webp | `mall.mallProducts.value` |
 | IMG067 | [meow_palm_IMG067_mall-vip.webp](../assets/images/mall/meow_palm_IMG067_mall-vip.webp) | CMS 商城方案 50 枚（SRC014 原稿右上櫃台區原寸裁切） | 768×512 | 不透明 · webp | `mall.mallProducts.vip` |
 | IMG068 | [meow_palm_IMG068_cover.webp](../assets/images/share/meow_palm_IMG068_cover.webp) | CMS 活動卡與活動頁主圖（主視覺原稿裁切） | 1280×832 | 不透明 · webp | `mall.cover` |
+| IMG069 | [meow_palm_IMG069_rail-top-street.webp](../assets/images/ui/meow_palm_IMG069_rail-top-street.webp) | 街頭戰鬥畫面上方計分框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住） | 941×168 | 不透明 · webp | `art.rail-top-street.file` |
+| IMG070 | [meow_palm_IMG070_rail-bottom-street.webp](../assets/images/ui/meow_palm_IMG070_rail-bottom-street.webp) | 街頭戰鬥畫面下方招式框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住） | 941×358 | 不透明 · webp | `art.rail-bottom-street.file` |
+| IMG071 | [meow_palm_IMG071_rail-top-gym.webp](../assets/images/ui/meow_palm_IMG071_rail-top-gym.webp) | 練武場戰鬥畫面上方計分框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住） | 941×168 | 不透明 · webp | `art.rail-top-gym.file` |
+| IMG072 | [meow_palm_IMG072_rail-bottom-gym.webp](../assets/images/ui/meow_palm_IMG072_rail-bottom-gym.webp) | 練武場戰鬥畫面下方招式框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住） | 941×358 | 不透明 · webp | `art.rail-bottom-gym.file` |
+| IMG073 | [meow_palm_IMG073_rail-top-forest.webp](../assets/images/ui/meow_palm_IMG073_rail-top-forest.webp) | 森林戰鬥畫面上方計分框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住） | 941×168 | 不透明 · webp | `art.rail-top-forest.file` |
+| IMG074 | [meow_palm_IMG074_rail-bottom-forest.webp](../assets/images/ui/meow_palm_IMG074_rail-bottom-forest.webp) | 森林戰鬥畫面下方招式框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住） | 941×358 | 不透明 · webp | `art.rail-bottom-forest.file` |
+| IMG075 | [meow_palm_IMG075_skill-flurry-gold.webp](../assets/images/ui/meow_palm_IMG075_skill-flurry-gold.webp) | 喵亂打立體金色三掌圖示（SRC028） | 384×384 | 不透明 · webp | `art.skill-flurry.file` |
 
 ### 背景音樂 — `assets/music/`
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-
-目前採程式合成／未配置背景曲；不建立假的音檔。
+| BGM001 | [meow_palm_BGM001_menu.mp3](../assets/music/meow_palm_BGM001_menu.mp3) | 選單配樂（SRC026，去封面並裁去循環後的尾段） | 47.832 秒 | 音訊依音量配置；不得削波 · mp3 | `music.menu.src` |
+| BGM002 | [meow_palm_BGM002_street.mp3](../assets/music/meow_palm_BGM002_street.mp3) | 街頭配樂（SRC026，去封面並裁去循環後的尾段） | 39.624 秒 | 音訊依音量配置；不得削波 · mp3 | `music.street.src` |
+| BGM003 | [meow_palm_BGM003_gym.mp3](../assets/music/meow_palm_BGM003_gym.mp3) | 練武場配樂（SRC026，去封面並裁去循環後的尾段） | 63.84 秒 | 音訊依音量配置；不得削波 · mp3 | `music.gym.src` |
+| BGM004 | [meow_palm_BGM004_forest.mp3](../assets/music/meow_palm_BGM004_forest.mp3) | 森林配樂（SRC026，去封面並裁去循環後的尾段） | 62.232 秒 | 音訊依音量配置；不得削波 · mp3 | `music.forest.src` |
 
 ### 音效 — `assets/sounds/`
 
@@ -104,6 +112,11 @@
 | SFX014 | [meow_palm_SFX014_round-end.mp3](../assets/sounds/meow_palm_SFX014_round-end.mp3) | 時間到（候選，待試聽） | 3.03 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.end.files.0` |
 | SFX015 | [meow_palm_SFX015_badge.mp3](../assets/sounds/meow_palm_SFX015_badge.mp3) | 抽到紋章（候選，待試聽） | 1.541 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.badge.files.0` |
 | SFX016 | [meow_palm_SFX016_empty-box.mp3](../assets/sounds/meow_palm_SFX016_empty-box.mp3) | 抽到空箱（候選，待試聽） | 0.731 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.empty.files.0` |
+| SFX017 | [meow_palm_SFX017_impact-1.wav](../assets/sounds/meow_palm_SFX017_impact-1.wav) | 喵掌命中悶響 1（SRC025） | 0.5 秒 | 音訊依音量配置；不得削波 · wav | `sounds.impact.files.0` |
+| SFX018 | [meow_palm_SFX018_impact-2.wav](../assets/sounds/meow_palm_SFX018_impact-2.wav) | 喵掌命中悶響 2（SRC025） | 0.5 秒 | 音訊依音量配置；不得削波 · wav | `sounds.impact.files.1` |
+| SFX019 | [meow_palm_SFX019_wood-crack.wav](../assets/sounds/meow_palm_SFX019_wood-crack.wav) | 木箱斷裂（SRC025） | 0.3 秒 | 音訊依音量配置；不得削波 · wav | `sounds.crack.files.0` |
+| SFX020 | [meow_palm_SFX020_gold-chisel-1.wav](../assets/sounds/meow_palm_SFX020_gold-chisel-1.wav) | 金箱敲擊 1（SRC025） | 1.2 秒 | 音訊依音量配置；不得削波 · wav | `sounds.chisel.files.0` |
+| SFX021 | [meow_palm_SFX021_gold-chisel-2.wav](../assets/sounds/meow_palm_SFX021_gold-chisel-2.wav) | 金箱敲擊 2（SRC025） | 2.0 秒 | 音訊依音量配置；不得削波 · wav | `sounds.chisel.files.1` |
 
 ### 視覺特效 — `assets/effects/`
 
@@ -116,14 +129,15 @@
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-| 3D001 | [meow_palm_3D001_stage-street.glb](../assets/3d/models/meow_palm_3D001_stage-street.glb) | 場景模型（SRC017，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `stages.0.glb` |
-| 3D002 | [meow_palm_3D002_stage-gym.glb](../assets/3d/models/meow_palm_3D002_stage-gym.glb) | 場景模型（SRC017，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `stages.1.glb` |
-| 3D003 | [meow_palm_3D003_stage-forest.glb](../assets/3d/models/meow_palm_3D003_stage-forest.glb) | 場景模型（SRC017，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `stages.2.glb` |
-| 3D004 | [meow_palm_3D004_wood.glb](../assets/3d/models/meow_palm_3D004_wood.glb) | 木箱（SRC018，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.wood` |
-| 3D005 | [meow_palm_3D005_gold.glb](../assets/3d/models/meow_palm_3D005_gold.glb) | 金箱（SRC018，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.gold` |
+| 3D001 | [meow_palm_3D001_stage-street.glb](../assets/3d/models/meow_palm_3D001_stage-street.glb) | 街頭場景模型（SRC024，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `stages.0.glb` |
+| 3D002 | [meow_palm_3D002_stage-gym.glb](../assets/3d/models/meow_palm_3D002_stage-gym.glb) | 練武場場景模型（SRC024，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `stages.1.glb` |
+| 3D003 | [meow_palm_3D003_stage-forest.glb](../assets/3d/models/meow_palm_3D003_stage-forest.glb) | 森林場景模型（SRC024，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `stages.2.glb` |
+| 3D004 | [meow_palm_3D004_wood.glb](../assets/3d/models/meow_palm_3D004_wood.glb) | 木箱與斷裂碎片（SRC025，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.wood` |
+| 3D005 | [meow_palm_3D005_gold.glb](../assets/3d/models/meow_palm_3D005_gold.glb) | 金箱與斷裂碎片（SRC025，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.gold` |
 | 3D006 | [meow_palm_3D006_rat.glb](../assets/3d/models/meow_palm_3D006_rat.glb) | 老鼠，含眨眼與受驚形變（SRC018，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.rat` |
 | 3D007 | [meow_palm_3D007_paw-l.glb](../assets/3d/models/meow_palm_3D007_paw-l.glb) | 第一人稱左掌（SRC003 原檔） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.pawL` |
 | 3D008 | [meow_palm_3D008_paw-r.glb](../assets/3d/models/meow_palm_3D008_paw-r.glb) | 第一人稱右掌（SRC003 原檔） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.pawR` |
+| 3D009 | [meow_palm_3D009_miao-v7.glb](../assets/3d/models/meow_palm_3D009_miao-v7.glb) | 第三人稱喵喵（SRC020 V7 候選，走跑與踢腿由程式擺姿勢） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `fighter.glb` |
 
 ## 程式生成的動態／3D 物件
 
@@ -166,6 +180,8 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC024_courts](../source/3d/meow_palm_SRC024_courts) | MP-02 SRC024 三座場景、核定介面試接、練武場命中畫面與有聲錄影 | 19 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC025_strike](../source/3d/meow_palm_SRC025_strike) | SRC025 雙掌毛流、箱體斷面、練武場打擊音效、有聲實戰與試玩包 | 18 |
 | 背景音樂 | [source/music/meow_palm_SRC026_suno](../source/music/meow_palm_SRC026_suno) | SRC026 選單與三場景配樂、共用原聲帶封面及來源 | 13 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC027_gym](../source/3d/meow_palm_SRC027_gym) | SRC027 練武場雙掌毛流、木箱與金箱材質、命中碎片、實戰錄影及試玩包 | 14 |
+| 視覺特效 | [source/effects/meow_palm_SRC028_fps](../source/effects/meow_palm_SRC028_fps) | SRC028 金色喵亂打重畫稿、零 MP 雙招、實機截圖與有聲試玩包 | 6 |
 
 ## 製作／替換驗收
 

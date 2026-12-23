@@ -43,9 +43,9 @@ const notes = { coinNotice: ['coin.hint'], selectNotice: ['select.hint'], result
 function say(id, key, vars) { notes[id] = key ? [key, vars] : null; $(id).textContent = key ? t(key, vars) : ''; }
 const soundTo = slot => { if (!slot.contains(soundKey)) slot.append(soundKey); }, soundKey = $('btnSound');
 function show(name) {
+  if (name !== 'paused') audio.score(['play', 'tour', 'ready'].includes(name) ? cfg.stages[stageAt].id : 'menu');
   // A stick already held during the countdown keeps its hold when the clock starts.
   if (!(screen === 'ready' && name === 'play')) { walker.stop(); stick.release(); } screen = name; document.body.dataset.screen = name; $('gate').hidden = name !== 'load' && name !== 'ready';
-  if (name !== 'play') trigger.release(); $('fire').hidden = name !== 'ready' && name !== 'play';
   $('tourBack').hidden = name !== 'tour'; $('stick').hidden = !walker.area || !['tour', 'ready', 'play'].includes(name);
   $('nav').hidden = !['coin', 'select', 'menu'].includes(name); $('menuScreen').hidden = name !== 'menu'; if (name !== 'menu') { menu.close(); menu.tabs('home'); }
   $('coinScreen').hidden = name !== 'coin'; $('selectScreen').hidden = name !== 'select';
@@ -58,22 +58,11 @@ function show(name) {
 // --- the stick: its own finger, so the other hand can turn the view and strike at the same time
 const stick = (() => {
   const el = $('stick'), knob = el.firstElementChild; let id = null;
-  const release = () => { id = null; knob.style.translate = ''; walker.push(0, 0); };
+  const release = () => { id = null; el.classList.remove('is-held'); knob.style.translate = ''; walker.push(0, 0); };
   const steer = e => { if (e.pointerId !== id) return; const b = el.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2, r = Math.max(b.width * 0.32, Math.hypot(x, y)); walker.push(x / r, -y / r); knob.style.translate = `${x / r * 24}px ${y / r * 24}px`; };
-  el.addEventListener('pointerdown', e => { if (id !== null || e.button !== 0) return; id = e.pointerId; el.setPointerCapture(id); steer(e); });
+  el.addEventListener('pointerdown', e => { if (id !== null || e.button !== 0) return; id = e.pointerId; el.classList.add('is-held'); el.setPointerCapture(id); steer(e); });
   el.addEventListener('pointermove', steer); for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(type, e => { if (e.pointerId === id) release(); });
   return { release };
-})();
-
-// --- the attack button: held down it keeps firing, and the same finger still turns the view
-const trigger = (() => {
-  const el = $('fire'); let id = null;
-  const end = e => { if (e.pointerId !== id) return; if (e.type === 'pointerup') turner.up(id, e.timeStamp); else if (turner.active === id) turner.cancel(); id = null; };
-  el.addEventListener('pointerdown', e => { if (id !== null || e.button !== 0) return; id = e.pointerId; el.setPointerCapture(id); turner.down(id, e.clientX, e.clientY, e.timeStamp, $('view').clientWidth, e.pointerType === 'touch'); fire(); });
-  el.addEventListener('pointermove', e => turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp)); for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(type, end);
-  // A pointer has already fired; only a keyboard or a screen reader arrives here with no detail.
-  el.addEventListener('click', e => { if (!e.detail) fire(); }); el.addEventListener('contextmenu', e => e.preventDefault());
-  return { release() { id = null; }, get held() { return id !== null; } };
 })();
 
 // --- balances
@@ -180,7 +169,7 @@ $('prev').addEventListener('click', () => choose(stageAt - 1)); $('next').addEve
 
 // Puts the player at the centre of a loaded stage, walking and turning all round where the stage allows it.
 function enterStage(id) {
-  const area = cfg.stages.find(s => s.id === id).walk; view.useStage(id); view.setThird(seen === 'third', area); walker.enter(area); turner.range(area ? Infinity : undefined, area ? cfg.walk.pitch : null); turner.set(0); view.stand(0, 0, area ? turner.pitch : null);
+  const area = cfg.stages.find(s => s.id === id).walk; view.useStage(id); dress(); view.setThird(seen === 'third', area); walker.enter(area); turner.range(area ? Infinity : undefined, area ? cfg.walk.pitch : null); turner.set(0); view.stand(0, 0, area ? turner.pitch : null);
 }
 const seat = () => ({ x: walker.x, z: walker.z, yaw: view.yaw });
 // One step of looking and walking. A skill holds the player in place but not the view.
@@ -248,13 +237,16 @@ function countdown(dt) { const was = Math.ceil(count); count = Math.max(0, count
 function whistle() { count = 0; audio.play('start'); show('play'); hud(); }
 
 // --- result
-async function settle() {
+const record = () => Promise.race([wallet.settle(roundId, round.score, { counts: { ...round.counts }, combo: round.best, view: seen }), new Promise(f => setTimeout(f, cfg.wallet.timeoutMs, { ok: false }))]).catch(() => ({ ok: false }));
+// Returns whether the score is saved. `quiet` leaves the result screen alone.
+async function settle(quiet = false) {
+  if (quiet) { const r = await record(); if (r.ok) saved = r; return !!r.ok; }
   $('again').disabled = $('toHome').hidden = $('toDraw').hidden = true; say('resultNotice', 'result.saving'); $('again').textContent = t('result.next');
-  const r = await Promise.race([wallet.settle(roundId, round.score, { counts: { ...round.counts }, combo: round.best, view: seen }), new Promise(f => setTimeout(f, cfg.wallet.timeoutMs, { ok: false }))]).catch(() => ({ ok: false }));
+  const r = await record();
   // The count-up runs on the saved receipt; an unsaved score is shown as it is.
   if (r.ok) { say('resultNotice'); await reveal.score(r.score, r.draws, r.carry); } else { $('finalScore').textContent = round.score; say('resultNotice', 'result.unsaved'); }
   saved = r.ok ? r : null; $('again').disabled = false; $('toHome').hidden = !r.ok;
-  againLabel(); balances();
+  againLabel(); balances(); return !!r.ok;
 }
 // --- prize draw: the wallet fixes the result first, the picture only shows it.
 const reveal = createReveal({
@@ -300,10 +292,23 @@ $('hubBack').addEventListener('click', () => { history.length > 1 ? history.back
 
 // --- play
 // A suspended context keeps skill sounds in step with the frozen picture.
-function pause() { if ((screen === 'play' || screen === 'ready') && !manual) { count = Math.ceil(count); turner.cancel(); if (audio.context) audio.context.suspend(); show('paused'); $('resume').focus(); } }
-function resume() { if (screen === 'paused' && !lost) { audio.unlock(); last = performance.now(); if (count > 0) { show('ready'); tally(true); } else show('play'); $('view').focus({ preventScroll: true }); } }
+function pause() { if ((screen === 'play' || screen === 'ready') && !manual) { count = Math.ceil(count); turner.cancel(); if (audio.context) audio.context.suspend(); leaving = false; quitView(); show('paused'); $('resume').focus(); } }
+function resume() { if (screen === 'paused' && !lost && !ending) { audio.unlock(); last = performance.now(); if (count > 0) { show('ready'); tally(true); } else show('play'); $('view').focus({ preventScroll: true }); } }
+// Leaving asks once. The score so far is settled like any other round, so its draws and record are kept.
+let leaving = false, ending = false;
+function quitView() {
+  $('pauseTitle').textContent = t(leaving ? 'pause.leave' : 'pause.title'); $('quit').textContent = t(leaving ? 'pause.end' : 'nav.toHome'); $('quit').disabled = ending; $('resume').disabled = lost || ending;
+  say('pauseNotice', ending ? 'result.saving' : leaving ? 'pause.cost' : lost ? 'view.lost' : null, { n: round ? round.score : 0 });
+}
+$('quit').addEventListener('click', async () => {
+  if (ending || screen !== 'paused') return; if (!leaving) { leaving = true; quitView(); return; }
+  ending = true; quitView(); round.over = true; count = 0; audio.stopAll(); audio.unlock(); $('pops').replaceChildren();
+  try { if (await settle(true)) toCoin(); else finish(); } finally { ending = leaving = false; view.clear(); quitView(); }
+});
 $('btnPause').addEventListener('click', () => pause()); $('resume').addEventListener('click', resume);
-const soundButton = () => { $('btnSound').setAttribute('aria-pressed', audio.on); $('btnSound').dataset.art = audio.on ? 'sound-on' : 'sound-off'; }; soundButton();
+const soundButton = () => { $('btnSound').setAttribute('aria-pressed', audio.on); $('btnSound').dataset.art = audio.on ? 'sound-on' : 'sound-off'; $('soundState').textContent = t(audio.on ? 'sound.on' : 'sound.off'); $('soundRow').classList.toggle('is-off', !audio.on); }; soundButton();
+// The whole strip answers, not only the small key.
+$('soundRow').addEventListener('click', e => { if (!soundKey.contains(e.target)) soundKey.click(); });
 $('btnSound').addEventListener('click', () => { audio.set(!audio.on); soundButton(); if (audio.on && screen !== 'paused') audio.play('tap'); });
 for (const type of ['pointerup', 'keydown']) addEventListener(type, () => { if (screen !== 'paused') audio.unlock(); }, true);
 addEventListener('click', e => { if (!['ready', 'play', 'paused'].includes(screen) && e.target.closest('.mp-plus,.mp-link,.mp-arrow,.mp-thumb,.mp-main,.mp-back,.mp-nav button,.mp-kinds button,.mp-small,.mp-switch,.mp-row.is-link,.mp-offer,.mp-tierpick,.mp-tour,.mp-tourback,.is-credit')) audio.play('tap'); }, true);
@@ -312,15 +317,28 @@ function skillButtons() {
   $('skills').replaceChildren(...cfg.skills.map(k => {
     const b = document.createElement('button'), i = document.createElement('i'), s = document.createElement('small'); b.type = 'button'; b.className = 'mp-skill'; b.dataset.skill = k.id;
     i.dataset.art = 'skill-' + k.id; i.textContent = t('skill.' + k.id); s.textContent = k.cost; b.append(i, s); b.setAttribute('aria-label', `${t('skill.' + k.id)}, ${k.cost} MP`);
-    b.addEventListener('click', () => { cast(k.id); $('view').focus({ preventScroll: true }); }); return b;
+    // The basic attack answers on touch, and the same finger still turns the view.
+    if (k.basic) {
+      b.addEventListener('pointerdown', e => { if (e.button !== 0) return; if (turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, $('view').clientWidth, e.pointerType === 'touch')) b.setPointerCapture(e.pointerId); cast(k.id); });
+      b.addEventListener('pointermove', e => turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp)); b.addEventListener('pointerup', e => turner.up(e.pointerId, e.timeStamp));
+      for (const type of ['pointercancel', 'lostpointercapture']) b.addEventListener(type, e => { if (turner.active === e.pointerId) turner.cancel(); }); b.addEventListener('contextmenu', e => e.preventDefault());
+    }
+    b.addEventListener('click', e => { if (!k.basic || !e.detail) cast(k.id); $('view').focus({ preventScroll: true }); }); return b;
   }));
 }
+// The frames of the stage being played; until they are in, or without them, the plain ones show.
+async function dress() {
+  const id = cfg.stages[stageAt].id, [top, bottom, gold] = await Promise.all([art.picture('rail-top-' + id), art.picture('rail-bottom-' + id), art.picture('skill-flurry')]), el = $('hud');
+  if (cfg.stages[stageAt].id !== id) return; if (!top || !bottom) { delete el.dataset.court; return; }
+  el.dataset.court = id; for (const [k, img] of [['top', top], ['bottom', bottom], ['flurry', gold]]) el.style.setProperty('--rail-' + k, img ? `url("${img.src}")` : 'none');
+}
 function hud() {
+  $('score').toggleAttribute('data-long', round.score >= 1000); $('combo').toggleAttribute('data-long', round.combo >= 10);
   const left = Math.max(0, Math.ceil(cfg.round.seconds - round.t - 1e-6));
   set($('score'), round.score); set($('time'), `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`); set($('combo'), round.combo);
   $('hudCombo').classList.toggle('is-off', round.combo < 2); $('hudTime').classList.toggle('is-last', left <= 10);
   const mp = Math.floor(round.mp + 1e-6); $('mpFill').style.transform = `scaleX(${round.mp / cfg.mp.max})`; set($('mpText'), `MP ${mp}/${cfg.mp.max}`); $('mpBar').setAttribute('aria-valuenow', mp);
-  [...$('skills').children].forEach((b, i) => { b.disabled = round.mp < cfg.skills[i].cost || round.freeze > 0; });
+  [...$('skills').children].forEach((b, i) => { const k = cfg.skills[i], rest = k.cooldown ? round.wait(k.id) / k.cooldown : 0; b.disabled = !k.basic && (round.mp < k.cost || round.freeze > 0 || rest > 0); b.style.setProperty('--rest', rest.toFixed(3)); });
   const half = Math.atan(Math.tan(cfg.camera.fov * Math.PI / 360) * view.camera.aspect) * 180 / Math.PI, off = round.targets.map(x => seenFrom(seat(), locate(x, cfg)).yaw);
   $('edgeL').hidden = !off.some(d => d < -half); $('edgeR').hidden = !off.some(d => d > half);
 }
@@ -328,27 +346,29 @@ function hud() {
 function crack(kind) {
   if (kind === 'rat') return audio.play('rat'); const gold = kind === 'gold';
   if (!view.impact) { audio.play('wood', { rate: gold ? 1.15 : 1 }); if (gold) audio.play('gold'); return; }
+  audio.play('impact', { gain: gold ? 0.88 : 0.72, rate: gold ? 0.88 : 1.05 }); audio.play(gold ? 'chisel' : 'crack', { delay: 0.046 });
   audio.play('wood', { rate: gold ? 0.73 : 1, gain: gold ? 0.66 : 0.94 }); if (gold) audio.play('gold', { delay: 0.022 });
   audio.play(gold ? 'goldTail' : 'woodTail', { delay: gold ? 0.23 : 0.185, rate: gold ? 1.63 : 1.78, gain: 0.19 });
 }
 function onHit(e) {
   const at = view.hit(e.target, e.kind); if (!at) return; crack(e.kind);
   const p = view.project(at);
-  if (p.front && p.x > 0 && p.x < 1) { const el = document.createElement('span'); el.className = 'mp-pop is-' + e.kind; el.textContent = (e.points > 0 ? '+' : '−') + Math.abs(e.points); el.style.left = Math.min(0.9, Math.max(0.1, p.x)) * 100 + '%'; el.style.top = (view.impact ? Math.max(0.18, p.y - 0.104) : p.y) * 100 + '%'; $('pops').append(el); el.addEventListener('animationend', () => el.remove()); }
+  if (p.front && p.x > 0 && p.x < 1) { const el = document.createElement('span'); el.className = 'mp-pop is-' + e.kind; el.textContent = (e.points > 0 ? '+' : '−') + Math.abs(e.points); el.style.left = Math.min(0.82, Math.max(0.18, p.x + (p.x > 0.5 ? -0.065 : 0.065))) * 100 + '%'; el.style.top = (view.impact ? Math.max(0.18, p.y - 0.108) : p.y) * 100 + '%'; $('pops').append(el); el.addEventListener('animationend', () => el.remove()); }
   if (e.kind !== 'rat') view.bump(e.kind);
 }
 // One energy palm at a point of the picture: the crosshair in play, any point for tests.
 function hitAt(x, y) {
   if (screen !== 'play' || round.freeze > 0 || (lastStrike >= 0 && round.t - lastStrike < cfg.strike.cooldown)) return null;
-  const p = view.aim(x, y, cfg.crosshair.assist), claim = p.id && round.strike(p.id, p.part, seat()); lastStrike = round.t;
-  const { launch, speed } = cfg.strike; view.strike(p.point, claim ? claim.at - round.t : launch + Math.hypot(p.point.x - walker.x, p.point.z - walker.z) / speed, !!claim);
-  audio.play('whoosh'); audio.play('attack'); return { ...p, claimed: !!claim };
+  const p = view.aim(x, y, cfg.crosshair.assist, cfg.strike.range), claim = p.id && !p.short && round.strike(p.id, p.part, seat()); lastStrike = round.t;
+  if (p.short) tooFar(p);
+  view.strike(p.rayPoint || p.point, claim ? claim.at - round.t : cfg.strike.contact.far); audio.play('wave', { rate: 1.45, gain: 0.5 }); return { ...p, claimed: !!claim };
 }
 const fire = () => hitAt(cfg.crosshair.x, cfg.crosshair.y);
 // The crosshair tells what a shot would hit right now.
-let aimedAt = 0;
-function sight() { if (clock < aimedAt && clock > aimedAt - 1) return; aimedAt = clock + 0.08; const p = view.aim(cfg.crosshair.x, cfg.crosshair.y, cfg.crosshair.assist); $('cross').dataset.on = p.id ? p.part : ''; }
-function cast(id) { if (screen !== 'play') return; const r = round.skill(id, seat()); if (r) { view.cast(id, r.band, r.hits); audio.play(id); if (id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); hud(); } }
+let aimedAt = 0, farAt = -9;
+function sight() { if (clock < aimedAt && clock > aimedAt - 1) return; aimedAt = clock + 0.08; const p = view.aim(cfg.crosshair.x, cfg.crosshair.y, cfg.crosshair.assist, cfg.strike.range); $('cross').dataset.on = p.id && !p.short ? p.part : ''; }
+function tooFar(p) { if (clock - farAt < 0.7 && clock >= farAt) return; farAt = clock; const el = document.createElement('span'); el.className = 'mp-pop is-far'; el.textContent = t('hud.far', { n: Math.max(0.1, p.short).toFixed(1) }); $('pops').append(el); setTimeout(() => el.remove(), 720); }
+function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id === id).basic) return fire(); const r = round.skill(id, seat()); if (r) { view.cast(id, r.band, r.hits); audio.play(id); if (id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); hud(); } }
 {
   const el = $('view');
   el.addEventListener('pointerdown', e => { if (['play', 'ready', 'tour'].includes(screen) && (e.isPrimary || walker.area) && e.button === 0 && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) el.setPointerCapture(e.pointerId); });
@@ -357,27 +377,31 @@ function cast(id) { if (screen !== 'play') return; const r = round.skill(id, sea
   el.addEventListener('pointercancel', () => turner.cancel());
   el.addEventListener('lostpointercapture', e => { if (turner.active === e.pointerId) turner.cancel(); });
   addEventListener('keydown', e => {
-    if (e.key === 'Escape') { if (screen === 'vault') vault.escape(); else if (screen === 'menu') menu.back(); else if (screen === 'tour') toSelect(); else if (screen === 'load') leaveGate(); else screen === 'paused' ? resume() : pause(); return; }
+    if (e.key === 'Escape') { if (screen === 'vault') vault.escape(); else if (screen === 'menu') menu.back(); else if (screen === 'tour') toSelect(); else if (screen === 'load') leaveGate(); else if (screen !== 'paused') pause(); else if (leaving && !ending) { leaving = false; quitView(); } else resume(); return; }
     if (!['play', 'ready', 'tour'].includes(screen) || e.ctrlKey || e.altKey || e.metaKey) return; const n = '123'.indexOf(e.key);
+    if (e.code === 'Space' && !e.target.closest('button')) { e.preventDefault(); if (!e.repeat) fire(); return; }
     if (walker.key(e.code, true)) { e.preventDefault(); return; }
     if (e.key === 'ArrowLeft') turner.nudge(-cfg.drag.keyStep); else if (e.key === 'ArrowRight') turner.nudge(cfg.drag.keyStep);
-    else if (e.key === ' ' && e.target === el) fire(); else if (n >= 0) cast(cfg.skills[n].id); else return;
+    else if (n >= 0) { if (!e.repeat) cast(cfg.skills[n].id); } else return;
     e.preventDefault();
   });
-  addEventListener('keyup', e => walker.key(e.code, false)); addEventListener('blur', () => { walker.stop(); stick.release(); trigger.release(); });
+  addEventListener('keyup', e => walker.key(e.code, false)); addEventListener('blur', () => { walker.stop(); stick.release(); });
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); }); addEventListener('blur', pause);
 
 function step(dt) {
   if (screen === 'ready') return countdown(dt); if (screen !== 'play') return;
   const frozen = round.freeze > 0, angle = look(dt, round.targets, frozen);
-  view.update(dt, angle, frozen); if (trigger.held) fire();
+  view.update(dt, angle, frozen);
   for (const e of round.tick(dt, seat())) { if (e.type === 'spawn') view.spawn(e.target); else if (e.type === 'leave') view.leave(e.target.id); else if (e.type === 'hit') onHit(e); }
   clock += dt; const left = Math.ceil(cfg.round.seconds - round.t); if (left <= tickAt && left > 0) { tickAt = left - 1; audio.play('last'); }
   hud(); sight(); if (round.over) finish();
 }
+let pace = 0, paced = 0;
 function frame(now) {
-  requestAnimationFrame(frame); const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
+  requestAnimationFrame(frame); const gap = Math.max(0, now - last), dt = Math.min(0.1, gap / 1000); last = now;
+  // A long gap is a pause or a hidden tab, not a slow picture.
+  if (gap < 250 && !manual && ['play', 'ready', 'tour'].includes(screen)) { pace += gap; if (++paced >= cfg.quality.frames) { if (pace / paced > cfg.quality.slow && view) view.coarser(); pace = paced = 0; } }
   if (manual || !view || document.hidden || lost) return;
   // Menus cover the canvas, so nothing is drawn there; a paused round keeps its last picture.
   if (screen === 'play' || screen === 'ready') { step(dt); view.render(); } else if (screen === 'tour') { view.update(dt, look(dt, []), false); view.render(); } else if (dirty && screen === 'paused') { view.render(); dirty = false; }
@@ -385,7 +409,7 @@ function frame(now) {
 }
 function resize() { if (!view) return; const el = $('stage'); view.resize(el.clientWidth, el.clientHeight); dirty = true; if (['ready', 'play', 'paused', 'tour'].includes(screen)) view.render(); }
 
-document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); viewButtons($('views')); menu.tabs('home'); menu.refresh(); vault.refresh(); ratio(); gate(); balances(); place(false); againLabel(); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (round && view) hud(); });
+document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); viewButtons($('views')); menu.tabs('home'); menu.refresh(); vault.refresh(); quitView(); soundButton(); ratio(); gate(); balances(); place(false); againLabel(); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (round && view) hud(); });
 // Deterministic control for tests and camera captures; never exposed without ?dev=1.
 if (dev) window.MeowPalm = {
   cfg, ledger, wallet, sim, menu, vault, reveal, calm, turner, walker, audio, art, heard, get clock() { return clock; }, get view() { return view; }, get round() { return round; }, get screen() { return screen; }, get count() { return count; }, get stage() { return cfg.stages[stageAt].id; },
@@ -396,7 +420,7 @@ apply(); viewButtons($('views')); toCoin(); const pictures = art.refresh();
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
   view = await createScene(canvas, cfg, { calm, onJab: () => audio.play('whoosh', { gain: 0.7, rate: 1.25 }) });
-  const picture = gone => { lost = gone; if (gone) { pause(); if (screen === 'tour') toSelect(); } else resize(); $('resume').disabled = gone; say('pauseNotice', gone ? 'view.lost' : null); if (screen === 'select') say('selectNotice', gone ? 'view.lost' : 'select.hint'); };
+  const picture = gone => { lost = gone; if (gone) { pause(); if (screen === 'tour') toSelect(); } else resize(); quitView(); if (screen === 'select') say('selectNotice', gone ? 'view.lost' : 'select.hint'); };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); picture(true); }); canvas.addEventListener('webglcontextrestored', () => picture(false));
   new ResizeObserver(resize).observe($('stage')); resize(); balances(); requestAnimationFrame(frame);
   await pictures;

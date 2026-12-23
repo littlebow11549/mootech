@@ -75,7 +75,7 @@ export async function loadModel(url, opt, onProgress = () => {}) {
       const colliders = [];
       gltf.scene.traverse(o => { if (!o.isMesh) return; let p = o; while (p && !/^COLLIDER_/.test(p.name)) p = p.parent; if (p) { colliders.push(o); o.material = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); } else o.castShadow = o.receiveShadow = !o.material.isMeshBasicMaterial; });
       let lights = false; gltf.scene.traverse(o => { if (o.isLight) lights = true; });
-      return { root: gltf.scene, colliders, lights, clips: gltf.animations };
+      if(gltf.scenes[1]?.name==="Fracture")gltf.scene.hitModel=gltf.scenes[1];return { root: gltf.scene, colliders, lights, clips: gltf.animations };
     } catch (e) { last = e; } finally { clearTimeout(timer); }
   }
   throw last;

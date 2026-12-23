@@ -13,3 +13,4 @@
 - `meow_palm_SRC023_environments`：MP-02 三場 SRC023 精修候選、核定圖與 V7 同站位比對、實戰錄影及八方向巡檢。
 - `meow_palm_SRC024_courts`：MP-02 SRC024 三座場景、核定介面試接、練武場命中畫面與有聲錄影。
 - `meow_palm_SRC025_strike`：SRC025 雙掌毛流、箱體斷面、練武場打擊音效、有聲實戰與試玩包。
+- `meow_palm_SRC027_gym`：SRC027 練武場雙掌毛流、木箱與金箱材質、命中碎片、實戰錄影及試玩包。

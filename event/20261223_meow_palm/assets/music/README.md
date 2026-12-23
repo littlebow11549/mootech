@@ -2,5 +2,7 @@
 
 完整編號、用途、尺寸與程式引用見 [素材製作清單](../../docs/ASSETS.md)。
 
-
-目前不適用；不放佔位圖、靜音音檔或空模型。新增需求先登記 ASSET_MANIFEST.json，再製作交付檔。
+- `BGM001` — `meow_palm_BGM001_menu.mp3`：選單配樂（SRC026，去封面並裁去循環後的尾段）；47.832 秒。
+- `BGM002` — `meow_palm_BGM002_street.mp3`：街頭配樂（SRC026，去封面並裁去循環後的尾段）；39.624 秒。
+- `BGM003` — `meow_palm_BGM003_gym.mp3`：練武場配樂（SRC026，去封面並裁去循環後的尾段）；63.84 秒。
+- `BGM004` — `meow_palm_BGM004_forest.mp3`：森林配樂（SRC026，去封面並裁去循環後的尾段）；62.232 秒。

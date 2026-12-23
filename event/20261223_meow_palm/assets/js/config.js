@@ -6,28 +6,32 @@ export const CONFIG = {
   history: { prefix: 'MP-', keep: 1500 },
   round: { seconds: 60, countdown: 3, pointsPerDraw: 10, minScore: 0 },
   score: { wood: 1, gold: 10, rat: -3 },
-  mp: { max: 100, wood: 5, gold: 15, comboStep: 0.1, comboCap: 10, comboWindow: 2.0 },
-  // The basic attack: an energy palm flies to the crosshair, free of MP. Seconds and metres a second; cooldown is the time between two shots.
-  strike: { launch: 0.05, speed: 32, cooldown: 0.22, recover: 0.16 },
-  // Seconds from the cast. beam: sweeps the fullest row; flurry: every crate on stage.
+  mp: { max: 100, wood: 10, gold: 20, comboStep: 0.1, comboCap: 5, comboWindow: 2.0 },
+  // The basic attack: one palm to the crosshair per tap. range in metres, cooldown between two shots, contact: seconds of flight to each row.
+  strike: { range: 10, cooldown: 0.24, contact: { near: 0.15, mid: 0.18, far: 0.215 }, recover: 0.2 },
+  // Seconds from the cast. basic: fired through `strike`; beam: sweeps the fullest row; flurry: every crate on stage.
+  // clock 'run' keeps the round clock going during the skill; without it the clock waits. cooldown is optional.
   skills: [
-    { id: 'beam', cost: 50, freeze: 1.3, impact: 0.3, sweep: 0.7 },
+    { id: 'wave', cost: 0, basic: true },
+    { id: 'beam', cost: 0, freeze: 1.3, impact: 0.3, sweep: 0.7, clock: 'run' },
     { id: 'flurry', cost: 100, freeze: 2.0, impact: 0.35, sweep: 1.3 }
   ],
   // Horizontal drag, same numbers as event/20261222_porters_surprise: radians per canvas width,
   // follow rates per second, release coast and per-pointer drag thresholds.
   drag: { radPerWidth: 2, limit: 0.92, followDrag: 76, followFree: 25, velocityMs: 34, velocityMax: 4, coast: 0.052, coastDecayMs: 38, touchPx: 4, mousePx: 8, keyStep: 0.09 },
   // Metres, Y up, camera looks down -Z at yaw 0; positive yaw turns right. Pitch changes only on a stage that can be walked.
-  camera: { height: 1.55, pitch: -12, fov: 65, near: 0.2, far: 160 },
+  camera: { lower: 0.154, height: 1.55, pitch: -12, fov: 88, near: 0.2, far: 160 },
+  // Pixels of the 3D picture per CSS px. A device that averages over `slow` ms a frame for `frames` frames drops one step, down to `min`.
+  quality: { max: 2, min: 1, step: 0.25, slow: 26, frames: 60 },
   // Stages with a `walk` area. speed in metres a second; clear: how close the player gets to a crate; minReach and minGap:
   // a new crate's distance from the player and from the others; pitch in degrees (perWidth: per canvas width dragged).
-  walk: { speed: 3.6, clear: 0.87, minReach: 1.6, minGap: 1.25, gearClear: 0.89, gearGap: 1.08, keyPitch: 58, pitch: { min: -43, max: 28, start: -12, perWidth: 75 } },
+  walk: { speed: 3.6, clear: 0.87, minReach: 1.6, minGap: 1.25, minTouch: 0.95, gearClear: 0.89, gearGap: 1.08, keyPitch: 58, pitch: { min: -43, max: 28, start: -8, perWidth: 75 } },
   // assist: CSS px around the crosshair in which the nearest crate still counts as aimed at.
   crosshair: { x: 0.5, y: 0.43, assist: 30 },
   // Two ways to see the same round: 'first' through the cat's eyes, 'third' from behind it. Rules, reach and crosshair are shared.
   // third, in metres: how far behind, to the right of and above the ground the camera sits; `edge` is how far it may
   // go past the crates' limits, `wall` is kept from scenery, `low` from the floor; `lift` raises it when there is no room behind.
-  views: { list: ['first', 'third'], start: 'first', third: { back: 3.7, side: 0.3, height: 1.5, edge: 0.2, wall: 0.25, low: 0.35, lift: 0.9 } },
+  views: { list: ['first', 'third'], start: 'first', third: { back: 3.0, side: 0.45, height: 1.5, edge: 0.2, wall: 0.25, low: 0.35, lift: 0.9 } },
   // The cat in the third-person view. hit: second of the palm clip in which it lands; lead: how much of the clip runs before that; stride: radians a metre.
   fighter: {
     glb: 'assets/3d/models/meow_palm_3D009_miao-v7.glb', scale: 1.15, hit: 17 / 30, lead: 0.2, aimHold: 0.55, stride: 4.2,
@@ -35,23 +39,23 @@ export const CONFIG = {
     clips: { idle: 'Miao_Idle', palmL: 'Miao_Palm_L', palmR: 'Miao_Palm_R' }
   },
   bands: {
-    near: { r: 3, y: 0.62, size: 0.8, yaws: [-42, -25, -8, 8, 25, 42] },
+    near: { r: 3, y: 0.62, size: 0.8, yaws: [-62, -37, -12, 12, 37, 62] },
     mid: { r: 5.6, y: 1.05, size: 0.85, yaws: [-46, -28, -10, 10, 28, 46] },
     far: { r: 10, y: 1.85, size: 1.05, yaws: [-50, -39, -17, -5, 17, 39, 50] }
   },
   minHitPx: 44,
   phases: [
-    { until: 10, every: 1.1, max: 3, life: 3.4, bands: ['near', 'mid'], gold: 0, rider: 0 },
-    { until: 25, every: 0.9, max: 4, life: 3.0, bands: ['near', 'mid'], gold: 0.12, rider: 0.2 },
-    { until: 40, every: 0.8, max: 5, life: 2.8, bands: ['near', 'mid', 'far'], gold: 0.12, rider: 0.2 },
-    { until: 50, every: 0.6, max: 6, life: 2.3, bands: ['near', 'mid', 'far'], gold: 0.13, rider: 0.18 },
-    { until: 60, every: 0.42, max: 8, life: 2.0, bands: ['near', 'mid', 'far'], gold: 0.2, rider: 0.15 }
+    { until: 10, every: 0.4, max: 7, life: 4.2, bands: ['near', 'mid'], gold: 0, rider: 0 },
+    { until: 25, every: 0.36, max: 8, life: 4.2, bands: ['near', 'mid'], gold: 0.12, rider: 0.2 },
+    { until: 40, every: 0.32, max: 9, life: 4.2, bands: ['near', 'mid', 'far'], gold: 0.12, rider: 0.2 },
+    { until: 50, every: 0.28, max: 10, life: 4.2, bands: ['near', 'mid', 'far'], gold: 0.13, rider: 0.18 },
+    { until: 60, every: 0.24, max: 12, life: 4.2, bands: ['near', 'mid', 'far'], gold: 0.2, rider: 0.15 }
   ],
   // Share of spawns placed near the current view, because portrait shows only about 33 degrees.
   spawnNearView: { share: 0.65, within: 24 },
-  // Walkable stages. ahead: keep `count` crates standing within these degrees of the view; around: the share that comes up
+  // Walkable stages. ahead: keep `count` crates within `reach` metres and these degrees of the view; around: the share that comes up
   // beside or behind the player instead, which stays longer because it has to be found; few/refill: below this many crates the next comes sooner.
-  spawn: { first: 0.12, few: 1, refill: 0.14, ahead: { count: 1, within: 26, yaws: [-16, -5, 5, 16], gap: 9 }, around: { share: 0.2, after: 10, from: 70, to: 180, life: 1.5 } },
+  spawn: { first: 0.12, few: 3, refill: 0.14, ahead: { count: 2, reach: 3.2, within: 19, band: 'near', yaws: [-12, 12], gap: 20 }, around: { share: 0.2, after: 10, from: 70, to: 180, life: 1.5 } },
   // Percent for each tier, the rest is an empty crate; `within` draws bring at least one of the guaranteed tier. Same shape as
   // event/20261222_porters_surprise: grand prize 2, second 5, special 8, one guaranteed in 50. A real service has to draw on its own side.
   draw: { odds: { gold: 2, silver: 5, bronze: 8 }, guarantee: { tier: 'gold', within: 50 }, credit: { bronze: 1, silver: 2, gold: 3 } },
@@ -118,12 +122,17 @@ export const CONFIG = {
     'arrow-r': { fit: 'contain', box: [44, 64], file: 'assets/images/ui/meow_palm_IMG019_arrow-r.webp' },
     'hud-top': { fit: 'slice', box: [374, 58], slice: [16, 24, 16, 24], file: 'assets/images/ui/meow_palm_IMG036_hud-top.webp' },
     'hud-bottom': { fit: 'slice', box: [390, 156], slice: [28, 32, 16, 32], file: 'assets/images/ui/meow_palm_IMG037_hud-bottom.webp' },
+    // In-play frames of each stage, used by hud.css: the bar's art at 941 x 168 and the deck's at 941 x 358. They carry sample
+    // numbers under the live ones. Without them the plain frames above are used. `group` keeps them out of the shared rules.
+    'rail-top-street': { group: 'rail', fit: 'cover', box: [390, 70], file: 'assets/images/ui/meow_palm_IMG069_rail-top-street.webp' }, 'rail-bottom-street': { group: 'rail', fit: 'cover', box: [390, 148], file: 'assets/images/ui/meow_palm_IMG070_rail-bottom-street.webp' },
+    'rail-top-gym': { group: 'rail', fit: 'cover', box: [390, 70], file: 'assets/images/ui/meow_palm_IMG071_rail-top-gym.webp' }, 'rail-bottom-gym': { group: 'rail', fit: 'cover', box: [390, 148], file: 'assets/images/ui/meow_palm_IMG072_rail-bottom-gym.webp' },
+    'rail-top-forest': { group: 'rail', fit: 'cover', box: [390, 70], file: 'assets/images/ui/meow_palm_IMG073_rail-top-forest.webp' }, 'rail-bottom-forest': { group: 'rail', fit: 'cover', box: [390, 148], file: 'assets/images/ui/meow_palm_IMG074_rail-bottom-forest.webp' },
     portrait: { fit: 'contain', box: [46, 46], file: 'assets/images/ui/meow_palm_IMG020_portrait.webp' },
     time: { fit: 'contain', box: [104, 44], file: 'assets/images/ui/meow_palm_IMG038_time.webp' },
     pause: { fit: 'contain', box: [44, 44], file: 'assets/images/ui/meow_palm_IMG039_pause.webp' },
-    attack: { fit: 'contain', box: [76, 76], replacesText: true, file: 'assets/images/ui/meow_palm_IMG021_skill-wave.webp' },
+    'skill-wave': { fit: 'contain', box: [76, 76], replacesText: true, file: 'assets/images/ui/meow_palm_IMG021_skill-wave.webp' },
     'skill-beam': { fit: 'contain', box: [76, 76], replacesText: true, file: 'assets/images/ui/meow_palm_IMG022_skill-beam.webp' },
-    'skill-flurry': { fit: 'contain', box: [76, 76], replacesText: true, file: 'assets/images/ui/meow_palm_IMG023_skill-flurry.webp' },
+    'skill-flurry': { fit: 'contain', box: [76, 76], replacesText: true, file: 'assets/images/ui/meow_palm_IMG075_skill-flurry-gold.webp' },
     'badge-bronze': { fit: 'contain', box: [116, 116], file: 'assets/images/ui/meow_palm_IMG024_badge-bronze.webp' },
     'badge-silver': { fit: 'contain', box: [116, 116], file: 'assets/images/ui/meow_palm_IMG025_badge-silver.webp' },
     'badge-gold': { fit: 'contain', box: [116, 116], file: 'assets/images/ui/meow_palm_IMG026_badge-gold.webp' },
@@ -158,6 +167,13 @@ export const CONFIG = {
   load: { tries: 2, timeoutMs: 20000, minMs: 600 },
   // Candidate sounds, sources in docs/SOUND_SOURCES.md. Several files under one name play in turn.
   volume: 0.8,
+  // Looped between start and end, in seconds. menu plays everywhere outside a round.
+  music: {
+    menu: { src: 'assets/music/meow_palm_BGM001_menu.mp3', start: 0.4084, end: 47.32825, level: 0.52 },
+    street: { src: 'assets/music/meow_palm_BGM002_street.mp3', start: 0.01115, end: 39.13664, level: 0.38 },
+    gym: { src: 'assets/music/meow_palm_BGM003_gym.mp3', start: 0.21446, end: 63.31919, level: 0.38 },
+    forest: { src: 'assets/music/meow_palm_BGM004_forest.mp3', start: 0.41923, end: 61.66158, level: 0.38 }
+  },
   sounds: {
     tap: { files: ['assets/sounds/meow_palm_SFX001_ui-tap.mp3'], gain: 0.8 },
     coin: { files: ['assets/sounds/meow_palm_SFX002_coin-in.mp3'], gain: 0.8 },
@@ -169,7 +185,10 @@ export const CONFIG = {
     woodTail: { files: ['assets/sounds/meow_palm_SFX005_crate-break-1.mp3', 'assets/sounds/meow_palm_SFX006_crate-break-2.mp3', 'assets/sounds/meow_palm_SFX007_crate-break-3.mp3'], gain: 0.75 },
     goldTail: { files: ['assets/sounds/meow_palm_SFX008_gold-chime.mp3'], gain: 0.9 },
     rat: { files: ['assets/sounds/meow_palm_SFX009_mouse-squeak.mp3'], gain: 0.7 },
-    attack: { files: ['assets/sounds/meow_palm_SFX010_palm-wave.mp3'], gain: 0.32 },
+    wave: { files: ['assets/sounds/meow_palm_SFX010_palm-wave.mp3'], gain: 0.9 },
+    impact: { files: ['assets/sounds/meow_palm_SFX017_impact-1.wav', 'assets/sounds/meow_palm_SFX018_impact-2.wav'], gain: 0.75 },
+    crack: { files: ['assets/sounds/meow_palm_SFX019_wood-crack.wav'], gain: 0.51 },
+    chisel: { files: ['assets/sounds/meow_palm_SFX020_gold-chisel-1.wav', 'assets/sounds/meow_palm_SFX021_gold-chisel-2.wav'], gain: 0.31 },
     beam: { files: ['assets/sounds/meow_palm_SFX011_meow-beam.mp3'], gain: 0.6 },
     flurry: { files: ['assets/sounds/meow_palm_SFX012_flurry-open.mp3'], gain: 0.7 },
     last: { files: ['assets/sounds/meow_palm_SFX013_last-ten.mp3'], gain: 0.55 },

@@ -9,6 +9,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/meow_palm_FNT001_display-latin.woff2">
 <link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/hud.css">
 <link rel="stylesheet" href="../shared/buttons/buttons.css">
 </head>
 <body data-screen="coin">
@@ -32,7 +33,6 @@
     </div>
   </div>
   <div id="stick" class="mp-stick" data-art="stick" aria-hidden="true"><b data-art="stick-knob"></b></div>
-  <button id="fire" class="mp-fire" data-art="attack" type="button" data-i18n-aria="skill.attack" hidden></button>
   <button id="tourBack" class="mp-tourback" type="button" data-i18n="tour.back" hidden></button>
   <div id="pops" class="mp-pops" aria-hidden="true"></div>
 
@@ -95,10 +95,11 @@
   <nav id="nav" class="mp-nav" data-art="nav" data-i18n-aria="nav.label"></nav>
 
   <section id="paused" class="mp-sheet" hidden><div class="mp-panel" data-art="panel">
-    <h2 data-i18n="pause.title"></h2>
+    <h2 id="pauseTitle"></h2>
     <p id="pauseNotice" role="status"></p>
     <button id="resume" data-art="button" class="mp-main" type="button" data-i18n="pause.resume"></button>
-    <p class="mp-soundrow"><span data-i18n="sound.label"></span><span id="soundPause" class="mp-soundslot"></span></p>
+    <button id="quit" data-art="button-quiet" class="mp-main is-quiet" type="button"></button>
+    <div id="soundRow" class="mp-soundrow" data-art="chip"><b data-i18n="sound.label"></b><output id="soundState"></output><span id="soundPause" class="mp-soundslot"></span></div>
   </div></section>
 
   <section id="draw" class="mp-scene" data-show="wait" hidden>

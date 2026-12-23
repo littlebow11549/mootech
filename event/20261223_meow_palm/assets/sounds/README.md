@@ -18,3 +18,8 @@
 - `SFX014` — `meow_palm_SFX014_round-end.mp3`：時間到（候選，待試聽）；3.03 秒。
 - `SFX015` — `meow_palm_SFX015_badge.mp3`：抽到紋章（候選，待試聽）；1.541 秒。
 - `SFX016` — `meow_palm_SFX016_empty-box.mp3`：抽到空箱（候選，待試聽）；0.731 秒。
+- `SFX017` — `meow_palm_SFX017_impact-1.wav`：喵掌命中悶響 1（SRC025）；0.5 秒。
+- `SFX018` — `meow_palm_SFX018_impact-2.wav`：喵掌命中悶響 2（SRC025）；0.5 秒。
+- `SFX019` — `meow_palm_SFX019_wood-crack.wav`：木箱斷裂（SRC025）；0.3 秒。
+- `SFX020` — `meow_palm_SFX020_gold-chisel-1.wav`：金箱敲擊 1（SRC025）；1.2 秒。
+- `SFX021` — `meow_palm_SFX021_gold-chisel-2.wav`：金箱敲擊 2（SRC025）；2.0 秒。

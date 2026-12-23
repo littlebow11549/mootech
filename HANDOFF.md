@@ -3,13 +3,21 @@
 
 # cms_system — Codex／Claude 交接
 
-[練武場打擊、原聲帶與第 19 次盤點](event/20261223_meow_palm/docs/STRIKE_25.md)。SRC025、026 為目前試接版，待驗收，未發布。
+[SRC028 第 21 次盤點](event/20261223_meow_palm/docs/FPS_28.md)。原配置，準心單發與橫掃踢腿皆免 MP，金色喵亂打 100 MP。候選未發布。
+
+[SRC027 練武場近身打擊與第 20 次盤點](event/20261223_meow_palm/docs/GYM_27.md)。以 8a1fc7c 試接毛流、板材、金屬與命中破碎。待驗收，未發布。
+
+[練武場打擊、原聲帶與第 19 次盤點](event/20261223_meow_palm/docs/STRIKE_25.md)。保留先前候選與四首配樂。
 
 [MP-02 練武場實戰與三場核定介面試接](event/20261223_meow_palm/docs/SCENES_24.md)。SRC024 取代 SRC023 作為目前場景比較版本，保留前版，不發布。
 
 [MP-02 三場實機對照與待修項目](event/20261223_meow_palm/docs/SCENES_23.md)。以核定預覽圖為最低標準，對照波特實際遊戲。SRC023 僅供試接，未驗收，未發布。
 
 [喵來神掌 MP-01 V7 試玩、錄影與缺項](event/20261223_meow_palm/docs/MP01_V7_TRIAL.md)。SRC021 為隔離候選，沿用 SRC020 原稿，尚未核定或發布。
+
+## 2026-12-23｜喵來神掌整合 SRC024～028，兩種視角
+
+③⑤ Claude 在 `claude/meow-palm-architecture` 併入 `bb60b302`：準心單發普攻、免費橫掃踢腿、100 MP 喵亂打、第一／第三人稱、三場與箱體精修、核定局內框、四首配樂、暫停面板「回到選單」。使用者指示推 main 試玩。真實手機未測。見[交接第九輪](event/20261223_meow_palm/docs/HANDOFF.md)。
 
 ## 2026-12-23｜喵來神掌上線：九個前台、六個 Studio、CMS 商城
 

@@ -1,4 +1,5 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
+const gym27=process.argv.includes('--gym27'),strike=gym27||process.argv.includes('--strike25');
 const html=path.resolve(process.argv[2]),dir=path.resolve(process.argv[3]);
 fs.mkdirSync(dir,{recursive:true});
 (async()=>{
@@ -6,7 +7,7 @@ fs.mkdirSync(dir,{recursive:true});
  let errors=[];
  try{
  for(const [index,id] of (process.argv.includes("--all")?[[1,"gym"],[0,"street"],[2,"forest"]]:[[1,"gym"]])){
- const p=await b.newPage({viewport:process.argv.includes('--reference')||process.argv.includes('--strike25')?{width:450,height:800}:{width:390,height:844},deviceScaleFactor:process.argv.includes('--reference')?2:1});
+ const p=await b.newPage({viewport:process.argv.includes('--reference')||strike?{width:450,height:800}:{width:390,height:844},deviceScaleFactor:process.argv.includes('--reference')?2:gym27?1.2:1});
  p.on('pageerror',e=>errors.push(String(e)));
  p.on('console',m=>{if(m.type()==="error"||m.text().includes('using the stand-in')){console.log(m.text().slice(-470));errors.push(m.text())}});
  await p.route('http://localhost:3917/**',r=>r.fulfill({path:html,contentType:'text/html'}));await p.goto('http://localhost:3917/?dev=1');
@@ -31,7 +32,7 @@ fs.mkdirSync(dir,{recursive:true});
  if(await p.evaluate(()=>m.stage)!==id)throw Error(id);
  const shot=n=>p.screenshot({path:path.join(dir,id+n+'.jpg'),quality:95});
  await p.waitForTimeout(950);
- if(process.argv.includes('--strike25'))await p.waitForFunction(()=>m.audio.playing===m.stage);
+ if(strike)await p.waitForFunction(()=>m.audio.playing===m.stage);
  await shot('Play');
  console.log(await p.evaluate(()=>[m.round.score,m.art.failed.length,getComputedStyle(document.getElementById('hudTop'),'::before').backgroundImage.slice(0,40)]));
  if(id==='gym'&&process.argv.includes('--movie'))await film(p,id);
@@ -57,13 +58,21 @@ async function film(p,id){
    m.audio.unlock();await m.audio.ready;m.heard.length=0;
    window.cues=[];window.trace=[];window.fps=24;
  });
- for(let i=0;i<(process.argv.includes('--reference')?17:96);i++){
+ for(let i=0;i<(process.argv.includes('--reference')?17:gym27?144:96);i++){
    await p.evaluate(i=>{
      m.walker.push(i<12?-.031:i<22?0:i<38?.16:i<56?-.17:0,i<12?.43:i<23?0:i<47?.67:i<64?.28:i>=78?-.49:0);
      m.turner.set(i<16?.076*Math.sin(i*Math.PI/32):.076+.16*Math.sin((i-16)*Math.PI/40));
      if([12,24,39,52,65,78,92].includes(i)){
        const sorted=[...m.round.targets].sort((a,b)=>Number(b.kind==='gold')-Number(a.kind==='gold')||b.x-a.x);
        for(const t of sorted){
+         if(t.claimed||Math.hypot(t.x-m.walker.x,t.z-m.walker.z)>3.2||m.round.t-t.born<.2)continue;
+         const n=hits.length;attack(t);if(hits.length>n)break;
+       }
+     }
+     if(i>=96){
+       m.walker.push(i<123?-.3:0,i<115?-.28:i<136?.54:0);
+       m.turner.set(.076-.16*Math.sin((i-96)*Math.PI/53));
+       if([108,124].includes(i))for(const t of m.round.targets){
          if(t.claimed||Math.hypot(t.x-m.walker.x,t.z-m.walker.z)>3.2||m.round.t-t.born<.2)continue;
          const n=hits.length;attack(t);if(hits.length>n)break;
        }
@@ -77,7 +86,7 @@ async function film(p,id){
      for(const a of m.heard.splice(0))cues.push({...a,at:i/fps+a.delay});
      trace.push([i,m.round.score,m.round.mp,m.walker.x,m.walker.z,m.turner.angle]);
    },i);
-   await p.screenshot({path:path.join(dir,id+'F'+String(i).padStart(2,'0')+'.jpg'),quality:94});
+   await p.screenshot({path:path.join(dir,id+'F'+String(i).padStart(2,'0')+'.jpg'),quality:gym27?98:94});
  }
  const info=await p.evaluate(async()=>{
    const ctx=new OfflineAudioContext(m.cfg.score25?2:1,Math.ceil(trace.length/fps*44100),44100),bank={};

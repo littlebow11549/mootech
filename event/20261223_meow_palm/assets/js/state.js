@@ -130,11 +130,14 @@ const viewer = v => typeof v === 'number' ? { x: 0, z: 0, yaw: v } : v;
 export function createRound(cfg, rng = Math.random, area = null) {
   const r = { t: 0, score: 0, mp: 0, combo: 0, best: 0, freeze: 0, over: false, counts: { wood: 0, gold: 0, rat: 0 }, targets: [] };
   const limit = cfg.round.seconds;
-  let nextId = 1, nextSpawn = cfg.spawn.first, comboUntil = 0, cast = null;
+  let nextId = 1, nextSpawn = cfg.spawn.first, comboUntil = 0, cast = null; const again = {};
   const contacts = [], rows = Object.entries(cfg.bands).map(([id, b]) => ({ id, ...b })).sort((a, b) => a.r - b.r);
   const rowAt = d => rows.reduce((a, b) => Math.abs(b.r - d) < Math.abs(a.r - d) ? b : a).id;
-  // Seconds from the shot to the hit: the palm leaves at `launch` and flies straight at one speed.
-  const contactTime = d => cfg.strike.launch + d / cfg.strike.speed;
+  // Seconds from the shot to the hit, read between the rows.
+  const contactTime = d => {
+    const i = rows.findIndex(b => d <= b.r); if (i <= 0) return cfg.strike.contact[rows.at(i).id];
+    const a = rows[i - 1], b = rows[i], u = (d - a.r) / (b.r - a.r); return cfg.strike.contact[a.id] * (1 - u) + cfg.strike.contact[b.id] * u;
+  };
   // On a walkable stage a crate starts from where the player looks, then keeps that spot. The wanted direction is
   // turned in small steps until the crate is inside the stage, off the player and clear of the others.
   function stand(yaw, band, at) {
@@ -146,7 +149,8 @@ export function createRound(cfg, rng = Math.random, area = null) {
       const x = at.x + dx * r, z = at.z + dz * r; if (inGear(area, x, z, gearGap)) continue; const gap = Math.min(minGap, ...gaps(x, z)); if (gap - 0.002 * i > most) { most = gap - 0.002 * i; best = { x, z, yaw: wrap(turned) }; }
       if (gap >= minGap) break;
     }
-    return best;
+    // A crowded spot is left empty rather than letting two crates touch.
+    return best && Math.min(minGap, ...gaps(best.x, best.z)) >= cfg.walk.minTouch ? best : null;
   }
   const gaps = (x, z) => r.targets.map(t => Math.hypot(t.x - x, t.z - z));
 
@@ -157,9 +161,9 @@ export function createRound(cfg, rng = Math.random, area = null) {
     if (inView.length && rng() < cfg.spawnNearView.share) free = inView;
     if (area) {
       // Something always stands ahead to shoot at; some of the others come up beside or behind.
-      const { ahead, around } = cfg.spawn, close = r.targets.filter(x => !x.claimed).map(x => seenFrom(at, x)).filter(s => Math.abs(s.yaw) <= ahead.within);
+      const { ahead, around } = cfg.spawn, close = r.targets.filter(x => !x.claimed).map(x => seenFrom(at, x)).filter(s => s.r <= ahead.reach && Math.abs(s.yaw) <= ahead.within);
       const slots = ahead.yaws.filter(y => !close.some(s => Math.abs(s.yaw - y) < ahead.gap));
-      if (close.length < ahead.count && slots.length) free = slots.flatMap(yaw => phase.bands.map(band => ({ band, yaw })));
+      if (close.length < ahead.count && slots.length) free = slots.map(yaw => ({ band: ahead.band, yaw }));
       else if (r.t >= around.after && rng() < around.share) { more = around.life; free = [{ band: 'near', yaw: (rng() < 0.5 ? -1 : 1) * (around.from + rng() * (around.to - around.from)) }]; }
     }
     if (!free.length) return null;
@@ -188,10 +192,13 @@ export function createRound(cfg, rng = Math.random, area = null) {
     return { type: 'hit', target, kind, points: cfg.score[kind], delta: r.score - before, mpDelta: r.mp - mpBefore };
   }
   return Object.assign(r, {
+    // Seconds until a skill with a cooldown is ready again.
+    wait: id => Math.max(0, (again[id] || 0) - r.t),
     // One pending contact per target, scored at contact time.
     strike(id, part = 'box', view = 0) {
       const target = r.targets.find(x => x.id === id);
       if (!target || target.claimed || r.over || r.freeze > 0 || (part === 'rat' && !target.rider)) return null;
+      if (cfg.strike.range && seenFrom(viewer(view), locate(target, cfg)).r > cfg.strike.range) return null;
       target.claimed = true;
       const at = r.t + contactTime(seenFrom(viewer(view), locate(target, cfg)).r);
       contacts.push({ at, target, part });
@@ -200,7 +207,7 @@ export function createRound(cfg, rng = Math.random, area = null) {
     // Skills break crates only; a mouse on top jumps clear without a penalty.
     skill(id, view = 0) {
       const k = cfg.skills.find(x => x.id === id);
-      if (!k || r.over || r.freeze > 0 || r.mp < k.cost) return null;
+      if (!k || k.basic || r.over || r.freeze > 0 || r.mp < k.cost || r.wait(id) > 0) return null;
       const at = viewer(view), edge = Math.max(...rows.flatMap(b => b.yaws));
       // across: degrees along the beam's sweep, which is the stage itself, or the view once the player can walk.
       let list = r.targets.filter(x => !x.claimed).map(target => { const s = seenFrom(at, locate(target, cfg)); return { target, r: s.r, yaw: s.yaw, across: area ? s.yaw : target.yaw, row: rowAt(s.r) }; }), band = null;
@@ -211,9 +218,9 @@ export function createRound(cfg, rng = Math.random, area = null) {
       }
       list.sort((a, b) => a.across - b.across);
       const hits = list.map(({ target, across }, i) => { target.claimed = true; return { target, at: k.impact + (id === 'beam' ? k.sweep * (across + edge) / (2 * edge) : k.sweep * i / Math.max(1, list.length)) }; });
-      r.mp -= k.cost; r.freeze = k.freeze; 
+      r.mp -= k.cost; r.freeze = k.freeze; if (k.cooldown) again[id] = r.t + k.cooldown;
       // Palms already in the air land during the skill, on the player's own account.
-      cast = { t: 0, hits: [...hits, ...contacts.splice(0).map(c => ({ target: c.target, part: c.part, at: c.at - r.t, own: true }))] };
+      cast = { t: 0, running: k.clock === 'run', hits: [...hits, ...contacts.splice(0).map(c => ({ target: c.target, part: c.part, at: c.at - r.t, own: true }))] };
       return { skill: k, band, hits };
     },
     // view: degrees for a stage that only turns, or { x, z, yaw }.
@@ -221,11 +228,12 @@ export function createRound(cfg, rng = Math.random, area = null) {
       const events = [];
       if (r.over) return events;
       if (r.freeze > 0) {
-        const used = Math.min(r.freeze, dt); r.freeze -= used; dt -= used; cast.t += used;
+        // A skill that costs MP stops the round clock while it plays. A free one lets it run, or repeating it would stretch the round.
+        const used = Math.min(r.freeze, dt), running = cast.running; r.freeze -= used; if (!running) dt -= used; cast.t += used;
         const done = r.freeze <= 1e-9;
         cast.hits = cast.hits.filter(h => { if (!done && h.at > cast.t) return true; events.push(score(h.target, h.part, !h.own)); return false; });
-        if (!done) return events;
-        r.freeze = 0; cast = null; events.push({ type: 'thaw' });
+        if (!done && !running) return events;
+        if (done) { r.freeze = 0; cast = null; events.push({ type: 'thaw' }); }
       }
       const end = Math.min(limit, r.t + dt);
       contacts.sort((a, b) => a.at - b.at);
@@ -233,7 +241,7 @@ export function createRound(cfg, rng = Math.random, area = null) {
       r.t = end;
       if (r.t > comboUntil) r.combo = 0;
       for (const x of r.targets.filter(x => !x.claimed && r.t >= x.dies)) { r.targets.splice(r.targets.indexOf(x), 1); events.push({ type: 'leave', target: x }); }
-      if (r.t >= limit) { r.over = true; contacts.length = 0; events.push({ type: 'over' }); return events; }
+      if (r.t >= limit) { r.over = true; r.freeze = 0; cast = null; contacts.length = 0; events.push({ type: 'over' }); return events; }
       const phase = cfg.phases.find(p => r.t < p.until);
       if (r.t >= nextSpawn) { nextSpawn = r.t + (area && r.targets.length < cfg.spawn.few ? cfg.spawn.refill : phase.every); if (r.targets.length < phase.max) { const target = spawn(phase, viewer(view)); if (target) events.push({ type: 'spawn', target }); } }
       return events;

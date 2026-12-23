@@ -24,7 +24,6 @@
 - `IMG020` — `meow_palm_IMG020_portrait.webp`：喵喵頭像；92×92。
 - `IMG021` — `meow_palm_IMG021_skill-wave.webp`：喵掌波圖示；152×152。
 - `IMG022` — `meow_palm_IMG022_skill-beam.webp`：喵光波圖示；152×152。
-- `IMG023` — `meow_palm_IMG023_skill-flurry.webp`：喵亂打圖示；152×152。
 - `IMG024` — `meow_palm_IMG024_badge-bronze.webp`：銅喵紋章；232×232。
 - `IMG025` — `meow_palm_IMG025_badge-silver.webp`：銀喵紋章；232×232。
 - `IMG026` — `meow_palm_IMG026_badge-gold.webp`：金喵紋章；232×232。
@@ -68,3 +67,10 @@
 - `IMG066` — `meow_palm_IMG066_mall-value.webp`：CMS 商城方案 30 枚（p12 左右延伸底色）；768×512。
 - `IMG067` — `meow_palm_IMG067_mall-vip.webp`：CMS 商城方案 50 枚（SRC014 原稿右上櫃台區原寸裁切）；768×512。
 - `IMG068` — `meow_palm_IMG068_cover.webp`：CMS 活動卡與活動頁主圖（主視覺原稿裁切）；1280×832。
+- `IMG069` — `meow_palm_IMG069_rail-top-street.webp`：街頭戰鬥畫面上方計分框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）；941×168。
+- `IMG070` — `meow_palm_IMG070_rail-bottom-street.webp`：街頭戰鬥畫面下方招式框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）；941×358。
+- `IMG071` — `meow_palm_IMG071_rail-top-gym.webp`：練武場戰鬥畫面上方計分框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）；941×168。
+- `IMG072` — `meow_palm_IMG072_rail-bottom-gym.webp`：練武場戰鬥畫面下方招式框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）；941×358。
+- `IMG073` — `meow_palm_IMG073_rail-top-forest.webp`：森林戰鬥畫面上方計分框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）；941×168。
+- `IMG074` — `meow_palm_IMG074_rail-bottom-forest.webp`：森林戰鬥畫面下方招式框（SRC002 核定稿裁切，圖內留有示例數字，由動態數字蓋住）；941×358。
+- `IMG075` — `meow_palm_IMG075_skill-flurry-gold.webp`：喵亂打立體金色三掌圖示（SRC028）；384×384。
