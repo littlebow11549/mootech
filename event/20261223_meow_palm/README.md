@@ -7,7 +7,7 @@
 - 給美術的規格（場景、道具、角色、介面圖）：[docs/STAGE_CONTRACT.md](docs/STAGE_CONTRACT.md)
 - 素材編號與用途：[docs/ASSETS.md](docs/ASSETS.md)；音效來源：[docs/SOUND_SOURCES.md](docs/SOUND_SOURCES.md)；字型來源：[docs/FONT_SOURCES.md](docs/FONT_SOURCES.md)
 
-換素材只改 `assets/js/config.js`：`stages`、`props`、`character` 放模型，`art` 放介面圖，`sounds` 放音效，`music` 放配樂。沒填或載不到時會顯示替代品。
+換素材只改 `assets/js/config.js`：`stages`、`props`、`fighter` 放模型，`art` 放介面圖，`sounds` 放音效，`music` 放配樂。介面圖沒填時用程式畫的樣式，已填但載不到時留白。
 
 - [第 06 批美術歸檔與試播](docs/ART_HANDOFF.md)
 - [美術 07 試套與交接](docs/ART_NEXT.md)

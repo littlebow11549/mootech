@@ -66,14 +66,7 @@ export const CONFIG = {
   // Rewards for collected badges. One set is `perTier` badges of every tier; each entry: { id, sets, limit }, with its picture in
   // art['reward-<id>'] and its name in i18n 'reward.<id>'. Items and prices are undecided, so the list is empty and the section hidden.
   rewards: { perTier: 1, list: [] },
-  // Names the rig must expose; left is this game's role, right is the node or morph name inside the GLB.
-  character: {
-    glb: null,
-    bones: { jaw: 'jaw', head: 'head', upperArmL: 'upperArm_L', upperArmR: 'upperArm_R', handL: 'hand_L', handR: 'hand_R', palmL: 'palm_L', palmR: 'palm_R' },
-    mouth: { mouthClose: 'mouthClose', jawOpen: 'jawOpen', mouthWide: 'mouthWide', mouthRound: 'mouthRound' },
-    clips: { idle: 'idle', say: 'say', strike: 'strike' }
-  },
-  // glb: null draws the greybox. Set a path (relative to index.html) once the authored scene lands.
+  // glb is relative to index.html.
   // walk: null turns on the spot; { bound, crates, gear } lets the player walk, see walk.js.
   // ambience: true for a stage model that ambience.js knows.
   stages: [
@@ -81,8 +74,6 @@ export const CONFIG = {
     { id: 'gym', glb: 'assets/3d/models/meow_palm_3D002_stage-gym.glb', walk: { bound: { x: 7.65, north: 8.85, south: 4.72 }, crates: { x: 8.1, north: 9.73, south: 4.84 }, gear: [{ x: 3.025, z: -11.19 }, { x: 6.22, z: -9.16 }, { x: 8.81, z: -6.01 }, { x: 6.3, z: -8.5, back: true }] }, ambience: true },
     { id: 'forest', glb: 'assets/3d/models/meow_palm_3D003_stage-forest.glb', walk: { bound: 9.4, crates: 9.65 }, ambience: true }
   ],
-  // Shared models, same rule: null keeps the greybox. Origins are listed in docs/STAGE_CONTRACT.md.
-  // Hit pictures for impact.js: { star, arc }, nine tiles each. Null keeps the plain shards.
   // Moving lines behind the key visual on the home screen; the mask leaves out the cat and the crate of that picture.
   speed: { lines: 'assets/effects/meow_palm_VFX008_speed-lines.webp', mask: 'assets/effects/meow_palm_VFX009_speed-mask.webp' },
   // Close-up surface maps of the stages, by the names ambience.js uses. One left out keeps the plain material.
@@ -94,6 +85,7 @@ export const CONFIG = {
     red_brick_03: 'assets/3d/textures/meow_palm_3D014_red-brick-03.jpg',
     rubberized_track: 'assets/3d/textures/meow_palm_3D015_rubberized-track.jpg'
   },
+  // Hit pictures for impact.js, nine tiles each.
   impact: {
     star: 'assets/effects/meow_palm_VFX001_hit-star.webp',
     arc: 'assets/effects/meow_palm_VFX002_center-arc.webp',
@@ -103,8 +95,9 @@ export const CONFIG = {
     orb: 'assets/effects/meow_palm_VFX006_orb.webp',
     clash: 'assets/effects/meow_palm_VFX007_clash.webp'
   },
+  // Shared models. Origins are listed in docs/STAGE_CONTRACT.md.
   props: { wood: 'assets/3d/models/meow_palm_3D004_wood.glb', gold: 'assets/3d/models/meow_palm_3D005_gold.glb', rat: 'assets/3d/models/meow_palm_3D006_rat.glb', pawL: 'assets/3d/models/meow_palm_3D007_paw-l.glb', pawR: 'assets/3d/models/meow_palm_3D008_paw-r.glb' },
-  // Interface pictures. file: null keeps the CSS stand-in. box is the CSS size on a 390x844 screen; draw at 2x or 3x.
+  // Interface pictures. file: null: no picture yet, the CSS drawing stays. box is the CSS size on a 390x844 screen; draw at 2x or 3x.
   // contain keeps proportions, cover crops the edges, slice is a stretching frame whose [top, right, bottom, left]
   // edges (CSS px) never stretch. replacesText: the picture carries the word, the page keeps it for screen readers.
   art: {

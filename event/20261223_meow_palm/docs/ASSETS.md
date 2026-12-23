@@ -161,7 +161,6 @@
 |---|---|---|
 | CODE001 | [assets/js/stages.js](../assets/js/stages.js) | 三張地圖的簡單幾何替代場景 |
 | CODE002 | [assets/js/scene.js](../assets/js/scene.js) | 箱子、老鼠、雙掌的替代模型與三招特效 |
-| CODE003 | [assets/js/character.js](../assets/js/character.js) | 喵大師替代模型、口型與出掌動作 |
 
 ## 製作原稿
 
@@ -199,7 +198,8 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC029_light](../source/3d/meow_palm_SRC029_light) | SRC029 三場光影、風與流水、金箱、機台倒數與操作介面、有聲場景及試玩包 | 28 |
 | 視覺特效 | [source/effects/meow_palm_SRC030_contact](../source/effects/meow_palm_SRC030_contact) | SRC030 五份喵亂打 GIF 原稿、轉檔工具、喵掌波深度與濾色測試、有聲實戰及試玩包、試接圖集與原音 | 20 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC031_courts](../source/3d/meow_palm_SRC031_courts) | SRC031 三場環境精修、六組材質、喵掌波擴散與命中分色、返回與加幣按鈕、試玩包 | 22 |
-| 視覺特效 | [source/effects/meow_palm_SRC032_speed-lines](../source/effects/meow_palm_SRC032_speed-lines) | SRC032 首頁主視覺速度線原稿（使用者提供的 13 格 GIF） | 1 |
+| 視覺特效 | [source/effects/meow_palm_SRC040_speed-lines](../source/effects/meow_palm_SRC040_speed-lines) | SRC040 首頁主視覺速度線原稿（使用者提供的 13 格 GIF） | 1 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC032_trial](../source/3d/meow_palm_SRC032_trial) | SRC032 三場載入圖、流星喵光波、前景遮擋、雙視角與有聲戰鬥試接 | 20 |
 
 ## 製作／替換驗收
 

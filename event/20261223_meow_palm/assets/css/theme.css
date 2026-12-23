@@ -1,4 +1,4 @@
-/* Greybox palette. The scene reads every --ev-3d-* colour from here; <stage>-<part> belongs to one stage. */
+/* The scene reads the sky, sun and ground light of each stage from --ev-3d-<stage>-*. */
 /* Subsets cut by tools/event-meow-palm/make-fonts.py; sources and licences in docs/FONT_SOURCES.md. */
 @font-face { font-family: "MP Display Latin"; src: url("../fonts/meow_palm_FNT001_display-latin.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; unicode-range: U+0-2FF, U+2010-2026, U+2212; }
 @font-face { font-family: "MP Display Thai"; src: url("../fonts/meow_palm_FNT002_display-thai.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; unicode-range: U+E00-E7F; }
@@ -14,7 +14,7 @@
   --ev-color-backdrop: #0c1120; --ev-color-ink: #0a0f1f; --ev-color-text: #fff8df; --ev-color-muted: #cfdefa; --ev-color-label: #ffda67; --ev-color-panel-ink: #1b1712; --ev-color-panel-muted: #463626; --ev-color-led: #ffb52f;
   --ev-color-navy: #16264f; --ev-color-navy-deep: #0d1732; --ev-color-steel: #aab3c2;
   --ev-color-main: #b3201c; --ev-color-main-deep: #7c1210; --ev-color-on-main: #fff6e4;
-  --ev-color-gold: #f5bd33; --ev-color-gold-deep: #7a4d07; --ev-color-mp: #22b8e6; --ev-color-hud: #14161dee;
+  --ev-color-gold: #f5bd33; --ev-color-mp: #22b8e6; --ev-color-hud: #14161dee;
   --ev-color-wave: #d23a26; --ev-color-beam: #1b78cf; --ev-color-flurry: #6a35ad;
   /* Cabinet fills, taken from the archived arcade style sheet (meow_palm_SRC002_arcade). */
   --ev-fill-sun: linear-gradient(#fffce0 12%, #ffe04a 42%, #ffb70f 62%, #ffe15c 90%);
@@ -33,17 +33,9 @@
   --ev-color-tally: #091a38ed; --ev-fill-tally: linear-gradient(100deg, #102444, #07162fe8); --ev-line-tally: #385681; --ev-color-draws: #532029; --ev-color-times: #89a0ba;
   --ev-color-vaulthead: #07152de8; --ev-fill-vault: linear-gradient(#172c53, #061328 60%); --ev-fill-dim: linear-gradient(#030b21aa, #07122b77 52%, #050d21ef 88%); --ev-color-tier-gold: #ffdda0; --ev-color-tier-silver: #bce8ff; --ev-color-tier-bronze: #ffb487;
   --ev-line-card: #61749a; --ev-line-gold: #f1bb61; --ev-line-chip: #d3bc97; --ev-line-nav: #b8b5bd;
-  --ev-3d-lobby: #1c3a86; --ev-3d-pad: #ee8f97; --ev-3d-mouth: #7c2430;
-  --ev-3d-dark: #1d1a1a; --ev-3d-wood: #c0803f; --ev-3d-wood-dark: #8a5626; --ev-3d-gold: #ffc22e; --ev-3d-gold-dark: #b87a08;
-  --ev-3d-rat: #8d8f99; --ev-3d-rat-ear: #f0a3a6; --ev-3d-paw: #fbf3e8; --ev-3d-fur: #ee9a45; --ev-3d-fur-dark: #b9601d;
-  --ev-3d-palm-fx: #ffe07a; --ev-3d-wave-fx: #ff8a3c; --ev-3d-beam-fx: #35c3ff; --ev-3d-flurry-fx: #b58cff;
-  --ev-3d-street-sky: #a9c4e6; --ev-3d-street-sun: #ffd9a6; --ev-3d-street-ground: #4d5560; --ev-3d-street-line: #e07a35;
-  --ev-3d-street-wall: #b3a795; --ev-3d-street-container: #c05a2c; --ev-3d-street-container-b: #2d8580; --ev-3d-street-steel: #4e545e;
-  --ev-3d-street-tank: #7d6450; --ev-3d-street-lamp: #fff2c4; --ev-3d-street-board: #ece4d6; --ev-3d-street-city: #7c8bab; --ev-3d-street-city-b: #a58d92;
-  --ev-3d-gym-sky: #6d7484; --ev-3d-gym-sun: #ffe6bd; --ev-3d-gym-ground: #2c54a8; --ev-3d-gym-line: #e6ebf5;
-  --ev-3d-gym-wall: #5b6472; --ev-3d-gym-wall-b: #48505d; --ev-3d-gym-steel: #2e343f; --ev-3d-gym-window: #ffe9bd; --ev-3d-gym-bag: #c22f2b; --ev-3d-gym-ring: #2b46a0; --ev-3d-gym-rope: #f0f0f0;
-  --ev-3d-forest-sky: #a8d3c8; --ev-3d-forest-sun: #fff0b8; --ev-3d-forest-ground: #6f9440; --ev-3d-forest-line: #8a8a7e;
-  --ev-3d-forest-trunk: #80512f; --ev-3d-forest-trunk-b: #6b5140; --ev-3d-forest-moss: #5d8a34; --ev-3d-forest-leaf: #3f8a42; --ev-3d-forest-leaf-b: #2f6f4c; --ev-3d-forest-rock: #83887c; --ev-3d-forest-water: #dff5fb;
+  --ev-3d-street-sky: #a9c4e6; --ev-3d-street-sun: #ffd9a6; --ev-3d-street-ground: #4d5560;
+  --ev-3d-gym-sky: #6d7484; --ev-3d-gym-sun: #ffe6bd; --ev-3d-gym-ground: #2c54a8;
+  --ev-3d-forest-sky: #a8d3c8; --ev-3d-forest-sun: #fff0b8; --ev-3d-forest-ground: #6f9440;
 }
 /* Arcade lettering. Gold: gradient face, dark red rim, deep drop, like the cabinet sign. On red: cream with a dark rim. */
 :root { --ev-rim: #7a0c08; --ev-rim-deep: #2c0406;

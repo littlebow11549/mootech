@@ -1,6 +1,6 @@
 # 3D 場景與素材接入規格（給 Codex／Tripo）
 
-數值以 `assets/js/config.js` 為準，本頁為 2026-12-23 的快照。目前畫面是簡單幾何（`docs/greybox/`），只供對位，不是美術。
+數值以 `assets/js/config.js` 為準，本頁為 2026-12-23 的快照。開發初期的簡單幾何場景、箱子、老鼠、雙掌與角色已全部移除，畫面只用正式素材。
 
 ## 座標與相機
 
@@ -9,7 +9,7 @@
 | 單位／軸向 | 公尺，Y 向上，正前方 −Z，右方 +X，地面 y=0，玩家站在原點 |
 | 相機 | 位置 (0, 1.55, 0)，起始俯角 8°（可走動的場景能上下看），垂直視角 88°，畫面中心往下移 15.4%，near 0.2，far 160 |
 | 水平視角 | 390×844 約 48°；寬高比改變時垂直視角不變 |
-| 第三人稱 | 同一個準心，鏡頭在喵喵後方 5.2 m、右側 0.6 m、高 1.85 m，靠牆會收回場內 |
+| 第三人稱 | 同一個準心，鏡頭在喵喵後方 3.8 m、右側 0.6 m、高 1.85 m，靠牆會收回場內 |
 | 左右視角極限 | 三個場景都可走動、360 度轉向，四面都要做滿 |
 | 準心 | 畫面寬 50%、高 43% |
 | 霧 | 26～110 m，顏色同天空 |
@@ -37,9 +37,7 @@
 | MP 條（三招下方） | 32, 814, 326, 16 |
 | 搖桿 | 20, 590, 82, 82 |
 
-`docs/reference/` 的截圖與遮罩是舊鏡頭（65°）拍的，換成 88° 之後還沒重拍，請以上表和 `config.js` 為準。
-
-遮罩圖（780×1688，2 倍像素，白色＝被遮住）在 `docs/reference/`：`mask_1_paws-rest` 雙掌待機、`mask_2_paws-reach` 雙掌出手可及範圍、`mask_3_hud` 介面、`mask_4_overlay` 疊圖。同鏡位截圖在同一資料夾，座標在 `camera.json`。
+舊鏡頭拍的原型對位截圖與遮罩已移除，請以上表和 `config.js` 為準。
 
 場景可安心呈現的區域：y 69～696。雙掌約佔畫面下方左右兩角、y 460 以下。桌機為置中、最寬 480 的 H5，最小高度 560。
 
@@ -61,18 +59,13 @@
 | `rat` | 原點在腳底，站在木箱頂面，面向玩家（+Z） |
 | `pawL`、`pawR` | 第一人稱手掌，指尖朝 −Z，前臂往 +Z，原點在手掌中心 |
 
-## 喵大師 GLB（`config.js` 的 `character`）
+## 喵喵 GLB（`config.js` 的 `fighter`）
 
-公尺、Y 向上、面向 +Z、原點在雙腳中間。左右以角色自己為準。名稱不同時只改 `config.js` 對照表。
-
-- 骨骼：`jaw`、`head`、`upperArm_L/R`、`hand_L/R`、`palm_L/R`（掌心發射點，空節點即可）
-- 口型 morph：`mouthClose`、`jawOpen`、`mouthWide`、`mouthRound`。有 `jawOpen` morph 時不再轉下巴骨，避免張口兩次
-- 動畫：`idle`、`say`、`strike`
-- 載入後看 `MeowPalm.view.character.missing`（網址加 `?dev=1`），會列出缺少的名稱
+第三人稱用的角色。骨骼與動作名稱對照在 `fighter.bones`、`fighter.clips`；缺少的名稱在 `MeowPalm.view.body.missing`（網址加 `?dev=1`，切到第三人稱後）。載不到時停在第一人稱，不會出現替代模型。
 
 ## 介面圖（`config.js` 的 `art`）
 
-把檔案路徑填進該位置的 `file` 就會換上；沒填或載不到時維持替代樣式。檔名 `meow_palm_IMG編號_用途.webp`，放 `assets/images/`。
+把檔案路徑填進該位置的 `file` 就會換上；沒填的位置沿用程式畫的樣式；已填但載不到時留白，文字和功能照常。檔名 `meow_palm_IMG編號_用途.webp`，放 `assets/images/`。
 
 - PNG 或 WebP，留透明底；尺寸至少為下表的「最小檔案」（2 倍），長寬比要一致。每張建議 300 KB 以內。
 - 除了標題，圖裡不要有任何文字和數字。分數、時間、地圖名、MP 點數、按鈕字都由程式疊上，才能換四種語言。三招圖示上不顯示招式名稱。
@@ -160,7 +153,7 @@
 交件前後都可以跑，不會改動專案：
 
 ```bash
-node tools/event-meow-palm/intake.cjs http://127.0.0.1:8931 <輸出資料夾> street=場景.glb pawL=左掌.glb character=喵大師.glb art.start=start.webp art.title.zh=標題.webp
+node tools/event-meow-palm/intake.cjs http://127.0.0.1:8931 <輸出資料夾> street=場景.glb pawL=左掌.glb art.start=start.webp art.title.zh=標題.webp
 ```
 
 會檢查格式、面數、尺寸、原點、骨骼名稱、場景有沒有擋住箱子、地面有沒有破洞，並輸出套進遊戲後的截圖。不帶檔案時，檢查 `config.js` 目前接上的素材。造型、材質、面向仍要用眼睛看。

@@ -117,7 +117,7 @@ async function insert() {
   const coin = $('coin'); if (coin.disabled || inserting) return; inserting = true;
   coin.disabled = true; coin.classList.add('is-in'); $('slot').classList.add('is-busy'); say('coinNotice', 'coin.busy');
   const r = await ask('insertCoin'); $('slot').classList.remove('is-busy'); coin.classList.remove('is-in');
-  if (r.ok) { audio.play('coin'); if (view) { view.character.play('strike'); await new Promise(f => setTimeout(f, calm() ? 0 : 520)); } inserting = false; toSelect(); } else { inserting = false; balances(); say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); }
+  if (r.ok) { audio.play('coin'); if (view) { await new Promise(f => setTimeout(f, calm() ? 0 : 520)); } inserting = false; toSelect(); } else { inserting = false; balances(); say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); }
 }
 $('slot').addEventListener('click', () => { if (inserting) return; wallet.state.credit > 0 ? toSelect() : insert(); });
 {
@@ -177,7 +177,7 @@ async function swapView() {
   catch (e) { console.warn('Meow Palm: the third-person view is not available', e); } finally { swapping = false; viewKey(); }
 }
 // The key names the view it leads to.
-const viewKey = () => { const to = seen === 'third' ? 'first' : 'third'; $('viewKey').textContent = t('mode.' + to); $('viewKey').dataset.to = to; };
+const viewKey = () => { const to = seen === 'third' ? 'first' : 'third'; $('viewKey').setAttribute('aria-label', t('mode.' + to)); $('viewKey').dataset.to = to; };
 $('viewKey').addEventListener('click', () => { swapView(); $('view').focus({ preventScroll: true }); });
 // --- the mouse. Captured: moving it moves the aim and the crosshair stays put. Not captured (refused, or before the first click):
 // the crosshair rides on the cursor and the view turns while it is near a side. Dragging with the right button turns it either way.
@@ -314,8 +314,7 @@ function finish() {
 }
 $('again').addEventListener('click', () => { if (!saved) settle(); else if (wallet.state.credit > 0) toSelect(); else toCoin(); });
 // Without a voice file the mouth follows a short viseme track: [seconds, mouthClose, jawOpen, mouthWide, mouthRound].
-const LINE = [[0, 1, 0, 0, 0], [.08, 0, .5, .6, 0], [.2, 0, .3, 0, .9], [.36, 1, 0, 0, 0], [.46, 0, 1, .3, 0], [.7, 0, .4, 0, .7], [.9, 1, 0, 0, 0]];
-$('keyart').addEventListener('click', () => { if (view) view.character.say(LINE); });
+
 $('toHome').addEventListener('click', () => { if (saved) toCoin(); });
 $('hubBack').addEventListener('click', () => { history.length > 1 ? history.back() : location.assign('../../index.html'); });
 
@@ -455,7 +454,6 @@ function frame(now) {
   if (manual || !view || document.hidden || lost) return;
   // Menus cover the canvas, so nothing is drawn there; a paused round keeps its last picture.
   if (screen === 'play' || screen === 'ready') { step(dt); view.render(); } else if (dirty && screen === 'paused') { view.render(); dirty = false; }
-  else if (screen === 'coin' && !art.has('keyart') && (!calm() || dirty)) { view.renderLobby(dt, $('keyart').offsetTop, $('keyart').offsetHeight); dirty = false; }
 }
 function resize() { if (!view) return; const el = $('stage'); view.resize(el.clientWidth, el.clientHeight); dirty = true; if (['ready', 'play', 'paused'].includes(screen)) view.render(); }
 

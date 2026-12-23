@@ -8910,9 +8910,16 @@
     {
       "event": "20261223_meow_palm",
       "category": "effects",
-      "path": "source/effects/meow_palm_SRC032_speed-lines",
-      "purpose": "SRC032 首頁主視覺速度線原稿（使用者提供的 13 格 GIF）",
+      "path": "source/effects/meow_palm_SRC040_speed-lines",
+      "purpose": "SRC040 首頁主視覺速度線原稿（使用者提供的 13 格 GIF）",
       "files": 1
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC032_trial",
+      "purpose": "SRC032 三場載入圖、流星喵光波、前景遮擋、雙視角與有聲戰鬥試接",
+      "files": 20
     }
   ],
   "cleanup": {
@@ -9047,12 +9054,6 @@
       "id": "CODE002",
       "path": "assets/js/scene.js",
       "purpose": "箱子、老鼠、雙掌的替代模型與三招特效"
-    },
-    {
-      "event": "20261223_meow_palm",
-      "id": "CODE003",
-      "path": "assets/js/character.js",
-      "purpose": "喵大師替代模型、口型與出掌動作"
     }
   ]
 }

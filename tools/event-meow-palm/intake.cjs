@@ -1,11 +1,11 @@
 // Checks delivered pictures and models against config.js and STAGE_CONTRACT.md before they are connected.
 // Usage: node intake.cjs <base-url> <out-dir> [slot=file ...]
-//   slot: street, gym, forest, wood, gold, rat, pawL, pawR, character, art.<name>, art.title.<en|ko|th|zh>
+//   slot: street, gym, forest, wood, gold, rat, pawL, pawR, art.<name>, art.title.<en|ko|th|zh>
 //   With no slot=file it checks what config.js points at now. Nothing in the project is changed.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [base, out, ...pairs] = process.argv.slice(2), ROOT = path.join(__dirname, '../../event/20261223_meow_palm'), STAGES = ['street', 'gym', 'forest'], PROPS = ['wood', 'gold', 'rat', 'pawL', 'pawR'];
 // Guides, not measured limits: triangles, material batches, megabytes.
-const GUIDE = { stage: [60000, 60, 6], wood: [1500, 2, .5], gold: [1500, 2, .5], rat: [3000, 3, .5], pawL: [8000, 3, 1], pawR: [8000, 3, 1], character: [40000, 6, 4] };
+const GUIDE = { stage: [60000, 60, 6], wood: [1500, 2, .5], gold: [1500, 2, .5], rat: [3000, 3, .5], pawL: [8000, 3, 1], pawR: [8000, 3, 1] };
 const count = { PASS: 0, WARN: 0, FAIL: 0 }, say = (level, slot, text) => { count[level]++; console.log(level.padEnd(4), slot.padEnd(18), text); };
 const need = (ok, slot, text, soft) => say(ok ? 'PASS' : soft ? 'WARN' : 'FAIL', slot, text);
 
@@ -21,16 +21,16 @@ function readGlb(slot, buf) {
   fs.mkdirSync(out, { recursive: true }); const given = Object.fromEntries(pairs.map(x => { const i = x.indexOf('='); return [x.slice(0, i), path.resolve(x.slice(i + 1))]; }));
   const cfg = (await import('file://' + path.join(ROOT, 'assets/js/config.js'))).CONFIG, wanted = {};
   if (!pairs.length) {
-    for (const s of cfg.stages) if (s.glb) wanted[s.id] = path.join(ROOT, s.glb); for (const k of PROPS) if (cfg.props[k]) wanted[k] = path.join(ROOT, cfg.props[k]); if (cfg.character.glb) wanted.character = path.join(ROOT, cfg.character.glb);
+    for (const s of cfg.stages) if (s.glb) wanted[s.id] = path.join(ROOT, s.glb); for (const k of PROPS) if (cfg.props[k]) wanted[k] = path.join(ROOT, cfg.props[k]);
     for (const [k, a] of Object.entries(cfg.art)) if (a.file) typeof a.file === 'string' ? wanted['art.' + k] = path.join(ROOT, a.file) : Object.entries(a.file).forEach(([l, f]) => { if (f) wanted[`art.${k}.${l}`] = path.join(ROOT, f); });
   } else Object.assign(wanted, given);
   const artOf = k => { const [, n, l] = k.split('.'); return { name: n, lang: l, slot: cfg.art[n] }; };
-  for (const k of Object.keys(wanted)) { const known = k.startsWith('art.') ? artOf(k).slot : STAGES.includes(k) || PROPS.includes(k) || k === 'character'; if (!known) { say('FAIL', k, '沒有這個位置'); delete wanted[k]; } else if (!fs.existsSync(wanted[k])) { say('FAIL', k, '找不到檔案 ' + wanted[k]); delete wanted[k]; } }
+  for (const k of Object.keys(wanted)) { const known = k.startsWith('art.') ? artOf(k).slot : STAGES.includes(k) || PROPS.includes(k); if (!known) { say('FAIL', k, '沒有這個位置'); delete wanted[k]; } else if (!fs.existsSync(wanted[k])) { say('FAIL', k, '找不到檔案 ' + wanted[k]); delete wanted[k]; } }
   if (!Object.keys(wanted).length) { console.log('沒有可檢查的素材。'); process.exit(count.FAIL ? 1 : 0); }
 
   const url = k => 'intake/' + encodeURIComponent(k) + path.extname(wanted[k]), models = Object.keys(wanted).filter(k => !k.startsWith('art.')), arts = Object.keys(wanted).filter(k => k.startsWith('art.')), info = {};
   for (const k of models) info[k] = readGlb(k, fs.readFileSync(wanted[k]));
-  const lines = [...models.filter(k => info[k] && !info[k].bad).map(k => STAGES.includes(k) ? `CONFIG.stages.find(s => s.id === '${k}').glb = '${url(k)}';` : k === 'character' ? `CONFIG.character.glb = '${url(k)}';` : `CONFIG.props.${k} = '${url(k)}';`), ...arts.map(k => { const a = artOf(k); return a.lang ? `CONFIG.art['${a.name}'].file.${a.lang} = '${url(k)}';` : `CONFIG.art['${a.name}'].file = '${url(k)}';`; })];
+  const lines = [...models.filter(k => info[k] && !info[k].bad).map(k => STAGES.includes(k) ? `CONFIG.stages.find(s => s.id === '${k}').glb = '${url(k)}';` : `CONFIG.props.${k} = '${url(k)}';`), ...arts.map(k => { const a = artOf(k); return a.lang ? `CONFIG.art['${a.name}'].file.${a.lang} = '${url(k)}';` : `CONFIG.art['${a.name}'].file = '${url(k)}';`; })];
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   async function open(lang = 'en', connect = true) {
     const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }); if (lang === 'zh') await c.addInitScript(() => sessionStorage.setItem('event-zh-preview', '1'));
@@ -86,10 +86,8 @@ function readGlb(slot, buf) {
       } else if (k === 'wood' || k === 'gold') { need(size.every(n => Math.abs(n - 1) <= .06), k, `大小 ${f(size)} m（應為 1 × 1 × 1）`); need(mid.every(n => Math.abs(n) <= .04), k, `中心在 ${f(mid)}（應為原點）`); }
       else if (k === 'rat') { need(Math.abs(r.min[1]) <= .03, k, `腳底高 ${r.min[1].toFixed(2)}（應為 0）`); need(size[1] >= .3 && size[1] <= .7, k, `身高 ${size[1].toFixed(2)} m（目前替代品 0.46）`, true); }
       else if (k.startsWith('paw')) { need(r.max[2] > -r.min[2] * 2, k, `前後範圍 z ${r.min[2].toFixed(2)}～${r.max[2].toFixed(2)}（手指朝 −Z，前臂往 +Z）`); need(size[0] >= .12 && size[0] <= .4, k, `寬 ${size[0].toFixed(2)} m（目前替代品約 0.2）`, true); }
-      else { need(Math.abs(r.min[1]) <= .03, k, `腳底高 ${r.min[1].toFixed(2)}（應為 0）`); need(size[1] > 1 && size[1] < 1.8, k, `身高 ${size[1].toFixed(2)} m（目前替代品約 1.6，投幣畫面的鏡頭照這個高度取景）`, true); const miss = await p.evaluate(() => MeowPalm.view.character.missing); need(!miss.length, k, miss.length ? '對不到的名稱：' + miss.join('、') : '骨骼、口型、動畫名稱都對上'); if (miss.length) console.log('      模型裡的名稱：' + r.names.slice(0, 80).join(', ') + '\n      動畫：' + (r.clips.join('、') || '無')); }
       if (r.skins && ['wood', 'gold', 'rat'].includes(k)) say('FAIL', k, '含骨架。同畫面會複製多份，請交沒有骨架的模型');
     }
-    if (good.includes('character')) { await p.waitForTimeout(400); await shot(p, 'character_1idle'); await p.evaluate(() => MeowPalm.view.character.setMouth({ mouthClose: 0, jawOpen: 1 })); await p.waitForTimeout(150); await shot(p, 'character_2mouth'); await p.evaluate(() => { MeowPalm.view.character.setMouth({ mouthClose: 1, jawOpen: 0 }); MeowPalm.view.character.play('strike'); }); await p.waitForTimeout(280); await shot(p, 'character_3strike'); await shot(old, 'character_0before'); }
     for (const [q, tag] of [[p, 'new'], [old, 'before']]) { await enter(q, stage); for (const [n, yaw] of [['front', 0], ['left', -52.7], ['right', 52.7]]) { await q.evaluate(a => { MeowPalm.view.update(.02, a * Math.PI / 180, false); MeowPalm.view.render(); }, yaw); await shot(q, `${stage}_${n}_${tag}`); } }
   }
   await b.close(); console.log(`\n通過 ${count.PASS}、提醒 ${count.WARN}、不合格 ${count.FAIL}。畫面在 ${out}，造型、材質、面向要用眼睛看。`); process.exit(count.FAIL ? 1 : 0);

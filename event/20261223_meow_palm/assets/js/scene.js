@@ -1,5 +1,4 @@
 import * as THREE from './vendor/three-gltf.min.js';
-import { createCharacter } from './character.js';
 import { locate } from './state.js';
 import { edges } from './walk.js';
 import { ambience, surfaces } from './ambience.js';
@@ -7,8 +6,8 @@ import { createImpact } from './impact.js';
 import { loadFlurry } from './flurry.js';
 import { createMoves } from './moves.js';
 import { createFighter } from './fighter.js';
-import { polar, kit, GEO, buildGreybox, loadModel } from './stages.js';
-const RAD = Math.PI / 180, { box, cyl, cone, ball } = GEO;
+import { polar, GEO, loadModel } from './stages.js';
+const RAD = Math.PI / 180, { box } = GEO;
 const ease = x => 1 - Math.pow(1 - x, 3), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
 // The original 26,700 triangular tufts per arm follow the same curl as the skin.
@@ -93,7 +92,7 @@ function contour24(own){
 export async function createScene(canvas, cfg, { calm = () => false, onJab = null } = {}) {
   const css = getComputedStyle(document.documentElement);
   const color = name => new THREE.Color(css.getPropertyValue('--ev-3d-' + name).trim());
-  const { add } = kit(color), c = cfg.camera;
+  const c = cfg.camera;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true;
   const scene = new THREE.Scene(); scene.background = color('street-sky'); scene.fog = new THREE.Fog(color('street-sky'), 26, 110);
@@ -113,22 +112,17 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     return c.job || (c.job = fetchStage(id, p => { if (c.report) c.report(p); }).finally(() => { delete coming[id]; }));
   }
   async function fetchStage(id, onProgress) {
-    const def = cfg.stages.find(s => s.id === id), pictures = def.ambience && def.glb ? surfaces(id, cfg.surfaces || {}) : null, s = def.glb ? await loadModel(def.glb, cfg.load, onProgress) : buildGreybox(id, color);
+    const def = cfg.stages.find(s => s.id === id), pictures = def.ambience ? surfaces(id, cfg.surfaces || {}) : null, s = await loadModel(def.glb, cfg.load, onProgress);
     await flurryIn;
     s.root.visible = false; scene.add(s.root); s.root.updateMatrixWorld(true);
     if (s.clips && s.clips.length) { s.mixer = new THREE.AnimationMixer(s.root); s.clips.forEach(k => s.mixer.clipAction(k).play()); }
-    if (def.ambience && def.glb) s.air = ambience(s.root, id, await pictures);
+    if (def.ambience) s.air = ambience(s.root, id, await pictures);
     return stages[id] = s;
   }
-  const loadProps = () => Promise.all(Object.entries(cfg.props).filter(([, url]) => url).map(async ([k, url]) => { try { props[k] = (await loadModel(url, cfg.load)).root; } catch (e) { console.warn('Meow Palm: ' + k + ' model failed, using the stand-in', e); } }));
-  await loadProps();
-  // The cabinet picture is its own small scene, drawn into the open area of the coin screen.
-  const lobby = new THREE.Scene(), lens = new THREE.PerspectiveCamera(32, 1, 0.1, 20), character = await createCharacter(cfg, color); lobby.background = color('lobby'); lobby.add(new THREE.HemisphereLight(0xffffff, 0x667799, 2.2), character.root);
-  { const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-2, 3, 4); lobby.add(key); } lens.position.set(0, 1.0, 3.3); lens.lookAt(0, 0.86, 0);
-  function renderLobby(dt, top, height) {
-    character.update(dt); if (height < 1) return; lens.aspect = W / height; lens.updateProjectionMatrix();
-    const y = H - top - height; renderer.setViewport(0, y, W, height); renderer.setScissor(0, y, W, height); renderer.setScissorTest(true); renderer.render(lobby, lens); renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H);
-  }
+  // Crates, mouse and paws are in every round, so a file that did not come is asked for again until it does; START stays off meanwhile.
+  await Promise.all(Object.entries(cfg.props).map(async ([k, url]) => {
+    for (let wait = 2000; !props[k]; wait = Math.min(30000, wait * 2)) try { props[k] = (await loadModel(url, cfg.load)).root; } catch (e) { console.warn('Meow Palm: ' + k + ' model failed, trying again', e); await new Promise(r => setTimeout(r, wait)); }
+  }));
   function useStage(id) {
     stage = stages[id]; stand(0, 0); for (const k in stages) stages[k].root.visible = k === id;
     scene.background = color(id + '-sky'); scene.fog.color.copy(scene.background);
@@ -138,7 +132,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
 
   // Third person: the cat stands where the player is and the camera follows behind it. `back` is the room it has there.
   let third = false, body = null, bodyJob = null, back = 0, room = null; const here = new THREE.Vector3(), sight = new THREE.Vector3(), lookBack = new THREE.Raycaster();
-  function loadBody(onProgress) { return bodyJob || (bodyJob = createFighter(cfg, color, onProgress).then(b => { body = b; b.root.visible = false; scene.add(b.root); return b; }, e => { bodyJob = null; throw e; })); }
+  function loadBody(onProgress) { return bodyJob || (bodyJob = createFighter(cfg, onProgress).then(b => { body = b; b.root.visible = false; scene.add(b.root); return b; }, e => { bodyJob = null; throw e; })); }
   // The same ground shade as the crates, under the cat; it stays down while the body bobs.
   let bodyShade = null;
   function shadeBody() {
@@ -163,41 +157,22 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   function stand(x, z, tilt = null) { here.set(x, third ? cfg.views.third.height : c.height, z); camera.position.copy(here); free = tilt != null; pitch = free ? tilt : c.pitch; }
 
   // --- targets
-  const live = new Map(), bits = [], hitAreas = [];
+  const live = new Map(), hitAreas = [];
   const invisible = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   const anchorPos = (band, yaw) => new THREE.Vector3(...polar(yaw, cfg.bands[band].r, cfg.bands[band].y));
   const spot = x => { locate(x, cfg); return new THREE.Vector3(x.x, cfg.bands[x.band].y, x.z); };
-  function crate(g, kind) {
-    if (props[kind]) return g.add(props[kind].clone(true));
-    const gold = kind === 'gold', trim = gold ? 'gold-dark' : 'wood-dark';
-    add(g, box, kind, [0, 0, 0], [0.92, 0.92, 0.92], undefined, true);
-    for (const s of [-1, 1]) for (const t of [-1, 1]) { add(g, box, trim, [s * 0.44, 0, t * 0.44], [0.14, 1, 0.14]); add(g, box, trim, [0, s * 0.44, t * 0.44], [1, 0.14, 0.14]); add(g, box, trim, [t * 0.44, s * 0.44, 0], [0.14, 0.14, 1]); }
-    if (gold) { add(g, cyl, trim, [0, -0.06, 0.47], [0.17, 0.06, 0.14], [Math.PI / 2, 0, 0]); for (const [x, y] of [[-0.2, 0.09], [-0.07, 0.18], [0.07, 0.18], [0.2, 0.09]]) add(g, cyl, trim, [x, y, 0.47], [0.055, 0.06, 0.07], [Math.PI / 2, 0, 0]); }
-    else for (const r of [0.785, -0.785]) add(g, box, trim, [0, 0, 0.46], [0.1, 1.1, 0.05], [0, 0, r]);
-  }
-  function mouse() {
-    const g = new THREE.Group(); if (props.rat) { g.add(props.rat.clone(true)); return g; }
-    add(g, ball, 'rat', [0, 0.17, 0], [0.19, 0.17, 0.17], undefined, true); add(g, cone, 'rat', [0, 0.13, 0.2], [0.09, 0.18, 0.09], [Math.PI / 2, 0, 0]); add(g, ball, 'rat-ear', [0, 0.13, 0.3], [0.035, 0.035, 0.035]);
-    for (const x of [-0.17, 0.17]) { add(g, ball, 'rat', [x, 0.33, 0], [0.13, 0.13, 0.04], undefined, true); add(g, ball, 'rat-ear', [x, 0.33, 0.025], [0.09, 0.09, 0.03]); add(g, ball, 'dark', [x * 0.45, 0.22, 0.15], [0.03, 0.035, 0.03]); }
-    add(g, cyl, 'rat-ear', [-0.34, 0.2, -0.1], [0.02, 0.4, 0.02], [0, 0, 0.7]); return g;
-  }
   let pxPerMetreAt1 = 660;
   const grow = (size, r) => Math.max(1.12, cfg.minHitPx / (size * pxPerMetreAt1 / r));
-  function area(x, parent, part, p, s) { const m = add(parent, box, invisible, p, s); m.receiveShadow = false; m.userData = { id: x.target.id, part }; hitAreas.push(m); x.areas.push(m); }
+  function area(x, parent, part, p, s) { const m = new THREE.Mesh(box, invisible); m.position.set(...p); m.scale.set(...s); parent.add(m); m.userData = { id: x.target.id, part }; hitAreas.push(m); x.areas.push(m); }
   function build(target) {
     const b = cfg.bands[target.band], g = new THREE.Group(), x = { g, target, size: b.size, base: spot(target), areas: [], age: 0, leaving: -1, spin: (target.id % 2 ? 1 : -1) * 0.3 };
-    crate(g, target.kind); const k = grow(b.size, b.r); area(x, g, 'box', [0, 0, 0], [k, k, 1]); x.k = k;
-    if (target.rider) { x.rat = mouse(); x.rat.position.y = 0.5; g.add(x.rat); area(x, x.rat, 'rat', [0, 0.22, 0], [0.56 * Math.max(1, k * 0.9), 0.5, 0.4]); }
+    g.add(props[target.kind].clone(true)); const k = grow(b.size, b.r); area(x, g, 'box', [0, 0, 0], [k, k, 1]); x.k = k;
+    if (target.rider) { x.rat = new THREE.Group(); x.rat.add(props.rat.clone(true)); x.rat.position.y = 0.5; g.add(x.rat); area(x, x.rat, 'rat', [0, 0.22, 0], [0.56 * Math.max(1, k * 0.9), 0.5, 0.4]); }
     if (impact) { x.shadow = impact.shade(x.base); x.shadow.position.y = stage === stages.gym ? 0.098 : 0.056; x.shadow.position.x -= 0.14 * x.base.y; x.shadow.position.z += 0.09 * x.base.y; } g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
   }
   const drop = (x, list) => list.forEach(a => { hitAreas.splice(hitAreas.indexOf(a), 1); x.areas.splice(x.areas.indexOf(a), 1); });
   function remove(id) { const x = live.get(id); if (x) { scene.remove(x.g); if (x.shadow) scene.remove(x.shadow); drop(x, x.areas.slice()); live.delete(id); } }
-  const toss = (m, v, life) => bits.push({ m, v, life, s: m.scale.clone() });
-  function flee(x) {
-    if (impact) return impact.flee(x);
-    const at = x.rat.getWorldPosition(new THREE.Vector3()), m = x.rat; drop(x, x.areas.filter(a => a.userData.part === 'rat'));
-    x.g.remove(m); m.position.copy(at); m.scale.setScalar(x.size); scene.add(m); x.rat = null; toss(m, new THREE.Vector3(1.6, 3, -0.5), 0.8);
-  }
+  function flee(x) { if (impact) return impact.flee(x); drop(x, x.areas.filter(a => a.userData.part === 'rat')); x.g.remove(x.rat); x.rat = null; }
   function hit(target, kind) {
     const x = live.get(target.id); if (!x) return null;
     if (kind === 'rat') { const p = x.rat.getWorldPosition(new THREE.Vector3()); flee(x); return p; }
@@ -206,26 +181,16 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     if (impact) {
       // The paw that hits is lit by what it broke.
       if (!calm()) for (const p of paws) { const light = p.root.children[0].impactLight; if (light && p.t >= 0 && Math.abs(p.t - p.contact) < 0.086) light.value = 1; }
-      impact.smash(x, kind, at); return at;
+      impact.smash(x, kind, at);
     }
-    const n = calm() ? 4 : 14;
-    for (let i = 0; i < n; i++) {
-      const a = i / n * Math.PI * 2, m = add(scene, box, i % 3 ? target.kind : target.kind + '-dark', [at.x + Math.cos(a) * 0.2, at.y + Math.sin(a) * 0.2, at.z], [0.34 * x.size, 0.08 * x.size, 0.13 * x.size], [a, a * 2, a]);
-      toss(m, new THREE.Vector3(Math.cos(a) * 2.6, 1.8 + Math.sin(a) * 2.4, -0.8 - (i % 3)).applyAxisAngle(new THREE.Vector3(0, 1, 0), -target.yaw * RAD), 0.75);
-    }
-    burst(at, x.size); return at;
+    return at;
   }
 
   // --- paws. The model points along -Z with the forearm behind it, so the player sees the back of the paw.
   const paws = [-1, 1].map(side => {
-    const root = new THREE.Group(), arm = new THREE.Group(), own = props[side < 0 ? 'pawL' : 'pawR'];
-    if(own){contour24(own);root.add(own);} else {
-      add(root, ball, 'paw', [0, 0, 0], [0.09, 0.078, 0.1]); for (const x of [-0.055, -0.018, 0.018, 0.055]) add(root, ball, 'paw', [x, 0.005, -0.075], [0.026, 0.04, 0.04]);
-      add(root, ball, 'paw', [-side * 0.08, -0.03, -0.01], [0.03, 0.035, 0.05]); root.add(arm);
-      for (let i = 0; i < 7; i++) add(arm, cyl, i % 2 ? 'fur-dark' : 'fur', [0, -0.004, 0.13 + i * 0.13], [0.066 + i * 0.006, 0.132, 0.062 + i * 0.006], [Math.PI / 2, 0, 0]);
-    }
+    const root = new THREE.Group(), own = props[side < 0 ? 'pawL' : 'pawR']; contour24(own); root.add(own);
     root.scale.setScalar(1.39);camera.add(root);
-    return { root, arm, side, t: -1, contact: 0.1, home: new THREE.Vector3(side * 0.337, -0.646, -1.02), shoulder: new THREE.Vector3(side * 0.791, -1.104, -0.614), aim: new THREE.Vector3() };
+    return { root, side, t: -1, contact: 0.1, home: new THREE.Vector3(side * 0.337, -0.646, -1.02), shoulder: new THREE.Vector3(side * 0.791, -1.104, -0.614), aim: new THREE.Vector3() };
   });
   const forward = new THREE.Vector3(0, 0, -1), dir = new THREE.Vector3(); let turn = 1;
   // One paw after the other pushes out along the aim, for the flurry.
@@ -243,15 +208,11 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     let k = 0; const hold = 0.082, back = cfg.strike.recover;
     if (p.t >= 0) { p.t += dt; k = p.t < p.contact ? ease(p.t / p.contact) : p.t < p.contact + hold ? 1 : 1 - ease(clamp((p.t - p.contact - hold) / back, 0, 1)); if (p.t >= p.contact + hold + back) p.t = -1; }
     p.root.position.copy(p.home).lerp(p.aim, k); if (!calm() && k === 0) p.root.position.y += Math.sin(clock * 2.2 + p.side) * 0.004;
-    dir.copy(p.root.position).sub(p.shoulder); const len = dir.length(); p.root.quaternion.setFromUnitVectors(forward, dir.normalize()); p.arm.scale.z = len / 0.98;
+    dir.copy(p.root.position).sub(p.shoulder); p.root.quaternion.setFromUnitVectors(forward, dir.normalize());
     const hot=p.root.children[0].impactLight;
     if(hot)hot.value=calm()?0:hot.value*Math.exp(-13*dt);
   }
 
-  // --- effects: each skill has its own outline, not a recolour of another.
-  const fx = (name, o = 0.85) => new THREE.MeshBasicMaterial({ color: color(name), transparent: true, opacity: o, side: THREE.DoubleSide, depthWrite: false });
-  const stars = []; const starMat = fx('palm-fx', 0.95);
-  function burst(at, size) { const g = new THREE.Group(); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; add(g, cone, starMat, [Math.cos(a) * 0.5, Math.sin(a) * 0.5, 0], [0.1, i % 2 ? 0.7 : 0.45, 0.03], [0, 0, a - Math.PI / 2]); } g.position.copy(at); g.lookAt(camera.position); g.userData = { t: 0, size }; scene.add(g); stars.push(g); }
   function cast(id, band, hits = []) { if (third && id === 'beam') body.kick(); moves.cast(id, band, hits); }
 
   const ahead = new THREE.Vector3(), forwardOf = cam => ahead.set(0, 0, -1).applyQuaternion(cam.quaternion);
@@ -278,12 +239,6 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     // Hit-stop holds the picture only; round time and scoring keep running.
     const whole = dt, held = Math.min(hitStop, dt); hitStop -= held; dt -= held;
     if (impact) impact.move(dt, whole);
-    for (let i = bits.length - 1; i >= 0; i--) {
-      const b = bits[i]; b.life -= dt; if (b.life <= 0) { scene.remove(b.m); bits.splice(i, 1); continue; }
-      b.v.y -= 11 * dt; b.m.position.addScaledVector(b.v, dt); if (b.m.position.y < 0.05 && b.v.y < 0) { b.m.position.y = 0.05; b.v.y *= -0.35; b.v.x *= 0.6; b.v.z *= 0.6; }
-      b.m.rotation.x += dt * 9; b.m.rotation.z += dt * 6; b.m.scale.copy(b.s).multiplyScalar(Math.min(1, b.life / 0.3));
-    }
-    for (let i = stars.length - 1; i >= 0; i--) { const g = stars[i], u = g.userData; u.t += dt; const k = u.t / 0.22; if (k >= 1) { scene.remove(g); stars.splice(i, 1); } else g.scale.setScalar(u.size * (0.4 + ease(k) * 0.9)); }
     if (third) for (const p of paws) p.root.visible = false; paws.forEach(p => posePaw(p, dt)); moves.pose();
   }
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -320,10 +275,10 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   const impact = cfg.impact ? await createImpact({ files: cfg.impact, canvas, scene, camera, props, live, project, drop, calm, size: () => ({ W, H, scale: pxPerMetreAt1 }) }) : null;
   // Its pictures come with the first stage, not before the menu.
   let flurry = null; const flurryIn = loadFlurry(cfg.impact || {}).then(f => { flurry = f; });
-  const moves = createMoves({ flurry: (...a) => flurry && flurry(...a), cfg, canvas, scene, camera, props, paws, project, spot, calm, onJab, flash: (p, kind, size) => { if (impact) impact.flash(p, kind, size); else burst(p, size); }, size: () => ({ W, H, scale: pxPerMetreAt1 }) });
+  const moves = createMoves({ flurry: (...a) => flurry && flurry(...a), cfg, canvas, scene, camera, props, paws, project, spot, calm, onJab, flash: (p, kind, size) => { if (impact) impact.flash(p, kind, size); }, size: () => ({ W, H, scale: pxPerMetreAt1 }) });
   let maskOn = false;
   return {
-    character, renderLobby, loadStage, useStage, update, strike, cast, pick, aim, loadBody, setThird, get third() { return third; }, get body() { return body; }, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
+    loadStage, useStage, update, strike, cast, pick, aim, loadBody, setThird, get third() { return third; }, get body() { return body; }, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
     stand, render: () => { renderer.render(scene, camera); if (impact) impact.light(); moves.paint(); }, get moves() { return moves; }, get impact() { return !!impact; }, get air() { return stage && stage.air ? stage.air.value : null; },
     // One step fewer pixels in the 3D picture; the interface above it is untouched. False once at the lowest.
     coarser() { const now = Math.min(devicePixelRatio || 1, detail); if (now <= cfg.quality.min) return false; detail = Math.max(cfg.quality.min, now - cfg.quality.step); resize(W, H); return true; }, get detail() { return Math.min(devicePixelRatio || 1, detail); },
@@ -331,7 +286,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     // Draws each kind of target, and every side of a stage that can be walked, once behind the loading screen, so that
     // neither the first crate nor the first turn stalls on shaders and textures.
     warm() { ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); live.get(-1 - i).g.scale.setScalar(1); }); for (const turn of free ? [0, 1, 2, 3] : [0]) { camera.rotation.set(0, turn * Math.PI / 2, 0); renderer.render(scene, camera); } moves.warm(() => renderer.render(scene, camera)); remove(-1); remove(-2); },
-    clear() { [...live.keys()].forEach(remove); bits.splice(0).forEach(b => scene.remove(b.m)); if (impact) impact.clear(); moves.clear(); stars.splice(0).forEach(g => scene.remove(g)); paws.forEach(p => { p.t = -1; const hot = p.root.children[0].impactLight; if (hot) hot.value = 0; }); trauma = hitStop = 0; },
+    clear() { [...live.keys()].forEach(remove); if (impact) impact.clear(); moves.clear(); paws.forEach(p => { p.t = -1; const hot = p.root.children[0].impactLight; if (hot) hot.value = 0; }); trauma = hitStop = 0; },
     bump(kind) { trauma = Math.min(1, trauma + (kind === 'gold' ? 0.7 : 0.4)); if (!calm()) hitStop = kind === 'gold' ? 0.08 : 0.045; },
     get yaw() { return yaw / RAD; }, get stats() { return { ...renderer.info.render, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
     // Landscape still of a loaded stage for the select screen, drawn from the real scene.

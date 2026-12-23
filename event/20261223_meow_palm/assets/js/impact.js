@@ -186,7 +186,7 @@ function fractureSystem25(scene,camera,props){
 export async function createImpact({ files, canvas, scene, camera, props, live, project, drop, size, calm }) {
 const star15=new Image(), arc15=new Image();
 star15.src=files.star;arc15.src=files.arc;
-try { await Promise.all([star15.decode(),arc15.decode()]); } catch (e) { console.warn('Meow Palm: hit sheets failed, using the stand-in', e); return null; }
+try { await Promise.all([star15.decode(),arc15.decode()]); } catch (e) { console.warn('Meow Palm: hit pictures failed, crates vanish without shards', e); return null; }
 // Keep the keyed frames and original alpha. Compute the warm palette once,
 // outside the render loop. The unmodified blue sheets are reserved for cuts.
 function amber(original){

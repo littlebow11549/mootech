@@ -1,5 +1,6 @@
-// Prize draw and result count-up, drawn on a canvas. Painting is the archived art code (meow_palm_SRC015_reveal, reveal.js) unchanged;
-// this file adds only its loading and its stand-in. The wallet has answered before anything here starts, so skipping never changes a result.
+// Prize draw and result count-up, drawn on a canvas. Painting is the archived art code (meow_palm_SRC015_reveal, reveal.js); the opening is paced here:
+// three knocks, light through the gap of the lid, the lid thrown back, and only then the badge rising out of the chest.
+// this file adds only its loading. The wallet has answered before anything here starts, so skipping never changes a result.
 export function createReveal({ draw, canvas: c, skip, score: view, audio, calm, pictures, waitMs = 6000 }) {
   const mix=(a,b,k)=>a+(b-a)*k, clamp=x=>Math.min(1,Math.max(0,x));
   const ease=x=>1-(1-clamp(x))**3, pi=Math.PI, tau=2*pi;
@@ -76,20 +77,24 @@ export function createReveal({ draw, canvas: c, skip, score: view, audio, calm, 
   }
   const shine=document.createElement('canvas');shine.width=shine.height=232;
   const tiers={empty:['#99b0cc',0],bronze:['#ff672d',1],silver:['#47cdff',2],gold:['#ffb015',3]};
+  // Seconds from the tap: the three knocks, and when the lid flies open.
+  const KNOCKS=[.1,.5,.9],burstAt=n=>1.5+.1*n;
   function paint(key,time){
     const [col,n]=tiers[key]||tiers.gold,opening=key!=='closed';
-    const burst=.61+.075*n,age=time-burst,k=opening?ease((age+.055)/.35):0;
-    const power=opening?Math.sin(pi*clamp(time/burst)):0;
-    const scale=unit*(.69-(n?.226:.018)*k),a=x+power*3*Math.sin(time*82);
-    const ground=y-unit*.027*power,source=ground-scale*.335;
-    const fly=clamp(age/.49),my=mix(source,h*.296,ease(fly))-unit*.052*Math.sin(pi*fly);
+    const burst=burstAt(n),age=time-burst,k=opening?ease((age-.3)/.5):0,lift=opening?ease((age-.24)/.4):0;
+    const gap=opening?clamp((time-KNOCKS[2])/.3):0,power=opening&&age<0?gap:opening?1-clamp(age/.5):0;
+    let hop=0,tilt=0;if(opening)KNOCKS.forEach((at,i)=>{const u=(time-at)/.31;if(u>0&&u<1){hop+=Math.sin(pi*u)*(.55+.22*i);tilt+=Math.sin(pi*u*3)*(1-u)*(i%2?-1:1)*(.6+.2*i)}});
+    if(age<0&&gap)tilt+=Math.sin(time*71)*.34*gap;
+    const scale=unit*(.69-(n?.226:.018)*k),a=x;
+    const land=age>0?Math.sin(pi*clamp(age/.26)):0,ground=y-unit*.05*hop-unit*.03*land,source=ground-scale*.335;
+    const fly=clamp((age-.3)/.6),my=mix(source,h*.296,ease(fly))-unit*.052*Math.sin(pi*fly);
     g.clearRect(0,0,w,h);
     g.save();g.globalCompositeOperation='lighter';
     glow(x,y-unit*.17,unit*.53,'#316dee',.43);
-    if(n&&k>0){
-      const amp=k*(1-.64*clamp((age-.28)/1.2));
+    if(n&&lift>0){
+      const amp=lift*(1-.64*clamp((age-.6)/1.2));
       glow(x,my,unit*.54,col,amp);beams(x,my,time,col,amp,n);
-      for(let j=0;j<n;j++){const u=clamp((age-.15-j*.105)/.66);if(u>0)ring(x,my,unit*(.08+.5*ease(u)),(1-u)**2,col)}
+      for(let j=0;j<n;j++){const u=clamp((age-.5-j*.105)/.66);if(u>0)ring(x,my,unit*(.08+.5*ease(u)),(1-u)**2,col)}
     }
     for(let i=0;i<34;i++){
       const p=(seed(i)+time*(.12+seed(45+i)*.3))%1;
@@ -97,9 +102,9 @@ export function createReveal({ draw, canvas: c, skip, score: view, audio, calm, 
       g.globalAlpha=.67*Math.sin(p*pi);glint(xx,yy,1+seed(i+114)*3);
     }
     g.restore();
-    g.save();g.translate(x,ground);g.scale(1,.16);glow(0,0,scale*.57,'#00000a');g.restore();
-    const index=Math.round(16*ease((time-burst+.06)/.39));
-    g.drawImage(images['lid'+index],a-scale*.5,ground-scale*.891,scale,scale);
+    g.save();g.translate(x,y);g.scale(1,.16);glow(0,0,scale*.57,'#00000a',1-.35*clamp(hop));g.restore();
+    const crack=gap*(1.5+.9*Math.sin(time*37)),index=opening?Math.round(age<0?crack:mix(2,16,ease(age/.42))):0;
+    g.save();g.translate(a,ground);g.rotate(tilt*.055);g.drawImage(images['lid'+index],-scale*.5,-scale*.891,scale,scale);g.restore();
     g.save();g.globalCompositeOperation='lighter';
     if(opening){
       const flash=Math.max(0,1-Math.abs(age-.075)*4.1);
@@ -108,16 +113,16 @@ export function createReveal({ draw, canvas: c, skip, score: view, audio, calm, 
       glow(0,0,scale*.56,'#ffe8a7',power+flash);g.restore();
       if(n&&age>=0){
         const grad=g.createLinearGradient(0,source,0,my);grad.addColorStop(0,col+'bf');grad.addColorStop(1,col+'00');
-        g.fillStyle=grad;g.globalAlpha=k;g.beginPath();g.moveTo(x-scale*.23,source);g.lineTo(x-unit*.33,my);g.lineTo(x+unit*.33,my);g.lineTo(x+scale*.23,source);g.fill();g.globalAlpha=1;
+        g.fillStyle=grad;g.globalAlpha=lift;g.beginPath();g.moveTo(x-scale*.23,source);g.lineTo(x-unit*.33,my);g.lineTo(x+unit*.33,my);g.lineTo(x+scale*.23,source);g.fill();g.globalAlpha=1;
         ring(x,ground,unit*ease(age/.58)*.68,1-clamp(age/.58),col,.22);
       }
       sparks(n?40+n*25:12,age,x,source,col,n?1:.37);
-      if(n&&age>.19)sparks(n*22,age-.19,x,my,col,.95);
-      if(n===3&&age>.43)sparks(42,age-.43,x,my,'#ffe49b',1.1);
+      if(n&&age>.6)sparks(n*22,age-.6,x,my,col,.95);
+      if(n===3&&age>.85)sparks(42,age-.85,x,my,'#ffe49b',1.1);
       // Staggered orbital trails and secondary glints around the badge.
-      if(n&&age>.12){
+      if(n&&age>.55){
         for(let j=0;j<n;j++){
-          const q=clamp((age-.12-.075*j)/1.18);
+          const q=clamp((age-.55-.075*j)/1.18);
           if(q<=0||q>=1)continue;
           const radius=unit*(.22+.12*q+.035*j),angle=q*5.4+j*tau/n;
           g.save();g.translate(x,my);g.rotate((j-1)*.75-.3);
@@ -133,9 +138,9 @@ export function createReveal({ draw, canvas: c, skip, score: view, audio, calm, 
       glow(x,source,unit*.5,'#fff8d6',flash*(n?.85:.23));
     }else glint(a-.23*scale,source-.22*scale,scale*.048);
     g.restore();
-    if(n&&age>0&&opening){
+    if(n&&fly>0&&opening){
       const size=unit*(.379+n*.027)*(ease(fly)+.12*Math.sin(pi*fly));
-      medal(key,x,my,size,age);
+      medal(key,x,my,size,age-.42);
     }
   }
   function timeline(duration,draw,cues){
@@ -158,21 +163,21 @@ export function createReveal({ draw, canvas: c, skip, score: view, audio, calm, 
   document.addEventListener('visibilitychange',()=>{if(step){cancelAnimationFrame(frame);if(!document.hidden)frame=requestAnimationFrame(step)}});
   skip.addEventListener('click',()=>{if(step){cancelAnimationFrame(frame);step(0,true)}});
   let still='closed';
-  new ResizeObserver(()=>{if(!c.clientWidth)return;fit();if(!step&&images)paint(still,still==='closed'?0:3)}).observe(c);
+  new ResizeObserver(()=>{if(!c.clientWidth)return;fit();if(!step&&images)paint(still,still==='closed'?0:5)}).observe(c);
   // film: the canvas shows the chest; plain: the page's own prize picture does; wait: neither yet.
   const mode=name=>{draw.dataset.show=name};
   async function reset(){
     still='closed';mode(images?'film':'wait');const film=await ready();
-    if(step||draw.dataset.show!=='wait'&&!images)return;mode(film?'film':'plain');if(film&&c.clientWidth){fit();paint(still,still==='closed'?0:3)}
+    if(step||draw.dataset.show!=='wait'&&!images)return;mode(film?'film':'plain');if(film&&c.clientWidth){fit();paint(still,still==='closed'?0:5)}
   }
   async function play(key){
     if(!await ready()){mode('plain');audio.play(key==='empty'?'empty':'badge');return}
-    mode('film');still=key;fit();const n=tiers[key][1],b=.61+.075*n;
-    const cues=[[0,'tap',.73],[.21,'coin',.75,.55],[b-.16,'whoosh',1.25],[b,n?'badge':'empty',n?.78+.1*n:1]];
-    if(n>=2)cues.push([b+.26,'gold',n===3?1.13:1.37,.55]);
-    if(n===3)cues.push([b+.53,'gold',1.57,.43]);
+    mode('film');still=key;fit();const n=tiers[key][1],b=burstAt(n);
+    const cues=[...KNOCKS.map((at,i)=>[at,'crack',.62+.12*i,.7+.15*i]),[b-.16,'whoosh',1.25],[b,'impact',.8,.6],[b+(n?.32:.2),n?'badge':'empty',n?.78+.1*n:1]];
+    if(n>=2)cues.push([b+.6,'gold',n===3?1.13:1.37,.55]);
+    if(n===3)cues.push([b+.87,'gold',1.57,.43]);
     draw.classList.add('is-rolling');skip.hidden=false;
-    await timeline(n?b+1.63:b+.81,z=>paint(key,z),cues);
+    await timeline(n?b+2.05:b+1,z=>paint(key,z),cues);
     skip.hidden=true;draw.classList.remove('is-rolling');
   }
   function score(points,draws,carry){
