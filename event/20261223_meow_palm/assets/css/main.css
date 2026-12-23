@@ -513,9 +513,9 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 #coinScreen > .mp-keyart { background: transparent !important; }
 #coinScreen > .mp-wallet { background: transparent; }
 #coinScreen #hubBack:not([hidden]) {
-  min-height: 32px; margin-bottom: 12px; padding-block: 4px; transform: translateY(-12px);
+  min-height: 44px; margin-block: -6px 6px; padding-block: 4px; transform: translateY(-12px);
 }
 #result .mp-resulthead { background: transparent; border-bottom-color: transparent; }
 #result #toHome:not([hidden]) {
-  min-height: 32px; margin-bottom: 12px; padding-block: 4px; transform: translateY(-12px);
+  min-height: 44px; margin-block: -6px 6px; padding-block: 4px; transform: translateY(-12px);
 }

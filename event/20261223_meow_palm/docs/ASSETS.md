@@ -10,15 +10,15 @@
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-| IMG001 | [meow_palm_IMG001_keyart.webp](../assets/images/ui/meow_palm_IMG001_keyart.webp) | 主視覺喵喵 | 780×792 | 不透明 · webp | `art.keyart.file` |
+| IMG001 | [meow_palm_IMG001_keyart.webp](../assets/images/ui/meow_palm_IMG001_keyart.webp) | 全畫面連續機台主選單主視覺 | 780×1560 | 不透明 · webp | `art.keyart.file` |
 | IMG002 | [meow_palm_IMG002_marquee.webp](../assets/images/ui/meow_palm_IMG002_marquee.webp) | 拱形招牌 | 780×286 | 保留 alpha · webp | `art.marquee.file` |
 | IMG003 | [meow_palm_IMG003_deck.webp](../assets/images/ui/meow_palm_IMG003_deck.webp) | 底部操作台（投幣、選場、紀錄、結算共用） | 780×476 | 保留 alpha · webp | `art.deck.file`、`art.records-deck.file`、`art.tray.file` |
 | IMG004 | [meow_palm_IMG004_vault-shelf.webp](../assets/images/ui/meow_palm_IMG004_vault-shelf.webp) | 紋章收藏櫃 | 1200×600 | 不透明 · webp | `art.vault-shelf.file` |
-| IMG005 | [meow_palm_IMG005_arena.webp](../assets/images/ui/meow_palm_IMG005_arena.webp) | 結算、抽寶、兌換背景 | 960×1357 | 不透明 · webp | `art.result-stage.file`、`art.draw-stage.file`、`art.vault-stage.file` |
+| IMG005 | [meow_palm_IMG005_arena.webp](../assets/images/ui/meow_palm_IMG005_arena.webp) | 結算、抽寶、兌換背景 | 960×1357 | 不透明 · webp | `art.draw-stage.file`、`art.vault-stage.file` |
 | IMG006 | [meow_palm_IMG006_count-wood.webp](../assets/images/ui/meow_palm_IMG006_count-wood.webp) | 結算木箱小圖 | 260×260 | 保留 alpha · webp | `art.count-wood.file` |
 | IMG007 | [meow_palm_IMG007_count-gold.webp](../assets/images/ui/meow_palm_IMG007_count-gold.webp) | 結算金箱小圖 | 260×260 | 保留 alpha · webp | `art.count-gold.file` |
 | IMG008 | [meow_palm_IMG008_count-rat.webp](../assets/images/ui/meow_palm_IMG008_count-rat.webp) | 結算用老鼠小圖（SRC047 R2） | 140×140 | 保留 alpha · webp | `art.count-rat.file` |
-| IMG009 | [meow_palm_IMG009_banner.webp](../assets/images/ui/meow_palm_IMG009_banner.webp) | 結算與紀錄橫幅 | 1200×400 | 不透明 · webp | `art.records-hero.file`、`art.result-hero.file` |
+| IMG009 | [meow_palm_IMG009_banner.webp](../assets/images/ui/meow_palm_IMG009_banner.webp) | 結算與紀錄橫幅 | 1200×400 | 不透明 · webp | `art.records-hero.file` |
 | IMG010 | [meow_palm_IMG010_shop-hero.webp](../assets/images/ui/meow_palm_IMG010_shop-hero.webp) | 商城橫幅 | 1200×400 | 不透明 · webp | `art.shop-hero.file` |
 | IMG011 | [meow_palm_IMG011_pack-p1.webp](../assets/images/ui/meow_palm_IMG011_pack-p1.webp) | 1 枚方案圖 | 384×384 | 不透明 · webp | `art.pack-p1.file` |
 | IMG012 | [meow_palm_IMG012_pack-p5.webp](../assets/images/ui/meow_palm_IMG012_pack-p5.webp) | 5 枚方案圖 | 384×384 | 不透明 · webp | `art.pack-p5.file` |
@@ -111,6 +111,7 @@
 | IMG103 | [meow_palm_IMG103_tally-count.webp](../assets/images/ui/meow_palm_IMG103_tally-count.webp) | 結算計數列深藍織紋金屬底板 | 656×148 | 保留 alpha · webp | `art.tally-count.file` |
 | IMG104 | [meow_palm_IMG104_tally-draws.webp](../assets/images/ui/meow_palm_IMG104_tally-draws.webp) | 結算獲得抽數紅漆金邊底板 | 656×88 | 保留 alpha · webp | `art.tally-draws.file` |
 | IMG105 | [meow_palm_IMG105_tally-carry.webp](../assets/images/ui/meow_palm_IMG105_tally-carry.webp) | 結算保留分數深藍金邊底板 | 656×88 | 保留 alpha · webp | `art.tally-carry.file` |
+| IMG106 | [meow_palm_IMG106_result-full.webp](../assets/images/ui/meow_palm_IMG106_result-full.webp) | 全畫面連續結算得分舞台主視覺 | 780×1482 | 不透明 · webp | `art.result-full.file` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -271,6 +272,7 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC046_lady](../source/3d/meow_palm_SRC046_lady) | R2 核定修復美女貓高品質 GLB、無台座真骨架肉球、原稿、實際試接 | 16 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC047_mouse](../source/3d/meow_palm_SRC047_mouse) | R2 核定修復銀灰鼠高品質 GLB、形變及骨架雙工程、透明結算圖 | 6 |
 | 圖片 | [source/images/meow_palm_SRC049_menu_result](../source/images/meow_palm_SRC049_menu_result) | 主選單頂端延伸及結算五列深藍織紋／紅金底板、來源與三尺寸實際試接 | 11 |
+| 圖片 | [source/images/meow_palm_SRC050_full_screen](../source/images/meow_palm_SRC050_full_screen) | 核准全畫面主選單及結算背景母稿、連續布局及實際繁中試接 | 7 |
 
 ## 製作／替換驗收
 
@@ -286,9 +288,3 @@
 |---|---|
 | `sounds.step.files.0` | `../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav` |
 | `sounds.jelly.files.0` | `../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav` |
-
-
-## SRC050 全畫面主視覺 R4 已核定
-- IMG001 全畫面連續機台主選單主視覺：780×1560，`art.keyart.file`，[WebP](../assets/images/ui/meow_palm_IMG001_keyart.webp)。
-- IMG106 全畫面連續結算得分舞台主視覺：780×1482，`art.result-full.file`，[WebP](../assets/images/ui/meow_palm_IMG106_result-full.webp)。
-SRC049 五列底板保留，舊拼接主選單背景與分離的結算橫幅移除。

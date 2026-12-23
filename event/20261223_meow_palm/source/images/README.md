@@ -17,3 +17,4 @@
 - `meow_palm_SRC046_lady`：白色美女貓核定造型、T-pose、動作及台座。
 - `meow_palm_SRC047_mouse`：銀灰老鼠核定造型、T-pose、表情。
 - `meow_palm_SRC049_menu_result`：主選單頂端延伸及結算五列深藍織紋／紅金底板、來源與三尺寸實際試接。
+- `meow_palm_SRC050_full_screen`：核准全畫面主選單及結算背景母稿、連續布局及實際繁中試接。
