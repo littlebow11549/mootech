@@ -8,17 +8,17 @@
 
 僅修改 `source/images/meow_palm_SRC037_cabinet/cabinet.css` 的 ready 倒數狀態：使用原有三張透明金色立體數字圖，從 377px 收斂到 316px、略上移、減少全場暗化、縮短彈出動態；縮小斜體提示文字，保持可讀，遵守減少動態設定。載入/失敗金屬框、紅色標題牌仍保留於該兩種狀態。倒數不恢復大型藍框、紅牌、圓盤。原圖、模型、BGM、規則、碰撞、消耗、相機、正式 assets 皆不變。
 
-- [同尺寸原／新倒數](../../../tools/event-meow-palm/check37-r2/Countdown-compare.jpg)；[三場倒數](../../../tools/event-meow-palm/check37-r2/Countdown-courts.jpg)
-- [三場實際後腳與技能 HUD](../../../tools/event-meow-palm/check37-r2/Kick-courts.jpg)
-- [練武場有聲實戰](../../../tools/event-meow-palm/check37-r2/Gym37R2.mp4)：真實遊戲逐幀，390×844，15fps，7.6秒。開局3/2/1、開戰、普通掌波、後腿橫掃、喵亂打。測試 MP 注入只用來展示技能，正式機制無改。依實際事件離線混音（不是實體錄音）。影片含閃光。[事件時間軸](../../../tools/event-meow-palm/check37-r2/film-timeline.json)
-- [商城四方案與封面原稿對照](../../../tools/event-meow-palm/check37-r2/Mall-source.jpg)：視覺同系列，保留，不重做。試接 install.js 寫入 cfg.mall；外部 CMS storefront 直接讀正式 config，不執行 trial37 的 install。其實際 CMS 四方案及封面接入仍待 Claude；本機 shop=page 是三項遊戲內測試購幣，不等同 CMS。
+- [同尺寸原／新倒數](../source/images/meow_palm_SRC037_cabinet/review/check37-r2/Countdown-compare.jpg)；[三場倒數](../source/images/meow_palm_SRC037_cabinet/review/check37-r2/Countdown-courts.jpg)
+- [三場實際後腳與技能 HUD](../source/images/meow_palm_SRC037_cabinet/review/check37-r2/Kick-courts.jpg)
+- [練武場有聲實戰](../source/images/meow_palm_SRC037_cabinet/review/check37-r2/Gym37R2.mp4)：真實遊戲逐幀，390×844，15fps，7.6秒。開局3/2/1、開戰、普通掌波、後腿橫掃、喵亂打。測試 MP 注入只用來展示技能，正式機制無改。依實際事件離線混音（不是實體錄音）。影片含閃光。[事件時間軸](../source/images/meow_palm_SRC037_cabinet/review/check37-r2/film-timeline.json)
+- [商城四方案與封面原稿對照](../source/images/meow_palm_SRC037_cabinet/review/check37-r2/Mall-source.jpg)：視覺同系列，保留，不重做。試接 install.js 寫入 cfg.mall；外部 CMS storefront 直接讀正式 config，不執行 trial37 的 install。其實際 CMS 四方案及封面接入仍待 Claude；本機 shop=page 是三項遊戲內測試購幣，不等同 CMS。
 
 ## 驗收與待件
 
 | 工單 | 證據 / 狀態 |
 |---|---|
 | 倒數精修 | 三場均收到 count37 三次、start 一次；無載入404及頁面例外。R2 候選待使用者看圖。 |
-| 機台與五分頁 | `cabinet37-menu.cjs`：繁中/英/韓/泰 × 390×844、360×640、1440×900 共 12/12，無 issues/errors。[稽核](../../../tools/event-meow-palm/check37-r2/menu-audit.json)。 |
+| 機台與五分頁 | `cabinet37-menu.cjs`：繁中/英/韓/泰 × 390×844、360×640、1440×900 共 12/12，無 issues/errors。[稽核](../source/images/meow_palm_SRC037_cabinet/review/check37-r2/menu-audit.json)。 |
 | 三場 HUD / MiaoKickFoot | `cabinet37.test.cjs` gym/street/forest lite 各通過；實際後腳名 MiaoKickFoot，原始五個 GLB header/JSON 可解析。原始高模與 lite 輪廓保留；未以幾何替代。真機效能不可用雲端軟體 GPU 推估。 |
 | 遊戲規則 | `state.test.mjs` 29/29，喵掌波 0、喵光波 50、喵亂打 100 MP、帳本、撞擊、最後一秒等不變。 |
 | 喵喵 V10 | **尚未試接最新架構。** `cfg.fighter.glb` 仍指向 3D009_miao-v7.glb（4 動畫，1,494,864 B）；SRC035 Miao_V10.glb 在兩分支，共11動作（含 Miao_Walk/Run/Sweep，10,167,632 B），trial37 install 僅呼叫 installMobile。需 Claude 在保留雙後方視角、壓縮、規則前提下接入 V10 motion.js/相容腳底補償，再看全身走跑橫掃，不直接覆蓋舊 trial36。 |
