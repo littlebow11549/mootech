@@ -1,0 +1,1250 @@
+{
+  "street": [
+    {
+      "node": "Terrain_tiles",
+      "material": "tiles",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 8192
+    },
+    {
+      "node": "Sunset_horizon",
+      "material": "horizon",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 360
+    },
+    {
+      "node": "COLLIDER_end-1_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 12
+    },
+    {
+      "node": "COLLIDER_side-1_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 12
+    },
+    {
+      "node": "COLLIDER_end1_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 12
+    },
+    {
+      "node": "COLLIDER_side1_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 12
+    },
+    {
+      "node": "Court_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1272
+    },
+    {
+      "node": "District_tiles",
+      "material": "tiles",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 384
+    },
+    {
+      "node": "District_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1344
+    },
+    {
+      "node": "Fence_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1872
+    },
+    {
+      "node": "Hoops_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1032
+    },
+    {
+      "node": "Railworks_tiles",
+      "material": "tiles",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 40
+    },
+    {
+      "node": "Railworks_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 2992
+    },
+    {
+      "node": "Stereo_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1056
+    },
+    {
+      "node": "Shade",
+      "material": "Shade",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 840
+    },
+    {
+      "node": "Radiance",
+      "material": "Radiance",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1596
+    },
+    {
+      "node": "NightLeague",
+      "material": "NightLeague",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 11776
+    },
+    {
+      "node": "SoundDeck",
+      "material": "SoundDeck",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 3064
+    },
+    {
+      "node": "Occlusion",
+      "material": "Occlusion",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 336
+    },
+    {
+      "node": "RoofLights",
+      "material": "RoofLights",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 592
+    },
+    {
+      "node": "Glare",
+      "material": "Glare",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 2240
+    },
+    {
+      "node": "Mural",
+      "material": "Mural",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 4
+    },
+    {
+      "node": "MuralFrame",
+      "material": "MuralFrame",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 384
+    },
+    {
+      "node": "Ladders",
+      "material": "Ladders",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 640
+    },
+    {
+      "node": "Aerial",
+      "material": "Aerial",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1428
+    },
+    {
+      "node": "CopperCity29",
+      "material": "CopperCity29",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 684
+    },
+    {
+      "node": "RoofTrim29",
+      "material": "RoofTrim29",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 4988
+    },
+    {
+      "node": "Bloom29",
+      "material": "Bloom29",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 224
+    },
+    {
+      "node": "Contact29",
+      "material": "Contact29",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 504
+    },
+    {
+      "node": "Foundry31",
+      "material": "Foundry31",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 120
+    },
+    {
+      "node": "Roofs31",
+      "material": "Roofs31",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 7436
+    }
+  ],
+  "gym": [
+    {
+      "node": "Court",
+      "material": "Midnight",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 12
+    },
+    {
+      "node": "Court",
+      "material": "Indigo mat",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 900
+    },
+    {
+      "node": "Court",
+      "material": "Indigo mat B",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 684
+    },
+    {
+      "node": "Shell",
+      "material": "Concrete",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 48
+    },
+    {
+      "node": "Shell",
+      "material": "Slate",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 60
+    },
+    {
+      "node": "Shell",
+      "material": "Iron",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 8720
+    },
+    {
+      "node": "Shell",
+      "material": "Rubber",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 392
+    },
+    {
+      "node": "Shell",
+      "material": "Lamp",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1088
+    },
+    {
+      "node": "Shell",
+      "material": "Chrome",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 72
+    },
+    {
+      "node": "Grandstand",
+      "material": "Slate",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 144
+    },
+    {
+      "node": "Grandstand",
+      "material": "Midnight",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1872
+    },
+    {
+      "node": "Grandstand",
+      "material": "Royal",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1008
+    },
+    {
+      "node": "Grandstand",
+      "material": "Concrete",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 144
+    },
+    {
+      "node": "Grandstand",
+      "material": "Chrome",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 680
+    },
+    {
+      "node": "Ring",
+      "material": "Midnight",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 24
+    },
+    {
+      "node": "Ring",
+      "material": "Canvas",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 4136
+    },
+    {
+      "node": "Ring",
+      "material": "Iron",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 352
+    },
+    {
+      "node": "Ring",
+      "material": "Scarlet leather",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 656
+    },
+    {
+      "node": "Ring",
+      "material": "Royal",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 872
+    },
+    {
+      "node": "Bags",
+      "material": "Red piping",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 5248
+    },
+    {
+      "node": "Bags",
+      "material": "Chrome",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 2976
+    },
+    {
+      "node": "Bags",
+      "material": "Iron",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 160
+    },
+    {
+      "node": "Bags",
+      "material": "Ash",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 48
+    },
+    {
+      "node": "Bags",
+      "material": "Scarlet leather",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 432
+    },
+    {
+      "node": "Bags",
+      "material": "Royal",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 432
+    },
+    {
+      "node": "Pennants",
+      "material": "Medal",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 2856
+    },
+    {
+      "node": "Pennants",
+      "material": "Iron",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 224
+    },
+    {
+      "node": "Pennants",
+      "material": "Brass",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 196
+    },
+    {
+      "node": "Stereo",
+      "material": "Iron",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 168
+    },
+    {
+      "node": "Backdrop",
+      "material": "Iron",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 540
+    },
+    {
+      "node": "Backdrop",
+      "material": "Chrome",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 216
+    },
+    {
+      "node": "Backdrop",
+      "material": "Slate",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 168
+    },
+    {
+      "node": "Backdrop",
+      "material": "Brass",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 168
+    },
+    {
+      "node": "Equipment",
+      "material": "Ash",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1128
+    },
+    {
+      "node": "Equipment",
+      "material": "Iron",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1152
+    },
+    {
+      "node": "Equipment",
+      "material": "Midnight",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1368
+    },
+    {
+      "node": "Equipment",
+      "material": "Canvas",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 576
+    },
+    {
+      "node": "Equipment",
+      "material": "Scarlet leather",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 720
+    },
+    {
+      "node": "Equipment",
+      "material": "Royal",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 648
+    },
+    {
+      "node": "Detail",
+      "material": "Brass",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1488
+    },
+    {
+      "node": "Detail",
+      "material": "Chrome",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 556
+    },
+    {
+      "node": "Detail",
+      "material": "Iron",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1292
+    },
+    {
+      "node": "Detail",
+      "material": "Midnight",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 252
+    },
+    {
+      "node": "Detail",
+      "material": "Slate",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 432
+    },
+    {
+      "node": "Detail",
+      "material": "Lamp",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 96
+    },
+    {
+      "node": "Trim",
+      "material": "Upholstery",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 274
+    },
+    {
+      "node": "Trim",
+      "material": "Hide",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 16
+    },
+    {
+      "node": "Bagskin",
+      "material": "Hide",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 2688
+    },
+    {
+      "node": "Tailored",
+      "material": "Cloth",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 1568
+    },
+    {
+      "node": "Walls",
+      "material": "Stone",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 12
+    },
+    {
+      "node": "Beyond",
+      "material": "Trees",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 6
+    },
+    {
+      "node": "Atmosphere",
+      "material": "Sun mist",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 3600
+    },
+    {
+      "node": "ReturnMat",
+      "material": "ReturnMat",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 72
+    },
+    {
+      "node": "Champions",
+      "material": "Champions",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 6220
+    },
+    {
+      "node": "Radiance",
+      "material": "Radiance",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 672
+    },
+    {
+      "node": "Ringside",
+      "material": "Ringside",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 288
+    },
+    {
+      "node": "Shade",
+      "material": "Shade",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 420
+    },
+    {
+      "node": "Gallery",
+      "material": "Gallery",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 3576
+    },
+    {
+      "node": "Sunroom",
+      "material": "Sunroom",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 48
+    },
+    {
+      "node": "SpeedBag",
+      "material": "SpeedBag",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 448
+    },
+    {
+      "node": "Pads",
+      "material": "Pads",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 192
+    },
+    {
+      "node": "Motes",
+      "material": "Motes",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 320
+    },
+    {
+      "node": "Steelwork29",
+      "material": "Steelwork29",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 5264
+    },
+    {
+      "node": "Bloom29",
+      "material": "Bloom29",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 2072
+    },
+    {
+      "node": "Contact29",
+      "material": "Contact29",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1260
+    },
+    {
+      "node": "Kiln",
+      "material": "Kiln",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 36
+    },
+    {
+      "node": "Vault31",
+      "material": "Vault31",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 9004
+    },
+    {
+      "node": "Skylight31",
+      "material": "Skylight31",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 96
+    },
+    {
+      "node": "Felt31",
+      "material": "Felt31",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 384
+    }
+  ],
+  "forest": [
+    {
+      "node": "Terrain_tiles",
+      "material": "tiles",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 14112
+    },
+    {
+      "node": "Valley_horizon",
+      "material": "horizon",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 360
+    },
+    {
+      "node": "COLLIDER_end-1_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 12
+    },
+    {
+      "node": "COLLIDER_side-1_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 12
+    },
+    {
+      "node": "COLLIDER_end1_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 12
+    },
+    {
+      "node": "COLLIDER_side1_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 12
+    },
+    {
+      "node": "Circle_tiles",
+      "material": "tiles",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 1120
+    },
+    {
+      "node": "Circle_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1984
+    },
+    {
+      "node": "Roots_tiles",
+      "material": "tiles",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 2940
+    },
+    {
+      "node": "Roots_leaves",
+      "material": "leaves",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 294
+    },
+    {
+      "node": "Boulders_tiles",
+      "material": "tiles",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 2240
+    },
+    {
+      "node": "Falls_tiles",
+      "material": "tiles",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 294
+    },
+    {
+      "node": "Falls_leaves",
+      "material": "leaves",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 14
+    },
+    {
+      "node": "Falls_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 844
+    },
+    {
+      "node": "Garden_leaves",
+      "material": "leaves",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 500
+    },
+    {
+      "node": "Garden_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 456
+    },
+    {
+      "node": "Light_plain",
+      "material": "plain",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 150
+    },
+    {
+      "node": "Undergrowth",
+      "material": "Undergrowth",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 19074
+    },
+    {
+      "node": "Shade",
+      "material": "Shade",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 2604
+    },
+    {
+      "node": "Radiance",
+      "material": "Radiance",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 3528
+    },
+    {
+      "node": "Spring",
+      "material": "Spring",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 384
+    },
+    {
+      "node": "Gorge",
+      "material": "Gorge",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 3168
+    },
+    {
+      "node": "Vines",
+      "material": "Vines",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 124
+    },
+    {
+      "node": "Mist",
+      "material": "Mist",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 256
+    },
+    {
+      "node": "Glare",
+      "material": "Glare",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 1512
+    },
+    {
+      "node": "Elders",
+      "material": "Elders",
+      "map": true,
+      "normal": false,
+      "mr": false,
+      "uv": true,
+      "tri": 2304
+    },
+    {
+      "node": "Orchids",
+      "material": "Orchids",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 3168
+    },
+    {
+      "node": "LeafLitter",
+      "material": "LeafLitter",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 640
+    },
+    {
+      "node": "Tree29",
+      "material": "Tree29",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 2000
+    },
+    {
+      "node": "Contact29",
+      "material": "Contact29",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 6496
+    },
+    {
+      "node": "Canopy29",
+      "material": "Canopy29",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 7392
+    },
+    {
+      "node": "Banks29",
+      "material": "Banks29",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 3612
+    },
+    {
+      "node": "Falls29",
+      "material": "Falls29",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 220
+    },
+    {
+      "node": "Bloom29",
+      "material": "Bloom29",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 672
+    },
+    {
+      "node": "Water31",
+      "material": "Water31",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 52
+    },
+    {
+      "node": "Rim31",
+      "material": "Rim31",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 2912
+    },
+    {
+      "node": "Bark31",
+      "material": "Bark31",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 416
+    },
+    {
+      "node": "Bell31",
+      "material": "Bell31",
+      "map": false,
+      "normal": false,
+      "mr": false,
+      "uv": false,
+      "tri": 5922
+    }
+  ]
+}
