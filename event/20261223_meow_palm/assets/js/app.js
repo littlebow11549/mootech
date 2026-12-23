@@ -353,6 +353,8 @@ const soundButton = () => { $('btnSound').setAttribute('aria-pressed', audio.on)
 $('soundRow').addEventListener('click', e => { if (!soundKey.contains(e.target)) soundKey.click(); });
 $('btnSound').addEventListener('click', () => { audio.set(!audio.on); soundButton(); if (audio.on && screen !== 'paused') audio.play('tap'); });
 for (const type of ['pointerup', 'keydown']) addEventListener(type, () => { if (screen !== 'paused') audio.unlock(); }, true);
+// Heard exactly when the wobble is seen. A navigation key moves two parts at once and still sounds once.
+addEventListener('animationstart', e => { if (e.animationName === 'mp-jelly') audio.play('jelly'); });
 addEventListener('click', e => { if (!['ready', 'play', 'paused'].includes(screen) && e.target.closest('.mp-plus,.mp-link,.mp-arrow,.mp-thumb,.mp-main,.mp-back,.mp-nav button,.mp-kinds button,.mp-small,.mp-switch,.mp-row.is-link,.mp-offer,.mp-tierpick,.mp-tourback,.is-credit')) audio.play('tap'); }, true);
 const set = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent = v; };
 function skillButtons() {

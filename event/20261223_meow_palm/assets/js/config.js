@@ -213,6 +213,8 @@ export const CONFIG = {
     tap: { files: ['assets/sounds/meow_palm_SFX001_ui-tap.mp3'], gain: 0.8 },
     // Porter's own footstep, from that event.
     step: { files: ['../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav'], gain: 0.57 },
+    // One per jelly wobble; its own name keeps it apart from the footsteps.
+    jelly: { files: ['../20261222_porters_surprise/assets/sounds/porters_surprise_SFX021_aim.wav'], gain: 0.57 },
     coin: { files: ['assets/sounds/meow_palm_SFX002_coin-in.mp3'], gain: 0.8 },
     start: { files: ['assets/sounds/meow_palm_SFX003_round-start.mp3'], gain: 1 },
     whoosh: { files: ['assets/sounds/meow_palm_SFX004_palm-whoosh.mp3'], gain: 0.4 },
