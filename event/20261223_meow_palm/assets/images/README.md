@@ -99,3 +99,5 @@
 - `IMG092` — `meow_palm_IMG092_gate-title.webp`：載入與失敗的紅色標題牌（SRC037）；759×165。
 - `IMG093` — `meow_palm_IMG093_stick.webp`：移動搖桿底座（SRC037）；246×246。
 - `IMG094` — `meow_palm_IMG094_stick-knob.webp`：移動搖桿球頭（SRC037）；152×152。
+- `IMG101` — `meow_palm_IMG101_view-lens.svg`：視角鈕：光學鏡頭，切到後方視角（SRC043）；96×96。
+- `IMG102` — `meow_palm_IMG102_view-aim.svg`：視角鈕：準心，切回第一人稱（SRC043）；96×96。

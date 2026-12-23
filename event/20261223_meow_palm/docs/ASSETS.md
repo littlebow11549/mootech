@@ -107,6 +107,8 @@
 | IMG092 | [meow_palm_IMG092_gate-title.webp](../assets/images/ui/meow_palm_IMG092_gate-title.webp) | 載入與失敗的紅色標題牌（SRC037） | 759×165 | 保留 alpha · webp | `art.gate-title.file` |
 | IMG093 | [meow_palm_IMG093_stick.webp](../assets/images/ui/meow_palm_IMG093_stick.webp) | 移動搖桿底座（SRC037） | 246×246 | 保留 alpha · webp | `art.stick.file` |
 | IMG094 | [meow_palm_IMG094_stick-knob.webp](../assets/images/ui/meow_palm_IMG094_stick-knob.webp) | 移動搖桿球頭（SRC037） | 152×152 | 保留 alpha · webp | `art.stick-knob.file` |
+| IMG101 | [meow_palm_IMG101_view-lens.svg](../assets/images/ui/meow_palm_IMG101_view-lens.svg) | 視角鈕：光學鏡頭，切到後方視角（SRC043） | 96×96 | 透明 · svg | `viewKey.lens` |
+| IMG102 | [meow_palm_IMG102_view-aim.svg](../assets/images/ui/meow_palm_IMG102_view-aim.svg) | 視角鈕：準心，切回第一人稱（SRC043） | 96×96 | 透明 · svg | `viewKey.sight` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -255,7 +257,7 @@
 | 圖片 | [source/images/meow_palm_SRC039_hud](../source/images/meow_palm_SRC039_hud) | 三場無字上下框、三招透明按鈕一般與按下態 | 19 |
 | 音效 | [source/sounds/meow_palm_SRC041_bell](../source/sounds/meow_palm_SRC041_bell) | 開局倒數與開戰雙鐘 | 4 |
 | 音效 | [source/sounds/meow_palm_SRC042_crate-smash](../source/sounds/meow_palm_SRC042_crate-smash) | 木箱破裂原音（使用者提供，ElevenLabs 製作），剪成 SFX005、SFX006 | 1 |
-| 圖片 | [source/images/meow_palm_SRC043_viewkey](../source/images/meow_palm_SRC043_viewkey) | 視角切換雙態光學鏡頭、準心及實測證據；未發布 | 7 |
+| 圖片 | [source/images/meow_palm_SRC043_viewkey](../source/images/meow_palm_SRC043_viewkey) | 視角切換雙態光學鏡頭及第一人稱準心、可編輯 SVG 與實測證據；已套用為 IMG101、IMG102 | 7 |
 
 ## 製作／替換驗收
 

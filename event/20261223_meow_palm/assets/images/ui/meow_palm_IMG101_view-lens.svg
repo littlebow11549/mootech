@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="rim" x1="20" y1="8" x2="75" y2="89" gradientUnits="userSpaceOnUse"><stop stop-color="#fff5d4"/><stop offset=".22" stop-color="#f6d28a"/><stop offset=".46" stop-color="#9a5b29"/><stop offset=".64" stop-color="#ffedba"/><stop offset="1" stop-color="#9a4b22"/></linearGradient>
+    <linearGradient id="edge" x1="48" y1="16" x2="48" y2="81" gradientUnits="userSpaceOnUse"><stop stop-color="#b3d5e6"/><stop offset=".25" stop-color="#33536c"/><stop offset=".65" stop-color="#0b1d33"/><stop offset="1" stop-color="#739ab0"/></linearGradient>
+    <radialGradient id="glass" cx=".35" cy=".24" r=".83"><stop stop-color="#c8fcff"/><stop offset=".18" stop-color="#60dcf3"/><stop offset=".43" stop-color="#1788b8"/><stop offset=".72" stop-color="#0b376a"/><stop offset="1" stop-color="#05182c"/></radialGradient>
+    <linearGradient id="shine" x1="34" y1="22" x2="63" y2="61" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".92"/><stop offset=".48" stop-color="#c8fbff" stop-opacity=".5"/><stop offset="1" stop-color="#c8fbff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <!-- Isolated optical lens, no rectangular camera sticker. Four crisp bevelled focus corners. -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 31V17Q12 12 17 12H31M65 12H79Q84 12 84 17V31M84 65V79Q84 84 79 84H65M31 84H17Q12 84 12 79V65" stroke="#381622" stroke-width="12"/>
+    <path d="M12 30V16Q12 12 16 12H30M66 12H80Q84 12 84 16V30M84 66V80Q84 84 80 84H66M30 84H16Q12 84 12 80V66" stroke="url(#rim)" stroke-width="7.5"/>
+    <path d="M13 28V16Q13 13 16 13H28M68 13H80Q83 13 83 16" stroke="#fff4cf" stroke-width="2.3"/>
+  </g>
+  <circle cx="48" cy="49" r="31.5" fill="#250f19" stroke="#100e1a" stroke-width="4"/>
+  <circle cx="48" cy="48" r="29" fill="url(#rim)" stroke="#a85e32" stroke-width="1.2"/>
+  <circle cx="48" cy="48" r="25.3" fill="#091a31" stroke="url(#edge)" stroke-width="3.5"/>
+  <circle cx="48" cy="48" r="21.5" fill="url(#glass)" stroke="#173d69" stroke-width="1"/>
+  <!-- Dark, large iris keeps a clear optical focal point at 32 px. -->
+  <path d="M48 30l12 8 2 14-9 12-14 1-10-10 1-14z" fill="#082b49" opacity=".88"/>
+  <circle cx="48" cy="48" r="9.6" fill="#06172c" stroke="#66c5e4" stroke-opacity=".65" stroke-width="1.4"/>
+  <path d="M30 42c2-9 11-15 20-15 5 0 9 1 13 3-9-1-18 5-22 12-4 7-10 6-11 0z" fill="url(#shine)"/>
+  <path d="M62 61c4-3 6-6 7-11" stroke="#40f2ff" stroke-width="2.1" stroke-linecap="round" opacity=".9"/>
+  <circle cx="43" cy="42" r="3.2" fill="#eeffff"/>
+</svg>

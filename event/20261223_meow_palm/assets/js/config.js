@@ -41,6 +41,8 @@ export const CONFIG = {
   // Three ways to see the same round: 'first' through the cat's eyes, 'head' close over its head, 'third' with the whole cat in view. Both cameras stand straight behind it, high enough that the head stays under the crosshair. Rules, reach and crosshair are shared.
   // third, in metres: how far behind, to the right of and above the ground the camera sits; `edge` is how far it may
   // go past the crates' limits, `wall` is kept from scenery, `low` from the floor; `lift` raises it when there is no room behind.
+  // Pictures of the round key that switches the view: `lens` leads behind the cat, `sight` back to its eyes.
+  viewKey: { lens: 'assets/images/ui/meow_palm_IMG101_view-lens.svg', sight: 'assets/images/ui/meow_palm_IMG102_view-aim.svg' },
   views: { list: ['first', 'head', 'third'], start: 'first', head: { back: 1.4, side: 0, height: 2.3, edge: 1.6, wall: 0.25, low: 0.35, lift: 0.5 }, third: { back: 3.8, side: 0, height: 2.2, edge: 1.6, wall: 0.25, low: 0.35, lift: 0.9 } },
   // The cat in the third-person view. hit: second of the palm clip in which it lands; lead: how much of the clip runs before that; stride: radians a metre.
   fighter: {
@@ -203,7 +205,6 @@ export const CONFIG = {
   // give `from` pictures (they fill empty slots), title and names (they replace the published ones) or rewards; `with` adds another batch.
   trial: {
     hosts: ['127.0.0.1', 'localhost'], latest: '13',
-    '43': { viewIcon43: true },
     // Painted countdown digits, still waiting for approval.
     '37': { from: [{ dir: 'source/images/meow_palm_SRC037_cabinet/webp/', type: 'webp', slots: ['count-1', 'count-2', 'count-3'] }] },
     // Korean and Thai names and their wordmarks still need a native check; the published ones stay in English.

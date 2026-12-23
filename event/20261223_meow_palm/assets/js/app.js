@@ -25,7 +25,6 @@ const batch = query.get('trial') === '1' ? cfg.trial.latest : query.get('trial')
 const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.trial.hosts.includes(location.hostname) ? batch : null; k; k = cfg.trial[k].with) chain.push(k);
 const trial = chain.length ? chain.map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])] }), {}) : null;
 if (trial) { if (trial.names) rename('title', trial.names); if (trial.rewards && !cfg.rewards.list.length) cfg.rewards = trial.rewards; }
-if (trial?.viewIcon43) { const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = new URL('../../source/images/meow_palm_SRC043_viewkey/viewkey.css', import.meta.url).href; document.head.append(link); }
 
 // First or third person: a choice kept for the next visit, used by the next stage entered.
 const VIEW = 'meow-palm:view', views = cfg.views.list; let seen = views.includes(store.getItem(VIEW)) ? store.getItem(VIEW) : cfg.views.start; const behind = () => seen !== 'first', nextView = () => views[(views.indexOf(seen) + 1) % views.length];
@@ -180,6 +179,7 @@ async function swapView() {
 }
 // The key names the view it leads to.
 const viewKey = () => { const to = nextView(); $('viewKey').setAttribute('aria-label', t('mode.' + to)); $('viewKey').dataset.to = to; };
+for (const [k, src] of Object.entries(cfg.viewKey)) $('viewKey').style.setProperty('--' + k, `url("${new URL(src, document.baseURI).href}")`);
 $('viewKey').addEventListener('click', () => { swapView(); $('view').focus({ preventScroll: true }); });
 // --- the mouse. Captured: moving it moves the aim and the crosshair stays put. Not captured (refused, or before the first click):
 // the crosshair rides on the cursor and the view turns while it is near a side. Dragging with the right button turns it either way.
@@ -204,7 +204,8 @@ const mouse = (() => {
       if (drag) return; const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height; put(x, y); push = near(x); tip = near(y);
     },
     // A finger strikes where it touches; the crosshair shows the place, stays for the next tap and goes back to the middle after a while or with a swipe.
-    tap(e) { const b = el.getBoundingClientRect(); put((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); stay = cfg.drag.tap.aim; },
+    at(e) { const b = el.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height]; },
+    mark(x, y) { put(x, y); stay = cfg.drag.tap.aim; },
     step(dt) { if (stay > 0 && (stay -= dt) <= 0) put(c.x, c.y); if (push || tip) turner.look(push * m.rate * dt, -tip * m.rate * 0.5 * dt); }
   });
 })();
@@ -426,7 +427,8 @@ function hitAt(x, y) {
 const fire = () => hitAt(mouse.x, mouse.y);
 // A tap during the short pause between two palms is kept and struck as soon as the paw is ready.
 let kept = null;
-function tapFire(e) { mouse.tap(e); if (screen === 'play' && lastStrike >= 0 && round.t - lastStrike < cfg.strike.cooldown) kept = [mouse.x, mouse.y]; else fire(); }
+// The crosshair moves with the palm that leaves for it, so it never marks a place nothing flies to.
+function tapFire(e) { const at = mouse.at(e); if (screen === 'play' && round.freeze <= 0 && lastStrike >= 0 && round.t - lastStrike < cfg.strike.cooldown) kept = at; else { mouse.mark(...at); fire(); } }
 // The crosshair tells what a shot would hit right now.
 let aimedAt = 0, farAt = -9;
 function sight() { if (clock < aimedAt && clock > aimedAt - 1) return; aimedAt = clock + 0.08; const p = view.aim(mouse.x, mouse.y, cfg.crosshair.assist, cfg.strike.range); $('cross').dataset.on = p.id && !p.short ? p.part : ''; }
@@ -479,7 +481,7 @@ function step(dt) {
   view.update(dt, angle, frozen);
   for (const e of round.tick(dt, seat())) { if (e.type === 'spawn') view.spawn(e.target); else if (e.type === 'leave') view.leave(e.target.id); else if (e.type === 'hit') onHit(e); else if (e.type === 'bonus' && e.on) bonusOpens(); }
   clock += dt; const left = Math.ceil(cfg.round.seconds - round.played()); if (left <= tickAt && left > 0 && !round.bonus) { tickAt = left - 1; audio.play('last'); }
-  if (kept && round.t - lastStrike >= cfg.strike.cooldown) { const [x, y] = kept; kept = null; hitAt(x, y); }
+  if (kept && round.t - lastStrike >= cfg.strike.cooldown) { const [x, y] = kept; kept = null; mouse.mark(x, y); hitAt(x, y); }
   hud(); sight(); if (round.over) { kept = null; finish(); }
 }
 let pace = 0, paced = 0;

@@ -8987,6 +8987,36 @@
       "slots": [
         "art.stick-knob.file"
       ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG101",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG101_view-lens.svg",
+      "purpose": "視角鈕：光學鏡頭，切到後方視角（SRC043）",
+      "bytes": 2624,
+      "sha256": "25ab1942f8bbe79a9a3d205e498fe6bc9a1068b66fe001d44e48e2420024eaea",
+      "width": 96,
+      "height": 96,
+      "transparency": "透明",
+      "slots": [
+        "viewKey.lens"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG102",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG102_view-aim.svg",
+      "purpose": "視角鈕：準心，切回第一人稱（SRC043）",
+      "bytes": 1384,
+      "sha256": "b0b5b9b16ecbd479fce13461c838c38648d61176b1138afa2971a754e1712d56",
+      "width": 96,
+      "height": 96,
+      "transparency": "透明",
+      "slots": [
+        "viewKey.sight"
+      ]
     }
   ],
   "sources": [
@@ -9673,7 +9703,7 @@
       "event": "20261223_meow_palm",
       "category": "images",
       "path": "source/images/meow_palm_SRC043_viewkey",
-      "purpose": "視角切換雙態光學鏡頭及第一人稱準心、可編輯 SVG 與實測證據；本機 trial43",
+      "purpose": "視角切換雙態光學鏡頭及第一人稱準心、可編輯 SVG 與實測證據；已套用為 IMG101、IMG102",
       "files": 7
     }
   ],
