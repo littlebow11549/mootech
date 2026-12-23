@@ -2,6 +2,12 @@
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
+## 2026-12-23｜新活動完整入口美術鐵則
+
+使用者指示「這些製作素材有要寫到鐵則裡。未來做新活動時。美術製作也要包含這些部分」。CLAUDE.md 第 13 條及 event-workflow 現已要求所有新活動在美術需求單就列齊六個入口原稿槽位（無字 icon、直橫獨立主視覺、繁中／英／日官方透明 logo），以及原有玩法與分享／操作狀態素材；精確構圖與 QA 規格見 [遊戲中心 §0.1](https://github.com/littlebow11549/games/blob/070c50a54dfe4dc596c6055744a5693e084b6c96/docs/GAME_DEV_PROCESS.md)。原稿復用、代表樣使用者確認、全批自檢、獨立套版與 QA 順序不變；本次只更新規則文件，未更動活動程式、美術檔或正式入口。
+
+續接提示詞「新增活動先讀 CLAUDE.md 第 13 條、event-workflow 及遊戲中心上架包 §0.1。在 DESIGN_TASKS／GPT_ASSET_BRIEF／DELIVERY_CHECKLIST 列齊入口六槽及玩法素材，核對已定案可復用項目，代表樣獲認可再量產。」
+
 ## 2026-12-23｜五款抽獎活動改為每輪 50 抽並上架遊戲中心
 
 使用者「改成預設都有５０抽，抽完可以重來的機制」、「放到遊戲中心」。總監交 ③ 互動動效與 ⑤ 多語，⑥ 複核。沿用 event-workflow，既有主按鈕美術不換。
