@@ -1,0 +1,813 @@
+[
+  {
+    "key": "gym",
+    "title": "喵來神掌 · 拳台晨光",
+    "scene": "練武場",
+    "note": "吉他切分和碎拍推動連擊，重音留給出掌。",
+    "prompt": "Arcade boxing arena combat instrumental, punchy 136 BPM funk rock with breakbeats, D minor. Immediate four-note D F A G syncopated riff on crunchy muted guitar, clipped brass accents, agile bass groove, dry room drums. Buoyant and competitive. 8 bar variations, controlled escalation into final sprint. Keep high mids open for paw hits and crate sounds; no voice, no crowd, no sound effects. Compact repeating game score, clean downbeat, loopable end.",
+    "original_file": "raw/gym.mp3",
+    "source": "Suno",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration_s": 71.112,
+    "integrated_lufs": -15.6,
+    "peak_dbtp": -4.3,
+    "suggested_loop_s": [
+      0.21446,
+      63.31919
+    ],
+    "takes": [
+      {
+        "take": "A",
+        "selected": true,
+        "created": "2026-12-23T06:31:47Z",
+        "id": "175b5f2a-2eb5-4308-b19b-fda2774dd413",
+        "url": "https://suno.com/song/175b5f2a-2eb5-4308-b19b-fda2774dd413",
+        "model": "v6.1",
+        "duration_s": 71.08,
+        "terms": [
+          "instrumental",
+          "no voice",
+          "guitar",
+          "rock",
+          "electronic",
+          "breakbeat",
+          "energetic",
+          "aggressive",
+          "D minor",
+          "produced audio"
+        ],
+        "bpm": 136.9,
+        "key": "D minor",
+        "sections": [
+          {
+            "start_s": 0,
+            "end_s": 12.64,
+            "label": "A"
+          },
+          {
+            "start_s": 12.64,
+            "end_s": 28.24,
+            "label": "B"
+          },
+          {
+            "start_s": 28.24,
+            "end_s": 35.24,
+            "label": "C"
+          },
+          {
+            "start_s": 35.24,
+            "end_s": 40.48,
+            "label": "D"
+          },
+          {
+            "start_s": 40.48,
+            "end_s": 56.84,
+            "label": "E"
+          },
+          {
+            "start_s": 56.84,
+            "end_s": 70.04,
+            "label": "F"
+          },
+          {
+            "start_s": 70.04,
+            "end_s": 71.08,
+            "label": "C"
+          }
+        ],
+        "downbeats": [
+          0.21446,
+          1.97075,
+          3.72477,
+          5.47719,
+          7.22908,
+          8.98077,
+          10.73258,
+          12.48465,
+          14.23796,
+          15.98969,
+          17.74144,
+          19.49331,
+          21.24565,
+          22.99804,
+          24.75062,
+          26.5031,
+          28.2555,
+          30.0081,
+          31.76129,
+          33.51339,
+          35.26602,
+          37.01894,
+          38.77179,
+          40.5254,
+          42.27825,
+          44.03154,
+          45.78523,
+          47.53917,
+          49.29267,
+          51.04617,
+          52.79954,
+          54.55312,
+          56.30704,
+          58.06014,
+          59.81311,
+          61.56648,
+          63.31919,
+          65.07212,
+          66.8253,
+          68.57995,
+          70.33644
+        ]
+      },
+      {
+        "take": "B",
+        "selected": false,
+        "created": "2026-12-23T06:31:47Z",
+        "id": "388c2da2-2e58-4c19-b078-74a6064ef5e2",
+        "url": "https://suno.com/song/388c2da2-2e58-4c19-b078-74a6064ef5e2",
+        "model": "v6.1",
+        "duration_s": 71.2,
+        "terms": [
+          "instrumental",
+          "no voice",
+          "electronic",
+          "rock",
+          "energetic",
+          "D minor",
+          "produced audio"
+        ],
+        "bpm": 137,
+        "key": "D minor",
+        "sections": [
+          {
+            "start_s": 0,
+            "end_s": 12.48,
+            "label": "A"
+          },
+          {
+            "start_s": 12.48,
+            "end_s": 20.36,
+            "label": "A"
+          },
+          {
+            "start_s": 20.36,
+            "end_s": 31.84,
+            "label": "B"
+          },
+          {
+            "start_s": 31.84,
+            "end_s": 42.24,
+            "label": "C"
+          },
+          {
+            "start_s": 42.24,
+            "end_s": 47.52,
+            "label": "A"
+          },
+          {
+            "start_s": 47.52,
+            "end_s": 54.52,
+            "label": "D"
+          },
+          {
+            "start_s": 54.52,
+            "end_s": 63.28,
+            "label": "E"
+          },
+          {
+            "start_s": 63.28,
+            "end_s": 71.2,
+            "label": "D"
+          }
+        ],
+        "downbeats": [
+          0.22617,
+          1.97883,
+          3.72981,
+          5.48173,
+          7.23568,
+          8.98821,
+          10.7396,
+          12.49142,
+          14.24341,
+          15.99515,
+          17.74689,
+          19.49866,
+          21.25067,
+          23.00271,
+          24.75481,
+          26.50727,
+          28.25905,
+          30.01112,
+          31.76266,
+          33.51369,
+          35.26622,
+          37.01833,
+          38.76971,
+          40.52117,
+          42.27315,
+          44.02469,
+          45.7766,
+          47.529,
+          49.28117,
+          51.03359,
+          52.78581,
+          54.53781,
+          56.28888,
+          58.04019,
+          59.79198,
+          61.54404,
+          63.29631,
+          65.0489,
+          66.80008,
+          68.55067,
+          70.30104
+        ]
+      }
+    ],
+    "album_file": "gym.mp3",
+    "cover": "cover.png"
+  },
+  {
+    "key": "menu",
+    "title": "喵來神掌 · 投幣開局",
+    "scene": "選單",
+    "note": "放克律動與短旋律適合反覆停留，投幣和選關時可暫時降低音量。",
+    "prompt": "Witty premium coin-op arcade game menu instrumental, 112 BPM electro funk in D minor, catchy little D F A G four-note motif sung by an analog square-wave synth and bright muted trumpet, rubbery bass, funky clavinet, dry tight drums. Playful swagger. Immediate hook, light contrasting bridge, eight-bar phrases and loop-ready cadence. Leave space for UI cues. No voice, no game sounds, no fade.",
+    "original_file": "raw/menu.mp3",
+    "source": "Suno",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration_s": 52.44,
+    "integrated_lufs": -16.2,
+    "peak_dbtp": -4.1,
+    "suggested_loop_s": [
+      0.4084,
+      47.32825
+    ],
+    "takes": [
+      {
+        "take": "A",
+        "selected": false,
+        "created": "2026-12-23T06:32:07Z",
+        "id": "ac026a19-6f52-4813-9497-1d577b4397f7",
+        "url": "https://suno.com/song/ac026a19-6f52-4813-9497-1d577b4397f7",
+        "model": "v6.1",
+        "duration_s": 51.6,
+        "terms": [
+          "instrumental",
+          "no voice",
+          "electronic",
+          "disco",
+          "funk",
+          "energetic",
+          "groovy",
+          "112 bpm",
+          "D minor",
+          "produced audio"
+        ],
+        "bpm": 112.5,
+        "key": "D minor",
+        "sections": [
+          {
+            "start_s": 0,
+            "end_s": 12.92,
+            "label": "A"
+          },
+          {
+            "start_s": 12.92,
+            "end_s": 26.24,
+            "label": "B"
+          },
+          {
+            "start_s": 26.24,
+            "end_s": 32.92,
+            "label": "C"
+          },
+          {
+            "start_s": 32.92,
+            "end_s": 47.8,
+            "label": "D"
+          },
+          {
+            "start_s": 47.8,
+            "end_s": 51.6,
+            "label": "B"
+          }
+        ],
+        "downbeats": [
+          0.67967,
+          2.80669,
+          4.93362,
+          7.06108,
+          9.18971,
+          11.32042,
+          13.4529,
+          15.58683,
+          17.72071,
+          19.85456,
+          21.98842,
+          24.12246,
+          26.25662,
+          28.39069,
+          30.52462,
+          32.65854,
+          34.79204,
+          36.92512,
+          39.0589,
+          41.19394,
+          43.32858,
+          45.46219,
+          47.59587,
+          49.72969
+        ]
+      },
+      {
+        "take": "B",
+        "selected": true,
+        "created": "2026-12-23T06:32:07Z",
+        "id": "fe145591-1ad4-405f-8efb-2adfe0d996d9",
+        "url": "https://suno.com/song/fe145591-1ad4-405f-8efb-2adfe0d996d9",
+        "model": "v6.1",
+        "duration_s": 52.4,
+        "terms": [
+          "instrumental",
+          "no voice",
+          "disco",
+          "funk",
+          "electronic",
+          "energetic",
+          "groovy",
+          "112 bpm",
+          "D minor",
+          "produced audio"
+        ],
+        "bpm": 112.5,
+        "key": "D minor",
+        "sections": [
+          {
+            "start_s": 0,
+            "end_s": 14,
+            "label": "A"
+          },
+          {
+            "start_s": 14,
+            "end_s": 16.24,
+            "label": "B"
+          },
+          {
+            "start_s": 16.24,
+            "end_s": 33.96,
+            "label": "C"
+          },
+          {
+            "start_s": 33.96,
+            "end_s": 47.2,
+            "label": "D"
+          },
+          {
+            "start_s": 47.2,
+            "end_s": 52.4,
+            "label": "B"
+          }
+        ],
+        "downbeats": [
+          0.4084,
+          2.53983,
+          4.67144,
+          6.80315,
+          8.93402,
+          11.064,
+          13.19665,
+          15.32827,
+          17.45854,
+          19.58929,
+          21.72185,
+          23.85483,
+          25.98667,
+          28.11942,
+          30.25321,
+          32.38842,
+          34.5234,
+          36.65865,
+          38.79371,
+          40.92794,
+          43.06135,
+          45.1945,
+          47.32825,
+          49.4616,
+          51.59417
+        ]
+      }
+    ],
+    "album_file": "menu.mp3",
+    "cover": "cover.png"
+  },
+  {
+    "key": "street",
+    "title": "喵來神掌 · 屋頂熱浪",
+    "scene": "美式街頭",
+    "note": "低音和切分節奏呼應屋頂球場，首段與約第 39 秒段落相呼應。",
+    "prompt": "Rooftop streetball combat game instrumental, 122 BPM, D minor. Sunny urban breakbeat with warm West Coast funk, syncopated slap bass, snappy rimshots, clipped Rhodes chords, muted wah guitar. Whistling analog synth plays the four-note D F A G riff. Confident, lively, agile, clean punchy mix with room for the game hits. Start on beat one. 8-bar variations, sprint after 48 seconds, loopable. No vocals, no rap, no sound effects.",
+    "original_file": "raw/street.mp3",
+    "source": "Suno",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration_s": 55.632,
+    "integrated_lufs": -16.1,
+    "peak_dbtp": -4.1,
+    "suggested_loop_s": [
+      0.01115,
+      39.13664
+    ],
+    "takes": [
+      {
+        "take": "A",
+        "selected": true,
+        "created": "2026-12-23T06:32:27Z",
+        "id": "479e5c43-1a4a-4ac0-8360-e82ffa00d3a0",
+        "url": "https://suno.com/song/479e5c43-1a4a-4ac0-8360-e82ffa00d3a0",
+        "model": "v6.1",
+        "duration_s": 55.6,
+        "terms": [
+          "instrumental",
+          "no voice",
+          "bass instrument",
+          "funk",
+          "pop",
+          "disco",
+          "energetic",
+          "groovy",
+          "123 bpm",
+          "D minor",
+          "produced audio"
+        ],
+        "bpm": 122.7,
+        "key": "D minor",
+        "sections": [
+          {
+            "start_s": 0,
+            "end_s": 5.12,
+            "label": "A"
+          },
+          {
+            "start_s": 5.12,
+            "end_s": 24.04,
+            "label": "B"
+          },
+          {
+            "start_s": 24.04,
+            "end_s": 39.12,
+            "label": "C"
+          },
+          {
+            "start_s": 39.12,
+            "end_s": 45.96,
+            "label": "A"
+          },
+          {
+            "start_s": 45.96,
+            "end_s": 55.6,
+            "label": "D"
+          }
+        ],
+        "downbeats": [
+          0.01115,
+          1.96246,
+          3.92169,
+          5.88009,
+          7.8362,
+          9.79171,
+          11.7468,
+          13.7023,
+          15.65835,
+          17.61413,
+          19.57219,
+          21.53023,
+          23.48636,
+          25.44193,
+          27.39749,
+          29.35335,
+          31.3087,
+          33.26462,
+          35.22083,
+          37.17756,
+          39.13664,
+          41.09652,
+          43.0539,
+          45.00723,
+          46.96014,
+          48.91457,
+          50.87102,
+          52.82901,
+          54.78815
+        ]
+      },
+      {
+        "take": "B",
+        "selected": false,
+        "created": "2026-12-23T06:32:27Z",
+        "id": "99058c7a-02e4-4cc7-be2d-a783b7151a9c",
+        "url": "https://suno.com/song/99058c7a-02e4-4cc7-be2d-a783b7151a9c",
+        "model": "v6.1",
+        "duration_s": 44.12,
+        "terms": [
+          "instrumental",
+          "no voice",
+          "bass instrument",
+          "pop",
+          "electronic",
+          "funk",
+          "energetic",
+          "groovy",
+          "125 bpm",
+          "G minor",
+          "produced audio"
+        ],
+        "bpm": 124.9,
+        "key": "G minor",
+        "sections": [
+          {
+            "start_s": 0,
+            "end_s": 8.92,
+            "label": "A"
+          },
+          {
+            "start_s": 8.92,
+            "end_s": 14.24,
+            "label": "B"
+          },
+          {
+            "start_s": 14.24,
+            "end_s": 38.36,
+            "label": "C"
+          },
+          {
+            "start_s": 38.36,
+            "end_s": 44.12,
+            "label": "D"
+          }
+        ],
+        "downbeats": [
+          0.80444,
+          2.73877,
+          4.67227,
+          6.60256,
+          8.52898,
+          10.45552,
+          12.38159,
+          14.30615,
+          16.22909,
+          18.15027,
+          20.07082,
+          21.99029,
+          23.91033,
+          25.83033,
+          27.75104,
+          29.67162,
+          31.58979,
+          33.50856,
+          35.42646,
+          37.34604,
+          39.27098,
+          41.18967,
+          43.09671
+        ]
+      }
+    ],
+    "album_file": "street.mp3",
+    "cover": "cover.png"
+  },
+  {
+    "key": "forest",
+    "title": "喵來神掌 · 瀑布追風",
+    "scene": "森林",
+    "note": "以明亮的電子碎拍配合林間移動，讓瀑布及木屑聲仍清晰。",
+    "prompt": "Sunlit rainforest arcade combat instrumental, luminous 144 BPM liquid breaks in D Dorian. Cascading marimba and pizzicato strings trade a D F A G four-note hook. Agile brushed drum breaks, warm electric bass, clear glints of celesta over airy pads, wood percussion. Bright adventurous catlike agility. Immediate pulse, 8-bar variations, energetic final sprint, loop-friendly end. Room for game effects. No vocals, no field recordings.",
+    "original_file": "raw/forest.mp3",
+    "source": "Suno",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration_s": 69.984,
+    "integrated_lufs": -15.4,
+    "peak_dbtp": -3.5,
+    "suggested_loop_s": [
+      0.41923,
+      61.66158
+    ],
+    "takes": [
+      {
+        "take": "A",
+        "selected": true,
+        "created": "2026-12-23T06:32:48Z",
+        "id": "26c838df-b604-46b0-96ec-e826dcade778",
+        "url": "https://suno.com/song/26c838df-b604-46b0-96ec-e826dcade778",
+        "model": "v6.1",
+        "duration_s": 69.96,
+        "terms": [
+          "instrumental",
+          "no voice",
+          "breakbeat",
+          "future bass",
+          "energetic",
+          "uplifting",
+          "F minor",
+          "produced audio"
+        ],
+        "bpm": 145,
+        "key": "F minor",
+        "sections": [
+          {
+            "start_s": 0,
+            "end_s": 13.16,
+            "label": "A"
+          },
+          {
+            "start_s": 13.16,
+            "end_s": 20.28,
+            "label": "B"
+          },
+          {
+            "start_s": 20.28,
+            "end_s": 33.52,
+            "label": "C"
+          },
+          {
+            "start_s": 33.52,
+            "end_s": 61.72,
+            "label": "D"
+          },
+          {
+            "start_s": 61.72,
+            "end_s": 69.92,
+            "label": "A"
+          },
+          {
+            "start_s": 69.92,
+            "end_s": 69.96,
+            "label": "E"
+          }
+        ],
+        "downbeats": [
+          0.41923,
+          2.07529,
+          3.73147,
+          5.38702,
+          7.0426,
+          8.69848,
+          10.35452,
+          12.0104,
+          13.66454,
+          15.31833,
+          16.9731,
+          18.6276,
+          20.28267,
+          21.93767,
+          23.5931,
+          25.24931,
+          26.90458,
+          28.5584,
+          30.21296,
+          31.86833,
+          33.52481,
+          35.18015,
+          36.83487,
+          38.49012,
+          40.14563,
+          41.8004,
+          43.4554,
+          45.11085,
+          46.76608,
+          48.42131,
+          50.07646,
+          51.73202,
+          53.38673,
+          55.04196,
+          56.69675,
+          58.35142,
+          60.00692,
+          61.66158,
+          63.314,
+          64.96719,
+          66.62356,
+          68.27948,
+          69.93577
+        ]
+      },
+      {
+        "take": "B",
+        "selected": false,
+        "created": "2026-12-23T06:32:48Z",
+        "id": "aedfbae4-7a56-4bf2-bd29-817b648d923c",
+        "url": "https://suno.com/song/aedfbae4-7a56-4bf2-bd29-817b648d923c",
+        "model": "v6.1",
+        "duration_s": 71.2,
+        "terms": [
+          "instrumental",
+          "no voice",
+          "electronic",
+          "energetic",
+          "uplifting",
+          "produced audio"
+        ],
+        "bpm": 145,
+        "key": "E minor",
+        "sections": [
+          {
+            "start_s": 0,
+            "end_s": 6.56,
+            "label": "A"
+          },
+          {
+            "start_s": 6.56,
+            "end_s": 10.56,
+            "label": "A"
+          },
+          {
+            "start_s": 10.56,
+            "end_s": 19.84,
+            "label": "B"
+          },
+          {
+            "start_s": 19.84,
+            "end_s": 27.16,
+            "label": "C"
+          },
+          {
+            "start_s": 27.16,
+            "end_s": 33.96,
+            "label": "B"
+          },
+          {
+            "start_s": 33.96,
+            "end_s": 47.12,
+            "label": "A"
+          },
+          {
+            "start_s": 47.12,
+            "end_s": 58.56,
+            "label": "C"
+          },
+          {
+            "start_s": 58.56,
+            "end_s": 63.76,
+            "label": "C"
+          },
+          {
+            "start_s": 63.76,
+            "end_s": 71.2,
+            "label": "A"
+          }
+        ],
+        "downbeats": [
+          0.59436,
+          2.25248,
+          3.91258,
+          5.57583,
+          7.23888,
+          8.89915,
+          10.55975,
+          12.22019,
+          13.88221,
+          15.54533,
+          17.20852,
+          18.86723,
+          20.52496,
+          22.18273,
+          23.84106,
+          25.49998,
+          27.15844,
+          28.81665,
+          30.4739,
+          32.13194,
+          33.7884,
+          35.44227,
+          37.09673,
+          38.75212,
+          40.40644,
+          42.06023,
+          43.71396,
+          45.36752,
+          47.0205,
+          48.67304,
+          50.32642,
+          51.97962,
+          53.63302,
+          55.28671,
+          56.94067,
+          58.59275,
+          60.24354,
+          61.89519,
+          63.54631,
+          65.19588,
+          66.84356,
+          68.48783,
+          70.1311
+        ]
+      }
+    ],
+    "album_file": "forest.mp3",
+    "cover": "cover.png"
+  }
+]
