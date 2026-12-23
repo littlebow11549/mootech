@@ -5,3 +5,4 @@
 - `meow_palm_SRC003_waves`：練武場招式整組試播工程，保留相依模型、音效、原始碼與影片。
 - `meow_palm_SRC015_reveal`：結算、鉸鏈寶箱與三階紋章揭曉原稿、隔離試接與動態驗證。
 - `meow_palm_SRC016_vault`：紋章收藏、累積換獎與 CREDIT 轉換原稿、隔離試接及有聲驗證。
+- `meow_palm_SRC019_skills`：三招走位試接、半月刀光、切箱與速度線、有聲動態驗證。

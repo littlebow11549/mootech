@@ -89,6 +89,9 @@
 | 視覺特效 | [source/effects/meow_palm_SRC016_vault](../source/effects/meow_palm_SRC016_vault) | 紋章收藏、累積換獎與 CREDIT 轉換原稿、隔離試接及有聲驗證 | 21 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC017_arenas](../source/3d/meow_palm_SRC017_arenas) | 三場精修 GLB、建模原稿、場景動效與巡場對照 | 12 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC018_impacts](../source/3d/meow_palm_SRC018_impacts) | 箱體與老鼠精修、形變、巨靈命中圖集、碎片動效及有聲驗證 | 11 |
+| 視覺特效 | [source/effects/meow_palm_SRC019_skills](../source/effects/meow_palm_SRC019_skills) | 三招走位試接、半月刀光、切箱與速度線、有聲動態驗證 | 5 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC020_miao_mp01](../source/3d/meow_palm_SRC020_miao_mp01) | MP-01 V7 喵喵手機候選 GLB、可編輯 Blender、原始 H3.5 4K 高模無損六段、重匯驗證與交接（不直接載入） | 12 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC021_v7_trial](../source/3d/meow_palm_SRC021_v7_trial) | MP-01 V7 獨立候選、角色控制、測試語音與實戰錄影、近景檢查 | 11 |
 
 ## 製作／替換驗收
 

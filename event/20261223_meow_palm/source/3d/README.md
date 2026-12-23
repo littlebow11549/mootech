@@ -8,3 +8,5 @@
 - `meow_palm_SRC011_arenas`：美式街頭與森林 3D 場景、生成原稿與走位試接截圖。
 - `meow_palm_SRC017_arenas`：三場精修 GLB、建模原稿、場景動效與巡場對照。
 - `meow_palm_SRC018_impacts`：箱體與老鼠精修、形變、巨靈命中圖集、碎片動效及有聲驗證。
+- `meow_palm_SRC020_miao_mp01`：MP-01 V7 喵喵手機候選 GLB、可編輯 Blender、原始 H3.5 4K 高模無損六段、重匯驗證與交接（不直接載入）。
+- `meow_palm_SRC021_v7_trial`：MP-01 V7 獨立候選、角色控制、測試語音與實戰錄影、近景檢查。

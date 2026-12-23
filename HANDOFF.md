@@ -2,6 +2,13 @@
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
+
+[喵來神掌 MP-01 V7 試玩、錄影與缺項](event/20261223_meow_palm/docs/MP01_V7_TRIAL.md)。SRC021 為隔離候選，沿用 SRC020 原稿，尚未核定或發布。
+
+## 2026-12-23｜喵來神掌試接 12～15，結算、抽寶、收藏與打擊
+
+③⑤ Claude 在 `claude/meow-palm-architecture` 試接第 12～15 批：結算、開箱、收藏櫃與成套換獎、三場精修、練武場走動、箱鼠與命中演出。美術只在本機 `?trial=15` 出現，正式換獎清單是空的。模擬測試通過，真實手機未測；第 16 批與 MP-01 V7 只併原稿未接。不推 main、不發布。見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
+
 ## 2026-12-23｜喵來神掌試接 11 商城，載入畫面與開局倒數
 
 ③⑤ Claude 在 `claude/meow-palm-architecture` 併入第 11 批並試接商城，新增載入畫面（可取消、可重試）與 3-2-1 倒數，並修正開局扣款回覆遺失、慢速網路載入必失敗、滑動後 START 偶爾沒反應。美術只在本機 `?trial=11` 出現；購幣仍是模擬。模擬測試通過，真實手機未測；不推 main、不發布。缺件見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
@@ -13,6 +20,9 @@
 ## 2026-12-23｜喵來神掌試接 07、08，主選單與紀錄
 
 ③⑤ Claude 在 `claude/meow-palm-architecture` 把第 08 批機台元件與練武場模型試接到主選單、投幣、選場，新增紀錄、收藏、玩法、設定頁，並重做文字樣式。玩法未動。試接美術只在本機 `?trial=08` 或 `07` 出現，待使用者確認；真實手機未測；不推 main、不發布。缺圖表與待決事項見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
+## 喵來神掌第 16 批｜三招與速度線
+
+[SRC019 有聲預覽與接線說明](event/20261223_meow_palm/docs/ART_16.md)。22–24 試接，喵光波由左後腿橫掃出刃。代用腳掌待換骨，未發布。
 
 ## 喵來神掌第 15 批｜木箱、金箱、老鼠與打擊演出
 

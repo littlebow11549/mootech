@@ -1,0 +1,60 @@
+voice [ 2, { jawOpen: 0, mouthWide: 0, mouthRound: 0 } ]
+[0,{"name":"Idle","time":0.03333333333333333,"pulse":null},{"jawOpen":0,"mouthWide":0,"mouthRound":0}]
+[34,{"name":"Idle","time":1.166666666666667,"pulse":null},{"jawOpen":0.7550000000000001,"mouthWide":0.12277777777777779,"mouthRound":0.039999999999999925}]
+[80,{"name":"Idle","time":2.7,"pulse":null},{"jawOpen":0,"mouthWide":0,"mouthRound":0}]
+[110,{"name":"Charge","time":0.8999999999999999,"pulse":null},{"jawOpen":0,"mouthWide":0,"mouthRound":0}]
+[146,{"name":"Palm_L","time":0.5333333333333333,"pulse":null},{"jawOpen":0,"mouthWide":0,"mouthRound":0}]
+[147,{"name":"Palm_L","time":0.5666666666666667,"pulse":{"p":{"x":0.19919834263294617,"y":0.686921408709543,"z":0.33216050168199257},"d":{"x":9.23958239915565e-8,"y":-4.838782119871175e-8,"z":0.9999999999999946},"side":"L","at":0.5666666666666667}},{"jawOpen":0,"mouthWide":0,"mouthRound":0}]
+[164,{"name":"Idle","time":0,"pulse":null},{"jawOpen":0,"mouthWide":0,"mouthRound":0}]
+[181,{"name":"Palm_R","time":0.5333333333333333,"pulse":null},{"jawOpen":0,"mouthWide":0,"mouthRound":0}]
+[182,{"name":"Palm_R","time":0.5666666666666667,"pulse":{"p":{"x":-0.19919834263294617,"y":0.686921408709543,"z":0.33216050168199257},"d":{"x":-9.23958239915565e-8,"y":-4.838782119871175e-8,"z":0.9999999999999946},"side":"R","at":0.5666666666666667}},{"jawOpen":0,"mouthWide":0,"mouthRound":0}]
+[199,{"name":"Idle","time":0,"pulse":null},{"jawOpen":0,"mouthWide":0,"mouthRound":0}]
+[215,{"name":"Paw_Test_L","time":0.49999999999999994,"pulse":null},{"jawOpen":0,"mouthWide":0,"mouthRound":0}]
+{ name: 'Paw_Test_R', time: 0.5666666666666667, pulse: null }
+{
+  name: 'Palm_R',
+  time: 0.5666666666666667,
+  pulse: {
+    p: {
+      x: -0.19919834263294617,
+      y: 0.686921408709543,
+      z: 0.33216050168199257
+    },
+    d: {
+      x: -9.23958239915565e-8,
+      y: -4.838782119871175e-8,
+      z: 0.9999999999999946
+    },
+    side: 'R',
+    at: 0.5666666666666667
+  }
+}
+{
+  name: 'Palm_L',
+  time: 0.5666666666666667,
+  pulse: {
+    p: {
+      x: 0.19919834263294617,
+      y: 0.686921408709543,
+      z: 0.33216050168199257
+    },
+    d: {
+      x: 9.23958239915565e-8,
+      y: -4.838782119871175e-8,
+      z: 0.9999999999999946
+    },
+    side: 'L',
+    at: 0.5666666666666667
+  }
+}
+{ name: 'Charge', time: 0.5666666666666667, pulse: null }
+{ name: 'Idle', time: 0.5666666666666667, pulse: null }
+[240,{"name":"Palm_R","time":0,"pulse":null},0,0]
+[279,{"name":"Palm_R","time":0,"pulse":null},1,10]
+[299,{"name":"Palm_R","time":0,"pulse":null},2,21]
+[300,{"name":"Palm_L","time":0,"pulse":null},2,1]
+[316,{"name":"Palm_L","time":0.5333333333333333,"pulse":null},2,1]
+[317,{"name":"Palm_L","time":0.5666666666666667,"pulse":{"p":{"x":0.19919834263294617,"y":0.686921408709543,"z":0.33216050168199257},"d":{"x":9.23958239915565e-8,"y":-4.838782119871175e-8,"z":0.9999999999999946},"side":"L","at":0.5666666666666667}},5,1]
+[335,{"name":"Idle","time":0,"pulse":null},5,1]
+[359,{"name":"Idle","time":0,"pulse":null},5,1]
+PASS
