@@ -1,0 +1,23 @@
+/* Home only: continue the existing key-art background behind the title.
+   Header / lower key-art area retain their original sizes and composition. */
+#coinScreen { --mp-home-marquee-height: max(17%, 84px); isolation: isolate; }
+#coinScreen::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0;
+  height: calc(var(--mp-home-marquee-height) / 5);
+  background: url("../images/ui/meow_palm_IMG001_keyart.webp") center top / 100% auto no-repeat;
+  transform: scaleY(5); transform-origin: top; pointer-events: none; z-index: -1;
+}
+#coinScreen > .mp-marquee.is-home { z-index: 1; }
+@media (max-height: 740px) { #coinScreen { --mp-home-marquee-height: 84px; } }
+/* Real arcade art: slim original gold bevel + approved woven cabinet and red lacquer.
+   Result rows only. Keep all original numbers, icon slots, padding and hit areas. */
+#result .mp-tally > div {
+  background: url("../images/ui/meow_palm_IMG105_tally-carry.webp") center / 100% 100% no-repeat;
+  border-color: transparent;
+}
+#result .mp-tally > .is-count {
+  background: url("../images/ui/meow_palm_IMG103_tally-count.webp") center / 100% 100% no-repeat;
+}
+#result .mp-tally > .is-draws {
+  background: url("../images/ui/meow_palm_IMG104_tally-draws.webp") center / 100% 100% no-repeat;
+}

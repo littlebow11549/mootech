@@ -9020,6 +9020,54 @@
       "slots": [
         "viewKey.sight"
       ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG103",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG103_tally-count.webp",
+      "purpose": "結算計數列深藍織紋金屬底板",
+      "bytes": 22264,
+      "sha256": "c9d24532ebc83cf43c9b044abd41a5acb5041046541990244b657326ccfaf845",
+      "width": 656,
+      "height": 148,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.tally-count.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG104",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG104_tally-draws.webp",
+      "purpose": "結算獲得抽數紅漆金邊底板",
+      "bytes": 3040,
+      "sha256": "b3b2559df2876b5d18b4042b6bc62a57d5a988fab82c8e61c7adf82e07de0bb9",
+      "width": 656,
+      "height": 88,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.tally-draws.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG105",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG105_tally-carry.webp",
+      "purpose": "結算保留分數深藍金邊底板",
+      "bytes": 10670,
+      "sha256": "49394d95c35fa9559eaa214781d793d98d712a9f6af1e99fbd0cba4e60d1bc8f",
+      "width": 656,
+      "height": 88,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.tally-carry.file"
+      ]
     }
   ],
   "sources": [
@@ -9764,6 +9812,13 @@
       "path": "source/3d/meow_palm_SRC047_mouse",
       "purpose": "R2 核定修復銀灰鼠高品質 GLB、形變及骨架雙工程、透明結算圖",
       "files": 6
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC049_menu_result",
+      "purpose": "主選單頂端延伸及結算五列深藍織紋／紅金底板、來源與三尺寸實際試接",
+      "files": 11
     }
   ],
   "cleanup": {

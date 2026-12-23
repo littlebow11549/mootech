@@ -100,3 +100,8 @@
 - `IMG094` — `meow_palm_IMG094_stick-knob.webp`：移動搖桿球頭（SRC037）；152×152。
 - `IMG101` — `meow_palm_IMG101_view-lens.svg`：視角鈕：光學鏡頭，切到後方視角（SRC043）；96×96。
 - `IMG102` — `meow_palm_IMG102_view-aim.svg`：視角鈕：準心，切回第一人稱（SRC043）；96×96。
+
+
+- `IMG103` — `meow_palm_IMG103_tally-count.webp`：結算計數列深藍織紋金屬底板；656×148。
+- `IMG104` — `meow_palm_IMG104_tally-draws.webp`：結算獲得抽數紅漆金邊底板；656×88。
+- `IMG105` — `meow_palm_IMG105_tally-carry.webp`：結算保留分數深藍金邊底板；656×88。
