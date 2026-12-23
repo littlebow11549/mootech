@@ -24,6 +24,7 @@ window.EventI18n = (function () {
     'records.previous': { en: 'Previous', ko: '이전', th: 'ก่อนหน้า', zh: '上一頁' },
     'records.next': { en: 'Next', ko: '다음', th: 'ถัดไป', zh: '下一頁' },
 
+    'round.again': { en: 'Play again ×{n}', ko: '다시 하기 ×{n}', th: 'เล่นอีกครั้ง ×{n}', zh: '再玩一輪 ×{n}' },
     'auto.start': { en: 'Auto ×{n}', ko: '자동 ×{n}', th: 'อัตโนมัติ ×{n}', zh: '自動轉 {n} 次' },
     'auto.skip': { en: 'Skip', ko: '건너뛰기', th: 'ข้าม', zh: '略過動畫' },
     'auto.progress': { en: 'Auto {n} / {total}', ko: '자동 {n} / {total}', th: 'อัตโนมัติ {n} / {total}', zh: '自動轉 {n} / {total}' },

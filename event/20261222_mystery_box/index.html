@@ -129,7 +129,10 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
 #content{max-height:42dvh;overflow:auto;line-height:1.7}
 #content p{margin:0 0 .7em;border-bottom:1px solid #fff3;padding-bottom:.7em}
 #close{margin-top:18px;padding:.5em 1.8em;border-radius:22px;background:linear-gradient(#ffe478,#ff8a24);color:#591f16;border:2px solid #fff2b9;box-shadow:0 4px #ad3e22}
-#again span{font-size:4.5cqw}
+#again span,#restart span{font-size:4.5cqw}
+#actions #restart{width:56%;height:22cqw}
+#actions #restart span{margin-left:10cqw;font-size:4.4cqw}
+:lang(en) #actions #restart span,:lang(th) #actions #restart span{font-size:3.9cqw}
 :lang(ko) .cta span,:lang(th) .cta span{font-size:4.25cqw}
 :lang(en) #all span{font-size:4.5cqw}
 :lang(th) #hint{letter-spacing:0;font-size:3.7cqw}
@@ -165,6 +168,7 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
 <button id="one" class="cta"><span></span></button>
 <button id="all" class="cta"><span></span></button>
 <button hidden id="again" class="cta"><span></span></button>
+<button hidden id="restart" class="cta"><span></span></button>
 </div>
 <div id="bar">
 <button id="rules"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14M12 17v.1"/></svg><span></span></button>
@@ -499,6 +503,7 @@ const loadCopy={
  th:['กำลังโหลดสวน…','โปรดเปิดการเร่งความเร็วกราฟิกและใช้เบราว์เซอร์ที่รองรับ WebGL 2','ลองใหม่']
 };
 let lang=new URLSearchParams(location.search).get('lang'),text,selected=-1,mode='loading',entries=[],ac,tones=new Set(),pending=false,live=false;
+if(lang==='zh')lang='zh-Hant';
 if(!Object.hasOwn(copy,lang))lang='en';
 // Free preview. State stays on this browser and has no award value.
 export const GARDEN_KEY='cms.20261222.porter.garden.v1';
@@ -609,8 +614,9 @@ const panelText={
     'mock.inventory': { en: 'Available items', ko: '남은 수량', th: 'จำนวนที่เหลือ', zh: '可開啟數量' },
 };
 // Browser-only trial. Score once, before the first frame, so skip and refresh cannot replay a draw.
-const chanceKey='cms.20261222.porter.draws.v1',starter=7;
-let balance=starter,roundSize=starter,roundIds=[];
+const chanceKey='cms.20261222.porter.draws.v2',starter=7,roundDraws=50;
+const fromHub=new URLSearchParams(location.search).get('from')==='game-center';
+let balance=roundDraws,roundSize=starter,roundIds=[];
 function bubbleCount(){return Math.min(starter,balance)}
 function visibleCount(){return mode==='idle'?bubbleCount():roundSize}
 function drawsLeft(){return balance}
@@ -654,21 +660,25 @@ function setPanel(open){
 }
 function adjust(delta){
  if(testPanel.hidden||mode!=='idle')return;
- writeDraws(delta===0?starter:Math.max(0,readDraws()+delta));
+ writeDraws(delta===0?roundDraws:Math.max(0,readDraws()+delta));
  playCue('tap');refreshDraws()
 }
 $('#panelLess').onclick=()=>adjust(-1);
 $('#panelMore').onclick=()=>adjust(1);
 $('#btnReset').onclick=()=>adjust(0);
+$('#restart').onclick=()=>{
+ if(mode!=='idle'||readDraws()>0){refreshDraws();return}
+ writeDraws(roundDraws);playCue('begin');refreshDraws()
+};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!testPanel.hidden)setPanel(false)});
 game.addEventListener('pointerdown',e=>{
  if(!testPanel.hidden&&!testPanel.contains(e.target))setPanel(false)
 },true);
 const drawCopy={
- en:['Out of draws! Visit the shop','Continue','Prizes','A stamp unlocks a dig, guaranteed within 50 draws. Walk to the gold sparkle. Up to 3 digs.'],
- 'zh-Hant':['抽獎次數用完了，去商城補充吧','繼續','獎品與用途','爪印章可挖寶，最晚 50 抽解鎖。走到金色閃光處挖掘，合計最多 3 次。'],
- ko:['기회가 없어요. 상점에서 충전하세요','계속','경품 안내','발도장을 얻거나 최대 50회 안에 발굴 기회를 얻어요. 금빛을 따라 총 3번까지 발굴해요.'],
- th:['สิทธิ์หมดแล้ว ไปที่ร้านค้าเลย','ต่อไป','รางวัล','ได้ตราอุ้งเท้าหรือสุ่มครบ 50 ครั้งจะได้สิทธิ์ขุด เดินไปที่แสงสีทอง ขุดได้รวม 3 ครั้ง']
+ en:['Out of draws! Start a new round','Continue','Prizes','A stamp unlocks a dig, guaranteed within 50 draws. Walk to the gold sparkle. Up to 3 digs.'],
+ 'zh-Hant':['抽獎次數用完了，再玩一輪吧','繼續','獎品與用途','爪印章可挖寶，最晚 50 抽解鎖。走到金色閃光處挖掘，合計最多 3 次。'],
+ ko:['기회가 없어요. 새 라운드를 시작하세요','계속','경품 안내','발도장을 얻거나 최대 50회 안에 발굴 기회를 얻어요. 금빛을 따라 총 3번까지 발굴해요.'],
+ th:['สิทธิ์หมดแล้ว เริ่มรอบใหม่ได้เลย','ต่อไป','รางวัล','ได้ตราอุ้งเท้าหรือสุ่มครบ 50 ครั้งจะได้สิทธิ์ขุด เดินไปที่แสงสีทอง ขุดได้รวม 3 ครั้ง']
 };
 function shopURL(){
  const url=new URL('../../v2/site/mall.html',document.baseURI);
@@ -682,6 +692,7 @@ function shopURL(){
  url.searchParams.set('event','mystery_box');url.searchParams.set('lang',lang==='zh-Hant'?'zh':lang);
  return url.href
 }
+const restartCopy={en:'Play again ×#','zh-Hant':'再玩一輪 ×#',ko:'다시 하기 ×#',th:'เล่นอีกครั้ง ×#'};
 const emptySpeech={
  en:['Woof…','No bubbles left!'],
  'zh-Hant':['汪嗚…','泡泡都抽光了！'],
@@ -698,7 +709,7 @@ function drawControls(won){
  $('#tickets span').textContent=text[18].replace('#',balance);
  $('#again span').textContent=c[1];
  const shop=$('#btnShop');
- shop.href=shopURL();shop.hidden=won||balance>1;
+ shop.href=shopURL();shop.hidden=fromHub||won||balance>1;
  shop.querySelector('span').textContent=shop.title=label('navigation.shop');
  const worry=$('#puzzle');
  worry.hidden=mode!=='idle'||balance>0;
@@ -708,6 +719,8 @@ function drawControls(won){
   worry.querySelector('b').textContent=sound;
   worry.querySelector('span').textContent=line;
  }
+ $('#restart').hidden=mode!=='idle'||balance>0;
+ $('#restart span').textContent=restartCopy[lang].replace('#',roundDraws);
  $('#one').hidden=won||!balance;$('#all').hidden=won||balance<2;
  const n=bubbleCount();
  $('#all span').textContent=text[3].replace('7',n);

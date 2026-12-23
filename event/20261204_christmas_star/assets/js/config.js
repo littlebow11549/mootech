@@ -12,7 +12,8 @@ window.EVENT_CONFIG = {
     "min": 3,
     "max": 12
   },
-  "mockResetSpins": 10,
+  "mockResetSpins": 50,
+  "restartSpins": 50,
   "skin": "christmas",
   "skins": {
     "christmas": {}
@@ -277,9 +278,9 @@ window.EVENT_CONFIG = {
     "gift": "gift · 192×192"
   },
   "defaultContent": {
-    "updatedAt": "christmas-star-demo-v1",
+    "updatedAt": "christmas-star-demo-v1-round50",
     "period": "",
-    "freeSpins": 10,
+    "freeSpins": 50,
     "prizes": [
       {
         "name": {

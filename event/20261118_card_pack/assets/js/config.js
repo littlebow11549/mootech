@@ -10,7 +10,9 @@ window.EVENT_CONFIG = {
   tearSpeed: { fastMs: 900, slowMs: 2600, fastVelocity: 1, slowVelocity: .12 },
   /* 每包開出幾張卡：一次只拆一包、每包 1 張 */
   perOpenLimits: { min: 1, max: 1 },
-  mockResetOpens: 20,
+  mockResetOpens: 50,
+  /* 一輪的總包數；3D 場景同時最多展示 20 包，其餘自動補上，用完可再玩一輪 */
+  restartOpens: 50,
   /* 3D 正面貼圖的材質：金屬感越高顏色越暗，交付正式圖後依實際效果微調 */
   material: { metalness: 0.2, roughness: 0.35 },
   /* 整個 3D 環形（包裝、間距、吉祥物）的縮放倍率 */
@@ -156,9 +158,9 @@ window.EVENT_CONFIG = {
 
   /* mock 假資料（後台沒提供 EVENT_CONTENT 時使用）。文字欄位皆為 { en, ko, th, zh }，ko/th 留空時前台顯示 en。 */
   defaultContent: {
-    updatedAt: 'mock-2026-11-18',
+    updatedAt: 'mock-2026-11-18-round50',
     period: '2026/11/18 – 2026/12/31',
-    freeOpens: 20,
+    freeOpens: 50,
     perOpen: 1,
     prizes: [
       { name: { en: '50 Points', ko: '50 포인트', th: '50 คะแนน', zh: '積分 ×50' }, icon: '../20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG011_icon-points.svg', rarity: 'common', weight: 40 },

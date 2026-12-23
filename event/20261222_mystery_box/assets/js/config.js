@@ -64,7 +64,7 @@ window.EVENT_CONFIG = {
     "vip": "assets/images/mall/mystery_box_IMG043_mall-vip.webp"
   },
   "defaultContent": {
-    "freeOpens": 7,
+    "freeOpens": 50,
     "prizes": [
       {
         "id": "stamp",
@@ -159,5 +159,5 @@ window.EVENT_CONFIG = {
       }
     ]
   },
-  "previewDrawKey": "cms.20261222.porter.draws.v1"
+  "previewDrawKey": "cms.20261222.porter.draws.v2"
 };

@@ -75,6 +75,7 @@ window.EventI18n = (function () {
     'mock.labels': { en: 'Asset labels', ko: '에셋 라벨', th: 'ป้ายภาพ', zh: '換圖標籤' },
     'mock.on': { en: 'On', ko: '켜짐', th: 'เปิด', zh: '開' },
     'mock.off': { en: 'Off', ko: '꺼짐', th: 'ปิด', zh: '關' },
+    'round.again': { en: 'Play again ×{n}', ko: '다시 하기 ×{n}', th: 'เล่นอีกครั้ง ×{n}', zh: '再玩一輪 ×{n}' },
     'toast.reset': { en: 'Reset to {n}', ko: '{n}회로 초기화했습니다', th: 'รีเซ็ตเป็น {n} ครั้งแล้ว', zh: '已重設為 {n} 次' },
     'toast.perOpen': { en: 'Preview: {n} prizes per open', ko: '미리보기: 회당 상품 {n}개', th: 'ตัวอย่าง: {n} รางวัลต่อครั้ง', zh: '預覽：每次 {n} 個獎品' },
     'share.button': { en: 'Share this event', ko: '이벤트 공유하기', th: 'แชร์กิจกรรมนี้', zh: '分享活動' },

@@ -1,6 +1,16 @@
 (function () {
   'use strict';
 
+  // 由遊戲中心開啟（?from=game-center）：繁中沿用既有 zh 文案，且不顯示 CMS 商城入口。
+  var search = (window.location && window.location.search) || '';
+  var fromHub = /[?&]from=game-center(&|$)/.test(search);
+  if (fromHub) {
+    try {
+      if (/[?&]lang=zh(&|$)/.test(search)) sessionStorage.setItem('event-zh-preview', '1');
+      else sessionStorage.removeItem('event-zh-preview');
+    } catch (e) { /* 無法儲存時使用預設語系 */ }
+  }
+
   // Records are append-only; replacing or shortening the array starts a new cache.
   window.createPlayerEncoder = function () {
     var records = null, count = 0, encoded = '[]';
@@ -25,7 +35,8 @@
     var info = document.querySelector('.ev-info');
     if (!info || !window.EventI18n) return;
     var shopLink = document.getElementById('btnShop');
-    if (shopLink) {
+    if (shopLink && fromHub) shopLink.style.display = 'none';
+    else if (shopLink) {
       function safeUrl(value) {
         if (typeof value !== 'string' || !value.trim()) return null;
         try {

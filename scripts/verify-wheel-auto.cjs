@@ -68,14 +68,17 @@ async function pageFor(browser, event, { chances=20, lose=false, duration=80, lo
      assert.equal(await q.locator('#chances').innerText(),String(left));
      assert.equal(await q.locator('#btnAutoSpin').innerText(),'Auto ×'+Math.min(10,left));
      await q.locator('#btnClose').click();
-     assert.equal(await q.locator('#btnAutoSpin').isDisabled(),left===0);
+     assert.equal(await q.locator('#btnAutoSpin').isDisabled(),false);
+     if(left===0) assert.equal(await q.locator('#btnAutoSpin').innerText(),'Play again ×50');
      assert.deepEqual(errors,[]); await q.close();
    }
    console.log('PASS',event,'Skip completes remaining draws; insufficient chances; Again does not extend the starting target');
    for(const chances of [0]) {
      const {page:q}=await pageFor(browser,event,{chances});
-     assert(await q.locator('#btnAutoSpin').isDisabled());
-     assert.equal(await q.locator('#btnAutoSpin').innerText(),'Auto ×0');await q.close();
+     assert.equal(await q.locator('#btnAutoSpin').innerText(),'Play again ×50');
+     await q.locator('#btnAutoSpin').click();
+     assert.equal(await q.locator('#chances').innerText(),'50');
+     assert.equal(await q.locator('#btnAutoSpin').innerText(),'Auto ×10');await q.close();
    }
    const {page:q}=await pageFor(browser,event,{empty:true});
    assert(await q.locator('#btnAutoSpin').isDisabled());await q.close();
