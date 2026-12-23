@@ -1,0 +1,46 @@
+/* Trial HUD. Load after hud.css and cabinet29.css. No event interception.
+   Only the portrait samples the accepted older illustration. */
+#hud[data-court=gym]{--top39:url(webp/top-gym.webp);--bottom39:url(webp/bottom-gym.webp)}
+#hud[data-court=street]{--top39:url(webp/top-street.webp);--bottom39:url(webp/bottom-street.webp)}
+#hud[data-court=forest]{--top39:url(webp/top-forest.webp);--bottom39:url(webp/bottom-forest.webp)}
+body #hud[data-court] #hudTop::before{background:var(--top39) 50% 50%/100% 100% no-repeat;clip-path:none}
+body #hud[data-court] #hudBottom::before{background:var(--bottom39) 50% 50%/100% 100% no-repeat;clip-path:none}
+body #hud[data-court] #hudBottom::after,body #hud[data-court] #btnPause::before,
+body #hud[data-court] #hudBottom .mp-gold-dial{display:none}
+body #hud[data-court] #btnPause:active{filter:brightness(1.18)}
+body #hud[data-court] #hudTop #btnPause:active::after{content:"";position:absolute;inset:20% 20% 18%;border-radius:24%;background:#ffe9b934}
+body #hud[data-court] #hudTop :is(#hudTime,#hudCombo,.mp-score),
+body #hud[data-court] #hudBottom #mpBar{background:none!important;box-shadow:none!important}
+body #hud[data-court] #hudTop #hudTime{inset:27% 39.1% 30% 39.2%}
+body #hud[data-court] #hudTop .mp-score{inset:16% 65.2% 25% 18.1%;clip-path:none}
+body #hud[data-court] #hudTop #hudCombo{inset:15% 26.2% 31% 65.5%}
+body #hud[data-court] #hudTop #hudCombo small{width:auto;max-width:168%;left:101%;top:48%;font:italic 900 min(3.67cqw,2.07dvh)/1.06 var(--ev-font-display);opacity:1;overflow:visible;transform:translateY(-50%) rotate(-7deg)}
+body #hud[data-court] #hudBottom #mpBar{inset:79.5% 8.8% 8.9% 8.4%;grid-template-columns:30% 1fr}
+body #hud[data-court] #mpText{font-size:min(3.95cqw,2.2dvh)}
+body #hud[data-court] #hudBottom #skills [data-skill=wave]{--dial39:url(webp/skill-wave.webp);--pressed39:url(webp/skill-wave-pressed.webp)}
+body #hud[data-court] #hudBottom #skills [data-skill=beam]{--dial39:url(webp/skill-beam.webp);--pressed39:url(webp/skill-beam-pressed.webp)}
+body #hud[data-court] #hudBottom #skills [data-skill=flurry]{--dial39:url(webp/skill-flurry.webp);--pressed39:url(webp/skill-flurry-pressed.webp)}
+/* 288px unwarped circles. The input boxes still span each full cell.
+   The bottom edge meets the cost badge; small viewports fit by height. */
+body #hud[data-court] #hudBottom #skills button::before,
+body #hud[data-court] #hudBottom #skills button::after{
+  content:"";position:absolute;top:0;left:50%;translate:-50% 0;inset-inline-end:auto;bottom:auto;
+  height:87%;aspect-ratio:1;width:auto;pointer-events:none;
+  background:var(--dial39) center/contain no-repeat;
+  opacity:1;border-radius:0;clip-path:inset(0 0 12.5%);box-shadow:none;
+}
+body #hud[data-court] #hudBottom #skills button::after{background-image:var(--pressed39);opacity:0}
+body #hud[data-court] #hudBottom #skills button:disabled::before{filter:brightness(.73) saturate(.8)}
+body #hud[data-court] #hudBottom #skills button:enabled:active::before{opacity:0}
+body #hud[data-court] #hudBottom #skills button:enabled:active::after{opacity:1}
+body #hud[data-court] #hudBottom #skills button[data-skill] small{
+  position:absolute;display:grid;place-items:center;
+  inset:76.7% auto auto 40%;width:36%;height:16.2%;margin:0;padding:0;
+  border:0;background:none;opacity:1;color:#fffaf0;
+  font:italic 900 min(4.08cqw,2.4dvh)/1 "MP Display Latin",sans-serif;
+  text-shadow:1px 1px 1px #000;
+}
+@media(hover:hover) and (pointer:fine){
+  body #hud[data-court] #hudBottom #skills button:enabled:hover::before{animation:none;filter:brightness(1.15)}
+}
+

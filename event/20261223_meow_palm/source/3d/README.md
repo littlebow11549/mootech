@@ -21,3 +21,4 @@
 - `meow_palm_SRC034_miao`：SRC034 喵喵 MP-01 V9 連續掌面、眼皮眉毛、走跑橫掃及驗證錄影。
 - `meow_palm_SRC035_stride`：SRC035 喵喵 MP-01 V10 髖踝、尾部、步態、橫掃與足底接觸驗證。
 - `meow_palm_SRC036_field`：SRC036 喵喵 V10 三場走跑轉向、移動出掌、遠景花床與觸控短測。
+- `meow_palm_SRC038_mobile`　喵光波第一人稱後腳、遠距木金箱及低面雙掌。

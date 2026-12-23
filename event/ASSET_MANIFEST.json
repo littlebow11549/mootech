@@ -9231,6 +9231,34 @@
       "path": "source/3d/meow_palm_SRC036_field",
       "purpose": "SRC036 喵喵 V10 三場走跑轉向、移動出掌、遠景花床與觸控短測",
       "files": 16
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC037_cabinet",
+      "purpose": "投幣遮罩、機台介面、五分頁雙態、商城四方案與活動封面",
+      "files": 41
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC038_mobile",
+      "purpose": "喵光波第一人稱後腳、遠距木金箱及低面雙掌",
+      "files": 14
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC039_hud",
+      "purpose": "三場無字上下框、三招透明按鈕一般與按下態",
+      "files": 19
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "sounds",
+      "path": "source/sounds/meow_palm_SRC041_bell",
+      "purpose": "開局倒數與開戰雙鐘",
+      "files": 4
     }
   ],
   "cleanup": {

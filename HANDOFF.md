@@ -3,6 +3,9 @@
 
 # cms_system — Codex／Claude 交接
 
+[第 37 批補件](event/20261223_meow_palm/docs/CABINET_37.md)　SRC037、038、039、041。機台、商城、戰鬥框、招式按鈕、踢腿腳模、低面模型與倒數音。架構分支本機 trial=37，未發布。
+
+
 [SRC036 第 29 次盤點](event/20261223_meow_palm/docs/FIELD_36.md)　本機 trial=36 接入喵喵 V10、三場環境與載入圖，附有聲實戰、雙指測試和六槽缺圖表。舊試玩 32～35 已撤，待真機與使用者驗收，未發布。
 
 

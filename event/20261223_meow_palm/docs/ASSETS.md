@@ -193,6 +193,7 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC004_gym](../source/3d/meow_palm_SRC004_gym) | 練武場 v2 Blender 原稿、貼圖及輸出模型 | 9 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC005_targets](../source/3d/meow_palm_SRC005_targets) | 木箱、金箱、老鼠與碎裂原稿及模型 | 7 |
 | 音效 | [source/sounds/meow_palm_SRC006_skills](../source/sounds/meow_palm_SRC006_skills) | 三招立體聲 WAV 母帶，與試播工程同版 | 3 |
+| 音效 | [source/sounds/meow_palm_SRC041_bell](../source/sounds/meow_palm_SRC041_bell) | 開局倒數與開戰雙鐘 | 4 |
 | 圖片 | [source/images/meow_palm_SRC008_controls](../source/images/meow_palm_SRC008_controls) | 第 07 批機台元件、無字主圖、新版立體肉球字標與四語試套 | 43 |
 | 圖片 | [source/images/meow_palm_SRC009_arcade](../source/images/meow_palm_SRC009_arcade) | 機台金屬件、音效開關、選關圖、招式、紋章、四語試套與介面對照 | 58 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC010_fit](../source/3d/meow_palm_SRC010_fit) | 練武場與老鼠座標試接副本、三視角及檢查結果 | 7 |
@@ -200,6 +201,8 @@
 | 圖片 | [source/images/meow_palm_SRC012_logo](../source/images/meow_palm_SRC012_logo) | 底部半月刀光四語字標、設計原稿與機台試接截圖 | 10 |
 | 圖片 | [source/images/meow_palm_SRC013_records](../source/images/meow_palm_SRC013_records) | 遊戲紀錄獎盃主圖、四語查詢與單局明細試接、畫面證據 | 13 |
 | 圖片 | [source/images/meow_palm_SRC014_shop](../source/images/meow_palm_SRC014_shop) | 遊戲幣商城主圖、三種方案、四語隔離試接及測試畫面 | 28 |
+| 圖片 | [source/images/meow_palm_SRC037_cabinet](../source/images/meow_palm_SRC037_cabinet) | 投幣遮罩、機台介面、五分頁雙態、商城四方案與活動封面 | 41 |
+| 圖片 | [source/images/meow_palm_SRC039_hud](../source/images/meow_palm_SRC039_hud) | 三場無字上下框、三招透明按鈕一般與按下態 | 19 |
 | 視覺特效 | [source/effects/meow_palm_SRC015_reveal](../source/effects/meow_palm_SRC015_reveal) | 結算、鉸鏈寶箱與三階紋章揭曉原稿、隔離試接與動態驗證 | 42 |
 | 視覺特效 | [source/effects/meow_palm_SRC016_vault](../source/effects/meow_palm_SRC016_vault) | 紋章收藏、累積換獎與 CREDIT 轉換原稿、隔離試接及有聲驗證 | 21 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC017_arenas](../source/3d/meow_palm_SRC017_arenas) | 三場精修 GLB、建模原稿、場景動效與巡場對照 | 12 |
@@ -222,6 +225,7 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC034_miao](../source/3d/meow_palm_SRC034_miao) | SRC034 喵喵 MP-01 V9 連續掌面、眼皮眉毛、走跑橫掃及驗證錄影 | 15 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC035_stride](../source/3d/meow_palm_SRC035_stride) | SRC035 喵喵 MP-01 V10 髖踝、尾部、步態、橫掃與足底接觸驗證 | 16 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC036_field](../source/3d/meow_palm_SRC036_field) | SRC036 喵喵 V10 三場走跑轉向、移動出掌、遠景花床與觸控短測 | 16 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC038_mobile](../source/3d/meow_palm_SRC038_mobile) | 喵光波第一人稱後腳、遠距木金箱及低面雙掌 | 14 |
 
 ## 製作／替換驗收
 

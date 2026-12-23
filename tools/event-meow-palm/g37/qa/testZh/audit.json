@@ -1,0 +1,397 @@
+[
+  {
+    "id": "390-zh",
+    "issues": [],
+    "errors": [],
+    "nav": [
+      {
+        "tab": "home",
+        "label": "機台",
+        "inside": true,
+        "click": true,
+        "area": [
+          0,
+          775,
+          78,
+          69
+        ]
+      },
+      {
+        "tab": "history",
+        "label": "紀錄",
+        "inside": true,
+        "click": true,
+        "area": [
+          78,
+          775,
+          78,
+          69
+        ]
+      },
+      {
+        "tab": "collection",
+        "label": "收藏",
+        "inside": true,
+        "click": true,
+        "area": [
+          156,
+          775,
+          78,
+          69
+        ]
+      },
+      {
+        "tab": "rules",
+        "label": "玩法",
+        "inside": true,
+        "click": true,
+        "area": [
+          234,
+          775,
+          78,
+          69
+        ]
+      },
+      {
+        "tab": "settings",
+        "label": "設定",
+        "inside": true,
+        "click": true,
+        "area": [
+          312,
+          775,
+          78,
+          69
+        ]
+      }
+    ],
+    "lang": "zh",
+    "loaded": [
+      "coin-lip",
+      "nav",
+      "gate-panel",
+      "gate-title",
+      "stick",
+      "stick-knob"
+    ],
+    "lipCSS": "coin-lip.webp\")",
+    "navCSS": "nav.webp\")",
+    "slot": [
+      45,
+      583,
+      300,
+      112
+    ],
+    "lip": [
+      45,
+      583,
+      300,
+      112
+    ],
+    "pointer": "none",
+    "click": true,
+    "label": [
+      172.6,
+      609.7,
+      44.8,
+      24
+    ],
+    "notice": [
+      57.7,
+      540,
+      274.5,
+      38
+    ],
+    "noticeInside": true,
+    "navBox": [
+      0,
+      772,
+      390,
+      72
+    ],
+    "coinBox": [
+      157,
+      679,
+      76,
+      76
+    ],
+    "artFailures": [],
+    "slotLabel": "投幣",
+    "buttons": [
+      "history",
+      "collection",
+      "rules",
+      "settings",
+      "home"
+    ],
+    "offTarget": true,
+    "touchCancel": true,
+    "used": "drag",
+    "balance": true,
+    "revisit": true,
+    "passed": true
+  },
+  {
+    "id": "360-zh",
+    "issues": [],
+    "errors": [],
+    "nav": [
+      {
+        "tab": "home",
+        "label": "機台",
+        "inside": true,
+        "click": true,
+        "area": [
+          0,
+          585,
+          72,
+          55
+        ]
+      },
+      {
+        "tab": "history",
+        "label": "紀錄",
+        "inside": true,
+        "click": true,
+        "area": [
+          72,
+          585,
+          72,
+          55
+        ]
+      },
+      {
+        "tab": "collection",
+        "label": "收藏",
+        "inside": true,
+        "click": true,
+        "area": [
+          144,
+          585,
+          72,
+          55
+        ]
+      },
+      {
+        "tab": "rules",
+        "label": "玩法",
+        "inside": true,
+        "click": true,
+        "area": [
+          216,
+          585,
+          72,
+          55
+        ]
+      },
+      {
+        "tab": "settings",
+        "label": "設定",
+        "inside": true,
+        "click": true,
+        "area": [
+          288,
+          585,
+          72,
+          55
+        ]
+      }
+    ],
+    "lang": "zh",
+    "loaded": [
+      "coin-lip",
+      "nav",
+      "gate-panel",
+      "gate-title",
+      "stick",
+      "stick-knob"
+    ],
+    "lipCSS": "coin-lip.webp\")",
+    "navCSS": "nav.webp\")",
+    "slot": [
+      30,
+      399,
+      300,
+      112
+    ],
+    "lip": [
+      30,
+      399,
+      300,
+      112
+    ],
+    "pointer": "none",
+    "click": true,
+    "label": [
+      157.6,
+      425.7,
+      44.8,
+      24
+    ],
+    "notice": [
+      54.4,
+      356,
+      251.2,
+      38
+    ],
+    "noticeInside": true,
+    "navBox": [
+      0,
+      582,
+      360,
+      58
+    ],
+    "coinBox": [
+      142,
+      495,
+      76,
+      76
+    ],
+    "artFailures": [],
+    "slotLabel": "投幣",
+    "buttons": [
+      "history",
+      "collection",
+      "rules",
+      "settings",
+      "home"
+    ],
+    "offTarget": true,
+    "touchCancel": true,
+    "used": "slot",
+    "balance": true,
+    "revisit": true,
+    "passed": true
+  },
+  {
+    "id": "1440-zh",
+    "issues": [],
+    "errors": [],
+    "nav": [
+      {
+        "tab": "home",
+        "label": "機台",
+        "inside": true,
+        "click": true,
+        "area": [
+          480,
+          831,
+          96,
+          69
+        ]
+      },
+      {
+        "tab": "history",
+        "label": "紀錄",
+        "inside": true,
+        "click": true,
+        "area": [
+          576,
+          831,
+          96,
+          69
+        ]
+      },
+      {
+        "tab": "collection",
+        "label": "收藏",
+        "inside": true,
+        "click": true,
+        "area": [
+          672,
+          831,
+          96,
+          69
+        ]
+      },
+      {
+        "tab": "rules",
+        "label": "玩法",
+        "inside": true,
+        "click": true,
+        "area": [
+          768,
+          831,
+          96,
+          69
+        ]
+      },
+      {
+        "tab": "settings",
+        "label": "設定",
+        "inside": true,
+        "click": true,
+        "area": [
+          864,
+          831,
+          96,
+          69
+        ]
+      }
+    ],
+    "lang": "zh",
+    "loaded": [
+      "coin-lip",
+      "nav",
+      "gate-panel",
+      "gate-title",
+      "stick",
+      "stick-knob"
+    ],
+    "lipCSS": "coin-lip.webp\")",
+    "navCSS": "nav.webp\")",
+    "slot": [
+      570,
+      639,
+      300,
+      112
+    ],
+    "lip": [
+      570,
+      639,
+      300,
+      112
+    ],
+    "pointer": "none",
+    "click": true,
+    "label": [
+      697.6,
+      665.7,
+      44.8,
+      24
+    ],
+    "notice": [
+      547.6,
+      596,
+      344.8,
+      38
+    ],
+    "noticeInside": true,
+    "navBox": [
+      480,
+      828,
+      480,
+      72
+    ],
+    "coinBox": [
+      682,
+      735,
+      76,
+      76
+    ],
+    "artFailures": [],
+    "slotLabel": "投幣",
+    "buttons": [
+      "history",
+      "collection",
+      "rules",
+      "settings",
+      "home"
+    ],
+    "offTarget": true,
+    "used": "keyboard",
+    "balance": true,
+    "revisit": true,
+    "passed": true
+  }
+]

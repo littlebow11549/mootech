@@ -1,0 +1,23 @@
+Rim 166 0.16500000655651093
+Info: Deleted 28 data-block(s)
+Info: Saved "kickFoot.blend"
+ERROR Draco mesh compression is not available because library could not be found at /usr/bin/4.3/python/lib/python3.13/site-packages/libextern_draco.so
+17:41:48 | INFO: Starting glTF 2.0 export
+17:41:48 | INFO: Extracting primitive: MP01_HindLeg_L
+17:41:48 | INFO: Primitives created: 1
+17:41:48 | INFO: Extracting primitive: Sphere.001
+17:41:48 | INFO: Primitives created: 1
+17:41:48 | INFO: Extracting primitive: Sphere.002
+17:41:48 | INFO: Primitives created: 1
+17:41:48 | INFO: Extracting primitive: Sphere.003
+17:41:48 | INFO: Primitives created: 1
+17:41:48 | INFO: Extracting primitive: Sphere.004
+17:41:48 | INFO: Primitives created: 1
+17:41:48 | INFO: Extracting primitive: Sphere.005
+17:41:48 | INFO: Primitives created: 1
+17:41:48 | INFO: Finished glTF 2.0 export in 0.5390410423278809 s
+
+Blender 4.3.2
+Read blend: "/workspace/scratch/sync31/event/20261223_meow_palm/source/3d/meow_palm_SRC035_stride/Miao_V10.blend"
+
+Blender quit
