@@ -7740,8 +7740,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D001_stage-street.glb",
       "purpose": "街頭場景模型（SRC024，合併重複頂點）",
-      "bytes": 3279476,
-      "sha256": "225abcb335d3cc4a289b17d4a35619bd2ce99ebfbd19cf9434dd44fd57379f45",
+      "bytes": 3577880,
+      "sha256": "7685a85a71a2e62da829c206c5c2d07465edb30a291fdb01bebc53a19604aaba",
       "slots": [
         "stages.0.glb"
       ]
@@ -7752,8 +7752,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D002_stage-gym.glb",
       "purpose": "練武場場景模型（SRC024，合併重複頂點）",
-      "bytes": 5601244,
-      "sha256": "9cae505d1cde697d487f4469b283a0c4610104f84d74968f0f5da0e0d19c10d2",
+      "bytes": 5914892,
+      "sha256": "1546cb7d37cb70e2057984259e426c5413cd1d806f0238515266527145803760",
       "slots": [
         "stages.1.glb"
       ]
@@ -7764,8 +7764,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D003_stage-forest.glb",
       "purpose": "森林場景模型（SRC024，合併重複頂點）",
-      "bytes": 4994616,
-      "sha256": "6b35164851bf581ee9eb75b398201cf6b8d9f2ef36164314e7a7a4ab2d5e39e2",
+      "bytes": 5578612,
+      "sha256": "b6ba671611a876d0234256e55de3d00acb60ed983c603de8a8a3879244334254",
       "slots": [
         "stages.2.glb"
       ]
@@ -7788,8 +7788,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D005_gold.glb",
       "purpose": "金箱與斷裂碎片（SRC025，合併重複頂點）",
-      "bytes": 3004044,
-      "sha256": "91b42912479dde2ff99a77f4afa0fc17060cb4fa8a6c1d32ac7bbe92ed171baf",
+      "bytes": 3049488,
+      "sha256": "f399d8c9b8ab7d4c761374f5353ab4566b447f08e00d8231dc1e674edf5819fd",
       "slots": [
         "props.gold"
       ]
@@ -7858,6 +7858,81 @@
       "transparency": "保留 alpha",
       "slots": [
         "impact.arc"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "VFX003",
+      "category": "effects",
+      "path": "assets/effects/meow_palm_VFX003_cross.webp",
+      "purpose": "喵亂打・黃色交叉撞擊轉藍白星芒，15 格",
+      "bytes": 221294,
+      "sha256": "d9baeb0b24bdd33517398c2b9f8f64dab4beb52816fa32b2204c1318df0dbd91",
+      "width": 1500,
+      "height": 900,
+      "transparency": "保留 alpha",
+      "slots": [
+        "impact.cross"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "VFX004",
+      "category": "effects",
+      "path": "assets/effects/meow_palm_VFX004_angle.webp",
+      "purpose": "喵亂打・金黃斜角星芒瞬爆，7 格",
+      "bytes": 141726,
+      "sha256": "b5ab7a12a897e16ecff7c9e1c2888868679fb9aac520c2b1370ab6da54eefab7",
+      "width": 1240,
+      "height": 600,
+      "transparency": "保留 alpha",
+      "slots": [
+        "impact.angle"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "VFX005",
+      "category": "effects",
+      "path": "assets/effects/meow_palm_VFX005_flare.webp",
+      "purpose": "喵亂打・金白多芒交叉爆閃，10 格",
+      "bytes": 179894,
+      "sha256": "4b8ac9f47f77aefbc33f1f04df932da8767ac4d2f015727ba8ce726222fc43af",
+      "width": 1210,
+      "height": 460,
+      "transparency": "保留 alpha",
+      "slots": [
+        "impact.flare"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "VFX006",
+      "category": "effects",
+      "path": "assets/effects/meow_palm_VFX006_orb.webp",
+      "purpose": "喵亂打・寶玉命中黃球炸裂金碎光，15 格",
+      "bytes": 266650,
+      "sha256": "2b11c27f9c039c4f951d695c9f03f2b899d8f801d8dfc5db30b262c7441640eb",
+      "width": 1800,
+      "height": 1080,
+      "transparency": "保留 alpha",
+      "slots": [
+        "impact.orb"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "VFX007",
+      "category": "effects",
+      "path": "assets/effects/meow_palm_VFX007_clash.webp",
+      "purpose": "喵亂打・橘紅三向交鋒放射爆光，23 格",
+      "bytes": 1616360,
+      "sha256": "6d389ad8be0f6c4d8b6ddb228b90339091cb98c8de05073521e54b930fcc4687",
+      "width": 2240,
+      "height": 1896,
+      "transparency": "保留 alpha",
+      "slots": [
+        "impact.clash"
       ]
     },
     {
@@ -7987,6 +8062,19 @@
       "durationSeconds": 2.0,
       "slots": [
         "sounds.chisel.files.1"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX017",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX017_duel-green-orb.mp3",
+      "purpose": "喵亂打・巨靈鬥氣綠寶玉命中原音",
+      "bytes": 4432,
+      "sha256": "588b9f8fc988164486a2968df2dc1f60a65a3b05c90e3a6c2c8e4e9284a0a7e6",
+      "durationSeconds": 0.34,
+      "slots": [
+        "sounds.duelHit.files.0"
       ]
     },
     {
@@ -8674,8 +8762,22 @@
       "event": "20261223_meow_palm",
       "category": "effects",
       "path": "source/effects/meow_palm_SRC028_fps",
-      "purpose": "SRC028 金色喵亂打重畫稿、零 MP 雙招、實機截圖與有聲試玩包",
+      "purpose": "SRC028 金色喵亂打重畫稿、免 MP 單發與 50 MP 橫掃、實機截圖與有聲試玩包",
       "files": 6
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC029_light",
+      "purpose": "SRC029 三場光影、風與流水、金箱、機台倒數與操作介面、有聲場景及試玩包",
+      "files": 28
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "effects",
+      "path": "source/effects/meow_palm_SRC030_contact",
+      "purpose": "SRC030 五份喵亂打 GIF 原稿、轉檔工具、喵掌波深度與濾色測試、有聲實戰及試玩包",
+      "files": 14
     }
   ],
   "cleanup": {

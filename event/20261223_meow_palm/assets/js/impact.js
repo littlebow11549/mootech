@@ -70,6 +70,33 @@ function finish25(mat,kind,matrices=null,heat=null){
           ${base?'outgoingLight*=.53;':''}
         `}
         ${dark?'outgoingLight*=.17;':''}
+        ${gold?`        // The same profile is used for the hull and each moving shard.
+        vec3 s29=abs(pt);
+        float mx29=max(s29.x,max(s29.y,s29.z));
+        float mn29=min(s29.x,min(s29.y,s29.z));
+        float md29=s29.x+s29.y+s29.z-mn29-mx29;
+        float rim29=smoothstep(.341,.359,md29);
+        float pad29=(1.-smoothstep(.269,.304,md29))*smoothstep(.427,.435,mx29);
+        float pin29=smoothstep(.478,.504,mx29)*smoothstep(.31,.35,mn29);
+        float bevel29=smoothstep(.075,.36,abs(normal.y)+abs(normal.x)*.31);
+        float phase29=R.y-.44*R.x+.95*pt.y+.47*pt.x+.016*(patina-.6);
+        float sky29=.5+.5*cos(6.24*phase29-.12);
+        float flare29=pow(max(0.,cos(9.67*phase29+1.2)),18.);
+        float grain29=.68+.31*patina+.17*chip;
+        float edge29=1.-smoothstep(.012,.042,abs(md29-.335));
+        float side29=smoothstep(.5,.89,abs(normal.x));
+        float band29=pow(max(0.,cos(phase29*10.48+.51)),8.);
+        float face29=(.32+.24*sky29+.26*key+.13*pt.y)*grain29;
+        float br29=mix(face29,(.129+.48*sky29+.32*key)*grain29,rim29);
+        br29+=.21*pad29-.28*pin29+.16*bevel29+.21*edge;
+        br29*=1.-.59*side29;
+        br29*=1.-.78*edge29;
+        vec3 alloy29=mix(vec3(.36,.069,.001),vec3(1.44,.54,.005),smoothstep(.09,.88,br29));
+        vec3 highlight29=vec3(1.46,1.13,.46)*(band29*.22+flare29*.92+pow(key,9.)*.74);
+        outgoingLight=alloy29*br29+highlight29*(.052+.57*pad29+.56*rim29+.86*pin29+bevel29*.24);
+        outgoingLight+=vec3(1.16,.56,.063)*(.22*rim29*key+.24*edge);
+        ${dark?'outgoingLight=vec3(.181,.034,.0013)*(.65+key);':''}
+`:''}
         if(board.w>.5){
           float saw=sin(uv.y*260.+sin(uv.x*60.)*2.);
           outgoingLight=${gold?'vec3(1.,.48,.03)':'vec3(.42,.144,.037)'}*(.21+.51*key+.25*chip)*(.85+.21*saw);
@@ -178,7 +205,7 @@ const shadeGeo15=new THREE.CircleGeometry(1,28);
 const shadeMat15=new THREE.MeshBasicMaterial({color:0x100c20,transparent:true,depthWrite:false,opacity:.77});
 shadeMat15.onBeforeCompile=s=>{
   s.vertexShader='varying vec2 radial15;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nradial15=position.xy;');
-  s.fragmentShader='varying vec2 radial15;\n'+s.fragmentShader.replace('#include <opaque_fragment>','diffuseColor.a*=1.-smoothstep(.16,.82,length(radial15));\n#include <opaque_fragment>');
+  s.fragmentShader='varying vec2 radial15;\n'+s.fragmentShader.replace('#include <opaque_fragment>','diffuseColor.a*=1.-smoothstep(.24,.74,mix(length(radial15),max(abs(radial15.x),abs(radial15.y)),.74));\n#include <opaque_fragment>');
 };
 function shade15(p){
   const m=new THREE.Mesh(shadeGeo15,shadeMat15);
@@ -330,7 +357,7 @@ function move15(dt,elapsed){fractured.step(dt);
     }
     const scale=a.scale*clamp((a.life-t)/.207,0,1);m.scale.set(scale,scale*a.width,scale*a.width);
   }
-  for(let i=flashes15.length-1;i>=0;i--)if((flashes15[i].t+=elapsed)>.56)flashes15.splice(i,1);
+  for(let i=flashes15.length-1;i>=0;i--)if((flashes15[i].t+=elapsed)>.64)flashes15.splice(i,1);
 }
 function clean15(){fractured.clear();
   for(const a of [...pieces15,...mice15])scene.remove(a.m);
@@ -338,6 +365,42 @@ function clean15(){fractured.clear();
   ctx15.clearRect(0,0,layer15.width,layer15.height);layer15.hidden=true;drawn=false;
 }
 // Original giantHitStar cadence (8 steps over 320ms, last tile held to 360ms).
+// Giant battle view.js k-slice / kjWave expressed in local canvas coordinates.
+// The same camera projection as the nine-frame star keeps these on the crate.
+const cut = new Path2D('M0 73 L23 48 4 50 49 29 36 33 88 9 72 25 100 8 86 47 64 65 79 62 39 90Z');
+function recoil(c, span, age, gold) {
+  const wave = age / .64;
+  const edge = gold ? '#ffba32' : '#ff752e';
+  c.save();
+  c.rotate(-.07);
+  const radius = span * (.28 + 1.02 * ease(wave)) * .48;
+  c.globalAlpha = .7 * Math.min(1, wave/.2) * (1-wave);
+  c.lineWidth = Math.max(1, .013*span*(1-wave));
+  c.strokeStyle = edge;
+  c.shadowColor = edge;
+  c.shadowBlur = 9;
+  c.beginPath();
+  c.ellipse(0, 0, radius, radius/2.9, 0, 0, Math.PI*2);
+  c.stroke();
+  c.restore();
+  if (age >= .48) return;
+  const u = age / .48, k = ease(u);
+  c.save();
+  c.globalAlpha = .92 * Math.min(u/.29, (1-u)/.71);
+  c.rotate(-Math.PI/10);
+  c.scale(span*(.32+.76*k)/100, span*.00165);
+  c.translate(-75+31*k, -40-21*k);
+  const streak = c.createLinearGradient(4,0,92,0);
+  streak.addColorStop(0,'#ff752e00');
+  streak.addColorStop(.30, edge);
+  streak.addColorStop(.61,'#fff1aa');
+  streak.addColorStop(.76,'#ffffff55');
+  streak.addColorStop(1,'#ffffff00');
+  c.fillStyle = streak;
+  c.fill(cut);
+  c.restore();
+}
+
 function light15(){
   // The overlay covers the whole view, so it is left out of the page while nothing on it is lit.
   const lit=!calm()&&(flashes15.length>0||[...live.values()].some(x=>x.target.kind==='gold'&&x.leaving<0));
@@ -354,18 +417,18 @@ function light15(){
     const p=project(x.g.position);if(!p.front)continue;
     const r=pxPerMetreAt1*x.g.scale.x/camera.position.distanceTo(x.g.position);
     if(p.x>.04&&p.x<.96&&r>16){
-      c.save();c.globalCompositeOperation="source-over";c.translate(p.x*W,Math.max(H*.155,p.y*H-r*.75));c.rotate(-.18);
-      const sz=Math.min(37,Math.max(18,r*.51));c.font='italic 1000 '+sz+'px "MP Display Latin",sans-serif';c.lineJoin="round";c.textAlign="center";
+      c.save();c.globalCompositeOperation="source-over";c.translate(p.x*W,Math.max(H*.155,p.y*H-r*.715));c.rotate(-.245);
+      const sz=Math.min(43,Math.max(18,r*.474));c.font='italic 1000 '+sz+'px "MP Display Latin",sans-serif';c.lineJoin="round";c.textAlign="center";
       const grad=c.createLinearGradient(0,-sz,0,0);grad.addColorStop(0,"#fffde2");grad.addColorStop(.57,"#fff347");grad.addColorStop(1,"#ff9302");
-      c.shadowColor="#fa7d00";c.shadowBlur=8;c.strokeStyle="#411007";c.lineWidth=sz*.194;c.strokeText("×10",0,0);
-      c.shadowBlur=0;c.fillStyle=grad;c.fillText("×10",0,0);c.restore();
+      c.shadowColor="#fa7d00";c.shadowBlur=8;c.strokeStyle="#310905";c.lineWidth=sz*.17;c.strokeText("×10",0,0);
+      c.shadowBlur=0;c.strokeStyle="#951d00";c.lineWidth=sz*.066;c.strokeText("×10",0,0);c.fillStyle=grad;c.fillText("×10",0,0);c.restore();
     }
     c.globalCompositeOperation="screen";for(let i=0;i<3;i++){
-      const a=Math.pow(.5+.5*Math.sin(x.age*6.5+i*4),6);
+      const a=.26+.74*Math.pow(.5+.5*Math.sin(x.age*5.3+i*4),4);
       if(a<.02)continue;
       const pt=project(x.g.localToWorld(new V15(i===1?-.436:.436,i===2?-.436:.436,.49)));
-      c.save();c.translate(pt.x*W,pt.y*H);c.scale(r*a*.16,r*a*.16);
-      c.fillStyle='#fffbbc';c.beginPath();
+      c.save();c.translate(pt.x*W,pt.y*H);c.scale(r*a*.192,r*a*.192);
+      c.shadowColor='#ff9c02';c.shadowBlur=7;c.fillStyle='#ffffe9';c.beginPath();
       for(let j=0;j<8;j++){let t=j*Math.PI/4,s=j%2?.14:1;c.lineTo(Math.cos(t)*s,Math.sin(t)*s*1.43);}
       c.fill();c.restore();
     }
@@ -378,16 +441,19 @@ function light15(){
       c.globalAlpha=alpha;
       c.drawImage(img,img.width/9*index,0,img.width/9,img.height,-w/2,-h/2,w,h);
     }
+    if (at.x < -.45 || at.x > 1.45 || at.y < -.35 || at.y > 1.35) { c.restore(); continue; }
+    const diameter = Math.min(W*(gold ? .51 : .42), Math.max(.23*W, r*1.72));
     if(t<.36){
-      splinters24(c,r,t,gold); const span=(gold?2.12:1.42)*r;
-      sheet(star15,Math.min(8,Math.floor(t/.04)),span,span,gold?.17:.037);
-      if(gold)sheet(arc15,Math.min(8,Math.floor(t/.04)),span*1.5,span*1.5*290/384,.93);
+      splinters24(c,r,t,gold); const span=diameter;
+      sheet(star15,Math.min(8,Math.floor(t/.04)),span,span,1);
+      if(gold)sheet(arc15,Math.min(8,Math.floor(t/.04)),span*1.3,span*1.3*290/384,.94);
       c.globalAlpha=1;
       const glow=c.createRadialGradient(0,0,0,0,0,r*(.6+t*2));
       glow.addColorStop(0,gold?'#fffada':'#ffe5b1');glow.addColorStop(.39,gold?'#ffb119aa':'#ff672776');glow.addColorStop(1,'#ff662000');
-      c.fillStyle=glow;c.globalAlpha=.28*Math.max(0,1-t*4.8);c.fillRect(-r*2,-r*2,r*4,r*4);
+      c.fillStyle=glow;c.globalAlpha=.52*Math.max(0,1-t*5.5);c.fillRect(-r*2,-r*2,r*4,r*4);
     }
-    for(let i=0;i<(gold?34:22);i++){
+    recoil(c, diameter*1.33, t, gold);
+    for(let i=0;i<(gold?18:12);i++){
       const a=i*2.4,u=.5+.5*Math.sin(i*76.3),k=t/(.23+.32*u);
       if(k>=1)continue;
       const dist=r*(.37+(.6+.93*u)*ease(k));

@@ -4,6 +4,7 @@ import { locate } from './state.js';
 import { edges } from './walk.js';
 import { ambience } from './ambience.js';
 import { createImpact } from './impact.js';
+import { loadFlurry } from './flurry.js';
 import { createMoves } from './moves.js';
 import { createFighter } from './fighter.js';
 import { polar, kit, GEO, buildGreybox, loadModel } from './stages.js';
@@ -113,6 +114,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   }
   async function fetchStage(id, onProgress) {
     const def = cfg.stages.find(s => s.id === id), s = def.glb ? await loadModel(def.glb, cfg.load, onProgress) : buildGreybox(id, color);
+    await flurryIn;
     s.root.visible = false; scene.add(s.root); s.root.updateMatrixWorld(true);
     if (s.clips && s.clips.length) { s.mixer = new THREE.AnimationMixer(s.root); s.clips.forEach(k => s.mixer.clipAction(k).play()); }
     if (def.ambience && def.glb) s.air = ambience(s.root, id);
@@ -180,7 +182,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     const b = cfg.bands[target.band], g = new THREE.Group(), x = { g, target, size: b.size, base: spot(target), areas: [], age: 0, leaving: -1, spin: (target.id % 2 ? 1 : -1) * 0.3 };
     crate(g, target.kind); const k = grow(b.size, b.r); area(x, g, 'box', [0, 0, 0], [k, k, 1]); x.k = k;
     if (target.rider) { x.rat = mouse(); x.rat.position.y = 0.5; g.add(x.rat); area(x, x.rat, 'rat', [0, 0.22, 0], [0.56 * Math.max(1, k * 0.9), 0.5, 0.4]); }
-    if (impact) x.shadow = impact.shade(x.base); g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
+    if (impact) { x.shadow = impact.shade(x.base); x.shadow.position.y = stage === stages.gym ? 0.098 : 0.056; x.shadow.position.x -= 0.14 * x.base.y; x.shadow.position.z += 0.09 * x.base.y; } g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
   }
   const drop = (x, list) => list.forEach(a => { hitAreas.splice(hitAreas.indexOf(a), 1); x.areas.splice(x.areas.indexOf(a), 1); });
   function remove(id) { const x = live.get(id); if (x) { scene.remove(x.g); if (x.shadow) scene.remove(x.shadow); drop(x, x.areas.slice()); live.delete(id); } }
@@ -261,7 +263,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
       // Walking away from a crate keeps its tap area at the minimum finger size.
       if (free) { const r = grow(x.size, Math.max(1, x.g.position.distanceTo(camera.position))); for (const a of x.areas) if (a.userData.part === 'box' && r > x.k) a.scale.set(r, r, 1); }
       const bob = calm() || x.target.claimed ? 0 : Math.sin(x.age * 2.6 + id) * 0.05;
-      x.g.position.copy(x.base); x.g.position.y += bob - (1 - k) * x.size * 0.5; x.g.rotation.set(0.05, -x.target.yaw * RAD + x.spin * (impact ? 0.69 : 1), calm() ? 0 : Math.sin(x.age * 1.7 + id) * 0.157); x.g.scale.setScalar(Math.max(0.001, k * x.size));
+      x.g.position.copy(x.base); x.g.position.y += bob - (1 - k) * x.size * 0.5; x.g.rotation.set(0.05, -x.target.yaw * RAD + x.spin * (impact ? 0.69 : 1), calm() ? 0 : Math.sin(x.age * 1.7 + id) * 0.157); if (impact && x.target.kind === 'gold') x.g.rotation.set(-0.052, -x.target.yaw * RAD - 0.382 + (calm() ? 0 : 0.061 * Math.sin(x.age * 1.33)), 0.181 + (calm() ? 0 : 0.029 * Math.sin(x.age * 2.1))); x.g.scale.setScalar(Math.max(0.001, k * x.size));
       // Crates between the camera and the cat would hide both the cat and the aim.
       if (third) { sight.copy(x.g.position).sub(camera.position); const deep = sight.dot(forwardOf(camera)); x.g.visible = deep > back * 0.8 || sight.length() > back + 1; } else x.g.visible = true;
       if (impact) { x.shadow.scale.set(x.size * k * 1.21, x.size * k * 0.96, 1); impact.watch(x); }
@@ -310,7 +312,9 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   let detail = cfg.quality.max;
   function resize(w, h) { W = w; H = h; if (moves) moves.resize(); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, detail)); renderer.setSize(w, h, false); camera.fov = c.fov; camera.aspect = w / h; camera.setViewOffset(w, h, 0, c.lower * h, w, h); camera.updateProjectionMatrix(); pxPerMetreAt1 = h / (2 * Math.tan(c.fov * RAD / 2)); }
   const impact = cfg.impact ? await createImpact({ files: cfg.impact, canvas, scene, camera, props, live, project, drop, calm, size: () => ({ W, H, scale: pxPerMetreAt1 }) }) : null;
-  const moves = createMoves({ cfg, canvas, scene, camera, props, paws, project, spot, calm, onJab, flash: (p, kind, size) => { if (impact) impact.flash(p, kind, size); else burst(p, size); }, size: () => ({ W, H, scale: pxPerMetreAt1 }) });
+  // Its pictures come with the first stage, not before the menu.
+  let flurry = null; const flurryIn = loadFlurry(cfg.impact || {}).then(f => { flurry = f; });
+  const moves = createMoves({ flurry: (...a) => flurry && flurry(...a), cfg, canvas, scene, camera, props, paws, project, spot, calm, onJab, flash: (p, kind, size) => { if (impact) impact.flash(p, kind, size); else burst(p, size); }, size: () => ({ W, H, scale: pxPerMetreAt1 }) });
   let maskOn = false;
   return {
     character, renderLobby, loadStage, useStage, update, strike, cast, pick, aim, loadBody, setThird, get third() { return third; }, get body() { return body; }, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,

@@ -4,3 +4,8 @@
 
 - `VFX001` — `meow_palm_VFX001_hit-star.webp`：命中星爆，橫排 9 格；2448×272。
 - `VFX002` — `meow_palm_VFX002_center-arc.webp`：命中電弧，橫排 9 格；3456×290。
+- `VFX003` — `meow_palm_VFX003_cross.webp`：喵亂打・黃色交叉撞擊轉藍白星芒，15 格；1500×900。
+- `VFX004` — `meow_palm_VFX004_angle.webp`：喵亂打・金黃斜角星芒瞬爆，7 格；1240×600。
+- `VFX005` — `meow_palm_VFX005_flare.webp`：喵亂打・金白多芒交叉爆閃，10 格；1210×460。
+- `VFX006` — `meow_palm_VFX006_orb.webp`：喵亂打・寶玉命中黃球炸裂金碎光，15 格；1800×1080。
+- `VFX007` — `meow_palm_VFX007_clash.webp`：喵亂打・橘紅三向交鋒放射爆光，23 格；2240×1896。

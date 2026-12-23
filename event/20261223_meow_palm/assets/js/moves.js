@@ -1,3 +1,5 @@
+import { palmLight } from './palm-light.js';
+import { flashAt, recoilAt } from './flurry.js';
 // The attacks as authored, from source/effects/meow_palm_SRC019_skills/moves.js: the energy palm, here the basic attack, the kick with
 // its half-moon blade that slices a row, and the chasing slaps, each with its speed lines. Only wiring differs from the source.
 // The round has already decided what breaks and when; this shows it. The kicking leg is a stand-in made from the left paw.
@@ -7,7 +9,7 @@ const { box } = GEO, ease = x => 1 - Math.pow(1 - x, 3), clamp = (x, a, b) => Ma
 // env: spot(target) world place of a crate, flash(point, kind, size) the hit light, size() -> { W, H, scale }, onJab for each slap.
 // The paws' own size on screen.
 const PAW=1.39;
-export function createMoves({ cfg, canvas, scene, camera, props, paws, project, spot, flash, size, calm, onJab }) {
+export function createMoves({ flurry, cfg, canvas, scene, camera, props, paws, project, spot, flash, size, calm, onJab }) {
 // body: the cat of the third-person view, or null; its palms and foot are then where the pictures start.
 let W=390,H=844,pxPerMetreAt1=660,body=null;
 const sat16=x=>clamp(x,0,1), smooth16=x=>sat16(x)**2*(3-2*sat16(x));
@@ -34,11 +36,13 @@ foot16.name='KickFootPreview';foot16.visible=false;camera.add(foot16);
 const surface16=document.createElement('canvas'),brush16=surface16.getContext('2d');
 surface16.className='mp-moves';surface16.hidden=true;
 surface16.setAttribute('aria-hidden','true');(document.querySelector('.mp-hits')||canvas).after(surface16);
+const projectile=palmLight(camera,project);
 let move16=null,limits16=null,dirty16=false,shot=null;
-// The basic attack: one palm flies from the paw to the point; time is how long it takes.
-function shoot(point,time,from=null){shot={t:0,time,point:point.clone(),from};limits16=null;}
+// The basic attack: one palm of light flies from where the paw was when it fired to the point; duration is how long it takes.
+function shoot(point,duration,from=null){shot={shot:true,t:0,duration,point:point.clone(),source:from?from().clone():paws[1].root.getWorldPosition(new THREE.Vector3())};}
 function resetSize16(){limits16=null;}
 function clear16(){
+  recoil(null);projectile.update(null);
   move16=null;foot16.visible=false;limits16=null;shot=null;
   for(const hand of paws)hand.root.scale.setScalar(1);
   for(const h of halves16)scene.remove(h.g);
@@ -78,20 +82,14 @@ function cast(id,band,hits){
   const list=hits.map(h=>({...h,point:spot(h.target)})).sort((a,b)=>a.at-b.at);
   const a=move16={id,t:0,hits:list,config,band,beats:[],next:0};
   if(id==='flurry'){
-    a.beats=list.map(h=>({at:h.at,point:h.point}));
-    for(let i=0;i<12;i++){
-      const at=.15+i*.142;
-      if(a.beats.some(b=>Math.abs(b.at-at)<.094))continue;
-      const point=camera.localToWorld(new THREE.Vector3(.63*Math.sin(i*4.8),.51*Math.cos(i*2.18),-3.8));
-      a.beats.push({at,point,ghost:true});
-    }
-    a.beats.sort((a,b)=>a.at-b.at);
+    // Screen choreography is independent of how many boxes the game awards.
+    a.beats=[.095,.182,.278,.365,.455,.536,.618,.697,.776,.862,1.04,1.36,1.6,1.74];
   }
   for(const p of paws)p.t=-1;
   limits16=null;
 }
 function step16(dt){
-  if(shot&&(shot.t+=dt)>shot.time+.025)shot=null;
+  if(shot&&(shot.t+=dt)>shot.duration+.025)shot=null;
   for(let i=halves16.length-1;i>=0;i--){
     const h=halves16[i],t=h.t+=dt;
     if(t>.67){scene.remove(h.g);halves16.splice(i,1);continue;}
@@ -105,37 +103,19 @@ function step16(dt){
   a.t+=dt;
   if(a.t>a.config.freeze){move16=null;return;}
   if(a.id==='flurry'){
-    while(a.next<a.beats.length&&a.beats[a.next].at-.083<=a.t){
-      const b=a.beats[a.next++];
-      b.side=a.next%2?1:-1;
-      if(!calm()){
-        const spot=camera.worldToLocal(b.point.clone());
-        spot.z=Math.min(-.8,spot.z);spot.multiplyScalar(1.42/-spot.z);
-        spot.x=clamp(spot.x,-.34,.34);spot.y=clamp(spot.y,-.33,.32);
-        const hand=paws[b.side===1?1:0];hand.aim.copy(spot);hand.t=0;hand.contact=.083;
-        if(body)body.strike(b.side===1?'R':'L',.083);
-      }
-      if(onJab)onJab();
+    while(a.next<a.beats.length && a.beats[a.next]<=a.t){
+      const beat=a.beats[a.next++];
+      if(body&&!calm())body.strike(a.next%2?'R':'L',.083);
+      if(onJab) onJab(beat>=1.04);
     }
   }
 }
 function pose16(){
   foot16.visible=false;
+  projectile.update(shot);
   for(const p of paws)p.root.scale.setScalar(PAW);
-  if(body||calm())return;
-  if(shot){
-    const t=shot.t,hand=paws[1].root,push=smooth16(t/.064)*(1-smooth16((t-.064)/(shot.time-.04)));
-    hand.position.x-=.068*push;hand.position.y+=.113*push;hand.position.z-=.16*push;
-    hand.rotateZ(.41*push);hand.rotateX(-.22*push);
-  }
-  const a=move16;if(!a)return;
+  const a=move16;if(!a||body||calm())return;
   const t=a.t;
-  if(a.shot){
-    const hand=paws[1].root, push=smooth16(t/.064)*(1-smooth16((t-.064)/(a.duration-.04)));
-    hand.position.x-=.068*push;hand.position.y+=.113*push;hand.position.z-=.16*push;
-    hand.rotateZ(.41*push);hand.rotateX(-.22*push);
-    return;
-  }
   if(a.id==='beam'){
     // Chamber the left hind leg, rotate at the hip, extend across the body and fold back.
     const up=smooth16(t/.29),sweep=smooth16((t-.25)/.405),back=smooth16((t-.69)/.46);
@@ -153,10 +133,19 @@ function pose16(){
     leg.scale.set(1.38,1.43,axis.length());
   }
 }
+const reduceFlash=matchMedia('(prefers-reduced-motion: reduce)');
+let shaking=false;
+function recoil(time){
+  const offset=time==null || calm() || reduceFlash.matches ? null : recoilAt(time);
+  if(!offset&&!shaking)return;
+  shaking=!!offset;
+  canvas.style.transform=offset?'translate('+offset[0]*100+'%,'+offset[1]*100+'%) scale('+offset[2]+')':'';
+}
 function paint16(){
   const c=brush16,a=move16;
+  recoil(a?.id==='flurry'?a.t:null);
   ({W,H,scale:pxPerMetreAt1}=size());
-  if(!a&&!shot){if(dirty16){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,surface16.width,surface16.height);surface16.hidden=true;}dirty16=false;return;}
+  if(!a){if(dirty16){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,surface16.width,surface16.height);surface16.hidden=true;}dirty16=false;return;}
   surface16.hidden=false;
   const d=Math.min(devicePixelRatio||1,2);
   if(!limits16){
@@ -182,8 +171,8 @@ function paint16(){
   }
   const targets=(a?a.hits:[]).map(h=>screen(h.point)).filter(([x,y,f])=>f&&x>-.1*W&&x<1.1*W&&y>top&&y<end);
   const cy=targets.length?targets.reduce((v,p)=>v+p[1],0)/targets.length:(top+end)*.53;
-  let accent='#ff7c16';
-  const envelope=a?smooth16(t/.12)*smooth16((a.config.freeze-t)/.29):0;
+  const accent={beam:'#16cdff',wave:'#ff7c16',flurry:'#ffab1c'}[a.id];
+  const envelope=smooth16(t/.12)*smooth16((a.config.freeze-t)/.29);
   function glow(x,y,r,col,alpha){
     if(!(r>0))return;
     c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=sat16(alpha);
@@ -211,9 +200,9 @@ function paint16(){
       p.moveTo(xx+.167*Math.cos(.38*k),yy+.167*Math.sin(.38*k));p.ellipse(xx,yy,.167,.222,.38*k,0,tau16);
     }
     const g=c.createLinearGradient(0,-.77,.14,.69);
-    for(const [i,color] of (many?['#ffebff','#f797ff','#ab32ff','#3e16c3']:['#fffacc','#ffdc4e','#ff6504','#c71e09']).entries())g.addColorStop(i/3,color);
+    for(const [i,color] of (many?['#ffffed','#ffe684','#ffad08','#b23c00']:['#fffacc','#ffdc4e','#ff6504','#c71e09']).entries())g.addColorStop(i/3,color);
     c.shadowBlur=Math.min(20,r*.19);c.shadowColor=accent;c.fillStyle=g;c.fill(p);c.shadowBlur=0;
-    edge(p,.088,many?'#ed58ff':'#ff8205');edge(p,.033,'#fffbdc');
+    edge(p,.088,many?'#ff9c16':'#ff8205');edge(p,.033,'#fffbdc');
     c.clip(p);taper(-.8,.49,1.59,-1.13,.17,'#ffffff57');c.restore();
   }
   // Adapt the 42 perimeter wedges from giant battle, anchored at the projected strike.
@@ -231,24 +220,7 @@ function paint16(){
     }
     c.restore();
   }
-  if(shot){
-    const [tx,ty,front]=screen(shot.point),[ox,oy]=screen(shot.from?shot.from():paws[1].root.getWorldPosition(new THREE.Vector3()));
-    const u=sat16(shot.t/shot.time),r=W*(.117-.078*u);
-    if(front&&u<1&&!calm()){
-      const x=ox+(tx-ox)*u,y=oy+(ty-oy)*u;
-      c.save();c.globalAlpha=smooth16(shot.t/.027);
-      glow(x,y,r*1.85,accent,.85);
-      for(let k=-2;k<=2;k++){
-        const length=Math.min(u,.22+.145*Math.cos(k*1.8));
-        taper(x+k*r*.32,y-k*r*.14,(ox-tx)*length,(oy-ty)*length,r*.12,'#ff9f29aa');
-        taper(x+k*r*.32,y-k*r*.14,(ox-tx)*length*.88,(oy-ty)*length*.88,r*.042,'#fffad0');
-      }
-      mark(x,y,r,-.38+.2*u,false);c.restore();
-    }
-  }
-  if(!a){c.restore();return;}
-  accent={beam:'#16cdff',flurry:'#b456ff'}[a.id];
-  if(calm()){
+  if(calm() || (a.id==='flurry' && reduceFlash.matches)){
     c.globalAlpha=.54*envelope;
     if(a.id==='beam'){const line=new Path2D();line.moveTo(.08*W,cy+24*s);line.quadraticCurveTo(mid,cy-38*s,.92*W,cy+24*s);trace(line,4*s);}
     else mark(mid,cy,W*.122,0,a.id==='flurry');
@@ -319,44 +291,9 @@ function paint16(){
     }
   }
   if(a.id==='flurry'){
-    const last=a.beats[a.next-1],side=last?.side||1;
-    speed(mid,cy,t*4.7,envelope,-side*.87);
-    for(const beat of a.beats){
-      const u=t-beat.at;
-      if(u<-.081||u>.283)continue;
-      const [x,y,f]=screen(beat.point);
-      if(!f||x<-.2*W||x>1.2*W)continue;
-      const sign=beat.side||1,alpha=beat.ghost?.56:1;
-      const fly=smooth16((u+.083)/.085),out=sat16(u/.28);
-      c.save();c.globalAlpha=alpha*(1-out);
-      const from=body&&screen(body.palm(sign>0?'R':'L')),sx=from?from[0]:mid+sign*.53*W,sy=from?from[1]:end-.073*H;
-      const tx=sx+(x-sx)*fly,ty=sy+(y-sy)*fly;
-      if(u<.128){
-        c.save();c.globalAlpha*=smooth16((.128-u)/.14);
-        for(let j=-3;j<=3;j++){
-          const line=new Path2D();line.moveTo(sx+j*14*s,sy);
-          line.quadraticCurveTo((sx+tx)/2+sign*(38+9*j)*s,(sy+ty)/2-24*s,tx+j*4*s,ty);
-          if(!j)trace(line,8*s);else edge(line,1.7*s,j%2?'#f6adff':'#b46fff');
-        }
-        c.restore();
-      }
-      if(u>=0){
-        const lastHit=beat.point===a.hits.at(-1)?.point;
-        const r=W*(beat.ghost?.095:lastHit?.215:.149)*(.75+.5*ease(sat16(u/.13)));
-        glow(x,y,1.7*r,accent,.67);mark(x,y,r,sign*(.39-.29*out),true);
-        for(let i=0;i<9;i++){
-          const th=i*tau16/9+sign*.47,dx=Math.cos(th),dy=Math.sin(th),rad=r*(.98+out);
-          taper(x+dx*rad,y+dy*rad,r*.51*dx,r*.51*dy,1.8*s,'#ffd4ff');
-        }
-      }
-      c.restore();
-    }
-    const endBeat=a.hits.at(-1)||a.beats.at(-1);
-    if(endBeat&&t>endBeat.at){
-      const u=sat16((t-endBeat.at)/.28);
-      c.save();c.globalAlpha=.85*(1-u);
-      const [x,y,visible]=screen(endBeat.point);if(visible){const p=new Path2D();p.arc(x,y,W*(.08+.62*ease(u)),0,tau16);trace(p,7*s);}c.restore();
-    }
+    flurry(c,t,W,top,end,speed,mark);
+    const tone=flashAt(t);
+    if(tone){c.fillStyle=tone;c.fillRect(0,top,W,end-top);}
   }
   c.restore();
 }
@@ -367,7 +304,7 @@ function warm(draw){
     const g=props[kind].clone(true);g.traverse(o=>{if(o.isMesh)o.material=slicedMaterial16(o.material,sign);});
     g.position.copy(camera.localToWorld(new THREE.Vector3(sign*.5,0,-4)));scene.add(g);all.push(g);
   }
-  foot16.position.set(0,-.3,-1.5);foot16.visible=true;draw();foot16.visible=false;all.forEach(g=>scene.remove(g));
+  foot16.position.set(0,-.3,-1.5);foot16.visible=true;projectile.warm(draw);foot16.visible=false;all.forEach(g=>scene.remove(g));
 }
 return { get body() { return body; }, set body(b) { body = b; clear16(); }, cast, shoot, step: step16, pose: pose16, paint: paint16, split: split16, clear: clear16, resize: resetSize16, warm, get active() { return move16 && move16.id; }, get foot() { return foot16; } };
 }

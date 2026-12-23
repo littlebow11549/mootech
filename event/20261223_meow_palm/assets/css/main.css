@@ -326,3 +326,22 @@ body .mp-soundslot #btnSound { width: 44px; height: 44px; flex-basis: 44px; curs
   body:not(.is-calm) .mp-stage :is(button:enabled:not(.mp-nav button):hover, .mp-nav button:enabled:hover > *, .mp-soundrow:hover, select:hover, input:hover) { animation: mp-jelly .55s ease-out both; }
   body:not(.is-calm) .mp-stage button:enabled:hover { z-index: 1; }
 }
+/* SRC030. A single numeric layer above the contact, never a second impact shape. */
+#pops { container-type:inline-size; }
+#pops .mp-points {
+  font:italic 900 clamp(21px,6.2cqw,30px)/1 "MP Display Latin",sans-serif;
+  color:#fffbe4;letter-spacing:-.025em;white-space:nowrap;
+  -webkit-text-stroke:.14em #381606;text-shadow:0 .092em #b23805,0 .15em .15em #18070499;
+  rotate:-7deg;animation:mp-score-rise .68s ease-out both;
+}
+#pops .mp-points.is-gold {color:#ffe851;font-size:clamp(24px,7.3cqw,36px)}
+#pops .mp-points.is-rat {color:#ff9582;-webkit-text-stroke-color:#35051b}
+@keyframes mp-score-rise {
+  0% {transform:translateY(.14em) scale(.68)}
+  14% {transform:scale(1.1)}
+  31% {transform:scale(1)}
+  68% {opacity:1}
+  100% {transform:translateY(-.85em);opacity:0}
+}
+body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
+@media(prefers-reduced-motion:reduce){#pops .mp-points {rotate:0deg;animation-name:mp-fade}}

@@ -41,8 +41,7 @@ function break15(x,kind,at){
   const flash=c.createRadialGradient(0,0,s*.20,0,0,s*.65);
   flash.addColorStop(0,'#ffc30000');flash.addColorStop(.27,'#ff7a00ab');
   flash.addColorStop(.42,'#ff48004a');flash.addColorStop(1,'#ff370000');
-  c.fillStyle=flash;c.fillRect(-s,-s,s*2,s*2);'''),
-        ('gold?.29:.026','gold?.24:.014'))
+  c.fillStyle=flash;c.fillRect(-s,-s,s*2,s*2);'''))
     patch('audio',('export function createAudio',script('score.js')+'\nexport function createAudio'),
         ('  const KEY =', '  const music=soundtrack25(cfg);\n  const KEY ='),
         ('    get on()', '    score(key){music.select(key,ctx,out)},get playing(){return music.playing},\n    get on()'),

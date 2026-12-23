@@ -6,7 +6,8 @@ event=root/'event/20261223_meow_palm'
 src=event/'source'
 env=src/'3d/meow_palm_SRC024_courts'
 prev=src/'3d/meow_palm_SRC023_environments'
-fps28='--fps28' in sys.argv[2:]
+stages29='--stages29' in sys.argv[2:]
+fps28=stages29 or '--fps28' in sys.argv[2:]
 gym27=fps28 or '--gym27' in sys.argv[2:]
 strike25=gym27 or '--strike25' in sys.argv[2:]
 out=Path(sys.argv[1]).resolve()
@@ -59,11 +60,9 @@ with tempfile.TemporaryDirectory() as folder:
           ('camera.add(root);','root.scale.setScalar(1.26);camera.add(root);'),
           ('sun.position.set(-4, 16, 2)','sun.position.set(9, 14, 3)'),
           ('local.multiplyScalar(1.5 / Math.max(1.5, -local.z))','local.multiplyScalar(.98 / Math.max(.98, -local.z))'))
-    patch('app',('Math.max(0.18, p.y - 0.104)','Math.max(0.18, p.y - .108)'),('Math.min(0.9, Math.max(0.1, p.x))','Math.min(.82,Math.max(.18,p.x+(p.x>.5?-.065:.065)))'))
     patch('scene',('x.spin * (impact ? 0.69 : 1)','x.spin * (impact ? .23 : 1)'),('Math.sin(x.age * 1.7 + id) * 0.06','Math.sin(x.age*1.7+id)*.118'),('new THREE.Vector3(side * 0.275, -0.563','new THREE.Vector3(side * 0.271, -0.569'))
     patch('impact',('export async function createImpact',(env/'contact.js').read_text()+'\nexport async function createImpact'),
-          ('const span=(gold?2.25:1.84)*r;', 'splinters24(c,r,t,gold); const span=(gold?2.12:1.42)*r;'),
-          ('gold?.78:.85','gold?.29:.026'),('c.globalAlpha=Math.max(0,1-t*4.8)','c.globalAlpha=.28*Math.max(0,1-t*4.8)'),
+          ('const span=diameter;', 'splinters24(c,r,t,gold); const span=diameter;'),
           ('const dist=r*(.19+', 'const dist=r*(.24+'),
 ('vec3(1.06,1.,.92)','vec3(1.32,1.23,1.18)'),('outgoingLight*=.58+.29*smoothstep(-.25,.32,h);','outgoingLight*=vec3(1.42,.89,.32)*(.44+.51*smoothstep(-.32,.37,h));'),
           ('(.11+.26*key+rim*.26)','(.024+.66*key+rim*.49)'),('vec3(1.,.87,.48)*glint*.31','vec3(1.,.82,.38)*glint*.55'),
@@ -111,6 +110,9 @@ function hud() {
         page=page.replace('<body data-screen=', '<body data-trial="08" data-screen=')
         from gym27 import embed
         embed(src,js,uri,files,strike25)
+        if stages29:
+            gold,=[k for k in files if k.endswith('_gold.glb') and '/models/' in k]
+            files[gold]=uri(src/'3d/meow_palm_SRC029_light/Crate_Gold.glb')
     for p in list((src/'3d/meow_palm_SRC018_impacts/fx').glob('*.webp'))+list((src/'3d/meow_palm_SRC018_impacts').glob('*.glb'))+list((src/'effects/meow_palm_SRC003_waves/Waves/art').glob('Paw_?.glb')):
         if not legacy:break
         replacement=src/'3d/meow_palm_SRC025_strike'/p.name
@@ -124,7 +126,7 @@ CONFIG.phases.forEach((p,i)=>Object.assign(p,{max:[7,8,9,10,12][i],every:[.4,.36
 for(const s of new Set(Object.values(CONFIG.sounds)))s.files=s.files.map(u=>bank24[u]||u);
 for(const o of CONFIG.trial['15']?[CONFIG.trial['08'].props,CONFIG.trial['15'].props,CONFIG.trial['15'].impact]:[CONFIG.props,CONFIG.impact])for(const k in o)o[k]=bank24[o[k]]||o[k];""",file=f)
         for k in ('gym','street','forest'):
-            model=env/(k+'.glb')
+            model=(src/'3d/meow_palm_SRC029_light' if stages29 else env)/(k+'.glb')
             field='CONFIG.trial["14"].stages.'+k if legacy else 'CONFIG.stages.find(o=>o.id==="'+k+'").glb'
             print(field+'='+json.dumps(uri(model if model.exists() else prev/model.name))+';',file=f)
     if strike25:
@@ -135,6 +137,9 @@ for(const o of CONFIG.trial['15']?[CONFIG.trial['08'].props,CONFIG.trial['15'].p
         integrate(src,js,patch,gym27,strike25)
         if fps28:
             patch('config',("CONFIG.storageKey='mp-gym27'", "CONFIG.storageKey='mp-fps28'"))
+    if stages29:
+        from stages29 import install as light_stages
+        light_stages(src,js,patch)
     code=subprocess.check_output(['esbuild',str(js/'app.js'),'--bundle','--format=esm','--minify','--legal-comments=inline'],text=True)
     page=page.replace('<script type="module" src="assets/js/app.js"></script>', '<script type="module">'+code.replace('</script','<\\/script')+'</script>')
     out.write_text(page+'\n<!-- '+(js/'vendor/THREE-LICENSE.txt').read_text()+' -->')

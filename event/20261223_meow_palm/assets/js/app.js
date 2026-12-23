@@ -1,3 +1,4 @@
+import { createPoints } from './points.js';
 import { CONFIG as cfg } from './config.js';
 import { createLedger, createRound, locate, seenFrom, seeded } from './state.js';
 import { createSimWallet, createIntents } from './wallet.js';
@@ -306,7 +307,7 @@ const ratio = () => { $('resultRatio').textContent = t('result.ratio', { n: cfg.
 function finish() {
   turner.cancel(); $('finalScore').textContent = 0; $('rDraws').textContent = $('rCarry').textContent = '–';
   $('rWood').textContent = round.counts.wood; $('rGold').textContent = round.counts.gold; $('rRat').textContent = round.counts.rat;
-  view.clear(); $('pops').replaceChildren(); audio.play('end'); show('result'); settle();
+  points.begin(); view.clear(); $('pops').replaceChildren(); audio.play('end'); show('result'); settle();
 }
 $('again').addEventListener('click', () => { if (!saved) settle(); else if (wallet.state.credit > 0) toSelect(); else toCoin(); });
 // Without a voice file the mouth follows a short viseme track: [seconds, mouthClose, jawOpen, mouthWide, mouthRound].
@@ -375,10 +376,14 @@ function crack(kind) {
   audio.play('wood', { rate: gold ? 0.73 : 1, gain: gold ? 0.66 : 0.94 }); if (gold) audio.play('gold', { delay: 0.022 });
   audio.play(gold ? 'goldTail' : 'woodTail', { delay: gold ? 0.23 : 0.185, rate: gold ? 1.63 : 1.78, gain: 0.19 });
 }
+const points = createPoints($('pops'));
 function onHit(e) {
-  const at = view.hit(e.target, e.kind); if (!at) return; crack(e.kind);
+  const at = view.hit(e.target, e.kind); if (!at) return;
+  if (view.moves?.active === 'flurry') {
+    if (e.kind === 'gold') audio.play('gold', { gain: .42 });
+  } else crack(e.kind);
   const p = view.project(at);
-  if (p.front && p.x > 0 && p.x < 1) { const el = document.createElement('span'); el.className = 'mp-pop is-' + e.kind; el.textContent = (e.points > 0 ? '+' : '−') + Math.abs(e.points); el.style.left = Math.min(0.82, Math.max(0.18, p.x + (p.x > 0.5 ? -0.065 : 0.065))) * 100 + '%'; el.style.top = (view.impact ? Math.max(0.18, p.y - 0.108) : p.y) * 100 + '%'; $('pops').append(el); el.addEventListener('animationend', () => el.remove()); }
+  points.hit(e, p, round.freeze > 0);
   if (e.kind !== 'rat') view.bump(e.kind);
 }
 // One energy palm at a point of the picture: the crosshair in play, any point for tests.
@@ -393,7 +398,7 @@ const fire = () => hitAt(mouse.x, mouse.y);
 let aimedAt = 0, farAt = -9;
 function sight() { if (clock < aimedAt && clock > aimedAt - 1) return; aimedAt = clock + 0.08; const p = view.aim(mouse.x, mouse.y, cfg.crosshair.assist, cfg.strike.range); $('cross').dataset.on = p.id && !p.short ? p.part : ''; }
 function tooFar(p) { if (clock - farAt < 0.7 && clock >= farAt) return; farAt = clock; const el = document.createElement('span'); el.className = 'mp-pop is-far'; el.textContent = t('hud.far', { n: Math.max(0.1, p.short).toFixed(1) }); $('pops').append(el); setTimeout(() => el.remove(), 720); }
-function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id === id).basic) return fire(); const r = round.skill(id, seat()); if (r) { view.cast(id, r.band, r.hits); audio.play(id); if (id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); hud(); } }
+function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id === id).basic) return fire(); const r = round.skill(id, seat()); if (r) { points.begin(); view.cast(id, r.band, r.hits); audio.play(id); if (id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); hud(); } }
 {
   const el = $('view'), live = () => screen === 'play' || screen === 'ready';
   el.addEventListener('pointerdown', e => {
@@ -450,7 +455,7 @@ if (dev) window.MeowPalm = {
 apply(); toCoin(); const pictures = art.refresh();
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
-  view = await createScene(canvas, cfg, { calm, onJab: () => audio.play('whoosh', { gain: 0.7, rate: 1.25 }) });
+  view = await createScene(canvas, cfg, { calm, onJab: heavy => audio.play('duelHit', { gain: heavy ? 1.18 : 1 }) });
   const picture = gone => { lost = gone; if (gone) { pause(); } else resize(); quitView(); if (screen === 'select') say('selectNotice', gone ? 'view.lost' : 'select.hint'); };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); picture(true); }); canvas.addEventListener('webglcontextrestored', () => picture(false));
   new ResizeObserver(resize).observe($('stage')); resize(); balances(); requestAnimationFrame(frame);

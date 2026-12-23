@@ -13,7 +13,7 @@ export const CONFIG = {
   // clock 'run' keeps the round clock going during the skill; without it the clock waits. cooldown is optional.
   skills: [
     { id: 'wave', cost: 0, basic: true },
-    { id: 'beam', cost: 0, freeze: 1.3, impact: 0.3, sweep: 0.7, clock: 'run' },
+    { id: 'beam', cost: 50, freeze: 1.3, impact: 0.3, sweep: 0.7 },
     { id: 'flurry', cost: 100, freeze: 2.0, impact: 0.35, sweep: 1.3 }
   ],
   // Finger drag: the view goes where the finger goes. radians per canvas width, follow rates per second, release coast
@@ -82,7 +82,15 @@ export const CONFIG = {
   ],
   // Shared models, same rule: null keeps the greybox. Origins are listed in docs/STAGE_CONTRACT.md.
   // Hit pictures for impact.js: { star, arc }, nine tiles each. Null keeps the plain shards.
-  impact: { star: 'assets/effects/meow_palm_VFX001_hit-star.webp', arc: 'assets/effects/meow_palm_VFX002_center-arc.webp' },
+  impact: {
+    star: 'assets/effects/meow_palm_VFX001_hit-star.webp',
+    arc: 'assets/effects/meow_palm_VFX002_center-arc.webp',
+    cross: 'assets/effects/meow_palm_VFX003_cross.webp',
+    angle: 'assets/effects/meow_palm_VFX004_angle.webp',
+    flare: 'assets/effects/meow_palm_VFX005_flare.webp',
+    orb: 'assets/effects/meow_palm_VFX006_orb.webp',
+    clash: 'assets/effects/meow_palm_VFX007_clash.webp'
+  },
   props: { wood: 'assets/3d/models/meow_palm_3D004_wood.glb', gold: 'assets/3d/models/meow_palm_3D005_gold.glb', rat: 'assets/3d/models/meow_palm_3D006_rat.glb', pawL: 'assets/3d/models/meow_palm_3D007_paw-l.glb', pawR: 'assets/3d/models/meow_palm_3D008_paw-r.glb' },
   // Interface pictures. file: null keeps the CSS stand-in. box is the CSS size on a 390x844 screen; draw at 2x or 3x.
   // contain keeps proportions, cover crops the edges, slice is a stretching frame whose [top, right, bottom, left]
@@ -193,6 +201,7 @@ export const CONFIG = {
     crack: { files: ['assets/sounds/meow_palm_SFX019_wood-crack.wav'], gain: 0.51 },
     chisel: { files: ['assets/sounds/meow_palm_SFX020_gold-chisel-1.wav', 'assets/sounds/meow_palm_SFX021_gold-chisel-2.wav'], gain: 0.31 },
     beam: { files: ['assets/sounds/meow_palm_SFX011_meow-beam.mp3'], gain: 0.6 },
+    duelHit: { files: ['assets/sounds/meow_palm_SFX017_duel-green-orb.mp3'], gain: .55 },
     flurry: { files: ['assets/sounds/meow_palm_SFX012_flurry-open.mp3'], gain: 0.7 },
     last: { files: ['assets/sounds/meow_palm_SFX013_last-ten.mp3'], gain: 0.55 },
     end: { files: ['assets/sounds/meow_palm_SFX014_round-end.mp3'], gain: 0.7 },
