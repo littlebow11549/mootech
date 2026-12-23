@@ -437,7 +437,7 @@ function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id
     // The first finger on an empty screen: whatever is still held lost its end, so it must not block this one.
     if (e.isPrimary) turner.cancel();
     // A second finger strikes at once while the first one turns the view.
-    if (turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) { mouse.centre(); el.setPointerCapture(e.pointerId); } else tapFire(e);
+    if (turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) { mouse.centre(); try { el.setPointerCapture(e.pointerId); } catch (err) { /* already lifted */ } } else tapFire(e);
   });
   // Mouse buttons come from mousedown: pointerdown is silent for a second button while the first is held.
   el.addEventListener('mousedown', e => { if (!live() || !mouse.hand) return; if (e.button === 0) { mouse.over(e); mouse.capture(); fire(); } else if (e.button === 2) mouse.grab(e); });
