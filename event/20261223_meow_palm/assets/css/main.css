@@ -107,6 +107,7 @@ button.mp-chip { cursor: pointer; }
 .mp-nav button { position: relative; isolation: isolate; transform-origin: 50% 100%; display: grid; align-content: center; justify-items: center; gap: 1px; min-width: 0; padding: 0 2px; border: 0; background: none; color: #eff5ff; text-shadow: 0 1px 3px #000; font-size: 14px; line-height: 1.2; cursor: pointer; }
 .mp-nav i { width: 30px; height: 29px; filter: drop-shadow(0 1px 1px #020209); } .mp-nav i.is-on, .mp-nav :is([aria-current], button:active) i:not(.is-on) { display: none; } .mp-nav :is([aria-current], button:active) i.is-on { display: block; }
 .mp-nav [aria-current], .mp-nav [aria-current] .mp-tile::after { background: radial-gradient(ellipse, #ff621943, transparent 70%); color: #ffe790; }
+.mp-nav button:first-child { transform-origin: 0 100%; } .mp-nav button:last-child { transform-origin: 100% 100%; }
 .mp-tile { display: none; position: absolute; z-index: -1; inset: -3px 0 0; overflow: hidden; box-shadow: 0 0 9px #000c; } .mp-tile > em { position: absolute; inset: 0 auto 0 calc(var(--at) * -100%); width: 500%; background: var(--ev-fill-nav); } .mp-tile::after { content: ""; position: absolute; inset: 0; }
 @media (hover: hover) and (pointer: fine) { .mp-nav button:hover .mp-tile { display: block; } }
 
