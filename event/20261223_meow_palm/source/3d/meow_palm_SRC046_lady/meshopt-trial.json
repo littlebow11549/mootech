@@ -1,0 +1,41 @@
+[
+  {
+    "label": "street",
+    "ready": true,
+    "skinned": 1,
+    "morphs": 1,
+    "where": [
+      {
+        "x": 0.31272279891058974,
+        "y": 0.3770066988570832,
+        "front": true
+      },
+      {
+        "x": 0.7369785153917827,
+        "y": 0.3320327724374943,
+        "front": true
+      }
+    ],
+    "render": {
+      "frame": 8,
+      "calls": 104,
+      "triangles": 780124,
+      "points": 0,
+      "lines": 0,
+      "geometries": 82,
+      "textures": 18
+    },
+    "loaded": [
+      [
+        200,
+        "rat.glb"
+      ],
+      [
+        200,
+        "lady.glb"
+      ]
+    ],
+    "errors": [],
+    "bad": []
+  }
+]

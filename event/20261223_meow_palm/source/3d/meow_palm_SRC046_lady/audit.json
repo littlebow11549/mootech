@@ -1,100 +1,90 @@
 {
   "lady": {
-    "sha256": "ab5cd4762da94a7f7488c70b532e19d481c5ec9eb272d2e2bc45b5cd9cc202a3",
-    "bytes": 3487892,
-    "triangles": 23758,
+    "approvedPreview": true,
+    "meshoptLosslessSHA256": "49514222a98894220ff4f095474fb61f58781cd159bfadc85371ee4d19dfb822",
+    "bytes": 6118380,
+    "uncompressedBytes": 11693276,
+    "triangles": 162005,
     "skins": 1,
-    "jointCount": 18,
-    "clipSeconds": {
+    "joints": 18,
+    "animations": {
       "Lady_Idle": 2.0,
       "Lady_Hit": 0.7083
     },
     "morphNames": [],
-    "positionBounds": {
+    "padNodes": 20,
+    "bounds": {
       "min": [
-        -0.4197980761528015,
-        0,
-        -0.41100001335144043
+        -0.41824230551719666,
+        -0.0038571180775761604,
+        -0.39143243432044983
       ],
       "max": [
-        0.4198417663574219,
-        2,
-        0.41100001335144043
-      ],
-      "size": [
-        0.83964,
-        2,
-        0.822
+        0.4207981824874878,
+        1.2000000476837158,
+        0.2115260362625122
       ]
     },
-    "images": [
+    "textures": [
       {
-        "name": "lady-nearest",
+        "name": "tripo_image_cce81bf1-b800-447c-89d3-d3404ceddebc_0",
         "size": [
-          1024,
-          1024
-        ],
-        "mime": "image/png"
+          2048,
+          2048
+        ]
       },
       {
-        "name": "lady-new-normal",
+        "name": "NormalGL_8d410c97-05c2-4ec8-a941-37c63d32f7f1",
         "size": [
-          1024,
-          1024
-        ],
-        "mime": "image/png"
+          2048,
+          2048
+        ]
       }
-    ],
-    "pawPadNodes": 20
+    ]
   },
   "rat": {
-    "sha256": "7961d5e8325a11b05dbe325c09e782c15674cea8fb0879bd0df1400d85741829",
-    "bytes": 838924,
-    "triangles": 2807,
+    "approvedPreview": true,
+    "meshoptLosslessSHA256": "b3e4eb5b1b514c12b5d8d019da4dafdc1f0228250531675f107773cbc2bbe936",
+    "bytes": 6302316,
+    "uncompressedBytes": 9674672,
+    "triangles": 120760,
     "skins": 0,
-    "jointCount": 0,
-    "clipSeconds": {},
+    "joints": 0,
+    "animations": {},
     "morphNames": [
       [
         "Blink",
         "Startled"
       ]
     ],
-    "positionBounds": {
+    "padNodes": 0,
+    "bounds": {
       "min": [
-        -0.18715377151966095,
-        2.188864645091826e-09,
-        -0.17526978254318237
+        -0.18617235124111176,
+        2.182101832559624e-09,
+        -0.17515477538108826
       ],
       "max": [
-        0.1860113888978958,
-        0.5,
-        0.08526977896690369
-      ],
-      "size": [
-        0.37317,
-        0.5,
-        0.26054
+        0.18601661920547485,
+        0.4999999701976776,
+        0.08464087545871735
       ]
     },
-    "images": [
+    "textures": [
       {
-        "name": "rat-nearest",
+        "name": "tripo_image_bb005cdc-951f-4e03-a6f6-7b3bc0b8162f_0",
         "size": [
-          512,
-          512
-        ],
-        "mime": "image/png"
+          1024,
+          1024
+        ]
       },
       {
-        "name": "rat-new-normal",
+        "name": "NormalGL_316f7b6b-10d0-4a57-a97e-ee53e442c6ca",
         "size": [
-          512,
-          512
-        ],
-        "mime": "image/png"
+          1024,
+          1024
+        ]
       }
-    ],
-    "pawPadNodes": 0
+    ]
   }
 }

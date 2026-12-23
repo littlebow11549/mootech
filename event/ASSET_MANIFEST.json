@@ -9755,15 +9755,15 @@
       "event": "20261223_meow_palm",
       "category": "3d",
       "path": "source/3d/meow_palm_SRC046_lady",
-      "purpose": "美女貓遊戲候選 GLB、真骨架肉球、可編輯工程、三場試接及製程",
-      "files": 13
+      "purpose": "R2 核定修復美女貓高品質 GLB、無台座真骨架肉球、原稿、實際試接",
+      "files": 16
     },
     {
       "event": "20261223_meow_palm",
       "category": "3d",
       "path": "source/3d/meow_palm_SRC047_mouse",
-      "purpose": "銀灰鼠遊戲候選 GLB、形變及骨架雙工程、透明結算小圖",
-      "files": 5
+      "purpose": "R2 核定修復銀灰鼠高品質 GLB、形變及骨架雙工程、透明結算圖",
+      "files": 6
     }
   ],
   "cleanup": {

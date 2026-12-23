@@ -1,12 +1,9 @@
-**R1 × 使用者退回，禁止接入正式版。** 22:26–22:28 使用者要求移除美女貓台座，並指出兩隻低面化後外觀品質不合格；保留完整 Tripo 原始模型及本次骨架/肉球/形變工程供 R2 改善，R1 GLB 不得使用。等待新一版美術品質確認。
+# SRC046 美女貓｜R2 修復美術核定（2026-12-23 22:42）
 
-# SRC046 美女貓｜遊戲候選 R1
+**R2 替換已退回 R1。** 使用者確認材質修復預覽「好些了。直接上吧」。保持原始 Tripo H3.5 毛髮／眼睛貼圖與 UV，降低正常貼圖強度及重複高光陰影；移除台座，直接站地面，四掌 20 顆粉肉球。18 joints，Lady_Idle 2.0s／Lady_Hit 0.7083s。原始 GLB SHA256 `68cafdcbfe13441847f095797e3dc1d5a4a55b26f6d23cb1a0bb7a24a8d0404f` 仍完整保存於私有交付庫。
 
-核定左款：白色長毛、琥珀眼、玫紅頸結。Tripo H3.5 原始 GLB 152602512 bytes、SHA256 `68cafdcbfe13441847f095797e3dc1d5a4a55b26f6d23cb1a0bb7a24a8d0404f`，原始位元已在私有交付庫保存（超過普通 Git 單檔限制）。
-
-- `lady.glb`：+Y up、+Z front、台座底面原點、高 2m、寬 .83964m，23758 tris、1024² PNG 色彩/法線，18 joints，真實權重骨架；四掌共 20 個貼合表面粉色肉球，跟隨手/腳骨。Lady_Idle 2.0s、Lady_Hit .7083s。
-- `lady-rig.blend`：可編輯 T-pose、兩段 NLA 動作及台座。GLB 由幾何優先低面化、UV 重建、高面投影重烘焙產出，無新 Tripo 耗點。
-- `audit.json` 兩隻規格、SHA256；`trial-audit.json` 與 `three-stages.jpg`：架構 d96c2c7 本地試接，390×844 三場固定配置，實際遊戲 GLB 200、skin、morph 均成功，無 console pageerror/HTTP error。不是正式站／實體手機驗收，未涵蓋整局隨機規則、音效。
-- `lady-review.jpg` T-pose、招手及肉球模型近照。可編輯工程是重製起點；同目錄 Python 腳本留作製程紀錄（原始及中間 GLB 路徑需對應本機）。
-
-Claude 可將 lady.glb 複製至正式 assets/3d/models 及設定 items.list[].glb，維持 20 分扣分、連擊等已核定規則；此提交未改 config 或 main。模型屬候選，須再由遊戲驗收，不宣稱成品已上線。
+- `lady.glb` 是已核定視覺之無損 meshopt 版本，162005 tris、2048² 原始貼圖、6.12 MB、約 1.2m 高／.839m 寬。每個壓縮 buffer 已做逐 byte 回解驗證。
+- `lady-rig.blend` 可編輯原稿，T-pose、現有 NLA、肉球，無台座；原始 Tripo Auto Rig 頁面伺服器錯誤且按鈕停用，因此保留已制作 Blender 骨架，不冒稱 Tripo 綁骨架。
+- 原版 390×844 CSS／DPR2 實際三場載入成功，另以壓縮版街場完成實際載入（skin、morph 成功，無 pageerror/HTTP error）。詳見 audit.json、trial-audit.json、meshopt-trial.json。移除台座後本機 config 試接 size=1.2,y=.6,wide=.70，扣分與權重不動。
+- **面數與貼圖大於先前 25k/1024² 手機預算**。修復優先於強行降面，原先測試版本視覺被退回。美術核定，不等同手機效能核定：完整對局、實體 Android/iPhone、遠近 LOD 必須由 Claude 測定；不可把已退回 R1 替代或擅自推 main。源檔和預覽已歸檔，正式接入由架構處理。
+- `lady-review.jpg` 為使用者核定的實際修復渲染，`three-stages.jpg` 實際三場測試畫面。R1 製程腳本僅歷史，R2 以 refine-R2.py／compress-R2.mjs 為準。
