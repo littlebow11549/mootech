@@ -10,3 +10,9 @@ mootech-asia 四個專案的備份，每個專案一個資料夾，保留完整 
 | Informatica-Administrator/ | mootech-asia/Informatica-Administrator | main |
 
 設計改動推上原 repo 後，同一批改動會同步到這裡對應的資料夾。
+
+## 網站發布
+
+`cms_system/event/` 的活動遊戲與 `cms_system/v2/site/` 商城頁會發布到 <https://littlebow11549.github.io/mootech/>，遊戲中心從這裡開啟遊戲。
+仍以 mootech-asia/cms_system 為準：改好後同步到這裡，推上 main 就自動發布，不要直接改這裡的遊戲檔。
+發布內容由 `.github/scripts/build-games.sh` 決定，不含原稿、文件與其他專案。
