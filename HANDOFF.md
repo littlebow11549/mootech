@@ -13,6 +13,25 @@
 ## 2026-12-23｜喵來神掌試接 07、08，主選單與紀錄
 
 ③⑤ Claude 在 `claude/meow-palm-architecture` 把第 08 批機台元件與練武場模型試接到主選單、投幣、選場，新增紀錄、收藏、玩法、設定頁，並重做文字樣式。玩法未動。試接美術只在本機 `?trial=08` 或 `07` 出現，待使用者確認；真實手機未測；不推 main、不發布。缺圖表與待決事項見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
+## 喵來神掌第 16 批｜三招與速度線
+
+[SRC019 有聲預覽與接線說明](event/20261223_meow_palm/docs/ART_16.md)。22–24 試接，喵光波由左後腿橫掃出刃。代用腳掌待換骨，未發布。
+
+## 喵來神掌第 15 批｜木箱、金箱、老鼠與打擊演出
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC018。見[三份模型、巨靈圖集來源、接線及有聲影片](event/20261223_meow_palm/docs/ART_15.md)。請連同 impact.js 套用，只在回合 hit 事件播放。維持原有架構，尚未發布。
+
+## 喵來神掌第 14 批｜三場精修
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC017。見[模型、材質接線與試看](event/20261223_meow_palm/docs/ART_14.md)。三場可走動及轉向。請連同 ambience.js 試接，正式架構與碰撞交由 Claude 整合。
+
+## 喵來神掌第 13 批｜紋章收藏與兌換
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC016。見[試接、回執與有聲錄影](event/20261223_meow_palm/docs/ART_13.md)。獎品與門檻為展示設定，正式端仍由 Claude 接線。
+
+## 喵來神掌第 12 批｜結算與抽寶
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC015，含 Blender 箱體、17 格輸出、四語試接與有聲影片。見[第 12 批](event/20261223_meow_palm/docs/ART_12.md)。抽寶為既有測試序列，未改正式遊戲。
 
 ## 喵來神掌第 11 批｜購幣商城
 

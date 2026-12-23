@@ -6,3 +6,5 @@
 - `meow_palm_SRC005_targets`：木箱、金箱、老鼠與碎裂原稿及模型。
 - `meow_palm_SRC010_fit`：練武場與老鼠座標試接副本、三視角及檢查結果。
 - `meow_palm_SRC011_arenas`：美式街頭與森林 3D 場景、生成原稿與走位試接截圖。
+
+既有原稿包沿用原編號。新增 [MP-01 喵喵 V7 候選原稿](meow_palm_SRC020_miao_mp01/README.md) 已歸檔；正式接入待 Claude 驗收，不直接引用 source。
