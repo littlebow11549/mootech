@@ -110,7 +110,7 @@ test('walking: every crate starts inside the stage, off the player and apart, th
   }
   assert.ok(seen > 2000 && behind > 0, `${seen} crates`);
 });
-const gym = cfg.trial['14'].walk.gym;
+const gym = cfg.stages.find(x => x.id === 'gym').walk;
 test('walking: the gym keeps its own edges, and neither player nor crate ends up in the equipment', () => {
   let seen = 0, reached = { x: 0, north: 0, south: 0 };
   for (let n = 1; n <= 60; n++) {
@@ -162,3 +162,11 @@ test('a ledger saved before rewards existed still opens', () => {
   const s = mem(), l = stocked(4, s), old = JSON.parse(s.getItem(cfg.storageKey)); delete old.claims; s.setItem(cfg.storageKey, JSON.stringify(old)); assert.deepEqual(createLedger(s, sets).state.claims, {}); assert.equal(createLedger(s, sets).claim('k', 'one').ok, true); assert.ok(l);
 });
 let stockId = 0;
+
+test('CMS orders: each id is taken once, odd amounts are dropped, the inbox is emptied', () => {
+  const box = {}, storage = { getItem: k => box[k] ?? null, setItem: (k, v) => { box[k] = v; } }, key = cfg.mall.coinOrders.orders, put = list => { box[key] = JSON.stringify(list); };
+  put([{ id: 'a', coins: 12 }, { id: 'a', coins: 12 }, { id: 'b', coins: 999 }, null, { coins: 1 }]);
+  const l = createLedger(storage, cfg); assert.equal(l.collect(), 12); assert.equal(l.state.coins, 12); assert.equal(box[key], '[]');
+  put([{ id: 'a', coins: 12 }, { id: 'c', coins: 1 }]); assert.equal(l.collect(), 1); assert.equal(l.state.coins, 13);
+  assert.equal(createLedger(storage, cfg).state.coins, 13); box[key] = 'broken'; assert.equal(l.collect(), 0);
+});

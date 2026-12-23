@@ -197,16 +197,23 @@ const zhOn = () => { try { return sessionStorage.getItem(ZH) === '1'; } catch (e
   const q = new URLSearchParams(location.search);
   if (q.get('from') === 'game-center') try { q.get('lang') === 'zh' ? sessionStorage.setItem(ZH, '1') : sessionStorage.removeItem(ZH); } catch (e) { /* default language */ }
 }
+// The language of the CMS page around the game, null when there is none. Its Chinese is the staff preview.
+function hosted() {
+  try {
+    if (parent === window) return null; const site = parent.V7I18N, l = String((site && site.current && site.current()) || parent.document.documentElement.lang || '').slice(0, 2).toLowerCase();
+    return l === 'zh' || PUBLIC.includes(l) ? l : null;
+  } catch (e) { return null; /* cross-origin host */ }
+}
 function initial() {
   const asked = new URLSearchParams(location.search).get('lang');
   if (PUBLIC.includes(asked)) return asked;
-  try { if (parent !== window) { const l = parent.document.documentElement.lang.slice(0, 2); if (PUBLIC.includes(l)) return l; } } catch (e) { /* cross-origin host */ }
+  const site = hosted(); if (site) return site;
   try { const l = localStorage.getItem(KEY); if (PUBLIC.includes(l)) return l; } catch (e) { /* default */ }
   return 'en';
 }
 let base = initial();
 // A host page that already speaks a public language decides it; the setting is offered only when the game stands alone.
-export const canChoose = () => { try { return parent === window || !PUBLIC.includes(parent.document.documentElement.lang.slice(0, 2)); } catch (e) { return true; } };
+export const canChoose = () => !hosted();
 export const locales = () => (zhOn() ? ['zh'] : []).concat(PUBLIC);
 export function setLocale(l) {
   if (l === getLocale() || !PUBLIC.includes(l)) return; base = l;
@@ -232,4 +239,5 @@ addEventListener('keydown', e => {
   try { zhOn() ? sessionStorage.removeItem(ZH) : sessionStorage.setItem(ZH, '1'); } catch (err) { return; }
   apply();
 });
-window.EventI18n = { getLocale, t };
+// The CMS page calls applyLocale after its own language changes; the game goes on without a reload.
+window.EventI18n = { getLocale, t, applyLocale() { const l = hosted(); if (l && l !== base) { base = l; apply(); } } };

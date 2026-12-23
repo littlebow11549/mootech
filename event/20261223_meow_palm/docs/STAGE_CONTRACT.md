@@ -130,11 +130,8 @@
 
 ## 試接未確認的美術
 
-`config.js` 的 `trial` 列出 `source/` 裡待確認的圖。只有在本機（127.0.0.1／localhost）且網址加 `?trial=15`～`07` 才會套上圖片和模型（`?trial=1` 等於 15；09 以後只寫多出的部分）；正式網頁不會要求這些檔。
-使用者確認後，把圖輸出到 `assets/images/`，填進 `art` 的 `file`，並從 `trial` 移除。
-第 08 批的拱形招牌與梯形面板需要另外調整文字位置，寫在 `main.css` 的 `[data-trial="08"]`；08 定案後改成基本樣式。
-
-文字樣式由程式用 `--ev-font-*`、`--ev-fill-sun`、`--ev-gold-rim`、`--ev-red-rim` 控制，字型見 [FONT_SOURCES.md](FONT_SOURCES.md)。
+`config.js` 的 `trial` 列出 `source/` 裡還沒確認的圖。只有在本機（127.0.0.1／localhost）且網址加 `?trial=編號` 才會套上；正式網頁不會要求這些檔。目前有 `09`（韓、泰字標與名稱）和 `13`（換獎示例）。
+確認後，把圖輸出到 `assets/images/`，填進 `art` 的 `file`，登錄到 `event/ASSET_MANIFEST.json`，並從 `trial` 移除。
 
 ## 可走動的場景
 

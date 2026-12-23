@@ -21,11 +21,12 @@ const calm = () => chosen == null ? device.matches : chosen === '1', showCalm = 
 showCalm(); device.addEventListener('change', showCalm);
 const batch = query.get('trial') === '1' ? cfg.trial.latest : query.get('trial');
 const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.trial.hosts.includes(location.hostname) ? batch : null; k; k = cfg.trial[k].with) chain.push(k);
-const trial = chain.length ? [...chain, cfg.trial.base].map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])], stages: { ...b.stages, ...a.stages }, walk: { ...b.walk, ...a.walk }, props: { ...b.props, ...a.props }, rewards: a.rewards || b.rewards })) : null;
-if (trial) { document.body.dataset.trial = batch === '07' ? '07' : '08'; if (trial.names) rename('title', trial.names); if (trial.rewards && !cfg.rewards.list.length) cfg.rewards = trial.rewards; for (const s of cfg.stages) { s.glb = s.glb || trial.stages[s.id] || null; s.walk = s.walk || trial.walk[s.id] || null; s.ambience = s.ambience || !!trial.ambience; } cfg.impact = cfg.impact || trial.impact || null; cfg.moves = cfg.moves || !!trial.moves; for (const k in trial.props) cfg.props[k] = cfg.props[k] || trial.props[k]; }
+const trial = chain.length ? chain.map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])] }), {}) : null;
+if (trial) { if (trial.names) rename('title', trial.names); if (trial.rewards && !cfg.rewards.list.length) cfg.rewards = trial.rewards; }
 
 const ledger = createLedger(store, cfg), sim = {};
 if (dev && query.has('coins')) ledger.resetForTest(Math.max(0, parseInt(query.get('coins'), 10) || 0));
+ledger.collect();
 const wallet = createSimWallet(ledger, cfg, sim), ask = createIntents(wallet, uid, cfg.wallet.timeoutMs);
 const art = createArt(cfg.art, getLocale, trial), turner = createTurner(cfg.drag, calm), walker = createWalker(cfg.walk), heard = [], audio = createAudio(cfg, store, { onPlay: dev ? e => { if (heard) heard.push({ at: clock, ...e }); } : null });
 
@@ -92,7 +93,17 @@ const menu = createMenu({
 let vaultFrom = 'coin';
 const vault = createVault({ cfg, wallet, ask, art, audio, calm, onBalance: balances, leave() { balances(); if (vaultFrom === 'draw') { show('draw'); drawView(); } else if (vaultFrom === 'select') toSelect(); else if (vaultFrom === 'shop') go('shop'); else toCoin(); } });
 function toVault(tier) { vaultFrom = screen === 'draw' || screen === 'select' ? screen : screen === 'menu' && menu.page === 'shop' ? 'shop' : 'coin'; show('vault'); vault.open(tier); }
-function go(name) { if (starting || inserting || menu.locked || vault.busy) return; if (name === 'collection') return toVault(); if (name === 'home') return toCoin(); if (name === 'select') return toSelect(); const from = screen; if (screen !== 'menu') show('menu'); menu.open(name, from === 'select' ? 'select' : from === 'coin' ? 'home' : undefined); }
+// Coins are sold by the shop of the site around the game, or by the v2 shop when the game stands alone. ?dev=1&shop=page opens the built-in page.
+const ownShop = cfg.wallet.shop === 'page' || (dev && query.get('shop') === 'page');
+function toShop() {
+  const url = new URL('../../v2/site/mall.html', location.href); let host = window;
+  try { const at = new URL(parent.location.href); if (parent !== window && at.origin === location.origin && /\/(?:v[\d.]+|archived-design-\d+)\/site(?:-mobile)?\/[^/]*$/.test(at.pathname)) { host = parent; url.pathname = new URL('mall.html', at).pathname; if (at.searchParams.has('skin')) url.searchParams.set('skin', at.searchParams.get('skin')); } } catch (e) { /* cross-origin host */ }
+  url.searchParams.set('event', 'meow_palm'); url.searchParams.set('lang', getLocale()); host.location.assign(url.href);
+}
+// Orders left by that shop, also from another tab or when the browser brings this page back.
+const collect = () => { if (ledger.collect()) { balances(); if (screen === 'coin') coinHint(); } };
+addEventListener('storage', e => { if (e.key === cfg.mall.coinOrders.orders) collect(); }); addEventListener('pageshow', collect);
+function go(name) { if (name === 'shop' && !ownShop && !(starting || inserting || vault.busy)) return toShop(); if (starting || inserting || menu.locked || vault.busy) return; if (name === 'collection') return toVault(); if (name === 'home') return toCoin(); if (name === 'select') return toSelect(); const from = screen; if (screen !== 'menu') show('menu'); menu.open(name, from === 'select' ? 'select' : from === 'coin' ? 'home' : undefined); }
 $('selectBack').addEventListener('click', () => go('home'));
 
 // --- coin: tap, or drag into the slot. Releasing anywhere else changes nothing.

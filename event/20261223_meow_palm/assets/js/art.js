@@ -15,10 +15,9 @@ export function createArt(slots, locale, trial = null) {
   const sheet = document.head.appendChild(document.createElement('style')), cache = {}, failed = [], groups = new Set(); let turn = 0, shown = new Map();
   const load = src => cache[src] || (cache[src] = new Promise(done => { const i = new Image(); i.onload = () => done(i); i.onerror = () => { failed.push(src); console.warn('Meow Palm: picture failed, using the stand-in', src); done(null); }; i.src = src; }));
   const tryout = (name, lang) => {
-    if (!trial) return null; if (name === 'title') return trial.title[lang] || trial.title.other;
-    const g = trial.from.find(x => x.slots.includes(name)); return g ? `${g.dir}${g.name || name.replace(g.cut || '', '')}.${g.type}` : null;
+    if (!trial) return null; const g = trial.from.find(x => x.slots.includes(name)); return g ? `${g.dir}${g.name || name.replace(g.cut || '', '')}.${g.type}` : null;
   };
-  const source = (name, s, lang) => s.file && (typeof s.file === 'string' ? s.file : s.file[lang]) || tryout(name, lang);
+  const source = (name, s, lang) => name === 'title' && trial && trial.title && trial.title[lang] || s.file && (typeof s.file === 'string' ? s.file : s.file[lang]) || tryout(name, lang);
   async function refresh() {
     const mine = ++turn, lang = locale(), ready = new Map();
     const rules = await Promise.all(Object.entries(slots).filter(([, s]) => !s.frames && (!s.group || groups.has(s.group))).map(async ([name, s]) => { const src = source(name, s, lang), img = src && await load(src); if (!img) return ''; ready.set(name, img); return rule(name, s, img); }));
@@ -28,11 +27,11 @@ export function createArt(slots, locale, trial = null) {
   return {
     refresh, failed, has: name => shown.has(name),
     want(group) { if (groups.has(group)) return Promise.resolve(); groups.add(group); return refresh(); },
-    // For canvases: the decoded picture of a slot, or every frame of a sequence ({n} in its name is 00, 01, ...). null when any of it is missing.
+    // For canvases: the decoded picture of a slot, or every frame of a sequence, listed in `file`. null when any of it is missing.
     async picture(name) { const src = source(name, slots[name], locale()); return src ? decoded(await load(src)) : null; },
     async frames(name) {
-      const s = slots[name], src = source(name, s, locale()); if (!src) return null;
-      const all = await Promise.all(Array.from({ length: s.frames }, async (_, i) => decoded(await load(src.replace('{n}', String(i).padStart(2, '0')))))); return all.every(Boolean) ? all : null;
+      const list = slots[name].file; if (!list) return null;
+      const all = await Promise.all(list.map(async src => decoded(await load(src)))); return all.every(Boolean) ? all : null;
     }
   };
 }

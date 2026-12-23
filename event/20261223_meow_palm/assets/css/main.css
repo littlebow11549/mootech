@@ -303,10 +303,10 @@ body .mp-soundslot #btnSound { width: 44px; height: 44px; flex-basis: 44px; curs
 .mp-gate [hidden] { display: none; }
 .is-calm .mp-hexcount { animation: none; } .is-calm .mp-hexbar i { transition: none; }
 
-/* --- batch 08 cabinet: arched sign, slanted deck and a button face that sits above its base */
-[data-trial="08"] .mp-marquee h2 { padding-top: 14px; }
-[data-trial="08"] .mp-deck { padding-top: 16px; } [data-trial="08"] .mp-deck .mp-notice { width: 78%; }
-[data-trial="08"] .mp-slot span { translate: 0 3px; font-size: 20px; }
-[data-trial="08"] .mp-start { padding-bottom: 24px; } [data-trial="08"] .mp-start b { font-size: 32px; } [data-trial="08"] .mp-start small { font-size: 15px; }
-@media (max-height: 800px) { [data-trial="08"] .mp-start { padding-bottom: 18px; } [data-trial="08"] .mp-start b { font-size: 24px; } }
-@media (max-height: 740px) { [data-trial="08"] .mp-marquee h2 { padding-top: 8px; font-size: 23px; } [data-trial="08"] .mp-deck { padding-top: 10px; } [data-trial="08"] .mp-start { padding-bottom: 22px; } [data-trial="08"] .mp-start b { font-size: 18px; line-height: 1; } [data-trial="08"] .mp-start small { font-size: 12px; } }
+/* --- cabinet pictures: arched sign, slanted deck and a button face that sits above its base */
+.mp-marquee h2 { padding-top: 14px; }
+.mp-deck { padding-top: 16px; } .mp-deck .mp-notice { width: 78%; }
+.mp-slot span { translate: 0 3px; font-size: 20px; }
+.mp-start { padding-bottom: 24px; } .mp-start b { font-size: 32px; } .mp-start small { font-size: 15px; }
+@media (max-height: 800px) { .mp-start { padding-bottom: 18px; } .mp-start b { font-size: 24px; } }
+@media (max-height: 740px) { .mp-marquee h2 { padding-top: 8px; font-size: 23px; } .mp-deck { padding-top: 10px; } .mp-start { padding-bottom: 22px; } .mp-start b { font-size: 18px; line-height: 1; } .mp-start small { font-size: 12px; } }

@@ -4,7 +4,7 @@
 
 
 更新：2026-12-23。分支 `claude/meow-palm-architecture`，repo `mootech-asia/cms_system`，資料夾 `event/20261223_meow_palm/`。
-**不發布、不推 main、不接真實金流。** 使用者說 OK、製作完成後，才一次備份到 `littlebow11549/mootech`。
+**使用者 2026-12-23 同意上線：第 08～16 批美術設為正式，九個前台接好後推 main。不接真實金流。** 使用者說 OK、製作完成後，才一次備份到 `littlebow11549/mootech`。
 
 ## 使用者需求
 
@@ -53,7 +53,7 @@
 
 執行：在 repo 根目錄 `python3 -m http.server 8931`，開 `/event/20261223_meow_palm/`。加 `?dev=1&coins=5` 有測試控制 `window.MeowPalm`。
 測試：`node --test tools/event-meow-palm/state.test.mjs`；`OUT=/tmp/shots node tools/event-meow-palm/flow.cjs`；`OUT=/tmp/shots node tools/event-meow-palm/gestures.cjs`（後兩個要先開伺服器）。
-裝置測試：`node tools/event-meow-palm/devices.cjs http://127.0.0.1:8931 <輸出> <layout 360x640|embed|life|models|motion|touch|speed|menu|shop|gate|prize|walk|impact>`；前面加 `TRIAL=15`（`walk`、`impact` 一定要加） 會套試接美術。
+裝置測試：`node tools/event-meow-palm/devices.cjs http://127.0.0.1:8931 <輸出> <layout 360x640|embed|life|models|motion|touch|speed|menu|shop|gate|prize|walk|impact>`；`prize` 前面要加 `TRIAL=13`。
 對位素材：`node tools/event-meow-palm/capture.cjs http://127.0.0.1:8931 <輸出> [stills|street|gym|forest]`。
 
 ## 2026-12-23 第二輪：原「還沒做」第 1～3 項
@@ -189,19 +189,28 @@
 
 第 16 批（SRC019 三招、16b 近身普攻與密集補箱）與 MP-01 V7（SRC020、021）已併入原稿，**還沒接進遊戲**。16b 會改玩法：普攻限 3.2 公尺、箱子 7～12 個、木箱 10／金箱 20 MP，要使用者決定。
 
+## 2026-12-23 第八輪：美術設為正式、接第 16 批三招、接 CMS
+
+- **正式美術**：第 08～16 批實際用到的檔案輸出到 `assets/images|3d|effects`，填進 `config.js`。圖片沿用原稿；PNG 轉成無損 WebP。三個場景、箱子、老鼠合併完全相同的重複頂點（造型、UV、面數、節點名稱不變），雙掌用原檔。
+- **換檔**：Codex 交新的場景時，覆蓋 `assets/3d/models/` 的同名檔，更新 `event/ASSET_MANIFEST.json` 的大小與 sha256，再跑 `python3 scripts/event-assets.py catalog` 與 `check`。
+- **三招**：SRC019 的掌波、橫掃踢腿弧光、亂打已接（`moves.js`）。命中與計分仍由 `state.js` 決定。
+- **沒有設為正式**：韓文、泰文字標與譯名（未校對，正式用英文字標；`?trial=09` 可看）、換獎示例拳套與腰帶（`?trial=13`）、16b 玩法、MP-01 V7 角色。
+- **CMS**：九個前台各有 `meow-palm.html`，活動選單排在最前；六個 Studio 的頁面清單與 v4 活動卡同步。換語系時遊戲不重新載入。
+- **商城**：遊戲內「＋」開所在那一版 CMS 的 `mall.html?event=meow_palm`；單獨開啟時用 v2。`event/shared/mall-products.js` 把訂單（唯一編號＋枚數）放進 `localStorage` 的 `meow-palm:orders`，帳本 `collect()` 逐筆入帳、同一編號只入一次。CMS 商城是展示用，不扣款，沿用波特的每日試用上限與卡片價格。遊戲內建商城頁保留給測試：`?dev=1&shop=page`。
+- **一併修正**：v2 手機版活動頁的客服側欄改為預設收起（會蓋住 CREDIT）；v3、v3 手機、archived-design-03 的波特、聖誕、甜點三頁選單同時亮兩三項，改為只亮當頁。
+
 ## 還沒做／還沒驗
 
 1. 真實手機與手指操作、手機 GPU 幀率、手機喇叭的實際聽感。音效只量過波形與時間，沒有人耳聽過。
 2. 核定圖這一輪沒有收到附件，畫面未與核定圖比對。
 3. 韓文、泰文未經母語審校。
-4. 尚未接 CMS：各版活動選單、活動頁 iframe、遊戲中心零幣返回，待使用者同意發布時再做。
-5. 正式美術未確認：缺件以第五輪的表為準。正式網頁目前仍是替代樣式。
-6. 玩法改版未動工：三個場景自由走動已試接。還沒做：目標出現在背後、喵光波橫掃弧形光刃（SRC019 已交）、16b 的近身普攻與補箱節奏。
-7. 伺服器帳務與紀錄、真實商城都未接；抽寶、兌換、換獎目前是本機模擬帳本。
+4. 遊戲中心（littlebow11549/games）還沒有入口；遊戲這邊已支援 `?from=game-center`。
+5. 美術缺件以第五、六輪的表為準，另缺 CMS 商城方案圖（目前由 SRC014 裁切）與踢腿正式腳模。
+6. 目標還不會出現在背後；V7 角色接口未做。
+7. 伺服器帳務與紀錄、真實扣款都未接；抽寶、兌換、換獎目前是本機模擬帳本。
 
 ## 待使用者決定
 
-- 試接的 08～15 批美術、自由走動，以及這一輪的字型是否設為正式。
 - 英韓泰標題：遊戲現用 Meow Fu Master，第 06 批草案另有別的英文名。
 - 商城價格、抽獎機率、累積換獎的獎品、門檻與每人上限。
 - 要不要採用 16b 的玩法數值。

@@ -2,5 +2,5 @@
 
 完整編號、用途、尺寸與程式引用見 [素材製作清單](../../docs/ASSETS.md)。
 
-
-目前不適用；不放佔位圖、靜音音檔或空模型。新增需求先登記 ASSET_MANIFEST.json，再製作交付檔。
+- `VFX001` — `meow_palm_VFX001_hit-star.webp`：命中星爆，橫排 9 格；2448×272。
+- `VFX002` — `meow_palm_VFX002_center-arc.webp`：命中電弧，橫排 9 格；3456×290。

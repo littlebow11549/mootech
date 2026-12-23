@@ -23,6 +23,17 @@ export function createLedger(storage, cfg, now = () => Date.now()) {
       const before = s.coins; s.coins += pack.coins;
       return { ok: true, ...write('buy', id, { pack: packId, before, after: s.coins }) };
     },
+    // Takes the orders the CMS shop left in its inbox, each one once, and returns how many coins came in.
+    collect() {
+      const { orders: key, amounts } = cfg.mall.coinOrders; let list, got = 0;
+      try { list = JSON.parse(storage.getItem(key)); } catch (e) { list = null; }
+      if (!Array.isArray(list) || !list.length) return 0;
+      for (const o of list) {
+        if (!o || typeof o.id !== 'string' || !amounts.includes(o.coins) || find('buy', o.id)) continue;
+        const before = s.coins; s.coins += o.coins; got += o.coins; write('buy', o.id, { pack: 'cms', before, after: s.coins });
+      }
+      storage.setItem(key, '[]'); return got;
+    },
     insertCoin(id) {
       const done = find('coin', id); if (done) return { ok: true, replay: true, ...done };
       if (s.coins < 1) return { ok: false, reason: 'no-coin' };

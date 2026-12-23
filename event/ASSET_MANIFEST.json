@@ -6748,6 +6748,1132 @@
       "slots": [
         "sounds.empty.files.0"
       ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG001",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG001_keyart.webp",
+      "purpose": "主視覺喵喵",
+      "bytes": 242734,
+      "sha256": "2d0bfa454c738638cdf17f95ddbf234a70978e61f5639b2b669186603b10aaf1",
+      "width": 780,
+      "height": 792,
+      "transparency": "不透明",
+      "slots": [
+        "art.keyart.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG002",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG002_marquee.webp",
+      "purpose": "拱形招牌",
+      "bytes": 90804,
+      "sha256": "ae5ef292ff805e544c437203805d8f4c83c49ee6cfacc554919e17d6c773d691",
+      "width": 780,
+      "height": 286,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.marquee.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG003",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG003_deck.webp",
+      "purpose": "底部操作台（投幣、選場、紀錄、結算共用）",
+      "bytes": 122740,
+      "sha256": "9c39fbf953518fb5ddfbe6a150823e69c652357a2be50648ac53138b485fb1c4",
+      "width": 780,
+      "height": 476,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.deck.file",
+        "art.records-deck.file",
+        "art.tray.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG004",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG004_vault-shelf.webp",
+      "purpose": "紋章收藏櫃",
+      "bytes": 163832,
+      "sha256": "83bba3fd19d7844013080934be87ddce21b393fc0882fca98ce8ccf39ebdfe32",
+      "width": 1200,
+      "height": 600,
+      "transparency": "不透明",
+      "slots": [
+        "art.vault-shelf.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG005",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG005_arena.webp",
+      "purpose": "結算、抽寶、兌換背景",
+      "bytes": 172346,
+      "sha256": "90c82a37717d1593621626519f864f046205467cbb3589dcc38787b65f99c22e",
+      "width": 960,
+      "height": 1357,
+      "transparency": "不透明",
+      "slots": [
+        "art.result-stage.file",
+        "art.draw-stage.file",
+        "art.vault-stage.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG006",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG006_count-wood.webp",
+      "purpose": "結算木箱小圖",
+      "bytes": 13896,
+      "sha256": "08697e7a8ed93c663228cb92c0de9bbf1529d336a344bbee2196bd5c8e4a047e",
+      "width": 260,
+      "height": 260,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.count-wood.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG007",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG007_count-gold.webp",
+      "purpose": "結算金箱小圖",
+      "bytes": 11572,
+      "sha256": "8a2df35496a147d21f2fcf94a2d8214f21097bd1b0e669947451d31f532d1fbe",
+      "width": 260,
+      "height": 260,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.count-gold.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG008",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG008_count-rat.webp",
+      "purpose": "結算老鼠小圖",
+      "bytes": 6412,
+      "sha256": "7ecc96cd9a3d4f3189ab3e4990274e4eeb8e0b1217b3af75d301688ed92ee71d",
+      "width": 260,
+      "height": 260,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.count-rat.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG009",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG009_banner.webp",
+      "purpose": "結算與紀錄橫幅",
+      "bytes": 68518,
+      "sha256": "af59ff087eb3aef72e6aa89e963623be5f1511af5f558222cba8b0e20ddeae4f",
+      "width": 1200,
+      "height": 400,
+      "transparency": "不透明",
+      "slots": [
+        "art.records-hero.file",
+        "art.result-hero.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG010",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG010_shop-hero.webp",
+      "purpose": "商城橫幅",
+      "bytes": 92616,
+      "sha256": "337cbb19558513817355e95214e8a2fd37ce62d96794b652914385276becc2be",
+      "width": 1200,
+      "height": 400,
+      "transparency": "不透明",
+      "slots": [
+        "art.shop-hero.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG011",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG011_pack-p1.webp",
+      "purpose": "1 枚方案圖",
+      "bytes": 21510,
+      "sha256": "e13bba0d1d4fc97b93d34cdcea3be0d4e140db19ea4c1fea326e85fc02404932",
+      "width": 384,
+      "height": 384,
+      "transparency": "不透明",
+      "slots": [
+        "art.pack-p1.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG012",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG012_pack-p5.webp",
+      "purpose": "5 枚方案圖",
+      "bytes": 25692,
+      "sha256": "0dafe9ad457bf9176380462bd4f9d64c56af8f11a3206ba7b8bf89ca3b7fffb7",
+      "width": 384,
+      "height": 384,
+      "transparency": "不透明",
+      "slots": [
+        "art.pack-p5.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG013",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG013_pack-p12.webp",
+      "purpose": "12 枚方案圖",
+      "bytes": 28480,
+      "sha256": "fd4367e03c6818b36f7762198267485b4a1f3a1050fd61da91a679afbf7aa653",
+      "width": 384,
+      "height": 384,
+      "transparency": "不透明",
+      "slots": [
+        "art.pack-p12.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG014",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG014_coin.webp",
+      "purpose": "遊戲幣",
+      "bytes": 11928,
+      "sha256": "b700a60f603feb8fcdb1ac5f1f6d6b494266e375f1c291ca705de2cb536354fd",
+      "width": 152,
+      "height": 152,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.coin.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG015",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG015_coin-slot.webp",
+      "purpose": "投幣口",
+      "bytes": 42878,
+      "sha256": "118beb3177900d090116357d57aa77bf7d68f78d99518eb703f11a5d7cb1a724",
+      "width": 600,
+      "height": 224,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.coin-slot.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG016",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG016_start.webp",
+      "purpose": "START 鈕底",
+      "bytes": 37610,
+      "sha256": "1d559d9bd820ca4620e0577f918b3be671db59ddb8e5af80d9e5ae3bb302aaf8",
+      "width": 344,
+      "height": 344,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.start.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG017",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG017_stage-frame.webp",
+      "purpose": "選場大卡外框",
+      "bytes": 74652,
+      "sha256": "f88bd466975dfb6af6533bc3715ec6d5afe9bdecbf3603a03f2a24c6ba6fc9a1",
+      "width": 692,
+      "height": 498,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.stage-frame.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG018",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG018_arrow-l.webp",
+      "purpose": "左箭頭",
+      "bytes": 5306,
+      "sha256": "3ea70b4f573e3bad977c3bb29fe9d4c58cc18b3b19fa1d4453c3726f1039c660",
+      "width": 88,
+      "height": 128,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.arrow-l.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG019",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG019_arrow-r.webp",
+      "purpose": "右箭頭",
+      "bytes": 5402,
+      "sha256": "b426d3193b9e0e76fd14c66b03600d0c4c5d54a624018591434facfedca14237",
+      "width": 88,
+      "height": 128,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.arrow-r.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG020",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG020_portrait.webp",
+      "purpose": "喵喵頭像",
+      "bytes": 5054,
+      "sha256": "e931b9314540ad99d1adc7a15066fae3bd21f7695d28edc79016a656ce9b527c",
+      "width": 92,
+      "height": 92,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.portrait.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG021",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG021_skill-wave.webp",
+      "purpose": "喵掌波圖示",
+      "bytes": 11064,
+      "sha256": "862f4197d1d9bcc3fc1241a8a5e5efdd682705e86a5b1555c272b16bead7943e",
+      "width": 152,
+      "height": 152,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.skill-wave.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG022",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG022_skill-beam.webp",
+      "purpose": "喵光波圖示",
+      "bytes": 11062,
+      "sha256": "1cb9727220e9109a27f89db80df7f6a7e1d594b4ab38f9c3f967569ca1d03fca",
+      "width": 152,
+      "height": 152,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.skill-beam.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG023",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG023_skill-flurry.webp",
+      "purpose": "喵亂打圖示",
+      "bytes": 10652,
+      "sha256": "592d8725a7633a679f769bab68469e622254ad7098e90d729aa6d2935f6b2f05",
+      "width": 152,
+      "height": 152,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.skill-flurry.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG024",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG024_badge-bronze.webp",
+      "purpose": "銅喵紋章",
+      "bytes": 23766,
+      "sha256": "9701e63357d69fc3ae444c406ef7e9c75a051e501cb50a1b9849d35aa50368b8",
+      "width": 232,
+      "height": 232,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.badge-bronze.file",
+        "mall.defaultContent.prizes.2.icon"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG025",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG025_badge-silver.webp",
+      "purpose": "銀喵紋章",
+      "bytes": 25610,
+      "sha256": "c7f9a7aec741a5fcfe94db4f1c392449db86cc8e5fc7a78c353c864b128ddcfa",
+      "width": 232,
+      "height": 232,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.badge-silver.file",
+        "mall.defaultContent.prizes.1.icon"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG026",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG026_badge-gold.webp",
+      "purpose": "金喵紋章",
+      "bytes": 28708,
+      "sha256": "cabb475751a30c51bdf00de88fd1f53453fc11476115a60c227d5f23e05cbb68",
+      "width": 232,
+      "height": 232,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.badge-gold.file",
+        "mall.defaultContent.prizes.0.icon"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG027",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG027_prize-closed.webp",
+      "purpose": "未開寶箱（靜態）",
+      "bytes": 24028,
+      "sha256": "8810e3c92112ff1da79f2662b0ffcabc9e2756b91103a5263d0adf15fceb0418",
+      "width": 232,
+      "height": 232,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.prize-closed.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG028",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG028_prize-empty.webp",
+      "purpose": "空寶箱（靜態）",
+      "bytes": 20556,
+      "sha256": "0153c67853d8b517ceac4361876c1bd39ae0278af837197910753b70d28a11fe",
+      "width": 232,
+      "height": 232,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.prize-empty.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG029",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG029_card-street.webp",
+      "purpose": "美式街頭場景圖",
+      "bytes": 142420,
+      "sha256": "6c3e2c5f39950bf476641434b3af4b7bc4b057dd89144ddd8f8b857239a8e563",
+      "width": 680,
+      "height": 440,
+      "transparency": "不透明",
+      "slots": [
+        "art.card-street.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG030",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG030_card-gym.webp",
+      "purpose": "練武場場景圖",
+      "bytes": 104504,
+      "sha256": "8c569d2fa35bc80f72969eeb9a9798ef7d24d52085eae342ecae434597afc7ca",
+      "width": 680,
+      "height": 440,
+      "transparency": "不透明",
+      "slots": [
+        "art.card-gym.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG031",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG031_card-forest.webp",
+      "purpose": "森林場景圖",
+      "bytes": 161438,
+      "sha256": "5ef6524a3c9352c9703579d87a40e4cb8bca0837aa7e2f49aafd44530281cd5e",
+      "width": 680,
+      "height": 440,
+      "transparency": "不透明",
+      "slots": [
+        "art.card-forest.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG032",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG032_sound-on.webp",
+      "purpose": "音效開",
+      "bytes": 10890,
+      "sha256": "fed33555c35dda6f86e8ba72b8843b7f3ed4acc2c9699cfe5d7ece330c325910",
+      "width": 144,
+      "height": 144,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.sound-on.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG033",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG033_sound-off.webp",
+      "purpose": "音效關",
+      "bytes": 10720,
+      "sha256": "9467fb43d14005e6679a628f16fdbbae554e2a00b5d3c6e018663c5b94954724",
+      "width": 144,
+      "height": 144,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.sound-off.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG034",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG034_chip.webp",
+      "purpose": "餘額底板",
+      "bytes": 2972,
+      "sha256": "78e00594c387491192d80bcf5839abd0de75e7801dd2e6d6c0e47b411eb55d33",
+      "width": 236,
+      "height": 88,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chip.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG035",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG035_nameplate.webp",
+      "purpose": "場景名牌",
+      "bytes": 2790,
+      "sha256": "1f12d62db0a19b00d2aee311dee8bbfe98387ffb780628de06421e28ba5b8d3c",
+      "width": 388,
+      "height": 80,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.nameplate.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG036",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG036_hud-top.webp",
+      "purpose": "局內頂列",
+      "bytes": 3978,
+      "sha256": "bfac28ce8aca8947a33c80c49242494a40dbe6c5db61ca385ddee13f6fc5886b",
+      "width": 748,
+      "height": 116,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.hud-top.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG037",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG037_hud-bottom.webp",
+      "purpose": "局內底部面板",
+      "bytes": 11434,
+      "sha256": "843915db0c795ddbcfff06b14e3edec87262b9debc805cc8184ba3b9f09e3598",
+      "width": 780,
+      "height": 312,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.hud-bottom.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG038",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG038_time.webp",
+      "purpose": "時間底板",
+      "bytes": 3196,
+      "sha256": "caeeb8967fb49e2707239fd893177aade3e0140828b5113df2d2cf1e15ac53d1",
+      "width": 208,
+      "height": 88,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.time.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG039",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG039_pause.webp",
+      "purpose": "暫停鈕",
+      "bytes": 3238,
+      "sha256": "b526b8ef4876536ea11c642926ed7cbd20f8ec9bbf7ce2fc8dada26a199a4283",
+      "width": 88,
+      "height": 88,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.pause.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG040",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG040_panel.webp",
+      "purpose": "彈窗底",
+      "bytes": 16866,
+      "sha256": "1af3e52725458a661eb646e13e19d259571298d73676125d106bf3f6e22f652c",
+      "width": 700,
+      "height": 840,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.panel.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG041",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG041_button.webp",
+      "purpose": "主按鈕底",
+      "bytes": 4170,
+      "sha256": "77ef80b639224af1bbb9d0a14883296a6c4c5235d79fda3d74a5a1b9565d3eeb",
+      "width": 620,
+      "height": 104,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.button.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG042",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG042_button-quiet.webp",
+      "purpose": "次按鈕底",
+      "bytes": 4206,
+      "sha256": "f07be96008a453310161ab9d9d9efa410246e2f635475668881cc85bf2276a72",
+      "width": 620,
+      "height": 104,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.button-quiet.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG043",
+      "category": "images",
+      "path": "assets/images/title/meow_palm_IMG043_title-en.webp",
+      "purpose": "en 遊戲字標（含肉球與底部刀光）",
+      "bytes": 107270,
+      "sha256": "ddf5360281eaf96551836ea6760b18bf26ad682a0a15ec03497145ff6868409a",
+      "width": 834,
+      "height": 360,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.title.file.en",
+        "art.title.file.ko",
+        "art.title.file.th"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG046",
+      "category": "images",
+      "path": "assets/images/title/meow_palm_IMG046_title-zh.webp",
+      "purpose": "zh 遊戲字標（含肉球與底部刀光）",
+      "bytes": 104454,
+      "sha256": "7a7a026d55effc44778c94a7ba5a84611e604084ce7f0db56516a76d88a5b794",
+      "width": 834,
+      "height": 360,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.title.file.zh"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG047",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG047_chest-00.webp",
+      "purpose": "開箱序列第 0 格（共 17 格，0 關、16 全開）",
+      "bytes": 40554,
+      "sha256": "4c6e00f6b6f20fc08ea5e9ea3eaf9b2a82518a0b5aeb67c17823259b1b4cf615",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG048",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG048_chest-01.webp",
+      "purpose": "開箱序列第 1 格（共 17 格，0 關、16 全開）",
+      "bytes": 42706,
+      "sha256": "4b85772a0a210379307a403bfa994bd96fe1b37b308b794b04ddacb81654a23d",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.1"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG049",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG049_chest-02.webp",
+      "purpose": "開箱序列第 2 格（共 17 格，0 關、16 全開）",
+      "bytes": 44792,
+      "sha256": "e1570f824513b0bb23505eac6ba82416638832f87aad10e85d8c578b128af41d",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.2"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG050",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG050_chest-03.webp",
+      "purpose": "開箱序列第 3 格（共 17 格，0 關、16 全開）",
+      "bytes": 47746,
+      "sha256": "5e8feaa246a646e865b0d385ad0b6ac7d2986301951e2fc052ed93d0385a3957",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.3"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG051",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG051_chest-04.webp",
+      "purpose": "開箱序列第 4 格（共 17 格，0 關、16 全開）",
+      "bytes": 50244,
+      "sha256": "e6d41756c1dcd232d2379f72b02be678882c181c4c6eda5c87f0c9f8b53c2b5b",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.4"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG052",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG052_chest-05.webp",
+      "purpose": "開箱序列第 5 格（共 17 格，0 關、16 全開）",
+      "bytes": 52152,
+      "sha256": "2c415a1696f4129f261cbcadfbdc4c8053e0e7b30ae857528112c2c213401e4d",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.5"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG053",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG053_chest-06.webp",
+      "purpose": "開箱序列第 6 格（共 17 格，0 關、16 全開）",
+      "bytes": 54450,
+      "sha256": "f99113a0635e690149d830541ff30ad02dcab83211ed183b0aa209ed759fd339",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.6"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG054",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG054_chest-07.webp",
+      "purpose": "開箱序列第 7 格（共 17 格，0 關、16 全開）",
+      "bytes": 55666,
+      "sha256": "e4e44f341e8e2bb9f9627c659342ba5d30b69062b5c5280b892bd62fca09fea9",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.7"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG055",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG055_chest-08.webp",
+      "purpose": "開箱序列第 8 格（共 17 格，0 關、16 全開）",
+      "bytes": 57236,
+      "sha256": "e7950399657013669a6088d5c2627d90e6430d70d56297a7f3d4c388433e19a0",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.8"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG056",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG056_chest-09.webp",
+      "purpose": "開箱序列第 9 格（共 17 格，0 關、16 全開）",
+      "bytes": 58384,
+      "sha256": "c2179d7195aba1bd1423d522d643b8915096a0625a13f13941183926ce963fac",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.9"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG057",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG057_chest-10.webp",
+      "purpose": "開箱序列第 10 格（共 17 格，0 關、16 全開）",
+      "bytes": 60670,
+      "sha256": "135671c0506c86409674c58c6ad9d97ceb5df2e50d153daefc3f16d9c8e4e48c",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.10"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG058",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG058_chest-11.webp",
+      "purpose": "開箱序列第 11 格（共 17 格，0 關、16 全開）",
+      "bytes": 61486,
+      "sha256": "b05b6b9d1609b2cff274c32cca398e244c886a563fbcae216f75c758feaab2ca",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.11"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG059",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG059_chest-12.webp",
+      "purpose": "開箱序列第 12 格（共 17 格，0 關、16 全開）",
+      "bytes": 61528,
+      "sha256": "b8214e49b8b6307a829e75dd8efc8b0f5182434f0c9f1e2501b98144456e727d",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.12"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG060",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG060_chest-13.webp",
+      "purpose": "開箱序列第 13 格（共 17 格，0 關、16 全開）",
+      "bytes": 61528,
+      "sha256": "8c6f13aa4102434445c8eac5c18e36c9728d35c52de3fb5357c7099235a462bb",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.13"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG061",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG061_chest-14.webp",
+      "purpose": "開箱序列第 14 格（共 17 格，0 關、16 全開）",
+      "bytes": 61560,
+      "sha256": "10c7e7160de2bf7230ce370bcc75d5fec72a46b6e24e2e992753dce3ef2f38b9",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.14"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG062",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG062_chest-15.webp",
+      "purpose": "開箱序列第 15 格（共 17 格，0 關、16 全開）",
+      "bytes": 61436,
+      "sha256": "4544963e2a330073553d30cf2b8ada72c2c33036f2e2e471b8dc742d032574cd",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.15"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG063",
+      "category": "images",
+      "path": "assets/images/chest/meow_palm_IMG063_chest-16.webp",
+      "purpose": "開箱序列第 16 格（共 17 格，0 關、16 全開）",
+      "bytes": 61504,
+      "sha256": "173d0be9f035ebacd82a9e116b07dd834fdcd14857f1189910e7448da221b62f",
+      "width": 480,
+      "height": 480,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.chest.file.16"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG064",
+      "category": "images",
+      "path": "assets/images/mall/meow_palm_IMG064_mall-single.webp",
+      "purpose": "CMS 商城方案 1 枚（p1 左右延伸底色）",
+      "bytes": 22884,
+      "sha256": "cd6e41b17f9ea87524da5bc8d7433520fbcc2dfa5e072d8234a27d3da77e56b7",
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明",
+      "slots": [
+        "mall.mallProducts.single"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG065",
+      "category": "images",
+      "path": "assets/images/mall/meow_palm_IMG065_mall-ten.webp",
+      "purpose": "CMS 商城方案 12 枚（p5 左右延伸底色）",
+      "bytes": 27888,
+      "sha256": "f901bd554b05cd4e34cff14f16f4223a426951cc814329dccc79ffc103f8368e",
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明",
+      "slots": [
+        "mall.mallProducts.ten"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG066",
+      "category": "images",
+      "path": "assets/images/mall/meow_palm_IMG066_mall-value.webp",
+      "purpose": "CMS 商城方案 30 枚（p12 左右延伸底色）",
+      "bytes": 31658,
+      "sha256": "8aeaeaab90ac29a1cd802bbe647a2a202448c4434aa98f3eff518a8df4519799",
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明",
+      "slots": [
+        "mall.mallProducts.value"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG067",
+      "category": "images",
+      "path": "assets/images/mall/meow_palm_IMG067_mall-vip.webp",
+      "purpose": "CMS 商城方案 50 枚（SRC014 原稿右上櫃台區原寸裁切）",
+      "bytes": 100566,
+      "sha256": "ea5ec6313098c15259ae8a6aa5a5b0ca68454c1b4068294416f6f33a277dcb2c",
+      "width": 768,
+      "height": 512,
+      "transparency": "不透明",
+      "slots": [
+        "mall.mallProducts.vip"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG068",
+      "category": "images",
+      "path": "assets/images/share/meow_palm_IMG068_cover.webp",
+      "purpose": "CMS 活動卡與活動頁主圖（主視覺原稿裁切）",
+      "bytes": 211708,
+      "sha256": "c8237dcba530550f535a8c305f3d0956f7690f54911eff432e4fb25d4b3497ec",
+      "width": 1280,
+      "height": 832,
+      "transparency": "不透明",
+      "slots": [
+        "mall.cover"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D001",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D001_stage-street.glb",
+      "purpose": "場景模型（SRC017，合併重複頂點）",
+      "bytes": 2946200,
+      "sha256": "34e484f8f7723dc233b4039b6781e0fb3f9c927d678c3cca70cf8a2b0baeb6d7",
+      "slots": [
+        "stages.0.glb"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D002",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D002_stage-gym.glb",
+      "purpose": "場景模型（SRC017，合併重複頂點）",
+      "bytes": 5380396,
+      "sha256": "d0fc46ea8c64b0cb738ef3ec6ec60e46ef399d797a9a2f576d3d925e28a9795f",
+      "slots": [
+        "stages.1.glb"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D003",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D003_stage-forest.glb",
+      "purpose": "場景模型（SRC017，合併重複頂點）",
+      "bytes": 4593476,
+      "sha256": "7f485011261cb352502c3b5358aa16113307580be90b7320343b71abd318981a",
+      "slots": [
+        "stages.2.glb"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D004",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D004_wood.glb",
+      "purpose": "木箱（SRC018，合併重複頂點）",
+      "bytes": 783044,
+      "sha256": "1f46d51903bf40e5c9c9b1261e6bcceec9e0799f41f31021304acc97d146ee76",
+      "slots": [
+        "props.wood"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D005",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D005_gold.glb",
+      "purpose": "金箱（SRC018，合併重複頂點）",
+      "bytes": 612964,
+      "sha256": "6e67379f5f3a3dff08ae59a0df2644c8ce56495463eaf2906bdaeffddd510a67",
+      "slots": [
+        "props.gold"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D006",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D006_rat.glb",
+      "purpose": "老鼠，含眨眼與受驚形變（SRC018，合併重複頂點）",
+      "bytes": 389496,
+      "sha256": "cedbb357e5429896d089977aa167f467eae58e9082c898e8a3750b1210f74c39",
+      "slots": [
+        "props.rat"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D007",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D007_paw-l.glb",
+      "purpose": "第一人稱左掌（SRC003 原檔）",
+      "bytes": 3137084,
+      "sha256": "8b6ae1878337a31f8138176168ff74dc101939688f20a75b08ecbfa2cde2ba73",
+      "slots": [
+        "props.pawL"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D008",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D008_paw-r.glb",
+      "purpose": "第一人稱右掌（SRC003 原檔）",
+      "bytes": 3137084,
+      "sha256": "a2a3315e86fd486fe33b8e8d3cc4b759413338c7013e8eceeacb5e71c5f597be",
+      "slots": [
+        "props.pawR"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "VFX001",
+      "category": "effects",
+      "path": "assets/effects/meow_palm_VFX001_hit-star.webp",
+      "purpose": "命中星爆，橫排 9 格",
+      "bytes": 609064,
+      "sha256": "bad9323add091b09ab29ef0c83fe957a58d0c62e5a8a9104667441f52cbc028c",
+      "width": 2448,
+      "height": 272,
+      "transparency": "保留 alpha",
+      "slots": [
+        "impact.star"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "VFX002",
+      "category": "effects",
+      "path": "assets/effects/meow_palm_VFX002_center-arc.webp",
+      "purpose": "命中電弧，橫排 9 格",
+      "bytes": 126348,
+      "sha256": "640c3a6ee8628841061198c9f12433733de724c4b5e2afc40637455a17b2013b",
+      "width": 3456,
+      "height": 290,
+      "transparency": "保留 alpha",
+      "slots": [
+        "impact.arc"
+      ]
     }
   ],
   "sources": [
