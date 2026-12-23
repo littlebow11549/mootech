@@ -19,12 +19,14 @@ var PLAYER_KEY = cfg.storageKey + '_player';
 var LABELS_KEY = cfg.storageKey + '_labels';
 var MOCK_KEY = 'event-mock-tools';
 var inventoryLimit = 20;
+// 場景同時最多展示 inventoryLimit 個；超出的存在 player.reserve，開掉一個補一個
+var totalLimit = Math.max(inventoryLimit, cfg.restartOpens || 0);
 var batchLimit = 10;
 var isBox = cfg.type === 'blind-box';
 
 function clampInventory(value) {
   var count = Number(value);
-  return Number.isFinite(count) ? Math.max(0, Math.min(inventoryLimit, Math.trunc(count))) : 0;
+  return Number.isFinite(count) ? Math.max(0, Math.min(totalLimit, Math.trunc(count))) : 0;
 }
 
 function initialInventory() {
@@ -102,8 +104,10 @@ function syncSecret() {
 }
 document.addEventListener('ev:audio-ready',notifySecret);
 function resetInventory(target, count) {
-  target.slots = Array.from({length: clampInventory(count)}, function (_, i) { return i; });
-  target.chances = target.slots.length;
+  var total = clampInventory(count);
+  target.slots = Array.from({length: Math.min(inventoryLimit, total)}, function (_, i) { return i; });
+  target.reserve = total - target.slots.length;
+  target.chances = total;
   target.wave = Math.min(batchLimit, target.chances);
 }
 function loadPlayer() {
@@ -115,7 +119,8 @@ function loadPlayer() {
         saved.slots = Array.from(new Set(saved.slots.filter(function (id) {
           return Number.isInteger(id) && id >= 0 && id < inventoryLimit;
         })));
-        saved.chances = saved.slots.length;
+        saved.reserve = Math.min(totalLimit - inventoryLimit, Math.max(0, Math.trunc(saved.reserve) || 0));
+        saved.chances = saved.slots.length + saved.reserve;
         saved.wave = Math.min(batchLimit, saved.chances, Math.trunc(saved.wave) > 0 ? Math.trunc(saved.wave) : batchLimit);
       }
       return saved;
@@ -136,7 +141,7 @@ function refreshInventory() {
   if (scene) scene.setItems(slots);
   $('panelPerOpen').textContent = player.chances;
   $('panelLess').disabled = player.chances <= 1;
-  $('panelMore').disabled = player.chances >= inventoryLimit;
+  $('panelMore').disabled = player.chances >= totalLimit;
   if (!scene) {
     $('sceneFallback').hidden = !slots.length;
     if (!isBox && slots.length && !(secretCycle && secretCycle.due())) {
@@ -148,7 +153,8 @@ function refreshInventory() {
 function consumeSlot(id, retry) {
   player.slots.splice(player.slots.indexOf(id), 1);
   if (retry) player.slots.push(id);
-  player.chances = player.slots.length;
+  else if (player.reserve > 0) { player.slots.push(id); player.reserve -= 1; }
+  player.chances = player.slots.length + player.reserve;
   if (isBox) {
     player.wave -= 1;
     if (player.wave === 0) player.wave = Math.min(batchLimit, player.chances);
@@ -359,6 +365,15 @@ new IntersectionObserver(function (entries) {
   syncPickHintCycle();
 }).observe(sceneEl);
 
+function canRestart() { return !!(cfg.restartOpens && valid && state === 'select' && player.chances <= 0); }
+function restartRound() {
+  resetInventory(player, cfg.restartOpens);
+  savePlayer();
+  refreshInventory();
+  syncSecret();
+  showToast(t('toast.reset', { n: player.chances }));
+}
+
 function renderState() {
   stage.setAttribute('data-state', state);
   var picking = state === 'select';
@@ -371,13 +386,14 @@ function renderState() {
   $('pickHint').classList.toggle('is-empty', !!empty);
   var action = ACTION_TEXT[state];
   if (picking) {
-    if (empty) action = empty;
+    if (canRestart()) action = 'round.again';
+    else if (empty) action = empty;
     else if (quantity === player.chances) action = 'batch.openAll';
     else action = quantity === batchLimit ? 'batch.openCount' : 'batch.openWave';
   } else if (openingCount && (state === 'loading' || state === 'opening')) action = 'batch.opening';
-  $('actionText').textContent = t(action, { n: openingCount && !picking ? openingCount : quantity });
-  btnAction.disabled = (picking && !!empty) || state === 'focusing' || state === 'loading' || state === 'opening';
-  btnAction.classList.toggle('is-empty', state === 'select' && (player.chances <= 0 || !valid));
+  $('actionText').textContent = t(action, { n: canRestart() ? cfg.restartOpens : openingCount && !picking ? openingCount : quantity });
+  btnAction.disabled = (picking && !!empty && !canRestart()) || state === 'focusing' || state === 'loading' || state === 'opening';
+  btnAction.classList.toggle('is-empty', state === 'select' && (player.chances <= 0 || !valid) && !canRestart());
   $('btnBack').hidden = state !== 'ready';
   $('btnSkip').hidden = state !== 'opening';
   $('btnPrev').hidden = $('btnNext').hidden = state !== 'select' || !scene || visibleCount < 2;
@@ -937,7 +953,8 @@ if (!scene) {
 
 // ---------- 事件 ----------
 btnAction.addEventListener('click', function () {
-  if (state === 'select') openBatch();
+  if (canRestart()) restartRound();
+  else if (state === 'select') openBatch();
   else if (state === 'ready') open();
 });
 sceneEl.addEventListener('keydown', function (e) {
@@ -1019,8 +1036,10 @@ if ($('btnSecret')) $('btnSecret').addEventListener('click', function () {
 function changeInventory(delta) {
   if (state !== 'select' || pickTimer) return;
   var before = player.chances;
-  if ((delta > 0 && before >= inventoryLimit) || (delta < 0 && before <= 1)) return;
-  if (delta > 0) {
+  if ((delta > 0 && before >= totalLimit) || (delta < 0 && before <= 1)) return;
+  if (delta > 0 && player.slots.length >= inventoryLimit) player.reserve += 1;
+  else if (delta < 0 && player.reserve > 0) player.reserve -= 1;
+  else if (delta > 0) {
     var free = Array.from({length:inventoryLimit}, function (_, i) { return i; })
       .find(function (id) { return !player.slots.includes(id); });
     player.slots.push(free);
@@ -1029,7 +1048,7 @@ function changeInventory(delta) {
     player.slots.pop();
     if (isBox) player.wave = Math.min(player.wave, player.slots.length);
   }
-  player.chances = player.slots.length;
+  player.chances = player.slots.length + player.reserve;
   savePlayer();
   refreshInventory();
   syncSecret();

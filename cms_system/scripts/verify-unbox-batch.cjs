@@ -97,11 +97,11 @@ async function main() {
     await packs.locator('#btnAction').click();
     await packs.locator('#revealCard').click();
     await packs.locator('#btnReveal').click();
-    assert.equal(await chance(packs),19);
-    assert.match(await label(packs),/01 \/ 19$/);
+    assert.equal(await chance(packs),49);
+    assert.match(await label(packs),/01 \/ 20$/);
     assert.equal((await drawn(packs))[0],1);
     await openBatch(packs,11,process.env.CHECK_SHOTS && '/tmp/packs-batch-view.png');
-    assert.equal(await chance(packs),9);
+    assert.equal(await chance(packs),39);
     assert.equal(new Set(await drawn(packs)).size,11);
     assert.equal(await packs.locator('#secretFan button').count(),3);
     for (let i=0;i<4;i++) await packs.locator('#btnReveal').click();
@@ -114,7 +114,7 @@ async function main() {
     assert.equal(await packs.locator('#revealGrid > li').count(),10);
     await packs.locator('#btnReveal').click();
     await packs.locator('#btnReveal').click();
-    assert.equal(await action(packs),'Open all (9)');
+    assert.equal(await action(packs),'Open 10 packs');
     await packs.close();
     console.log('PASS packs: remove selected pack, preserve hidden pack fan, paginate 12 rewards');
 

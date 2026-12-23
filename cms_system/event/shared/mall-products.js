@@ -161,7 +161,7 @@
     if (cache[key]) return Promise.resolve(cache[key]);
     return new Promise(function (resolve, reject) {
       var script = document.createElement('script');
-      script.src = new URL(folders[keys.indexOf(key)] + '/assets/js/config.js?v=' + (key === 'mystery_box' ? 'porter27' : '20261201-four-events'), eventRoot).href;
+      script.src = new URL(folders[keys.indexOf(key)] + '/assets/js/config.js?v=' + (key === 'mystery_box' ? 'round50' : '20261201-four-events'), eventRoot).href;
       script.onload = function () {
         var config = window.EVENT_CONFIG;
         window.EVENT_CONFIG = activeConfig;

@@ -2,6 +2,19 @@
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
+## 2026-12-23｜五款抽獎活動改為每輪 50 抽並上架遊戲中心
+
+使用者「改成預設都有５０抽，抽完可以重來的機制」、「放到遊戲中心」。總監交 ③ 互動動效與 ⑤ 多語，⑥ 複核。沿用 event-workflow，既有主按鈕美術不換。
+
+- 幸運轉盤、生存轉盤、魔幻卡包、聖誕星願、狗狗波特預設 50 抽。歸零後主要按鈕改為「再玩一輪 ×50」，紀錄保留。取代 BB-27「只有作弊模式能重置」。設定鍵為 `restartSpins`／`restartOpens`，未設定的活動（沙漠寶箱、甜點王國）維持原樣。
+- 卡包 3D 場景仍最多展示 20 包，其餘 30 包存在 `player.reserve`，開一包補一包。隱藏卡包每 100 抽一次的規則不變，跨輪累計。
+- 內容版本號更新，舊瀏覽器會重發 50 抽，先前的示範紀錄會清空。波特改用 `draws.v2`，挖寶上限 3 次不隨新一輪重置。
+- `?from=game-center` 供遊戲中心連入：可用 `lang=zh`，並隱藏商城按鈕。CMS 內嵌不受影響。
+- 遊戲中心在 `littlebow11549/games`（分支 `claude/fervent-ride-4h0vjm`）首頁。美術需求為該 repo 的 `docs/art-requests/2026-12-23_game-center_refresh.md`（AR-063），待 GPT 製作。
+- 驗證：手機寬度實際抽到 0、再玩一輪、重新整理後次數仍為 50（波特以儲存值設為 0）。九個前台的幸運轉盤、生存轉盤、聖誕星願內嵌頁均為 50。verify-unbox-batch、verify-wheel-auto、verify-player-encoder 通過，前兩支依新規則更新期望值。未測實體手機，韓文與泰文未經母語審校。
+
+續接提示詞「五款抽獎活動每輪 50 抽已接入，先核對 restartSpins／restartOpens 與波特 roundDraws，再接使用者設計的增加次數機制。」
+
 ## 2026-12-23｜BB-31 移除波特活動詳情卡副標
 
 使用者「移除」，紅框標示活動圖下的「試玩 · 不扣點」。基準 9787f29。總監交版面與多語處理，QA 對照截圖及不同寬度。檢查九個活動入口，只有 v4/site/porter.html 在詳情卡輸出 evp.porterPreview。移除該段落及對應手機隱藏規則，桌面雙欄標題上下各留 16px。保留列表、側欄與其他活動使用的共用資源及商城說明。未改遊戲、扣點或登入邏輯。

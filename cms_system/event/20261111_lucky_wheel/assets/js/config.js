@@ -19,7 +19,8 @@ window.EVENT_CONFIG = {
   idleSwapMs: 6000,
   resultHoldMs: 600,
   prizeLimits: { min: 3, max: 12 },
-  mockResetSpins: 10,
+  mockResetSpins: 50,
+  restartSpins: 50,
 
   /* 換皮：同一個活動程式，換一套圖＋色票就是另一個活動。skin 決定預設皮，網址 ?skin=<名稱> 可臨時切換。
      每套皮只需列出跟預設（broadway）不同的圖片槽；css 是該皮的色票覆寫檔。
@@ -125,9 +126,9 @@ window.EVENT_CONFIG = {
 
   /* mock 假資料（後台沒提供 EVENT_CONTENT 時使用）。文字欄位皆為 { en, ko, th, zh }，ko/th 留空時前台顯示 en。 */
   defaultContent: {
-    updatedAt: 'mock-2026-11-13',
+    updatedAt: 'mock-2026-11-13-round50',
     period: '2026/11/11 – 2026/11/30',
-    freeSpins: 10,
+    freeSpins: 50,
     prizes: [
       { name: { en: 'Cash 888', ko: '현금 888', th: 'เงินสด 888', zh: '現金 888 元' }, icon: 'assets/images/icons/lucky_wheel_IMG008_icon-cash.svg', weight: 2, isLose: false },
       { name: { en: '10 Free Spins', ko: '무료 스핀 10회', th: 'ฟรีสปิน 10 ครั้ง', zh: '免費旋轉 ×10' }, icon: 'assets/images/icons/lucky_wheel_IMG013_icon-spin.svg', weight: 15, isLose: false },

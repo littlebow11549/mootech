@@ -82,10 +82,22 @@
 
   function autoCount() { return Math.min(10, Math.max(0, Math.trunc(player.chances))); }
 
+  // 次數歸零且活動允許重來時，自動抽按鈕改為「再玩一輪」
+  function canRestart() { return !!(cfg.restartSpins && n && player.chances <= 0 && !spinning && !resultPending && modal.hidden); }
+
+  function restartRound() {
+    if (!canRestart()) return;
+    player.chances = cfg.restartSpins;
+    savePlayer();
+    renderChances();
+    renderAutoControls();
+    showToast(t('toast.reset', { n: player.chances }));
+  }
+
   function renderAutoControls() {
     btnSpin.classList.toggle('is-disabled', resultPending || player.chances <= 0 || !n);
-    $('btnAutoSpin').disabled = spinning || resultPending || !modal.hidden || player.chances <= 0 || !n;
-    $('btnAutoSpin').textContent = autoResults && spinning
+    $('btnAutoSpin').disabled = spinning || resultPending || !modal.hidden || (player.chances <= 0 && !canRestart()) || !n;
+    $('btnAutoSpin').textContent = canRestart() ? t('round.again', { n: cfg.restartSpins }) : autoResults && spinning
       ? t('auto.progress', { n: autoResults.length + 1, total: autoTotal }) : t('auto.start', { n: autoCount() });
     $('btnSkipSpin').hidden = false;
     $('btnSkipSpin').disabled = !spinning;
@@ -576,7 +588,7 @@
     if (!motionPreference.matches) startHoverMotion();
   });
   btnSpin.addEventListener('click', spin);
-  $('btnAutoSpin').addEventListener('click', autoSpin);
+  $('btnAutoSpin').addEventListener('click', function () { if (canRestart()) restartRound(); else autoSpin(); });
   $('btnSkipSpin').addEventListener('click', skipSpin);
   $('btnClose').addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
