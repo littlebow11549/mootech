@@ -2,6 +2,10 @@
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
+## 喵來神掌第 16 批｜三招與速度線
+
+[SRC019 有聲預覽與接線說明](event/20261223_meow_palm/docs/ART_16.md)。22–24 試接，喵光波由左後腿橫掃出刃。代用腳掌待換骨，未發布。
+
 ## 喵來神掌第 15 批｜木箱、金箱、老鼠與打擊演出
 
 ④ Codex 在 art/meow-palm-archive-06 歸檔 SRC018。見[三份模型、巨靈圖集來源、接線及有聲影片](event/20261223_meow_palm/docs/ART_15.md)。請連同 impact.js 套用，只在回合 hit 事件播放。維持原有架構，尚未發布。
