@@ -2092,7 +2092,7 @@
       "purpose": "活動背景音樂",
       "bytes": 1920044,
       "sha256": "9a24abc6d793f652ac2ba74be2ac015cbea8a8103eab98f43221e31d68d91aca",
-      "durationSeconds": 30.0,
+      "durationSeconds": 30,
       "slots": [
         "sounds.bgm"
       ]
@@ -8182,7 +8182,7 @@
       "purpose": "金箱敲擊 2（SRC025）",
       "bytes": 176444,
       "sha256": "1cfca546d21f99946ac34ec6e8a993591fb92a16b3195d0386680a7923607350",
-      "durationSeconds": 2.0,
+      "durationSeconds": 2,
       "slots": [
         "sounds.chisel.files.1"
       ]
@@ -9703,6 +9703,34 @@
       "path": "source/3d/meow_palm_SRC048_items",
       "purpose": "三個低面數獎勵 GLB、512px PBR 原圖、Blender 工程與三場試接證據",
       "files": 16
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC046_lady",
+      "purpose": "白色美女貓核定造型、T-pose、動作及台座",
+      "files": 4
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC047_mouse",
+      "purpose": "銀灰老鼠核定造型、T-pose、表情",
+      "files": 3
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC046_lady",
+      "purpose": "Tripo 原始 GLB 收件及原檔雜湊，尚未可接入",
+      "files": 1
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC047_mouse",
+      "purpose": "Tripo 原始 GLB 收件及原檔雜湊，尚未可接入",
+      "files": 1
     }
   ],
   "cleanup": {
