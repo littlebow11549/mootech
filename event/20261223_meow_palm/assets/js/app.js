@@ -26,7 +26,7 @@ const trial = chain.length ? chain.map(k => cfg.trial[k]).reduce((a, b) => ({ ..
 if (trial) { if (trial.names) rename('title', trial.names); if (trial.rewards && !cfg.rewards.list.length) cfg.rewards = trial.rewards; }
 
 // First or third person: a choice kept for the next visit, used by the next stage entered.
-const VIEW = 'meow-palm:view', views = cfg.views.list; let seen = views.includes(store.getItem(VIEW)) ? store.getItem(VIEW) : cfg.views.start;
+const VIEW = 'meow-palm:view', views = cfg.views.list; let seen = views.includes(store.getItem(VIEW)) ? store.getItem(VIEW) : cfg.views.start; const behind = () => seen !== 'first', nextView = () => views[(views.indexOf(seen) + 1) % views.length];
 
 const ledger = createLedger(store, cfg), sim = {};
 if (dev && query.has('coins')) ledger.resetForTest(Math.max(0, parseInt(query.get('coins'), 10) || 0));
@@ -167,17 +167,17 @@ $('prev').addEventListener('click', () => choose(stageAt - 1)); $('next').addEve
 
 // Puts the player at the centre of a loaded stage, walking and turning all round where the stage allows it.
 function enterStage(id) {
-  const area = cfg.stages.find(s => s.id === id).walk; view.useStage(id); dress(); view.setThird(seen === 'third', area); walker.enter(area); turner.range(area ? Infinity : undefined, area ? cfg.walk.pitch : null); turner.set(0); view.stand(0, 0, area ? turner.pitch : null);
+  const area = cfg.stages.find(s => s.id === id).walk; view.useStage(id); dress(); view.setThird(behind(), area, seen); walker.enter(area); turner.range(area ? Infinity : undefined, area ? cfg.walk.pitch : null); turner.set(0); view.stand(0, 0, area ? turner.pitch : null);
 }
 // Switches the view in the middle of a round. The cat is one more download, made once; the first person stays until it is in.
 let swapping = false;
 async function swapView() {
-  if (!['play', 'ready'].includes(screen) || !walker.area || swapping || round.freeze > 0) return; const to = seen === 'third' ? 'first' : 'third'; swapping = true;
-  try { if (to === 'third') await view.loadBody(); seen = to; store.setItem(VIEW, to); if (['play', 'ready', 'paused'].includes(screen)) { view.setThird(to === 'third', walker.area); view.stand(walker.x, walker.z, turner.pitch); dirty = true; } }
+  if (!['play', 'ready'].includes(screen) || !walker.area || swapping || round.freeze > 0) return; const to = nextView(); swapping = true;
+  try { if (to !== 'first') await view.loadBody(); seen = to; store.setItem(VIEW, to); if (['play', 'ready', 'paused'].includes(screen)) { view.setThird(to !== 'first', walker.area, to); view.stand(walker.x, walker.z, turner.pitch); dirty = true; } }
   catch (e) { console.warn('Meow Palm: the third-person view is not available', e); } finally { swapping = false; viewKey(); }
 }
 // The key names the view it leads to.
-const viewKey = () => { const to = seen === 'third' ? 'first' : 'third'; $('viewKey').setAttribute('aria-label', t('mode.' + to)); $('viewKey').dataset.to = to; };
+const viewKey = () => { const to = nextView(); $('viewKey').setAttribute('aria-label', t('mode.' + to)); $('viewKey').dataset.to = to; };
 $('viewKey').addEventListener('click', () => { swapView(); $('view').focus({ preventScroll: true }); });
 // --- the mouse. Captured: moving it moves the aim and the crosshair stays put. Not captured (refused, or before the first click):
 // the crosshair rides on the cursor and the view turns while it is near a side. Dragging with the right button turns it either way.
@@ -230,8 +230,8 @@ function gate(more) {
 async function reach(id, arrive) {
   const mine = ++visit, ready = performance.now() + (manual ? 0 : cfg.load.minMs); starting = true; charging = false; retry = () => reach(id, arrive); gate({ mode: 'load', id, p: 0 }); show('load'); balances();
   // The third-person cat is one more download, made once, behind the same bar.
-  const part = [0, seen === 'third' && !view.body ? 0 : 1], bar = (i, p) => { part[i] = p; if (mine === visit) gate({ p: part[0] * 0.7 + part[1] * 0.3 }); };
-  try { await Promise.all([view.loadStage(id, p => bar(0, p)), seen === 'third' && view.loadBody(p => bar(1, p))]); }
+  const part = [0, behind() && !view.body ? 0 : 1], bar = (i, p) => { part[i] = p; if (mine === visit) gate({ p: part[0] * 0.7 + part[1] * 0.3 }); };
+  try { await Promise.all([view.loadStage(id, p => bar(0, p)), behind() && view.loadBody(p => bar(1, p))]); }
   catch (e) { if (mine === visit) { starting = false; gate({ mode: 'failed' }); $('gateRetry').focus({ preventScroll: true }); } return; }
   if (mine !== visit) return; gate({ p: 1 }); const left = ready - performance.now(); if (left > 0) await new Promise(f => setTimeout(f, left)); if (mine !== visit) return;
   if (lost) { leaveGate(); say('selectNotice', 'view.lost'); return; }

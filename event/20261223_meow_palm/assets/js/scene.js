@@ -138,7 +138,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   }
 
   // Third person: the cat stands where the player is and the camera follows behind it. `back` is the room it has there.
-  let third = false, body = null, bodyJob = null, back = 0, room = null; const here = new THREE.Vector3(), sight = new THREE.Vector3(), lookBack = new THREE.Raycaster();
+  let from = cfg.views.third, third = false, body = null, bodyJob = null, back = 0, room = null; const here = new THREE.Vector3(), sight = new THREE.Vector3(), lookBack = new THREE.Raycaster();
   function loadBody(onProgress) { return bodyJob || (bodyJob = createFighter(cfg, onProgress).then(b => { body = b; b.root.visible = false; scene.add(b.root); return b; }, e => { bodyJob = null; throw e; })); }
   // The same ground shade as the crates, under the cat; it stays down while the body bobs.
   let bodyShade = null;
@@ -147,9 +147,9 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     bodyShade.visible = third; bodyShade.position.set(here.x - 0.09, stage === stages.gym ? 0.098 : 0.056, here.z + 0.05);
   }
   // area: the walk area of the stage; the camera stays inside its edges.
-  function setThird(on, area) { room = area ? edges(area.crates) : null; third = !!(on && body); if (body) { body.root.visible = third; body.place(here.x, here.z, yaw); } for (const p of paws) p.root.visible = !third; moves.body = third ? body : null; shadeBody(); }
+  function setThird(on, area, mode = 'third') { from = cfg.views[mode] || cfg.views.third; room = area ? edges(area.crates) : null; third = !!(on && body); if (body) { body.root.visible = third; body.place(here.x, here.z, yaw); } for (const p of paws) p.root.visible = !third; moves.body = third ? body : null; shadeBody(); }
   function follow() {
-    const v = cfg.views.third; sight.set(0, 0, 1).applyQuaternion(camera.quaternion); back = v.back; const eye = here.y;
+    const v = from; sight.set(0, 0, 1).applyQuaternion(camera.quaternion); back = v.back; const eye = here.y;
     const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion), start = new THREE.Vector3(here.x, eye, here.z);
     if (sight.y < 0) back = Math.min(back, (eye - v.low) / -sight.y);
     const way = sight.clone().multiplyScalar(back).addScaledVector(right, v.side), reach = way.length(); way.normalize();
@@ -161,7 +161,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
 
   // Where the player is and how far the view tilts; `free` means the stage can be walked and turned all round.
   let pitch = c.pitch, free = false;
-  function stand(x, z, tilt = null) { here.set(x, third ? cfg.views.third.height : c.height, z); camera.position.copy(here); free = tilt != null; pitch = free ? tilt : c.pitch; }
+  function stand(x, z, tilt = null) { here.set(x, third ? from.height : c.height, z); camera.position.copy(here); free = tilt != null; pitch = free ? tilt : c.pitch; }
 
   // --- targets
   const live = new Map(), hitAreas = [];

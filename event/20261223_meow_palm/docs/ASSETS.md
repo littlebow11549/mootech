@@ -149,12 +149,12 @@
 | 3D007 | [meow_palm_3D007_paw-l.glb](../assets/3d/models/meow_palm_3D007_paw-l.glb) | 第一人稱左掌（SRC003 原檔） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.pawL` |
 | 3D008 | [meow_palm_3D008_paw-r.glb](../assets/3d/models/meow_palm_3D008_paw-r.glb) | 第一人稱右掌（SRC003 原檔） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.pawR` |
 | 3D009 | [meow_palm_3D009_miao-v7.glb](../assets/3d/models/meow_palm_3D009_miao-v7.glb) | 第三人稱喵喵（SRC020 V7 候選，走跑與踢腿由程式擺姿勢） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `fighter.glb` |
-| 3D010 | [meow_palm_3D010_asphalt-02.jpg](../assets/3d/textures/meow_palm_3D010_asphalt-02.jpg) | 街頭球場瀝青近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.asphalt_02` |
-| 3D011 | [meow_palm_3D011_bark-brown-01.jpg](../assets/3d/textures/meow_palm_3D011_bark-brown-01.jpg) | 森林樹皮近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.bark_brown_01` |
-| 3D012 | [meow_palm_3D012_forest-leaves-03.jpg](../assets/3d/textures/meow_palm_3D012_forest-leaves-03.jpg) | 森林落葉近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.forest_leaves_03` |
-| 3D013 | [meow_palm_3D013_leather-white.jpg](../assets/3d/textures/meow_palm_3D013_leather-white.jpg) | 練武場皮革近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.leather_white` |
-| 3D014 | [meow_palm_3D014_red-brick-03.jpg](../assets/3d/textures/meow_palm_3D014_red-brick-03.jpg) | 練武場與街頭磚牆近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.red_brick_03` |
-| 3D015 | [meow_palm_3D015_rubberized-track.jpg](../assets/3d/textures/meow_palm_3D015_rubberized-track.jpg) | 練武場地墊近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · jpg | `surfaces.rubberized_track` |
+| 3D010 | [meow_palm_3D010_asphalt-02.webp](../assets/3d/textures/meow_palm_3D010_asphalt-02.webp) | 街頭球場瀝青近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · webp | `surfaces.asphalt_02` |
+| 3D011 | [meow_palm_3D011_bark-brown-01.webp](../assets/3d/textures/meow_palm_3D011_bark-brown-01.webp) | 森林樹皮近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · webp | `surfaces.bark_brown_01` |
+| 3D012 | [meow_palm_3D012_forest-leaves-03.webp](../assets/3d/textures/meow_palm_3D012_forest-leaves-03.webp) | 森林落葉近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · webp | `surfaces.forest_leaves_03` |
+| 3D013 | [meow_palm_3D013_leather-white.webp](../assets/3d/textures/meow_palm_3D013_leather-white.webp) | 練武場皮革近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · webp | `surfaces.leather_white` |
+| 3D014 | [meow_palm_3D014_red-brick-03.webp](../assets/3d/textures/meow_palm_3D014_red-brick-03.webp) | 練武場與街頭磚牆近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · webp | `surfaces.red_brick_03` |
+| 3D015 | [meow_palm_3D015_rubberized-track.webp](../assets/3d/textures/meow_palm_3D015_rubberized-track.webp) | 練武場地墊近看細節（RG 法線、B 明暗），Poly Haven CC0 | 1024×1024 | 不透明 · webp | `surfaces.rubberized_track` |
 | 3D016 | [meow_palm_3D016_concrete-floor-02.webp](../assets/3d/textures/meow_palm_3D016_concrete-floor-02.webp) | 練武場地墊與街頭水泥近看細節（RG 法線、B 明暗），SRC033，Poly Haven CC0 | 1024×1024 | 不透明 · webp | `world.maps.concrete_floor_02` |
 | 3D017 | [meow_palm_3D017_fern-02.webp](../assets/3d/textures/meow_palm_3D017_fern-02.webp) | 森林蕨類植栽貼圖，SRC033，Poly Haven CC0 | 1024×1024 | 透明 · webp | `world.maps.fern_02` |
 | 3D018 | [meow_palm_3D018_flower-gazania.webp](../assets/3d/textures/meow_palm_3D018_flower-gazania.webp) | 森林花朵植栽貼圖，SRC033，Poly Haven CC0 | 1024×1024 | 透明 · webp | `world.maps.flower_gazania` |

@@ -32,10 +32,10 @@ export const CONFIG = {
   walk: { speed: 3.6, step: 1, clear: 0.87, minReach: 1.6, minGap: 1.25, minTouch: 0.95, gearClear: 0.89, gearGap: 1.08, keyPitch: 58, pitch: { min: -43, max: 28, start: -8, perWidth: 75 } },
   // assist: CSS px around the crosshair in which the nearest crate still counts as aimed at.
   crosshair: { x: 0.5, y: 0.43, assist: 30 },
-  // Two ways to see the same round: 'first' through the cat's eyes, 'third' from behind it. Rules, reach and crosshair are shared.
+  // Three ways to see the same round: 'first' through the cat's eyes, 'head' close over its head, 'third' with the whole cat in view. Both cameras stand straight behind it, high enough that the head stays under the crosshair. Rules, reach and crosshair are shared.
   // third, in metres: how far behind, to the right of and above the ground the camera sits; `edge` is how far it may
   // go past the crates' limits, `wall` is kept from scenery, `low` from the floor; `lift` raises it when there is no room behind.
-  views: { list: ['first', 'third'], start: 'first', third: { back: 3.8, side: 0.6, height: 1.85, edge: 1.6, wall: 0.25, low: 0.35, lift: 0.9 } },
+  views: { list: ['first', 'head', 'third'], start: 'first', head: { back: 1.4, side: 0, height: 2.3, edge: 1.6, wall: 0.25, low: 0.35, lift: 0.5 }, third: { back: 3.8, side: 0, height: 2.2, edge: 1.6, wall: 0.25, low: 0.35, lift: 0.9 } },
   // The cat in the third-person view. hit: second of the palm clip in which it lands; lead: how much of the clip runs before that; stride: radians a metre.
   fighter: {
     glb: 'assets/3d/models/meow_palm_3D009_miao-v7.glb', scale: 1.15, hit: 17 / 30, lead: 0.2, aimHold: 0.55, stride: 4.2,
@@ -78,12 +78,12 @@ export const CONFIG = {
   speed: { lines: 'assets/effects/meow_palm_VFX008_speed-lines.webp', mask: 'assets/effects/meow_palm_VFX009_speed-mask.webp' },
   // Close-up surface maps of the stages, by the names ambience.js uses. One left out keeps the plain material.
   surfaces: {
-    asphalt_02: 'assets/3d/textures/meow_palm_3D010_asphalt-02.jpg',
-    bark_brown_01: 'assets/3d/textures/meow_palm_3D011_bark-brown-01.jpg',
-    forest_leaves_03: 'assets/3d/textures/meow_palm_3D012_forest-leaves-03.jpg',
-    leather_white: 'assets/3d/textures/meow_palm_3D013_leather-white.jpg',
-    red_brick_03: 'assets/3d/textures/meow_palm_3D014_red-brick-03.jpg',
-    rubberized_track: 'assets/3d/textures/meow_palm_3D015_rubberized-track.jpg'
+    asphalt_02: 'assets/3d/textures/meow_palm_3D010_asphalt-02.webp',
+    bark_brown_01: 'assets/3d/textures/meow_palm_3D011_bark-brown-01.webp',
+    forest_leaves_03: 'assets/3d/textures/meow_palm_3D012_forest-leaves-03.webp',
+    leather_white: 'assets/3d/textures/meow_palm_3D013_leather-white.webp',
+    red_brick_03: 'assets/3d/textures/meow_palm_3D014_red-brick-03.webp',
+    rubberized_track: 'assets/3d/textures/meow_palm_3D015_rubberized-track.webp'
   },
   // Planting, running water and finish of the stages, and the pictures of the loading screen.
   world: {

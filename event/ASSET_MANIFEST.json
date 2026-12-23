@@ -7787,8 +7787,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D001_stage-street.glb",
       "purpose": "街頭場景模型（SRC024，合併重複頂點）",
-      "bytes": 3995816,
-      "sha256": "44d0c5dbf09d4689e7e7f1ad77980e7ae2a480e129e6fc8b1758b66cac42236f",
+      "bytes": 1785072,
+      "sha256": "c883ce954432546f023d19db35b76f12e771b6c9e43c3fe7112b412645c80772",
       "slots": [
         "stages.0.glb"
       ]
@@ -7799,8 +7799,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D002_stage-gym.glb",
       "purpose": "練武場場景模型（SRC024，合併重複頂點）",
-      "bytes": 6375372,
-      "sha256": "ee6d4dfa15690d1c1bb87056201c55089890d637c1da0d134a9ae6d695c171c5",
+      "bytes": 3407004,
+      "sha256": "4cc3b4db89911c9b330b8c538ed0e3856aeda4fbf27b3dcf0dbc303b228e63bc",
       "slots": [
         "stages.1.glb"
       ]
@@ -7811,8 +7811,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D003_stage-forest.glb",
       "purpose": "森林場景模型（SRC024，合併重複頂點）",
-      "bytes": 5974508,
-      "sha256": "b08145a449f1fcbdfd681edbcb0444d22ab752e536910c19733c0f8ff59f1221",
+      "bytes": 2580648,
+      "sha256": "ffee44efe9357370374554e28441e09e4187cf38e21cb429220e3d398ed0a4ba",
       "slots": [
         "stages.2.glb"
       ]
@@ -7823,8 +7823,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D004_wood.glb",
       "purpose": "木箱與斷裂碎片（SRC025，合併重複頂點）",
-      "bytes": 2661208,
-      "sha256": "789007660e967b61536e66813e1aa19256bfb433de34c37a0714911c6bfe728b",
+      "bytes": 1024684,
+      "sha256": "e856b14a8e1f70b6aa90efe8213775838b287704392383ddbc6cb60480fe81e2",
       "slots": [
         "props.wood"
       ]
@@ -7835,8 +7835,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D005_gold.glb",
       "purpose": "金箱與斷裂碎片（SRC025，合併重複頂點）",
-      "bytes": 3049488,
-      "sha256": "f399d8c9b8ab7d4c761374f5353ab4566b447f08e00d8231dc1e674edf5819fd",
+      "bytes": 879540,
+      "sha256": "194984a025ed4fcd77850cd3c84743b6ebd63f6dc2a413a31dac262c1bb6b2c1",
       "slots": [
         "props.gold"
       ]
@@ -7847,8 +7847,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D006_rat.glb",
       "purpose": "老鼠，含眨眼與受驚形變（SRC018，合併重複頂點）",
-      "bytes": 389496,
-      "sha256": "cedbb357e5429896d089977aa167f467eae58e9082c898e8a3750b1210f74c39",
+      "bytes": 126484,
+      "sha256": "b402454cf6b5f587f6b5ca5cbb1badfd72b4bddc1246bb9cd6971740b278b211",
       "slots": [
         "props.rat"
       ]
@@ -7859,8 +7859,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D007_paw-l.glb",
       "purpose": "第一人稱左掌（SRC003 原檔）",
-      "bytes": 3137084,
-      "sha256": "8b6ae1878337a31f8138176168ff74dc101939688f20a75b08ecbfa2cde2ba73",
+      "bytes": 1492556,
+      "sha256": "ce18bd1980432ff6c1554f9a0989b996b9abf9fc7a54901b78d08e55cb2d94c1",
       "slots": [
         "props.pawL"
       ]
@@ -7871,8 +7871,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D008_paw-r.glb",
       "purpose": "第一人稱右掌（SRC003 原檔）",
-      "bytes": 3137084,
-      "sha256": "a2a3315e86fd486fe33b8e8d3cc4b759413338c7013e8eceeacb5e71c5f597be",
+      "bytes": 1492556,
+      "sha256": "85f85c242be8ac31e24f128899da648bd14a6f0d02d49e9ad2126df6a4575f12",
       "slots": [
         "props.pawR"
       ]
@@ -8018,8 +8018,8 @@
       "category": "3d",
       "path": "assets/3d/models/meow_palm_3D009_miao-v7.glb",
       "purpose": "第三人稱喵喵（SRC020 V7 候選，走跑與踢腿由程式擺姿勢）",
-      "bytes": 2639796,
-      "sha256": "dec83c906e82db5f60c9cd8d8c6b2fcb5e57a4195adc116b8922bfaa6bf64c73",
+      "bytes": 1494864,
+      "sha256": "d29a039a9c756937ee9f3ecd0733fffb59415a51203228daa251eda2f4fe14db",
       "slots": [
         "fighter.glb"
       ]
@@ -8027,14 +8027,14 @@
     {
       "event": "20261223_meow_palm",
       "id": "3D010",
-      "path": "assets/3d/textures/meow_palm_3D010_asphalt-02.jpg",
+      "path": "assets/3d/textures/meow_palm_3D010_asphalt-02.webp",
       "category": "3d",
       "purpose": "街頭球場瀝青近看細節（RG 法線、B 明暗），Poly Haven CC0",
       "slots": [
         "surfaces.asphalt_02"
       ],
-      "bytes": 794281,
-      "sha256": "e935404d36beaabba6c56c07998074f7215899bd515b30bca6900a241ed9070d",
+      "bytes": 539798,
+      "sha256": "07d387ff82b6ed131d345506589e82eb3254dd4b2c66a620322afbb05eda6321",
       "width": 1024,
       "height": 1024,
       "transparency": "不透明"
@@ -8042,14 +8042,14 @@
     {
       "event": "20261223_meow_palm",
       "id": "3D011",
-      "path": "assets/3d/textures/meow_palm_3D011_bark-brown-01.jpg",
+      "path": "assets/3d/textures/meow_palm_3D011_bark-brown-01.webp",
       "category": "3d",
       "purpose": "森林樹皮近看細節（RG 法線、B 明暗），Poly Haven CC0",
       "slots": [
         "surfaces.bark_brown_01"
       ],
-      "bytes": 722855,
-      "sha256": "29365b06b89781b8862b58b1f6e514ae80770bd6852b17917f4c451b84b6d97c",
+      "bytes": 537540,
+      "sha256": "1f7639cff73a4a6681cbedad370c073b18e96b5269949a89ed3b0d9984398b9b",
       "width": 1024,
       "height": 1024,
       "transparency": "不透明"
@@ -8057,14 +8057,14 @@
     {
       "event": "20261223_meow_palm",
       "id": "3D012",
-      "path": "assets/3d/textures/meow_palm_3D012_forest-leaves-03.jpg",
+      "path": "assets/3d/textures/meow_palm_3D012_forest-leaves-03.webp",
       "category": "3d",
       "purpose": "森林落葉近看細節（RG 法線、B 明暗），Poly Haven CC0",
       "slots": [
         "surfaces.forest_leaves_03"
       ],
-      "bytes": 702885,
-      "sha256": "fd4b59eb2e3525b85fd7a5c98c90072febf38dec85878925ab5566cf3d405b8f",
+      "bytes": 592562,
+      "sha256": "705cf3df2bf4c6542d899643b0dc32caaa4a03e8ae4578cbf73be239a51c111a",
       "width": 1024,
       "height": 1024,
       "transparency": "不透明"
@@ -8072,14 +8072,14 @@
     {
       "event": "20261223_meow_palm",
       "id": "3D013",
-      "path": "assets/3d/textures/meow_palm_3D013_leather-white.jpg",
+      "path": "assets/3d/textures/meow_palm_3D013_leather-white.webp",
       "category": "3d",
       "purpose": "練武場皮革近看細節（RG 法線、B 明暗），Poly Haven CC0",
       "slots": [
         "surfaces.leather_white"
       ],
-      "bytes": 542377,
-      "sha256": "e2a9c7b2bae7ce866be735f362a96135e07276856e8166540b6b5ec82ceaa31d",
+      "bytes": 387530,
+      "sha256": "66c3ff5ba8abc233b5335a4c28bbaa178b732bb2306155ea91a5ab03483bf35b",
       "width": 1024,
       "height": 1024,
       "transparency": "不透明"
@@ -8087,14 +8087,14 @@
     {
       "event": "20261223_meow_palm",
       "id": "3D014",
-      "path": "assets/3d/textures/meow_palm_3D014_red-brick-03.jpg",
+      "path": "assets/3d/textures/meow_palm_3D014_red-brick-03.webp",
       "category": "3d",
       "purpose": "練武場與街頭磚牆近看細節（RG 法線、B 明暗），Poly Haven CC0",
       "slots": [
         "surfaces.red_brick_03"
       ],
-      "bytes": 585095,
-      "sha256": "47322c4461b73818be0e0d08d07f534c8be10f985a3d15d918d2f05fa437ee9c",
+      "bytes": 467456,
+      "sha256": "9dfeac351488df04f08c278feb6acb412e1e48e57b33d710d5255ffc694a7898",
       "width": 1024,
       "height": 1024,
       "transparency": "不透明"
@@ -8102,14 +8102,14 @@
     {
       "event": "20261223_meow_palm",
       "id": "3D015",
-      "path": "assets/3d/textures/meow_palm_3D015_rubberized-track.jpg",
+      "path": "assets/3d/textures/meow_palm_3D015_rubberized-track.webp",
       "category": "3d",
       "purpose": "練武場地墊近看細節（RG 法線、B 明暗），Poly Haven CC0",
       "slots": [
         "surfaces.rubberized_track"
       ],
-      "bytes": 690420,
-      "sha256": "e9cb22a0412727b781abce009e5a90e168b909417a04f4f155d88cd20ec2c22e",
+      "bytes": 551426,
+      "sha256": "f45ab3268a0eab207ba044ef0478a754862fde2d7168860a4ef5647743b11071",
       "width": 1024,
       "height": 1024,
       "transparency": "不透明"
