@@ -7257,6 +7257,13 @@
       "path": "source/3d/meow_palm_SRC017_arenas",
       "purpose": "三場精修 GLB、建模原稿、場景動效與巡場對照",
       "files": 12
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC018_impacts",
+      "purpose": "箱體與老鼠精修、形變、巨靈命中圖集、碎片動效及有聲驗證",
+      "files": 11
     }
   ],
   "cleanup": {

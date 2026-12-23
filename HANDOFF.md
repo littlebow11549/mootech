@@ -2,6 +2,10 @@
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
+## 喵來神掌第 15 批｜木箱、金箱、老鼠與打擊演出
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC018。見[三份模型、巨靈圖集來源、接線及有聲影片](event/20261223_meow_palm/docs/ART_15.md)。請連同 impact.js 套用，只在回合 hit 事件播放。維持原有架構，尚未發布。
+
 ## 喵來神掌第 14 批｜三場精修
 
 ④ Codex 在 art/meow-palm-archive-06 歸檔 SRC017。見[模型、材質接線與試看](event/20261223_meow_palm/docs/ART_14.md)。三場可走動及轉向。請連同 ambience.js 試接，正式架構與碰撞交由 Claude 整合。
