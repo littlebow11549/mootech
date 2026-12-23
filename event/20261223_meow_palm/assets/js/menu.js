@@ -13,7 +13,7 @@ const ICON = {
 };
 const TIERS = ['gold', 'silver', 'bronze'], NAMES = { en: 'English', ko: '한국어', th: 'ไทย', zh: '繁體中文' };
 
-export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm, setCalm, soundSlot, play }) {
+export function createMenu({ cfg, wallet, ask, viewButtons, card, go, onBalance, sound, calm, setCalm, soundSlot, play }) {
   const $ = id => document.getElementById(id), body = $('menuBody');
   let page = null, back = 'home', notice = null, turn = 0;
   const F = { kind: 'rounds', from: '', to: '', stage: '', no: '' };
@@ -90,7 +90,7 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
     const prize = (icon, name, note, value) => h('div', { className: 'mp-row' }, icon, h('div', { className: 'mp-info' }, h('b', {}, name), note && h('small', {}, note)), h('div', { className: 'mp-amount' }, h('b', {}, value)));
     return [h('div', { className: 'mp-row is-scene' }, card(x.stage), h('div', { className: 'mp-info' }, h('b', {}, t('stage.' + x.stage)), h('small', {}, when(x.at))), x.state === 'done' ? h('em', {}, String(x.score)) : h('span', { className: 'mp-state' }, t('history.void'))),
       x.state !== 'done' && h('p', { className: 'mp-message' }, t('detail.void')),
-      x.state === 'done' && h('dl', { className: 'mp-lines' }, x.carryIn != null && line('detail.before', x.carryIn), line('detail.score', x.score), line('detail.draws', x.draws), line('detail.after', x.carry), ...(x.counts ? [line('result.wood', x.counts.wood), line('result.gold', x.counts.gold), line('result.rat', x.counts.rat), line('detail.combo', x.combo)] : [])),
+      x.state === 'done' && h('dl', { className: 'mp-lines' }, x.carryIn != null && line('detail.before', x.carryIn), line('detail.score', x.score), x.view && line('mode.label', t('mode.' + x.view)), line('detail.draws', x.draws), line('detail.after', x.carry), ...(x.counts ? [line('result.wood', x.counts.wood), line('result.gold', x.counts.gold), line('result.rat', x.counts.rat), line('detail.combo', x.combo)] : [])),
       ...(x.state === 'done' ? [h('h3', {}, t('detail.prizes')), !x.draws && h('p', { className: 'mp-message' }, t('detail.none')), h('div', { className: 'mp-list' },
         x.prizes.filter(p => p.tier).map(p => prize(emblem(p.tier), t('badge.' + p.tier), outcome(p), p.credit ? `+${p.credit} CREDIT` : '× 1')),
         blank > 0 && prize(emblem(), t('detail.empty'), '', '× ' + blank), left > 0 && prize(chest(), t('detail.left'), '', '× ' + left))] : [])].filter(Boolean);
@@ -123,14 +123,15 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
     const s = cfg.score, sign = n => (n > 0 ? '+' : '−') + Math.abs(n);
     return [h('div', { className: 'mp-card-box' }, h('p', {}, t('rules.start')), h('p', {}, t('rules.play', { n: cfg.round.seconds })), cfg.stages.some(x => x.walk) && h('p', {}, t('rules.walk')), h('p', {}, t('rules.mp'))),
       stats([[sign(s.wood), 'result.wood'], [sign(s.gold), 'result.gold'], [sign(s.rat), 'result.rat']]), h('h3', {}, t('rules.skills')),
-      h('div', { className: 'mp-list' }, cfg.skills.map(k => h('div', { className: 'mp-row' }, h('i', { className: 'mp-dial', 'data-skill': k.id, 'data-art': 'skill-' + k.id }), h('div', { className: 'mp-info' }, h('b', {}, `${t('skill.' + k.id)} · ${k.cost} MP`), h('small', {}, t('rules.' + k.id)))))),
+      h('div', { className: 'mp-list' }, [{ id: 'attack' }, ...cfg.skills].map(k => h('div', { className: 'mp-row' }, h('i', { className: 'mp-dial', 'data-skill': k.id, 'data-art': k.cost ? 'skill-' + k.id : k.id }), h('div', { className: 'mp-info' }, h('b', {}, `${t('skill.' + k.id)} · ${k.cost ? k.cost + ' MP' : t('rules.basic')}`), h('small', {}, t('rules.' + k.id)))))),
       h('h3', {}, t('rules.prizes')), h('p', { className: 'mp-message' }, t('rules.draw', { n: cfg.round.pointsPerDraw })),
-      h('div', { className: 'mp-tiers' }, TIERS.map(k => h('div', {}, emblem(k), h('b', {}, t('badge.' + k)), h('small', {}, `${cfg.draw.credit[k]} CREDIT`))))];
+      h('div', { className: 'mp-tiers' }, TIERS.map(k => h('div', {}, emblem(k), h('b', {}, t('badge.' + k)), h('small', {}, `${cfg.draw.credit[k]} CREDIT`), h('small', { 'data-odds': k }, `${cfg.draw.odds[k]}%`)))),
+      h('p', { className: 'mp-message' }, t('rules.odds', { n: 100 - TIERS.reduce((n, k) => n + cfg.draw.odds[k], 0), within: cfg.draw.guarantee.within, badge: t('badge.' + cfg.draw.guarantee.tier) }))];
   }
   function settings() {
     const toggle = h('button', { type: 'button', className: 'mp-switch', role: 'switch', id: 'calmSwitch', on: () => { setCalm(!calm()); toggle.setAttribute('aria-checked', calm()); } }, h('i')); toggle.setAttribute('aria-checked', calm()); toggle.setAttribute('aria-label', t('settings.calm'));
     const slot = h('span', { className: 'mp-soundslot' }); soundSlot(slot);
-    return [canChoose() && h('div', { className: 'mp-card-box' }, h('h3', {}, t('settings.language')), h('div', { className: 'mp-langs' }, locales().map(l => { const b = button(NAMES[l], () => setLocale(l), l !== getLocale()); b.setAttribute('aria-pressed', l === getLocale()); b.dataset.lang = l; b.lang = l; return b; }))),
+    return [h('div', { className: 'mp-card-box' }, h('h3', {}, t('mode.label')), viewButtons(h('div', { className: 'mp-views is-wide' }))), canChoose() && h('div', { className: 'mp-card-box' }, h('h3', {}, t('settings.language')), h('div', { className: 'mp-langs' }, locales().map(l => { const b = button(NAMES[l], () => setLocale(l), l !== getLocale()); b.setAttribute('aria-pressed', l === getLocale()); b.dataset.lang = l; b.lang = l; return b; }))),
       h('div', { className: 'mp-card-box mp-setting' }, h('b', {}, t('sound.label')), slot), h('div', { className: 'mp-card-box mp-setting' }, h('b', {}, t('settings.calm')), toggle)].filter(Boolean);
   }
 

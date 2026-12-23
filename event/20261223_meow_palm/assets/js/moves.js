@@ -1,4 +1,4 @@
-// The three skills as authored, from source/effects/meow_palm_SRC019_skills/moves.js: the wave of one large print, the kick with
+// The attacks as authored, from source/effects/meow_palm_SRC019_skills/moves.js: the energy palm, here the basic attack, the kick with
 // its half-moon blade that slices a row, and the chasing slaps, each with its speed lines. Only wiring differs from the source.
 // The round has already decided what breaks and when; this shows it. The kicking leg is a stand-in made from the left paw.
 import * as THREE from './vendor/three-gltf.min.js';
@@ -6,7 +6,8 @@ import { GEO } from './stages.js';
 const { box } = GEO, ease = x => 1 - Math.pow(1 - x, 3), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), forward = new THREE.Vector3(0, 0, -1);
 // env: spot(target) world place of a crate, flash(point, kind, size) the hit light, size() -> { W, H, scale }, onJab for each slap.
 export function createMoves({ cfg, canvas, scene, camera, props, paws, project, spot, flash, size, calm, onJab }) {
-let W=390,H=844,pxPerMetreAt1=660;
+// body: the cat of the third-person view, or null; its palms and foot are then where the pictures start.
+let W=390,H=844,pxPerMetreAt1=660,body=null;
 const sat16=x=>clamp(x,0,1), smooth16=x=>sat16(x)**2*(3-2*sat16(x));
 const tau16=Math.PI*2, halves16=[], material16=new Map();
 const foot16=(props.pawL||paws[0].root).clone(true);
@@ -31,10 +32,12 @@ foot16.name='KickFootPreview';foot16.visible=false;camera.add(foot16);
 const surface16=document.createElement('canvas'),brush16=surface16.getContext('2d');
 surface16.className='mp-moves';surface16.hidden=true;
 surface16.setAttribute('aria-hidden','true');(document.querySelector('.mp-hits')||canvas).after(surface16);
-let move16=null,limits16=null,dirty16=false;
+let move16=null,limits16=null,dirty16=false;const shots=[];
+// The basic attack: the print, rings and streaks of the authored palm wave on one flying palm.
+function shoot(from,to,launch,time,hit){shots.push({from:from.clone(),to:to.clone(),t:-launch,time,hit,turn:shots.length%2?1:-1});}
 function resetSize16(){limits16=null;}
 function clear16(){
-  move16=null;foot16.visible=false;limits16=null;
+  move16=null;foot16.visible=false;limits16=null;shots.length=0;
   for(const hand of paws)hand.root.scale.setScalar(1);
   for(const h of halves16)scene.remove(h.g);
   halves16.length=0;
@@ -86,6 +89,7 @@ function cast(id,band,hits){
   limits16=null;
 }
 function step16(dt){
+  for(let i=shots.length-1;i>=0;i--)if((shots[i].t+=dt)>shots[i].time+.3)shots.splice(i,1);
   for(let i=halves16.length-1;i>=0;i--){
     const h=halves16[i],t=h.t+=dt;
     if(t>.67){scene.remove(h.g);halves16.splice(i,1);continue;}
@@ -107,6 +111,7 @@ function step16(dt){
         spot.z=Math.min(-.8,spot.z);spot.multiplyScalar(1.42/-spot.z);
         spot.x=clamp(spot.x,-.34,.34);spot.y=clamp(spot.y,-.33,.32);
         const hand=paws[b.side===1?1:0];hand.aim.copy(spot);hand.t=0;hand.contact=.083;
+        if(body)body.strike(b.side===1?'R':'L',.083,b.point,.5);
       }
       if(onJab)onJab();
     }
@@ -115,7 +120,7 @@ function step16(dt){
 function pose16(){
   foot16.visible=false;
   for(const p of paws)p.root.scale.setScalar(1);
-  const a=move16;if(!a||calm())return;
+  const a=move16;if(!a||calm()||body)return;
   const t=a.t;
   if(a.id==='beam'){
     // Chamber the left hind leg, rotate at the hip, extend across the body and fold back.
@@ -132,20 +137,12 @@ function pose16(){
     leg.quaternion.setFromUnitVectors(forward,axis.clone().normalize());
     leg.rotateZ(.73+1.26*sweep);
     leg.scale.set(1.38,1.43,axis.length());
-  }else if(a.id==='wave'){
-    const draw=smooth16(t/.1)*(1-smooth16((t-.10)/.1)),push=smooth16((t-.09)/.135)*(1-smooth16((t-.30)/.36));
-    for(const p of paws){
-      const swing=p.side>0?push:.19*push;
-      p.root.position.x+=p.side*(draw*.05-.141*swing);p.root.position.y+=.117*swing-.04*draw;
-      p.root.position.z+=.065*draw-.24*swing;p.root.rotateZ(swing*2.94+.37*draw);p.root.rotateX(-.52*swing);
-      p.root.scale.setScalar(1+.21*swing);
-    }
   }
 }
 function paint16(){
   const c=brush16,a=move16;
   ({W,H,scale:pxPerMetreAt1}=size());
-  if(!a){if(dirty16){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,surface16.width,surface16.height);surface16.hidden=true;}dirty16=false;return;}
+  if(!a&&!shots.length){if(dirty16){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,surface16.width,surface16.height);surface16.hidden=true;}dirty16=false;return;}
   surface16.hidden=false;
   const d=Math.min(devicePixelRatio||1,2);
   if(!limits16){
@@ -155,7 +152,7 @@ function paint16(){
     limits16=[Math.max(0,top),end>top?end:H];
     surface16.width=Math.round(W*d);surface16.height=Math.round(H*d);
   }
-  const [top,end]=limits16,t=a.t,mid=W/2,s=W/390;
+  const [top,end]=limits16,t=a?a.t:0,mid=W/2,s=W/390;
   dirty16=true;
   c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);
   c.save();c.beginPath();c.rect(0,top,W,end-top);c.clip();
@@ -169,10 +166,10 @@ function paint16(){
     const p=project(point);
     return [p.x*W,p.y*H,p.front];
   }
-  const targets=a.hits.map(h=>screen(h.point)).filter(([x,y,f])=>f&&x>-.1*W&&x<1.1*W&&y>top&&y<end);
+  const targets=(a?a.hits:[]).map(h=>screen(h.point)).filter(([x,y,f])=>f&&x>-.1*W&&x<1.1*W&&y>top&&y<end);
   const cy=targets.length?targets.reduce((v,p)=>v+p[1],0)/targets.length:(top+end)*.53;
-  const accent={beam:'#16cdff',wave:'#ff7c16',flurry:'#b456ff'}[a.id];
-  const envelope=smooth16(t/.12)*smooth16((a.config.freeze-t)/.29);
+  let accent='#ff7c16';
+  const envelope=a?smooth16(t/.12)*smooth16((a.config.freeze-t)/.29):0;
   function glow(x,y,r,col,alpha){
     if(!(r>0))return;
     c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=sat16(alpha);
@@ -220,6 +217,29 @@ function paint16(){
     }
     c.restore();
   }
+  for(const b of shots){
+    if(b.t<0)continue;
+    const u=sat16(b.t/b.time),at=b.from.clone().lerp(b.to,u),[x,y,front]=screen(at);if(!front)continue;
+    const near=Math.max(.6,camera.position.distanceTo(at)),r=clamp(pxPerMetreAt1*.3/near,W*.034,W*.15);
+    c.save();
+    if(b.t<b.time){
+      const [ox,oy]=screen(b.from.clone().lerp(b.to,Math.max(0,u-.34)));
+      if(!calm()){
+        taper(x,y,ox-x,oy-y,r*.62,'#ff7c1666');taper(x,y,(ox-x)*.8,(oy-y)*.8,r*.3,'#ffe38ac0');
+        for(let j=0;j<9;j++){const th=j*tau16/9+b.t*9,dx=Math.cos(th),dy=Math.sin(th);taper(x+dx*r*1.08,y+dy*r*1.08,dx*r*.5,dy*r*.5,s*1.2,'#ffab358f');}
+      }
+      glow(x,y,r*1.9,accent,.8);
+      const ring=new Path2D();ring.arc(x,y,r*1.04,b.t*16,b.t*16+4.4);trace(ring,Math.max(1.4,r*.07));
+      mark(x,y,r,b.turn*.27+b.t*.6,false);
+    }else{
+      const v=(b.t-b.time)/.3;c.globalAlpha=(1-v)**2;
+      if(b.hit){const p=new Path2D(),w=Math.max(r*2.2,W*.09);p.ellipse(x,y,w*(.5+1.3*ease(v)),w*(.32+.75*ease(v)),-.07,0,tau16);trace(p,4*s);glow(x,y,w*1.3,accent,.7);}
+      else glow(x,y,r*(1+v),accent,.6);
+    }
+    c.restore();
+  }
+  if(!a){c.restore();return;}
+  accent={beam:'#16cdff',flurry:'#b456ff'}[a.id];
   if(calm()){
     c.globalAlpha=.54*envelope;
     if(a.id==='beam'){const line=new Path2D();line.moveTo(.08*W,cy+24*s);line.quadraticCurveTo(mid,cy-38*s,.92*W,cy+24*s);trace(line,4*s);}
@@ -230,7 +250,7 @@ function paint16(){
   if(a.id==='beam'){
     const sw=smooth16((t-.25)/.405),lift=smooth16(t/.29);
     const toe=foot16.position.clone().applyMatrix4(camera.projectionMatrix);
-    const tx=(1+toe.x)*mid+.195*W,ty=(1-toe.y)*H/2;
+    const kick=body&&screen(body.foot()),tx=kick?kick[0]:(1+toe.x)*mid+.195*W,ty=kick?kick[1]:(1-toe.y)*H/2;
     const slash=smooth16((t-.295)/.28),fade=smooth16((.89-t)/.31);
     speed(mid,cy,t*3.2,envelope*.66,1-2*sw);
     if(t<.72){
@@ -290,38 +310,6 @@ function paint16(){
       c.restore();
     }
   }
-  if(a.id==='wave'){
-    const release=a.config.launch,launch=smooth16((t-.09)/.155),travel=sat16((t-release)/.36);
-    const origin=screen(paws[1].root.getWorldPosition(new THREE.Vector3()));
-    const x=origin[0]*(1-launch)+mid*launch,y=origin[1]*(1-launch)+cy*launch;
-    const fade=smooth16((.68-t)/.32),radius=W*(.105+.236*launch-.185*travel)*smooth16(t/.12);
-    speed(x,y,t<release?-.9*t/release:(t-release)*4.6,envelope);
-    if(radius>.5&&fade>0){
-      c.save();c.globalAlpha=fade;
-      glow(x,y,radius*1.86,accent,.77);
-      for(let j=0;j<28;j++){
-        const theta=j*2.4+t*.44,dist=radius*(1.02+.49*((j*.618+t*3)%1));
-        const dx=Math.cos(theta),dy=Math.sin(theta);
-        taper(x+dx*dist,y+dy*dist,dx*radius*.52,dy*radius*.52,s*(1.2+j%3),'#ffab358f');
-      }
-      for(let i=0;i<3;i++){
-        const path=new Path2D();
-        for(let j=0;j<36;j++){
-          const theta=t*8+i*tau16/3+j*.054,dist=radius*(.925+.016*Math.sin(j*3+i*4)+.107*j/36);
-          path.lineTo(x+Math.cos(theta)*dist,y+Math.sin(theta)*dist);
-        }
-        trace(path,4.6*s);
-      }
-      mark(x,y,radius,-.27+.43*travel,false);c.restore();
-    }
-    for(const h of a.hits){
-      const u=(t-h.at)/.31;if(u<0||u>=1)continue;
-      const [px,py,f]=screen(h.point);if(!f)continue;
-      c.save();c.globalAlpha=(1-u)**2;
-      const p=new Path2D();p.ellipse(px,py,W*(.15+.51*ease(u)),W*(.05+.17*ease(u)),-.07,0,tau16);
-      trace(p,5*s);c.restore();
-    }
-  }
   if(a.id==='flurry'){
     const last=a.beats[a.next-1],side=last?.side||1;
     speed(mid,cy,t*4.7,envelope,-side*.87);
@@ -333,7 +321,7 @@ function paint16(){
       const sign=beat.side||1,alpha=beat.ghost?.56:1;
       const fly=smooth16((u+.083)/.085),out=sat16(u/.28);
       c.save();c.globalAlpha=alpha*(1-out);
-      const sx=mid+sign*.53*W,sy=end-.073*H;
+      const from=body&&screen(body.palm(sign>0?'R':'L')),sx=from?from[0]:mid+sign*.53*W,sy=from?from[1]:end-.073*H;
       const tx=sx+(x-sx)*fly,ty=sy+(y-sy)*fly;
       if(u<.128){
         c.save();c.globalAlpha*=smooth16((.128-u)/.14);
@@ -373,5 +361,5 @@ function warm(draw){
   }
   foot16.position.set(0,-.3,-1.5);foot16.visible=true;draw();foot16.visible=false;all.forEach(g=>scene.remove(g));
 }
-return { cast, step: step16, pose: pose16, paint: paint16, split: split16, clear: clear16, resize: resetSize16, warm, get active() { return move16 && move16.id; }, get foot() { return foot16; } };
+return { get body() { return body; }, set body(b) { body = b; clear16(); }, cast, shoot, step: step16, pose: pose16, paint: paint16, split: split16, clear: clear16, resize: resetSize16, warm, get active() { return move16 && move16.id; }, get foot() { return foot16; } };
 }

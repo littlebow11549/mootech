@@ -1,20 +1,28 @@
 // Rules and ledger only: no DOM, no Three.js, so node can test it.
 import { edges, inGear } from './walk.js';
-export function createLedger(storage, cfg, now = () => Date.now()) {
+export function createLedger(storage, cfg, now = () => Date.now(), random = Math.random) {
   // pool holds unspent draws with the round that earned them, oldest first.
-  const fresh = coins => ({ coins, credit: 0, carry: 0, rounds: 0, drawn: 0, pool: [], badges: [], claims: {}, open: null, log: [] });
+  const fresh = coins => ({ coins, credit: 0, carry: 0, rounds: 0, drawn: 0, dry: 0, pool: [], badges: [], claims: {}, open: null, log: [] });
   let s;
   try { s = JSON.parse(storage.getItem(cfg.storageKey)); } catch (e) { s = null; }
-  if (!s || !Array.isArray(s.log)) s = fresh(cfg.wallet.startCoins); s.claims = s.claims || {};
+  if (!s || !Array.isArray(s.log)) s = fresh(cfg.wallet.startCoins); s.claims = s.claims || {}; s.dry = s.dry || 0;
   const save = () => { try { storage.setItem(cfg.storageKey, JSON.stringify(s)); } catch (e) { /* session only */ } };
   const find = (type, id) => s.log.find(e => e.type === type && e.id === id);
   const write = (type, id, data) => { const e = { type, id, at: now(), ...data }; s.log.push(e); if (s.log.length > cfg.history.keep) s.log.shift(); save(); return e; };
+  // One result by the odds; whatever they leave is an empty crate. The guarantee turns the last draw of a dry run into its tier.
+  function roll() {
+    const { odds, guarantee: g, testSequence: list } = cfg.draw; let result = 'empty';
+    if (list) result = list[s.drawn % list.length];
+    else if (g && s.dry >= g.within - 1) result = g.tier;
+    else { let n = random() * 100; for (const tier in odds) { n -= odds[tier]; if (n < 0) { result = tier; break; } } }
+    s.dry = g && result === g.tier ? 0 : s.dry + 1; return result;
+  }
   const unspent = () => s.pool.reduce((n, p) => n + p.left, 0);
   // A round left open by a reload is closed unscored; it can never be settled later.
   if (s.open) { const id = s.open; s.open = null; write('void', id, {}); }
   save();
   return {
-    get state() { return { coins: s.coins, credit: s.credit, carry: s.carry, draws: unspent(), badges: s.badges.map(b => ({ ...b })), claims: { ...s.claims }, open: s.open }; },
+    get state() { return { coins: s.coins, credit: s.credit, carry: s.carry, draws: unspent(), dry: s.dry, badges: s.badges.map(b => ({ ...b })), claims: { ...s.claims }, open: s.open }; },
     // Every call repeats safely: the same id returns the first outcome and changes nothing.
     buy(id, packId) {
       const done = find('buy', id); if (done) return { ok: true, replay: true, ...done };
@@ -55,13 +63,13 @@ export function createLedger(storage, cfg, now = () => Date.now()) {
       if (s.open !== id) return { ok: false, reason: 'not-open' };
       const carryIn = s.carry, total = score + carryIn, draws = Math.floor(total / cfg.round.pointsPerDraw);
       s.carry = total % cfg.round.pointsPerDraw; s.open = null; if (draws) s.pool.push({ round: id, left: draws });
-      return { ok: true, replay: false, ...write('settle', id, { score, draws, carryIn, carry: s.carry, counts: detail.counts || null, combo: detail.combo || 0 }) };
+      return { ok: true, replay: false, ...write('settle', id, { score, draws, carryIn, carry: s.carry, counts: detail.counts || null, combo: detail.combo || 0, view: detail.view || null }) };
     },
     // A draw is spent and its result fixed in one step; showing it again never draws again.
     draw(id) {
       const done = find('draw', id); if (done) return { ok: true, replay: true, ...done };
       const from = s.pool[0]; if (!from) return { ok: false, reason: 'no-draw' };
-      const list = cfg.draw.testSequence, result = list[s.drawn % list.length], badge = result === 'empty' ? null : id;
+      const result = roll(), badge = result === 'empty' ? null : id;
       from.left -= 1; if (!from.left) s.pool.shift(); s.drawn += 1; if (badge) s.badges.push({ id: badge, tier: result, state: 'kept' });
       return { ok: true, ...write('draw', id, { round: from.round, result, badge, left: unspent() }) };
     },
@@ -88,7 +96,7 @@ export function createLedger(storage, cfg, now = () => Date.now()) {
       for (const e of s.log) {
         const r = rounds.get(e.type === 'draw' ? e.round : e.id);
         if (e.type === 'open') rounds.set(e.id, { id: e.id, no: e.no, stage: e.stage, at: e.at, state: 'open', score: null, prizes: [] });
-        else if (e.type === 'settle' && r) Object.assign(r, { state: 'done', score: e.score, draws: e.draws, carryIn: e.carryIn, carry: e.carry, counts: e.counts, combo: e.combo });
+        else if (e.type === 'settle' && r) Object.assign(r, { state: 'done', score: e.score, draws: e.draws, carryIn: e.carryIn, carry: e.carry, counts: e.counts, combo: e.combo, view: e.view });
         else if (e.type === 'void' && r) r.state = 'void';
         else if (e.type === 'draw') { const p = { id: e.id, at: e.at, tier: e.badge ? e.result : null, state: e.badge ? 'kept' : 'empty', no: r && r.no, stage: r && r.stage }; if (e.badge) won.set(e.badge, p); if (r) r.prizes.push(p); }
         else if (e.type === 'redeem' && won.has(e.badge)) Object.assign(won.get(e.badge), { state: 'redeemed', credit: e.after - e.before, redeemedAt: e.at, receipt: e.id });
@@ -122,14 +130,11 @@ const viewer = v => typeof v === 'number' ? { x: 0, z: 0, yaw: v } : v;
 export function createRound(cfg, rng = Math.random, area = null) {
   const r = { t: 0, score: 0, mp: 0, combo: 0, best: 0, freeze: 0, over: false, counts: { wood: 0, gold: 0, rat: 0 }, targets: [] };
   const limit = cfg.round.seconds;
-  let nextId = 1, nextSpawn = 0.4, comboUntil = 0, cast = null;
+  let nextId = 1, nextSpawn = cfg.spawn.first, comboUntil = 0, cast = null;
   const contacts = [], rows = Object.entries(cfg.bands).map(([id, b]) => ({ id, ...b })).sort((a, b) => a.r - b.r);
   const rowAt = d => rows.reduce((a, b) => Math.abs(b.r - d) < Math.abs(a.r - d) ? b : a).id;
-  // Seconds from the slap to the hit, by real distance: exact on each row, straight lines between.
-  function contactTime(d) {
-    const time = cfg.strike.contact, i = rows.findIndex(b => d <= b.r); if (i === 0) return time[rows[0].id]; if (i < 0) return time[rows.at(-1).id];
-    const a = rows[i - 1], b = rows[i]; return time[a.id] + (time[b.id] - time[a.id]) * (d - a.r) / (b.r - a.r);
-  }
+  // Seconds from the shot to the hit: the palm leaves at `launch` and flies straight at one speed.
+  const contactTime = d => cfg.strike.launch + d / cfg.strike.speed;
   // On a walkable stage a crate starts from where the player looks, then keeps that spot. The wanted direction is
   // turned in small steps until the crate is inside the stage, off the player and clear of the others.
   function stand(yaw, band, at) {
@@ -147,14 +152,21 @@ export function createRound(cfg, rng = Math.random, area = null) {
 
   function spawn(phase, at) {
     const viewYaw = area ? 0 : at.yaw, used = new Set(area ? [] : r.targets.map(x => x.band + x.yaw));
-    let free = phase.bands.flatMap(b => cfg.bands[b].yaws.filter(y => !used.has(b + y)).map(yaw => ({ band: b, yaw })));
+    let free = phase.bands.flatMap(b => cfg.bands[b].yaws.filter(y => !used.has(b + y)).map(yaw => ({ band: b, yaw }))), more = 0;
     const inView = free.filter(a => Math.abs(a.yaw - viewYaw) <= cfg.spawnNearView.within);
     if (inView.length && rng() < cfg.spawnNearView.share) free = inView;
+    if (area) {
+      // Something always stands ahead to shoot at; some of the others come up beside or behind.
+      const { ahead, around } = cfg.spawn, close = r.targets.filter(x => !x.claimed).map(x => seenFrom(at, x)).filter(s => Math.abs(s.yaw) <= ahead.within);
+      const slots = ahead.yaws.filter(y => !close.some(s => Math.abs(s.yaw - y) < ahead.gap));
+      if (close.length < ahead.count && slots.length) free = slots.flatMap(yaw => phase.bands.map(band => ({ band, yaw })));
+      else if (r.t >= around.after && rng() < around.share) { more = around.life; free = [{ band: 'near', yaw: (rng() < 0.5 ? -1 : 1) * (around.from + rng() * (around.to - around.from)) }]; }
+    }
     if (!free.length) return null;
     const a = free[Math.floor(rng() * free.length)], n = rng();
     const kind = n < phase.gold ? 'gold' : 'wood', rider = kind === 'wood' && n < phase.gold + phase.rider;
     const spot = area ? stand(at.yaw + a.yaw, a.band, at) : a; if (!spot) return null;
-    const target = { id: nextId++, kind, rider, ...a, ...spot, born: r.t, dies: r.t + phase.life, claimed: false };
+    const target = { id: nextId++, kind, rider, ...a, ...spot, born: r.t, dies: r.t + phase.life + more, claimed: false };
     r.targets.push(locate(target, cfg));
     return target;
   }
@@ -189,18 +201,19 @@ export function createRound(cfg, rng = Math.random, area = null) {
     skill(id, view = 0) {
       const k = cfg.skills.find(x => x.id === id);
       if (!k || r.over || r.freeze > 0 || r.mp < k.cost) return null;
-      const at = viewer(view), edge = Math.max(...rows.flatMap(b => b.yaws)), reach = rows.at(-1).r;
+      const at = viewer(view), edge = Math.max(...rows.flatMap(b => b.yaws));
       // across: degrees along the beam's sweep, which is the stage itself, or the view once the player can walk.
       let list = r.targets.filter(x => !x.claimed).map(target => { const s = seenFrom(at, locate(target, cfg)); return { target, r: s.r, yaw: s.yaw, across: area ? s.yaw : target.yaw, row: rowAt(s.r) }; }), band = null;
-      if (id === 'wave') list = list.filter(x => Math.abs(x.yaw) <= k.halfAngle);
       if (id === 'beam') {
         if (area) list = list.filter(x => Math.abs(x.across) <= edge);
         band = Object.keys(cfg.bands).map(b => [b, list.filter(x => x.row === b).length]).sort((a, b) => b[1] - a[1])[0][0];
         list = list.filter(x => x.row === band);
       }
       list.sort((a, b) => a.across - b.across);
-      const hits = list.map(({ target, r: far, across }, i) => { target.claimed = true; return { target, at: id === 'wave' ? k.launch + (k.impact - k.launch) * Math.min(far / reach, 1.3) : k.impact + (id === 'beam' ? k.sweep * (across + edge) / (2 * edge) : k.sweep * i / Math.max(1, list.length)) }; });
-      r.mp -= k.cost; r.freeze = k.freeze; cast = { t: 0, hits: hits.slice() };
+      const hits = list.map(({ target, across }, i) => { target.claimed = true; return { target, at: k.impact + (id === 'beam' ? k.sweep * (across + edge) / (2 * edge) : k.sweep * i / Math.max(1, list.length)) }; });
+      r.mp -= k.cost; r.freeze = k.freeze; 
+      // Palms already in the air land during the skill, on the player's own account.
+      cast = { t: 0, hits: [...hits, ...contacts.splice(0).map(c => ({ target: c.target, part: c.part, at: c.at - r.t, own: true }))] };
       return { skill: k, band, hits };
     },
     // view: degrees for a stage that only turns, or { x, z, yaw }.
@@ -210,7 +223,7 @@ export function createRound(cfg, rng = Math.random, area = null) {
       if (r.freeze > 0) {
         const used = Math.min(r.freeze, dt); r.freeze -= used; dt -= used; cast.t += used;
         const done = r.freeze <= 1e-9;
-        cast.hits = cast.hits.filter(h => { if (!done && h.at > cast.t) return true; events.push(score(h.target, 'box', true)); return false; });
+        cast.hits = cast.hits.filter(h => { if (!done && h.at > cast.t) return true; events.push(score(h.target, h.part, !h.own)); return false; });
         if (!done) return events;
         r.freeze = 0; cast = null; events.push({ type: 'thaw' });
       }
@@ -222,7 +235,7 @@ export function createRound(cfg, rng = Math.random, area = null) {
       for (const x of r.targets.filter(x => !x.claimed && r.t >= x.dies)) { r.targets.splice(r.targets.indexOf(x), 1); events.push({ type: 'leave', target: x }); }
       if (r.t >= limit) { r.over = true; contacts.length = 0; events.push({ type: 'over' }); return events; }
       const phase = cfg.phases.find(p => r.t < p.until);
-      if (r.t >= nextSpawn) { nextSpawn = r.t + phase.every; if (r.targets.length < phase.max) { const target = spawn(phase, viewer(view)); if (target) events.push({ type: 'spawn', target }); } }
+      if (r.t >= nextSpawn) { nextSpawn = r.t + (area && r.targets.length < cfg.spawn.few ? cfg.spawn.refill : phase.every); if (r.targets.length < phase.max) { const target = spawn(phase, viewer(view)); if (target) events.push({ type: 'spawn', target }); } }
       return events;
     }
   });

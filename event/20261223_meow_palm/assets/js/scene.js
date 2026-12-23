@@ -1,9 +1,11 @@
 import * as THREE from './vendor/three-gltf.min.js';
 import { createCharacter } from './character.js';
 import { locate } from './state.js';
+import { edges } from './walk.js';
 import { ambience } from './ambience.js';
 import { createImpact } from './impact.js';
 import { createMoves } from './moves.js';
+import { createFighter } from './fighter.js';
 import { polar, kit, GEO, buildGreybox, loadModel } from './stages.js';
 const RAD = Math.PI / 180, { box, cyl, cone, ball } = GEO;
 const ease = x => 1 - Math.pow(1 - x, 3), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -53,9 +55,25 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     hemi.visible = sun.visible = !stage.lights;
   }
 
+  // Third person: the cat stands where the player is and the camera follows behind it. `back` is the room it has there.
+  let third = false, body = null, bodyJob = null, back = 0, room = null; const here = new THREE.Vector3(), sight = new THREE.Vector3(), lookBack = new THREE.Raycaster();
+  function loadBody(onProgress) { return bodyJob || (bodyJob = createFighter(cfg, color, onProgress).then(b => { body = b; b.root.visible = false; scene.add(b.root); return b; }, e => { bodyJob = null; throw e; })); }
+  // area: the walk area of the stage; the camera stays inside its edges.
+  function setThird(on, area) { room = area ? edges(area.crates) : null; third = !!(on && body); if (body) { body.root.visible = third; body.place(here.x, here.z, yaw); } for (const p of paws) p.root.visible = !third; moves.body = third ? body : null; }
+  function follow() {
+    const v = cfg.views.third; sight.set(0, 0, 1).applyQuaternion(camera.quaternion); back = v.back; const eye = here.y;
+    const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion), start = new THREE.Vector3(here.x, eye, here.z);
+    if (sight.y < 0) back = Math.min(back, (eye - v.low) / -sight.y);
+    const way = sight.clone().multiplyScalar(back).addScaledVector(right, v.side), reach = way.length(); way.normalize();
+    if (stage && stage.colliders.length) { lookBack.set(start, way); lookBack.far = reach + v.wall; const wall = lookBack.intersectObjects(stage.colliders, false)[0]; if (wall) back *= Math.max(0.05, Math.min(1, (wall.distance - v.wall) / reach)); }
+    if (room) { const lim = (p, d, lo, hi) => Math.abs(d) < 1e-6 ? Infinity : Math.max(0, ((d < 0 ? -lo : hi) - p) / d); back = Math.min(back, lim(here.x, sight.x, room.x + v.edge, room.x + v.edge), lim(here.z, sight.z, room.north + v.edge, room.south + v.edge)); }
+    // With its back to a wall the camera rises over the cat instead of sitting inside it.
+    const k = back / v.back; camera.position.copy(start).addScaledVector(sight, back).addScaledVector(right, v.side * Math.min(1, k * 1.4)); camera.position.y += v.lift * (1 - Math.min(1, k * 1.5)); camera.updateMatrixWorld();
+  }
+
   // Where the player is and how far the view tilts; `free` means the stage can be walked and turned all round.
   let pitch = c.pitch, free = false;
-  function stand(x, z, tilt = null) { camera.position.set(x, c.height, z); free = tilt != null; pitch = free ? tilt : c.pitch; }
+  function stand(x, z, tilt = null) { here.set(x, third ? cfg.views.third.height : c.height, z); camera.position.copy(here); free = tilt != null; pitch = free ? tilt : c.pitch; }
 
   // --- targets
   const live = new Map(), bits = [], hitAreas = [];
@@ -97,7 +115,7 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     const x = live.get(target.id); if (!x) return null;
     if (kind === 'rat') { const p = x.rat.getWorldPosition(new THREE.Vector3()); flee(x); return p; }
     const at = x.g.position.clone(); if (x.rat) flee(x); remove(target.id);
-    if (moves && moves.split(x, kind, at)) return at;
+    if (moves.split(x, kind, at)) return at;
     if (impact) { impact.smash(x, kind, at); return at; }
     const n = calm() ? 4 : 14;
     for (let i = 0; i < n; i++) {
@@ -118,17 +136,19 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
     camera.add(root);
     return { root, arm, side, t: -1, contact: 0.1, home: new THREE.Vector3(side * 0.2, -0.17, -1.05), shoulder: new THREE.Vector3(side * 0.36, -0.86, -0.42), aim: new THREE.Vector3() };
   });
-  const forward = new THREE.Vector3(0, 0, -1), dir = new THREE.Vector3(); let turn = 1;
-  const palm = add(scene, new THREE.TorusGeometry(1, 0.14, 8, 24), new THREE.MeshBasicMaterial({ color: color('palm-fx'), transparent: true, opacity: 0.75, depthWrite: false }), [0, 0, 0], [1, 1, 1]); palm.visible = false;
-  const gust = { t: -1, time: 0.1, from: new THREE.Vector3(), to: new THREE.Vector3() };
-  function strike(point, contact) {
+  const forward = new THREE.Vector3(0, 0, -1), dir = new THREE.Vector3(); let turn = 1; const HOLD = 0.05;
+  // One paw after the other pushes out along the aim; the energy palm itself is drawn by moves.js.
+  function swat(point, contact) {
     const paw = turn > 0 ? paws[1] : paws[0]; turn = -turn; camera.updateMatrixWorld();
-    const local = camera.worldToLocal(point.clone()); local.multiplyScalar(1.5 / Math.max(1.5, -local.z)); paw.aim.copy(local); paw.t = 0; paw.contact = contact;
-    gust.t = 0; gust.time = contact; gust.to.copy(point); gust.from.copy(camera.localToWorld(paw.home.clone()));
-    return paw.side < 0 ? 'L' : 'R';
+    const local = camera.worldToLocal(point.clone()); local.multiplyScalar(1.5 / Math.max(1.5, -local.z)); paw.aim.copy(local); paw.t = 0; paw.contact = contact; return paw;
+  }
+  // flight: seconds until the palm reaches the point; hit: whether something breaks there.
+  function strike(point, flight, hit) {
+    const { launch } = cfg.strike, paw = swat(point, launch), side = paw.side < 0 ? 'L' : 'R'; if (third) body.strike(side, launch);
+    moves.shoot(third ? body.palm(side) : camera.localToWorld(paw.home.clone()), point, launch, Math.max(0.03, flight - launch), hit); return side;
   }
   function posePaw(p, dt) {
-    let k = 0; const hold = 0.05, back = cfg.strike.recover;
+    let k = 0; const hold = HOLD, back = cfg.strike.recover;
     if (p.t >= 0) { p.t += dt; k = p.t < p.contact ? ease(p.t / p.contact) : p.t < p.contact + hold ? 1 : 1 - ease(clamp((p.t - p.contact - hold) / back, 0, 1)); if (p.t >= p.contact + hold + back) p.t = -1; }
     p.root.position.copy(p.home).lerp(p.aim, k); if (!calm() && k === 0) p.root.position.y += Math.sin(clock * 2.2 + p.side) * 0.004;
     dir.copy(p.root.position).sub(p.shoulder); const len = dir.length(); p.root.quaternion.setFromUnitVectors(forward, dir.normalize()); p.arm.scale.z = len / 0.98;
@@ -138,52 +158,15 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
   const fx = (name, o = 0.85) => new THREE.MeshBasicMaterial({ color: color(name), transparent: true, opacity: o, side: THREE.DoubleSide, depthWrite: false });
   const stars = []; const starMat = fx('palm-fx', 0.95);
   function burst(at, size) { const g = new THREE.Group(); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; add(g, cone, starMat, [Math.cos(a) * 0.5, Math.sin(a) * 0.5, 0], [0.1, i % 2 ? 0.7 : 0.45, 0.03], [0, 0, a - Math.PI / 2]); } g.position.copy(at); g.lookAt(camera.position); g.userData = { t: 0, size }; scene.add(g); stars.push(g); }
-  // A cat print facing the player: the wave is one large print, the flurry leaves a small one at every slap.
-  const PRINT = [[0, -0.2, 0.72, 0.6], [-0.78, 0.42, 0.24, 0.32], [-0.28, 0.76, 0.25, 0.34], [0.28, 0.76, 0.25, 0.34], [0.78, 0.42, 0.24, 0.32]];
-  const print = name => { const g = new THREE.Group(), m = fx(name); g.visible = false; scene.add(g); for (const [x, y, sx, sy] of PRINT) add(g, cyl, m, [x, y, 0], [sx, 0.12, sy], [Math.PI / 2, 0, 0]); return { g, m, t: -1, size: 1 }; };
-  const wave = print('wave-fx'), prints = Array.from({ length: 6 }, () => print('flurry-fx')); let nextPrint = 0;
-  // Thin at the paws and wide at the row, so the beam covers what it hits and not the player's view.
-  const taper = new THREE.CylinderGeometry(1, 0.1, 1, 20, 1, true).rotateX(Math.PI / 2), beam = new THREE.Group(), beamHot = fx('palm-fx', 0.95); beam.visible = false; scene.add(beam);
-  const beamA = add(beam, taper, fx('beam-fx', 0.7), [0, 0, 0], [0.4, 0.4, 1]), beamB = add(beam, taper, beamHot, [0, 0, 0], [0.17, 0.17, 1]), flare = add(scene, ball, fx('beam-fx', 0.55), [0, 0, 0], [0.5, 0.5, 0.5]); flare.visible = false;
-  const play = { wave: -1, beam: -1, flurry: -1 }; let beamBand = 'near', jabs = [], castYaw = 0;
-  function skills(dt) {
-    if (play.wave >= 0) {
-      // Same clock as the rules: the print passes each row exactly when that row breaks.
-      const w = cfg.skills[0], t = play.wave += dt, reach = cfg.bands.far.r, d = reach * (t - w.launch) / (w.impact - w.launch), out = clamp((t - w.impact) / 0.25, 0, 1);
-      wave.g.visible = d > 1.2 && out < 1; wave.m.opacity = 0.8 * (1 - out); const at = Math.min(d, reach * 1.3);
-      wave.g.scale.setScalar(at * (0.07 + 0.11 * Math.min(1, at / reach))); wave.g.position.set(...polar(castYaw / RAD, at, 0.9 + at * 0.09)).add(new THREE.Vector3(camera.position.x, 0, camera.position.z)); wave.g.rotation.y = -castYaw; if (out >= 1) play.wave = -1;
-    }
-    if (play.beam >= 0) {
-      const k = cfg.skills[1], t = play.beam += dt, b = cfg.bands[beamBand], u = clamp((t - k.impact) / k.sweep, 0, 1), end = clamp((t - k.impact - k.sweep) / 0.12, 0, 1), grow = clamp((t - k.impact * 0.6) / (k.impact * 0.4), 0, 1);
-      beam.visible = flare.visible = grow > 0 && end < 1; const from = camera.localToWorld(new THREE.Vector3(0, -0.12, -1.5)), to = new THREE.Vector3(...polar((free ? castYaw / RAD : 0) - 52 + 104 * u, b.r, b.y)).add(new THREE.Vector3(camera.position.x, 0, camera.position.z)), wide = (1 - end) * (calm() ? 1 : 1 + Math.sin(t * 60) * 0.06);
-      to.lerpVectors(from, to, grow); beam.position.copy(from).lerp(to, 0.5); beam.lookAt(to); beamA.scale.set(b.size * 0.42 * wide, b.size * 0.42 * wide, from.distanceTo(to)); beamB.scale.set(b.size * 0.17 * wide, b.size * 0.17 * wide, from.distanceTo(to));
-      flare.position.copy(to); flare.scale.setScalar(b.size * 0.62 * wide); if (t > k.freeze) play.beam = -1;
-    }
-    if (play.flurry >= 0) {
-      const t = play.flurry += dt; while (jabs.length && jabs[0].at <= t) jab(jabs.shift());
-      if (t > cfg.skills[2].freeze) play.flurry = -1;
-    }
-    for (const p of prints) { if (p.t < 0) continue; p.t += dt; const k = p.t / 0.32; p.g.visible = k < 1; if (k >= 1) { p.t = -1; continue; } p.m.opacity = 0.85 * (1 - k * k); p.g.scale.setScalar(p.size * (0.7 + 0.45 * ease(k))); }
-  }
-  const JAB = 0.05;
-  function jab({ point }) {
-    strike(point, JAB); const p = prints[nextPrint = (nextPrint + 1) % prints.length], far = point.distanceTo(camera.position);
-    p.t = 0; p.size = far * 0.085; p.g.position.copy(point).lerp(camera.position, 0.7 / far); p.g.lookAt(camera.position); if (onJab) onJab();
-  }
-  const inFront = p => camera.worldToLocal(p.clone()).z < -0.5;
-  // Slaps land on the crates that break, a contact early; the gaps between them are filled around the view.
-  function planJabs(hits) {
-    const k = cfg.skills[2], list = hits.map(h => ({ at: Math.max(0, h.at - JAB), point: spot(h.target) })).filter(j => !free || inFront(j.point)), end = k.impact + k.sweep;
-    for (let t = 0.12, i = 1; t < end; t += 0.1, i++) if (!list.some(j => Math.abs(j.at - t) < 0.07)) list.push({ at: t, point: camera.localToWorld(new THREE.Vector3(((i * 37) % 11 / 10 - 0.5) * 1.7, ((i * 53) % 9 / 8 - 0.35) * 1.5, -4)) });
-    return list.sort((a, b) => a.at - b.at);
-  }
-  function cast(id, band, hits = []) { if (moves) return moves.cast(id, band, hits); play[id] = 0; castYaw = yaw; if (band) beamBand = band; if (id === 'flurry') jabs = planJabs(hits); else for (const p of paws) { p.t = 0; p.contact = 0.16; p.aim.set(p.side * 0.11, -0.02, -1.35); } }
+  function cast(id, band, hits = []) { if (third && id === 'beam') body.kick(); moves.cast(id, band, hits); }
 
+  const ahead = new THREE.Vector3(), forwardOf = cam => ahead.set(0, 0, -1).applyQuaternion(cam.quaternion);
   let yaw = 0, clock = 0, trauma = 0, hitStop = 0;
   function update(dt, angle, frozen) {
     clock += dt; yaw = angle; trauma = Math.max(0, trauma - dt * 1.8);
     const shake = calm() ? 0 : trauma * trauma * 0.02;
     camera.rotation.set(pitch * RAD + Math.sin(clock * 51) * shake, -yaw + Math.sin(clock * 37) * shake * 0.6, 0); camera.updateMatrixWorld();
+    if (third) { body.update(dt, here.x, here.z, yaw, calm()); follow(); }
     if (stage && stage.mixer && !calm()) stage.mixer.update(dt);
     if (stage && stage.air && !calm() && !frozen) stage.air.value += dt;
     for (const [id, x] of live) {
@@ -193,9 +176,11 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
       if (free) { const r = grow(x.size, Math.max(1, x.g.position.distanceTo(camera.position))); for (const a of x.areas) if (a.userData.part === 'box' && r > x.k) a.scale.set(r, r, 1); }
       const bob = calm() || x.target.claimed ? 0 : Math.sin(x.age * 2.6 + id) * 0.05;
       x.g.position.copy(x.base); x.g.position.y += bob - (1 - k) * x.size * 0.5; x.g.rotation.set(0.05, -x.target.yaw * RAD + x.spin * (impact ? 0.69 : 1), calm() ? 0 : Math.sin(x.age * 1.7 + id) * 0.06); x.g.scale.setScalar(Math.max(0.001, k * x.size));
+      // Crates between the camera and the cat would hide both the cat and the aim.
+      if (third) { sight.copy(x.g.position).sub(camera.position); const deep = sight.dot(forwardOf(camera)); x.g.visible = deep > back * 0.8 || sight.length() > back + 1; } else x.g.visible = true;
       if (impact) { x.shadow.scale.set(x.size * k * 1.21, x.size * k * 0.96, 1); impact.watch(x); }
     }
-    if (moves) moves.step(dt); else skills(dt);
+    moves.step(dt);
     // Hit-stop holds the picture only; round time and scoring keep running.
     const whole = dt, held = Math.min(hitStop, dt); hitStop -= held; dt -= held;
     if (impact) impact.move(dt, whole);
@@ -205,34 +190,43 @@ export async function createScene(canvas, cfg, { calm = () => false, onJab = nul
       b.m.rotation.x += dt * 9; b.m.rotation.z += dt * 6; b.m.scale.copy(b.s).multiplyScalar(Math.min(1, b.life / 0.3));
     }
     for (let i = stars.length - 1; i >= 0; i--) { const g = stars[i], u = g.userData; u.t += dt; const k = u.t / 0.22; if (k >= 1) { scene.remove(g); stars.splice(i, 1); } else g.scale.setScalar(u.size * (0.4 + ease(k) * 0.9)); }
-    paws.forEach(p => posePaw(p, dt)); if (moves) moves.pose();
-    if (gust.t >= 0) { gust.t += dt; const k = gust.t / gust.time; palm.visible = k < 1 && !impact; if (k >= 1) gust.t = -1; palm.position.lerpVectors(gust.from, gust.to, Math.min(1, k)); palm.lookAt(camera.position); palm.scale.setScalar(0.1 + 0.3 * k); }
+    if (third) for (const p of paws) p.root.visible = false; paws.forEach(p => posePaw(p, dt)); moves.pose();
   }
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   // The nearest surface wins, so scenery in front of a crate stops the palm.
+  const open = l => l && l.leaving < 0 && !l.target.claimed;
+  // The crate under the crosshair, or the nearest one within `assist` pixels of it that nothing stands in front of. Height is forgiven more than direction.
+  function aim(x, y, assist) {
+    const p = pick(x, y); if (p.id) return p; const wall = p.blocked ? p.point.distanceTo(camera.position) : Infinity; let best = null, least = assist;
+    for (const l of live.values()) {
+      if (!open(l) || !l.g.visible) continue; const far = l.g.position.distanceTo(camera.position); if (far > wall + 0.6 || (third && far < back)) continue;
+      const s = project(l.g.position); if (!s.front) continue; const half = l.size * 0.46 * pxPerMetreAt1 / far, d = Math.hypot(Math.max(0, Math.abs(s.x - x) * W - half), Math.max(0, Math.abs(s.y - y) * H - half) * 0.6);
+      if (d < least) { least = d; best = l; }
+    }
+    return best ? { id: best.target.id, part: 'box', point: best.g.getWorldPosition(new THREE.Vector3()) } : p;
+  }
   function pick(x, y) {
-    ndc.set(x * 2 - 1, 1 - y * 2); camera.updateMatrixWorld(); scene.updateMatrixWorld(); ray.setFromCamera(ndc, camera);
-    const open = o => { const l = live.get(o.userData.id); return l && l.leaving < 0 && !l.target.claimed; };
-    const h = ray.intersectObjects([...hitAreas.filter(open), ...(stage ? stage.colliders : [])], false)[0];
+    ndc.set(x * 2 - 1, 1 - y * 2); camera.updateMatrixWorld(); scene.updateMatrixWorld(); ray.setFromCamera(ndc, camera); ray.near = third ? back : 0;
+    const h = ray.intersectObjects([...hitAreas.filter(o => open(live.get(o.userData.id))), ...(stage ? stage.colliders : [])], false)[0];
     if (!h) return { id: null, point: ray.ray.at(9, new THREE.Vector3()) };
     if (h.object.userData.id == null) return { id: null, blocked: true, point: h.point };
     const l = live.get(h.object.userData.id), part = h.object.userData.part;
     return { id: l.target.id, part, point: (part === 'rat' ? l.rat : l.g).getWorldPosition(new THREE.Vector3()) };
   }
   const project = v => { const p = v.clone().project(camera); return { x: (p.x + 1) / 2, y: (1 - p.y) / 2, front: p.z < 1 }; };
-  const idle = on => { for (const p of paws) p.root.visible = !on; };
+  const idle = on => { for (const p of paws) p.root.visible = !on && !third; };
   function resize(w, h) { W = w; H = h; if (moves) moves.resize(); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); camera.fov = c.fov; camera.aspect = w / h; camera.updateProjectionMatrix(); pxPerMetreAt1 = h / (2 * Math.tan(c.fov * RAD / 2)); }
   const impact = cfg.impact ? await createImpact({ files: cfg.impact, canvas, scene, camera, props, live, project, drop, calm, size: () => ({ W, H, scale: pxPerMetreAt1 }) }) : null;
-  const moves = cfg.moves ? createMoves({ cfg, canvas, scene, camera, props, paws, project, spot, calm, onJab, flash: (p, kind, size) => { if (impact) impact.flash(p, kind, size); else burst(p, size); }, size: () => ({ W, H, scale: pxPerMetreAt1 }) }) : null;
+  const moves = createMoves({ cfg, canvas, scene, camera, props, paws, project, spot, calm, onJab, flash: (p, kind, size) => { if (impact) impact.flash(p, kind, size); else burst(p, size); }, size: () => ({ W, H, scale: pxPerMetreAt1 }) });
   let maskOn = false;
   return {
-    character, renderLobby, loadStage, useStage, update, strike, cast, pick, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
-    stand, render: () => { renderer.render(scene, camera); if (impact) impact.light(); if (moves) moves.paint(); }, get moves() { return moves; }, get impact() { return !!impact; }, get air() { return stage && stage.air ? stage.air.value : null; },
+    character, renderLobby, loadStage, useStage, update, strike, cast, pick, aim, loadBody, setThird, get third() { return third; }, get body() { return body; }, project, hit, spawn: build, anchorPos, camera, scene, renderer, idle, resize,
+    stand, render: () => { renderer.render(scene, camera); if (impact) impact.light(); moves.paint(); }, get moves() { return moves; }, get impact() { return !!impact; }, get air() { return stage && stage.air ? stage.air.value : null; },
     leave(id) { const x = live.get(id); if (x) x.leaving = 0; },
     // Draws each kind of target, and every side of a stage that can be walked, once behind the loading screen, so that
     // neither the first crate nor the first turn stalls on shaders and textures.
-    warm() { ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); live.get(-1 - i).g.scale.setScalar(1); }); for (const turn of free ? [0, 1, 2, 3] : [0]) { camera.rotation.set(0, turn * Math.PI / 2, 0); renderer.render(scene, camera); } if (moves) moves.warm(() => renderer.render(scene, camera)); remove(-1); remove(-2); },
-    clear() { [...live.keys()].forEach(remove); bits.splice(0).forEach(b => scene.remove(b.m)); if (impact) impact.clear(); if (moves) moves.clear(); stars.splice(0).forEach(g => scene.remove(g)); wave.g.visible = beam.visible = flare.visible = palm.visible = false; prints.forEach(p => { p.t = -1; p.g.visible = false; }); jabs = []; play.wave = play.beam = play.flurry = gust.t = -1; paws.forEach(p => { p.t = -1; }); trauma = hitStop = 0; },
+    warm() { ['wood', 'gold'].forEach((kind, i) => { build({ id: -1 - i, kind, band: 'near', yaw: i ? 8 : -8, rider: true }); live.get(-1 - i).g.scale.setScalar(1); }); for (const turn of free ? [0, 1, 2, 3] : [0]) { camera.rotation.set(0, turn * Math.PI / 2, 0); renderer.render(scene, camera); } moves.warm(() => renderer.render(scene, camera)); remove(-1); remove(-2); },
+    clear() { [...live.keys()].forEach(remove); bits.splice(0).forEach(b => scene.remove(b.m)); if (impact) impact.clear(); moves.clear(); stars.splice(0).forEach(g => scene.remove(g)); paws.forEach(p => { p.t = -1; }); trauma = hitStop = 0; },
     bump(kind) { trauma = Math.min(1, trauma + (kind === 'gold' ? 0.7 : 0.4)); if (!calm()) hitStop = kind === 'gold' ? 0.08 : 0.045; },
     get yaw() { return yaw / RAD; }, get stats() { return { ...renderer.info.render, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
     // Landscape still of a loaded stage for the select screen, drawn from the real scene.

@@ -44,10 +44,10 @@ input, select { font: inherit; color: inherit; }
 .mp-edge-l { left: 6px; border-right: 18px solid var(--ev-color-gold); }
 .mp-edge-r { right: 6px; border-left: 18px solid var(--ev-color-gold); }
 .mp-bottom { position: absolute; inset: auto 0 0; height: calc(156px + env(safe-area-inset-bottom, 0px)); padding: 10px 20px 0; background: var(--ev-color-navy-deep); border-top: 3px solid var(--ev-color-steel); border-radius: 20px 20px 0 0; pointer-events: auto; }
-.mp-skills { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; }
+.mp-skills { display: grid; grid-template-columns: repeat(2, 104px); justify-content: center; justify-items: center; }
 .mp-skill { width: 80px; height: 100px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
 .mp-skill i { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto; border-radius: 50%; border: 4px solid var(--ev-color-steel); font-style: normal; font-size: 13px; line-height: 1.15; font-weight: 800; text-align: center; }
-.mp-skill[data-skill=wave] i { background: var(--ev-color-wave); } .mp-skill[data-skill=beam] i { background: var(--ev-color-beam); } .mp-skill[data-skill=flurry] i { background: var(--ev-color-flurry); }
+.mp-skill[data-skill=beam] i { background: var(--ev-color-beam); } .mp-skill[data-skill=flurry] i { background: var(--ev-color-flurry); }
 .mp-skill small { display: block; width: 62px; margin: -8px auto 0; position: relative; border-radius: 8px; border: 2px solid var(--ev-color-steel); background: var(--ev-color-navy-deep); font-size: 16px; line-height: 20px; font-variant-numeric: tabular-nums; }
 .mp-skill:disabled { cursor: default; } .mp-skill:disabled i { filter: saturate(.35) brightness(.6); }
 .mp-skill:not(:disabled) i { border-color: var(--ev-color-gold); }
@@ -63,6 +63,11 @@ input, select { font: inherit; color: inherit; }
 /* --- walking: the stick clears the 156 px deck, or sits lower while exploring without one */
 .mp-stick { position: absolute; left: 5%; bottom: calc(172px + env(safe-area-inset-bottom, 0px)); width: 82px; height: 82px; display: grid; place-items: center; border: 2px solid var(--ev-line-stick); border-radius: 50%; background: var(--ev-fill-stick); box-shadow: 0 2px 6px #0005; touch-action: none; cursor: grab; }
 .mp-stick b { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--ev-line-knob); background: var(--ev-fill-knob); box-shadow: 0 2px 5px #04091b; }
+.mp-fire { position: absolute; right: 5%; bottom: calc(172px + env(safe-area-inset-bottom, 0px)); width: 84px; height: 84px; padding: 0; border: 0; border-radius: 50%; background: var(--ev-color-wave); box-shadow: 0 2px 6px #0005; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.mp-fire:active { transform: scale(.94); }
+.mp-cross[data-on=box] { border-color: var(--ev-color-gold); scale: 1.25; } .mp-cross[data-on=box]::after { background: var(--ev-color-gold); } .mp-cross[data-on=rat] { border-color: var(--ev-color-main); }
+.mp-views { position: absolute; left: 5%; bottom: 26px; width: 25%; display: grid; gap: 6px; } .mp-views.is-wide { position: static; width: auto; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.mp-viewpick { min-height: 44px; padding: 4px 2px; border: 2px solid var(--ev-line-tour); border-radius: 12px; background: var(--ev-fill-tour); color: var(--ev-color-tour); font-size: 14px; font-weight: 700; line-height: 1.2; cursor: pointer; } .mp-viewpick[aria-pressed=true] { border-color: var(--ev-color-gold); background: var(--ev-color-gold); color: var(--ev-color-ink); }
 [data-screen=tour] .mp-stick { bottom: 9%; }
 .mp-tour, .mp-tourback { min-height: 44px; padding: 6px 10px; border: 1px solid var(--ev-line-tour); border-radius: 12px; background: var(--ev-fill-tour); box-shadow: 0 2px 4px #0008; color: var(--ev-color-tour); font-size: 14px; font-weight: 700; line-height: 1.2; cursor: pointer; }
 .mp-tour { position: absolute; right: 5%; bottom: 26px; max-width: 25%; } .mp-tour:disabled { filter: saturate(.4) brightness(.75); }
@@ -127,7 +132,7 @@ button.mp-chip { cursor: pointer; }
 .mp-page > .mp-pic { height: 132px; border-radius: 16px; }
 .mp-coinface { flex: none; width: 44px; height: 44px; }
 .mp-emblem, .mp-dial { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--tier, var(--ev-3d-wood)); } .mp-emblem[data-tier=empty] { border-radius: 10px; }
-.mp-dial[data-skill=wave] { background: var(--ev-color-wave); } .mp-dial[data-skill=beam] { background: var(--ev-color-beam); } .mp-dial[data-skill=flurry] { background: var(--ev-color-flurry); }
+.mp-dial[data-skill=attack] { background: var(--ev-color-wave); } .mp-dial[data-skill=beam] { background: var(--ev-color-beam); } .mp-dial[data-skill=flurry] { background: var(--ev-color-flurry); }
 .mp-stats { display: flex; justify-content: space-evenly; gap: 8px; padding: 14px 8px; border: 1px solid #916f3a; border-radius: 14px; background: #020c21ab; text-align: center; } .mp-stats > div { flex: 1; min-width: 0; }
 .mp-stats b { display: block; font-size: 28px; line-height: 1.25; font-variant-numeric: tabular-nums; } .mp-stats span { font-size: 14px; line-height: 1.35; color: var(--ev-color-muted); }
 .mp-message:empty, [data-stats]:empty { display: none; } .mp-message { text-align: center; text-wrap: balance; color: var(--ev-color-muted); } .mp-message p { padding: 14px 8px; }

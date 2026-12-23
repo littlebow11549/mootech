@@ -24,6 +24,12 @@ const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.t
 const trial = chain.length ? chain.map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])] }), {}) : null;
 if (trial) { if (trial.names) rename('title', trial.names); if (trial.rewards && !cfg.rewards.list.length) cfg.rewards = trial.rewards; }
 
+// First or third person: a choice kept for the next visit, used by the next stage entered.
+const VIEW = 'meow-palm:view', views = cfg.views.list; let seen = views.includes(store.getItem(VIEW)) ? store.getItem(VIEW) : cfg.views.start;
+function viewButtons(host) {
+  host.replaceChildren(...views.map(v => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mp-viewpick'; b.dataset.view = v; b.textContent = t('mode.' + v); b.setAttribute('aria-pressed', v === seen); b.addEventListener('click', () => { if (starting) return; seen = v; store.setItem(VIEW, v); for (const o of document.querySelectorAll('.mp-viewpick')) o.setAttribute('aria-pressed', o.dataset.view === seen); }); return b; })); return host;
+}
+
 const ledger = createLedger(store, cfg), sim = {};
 if (dev && query.has('coins')) ledger.resetForTest(Math.max(0, parseInt(query.get('coins'), 10) || 0));
 ledger.collect();
@@ -39,6 +45,7 @@ const soundTo = slot => { if (!slot.contains(soundKey)) slot.append(soundKey); }
 function show(name) {
   // A stick already held during the countdown keeps its hold when the clock starts.
   if (!(screen === 'ready' && name === 'play')) { walker.stop(); stick.release(); } screen = name; document.body.dataset.screen = name; $('gate').hidden = name !== 'load' && name !== 'ready';
+  if (name !== 'play') trigger.release(); $('fire').hidden = name !== 'ready' && name !== 'play';
   $('tourBack').hidden = name !== 'tour'; $('stick').hidden = !walker.area || !['tour', 'ready', 'play'].includes(name);
   $('nav').hidden = !['coin', 'select', 'menu'].includes(name); $('menuScreen').hidden = name !== 'menu'; if (name !== 'menu') { menu.close(); menu.tabs('home'); }
   $('coinScreen').hidden = name !== 'coin'; $('selectScreen').hidden = name !== 'select';
@@ -56,6 +63,17 @@ const stick = (() => {
   el.addEventListener('pointerdown', e => { if (id !== null || e.button !== 0) return; id = e.pointerId; el.setPointerCapture(id); steer(e); });
   el.addEventListener('pointermove', steer); for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(type, e => { if (e.pointerId === id) release(); });
   return { release };
+})();
+
+// --- the attack button: held down it keeps firing, and the same finger still turns the view
+const trigger = (() => {
+  const el = $('fire'); let id = null;
+  const end = e => { if (e.pointerId !== id) return; if (e.type === 'pointerup') turner.up(id, e.timeStamp); else if (turner.active === id) turner.cancel(); id = null; };
+  el.addEventListener('pointerdown', e => { if (id !== null || e.button !== 0) return; id = e.pointerId; el.setPointerCapture(id); turner.down(id, e.clientX, e.clientY, e.timeStamp, $('view').clientWidth, e.pointerType === 'touch'); fire(); });
+  el.addEventListener('pointermove', e => turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp)); for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(type, end);
+  // A pointer has already fired; only a keyboard or a screen reader arrives here with no detail.
+  el.addEventListener('click', e => { if (!e.detail) fire(); }); el.addEventListener('contextmenu', e => e.preventDefault());
+  return { release() { id = null; }, get held() { return id !== null; } };
 })();
 
 // --- balances
@@ -86,7 +104,7 @@ const shots = {};
 function card(id) { const box = document.createElement('div'), c = document.createElement('canvas'); c.width = 680; c.height = 440; c.dataset.stage = id; box.className = 'mp-pic'; box.dataset.art = 'card-' + id; box.append(c); return box; }
 card.paint = () => document.querySelectorAll('.mp-pic canvas').forEach(c => { const from = shots[c.dataset.stage]; if (from && !c.dataset.done) { c.getContext('2d').drawImage(from, 0, 0, c.width, c.height); c.dataset.done = '1'; } });
 const menu = createMenu({
-  cfg, wallet, ask, card, go, calm, onBalance: balances, soundSlot: soundTo, play: name => audio.play(name),
+  cfg, wallet, ask, viewButtons, card, go, calm, onBalance: balances, soundSlot: soundTo, play: name => audio.play(name),
   setCalm(on) { chosen = on ? '1' : '0'; try { store.setItem(CALM, chosen); } catch (e) { /* this visit only */ } showCalm(); }
 });
 // The vault returns to wherever it was opened: the draw, the shop, or one of the two machine screens.
@@ -162,7 +180,7 @@ $('prev').addEventListener('click', () => choose(stageAt - 1)); $('next').addEve
 
 // Puts the player at the centre of a loaded stage, walking and turning all round where the stage allows it.
 function enterStage(id) {
-  const area = cfg.stages.find(s => s.id === id).walk; view.useStage(id); walker.enter(area); turner.range(area ? Infinity : undefined, area ? cfg.walk.pitch : null); turner.set(0); view.stand(0, 0, area ? turner.pitch : null);
+  const area = cfg.stages.find(s => s.id === id).walk; view.useStage(id); view.setThird(seen === 'third', area); walker.enter(area); turner.range(area ? Infinity : undefined, area ? cfg.walk.pitch : null); turner.set(0); view.stand(0, 0, area ? turner.pitch : null);
 }
 const seat = () => ({ x: walker.x, z: walker.z, yaw: view.yaw });
 // One step of looking and walking. A skill holds the player in place but not the view.
@@ -181,7 +199,9 @@ function gate(more) {
 // Brings a stage up behind the loading screen, then runs `arrive`. Leaving first cancels it; a failed load waits for Retry or Back.
 async function reach(id, arrive) {
   const mine = ++visit, ready = performance.now() + (manual ? 0 : cfg.load.minMs); starting = true; charging = false; retry = () => reach(id, arrive); gate({ mode: 'load', id, p: 0 }); show('load'); balances();
-  try { await view.loadStage(id, p => { if (mine === visit) gate({ p }); }); }
+  // The third-person cat is one more download, made once, behind the same bar.
+  const part = [0, seen === 'third' && !view.body ? 0 : 1], bar = (i, p) => { part[i] = p; if (mine === visit) gate({ p: part[0] * 0.7 + part[1] * 0.3 }); };
+  try { await Promise.all([view.loadStage(id, p => bar(0, p)), seen === 'third' && view.loadBody(p => bar(1, p))]); }
   catch (e) { if (mine === visit) { starting = false; gate({ mode: 'failed' }); $('gateRetry').focus({ preventScroll: true }); } return; }
   if (mine !== visit) return; gate({ p: 1 }); const left = ready - performance.now(); if (left > 0) await new Promise(f => setTimeout(f, left)); if (mine !== visit) return;
   if (lost) { leaveGate(); say('selectNotice', 'view.lost'); return; }
@@ -230,7 +250,7 @@ function whistle() { count = 0; audio.play('start'); show('play'); hud(); }
 // --- result
 async function settle() {
   $('again').disabled = $('toHome').hidden = $('toDraw').hidden = true; say('resultNotice', 'result.saving'); $('again').textContent = t('result.next');
-  const r = await Promise.race([wallet.settle(roundId, round.score, { counts: { ...round.counts }, combo: round.best }), new Promise(f => setTimeout(f, cfg.wallet.timeoutMs, { ok: false }))]).catch(() => ({ ok: false }));
+  const r = await Promise.race([wallet.settle(roundId, round.score, { counts: { ...round.counts }, combo: round.best, view: seen }), new Promise(f => setTimeout(f, cfg.wallet.timeoutMs, { ok: false }))]).catch(() => ({ ok: false }));
   // The count-up runs on the saved receipt; an unsaved score is shown as it is.
   if (r.ok) { say('resultNotice'); await reveal.score(r.score, r.draws, r.carry); } else { $('finalScore').textContent = round.score; say('resultNotice', 'result.unsaved'); }
   saved = r.ok ? r : null; $('again').disabled = false; $('toHome').hidden = !r.ok;
@@ -317,17 +337,23 @@ function onHit(e) {
   if (p.front && p.x > 0 && p.x < 1) { const el = document.createElement('span'); el.className = 'mp-pop is-' + e.kind; el.textContent = (e.points > 0 ? '+' : '−') + Math.abs(e.points); el.style.left = Math.min(0.9, Math.max(0.1, p.x)) * 100 + '%'; el.style.top = (view.impact ? Math.max(0.18, p.y - 0.104) : p.y) * 100 + '%'; $('pops').append(el); el.addEventListener('animationend', () => el.remove()); }
   if (e.kind !== 'rat') view.bump(e.kind);
 }
+// One energy palm at a point of the picture: the crosshair in play, any point for tests.
 function hitAt(x, y) {
   if (screen !== 'play' || round.freeze > 0 || (lastStrike >= 0 && round.t - lastStrike < cfg.strike.cooldown)) return null;
-  const p = view.pick(x, y), claim = p.id && round.strike(p.id, p.part, seat()); lastStrike = round.t;
-  view.strike(p.point, claim ? claim.at - round.t : 0.12); audio.play('whoosh'); return { ...p, claimed: !!claim };
+  const p = view.aim(x, y, cfg.crosshair.assist), claim = p.id && round.strike(p.id, p.part, seat()); lastStrike = round.t;
+  const { launch, speed } = cfg.strike; view.strike(p.point, claim ? claim.at - round.t : launch + Math.hypot(p.point.x - walker.x, p.point.z - walker.z) / speed, !!claim);
+  audio.play('whoosh'); audio.play('attack'); return { ...p, claimed: !!claim };
 }
-function cast(id) { if (screen !== 'play') return; const r = round.skill(id, seat()); if (r) { view.cast(id, r.band, r.hits); audio.play(id, { delay: id === 'wave' ? r.skill.launch : 0 }); if (view.moves && id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); if (view.moves && id === 'wave') audio.play('whoosh', { gain: 0.76, rate: 0.79 }); hud(); } }
+const fire = () => hitAt(cfg.crosshair.x, cfg.crosshair.y);
+// The crosshair tells what a shot would hit right now.
+let aimedAt = 0;
+function sight() { if (clock < aimedAt && clock > aimedAt - 1) return; aimedAt = clock + 0.08; const p = view.aim(cfg.crosshair.x, cfg.crosshair.y, cfg.crosshair.assist); $('cross').dataset.on = p.id ? p.part : ''; }
+function cast(id) { if (screen !== 'play') return; const r = round.skill(id, seat()); if (r) { view.cast(id, r.band, r.hits); audio.play(id); if (id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); hud(); } }
 {
-  const el = $('view'), box = () => el.getBoundingClientRect();
+  const el = $('view');
   el.addEventListener('pointerdown', e => { if (['play', 'ready', 'tour'].includes(screen) && (e.isPrimary || walker.area) && e.button === 0 && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) el.setPointerCapture(e.pointerId); });
   el.addEventListener('pointermove', e => turner.move(e.pointerId, e.clientX, e.clientY, e.timeStamp));
-  el.addEventListener('pointerup', e => { if (turner.up(e.pointerId, e.timeStamp)) { const b = box(); hitAt((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); } });
+  el.addEventListener('pointerup', e => { if (turner.up(e.pointerId, e.timeStamp)) fire(); });
   el.addEventListener('pointercancel', () => turner.cancel());
   el.addEventListener('lostpointercapture', e => { if (turner.active === e.pointerId) turner.cancel(); });
   addEventListener('keydown', e => {
@@ -335,20 +361,20 @@ function cast(id) { if (screen !== 'play') return; const r = round.skill(id, sea
     if (!['play', 'ready', 'tour'].includes(screen) || e.ctrlKey || e.altKey || e.metaKey) return; const n = '123'.indexOf(e.key);
     if (walker.key(e.code, true)) { e.preventDefault(); return; }
     if (e.key === 'ArrowLeft') turner.nudge(-cfg.drag.keyStep); else if (e.key === 'ArrowRight') turner.nudge(cfg.drag.keyStep);
-    else if (e.key === ' ' && e.target === el) hitAt(cfg.crosshair.x, cfg.crosshair.y); else if (n >= 0) cast(cfg.skills[n].id); else return;
+    else if (e.key === ' ' && e.target === el) fire(); else if (n >= 0) cast(cfg.skills[n].id); else return;
     e.preventDefault();
   });
-  addEventListener('keyup', e => walker.key(e.code, false)); addEventListener('blur', () => { walker.stop(); stick.release(); });
+  addEventListener('keyup', e => walker.key(e.code, false)); addEventListener('blur', () => { walker.stop(); stick.release(); trigger.release(); });
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); }); addEventListener('blur', pause);
 
 function step(dt) {
   if (screen === 'ready') return countdown(dt); if (screen !== 'play') return;
   const frozen = round.freeze > 0, angle = look(dt, round.targets, frozen);
-  view.update(dt, angle, frozen);
+  view.update(dt, angle, frozen); if (trigger.held) fire();
   for (const e of round.tick(dt, seat())) { if (e.type === 'spawn') view.spawn(e.target); else if (e.type === 'leave') view.leave(e.target.id); else if (e.type === 'hit') onHit(e); }
   clock += dt; const left = Math.ceil(cfg.round.seconds - round.t); if (left <= tickAt && left > 0) { tickAt = left - 1; audio.play('last'); }
-  hud(); if (round.over) finish();
+  hud(); sight(); if (round.over) finish();
 }
 function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
@@ -359,14 +385,14 @@ function frame(now) {
 }
 function resize() { if (!view) return; const el = $('stage'); view.resize(el.clientWidth, el.clientHeight); dirty = true; if (['ready', 'play', 'paused', 'tour'].includes(screen)) view.render(); }
 
-document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); menu.tabs('home'); menu.refresh(); vault.refresh(); ratio(); gate(); balances(); place(false); againLabel(); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (round && view) hud(); });
+document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); viewButtons($('views')); menu.tabs('home'); menu.refresh(); vault.refresh(); ratio(); gate(); balances(); place(false); againLabel(); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (round && view) hud(); });
 // Deterministic control for tests and camera captures; never exposed without ?dev=1.
 if (dev) window.MeowPalm = {
   cfg, ledger, wallet, sim, menu, vault, reveal, calm, turner, walker, audio, art, heard, get clock() { return clock; }, get view() { return view; }, get round() { return round; }, get screen() { return screen; }, get count() { return count; }, get stage() { return cfg.stages[stageAt].id; },
-  manual(on) { manual = on; }, seed(n) { seed = n; }, step(dt) { step(dt); view.render(); }, hitAt, cast, choose
+  manual(on) { manual = on; }, seed(n) { seed = n; }, step(dt) { step(dt); view.render(); }, hitAt, fire, get seen() { return seen; }, set seen(v) { seen = v; }, cast, choose
 };
 
-apply(); toCoin(); const pictures = art.refresh();
+apply(); viewButtons($('views')); toCoin(); const pictures = art.refresh();
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
   view = await createScene(canvas, cfg, { calm, onJab: () => audio.play('whoosh', { gain: 0.7, rate: 1.25 }) });
