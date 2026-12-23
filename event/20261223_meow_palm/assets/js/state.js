@@ -123,8 +123,8 @@ export function createRound(cfg, rng = Math.random) {
         list = list.filter(x => x.band === band);
       }
       list.sort((a, b) => a.yaw - b.yaw);
-      const edge = Math.max(...Object.values(cfg.bands).flatMap(b => b.yaws));
-      const hits = list.map((target, i) => { target.claimed = true; return { target, at: k.impact + (id === 'beam' ? k.sweep * (target.yaw + edge) / (2 * edge) : id === 'flurry' ? k.sweep * i / Math.max(1, list.length) : 0) }; });
+      const reach = Math.max(...Object.values(cfg.bands).map(b => b.r)), edge = Math.max(...Object.values(cfg.bands).flatMap(b => b.yaws));
+      const hits = list.map((target, i) => { target.claimed = true; return { target, at: id === 'wave' ? k.launch + (k.impact - k.launch) * cfg.bands[target.band].r / reach : k.impact + (id === 'beam' ? k.sweep * (target.yaw + edge) / (2 * edge) : k.sweep * i / Math.max(1, list.length)) }; });
       r.mp -= k.cost; r.freeze = k.freeze; cast = { t: 0, hits: hits.slice() };
       return { skill: k, band, hits };
     },

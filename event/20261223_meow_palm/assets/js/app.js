@@ -2,6 +2,7 @@ import { CONFIG as cfg } from './config.js';
 import { createLedger, createRound, seeded } from './state.js';
 import { createSimWallet, createIntents } from './wallet.js';
 import { createTurner } from './input.js';
+import { createAudio } from './audio.js';
 import { t, apply } from './i18n.js';
 
 const $ = id => document.getElementById(id);
@@ -13,12 +14,12 @@ let store; try { store = localStorage; store.getItem('x'); } catch (e) { const m
 const ledger = createLedger(store, cfg), sim = {};
 if (dev && query.has('coins')) ledger.resetForTest(Math.max(0, parseInt(query.get('coins'), 10) || 0));
 const wallet = createSimWallet(ledger, cfg, sim), ask = createIntents(wallet, uid, cfg.wallet.timeoutMs);
-const turner = createTurner(cfg.drag, reduced);
+const turner = createTurner(cfg.drag, reduced), heard = [], audio = createAudio(cfg, store, { onPlay: dev ? e => { if (heard) heard.push({ at: clock, ...e }); } : null });
 
 // Flow: coin -> select -> play <-> paused -> result -> select or coin. The shop is a sheet over coin and select.
 let view = null, failed = false, screen = 'coin', stageAt = 0, round = null, roundId = null, lastStrike = -1, starting = false, saved = null;
-let manual = false, seed = null, lost = false, dirty = true, last = performance.now();
-const notes = { coinNotice: ['coin.hint'], selectNotice: ['select.hint'], shopNotice: null, resultNotice: null, drawNotice: null };
+let manual = false, seed = null, lost = false, dirty = true, last = performance.now(), clock = 0, tickAt = 0;
+const notes = { coinNotice: ['coin.hint'], selectNotice: ['select.hint'], shopNotice: null, resultNotice: null, drawNotice: null, pauseNotice: null };
 function say(id, key, vars) { notes[id] = key ? [key, vars] : null; $(id).textContent = key ? t(key, vars) : ''; }
 function show(name) {
   screen = name; document.body.dataset.screen = name;
@@ -41,9 +42,9 @@ function balances() {
     w.coins.querySelector('b').textContent = s.coins; w.credit.querySelector('b').textContent = String(s.credit).padStart(2, '0');
     w.coins.setAttribute('aria-label', `${t('wallet.coins')} ${s.coins}`); w.plus.setAttribute('aria-label', t('wallet.add')); w.credit.setAttribute('aria-label', `${t('wallet.credit')}: ${s.credit}`);
   }
-  $('coin').disabled = s.coins < 1; $('start').disabled = failed || !view || starting; $('hubBack').hidden = !fromHub;
+  $('coin').disabled = failed || s.coins < 1; $('start').disabled = failed || !view || starting; $('hubBack').hidden = !fromHub;
 }
-const coinHint = () => say('coinNotice', wallet.state.coins > 0 ? 'coin.hint' : fromHub ? 'coin.emptyHub' : 'coin.empty');
+const coinHint = () => say('coinNotice', failed ? 'view.failed' : wallet.state.coins > 0 ? 'coin.hint' : fromHub ? 'coin.emptyHub' : 'coin.empty');
 function toCoin() { show('coin'); $('coin').classList.remove('is-in'); coinHint(); balances(); }
 function toSelect() { show('select'); say('selectNotice', failed ? 'view.failed' : 'select.hint'); balances(); place(false); }
 
@@ -78,7 +79,7 @@ async function insert() {
   coin.disabled = true; coin.classList.add('is-in'); $('slot').classList.add('is-busy'); say('coinNotice', 'coin.busy');
   const r = await ask('insertCoin'); $('slot').classList.remove('is-busy'); coin.classList.remove('is-in');
   if (screen !== 'coin') return balances();
-  if (r.ok) { if (view) { view.character.play('strike'); await new Promise(f => setTimeout(f, reduced ? 0 : 520)); } if (screen === 'coin') toSelect(); } else { balances(); say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); }
+  if (r.ok) { audio.play('coin'); if (view) { view.character.play('strike'); await new Promise(f => setTimeout(f, reduced ? 0 : 520)); } if (screen === 'coin') toSelect(); } else { balances(); say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); }
 }
 {
   const coin = $('coin'), slot = $('slot'); let drag = null, suppress = false;
@@ -129,6 +130,7 @@ $('prev').addEventListener('click', () => choose(stageAt - 1)); $('next').addEve
 // CREDIT is taken only after the stage is on screen and ready.
 async function start() {
   if (starting || !view || screen !== 'select') return;
+  if (lost) { say('selectNotice', 'view.lost'); return; }
   if (wallet.state.credit < cfg.wallet.creditPerRound) { toCoin(); return; }
   const id = cfg.stages[stageAt].id; starting = true; balances(); say('selectNotice', 'select.loading', { p: 0 });
   try { await view.loadStage(id, p => say('selectNotice', 'select.loading', { p: Math.round(p * 100) })); }
@@ -137,6 +139,7 @@ async function start() {
   const r = await ask('openRound'); starting = false;
   if (!r.ok) { balances(); say('selectNotice', r.reason === 'network' ? 'net.retry' : 'select.failed'); return; }
   roundId = r.intent; round = createRound(cfg, seed == null ? Math.random : seeded(seed)); lastStrike = -1; saved = null;
+  audio.play('start'); tickAt = 10;
   show('play'); balances(); hud(); last = performance.now(); $('view').focus({ preventScroll: true });
   if (document.hidden) pause();
 }
@@ -159,11 +162,12 @@ function drawView() {
   $('drawMain').textContent = badge ? t('draw.convert', { n: cfg.draw.credit[prize.result] }) : t(left > 0 ? 'draw.open' : 'draw.done');
 }
 $('toDraw').addEventListener('click', openDraw);
-$('drawKeep').addEventListener('click', () => { prize.settled = true; drawView(); say('drawNotice', 'draw.kept'); });
+$('drawKeep').addEventListener('click', () => { prize.settled = true; drawView(); say('drawNotice', 'draw.kept'); audio.play('tap'); });
 $('drawMain').addEventListener('click', async () => {
   const badge = prize && prize.badge && !prize.settled; if (!badge && wallet.state.draws < 1) { wallet.state.credit > 0 ? toSelect() : toCoin(); return; }
   $('drawMain').disabled = $('drawKeep').disabled = true; say('drawNotice', badge ? 'shop.busy' : 'draw.busy');
   const r = badge ? await ask('redeem', prize.badge) : await ask('draw'); if (r.ok) { if (badge) prize.settled = true; else prize = { ...r }; }
+  if (r.ok) audio.play(badge ? 'coin' : r.badge ? 'badge' : 'empty');
   drawView(); balances(); say('drawNotice', !r.ok ? (r.reason === 'network' ? 'net.retry' : 'draw.used') : badge ? 'draw.converted' : r.badge ? 'badge.' + r.result : 'draw.empty', r);
 });
 function againLabel() {
@@ -172,7 +176,7 @@ function againLabel() {
 function finish() {
   turner.cancel(); $('finalScore').textContent = round.score; $('rDraws').textContent = $('rCarry').textContent = '–';
   $('rWood').textContent = round.counts.wood; $('rGold').textContent = round.counts.gold; $('rRat').textContent = round.counts.rat;
-  view.clear(); $('pops').replaceChildren(); show('result'); settle();
+  view.clear(); $('pops').replaceChildren(); audio.play('end'); show('result'); settle();
 }
 $('again').addEventListener('click', () => { if (!saved) settle(); else if (wallet.state.credit > 0) toSelect(); else toCoin(); });
 // Without a voice file the mouth follows a short viseme track: [seconds, mouthClose, jawOpen, mouthWide, mouthRound].
@@ -181,9 +185,14 @@ $('keyart').addEventListener('click', () => { if (view) view.character.say(LINE)
 $('hubBack').addEventListener('click', () => { history.length > 1 ? history.back() : location.assign('../../index.html'); });
 
 // --- play
-function pause() { if (screen === 'play' && !manual) { turner.cancel(); show('paused'); $('resume').focus(); } }
-function resume() { if (screen === 'paused' && !lost) { show('play'); last = performance.now(); $('view').focus({ preventScroll: true }); } }
+// A suspended context keeps skill sounds in step with the frozen picture.
+function pause() { if (screen === 'play' && !manual) { turner.cancel(); if (audio.context) audio.context.suspend(); show('paused'); $('resume').focus(); } }
+function resume() { if (screen === 'paused' && !lost) { audio.unlock(); show('play'); last = performance.now(); $('view').focus({ preventScroll: true }); } }
 $('btnPause').addEventListener('click', () => pause()); $('resume').addEventListener('click', resume);
+const soundButton = () => $('btnSound').setAttribute('aria-pressed', audio.on); soundButton();
+$('btnSound').addEventListener('click', () => { audio.set(!audio.on); soundButton(); });
+for (const type of ['pointerup', 'keydown']) addEventListener(type, () => { if (screen !== 'paused') audio.unlock(); }, true);
+addEventListener('click', e => { if (screen !== 'play' && screen !== 'paused' && e.target.closest('.mp-plus,.mp-pack,.mp-link,.mp-arrow,.mp-thumb,.mp-main,.is-credit')) audio.play('tap'); }, true);
 const set = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent = v; };
 function skillButtons() {
   $('skills').replaceChildren(...cfg.skills.map(k => {
@@ -202,7 +211,7 @@ function hud() {
   $('edgeL').hidden = !off.some(d => d < -half); $('edgeR').hidden = !off.some(d => d > half);
 }
 function onHit(e) {
-  const at = view.hit(e.target, e.kind); if (!at) return;
+  const at = view.hit(e.target, e.kind); if (!at) return; audio.play(e.kind === 'rat' ? 'rat' : 'wood', { rate: e.kind === 'gold' ? 1.15 : 1 }); if (e.kind === 'gold') audio.play('gold');
   const p = view.project(at);
   if (p.front && p.x > 0 && p.x < 1) { const el = document.createElement('span'); el.className = 'mp-pop is-' + e.kind; el.textContent = (e.points > 0 ? '+' : '−') + Math.abs(e.points); el.style.left = Math.min(0.9, Math.max(0.1, p.x)) * 100 + '%'; el.style.top = p.y * 100 + '%'; $('pops').append(el); el.addEventListener('animationend', () => el.remove()); }
   if (e.kind !== 'rat') view.bump(e.kind);
@@ -210,9 +219,9 @@ function onHit(e) {
 function hitAt(x, y) {
   if (screen !== 'play' || round.freeze > 0 || (lastStrike >= 0 && round.t - lastStrike < cfg.strike.cooldown)) return null;
   const p = view.pick(x, y), claim = p.id && round.strike(p.id, p.part); lastStrike = round.t;
-  view.strike(p.point, claim ? claim.at - round.t : 0.12); return { ...p, claimed: !!claim };
+  view.strike(p.point, claim ? claim.at - round.t : 0.12); audio.play('whoosh'); return { ...p, claimed: !!claim };
 }
-function cast(id) { if (screen !== 'play') return; const r = round.skill(id, view.yaw); if (r) { view.cast(id, r.band); hud(); } }
+function cast(id) { if (screen !== 'play') return; const r = round.skill(id, view.yaw); if (r) { view.cast(id, r.band, r.hits); audio.play(id, { delay: id === 'wave' ? r.skill.launch : 0 }); hud(); } }
 {
   const el = $('view'), box = () => el.getBoundingClientRect();
   el.addEventListener('pointerdown', e => { if (screen === 'play' && e.isPrimary && e.button === 0 && turner.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, el.clientWidth, e.pointerType === 'touch')) el.setPointerCapture(e.pointerId); });
@@ -235,6 +244,7 @@ function step(dt) {
   const angle = turner.step(dt), frozen = round.freeze > 0;
   view.update(dt, angle, frozen);
   for (const e of round.tick(dt, view.yaw)) { if (e.type === 'spawn') view.spawn(e.target); else if (e.type === 'leave') view.leave(e.target.id); else if (e.type === 'hit') onHit(e); }
+  clock += dt; const left = Math.ceil(cfg.round.seconds - round.t); if (left <= tickAt && left > 0) { tickAt = left - 1; audio.play('last'); }
   hud(); if (round.over) finish();
 }
 function frame(now) {
@@ -250,9 +260,9 @@ document.addEventListener('ev:locale', () => { skillButtons(); packs(); balances
 apply(); wallet.state.credit > 0 ? toSelect() : toCoin();
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
-  view = await createScene(canvas, cfg, { reduced });
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; pause(); });
-  canvas.addEventListener('webglcontextrestored', () => { lost = false; resize(); });
+  view = await createScene(canvas, cfg, { reduced, onJab: () => audio.play('whoosh', { gain: 0.7, rate: 1.25 }) });
+  const picture = gone => { lost = gone; if (gone) pause(); else resize(); $('resume').disabled = gone; say('pauseNotice', gone ? 'view.lost' : null); if (screen === 'select') say('selectNotice', gone ? 'view.lost' : 'select.hint'); };
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); picture(true); }); canvas.addEventListener('webglcontextrestored', () => picture(false));
   new ResizeObserver(resize).observe($('stage')); resize(); balances(); requestAnimationFrame(frame);
   // Cards show the real stage; one that fails to load stays blank and is retried on START.
   for (let i = 0; i < N; i++) {
@@ -260,10 +270,10 @@ try {
     const big = $('track').children[i]; try { await view.loadStage(cfg.stages[i].id); if (screen === 'play' || starting) { i--; continue; } view.snapshot(cfg.stages[i].id, big); $('thumbs').children[i].firstChild.getContext('2d').drawImage(big, 0, 0, 240, 166); } catch (e) { /* retried on START */ }
   }
   document.body.dataset.cards = 'ready';
-} catch (e) { failed = true; if (dev) console.error(e); say('selectNotice', 'view.failed'); balances(); }
+} catch (e) { failed = true; if (dev) console.error(e); say('selectNotice', 'view.failed'); coinHint(); balances(); }
 
 // Deterministic control for tests and camera captures; never exposed without ?dev=1.
 if (dev) window.MeowPalm = {
-  cfg, ledger, wallet, sim, turner, get view() { return view; }, get round() { return round; }, get screen() { return screen; }, get stage() { return cfg.stages[stageAt].id; },
+  cfg, ledger, wallet, sim, turner, audio, heard, get clock() { return clock; }, get view() { return view; }, get round() { return round; }, get screen() { return screen; }, get stage() { return cfg.stages[stageAt].id; },
   manual(on) { manual = on; }, seed(n) { seed = n; }, step(dt) { step(dt); view.render(); }, hitAt, cast, choose
 };

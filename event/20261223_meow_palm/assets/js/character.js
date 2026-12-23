@@ -21,7 +21,7 @@ function greybox(names, color) {
 
 // One interface for the stand-in and the Tripo model. Left and right are the character's own.
 export async function createCharacter(cfg, color) {
-  const spec = cfg.character, file = spec.glb ? await loadModel(spec.glb, cfg.load) : null, made = file ? { root: file.root } : greybox(spec.bones, color), root = made.root;
+  const spec = cfg.character, file = spec.glb ? await loadModel(spec.glb, cfg.load).catch(e => { console.warn('Meow Palm: character model failed, using the stand-in', e); return null; }) : null, made = file ? { root: file.root } : greybox(spec.bones, color), root = made.root;
   const bone = {}, missing = []; for (const k in spec.bones) { bone[k] = root.getObjectByName(spec.bones[k]) || null; if (!bone[k]) missing.push(spec.bones[k]); }
   const morphs = []; root.traverse(o => { if (o.morphTargetDictionary) morphs.push(o); });
   const has = k => morphs.some(m => spec.mouth[k] in m.morphTargetDictionary); if (file) MOUTH.forEach(k => { if (!has(k) && !(k === 'jawOpen' && bone.jaw)) missing.push(spec.mouth[k]); });

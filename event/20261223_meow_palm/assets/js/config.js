@@ -6,9 +6,10 @@ export const CONFIG = {
   score: { wood: 1, gold: 10, rat: -3 },
   mp: { max: 100, wood: 5, gold: 15, comboStep: 0.1, comboCap: 10, comboWindow: 2.0 },
   strike: { contact: { near: 0.09, mid: 0.12, far: 0.15 }, recover: 0.2, cooldown: 0.14 },
-  // Seconds from the cast. wave: one palm in a cone; beam: sweeps the fullest row; flurry: every crate on stage.
+  // Seconds from the cast. wave: one palm in a cone, leaves at launch and reaches the far row at impact;
+  // beam: sweeps the fullest row; flurry: every crate on stage.
   skills: [
-    { id: 'wave', cost: 20, freeze: 0.9, impact: 0.4, halfAngle: 15 },
+    { id: 'wave', cost: 20, freeze: 0.9, launch: 0.16, impact: 0.4, halfAngle: 15 },
     { id: 'beam', cost: 50, freeze: 1.3, impact: 0.3, sweep: 0.7 },
     { id: 'flurry', cost: 100, freeze: 2.0, impact: 0.35, sweep: 1.3 }
   ],
@@ -50,5 +51,23 @@ export const CONFIG = {
   ],
   // Shared models, same rule: null keeps the greybox. Origins are listed in docs/STAGE_CONTRACT.md.
   props: { wood: null, gold: null, rat: null, pawL: null, pawR: null },
-  load: { tries: 2, timeoutMs: 20000 }
+  load: { tries: 2, timeoutMs: 20000 },
+  // Candidate sounds, sources in source/sounds/README.md. Several files under one name play in turn.
+  volume: 0.8, soundPath: 'assets/sounds/meow_palm_',
+  sounds: {
+    tap: { files: ['SFX001_ui-tap.mp3'], gain: 0.8 },
+    coin: { files: ['SFX002_coin-in.mp3'], gain: 0.8 },
+    start: { files: ['SFX003_round-start.mp3'], gain: 1 },
+    whoosh: { files: ['SFX004_palm-whoosh.mp3'], gain: 0.4 },
+    wood: { files: ['SFX005_crate-break-1.mp3', 'SFX006_crate-break-2.mp3', 'SFX007_crate-break-3.mp3'], gain: 0.75 },
+    gold: { files: ['SFX008_gold-chime.mp3'], gain: 0.9 },
+    rat: { files: ['SFX009_mouse-squeak.mp3'], gain: 0.7 },
+    wave: { files: ['SFX010_palm-wave.mp3'], gain: 0.9 },
+    beam: { files: ['SFX011_meow-beam.mp3'], gain: 0.6 },
+    flurry: { files: ['SFX012_flurry-open.mp3'], gain: 0.7 },
+    last: { files: ['SFX013_last-ten.mp3'], gain: 0.55 },
+    end: { files: ['SFX014_round-end.mp3'], gain: 0.7 },
+    badge: { files: ['SFX015_badge.mp3'], gain: 0.8 },
+    empty: { files: ['SFX016_empty-box.mp3'], gain: 0.7 }
+  }
 };

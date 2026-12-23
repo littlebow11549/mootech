@@ -8,6 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="../shared/buttons/buttons.css">
 </head>
 <body data-screen="coin">
 <main id="stage" class="mp-stage">
@@ -73,7 +74,9 @@
 
   <section id="paused" class="mp-sheet" hidden><div class="mp-panel">
     <h2 data-i18n="pause.title"></h2>
+    <p id="pauseNotice" role="status"></p>
     <button id="resume" class="mp-main" type="button" data-i18n="pause.resume"></button>
+    <p class="mp-soundrow"><span data-i18n="sound.label"></span><button id="btnSound" type="button" aria-pressed="true" data-i18n-aria="sound.label"></button></p>
   </div></section>
 
   <section id="draw" class="mp-sheet" hidden><div class="mp-panel">
