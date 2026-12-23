@@ -3,6 +3,8 @@
 
 # cms_system — Codex／Claude 交接
 
+[第37批精修 R2](event/20261223_meow_palm/docs/CABINET_37_R2.md)　候選倒數精修與三場/四語試接、有聲實戰、V10/流星待接；未發布。
+
 [第 37 批補件](event/20261223_meow_palm/docs/CABINET_37.md)　SRC037、038、039、041。機台、商城、戰鬥框、招式按鈕、踢腿腳模、低面模型與倒數音。架構分支本機 trial=37，未發布。
 
 
