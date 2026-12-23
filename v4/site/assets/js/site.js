@@ -52,7 +52,7 @@
   function gameById(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
 
   var EVENTS = [
-    { href: 'porter.html', ico: 'paw', key: 'nav.Porter', img: '20261222_mystery_box/assets/images/share/mystery_box_IMG032_porter-garden.webp', preview: true, badge: 'new' },
+    { href: 'porter.html', ico: 'paw', key: 'nav.Porter', img: '20261222_porters_surprise/assets/images/share/porters_surprise_IMG032_porter-garden.webp', preview: true, badge: 'new' },
     { href: 'christmas-star.html', ico: 'star', art: 'cms_v7_IMG1451_christmas-wish.webp', key: 'nav.ChristmasStar', img: '20261204_christmas_star/assets/images/share/christmas_star_IMG025_share-preview.jpg', badge: 'new', left: ['ev.leftTimes', 3], end: ['ev.endsOn', '12/31'] },
     { href: 'sweet-kingdom.html', ico: 'candy', art: 'cms_v7_IMG1435_sweet-kingdom.webp', key: 'nav.SweetKingdom', img: '20261202_sweet_kingdom/assets/images/share/sweet_kingdom_IMG010_share-preview.jpg', badge: 'hot', left: ['ev.leftTimes', 2], end: ['ev.endsOn', '12/24'] },
     { href: 'card-pack.html', ico: 'cards', art: 'cms_v7_IMG1431_cosmic-card-pack.webp', key: 'nav.CardPack', img: '20261118_card_pack/assets/images/share/card_pack_IMG010_share-preview.jpg', left: ['ev.leftPacks', 5] },

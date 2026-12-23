@@ -4,8 +4,8 @@
   /* 各版在 script 標籤以 data-selector-class／data-button-class 指定自己的頁籤樣式；
      未指定時用 mall-products.css 的共用樣式。選中狀態同時給 active／is-active，對應各版既有的分頁寫法。 */
   var styleHook = document.currentScript.dataset || {};
-  var keys = ['card_pack', 'blind_box', 'lucky_wheel', 'survival_spin', 'sweet_kingdom', 'christmas_star', 'mystery_box'];
-  var folders = ['20261118_card_pack', '20261118_blind_box', '20261111_lucky_wheel', '20261111_survival_spin', '20261202_sweet_kingdom', '20261204_christmas_star', '20261222_mystery_box'];
+  var keys = ['card_pack', 'blind_box', 'lucky_wheel', 'survival_spin', 'sweet_kingdom', 'christmas_star', 'porters_surprise'];
+  var folders = ['20261118_card_pack', '20261118_blind_box', '20261111_lucky_wheel', '20261111_survival_spin', '20261202_sweet_kingdom', '20261204_christmas_star', '20261222_porters_surprise'];
   var pages = ['card-pack.html', 'blind-box.html', 'lucky-wheel.html', 'survival-spin.html', 'sweet-kingdom.html', 'christmas-star.html', 'porter.html'];
   var labels = {
     en: ['Cosmic Magic Card Pack', 'Desert Genie’s Gift', 'Lucky Wheel', 'Survival Spin', 'Sweet Kingdom Drop', 'Christmas Star', 'Porter’s Surprise'],
@@ -75,14 +75,14 @@
   var navigating = false;
   window.addEventListener('pageshow', function (e) {
     navigating = false;
-    if (e.persisted && selected === 'mystery_box') render();
+    if (e.persisted && selected === 'porters_surprise') render();
   });
   slots.forEach(function (slot, i) {
     var buy = slot.parentElement.querySelector('a[href]');
     if (!buy) return;
     buy.addEventListener('click', function (e) {
       if (busy || failed) { e.preventDefault(); return; }
-      if (selected !== 'mystery_box' || e.defaultPrevented) return;
+      if (selected !== 'porters_surprise' || e.defaultPrevented) return;
       e.preventDefault();
       if (navigating) return;
       var key = activeConfig.previewDrawKey;
@@ -120,7 +120,7 @@
     prizeButtons.forEach(function (button) { button.disabled = busy || failed; });
     var link = new URL(pages[keys.indexOf(selected)], location.href);
     link.searchParams.set('lang', lang);
-    var porter = selected === 'mystery_box';
+    var porter = selected === 'porters_surprise';
     if (porter && !failed) {
       notice(1);
       if (new URL(location.href).searchParams.has('skin')) link.searchParams.set('skin', new URL(location.href).searchParams.get('skin'));
@@ -161,7 +161,7 @@
     if (cache[key]) return Promise.resolve(cache[key]);
     return new Promise(function (resolve, reject) {
       var script = document.createElement('script');
-      script.src = new URL(folders[keys.indexOf(key)] + '/assets/js/config.js?v=' + (key === 'mystery_box' ? 'round50' : '20261201-four-events'), eventRoot).href;
+      script.src = new URL(folders[keys.indexOf(key)] + '/assets/js/config.js?v=' + (key === 'porters_surprise' ? 'round50' : '20261201-four-events'), eventRoot).href;
       script.onload = function () {
         var config = window.EVENT_CONFIG;
         window.EVENT_CONFIG = activeConfig;
@@ -206,5 +206,7 @@
     });
   }
   new MutationObserver(function () { render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  select(new URL(location.href).searchParams.get('event') || 'card_pack');
+  var asked = new URL(location.href).searchParams.get('event') || 'card_pack';
+  // Links shared before the folder was renamed still carry the old key.
+  select(asked === 'mystery_box' ? 'porters_surprise' : asked);
 })();
