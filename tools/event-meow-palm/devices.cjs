@@ -45,7 +45,7 @@ const check = (name, ok, note = '') => { results.push(ok); console.log(ok ? 'PAS
     await f.evaluate(() => { for (let i = 0; i < 2; i++) MeowPalm.ledger.draw('t' + i); }); await f.click('#drawMain'); await f.waitForFunction(() => ['coin', 'select'].includes(MeowPalm.screen)); await f.evaluate(() => { if (MeowPalm.screen === 'select') document.getElementById('selectBack').click(); }); await f.click('[data-tab=collection]'); await see('9vault');
   }
   const parts = {
-    async layout() { const [w, h] = (process.argv[5] || '360x640').split('x').map(Number); await Promise.all(['en', 'ko', 'th', 'zh'].map(async lang => { const { p, f, c } = await page({ w, h, lang }); await tour(f, n => p.screenshot({ path: path.join(out, n + '.png') }), `${w}x${h}_${lang}`); await c.close(); })); },
+    async layout() { const [w, h] = (process.argv[5] || '360x640').split('x').map(Number); const one = async lang => { const { p, f, c } = await page({ w, h, lang }); await tour(f, n => p.screenshot({ path: path.join(out, n + '.png') }), `${w}x${h}_${lang}`); await c.close(); }; if (w > 600) for (const l of ['en', 'ko', 'th', 'zh']) await one(l); else await Promise.all(['en', 'ko', 'th', 'zh'].map(one)); },
     async embed() {
       const { p, f } = await page({ w: 390, h: 760, embed: 420, lang: 'th' }); const box = () => f.evaluate(() => [innerHeight, document.getElementById('stage').clientHeight, document.documentElement.scrollHeight]);
       check('embed 390x420 keeps 560 px stage and scrolls', JSON.stringify(await box()) === '[420,560,560]', await box()); await tour(f, n => p.screenshot({ path: path.join(out, n + '.png') }), 'embed420_th');
