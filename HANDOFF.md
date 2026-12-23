@@ -704,3 +704,7 @@ v4 波特試玩採用 E26～28。每次載入重排 10 處，單開計 1、全�
 - 玩家暫存鍵沒有改，試玩次數保留。
 - 進行中的其他分支若還改舊路徑，合併時要搬到新資料夾。
 - `CLAUDE.md` 鐵則 5、6：新活動開在 `event/` 並用正式名稱；必須備份到 `littlebow11549/mootech` 並附 commit；新遊戲等使用者說 OK、製作完成後才一次備份。
+
+## 2026-12-23 喵來神掌（進行中，未發布）
+
+分支 `claude/meow-palm-architecture`，完整交接見 [event/20261223_meow_palm/docs/HANDOFF.md](event/20261223_meow_palm/docs/HANDOFF.md)，素材接入規格見同資料夾 `STAGE_CONTRACT.md`。投幣到抽寶的簡單幾何版可操作；不推 main、不接真實金流，使用者說 OK 且製作完成後才備份。
