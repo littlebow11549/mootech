@@ -140,9 +140,10 @@ const viewer = v => typeof v === 'number' ? { x: 0, z: 0, yaw: v } : v;
 
 // area: null for a stage that only turns, or { crates, gear } for one that can be walked: how far from the centre a crate may stand, and what it keeps clear of.
 export function createRound(cfg, rng = Math.random, area = null) {
-  const r = { t: 0, score: 0, mp: 0, combo: 0, best: 0, freeze: 0, over: false, counts: { wood: 0, gold: 0, rat: 0 }, targets: [] };
-  const limit = cfg.round.seconds;
-  let nextId = 1, nextSpawn = cfg.spawn.first, cast = null; const tier = list => list.reduce((v, [from, x]) => r.combo >= from ? x : v, 0); const again = {};
+  const r = { t: 0, score: 0, mp: 0, combo: 0, best: 0, freeze: 0, over: false, bonus: 0, extra: 0, bonuses: 0, counts: { wood: 0, gold: 0, rat: 0 }, targets: [] };
+  // r.t runs for everything on the stage; r.extra is the part of it the round clock did not count.
+  const played = () => r.t - r.extra; let due = false;
+  let nextId = 1, nextSpawn = cfg.spawn.first, cast = null; const tier = list => list.reduce((v, [from, x]) => r.combo >= from ? x : v, 0), again = {};
   const contacts = [], rows = Object.entries(cfg.bands).map(([id, b]) => ({ id, ...b })).sort((a, b) => a.r - b.r);
   const rowAt = d => rows.reduce((a, b) => Math.abs(b.r - d) < Math.abs(a.r - d) ? b : a).id;
   // Seconds from the shot to the hit, read between the rows.
@@ -183,7 +184,7 @@ export function createRound(cfg, rng = Math.random, area = null) {
     const a = free[Math.floor(rng() * free.length)], n = rng();
     const kind = n < phase.gold ? 'gold' : 'wood', rider = kind === 'wood' && n < phase.gold + phase.rider;
     const spot = area ? stand(at.yaw + a.yaw, a.band, at) : a; if (!spot) return null;
-    const target = { id: nextId++, kind, rider, ...a, ...spot, born: r.t, dies: r.t + phase.life + more, claimed: false };
+    const target = { id: nextId++, kind, rider, ...a, ...spot, born: r.t, dies: r.t + (phase.life + more) * (kind === 'gold' ? cfg.goldLife : 1), claimed: false };
     r.targets.push(locate(target, cfg));
     return target;
   }
@@ -197,16 +198,26 @@ export function createRound(cfg, rng = Math.random, area = null) {
     r.score = Math.max(cfg.round.minScore, r.score + cfg.score[kind]);
     if (kind !== 'rat') {
       const bonus = tier(cfg.combo.mp); r.combo += 1;
-      r.best = Math.max(r.best, r.combo);
+      r.best = Math.max(r.best, r.combo); if (r.combo > cfg.bonus.over && r.bonuses < cfg.bonus.perRound) due = true;
       if (!bySkill) r.mp = Math.min(cfg.mp.max, r.mp + cfg.mp[kind] * bonus);
     }
     return { type: 'hit', target, kind, points: cfg.score[kind], delta: r.score - before, mpDelta: r.mp - mpBefore };
   }
+  // Crates already standing give way to golden ones on the same spot; palms in the air still land on theirs.
+  function openBonus(events) {
+    due = false; r.bonuses += 1; r.bonus = cfg.bonus.seconds; events.push({ type: 'bonus', on: true });
+    for (const x of r.targets.filter(x => !x.claimed && x.kind !== 'gold')) {
+      const gold = { ...x, id: nextId++, kind: 'gold', rider: false, born: r.t, dies: r.t + cfg.bonus.phase.life * cfg.goldLife };
+      r.targets.splice(r.targets.indexOf(x), 1, gold); events.push({ type: 'leave', target: x }, { type: 'spawn', target: gold, swap: true });
+    }
+  }
   return Object.assign(r, {
     // What the hits in a row are worth now: times the MP, and seconds more for the flurry.
-    bonus: () => ({ mp: tier(cfg.combo.mp), flurry: tier(cfg.combo.flurry) * cfg.combo.loop }),
+    worth: () => ({ mp: tier(cfg.combo.mp), flurry: tier(cfg.combo.flurry) * cfg.combo.loop }),
     // A palm that breaks nothing. One already on its way forgives it, since that crate can no longer be picked.
     miss() { if (r.over || r.freeze > 0 || contacts.length) return false; r.combo = 0; return true; },
+    // Seconds on the round clock.
+    played,
     // Seconds until a skill with a cooldown is ready again.
     wait: id => Math.max(0, (again[id] || 0) - r.t),
     // One pending contact per target, scored at contact time.
@@ -248,20 +259,23 @@ export function createRound(cfg, rng = Math.random, area = null) {
         const used = Math.min(r.freeze, dt), running = cast.running; r.freeze -= used; if (!running) dt -= used; cast.t += used;
         const done = r.freeze <= 1e-9;
         for (const w = cast.rain; w && w.next <= Math.min(cast.t, w.end); w.next += w.every) {
-          const target = spawn(cfg.phases.find(p => r.t < p.until) || cfg.phases.at(-1), viewer(view), w); if (!target) continue;
+          const target = spawn(r.bonus ? cfg.bonus.phase : cfg.phases.find(p => played() < p.until) || cfg.phases.at(-1), viewer(view), w); if (!target) continue;
           target.claimed = true; target.rider = false; target.dies = Infinity; cast.hits.push({ target, at: w.next + w.hit }); events.push({ type: 'spawn', target });
         }
         cast.hits = cast.hits.filter(h => { if (!done && h.at > cast.t) return true; events.push(score(h.target, h.part, !h.own)); return false; });
         if (!done && !running) return events;
         if (done) { r.freeze = 0; cast = null; events.push({ type: 'thaw' }); }
       }
-      const end = Math.min(limit, r.t + dt);
+      const free = Math.min(r.bonus, dt); r.extra += free; if (free) { r.bonus = r.bonus - free < 1e-9 ? 0 : r.bonus - free; }
+      const end = Math.min(cfg.round.seconds + r.extra, r.t + dt);
       contacts.sort((a, b) => a.at - b.at);
       while (contacts.length && contacts[0].at <= end + 1e-9) { const c = contacts.shift(); r.t = c.at; events.push(score(c.target, c.part)); }
       r.t = end;
+      if (free && !r.bonus) { events.push({ type: 'bonus', on: false }); for (const x of r.targets.filter(x => !x.claimed)) { r.targets.splice(r.targets.indexOf(x), 1); events.push({ type: 'leave', target: x }); } nextSpawn = r.t; }
+      if (due) openBonus(events);
       for (const x of r.targets.filter(x => !x.claimed && r.t >= x.dies)) { r.targets.splice(r.targets.indexOf(x), 1); events.push({ type: 'leave', target: x }); }
-      if (r.t >= limit) { r.over = true; r.freeze = 0; cast = null; contacts.length = 0; events.push({ type: 'over' }); return events; }
-      const phase = cfg.phases.find(p => r.t < p.until);
+      if (!r.bonus && played() >= cfg.round.seconds - 1e-9) { r.over = true; r.freeze = 0; cast = null; contacts.length = 0; events.push({ type: 'over' }); return events; }
+      const phase = r.bonus ? cfg.bonus.phase : cfg.phases.find(p => played() < p.until);
       if (r.t >= nextSpawn) { nextSpawn = r.t + (area && r.targets.length < cfg.spawn.few ? cfg.spawn.refill : phase.every); if (r.targets.length < phase.max) { const target = spawn(phase, viewer(view)); if (target) events.push({ type: 'spawn', target }); } }
       return events;
     }

@@ -105,7 +105,7 @@ test('walking: every crate starts inside the stage, off the player and apart, th
     const rng = seeded(n), r = createRound(cfg, rng, area), w = createWalker(cfg.walk), home = new Map(); let yaw = 0, turn = 0; w.enter(area);
     while (!r.over) {
       if (rng() < 0.05) { w.push(rng() * 2 - 1, rng() * 2 - 1); turn = (rng() * 2 - 1) * 200; } yaw += turn / 30; w.step(1 / 30, yaw * Math.PI / 180, r.targets);
-      for (const e of r.tick(1 / 30, { x: w.x, z: w.z, yaw })) if (e.type === 'spawn') { const x = e.target; seen++; home.set(x.id, [x.x, x.z].join()); assert.ok(Math.abs(x.x) <= 9.6501 && Math.abs(x.z) <= 9.6501); assert.ok(far(x, w) >= 1.5, 'too close'); for (const o of r.targets) if (o !== x) assert.ok(far(x, o) > 0.9, 'overlap ' + far(x, o)); }
+      for (const e of r.tick(1 / 30, { x: w.x, z: w.z, yaw })) if (e.type === 'spawn') { const x = e.target; seen++; home.set(x.id, [x.x, x.z].join()); assert.ok(Math.abs(x.x) <= 9.6501 && Math.abs(x.z) <= 9.6501); if (!e.swap) assert.ok(far(x, w) >= 1.5, 'too close'); for (const o of r.targets) if (o !== x) assert.ok(far(x, o) > 0.9, 'overlap ' + far(x, o)); }
       for (const x of r.targets) assert.equal([x.x, x.z].join(), home.get(x.id)); if (rng() < 0.1 && r.targets[0]) { const at = { x: w.x, z: w.z, yaw }; if (Math.abs(seenFrom(at, r.targets[0]).yaw) > 90) behind++; const k = r.strike(r.targets[0].id, 'box', at); if (k) assert.ok(k.at - r.t >= cfg.strike.contact.near - 1e-9 && k.at - r.t <= cfg.strike.contact.far + 18 * cfg.strike.beyond); }
     }
     assert.ok(r.score > 0);
@@ -202,7 +202,7 @@ test('basic attack: one crate, anywhere on the stage, no MP; the kick takes 50 M
 });
 test('a free, untimed kick never stretches the round, however often it is used; the flurry holds the clock', () => {
   for (const [skill, longest] of [['beam', 60.1], ['flurry', 200]]) {
-    const c = structuredClone(cfg); Object.assign(c.skills[1], { cost: 0, clock: 'run' }); const r = createRound(c, seeded(3), area), at = { x: 0, z: 0, yaw: 0 }; let real = 0;
+    const c = structuredClone(cfg); Object.assign(c.skills[1], { cost: 0, clock: 'run' }); c.bonus.perRound = 0; const r = createRound(c, seeded(3), area), at = { x: 0, z: 0, yaw: 0 }; let real = 0;
     while (!r.over && real < 300) { if (skill === 'beam') r.skill(skill, at); else if (real % 20 < 0.03) { r.mp = 100; r.skill(skill, at); } r.tick(1 / 30, at); real += 1 / 30; }
     assert.ok(r.over && real <= longest, `${skill} ${real}`); if (skill === 'flurry') assert.ok(real > 61);
     assert.equal(r.freeze, 0);
@@ -220,7 +220,7 @@ test('open all: one answer, every draw its own entry, a repeat gives the same ba
 test('hits in a row: MP counts faster in steps, a shot at nothing or a mouse starts again, waiting does not', () => {
   const r = createRound(quiet); let id = 1; const one = () => { put(r, id, 'wood'); const mp = r.mp; r.strike(id++); r.tick(0.3); return +(r.mp - mp).toFixed(6); };
   const got = Array.from({ length: 6 }, one); assert.deepEqual(got, [...Array(5).fill(cfg.mp.wood), cfg.mp.wood * cfg.combo.mp[1][1]]); r.tick(5); assert.equal(r.combo, 6);
-  put(r, 50, 'wood'); r.strike(50); assert.equal(r.miss(), false); r.tick(0.3); assert.equal(r.combo, 7); assert.equal(r.miss(), true); assert.deepEqual([r.combo, r.best, r.bonus().mp], [0, 7, 1]); r.mp = 0; assert.equal(one(), cfg.mp.wood);
+  put(r, 50, 'wood'); r.strike(50); assert.equal(r.miss(), false); r.tick(0.3); assert.equal(r.combo, 7); assert.equal(r.miss(), true); assert.deepEqual([r.combo, r.best, r.worth().mp], [0, 7, 1]); r.mp = 0; assert.equal(one(), cfg.mp.wood);
 });
 test('the flurry keeps crates coming, breaks them all and lasts longer after fifteen and thirty hits', () => {
   for (const [combo, seconds] of [[0, 5], [15, 6.5], [30, 8]]) {
@@ -234,4 +234,24 @@ test('a short touch strikes even when the finger slides a little; a real drag, a
   const run = (dx, ms, touch = true) => { const t = createTurner(cfg.drag); t.down(1, 100, 100, 0, 390, touch); t.move(1, 100 + dx, 100, ms / 2); return t.up(1, ms); };
   assert.equal(run(0, 90), true); assert.equal(run(12, 120), true); assert.equal(run(40, 120), false); assert.equal(run(12, 500), false); assert.equal(run(12, 120, false), false);
   const t = createTurner(cfg.drag); t.down(1, 100, 100, 0, 390, true); t.move(1, 160, 100, 60); t.move(1, 102, 100, 120); assert.equal(t.up(1, 140), false);
+});
+
+test('bonus: past 100 in a row the clock stops for ten seconds, every crate is golden, once a round', () => {
+  const c = structuredClone(cfg), r = createRound(c, seeded(5)); r.tick(20); r.targets.length = 0;
+  const chain = n => { for (let i = 0; i < n; i++) { put(r, 5000 + i + r.best * 1000, 'wood'); r.strike(5000 + i + r.best * 1000); r.tick(0.16); } };
+  const own = [...r.targets]; c.phases.forEach(p => { p.max = 0; }); chain(100); assert.deepEqual([r.combo, r.bonus, own.length], [100, 0, 0]);
+  put(r, 1, 'wood', 30).rider = true; put(r, 2, 'wood'); r.strike(2); const e = r.tick(0.16), at = r.played();
+  assert.ok(e.some(x => x.type === 'bonus' && x.on)); assert.deepEqual([r.bonus, r.targets.map(x => [x.kind, x.rider])], [10, [['gold', false]]]);
+  let gold = 0, ended = 0, real = 0; while (r.bonus) { real += 1 / 30; for (const x of r.tick(1 / 30)) { if (x.type === 'spawn') { gold++; assert.equal(x.target.kind, 'gold'); } if (x.type === 'bonus' && !x.on) ended++; } }
+  assert.ok(gold > 5 && ended === 1 && Math.abs(real - 10) < 0.05); assert.ok(Math.abs(r.played() - at) < 0.04); assert.equal(r.targets.filter(x => !x.claimed && x.kind === 'gold').length, 0);
+  r.combo = 0; r.tick(3); chain(105); assert.deepEqual([r.bonus, r.bonuses], [0, 1]);
+});
+test('a bonus won with the last hit is still played, and the round then ends', () => {
+  const c = structuredClone(cfg); c.bonus.over = 0; const r = createRound({ ...c, phases: quiet.phases }); r.tick(59.8); put(r, 1, 'wood'); r.strike(1); let real = 0; while (!r.over && real < 30) { r.tick(1 / 30); real += 1 / 30; }
+  assert.ok(real > 10 && real < 10.4, String(real)); assert.equal(r.score, 1);
+});
+test('a golden crate leaves sooner than a wooden one, in the round and in the bonus', () => {
+  const stay = { wood: new Set(), gold: new Set() };
+  for (let n = 1; n <= 20; n++) { const r = createRound(cfg, seeded(n), area); while (!r.over) for (const e of r.tick(1 / 30, { x: 0, z: 0, yaw: 0 })) if (e.type === 'spawn') stay[e.target.kind].add(+(e.target.dies - e.target.born).toFixed(3)); }
+  assert.ok(stay.gold.size && Math.max(...stay.gold) < Math.min(...stay.wood), `${[...stay.gold]} against ${[...stay.wood]}`); assert.ok(cfg.bonus.phase.life * cfg.goldLife < Math.min(...stay.wood));
 });

@@ -56,6 +56,10 @@ export const CONFIG = {
     far: { r: 10, y: 1.85, size: 1.05, yaws: [-50, -39, -17, -5, 17, 39, 50] }
   },
   minHitPx: 44,
+  // A golden crate stays this share of the time a wooden one would.
+  goldLife: 0.6,
+  // Once the combo passes `over`, the round clock stops for `seconds` and every crate is golden. perRound: how often in one round.
+  bonus: { over: 100, seconds: 10, perRound: 1, phase: { every: 0.3, max: 8, life: 4.2, bands: ['near', 'mid'], gold: 1, rider: 0 } },
   phases: [
     { until: 10, every: 0.4, max: 7, life: 4.2, bands: ['near', 'mid'], gold: 0, rider: 0 },
     { until: 25, every: 0.36, max: 8, life: 4.2, bands: ['near', 'mid'], gold: 0.12, rider: 0.2 },
