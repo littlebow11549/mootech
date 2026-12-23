@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>喵來神掌 · 喵掌波・喵光波</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 30%,#222d44,#070b15 78%);color:#fff7de;font:14px system-ui,sans-serif;display:grid;place-content:center;min-height:100dvh;gap:8px}
+#stage{height:min(calc(100dvh - 126px),216.41vw);aspect-ratio:390/844;position:relative;margin:auto;touch-action:none}canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+nav{width:min(98vw,460px);display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 3px}button,select{font:inherit;border-radius:6px;color:inherit;background:#162339;border:1px solid #415579;min-width:0;height:32px;cursor:pointer}button.active{background:#b32114;border-color:#ffce80}button:hover{border-color:#fff}small{text-align:center;color:#ffe0a3;display:block;padding-top:35vh}
+</style>
+<section id="stage"><small>喵來神掌　·　載入練武場…</small></section>
+<nav><button>木箱</button><button>金箱</button><button>老鼠</button><button>喵掌波</button><button>喵光波</button><button>喵亂打</button>
+<select id="state" aria-label="局內畫面"><option value="">戰鬥畫面</option><option value="loading">載入</option><option value="start">開局</option><option value="pause">暫停</option><option value="resume">恢復</option><option value="over">時間到</option><option value="retry">重試</option></select>
+<select id="language" aria-label="局內語言"><option>繁體中文</option><option selected>English</option><option>한국어</option><option>ไทย</option></select>
+<button id="motion">減少動態</button></nav>
+<audio id="palmTrack" preload="auto" src="data:audio/wav;base64,/*PALM*/"></audio><audio id="beamTrack" preload="auto" src="data:audio/wav;base64,/*BEAM*/"></audio><audio id="hitTrack" preload="auto" src="data:audio/wav;base64,/*AUDIO*/"></audio><script>/*BUNDLE*/</script>
+<script>
+const box=document.querySelector('#stage'),lang=document.querySelector('#language'),panel=document.querySelector('#state'),motion=document.querySelector('#motion')
+const tracks=[null,...document.querySelectorAll("audio")]
+let track=tracks[1]
+let mode=1,yaw=0,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,x,b,id
+const buttons=Array.from(document.querySelectorAll('nav button')).slice(0,6)
+function still(t=.065){draw(t,yaw,mode,panel.value,lang.selectedIndex,reduce)}
+function refresh(){
+ cancelAnimationFrame(id);track.pause()
+ motion.classList.toggle('active',reduce)
+ buttons.forEach((e,i)=>e.classList.toggle('active',[0,4,5,1,2,3][i]===mode&&!panel.value))
+ still(panel.value?0:mode===3?.397:mode===1?-.035:mode===2?-.043:.065)
+}
+function play(n){
+ mode=n;yaw=0;panel.value='';cancelAnimationFrame(id);track.pause()
+ buttons.forEach((e,i)=>e.classList.toggle('active',[0,4,5,1,2,3][i]===n))
+ if(reduce)refresh()
+ if(reduce)return
+ const synced=n>0&&n<=3,lead=n===3?.5:synced?1:.46
+ if(synced){track=tracks[n];track.currentTime=0;track.play().catch(()=>{})}
+ let prev,elapsed=-lead
+ function run(now){
+  if(prev)elapsed+=Math.min((now-prev)/1000,.062)
+  if(synced&&!track.paused)elapsed=track.currentTime-lead
+  prev=now;still(elapsed)
+  if(elapsed<(n===3?1.56:synced?1.39:.96))id=requestAnimationFrame(run)
+  else still(-.46)
+ }
+ id=requestAnimationFrame(run)
+}
+start(/*ASSETS*/,window.testRatio||Math.min(2,devicePixelRatio||1)).then(()=>{
+ document.querySelector('small').remove();window.ready=true
+ buttons.forEach((e,i)=>e.onclick=()=>play([0,4,5,1,2,3][i]))
+ motion.onclick=()=>{reduce=!reduce;refresh()}
+ lang.onchange=()=>{yaw=0;refresh()}
+ panel.onchange=()=>{yaw=0;refresh()
+  if(['resume','start'].includes(panel.value)&&!reduce){let start=performance.now()
+   function step(now){let t=(now-start)/1000;still(t);if(t<3)id=requestAnimationFrame(step);else{panel.value='';refresh()}}
+   id=requestAnimationFrame(step)}
+ }
+ box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);x=e.clientX;b=yaw;cancelAnimationFrame(id);track.pause()}
+ box.onpointermove=e=>{if(x!=null&&Math.abs(x-e.clientX)>4&&!panel.value){yaw=Math.min(.92,Math.max(-.92,b+(x-e.clientX)*2/box.clientWidth));draw(-.46,yaw,0,'',lang.selectedIndex)}}
+ box.onpointerup=e=>{
+  if(Math.abs(e.clientX-x)<5){
+   let r=box.getBoundingClientRect(),px=(e.clientX-r.left)*390/r.width,py=(e.clientY-r.top)*844/r.height
+   if(panel.value||py<68&&px>337){panel.value=panel.value?'':'pause';yaw=0;refresh()}
+   else play(py>690&&py<799?1+Math.floor(px/130):mode)
+  }x=null
+ };box.onpointercancel=()=>x=null;if(!window.testRatio)refresh()
+}).catch(e=>{document.querySelector('small').textContent='無法啟動，請檢查 WebGL 2 或開啟 review/Waves.mp4';console.error(e)})
+</script></html>

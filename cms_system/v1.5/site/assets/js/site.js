@@ -26,7 +26,7 @@
   /* 對照 layouts/usercenter.vue 覆蓋的頁面清單 */
   var USER_CENTER_PAGES = ['account', 'deposit', 'withdrawal', 'betting-record', 'deposit-record',
     'profit-loss', 'withdrawal-record', 'mall-record', 'withdrawal-detail', 'account-record', 'banking-details',
-    'personal-info', 'security', 'change-password', 'transaction-info', 'check-in', 'referral', 'card-pack', 'sweet-kingdom', 'porter', 'christmas-star', 'blind-box', 'survival-spin', 'lucky-wheel'];
+    'personal-info', 'security', 'change-password', 'transaction-info', 'check-in', 'referral', 'card-pack', 'sweet-kingdom', 'meow-palm', 'porter', 'christmas-star', 'blind-box', 'survival-spin', 'lucky-wheel'];
   function isUserCenterPage() { return USER_CENTER_PAGES.indexOf(pageName()) !== -1; }
   /* 對照真實網站截圖:只有儲值/提款兩個交易頁面不顯示右下角浮動客服 */
   var HIDE_QUICK_SIDEBAR_PAGES = ['deposit', 'withdrawal'];
@@ -551,6 +551,7 @@
     'check-in': 'nav.Check-in',
     'card-pack': 'nav.CardPack',
     'sweet-kingdom': 'nav.SweetKingdom',
+    'meow-palm': 'nav.MeowPalm',
     'porter': 'nav.Porter',
     'christmas-star': 'nav.ChristmasStar',
     'blind-box': 'nav.BlindBox',

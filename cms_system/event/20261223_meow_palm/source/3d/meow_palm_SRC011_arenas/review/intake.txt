@@ -1,0 +1,22 @@
+PASS street             沒有用到讀不到的壓縮格式
+PASS street             檔案 2.81 MB（建議 6 以內）
+PASS street             19,036 三角面（建議 60,000 以內）
+PASS street             10 個材質批次（建議 60 以內）
+PASS street             最大貼圖 1536px（建議 2048 以內）
+PASS street             玩家腳下地面高 0.01 m（應為 0）
+PASS street             沒有景物擋住 19 個箱子位置
+PASS street             左右 84° 內，水平線以下沒有破洞
+      street 碰撞網格 4 個、燈光用預設的、動畫 無
+
+通過 8、提醒 0、不合格 0。畫面在 intake 輸出目錄，造型、材質、面向要用眼睛看。
+PASS forest             沒有用到讀不到的壓縮格式
+PASS forest             檔案 4.57 MB（建議 6 以內）
+PASS forest             25,308 三角面（建議 60,000 以內）
+PASS forest             13 個材質批次（建議 60 以內）
+PASS forest             最大貼圖 1536px（建議 2048 以內）
+PASS forest             玩家腳下地面高 0.00 m（應為 0）
+PASS forest             沒有景物擋住 19 個箱子位置
+PASS forest             左右 84° 內，水平線以下沒有破洞
+      forest 碰撞網格 4 個、燈光用預設的、動畫 無
+
+通過 8、提醒 0、不合格 0。畫面在 intake 輸出目錄，造型、材質、面向要用眼睛看。

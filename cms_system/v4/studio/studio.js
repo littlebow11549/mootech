@@ -50,6 +50,7 @@
     ]],
     ['優惠與活動', [
       ['promotion.html', '優惠活動'], ['events.html', '活動'], ['mall.html', '商城'],
+      ['meow-palm.html', '活動 - 喵來神掌'],
       ['porter.html', '活動 - 狗狗波特的驚喜'],
       ['christmas-star.html', '活動 - 聖誕星願'], ['sweet-kingdom.html', '活動 - 甜點王國'], ['card-pack.html', '活動 - 宇宙神奇魔幻卡包'],
       ['blind-box.html', '活動 - 沙漠精靈的贈禮'], ['survival-spin.html', '活動 - 生存轉盤'], ['lucky-wheel.html', '活動 - 幸運轉盤'], ['check-in.html', '每日簽到']

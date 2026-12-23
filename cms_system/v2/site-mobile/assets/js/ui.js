@@ -217,6 +217,8 @@
       if (rail.style.top) placeAt(parseFloat(rail.style.top));
     });
     document.body.appendChild(rail);
+    /* 活動頁預設收起，避免蓋住活動右側的操作；點把手可展開。 */
+    if (document.getElementById('luckyWheelFrame')) handle.click();
     /* 會員卡由 mobile.js 在同一個 DOMContentLoaded 之後才顯示，頁首高度會變，
        等這一輪跑完再定位／夾範圍；沒存過位置時也要夾（預設置中可能落在頁首內） */
     setTimeout(function () {

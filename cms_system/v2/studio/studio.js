@@ -58,6 +58,7 @@
     { key: 'mini-games', file: 'mini-games.html' },
     { key: 'sport', file: 'sport.html' },
     { key: 'promotion', file: 'promotion.html' },
+    { key: 'meowPalm', file: 'meow-palm.html', label: '活動 - 喵來神掌' },
     { key: 'porter', file: 'porter.html', label: '活動 - 狗狗波特的驚喜' },
     { key: 'christmas-star', file: 'christmas-star.html', label: '活動 - 聖誕星願' },
     { key: 'sweet-kingdom', file: 'sweet-kingdom.html', label: '活動 - 甜點王國' },

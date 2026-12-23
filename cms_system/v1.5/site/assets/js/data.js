@@ -177,6 +177,7 @@
       'nav.Check-in': '每日簽到',
       'nav.CardPack': '宇宙神奇魔幻卡包',
       'nav.SweetKingdom': '甜點王國',
+      'nav.MeowPalm': '喵來神掌',
       'nav.Porter': '狗狗波特的驚喜',
       'nav.ChristmasStar': '聖誕星願',
       'nav.BlindBox': '沙漠精靈的贈禮',
@@ -605,6 +606,7 @@
       'nav.Check-in': '출석 체크',
       'nav.CardPack': '신비한 우주 마법 카드팩',
       'nav.SweetKingdom': '스위트 킹덤 드롭',
+      'nav.MeowPalm': 'Meow Fu Master',
       'nav.Porter': '포터의 깜짝 선물',
       'nav.ChristmasStar': '크리스마스 스타',
       'nav.BlindBox': '사막 정령의 선물',
@@ -1033,6 +1035,7 @@
       'nav.Check-in': 'Daily Check-in',
       'nav.CardPack': 'Magic Card Pack',
       'nav.SweetKingdom': 'Sweet Kingdom Drop',
+      'nav.MeowPalm': 'Meow Fu Master',
       'nav.Porter': 'Porter’s Surprise',
       'nav.ChristmasStar': 'Christmas Star',
       'nav.BlindBox': 'Genie’s Gift',
@@ -1433,6 +1436,7 @@
       { id: 'mall', tKey: 'nav.Mall', url: 'mall.html', iconPath: 'pointmall.svg' }
     ] },
     { tKey: 'nav.Event', items: [
+      { id: 'meowPalm', tKey: 'nav.MeowPalm', url: 'meow-palm.html', mask: 'data:image/svg+xml,%3Csvg%20xmlns=%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M4.2%2011V4.2l4.3%202.5a9.6%209.6%200%200%201%207%200l4.3-2.5V11a7.8%208.3%200%201%201-15.6%200Z%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%221.7%22%20stroke-linejoin=%22round%22%2F%3E%3Cpath%20d=%22M9%2011.4v.9M15%2011.4v.9M9.8%2015.2c.8.9%201.6.9%202.2%200%20.6.9%201.4.9%202.2%200%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%221.7%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%2F%3E%3C%2Fsvg%3E' },
       { id: 'porter', tKey: 'nav.Porter', url: 'porter.html', mask: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22currentColor%22%20stroke%3D%22none%22%20d%3D%22M6.2%2013.9C8%2012%209%209.8%2012%209.8s4%202.2%205.8%204.1c3.7%203.8%201.9%208.1-1.9%207.5-1.4-.2-2.4-.9-3.9-.9s-2.5.7-3.9.9c-3.8.6-5.6-3.7-1.9-7.5Z%22%2F%3E%3Cellipse%20fill%3D%22currentColor%22%20stroke%3D%22none%22%20cx%3D%223.3%22%20cy%3D%229%22%20rx%3D%222.15%22%20ry%3D%223%22%20transform%3D%22rotate%28-23%203.3%209%29%22%2F%3E%3Cellipse%20fill%3D%22currentColor%22%20stroke%3D%22none%22%20cx%3D%229%22%20cy%3D%225%22%20rx%3D%222.15%22%20ry%3D%223%22%20transform%3D%22rotate%28-9%209%205%29%22%2F%3E%3Cellipse%20fill%3D%22currentColor%22%20stroke%3D%22none%22%20cx%3D%2215%22%20cy%3D%225%22%20rx%3D%222.15%22%20ry%3D%223%22%20transform%3D%22rotate%289%2015%205%29%22%2F%3E%3Cellipse%20fill%3D%22currentColor%22%20stroke%3D%22none%22%20cx%3D%2220.7%22%20cy%3D%229%22%20rx%3D%222.15%22%20ry%3D%223%22%20transform%3D%22rotate%2823%2020.7%209%29%22%2F%3E%3C%2Fsvg%3E' },
       { id: 'christmasStar', tKey: 'nav.ChristmasStar', url: 'christmas-star.html', icon: 'cms_system_IMG1152_christmas-star-tree.svg' },
       { id: 'sweetKingdom', tKey: 'nav.SweetKingdom', url: 'sweet-kingdom.html', icon: 'card-pack.svg' },

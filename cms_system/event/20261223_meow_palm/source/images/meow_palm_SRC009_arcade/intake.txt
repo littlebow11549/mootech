@@ -1,0 +1,119 @@
+PASS art.button-quiet   620×104，畫面上 310×52（至少要 2 倍）
+PASS art.button-quiet   長寬比與位置相差 0.0%
+PASS art.button-quiet   有透明區
+PASS art.button-quiet   6 KB（建議 300 以內）
+PASS art.button         620×104，畫面上 310×52（至少要 2 倍）
+PASS art.button         長寬比與位置相差 0.0%
+PASS art.button         有透明區
+PASS art.button         6 KB（建議 300 以內）
+PASS art.chip           236×88，畫面上 118×44（至少要 2 倍）
+PASS art.chip           長寬比與位置相差 0.0%
+PASS art.chip           有透明區
+PASS art.chip           4 KB（建議 300 以內）
+PASS art.hud-bottom     780×312，畫面上 390×156（至少要 2 倍）
+PASS art.hud-bottom     長寬比與位置相差 0.0%
+PASS art.hud-bottom     有透明區
+PASS art.hud-bottom     19 KB（建議 300 以內）
+PASS art.hud-top        748×116，畫面上 374×58（至少要 2 倍）
+PASS art.hud-top        長寬比與位置相差 0.0%
+PASS art.hud-top        有透明區
+PASS art.hud-top        6 KB（建議 300 以內）
+PASS art.nameplate      388×80，畫面上 194×40（至少要 2 倍）
+PASS art.nameplate      長寬比與位置相差 0.0%
+PASS art.nameplate      有透明區
+PASS art.nameplate      4 KB（建議 300 以內）
+PASS art.panel          700×840，畫面上 350×420（至少要 2 倍）
+PASS art.panel          長寬比與位置相差 0.0%
+PASS art.panel          有透明區
+PASS art.panel          30 KB（建議 300 以內）
+PASS art.pause          88×88，畫面上 44×44（至少要 2 倍）
+PASS art.pause          長寬比與位置相差 0.0%
+PASS art.pause          有透明區
+PASS art.pause          4 KB（建議 300 以內）
+PASS art.time           208×88，畫面上 104×44（至少要 2 倍）
+PASS art.time           長寬比與位置相差 0.0%
+PASS art.time           有透明區
+PASS art.time           4 KB（建議 300 以內）
+PASS art.title.en       556×240，畫面上 278×120（至少要 2 倍）
+PASS art.title.en       有透明區
+PASS art.title.en       157 KB（建議 300 以內）
+PASS art.title.zh       556×240，畫面上 278×120（至少要 2 倍）
+PASS art.title.zh       有透明區
+PASS art.title.zh       163 KB（建議 300 以內）
+PASS art.arrow-l        88×128，畫面上 44×64（至少要 2 倍）
+PASS art.arrow-l        長寬比與位置相差 0.0%
+PASS art.arrow-l        有透明區
+PASS art.arrow-l        5 KB（建議 300 以內）
+PASS art.arrow-r        88×128，畫面上 44×64（至少要 2 倍）
+PASS art.arrow-r        長寬比與位置相差 0.0%
+PASS art.arrow-r        有透明區
+PASS art.arrow-r        5 KB（建議 300 以內）
+PASS art.badge-bronze   232×232，畫面上 116×116（至少要 2 倍）
+PASS art.badge-bronze   長寬比與位置相差 0.0%
+PASS art.badge-bronze   有透明區
+PASS art.badge-bronze   23 KB（建議 300 以內）
+PASS art.badge-gold     232×232，畫面上 116×116（至少要 2 倍）
+PASS art.badge-gold     長寬比與位置相差 0.0%
+PASS art.badge-gold     有透明區
+PASS art.badge-gold     28 KB（建議 300 以內）
+PASS art.badge-silver   232×232，畫面上 116×116（至少要 2 倍）
+PASS art.badge-silver   長寬比與位置相差 0.0%
+PASS art.badge-silver   有透明區
+PASS art.badge-silver   25 KB（建議 300 以內）
+PASS art.coin-slot      600×224，畫面上 300×112（至少要 2 倍）
+PASS art.coin-slot      長寬比與位置相差 0.0%
+PASS art.coin-slot      有透明區
+PASS art.coin-slot      42 KB（建議 300 以內）
+PASS art.coin           152×152，畫面上 76×76（至少要 2 倍）
+PASS art.coin           長寬比與位置相差 0.0%
+PASS art.coin           有透明區
+PASS art.coin           12 KB（建議 300 以內）
+PASS art.deck           780×476，畫面上 390×238（至少要 2 倍）
+PASS art.deck           長寬比與位置相差 0.0%
+PASS art.deck           120 KB（建議 300 以內）
+PASS art.marquee        780×286，畫面上 390×143（至少要 2 倍）
+PASS art.marquee        長寬比與位置相差 0.0%
+PASS art.marquee        89 KB（建議 300 以內）
+PASS art.portrait       92×92，畫面上 46×46（至少要 2 倍）
+PASS art.portrait       長寬比與位置相差 0.0%
+PASS art.portrait       有透明區
+PASS art.portrait       5 KB（建議 300 以內）
+PASS art.prize-closed   232×232，畫面上 116×116（至少要 2 倍）
+PASS art.prize-closed   長寬比與位置相差 0.0%
+PASS art.prize-closed   有透明區
+PASS art.prize-closed   23 KB（建議 300 以內）
+PASS art.prize-empty    232×232，畫面上 116×116（至少要 2 倍）
+PASS art.prize-empty    長寬比與位置相差 0.0%
+PASS art.prize-empty    有透明區
+PASS art.prize-empty    20 KB（建議 300 以內）
+PASS art.skill-beam     152×152，畫面上 76×76（至少要 2 倍）
+PASS art.skill-beam     長寬比與位置相差 0.0%
+PASS art.skill-beam     有透明區
+PASS art.skill-beam     11 KB（建議 300 以內）
+PASS art.skill-flurry   152×152，畫面上 76×76（至少要 2 倍）
+PASS art.skill-flurry   長寬比與位置相差 0.0%
+PASS art.skill-flurry   有透明區
+PASS art.skill-flurry   10 KB（建議 300 以內）
+PASS art.skill-wave     152×152，畫面上 76×76（至少要 2 倍）
+PASS art.skill-wave     長寬比與位置相差 0.0%
+PASS art.skill-wave     有透明區
+PASS art.skill-wave     11 KB（建議 300 以內）
+PASS art.stage-frame    692×498，畫面上 346×249（至少要 2 倍）
+PASS art.stage-frame    長寬比與位置相差 0.0%
+PASS art.stage-frame    有透明區
+PASS art.stage-frame    73 KB（建議 300 以內）
+PASS art.start          344×344，畫面上 172×172（至少要 2 倍）
+PASS art.start          長寬比與位置相差 0.0%
+PASS art.start          有透明區
+PASS art.start          37 KB（建議 300 以內）
+PASS art.keyart         780×792，畫面上 390×396（至少要 2 倍）
+PASS art.keyart         長寬比與位置相差 0.0%
+PASS art.keyart         237 KB（建議 300 以內）
+PASS art.title.ko       556×240，畫面上 278×120（至少要 2 倍）
+PASS art.title.ko       有透明區
+PASS art.title.ko       157 KB（建議 300 以內）
+PASS art.title.th       556×240，畫面上 278×120（至少要 2 倍）
+PASS art.title.th       有透明區
+PASS art.title.th       157 KB（建議 300 以內）
+
+通過 117、提醒 0、不合格 0。造型、材質、面向要用眼睛看。

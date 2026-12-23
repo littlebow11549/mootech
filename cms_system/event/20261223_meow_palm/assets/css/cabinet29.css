@@ -1,0 +1,130 @@
+/* SRC029 · shared hardware, live labels, unchanged touch positions. */
+#stage {
+  --steel29:conic-gradient(from 42deg,#64504a,#fff7dd 7%,#71656a 14%,#e2cac3 19%,#443d53 27%,#fff4df 34%,#847779 41%,#fceddb 46%,#6f5b58 54%,#fff8ed 62%,#898086 71%,#ffe9d6 76%,#4b414a 84%,#fff 91%,#64504a);
+  --twill29:repeating-linear-gradient(123deg,#cee3ff10 0 1px,transparent 1px 3px),repeating-linear-gradient(29deg,#03061552 0 1px,transparent 1px 3px);
+  --blue29:linear-gradient(#4c6384,#192f54 12%,#101e37 52%,#060a19 96%,#455b7c);
+  --red29:linear-gradient(#fff1b0 0%,#ff7460 5%,#e61c14 14%,#bb0807 44%,#8b0206 52%,#57000b 89%,#b51905 96%,#ff8649);
+  --metal29:linear-gradient(170deg,#af8d72,#fff6ed 14%,#82777a 29%,#fff8e9 40%,#766062 50%,#423443 66%,#d3b59d 78%,#fff7ef 85%,#7a6571);
+  --badge29:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%);
+}
+/* The dial is the only layer that scales on each tick. */
+#gate[data-mode=ready] {
+  background:radial-gradient(ellipse at center,#04102112 15%,#07081766 100%);
+}
+#gate .mp-hex {filter:drop-shadow(0 5px 0 #240706) drop-shadow(0 9px 8px #0009)}
+#gate .mp-hex::before {background:var(--metal29)}
+#gate .mp-hex::after {background:var(--twill29),var(--blue29);box-shadow:inset 0 0 0 2px #160b0b,inset 0 0 20px #020312}
+#gate #gateTitle {
+  font:italic 950 clamp(16px,5.1vw,23px)/1.1 var(--ev-font-display);
+  color:#fff9eb;letter-spacing:-.03em;isolation:isolate;z-index:2;
+  text-shadow:0 2px 0 #4d0000,0 3px 1px #370101,0 0 5px #360000;
+  filter:drop-shadow(0 2px 0 #42070b) drop-shadow(0 4px 3px #04041599);
+}
+#gate #gateTitle::before {background:var(--metal29);clip-path:var(--badge29)}
+#gate #gateTitle::after {
+  inset:3px 4px;clip-path:var(--badge29);
+  background:linear-gradient(117deg,transparent 10%,#fff2 12%,transparent 17%,transparent 76%,#fff1 82%,transparent 86%),var(--red29);
+  box-shadow:inset 0 0 7px #ff9e44;
+}
+#gate[data-mode=ready] .mp-hex {
+  margin-top:-6%;width:min(95%,390px);height:230px;min-height:0;padding:0;
+  display:grid;place-items:center;
+}
+#gate[data-mode=ready] .mp-hex::before,#gate[data-mode=ready] .mp-hex::after {
+  clip-path:polygon(0 0,39% 22%,50% 0,61% 22%,100% 0,94% 30%,99% 29%,92% 61%,96% 61%,89% 93%,56% 100%,44% 100%,11% 93%,4% 61%,8% 61%,1% 29%,6% 30%);
+}
+#gate[data-mode=ready] .mp-hex::before {inset:64px 1% 68px;background:var(--metal29)}
+#gate[data-mode=ready] .mp-hex::after {
+  inset:68px 2.7% 72px;
+  background:linear-gradient(#ffda70,#e93a13 29%,#ff9d4d 30%,#700611 31%,#bf0910 60%,#ffb658 61%,#670009 63%,#ae1008);
+}
+#gate[data-mode=ready] #gateTitle {top:0;width:65%;height:49px;padding:0 15px 2px}
+#gateCount {
+  position:relative;isolation:isolate;display:grid;place-content:center;
+  width:174px;height:174px;margin-top:16px;padding:0 8px 0 0;
+  border-radius:50%;font:italic 1000 99px/1 "MP Display Latin",sans-serif;
+  color:#ffdb39;-webkit-text-stroke:1px #fff6a8;
+  text-shadow:0 2px #f9a305,0 4px #ff7800,0 6px #a33100,0 8px #500d00,0 11px 6px #010310;
+  animation:count29 .26s cubic-bezier(.18,1.26,.46,1);
+}
+#gateCount::before,#gateCount::after {content:"";position:absolute;border-radius:50%;z-index:-1}
+#gateCount::before {
+  inset:-7px;background:var(--steel29);
+  box-shadow:inset 0 0 0 2px #4a2922,inset 0 0 0 3px #fff9,inset 0 0 0 6px #0007,inset 0 0 0 7px #fff6,0 0 18px #ffb11596;
+}
+#gateCount::after {
+  inset:6px;border:3px solid #120c16;
+  background:radial-gradient(circle,#152e53 0%,#0d1830 55%,#030611 60%,#fc9448 60.7%,#270404 62%,transparent 63%),
+    repeating-conic-gradient(#ffe692 0deg 3deg,#ff9011 4deg 5deg,#44150b 5deg 8deg);
+  box-shadow:inset 0 0 0 3px #091020,inset 0 0 6px 3px #9f1901,0 0 1px 1px #fff;
+}
+@keyframes count29{from{transform:scale(1.28);filter:brightness(1.9)} to{transform:scale(1)}}
+#gateBar {background:linear-gradient(#080e20,#101f3a) padding-box,var(--metal29) border-box;border:2px solid transparent}
+#gateBar i {background:repeating-linear-gradient(115deg,#ffffff14 0 5px,transparent 5px 9px),linear-gradient(#bdfaff,#19eaff 25%,#007beb 90%,#40c9ff)}
+#stage :is(#tourBack,#gateBack) {
+  min-height:46px;padding:0 17px 1px 44px;border:3px solid transparent;
+  color:#fff8e4;font:italic 900 16px/1.15 var(--ev-font-display);
+  border-radius:12px;transform:skew(-6deg);
+  background:linear-gradient(113deg,transparent 0 12%,#ffffff1f 15%,transparent 23%),var(--twill29),var(--blue29) padding-box,var(--metal29) border-box;
+  background-clip:padding-box,padding-box,padding-box,padding-box,border-box;
+  text-shadow:1px 2px 1px #000;box-shadow:inset 0 0 0 1.5px #020413,inset 0 1px 4px 1px #e4f4ff66,0 2px #201320,0 5px 4px #02021388;
+}
+#stage :is(#tourBack,#gateBack)::before,#stage :is(#tourBack,#gateBack)::after {
+  content:"";position:absolute;top:2px;bottom:2px;left:2px;width:31px;
+  border-radius:7px 1px 1px 7px;background:var(--red29);box-shadow:1px 0 #fff0cc;
+}
+#stage :is(#tourBack,#gateBack)::after {
+  left:8px;width:20px;top:10px;bottom:10px;background:linear-gradient(#fff,#ffd57a);
+  clip-path:polygon(0 50%,38% 0,62% 0,26% 50%,62% 100%,38% 100%,0 50%,41% 50%,79% 0,100% 0,66% 50%,100% 100%,79% 100%,41% 50%);
+}
+#stage :is(#tourBack,#gateBack):active {transform:translateY(2px) skew(-6deg);filter:brightness(1.25)}
+/* The base stays fixed under two fingers. Only the enamel cap follows input. */
+#stage #stick {
+  opacity:.91;isolation:isolate;border:0;background:var(--steel29);
+  box-shadow:inset 0 0 0 1px #180f19,inset 0 0 0 2px #fffc,0 3px 6px #030517bd;
+}
+#stage #stick::before,#stage #stick::after {
+  content:"";position:absolute;inset:5px;z-index:-1;border-radius:50%;
+  background:radial-gradient(#03050c 30%,#0a142b 49%,#364869 51%,#1b2d50 55%,#060b19 67%);
+  box-shadow:0 0 0 1px #2b1b18,inset 0 0 0 1px #080818,inset 0 0 4px #baceff;
+}
+#stage #stick::after {
+  inset:7px;background:linear-gradient(#ffe8b6,#fff,#d4ab73);
+  clip-path:polygon(50% 1%,58% 12%,42% 12%,50% 1%,50% 50%,99% 50%,88% 58%,88% 42%,99% 50%,50% 50%,50% 99%,42% 88%,58% 88%,50% 99%,50% 50%,1% 50%,12% 42%,12% 58%,1% 50%,50% 50%,50% 1%);
+  box-shadow:none;
+}
+#stage #stick b {
+  width:42px;height:42px;border:3px solid transparent;
+  background:radial-gradient(ellipse at 34% 17%,#fffef0 0%,#ffc58f 7%,#ff2820 25%,#b10a0d 51%,#60030b 71%,#f23312 89%) padding-box,var(--steel29) border-box;
+  box-shadow:inset 0 0 0 1px #711206,0 0 0 2px #170c17,0 4px 6px 2px #01020bd9;
+}
+#stage #stick:active {opacity:1;filter:drop-shadow(0 0 4px #ffbc6b)}
+body.is-calm #gateCount {animation:none}
+@media(prefers-reduced-motion:reduce){#gateCount{animation:none}}
+
+/* SRC031 · enamel cabinet keys. The icon and bezel share the original tap area. */
+#stage :is(.mp-back,.mp-plus) {
+  --glyph31:polygon(0 50%,49% 0,49% 28%,100% 28%,100% 72%,49% 72%,49% 100%);
+  isolation:isolate; padding:0; border:3px solid transparent; border-radius:13px;
+  background:radial-gradient(ellipse 70% 24% at 30% 9%,#ffffed94,transparent) padding-box,
+    var(--red29) padding-box,var(--steel29) border-box;
+  box-shadow:inset 0 0 0 1px #590a0a,inset 0 -3px 3px #30000a94,inset 0 1px 4px #ffce7d,
+    0 0 0 1px #150e19,0 3px 4px #090413bf;
+  cursor:pointer; color:transparent; text-shadow:none; font-size:0;
+}
+#stage .mp-plus {
+  position:relative;flex-shrink:0;border-radius:10px;
+  --glyph31:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%);
+}
+#stage :is(.mp-back,.mp-plus)::before, #stage :is(.mp-back,.mp-plus)::after {
+  content:"";position:absolute;inset:0;margin:auto; width:var(--key-width31,25px);height:21px;
+  pointer-events:none;border:0;rotate:0deg;clip-path:var(--glyph31);
+  background:linear-gradient(#fffcee 6%,#fff6a5 39%,#ffc12c 54%,#ffe064 84%,#ff9618);
+}
+#stage .mp-plus { --key-width31:21px; }
+#stage :is(.mp-back,.mp-plus)::after {
+  z-index:-1;transform:translateY(1.5px) scale(1.16);
+  background:linear-gradient(#65210a,#350410 78%,#b13e06);
+}
+#stage :is(.mp-back,.mp-plus):active {translate:0 1px;filter:brightness(.87)}
+#stage :is(.mp-back,.mp-plus):focus-visible {outline:2px solid #ffe479;outline-offset:3px}

@@ -52,6 +52,7 @@
   function gameById(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
 
   var EVENTS = [
+    { href: 'meow-palm.html', ico: 'cat', key: 'nav.MeowPalm', img: '20261223_meow_palm/assets/images/share/meow_palm_IMG068_cover.webp', preview: true, badge: 'new' },
     { href: 'porter.html', ico: 'paw', key: 'nav.Porter', img: '20261222_porters_surprise/assets/images/share/porters_surprise_IMG032_porter-garden.webp', preview: true, badge: 'new' },
     { href: 'christmas-star.html', ico: 'star', art: 'cms_v7_IMG1451_christmas-wish.webp', key: 'nav.ChristmasStar', img: '20261204_christmas_star/assets/images/share/christmas_star_IMG025_share-preview.jpg', badge: 'new', left: ['ev.leftTimes', 3], end: ['ev.endsOn', '12/31'] },
     { href: 'sweet-kingdom.html', ico: 'candy', art: 'cms_v7_IMG1435_sweet-kingdom.webp', key: 'nav.SweetKingdom', img: '20261202_sweet_kingdom/assets/images/share/sweet_kingdom_IMG010_share-preview.jpg', badge: 'hot', left: ['ev.leftTimes', 2], end: ['ev.endsOn', '12/24'] },
@@ -63,6 +64,7 @@
 
   /* ── 圖示（24 格線稿，currentColor） ── */
   var ICON = {
+    cat: '<path d="M4.2 11V4.2l4.3 2.5a9.6 9.6 0 0 1 7 0l4.3-2.5V11a7.8 8.3 0 1 1-15.6 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 11.4v.9M15 11.4v.9M9.8 15.2c.8.9 1.6.9 2.2 0 .6.9 1.4.9 2.2 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
     paw: '<path fill="currentColor" stroke="none" d="M6.2 13.9C8 12 9 9.8 12 9.8s4 2.2 5.8 4.1c3.7 3.8 1.9 8.1-1.9 7.5-1.4-.2-2.4-.9-3.9-.9s-2.5.7-3.9.9c-3.8.6-5.6-3.7-1.9-7.5Z"/><ellipse fill="currentColor" stroke="none" cx="3.3" cy="9" rx="2.15" ry="3" transform="rotate(-23 3.3 9)"/><ellipse fill="currentColor" stroke="none" cx="9" cy="5" rx="2.15" ry="3" transform="rotate(-9 9 5)"/><ellipse fill="currentColor" stroke="none" cx="15" cy="5" rx="2.15" ry="3" transform="rotate(9 15 5)"/><ellipse fill="currentColor" stroke="none" cx="20.7" cy="9" rx="2.15" ry="3" transform="rotate(23 20.7 9)"/>',
     home: '<path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     sport: '<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/>',

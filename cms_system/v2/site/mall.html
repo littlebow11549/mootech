@@ -9,8 +9,8 @@
       (function () {
         var ua = navigator.userAgent || '';
         if (/iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|Opera Mini|IEMobile/i.test(ua)) {
-          var porter = /^(porters_surprise|mystery_box)$/.test(new URLSearchParams(location.search).get('event'));
-          location.replace('../site-mobile/' + (porter ? 'mall.html' : 'card-pack.html') + location.search + location.hash);
+          var keep = /^(porters_surprise|mystery_box|meow_palm)$/.test(new URLSearchParams(location.search).get('event'));
+          location.replace('../site-mobile/' + (keep ? 'mall.html' : 'card-pack.html') + location.search + location.hash);
         }
       })();
     </script>
@@ -223,9 +223,9 @@
         ><span class="absolute right-[calc(100%+14px)] top-1/2 -translate-y-1/2 translate-x-2.5 bg-bg text-text whitespace-nowrap font-bold text-base max-md:text-sm py-3 px-5.5 max-md:py-2.5 max-md:px-4 rounded-[14px] opacity-0 pointer-events-none [transition:opacity_0.18s_ease,transform_0.18s_ease] shadow-[0_10px_28px_#00000073] group-hover:opacity-100 group-hover:translate-x-0 max-md:group-hover:opacity-0 max-md:group-hover:translate-x-2.5 group-focus-visible:opacity-100 group-focus-visible:translate-x-0">FAQ</span></a
       >
     </div>
-    <script src="assets/js/data.js?v=porter21"></script>
+    <script src="assets/js/data.js?v=meow1"></script>
     <script src="../../event/20261118_card_pack/assets/js/config.js?v=round50" data-mall-prize-source></script>
-    <script src="assets/js/site.js?v=porter21"></script>
-  <script defer src="../../event/shared/mall-products.js?v=porter-name" data-selector-class="grid grid-cols-2 sm:grid-cols-4 gap-2" data-button-class="min-h-11 w-full rounded-full border border-border-soft bg-surface px-3 py-2 text-sm font-semibold leading-tight text-text-3 transition-[filter] duration-150 hover:brightness-110 [&.is-active]:border-transparent [&.is-active]:bg-[image:var(--g-primary)] [&.is-active]:text-on-primary"></script>
+    <script src="assets/js/site.js?v=meow1"></script>
+  <script defer src="../../event/shared/mall-products.js?v=meow1" data-selector-class="grid grid-cols-2 sm:grid-cols-4 gap-2" data-button-class="min-h-11 w-full rounded-full border border-border-soft bg-surface px-3 py-2 text-sm font-semibold leading-tight text-text-3 transition-[filter] duration-150 hover:brightness-110 [&.is-active]:border-transparent [&.is-active]:bg-[image:var(--g-primary)] [&.is-active]:text-on-primary"></script>
 </body>
 </html>

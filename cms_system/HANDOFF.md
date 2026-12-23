@@ -2,6 +2,128 @@
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
 # cms_system — Codex／Claude 交接
+
+[SRC036 第 29 次盤點](event/20261223_meow_palm/docs/FIELD_36.md)　本機 trial=36 接入喵喵 V10、三場環境與載入圖，附有聲實戰、雙指測試和六槽缺圖表。舊試玩 32～35 已撤，待真機與使用者驗收，未發布。
+
+
+[SRC035 第 28 次盤點](event/20261223_meow_palm/docs/STRIDE_35.md)　架構分支以 trial=35 試接喵喵 V10。含髖踝、尾部、步態、橫掃、V9 對照、526 個動作樣本與練武場有聲錄影。保留 trial=34 及 0／50／100 MP。待真機與使用者驗收，未發布。
+
+
+[SRC034 第 27 次盤點](event/20261223_meow_palm/docs/MIAO_34.md)　架構分支以 trial=34 試接喵喵 V9。含手腕、四趾、眼皮眉毛、走跑、橫掃踢腿、練武場有聲錄影與近景檢閱。保留 SRC033 及 0／50／100 MP。待真機與使用者驗收，未發布。
+
+
+[SRC033 第 26 次盤點](event/20261223_meow_palm/docs/WORLD_33.md)　架構分支以 trial=33 試接練武場、街頭、森林。含有聲錄影、固定岸邊鏡頭及材質清單。保留 SRC032 的視角與 MP 規則。待真機與使用者驗收，未發布。
+
+
+[SRC032 第 25 次盤點](event/20261223_meow_palm/docs/TRIAL_32.md)。PC 按 V 切視角，觸控僅顯示圖示。費用 0／50／100 MP。架構分支以 trial=32 試接流星光刃與前景遮擋。以下為歷史紀錄，候選未發布。
+
+**美術同步回執**　Codex 0a08a12 已收進 [Claude 12fe393](https://github.com/mootech-asia/cms_system/commit/12fe393fd9d2cac990393e4f41580cb3d22d5826)。以 a5e358c 第十輪控制為準，保留 FPS 瞄準、戰中切視角、10 m 射程與按鈕彈跳，不恢復 Explore。同步 028 修正及 029～031 原稿、機台樣式、試玩與證據。架構端 482 項素材及 86 組原稿通過檢查。巨靈原音暫存 SRC030 的 packed/，避免撞用 SFX017。未改架構程式或啟用素材，喵光波 50 MP 及場景套用待恢復，未推 main。
+
+[SRC031 第 24 次盤點](event/20261223_meow_palm/docs/COURTS_31.md)。對照 Claude 8b2bffd。三場精修、橘色喵掌波持續放大、藍色喵光波、返回鍵與加幣鍵。0／50／100 MP。暫停新製作，候選未發布。
+
+[SRC030 第 23 次盤點](event/20261223_meow_palm/docs/CONTACT_30.md)。單發喵掌波改用深度測試與 Screen 濾色。喵亂打使用五份指定動效與巨靈命中原音，含黑白閃光。0／50／100 MP，候選待驗。
+
+[SRC029 第 22 次盤點](event/20261223_meow_palm/docs/SCENES_29.md)。三場、金箱、倒數、返回選場與搖桿。按鍵由左至右為 0、50、100 MP。候選待驗。
+
+[SRC028 第 21 次盤點](event/20261223_meow_palm/docs/FPS_28.md)。原配置，準心單發免 MP，橫掃踢腿 50 MP，金色喵亂打 100 MP。候選未發布。
+
+[SRC027 練武場近身打擊與第 20 次盤點](event/20261223_meow_palm/docs/GYM_27.md)。以 8a1fc7c 試接毛流、板材、金屬與命中破碎。待驗收，未發布。
+
+[練武場打擊、原聲帶與第 19 次盤點](event/20261223_meow_palm/docs/STRIKE_25.md)。保留先前候選與四首配樂。
+
+[MP-02 練武場實戰與三場核定介面試接](event/20261223_meow_palm/docs/SCENES_24.md)。SRC024 取代 SRC023 作為目前場景比較版本，保留前版，不發布。
+
+[MP-02 三場實機對照與待修項目](event/20261223_meow_palm/docs/SCENES_23.md)。以核定預覽圖為最低標準，對照波特實際遊戲。SRC023 僅供試接，未驗收，未發布。
+
+[喵來神掌 MP-01 V7 試玩、錄影與缺項](event/20261223_meow_palm/docs/MP01_V7_TRIAL.md)。SRC021 為隔離候選，沿用 SRC020 原稿，尚未核定或發布。
+
+## 2026-12-23｜喵來神掌接 SRC029～031，標準 FPS 操作上線
+
+③⑤ Claude 併入 `2906f29d`：三場景、光影、材質、喵掌波與喵亂打特效、倒數與返回鍵；喵光波改 50 MP；滑鼠瞄準、戰鬥中切視角、果凍按鈕；首頁主視覺加速度線。推 `claude/meow-palm-architecture` 與 main。真實手機未測。見[交接第十一輪](event/20261223_meow_palm/docs/HANDOFF.md)。
+
+## 2026-12-23｜喵來神掌 Codex 原稿已同步
+
+已讀 Claude a5e358c，收錄 Codex 0a08a12 的 SRC028 修正、SRC029～031 三場、介面與特效。只交付素材，不變更第十輪行為，不推 main。[接收清單、分工及未驗項](event/20261223_meow_palm/docs/HANDOFF.md)。
+
+## 2026-12-23｜喵來神掌暫停開發，與 Codex 同步
+
+標準 FPS 操作、戰鬥中切視角、果凍按鈕在 `claude/meow-palm-architecture`，未推 main。喵掌波 0、喵光波 50、喵亂打 100 MP，以 Codex 版本為準；架構分支的喵光波仍是 0，SRC029／030 尚未併入。見[給 Codex 的同步點](event/20261223_meow_palm/docs/HANDOFF.md)。
+
+## 2026-12-23｜喵來神掌整合 SRC024～028，兩種視角
+
+③⑤ Claude 在 `claude/meow-palm-architecture` 併入 `bb60b302`：準心單發普攻、免費橫掃踢腿、100 MP 喵亂打、第一／第三人稱、三場與箱體精修、核定局內框、四首配樂、暫停面板「回到選單」。使用者指示推 main 試玩。真實手機未測。見[交接第九輪](event/20261223_meow_palm/docs/HANDOFF.md)。
+
+## 2026-12-23｜喵來神掌上線：九個前台、六個 Studio、CMS 商城
+
+使用者同意第 08～16 批美術設為正式並推 main。各前台新增 `meow-palm.html`，選單排最前；CMS 商城可拿試玩遊戲幣，不扣款。細節、測試與未完成項見 `event/20261223_meow_palm/docs/HANDOFF.md` 第八輪。真實手機未測。
+
+## 2026-12-23｜喵來神掌試接 12～15，結算、抽寶、收藏與打擊
+
+③⑤ Claude 在 `claude/meow-palm-architecture` 試接第 12～15 批：結算、開箱、收藏櫃與成套換獎、三場精修、練武場走動、箱鼠與命中演出。美術只在本機 `?trial=15` 出現，正式換獎清單是空的。模擬測試通過，真實手機未測；第 16 批與 MP-01 V7 只併原稿未接。不推 main、不發布。見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
+
+## 2026-12-23｜喵來神掌試接 11 商城，載入畫面與開局倒數
+
+③⑤ Claude 在 `claude/meow-palm-architecture` 併入第 11 批並試接商城，新增載入畫面（可取消、可重試）與 3-2-1 倒數，並修正開局扣款回覆遺失、慢速網路載入必失敗、滑動後 START 偶爾沒反應。美術只在本機 `?trial=11` 出現；購幣仍是模擬。模擬測試通過，真實手機未測；不推 main、不發布。缺件見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
+
+## 2026-12-23｜喵來神掌試接 09、10，自由走動與紀錄版面
+
+③⑤ Claude 在 `claude/meow-palm-architecture` 試接街頭、森林、四語字標與紀錄介面，新增自由走動、360 度轉向、移動中出掌及不扣 CREDIT 的參觀。只在本機 `?trial=10` 出現，正式設定未開。紀錄仍是本機模擬並標示例。模擬測試通過，真實手機未測；不推 main、不發布。缺件表見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
+
+## 2026-12-23｜喵來神掌試接 07、08，主選單與紀錄
+
+③⑤ Claude 在 `claude/meow-palm-architecture` 把第 08 批機台元件與練武場模型試接到主選單、投幣、選場，新增紀錄、收藏、玩法、設定頁，並重做文字樣式。玩法未動。試接美術只在本機 `?trial=08` 或 `07` 出現，待使用者確認；真實手機未測；不推 main、不發布。缺圖表與待決事項見[交接](event/20261223_meow_palm/docs/HANDOFF.md)。
+## 喵來神掌第 16 批｜三招與速度線
+
+[SRC019 有聲預覽與接線說明](event/20261223_meow_palm/docs/ART_16.md)。22–24 試接，喵光波由左後腿橫掃出刃。代用腳掌待換骨，未發布。
+
+## 喵來神掌第 15 批｜木箱、金箱、老鼠與打擊演出
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC018。見[三份模型、巨靈圖集來源、接線及有聲影片](event/20261223_meow_palm/docs/ART_15.md)。請連同 impact.js 套用，只在回合 hit 事件播放。維持原有架構，尚未發布。
+
+## 喵來神掌第 14 批｜三場精修
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC017。見[模型、材質接線與試看](event/20261223_meow_palm/docs/ART_14.md)。三場可走動及轉向。請連同 ambience.js 試接，正式架構與碰撞交由 Claude 整合。
+
+## 喵來神掌第 13 批｜紋章收藏與兌換
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC016。見[試接、回執與有聲錄影](event/20261223_meow_palm/docs/ART_13.md)。獎品與門檻為展示設定，正式端仍由 Claude 接線。
+
+## 喵來神掌第 12 批｜結算與抽寶
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC015，含 Blender 箱體、17 格輸出、四語試接與有聲影片。見[第 12 批](event/20261223_meow_palm/docs/ART_12.md)。抽寶為既有測試序列，未改正式遊戲。
+
+## 喵來神掌第 11 批｜購幣商城
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC014。見[商城試接與測試紀錄](event/20261223_meow_palm/docs/ART_11.md)。保留遊戲中心購幣分工，僅本機錢包試接，未改正式遊戲。
+
+## 喵來神掌第 10 批｜遊戲紀錄查詢
+
+④ Codex 在 art/meow-palm-archive-06 歸檔 SRC013，沿用第 09 批隔離試接。參閱[第 10 批接線](event/20261223_meow_palm/docs/ART_10.md)。示例資料待 Claude 接入真實紀錄，未修改正式遊戲。
+
+
+## 2026-12-23｜喵來神掌第 09 批
+
+④ Codex 在 art/meow-palm-archive-06 依 event-workflow、design-production-3d 及 h5-game-production 試作兩座 3D 場景、自由走位及四語機台字標。見[素材、試接與驗收](event/20261223_meow_palm/docs/ART_09.md)。未改正式遊戲。待韓泰校對、視覺與真機驗收。
+
+## 2026-12-23｜喵來神掌 07、08 隔離試接
+
+④ Codex 依 event-workflow 與 d731b15 歸檔 SRC009、010，保留正式程式及原稿。見[雙版本、收件與缺槽](event/20261223_meow_palm/docs/ART_TRIAL.md)。07、08 已試跑練武場，08 驗證 143 項通過、13 提醒、0 不合格。待三個模型、手機效能、視覺確認及 Claude 接線。
+
+## 2026-12-23｜喵來神掌機台試作 07
+
+④ Codex 延續 881ac81 及 event-workflow，在 SRC008 交 17 個獨立元件、無字主圖與重製立體字標，見[交接](event/20261223_meow_palm/docs/ART_NEXT.md)。臨時套入四語，intake 81 項通過。未改遊戲程式，待美術確認與短螢幕實機驗收。
+
+## 2026-12-23｜喵來神掌美術歸檔 06
+
+④ Codex 在 art/meow-palm-archive-06 依 Claude 0a92fd2 及 event-workflow 歸檔[六組原稿](event/20261223_meow_palm/docs/ART_HANDOFF.md)。限 source、文件及登錄，保留 Claude 程式及其 SRC001 音效。
+第 06 批 93 檔逐一比對，歸檔 124 項校驗及兩層素材檢查通過。待接線與實機驗收，下一批補介面獨立圖。
+
+## 2026-12-23｜新活動完整入口美術鐵則
+
+使用者指示「這些製作素材有要寫到鐵則裡。未來做新活動時。美術製作也要包含這些部分」。CLAUDE.md 第 13 條及 event-workflow 現已要求所有新活動在美術需求單就列齊六個入口原稿槽位（無字 icon、直橫獨立主視覺、繁中／英／日官方透明 logo），以及原有玩法與分享／操作狀態素材；精確構圖與 QA 規格見 [遊戲中心 §0.1](https://github.com/littlebow11549/games/blob/070c50a54dfe4dc596c6055744a5693e084b6c96/docs/GAME_DEV_PROCESS.md)。原稿復用、代表樣使用者確認、全批自檢、獨立套版與 QA 順序不變；本次只更新規則文件，未更動活動程式、美術檔或正式入口。
+
+續接提示詞「新增活動先讀 CLAUDE.md 第 13 條、event-workflow 及遊戲中心上架包 §0.1。在 DESIGN_TASKS／GPT_ASSET_BRIEF／DELIVERY_CHECKLIST 列齊入口六槽及玩法素材，核對已定案可復用項目，代表樣獲認可再量產。」
+
 ## 2026-12-23｜五款抽獎活動改為每輪 50 抽並上架遊戲中心
 
 使用者「改成預設都有５０抽，抽完可以重來的機制」、「放到遊戲中心」。總監交 ③ 互動動效與 ⑤ 多語，⑥ 複核。沿用 event-workflow，既有主按鈕美術不換。
@@ -703,4 +825,8 @@ v4 波特試玩採用 E26～28。每次載入重排 10 處，單開計 1、全�
 - 舊網址由 `scripts/stage-pages.py` 在部署時產生轉址頁，repo 內不留舊資料夾。`littlebow11549/games` 遊戲中心（`assets/js/hub.js`）仍連舊網址，靠轉址運作，下次改該 repo 時更新。
 - 玩家暫存鍵沒有改，試玩次數保留。
 - 進行中的其他分支若還改舊路徑，合併時要搬到新資料夾。
-- `CLAUDE.md` 鐵則 5、6：新活動開在 `event/` 並用正式名稱；做好必須備份到 `littlebow11549/mootech` 並附 commit。
+- `CLAUDE.md` 鐵則 5、6：新活動開在 `event/` 並用正式名稱；必須備份到 `littlebow11549/mootech` 並附 commit；新遊戲等使用者說 OK、製作完成後才一次備份。
+
+## 2026-12-23 喵來神掌（進行中，未發布）
+
+分支 `claude/meow-palm-architecture`，完整交接見 [event/20261223_meow_palm/docs/HANDOFF.md](event/20261223_meow_palm/docs/HANDOFF.md)，素材接入規格見同資料夾 `STAGE_CONTRACT.md`。投幣到抽寶的簡單幾何版可操作；三招效果、16 個候選音效、對位截圖與遮罩、裝置與異常測試已完成一輪，真實手機未測；不推 main、不接真實金流，使用者說 OK 且製作完成後才備份。

@@ -1,0 +1,43 @@
+/* The scene reads the sky, sun and ground light of each stage from --ev-3d-<stage>-*. */
+/* Subsets cut by tools/event-meow-palm/make-fonts.py; sources and licences in docs/FONT_SOURCES.md. */
+@font-face { font-family: "MP Display Latin"; src: url("../fonts/meow_palm_FNT001_display-latin.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; unicode-range: U+0-2FF, U+2010-2026, U+2212; }
+@font-face { font-family: "MP Display Thai"; src: url("../fonts/meow_palm_FNT002_display-thai.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; unicode-range: U+E00-E7F; }
+@font-face { font-family: "MP Display Hant"; src: url("../fonts/meow_palm_FNT003_display-hant.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+2000-2BFF, U+3000-312F, U+3190-9FFF, U+FF00-FFEF; }
+@font-face { font-family: "MP Display Hangul"; src: url("../fonts/meow_palm_FNT004_display-hangul.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
+@font-face { font-family: "MP Text Latin"; src: url("../fonts/meow_palm_FNT005_text-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0-2FF, U+2010-2026, U+2212; }
+@font-face { font-family: "MP Text Thai"; src: url("../fonts/meow_palm_FNT006_text-thai.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+E00-E7F; }
+@font-face { font-family: "MP Text Hant"; src: url("../fonts/meow_palm_FNT007_text-hant.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+2000-2BFF, U+3000-312F, U+3190-9FFF, U+FF00-FFEF; }
+@font-face { font-family: "MP Text Hangul"; src: url("../fonts/meow_palm_FNT008_text-hangul.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
+@font-face { font-family: "MP Led"; src: url("../fonts/meow_palm_FNT009_led.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+30-3A; }
+:root {
+  --ev-font-display: "MP Display Latin", "MP Display Thai", "MP Display Hant", "MP Display Hangul", system-ui, sans-serif; --ev-font-text: "MP Text Latin", "MP Text Thai", "MP Text Hant", "MP Text Hangul", system-ui, sans-serif; --ev-font-led: "MP Led", ui-monospace, monospace;
+  --ev-color-backdrop: #0c1120; --ev-color-ink: #0a0f1f; --ev-color-text: #fff8df; --ev-color-muted: #cfdefa; --ev-color-label: #ffda67; --ev-color-panel-ink: #1b1712; --ev-color-panel-muted: #463626; --ev-color-led: #ffb52f;
+  --ev-color-navy: #16264f; --ev-color-navy-deep: #0d1732; --ev-color-steel: #aab3c2;
+  --ev-color-main: #b3201c; --ev-color-main-deep: #7c1210; --ev-color-on-main: #fff6e4;
+  --ev-color-gold: #f5bd33; --ev-color-mp: #22b8e6; --ev-color-hud: #14161dee;
+  --ev-color-wave: #d23a26; --ev-color-beam: #1b78cf; --ev-color-flurry: #6a35ad;
+  /* Cabinet fills, taken from the archived arcade style sheet (meow_palm_SRC002_arcade). */
+  --ev-fill-sun: linear-gradient(#fffce0 12%, #ffe04a 42%, #ffb70f 62%, #ffe15c 90%);
+  --ev-fill-red: linear-gradient(#ff6359, #f40518 36%, #9d0213 70%, #e81d0c);
+  --ev-fill-leather: repeating-linear-gradient(49deg, #04071532 0 1px, #ffffff05 1px 2px, transparent 2px 4px), repeating-linear-gradient(-48deg, #0f173933 0 2px, #6680ae19 2px 3px), radial-gradient(ellipse at top, #24447b, #07142e 72%);
+  --ev-fill-panel: linear-gradient(#fffdf6, #f6e3bf); --ev-fill-card: linear-gradient(#162d54dd, #081327f2); --ev-fill-well: linear-gradient(#01020c, #141321); --ev-fill-nav: linear-gradient(#283d65, #091431 45%, #060b19);
+  --ev-fill-stick: radial-gradient(#05153133 44%, #0b1328b0 70%); --ev-line-stick: #ffdc97bb; --ev-fill-knob: radial-gradient(at 35% 20%, #fcf8df, #ff5540 22%, #9a1018 60%, #370812); --ev-line-knob: #ffe399;
+  --ev-fill-tour: linear-gradient(#263852, #071126); --ev-line-tour: #f3c67b; --ev-color-tour: #ffe19b;
+  /* Loading and countdown frame, taken from the archived round states (meow_palm_SRC003_waves, Status.js). */
+  --ev-fill-hexrim: linear-gradient(#8b8ca0, #fffced 33%, #727386 67%, #d3bfa2); --ev-fill-hex: linear-gradient(#1b3458, #121e38, #070e21); --ev-fill-hextitle: linear-gradient(#fc462c, #aa0b18, #6d0616); --ev-line-hex: #ffe6b1;
+  --ev-fill-hexwell: linear-gradient(#020817, #0b1628); --ev-fill-hexbar: linear-gradient(#c7ffff, #10ecff, #008fd6); --ev-color-count: #ffca23; --ev-color-gate: #030a1ca8;
+  /* Coin shop, taken from its archived style sheet (meow_palm_SRC014_shop). */
+  --ev-color-shop: #08152d; --ev-color-purse: #182d53; --ev-color-offer: #040d24; --ev-line-offer: #b49157; --ev-line-shop: #df9341; --ev-line-purse: #3e5479; --ev-color-good: #95ffcc; --ev-color-bad: #ffa48c;
+  /* Results, draw and badge vault, taken from their archived style sheets (meow_palm_SRC015_reveal, meow_palm_SRC016_vault). */
+  --ev-color-scene: #050d22; --ev-fill-scene: radial-gradient(ellipse at 50% 60%, #24447b, #07142e 60%, #050d22); --ev-color-note: #ffdf91; --ev-fill-resultfade: linear-gradient(#06112b00 27%, #050f25 59%);
+  --ev-color-tally: #091a38ed; --ev-fill-tally: linear-gradient(100deg, #102444, #07162fe8); --ev-line-tally: #385681; --ev-color-draws: #532029; --ev-color-times: #89a0ba;
+  --ev-color-vaulthead: #07152de8; --ev-fill-vault: linear-gradient(#172c53, #061328 60%); --ev-fill-dim: linear-gradient(#030b21aa, #07122b77 52%, #050d21ef 88%); --ev-color-tier-gold: #ffdda0; --ev-color-tier-silver: #bce8ff; --ev-color-tier-bronze: #ffb487;
+  --ev-line-card: #61749a; --ev-line-gold: #f1bb61; --ev-line-chip: #d3bc97; --ev-line-nav: #b8b5bd;
+  --ev-3d-street-sky: #a9c4e6; --ev-3d-street-sun: #ffd9a6; --ev-3d-street-ground: #4d5560;
+  --ev-3d-gym-sky: #6d7484; --ev-3d-gym-sun: #ffe6bd; --ev-3d-gym-ground: #2c54a8;
+  --ev-3d-forest-sky: #a8d3c8; --ev-3d-forest-sun: #fff0b8; --ev-3d-forest-ground: #6f9440;
+}
+/* Arcade lettering. Gold: gradient face, dark red rim, deep drop, like the cabinet sign. On red: cream with a dark rim. */
+:root { --ev-rim: #7a0c08; --ev-rim-deep: #2c0406;
+  --ev-gold-rim: drop-shadow(1.2px 0 0 var(--ev-rim)) drop-shadow(-1.2px 0 0 var(--ev-rim)) drop-shadow(0 1.2px 0 var(--ev-rim)) drop-shadow(0 -1.2px 0 var(--ev-rim)) drop-shadow(0 2.5px 0 var(--ev-rim-deep));
+  --ev-red-rim: 1px 1px 0 var(--ev-rim-deep), -1px 1px 0 var(--ev-rim-deep), 1px -1px 0 var(--ev-rim), -1px -1px 0 var(--ev-rim), 0 3px 0 var(--ev-rim-deep); }

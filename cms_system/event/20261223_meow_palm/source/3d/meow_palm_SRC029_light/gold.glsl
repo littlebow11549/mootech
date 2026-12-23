@@ -1,0 +1,26 @@
+        // The same profile is used for the hull and each moving shard.
+        vec3 s29=abs(pt);
+        float mx29=max(s29.x,max(s29.y,s29.z));
+        float mn29=min(s29.x,min(s29.y,s29.z));
+        float md29=s29.x+s29.y+s29.z-mn29-mx29;
+        float rim29=smoothstep(.341,.359,md29);
+        float pad29=(1.-smoothstep(.269,.304,md29))*smoothstep(.427,.435,mx29);
+        float pin29=smoothstep(.478,.504,mx29)*smoothstep(.31,.35,mn29);
+        float bevel29=smoothstep(.075,.36,abs(normal.y)+abs(normal.x)*.31);
+        float phase29=R.y-.44*R.x+.95*pt.y+.47*pt.x+.016*(patina-.6);
+        float sky29=.5+.5*cos(6.24*phase29-.12);
+        float flare29=pow(max(0.,cos(9.67*phase29+1.2)),18.);
+        float grain29=.68+.31*patina+.17*chip;
+        float edge29=1.-smoothstep(.012,.042,abs(md29-.335));
+        float side29=smoothstep(.5,.89,abs(normal.x));
+        float band29=pow(max(0.,cos(phase29*10.48+.51)),8.);
+        float face29=(.32+.24*sky29+.26*key+.13*pt.y)*grain29;
+        float br29=mix(face29,(.129+.48*sky29+.32*key)*grain29,rim29);
+        br29+=.21*pad29-.28*pin29+.16*bevel29+.21*edge;
+        br29*=1.-.59*side29;
+        br29*=1.-.78*edge29;
+        vec3 alloy29=mix(vec3(.36,.069,.001),vec3(1.44,.54,.005),smoothstep(.09,.88,br29));
+        vec3 highlight29=vec3(1.46,1.13,.46)*(band29*.22+flare29*.92+pow(key,9.)*.74);
+        outgoingLight=alloy29*br29+highlight29*(.052+.57*pad29+.56*rim29+.86*pin29+bevel29*.24);
+        outgoingLight+=vec3(1.16,.56,.063)*(.22*rim29*key+.24*edge);
+        ${dark?'outgoingLight=vec3(.181,.034,.0013)*(.65+key);':''}
