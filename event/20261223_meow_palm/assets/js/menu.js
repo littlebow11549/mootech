@@ -124,7 +124,7 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
     const text = (...lines) => lines.filter(Boolean).map(x => h('p', {}, x)), list = (kind, rows) => h('div', { className: 'mp-list ' + kind }, rows);
     // One panel: every subject is a line that says it in brief, and opens for the rest.
     const fold = (id, pic, name, brief, inner) => {
-      const box = h('details', { className: 'mp-fold', 'data-fold': id }, h('summary', {}, h('i', { className: 'mp-itempic', 'data-art': pic }), h('div', { className: 'mp-info' }, h('b', {}, name), h('small', {}, brief))), h('div', { className: 'mp-foldbody' }, inner));
+      const box = h('details', { className: 'mp-fold', 'data-fold': id }, h('summary', {}, h('i', { className: 'mp-itempic', 'data-art': pic }), h('div', { className: 'mp-info' }, h('b', {}, name), h('small', {}, brief)), h('i', { className: 'mp-foldarrow', 'data-art': 'arrow-r' })), h('div', { className: 'mp-foldbody' }, inner));
       box.open = unfolded.has(id); box.addEventListener('toggle', () => { if (box.open) unfolded.add(id); else unfolded.delete(id); }); return box;
     };
     const p = cfg.party, auto = p.extraItems.find(x => x.auto);
