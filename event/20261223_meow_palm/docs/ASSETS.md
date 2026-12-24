@@ -318,6 +318,7 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC060_party_stage_rebuild](../source/3d/meow_palm_SRC060_party_stage_rebuild) | 派對可載入場景 GLB、Blender 源檔、貼圖原稿及重建真實驗證 | 14 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC061_auto_hit_rebuild](../source/3d/meow_palm_SRC061_auto_hit_rebuild) | P5 自動連打道具真實 GLB／Blender／貼圖與驗證 | 11 |
 | 圖片 | [source/images/meow_palm_SRC062_party_hud_rebuild](../source/images/meow_palm_SRC062_party_hud_rebuild) | P3 派對戰鬥上下框 PNG/WebP 原稿及尺寸透明驗證 | 8 |
+| 圖片 | [source/images/meow_palm_SRC063_ladder_medals_r2](../source/images/meow_palm_SRC063_ladder_medals_r2) | 階段連擊軌、三態座與金銀銅收藏紋章 R2 核定分件 | 24 |
 
 ## 製作／替換驗收
 
