@@ -146,6 +146,7 @@ button.mp-chip { cursor: pointer; }
 .mp-page > .mp-pic { height: 132px; border-radius: 16px; }
 .mp-coinface { flex: none; width: 44px; height: 44px; }
 .mp-emblem, .mp-dial { flex: none; width: 56px; height: 56px; }
+.mp-itempic { flex: none; width: 64px; height: 64px; margin-block: -2px; } .mp-items .mp-amount b { font-size: 25px; white-space: nowrap; } .mp-items .is-penalty { border-color: #ff958266; } .mp-items .is-penalty .mp-amount b { color: #ff9582; background: none; filter: none; } .mp-items .mp-info b { text-wrap: balance; }
 .mp-dial[data-skill=attack] { background: var(--ev-color-wave); } .mp-dial[data-skill=beam] { background: var(--ev-color-beam); } .mp-dial[data-skill=flurry] { background: var(--ev-color-flurry); }
 .mp-stats { display: flex; justify-content: space-evenly; gap: 8px; padding: 14px 8px; border: 1px solid #916f3a; border-radius: 14px; background: #020c21ab; text-align: center; } .mp-stats > div { flex: 1; min-width: 0; }
 .mp-stats b { display: block; font-size: 28px; line-height: 1.25; font-variant-numeric: tabular-nums; } .mp-stats span { font-size: 14px; line-height: 1.35; color: var(--ev-color-muted); }

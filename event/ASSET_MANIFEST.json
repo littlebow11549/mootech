@@ -9135,6 +9135,70 @@
     },
     {
       "event": "20261223_meow_palm",
+      "id": "IMG109",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG109_item-time.webp",
+      "purpose": "玩法說明道具圖示：加時間鬧鐘（SRC055，由遊戲模型算圖）",
+      "bytes": 10004,
+      "sha256": "fb69e5db99e976c25a2cd3818cfb49499d5a68b7094b11a15fdac4fa3f25ba51",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.item-time.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG110",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG110_item-mp.webp",
+      "purpose": "玩法說明道具圖示：加 MP 能量罐（SRC055，由遊戲模型算圖）",
+      "bytes": 5482,
+      "sha256": "c31902c22989c9630d0f8ef969ef90d558b592db27015288140a8b3db5eca837",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.item-mp.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG111",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG111_item-score.webp",
+      "purpose": "玩法說明道具圖示：加分星星（SRC055，由遊戲模型算圖）",
+      "bytes": 9868,
+      "sha256": "5535289b650cb5fd42453bb901c7b24eec4358cdcbd673234b1096b0e634b909",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.item-score.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG112",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG112_item-lady.webp",
+      "purpose": "玩法說明道具圖示：美女貓（扣分）（SRC055，由遊戲模型算圖）",
+      "bytes": 12750,
+      "sha256": "8a95f6e244d906d36b997bf05585d8215506c6ade7d6cd31d3c16b5fda8f48c1",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.item-lady.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
       "id": "SFX027",
       "category": "sounds",
       "path": "assets/sounds/meow_palm_SFX027_lady-scream.wav",
@@ -9965,6 +10029,13 @@
       "path": "source/images/meow_palm_SRC052_records_credit",
       "purpose": "核定連續紀錄、短票根、左右箭頭、四語各尺寸及三場實際測試",
       "files": 14
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC055_item-icons",
+      "purpose": "玩法說明四種道具圖示原稿（由遊戲模型算圖）",
+      "files": 5
     },
     {
       "event": "20261223_meow_palm",

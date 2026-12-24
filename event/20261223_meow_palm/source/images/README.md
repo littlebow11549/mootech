@@ -19,3 +19,4 @@
 - `meow_palm_SRC049_menu_result`：主選單頂端延伸及結算五列深藍織紋／紅金底板、來源與三尺寸實際試接。
 - `meow_palm_SRC050_full_screen`：核准全畫面主選單及結算背景母稿、連續布局及實際繁中試接。
 - `meow_palm_SRC052_records_credit`：核定連續紀錄、短票根、左右箭頭、四語各尺寸及三場實際測試。
+- `meow_palm_SRC055_item-icons`：玩法說明四種道具圖示原稿（由遊戲模型算圖）。

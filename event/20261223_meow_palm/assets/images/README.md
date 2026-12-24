@@ -106,3 +106,7 @@
 - `IMG106` — `meow_palm_IMG106_result-full.webp`：全畫面連續結算得分舞台主視覺；780×1482。
 - `IMG107` — `meow_palm_IMG107_credit-ticket.webp`：短版金屬貓印 CREDIT 票根（SRC052 R2）；760×391。
 - `IMG108` — `meow_palm_IMG108_records-full.webp`：連續全畫面遊戲紀錄機台（SRC052 R2）；780×1285。
+- `IMG109` — `meow_palm_IMG109_item-time.webp`：玩法說明道具圖示：加時間鬧鐘（SRC055，由遊戲模型算圖）；192×192。
+- `IMG110` — `meow_palm_IMG110_item-mp.webp`：玩法說明道具圖示：加 MP 能量罐（SRC055，由遊戲模型算圖）；192×192。
+- `IMG111` — `meow_palm_IMG111_item-score.webp`：玩法說明道具圖示：加分星星（SRC055，由遊戲模型算圖）；192×192。
+- `IMG112` — `meow_palm_IMG112_item-lady.webp`：玩法說明道具圖示：美女貓（扣分）（SRC055，由遊戲模型算圖）；192×192。
