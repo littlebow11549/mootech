@@ -25967,20 +25967,6 @@
     },
     {
       "category": "sounds",
-      "id": "SFX032",
-      "usage": "runtime",
-      "purpose": "青藍電源開關原型音效：更新進度每 10%",
-      "prefix": "cms_system",
-      "path": "prototypes/power-switch-ui/assets/sounds/cms_system_SFX032_psw-update-tick.mp3",
-      "format": "mp3",
-      "bytes": 1965,
-      "sha256": "077f019542f0a80f3af1d0a70dd836c5a1929a4f2c5238b2523fa081d0ea68c1",
-      "status": "delivered",
-      "pathPolicy": "standard",
-      "durationSeconds": 0.096
-    },
-    {
-      "category": "sounds",
       "id": "SFX033",
       "usage": "runtime",
       "purpose": "青藍電源開關原型音效：更新完成",
@@ -26048,20 +26034,6 @@
       "status": "delivered",
       "pathPolicy": "standard",
       "durationSeconds": 0.34
-    },
-    {
-      "category": "sounds",
-      "id": "SFX040",
-      "usage": "source",
-      "purpose": "青藍電源開關原型音效：更新進度每 10%（WAV 原稿）",
-      "prefix": "cms_system",
-      "path": "prototypes/power-switch-ui/source/sounds/cms_system_SFX040_psw-update-tick.wav",
-      "format": "wav",
-      "bytes": 5804,
-      "sha256": "da1c190468c5e63c2be49a25cfa4c33907b252cb93ae9b4a07dfec5fb31922b9",
-      "status": "delivered",
-      "pathPolicy": "standard",
-      "durationSeconds": 0.06
     },
     {
       "category": "sounds",

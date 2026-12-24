@@ -1,13 +1,12 @@
-// Sound layer for the prototype. Listens to app.js state through the DOM (data-state, dialog classes,
-// progress value) so app.js stays untouched. Web Audio is unlocked on the first pointer/key gesture.
+// Sound layer for the prototype. Listens to app.js state through the DOM (data-state and dialog classes) so app.js carries no sound code. Web Audio is unlocked on the first pointer/key gesture.
 (() => {
   const base = "assets/sounds/cms_system_";
   const files = {
     press: "SFX026_psw-press", boot: "SFX042_psw-boot-hit", charge: "SFX043_psw-power-charge",
     powerDown: "SFX029_psw-power-down", open: "SFX030_psw-dialog-open", close: "SFX031_psw-dialog-close",
-    tick: "SFX032_psw-update-tick", complete: "SFX033_psw-update-complete"
+    complete: "SFX033_psw-update-complete"
   };
-  const gain = { press: .7, boot: .85, charge: .8, powerDown: .5, open: .45, close: .4, tick: .25, complete: .6 };
+  const gain = { press: .7, boot: .85, charge: .8, powerDown: .5, open: .45, close: .4, complete: .6 };
   let ctx = null, master = null; const buffers = {};
   function unlock() {
     if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
@@ -23,8 +22,7 @@
   }
   ["pointerdown", "keydown"].forEach(t => addEventListener(t, unlock, { capture: true, passive: true }));
 
-  const device = document.querySelector("#device"), panel = document.querySelector("#information"),
-    progress = document.querySelector("#updateProgress");
+  const device = document.querySelector("#device"), panel = document.querySelector("#information");
   // The power press waits one task so a press that starts the power-on uses the boot sounds instead.
   let booted = false;
   document.addEventListener("click", e => {
@@ -64,10 +62,4 @@
     if (c.contains("is-complete") && vis && !done) { done = true; play("complete"); }
     if (c.contains("is-closing") && vis) { vis = false; if (!done) play("close"); }
   }).observe(panel, { attributes: true, attributeFilter: ["class"] });
-  let step = 0;
-  new MutationObserver(() => {
-    const v = +progress.getAttribute("aria-valuenow"), n = Math.floor(v / 10);
-    if (v === 0) { step = 0; return; }
-    if (n > step && v < 100) { step = n; play("tick"); }
-  }).observe(progress, { attributes: true, attributeFilter: ["aria-valuenow"] });
 })();
