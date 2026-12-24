@@ -33,8 +33,8 @@
   ["pointerdown", "keydown"].forEach(t => addEventListener(t, unlock, { capture: true, passive: true }));
 
   const device = document.querySelector("#device"), panel = document.querySelector("#information");
-  // Layer order: poster, off clip, on clip. The off clip stays painted underneath the on clip, resting on its first (lit) frame, so powering off only has to uncover it. Browsers can skip a paint while a covered video is uncovered, so .is-lit-under swaps the still below both clips to the lit frame for that moment.
-  const onV = document.querySelector("#bootVideo"), offV = document.querySelector("#offVideo"), failV = document.querySelector("#failVideo");
+  // Layer order: poster, off clip, on clip, failure clip, connected loop. The off clip stays painted underneath the on clip, resting on its first (lit) frame, so powering off only has to uncover it. Browsers can skip a paint while a covered video is uncovered, so .is-lit-under swaps the still below both clips to the lit frame for that moment.
+  const onV = document.querySelector("#bootVideo"), offV = document.querySelector("#offVideo"), failV = document.querySelector("#failVideo"), loopV = document.querySelector("#loopVideo");
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const afterPaint = cb => requestAnimationFrame(() => requestAnimationFrame(cb));
   function firstFrame(v, cb) {
@@ -44,23 +44,34 @@
   function rewind(v) { v.pause(); try { v.currentTime = 0; } catch (e) {} }
   function start(v) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
   let turn = 0;
+  // The loop opens and closes on the on clip's last frame, so it starts without a fade; leaving it can happen at any point of the cycle, so its light fades while the next clip already runs below.
+  function runLoop() {
+    const id = turn; rewind(loopV);
+    firstFrame(loopV, () => { if (id === turn) loopV.classList.add("is-shown"); });
+    start(loopV);
+  }
+  function leaveLoop() {
+    const id = turn; loopV.classList.remove("is-shown");
+    setTimeout(() => { if (id === turn) rewind(loopV); }, 350);
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && loopV.classList.contains("is-shown") && loopV.paused) start(loopV); });
   function powerOn() {
     if (reduced()) return; const id = ++turn;
     failV.classList.remove("is-shown");
     rewind(onV);
-    onV.onended = null;
+    onV.onended = () => { if (id === turn) runLoop(); };
     firstFrame(onV, () => { if (id !== turn) return; onV.classList.add("is-shown"); afterPaint(() => { if (id === turn) { rewind(offV); offV.classList.add("is-shown"); device.classList.add("is-lit-under"); } }); });
     start(onV);
   }
   function powerOff() {
     if (reduced()) return; const id = ++turn;
-    rewind(offV); offV.classList.add("is-shown");
+    leaveLoop(); rewind(offV); offV.classList.add("is-shown");
     firstFrame(offV, () => afterPaint(() => { if (id !== turn) return; onV.classList.remove("is-shown"); setTimeout(() => { if (id === turn) { device.classList.remove("is-lit-under"); rewind(onV); } }, 250); }));
     start(offV);
   }
   // Plays over the resting lit frame of the on clip, which the failure clip starts from; the layers below are reset once it covers them.
   function powerFail() {
-    const id = ++turn; play("failed"); rewind(failV);
+    const id = ++turn; play("failed"); leaveLoop(); rewind(failV);
     firstFrame(failV, () => { if (id !== turn) return; failV.classList.add("is-shown"); setTimeout(() => {
       if (id !== turn) return; offV.classList.remove("is-shown"); rewind(onV); device.classList.remove("is-lit-under");
     }, 250); });

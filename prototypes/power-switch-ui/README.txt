@@ -14,3 +14,4 @@ source/images/cms_system_IMG1701_power-switch-plate.png 為最早的乾淨亮燈
 - 強制更新：第一次按電源先彈出 Update Required（彈出音 SFX042＝9176.wav），按 Update Now 跑進度（loading 循環音 SFX046，100% 淡出），完成後再按電源才播開啟動畫。按鍵本身不另出聲。
 - 計時數字顯示在狀態文字下方。
 - 連線失敗：接上實際連線時，在頁面定義 window.connectVPN（回傳 Promise 的函式）。回傳 false 或 reject 就播失敗動畫（VID018，原片 0～2.3 秒、1.5 倍速，已對齊開啟動畫的位置與明暗；音效 SFX054 為原片同段聲音），轉紅時顯示 Connection failed 並停在紅燈，再按電源會重新連線。沒有定義 connectVPN 時一律連線成功。原片在 source/videos/VID019。
+- 連線中循環：開啟動畫播完接 VID020（10 秒、無聲），等待連線與連上後都循環，到關閉或失敗為止。首尾同為開啟動畫末格，循環接點不需淡入；中途離開時循環層的光以 0.3 秒收掉，下層同時已在播關閉或失敗動畫。原片（720×1280）在 source/videos/VID021，底圖用 1080×1912 亮燈格，只取原片的動態光。
