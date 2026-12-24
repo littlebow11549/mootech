@@ -27,3 +27,4 @@
 - `SFX027` — `meow_palm_SFX027_lady-scream.wav`：使用者提供女人尖叫，誤擊美女貓（SRC053）；1.33 秒。
 - `SFX028` — `meow_palm_SFX028_wave-voice.mp3`：使用者提供喵掌波配音（SRC054）；0.96 秒。
 - `SFX029` — `meow_palm_SFX029_flurry-voice.mp3`：使用者提供喵亂打配音（SRC054）；7.236 秒。
+- `SFX030` — `meow_palm_SFX030_beat-hit.mp3`：電音派對：打中節奏圓點的鼓點（SRC065，使用者提供）；0.96 秒。

@@ -2,7 +2,7 @@
 html, body { margin: 0; background: var(--ev-color-backdrop); }
 body { font-family: var(--ev-font-text); font-weight: 600; color: var(--ev-color-on-main); }
 [hidden] { display: none !important; }
-button { font: inherit; color: inherit; }
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
 button:focus-visible, input:focus-visible, select:focus-visible, .mp-carousel:focus-visible, .mp-view:focus-visible { outline: 3px solid var(--ev-color-gold); outline-offset: 2px; }
 h1, h2, p { margin: 0; }
 :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
@@ -110,7 +110,7 @@ button.mp-chip { cursor: pointer; }
 @keyframes mp-coin-mask { 0% { clip-path: none; } 42%, 100% { clip-path: inset(-120px -60px calc(100% - var(--hole)) -60px); } }
 @keyframes mp-coin-shade { 0% { opacity: 0; } 42%, 100% { opacity: 1; } }
 @keyframes mp-coin-drop {
-  0% { transform: translate(var(--x, 0px), var(--y, 0px)) scale(1); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  0% { transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--from, 1)); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
   36% { transform: translateY(-114px) scale(.86); animation-timing-function: ease-in; }
   44% { transform: translateY(-111px) scale(.86); animation-timing-function: cubic-bezier(.4, .1, .75, .85); }
   100% { transform: translateY(-14px) scale(.86, .8); }
@@ -218,7 +218,7 @@ body .mp-soundslot #btnSound { width: 44px; height: 44px; flex-basis: 44px; curs
 .mp-lines { margin: 10px 0 4px; } .mp-page .mp-lines { margin: 0; } .mp-lines div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 15px; }
 .mp-lines dt { color: var(--ev-color-panel-muted); } .mp-page .mp-lines dt { color: var(--ev-color-muted); } .mp-lines dt { text-align: left; } .mp-lines dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
 /* Set from the device preference or the switch in Settings. */
-.is-calm .mp-pop { animation-name: mp-fade; } .is-calm .mp-prize.is-open i { animation: none; } .mp-coindrop:is(.is-calm *) { --drop: 1ms; } .is-calm .mp-coin.is-next { animation: none; } .is-calm :is(.mp-mp i, .mp-track, .mp-switch i) { transition: none; }
+.is-calm .mp-pop { animation-name: mp-fade; } .is-calm .mp-prize.is-open i { animation: none; } .mp-coindrop:is(.is-calm *) { --drop: 1ms; } .is-calm :is(.mp-coin.is-next, .mp-ten.is-give) { animation: none; } .is-calm :is(.mp-mp i, .mp-track, .mp-switch i) { transition: none; }
 @keyframes mp-fade { 60% { opacity: 1; } to { opacity: 0; } }
 
 /* --- records: trophy banner, filter strip, list on navy, cabinet deck at the bottom */
@@ -496,7 +496,7 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .mp-strip { position: relative; flex: 0 0 auto; }
 .mp-thumbs:has(> :nth-child(4)) { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 20px) / 3); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; clip-path: inset(0 9px); }
 .mp-thumbs::-webkit-scrollbar { display: none; } .mp-thumbs:has(> :nth-child(4)) > * { scroll-snap-align: start; }
-.mp-more { top: 50%; right: -6px; width: 44px; height: 52px; animation: mp-more 1.3s ease-in-out infinite; } .mp-more.is-left { right: auto; left: -6px; --way: -1; } .mp-more[hidden] { display: none; }
+.mp-more { top: 50%; right: 0; width: 44px; height: 52px; animation: mp-more 1.3s ease-in-out infinite; } .mp-more.is-left { right: auto; left: 0; --way: -1; } .mp-more[hidden] { display: none; }
 @keyframes mp-more { 50% { transform: translateX(calc(var(--way, 1) * -7px)); } } @media (prefers-reduced-motion: reduce) { .mp-more { animation: none; } }
 :root:not(:lang(zh)) .mp-modes button { font-size: clamp(10px, 3.1vw, 12px); }
 :root .mp-modes.is-one button[data-mode] { font-size: 16px; }
@@ -640,10 +640,15 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .mp-edge-r[data-art] { right: 6px; }
 
 /* The party. On the deck its ticket lies beside the coin. */
-.mp-machine.has-party .mp-coin { margin-left: -128px; }
-.mp-party { position: absolute; left: calc(50% - 36px); bottom: -5px; width: 168px; height: 91px; padding: 0 17px 2px 75px; display: grid; align-content: center; justify-items: center; gap: 1px; border: 0; background: none; color: var(--ev-color-on-main); cursor: pointer; rotate: -3deg; }
-.mp-party b { color: transparent; background: var(--ev-fill-sun) text; filter: var(--ev-gold-rim); font: italic 900 17px/1.3 var(--ev-font-display); white-space: nowrap; padding-inline: 2px; }
-.mp-party small { font-size: 13px; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+.mp-machine { --from: .84; } .mp-machine .mp-coin { width: 64px; height: 64px; bottom: 6px; margin-left: -84px; }
+.mp-ten { position: absolute; left: calc(50% + 4px); bottom: 2px; width: 80px; height: 76px; padding: 0; border: 0; background: none; cursor: pointer; } .mp-ten i { position: absolute; width: 54px; height: 54px; filter: drop-shadow(0 2px 2px #0009); } .mp-ten i:nth-child(1) { left: 13px; top: 0; } .mp-ten i:nth-child(2) { left: 0; top: 17px; } .mp-ten i:nth-child(3) { left: 26px; top: 19px; }
+.mp-ten:disabled { cursor: default; } .mp-ten.is-short { opacity: .5; } .mp-ten.is-give { animation: mp-give .22s ease-out; } @keyframes mp-give { 40% { transform: scale(1.05, .9); } }
+.mp-times { position: absolute; z-index: 1; left: calc(50% - 52px); bottom: -5px; translate: -50% 0; padding: 0 3px; font: italic 900 21px/1.1 var(--ev-font-display); color: #fff6c8; -webkit-text-stroke: 4px #3a1200; paint-order: stroke fill; pointer-events: none; } .mp-ten .mp-times { left: 50%; bottom: -1px; }
+.mp-machine.has-party .mp-coin { margin-left: -150px; } .mp-machine.has-party > .mp-times { left: calc(50% - 118px); } .mp-machine.has-party .mp-ten { left: calc(50% - 84px); }
+@media (max-width: 350px) { .mp-machine.has-party .mp-coin { margin-left: -140px; } .mp-machine.has-party > .mp-times { left: calc(50% - 108px); } .mp-machine.has-party .mp-ten { left: calc(50% - 80px); } }
+.mp-party { position: absolute; left: calc(50% - 1px); bottom: -2px; width: 150px; height: 81px; padding: 0 15px 2px 67px; display: grid; align-content: center; justify-items: center; gap: 1px; border: 0; background: none; color: var(--ev-color-on-main); cursor: pointer; rotate: -3deg; }
+.mp-party b { color: transparent; background: var(--ev-fill-sun) text; filter: var(--ev-gold-rim); font: italic 900 15px/1.3 var(--ev-font-display); white-space: nowrap; padding-inline: 2px; }
+.mp-party small { font-size: 12px; font-weight: 800; line-height: 1.25; white-space: nowrap; }
 .mp-party[hidden], .mp-modes [hidden], .mp-ladder[hidden] { display: none; }
 /* In the round: the prizes as a ladder of combo stages. */
 .mp-modebadge { position: absolute; z-index: 2; left: 50%; top: calc(var(--bar, 68px) + 4px + env(safe-area-inset-top, 0px)); translate: -50% 0; width: 160px; height: 60px; padding: 0 12px 1px 64px; box-sizing: border-box; display: grid; place-items: center; font: italic 900 27px/1 var(--ev-font-display); color: #ffe98a; text-shadow: 0 2px 0 #5a0700, 0 0 6px #5a0700; pointer-events: none; } .mp-modebadge[hidden] { display: none; }
@@ -655,7 +660,7 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .mp-ladder b { position: absolute; top: 6.3cqw; translate: -50% 0; font: italic 900 3.4cqw/1.2 var(--ev-font-display); color: #b9c6ee; text-shadow: 0 1px 2px #000, 0 0 2px #000; font-variant-numeric: tabular-nums; }
 .mp-ladder em { display: none; }
 .mp-ladder .done i { filter: none; } .mp-ladder .done b { color: var(--ev-color-gold); }
-.mp-ladder .next { z-index: 2; } .mp-ladder .next s { width: 14.6cqw; height: 14.6cqw; margin: -7.3cqw; } .mp-ladder .next i { width: 11.4cqw; height: 11.4cqw; margin: -5.7cqw; filter: none; animation: mp-next .43165s ease-in-out infinite alternate; }
+.mp-ladder .next { z-index: 2; } .mp-ladder .next s { width: 14.6cqw; height: 14.6cqw; margin: -7.3cqw; } .mp-ladder .next i { width: 11.4cqw; height: 11.4cqw; margin: -5.7cqw; filter: none; animation: mp-next .44431s ease-in-out infinite alternate; }
 .mp-ladder .next b { color: #fff; font-size: 4.4cqw; top: 6.6cqw; }
 .mp-ladder .next em { display: block; position: absolute; left: 1.6cqw; top: .9cqw; font: italic 900 4.3cqw/1 var(--ev-font-display); color: #fff; -webkit-text-stroke: 4px #7a1200; paint-order: stroke fill; }
 @keyframes mp-next { to { translate: 0 -2px; filter: brightness(1.18); } }
@@ -669,3 +674,20 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .is-calm :is(.mp-ladder .next i) { animation: none; } .is-calm .mp-stagecall { animation-name: mp-fade; }
 .mp-stages .mp-info b { white-space: nowrap; } .mp-stages .mp-amount b { font-size: 15px; }
 .mp-partyitems .mp-amount b { font-size: 19px; } .mp-partyitems { margin-bottom: 10px; }
+/* The pass going in: it lifts off the deck, turns upright and sinks through the slot, cut off by the same edge as the coins. */
+.mp-passdrop { --drop: 1.45s; animation-name: mp-pass-mask; } .mp-passdrop > .mp-party { animation: mp-pass-in var(--drop) both; pointer-events: none; } .mp-passdrop > b { animation-name: mp-pass-shade; }
+@keyframes mp-pass-mask { 0% { clip-path: none; } 50%, 100% { clip-path: inset(-120px -60px calc(100% - var(--hole)) -60px); } }
+@keyframes mp-pass-shade { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes mp-pass-in {
+  0% { rotate: -3deg; transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  14% { rotate: 0deg; transform: translate(0, 5px) scale(1.08, .92); }
+  40% { rotate: 0deg; transform: translate(-74px, -118px) rotate(90deg) scale(.84); animation-timing-function: ease-in-out; }
+  50% { rotate: 0deg; transform: translate(-74px, -106px) rotate(90deg) scale(.8); animation-timing-function: cubic-bezier(.45, .05, .6, 1); }
+  100% { rotate: 0deg; transform: translate(-74px, 18px) rotate(90deg) scale(.8); }
+}
+/* Combo guards in hand, under the right half of the ladder. */
+.mp-guards { position: absolute; right: 3.6cqw; top: 19.6cqw; display: flex; gap: 1cqw; } .mp-guards i { position: static; width: 11.4cqw; height: 11.4cqw; margin: 0; opacity: .62; filter: grayscale(1) brightness(.72) drop-shadow(0 0 2px #cfe6ff); }
+.mp-guards i.is-on { opacity: 1; filter: drop-shadow(0 0 6px #ffd24a); animation: mp-guard-in .5s ease-out; } .mp-guards i.is-spent { animation: mp-guard-out .42s ease-out; }
+@keyframes mp-guard-in { 0% { scale: 2.4; } 40% { scale: 1.25 .8; } 62% { scale: .86 1.2; } 82% { scale: 1.08 .95; } 100% { scale: 1; } }
+@keyframes mp-guard-out { 0% { scale: 1; opacity: 1; filter: brightness(2.4); } 45% { scale: 1.7; opacity: .9; } 100% { scale: 1; } }
+.mp-pop.is-guard { left: 50%; top: 40%; color: #ffe98a; font-size: 26px; } .is-calm .mp-guards i { animation: none; }

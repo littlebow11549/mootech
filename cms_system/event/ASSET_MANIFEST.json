@@ -8124,6 +8124,19 @@
     },
     {
       "event": "20261223_meow_palm",
+      "id": "BGM005",
+      "category": "music",
+      "path": "assets/music/meow_palm_BGM005_party.mp3",
+      "purpose": "電音派對配樂（SRC064，第 24～84 小節，135.04 BPM）",
+      "bytes": 2138925,
+      "sha256": "738e99cf6368f707e012d3323261f3ec2791ba7daadfc818a24087a6b5a511b1",
+      "durationSeconds": 106.885,
+      "slots": [
+        "music.party.src"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
       "id": "SFX017",
       "category": "sounds",
       "path": "assets/sounds/meow_palm_SFX017_impact-1.wav",
@@ -9538,6 +9551,38 @@
     },
     {
       "event": "20261223_meow_palm",
+      "id": "IMG134",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG134_item-auto.webp",
+      "purpose": "解說圖示：自動連打（暫用，由 SRC061 模型拍攝，待 P9 正式圖示）",
+      "bytes": 20502,
+      "sha256": "dcf3dee8ab0bec693f9e34a42e4ecf05f386493e02353f2800124daff407120a",
+      "width": 256,
+      "height": 256,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.item-auto.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG135",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG135_party-dot-large.webp",
+      "purpose": "派對節奏圓點：大圓點（SRC057 P4）",
+      "bytes": 33024,
+      "sha256": "0684c76b1841ba0bedc4368e0995b6da0d367856f94cc9d06e72e96de8b94aaf",
+      "width": 320,
+      "height": 320,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "party.dots.art.big"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
       "id": "SFX027",
       "category": "sounds",
       "path": "assets/sounds/meow_palm_SFX027_lady-scream.wav",
@@ -9577,6 +9622,20 @@
     },
     {
       "event": "20261223_meow_palm",
+      "id": "SFX030",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX030_beat-hit.mp3",
+      "purpose": "電音派對：打中節奏圓點的鼓點（SRC065，使用者提供）",
+      "bytes": 15789,
+      "sha256": "5261d0009c71dabafa2035787ab1bfe597378c7a15d1fd54ded7dfb82cf482d2",
+      "durationSeconds": 0.96,
+      "slots": [
+        "sounds.beat.files.0",
+        "sounds.beatSmall.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
       "id": "3D039",
       "category": "3d",
       "path": "assets/3d/textures/meow_palm_3D039_material-detail-r3.webp",
@@ -9612,6 +9671,30 @@
       "sha256": "00a1200cdaaf4f2d68906489002b63b3cda47cabeb0a9fa25b46cf19649fd4b2",
       "slots": [
         "party.extraItems.0.glb"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D043",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D043_dancer-rat.glb",
+      "purpose": "派對舞群：老鼠精簡版（由 3D006 減面，貼圖共用 3D006）",
+      "bytes": 242376,
+      "sha256": "92967cea96230268abc7c97f8858a3499989d17b7f21ae823edcfd29de4cc70c",
+      "slots": [
+        "party.dancers.glb.rat"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D044",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D044_dancer-lady.glb",
+      "purpose": "派對舞群：美女貓精簡版（由 3D037 減面，貼圖共用 3D037）",
+      "bytes": 391228,
+      "sha256": "2f36f477f88c7d23bcfb9652a5fe3817b45fe0c2a14525684869ca5f3afa189c",
+      "slots": [
+        "party.dancers.glb.lady"
       ]
     }
   ],

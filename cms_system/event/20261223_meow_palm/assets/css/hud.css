@@ -95,3 +95,4 @@ body #hud[data-court] #hudTop #btnPause:active::after{content:"";position:absolu
 #hud[data-court] #skills button:disabled>i{filter:brightness(.73) saturate(.8)}
 #hud[data-court] #skills button[data-skill]>small{position:absolute;display:grid;place-items:center;inset:76.7% auto auto 40%;width:36%;height:16.2%;margin:0;padding:0;border:0;background:none;opacity:1;color:#fffaf0;font:italic 900 min(4.08cqw,2.4dvh)/1 "MP Display Latin",sans-serif;text-shadow:1px 1px 1px #000}
 #hud[data-court] :is(.mp-bonus,.mp-modetag){top:calc(var(--bar) + 8px + env(safe-area-inset-top,0px))}
+#hud[data-court] #hudTop #hudCombo{z-index:2}#hud[data-court] #hudTop #combo{transform-origin:50% 55%}

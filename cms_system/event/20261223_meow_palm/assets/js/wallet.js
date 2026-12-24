@@ -17,7 +17,7 @@ export function createSimWallet(ledger, cfg, sim = {}) {
     get state() { return ledger.state; },
     buy: call((id, pack) => ledger.buy(id, pack)),
     refill: call(id => ledger.refill(id)),
-    insertCoin: call(id => ledger.insertCoin(id)),
+    insertCoin: call((id, n) => ledger.insertCoin(id, n)),
     insertParty: call(id => ledger.insertParty(id)),
     openRound: call((id, stage, mode) => ledger.openRound(id, stage, mode)),
     draw: call(id => ledger.draw(id)),
@@ -35,7 +35,7 @@ export function createIntents(wallet, uid, timeoutMs) {
   return async (type, ...args) => {
     if (busy[type]) return { ok: false, reason: 'busy' };
     busy[type] = true;
-    const key = ['buy', 'redeem', 'claim'].includes(type) ? type + ':' + args[0] : type, id = ids[key] || (ids[key] = uid());
+    const key = ['buy', 'redeem', 'claim', 'insertCoin'].includes(type) ? type + ':' + args[0] : type, id = ids[key] || (ids[key] = uid());
     try {
       const out = await Promise.race([wallet[type](id, ...args), new Promise(r => setTimeout(r, timeoutMs, { ok: false, reason: 'network' }))]);
       if (out.reason !== 'network') delete ids[key];

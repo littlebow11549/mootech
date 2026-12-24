@@ -4,7 +4,6 @@ function createMusic(cfg, on){
   let requested='menu',current=null,loading=null,serial=0;
   // `again` starts the track over from its beginning, for a round that runs in step with it.
   async function select(key,ctx,out,again=false){
-    if(!cfg.music[key].src)key=cfg.music[key].until;
     requested=key;
     if(!ctx||!out||!on())return;
     if(key===loading)return;
@@ -34,7 +33,7 @@ function createMusic(cfg, on){
 }
 
 export function createAudio(cfg, store, { onPlay = null } = {}) {
-  const music = createMusic(cfg, () => on), KEY = 'meow-palm:sound', bank = {}, turn = {}, lastAt = {}, live = new Set(); let ctx = null, out = null, on = store.getItem(KEY) !== '0', loading = null, voice = null;
+  const music = createMusic(cfg, () => on), KEY = 'meow-palm:sound', bank = {}, turn = {}, lastAt = {}, solo = {}, live = new Set(); let ctx = null, out = null, on = store.getItem(KEY) !== '0', loading = null, voice = null;
   // Sounds the very first touch may ask for are fetched before it; decoding has to wait for the touch.
   const get = f => fetch(f).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null), early = {}, jobs = {};
   for (const n of cfg.soundsFirst) for (const f of cfg.sounds[n].files) early[f] = get(f);
@@ -64,8 +63,8 @@ export function createAudio(cfg, store, { onPlay = null } = {}) {
       // One voice at a time: rapid basic attacks retain their SFX but never stack shouts. The ultimate interrupts a basic shout.
       if (s.voice && voice && voice.priority >= s.voice) return;
       if (s.voice && voice) { try { voice.src.stop(at); } catch (e) {} voice = null; }
-      lastAt[name] = at;
-      const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = bank[file]; src.playbackRate.value = rate; g.gain.value = level; src.connect(g).connect(out); live.add(src); src.onended = () => { live.delete(src); if (voice?.src === src) voice = null; };
+      lastAt[name] = at; const before = s.solo && solo[name]; if (before) { before.g.gain.setTargetAtTime(0, at, 0.008); try { before.src.stop(at + 0.05); } catch (e) { /* already ended */ } }
+      const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = bank[file]; src.playbackRate.value = rate; g.gain.value = level; src.connect(g).connect(out); live.add(src); if (s.solo) solo[name] = { src, g }; src.onended = () => { live.delete(src); if (voice?.src === src) voice = null; };
       if (s.voice) { voice = { src, priority: s.voice }; if (onPlay) onPlay({ name, file, gain: level, rate, delay }); }
       src.start(at);
       };

@@ -92,13 +92,13 @@ function balances() {
     w.coins.setAttribute('aria-label', `${t('wallet.coins')} ${s.coins}`); w.plus.setAttribute('aria-label', t('wallet.add')); w.credit.setAttribute('aria-label', `${t('wallet.credit')}: ${s.credit}`);
   }
   const n = s.credit; $('slotText').textContent = spent() ? t('coin.refill', { n: cfg.wallet.startCoins }) : t(n ? 'select.title' : 'coin.insert'); $('slot').disabled = failed || (!n && s.coins < 1 && !spent());
-  $('coin').disabled = failed || s.coins < 1; $('start').disabled = failed || !view || starting; $('hubBack').hidden = !fromHub;
+  $('coin').disabled = failed || s.coins < 1; $('coinTen').disabled = failed || s.coins < 1 || inserting; $('coinTen').classList.toggle('is-short', s.coins < cfg.wallet.coinsAtOnce); $('start').disabled = failed || !view || starting; $('hubBack').hidden = !fromHub;
 }
 // Coins in a row toward challenge mode; a round in between starts the count again.
 { const host = $('streak').lastChild; for (let i = 0; i < cfg.challenge.coins; i++) { const c = document.createElement('i'); c.dataset.art = 'coin'; host.append(c); } }
-function streakView() {
-  const n = wallet.state.streak, on = n > 0 && !failed; $('streak').hidden = !on; $('coinNotice').hidden = on; if (!on) return;
-  $('streak').firstChild.textContent = t('challenge.left', { n: cfg.challenge.coins - n }); [...$('streak').lastChild.children].forEach((c, i) => c.classList.toggle('is-on', i < n));
+function streakView(n = wallet.state.streak) {
+  const on = n > 0 && !failed; $('streak').hidden = !on; $('coinNotice').hidden = on; if (!on) return;
+  $('streak').firstChild.textContent = n < cfg.challenge.coins ? t('challenge.left', { n: cfg.challenge.coins - n }) : t('challenge.open'); [...$('streak').lastChild.children].forEach((c, i) => c.classList.toggle('is-on', i < n));
 }
 // The mode of the next round. A ticket is offered first, and can be kept for later.
 // The party has a stage of its own and is the only mode there; the other stages offer the normal round and the challenge.
@@ -146,34 +146,53 @@ $('selectBack').addEventListener('click', () => go('home'));
 // After a coin the machine waits a moment for the next one, then goes on to the stages.
 let inserting = false, onward = 0;
 // Plays the coin into the slot, or back out of it, and resolves when it is through. A page in the background gets no animation events, so a timer ends it too.
-function dropCoin(from, back = false) {
-  const box = $('coinDrop'), coin = $('coin'), home = coin.offsetLeft + coin.offsetWidth / 2 - box.parentNode.clientWidth / 2; box.hidden = true; box.classList.toggle('is-back', back); box.style.setProperty('--x', home + (back ? 0 : from.x) + 'px'); box.style.setProperty('--y', (back ? 0 : from.y) + 'px'); void box.offsetWidth; box.hidden = false;
+function dropCoin(from, back = false, coin = $('coin')) {
+  const box = $('coinDrop'), home = coin.offsetLeft + coin.offsetWidth / 2 - box.parentNode.clientWidth / 2; box.hidden = true; box.classList.toggle('is-back', back); box.style.setProperty('--x', home + (back ? 0 : from.x) + 'px'); box.style.setProperty('--y', (back ? 0 : from.y) + 'px'); void box.offsetWidth; box.hidden = false;
   return new Promise(done => { box.firstElementChild.addEventListener('animationend', done, { once: true }); setTimeout(done, calm() ? 30 : 1100); });
 }
+async function opened() { wanted = 'challenge'; $('unlocked').lastChild.textContent = t('challenge.how', { n: cfg.challenge.score }); $('unlocked').hidden = false; audio.play('badge'); await new Promise(f => setTimeout(f, cfg.challenge.call)); }
 async function insert(from = { x: 0, y: 0 }) {
   const coin = $('coin'); if (coin.disabled || inserting) return; inserting = true; clearTimeout(onward);
-  coin.disabled = true; coin.classList.add('is-in'); $('slot').classList.add('is-busy'); if ($('streak').hidden) say('coinNotice', 'coin.busy');
+  coin.disabled = $('coinTen').disabled = true; coin.classList.add('is-in'); $('slot').classList.add('is-busy'); if ($('streak').hidden) say('coinNotice', 'coin.busy');
   const [r] = await Promise.all([ask('insertCoin'), dropCoin(from)]); $('slot').classList.remove('is-busy'); if (!r.ok) await dropCoin(from, true);
   $('coinDrop').hidden = true; coin.classList.remove('is-in', 'is-next'); if (r.ok) { void coin.offsetWidth; coin.classList.add('is-next'); }
   if (r.ok) { audio.play('coin', { late: 1.5 }); balances(); streakView();
-    if (r.ticket) { wanted = 'challenge'; $('unlocked').lastChild.textContent = t('challenge.how', { n: cfg.challenge.score }); $('unlocked').hidden = false; audio.play('badge'); await new Promise(f => setTimeout(f, cfg.challenge.call)); inserting = false; return toSelect(); }
-    inserting = false; onward = setTimeout(() => { if (screen === 'coin' && !inserting) toSelect(); }, wallet.state.coins > 0 ? cfg.challenge.linger : 520);
+    if (r.ticket) { await opened(); inserting = false; return toSelect(); }
+    inserting = false; balances(); onward = setTimeout(() => { if (screen === 'coin' && !inserting) toSelect(); }, wallet.state.coins > 0 ? cfg.challenge.linger : 520);
   } else { inserting = false; balances(); $('streak').hidden = true; $('coinNotice').hidden = false; say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); }
 }
+// Several coins at once: the pile gives them one after another, and the lamps, the CREDIT and the balance follow each coin.
+async function insertTen() {
+  const many = cfg.wallet.coinsAtOnce, pile = $('coinTen'), { coins, credit, streak } = wallet.state; if (pile.disabled || inserting) return;
+  if (coins < many) { $('streak').hidden = true; $('coinNotice').hidden = false; return say('coinNotice', 'coin.short', { n: many - coins }); }
+  inserting = true; clearTimeout(onward); $('coin').disabled = pile.disabled = true; partyKey(); $('slot').classList.add('is-busy');
+  const count = i => { streakView(Math.min(cfg.challenge.coins, streak + i)); for (const w of wallets) { w.coins.querySelector('b').textContent = coins - i; w.credit.querySelector('b').textContent = String(credit + i * cfg.wallet.creditPerCoin).padStart(2, '0'); } pile.classList.remove('is-give'); void pile.offsetWidth; pile.classList.add('is-give'); };
+  const [r] = await Promise.all([ask('insertCoin', many), pour(many, many, pile, count)]); $('slot').classList.remove('is-busy'); pile.classList.remove('is-give'); if (!r.ok) await dropCoin({ x: 0, y: 0 }, true, pile); $('coinDrop').hidden = true;
+  if (r.ok) { balances(); await opened(); } inserting = false; balances(); partyKey(); if (r.ok) return toSelect();
+  $('streak').hidden = true; $('coinNotice').hidden = false; say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned');
+}
+$('coinTen').addEventListener('click', insertTen);
 // A run of coins, counted in the window above the slot.
-async function pour() {
-  const box = $('coinDrop'), runs = 6, was = $('slotText').textContent; box.style.setProperty('--drop', '.24s');
-  for (let i = 1; i <= runs; i++) { audio.play('coin', { late: 1.5 }); $('slotText').textContent = `${Math.round(cfg.party.coins * i / runs)} / ${cfg.party.coins}`; await dropCoin({ x: 0, y: 0 }); }
+async function pour(total, runs, from, each) {
+  const box = $('coinDrop'), was = $('slotText').textContent; box.style.setProperty('--drop', '.24s');
+  for (let i = 1; i <= runs; i++) { audio.play('coin', { late: 1.5 }); $('slotText').textContent = `${Math.round(total * i / runs)} / ${total}`; await dropCoin({ x: 0, y: 0 }, false, from); each(i); }
   box.style.removeProperty('--drop'); box.hidden = true; setTimeout(() => { $('slotText').textContent = was; }, 900);
 }
 // All the coins of a party in one go. Short of coins, the shop is next.
 async function insertParty() {
-  if (inserting || starting) return; if (wallet.state.passes) return toParty(); if (wallet.state.coins < cfg.party.coins) { say('coinNotice', 'party.short', { n: cfg.party.coins - wallet.state.coins }); $('streak').hidden = true; $('coinNotice').hidden = false; return; }
-  inserting = true; partyKey(); clearTimeout(onward); $('slot').classList.add('is-busy'); const [r] = await Promise.all([ask('insertParty'), pour()]); $('slot').classList.remove('is-busy'); $('coinDrop').hidden = true; balances();
-  if (!r.ok) { inserting = false; partyKey(); say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); return; }
-  audio.play('badge'); $('unlocked').firstChild.textContent = t('party.open'); $('unlocked').lastChild.textContent = t('party.how', { n: cfg.party.seconds }); $('unlocked').hidden = false; await new Promise(f => setTimeout(f, cfg.challenge.call)); $('unlocked').firstChild.textContent = t('challenge.open'); inserting = false; toParty();
+  if (inserting || starting) return; if (wallet.state.passes) { inserting = true; clearTimeout(onward); $('coin').disabled = $('coinTen').disabled = true; $('slot').classList.add('is-busy'); const back = await insertPass(0); $('slot').classList.remove('is-busy'); inserting = false; toParty(); return back(); } if (wallet.state.coins < cfg.party.coins) { say('coinNotice', 'party.short', { n: cfg.party.coins - wallet.state.coins }); $('streak').hidden = true; $('coinNotice').hidden = false; return; }
+  inserting = true; partyKey(); clearTimeout(onward); $('slot').classList.add('is-busy'); $('coin').disabled = $('coinTen').disabled = true; const [r, back] = await Promise.all([ask('insertParty'), insertPass(cfg.party.coins)]); $('slot').classList.remove('is-busy'); balances();
+  if (!r.ok) { back(); balances(); inserting = false; partyKey(); say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); return; }
+  audio.play('badge'); $('unlocked').firstChild.textContent = t('party.open'); $('unlocked').lastChild.textContent = t('party.how', { n: cfg.party.seconds }); $('unlocked').hidden = false; await new Promise(f => setTimeout(f, cfg.challenge.call)); $('unlocked').firstChild.textContent = t('challenge.open'); inserting = false; toParty(); back();
 }
-function toParty() { stageAt = cfg.stages.findIndex(s => s.id === cfg.party.stage.id); toSelect(); }
+// The pass itself goes into the slot; bought just now, its coins are counted off meanwhile.
+async function insertPass(cost) {
+  const key = $('partyCoins'), box = $('passDrop'), { coins } = wallet.state, copy = key.cloneNode(true); copy.removeAttribute('id'); copy.tabIndex = -1; copy.disabled = false; box.replaceChildren(copy, document.createElement('b')); key.style.visibility = 'hidden'; box.hidden = false;
+  const count = async () => { for (let i = 1; cost && i <= 6; i++) { if (!calm()) await new Promise(f => setTimeout(f, 110)); audio.play('coin', { late: 1.5, gain: 0.6 }); for (const w of wallets) w.coins.querySelector('b').textContent = coins - Math.round(cost * i / 6); } };
+  await Promise.all([count(), new Promise(done => { copy.addEventListener('animationend', done, { once: true }); setTimeout(done, calm() ? 30 : 1700); })]); audio.play('coin', { late: 1.5 });
+  return () => { box.hidden = true; box.replaceChildren(); key.style.visibility = ''; };
+}
+function toParty() { art.want('guide'); stageAt = cfg.stages.findIndex(s => s.id === cfg.party.stage.id); toSelect(); }
 $('partyCoins').addEventListener('click', insertParty);
 async function refill() {
   inserting = true; $('slot').classList.add('is-busy'); const r = await ask('refill'); $('slot').classList.remove('is-busy'); inserting = false;
@@ -329,7 +348,7 @@ function start() {
     if (!r.ok) return refuse(r.reason === 'network' ? 'net.retry' : r.reason === 'no-ticket' ? mode === 'party' ? 'party.none' : 'challenge.none' : 'select.failed');
     // A retry after a lost reply answers with the stage the round was opened on.
     if (r.stage && r.stage !== id) { stageAt = cfg.stages.findIndex(s => s.id === r.stage); place(false); charging = true; gate({ id: r.stage, p: 0 }); try { await Promise.all([view.loadStage(r.stage, p => gate({ p })), railsSoon(r.stage)]); await enterStage(r.stage); } catch (e) { return refuse('net.retry'); } finally { charging = false; } }
-    starting = false; roundId = r.intent; hard = r.mode === 'challenge'; fest = r.mode === 'party'; rule = fest ? party(cfg) : hard ? challenge(cfg) : cfg; round = createRound(rule, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
+    starting = false; roundId = r.intent; hard = r.mode === 'challenge'; fest = r.mode === 'party'; if (fest) art.want('guide'); savedShown = 0; rule = fest ? party(cfg) : hard ? challenge(cfg) : cfg; round = createRound(rule, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
     // The results screen and the chest download now, while the round is played.
     art.want('result'); reveal.load(); if (walker.area) view.loadBody().catch(() => {}); viewKey();
     // Under manual control the clock is the caller's, so there is no countdown to wait for.
@@ -412,11 +431,18 @@ function sheet() {
 const prizeArt = x => x.badge ? 'badge-' + x.badge : 'prize-closed', prizeCount = x => '×' + (x.draws || x.n);
 for (const x of cfg.party.stages) { const n = document.createElement('span'); n.innerHTML = `<s data-art="ladder-locked"></s><i data-art="${prizeArt(x)}"></i><em>${prizeCount(x)}</em><b>${x.combo}</b>`; $('ladder').append(n); }
 $('ladder').append(document.createElement('u')); $('ladder').lastChild.dataset.art = 'ladder-fill';
+{ const box = document.createElement('div'); box.className = 'mp-guards'; box.id = 'guards'; for (let i = 0; i < cfg.party.guards; i++) { const n = document.createElement('i'); n.dataset.art = 'item-auto'; box.append(n); } $('ladder').append(box); }
+let savedShown = 0;
+function guardsView() {
+  [...$('guards').children].forEach((n, i) => { const on = i < round.guards; if (n.classList.contains('is-on') !== on) { n.classList.toggle('is-on', on); n.classList.toggle('is-spent', !on); } });
+  if (round.saved > savedShown) { const el = document.createElement('span'); el.className = 'mp-pop is-guard'; el.textContent = t('party.saved'); $('pops').append(el); setTimeout(() => el.remove(), 900); audio.play('badge', { gain: 0.6 }); } savedShown = round.saved;
+}
 function climb() {
+  guardsView();
   const list = cfg.party.stages, at = list.findIndex(x => round.best < x.combo), from = list.findLastIndex(x => round.combo >= x.combo), low = from < 0 ? 0 : list[from].combo, top = list[from + 1];
   const way = from + 1 + (top ? (round.combo - low) / (top.combo - low) : 0);
   // The light runs along the rail as far as the combo has come: from its left end to the first ring, then ring to ring.
-  $('ladder').lastChild.style.setProperty('--run', (way <= 1 ? way * 7.5 : 7.5 + (way - 1) * 17.07).toFixed(2) + '%');
+  $('ladder').querySelector('u').style.setProperty('--run', (way <= 1 ? way * 7.5 : 7.5 + (way - 1) * 17.07).toFixed(2) + '%');
   [...$('ladder').querySelectorAll('span')].forEach((n, i) => { const now = at < 0 || i < at ? 'done' : i === at ? 'next' : ''; if (n.className !== now) { n.className = now; n.firstChild.dataset.art = 'ladder-' + (now || 'locked'); } });
 }
 const prizeText = x => x.draws ? t('party.draws', { n: x.draws }) : `${t('badge.' + x.badge)} ×${x.n}`;
@@ -485,6 +511,7 @@ async function dress() {
 function hud() {
   $('score').toggleAttribute('data-long', round.score >= 1000); if (round.combo >= 10) $('combo').dataset.long = round.combo >= 100 ? 3 : ''; else delete $('combo').dataset.long;
   const left = Math.max(0, Math.ceil(rule.round.seconds - round.played() - 1e-6));
+  if (round.combo > shownCombo && round.combo > 1) comboPop(); shownCombo = round.combo;
   set($('score'), round.score); set($('time'), `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`); set($('combo'), round.combo);
   $('hudCombo').classList.toggle('is-off', round.combo < 2); $('hudTime').classList.toggle('is-last', left <= 10); $('hudTime').classList.toggle('is-held', round.bonus > 0);
   $('ladder').hidden = !fest; $('hud').classList.toggle('is-party', fest); $('modeTag').hidden = !hard || round.bonus > 0; if (hard) set($('modeTag'), '×' + cfg.challenge.score);
@@ -503,10 +530,13 @@ function crack(kind) {
   if (gold) { audio.play('chisel', { delay: 0.046 }); audio.play('gold', { delay: 0.022 }); }
 }
 const points = createPoints($('pops')), buzz = createBuzz(cfg.buzz, () => document.querySelectorAll('#view,.mp-hits,.mp-moves,#hud'), calm);
+// Each step of the combo lands large, shrinks to its place and wobbles like a button under the mouse.
+let shownCombo = 0, comboRun = null; const COMBO = [[0, 2.5, 2.5], [0.3, 0.84, 0.84], [0.48, 1.3, 0.8], [0.66, 0.86, 1.24], [0.83, 1.1, 0.94], [1, 1, 1]].map(([offset, x, y]) => ({ offset, scale: `${x} ${y}`, easing: 'ease-out' }));
+function comboPop() { if (calm()) return; if (comboRun) comboRun.cancel(); comboRun = $('combo').animate(COMBO, { duration: 460 }); }
 // Four notes of one chord in turn, so quick hits stay clear; the full drop is kept for the steps of the combo.
 const CHORD = [1, 1.19, 1.5, 1.78]; let note = 0;
 function onDot(e, at) {
-  audio.play('duelHit', { rate: CHORD[note = (note + 1) % 4], gain: 0.8 }); points.hit(e, view.project(at), round.freeze > 0); view.bump('wood'); onStage(e.stage);
+  const { big } = e.target; note = (note + 1) % 4; audio.play(big ? 'beat' : 'beatSmall', { rate: big ? 0.94 : 1.5 }); audio.play('duelHit', { rate: big ? 0.8 : CHORD[note], gain: big ? 0.62 : 0.34 }); points.hit(e, view.project(at), round.freeze > 0); view.bump(big ? 'gold' : 'wood'); onStage(e.stage);
 }
 function onStage(x) {
   if (!x) return; audio.play('flurry', { gain: 0.9 }); view.bump('gold'); const el = document.createElement('div'); el.className = 'mp-stagecall';

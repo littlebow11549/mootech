@@ -1,3 +1,5 @@
+import { enliven } from './ratlife.js';
+import { createTroupe } from './troupe.js';
 import * as THREE from './vendor/three-gltf.min.js';
 import { createGlow } from './glow.js';
 import { locate } from './state.js';
@@ -107,16 +109,16 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0015; scene.add(hemi, sun, sun.target);
 
   // --- stages and shared models
-  let W = 390, H = 844; const stages = {}, props = {}; let stage = null;
+  let W = 390, H = 844; const stages = {}, props = {}; let stage = null, riders = null, mouse = null;
   // Callers asking for the same stage share one download; the latest caller gets the progress.
   const coming = {}, scenery = cfg.world ? world(cfg.world) : null;
   function loadStage(id, onProgress) {
-    if (stages[id]) { goodsIn(); return Promise.resolve(stages[id]); } const c = coming[id] || (coming[id] = {}); c.report = onProgress || c.report;
+    if (stages[id]) { (id === cfg.party.stage.id ? troupeIn : goodsIn)(); return Promise.resolve(stages[id]); } const c = coming[id] || (coming[id] = {}); c.report = onProgress || c.report;
     return c.job || (c.job = fetchStage(id, p => { if (c.report) c.report(p); }).finally(() => { delete coming[id]; }));
   }
   async function fetchStage(id, onProgress) {
     const sheets = flurryIn(), def = cfg.stages.find(s => s.id === id), pictures = def.ambience ? surfaces(id, cfg.surfaces || {}) : null, s = await loadModel(def.glb, cfg.load, onProgress);
-    const items = goodsIn(); await sheets; await Promise.race([items, new Promise(r => setTimeout(r, cfg.items ? cfg.items.wait : 0))]);
+    const items = id === cfg.party.stage.id ? troupeIn() : goodsIn(); await sheets; await Promise.race([items, new Promise(r => setTimeout(r, cfg.items ? cfg.items.wait : 0))]);
     s.root.visible = false; scene.add(s.root); s.root.updateMatrixWorld(true);
     if (s.clips && s.clips.length) { s.mixer = new THREE.AnimationMixer(s.root); s.clips.forEach(k => s.mixer.clipAction(k).play()); }
     if (def.ambience) {
@@ -131,14 +133,20 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   }
   // Crates, mouse and paws are in every round, so a file that did not come is asked for again until it does; START stays off meanwhile.
   await Promise.all(Object.entries(cfg.props).map(async ([k, url]) => {
-    for (let wait = 2000; !props[k]; wait = Math.min(30000, wait * 2)) try { props[k] = (await loadModel(url, cfg.load)).root; } catch (e) { console.warn('Meow Palm: ' + k + ' model failed, trying again', e); await new Promise(r => setTimeout(r, wait)); }
+    for (let wait = 2000; !props[k]; wait = Math.min(30000, wait * 2)) try { const { root } = await loadModel(url, cfg.load); if (k === 'rat') riders = enliven(root); props[k] = root; } catch (e) { console.warn('Meow Palm: ' + k + ' model failed, trying again', e); await new Promise(r => setTimeout(r, wait)); }
   }));
   // Models of the items. One that does not arrive is left out of the round and asked for again with the next stage.
   const goods = {}; let goodsJob = null;
   // An item gives off a share of its own colours, so it never sinks into the shade of a stage.
   const lightUp = (root, share) => root.traverse(o => { const m = o.material; if (!share || !m || !m.emissive || m.emissiveMap) return; m.emissiveMap = m.map; m.emissive.set(m.map ? 0xffffff : m.color).multiplyScalar(share); m.needsUpdate = true; });
+  // The dancers need the full models for their materials; until all are in, the party plays with one mouse or cat at a time.
+  let troupe = null, troupeJob = null; const show = cfg.party.dancers;
+  const troupeIn = () => troupeJob || (troupeJob = (async () => {
+    await goodsIn(); if (!goods.rat || !goods.lady) return; const [rat, lady] = await Promise.all([loadModel(show.glb.rat, cfg.load), loadModel(show.glb.lady, cfg.load)]);
+    troupe = createTroupe({ rat, lady }, { rat: goods.rat.root, lady: goods.lady.root }); show.kinds = ['rat', 'lady'].map(id => [...cfg.items.list, ...cfg.party.extraItems].find(i => i.id === id)); show.ready = true;
+  })().catch(e => { troupeJob = null; console.warn('Meow Palm: dancers failed to load', e); }));
   const goodsIn = () => goodsJob || (goodsJob = Promise.all((cfg.items ? [...cfg.items.list, ...(cfg.party.open ? cfg.party.extraItems : [])] : []).filter(i => !i.ready && i.glb).map(async i => {
-    try { goods[i.id] = await loadModel(i.glb, cfg.load); lightUp(goods[i.id].root, i.lit || 0); i.ready = true; } catch (e) { console.warn('Meow Palm: item ' + i.id + ' failed to load', e); }
+    try { goods[i.id] = await loadModel(i.glb, cfg.load); lightUp(goods[i.id].root, i.lit || 0); if (i.id === 'rat') mouse = enliven(goods.rat.root); i.ready = true; } catch (e) { console.warn('Meow Palm: item ' + i.id + ' failed to load', e); }
   })).finally(() => { goodsJob = null; }));
   // Gives back the memory of every other stage; coming back to one reads it again from the browser's cache.
   function keepOnly(id) {
@@ -197,8 +205,13 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     if (clips && clips.length && item.clips) { x.mixer = new THREE.AnimationMixer(root); x.play = (name, once) => { const c = clips.find(c => c.name === name); if (!c) return; const a = x.mixer.clipAction(c); x.mixer.stopAllAction(); if (once) { a.setLoop(THREE.LoopRepeat, 1); a.clampWhenFinished = true; } a.reset().play(); }; x.play(item.clips.idle); x.mixer.update(0); }
     if (impact) { x.shadow = impact.shade(x.base); x.shadow.position.y = stage === stages.gym ? 0.098 : 0.056; } g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
   }
+  function buildDancer(target) {
+    const { item } = target, g = new THREE.Group(), floor = new THREE.Vector3(target.x, 0, target.z), x = { g, target, item, dancer: true, size: 1, base: floor, areas: [], age: 0, leaving: -1, spin: 0, near: troupe.make(item.id) }, tall = item.id === 'rat' ? 1 : item.size;
+    x.near.scale.setScalar(item.scale || 1); x.far = x.near; g.add(x.near); x.k = Infinity; area(x, g, 'box', [0, tall / 2, 0], [item.wide, tall, item.wide]); if (impact) { x.shadow = impact.shade(x.base); x.shadow.position.y = 0.056; }
+    g.position.copy(floor); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
+  }
   function build(target) {
-    if (target.item) return buildItem(target); if (target.kind === 'dot') return buildDot(target);
+    if (target.dancer) return buildDancer(target); if (target.item) return buildItem(target); if (target.kind === 'dot') return buildDot(target);
     const b = cfg.bands[target.band], g = new THREE.Group(), x = { g, target, size: b.size, base: spot(target), areas: [], age: 0, leaving: -1, spin: (target.id % 2 ? 1 : -1) * 0.3 };
     x.near = props[target.kind].clone(true); x.far = distant(target.kind).clone(true); x.far.visible = false; g.add(x.near, x.far); const k = grow(b.size, b.r); area(x, g, 'box', [0, 0, 0], [k, k, 1]); x.k = k;
     if (target.rider) { x.rat = new THREE.Group(); x.rat.add(props.rat.clone(true)); x.rat.position.y = 0.5; g.add(x.rat); area(x, x.rat, 'rat', [0, 0.22, 0], [0.56 * Math.max(1, k * 0.9), 0.5, 0.4]); }
@@ -207,7 +220,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   // A dot always faces the player; all of them share one shape and one material. Its picture comes with the party art.
   let dots = null; if (cfg.party.open) import('./dots.js').then(m => m.createDots(scene, camera, props, cfg.party.dots.art)).then(d => { dots = d; }, e => console.warn('Meow Palm: dots failed', e));
   function buildDot(target) {
-    const size = cfg.party.dots.size, g = new THREE.Group(), x = { g, target, dot: true, size, base: spot(target), areas: [], age: 0, leaving: -1, spin: 0, near: new THREE.Group() }; x.far = x.near; if (dots) x.near.add(dots.make()); g.add(x.near);
+    const size = target.size || cfg.party.dots.size, g = new THREE.Group(), x = { g, target, dot: true, size, base: spot(target), areas: [], age: 0, leaving: -1, spin: 0, near: new THREE.Group() }; x.far = x.near; if (dots) x.near.add(dots.make(target.big)); g.add(x.near);
     x.k = grow(size, cfg.bands[target.band].r); area(x, g, 'box', [0, 0, 0], [x.k, x.k, 0.2]); g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
   }
   const drop = (x, list) => list.forEach(a => { hitAreas.splice(hitAreas.indexOf(a), 1); x.areas.splice(x.areas.indexOf(a), 1); });
@@ -216,7 +229,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   const glow = cfg.items ? createGlow(scene, camera) : null;
   // One item is out at a time, so one light is enough.
   function shine(dt) {
-    let lit = null; for (const x of live.values()) if (x.item && x.g.visible) lit = x; if (!lit) return glow.hide();
+    let lit = null; for (const x of live.values()) if (x.item && !x.dancer && x.g.visible) lit = x; if (!lit) return glow.hide();
     const { item } = lit, k = lit.leaving >= 0 ? Math.max(0, 1 - lit.leaving / 0.34) : ease(Math.min(1, lit.age / 0.35)); center.copy(lit.g.position); center.y += item.glowUp || 0;
     glow.show(center, item.glow, item.glowSize, k, calm() ? 0 : dt);
   }
@@ -225,9 +238,9 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     const x = live.get(target.id); if (!x) return null;
     if (x.item) {
       const p = x.g.position.clone(); drop(x, x.areas.slice()); if (impact) impact.flash(p, x.item.penalty ? 'wood' : 'gold', 0.6);
-      if (x.item.penalty) { x.hurt = x.item.hurt; if (x.play) x.play(x.item.clips.hit, true); } else { x.leaving = 0; x.taken = true; } return p;
+      if (x.dancer) p.y += 0.6; if (x.item.penalty) { x.hurt = x.item.hurt; if (x.play) x.play(x.item.clips.hit, true); } else { x.leaving = 0; x.taken = true; } return p;
     }
-    if (x.dot) { const p = x.g.position.clone(); remove(target.id); if (dots) dots.burst(p, x.size, calm()); return p; }
+    if (x.dot) { const p = x.g.position.clone(); remove(target.id); if (dots) dots.burst(p, x.size, calm(), target.big); return p; }
     if (kind === 'rat') { const p = x.rat.getWorldPosition(new THREE.Vector3()); flee(x); return p; }
     const at = x.g.position.clone(); if (x.rat) flee(x); remove(target.id);
     if (moves.split(x, kind, at)) return at;
@@ -283,11 +296,21 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   const ahead = new THREE.Vector3(), forwardOf = cam => ahead.set(0, 0, -1).applyQuaternion(cam.quaternion);
   let yaw = 0, clock = 0, trauma = 0, hitStop = 0;
   // Things turn on the spot and rise when taken; a character stands still, facing the player.
+  // In time with the others: a slide from side to side, a turn of its own now and then, and a shiver when struck.
+  const beatNow = () => (beat() ?? clock) * show.bpm / 60; let danced = -1;
+  function groove(x, dt) {
+    const b = beatNow(), way = x.target.id % 2 ? 1 : -1, facing = Math.atan2(camera.position.x - x.base.x, camera.position.z - x.base.z), bar = (b / 16 + x.target.id * 0.29) % 1, round = bar < 0.125 ? ease(bar / 0.125) * Math.PI * 2 : 0;
+    if (x.hurt > 0 && (x.hurt -= dt) <= 0) x.leaving = 0; const still = calm();
+    x.g.position.copy(x.base); x.g.rotation.set(0, facing + (still ? 0 : way * round), 0); if (still) return; const s = Math.sin(b * Math.PI / 2 + x.target.id) * show.slide; x.g.position.x += Math.cos(facing) * s; x.g.position.z -= Math.sin(facing) * s; x.g.position.y = Math.abs(Math.sin(b * Math.PI)) * (x.item.id === 'rat' ? 0.1 : 0.035);
+    if (x.hurt > 0) x.g.position.x += Math.sin(x.age * 70) * 0.05; if (x.shadow) { x.shadow.position.x = x.g.position.x; x.shadow.position.z = x.g.position.z; }
+    if (danced !== b) { danced = b; troupe.dance(b); if (mouse) mouse.step(dt, []); }
+  }
   function turnItem(x, dt, k) {
     const facing = Math.atan2(camera.position.x - x.g.position.x, camera.position.z - x.g.position.z);
     if (x.item.penalty) { x.g.position.y = x.base.y - (1 - k) * x.size * 0.5; if (x.hurt > 0 && (x.hurt -= dt) <= 0) x.leaving = 0; }
     else if (x.taken) x.g.position.y = x.base.y + x.leaving * 2.4;
     x.g.rotation.set(0, facing + (calm() || x.item.penalty ? 0 : x.taken ? x.leaving * 18 : Math.sin(x.age * 2.2) * 0.62), 0); if (x.mixer && !calm()) x.mixer.update(dt);
+    if (mouse && x.item.id === 'rat') mouse.step(calm() ? 0 : dt, [x.g], x.hurt > 0 || x.leaving >= 0);
   }
   function update(dt, angle, frozen) {
     clock += dt; yaw = angle; trauma = Math.max(0, trauma - dt * 1.8);
@@ -304,14 +327,15 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
       // Walking away from a crate keeps its tap area at the minimum finger size.
       if (free) { const r = grow(x.size, Math.max(1, x.g.position.distanceTo(camera.position))); for (const a of x.areas) if (a.userData.part === 'box' && r > x.k) a.scale.set(r, r, 1); }
       // Switches a little later coming back, so a crate at the edge does not flicker between the two.
-      const away = !x.item && x.g.position.distanceTo(camera.position) > cfg.quality.far - (x.far.visible ? 0.4 : 0); x.far.visible = away; x.near.visible = !away;
+      const away = x.far !== x.near && x.g.position.distanceTo(camera.position) > cfg.quality.far - (x.far.visible ? 0.4 : 0); x.far.visible = away; x.near.visible = !away;
       const bob = calm() || x.target.claimed ? 0 : Math.sin(x.age * 2.6 + id) * 0.05;
-      x.g.position.copy(x.base); x.g.position.y += bob - (1 - k) * x.size * 0.5; if (x.dot) x.g.quaternion.copy(camera.quaternion); else x.g.rotation.set(0.05, -x.target.yaw * RAD + x.spin * (impact ? 0.69 : 1), calm() ? 0 : Math.sin(x.age * 1.7 + id) * 0.157); if (x.item) turnItem(x, dt, k); else if (x.dot) x.g.position.copy(x.base); else if (impact && x.target.kind === 'gold') x.g.rotation.set(-0.052, -x.target.yaw * RAD - 0.382 + (calm() ? 0 : 0.061 * Math.sin(x.age * 1.33)), 0.181 + (calm() ? 0 : 0.029 * Math.sin(x.age * 2.1))); x.g.scale.setScalar(Math.max(0.001, k * x.size));
+      x.g.position.copy(x.base); x.g.position.y += bob - (1 - k) * x.size * 0.5; if (x.dot) x.g.quaternion.copy(camera.quaternion); else x.g.rotation.set(0.05, -x.target.yaw * RAD + x.spin * (impact ? 0.69 : 1), calm() ? 0 : Math.sin(x.age * 1.7 + id) * 0.157); if (x.dancer) groove(x, frozen ? 0 : dt); else if (x.item) turnItem(x, dt, k); else if (x.dot) { x.g.position.copy(x.base); if (dots && !calm()) dots.fidget(x.near, x.age, id); } else if (impact && x.target.kind === 'gold') x.g.rotation.set(-0.052, -x.target.yaw * RAD - 0.382 + (calm() ? 0 : 0.061 * Math.sin(x.age * 1.33)), 0.181 + (calm() ? 0 : 0.029 * Math.sin(x.age * 2.1))); x.g.scale.setScalar(Math.max(0.001, k * x.size));
       // Crates between the camera and the cat would hide both the cat and the aim.
       if (third) { sight.copy(x.g.position).sub(camera.position); const deep = sight.dot(forwardOf(camera)); x.g.visible = deep > back * 0.8 || sight.length() > back + 1; } else x.g.visible = true;
-      if (impact) { if (!x.item && !x.dot) impact.watch(x); if (x.shadow) x.shadow.scale.set(x.size * k * 1.21, x.size * k * 0.96, 1); }
+      if (impact) { if (!x.item && !x.dot) impact.watch(x); if (x.shadow && x.dancer) x.shadow.scale.set(k * 1.1, k * 0.8, 1); else if (x.shadow) x.shadow.scale.set(x.size * k * 1.21, x.size * k * 0.96, 1); }
     }
     if (glow) shine(frozen ? 0 : dt); if (dots) dots.step(dt);
+    if (riders && !calm() && !frozen) riders.step(dt, [...live.values()].map(x => x.rat));
     moves.step(dt);
     // Hit-stop holds the picture only; round time and scoring keep running.
     const whole = dt, held = Math.min(hitStop, dt); hitStop -= held; dt -= held;

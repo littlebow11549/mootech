@@ -25,7 +25,7 @@ const check = (name, ok, note = '') => { results.push(ok); console.log(ok ? 'PAS
     if (document.documentElement.scrollWidth > innerWidth) bad.push('page scrolls sideways');
     for (const el of document.querySelectorAll('#stage *')) { if (!seen(el) || el.closest('.mp-track,.mp-pops')) continue; const own = [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()), r = el.getBoundingClientRect(), id = el.id || el.className || el.tagName;
       if (own) { const g = document.createRange(); g.selectNodeContents(el); for (const q of g.getClientRects()) { let box = el; while (box && getComputedStyle(box).display === 'inline') box = box.parentElement; const c = box.getBoundingClientRect(); if (q.left < c.left - 1 || q.right > c.right + 1) { bad.push('text wider than ' + id + ': ' + el.textContent.trim().slice(0, 30)); break; } } }
-      if ((el.tagName === 'BUTTON' || own) && !el.closest('.mp-panel, #menuBody, #vaultBody') && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 1 || r.bottom > s.bottom + 1)) bad.push('outside stage ' + id);
+      if ((el.tagName === 'BUTTON' || own) && !el.closest('.mp-panel, #menuBody, #vaultBody, #thumbs') && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 1 || r.bottom > s.bottom + 1)) bad.push('outside stage ' + id);
       if (el.tagName === 'BUTTON' && (r.width < 43.5 || r.height < 39.5)) bad.push(`small button ${id} ${Math.round(r.width)}x${Math.round(r.height)}`);
     }
     const sound = document.getElementById('btnSound'), head = document.querySelector('.mp-cabinet:not([hidden]) :is(.mp-marquee h1, .mp-marquee h2)'); if (['coin', 'select'].includes(MeowPalm.screen)) { if (!seen(sound)) bad.push('no sound switch'); else { const g = document.createRange(), q = sound.getBoundingClientRect(); g.selectNodeContents(head); for (const r of g.getClientRects()) if (r.right > q.left + 4 && r.bottom > q.top && r.top < q.bottom) bad.push('title under sound switch'); } }
@@ -295,6 +295,20 @@ const check = (name, ok, note = '') => { results.push(ok); console.log(ok ? 'PAS
         const ready = () => f.evaluate(() => MeowPalm.cfg.items.list.filter(i => i.ready).map(i => i.id).join()); check('one model missing: the round starts with the rest', await ready() === 'mp,score,lady', [await ready(), asked]); block = false; await f.evaluate(() => MeowPalm.view.loadStage(MeowPalm.cfg.stages[0].id)); await p.waitForTimeout(2500); check('the missing model is asked for again', await ready() === 'time,mp,score,lady', [await ready(), asked]); await c.close(); }
     },
     // Ten coins in a row open one harder round; the choice stays the player's.
+    async party() {
+      // Every dot has to be drawn and has to break where it is seen, in all three views; near and far alike.
+      const { p, f, c } = await page({ coins: 40, lang: 'en', touch: true }); await f.tap('#partyCoins'); await f.waitForFunction(() => MeowPalm.screen === 'select', null, { timeout: 60000 }); await f.evaluate(() => { MeowPalm.manual(true); MeowPalm.seed(5); document.querySelector('#start').click(); }); await f.waitForFunction(() => MeowPalm.screen === 'play', null, { timeout: 150000 });
+      for (const kind of ['first', 'head', 'third']) {
+        if (kind !== 'first') await f.evaluate(() => document.querySelector('#viewKey').click()); await f.waitForFunction(k => MeowPalm.seen === k && MeowPalm.round.freeze <= 0, kind, { timeout: 60000 }); await p.waitForTimeout(1500);
+        const got = await f.evaluate(() => {
+          const M = MeowPalm; for (let i = 0; i < 24; i++) M.step(0.1); const shown = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; }, drawn = []; M.view.scene.traverse(o => { if (o.isMesh && o.renderOrder === 5 && o.geometry.type === 'CircleGeometry') drawn.push(shown(o)); });
+          let tried = 0, hit = 0; for (let k = 0; k < 6; k++) { const t = M.round.targets.find(t => { if (t.claimed || t.kind !== 'dot') return false; const q = M.view.where(t.id); return q.front && q.x > 0.12 && q.x < 0.88 && q.y > 0.2 && q.y < 0.6 && t.dies > M.round.t + 1 && M.view.aim(q.x, q.y, 0).id === t.id; }); if (!t) { M.step(0.1); continue; } const q = M.view.where(t.id), n = M.round.combo; tried++; M.hitAt(q.x, q.y); for (let i = 0; i < 12; i++) M.step(0.05); hit += M.round.combo > n; }
+          return { dots: M.round.targets.filter(t => t.kind === 'dot').length, drawn: drawn.filter(Boolean).length, of: drawn.length, tried, hit };
+        });
+        check(`${kind}: every dot is drawn`, got.of >= 6 && got.drawn === got.of, got); check(`${kind}: a dot breaks where it is seen`, got.tried >= 3 && got.hit === got.tried, got); await p.screenshot({ path: path.join(out, `party_${kind}.png`), timeout: 120000 });
+      }
+      await c.close();
+    },
     async challenge() {
       for (const lang of ['en', 'ko', 'th', 'zh']) {
         const { p, f, c } = await page({ coins: 14, lang, touch: true, w: lang === 'en' ? 360 : 390, h: lang === 'en' ? 640 : 844 }), shot = n => p.screenshot({ path: path.join(out, `challenge_${lang}_${n}.png`) }), st = () => f.evaluate(() => { const w = MeowPalm.wallet.state; return [MeowPalm.screen, w.credit, w.streak, w.tickets].join(); });
