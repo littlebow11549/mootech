@@ -136,7 +136,7 @@ button.mp-chip { cursor: pointer; }
 .mp-card-box.is-gold { display: grid; justify-items: center; gap: 6px; border: 2px solid var(--ev-line-gold); text-align: center; font-size: 18px; } .mp-card-box.is-gold p { font-size: 14px; color: var(--ev-color-muted); }
 .mp-list { display: grid; gap: 10px; }
 .mp-row { width: 100%; min-height: 76px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--ev-line-card); border-radius: 16px; background: var(--ev-fill-card); text-align: left; }
-.mp-row.is-link { cursor: pointer; } .mp-row.is-link::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 3px; border: solid var(--ev-line-gold); border-width: 2px 2px 0 0; rotate: 45deg; }
+.mp-row.is-link { cursor: pointer; } .mp-rowarrow { flex: none; width: 24px; height: 24px; margin-inline: -4px -2px; rotate: -90deg; }
 .mp-row .mp-pic { flex: none; width: 78px; height: 58px; border: 1px solid var(--ev-line-gold) ; border-radius: 9px; }
 .mp-info { flex: 1; min-width: 0; } .mp-info b, .mp-info small { display: block; line-height: 1.4; overflow-wrap: anywhere; } .mp-info b { font-size: 18px; } .mp-info small { font-size: 14px; color: var(--ev-color-muted); font-variant-numeric: tabular-nums; }
 .mp-row em { font-size: 28px; font-variant-numeric: tabular-nums; }
@@ -502,7 +502,8 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 :root .mp-modes.is-one button[data-mode] { font-size: 16px; }
 .mp-modetag { position: absolute; z-index: 2; left: 50%; top: calc(76px + env(safe-area-inset-top, 0px)); translate: -50% 0; padding: 5px 24px 7px; border: 2px solid var(--ev-color-gold); border-radius: 8px; background: var(--ev-color-navy-deep); color: #ffe27a; font: italic 900 17px/1.35 var(--ev-font-display); white-space: nowrap; text-shadow: 0 1px 2px #000; }
 .mp-resulthead .mp-modetag { position: static; translate: none; display: inline-block; margin-top: 4px; font-size: 13px; } .mp-resulthead .mp-modetag[hidden] { display: none; }
-.mp-info mark { margin-left: 6px; padding: 0 6px; border-radius: 5px; background: var(--ev-fill-red); color: var(--ev-color-gold); font-weight: 900; }
+.mp-info small:has(mark) { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 0; } .mp-info small:has(mark) > span { flex: 0 0 100%; }
+.mp-info mark { padding: 1px 7px; border-radius: 5px; background: var(--ev-fill-blue); box-shadow: inset 0 0 0 1px #9cc8ff99, inset 0 1px #d5e8ff80; color: #fff; font-weight: 900; text-shadow: 0 1px 1px #06205c; white-space: nowrap; }
 .mp-unlocked { position: absolute; z-index: 5; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding-bottom: 12%; text-align: center; background: radial-gradient(ellipse at 50% 42%, #0a1c48c9 20%, #050d22ee 80%); }
 .mp-unlocked b { padding: 0 .15em; font: italic 900 42px/1.15 var(--ev-font-display); color: transparent; background: var(--ev-fill-sun) text; filter: var(--ev-gold-rim); animation: mp-unlock .5s ease-out; } .mp-unlocked span { font-size: 19px; line-height: 1.45; white-space: pre-line; }
 @keyframes mp-unlock { from { transform: scale(2.1); opacity: 0; } 60% { transform: scale(.93); opacity: 1; } }
@@ -573,7 +574,7 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
   min-width: 72px; min-height: 44px; height: 44px; padding-inline: 12px; border: 1px solid transparent;
   color: var(--ev-color-panel-ink); font-size: 14px; font-weight: 800; text-shadow: none;
 }
-[data-look=records] .mp-field { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+[data-look=records] .mp-field { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 [data-look=records] .mp-field > span { display: block; margin: 0; font-size: 12px; color: var(--ev-color-muted); font-weight: 700; line-height: 1.3; }
 [data-look=records] .mp-dates { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; align-items: start; }
 [data-look=records] .mp-filters :is(input,select) {
@@ -585,7 +586,6 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 [data-look=records] .mp-filters input[type=date]::-webkit-date-and-time-value { min-width: 0; text-align: left; }
 [data-look=records] .mp-filters input::-webkit-calendar-picker-indicator { padding: 0; margin: 0; flex-shrink: 0; }
 [data-look=records] .mp-row { border: 1px solid transparent; padding: 10px 10px; }
-[data-look=records] .mp-row.is-link[data-art=records-row]::after { visibility: visible !important; }
 [data-look=records] .mp-row.is-link:active { filter: brightness(1.15); }
 [data-look=records] .mp-row .mp-pic { border: 1px solid var(--ev-line-gold); border-radius: 5px; }
 [data-look=records] .mp-page h3 { margin: 4px 0 9px; }
@@ -603,7 +603,6 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
   [data-look=records] .mp-info small, [data-look=records] .mp-points small { font-size: 12px; }
   [data-look=records] .mp-won { width: 11%; min-width: 34px; }
   [data-look=records] .mp-won .mp-emblem { width: 34px; height: 34px; }
-  [data-look=records] .mp-row.is-link::after { width: 7px; height: 7px; margin-right: 1px; }
 }
 
 /* SRC052 R2 — one uninterrupted cabinet face, not a banner + independent panel + detached deck.
@@ -691,7 +690,8 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 @keyframes mp-guard-in { 0% { scale: 2.4; } 40% { scale: 1.25 .8; } 62% { scale: .86 1.2; } 82% { scale: 1.08 .95; } 100% { scale: 1; } }
 @keyframes mp-guard-out { 0% { scale: 1; opacity: 1; filter: brightness(2.4); } 45% { scale: 1.7; opacity: .9; } 100% { scale: 1; } }
 .mp-pop.is-guard { left: 50%; top: 40%; color: #ffe98a; font-size: 26px; } .is-calm .mp-guards i { animation: none; }
-.mp-ten, .mp-party { touch-action: none; cursor: grab; } .mp-machine .is-held { z-index: 3; cursor: grabbing; animation: none !important; filter: drop-shadow(0 8px 8px #000a); }
+.mp-ten, .mp-party { touch-action: none; cursor: grab; } /* The slot swells under the mouse; what can be dropped in it stays in front. */
+.mp-machine > :is(.mp-coin, .mp-ten, .mp-party) { z-index: 2 !important; } .mp-machine > :is(.mp-times, .mp-coindrop) { z-index: 3; } .mp-machine > .is-held { z-index: 4 !important; cursor: grabbing; animation: none !important; filter: drop-shadow(0 8px 8px #000a); }
 /* The keys and the top of the HUD share one place: the keys have it during the countdown, the ladder and the challenge tag from the first beat. */
 #gate .mp-gatekeys { top: calc(min(17.8cqw, 10dvh) + 8px + env(safe-area-inset-top, 0px)); }
 @media (min-height: 630.1px) { body:has(#gate[data-mode=ready]:not([hidden]) #gateKeys:not([hidden])) #hud :is(.mp-ladder, .mp-modebadge) { visibility: hidden; } }
@@ -709,3 +709,5 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 @media (max-width: 350px) { .mp-fold summary { gap: 9px; padding: 0 12px 0 8px; } .mp-fold summary .mp-itempic { width: 44px; height: 44px; } .mp-fold summary small { font-size: 13px; } }
 /* Only the emblem at the left end of the challenge badge. */
 .mp-fold[data-fold=challenge] summary .mp-itempic { height: calc(50px * .947); background-position: 0 0 !important; background-size: 252.6% auto !important; clip-path: polygon(0 0, 78% 8%, 99% 9%, 99% 52%, 91% 76%, 71% 87%, 52% 100%, 0 100%) !important; }
+/* The stage list opens with the same gold arrow; the browser's own is off. */
+.mp-filters select { appearance: none; -webkit-appearance: none; padding-right: 34px !important; text-overflow: ellipsis; } .mp-field > .mp-listarrow { position: absolute; right: 7px; bottom: 11px; width: 24px; height: 24px; pointer-events: none; }
