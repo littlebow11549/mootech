@@ -2,7 +2,7 @@
 (() => {
   const base = "assets/sounds/cms_system_";
   const files = {
-    on: "SFX052_psw-power-on", off: "SFX053_psw-power-off", loading: "SFX046_psw-loading-loop", open: "SFX042_psw-dialog-open", failed: "SFX054_psw-connect-failed"
+    on: "SFX052_psw-power-on", off: "SFX053_psw-power-off", loading: "SFX055_psw-loading-loop", open: "SFX042_psw-dialog-open", failed: "SFX054_psw-connect-failed"
   };
   const gain = { on: .9, off: .9, loading: .3, open: .85, failed: .9 };
   let ctx = null, master = null; const buffers = {};

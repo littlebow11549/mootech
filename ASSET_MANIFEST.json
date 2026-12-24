@@ -25923,14 +25923,14 @@
     },
     {
       "category": "sounds",
-      "id": "SFX046",
+      "id": "SFX055",
       "usage": "runtime",
-      "purpose": "青藍電源開關原型：更新中 loading 循環音（使用者提供 counting-518133.mp3，取 0.12 秒起 2.3 秒、+20dB）",
+      "purpose": "青藍電源開關原型：更新中 loading 循環音（使用者提供 counting-518133.mp3，取 0.12 秒起 2.3 秒、+20dB）；原檔主音 7.4 kHz 過尖，降兩個八度並濾掉高頻，節奏不變",
       "prefix": "cms_system",
-      "path": "prototypes/power-switch-ui/assets/sounds/cms_system_SFX046_psw-loading-loop.mp3",
+      "path": "prototypes/power-switch-ui/assets/sounds/cms_system_SFX055_psw-loading-loop.mp3",
       "format": "mp3",
       "bytes": 38078,
-      "sha256": "acd94cdca3c127a3364f43e2fec9855661428b95c842c9c0333ec7dcafac24cd",
+      "sha256": "3e71d53a3e5383f6ab580528cca99823e12c11a1f427856e49ce8bc382e37d47",
       "status": "delivered",
       "pathPolicy": "standard",
       "durationSeconds": 2.351
