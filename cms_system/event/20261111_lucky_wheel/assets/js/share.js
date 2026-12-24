@@ -28,7 +28,8 @@ window.EventShare = (function () {
     u.hash = '';
     u.search = '';
     var locale = I18n.getLocale();
-    u.searchParams.set('lang', locale === 'zh' ? I18n.DEFAULT_LOCALE : locale);
+    if (window.EVENT_HUB) u.searchParams.set('from', 'game-center');
+    u.searchParams.set('lang', locale === 'zh' && !window.EVENT_HUB ? I18n.DEFAULT_LOCALE : locale);
     if (cfg.activeSkin && cfg.activeSkin !== cfg.skin && cfg.activeSkin !== 'survival') u.searchParams.set('skin', cfg.activeSkin);
     return u.toString();
   }

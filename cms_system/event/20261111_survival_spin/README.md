@@ -1,4 +1,4 @@
-# Survival Spin — 生存輪盤
+# Survival Spin — 生存轉盤
 
 素材分類、編號、用途與尺寸請以 [素材製作清單](docs/ASSETS.md) 為準；分類規範與新活動建立方式見 [統一範本](../_template/README.md)。
 
@@ -12,7 +12,7 @@
 |---|---|
 | `index.html` | 遊戲與專屬 OG / Twitter 分享 metadata |
 | `assets/js/` | 設定、轉盤、語系、分享、音效與資料介面 |
-| `assets/css/event.css`、`assets/css/skin.css` | 沿用的共用版型與生存輪盤色票 |
+| `assets/css/event.css`、`assets/css/skin.css` | 沿用的共用版型與生存轉盤色票 |
 | `docs/DESIGN_TASKS.md`、`docs/GPT_ASSET_BRIEF.md` | 美術需求與製作規格 |
 | `docs/DELIVERY_CHECKLIST.md` | 提交紀錄；人工審核與素材可用性仍須分別確認 |
 
@@ -30,7 +30,7 @@
 
 ## 主題進站畫面（20261118-loading1）
 
-生存輪盤：墨綠機械虹膜閘門、桃紅掃描光、分段式進度、等寬百分比。
+生存轉盤：墨綠機械虹膜閘門、桃紅掃描光、分段式進度、等寬百分比。
 
 | 素材 | 尺寸 | 用途 |
 |---|---|---|

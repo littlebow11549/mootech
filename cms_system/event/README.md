@@ -5,7 +5,7 @@
 | 活動 | 入口 | 素材編號／用途／規格 |
 |---|---|---|
 | Lucky Wheel 幸運轉盤 | [20261111_lucky_wheel](20261111_lucky_wheel/index.html) | [素材清單](20261111_lucky_wheel/docs/ASSETS.md) |
-| Survival Spin 生存輪盤 | [20261111_survival_spin](20261111_survival_spin/index.html) | [素材清單](20261111_survival_spin/docs/ASSETS.md) |
+| Survival Spin 生存轉盤 | [20261111_survival_spin](20261111_survival_spin/index.html) | [素材清單](20261111_survival_spin/docs/ASSETS.md) |
 | Cosmic Magic Card Pack 宇宙卡包 | [20261118_card_pack](20261118_card_pack/index.html) | [素材清單](20261118_card_pack/docs/ASSETS.md) |
 | Desert Treasure Blind Box 沙漠寶箱 | [20261118_blind_box](20261118_blind_box/index.html) | [素材清單](20261118_blind_box/docs/ASSETS.md) |
 | Sweet Kingdom Drop 彩虹慶典 | [20261202_sweet_kingdom](20261202_sweet_kingdom/index.html) | [素材清單](20261202_sweet_kingdom/docs/ASSETS.md) |
@@ -20,7 +20,7 @@
 
 - 幸運轉盤的首次載入海報、待機、轉動、揭曉、未中獎共五個角色圖槽使用素面背心。四段動畫及原稿已同步，轉動時可從 Skip 按鈕旁核對胸口。[角色素材](20261111_lucky_wheel/assets/images/mascot/)
 - 宇宙卡包的兩份角色設定圖已同步修正。[角色設定圖](20261118_card_pack/source/images/card_pack_SRC001_character/)
-- 生存輪盤、沙漠寶箱、彩虹慶典、聖誕星願各自使用守衛、精靈、糖果角色與聖誕女孩。共用引擎依各活動設定載入主持人或包材。
+- 生存轉盤、沙漠寶箱、彩虹慶典、聖誕星願各自使用守衛、精靈、糖果角色與聖誕女孩。共用引擎依各活動設定載入主持人或包材。
 
 ## 統一資料夾結構
 

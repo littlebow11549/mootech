@@ -4,9 +4,16 @@
   // 由遊戲中心開啟（?from=game-center）：繁中沿用既有 zh 文案，且不顯示 CMS 商城入口。
   var search = (window.location && window.location.search) || '';
   var fromHub = /[?&]from=game-center(&|$)/.test(search);
+  var storage = false;
+  try { localStorage.setItem('event-storage-test', '1'); localStorage.removeItem('event-storage-test'); storage = true; }
+  catch (e) { /* private windows and full disks */ }
+  var asked = /[?&]lang=(zh|en|ko|th|ja)\b/.exec(search);
+  // Set only for pages opened from the game centre: they follow its language and keep a save of their own.
+  window.EVENT_HUB = fromHub ? { lang: asked ? asked[1] : null, saveSuffix: '_hub' } : null;
+  window.EVENT_STORAGE = storage;
   if (fromHub) {
     try {
-      if (/[?&]lang=zh(&|$)/.test(search)) sessionStorage.setItem('event-zh-preview', '1');
+      if (asked && asked[1] === 'zh') sessionStorage.setItem('event-zh-preview', '1');
       else sessionStorage.removeItem('event-zh-preview');
     } catch (e) { /* 無法儲存時使用預設語系 */ }
   }
@@ -104,4 +111,32 @@
     });
     label();
   }, {once:true});
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // The turn-your-phone notice covers the page, so nothing under it may be reached from a keyboard.
+    var rotate = document.querySelector('.ev-rotate');
+    var sideways = matchMedia('(orientation: landscape) and (max-height: 540px) and (pointer: coarse)');
+    function guard() {
+      if (!rotate) return;
+      Array.prototype.forEach.call(document.body.children, function (el) {
+        if (el === rotate || el.contains(rotate) || /^(SCRIPT|STYLE|LINK)$/.test(el.tagName)) return;
+        if (sideways.matches && !el.inert) { el.inert = true; el.dataset.rotateInert = ''; }
+        else if (!sideways.matches && 'rotateInert' in el.dataset) { el.inert = false; delete el.dataset.rotateInert; }
+      });
+    }
+    if (sideways.addEventListener) sideways.addEventListener('change', guard);
+    guard();
+
+    // Without motion the winners line shows one entry at a time.
+    var items = document.getElementById('tickerItems');
+    var still = matchMedia('(prefers-reduced-motion: reduce)');
+    var turn = 0;
+    function step() {
+      if (!items || !still.matches || !items.children.length) return;
+      var half = Math.ceil(items.children.length / 2);
+      Array.prototype.forEach.call(items.children, function (el, i) { el.classList.toggle('is-current', i === turn % half); });
+      turn++;
+    }
+    if (items) { setInterval(step, 4000); setTimeout(step, 0); document.addEventListener('ev:locale', function () { setTimeout(step, 0); }); }
+  }, { once: true });
 })();

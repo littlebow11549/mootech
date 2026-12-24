@@ -11,8 +11,13 @@
   var prizes = invalid ? [] : content.prizes;
   var n = prizes.length;
   var seg = n ? 360 / n : 0;
-  var PLAYER_KEY = 'event_20261111_lucky_wheel_player';
-  var LABELS_KEY = 'event_20261111_lucky_wheel_labels';
+  var HUB = window.EVENT_HUB;
+  var SAVE = 'event_' + cfg.eventId;
+  var PLAYER_KEY = SAVE + '_player' + (HUB ? HUB.saveSuffix : '');
+  // Saves from before the two wheels, and the game centre, kept their own.
+  var OLD_PLAYER_KEYS = [SAVE + '_player', 'event_20261111_lucky_wheel_player'];
+  var LABELS_KEY = SAVE + '_labels';
+  var QUICK_KEY = SAVE + '_quick';
 
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage');
@@ -35,7 +40,12 @@
   var autoResults = null;
   var autoRemaining = 0;
   var autoTotal = 0;
+  var autoBatch = 0;
   var autoFast = false;
+  var autoStopping = false;
+  var celebrating = false;
+  var quick = false;
+  try { quick = localStorage.getItem(QUICK_KEY) === 'on'; } catch (e) { /* off by default */ }
   var spinFinish = null;
   var resultFinish = null;
   var spinTimer = null;
@@ -82,38 +92,38 @@
 
   function autoCount() { return Math.min(10, Math.max(0, Math.trunc(player.chances))); }
 
-  // 次數歸零且活動允許重來時，自動抽按鈕改為「再玩一輪」
-  function canRestart() { return !!(cfg.restartSpins && n && player.chances <= 0 && !spinning && !resultPending && modal.hidden); }
-
-  function restartRound() {
-    if (!canRestart()) return;
-    player.chances = cfg.restartSpins;
-    savePlayer();
-    renderChances();
-    renderAutoControls();
-    showToast(t('toast.reset', { n: player.chances }));
-  }
-
   function renderAutoControls() {
     btnSpin.classList.toggle('is-disabled', resultPending || player.chances <= 0 || !n);
-    $('btnAutoSpin').disabled = spinning || resultPending || !modal.hidden || (player.chances <= 0 && !canRestart()) || !n;
-    $('btnAutoSpin').textContent = canRestart() ? t('round.again', { n: cfg.restartSpins }) : autoResults && spinning
-      ? t('auto.progress', { n: autoResults.length + 1, total: autoTotal }) : t('auto.start', { n: autoCount() });
+    var auto = $('btnAutoSpin');
+    var running = !!autoResults && spinning && !celebrating;
+    auto.disabled = running ? autoFast || autoStopping || autoRemaining < 2 : spinning || resultPending || !modal.hidden || player.chances <= 0 || !n;
+    auto.textContent = running
+      ? (autoStopping ? t('auto.stopping') : t('auto.stop', { n: autoResults.length + 1, total: autoTotal }))
+      : HUB && n && player.chances <= 0 ? t('hub.tomorrow') : t('auto.start', { n: autoCount() });
     $('btnSkipSpin').hidden = false;
-    $('btnSkipSpin').disabled = !spinning;
+    $('btnSkipSpin').disabled = !spinning || celebrating;
+    $('btnQuick').setAttribute('aria-pressed', String(quick));
+  }
+
+  function stopAuto() {
+    autoStopping = true;
+    autoRemaining = Math.min(autoRemaining, 1);
+    renderAutoControls();
   }
 
   function autoSpin() {
     if (spinning || resultPending || !modal.hidden || player.chances <= 0 || !n) return;
     autoResults = [];
+    autoBatch = Date.now();
     autoTotal = autoCount();
     autoRemaining = autoTotal;
     autoFast = false;
+    autoStopping = false;
     spin(true);
   }
 
   function skipSpin() {
-    if (!spinning) return;
+    if (!spinning || celebrating) return;
     Sound.stopSpin();
     if (autoResults) autoFast = true;
     if (spinFinish) spinFinish();
@@ -127,12 +137,18 @@
   }
 
   // 後台改過內容（updatedAt 變了）就重發次數，避免沿用舊獎項的紀錄。
-  function loadPlayer() {
+  function readPlayer(key) {
     try {
-      var s = JSON.parse(localStorage.getItem(PLAYER_KEY));
+      var s = JSON.parse(localStorage.getItem(key));
       if (s && s.version === content.updatedAt && typeof s.chances === 'number' && Array.isArray(s.records)) return s;
     } catch (e) { /* localStorage 不可用時退回記憶體狀態 */ }
-    return freshPlayer();
+    return null;
+  }
+
+  function loadPlayer() {
+    var own = readPlayer(PLAYER_KEY);
+    for (var i = 0; !own && i < OLD_PLAYER_KEYS.length; i++) own = readPlayer(OLD_PLAYER_KEYS[i]);
+    return own || freshPlayer();
   }
 
   function freshPlayer() {
@@ -246,17 +262,79 @@
     $('tickerItems').innerHTML = html + html;
   }
 
+  function prizeOf(record) {
+    return prizes.find(function (p) { return record.id ? p.id === record.id : p.name.en === record.name.en; }) || { name: record.name };
+  }
+
+  // 同一次連抽的紀錄合併成一組
+  function recordGroups() {
+    var groups = [];
+    player.records.forEach(function (r) {
+      var last = groups[groups.length - 1];
+      if (r.batch && last && last.batch === r.batch) last.items.push(r);
+      else groups.push({ batch: r.batch, items: [r] });
+    });
+    return groups;
+  }
+
+  function tally(list) {
+    var rows = [];
+    list.forEach(function (prize) {
+      var row = rows.find(function (x) { return x.prize === prize || x.prize.name.en === prize.name.en; });
+      if (row) row.count++;
+      else rows.push({ prize: prize, count: 1 });
+    });
+    return rows.sort(function (a, b) { return (a.prize.isLose ? 1 : 0) - (b.prize.isLose ? 1 : 0) || a.prize.weight - b.prize.weight; });
+  }
+
   function renderRecords() {
     var list = $('recordList');
     var fragment = document.createDocumentFragment();
     $('recordEmpty').hidden = player.records.length > 0;
-    recordPager.slice(player.records).forEach(function (r) {
+    recordPager.slice(recordGroups()).forEach(function (group) {
       var li = document.createElement('li');
-      li.className = 'ev-record';
-      li.innerHTML = '<span>' + esc(pick(r.name)) + '</span><time>' + esc(r.time) + '</time>';
+      var first = group.items[0];
+      var time = '<time>' + esc(first.time) + '</time>';
+      if (group.items.length > 1) {
+        li.className = 'ev-record ev-record--batch';
+        li.innerHTML = '<span>' + esc(t('records.batch', { n: group.items.length })) + '</span>' + time +
+          '<span class="ev-record-icons">' + tally(group.items.map(prizeOf)).map(function (row) {
+            return '<span' + (row.prize.isLose ? ' class="is-back"' : '') + '>' + (row.prize.icon ? '<img src="' + esc(row.prize.icon) + '" alt="' + esc(pick(row.prize.name)) + '" />' : esc(pick(row.prize.name))) + '×' + row.count + '</span>';
+          }).join('') + '</span>';
+      } else {
+        var prize = prizeOf(first);
+        li.className = 'ev-record' + (prize.isLose ? ' is-back' : '');
+        li.innerHTML = '<span>' + esc(pick(prize.name)) + (prize.isLose ? '<small>' + esc(t('records.back')) + '</small>' : '') + '</span>' + time;
+      }
       fragment.appendChild(li);
     });
     list.replaceChildren($('recordEmpty'), fragment);
+    renderCollection();
+  }
+
+  // 各獎品累計：只在遊戲中心版顯示
+  function renderCollection() {
+    var box = $('collection');
+    box.hidden = !HUB || !n;
+    if (box.hidden) return;
+    var kinds = prizes.filter(function (p) { return !p.isLose; }).sort(function (a, b) { return a.weight - b.weight; });
+    var counts = kinds.map(function (p) { return player.records.filter(function (r) { return prizeOf(r) === p; }).length; });
+    $('collectionTitle').textContent = t('collection.title', { n: counts.filter(Boolean).length, total: kinds.length });
+    $('collectionList').innerHTML = kinds.map(function (p, i) {
+      return '<li' + (counts[i] ? '' : ' class="is-missing"') + '><img src="' + esc(p.icon) + '" alt="" /><b>' + counts[i] + '</b><span>' + esc(pick(p.label || p.name)) + '</span></li>';
+    }).join('');
+  }
+
+  // 生存轉盤的樓層：每轉 cfg.floorSize 次過一層
+  function renderFloors() {
+    var box = $('floors');
+    box.hidden = !HUB || !cfg.floorSize || !n;
+    if (box.hidden) return;
+    var passed = player.passed || 0;
+    var step = passed % cfg.floorSize;
+    var pips = '';
+    for (var i = 0; i < cfg.floorSize; i++) pips += '<i' + (i < step ? ' class="is-on"' : '') + '></i>';
+    box.innerHTML = '<b>' + esc(t('floor.label', { f: Math.floor(passed / cfg.floorSize) + 1 })) + '</b><span aria-hidden="true">' + pips + '</span><em>' + step + '/' + cfg.floorSize + '</em>';
   }
 
   function renderChances() {
@@ -376,17 +454,26 @@
     return n - 1;
   }
 
-  function showToast(text) {
+  function showToast(text, ms) {
     toast.textContent = text;
     toast.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.hidden = true; }, 2200);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, ms || 2200);
   }
 
   function now() {
     var d = new Date();
     var p = function (x) { return String(x).padStart(2, '0'); };
     return d.getFullYear() + '/' + p(d.getMonth() + 1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function reveal(prize) {
+    celebrating = true;
+    renderAutoControls();
+    return window.EventCelebrate.play({
+      tier: prize.tier, icon: prize.icon, title: t('cel.' + prize.tier), name: pick(prize.name), tone: prize.color,
+      host: cfg.mascot.result, coin: (prizes.find(function (p) { return p.id === 'coins'; }) || {}).icon, sound: Sound.isEnabled()
+    }).then(function () { celebrating = false; });
   }
 
   function pressFeedback() {
@@ -403,13 +490,16 @@
   function spin(fromAuto) {
     if (spinning || resultPending || !modal.hidden || (autoResults && fromAuto !== true)) return;
     if (!n) { showToast(t('toast.noPrizes')); return; }
-    if (player.chances <= 0) { showToast(t('toast.noChances')); return; }
+    // 另一個分頁可能剛抽過，先讀最新存檔
+    player = readPlayer(PLAYER_KEY) || player;
+    if (player.chances <= 0) { renderChances(); showToast(t(HUB ? 'hub.empty' : 'toast.noChances')); return; }
+    if (HUB && window.EventCelebrate) window.EventCelebrate.prime();
 
     prepareResultArt('high');
     if (!autoFast) pressFeedback();
     var idx = pickIndex();
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var duration = autoFast ? 0 : reduced ? 600 : cfg.spinDurationMs;
+    var duration = autoFast ? 0 : reduced ? 600 : quick ? cfg.quickSpinMs : cfg.spinDurationMs;
 
     // 落點留 15% 邊界避免停在分隔線上；以「目前角度取模後」補齊，連續抽獎才不會偏移。
     var jitter = (Math.random() - 0.5) * seg * 0.7;
@@ -418,9 +508,22 @@
     rotation += cfg.minFullTurns * 360 + (target - current + 360) % 360;
 
     spinning = true;
+    // 結果在按下時就寫入存檔，中途重新整理不會白扣；畫面等揭曉才更新
+    var prize = prizes[idx];
+    var floor = 0;
     player.chances -= 1;
+    $('chances').textContent = player.chances;
+    if (prize.isLose) player.chances += 1;
+    if (HUB && cfg.floorSize) {
+      player.passed = (player.passed || 0) + 1;
+      if (player.passed % cfg.floorSize === 0) { floor = player.passed / cfg.floorSize; player.chances += 1; }
+    }
+    var record = { name: prize.name, time: now() };
+    if (prize.id) record.id = prize.id;
+    if (autoResults) record.batch = autoBatch;
+    player.records.push(record);
     savePlayer();
-    renderChances();
+    renderAutoControls();
     btnSpin.setAttribute('aria-busy', 'true');
     if (!autoFast) { setStage('spinning'); setMascot('spinning'); }
     if (!autoFast) Sound.drumroll(duration);
@@ -433,36 +536,37 @@
       if (!spinFinish) return;
       spinFinish = null;
       clearTimeout(spinTimer);
-      disc.style.transitionDuration = '0ms';
+      // 進行中的 transition 不會因為改時長而停下，要先拿掉再落位
+      disc.style.transition = 'none';
       disc.style.transform = 'rotate(' + rotation + 'deg)';
-      var prize = prizes[idx];
-      if (!autoFast) { setStage('result'); setMascot(prize.isLose ? 'lose' : 'result'); }
-      if (!autoFast) Sound.finale(prize.isLose);
-      if (prize.isLose) player.chances += 1;
-      player.records.push({ name: prize.name, time: now() });
-      savePlayer();
+      void disc.offsetWidth;
+      disc.style.transition = '';
+      if (!autoFast) { setStage('result'); setMascot('result'); Sound.finale(false); renderRecords(); }
       renderChances();
-      if (!autoFast) renderRecords();
+      renderFloors();
+      if (floor) showToast(t('floor.done', { f: floor }));
       resultFinish = function () {
         if (!resultFinish) return;
         resultFinish = null;
         clearTimeout(resultTimer);
-        spinning = false;
-        btnSpin.removeAttribute('aria-busy');
-        if (autoResults) {
-          autoResults.push(prize);
-          autoRemaining -= 1;
-          if (autoRemaining > 0 && player.chances > 0) {
-            spin(true);
-            return;
-          }
+        if (autoResults) { autoResults.push(prize); autoRemaining -= 1; }
+        var more = !!autoResults && autoRemaining > 0 && player.chances > 0;
+        var big = prize;
+        if (autoFast) big = !more && tally(autoResults)[0].prize;
+        if (HUB && big && big.tier > 1 && window.EventCelebrate) reveal(big).then(settle);
+        else settle();
+        function settle() {
+          spinning = false;
+          btnSpin.removeAttribute('aria-busy');
+          if (more && autoRemaining > 0) { spin(true); if (spinning) return; }
+          autoRemaining = 0;
+          if (autoFast) { renderRecords(); setStage('result'); setMascot('result'); }
+          openModal(prize);
+          renderAutoControls();
         }
-        if (autoFast) { renderRecords(); setStage('result'); setMascot(prize.isLose ? 'lose' : 'result'); }
-        openModal(prize);
-        renderAutoControls();
       };
       if (autoFast) resultFinish();
-      else resultTimer = setTimeout(resultFinish, autoResults ? 180 : cfg.resultHoldMs);
+      else resultTimer = setTimeout(resultFinish, autoResults ? 180 : quick ? 250 : cfg.resultHoldMs);
     };
     spinTimer = setTimeout(spinFinish, duration ? duration + 50 : 0);
   }
@@ -476,9 +580,10 @@
       $('resultTitle').textContent = t('auto.results', { n: autoResults.length });
       $('btnClose').textContent = t('modal.claim');
       summary.replaceChildren();
-      autoResults.forEach(function (prize) {
+      tally(autoResults).forEach(function (row) {
         var li = document.createElement('li');
-        li.textContent = pick(prize.name);
+        li.className = row.prize.tier > 1 ? 'is-big' : '';
+        li.innerHTML = (row.prize.icon ? '<img src="' + esc(row.prize.icon) + '" alt="" />' : '') + '<b>×' + row.count + '</b><span>' + esc(pick(row.prize.label || row.prize.name)) + '</span>';
         summary.appendChild(li);
       });
       return;
@@ -503,7 +608,7 @@
     btnSpin.removeAttribute('aria-busy');
     modal.hidden = false;
     renderAutoControls();
-    Sound.reward(autoResults ? !autoResults.some(function (result) { return !result.isLose; }) : prize.isLose);
+    if (!(HUB && !autoResults && prize.tier > 1)) Sound.reward(false);
     $('btnClose').focus();
   }
 
@@ -527,14 +632,14 @@
   }
 
   function renderLocale() {
-    var skin = cfg.skins[cfg.activeSkin];
-    if (skin && skin.strings && skin.strings['title.alt']) document.title = t('title.alt');
+    document.title = t('title.alt');
     applyImages();
     if (n) renderWheelLabels();
     renderContent();
     renderTicker();
     renderRecords();
     renderSound();
+    renderFloors();
     renderAutoControls();
     renderModal();
     renderLabelToggle();
@@ -588,8 +693,20 @@
     if (!motionPreference.matches) startHoverMotion();
   });
   btnSpin.addEventListener('click', spin);
-  $('btnAutoSpin').addEventListener('click', function () { if (canRestart()) restartRound(); else autoSpin(); });
+  $('btnAutoSpin').addEventListener('click', function () { if (autoResults && spinning) stopAuto(); else autoSpin(); });
   $('btnSkipSpin').addEventListener('click', skipSpin);
+  $('btnQuick').addEventListener('click', function () {
+    quick = !quick;
+    try { localStorage.setItem(QUICK_KEY, quick ? 'on' : 'off'); } catch (e) { /* 只在本次頁面生效 */ }
+    renderAutoControls();
+  });
+  window.addEventListener('storage', function (e) {
+    if (e.key !== PLAYER_KEY || spinning || resultPending) return;
+    player = readPlayer(PLAYER_KEY) || player;
+    renderChances();
+    renderRecords();
+    renderFloors();
+  });
   $('btnClose').addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
@@ -685,6 +802,7 @@
   document.addEventListener('ev:locale', renderLocale);
   document.addEventListener('ev:skin', function () { if (n) renderWheel(); });
   window.EventShare.init(showToast);
+  if (HUB) $('btnShare').hidden = false;
   // Only the current locale and first-screen art gate interaction.
   function runLoading() {
     var overlay = $('loading');
@@ -718,6 +836,7 @@
       else setTimeout(Sound.preloadFeedback, 500);
       // Start the first animation after the stage is usable, then warm later states serially.
       setMascot('idle');
+      if (HUB && !window.EVENT_STORAGE) showToast(t('hub.nosave'), 6000);
       loadMascot(cfg.mascot.idle[0], function () {
         if (window.requestIdleCallback) requestIdleCallback(preloadMascots, { timeout: 4000 });
         else setTimeout(preloadMascots, 1000);
@@ -755,10 +874,10 @@
   I18n.applyLocale();
   runLoading();
   if (window.EventDaily) window.EventDaily.watch({
-    key: 'survival_spin',
-    busy: function () { return spinning || resultPending || autoRemaining > 0 || !modal.hidden || document.body.classList.contains('is-loading'); },
+    key: cfg.dailyKey,
+    busy: function () { return spinning || celebrating || resultPending || autoRemaining > 0 || !modal.hidden || document.body.classList.contains('is-loading'); },
     read: function () { return player.chances; },
-    write: function (chances) { player.chances = chances; savePlayer(); renderChances(); renderAutoControls(); },
+    write: function (chances) { player = readPlayer(PLAYER_KEY) || player; player.chances = chances; savePlayer(); renderChances(); renderAutoControls(); },
     done: function (added, message) { if (added > 0) showToast(message(I18n.getLocale())); }
   });
 })();

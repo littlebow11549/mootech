@@ -62,3 +62,9 @@ body #btnBackTop::after { left:50%; top:calc(50% + var(--ev-control-size) * .04)
 .ev-shop-link svg { width:18px; height:18px; flex:none; }
 .ev-shop .ev-shop-link:focus-visible { outline:3px solid var(--ev-color-focus,var(--ev-color-gold)); outline-offset:3px; }
 .ev-shop .ev-shop-link:active { transform:translateY(2px); }
+
+/* Room under the last card, so the back-to-top button never rests on its controls. */
+body .ev-info-inner { padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px)); }
+@media (prefers-reduced-motion: reduce) {
+  #tickerItems > :not(.is-current) { display:none; }
+}

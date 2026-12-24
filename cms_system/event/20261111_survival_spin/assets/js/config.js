@@ -13,24 +13,28 @@ window.EVENT_CONFIG = {
     value: 'assets/images/mall/survival_spin_IMG035_mall-value.webp',
     vip: 'assets/images/mall/survival_spin_IMG036_mall-vip.webp'
   },
+  eventId: '20261111_survival_spin',
+  dailyKey: 'survival_spin',
+  floorSize: 10,
   spinDurationMs: 5000,
+  quickSpinMs: 1800,
   minFullTurns: 6,
   bulbCount: 24,
   idleSwapMs: 6000,
   resultHoldMs: 600,
   prizeLimits: { min: 3, max: 12 },
   mockResetSpins: 50,
-  restartSpins: 50,
 
   /* 換皮：同一個活動程式，換一套圖＋色票就是另一個活動。skin 決定預設皮，網址 ?skin=<名稱> 可臨時切換。
      每套皮只需列出跟預設（broadway）不同的圖片槽；css 是該皮的色票覆寫檔。
-     原版與生存輪盤分別在 event/ 的獨立活動資料夾維護，需求與交付清單位於各活動根目錄。 */
+     原版與生存轉盤分別在 event/ 的獨立活動資料夾維護，需求與交付清單位於各活動根目錄。 */
   skin: 'survival',
   skins: {
     survival: {
-      css: 'assets/css/skin.css?v=led-spin',
+      css: 'assets/css/skin.css?v=qa1',
       strings: {
-        'title.alt': { en: 'Survival Spin', ko: '서바이벌 스핀', th: 'สปินเอาตัวรอด', zh: '生存轉盤' }
+        'title.alt': { en: 'Survival Spin', ko: '서바이벌 스핀', th: 'สปินเอาตัวรอด', zh: '生存轉盤', ja: 'サバイバルスピン' },
+        'share.text': { en: 'Take your turn at Survival Spin. How many floors can you clear?', ko: '서바이벌 스핀에 도전하세요. 몇 층까지 갈 수 있을까요?', th: 'มาลุ้นกับสปินเอาตัวรอด คุณจะผ่านได้กี่ชั้น?', zh: '來挑戰生存轉盤，看你能通過幾層！', ja: 'サバイバルスピンに挑戦！何階まで行ける？' }
       },
       sounds: {},
       mascot: {
@@ -67,7 +71,7 @@ window.EVENT_CONFIG = {
         pointer: 'assets/images/ui/survival_spin_IMG023_pointer.webp',
         btnGo: 'assets/images/ui/survival_spin_IMG001_btn-go.webp',
         btnPrimary: 'assets/images/ui/survival_spin_IMG002_btn-primary.webp',
-        modalBg: 'assets/images/ui/survival_spin_IMG021_modal-bg.webp?v=20261118-perf1',
+        modalBg: 'assets/images/ui/survival_spin_IMG021_modal-bg.webp?v=qa1',
         periodBadge: 'assets/images/ui/survival_spin_IMG022_period-badge.webp?v=20261118-perf1',
         chancesBadge: 'assets/images/ui/survival_spin_IMG005_chances-badge.webp?v=20261118-perf1',
         cardFrame: 'assets/images/ui/survival_spin_IMG003_card-frame.webp',
