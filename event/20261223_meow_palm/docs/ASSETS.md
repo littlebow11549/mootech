@@ -327,6 +327,7 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC061_auto_hit_rebuild](../source/3d/meow_palm_SRC061_auto_hit_rebuild) | P5 自動連打道具真實 GLB／Blender／貼圖與驗證 | 11 |
 | 圖片 | [source/images/meow_palm_SRC062_party_hud_rebuild](../source/images/meow_palm_SRC062_party_hud_rebuild) | P3 派對戰鬥上下框 PNG/WebP 原稿及尺寸透明驗證 | 8 |
 | 圖片 | [source/images/meow_palm_SRC063_ladder_medals_r2](../source/images/meow_palm_SRC063_ladder_medals_r2) | 階段連擊軌、三態座與金銀銅收藏紋章 R2 核定分件 | 24 |
+| 圖片 | [source/images/meow_palm_SRC064_combo_guard](../source/images/meow_palm_SRC064_combo_guard) | 連擊豁免獨立護盾圖示、左起扣除顯示 helper 與驗證 | 12 |
 
 ## 製作／替換驗收
 

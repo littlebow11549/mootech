@@ -1,0 +1,14 @@
+{
+  "dimensions": [
+    256,
+    256
+  ],
+  "mode": "RGBA",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "png_webp_visible_pixels_identical": true,
+  "png_sha256": "6daca587ee59c737260102b605a1c6e3352f2cf7b9ab1b0f397a4a33cad4f6dc",
+  "webp_sha256": "6a70d887fca5b743642f1ed103d143b280f04f88f7944fbf0027530c6d7464f1"
+}

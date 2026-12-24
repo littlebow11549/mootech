@@ -10545,6 +10545,13 @@
       "path": "source/images/meow_palm_SRC063_ladder_medals_r2",
       "purpose": "階段連擊軌、三態座與金銀銅收藏紋章 R2 核定分件",
       "files": 24
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC064_combo_guard",
+      "purpose": "連擊豁免獨立護盾圖示、左起扣除顯示 helper 與驗證",
+      "files": 12
     }
   ],
   "cleanup": {
