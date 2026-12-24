@@ -26080,6 +26080,38 @@
       "status": "delivered",
       "pathPolicy": "standard",
       "durationSeconds": 1.045
+    },
+    {
+      "category": "videos",
+      "id": "VID011",
+      "usage": "runtime",
+      "purpose": "青藍電源開關原型：關閉動畫（即夢原片 0～2.0 秒（含 2.0 秒那格）、2 倍速、720 寬、無聲；首格＝開啟動畫末格，末格＝待機暗燈格）",
+      "prefix": "cms_system",
+      "path": "prototypes/power-switch-ui/assets/videos/cms_system_VID011_psw-power-off.mp4",
+      "format": "mp4",
+      "bytes": 176989,
+      "sha256": "bc45c813b13b75183e4708e0a645b9a711022179664a058f221db727b4a76ca8",
+      "status": "delivered",
+      "pathPolicy": "standard",
+      "durationSeconds": 1.033,
+      "width": 720,
+      "height": 1278
+    },
+    {
+      "category": "images",
+      "id": "IMG1702",
+      "usage": "runtime",
+      "purpose": "青藍電源開關原型：未開啟待機畫面（開啟動畫第一格，720×1278）",
+      "prefix": "cms_system",
+      "path": "prototypes/power-switch-ui/assets/cms_system_IMG1702_psw-off-frame.webp",
+      "format": "webp",
+      "bytes": 75572,
+      "sha256": "770945f58f8166c4f1e5ce878d46d6d83f07a5aea764cd692f5e972604ddfea8",
+      "status": "delivered",
+      "pathPolicy": "standard",
+      "width": 720,
+      "height": 1278,
+      "transparency": "不透明"
     }
   ],
   "delegates": [

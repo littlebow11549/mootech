@@ -1445,6 +1445,7 @@
 | IMG1696 | 喵來神掌模式介面需求單：門票、獎項階梯、挑戰標章的目前排版（reference） | [docs/art-requests/previews/meow-palm-modes-now.jpg](../docs/art-requests/previews/meow-palm-modes-now.jpg) | 1800×877；不透明 | 相容路徑：需求單 docs/art-requests/meow-palm-modes.md 連結此圖。 |
 | IMG1700 | 青藍電源開關原型頁底圖：941×1672 壓縮交付（prototypes/power-switch-ui）。（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1700_power-switch-plate.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1700_power-switch-plate.webp) | 941×1672；不透明 | 標準前綴編號 |
 | IMG1701 | 青藍電源開關原型頁底圖原稿 PNG（可提供即夢使用）。（source） | [prototypes/power-switch-ui/source/images/cms_system_IMG1701_power-switch-plate.png](../prototypes/power-switch-ui/source/images/cms_system_IMG1701_power-switch-plate.png) | 941×1672；不透明 | 標準前綴編號 |
+| IMG1702 | 青藍電源開關原型：未開啟待機畫面（開啟動畫第一格，720×1278）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1702_psw-off-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1702_psw-off-frame.webp) | 720×1278；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 
@@ -1521,6 +1522,7 @@
 | VID008 | 設計驗證證據：docs/event-unbox-jewel/desert-motion.mp4（reference） | [docs/event-unbox-jewel/desert-motion.mp4](../docs/event-unbox-jewel/desert-motion.mp4) | 390×844；5.542 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
 | VID009 | 青藍電源開關原型：開啟動畫（即夢原片 2.0～5.0 秒、1.5 倍速、720 寬、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID009_psw-power-on.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID009_psw-power-on.mp4) | 720×1278；2.017 秒； | 標準前綴編號 |
 | VID010 | 開啟動畫即夢原片（使用者 2026-12-24 上傳，1080×1918、60fps、5 秒）（source） | [prototypes/power-switch-ui/source/videos/cms_system_VID010_psw-power-on-jimeng-source.mp4](../prototypes/power-switch-ui/source/videos/cms_system_VID010_psw-power-on-jimeng-source.mp4) | 1080×1918；5.056 秒； | 標準前綴編號 |
+| VID011 | 青藍電源開關原型：關閉動畫（即夢原片 0～2.0 秒（含 2.0 秒那格）、2 倍速、720 寬、無聲；首格＝開啟動畫末格，末格＝待機暗燈格）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID011_psw-power-off.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID011_psw-power-off.mp4) | 720×1278；1.033 秒； | 標準前綴編號 |
 
 ## 字型
 

@@ -42,28 +42,25 @@
     if (b.id !== "power") { play("press"); return; }
     booted = false; setTimeout(() => { if (!booted && panel.hidden) play("press"); }, 0);
   }, true);
-  const video = document.querySelector("#bootVideo");
-  let leaveTimer = null;
-  function hideVideo(now) {
-    clearTimeout(leaveTimer);
-    video.classList.remove("is-playing");
-    if (now) { video.classList.remove("is-leaving"); video.pause(); return; }
-    video.classList.add("is-leaving");
-    leaveTimer = setTimeout(() => { video.classList.remove("is-leaving"); video.pause(); }, 240);
+  // Each clip only becomes visible once its first frame is on screen; the layer below already shows that same frame.
+  const onV = document.querySelector("#bootVideo"), offV = document.querySelector("#offVideo");
+  const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function firstFrame(v, cb) {
+    let fired = false; const go = () => { if (!fired) { fired = true; cb(); } };
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(go); else v.addEventListener("playing", go, { once: true });
   }
-  video.addEventListener("ended", () => hideVideo(false));
-  function playVideo() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    clearTimeout(leaveTimer); video.classList.remove("is-leaving");
-    try { video.currentTime = 0; } catch (e) {}
-    const p = video.play(); if (p && p.catch) p.catch(() => {});
-    video.classList.add("is-playing");
+  function rewind(v) { v.pause(); try { v.currentTime = 0; } catch (e) {} }
+  function run(v, under, showFirst) {
+    if (reduced()) return;
+    if (showFirst) v.classList.add("is-shown");
+    firstFrame(v, () => { v.classList.add("is-shown"); if (under !== v) { under.classList.remove("is-shown"); rewind(under); } });
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
   }
   let prev = device.dataset.state;
   new MutationObserver(() => {
     const s = device.dataset.state; if (s === prev) return;
-    if (s === "connecting") { booted = true; play("charge"); playVideo(); }
-    else if (s === "off" && prev === "on") { hideVideo(true); play("powerDown"); }
+    if (s === "connecting") { booted = true; play("charge"); rewind(onV); run(onV, offV, false); }
+    else if (s === "off" && prev === "on") { play("powerDown"); rewind(offV); run(offV, onV, true); }
     prev = s;
   }).observe(device, { attributes: true, attributeFilter: ["data-state"] });
   let vis = false, done = false;
