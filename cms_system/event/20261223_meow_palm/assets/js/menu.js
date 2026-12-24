@@ -137,8 +137,8 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
       // The party and what each stage of its combo wins.
       p.open && fold('party', 'item-dot', t('party.name'), t('brief.party', { n: p.coins }), [...text(t('rules.party', { n: p.coins })),
         list('mp-stages', p.stages.map(x => h('div', { className: 'mp-row' }, x.badge ? emblem(x.badge) : chest(), h('div', { className: 'mp-info' }, h('b', {}, t('party.reached', { n: x.combo }))), h('div', { className: 'mp-amount' }, h('b', {}, x.badge ? `${t('badge.' + x.badge)} ×${x.n}` : t('party.draws', { n: x.draws })))))),
-        ...text(t('rules.guard', { n: p.guards })),
-        list('mp-items mp-partyitems', [['dot', 'party.dot', t('party.plus', { n: 1 })], ['auto', 'party.auto', t('pop.time', { n: auto.auto }).replace('+', '')], ['score', 'item.score', t('party.plus', { n: p.boost.score })], ['rat', 'result.rat', t('party.drop'), true], ['lady', 'item.lady', t('party.drop'), true]].map(([k, name, what, bad]) => gain('item-' + k, name, what, bad)))]),
+        ...text(t('rules.guard', { n: p.guards, slip: p.dots.slip })),
+        list('mp-items mp-partyitems', [['dot', 'party.dot', t('party.plus', { n: 1 })], ['auto', 'party.auto', t('pop.time', { n: auto.auto }).replace('+', '')], ['score', 'item.score', t('party.plus', { n: p.boost.score })], ['rat', 'result.rat', t('party.drop', { n: p.dots.slip }), true], ['lady', 'item.lady', t('party.drop', { n: p.dots.slip }), true]].map(([k, name, what, bad]) => gain('item-' + k, name, what, bad)))]),
       fold('prizes', 'badge-gold', t('rules.prizes'), t('brief.prizes', { n: cfg.round.pointsPerDraw }), [...text(t('rules.draw', { n: cfg.round.pointsPerDraw })),
         h('div', { className: 'mp-tiers' }, TIERS.map(k => h('div', {}, emblem(k), h('b', {}, t('badge.' + k)), h('small', {}, `${cfg.draw.credit[k]} CREDIT`), h('small', { 'data-odds': k }, `${cfg.draw.odds[k]}%`)))),
         ...text(t('rules.odds', { n: 100 - TIERS.reduce((n, k) => n + cfg.draw.odds[k], 0), within: cfg.draw.guarantee.within, badge: t('badge.' + cfg.draw.guarantee.tier) }))])

@@ -350,7 +350,7 @@ function start() {
     if (!r.ok) return refuse(r.reason === 'network' ? 'net.retry' : r.reason === 'no-ticket' ? mode === 'party' ? 'party.none' : 'challenge.none' : 'select.failed');
     // A retry after a lost reply answers with the stage the round was opened on.
     if (r.stage && r.stage !== id) { stageAt = cfg.stages.findIndex(s => s.id === r.stage); place(false); charging = true; gate({ id: r.stage, p: 0 }); try { await Promise.all([view.loadStage(r.stage, p => gate({ p })), railsSoon(r.stage)]); await enterStage(r.stage); } catch (e) { return refuse('net.retry'); } finally { charging = false; } }
-    starting = false; roundId = r.intent; hard = r.mode === 'challenge'; fest = r.mode === 'party'; savedShown = 0; guardSlots.reset(); for (const n of $('guards').children) n.className = ''; rule = fest ? party(cfg) : hard ? challenge(cfg) : cfg; round = createRound(rule, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
+    starting = false; roundId = r.intent; hard = r.mode === 'challenge'; fest = r.mode === 'party'; savedShown = lostShown = 0; guardSlots.reset(); for (const n of $('guards').children) n.className = ''; rule = fest ? party(cfg) : hard ? challenge(cfg) : cfg; round = createRound(rule, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
     // The results screen and the chest download now, while the round is played.
     art.want('result'); reveal.load(); if (walker.area) view.loadBody().catch(() => {}); viewKey();
     // Under manual control the clock is the caller's, so there is no countdown to wait for.
@@ -434,10 +434,11 @@ const prizeArt = x => x.badge ? 'badge-' + x.badge : 'prize-closed', prizeCount 
 for (const x of cfg.party.stages) { const n = document.createElement('span'); n.innerHTML = `<s data-art="ladder-locked"></s><i data-art="${prizeArt(x)}"></i><em>${prizeCount(x)}</em><b>${x.combo}</b>`; $('ladder').append(n); }
 $('ladder').append(document.createElement('u')); $('ladder').lastChild.dataset.art = 'ladder-fill';
 { const box = document.createElement('div'); box.className = 'mp-guards'; box.id = 'guards'; for (let i = 0; i < cfg.party.guards; i++) { const n = document.createElement('i'); n.dataset.art = 'combo-guard'; box.append(n); } $('ladder').append(box); }
-let savedShown = 0; const guardSlots = createGuardDisplay(cfg.party.guards);
+let savedShown = 0, lostShown = 0; const notePop = (kind, text) => { for (const old of $('pops').querySelectorAll('.is-guard')) old.remove(); const el = document.createElement('span'); el.className = 'mp-pop ' + kind; el.textContent = text; $('pops').append(el); setTimeout(() => el.remove(), 900); }; const guardSlots = createGuardDisplay(cfg.party.guards);
 function guardsView() {
   const lit = guardSlots.sync(round.guards, round.saved); [...$('guards').children].forEach((n, i) => { const on = lit[i]; if (n.classList.contains('is-on') !== on) { n.classList.toggle('is-on', on); n.classList.toggle('is-spent', !on); } });
-  if (round.saved > savedShown) { const el = document.createElement('span'); el.className = 'mp-pop is-guard'; el.textContent = t('party.saved'); $('pops').append(el); setTimeout(() => el.remove(), 900); audio.play('badge', { gain: 0.6 }); } savedShown = round.saved;
+  if (round.saved > savedShown) { notePop('is-guard', t('party.saved')); audio.play('badge', { gain: 0.6 }); } savedShown = round.saved;
+  if (round.lost > lostShown) notePop('is-guard is-lost', t('party.drop', { n: round.lost - lostShown })); lostShown = round.lost;
 }
 function climb() {
   guardsView();

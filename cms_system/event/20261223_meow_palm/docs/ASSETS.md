@@ -246,6 +246,8 @@
 | 3D041 | [meow_palm_3D041_item-auto.glb](../assets/3d/models/meow_palm_3D041_item-auto.glb) | 派對道具：自動連打（SRC061，依材質合併網格） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.extraItems.0.glb` |
 | 3D043 | [meow_palm_3D043_dancer-rat.glb](../assets/3d/models/meow_palm_3D043_dancer-rat.glb) | 派對舞群：老鼠精簡版（由 3D006 減面，貼圖共用 3D006） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.dancers.glb.rat` |
 | 3D044 | [meow_palm_3D044_dancer-lady.glb](../assets/3d/models/meow_palm_3D044_dancer-lady.glb) | 派對舞群：美女貓精簡版（由 3D037 減面，貼圖共用 3D037） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.dancers.glb.lady` |
+| 3D045 | [meow_palm_3D045_dancer-rat-far.glb](../assets/3d/models/meow_palm_3D045_dancer-rat-far.glb) | 派對舞群：老鼠遠景版（由 3D006 減面，貼圖共用 3D006） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.dancers.far.rat` |
+| 3D046 | [meow_palm_3D046_dancer-lady-far.glb](../assets/3d/models/meow_palm_3D046_dancer-lady-far.glb) | 派對舞群：美女貓遠景版（由 3D037 減面，貼圖共用 3D037） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.dancers.far.lady` |
 
 ## 程式生成的動態／3D 物件
 

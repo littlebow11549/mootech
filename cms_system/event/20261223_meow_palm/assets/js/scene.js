@@ -142,8 +142,8 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   // The dancers need the full models for their materials; until all are in, the party plays with one mouse or cat at a time.
   let troupe = null, troupeJob = null; const show = cfg.party.dancers;
   const troupeIn = () => troupeJob || (troupeJob = (async () => {
-    await goodsIn(); if (!goods.rat || !goods.lady) return; const [rat, lady] = await Promise.all([loadModel(show.glb.rat, cfg.load), loadModel(show.glb.lady, cfg.load)]);
-    troupe = createTroupe({ rat, lady }, { rat: goods.rat.root, lady: goods.lady.root }); show.kinds = ['rat', 'lady'].map(id => [...cfg.items.list, ...cfg.party.extraItems].find(i => i.id === id)); show.ready = true;
+    await goodsIn(); if (!goods.rat || !goods.lady) return; const [rat, lady, ratFar, ladyFar] = await Promise.all([show.glb.rat, show.glb.lady, show.far.rat, show.far.lady].map(f => loadModel(f, cfg.load)));
+    troupe = createTroupe({ rat, lady }, { rat: ratFar, lady: ladyFar }, { rat: goods.rat.root, lady: goods.lady.root }); show.kinds = ['rat', 'lady'].map(id => [...cfg.items.list, ...cfg.party.extraItems].find(i => i.id === id)); show.ready = true;
   })().catch(e => { troupeJob = null; console.warn('Meow Palm: dancers failed to load', e); }));
   const goodsIn = () => goodsJob || (goodsJob = Promise.all((cfg.items ? [...cfg.items.list, ...(cfg.party.open ? cfg.party.extraItems : [])] : []).filter(i => !i.ready && i.glb).map(async i => {
     try { goods[i.id] = await loadModel(i.glb, cfg.load); lightUp(goods[i.id].root, i.lit || 0); if (i.id === 'rat') mouse = enliven(goods.rat.root); i.ready = true; } catch (e) { console.warn('Meow Palm: item ' + i.id + ' failed to load', e); }
@@ -206,7 +206,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     if (impact) { x.shadow = impact.shade(x.base); x.shadow.position.y = stage === stages.gym ? 0.098 : 0.056; } g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
   }
   function buildDancer(target) {
-    const { item } = target, g = new THREE.Group(), floor = new THREE.Vector3(target.x, 0, target.z), x = { g, target, item, dancer: true, size: 1, base: floor, areas: [], age: 0, leaving: -1, spin: 0, near: troupe.make(item.id) }, tall = item.id === 'rat' ? 1 : item.size;
+    const { item } = target, g = new THREE.Group(), floor = new THREE.Vector3(target.x, 0, target.z), x = { g, target, item, dancer: true, size: 1, base: floor, areas: [], age: 0, leaving: -1, spin: 0, near: troupe.make(item.id, Math.hypot(target.x - camera.position.x, target.z - camera.position.z) > show.far.from) }, tall = item.id === 'rat' ? 1 : item.size;
     x.near.scale.setScalar(item.scale || 1); x.far = x.near; g.add(x.near); x.k = Infinity; area(x, g, 'box', [0, tall / 2, 0], [item.wide, tall, item.wide]); if (impact) { x.shadow = impact.shade(x.base); x.shadow.position.y = 0.056; }
     g.position.copy(floor); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
   }

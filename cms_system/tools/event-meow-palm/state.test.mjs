@@ -350,18 +350,18 @@ test('party: the item for points adds to the combo instead', () => { const r = c
 test('party: every dot adds to the combo and is worth more at 20, 50, 100 and 200', () => {
   const r = createRound(bare, seeded(1)); strikes(r, 19); assert.deepEqual([r.combo, r.score], [19, 19]); strikes(r, 1, 50); assert.deepEqual([r.combo, r.score], [20, 21]); strikes(r, 30, 100); assert.deepEqual([r.combo, r.score], [50, 21 + 29 * 2 + 3]); assert.equal(r.counts.dot, 50);
 });
-test('party: a slip falls back to the last step passed, a dot that leaves by itself costs nothing', () => {
-  const r = createRound(bare, seeded(1)); r.combo = 130; assert.ok(r.miss()); assert.equal(r.combo, 100); r.miss(); assert.equal(r.combo, 50); r.miss(); r.miss(); assert.equal(r.combo, 0);
-  r.combo = 33; dot(r, 9).dies = r.t + 0.1; assert.ok(r.tick(0.2).some(e => e.type === 'leave')); assert.equal(r.combo, 33); thing(r, 10, 'rat'); assert.equal(r.combo, 20); r.combo = 33; thing(r, 11, 'lady'); assert.equal(r.combo, 20);
+test('party: a slip takes 30 off the combo and never below zero, the best stays, a dot that leaves by itself costs nothing', () => {
+  const r = createRound(bare, seeded(1)); r.combo = r.best = 100; assert.ok(r.miss()); assert.equal(r.combo, 70); r.miss(); r.miss(); assert.equal(r.combo, 10); r.miss(); assert.deepEqual([r.combo, r.best, r.lost], [0, 100, 100]); r.miss(); assert.equal(r.lost, 100);
+  r.combo = 33; dot(r, 9).dies = r.t + 0.1; assert.ok(r.tick(0.2).some(e => e.type === 'leave')); assert.equal(r.combo, 33); thing(r, 10, 'rat'); assert.equal(r.combo, 3); r.combo = 33; thing(r, 11, 'lady'); assert.equal(r.combo, 3);
 });
 test('party: the auto item strikes by itself for five seconds, at most three a round, and nothing breaks the combo meanwhile', () => {
   const r = createRound(bare, seeded(1)); assert.equal(fest.items.list.find(i => i.id === 'auto').perRound, 3); r.score = 100; thing(r, 1, 'auto'); assert.ok(r.auto > 4.6 && r.auto <= 5); for (let i = 0; i < 60; i++) dot(r, 100 + i, i % 30 - 15); let n = 0;
   for (let i = 0; i < 40; i++) n += r.tick(0.1).filter(e => e.byItem).length; assert.ok(n >= 36 && n <= 39, 'hits ' + n); const c = r.combo; r.miss(); assert.equal(r.combo, c); const e = thing(r, 2, 'lady'); assert.ok(e.safe && e.points === 0); assert.ok(r.combo >= c);
   let off = false; for (let i = 0; i < 20; i++) off ||= r.tick(0.1).some(e => e.type === 'auto' && !e.on); assert.ok(off && r.auto === 0);
 });
-test('party: ninety seconds with the clock running through every skill, never out of dots, never more than 24, all ahead and apart', () => {
-  const r = createRound(fest, seeded(4), { crates: 9.65 }); let t = 0, most = 0, few = 99; r.mp = 100; while (!r.over && t < 200) { r.tick(1 / 60, { x: 0, z: 0, yaw: 40 }); t += 1 / 60; const n = r.targets.length; most = Math.max(most, n); if (t > 5 && t < 89) few = Math.min(few, n); if (Math.abs(t - 30) < 0.01) r.skill('flurry', { x: 0, z: 0, yaw: 40 }); }
-  assert.ok(Math.abs(t - 90) < 0.1, 'lasted ' + t); assert.ok(most <= 24 + 1 && few >= 4, `${few}..${most}`);
+test('party: ninety seconds with the clock running through every skill, never out of dots, never more than 24, or 32 at the end, all ahead and apart', () => {
+  const r = createRound(fest, seeded(4), { crates: 9.65 }); let t = 0, most = 0, end = 0, few = 99; r.mp = 100; while (!r.over && t < 200) { r.tick(1 / 60, { x: 0, z: 0, yaw: 40 }); t += 1 / 60; const n = r.targets.length; if (t < 75) most = Math.max(most, n); else end = Math.max(end, n); if (t > 5 && t < 89) few = Math.min(few, n); if (Math.abs(t - 30) < 0.01) r.skill('flurry', { x: 0, z: 0, yaw: 40 }); }
+  assert.ok(Math.abs(t - 90) < 0.1, 'lasted ' + t); assert.ok(most <= 24 + 1 && end <= 32 + 1 && few >= 4, `${few}..${most}`);
   for (const x of r.targets.filter(x => x.kind === 'dot')) assert.ok(Math.abs(seenFrom({ x: 0, z: 0, yaw: 40 }, x).yaw) <= 33.01);
 });
 test('party: a stage is announced once a round, also when an item jumps over it', () => {
@@ -382,6 +382,19 @@ test('party: the crowd grows to the end, stands apart in front of the player, an
   assert.ok(d.crowd.every((c, i) => !i || (c[0] > d.crowd[i - 1][0] && c[1] > d.crowd[i - 1][1])));
   for (const [until, n] of d.crowd) { let top = 0; while (!r.over && r.t < until - 0.05) { r.tick(0.05, at); const on = r.targets.filter(x => x.dancer); top = Math.max(top, on.length); for (const a of on) for (const b of on) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.z - b.z) >= d.apart - 1e-9); } most.push(top); assert.ok(top <= n + 0, `${top} of ${n}`); }
   assert.ok(most.at(-1) >= 6 && most[0] === 1, most.join());
-  const q = createRound(rule, seeded(3)); while (!q.targets.some(x => x.dancer)) q.tick(0.05, at); const x = q.targets.find(x => x.dancer); q.combo = 60; q.score = 50; q.mp = 100; const cast = q.skill('flurry', at); assert.ok(!cast.hits.some(h => h.target.dancer)); while (q.freeze > 0) q.tick(0.1, at); if (q.targets.includes(x)) { q.combo = 60; const before = q.score; q.strike(x.id, 'box', at); for (let i = 0; i < 20 && q.combo === 60; i++) q.tick(0.05, at); assert.equal(q.combo, 50); assert.ok(q.score < before); }
+  const q = createRound(rule, seeded(3)); while (!q.targets.some(x => x.dancer)) q.tick(0.05, at); const x = q.targets.find(x => x.dancer); q.combo = 60; q.score = 50; q.mp = 100; const cast = q.skill('flurry', at); assert.ok(!cast.hits.some(h => h.target.dancer)); while (q.freeze > 0) q.tick(0.1, at); if (q.targets.includes(x)) { q.combo = 60; const before = q.score; q.strike(x.id, 'box', at); for (let i = 0; i < 20 && q.combo === 60; i++) q.tick(0.05, at); assert.equal(q.combo, 30); assert.ok(q.score < before); }
 });
 test('party: open to players with its own music', () => { assert.equal(live.party.open, true); assert.match(live.music.party.src, /BGM005/); });
+test('party: the last fifteen seconds fill the floor, hang more dots and bring the auto item twice for certain', () => {
+  const list = [...live.items.list, ...live.party.extraItems].map(i => ({ ...i, ready: true })), p = { ...live.party, extraItems: live.party.extraItems.map(i => ({ ...i, ready: true })), dancers: { ...live.party.dancers, ready: true, kinds: ['rat', 'lady'].map(id => list.find(i => i.id === id)) } };
+  const rule = party({ ...live, items: { ...live.items, list: live.items.list.map(i => ({ ...i, ready: true })) }, party: p }), at = { x: 0, z: 0, yaw: 0 };
+  for (let k = 1; k <= 8; k++) {
+    const r = createRound(rule, seeded(k), { crates: 9.65 }), most = { early: 0, late: 0 }, dots = { early: [], late: [] }, came = [];
+    while (!r.over) { const own = r.extra, ev = r.tick(0.05, at), t = r.t - own; if (t > 60 && t < 75) { most.early = Math.max(most.early, r.targets.filter(x => x.dancer).length); dots.early.push(r.targets.filter(x => x.kind === 'dot').length); } if (t > 80) { most.late = Math.max(most.late, r.targets.filter(x => x.dancer).length); dots.late.push(r.targets.filter(x => x.kind === 'dot').length); } if (t >= 75) for (const e of ev) if (e.type === 'spawn' && e.target.kind === 'auto') came.push(t); }
+    const mean = a => a.reduce((x, y) => x + y, 0) / a.length; assert.ok(most.early <= 6 && most.late >= 11 && most.late <= 13, JSON.stringify(most)); assert.ok(mean(dots.late) > mean(dots.early) * 1.25, mean(dots.early) + ' ' + mean(dots.late)); assert.ok(came.length >= 2, 'auto ' + came);
+  }
+});
+test('party: dots come from tiny to huge, huge ones keep coming, and none sinks into the floor', () => {
+  const all = []; for (let k = 1; k <= 6; k++) { const r = createRound(fest, seeded(k), { crates: 9.65 }), at = { x: 0, z: 0, yaw: 0 }; while (!r.over) for (const e of r.tick(0.05, at)) if (e.type === 'spawn' && e.target.kind === 'dot') all.push(e.target); }
+  const share = f => all.filter(f).length / all.length; assert.ok(share(x => x.size < 0.37) > 0.3 && share(x => x.size >= 0.9 && !x.big) > 0.06 && share(x => x.big) > 0.04, [share(x => x.size < 0.37), share(x => x.size >= 0.9 && !x.big), share(x => x.big)].join()); assert.ok(all.every(x => x.y - x.size / 2 > 0.1)); assert.ok(Math.max(...all.map(x => x.size)) / Math.min(...all.map(x => x.size)) > 5);
+});
