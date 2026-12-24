@@ -4,7 +4,7 @@
   const files = {
     on: "SFX052_psw-power-on", off: "SFX053_psw-power-off", loading: "SFX046_psw-loading-loop", open: "SFX042_psw-dialog-open", failed: "SFX054_psw-connect-failed"
   };
-  const gain = { on: .9, off: .9, loading: .7, open: .85, failed: .9 };
+  const gain = { on: .9, off: .9, loading: .3, open: .85, failed: .9 };
   let ctx = null, master = null; const buffers = {};
   // Downloaded up front: the first gesture is the Update button, whose sound has to follow at once.
   const bytes = Object.entries(files).map(([k, f]) => [k, fetch(base + f + ".mp3").then(r => r.arrayBuffer())]);
