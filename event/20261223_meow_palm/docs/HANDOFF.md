@@ -1,3 +1,5 @@
+> 2026-12-24 14:12｜使用者先接受：[SRC064 連擊豁免專用青綠護盾及顯示 helper](../source/images/meow_palm_SRC064_combo_guard/README.md)。獨立 256×256 PNG/WebP；只換三格豁免圖示，不重畫 auto 道具。滿格後從最左已亮格先扣、逐格右移，取得補空格、新局重置；source helper 12 項通過，實際 runtime 接入由 Claude。結算音樂需另交，當前 result 切回 menu，不掛不存在的音檔；保留既有遊戲規則和分支，不推 main。
+
 > 2026-12-24 13:10｜使用者核定 R2：[SRC063 階段連擊條＋金銀銅收藏紋章八個獨立透明素材](../source/images/meow_palm_SRC063_ladder_medals_r2/README.md)（PNG/WebP、母稿與真透明/小尺寸驗證）。保留原六階值、獎勵、按鈕、遊戲規則；正式接入、真機待 Claude，不推 main。
 
 > 2026-12-24 13:03｜補交 P5/P3：[SRC061 自動連打 GLB、Blend、PBR 原檔及匯入證據](../source/3d/meow_palm_SRC061_auto_hit_rebuild/README.md)（2,392 面、0.72m），[SRC062 派對透明上下戰鬥框](../source/images/meow_palm_SRC062_party_hud_rebuild/README.md)（941×168/358，沿用原三招圖與動態值）。原兩項缺件已補交可用檔案；未正式接入，不推 main，音樂未入 Git。下方是歷史收件紀錄。
