@@ -9722,10 +9722,10 @@
       "event": "20261223_meow_palm",
       "id": "3D043",
       "category": "3d",
-      "path": "assets/3d/models/meow_palm_3D043_dancer-rat.glb",
-      "purpose": "派對舞群：老鼠精簡版（由 3D006 減面，貼圖共用 3D006）",
-      "bytes": 242376,
-      "sha256": "92967cea96230268abc7c97f8858a3499989d17b7f21ae823edcfd29de4cc70c",
+      "path": "assets/3d/models/meow_palm_3D043_dancer-rat-baked.glb",
+      "purpose": "派對舞群：老鼠近景版（1.4 萬面，由 SRC047 原始高模烘焙毛色與細節，18 關節）",
+      "bytes": 916708,
+      "sha256": "d0a43463319b8ffe65ee1d713dc44a1a1a4ceaee4d04e7965eb5d6d203346577",
       "slots": [
         "party.dancers.glb.rat"
       ]
@@ -9734,10 +9734,10 @@
       "event": "20261223_meow_palm",
       "id": "3D044",
       "category": "3d",
-      "path": "assets/3d/models/meow_palm_3D044_dancer-lady.glb",
-      "purpose": "派對舞群：美女貓精簡版（由 3D037 減面，貼圖共用 3D037）",
-      "bytes": 391228,
-      "sha256": "2f36f477f88c7d23bcfb9652a5fe3817b45fe0c2a14525684869ca5f3afa189c",
+      "path": "assets/3d/models/meow_palm_3D044_dancer-lady-baked.glb",
+      "purpose": "派對舞群：美女貓近景版（1.6 萬面，由 SRC046 原始高模烘焙毛色與細節，18 關節）",
+      "bytes": 1236352,
+      "sha256": "060f052a0831ab75c301fcd52825104c813c5facc01aca20e9daf14eea0fc812",
       "slots": [
         "party.dancers.glb.lady"
       ]
@@ -9746,10 +9746,10 @@
       "event": "20261223_meow_palm",
       "id": "3D045",
       "category": "3d",
-      "path": "assets/3d/models/meow_palm_3D045_dancer-rat-far.glb",
-      "purpose": "派對舞群：老鼠遠景版（由 3D006 減面，貼圖共用 3D006）",
-      "bytes": 106740,
-      "sha256": "7ee508f4e741e1736c33f32fb02c5fd5104b5edcf469ebb54174d967e0f00933",
+      "path": "assets/3d/models/meow_palm_3D045_dancer-rat-far-baked.glb",
+      "purpose": "派對舞群：老鼠遠景版（8 千面，貼圖共用 3D043）",
+      "bytes": 148684,
+      "sha256": "13cdbf744621ba1424154b031507d2500db608063aac1d1f6ae73a4b112f296b",
       "slots": [
         "party.dancers.far.rat"
       ]
@@ -9758,10 +9758,10 @@
       "event": "20261223_meow_palm",
       "id": "3D046",
       "category": "3d",
-      "path": "assets/3d/models/meow_palm_3D046_dancer-lady-far.glb",
-      "purpose": "派對舞群：美女貓遠景版（由 3D037 減面，貼圖共用 3D037）",
-      "bytes": 220804,
-      "sha256": "1588ea95f507104d2887ad37acb62a0ffb722ffa7c09a42ef0870ff43b8ae4d5",
+      "path": "assets/3d/models/meow_palm_3D046_dancer-lady-far-baked.glb",
+      "purpose": "派對舞群：美女貓遠景版（7,500 面，貼圖共用 3D044）",
+      "bytes": 197008,
+      "sha256": "6957cdd0df3842193142e582fdcc0aca8dea9cc85c240e2f47d369a2530b2b80",
       "slots": [
         "party.dancers.far.lady"
       ]
@@ -10507,15 +10507,15 @@
       "event": "20261223_meow_palm",
       "category": "3d",
       "path": "source/3d/meow_palm_SRC046_lady",
-      "purpose": "R2 核定修復美女貓高品質 GLB、無台座真骨架肉球、原稿、實際試接",
-      "files": 16
+      "purpose": "R2 核定修復美女貓高品質 GLB、無台座真骨架肉球、原稿、實際試接、未減面蒙皮高模母版（分件）",
+      "files": 37
     },
     {
       "event": "20261223_meow_palm",
       "category": "3d",
       "path": "source/3d/meow_palm_SRC047_mouse",
-      "purpose": "R2 核定修復銀灰鼠高品質 GLB、形變及骨架雙工程、透明結算圖",
-      "files": 6
+      "purpose": "R2 核定修復銀灰鼠高品質 GLB、形變及骨架雙工程、透明結算圖、未減面蒙皮高模母版（分件）",
+      "files": 22
     },
     {
       "event": "20261223_meow_palm",

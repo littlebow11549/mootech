@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "lady",
+    "vertices": 2759638,
+    "restMaxRelative": 6.499967255639522e-08,
+    "endMaxRelative": 6.499967255639522e-08,
+    "peakDisplacementRelative": 0.16405842562948236,
+    "verticesMovedOver1Percent": 1073523,
+    "weightSumMaxError": 1.1920928955078125e-07,
+    "originalBinaryPreserved": true
+  },
+  {
+    "kind": "rat",
+    "vertices": 2842683,
+    "restMaxRelative": 7.33482093576135e-08,
+    "endMaxRelative": 7.33482093576135e-08,
+    "peakDisplacementRelative": 0.15361743545695333,
+    "verticesMovedOver1Percent": 1206924,
+    "weightSumMaxError": 1.7881393432617188e-07,
+    "originalBinaryPreserved": true
+  }
+]

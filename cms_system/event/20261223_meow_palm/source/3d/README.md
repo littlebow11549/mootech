@@ -23,8 +23,8 @@
 - `meow_palm_SRC036_field`：SRC036 喵喵 V10 三場走跑轉向、移動出掌、遠景花床與觸控短測。
 - `meow_palm_SRC038_mobile`：喵光波第一人稱後腳、遠距木金箱及低面雙掌。
 - `meow_palm_SRC048_items`：三個低面數獎勵 GLB、512px PBR 原圖、Blender 工程與三場試接證據。
-- `meow_palm_SRC046_lady`：R2 核定修復美女貓高品質 GLB、無台座真骨架肉球、原稿、實際試接。
-- `meow_palm_SRC047_mouse`：R2 核定修復銀灰鼠高品質 GLB、形變及骨架雙工程、透明結算圖。
+- `meow_palm_SRC046_lady`：R2 核定修復美女貓高品質 GLB、無台座真骨架肉球、原稿、實際試接、未減面蒙皮高模母版（分件）。
+- `meow_palm_SRC047_mouse`：R2 核定修復銀灰鼠高品質 GLB、形變及骨架雙工程、透明結算圖、未減面蒙皮高模母版（分件）。
 - `meow_palm_SRC051_surface_detail`：三場景表面盤點、R2 木紋與 R3 金屬法線／皮革／植被返工，母稿與同視角驗證。
 - `meow_palm_SRC056_party_stage`：派對 R5 渲染/道具證據與雷射接入契約，GLB原檔待恢復。
 - `meow_palm_SRC060_party_stage_rebuild`：派對可載入場景 GLB、Blender 源檔、貼圖原稿及重建真實驗證。
