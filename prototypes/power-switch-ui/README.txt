@@ -6,5 +6,5 @@
 暫時關閉更新提示會維持需要更新狀態；按 Update Now 即可觀看下載、安裝、100% 完成狀態。
 source/images/cms_system_IMG1701_power-switch-plate.png 為乾淨底圖（頁面使用壓縮版 assets/cms_system_IMG1700_power-switch-plate.webp），可提供即夢使用。
 
-音效：sfx.js 依開關狀態與更新視窗播放高科技按鈕音效（assets/sounds/；更新進度不出聲；可編輯原稿與合成腳本在 source/sounds/）。第一次點擊後才會出聲（瀏覽器規定）。
-開啟動畫：按下電源開始連線時，播放即夢影片的充能段（原片 2.0～5.0 秒、1.5 倍速，assets/videos/cms_system_VID009_psw-power-on.mp4），同時播放使用者提供的充能音 SFX043（11020.wav，重擊對準畫面閃光）；更新視窗彈出用使用者提供的 SFX042（9176.wav）；更新進度與完成不出聲；影片最後一格與靜態底圖相同，播完淡出。原片與原始 WAV 在 source/。
+音效：sfx.js 依開關狀態與更新視窗播放高科技按鈕音效（assets/sounds/；可編輯原稿與合成腳本在 source/sounds/）。第一次點擊後才會出聲（瀏覽器規定）。
+開啟動畫：按下電源開始連線時，播放即夢影片的充能段（原片 2.0～5.0 秒、1.5 倍速，assets/videos/cms_system_VID009_psw-power-on.mp4），同時播放使用者提供的充能音 SFX043（11020.wav，重擊對準畫面閃光）；更新視窗彈出用使用者提供的 SFX042（9176.wav）；更新進行中循環播放使用者提供的 loading 音 SFX046（counting-518133.mp3，提高音量），到 100% 時淡出；完成不另出聲；影片最後一格與靜態底圖相同，播完淡出。原片與原始 WAV 在 source/。

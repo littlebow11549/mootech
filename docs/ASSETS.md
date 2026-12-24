@@ -1492,6 +1492,8 @@
 | SFX043 | 青藍電源開關原型：開啟時的充能音（使用者提供 11020.wav 取 9.4 秒起 4.2 秒，重擊對準 1.0 秒）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX043_psw-power-charge.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX043_psw-power-charge.mp3) | mp3；4.232 秒； | 標準前綴編號 |
 | SFX044 | 更新視窗彈出音原檔（使用者 2026-12-24 上傳 9176.wav）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX044_psw-dialog-open-source.wav](../prototypes/power-switch-ui/source/sounds/cms_system_SFX044_psw-dialog-open-source.wav) | wav；2.608 秒； | 標準前綴編號 |
 | SFX045 | 充能音原檔（使用者 2026-12-24 上傳，15 秒）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX045_psw-power-charge-source.wav](../prototypes/power-switch-ui/source/sounds/cms_system_SFX045_psw-power-charge-source.wav) | wav；14.966 秒； | 標準前綴編號 |
+| SFX046 | 青藍電源開關原型：更新中 loading 循環音（使用者提供 counting-518133.mp3，取 0.12 秒起 2.3 秒、+20dB）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX046_psw-loading-loop.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX046_psw-loading-loop.mp3) | mp3；2.351 秒； | 標準前綴編號 |
+| SFX047 | loading 音原檔（使用者 2026-12-24 上傳 counting-518133.mp3）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX047_psw-loading-source.mp3](../prototypes/power-switch-ui/source/sounds/cms_system_SFX047_psw-loading-source.mp3) | mp3；2.56 秒； | 標準前綴編號 |
 
 ## 視覺特效
 
