@@ -3,12 +3,15 @@
 import { Group, Quaternion, Vector3 } from './vendor/three-gltf.min.js';
 const X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1), TAU = Math.PI * 2;
 const turn = (axis, a) => new Quaternion().setFromAxisAngle(axis, a);
-export function createTroupe(models, full) {
+export function createTroupe(models, light, full) {
   const looks = {}; for (const id in full) full[id].traverse(o => { if (o.isMesh) looks[o.material.name] = o.material; });
-  const meshes = {}; for (const id in models) { meshes[id] = []; models[id].root.traverse(o => { if (o.isMesh) { if (looks[o.material.name]) o.material = looks[o.material.name]; meshes[id].push(o); } }); }
+  const gather = from => { const all = {}; for (const id in from) { all[id] = []; from[id].root.updateMatrixWorld(true); from[id].root.traverse(o => { if (o.isMesh) { if (looks[o.material.name]) o.material = looks[o.material.name]; all[id].push(o); } }); } return all; };
+  const meshes = gather(models), distant = gather(light);
   // The cat: every joint by name, with the pose the model rests in.
   const cat = models.lady.root, joints = {}, rest = {}; cat.position.set(0, 0, 0); cat.updateMatrixWorld(true);
   cat.traverse(o => { if (o.isBone) { joints[o.name.replace(/\W/g, '')] = o; rest[o.name.replace(/\W/g, '')] = { world: o.getWorldQuaternion(new Quaternion()), at: o.position.clone(), local: o.quaternion.clone() }; } });
+  // The lighter cat hangs on the joints of the first one, so both dance the same steps.
+  for (const o of distant.lady) if (o.isSkinnedMesh) o.skeleton = new o.skeleton.constructor(o.skeleton.bones.map(b => joints[b.name.replace(/\W/g, '')] || b), o.skeleton.boneInverses);
   const order = ['Hips', 'Spine', 'Head', 'UpperArmL', 'ForearmL', 'HandL', 'UpperArmR', 'ForearmR', 'HandR', 'ThighL', 'ShinL', 'FootL', 'ThighR', 'ShinR', 'FootR', 'TailBase', 'TailTip'].filter(n => joints[n]), now = {}, back = new Quaternion();
   const along = new Vector3(), aim = (name, x, y, z) => new Quaternion().setFromUnitVectors(along.copy(Y).applyQuaternion(rest[name].world), new Vector3(x, y, z).normalize());
   // beat: counted from the start of the music. Eight beats of arms in the air, eight of pumping, and so on.
@@ -30,9 +33,9 @@ export function createTroupe(models, full) {
   dance(0);
   return {
     dance,
-    make(id) {
+    make(id, far = false) {
       const g = new Group();
-      for (const o of meshes[id]) {
+      for (const o of (far ? distant : meshes)[id]) {
         const m = o.isSkinnedMesh ? new o.constructor(o.geometry, o.material) : o.clone(false); if (o.isSkinnedMesh) { m.bindMode = 'detached'; m.bind(o.skeleton, o.bindMatrix); } else m.applyMatrix4(o.parent.matrixWorld);
         m.frustumCulled = false; g.add(m);
       }

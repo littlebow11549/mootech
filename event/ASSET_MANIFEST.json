@@ -9741,6 +9741,30 @@
       "slots": [
         "party.dancers.glb.lady"
       ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D045",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D045_dancer-rat-far.glb",
+      "purpose": "派對舞群：老鼠遠景版（由 3D006 減面，貼圖共用 3D006）",
+      "bytes": 106740,
+      "sha256": "7ee508f4e741e1736c33f32fb02c5fd5104b5edcf469ebb54174d967e0f00933",
+      "slots": [
+        "party.dancers.far.rat"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D046",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D046_dancer-lady-far.glb",
+      "purpose": "派對舞群：美女貓遠景版（由 3D037 減面，貼圖共用 3D037）",
+      "bytes": 220804,
+      "sha256": "1588ea95f507104d2887ad37acb62a0ffb722ffa7c09a42ef0870ff43b8ae4d5",
+      "slots": [
+        "party.dancers.far.lady"
+      ]
     }
   ],
   "sources": [

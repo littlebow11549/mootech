@@ -385,3 +385,12 @@ test('party: the crowd grows to the end, stands apart in front of the player, an
   const q = createRound(rule, seeded(3)); while (!q.targets.some(x => x.dancer)) q.tick(0.05, at); const x = q.targets.find(x => x.dancer); q.combo = 60; q.score = 50; q.mp = 100; const cast = q.skill('flurry', at); assert.ok(!cast.hits.some(h => h.target.dancer)); while (q.freeze > 0) q.tick(0.1, at); if (q.targets.includes(x)) { q.combo = 60; const before = q.score; q.strike(x.id, 'box', at); for (let i = 0; i < 20 && q.combo === 60; i++) q.tick(0.05, at); assert.equal(q.combo, 30); assert.ok(q.score < before); }
 });
 test('party: open to players with its own music', () => { assert.equal(live.party.open, true); assert.match(live.music.party.src, /BGM005/); });
+test('party: the last fifteen seconds fill the floor, hang more dots and bring the auto item twice for certain', () => {
+  const list = [...live.items.list, ...live.party.extraItems].map(i => ({ ...i, ready: true })), p = { ...live.party, extraItems: live.party.extraItems.map(i => ({ ...i, ready: true })), dancers: { ...live.party.dancers, ready: true, kinds: ['rat', 'lady'].map(id => list.find(i => i.id === id)) } };
+  const rule = party({ ...live, items: { ...live.items, list: live.items.list.map(i => ({ ...i, ready: true })) }, party: p }), at = { x: 0, z: 0, yaw: 0 };
+  for (let k = 1; k <= 8; k++) {
+    const r = createRound(rule, seeded(k), { crates: 9.65 }), most = { early: 0, late: 0 }, dots = { early: [], late: [] }, came = [];
+    while (!r.over) { const own = r.extra, ev = r.tick(0.05, at), t = r.t - own; if (t > 60 && t < 75) { most.early = Math.max(most.early, r.targets.filter(x => x.dancer).length); dots.early.push(r.targets.filter(x => x.kind === 'dot').length); } if (t > 80) { most.late = Math.max(most.late, r.targets.filter(x => x.dancer).length); dots.late.push(r.targets.filter(x => x.kind === 'dot').length); } if (t >= 75) for (const e of ev) if (e.type === 'spawn' && e.target.kind === 'auto') came.push(t); }
+    const mean = a => a.reduce((x, y) => x + y, 0) / a.length; assert.ok(most.early <= 6 && most.late >= 11 && most.late <= 13, JSON.stringify(most)); assert.ok(mean(dots.late) > mean(dots.early) * 1.25, mean(dots.early) + ' ' + mean(dots.late)); assert.ok(came.length >= 2, 'auto ' + came);
+  }
+});

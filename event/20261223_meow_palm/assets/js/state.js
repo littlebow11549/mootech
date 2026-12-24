@@ -9,7 +9,7 @@ export function challenge(cfg) {
 // The rules of the party stage, made from the normal ones. The music has a fixed length, so no skill stops the clock.
 export function party(cfg) {
   const p = cfg.party;
-  return { ...cfg, dots: p.dots, auto: p.auto, dancers: p.dancers, guards: p.guards, round: { ...cfg.round, seconds: p.seconds }, strike: { ...cfg.strike, cooldown: p.cooldown }, phases: p.phases, bonus: { ...cfg.bonus, over: Infinity },
+  return { ...cfg, dots: p.dots, auto: p.auto, dancers: p.dancers, finale: p.finale, guards: p.guards, round: { ...cfg.round, seconds: p.seconds }, strike: { ...cfg.strike, cooldown: p.cooldown }, phases: p.phases, bonus: { ...cfg.bonus, over: Infinity },
     skills: cfg.skills.map(k => k.basic ? k : { ...k, clock: 'run' }), items: { ...cfg.items, ...p.itemTimes, list: [...cfg.items.list.map(i => p.boost[i.id] ? Object.assign(Object.create(i), { points: 0, combo: p.boost[i.id] }) : i), ...p.extraItems].filter(i => !(p.dancers && p.dancers.ready && i.penalty)) } };
 }
 // The prize stages a best combo has reached.
@@ -226,11 +226,12 @@ export function createRound(cfg, rng = Math.random, area = null) {
   let hung = 0;
   function spawnDot(phase, at) {
     const d = cfg.dots, side = area && edges(area.crates), big = (hung + 1) % d.big.every === 0, size = big ? d.big.size : d.small[0] + rng() * (d.small[1] - d.small[0]), near = big ? d.big.from : d.r[0];
+    const last = cfg.finale && played() >= cfg.finale.from, apart = last ? cfg.finale.apart : d.apart;
     for (let i = 0; i < 20; i++) {
       const off = (rng() * 2 - 1) * d.within, dist = near + rng() * (d.r[1] - near), y = d.y[0] + rng() * (d.y[1] - d.y[0]), yaw = at.yaw + off, x = at.x + Math.sin(yaw * RAD) * dist, z = at.z - Math.cos(yaw * RAD) * dist;
       if (area && (Math.abs(x) > side.x || z < -side.north || z > side.south || inGear(area, x, z, cfg.walk.gearGap))) continue;
       const up = Math.atan2(y - cfg.camera.height, dist) / RAD; if (up > d.above) continue;
-      if (r.targets.some(t => { const s = seenFrom(at, t); return Math.hypot(wrap(s.yaw - off), Math.atan2((t.y ?? cfg.camera.height) - cfg.camera.height, s.r) / RAD - up) < d.apart * Math.max(1, (size + (t.size || d.size)) / (2.3 * d.size)); })) continue;
+      if (r.targets.some(t => { if (last && t.dancer) return false; const s = seenFrom(at, t); return Math.hypot(wrap(s.yaw - off), Math.atan2((t.y ?? cfg.camera.height) - cfg.camera.height, s.r) / RAD - up) < apart * Math.max(1, (size + (t.size || d.size)) / (2.3 * d.size)); })) continue;
       const target = { id: nextId++, kind: 'dot', size, big, rider: false, band: rowAt(dist), x, y, z, yaw: wrap(yaw), born: r.t, dies: r.t + phase.life, claimed: false }; r.targets.push(target); hung++; return target;
     }
     return null;
@@ -277,6 +278,16 @@ export function createRound(cfg, rng = Math.random, area = null) {
       const yaw = at.yaw + (rng() * 2 - 1) * d.within, dist = d.r[0] + rng() * (d.r[1] - d.r[0]), x = at.x + Math.sin(yaw * RAD) * dist, z = at.z - Math.cos(yaw * RAD) * dist;
       if (area && (Math.abs(x) > side.x || z < -side.north || z > side.south || inGear(area, x, z, cfg.walk.gearGap)) || here.some(t => Math.hypot(t.x - x, t.z - z) < d.apart)) continue;
       const target = { id: nextId++, kind: id, item, dancer: true, rider: false, band: rowAt(dist), x, z, yaw: wrap(yaw), born: r.t, dies: r.t + d.life[0] + rng() * (d.life[1] - d.life[0]), claimed: false }; r.targets.push(target); return target;
+    }
+    return null;
+  }
+  const drops = cfg.finale ? [...cfg.finale.auto] : [];
+  // One that must come hangs over the crowd wherever the stage allows, whatever stands there.
+  function drop(at) {
+    const item = kit.find(i => i.auto && i.ready), side = area && edges(area.crates); if (!item) return null;
+    for (const near of cfg.items.closer) for (const off of item.yaws) {
+      const yaw = at.yaw + off, x = at.x + Math.sin(yaw * RAD) * item.r * near, z = at.z - Math.cos(yaw * RAD) * item.r * near; if (area && (Math.abs(x) > side.x || z < -side.north || z > side.south)) continue;
+      const target = { id: nextId++, kind: item.id, item, rider: false, band: rowAt(item.r), x, z, yaw: wrap(yaw), born: r.t, dies: r.t + item.life, claimed: false }; r.targets.push(locate(target, cfg)); return target;
     }
     return null;
   }
@@ -392,9 +403,10 @@ export function createRound(cfg, rng = Math.random, area = null) {
       if (!r.bonus && played() >= cfg.round.seconds - 1e-9) { r.over = true; r.freeze = 0; cast = null; contacts.length = 0; events.push({ type: 'over' }); return events; }
       const phase = r.bonus ? cfg.bonus.phase : cfg.phases.find(p => played() < p.until);
       if (r.t >= nextSpawn) { nextSpawn = r.t + (area && crates() < cfg.spawn.few ? cfg.spawn.refill : phase.every); if (crates() < phase.max) { const target = spawn(phase, viewer(view)); if (target) events.push({ type: 'spawn', target }); } }
+      if (drops.length && played() >= drops[0] && !r.targets.some(x => x.kind === 'auto')) { const target = drop(viewer(view)); if (target) { drops.shift(); events.push({ type: 'spawn', target }); } }
       // None during bonus time, and one that found no room tries again a second later.
       if (r.t >= nextItem) { const target = r.bonus || r.targets.some(x => x.item && !x.dancer) ? null : spawnItem(viewer(view)); nextItem = r.t + (target ? between(cfg.items.every) : 1); if (target && !target.passed) events.push({ type: 'spawn', target }); }
-      if (troupe && r.t >= nextDancer) { nextDancer = r.t + cfg.dancers.every; const most = (cfg.dancers.crowd.find(c => played() < c[0]) || cfg.dancers.crowd.at(-1))[1], target = onFloor().length < most ? spawnDancer(viewer(view)) : null; if (target) events.push({ type: 'spawn', target }); }
+      if (troupe && r.t >= nextDancer) { nextDancer = r.t + (cfg.finale && played() >= cfg.finale.from ? cfg.finale.dancers : cfg.dancers.every); const most = (cfg.dancers.crowd.find(c => played() < c[0]) || cfg.dancers.crowd.at(-1))[1], target = onFloor().length < most ? spawnDancer(viewer(view)) : null; if (target) events.push({ type: 'spawn', target }); }
       return events;
     }
   });
