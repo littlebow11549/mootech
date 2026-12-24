@@ -479,3 +479,9 @@
 - **換語系位置固定**：長短不一的文字預留最長語系的行數。`node tools/event-meow-palm/steady.cjs <網址> <寬x高>` 逐頁比對四語座標，改文案或版面後要跑 320、360、390、480 四種寬度。
 - **「＋」變「←」**：build `1c40ede8e3` 的 `cabinet29.css` 把 `#btnSound` 放進 `:is()`，優先權被 id 拉高，蓋掉 `.mp-plus` 的圖形。改為逐一列出選擇器，`devices.cjs menu` 加了檢查。之後不要把 id 和 class 混在同一個 `:is()`。
 - 設計調用紀錄：讀 `DESIGN_STUDY_NOTES` 與 `event-workflow`；採用 N02（刪掉重複的句子）、N03（同尺寸前後對照）、N15（深淺底檢查透明邊）；不用 N08、N16（材質與 HUD 不變）。
+
+## 2026-12-24 iPhone 選場外框與名牌不見
+- 原因：`11a5faf5` 把 `.mp-frame`、`.mp-plate` 設成獨立圖層（`will-change`）。Safari 判斷圖層有沒有東西要畫時不看 `border-image`，邊線透明就整層跳過。Chrome 會畫，所以只在 Chrome 測試沒發現。
+- 修法：`art.js` 所有切片圖框都加一個看不見的陰影（1/255），獨立圖層、變形或動畫中都會畫。
+- 以 WebKitGTK 2.52 重現舊版並確認新版。**版面和圖層的修改要再用 WebKit 看一次**，不能只看 Chrome。
+

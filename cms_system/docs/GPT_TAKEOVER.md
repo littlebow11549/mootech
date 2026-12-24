@@ -34,7 +34,7 @@
 4. 該案的視覺方向文件。v7 第一輪是 [docs/modules/v7-redesign/README.md](modules/v7-redesign/README.md) 最後一節「視覺語言四項」。
 5. [CLAUDE.md](../CLAUDE.md)「主題美術與設計品質鐵則」1～10 條（特別是第 2、3、5、6、10 條）。
 6. [docs/ASSET_STANDARD.md](ASSET_STANDARD.md)「分類與命名」。
-7. 涉及活動頁（`event/`）的需求另讀 [docs/EVENT_THEME_RESKIN.md](EVENT_THEME_RESKIN.md) 與 `.claude/skills/event-workflow/SKILL.md`；活動素材登錄在 `event/ASSET_MANIFEST.json`，不是根目錄清單。
+7. 涉及活動頁（`event/`）的需求另讀 [docs/EVENT_THEME_RESKIN.md](EVENT_THEME_RESKIN.md) 與 [event-workflow](https://github.com/littlebow11549/skill-library/blob/main/skills/event-workflow/SKILL.md)；活動素材登錄在 `event/ASSET_MANIFEST.json`，不是根目錄清單。
 
 ### v7「午夜鈔紋」速查（原文見上方第 4 項）
 

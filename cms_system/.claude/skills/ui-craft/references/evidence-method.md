@@ -1,6 +1,6 @@
 <!-- 來源：MengTo/Skills（https://github.com/MengTo/Skills，提交 e822e1e，2026-12-21）。
      MIT License，Copyright (c) 2026 Meng To。改寫取用，非逐字；沒有搬入原始程式碼與素材。
-     全庫 310 份技能，讀過哪些、哪些未讀見 docs/DESIGN_STUDY_NOTES.md §4。
+     全庫 310 份技能，讀過哪些、哪些未讀見 skill-library 的 SOURCES.md。
      §3 的拍攝配方與數字是在本 repo 的卡包活動上實跑所得，不是原文。 -->
 
 # 做出來、看得見、改得準：證據式製作流程
@@ -153,7 +153,7 @@ document.getAnimations().filter(a => {
 4. 先找最接近的既有參考檔，能補進去就不另開。
 5. 寫明在哪裡驗過、哪裡沒驗。
 
-原技能的路徑、授權界線與未讀候選，統一列在 [設計學習筆記](../../../../docs/DESIGN_STUDY_NOTES.md) §4，不在這裡重複。
+原技能的路徑、授權界線與未讀候選，統一列在 [技能庫的來源頁](https://github.com/littlebow11549/skill-library/blob/main/SOURCES.md)，不在這裡重複。
 
 ## 自我檢查
 
