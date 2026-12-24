@@ -1443,6 +1443,10 @@
 | IMG1684 | A12 體育頁首 原稿（source） | [v4/source/images/headers/cms_v7_IMG1684_header-sport.png](../v4/source/images/headers/cms_v7_IMG1684_header-sport.png) | 1600×640；不透明 | 標準前綴編號 |
 | IMG1694 | A12 體育頁首 1200 px 交付圖（runtime） | [v4/site/assets/images/headers/cms_v7_IMG1694_header-sport-1200.webp](../v4/site/assets/images/headers/cms_v7_IMG1694_header-sport-1200.webp) | 1200×480；不透明 | 標準前綴編號 |
 | IMG1696 | 喵來神掌模式介面需求單：門票、獎項階梯、挑戰標章的目前排版（reference） | [docs/art-requests/previews/meow-palm-modes-now.jpg](../docs/art-requests/previews/meow-palm-modes-now.jpg) | 1800×877；不透明 | 相容路徑：需求單 docs/art-requests/meow-palm-modes.md 連結此圖。 |
+| IMG1701 | 青藍電源開關原型頁底圖原稿 PNG（可提供即夢使用）。（source） | [prototypes/power-switch-ui/source/images/cms_system_IMG1701_power-switch-plate.png](../prototypes/power-switch-ui/source/images/cms_system_IMG1701_power-switch-plate.png) | 941×1672；不透明 | 標準前綴編號 |
+| IMG1705 | 青藍電源開關原型：待機全暗畫面（開啟動畫第一格，1080×1912）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1705_psw-idle-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1705_psw-idle-frame.webp) | 1080×1912；不透明 | 標準前綴編號 |
+| IMG1706 | 青藍電源開關原型：亮燈畫面（開啟動畫末格，減少動態時替代，1080×1912）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1706_psw-lit-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1706_psw-lit-frame.webp) | 1080×1912；不透明 | 標準前綴編號 |
+| IMG1707 | 青藍電源開關原型：連線失敗停格（失敗動畫末格）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1707_psw-failed-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1707_psw-failed-frame.webp) | 1080×1912；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 
@@ -1480,6 +1484,13 @@
 | SFX023 | 設計驗證證據：docs/audio-audition/seal-online/audio/itemget.mp3（reference） | [docs/audio-audition/seal-online/audio/itemget.mp3](../docs/audio-audition/seal-online/audio/itemget.mp3) | mp3；0.624 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
 | SFX024 | 設計驗證證據：docs/audio-audition/seal-online/audio/level_up.mp3（reference） | [docs/audio-audition/seal-online/audio/level_up.mp3](../docs/audio-audition/seal-online/audio/level_up.mp3) | mp3；2.232 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
 | SFX025 | 設計驗證證據：docs/audio-audition/seal-online/audio/levelup.mp3（reference） | [docs/audio-audition/seal-online/audio/levelup.mp3](../docs/audio-audition/seal-online/audio/levelup.mp3) | mp3；4.56 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
+| SFX042 | 青藍電源開關原型：更新視窗彈出音（使用者提供 9176.wav）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX042_psw-dialog-open.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX042_psw-dialog-open.mp3) | mp3；2.638 秒； | 標準前綴編號 |
+| SFX044 | 更新視窗彈出音原檔（使用者 2026-12-24 上傳 9176.wav）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX044_psw-dialog-open-source.wav](../prototypes/power-switch-ui/source/sounds/cms_system_SFX044_psw-dialog-open-source.wav) | wav；2.608 秒； | 標準前綴編號 |
+| SFX046 | 青藍電源開關原型：更新中 loading 循環音（使用者提供 counting-518133.mp3，取 0.12 秒起 2.3 秒、+20dB）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX046_psw-loading-loop.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX046_psw-loading-loop.mp3) | mp3；2.351 秒； | 標準前綴編號 |
+| SFX047 | loading 音原檔（使用者 2026-12-24 上傳 counting-518133.mp3）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX047_psw-loading-source.mp3](../prototypes/power-switch-ui/source/sounds/cms_system_SFX047_psw-loading-source.mp3) | mp3；2.56 秒； | 標準前綴編號 |
+| SFX052 | 青藍電源開關原型：開啟音（即夢原片 1.6 秒起同段聲音、1.5 倍速保持音高）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX052_psw-power-on.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX052_psw-power-on.mp3) | mp3；2.351 秒； | 標準前綴編號 |
+| SFX053 | 青藍電源開關原型：關閉音（即夢原片 0～1.6 秒同段聲音、1.5 倍速，前接 0.25 秒待機嗡聲）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX053_psw-power-off.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX053_psw-power-off.mp3) | mp3；1.358 秒； | 標準前綴編號 |
+| SFX054 | 青藍電源開關原型：連線失敗音（即夢原片同段聲音、1.5 倍速保持音高，尾音淡出）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX054_psw-connect-failed.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX054_psw-connect-failed.mp3) | mp3；3.422 秒； | 標準前綴編號 |
 
 ## 視覺特效
 
@@ -1507,6 +1518,11 @@
 | VID006 | 設計驗證證據：docs/event-refine2/desert-motion.mp4（reference） | [docs/event-refine2/desert-motion.mp4](../docs/event-refine2/desert-motion.mp4) | 390×844；5.96 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
 | VID007 | 設計驗證證據：docs/event-unbox-jewel/card-motion.mp4（reference） | [docs/event-unbox-jewel/card-motion.mp4](../docs/event-unbox-jewel/card-motion.mp4) | 390×844；5.583 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
 | VID008 | 設計驗證證據：docs/event-unbox-jewel/desert-motion.mp4（reference） | [docs/event-unbox-jewel/desert-motion.mp4](../docs/event-unbox-jewel/desert-motion.mp4) | 390×844；5.542 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
+| VID015 | 青藍電源開關原型：開啟動畫（即夢高解析原片 1.6～5.05 秒、1.5 倍速、1080×1912、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID015_psw-power-on.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID015_psw-power-on.mp4) | 1080×1912；2.25 秒； | 標準前綴編號 |
+| VID016 | 青藍電源開關原型：關閉動畫（亮燈約 0.27 秒溶接＋高解析原片 0～1.6 秒、1.5 倍速、1080×1912、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID016_psw-power-off.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID016_psw-power-off.mp4) | 1080×1912；1.35 秒； | 標準前綴編號 |
+| VID017 | 開關動畫即夢高解析原片：待機暗態→開啟亮態（使用者 2026-12-24 上傳，2160×3824、含聲音）（source） | [prototypes/power-switch-ui/source/videos/cms_system_VID017_psw-jimeng-standby-to-on-source.mp4](../prototypes/power-switch-ui/source/videos/cms_system_VID017_psw-jimeng-standby-to-on-source.mp4) | 2160×3824；5.056 秒； | 標準前綴編號 |
+| VID018 | 青藍電源開關原型：連線失敗動畫（即夢原片 0～2.3 秒、1.5 倍速，已對齊開啟動畫的位置與明暗，1080×1912、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID018_psw-connect-failed.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID018_psw-connect-failed.mp4) | 1080×1912；1.533 秒； | 標準前綴編號 |
+| VID019 | 連線失敗動畫即夢原片（使用者 2026-12-24 上傳，2160×3838、含聲音）（source） | [prototypes/power-switch-ui/source/videos/cms_system_VID019_psw-jimeng-connect-failed-source.mp4](../prototypes/power-switch-ui/source/videos/cms_system_VID019_psw-jimeng-connect-failed-source.mp4) | 2160×3838；5.056 秒； | 標準前綴編號 |
 
 ## 字型
 
