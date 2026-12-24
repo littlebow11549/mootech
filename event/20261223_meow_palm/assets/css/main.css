@@ -699,9 +699,9 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 /* --- the guide: one panel of lines that open */
 .mp-folds { border: 1px solid var(--ev-line-card); border-radius: 16px; background: var(--ev-fill-card); }
 .mp-fold + .mp-fold { border-top: 1px solid #5f7fb033; }
-.mp-fold summary { height: 74px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 12px; list-style: none; cursor: pointer; border-radius: 15px; } .mp-fold summary::-webkit-details-marker { display: none; }
+.mp-fold summary { height: 74px; display: flex; align-items: center; gap: 12px; padding: 0 16px 0 12px; list-style: none; cursor: pointer; border-radius: 15px; } .mp-fold summary::-webkit-details-marker { display: none; }
 .mp-fold summary .mp-itempic { width: 50px; height: 50px; margin: 0; } .mp-fold summary b { font-size: 18px; } .mp-fold summary small { white-space: nowrap; }
-.mp-foldarrow { flex: none; width: 19px; height: 28px; margin-right: 3px; rotate: 90deg; transition: rotate .2s; } .mp-fold[open] .mp-foldarrow { rotate: -90deg; }
+.mp-fold summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: -5px 3px 0 0; border: solid var(--ev-line-gold); border-width: 0 2.5px 2.5px 0; rotate: 45deg; transition: rotate .2s, margin .2s; } .mp-fold[open] summary::after { rotate: 225deg; margin-top: 6px; }
 .mp-fold[open] summary b { color: var(--ev-color-label); }
 .mp-foldbody { display: grid; gap: 10px; padding: 0 16px 18px; } .mp-foldbody p { text-wrap: pretty; } .mp-foldbody .mp-list { gap: 0; }
 .mp-foldbody .mp-row { min-height: 0; height: auto; padding: 5px 0; border: 0; border-radius: 0; background: none; } .mp-foldbody .mp-info b { font-size: 16px; } .mp-foldbody .mp-items .mp-amount b { font-size: 21px; }
