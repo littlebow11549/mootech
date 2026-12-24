@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8">
-<script src="../shared/fullscreen.js?v=1" data-from="game-center" defer></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="../shared/fullscreen.js?v=1" data-from="game-center" defer></script><script src="../shared/daily.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" as="image" href="assets/images/ui/porters_surprise_IMG039_loader.webp" fetchpriority="high">
 <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/3d/porter/porters_surprise_3D006_garden-0cbb0db96c598fbc.bin">
 <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/3d/porter/porters_surprise_3D007_garden-7eefe4af993813ac.bin">
@@ -620,7 +620,7 @@ const panelText={
 // Browser-only trial. Score once, before the first frame, so skip and refresh cannot replay a draw.
 const chanceKey='cms.20261222.porter.draws.v2',starter=7,roundDraws=50;
 const fromHub=new URLSearchParams(location.search).get('from')==='game-center';
-let balance=roundDraws,roundSize=starter,roundIds=[];
+let dailyNote=null,balance=roundDraws,roundSize=starter,roundIds=[];
 function bubbleCount(){return Math.min(starter,balance)}
 function visibleCount(){return mode==='idle'?bubbleCount():roundSize}
 function drawsLeft(){return balance}
@@ -731,6 +731,8 @@ function drawControls(won){
  if(mode==='idle'&&selected<0&&!pending&&n<7)$('#hint').textContent=n===1?text[2]:text[1].replace('seven',n).replace('7',n);
  if(mode==='result')$('#hint').textContent=text[12].replace('7',roundIds.length);
  if(mode==='idle'&&!balance)$('#hint').textContent=c[0];
+ if(mode!=='idle'||selected>=0||pending)dailyNote=null;
+ if(dailyNote)$('#hint').textContent=dailyNote(locale);
  if(mode==='single')$('#hint').textContent=results()[roundIds[0]];
 }
 const prizeNames={"en": ["Paw stamp · Dig", "Purple diamond · 2nd", "Yellow gift · Common", "Ticket · Grand prize", "Heart · +1 draw", "Coins · Game currency", "Green gift · Common"], "zh-Hant": ["爪印章・挖寶", "紫鑽・二獎", "黃禮物・普獎", "票券・大獎", "愛心・再抽一次", "金幣・遊戲幣", "綠禮物・普獎"], "ko": ["발도장 · 발굴", "보라 다이아 · 2등", "노란 선물 · 일반", "티켓 · 대상", "하트 · 뽑기 +1", "코인 · 게임 머니", "초록 선물 · 일반"], "th": ["ตราอุ้งเท้า · ขุดสมบัติ", "เพชรม่วง · รางวัลที่ 2", "ของขวัญเหลือง · ทั่วไป", "ตั๋ว · รางวัลใหญ่", "หัวใจ · สุ่มเพิ่ม 1 ครั้ง", "เหรียญ · เงินเกม", "ของขวัญเขียว · ทั่วไป"]};
@@ -3589,6 +3591,11 @@ document.addEventListener('visibilitychange',()=>{prev=0});
 window.addEventListener('resize',fit);
 await panel.load();$('progress').value=100;panel.show(false);$('#showRig').hidden=true;
 mode='idle';fit();
+window.EventDaily?.watch({
+ key:'porters_surprise',busy:()=>mode!=='idle',read:readDraws,
+ write:value=>{writeDraws(value);refreshDraws()},
+ done(added,message){if(added>0){dailyNote=message;render()}}
+});
 // TEST_HOOK
 requestAnimationFrame(tick);
 

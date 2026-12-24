@@ -1159,3 +1159,10 @@ I18n.renderSwitcher($('langSwitch'));
 refreshInventory();
 I18n.applyLocale();
 runLoading();
+if (window.EventDaily) window.EventDaily.watch({
+  key: cfg.storageKey,
+  busy: function () { return state !== 'select' || !!pickTimer || !$('loading').hidden; },
+  read: function () { return player.chances; },
+  write: function (chances) { resetInventory(player, chances); savePlayer(); refreshInventory(); syncSecret(); },
+  done: function (added, message) { if (added > 0) showToast(message(I18n.getLocale())); }
+});

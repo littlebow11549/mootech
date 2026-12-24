@@ -65,6 +65,8 @@ export function createLedger(storage, cfg, now = () => Date.now(), random = Math
       if (s.coins > 0 || s.credit > 0) return { ok: false, reason: 'not-empty' };
       s.coins = cfg.wallet.startCoins; return { ok: true, ...write('refill', id, { before: 0, after: s.coins }) };
     },
+    // The daily top-up of the game centre: the caller knows the day, the ledger keeps the record.
+    topUp(id, coins) { const before = s.coins; s.coins = coins; return { ok: true, ...write('daily', id, { before, after: coins }) }; },
     // Takes the orders the CMS shop left in its inbox, each one once, and returns how many coins came in.
     collect() {
       const { orders: key, amounts } = cfg.mall.coinOrders; let list, got = 0;

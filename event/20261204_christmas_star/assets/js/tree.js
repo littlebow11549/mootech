@@ -782,4 +782,11 @@
   new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; pauseEnvironment(); }).observe(stage);
   document.addEventListener('visibilitychange', pauseEnvironment);
   runLoading();
+  if (window.EventDaily) window.EventDaily.watch({
+    key: 'christmas_star',
+    busy: function () { return spinning || resultPending || autoRemaining > 0 || !modal.hidden || document.body.classList.contains('is-loading'); },
+    read: function () { return player.chances; },
+    write: function (chances) { player.chances = chances; savePlayer(); renderChances(); renderAutoControls(); },
+    done: function (added, message) { if (added > 0) showToast(message(I18n.getLocale())); }
+  });
 })();
