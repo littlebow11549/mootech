@@ -1,4 +1,4 @@
-> 2026-12-24｜遊戲中心版（`?from=game-center`）的派對門票可用 CREDIT 付：`cfg.party.takesCredit` 只在 `fromHub` 開啟，遊戲幣先扣、不足由 CREDIT 補（1 比 1，合計 30），`state.js` 的 `partyShare` 是唯一計算處；文案鍵尾碼 `Hub`。一般 CMS 版規則與文案不變，CREDIT 紀錄列把買門票顯示為「派對門票」。測試：state.test.mjs 65 項、四語瀏覽器實測。未測實體手機。既有未處理：390 寬時門票圖蓋到「回遊戲中心」連結一部分。
+> 2026-12-24｜遊戲中心版（`?from=game-center`）的派對門票可用 CREDIT 付：`cfg.party.takesCredit` 只在 `fromHub` 開啟，遊戲幣先扣、不足由 CREDIT 補（1 比 1，合計 30），`state.js` 的 `partyShare` 是唯一計算處；文案鍵尾碼 `Hub`。一般 CMS 版規則與文案不變，CREDIT 紀錄列把買門票顯示為「派對門票」。測試：state.test.mjs 65 項、四語瀏覽器實測。未測實體手機。「回遊戲中心」連結已下移 26px，不再被門票與 ×10 蓋住。
 
 > 2026-12-24 14:12｜使用者先接受：[SRC064 連擊豁免專用青綠護盾及顯示 helper](../source/images/meow_palm_SRC064_combo_guard/README.md)。獨立 256×256 PNG/WebP；只換三格豁免圖示，不重畫 auto 道具。滿格後從最左已亮格先扣、逐格右移，取得補空格、新局重置；source helper 12 項通過，實際 runtime 接入由 Claude。結算音樂需另交，當前 result 切回 menu，不掛不存在的音檔；保留既有遊戲規則和分支，不推 main。
 
