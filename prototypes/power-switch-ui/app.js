@@ -49,7 +49,7 @@
     if(state==="connecting"||!popup.hidden)return;
     if(state==="on"){clearTimeout(pending);update("off");return}
     if(!updated){setPanel(true);return}
-    update("connecting");pending=setTimeout(()=>update("on"),750);
+    update("connecting");pending=setTimeout(()=>update("on"),1000);
   });
   close.addEventListener("click",()=>{if(!updating)setPanel(false)});
   updateNow.addEventListener("click",()=>{
