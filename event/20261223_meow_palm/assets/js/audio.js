@@ -24,11 +24,13 @@ function createMusic(cfg, on){
         old.gain.gain.setValueAtTime(old.gain.gain.value,time);old.gain.gain.linearRampToValueAtTime(0,time+.29);
         old.node.stop(time+.31);
       }
-      node.start(time);current={key,node,gain};
+      node.start(time);current={key,node,gain,time,ctx,start:node.loopStart,end:node.loopEnd};
     }catch(e){console.warn('Meow Palm: music failed',key,e.message)}
     finally{if(token===serial)loading=null}
   }
-  return {select,unlock(ctx,out){select(requested,ctx,out)},get playing(){return current?.key}};
+  return {select,unlock(ctx,out){select(requested,ctx,out)},get playing(){return current?.key},
+    // Where the playing track is, in seconds of its own; null in silence.
+    get at(){if(!current||current.ctx.state!=='running')return null;const {time,ctx,start,end}=current,t=ctx.currentTime-time;return t<end?t:start+(t-start)%(end-start)}};
 }
 
 export function createAudio(cfg, store, { onPlay = null } = {}) {
@@ -43,7 +45,7 @@ export function createAudio(cfg, store, { onPlay = null } = {}) {
     await Promise.all(files.map(ready));
   }
   return {
-    score(key, again) { music.select(key, ctx, out, again); }, get playing() { return music.playing; },
+    score(key, again) { music.select(key, ctx, out, again); }, get playing() { return music.playing; }, get at() { return music.at; },
     get on() { return on; }, get ready() { return loading; }, get context() { return ctx; }, get loaded() { return Object.keys(bank).length; },
     // Browsers allow sound only from a gesture; call this from pointer and key handlers.
     unlock() {

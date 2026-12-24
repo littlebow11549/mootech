@@ -9,7 +9,7 @@
 <script>
 // The browser may still hold the files of the last release: ask past its store, and open the new version under its own address.
 (() => {
-  const BUILD = '9f6895e8d5';
+  const BUILD = '7823f08f77';
   fetch('version.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(n => {
     const to = new URL(location.href); if (!n || !n.version || n.version === BUILD || to.searchParams.get('build') === n.version) return;
     if (document.body && !['coin', 'load', ''].includes(document.body.dataset.screen || '')) return;
@@ -17,12 +17,12 @@
   }).catch(() => {});
 })();
 </script>
-<script type="importmap">{"imports":{"./assets/js/ambience.js":"./assets/js/ambience.js?v=9f6895e8d5","./assets/js/app.js":"./assets/js/app.js?v=9f6895e8d5","./assets/js/art.js":"./assets/js/art.js?v=9f6895e8d5","./assets/js/audio.js":"./assets/js/audio.js?v=9f6895e8d5","./assets/js/buzz.js":"./assets/js/buzz.js?v=9f6895e8d5","./assets/js/config.js":"./assets/js/config.js?v=9f6895e8d5","./assets/js/dots.js":"./assets/js/dots.js?v=9f6895e8d5","./assets/js/fighter.js":"./assets/js/fighter.js?v=9f6895e8d5","./assets/js/flurry.js":"./assets/js/flurry.js?v=9f6895e8d5","./assets/js/glow.js":"./assets/js/glow.js?v=9f6895e8d5","./assets/js/i18n.js":"./assets/js/i18n.js?v=9f6895e8d5","./assets/js/impact.js":"./assets/js/impact.js?v=9f6895e8d5","./assets/js/input.js":"./assets/js/input.js?v=9f6895e8d5","./assets/js/menu.js":"./assets/js/menu.js?v=9f6895e8d5","./assets/js/miao.js":"./assets/js/miao.js?v=9f6895e8d5","./assets/js/moves.js":"./assets/js/moves.js?v=9f6895e8d5","./assets/js/overlay.js":"./assets/js/overlay.js?v=9f6895e8d5","./assets/js/palm-light.js":"./assets/js/palm-light.js?v=9f6895e8d5","./assets/js/points.js":"./assets/js/points.js?v=9f6895e8d5","./assets/js/reveal.js":"./assets/js/reveal.js?v=9f6895e8d5","./assets/js/scene.js":"./assets/js/scene.js?v=9f6895e8d5","./assets/js/stages.js":"./assets/js/stages.js?v=9f6895e8d5","./assets/js/state.js":"./assets/js/state.js?v=9f6895e8d5","./assets/js/trade-show.js":"./assets/js/trade-show.js?v=9f6895e8d5","./assets/js/vault.js":"./assets/js/vault.js?v=9f6895e8d5","./assets/js/vendor/meshopt_decoder.min.js":"./assets/js/vendor/meshopt_decoder.min.js?v=9f6895e8d5","./assets/js/vendor/three-gltf.min.js":"./assets/js/vendor/three-gltf.min.js?v=9f6895e8d5","./assets/js/walk.js":"./assets/js/walk.js?v=9f6895e8d5","./assets/js/wallet.js":"./assets/js/wallet.js?v=9f6895e8d5","./assets/js/wave.js":"./assets/js/wave.js?v=9f6895e8d5","./assets/js/world/court.js":"./assets/js/world/court.js?v=9f6895e8d5","./assets/js/world/detail-textures.js":"./assets/js/world/detail-textures.js?v=9f6895e8d5","./assets/js/world/distant.js":"./assets/js/world/distant.js?v=9f6895e8d5","./assets/js/world/flora.js":"./assets/js/world/flora.js?v=9f6895e8d5","./assets/js/world/living.js":"./assets/js/world/living.js?v=9f6895e8d5","./assets/js/world/refine-materials.js":"./assets/js/world/refine-materials.js?v=9f6895e8d5","./assets/js/world/trees.js":"./assets/js/world/trees.js?v=9f6895e8d5","./assets/js/world/variants.js":"./assets/js/world/variants.js?v=9f6895e8d5","./assets/js/world/world.js":"./assets/js/world/world.js?v=9f6895e8d5"}}</script>
+<script type="importmap">{"imports":{"./assets/js/ambience.js":"./assets/js/ambience.js?v=7823f08f77","./assets/js/app.js":"./assets/js/app.js?v=7823f08f77","./assets/js/art.js":"./assets/js/art.js?v=7823f08f77","./assets/js/audio.js":"./assets/js/audio.js?v=7823f08f77","./assets/js/buzz.js":"./assets/js/buzz.js?v=7823f08f77","./assets/js/config.js":"./assets/js/config.js?v=7823f08f77","./assets/js/dots.js":"./assets/js/dots.js?v=7823f08f77","./assets/js/fighter.js":"./assets/js/fighter.js?v=7823f08f77","./assets/js/flurry.js":"./assets/js/flurry.js?v=7823f08f77","./assets/js/glow.js":"./assets/js/glow.js?v=7823f08f77","./assets/js/i18n.js":"./assets/js/i18n.js?v=7823f08f77","./assets/js/impact.js":"./assets/js/impact.js?v=7823f08f77","./assets/js/input.js":"./assets/js/input.js?v=7823f08f77","./assets/js/lasers.js":"./assets/js/lasers.js?v=7823f08f77","./assets/js/menu.js":"./assets/js/menu.js?v=7823f08f77","./assets/js/miao.js":"./assets/js/miao.js?v=7823f08f77","./assets/js/moves.js":"./assets/js/moves.js?v=7823f08f77","./assets/js/overlay.js":"./assets/js/overlay.js?v=7823f08f77","./assets/js/palm-light.js":"./assets/js/palm-light.js?v=7823f08f77","./assets/js/points.js":"./assets/js/points.js?v=7823f08f77","./assets/js/reveal.js":"./assets/js/reveal.js?v=7823f08f77","./assets/js/scene.js":"./assets/js/scene.js?v=7823f08f77","./assets/js/stages.js":"./assets/js/stages.js?v=7823f08f77","./assets/js/state.js":"./assets/js/state.js?v=7823f08f77","./assets/js/trade-show.js":"./assets/js/trade-show.js?v=7823f08f77","./assets/js/vault.js":"./assets/js/vault.js?v=7823f08f77","./assets/js/vendor/meshopt_decoder.min.js":"./assets/js/vendor/meshopt_decoder.min.js?v=7823f08f77","./assets/js/vendor/three-gltf.min.js":"./assets/js/vendor/three-gltf.min.js?v=7823f08f77","./assets/js/walk.js":"./assets/js/walk.js?v=7823f08f77","./assets/js/wallet.js":"./assets/js/wallet.js?v=7823f08f77","./assets/js/wave.js":"./assets/js/wave.js?v=7823f08f77","./assets/js/world/court.js":"./assets/js/world/court.js?v=7823f08f77","./assets/js/world/detail-textures.js":"./assets/js/world/detail-textures.js?v=7823f08f77","./assets/js/world/distant.js":"./assets/js/world/distant.js?v=7823f08f77","./assets/js/world/flora.js":"./assets/js/world/flora.js?v=7823f08f77","./assets/js/world/living.js":"./assets/js/world/living.js?v=7823f08f77","./assets/js/world/refine-materials.js":"./assets/js/world/refine-materials.js?v=7823f08f77","./assets/js/world/trees.js":"./assets/js/world/trees.js?v=7823f08f77","./assets/js/world/variants.js":"./assets/js/world/variants.js?v=7823f08f77","./assets/js/world/world.js":"./assets/js/world/world.js?v=7823f08f77"}}</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/meow_palm_FNT001_display-latin.woff2">
-<link rel="stylesheet" href="assets/css/theme.css?v=9f6895e8d5">
-<link rel="stylesheet" href="assets/css/main.css?v=9f6895e8d5">
-<link rel="stylesheet" href="assets/css/hud.css?v=9f6895e8d5">
-<link rel="stylesheet" href="assets/css/cabinet29.css?v=9f6895e8d5">
+<link rel="stylesheet" href="assets/css/theme.css?v=7823f08f77">
+<link rel="stylesheet" href="assets/css/main.css?v=7823f08f77">
+<link rel="stylesheet" href="assets/css/hud.css?v=7823f08f77">
+<link rel="stylesheet" href="assets/css/cabinet29.css?v=7823f08f77">
 <link rel="stylesheet" href="../shared/buttons/buttons.css">
 </head>
 <body data-screen="coin">
@@ -95,8 +95,9 @@
       <button id="next" data-art="arrow-r" class="mp-arrow mp-arrow-r" type="button" data-i18n-aria="select.next"></button>
       <i class="mp-frame" data-art="stage-frame"></i>
       <strong id="stageName" data-art="nameplate" class="mp-plate" aria-live="polite"><b></b></strong>
+      <p id="lockTip" data-art="nameplate" class="mp-locktip" role="status" hidden><i data-art="coin"></i><b></b></p>
     </div>
-    <div class="mp-thumbs" id="thumbs"></div>
+    <div class="mp-strip"><div class="mp-thumbs" id="thumbs"></div><button id="moreLeft" data-art="arrow-l" class="mp-arrow mp-more is-left" type="button" data-i18n-aria="select.moreLeft" hidden></button><button id="moreRight" data-art="arrow-r" class="mp-arrow mp-more" type="button" data-i18n-aria="select.moreRight" hidden></button></div>
     <div class="mp-deck" data-art="deck">
       <p id="selectNotice" class="mp-notice" role="status"></p>
       <div id="modes" class="mp-modes" role="group" data-i18n-aria="challenge.pick" hidden><button type="button" data-mode="normal" data-i18n="challenge.normal"></button><button type="button" data-mode="challenge"></button><button type="button" data-mode="party" hidden></button></div>
@@ -158,6 +159,6 @@
   </section>
 </main>
 <script src="../shared/records/pager.js"></script>
-<script type="module" src="assets/js/app.js?v=9f6895e8d5"></script>
+<script type="module" src="assets/js/app.js?v=7823f08f77"></script>
 </body>
 </html>

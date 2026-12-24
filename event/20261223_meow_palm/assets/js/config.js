@@ -16,8 +16,9 @@ export const CONFIG = {
   // dots: what is hit instead of crates. steps: a slip falls back to the last one passed instead of zero; times: points of a dot from each step on. within: degrees off the view, r and y: metres, above: degrees over eye level, so none hides behind the prizes, apart: degrees between two, size: metres.
   // auto: that item strikes `rate` dots a second for `seconds` by itself, and nothing breaks the combo meanwhile. extraItems join the usual ones, mr mouse on his own feet among them.
   party: {
-    // Its own stage, the fourth, locked without a pass. `look`: the stage whose model and finish stand in until its own `glb` is in.
-    stage: { id: 'party', glb: null, look: 'gym', walk: { bound: { x: 7.65, north: 8.85, south: 4.72 }, crates: { x: 8.1, north: 9.73, south: 4.84 } } },
+    // Its own stage, the fourth, locked without a pass. `frames`: the stage whose picture frames it borrows until it has its own.
+    // lasers: strength of the light show up to each second of the music; between the two last marks the music goes round.
+    stage: { id: 'party', glb: 'assets/3d/models/meow_palm_3D040_stage-party.glb', frames: 'gym', walk: { bound: 8.6, crates: 9.2 }, lasers: { bpm: 139, power: [[15.54, 0.46], [29.35, 0.61], [Infinity, 0.95]] } },
     open: false, coins: 30, credit: 0, seconds: 90, cooldown: 0.2, 
     stages: [{ combo: 20, draws: 10 }, { combo: 50, badge: 'bronze', n: 5 }, { combo: 100, badge: 'silver', n: 5 }, { combo: 150, badge: 'gold', n: 4 }, { combo: 200, badge: 'gold', n: 6 }, { combo: 300, badge: 'gold', n: 6 }],
     dots: { score: 1, mp: 2, steps: [0, 20, 50, 100, 150, 200, 300], times: [1, 2, 3, 4, 4, 5, 5], within: 33, r: [3.4, 7.6], y: [0.75, 2.7], above: 11, apart: 6.5, size: 0.62, art: { dot: 'assets/images/ui/meow_palm_IMG114_party-dot.webp', hit: 'assets/images/ui/meow_palm_IMG115_party-dot-hit.webp' } },

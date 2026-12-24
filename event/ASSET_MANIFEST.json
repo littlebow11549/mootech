@@ -9525,6 +9525,18 @@
       "slots": [
         "world.maps.material_detail_r3"
       ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D040",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D040_stage-party.glb",
+      "purpose": "電音派對場景（SRC060 重建版，無損壓縮）：舞池、DJ 台、前後 LED 牆、22 個雷射發射點",
+      "bytes": 3026740,
+      "sha256": "7731395e266e8cfbeb65b4b9316dbee116728535c2b473eaaef6ff9c5235d9b2",
+      "slots": [
+        "party.stage.glb"
+      ]
     }
   ],
   "sources": [

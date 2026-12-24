@@ -92,7 +92,7 @@ function contour24(own){
   });
 }
 
-export async function createScene(canvas, cfg, { calm = () => false, still = calm, onJab = null } = {}) {
+export async function createScene(canvas, cfg, { calm = () => false, still = calm, onJab = null, beat = () => null } = {}) {
   const css = getComputedStyle(document.documentElement);
   const color = name => new THREE.Color(css.getPropertyValue('--ev-3d-' + name).trim());
   const c = cfg.camera;
@@ -115,16 +115,18 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     return c.job || (c.job = fetchStage(id, p => { if (c.report) c.report(p); }).finally(() => { delete coming[id]; }));
   }
   async function fetchStage(id, onProgress) {
-    const sheets = flurryIn(), def = cfg.stages.find(s => s.id === id), look = def.look || id, pictures = def.ambience ? surfaces(look, cfg.surfaces || {}) : null, s = await loadModel(def.glb, cfg.load, onProgress);
+    const sheets = flurryIn(), def = cfg.stages.find(s => s.id === id), pictures = def.ambience ? surfaces(id, cfg.surfaces || {}) : null, s = await loadModel(def.glb, cfg.load, onProgress);
     const items = goodsIn(); await sheets; await Promise.race([items, new Promise(r => setTimeout(r, cfg.items ? cfg.items.wait : 0))]);
     s.root.visible = false; scene.add(s.root); s.root.updateMatrixWorld(true);
     if (s.clips && s.clips.length) { s.mixer = new THREE.AnimationMixer(s.root); s.clips.forEach(k => s.mixer.clipAction(k).play()); }
     if (def.ambience) {
       const base = textures31(s.root, await pictures); let art = null, maps = base;
       // Without its pictures the stage is still there, only plainer.
-      if (scenery) try { maps = await scenery.dress(base, look); art = scenery; } catch (e) { console.warn('Meow Palm: planting and water of ' + id + ' failed to load', e); }
-      s.air = ambience(s.root, look, maps, art);
+      if (scenery) try { maps = await scenery.dress(base, id); art = scenery; } catch (e) { console.warn('Meow Palm: planting and water of ' + id + ' failed to load', e); }
+      s.air = ambience(s.root, id, maps, art);
     }
+    // Without its light show the stage is only darker.
+    if (def.lasers) try { const { createLasers } = await import('./lasers.js'); s.lasers = createLasers(s.root, camera, def.lasers); s.power = def.lasers.power; } catch (e) { console.warn('Meow Palm: the lasers failed to load', e); }
     return stages[id] = s;
   }
   // Crates, mouse and paws are in every round, so a file that did not come is asked for again until it does; START stays off meanwhile.
@@ -142,7 +144,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   function keepOnly(id) {
     for (const k in stages) {
       if (k === id) continue; const { root, mixer } = stages[k]; delete stages[k]; scene.remove(root); if (mixer) mixer.stopAllAction();
-      root.traverse(o => { if (o.geometry && o.geometry !== GEO.box) o.geometry.dispose(); for (const m of [].concat(o.material || [])) { if (m.map) m.map.dispose(); m.dispose(); } });
+      root.traverse(o => { if (o.geometry && o.geometry !== GEO.box) o.geometry.dispose(); for (const m of [].concat(o.material || [])) { if (m.map) m.map.dispose(); if (m.emissiveMap) m.emissiveMap.dispose(); m.dispose(); } });
     }
   }
   function useStage(id) {
@@ -295,6 +297,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     if (stage && stage.mixer && !still()) stage.mixer.update(dt);
     if (stage && stage.air && stage.air.lod) stage.air.lod(camera.position);
     if (stage && stage.air && !still() && !frozen) stage.air.value += dt;
+    if (stage && stage.lasers) { const t = beat() ?? clock; stage.lasers.update(t, { reducedMotion: calm(), intensity: stage.power.find(p => t < p[0])[1] }); }
     for (const [id, x] of live) {
       if (!frozen || x.target.claimed) x.age += dt; let k = x.age < 0.18 ? ease(x.age / 0.18) : 1;
       if (x.leaving >= 0) { x.leaving += dt; k = 1 - x.leaving / (x.taken ? 0.34 : 0.16); if (k <= 0) { remove(id); continue; } }

@@ -24,7 +24,7 @@ showCalm(); device.addEventListener('change', showCalm);
 for (const i of cfg.items.list) i.shown = !!i.glb;
 // ?party=demo opens the unfinished party stage, with stand-ins for the art that is still being made.
 if (query.get('party') === 'demo') { cfg.party.open = true; cfg.party.extraItems.find(i => i.id === 'auto').glb ||= cfg.items.list.find(i => i.id === 'mp').glb; }
-if (cfg.party.open) { const own = cfg.party.stage, like = cfg.stages.find(s => s.id === own.look); cfg.stages.push(own.glb ? { ...own, look: null } : { ...like, ...own, glb: like.glb }); }
+if (cfg.party.open) { cfg.stages.push(cfg.party.stage); }
 const batch = query.get('trial') === '1' ? cfg.trial.latest : query.get('trial');
 const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.trial.hosts.includes(location.hostname) ? batch : null; k; k = cfg.trial[k].with) chain.push(k);
 const trial = chain.length ? chain.map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])] }), {}) : null;
@@ -105,9 +105,11 @@ function streakView() {
 const atParty = () => cfg.stages[stageAt].id === cfg.party.stage.id, locked = () => atParty() && !wallet.state.passes;
 let wanted = 'challenge'; const modeNow = () => atParty() ? 'party' : wanted === 'challenge' && wallet.state.tickets > 0 ? 'challenge' : 'normal';
 const partyKey = () => { $('partyCoins').hidden = !cfg.party.open || failed; $('partyCoins').disabled = inserting; const [name, cost] = (wallet.state.passes ? t('party.go') : t('party.buy', { n: cfg.party.coins })).split('\n'); $('partyCoins').firstChild.textContent = name; $('partyCoins').lastChild.textContent = cost; $('partyCoins').dataset.art = wallet.state.passes ? 'party-ticket-own' : 'party-ticket'; $('partyCoins').parentNode.classList.toggle('has-party', cfg.party.open); };
+const lockWords = () => { const n = cfg.party.coins, m = n - wallet.state.coins; return m > 0 ? ['party.lockedShort', { n, m }] : ['party.locked', { n }]; };
 const price = () => { $('start').lastElementChild.textContent = locked() ? t('party.need', { n: cfg.party.coins }) : atParty() ? t('party.pass') : '1 CREDIT'; };
 function modesView() {
   const { tickets, passes } = wallet.state, fun = atParty(), on = (tickets > 0 || cfg.party.open) && !failed, key = m => $('modes').querySelector(`[data-mode=${m}]`); $('modes').hidden = !on; $('selectNotice').hidden = on; if (on) art.want('modes'); key('challenge').textContent = t('challenge.name'); key('normal').hidden = fun; key('challenge').hidden = fun || !tickets; $('modes').classList.toggle('is-one', fun || !tickets); for (const box of document.querySelectorAll('.mp-pic[data-party]')) { const a = 'card-party' + (passes ? '' : '-locked'); if (box.dataset.art !== a) box.dataset.art = a; } key('party').textContent = t('party.name'); key('party').hidden = !fun;
+  $('lockTip').hidden = !locked(); if (locked()) $('lockTip').lastChild.textContent = t(...lockWords());
   for (const b of $('modes').children) { const on = b.dataset.mode === modeNow() && !locked(); b.setAttribute('aria-pressed', on); b.dataset.art = 'mode-' + b.dataset.mode + (on ? '-on' : ''); } price();
 }
 for (const b of $('modes').children) b.addEventListener('click', () => { if (starting) return; wanted = b.dataset.mode; modesView(); });
@@ -203,8 +205,14 @@ function place(animate = true, offset = 0) {
   // Only what changed is written: this runs on every move of the finger, and each write paints the plate again.
   set($('stageName').firstElementChild, t('stage.' + cfg.stages[stageAt].id));
   [...$('thumbs').children].forEach((b, i) => { if (b.getAttribute('aria-pressed') !== String(i === stageAt)) b.setAttribute('aria-pressed', i === stageAt); set(b.lastChild, t('stage.' + cfg.stages[i].id)); });
+  if (screen === 'select' && !offset) bringUp(animate);
   if (animate && screen === 'select') { modesView(); rails(cfg.stages[stageAt].id); tune('select', 250); }
 }
+// The strip of small pictures: more of them than fit are reached by a swipe or by the arrow at that side.
+const strip = $('thumbs'), sides = () => { const room = strip.scrollWidth - strip.clientWidth; $('moreLeft').hidden = room < 4 || strip.scrollLeft < 4; $('moreRight').hidden = room < 4 || strip.scrollLeft > room - 4; };
+const slide = (left, smooth = !calm()) => strip.scrollTo({ left, behavior: smooth ? 'smooth' : 'instant' });
+function bringUp(smooth) { const one = strip.children[1].offsetLeft - strip.children[0].offsetLeft, at = Math.round(strip.scrollLeft / one); if (!one) return; slide(one * Math.min(stageAt, Math.max(at, stageAt - 2)), smooth); sides(); }
+strip.addEventListener('scroll', sides, { passive: true }); $('moreLeft').addEventListener('click', () => slide(0)); $('moreRight').addEventListener('click', () => slide(strip.scrollWidth));
 function choose(i) { if (starting) return; stageAt = (i + N) % N; place(); }
 {
   const el = $('carousel'); let g = null, eat = false;
@@ -312,7 +320,7 @@ let unanswered = false, hard = false, fest = false, rule = cfg;
 function start() {
   if (starting || !view || screen !== 'select') return;
   if (lost) { say('selectNotice', 'view.lost'); return; }
-  if (!unanswered && locked()) return toCoin();
+  if (!unanswered && locked()) { toCoin(); clearTimeout(onward); $('streak').hidden = true; $('coinNotice').hidden = false; say('coinNotice', ...lockWords()); return; }
   if (!unanswered && modeNow() !== 'party' && wallet.state.credit < cfg.wallet.creditPerRound) { toCoin(); return; }
   const id = cfg.stages[stageAt].id, mode = modeNow();
   reach(id, async () => {
@@ -463,7 +471,7 @@ function skillButtons() {
   }));
 }
 // The frames of the stage being played; until they are in, or without them, the plain ones show.
-const rails = id => { const from = cfg.art['rail-top-' + id] ? id : cfg.stages.find(s => s.id === id).look; return Promise.all(['top', 'bottom', 'face'].map(k => art.picture(`rail-${k}-${from}`))); };
+const rails = id => { const from = cfg.art['rail-top-' + id] ? id : cfg.stages.find(s => s.id === id).frames; return Promise.all(['top', 'bottom', 'face'].map(k => art.picture(`rail-${k}-${from}`))); };
 // Frames that are slow to arrive do not hold the round back: it opens in the plain ones and changes when they are in.
 const railsSoon = id => Promise.race([rails(id), new Promise(f => setTimeout(f, cfg.load.framesMs))]);
 function wear(id, [top, bottom, face]) {
@@ -604,7 +612,7 @@ if (dev) window.MeowPalm = {
 apply(); toCoin(); const pictures = cfg.party.open ? art.want('party') : art.refresh();
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
-  view = await createScene(canvas, cfg, { calm, still: () => chosen === '1', onJab: heavy => audio.play('duelHit', { gain: heavy ? 1.18 : 1 }) });
+  view = await createScene(canvas, cfg, { calm, still: () => chosen === '1', beat: () => audio.playing === cfg.party.stage.id ? audio.at : null, onJab: heavy => audio.play('duelHit', { gain: heavy ? 1.18 : 1 }) });
   const picture = gone => { lost = gone; if (gone) { pause(); } else resize(); quitView(); if (screen === 'select') say('selectNotice', gone ? 'view.lost' : 'select.hint'); };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); picture(true); }); canvas.addEventListener('webglcontextrestored', () => picture(false));
   new ResizeObserver(resize).observe($('stage')); resize(); balances(); requestAnimationFrame(frame);

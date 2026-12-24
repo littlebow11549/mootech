@@ -27,3 +27,4 @@
 - `meow_palm_SRC047_mouse`：R2 核定修復銀灰鼠高品質 GLB、形變及骨架雙工程、透明結算圖。
 - `meow_palm_SRC051_surface_detail`：三場景表面盤點、R2 木紋與 R3 金屬法線／皮革／植被返工，母稿與同視角驗證。
 - `meow_palm_SRC056_party_stage`：派對 R5 渲染/道具證據與雷射接入契約，GLB原檔待恢復。
+- `meow_palm_SRC060_party_stage_rebuild`：派對可載入場景 GLB、Blender 源檔、貼圖原稿及重建真實驗證。
