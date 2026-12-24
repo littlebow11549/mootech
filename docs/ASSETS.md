@@ -1525,6 +1525,8 @@
 | VID019 | 連線失敗動畫即夢原片（使用者 2026-12-24 上傳，2160×3838、含聲音）（source） | [prototypes/power-switch-ui/source/videos/cms_system_VID019_psw-jimeng-connect-failed-source.mp4](../prototypes/power-switch-ui/source/videos/cms_system_VID019_psw-jimeng-connect-failed-source.mp4) | 2160×3838；5.056 秒； | 標準前綴編號 |
 | VID020 | 青藍電源開關原型：連線中持續循環（以高解析亮燈圖為底，疊上原片的動態光；首尾同為開啟動畫末格，1080×1912、24fps、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID020_psw-connected-loop.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID020_psw-connected-loop.mp4) | 1080×1912；10.0 秒； | 標準前綴編號 |
 | VID021 | 連線中循環原片（使用者 2026-12-24 上傳，720×1280、含聲音）（source） | [prototypes/power-switch-ui/source/videos/cms_system_VID021_psw-connected-loop-source.mp4](../prototypes/power-switch-ui/source/videos/cms_system_VID021_psw-connected-loop-source.mp4) | 720×1280；10.027 秒； | 標準前綴編號 |
+| VID024 | 青藍電源開關原型：關閉中循環（以待機格為底，疊上原片的動態光；首尾同為待機格，1080×1912、24fps、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID024_psw-off-loop.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID024_psw-off-loop.mp4) | 1080×1912；9.0 秒； | 標準前綴編號 |
+| VID025 | 關閉中循環原片（使用者 2026-12-24 上傳，720×1280、含聲音）（source） | [prototypes/power-switch-ui/source/videos/cms_system_VID025_psw-off-loop-source.mp4](../prototypes/power-switch-ui/source/videos/cms_system_VID025_psw-off-loop-source.mp4) | 720×1280；10.027 秒； | 標準前綴編號 |
 
 ## 字型
 
