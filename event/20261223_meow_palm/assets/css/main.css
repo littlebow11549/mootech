@@ -711,3 +711,4 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .mp-fold[data-fold=challenge] summary .mp-itempic { height: calc(50px * .947); background-position: 0 0 !important; background-size: 252.6% auto !important; clip-path: polygon(0 0, 78% 8%, 99% 9%, 99% 52%, 91% 76%, 71% 87%, 52% 100%, 0 100%) !important; }
 /* The stage list opens with the same gold arrow; the browser's own is off. */
 .mp-filters select { appearance: none; -webkit-appearance: none; padding-right: 34px !important; text-overflow: ellipsis; } .mp-field > .mp-listarrow { position: absolute; right: 7px; bottom: 11px; width: 24px; height: 24px; pointer-events: none; }
+.mp-pop.is-lost { top: 33%; color: #ff9582; font-size: 32px; white-space: nowrap; }

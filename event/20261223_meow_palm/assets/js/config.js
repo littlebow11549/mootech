@@ -13,7 +13,7 @@ export const CONFIG = {
   challenge: { coins: 10, score: 3, every: 3, max: 0.4, life: 0.55, rain: 2.2, rider: 0.08, bonusOver: 40, linger: 1500, call: 1700 },
   // The party stage. Not open to players until its art and music are in; ?party=demo opens it for trying the rules, with stand-ins.
   // `coins` put in at once buy one pass, which pays for the whole round; credit: how many CREDIT come back with it. stages: the prizes. Every stage the best combo has reached is paid, each with `draws` or `n` badges of a tier. Worth about 30 CREDIT together at a combo of 150, the price of the pass; points give no draws here.
-  // dots: what is hit instead of crates. steps: a slip falls back to the last one passed instead of zero; times: points of a dot from each step on. within: degrees off the view, r and y: metres, above: degrees over eye level, so none hides behind the prizes, apart: degrees between two of `size` metres. small: from and to of the small ones; big: every so many a big one, not closer than `from`, with the full drum.
+  // dots: what is hit instead of crates. slip: what a slip takes off the combo; steps, times: points of a dot from each step on. within: degrees off the view, r and y: metres, above: degrees over eye level, so none hides behind the prizes, apart: degrees between two of `size` metres. small: from and to of the small ones; big: every so many a big one, not closer than `from`, with the full drum.
   // auto: that item strikes `rate` dots a second for `seconds` by itself, and nothing breaks the combo meanwhile. extraItems join the usual ones, mr mouse on his own feet among them.
   party: {
     // Its own stage, the fourth, locked without a pass. `frames`: the stage it borrows the portrait of the score bar from.
@@ -21,7 +21,7 @@ export const CONFIG = {
     stage: { id: 'party', glb: 'assets/3d/models/meow_palm_3D040_stage-party.glb', frames: 'gym', walk: { bound: 8.6, crates: 9.2 }, lasers: { bpm: 135.04, power: [[21.33, 0.62], [28.44, 0.42], [Infinity, 0.95]] } },
     open: true, coins: 30, credit: 0, seconds: 90, cooldown: 0.2, 
     stages: [{ combo: 20, draws: 10 }, { combo: 50, badge: 'bronze', n: 5 }, { combo: 100, badge: 'silver', n: 5 }, { combo: 150, badge: 'gold', n: 4 }, { combo: 200, badge: 'gold', n: 6 }, { combo: 300, badge: 'gold', n: 6 }],
-    dots: { score: 1, mp: 2, steps: [0, 20, 50, 100, 150, 200, 300], times: [1, 2, 3, 4, 4, 5, 5], within: 33, r: [3.4, 7.6], y: [0.75, 2.7], above: 11, apart: 6.5, size: 0.62, small: [0.44, 0.62], big: { every: 7, size: 1.08, from: 5 }, art: { big: 'assets/images/ui/meow_palm_IMG135_party-dot-large.webp', dot: 'assets/images/ui/meow_palm_IMG114_party-dot.webp', hit: 'assets/images/ui/meow_palm_IMG115_party-dot-hit.webp' } },
+    dots: { score: 1, mp: 2, slip: 30, steps: [0, 20, 50, 100, 150, 200, 300], times: [1, 2, 3, 4, 4, 5, 5], within: 33, r: [3.4, 7.6], y: [0.75, 2.7], above: 11, apart: 6.5, size: 0.62, small: [0.44, 0.62], big: { every: 7, size: 1.08, from: 5 }, art: { big: 'assets/images/ui/meow_palm_IMG135_party-dot-large.webp', dot: 'assets/images/ui/meow_palm_IMG114_party-dot.webp', hit: 'assets/images/ui/meow_palm_IMG115_party-dot-hit.webp' } },
     // In step with the music, 135.04 beats a minute: the chorus first, four quiet bars from 21.3 s, the drop at 28.44 s. `every` counts in beats: 1/2, 2/5 and 1/4.
     phases: [
       { until: 14.22, every: 0.2222, max: 12, life: 3.4, bands: ['mid'], gold: 0, rider: 0 }, { until: 28.44, every: 0.1777, max: 16, life: 3.2, bands: ['mid'], gold: 0, rider: 0 },

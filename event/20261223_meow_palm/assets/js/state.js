@@ -189,7 +189,7 @@ const viewer = v => typeof v === 'number' ? { x: 0, z: 0, yaw: v } : v;
 
 // area: null for a stage that only turns, or { crates, gear } for one that can be walked: how far from the centre a crate may stand, and what it keeps clear of.
 export function createRound(cfg, rng = Math.random, area = null) {
-  const r = { t: 0, score: 0, mp: 0, combo: 0, best: 0, freeze: 0, over: false, bonus: 0, extra: 0, bonuses: 0, counts: { wood: 0, gold: 0, rat: 0 }, targets: [], auto: 0, guards: 0, saved: 0 };
+  const r = { t: 0, score: 0, mp: 0, combo: 0, best: 0, freeze: 0, over: false, bonus: 0, extra: 0, bonuses: 0, counts: { wood: 0, gold: 0, rat: 0 }, targets: [], auto: 0, guards: 0, saved: 0, lost: 0 };
   // r.t runs for everything on the stage; r.extra is the part of it the round clock did not count.
   const played = () => r.t - r.extra; let due = false;
   let nextAuto = 0, nextId = 1, nextSpawn = cfg.spawn.first, cast = null; const tier = list => list.reduce((v, [from, x]) => r.combo >= from ? x : v, 0), again = {};
@@ -220,8 +220,8 @@ export function createRound(cfg, rng = Math.random, area = null) {
   // The prize stage this hit reached for the first time in the round.
   let paid = 0;
   const newStage = () => { let last = null; for (const list = cfg.dots ? cfg.party.stages : []; paid < list.length && r.best >= list[paid].combo; paid++) last = list[paid]; return last; };
-  // A slip ends the combo; among the dots a guard is spent instead, and without one it falls back to the last step passed. Nothing is lost while they are struck by themselves.
-  const slip = () => { if (!cfg.dots) r.combo = 0; else if (r.auto || !r.combo) return; else if (r.guards) { r.guards -= 1; r.saved += 1; } else { r.combo = cfg.dots.steps.findLast(n => n < r.combo) || 0; } };
+  // A slip ends the combo; among the dots a guard is spent instead, and without one the combo drops by `slip`. Nothing is lost while they are struck by themselves.
+  const slip = () => { if (!cfg.dots) r.combo = 0; else if (r.auto || !r.combo) return; else if (r.guards) { r.guards -= 1; r.saved += 1; } else { const n = Math.min(r.combo, cfg.dots.slip); r.combo -= n; r.lost += n; } };
   // Dots hang in front of the player wherever that is, none over another.
   let hung = 0;
   function spawnDot(phase, at) {

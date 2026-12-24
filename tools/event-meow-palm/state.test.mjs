@@ -350,9 +350,9 @@ test('party: the item for points adds to the combo instead', () => { const r = c
 test('party: every dot adds to the combo and is worth more at 20, 50, 100 and 200', () => {
   const r = createRound(bare, seeded(1)); strikes(r, 19); assert.deepEqual([r.combo, r.score], [19, 19]); strikes(r, 1, 50); assert.deepEqual([r.combo, r.score], [20, 21]); strikes(r, 30, 100); assert.deepEqual([r.combo, r.score], [50, 21 + 29 * 2 + 3]); assert.equal(r.counts.dot, 50);
 });
-test('party: a slip falls back to the last step passed, a dot that leaves by itself costs nothing', () => {
-  const r = createRound(bare, seeded(1)); r.combo = 130; assert.ok(r.miss()); assert.equal(r.combo, 100); r.miss(); assert.equal(r.combo, 50); r.miss(); r.miss(); assert.equal(r.combo, 0);
-  r.combo = 33; dot(r, 9).dies = r.t + 0.1; assert.ok(r.tick(0.2).some(e => e.type === 'leave')); assert.equal(r.combo, 33); thing(r, 10, 'rat'); assert.equal(r.combo, 20); r.combo = 33; thing(r, 11, 'lady'); assert.equal(r.combo, 20);
+test('party: a slip takes 30 off the combo and never below zero, the best stays, a dot that leaves by itself costs nothing', () => {
+  const r = createRound(bare, seeded(1)); r.combo = r.best = 100; assert.ok(r.miss()); assert.equal(r.combo, 70); r.miss(); r.miss(); assert.equal(r.combo, 10); r.miss(); assert.deepEqual([r.combo, r.best, r.lost], [0, 100, 100]); r.miss(); assert.equal(r.lost, 100);
+  r.combo = 33; dot(r, 9).dies = r.t + 0.1; assert.ok(r.tick(0.2).some(e => e.type === 'leave')); assert.equal(r.combo, 33); thing(r, 10, 'rat'); assert.equal(r.combo, 3); r.combo = 33; thing(r, 11, 'lady'); assert.equal(r.combo, 3);
 });
 test('party: the auto item strikes by itself for five seconds, at most three a round, and nothing breaks the combo meanwhile', () => {
   const r = createRound(bare, seeded(1)); assert.equal(fest.items.list.find(i => i.id === 'auto').perRound, 3); r.score = 100; thing(r, 1, 'auto'); assert.ok(r.auto > 4.6 && r.auto <= 5); for (let i = 0; i < 60; i++) dot(r, 100 + i, i % 30 - 15); let n = 0;
@@ -382,6 +382,6 @@ test('party: the crowd grows to the end, stands apart in front of the player, an
   assert.ok(d.crowd.every((c, i) => !i || (c[0] > d.crowd[i - 1][0] && c[1] > d.crowd[i - 1][1])));
   for (const [until, n] of d.crowd) { let top = 0; while (!r.over && r.t < until - 0.05) { r.tick(0.05, at); const on = r.targets.filter(x => x.dancer); top = Math.max(top, on.length); for (const a of on) for (const b of on) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.z - b.z) >= d.apart - 1e-9); } most.push(top); assert.ok(top <= n + 0, `${top} of ${n}`); }
   assert.ok(most.at(-1) >= 6 && most[0] === 1, most.join());
-  const q = createRound(rule, seeded(3)); while (!q.targets.some(x => x.dancer)) q.tick(0.05, at); const x = q.targets.find(x => x.dancer); q.combo = 60; q.score = 50; q.mp = 100; const cast = q.skill('flurry', at); assert.ok(!cast.hits.some(h => h.target.dancer)); while (q.freeze > 0) q.tick(0.1, at); if (q.targets.includes(x)) { q.combo = 60; const before = q.score; q.strike(x.id, 'box', at); for (let i = 0; i < 20 && q.combo === 60; i++) q.tick(0.05, at); assert.equal(q.combo, 50); assert.ok(q.score < before); }
+  const q = createRound(rule, seeded(3)); while (!q.targets.some(x => x.dancer)) q.tick(0.05, at); const x = q.targets.find(x => x.dancer); q.combo = 60; q.score = 50; q.mp = 100; const cast = q.skill('flurry', at); assert.ok(!cast.hits.some(h => h.target.dancer)); while (q.freeze > 0) q.tick(0.1, at); if (q.targets.includes(x)) { q.combo = 60; const before = q.score; q.strike(x.id, 'box', at); for (let i = 0; i < 20 && q.combo === 60; i++) q.tick(0.05, at); assert.equal(q.combo, 30); assert.ok(q.score < before); }
 });
 test('party: open to players with its own music', () => { assert.equal(live.party.open, true); assert.match(live.music.party.src, /BGM005/); });
