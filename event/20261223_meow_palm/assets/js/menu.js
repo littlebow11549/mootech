@@ -116,23 +116,33 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
       : [h('div', { className: 'mp-receipt', role: 'status', 'data-mode': mode }, h('h3', {}, t('shop.' + mode)), packArt(pack), h('strong', {}, (mode === 'error' ? '' : '+ ') + count(pack)),
         mode === 'error' ? h('p', {}, t('shop.check')) : [h('p', {}, t('shop.balance')), h('b', {}, `${deal.before} → ${mode === 'ok' ? deal.after : deal.before + pack.coins}`)])])];
   }
+  const unfolded = new Set();
   function rules() {
     const items = cfg.items.list.filter(i => i.shown), s = cfg.score, sign = n => (n > 0 ? '+' : '−') + Math.abs(n);
     // One line per thing: picture, name, what it gives.
     const gain = (pic, name, text, bad) => h('div', { className: 'mp-row' + (bad ? ' is-penalty' : '') }, h('i', { className: 'mp-itempic', 'data-art': pic }), h('div', { className: 'mp-info' }, h('b', {}, t(name))), h('div', { className: 'mp-amount' }, h('b', {}, text)));
-    const steps = [t('rules.start'), t('rules.play', { n: cfg.round.seconds }), cfg.stages.some(x => x.walk) && t('rules.walk'), t('rules.mp'), t('rules.bonus', { combo: cfg.bonus.over, n: cfg.bonus.seconds }), t('rules.challenge', { n: cfg.challenge.coins, x: cfg.challenge.score })].filter(Boolean);
-    return [h('div', { className: 'mp-list mp-steps' }, steps.map(x => h('div', { className: 'mp-row' }, h('p', {}, x))), matchMedia('(pointer: fine)').matches && h('div', { className: 'mp-row' }, h('p', { id: 'ruleKeys', className: 'mp-keys' }, t('keys.play')))),
-      h('div', { className: 'mp-list mp-items' }, [['wood', s.wood], ['gold', s.gold], ['rat', s.rat]].map(([k, n]) => gain((n < 0 ? 'item-' : 'count-') + k, 'result.' + k, sign(n), n < 0))),
-      ...(items.length ? [h('h3', {}, t('rules.items')), h('p', { className: 'mp-message mp-two' }, t('rules.itemsHow')), h('div', { className: 'mp-list mp-items' }, items.map(i => gain('item-' + i.id, 'item.' + i.id, i.seconds ? t('pop.time', { n: i.seconds }) : i.mp ? `+${i.mp} MP` : sign(i.points), i.penalty)))] : []),
+    const text = (...lines) => lines.filter(Boolean).map(x => h('p', {}, x)), list = (kind, rows) => h('div', { className: 'mp-list ' + kind }, rows);
+    // One panel: every subject is a line that says it in brief, and opens for the rest.
+    const fold = (id, pic, name, brief, inner) => {
+      const box = h('details', { className: 'mp-fold', 'data-fold': id }, h('summary', {}, h('i', { className: 'mp-itempic', 'data-art': pic }), h('div', { className: 'mp-info' }, h('b', {}, name), h('small', {}, brief))), h('div', { className: 'mp-foldbody' }, inner));
+      box.open = unfolded.has(id); box.addEventListener('toggle', () => { if (box.open) unfolded.add(id); else unfolded.delete(id); }); return box;
+    };
+    const p = cfg.party, auto = p.extraItems.find(x => x.auto);
+    return [h('div', { className: 'mp-folds' }, [
+      fold('play', 'coin', t('rules.title'), t('brief.play', { n: cfg.round.seconds }), [...text(t('rules.start'), t('rules.play', { n: cfg.round.seconds }), cfg.stages.some(x => x.walk) && t('rules.walk')), matchMedia('(pointer: fine)').matches && h('p', { id: 'ruleKeys', className: 'mp-keys' }, t('keys.play'))]),
+      fold('score', 'count-gold', t('rules.score'), t('brief.score', { a: s.wood, b: s.gold }), [list('mp-items', [['wood', s.wood], ['gold', s.gold], ['rat', s.rat]].map(([k, n]) => gain((n < 0 ? 'item-' : 'count-') + k, 'result.' + k, sign(n), n < 0))), ...text(t('rules.bonus', { combo: cfg.bonus.over, n: cfg.bonus.seconds }))]),
+      fold('skills', 'skill-wave', t('rules.skills'), t('brief.skills'), [...text(t('rules.mp')), list('mp-skilllist', cfg.skills.map(k => h('div', { className: 'mp-row' }, h('i', { className: 'mp-dial', 'data-skill': k.id, 'data-art': 'skill-' + k.id }), h('div', { className: 'mp-info' }, h('b', {}, `${t('skill.' + k.id)} · ${k.cost + ' MP'}`), h('small', {}, t('rules.' + k.id))))))]),
+      items.length > 0 && fold('items', 'item-time', t('rules.items'), t('brief.items'), [...text(t('rules.itemsHow')), list('mp-items', items.map(x => gain('item-' + x.id, 'item.' + x.id, x.seconds ? t('pop.time', { n: x.seconds }) : x.mp ? `+${x.mp} MP` : sign(x.points), x.penalty)))]),
+      fold('challenge', 'mode-badge-challenge', t('challenge.open'), t('brief.challenge', { n: cfg.challenge.coins, x: cfg.challenge.score }), text(t('rules.challenge', { n: cfg.challenge.coins, x: cfg.challenge.score }))),
       // The party and what each stage of its combo wins.
-      ...(cfg.party.open ? [h('h3', {}, t('party.name')), h('p', { className: 'mp-message mp-two' }, t('rules.party', { n: cfg.party.coins })),
-        h('div', { className: 'mp-list mp-items mp-partyitems' }, [['dot', 'party.dot', t('party.plus', { n: 1 })], ['auto', 'party.auto', t('pop.time', { n: cfg.party.extraItems.find(i => i.auto).auto }).replace('+', '')], ['score', 'item.score', t('party.plus', { n: cfg.party.boost.score })], ['rat', 'result.rat', t('party.drop'), true], ['lady', 'item.lady', t('party.drop'), true]].map(([k, name, text, bad]) => gain('item-' + k, name, text, bad))),
-        h('div', { className: 'mp-list mp-stages' }, cfg.party.stages.map(x => h('div', { className: 'mp-row' }, x.badge ? emblem(x.badge) : chest(), h('div', { className: 'mp-info' }, h('b', {}, t('party.reached', { n: x.combo }))), h('div', { className: 'mp-amount' }, h('b', {}, x.badge ? `${t('badge.' + x.badge)} ×${x.n}` : t('party.draws', { n: x.draws }))))))] : []),
-      h('h3', {}, t('rules.skills')),
-      h('div', { className: 'mp-list' }, cfg.skills.map(k => h('div', { className: 'mp-row' }, h('i', { className: 'mp-dial', 'data-skill': k.id, 'data-art': 'skill-' + k.id }), h('div', { className: 'mp-info' }, h('b', {}, `${t('skill.' + k.id)} · ${k.cost + ' MP'}`), h('small', {}, t('rules.' + k.id)))))),
-      h('h3', {}, t('rules.prizes')), h('p', { className: 'mp-message mp-two' }, t('rules.draw', { n: cfg.round.pointsPerDraw })),
-      h('div', { className: 'mp-tiers' }, TIERS.map(k => h('div', {}, emblem(k), h('b', {}, t('badge.' + k)), h('small', {}, `${cfg.draw.credit[k]} CREDIT`), h('small', { 'data-odds': k }, `${cfg.draw.odds[k]}%`)))),
-      h('p', { className: 'mp-message mp-two' }, t('rules.odds', { n: 100 - TIERS.reduce((n, k) => n + cfg.draw.odds[k], 0), within: cfg.draw.guarantee.within, badge: t('badge.' + cfg.draw.guarantee.tier) }))];
+      p.open && fold('party', 'item-dot', t('party.name'), t('brief.party', { n: p.coins }), [...text(t('rules.party', { n: p.coins })),
+        list('mp-stages', p.stages.map(x => h('div', { className: 'mp-row' }, x.badge ? emblem(x.badge) : chest(), h('div', { className: 'mp-info' }, h('b', {}, t('party.reached', { n: x.combo }))), h('div', { className: 'mp-amount' }, h('b', {}, x.badge ? `${t('badge.' + x.badge)} ×${x.n}` : t('party.draws', { n: x.draws })))))),
+        ...text(t('rules.guard', { n: p.guards })),
+        list('mp-items mp-partyitems', [['dot', 'party.dot', t('party.plus', { n: 1 })], ['auto', 'party.auto', t('pop.time', { n: auto.auto }).replace('+', '')], ['score', 'item.score', t('party.plus', { n: p.boost.score })], ['rat', 'result.rat', t('party.drop'), true], ['lady', 'item.lady', t('party.drop'), true]].map(([k, name, what, bad]) => gain('item-' + k, name, what, bad)))]),
+      fold('prizes', 'badge-gold', t('rules.prizes'), t('brief.prizes', { n: cfg.round.pointsPerDraw }), [...text(t('rules.draw', { n: cfg.round.pointsPerDraw })),
+        h('div', { className: 'mp-tiers' }, TIERS.map(k => h('div', {}, emblem(k), h('b', {}, t('badge.' + k)), h('small', {}, `${cfg.draw.credit[k]} CREDIT`), h('small', { 'data-odds': k }, `${cfg.draw.odds[k]}%`)))),
+        ...text(t('rules.odds', { n: 100 - TIERS.reduce((n, k) => n + cfg.draw.odds[k], 0), within: cfg.draw.guarantee.within, badge: t('badge.' + cfg.draw.guarantee.tier) }))])
+    ])];
   }
   function settings() {
     const toggle = h('button', { type: 'button', className: 'mp-switch', role: 'switch', id: 'calmSwitch', on: () => { setCalm(!calm()); state(); } }, h('i')); toggle.setAttribute('aria-label', t('settings.calm'));
