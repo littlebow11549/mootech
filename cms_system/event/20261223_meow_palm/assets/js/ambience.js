@@ -1,3 +1,4 @@
+import {prepareTrophySurface} from './world/refine-materials.js';
 // Moving light, water and dust of the authored stages, from source/3d/meow_palm_SRC017_arenas/ambience.js; the shaders are unchanged.
 // They look up nodes and materials by name, so use it only with those models. Call once per stage; the caller advances the
 // returned clock while that stage is shown, running and allowed to move.
@@ -101,16 +102,22 @@ export function ambience(root,id,maps={},art=null){
     }
     if(!vertex&&!frag&&!falls)return;
     if(pass?.detailLabel)o.userData.surfaceDetail=pass.detailLabel;
+    if(pass?.refine){o.userData.surfaceRefine=pass.refine.kind;if(pass.refine.kind==='trophy')prepareTrophySurface(o.geometry);}
     o.material=mat.clone();
     o.material.customProgramCacheKey=()=>id+name+mat.name;
     o.material.onBeforeCompile=s=>{
       s.uniforms.time14=time;
       if(surface){s.uniforms.surface31={value:surface};s.fragmentShader='uniform sampler2D surface31;\n'+s.fragmentShader;}
       if(pass?.detailMap){s.uniforms.surface34={value:pass.detailMap};s.fragmentShader='uniform sampler2D surface34;\n'+s.fragmentShader;}
+      if(pass?.refine){s.uniforms.surface35={value:pass.refine.map};s.fragmentShader='uniform sampler2D surface35;\n'+s.fragmentShader;}
       if(pass?.map){s.uniforms.surface33={value:pass.map};s.fragmentShader="uniform sampler2D surface33;\n"+s.fragmentShader;}
       const head='uniform float time14; varying vec3 pos14;\n';
-      s.vertexShader=head+(art?.breeze||"")+s.vertexShader.replace('#include <project_vertex>',vertex+'\npos14=(modelMatrix*vec4(transformed,1.)).xyz;\n#include <project_vertex>');
-      s.fragmentShader=head+noise29+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+frag);
+      const trophy35=pass?.refine?.kind==='trophy';
+      const v35=trophy35?'attribute vec3 trophyNormal35; attribute float trophyKind35; varying vec3 vTrophyN35; varying float vTrophyKind35;\n':'';
+      const f35=trophy35?'varying vec3 vTrophyN35; varying float vTrophyKind35;\n':'';
+      const x35=trophy35?'vTrophyN35=normalize(mat3(modelMatrix)*trophyNormal35);vTrophyKind35=trophyKind35;\n':'';
+      s.vertexShader=v35+head+(art?.breeze||"")+s.vertexShader.replace('#include <project_vertex>',vertex+'\n'+x35+'pos14=(modelMatrix*vec4(transformed,1.)).xyz;\n#include <project_vertex>');
+      s.fragmentShader=f35+head+noise29+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+frag);
       if(falls)s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',water);
     };
   });

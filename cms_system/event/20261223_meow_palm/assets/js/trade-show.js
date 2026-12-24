@@ -1,5 +1,5 @@
 // The badge trade shown on a canvas: CREDIT tickets flying to the counter, or badges merging into a reward.
-// Painting is the archived art code (meow_palm_SRC016_vault, show13.js) unchanged. The wallet has answered before frame zero.
+// SRC016 flight, timing and particles remain; SRC052 is the new CREDIT ticket artwork. The wallet has answered before frame zero.
 export function runShow({canvas,images,key,cost,value,audio,calm,font,register,update}){
  const g=canvas.getContext('2d'),TAU=2*Math.PI,clamp=x=>Math.min(1,Math.max(0,x)),out=x=>1-(1-clamp(x))**3,
  smooth=x=>clamp(x)**2*(3-2*clamp(x)),seed=i=>(Math.sin(i*54.12+89)*4884.356%1+1)%1;
@@ -47,22 +47,21 @@ export function runShow({canvas,images,key,cost,value,audio,calm,font,register,u
    }
    g.restore()
  }
+ // The ticket is a dedicated transparent authored sprite; values remain live canvas typography.
  function token(px,py,size,angle,num){
-   g.save();g.translate(px,py);g.rotate(angle);g.scale(size/148,size/148);
-   const c=g.createLinearGradient(0,-43,0,43);
-   ['#fff5bf','#ffba31','#96430c','#ffe696','#9f4812'].forEach((v,i)=>c.addColorStop(i/4,v));
-   g.beginPath();g.roundRect(-74,-40,148,80,13);g.fillStyle=c;g.fill();
-   const enamel=g.createLinearGradient(0,-35,0,35);enamel.addColorStop(0,'#fc5942');enamel.addColorStop(.4,'#b9051e');enamel.addColorStop(1,'#54041c');
-   g.fillStyle=enamel;g.beginPath();g.roundRect(-68,-34,136,68,8);g.fill();
-   g.strokeStyle='#ffce77';g.lineWidth=1.4;g.setLineDash([3,3]);
-   for(const k of [-1,1]){g.beginPath();g.moveTo(k*49,-32);g.lineTo(k*49,32);g.stroke()}
-   for(const side of [-1,1]){
-     g.fillStyle='#ffdf8e';g.beginPath();g.ellipse(58*side,2,4.2,3.2,0,0,TAU);g.fill();
-     for(let j=0;j<4;j++){g.beginPath();g.arc(58*side+2.7*(j-1.5),-3+Math.abs(j-1.5),1.15,0,TAU);g.fill()}
-   }
-   g.fillStyle='#fff3cb';g.textAlign='center';g.shadowColor='#500819';g.shadowOffsetY=2;
-   g.font='italic 900 33px '+font;g.fillText('+'+num,0,3);
-   g.font='italic 900 17px '+font;g.fillText('CREDIT',0,24);g.restore()
+   if(size<=0)return;
+   const im=images['credit-ticket'];
+   const width=size*.96,height=width*im.naturalHeight/im.naturalWidth;
+   g.save();g.translate(px,py);g.rotate(angle);
+   g.shadowColor='#18070cd0';g.shadowBlur=size*.05;g.shadowOffsetY=size*.035;
+   g.drawImage(im,-width/2,-height/2,width,height);
+   g.shadowBlur=0;g.shadowOffsetY=1.5;g.shadowColor='#37070d';
+   g.fillStyle='#fff3cb';g.textAlign='center';g.textBaseline='middle';
+   const n=String(num), scale=n.length>2?0.80:1;
+   g.font='italic 900 '+(height*.39*scale)+'px '+font;
+   g.fillText('+'+n,width*.157,-height*.105,width*.43);
+   g.font='italic 900 '+(height*.20)+'px '+font;
+   g.fillText('CREDIT',width*.157,height*.185,width*.43);g.restore()
  }
  const sheen=document.createElement('canvas');sheen.width=sheen.height=420;
  function jewel(item,px,py,size,shine){
