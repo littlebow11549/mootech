@@ -363,4 +363,5 @@ test('party: a stage is announced once a round, also when an item jumps over it'
   const r = createRound(bare, seeded(1)), told = []; const hitDot = id => { dot(r, id); r.strike(id); for (const e of r.tick(0.3)) if (e.stage) told.push(e.stage.combo); };
   for (let i = 1; i <= 21; i++) hitDot(i); r.combo = 5; for (let i = 30; i < 48; i++) hitDot(i); assert.deepEqual(told, [20]); r.combo = 45; assert.equal(thing(r, 99, 'score').stage.combo, 50); assert.deepEqual(live.party.dots.steps.slice(1), live.party.stages.map(x => x.combo));
 });
+test('party: before it opens, the guide has a picture for its dot and for every item it adds', () => { if (live.party.open) for (const k of ['item-dot', ...live.party.extraItems.map(i => 'item-' + i.id)]) assert.ok(live.art[k] && live.art[k].file, k); });
 test('party: closed to players until its art is in', () => { assert.equal(live.party.open, false); assert.equal(live.party.extraItems.find(i => i.id === 'auto').glb, null); });

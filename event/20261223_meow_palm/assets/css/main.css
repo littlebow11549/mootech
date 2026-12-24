@@ -653,3 +653,4 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 @keyframes mp-stagecall { 0% { scale: .3; opacity: 0; } 14% { scale: 1.18; opacity: 1; } 24%, 74% { scale: 1; opacity: 1; } 100% { scale: .9; opacity: 0; translate: -50% -78%; } }
 .is-calm :is(.mp-ladder .next i) { animation: none; } .is-calm .mp-stagecall { animation-name: mp-fade; }
 .mp-stages .mp-info b { white-space: nowrap; } .mp-stages .mp-amount b { font-size: 15px; }
+.mp-partyitems .mp-amount b { font-size: 19px; } .mp-partyitems { margin-bottom: 10px; }

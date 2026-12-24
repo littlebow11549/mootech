@@ -201,6 +201,8 @@ export const CONFIG = {
     'item-mp': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG110_item-mp.webp' },
     'item-score': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG111_item-score.webp' },
     'item-lady': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG112_item-lady.webp' },
+    // The party adds these two to the guide; their pictures come with its art.
+    'item-dot': { group: 'guide', fit: 'contain', box: [64, 64] }, 'item-auto': { group: 'guide', fit: 'contain', box: [64, 64] },
     'item-rat': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG113_item-rat.webp' },
     'party-ticket': { group: 'party', fit: 'contain', box: [160, 82], file: 'assets/images/ui/meow_palm_IMG107_credit-ticket.webp' },
     'credit-ticket': { group: 'vault', fit: 'contain', box: [380, 196], file: 'assets/images/ui/meow_palm_IMG107_credit-ticket.webp' },

@@ -58,6 +58,7 @@ big room drop 完整一段約 2 秒，每秒打中 4 下時會糊成一團，所
 | P3 | `rail-top-party`、`rail-bottom-party` | 戰鬥上下外框，尺寸同現有三場 | 待 P1 定案 |
 | P4 | `dot` | 節奏圓點：一般、被打中、大圓點三種。512×512 透明 PNG，縮到 40 px 仍清楚 | 先交設計圖 |
 | P5 | `item-auto` | 自動連打道具 3D 模型，做法同 SRC048（約 0.72 公尺、2,500 面內）。看圖就知道是連打，不可和加 MP 混淆 | 先交設計圖 |
+| P9 | `item-auto`、`item-dot` 解說圖示 | 玩法解說頁用的兩張圖示：自動連打道具、節奏圓點。1024×1024 真透明 PNG，構圖和光線比照核定的 [SRC055 道具圖示](../../event/20261223_meow_palm/source/images/meow_palm_SRC055_item-icons/)，縮到 64 px 仍清楚，無文字 | P4、P5 選定後一起交 |
 | P6 | `BGM party` | 用 Suno 製作，見下方「音樂製作單」 | 第一批 |
 | P7 | `SFX hit ×4`、`SFX drop`、`SFX auto` | 見下方「音效製作單」 | P6 選定後 |
 | P8 | `party-ticket`、階梯 | 門票、獎項階梯、開場圖改列在 [模式介面需求單](meow-palm-modes.md) M4～M8 | 看該單 |
