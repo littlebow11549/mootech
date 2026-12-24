@@ -48,7 +48,7 @@
     if (reduced()) return; const id = ++turn;
     failV.classList.remove("is-shown");
     rewind(onV);
-    onV.onended = device.dataset.outcome === "failed" ? () => { if (id === turn) powerFail(); } : null;
+    onV.onended = null;
     firstFrame(onV, () => { if (id !== turn) return; onV.classList.add("is-shown"); afterPaint(() => { if (id === turn) { rewind(offV); offV.classList.add("is-shown"); device.classList.add("is-lit-under"); } }); });
     start(onV);
   }
@@ -66,7 +66,11 @@
     }, 250); });
     start(failV);
   }
-  document.querySelector("#failToggle").addEventListener("click", () => { if (failV.preload !== "auto") { failV.preload = "auto"; failV.load(); } });
+  // A failure reported mid-clip waits for the power-on clip to finish; a later one starts at once.
+  new MutationObserver(() => {
+    if (device.dataset.outcome !== "failed" || reduced()) return; const id = turn;
+    if (onV.ended) powerFail(); else onV.onended = () => { if (id === turn) powerFail(); };
+  }).observe(device, { attributes: true, attributeFilter: ["data-outcome"] });
   // Idle rests on the on clip's own first frame, so the first power-on involves no layer change.
   const prime = () => { if (device.dataset.state === "off" && !turn) onV.classList.add("is-shown"); };
   if (onV.readyState >= 2) prime(); else onV.addEventListener("loadeddata", prime, { once: true });

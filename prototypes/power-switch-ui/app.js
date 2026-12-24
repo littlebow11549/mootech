@@ -7,10 +7,11 @@
     percent=document.querySelector("#updatePercent"),heading=document.querySelector("#information-title"),
     message=document.querySelector("#update-message");
   const originalHeading=heading.textContent,originalMessage=message.innerHTML;
-  let state="off",started=0,pending=null,updated=false,updating=false,simulateFailure=false;
-  const failToggle=document.querySelector("#failToggle");
-  // Power-on clip (2250 ms) plus the point in the failure clip where the light turns red.
-  const FAIL_AT=3530;
+  let state="off",started=0,pending=null,updated=false,updating=false;
+  // Integration point: define window.connectVPN as a function returning a promise. Rejecting or resolving to false plays the failure animation; without it the connection always succeeds.
+  const connect=()=>new Promise(resolve=>resolve(typeof window.connectVPN==="function"?window.connectVPN():true)).then(ok=>ok!==false,()=>false);
+  // CONNECTED_AT is the flash in the power-on clip, CLIP_END its length, RED_AT the point in the failure clip where the light turns red.
+  const CONNECTED_AT=1000,CLIP_END=2250,RED_AT=1280;
   const format=seconds=>[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,"0")).join(":");
   function tick(){if(timer)timer.textContent=format(state==="on"?Math.max(0,Math.floor((Date.now()-started)/1000)):0)}
   // Keep the panel mounted during its exit so the close action has an actual transition.
@@ -52,15 +53,15 @@
     if(state==="connecting"||!popup.hidden)return;
     if(state==="on"){clearTimeout(pending);update("off");return}
     if(!updated){setPanel(true);return}
-    device.dataset.outcome=simulateFailure?"failed":"on";
+    delete device.dataset.outcome;
     update("connecting");
-    if(simulateFailure){pending=setTimeout(()=>update("failed"),reduced()?1000:FAIL_AT);return}
-    pending=setTimeout(()=>update("on"),1000);
-  });
-  failToggle.addEventListener("click",()=>{
-    simulateFailure=!simulateFailure;
-    failToggle.setAttribute("aria-pressed",String(simulateFailure));
-    failToggle.textContent="Test connection failure: "+(simulateFailure?"On":"Off");
+    const pressed=performance.now(),after=(ms,run)=>{pending=setTimeout(run,Math.max(0,ms-(performance.now()-pressed)))};
+    connect().then(ok=>{
+      if(ok){after(CONNECTED_AT,()=>update("on"));return}
+      if(reduced()){after(CONNECTED_AT,()=>update("failed"));return}
+      device.dataset.outcome="failed";
+      after(CLIP_END,()=>{pending=setTimeout(()=>update("failed"),RED_AT)});
+    });
   });
   close.addEventListener("click",()=>{if(!updating)setPanel(false)});
   updateNow.addEventListener("click",()=>{
