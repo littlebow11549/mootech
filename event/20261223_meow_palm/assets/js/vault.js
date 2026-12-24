@@ -46,7 +46,7 @@ export function createVault({ cfg, wallet, ask, art, audio, calm, onBalance, lea
   function render() {
     const { mode, before, after } = deal, scene = mode !== 'home'; root.dataset.mode = mode; if (mode !== 'show' && mode !== 'done') stage = null;
     credit(['review', 'wait', 'error', 'show'].includes(mode) ? before : mode === 'done' && !deal.reward ? after : wallet.state.credit);
-    $('vaultNote').textContent = wallet.simulated ? t(cfg.rewards.sample ? 'vault.sample' : 'records.sample') : ''; $('vaultNote').hidden = !wallet.simulated; $('vaultStage').hidden = !scene;
+    $('vaultNote').textContent = cfg.rewards.sample ? t('vault.digital') : ''; $('vaultNote').hidden = !cfg.rewards.sample; $('vaultStage').hidden = !scene;
     body.replaceChildren(...(!scene ? home() : [h('div', { className: 'mp-trade', 'data-mode': mode }, ...(mode === 'review' ? terms() : mode === 'show' || mode === 'done' ? film() : [h('h3', { role: 'status' }, t({ wait: 'vault.working', error: 'vault.unsure', used: 'vault.used' }[mode])), face(goal())]))]));
     $('vaultActs').replaceChildren(...{ home: () => { const all = everything(); if (all.length < 2) return [act('vaultClose', 'nav.back', back)]; const b = act('vaultAll', 'vault.all', () => review({ all, tier: all[0].tier })); b.textContent = t('vault.all', { n: value(all) }); return [act('vaultClose', 'nav.back', back, true), b]; }, review: () => [act('vaultCancel', 'common.cancel', back, true), act('vaultConfirm', 'common.confirm', confirm)], wait: () => [], error: () => [act('vaultLeave', 'nav.back', out, true), act('vaultConfirm', 'vault.retry', confirm)],
       used: () => [act('vaultEnd', 'nav.back', back)], show: () => [act('vaultSkip', 'draw.skip', () => skip && skip(), true)], done: () => [act('vaultEnd', 'draw.done', back)] }[mode]());
@@ -58,7 +58,7 @@ export function createVault({ cfg, wallet, ask, art, audio, calm, onBalance, lea
     const r = await (mine.reward ? ask('claim', mine.reward.id) : mine.all ? ask('redeemAll', mine.all.map(b => b.id)) : ask('redeem', mine.id));
     if (!r.ok) { onBalance(); if (r.reason === 'network') return turn('error'); if (mine.done) mine.done(r); return turn('used'); }
     onBalance(); if (mine.done) mine.done(r); turn('show', mine.reward ? { after: mine.before } : { before: r.before, after: r.after });
-    const names = mine.reward ? TIERS.map(k => 'badge-' + k).concat(goal()) : [goal()], late = new Promise(f => setTimeout(f, 4000, []));
+    const names = mine.reward ? TIERS.map(k => 'badge-' + k).concat(goal()) : [goal(), 'credit-ticket'], late = new Promise(f => setTimeout(f, 4000, []));
     const got = await Promise.race([Promise.all(names.map(n => art.picture(n))), late]), key = mine.reward ? mine.reward.id : mine.tier, images = {};
     names.forEach((n, i) => { images[n.replace(/^(badge|reward)-/, '')] = got[i]; });
     if (names.every((n, i) => got[i])) await runShow({ canvas: stage.box.firstChild, images, key, cost: mine.reward ? mine.reward.sets : 0, value: mine.reward ? 0 : mine.after - mine.before, audio, calm: calm(), font: getComputedStyle(root).getPropertyValue('--ev-font-display'), register: f => { skip = f; }, update: n => credit(mine.before + n) });

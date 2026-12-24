@@ -23,3 +23,10 @@
 | SFX014 round-end | 時間到 | 沿用 `endless_war_sfx_ui_clear_v01.wav` |
 | SFX015 badge | 抽到紋章 | 沿用 `endless_war_sfx_pickup_blessing_v01.wav` |
 | SFX016 empty-box | 抽到空箱 | 新製 |
+
+## 2026-12-24 使用者提供：SRC053／054
+- SFX009：老鼠尖叫.wav（SRC053 原音，2.130 秒有效片段）
+- SFX027：女人尖叫.mp3（SRC053 原音，1.330 秒有效片段）
+- SFX028：喵掌波.wav（SRC054 原音，0.930 秒有效配音）
+- SFX029：喵亂打.wav（SRC054 原音，7.2098 秒完整配音）
+上述由使用者直接上傳，原檔保留、只剪空白與調整混音；未生成新內容。兩種誤擊命中後播放，兩種配音依原招式成功施放觸發；原 SFX 仍在，語音不疊播。

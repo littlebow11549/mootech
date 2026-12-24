@@ -484,7 +484,6 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .mp-info mark { margin-left: 6px; padding: 0 6px; border-radius: 5px; background: var(--ev-fill-red); color: var(--ev-color-gold); font-weight: 900; }
 .mp-unlocked { position: absolute; z-index: 5; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding-bottom: 12%; text-align: center; background: radial-gradient(ellipse at 50% 42%, #0a1c48c9 20%, #050d22ee 80%); }
 .mp-unlocked b { padding: 0 .15em; font: italic 900 42px/1.15 var(--ev-font-display); color: transparent; background: var(--ev-fill-sun) text; filter: var(--ev-gold-rim); animation: mp-unlock .5s ease-out; } .mp-unlocked span { font-size: 19px; line-height: 1.45; white-space: pre-line; }
-#coinScreen:has(#unlocked:not([hidden])) ~ #soundTop { filter: brightness(0.25); }
 @keyframes mp-unlock { from { transform: scale(2.1); opacity: 0; } 60% { transform: scale(.93); opacity: 1; } }
 .is-calm :is(.mp-unlocked b, .mp-streak i.is-on) { animation: none; }
 
@@ -524,3 +523,97 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 #result #toHome:not([hidden]) {
   min-height: 44px; margin-block: -6px 6px; padding-block: 4px; transform: translateY(-12px);
 }
+
+/* SRC052 • records console. Art supplies the physical cabinet face, HTML supplies live controls. */
+[data-look=records] #menuBody { gap: 12px; padding: 12px 4% 16px; background: var(--ev-fill-vault); }
+[data-look=records] .mp-record-controls {
+  min-width: 0; display: grid; gap: 10px; padding: 18px 14px 18px; border: 1px solid transparent;
+  background: var(--ev-fill-leather); border-radius: 16px;
+}
+[data-look=records] .mp-kinds {
+  margin: 0; padding: 0; border: 0; background: transparent; gap: 6px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+[data-look=records] .mp-kinds button {
+  min-width: 0; min-height: 44px; border: 1px solid transparent; padding: 6px 4px;
+  display: grid; place-items: center; color: var(--ev-color-on-main);
+  font-size: clamp(14px, 4vw, 17px); line-height: 1.12; text-wrap: balance;
+}
+[data-look=records] .mp-kinds [aria-pressed=false] { background: var(--ev-fill-card); color: var(--ev-color-muted); }
+[data-look=records] .mp-kinds [aria-pressed=true] { color: var(--ev-color-on-main); }
+[data-look=records] .mp-filters {
+  margin: 0; padding: 0; background: transparent; border: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+  align-items: start;
+}
+.mp-filter-heading { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mp-filter-heading > span { font-size: 14px; color: var(--ev-color-label); font-weight: 800; }
+[data-look=records] .mp-filter-heading .mp-reset {
+  min-width: 64px; min-height: 44px; height: 44px; padding-inline: 12px; border: 1px solid transparent;
+  color: var(--ev-color-panel-ink); font-size: 14px; font-weight: 800; text-shadow: none;
+}
+[data-look=records] .mp-field { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+[data-look=records] .mp-field > span { display: block; margin: 0; font-size: 12px; color: var(--ev-color-muted); font-weight: 700; line-height: 1.3; }
+[data-look=records] .mp-dates { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; align-items: start; }
+[data-look=records] .mp-filters :is(input,select) {
+  height: 44px; width: 100%; min-width: 0; background: var(--ev-color-ink);
+  padding: 0 8px; border: 1px solid var(--ev-line-chip); border-radius: 6px;
+  box-shadow: inset 0 2px 4px #01030caa; font-size: 14px; color: var(--ev-color-text);
+}
+[data-look=records] .mp-filters input[type=date] { display: block; flex: none; min-height: 44px; min-inline-size: 0; text-align: left; }
+[data-look=records] .mp-filters input[type=date]::-webkit-date-and-time-value { min-width: 0; text-align: left; }
+[data-look=records] .mp-filters input::-webkit-calendar-picker-indicator { padding: 0; margin: 0; flex-shrink: 0; }
+[data-look=records] .mp-row { border: 1px solid transparent; padding: 10px 10px; }
+[data-look=records] .mp-row.is-link[data-art=records-row]::after { visibility: visible !important; }
+[data-look=records] .mp-row.is-link:active { filter: brightness(1.15); }
+[data-look=records] .mp-row .mp-pic { border: 1px solid var(--ev-line-gold); border-radius: 5px; }
+[data-look=records] .mp-page h3 { margin: 4px 0 9px; }
+[data-look=records] .is-scene { margin-top: 0; }
+@media(max-width: 359px) {
+  [data-look=records] .mp-record-controls { padding-inline: 10px; }
+  [data-look=records] .mp-filters :is(input, select) { padding-inline: 5px; font-size: 13px; }
+  [data-look=records] .mp-kinds button { font-size: 13px; }
+}
+@media(max-width: 359px) {
+  [data-look=records] .mp-row { gap: 6px; padding: 8px; }
+  [data-look=records] .mp-row .mp-pic { width: 20%; height: 54px; }
+  [data-look=records] .mp-row em { font-size: 23px; }
+  [data-look=records] .mp-info b { font-size: 15px; }
+  [data-look=records] .mp-info small, [data-look=records] .mp-points small { font-size: 12px; }
+  [data-look=records] .mp-won { width: 11%; min-width: 34px; }
+  [data-look=records] .mp-won .mp-emblem { width: 34px; height: 34px; }
+  [data-look=records] .mp-row.is-link::after { width: 7px; height: 7px; margin-right: 1px; }
+}
+
+/* SRC052 R2 — one uninterrupted cabinet face, not a banner + independent panel + detached deck.
+   All nine slices refer to the SAME artwork. Its cap geometry remains proportional at any H5 width. */
+#menuScreen[data-look=records] {
+  --records-width: min(100vw, 480px);
+  --records-top: calc(var(--records-width) * .394872);
+  --records-side: calc(var(--records-width) * .051282);
+  --records-bottom: calc(var(--records-width) * .276923);
+  border: 1px solid transparent;
+  border-image-width: var(--records-top) var(--records-side) var(--records-bottom) var(--records-side) !important;
+  background: var(--ev-color-navy-deep);
+}
+#menuScreen[data-look=records] #menuHead {
+  flex: 0 0 var(--records-top); height: var(--records-top); aspect-ratio: auto;
+  padding: 0 52% 2.5% 6%; border: 0; box-shadow: none; background: none;
+}
+#menuScreen[data-look=records] #menuBody {
+  padding: 2px calc(var(--records-side) + 4px) 10px; background: transparent;
+}
+#menuScreen[data-look=records] .mp-record-controls {
+  margin: 0; padding: 0 0 8px; gap: 8px; background: transparent; border: 0; border-radius: 0;
+}
+#menuScreen[data-look=records] .mp-filters { gap: 8px; }
+#menuScreen[data-look=records] #recordsFoot {
+  flex: 0 0 var(--records-bottom); height: var(--records-bottom); background: none; border: 0;
+  padding: 0 0 calc(var(--records-width) * .065); align-content: center;
+}
+#menuScreen[data-look=records] #recordsFoot .mp-main { width: 61%; min-height: 50px; }
+
+/* The battle's off-screen guides reuse exactly the stage-picker arrow sprites at a compact size. */
+.mp-edge[data-art] { width: 30px; height: 44px; border: 0; translate: 0 -50%; pointer-events: none; filter: drop-shadow(0 2px 4px #000b); }
+.mp-edge-l[data-art] { left: 6px; }
+.mp-edge-r[data-art] { right: 6px; }

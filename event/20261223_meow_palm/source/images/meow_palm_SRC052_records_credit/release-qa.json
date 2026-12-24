@@ -1,0 +1,1268 @@
+{
+  "release-combat-forest": {
+    "label": "forest",
+    "res": {
+      "stage": "forest",
+      "refine": [
+        {
+          "name": "Undergrowth",
+          "kind": "botanical",
+          "trophy": null
+        },
+        {
+          "name": "Orchids",
+          "kind": "botanical",
+          "trophy": null
+        },
+        {
+          "name": "LeafLitter",
+          "kind": "botanical",
+          "trophy": null
+        },
+        {
+          "name": "Canopy29",
+          "kind": "botanical",
+          "trophy": null
+        }
+      ],
+      "viewStats": {
+        "frame": 8,
+        "calls": 41,
+        "triangles": 270562,
+        "points": 0,
+        "lines": 0,
+        "geometries": 113,
+        "textures": 36
+      }
+    },
+    "combat": null,
+    "responses": [
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/sounds/meow_palm_SFX009_mouse-squeak.mp3?v=4bdaff6077"
+      ],
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/sounds/meow_palm_SFX027_lady-scream.wav"
+      ],
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/sounds/meow_palm_SFX028_wave-voice.mp3"
+      ],
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/sounds/meow_palm_SFX029_flurry-voice.mp3"
+      ],
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/3d/textures/meow_palm_3D039_material-detail-r3.webp"
+      ]
+    ],
+    "errors": []
+  },
+  "release-combat-gym": {
+    "label": "gym",
+    "res": {
+      "stage": "gym",
+      "refine": [
+        {
+          "name": "Grandstand_2",
+          "kind": "seat",
+          "trophy": null
+        },
+        {
+          "name": "Grandstand_3",
+          "kind": "seat",
+          "trophy": null
+        },
+        {
+          "name": "Equipment_3",
+          "kind": "seat",
+          "trophy": null
+        },
+        {
+          "name": "Equipment_5",
+          "kind": "seat",
+          "trophy": null
+        },
+        {
+          "name": "Equipment_6",
+          "kind": "seat",
+          "trophy": null
+        },
+        {
+          "name": "Champions",
+          "kind": "trophy",
+          "trophy": {
+            "gilded": 28,
+            "silver": 28,
+            "metalVertices": 6080
+          }
+        }
+      ],
+      "viewStats": {
+        "frame": 8,
+        "calls": 40,
+        "triangles": 125626,
+        "points": 0,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 32
+      }
+    },
+    "combat": null,
+    "responses": [
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/sounds/meow_palm_SFX027_lady-scream.wav"
+      ],
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/sounds/meow_palm_SFX009_mouse-squeak.mp3?v=4bdaff6077"
+      ],
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/sounds/meow_palm_SFX028_wave-voice.mp3"
+      ],
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/sounds/meow_palm_SFX029_flurry-voice.mp3"
+      ],
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/3d/textures/meow_palm_3D039_material-detail-r3.webp"
+      ]
+    ],
+    "errors": []
+  },
+  "release-combat-street": {
+    "label": "street",
+    "res": {
+      "stage": "street",
+      "refine": [
+        {
+          "name": "NightLeague",
+          "kind": "basketball",
+          "trophy": null
+        }
+      ],
+      "viewStats": {
+        "frame": 8,
+        "calls": 40,
+        "triangles": 197190,
+        "points": 0,
+        "lines": 0,
+        "geometries": 67,
+        "textures": 31
+      }
+    },
+    "combat": {
+      "arrows": [
+        {
+          "id": "edgeL",
+          "hidden": false,
+          "art": "arrow-l",
+          "pic": "url(\"http://localhost:8124/event/20261223_meow_palm/assets/images/ui/meow_palm_IMG018_arrow-l.webp\")"
+        },
+        {
+          "id": "edgeR",
+          "hidden": false,
+          "art": "arrow-r",
+          "pic": "url(\"http://localhost:8124/event/20261223_meow_palm/assets/images/ui/meow_palm_IMG019_arrow-r.webp\")"
+        }
+      ],
+      "heard": [
+        {
+          "at": 0.32,
+          "name": "rat",
+          "file": "assets/sounds/meow_palm_SFX009_mouse-squeak.mp3?v=4bdaff6077",
+          "gain": 0.7,
+          "rate": 1,
+          "delay": 0
+        },
+        {
+          "at": 0.6800000000000002,
+          "name": "lady",
+          "file": "assets/sounds/meow_palm_SFX027_lady-scream.wav",
+          "gain": 0.7,
+          "rate": 1,
+          "delay": 0
+        },
+        {
+          "at": 0.7200000000000002,
+          "name": "waveVoice",
+          "file": "assets/sounds/meow_palm_SFX028_wave-voice.mp3",
+          "gain": 0.75,
+          "rate": 1,
+          "delay": 0
+        },
+        {
+          "at": 0.7200000000000002,
+          "name": "flurryVoice",
+          "file": "assets/sounds/meow_palm_SFX029_flurry-voice.mp3",
+          "gain": 0.92,
+          "rate": 1,
+          "delay": 0
+        }
+      ],
+      "before": 0,
+      "starts": [
+        {
+          "duration": 47.808956916099774,
+          "rate": 1,
+          "time": 0.7401360544217687
+        },
+        {
+          "duration": 0.6809977324263039,
+          "rate": 1,
+          "time": 0.8823582766439909
+        },
+        {
+          "duration": 0.15,
+          "rate": 1,
+          "time": 2.7109297052154195
+        },
+        {
+          "duration": 1.05,
+          "rate": 1,
+          "time": 11.650612244897959
+        },
+        {
+          "duration": 39.60097505668934,
+          "rate": 1,
+          "time": 12.472018140589569
+        },
+        {
+          "duration": 2.1300226757369614,
+          "rate": 1,
+          "time": 26.392380952380954
+        },
+        {
+          "duration": 1.3300226757369615,
+          "rate": 1,
+          "time": 26.650702947845804
+        },
+        {
+          "duration": 0.5,
+          "rate": 1.4500000476837158,
+          "time": 26.691337868480726
+        },
+        {
+          "duration": 0.9299773242630386,
+          "rate": 1,
+          "time": 26.691337868480726
+        },
+        {
+          "duration": 0.7,
+          "rate": 1,
+          "time": 26.70004535147392
+        },
+        {
+          "duration": 7.209795918367347,
+          "rate": 1,
+          "time": 26.70004535147392
+        }
+      ],
+      "counts": {
+        "wood": 0,
+        "gold": 0,
+        "rat": 1,
+        "lady": 1
+      },
+      "mp": 0,
+      "audioLoaded": 26,
+      "context": "running"
+    },
+    "responses": [
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/sounds/meow_palm_SFX027_lady-scream.wav"
+      ],
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/sounds/meow_palm_SFX009_mouse-squeak.mp3?v=4bdaff6077"
+      ],
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/sounds/meow_palm_SFX028_wave-voice.mp3"
+      ],
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/sounds/meow_palm_SFX029_flurry-voice.mp3"
+      ],
+      [
+        200,
+        "http://localhost:8124/event/20261223_meow_palm/assets/3d/textures/meow_palm_3D039_material-detail-r3.webp"
+      ]
+    ],
+    "errors": []
+  },
+  "release-en-1280": {
+    "mode": "release",
+    "lang": "en",
+    "width": 1280,
+    "height": 720,
+    "doc": {
+      "text": "Game history\n\nBest score 450\n\nRounds\nBadges\nCREDIT\nFilters\nReset\nStage\nAll stages\nSTREET\nGYM\nFOREST\nRound no.\nFrom\nTo\nMatches · 1\nSTREET\n12/24/2026, 10:02\nMP-0001\n450\nScore\n×3\nCabinet",
+      "scrollWidth": 478,
+      "width": 478,
+      "filters": [
+        {
+          "w": 134,
+          "h": 42,
+          "label": "Rounds",
+          "overflow": false
+        },
+        {
+          "w": 134,
+          "h": 42,
+          "label": "Badges",
+          "overflow": false
+        },
+        {
+          "w": 134,
+          "h": 42,
+          "label": "CREDIT",
+          "overflow": false
+        },
+        {
+          "w": 62,
+          "h": 42,
+          "label": "Reset",
+          "overflow": false
+        },
+        {
+          "w": 204,
+          "h": 42,
+          "label": "Stage",
+          "overflow": false
+        },
+        {
+          "w": 204,
+          "h": 42,
+          "label": "Round no.",
+          "overflow": false
+        },
+        {
+          "w": 204,
+          "h": 42,
+          "label": "From",
+          "overflow": false
+        },
+        {
+          "w": 204,
+          "h": 42,
+          "label": "To",
+          "overflow": false
+        }
+      ]
+    },
+    "result": {
+      "balance": 3,
+      "coins": 49,
+      "badges": [
+        {
+          "id": "QA-silver",
+          "tier": "silver",
+          "state": "kept"
+        },
+        {
+          "id": "QA-bronze",
+          "tier": "bronze",
+          "state": "kept"
+        }
+      ],
+      "records": [
+        {
+          "type": "coin",
+          "id": "QA-coin",
+          "at": 1798077776640,
+          "before": 0,
+          "after": 1
+        },
+        {
+          "type": "open",
+          "id": "QA-round",
+          "at": 1798077776640,
+          "no": "MP-0001",
+          "stage": "street",
+          "mode": "normal",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "type": "settle",
+          "id": "QA-round",
+          "at": 1798077776640,
+          "score": 450,
+          "draws": 4,
+          "carryIn": 0,
+          "carry": 50,
+          "counts": {
+            "wood": 9,
+            "gold": 0,
+            "rat": 0
+          },
+          "combo": 9,
+          "view": null
+        },
+        {
+          "type": "draw",
+          "id": "QA-gold",
+          "at": 1798077776640,
+          "round": "QA-round",
+          "result": "gold",
+          "badge": "QA-gold",
+          "left": 3
+        },
+        {
+          "type": "draw",
+          "id": "QA-silver",
+          "at": 1798077776640,
+          "round": "QA-round",
+          "result": "silver",
+          "badge": "QA-silver",
+          "left": 2
+        },
+        {
+          "type": "draw",
+          "id": "QA-bronze",
+          "at": 1798077776640,
+          "round": "QA-round",
+          "result": "bronze",
+          "badge": "QA-bronze",
+          "left": 1
+        },
+        {
+          "type": "redeem",
+          "id": "133e4817-4a67-49de-8648-031563073233",
+          "at": 1798077792860,
+          "badge": "QA-gold",
+          "tier": "gold",
+          "before": 0,
+          "after": 3
+        }
+      ],
+      "visible": "Badge vault\nCREDIT\n03\n+3 CREDIT\n\nAdded · 0 → 3\n\nDone",
+      "normalEntry": true
+    },
+    "errors": []
+  },
+  "release-en-430": {
+    "mode": "release",
+    "lang": "en",
+    "width": 430,
+    "height": 932,
+    "doc": {
+      "text": "Game history\n\nBest score 450\n\nRounds\nBadges\nCREDIT\nFilters\nReset\nStage\nAll stages\nSTREET\nGYM\nFOREST\nRound no.\nFrom\nTo\nMatches · 1\nSTREET\n12/24/2026, 10:01\nMP-0001\n450\nScore\n×3\nCabinet",
+      "scrollWidth": 428,
+      "width": 428,
+      "filters": [
+        {
+          "w": 119,
+          "h": 42,
+          "label": "Rounds",
+          "overflow": false
+        },
+        {
+          "w": 119,
+          "h": 42,
+          "label": "Badges",
+          "overflow": false
+        },
+        {
+          "w": 119,
+          "h": 42,
+          "label": "CREDIT",
+          "overflow": false
+        },
+        {
+          "w": 62,
+          "h": 42,
+          "label": "Reset",
+          "overflow": false
+        },
+        {
+          "w": 182,
+          "h": 42,
+          "label": "Stage",
+          "overflow": false
+        },
+        {
+          "w": 182,
+          "h": 42,
+          "label": "Round no.",
+          "overflow": false
+        },
+        {
+          "w": 181,
+          "h": 42,
+          "label": "From",
+          "overflow": false
+        },
+        {
+          "w": 181,
+          "h": 42,
+          "label": "To",
+          "overflow": false
+        }
+      ]
+    },
+    "result": {
+      "balance": 3,
+      "coins": 49,
+      "badges": [
+        {
+          "id": "QA-silver",
+          "tier": "silver",
+          "state": "kept"
+        },
+        {
+          "id": "QA-bronze",
+          "tier": "bronze",
+          "state": "kept"
+        }
+      ],
+      "records": [
+        {
+          "type": "coin",
+          "id": "QA-coin",
+          "at": 1798077706204,
+          "before": 0,
+          "after": 1
+        },
+        {
+          "type": "open",
+          "id": "QA-round",
+          "at": 1798077706204,
+          "no": "MP-0001",
+          "stage": "street",
+          "mode": "normal",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "type": "settle",
+          "id": "QA-round",
+          "at": 1798077706204,
+          "score": 450,
+          "draws": 4,
+          "carryIn": 0,
+          "carry": 50,
+          "counts": {
+            "wood": 9,
+            "gold": 0,
+            "rat": 0
+          },
+          "combo": 9,
+          "view": null
+        },
+        {
+          "type": "draw",
+          "id": "QA-gold",
+          "at": 1798077706205,
+          "round": "QA-round",
+          "result": "gold",
+          "badge": "QA-gold",
+          "left": 3
+        },
+        {
+          "type": "draw",
+          "id": "QA-silver",
+          "at": 1798077706205,
+          "round": "QA-round",
+          "result": "silver",
+          "badge": "QA-silver",
+          "left": 2
+        },
+        {
+          "type": "draw",
+          "id": "QA-bronze",
+          "at": 1798077706205,
+          "round": "QA-round",
+          "result": "bronze",
+          "badge": "QA-bronze",
+          "left": 1
+        },
+        {
+          "type": "redeem",
+          "id": "8b1b5aad-6623-4537-8584-3c82a238b179",
+          "at": 1798077725215,
+          "badge": "QA-gold",
+          "tier": "gold",
+          "before": 0,
+          "after": 3
+        }
+      ],
+      "visible": "Badge vault\nCREDIT\n03\n+3 CREDIT\n\nAdded · 0 → 3\n\nDone",
+      "normalEntry": true
+    },
+    "errors": []
+  },
+  "release-ko-390": {
+    "mode": "release",
+    "lang": "ko",
+    "width": 390,
+    "height": 844,
+    "doc": {
+      "text": "게임 기록\n\n최고 점수 450\n\n게임\n배지\nCREDIT\n검색 조건\n초기화\n스테이지\n전체 스테이지\n스트리트\n체육관\n숲\n게임 번호\n시작일\n종료일\n경기 목록 · 1\n스트리트\n2026. 12. 24. 10:02\nMP-0001\n450\n점수\n×3\n메인으로",
+      "scrollWidth": 388,
+      "width": 388,
+      "filters": [
+        {
+          "w": 107,
+          "h": 42,
+          "label": "게임",
+          "overflow": false
+        },
+        {
+          "w": 107,
+          "h": 42,
+          "label": "배지",
+          "overflow": false
+        },
+        {
+          "w": 107,
+          "h": 42,
+          "label": "CREDIT",
+          "overflow": false
+        },
+        {
+          "w": 66,
+          "h": 42,
+          "label": "초기화",
+          "overflow": false
+        },
+        {
+          "w": 164,
+          "h": 42,
+          "label": "스테이지",
+          "overflow": false
+        },
+        {
+          "w": 164,
+          "h": 42,
+          "label": "게임 번호",
+          "overflow": false
+        },
+        {
+          "w": 164,
+          "h": 42,
+          "label": "시작일",
+          "overflow": false
+        },
+        {
+          "w": 164,
+          "h": 42,
+          "label": "종료일",
+          "overflow": false
+        }
+      ]
+    },
+    "result": {
+      "balance": 3,
+      "coins": 49,
+      "badges": [
+        {
+          "id": "QA-silver",
+          "tier": "silver",
+          "state": "kept"
+        },
+        {
+          "id": "QA-bronze",
+          "tier": "bronze",
+          "state": "kept"
+        }
+      ],
+      "records": [
+        {
+          "type": "coin",
+          "id": "QA-coin",
+          "at": 1798077732292,
+          "before": 0,
+          "after": 1
+        },
+        {
+          "type": "open",
+          "id": "QA-round",
+          "at": 1798077732293,
+          "no": "MP-0001",
+          "stage": "street",
+          "mode": "normal",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "type": "settle",
+          "id": "QA-round",
+          "at": 1798077732293,
+          "score": 450,
+          "draws": 4,
+          "carryIn": 0,
+          "carry": 50,
+          "counts": {
+            "wood": 9,
+            "gold": 0,
+            "rat": 0
+          },
+          "combo": 9,
+          "view": null
+        },
+        {
+          "type": "draw",
+          "id": "QA-gold",
+          "at": 1798077732294,
+          "round": "QA-round",
+          "result": "gold",
+          "badge": "QA-gold",
+          "left": 3
+        },
+        {
+          "type": "draw",
+          "id": "QA-silver",
+          "at": 1798077732294,
+          "round": "QA-round",
+          "result": "silver",
+          "badge": "QA-silver",
+          "left": 2
+        },
+        {
+          "type": "draw",
+          "id": "QA-bronze",
+          "at": 1798077732294,
+          "round": "QA-round",
+          "result": "bronze",
+          "badge": "QA-bronze",
+          "left": 1
+        },
+        {
+          "type": "redeem",
+          "id": "f0a9f9e3-ad6a-4854-9f98-e1b31fe8af1b",
+          "at": 1798077748252,
+          "badge": "QA-gold",
+          "tier": "gold",
+          "before": 0,
+          "after": 3
+        }
+      ],
+      "visible": "배지 보관함\nCREDIT\n03\n+3 CREDIT\n\n지급 완료 · 0 → 3\n\n완료",
+      "normalEntry": true
+    },
+    "errors": []
+  },
+  "release-th-360": {
+    "mode": "release",
+    "lang": "th",
+    "width": 360,
+    "height": 640,
+    "doc": {
+      "text": "ประวัติการเล่น\n\nคะแนนสูงสุด 450\n\nรอบที่เล่น\nเหรียญตรา\nCREDIT\nตัวกรอง\nรีเซ็ต\nด่าน\nทุกด่าน\nสตรีต\nโรงฝึก\nป่า\nเลขรอบ\nตั้งแต่วันที่\nถึงวันที่\nรายการเล่น · 1\nสตรีต\n24/12/2026 10:02\nMP-0001\n450\nคะแนน\n×3\nกลับหน้าหลัก",
+      "scrollWidth": 358,
+      "width": 358,
+      "filters": [
+        {
+          "w": 98,
+          "h": 42,
+          "label": "รอบที่เล่น",
+          "overflow": false
+        },
+        {
+          "w": 98,
+          "h": 42,
+          "label": "เหรียญตรา",
+          "overflow": false
+        },
+        {
+          "w": 98,
+          "h": 42,
+          "label": "CREDIT",
+          "overflow": false
+        },
+        {
+          "w": 62,
+          "h": 42,
+          "label": "รีเซ็ต",
+          "overflow": false
+        },
+        {
+          "w": 151,
+          "h": 42,
+          "label": "ด่าน",
+          "overflow": false
+        },
+        {
+          "w": 151,
+          "h": 42,
+          "label": "เลขรอบ",
+          "overflow": false
+        },
+        {
+          "w": 150,
+          "h": 42,
+          "label": "ตั้งแต่วันที่",
+          "overflow": false
+        },
+        {
+          "w": 150,
+          "h": 42,
+          "label": "ถึงวันที่",
+          "overflow": false
+        }
+      ]
+    },
+    "result": {
+      "balance": 3,
+      "coins": 49,
+      "badges": [
+        {
+          "id": "QA-silver",
+          "tier": "silver",
+          "state": "kept"
+        },
+        {
+          "id": "QA-bronze",
+          "tier": "bronze",
+          "state": "kept"
+        }
+      ],
+      "records": [
+        {
+          "type": "coin",
+          "id": "QA-coin",
+          "at": 1798077755125,
+          "before": 0,
+          "after": 1
+        },
+        {
+          "type": "open",
+          "id": "QA-round",
+          "at": 1798077755125,
+          "no": "MP-0001",
+          "stage": "street",
+          "mode": "normal",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "type": "settle",
+          "id": "QA-round",
+          "at": 1798077755125,
+          "score": 450,
+          "draws": 4,
+          "carryIn": 0,
+          "carry": 50,
+          "counts": {
+            "wood": 9,
+            "gold": 0,
+            "rat": 0
+          },
+          "combo": 9,
+          "view": null
+        },
+        {
+          "type": "draw",
+          "id": "QA-gold",
+          "at": 1798077755125,
+          "round": "QA-round",
+          "result": "gold",
+          "badge": "QA-gold",
+          "left": 3
+        },
+        {
+          "type": "draw",
+          "id": "QA-silver",
+          "at": 1798077755125,
+          "round": "QA-round",
+          "result": "silver",
+          "badge": "QA-silver",
+          "left": 2
+        },
+        {
+          "type": "draw",
+          "id": "QA-bronze",
+          "at": 1798077755125,
+          "round": "QA-round",
+          "result": "bronze",
+          "badge": "QA-bronze",
+          "left": 1
+        },
+        {
+          "type": "redeem",
+          "id": "98bdd1b9-1e64-4151-8a51-de4bf7f395c8",
+          "at": 1798077770518,
+          "badge": "QA-gold",
+          "tier": "gold",
+          "before": 0,
+          "after": 3
+        }
+      ],
+      "visible": "คลังเหรียญตรา\nCREDIT\n03\n+3 CREDIT\n\nเพิ่มแล้ว · 0 → 3\n\nเสร็จสิ้น",
+      "normalEntry": true
+    },
+    "errors": []
+  },
+  "release-zh-320": {
+    "mode": "release",
+    "lang": "zh",
+    "width": 320,
+    "height": 640,
+    "doc": {
+      "text": "遊戲紀錄\n\n區間最高分 450\n\n對局\n紋章\nCREDIT\n查詢條件\n重設\n場景\n全部場景\n美式街頭\n練武場\n森林\n局號\n開始日期\n結束日期\n對戰列表 · 1\n美式街頭\n2026/12/24 10:01\nMP-0001\n450\n分數\n×3\n回機台",
+      "scrollWidth": 318,
+      "width": 318,
+      "filters": [
+        {
+          "w": 86,
+          "h": 42,
+          "label": "對局",
+          "overflow": false
+        },
+        {
+          "w": 86,
+          "h": 42,
+          "label": "紋章",
+          "overflow": false
+        },
+        {
+          "w": 86,
+          "h": 42,
+          "label": "CREDIT",
+          "overflow": false
+        },
+        {
+          "w": 62,
+          "h": 42,
+          "label": "重設",
+          "overflow": false
+        },
+        {
+          "w": 133,
+          "h": 42,
+          "label": "場景",
+          "overflow": false
+        },
+        {
+          "w": 133,
+          "h": 42,
+          "label": "局號",
+          "overflow": false
+        },
+        {
+          "w": 132,
+          "h": 42,
+          "label": "開始日期",
+          "overflow": false
+        },
+        {
+          "w": 132,
+          "h": 42,
+          "label": "結束日期",
+          "overflow": false
+        }
+      ]
+    },
+    "result": {
+      "balance": 3,
+      "coins": 49,
+      "badges": [
+        {
+          "id": "QA-silver",
+          "tier": "silver",
+          "state": "kept"
+        },
+        {
+          "id": "QA-bronze",
+          "tier": "bronze",
+          "state": "kept"
+        }
+      ],
+      "records": [
+        {
+          "type": "coin",
+          "id": "QA-coin",
+          "at": 1798077685109,
+          "before": 0,
+          "after": 1
+        },
+        {
+          "type": "open",
+          "id": "QA-round",
+          "at": 1798077685111,
+          "no": "MP-0001",
+          "stage": "street",
+          "mode": "normal",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "type": "settle",
+          "id": "QA-round",
+          "at": 1798077685112,
+          "score": 450,
+          "draws": 4,
+          "carryIn": 0,
+          "carry": 50,
+          "counts": {
+            "wood": 9,
+            "gold": 0,
+            "rat": 0
+          },
+          "combo": 9,
+          "view": null
+        },
+        {
+          "type": "draw",
+          "id": "QA-gold",
+          "at": 1798077685112,
+          "round": "QA-round",
+          "result": "gold",
+          "badge": "QA-gold",
+          "left": 3
+        },
+        {
+          "type": "draw",
+          "id": "QA-silver",
+          "at": 1798077685112,
+          "round": "QA-round",
+          "result": "silver",
+          "badge": "QA-silver",
+          "left": 2
+        },
+        {
+          "type": "draw",
+          "id": "QA-bronze",
+          "at": 1798077685112,
+          "round": "QA-round",
+          "result": "bronze",
+          "badge": "QA-bronze",
+          "left": 1
+        },
+        {
+          "type": "redeem",
+          "id": "bafe2f76-5cf9-4dcb-a757-8aa1ce6717d9",
+          "at": 1798077699175,
+          "badge": "QA-gold",
+          "tier": "gold",
+          "before": 0,
+          "after": 3
+        }
+      ],
+      "visible": "喵紋章收藏\nCREDIT\n03\n+3 CREDIT\n\n已入帳 · 0 → 3\n\n完成",
+      "normalEntry": true
+    },
+    "errors": []
+  },
+  "release-zh-390": {
+    "mode": "release",
+    "lang": "zh",
+    "width": 390,
+    "height": 844,
+    "doc": {
+      "text": "遊戲紀錄\n\n區間最高分 450\n\n對局\n紋章\nCREDIT\n查詢條件\n重設\n場景\n全部場景\n美式街頭\n練武場\n森林\n局號\n開始日期\n結束日期\n對戰列表 · 1\n美式街頭\n2026/12/24 09:58\nMP-0001\n450\n分數\n×3\n回機台",
+      "scrollWidth": 388,
+      "width": 388,
+      "filters": [
+        {
+          "w": 107,
+          "h": 42,
+          "label": "對局",
+          "overflow": false
+        },
+        {
+          "w": 107,
+          "h": 42,
+          "label": "紋章",
+          "overflow": false
+        },
+        {
+          "w": 107,
+          "h": 42,
+          "label": "CREDIT",
+          "overflow": false
+        },
+        {
+          "w": 62,
+          "h": 42,
+          "label": "重設",
+          "overflow": false
+        },
+        {
+          "w": 164,
+          "h": 42,
+          "label": "場景",
+          "overflow": false
+        },
+        {
+          "w": 164,
+          "h": 42,
+          "label": "局號",
+          "overflow": false
+        },
+        {
+          "w": 164,
+          "h": 42,
+          "label": "開始日期",
+          "overflow": false
+        },
+        {
+          "w": 164,
+          "h": 42,
+          "label": "結束日期",
+          "overflow": false
+        }
+      ]
+    },
+    "result": {
+      "balance": 3,
+      "coins": 49,
+      "badges": [
+        {
+          "id": "QA-silver",
+          "tier": "silver",
+          "state": "kept"
+        },
+        {
+          "id": "QA-bronze",
+          "tier": "bronze",
+          "state": "kept"
+        }
+      ],
+      "records": [
+        {
+          "type": "coin",
+          "id": "QA-coin",
+          "at": 1798077519381,
+          "before": 0,
+          "after": 1
+        },
+        {
+          "type": "open",
+          "id": "QA-round",
+          "at": 1798077519393,
+          "no": "MP-0001",
+          "stage": "street",
+          "mode": "normal",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "type": "settle",
+          "id": "QA-round",
+          "at": 1798077519393,
+          "score": 450,
+          "draws": 4,
+          "carryIn": 0,
+          "carry": 50,
+          "counts": {
+            "wood": 9,
+            "gold": 0,
+            "rat": 0
+          },
+          "combo": 9,
+          "view": null
+        },
+        {
+          "type": "draw",
+          "id": "QA-gold",
+          "at": 1798077519393,
+          "round": "QA-round",
+          "result": "gold",
+          "badge": "QA-gold",
+          "left": 3
+        },
+        {
+          "type": "draw",
+          "id": "QA-silver",
+          "at": 1798077519393,
+          "round": "QA-round",
+          "result": "silver",
+          "badge": "QA-silver",
+          "left": 2
+        },
+        {
+          "type": "draw",
+          "id": "QA-bronze",
+          "at": 1798077519393,
+          "round": "QA-round",
+          "result": "bronze",
+          "badge": "QA-bronze",
+          "left": 1
+        },
+        {
+          "type": "redeem",
+          "id": "16c8b2b7-b05e-4035-8938-ee92f374b1a4",
+          "at": 1798077534726,
+          "badge": "QA-gold",
+          "tier": "gold",
+          "before": 0,
+          "after": 3
+        }
+      ],
+      "visible": "喵紋章收藏\nCREDIT\n03\n+3 CREDIT\n\n已入帳 · 0 → 3\n\n完成",
+      "normalEntry": true
+    },
+    "errors": []
+  },
+  "keys-390": {
+    "w": 390,
+    "h": 844,
+    "zz": {
+      "head": {
+        "w": 390,
+        "h": 104
+      },
+      "back": {
+        "w": 44,
+        "h": 44,
+        "left": 16,
+        "top": 30,
+        "bezel": "radial-gradient(70% 24% at 30% 9%, rgba(255, 255, 237, 0.58), rgba(0, 0, 0, 0)), linear-gradient(rgb(255, 241, 176) 0%, rgb(255, 116, 96) 5%, rgb(230, 28, 20) 14%, rgb(187, 8, 7) 44%, rgb(139, 2, 6) 52%, rgb(87, 0, 11) 89%, rgb(181, 25, 5) 96%, rgb(255, 134, 73)), conic-gradient(from 42deg, rgb(100, 80, 74), rgb(255, 247, 221) 7%, rgb(113, 101, 106) 14%, rgb(226, 202, 195) 19%, rgb(68, 61, 83) 27%, rgb(255, 244, 223) 34%, rgb(132, 119, 121) 41%, rgb(252, 237, 219) 46%, rgb(111, 91, 88) 54%, rgb(255, 248, 237) 62%, rgb(137, 128, 134) 71%, rgb(255, 233, 214) 76%, rgb(75, 65, 74) 84%, rgb(255, 255, 255) 91%, rgb(100, 80, 74))",
+        "radius": "13px"
+      },
+      "sound": {
+        "w": 44,
+        "h": 44,
+        "right": 16,
+        "top": 30,
+        "bezel": "radial-gradient(70% 24% at 30% 9%, rgba(255, 255, 237, 0.58), rgba(0, 0, 0, 0)), linear-gradient(rgb(255, 241, 176) 0%, rgb(255, 116, 96) 5%, rgb(230, 28, 20) 14%, rgb(187, 8, 7) 44%, rgb(139, 2, 6) 52%, rgb(87, 0, 11) 89%, rgb(181, 25, 5) 96%, rgb(255, 134, 73)), conic-gradient(from 42deg, rgb(100, 80, 74), rgb(255, 247, 221) 7%, rgb(113, 101, 106) 14%, rgb(226, 202, 195) 19%, rgb(68, 61, 83) 27%, rgb(255, 244, 223) 34%, rgb(132, 119, 121) 41%, rgb(252, 237, 219) 46%, rgb(111, 91, 88) 54%, rgb(255, 248, 237) 62%, rgb(137, 128, 134) 71%, rgb(255, 233, 214) 76%, rgb(75, 65, 74) 84%, rgb(255, 255, 255) 91%, rgb(100, 80, 74))",
+        "radius": "13px",
+        "pressed": "true",
+        "mask": "none"
+      }
+    },
+    "off": "false",
+    "home": "coinScreen",
+    "errs": []
+  },
+  "keys-320": {
+    "w": 320,
+    "h": 640,
+    "zz": {
+      "head": {
+        "w": 320,
+        "h": 72
+      },
+      "back": {
+        "w": 44,
+        "h": 44,
+        "left": 16,
+        "top": 14,
+        "bezel": "radial-gradient(70% 24% at 30% 9%, rgba(255, 255, 237, 0.58), rgba(0, 0, 0, 0)), linear-gradient(rgb(255, 241, 176) 0%, rgb(255, 116, 96) 5%, rgb(230, 28, 20) 14%, rgb(187, 8, 7) 44%, rgb(139, 2, 6) 52%, rgb(87, 0, 11) 89%, rgb(181, 25, 5) 96%, rgb(255, 134, 73)), conic-gradient(from 42deg, rgb(100, 80, 74), rgb(255, 247, 221) 7%, rgb(113, 101, 106) 14%, rgb(226, 202, 195) 19%, rgb(68, 61, 83) 27%, rgb(255, 244, 223) 34%, rgb(132, 119, 121) 41%, rgb(252, 237, 219) 46%, rgb(111, 91, 88) 54%, rgb(255, 248, 237) 62%, rgb(137, 128, 134) 71%, rgb(255, 233, 214) 76%, rgb(75, 65, 74) 84%, rgb(255, 255, 255) 91%, rgb(100, 80, 74))",
+        "radius": "13px"
+      },
+      "sound": {
+        "w": 44,
+        "h": 44,
+        "right": 16,
+        "top": 14,
+        "bezel": "radial-gradient(70% 24% at 30% 9%, rgba(255, 255, 237, 0.58), rgba(0, 0, 0, 0)), linear-gradient(rgb(255, 241, 176) 0%, rgb(255, 116, 96) 5%, rgb(230, 28, 20) 14%, rgb(187, 8, 7) 44%, rgb(139, 2, 6) 52%, rgb(87, 0, 11) 89%, rgb(181, 25, 5) 96%, rgb(255, 134, 73)), conic-gradient(from 42deg, rgb(100, 80, 74), rgb(255, 247, 221) 7%, rgb(113, 101, 106) 14%, rgb(226, 202, 195) 19%, rgb(68, 61, 83) 27%, rgb(255, 244, 223) 34%, rgb(132, 119, 121) 41%, rgb(252, 237, 219) 46%, rgb(111, 91, 88) 54%, rgb(255, 248, 237) 62%, rgb(137, 128, 134) 71%, rgb(255, 233, 214) 76%, rgb(75, 65, 74) 84%, rgb(255, 255, 255) 91%, rgb(100, 80, 74))",
+        "radius": "13px",
+        "pressed": "true",
+        "mask": "none"
+      }
+    },
+    "off": "false",
+    "home": "coinScreen",
+    "errs": []
+  }
+}

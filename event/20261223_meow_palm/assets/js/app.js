@@ -55,7 +55,9 @@ function show(name) {
   $('paused').hidden = name !== 'paused'; $('result').hidden = name !== 'result'; $('draw').hidden = name !== 'draw'; $('vault').hidden = name !== 'vault';
   $('hud').hidden = !['ready', 'play', 'paused'].includes(name); dirty = true;
   // One switch, moved to where the current screen shows it.
-  $('soundTop').hidden = name !== 'coin' && name !== 'select'; if (name !== 'menu') soundTo($(name === 'paused' ? 'soundPause' : 'soundTop'));
+  const topSound = $('soundTop'); topSound.hidden = name !== 'coin' && name !== 'select';
+  if (name === 'coin' || name === 'select') $(name === 'coin' ? 'coinScreen' : 'selectScreen').querySelector('.mp-marquee').append(topSound);
+  if (name !== 'menu') soundTo($(name === 'paused' ? 'soundPause' : 'soundTop'));
 }
 
 // --- the stick: its own finger, so the other hand can turn the view and strike at the same time
@@ -391,7 +393,7 @@ $('quit').addEventListener('click', async () => {
   try { if (await settle(true)) toCoin(); else finish(); } finally { ending = leaving = false; view.clear(); quitView(); }
 });
 $('btnPause').addEventListener('click', () => pause()); $('resume').addEventListener('click', resume);
-const soundButton = () => { $('btnSound').setAttribute('aria-pressed', audio.on); $('btnSound').dataset.art = audio.on ? 'sound-on' : 'sound-off'; for (const row of document.querySelectorAll('.mp-soundrow.is-sound')) { row.querySelector('output').textContent = t(audio.on ? 'sound.on' : 'sound.off'); row.classList.toggle('is-off', !audio.on); } }; soundButton();
+const soundButton = () => { $('btnSound').setAttribute('aria-pressed', audio.on);  for (const row of document.querySelectorAll('.mp-soundrow.is-sound')) { row.querySelector('output').textContent = t(audio.on ? 'sound.on' : 'sound.off'); row.classList.toggle('is-off', !audio.on); } }; soundButton();
 // The whole strip answers, not only the small key.
 $('soundRow').addEventListener('click', e => { if (!soundKey.contains(e.target)) soundKey.click(); });
 $('btnSound').addEventListener('click', () => { audio.set(!audio.on); soundButton(); if (audio.on && screen !== 'paused') audio.play('tap'); });
@@ -448,7 +450,7 @@ function onHit(e) {
   const at = view.hit(e.target, e.kind); if (!at) return;
   // The blows of the flurry carry the hit sound themselves.
   if (view.moves?.active === 'flurry') {
-    if (e.kind === 'gold') audio.play('gold', { gain: .42 }); if (e.kind !== 'rat') audio.play('wood', { gain: 0.55 });
+    if (e.kind === 'rat') audio.play('rat'); else { if (e.kind === 'gold') audio.play('gold', { gain: .42 }); audio.play('wood', { gain: 0.55 }); }
   } else if (!e.item) crack(e.kind);
   if (e.item) { audio.play(e.item.sound[0], { rate: e.item.sound[1] }); if (e.seconds) { tickAt = 10; e.note = t('pop.time', { n: e.seconds }); } else if (e.item.mp) e.note = `+${e.item.mp} MP`; }
   const p = view.project(at);
@@ -460,7 +462,7 @@ function hitAt(x, y) {
   if (screen !== 'play' || round.freeze > 0 || (lastStrike >= 0 && round.t - lastStrike < cfg.strike.cooldown)) return null;
   const p = view.aim(x, y, cfg.crosshair.assist, cfg.strike.range), claim = p.id && !p.short && round.strike(p.id, p.part, seat()); lastStrike = round.t;
   if (p.short) tooFar(p); else if (!claim) round.miss();
-  view.strike(p.rayPoint || p.point, claim ? claim.at - round.t : cfg.strike.contact.near + cfg.strike.beyond * p.point.distanceTo(view.camera.position)); audio.play('wave', { rate: 1.45, gain: 0.5 }); return { ...p, claimed: !!claim };
+  view.strike(p.rayPoint || p.point, claim ? claim.at - round.t : cfg.strike.contact.near + cfg.strike.beyond * p.point.distanceTo(view.camera.position)); audio.play('wave', { rate: 1.45, gain: 0.5 }); audio.play('waveVoice'); return { ...p, claimed: !!claim };
 }
 const fire = () => hitAt(mouse.x, mouse.y);
 // A tap during the short pause between two palms is kept and struck as soon as the paw is ready.
@@ -471,7 +473,7 @@ function tapFire(e) { const at = mouse.at(e); if (screen === 'play' && round.fre
 let aimedAt = 0, farAt = -9;
 function sight() { if (clock < aimedAt && clock > aimedAt - 1) return; aimedAt = clock + 0.08; const p = view.aim(mouse.x, mouse.y, cfg.crosshair.assist, cfg.strike.range); $('cross').dataset.on = p.id && !p.short ? p.part : ''; }
 function tooFar(p) { if (clock - farAt < 0.7 && clock >= farAt) return; farAt = clock; const el = document.createElement('span'); el.className = 'mp-pop is-far'; el.textContent = t('hud.far', { n: Math.max(0.1, p.short).toFixed(1) }); $('pops').append(el); setTimeout(() => el.remove(), 720); }
-function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id === id).basic) return fire(); const r = round.skill(id, seat()); if (r) { points.begin(); view.cast(id, r.band, r.hits, r.seconds); audio.play(id); if (id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); hud(); } }
+function cast(id) { if (screen !== 'play') return; if (cfg.skills.find(k => k.id === id).basic) return fire(); const r = round.skill(id, seat()); if (r) { points.begin(); view.cast(id, r.band, r.hits, r.seconds); audio.play(id); if (id === 'flurry') audio.play('flurryVoice'); if (id === 'beam') audio.play('whoosh', { delay: 0.26, gain: 0.94, rate: 0.73 }); hud(); } }
 {
   const el = $('view'), live = () => screen === 'play' || screen === 'ready';
   el.addEventListener('pointerdown', e => {

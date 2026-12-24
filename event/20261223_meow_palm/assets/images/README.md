@@ -104,3 +104,5 @@
 - `IMG104` — `meow_palm_IMG104_tally-draws.webp`：結算獲得抽數紅漆金邊底板；656×88。
 - `IMG105` — `meow_palm_IMG105_tally-carry.webp`：結算保留分數深藍金邊底板；656×88。
 - `IMG106` — `meow_palm_IMG106_result-full.webp`：全畫面連續結算得分舞台主視覺；780×1482。
+- `IMG107` — `meow_palm_IMG107_credit-ticket.webp`：短版金屬貓印 CREDIT 票根（SRC052 R2）；760×391。
+- `IMG108` — `meow_palm_IMG108_records-full.webp`：連續全畫面遊戲紀錄機台（SRC052 R2）；780×1285。
