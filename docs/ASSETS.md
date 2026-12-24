@@ -1444,8 +1444,8 @@
 | IMG1694 | A12 體育頁首 1200 px 交付圖（runtime） | [v4/site/assets/images/headers/cms_v7_IMG1694_header-sport-1200.webp](../v4/site/assets/images/headers/cms_v7_IMG1694_header-sport-1200.webp) | 1200×480；不透明 | 標準前綴編號 |
 | IMG1696 | 喵來神掌模式介面需求單：門票、獎項階梯、挑戰標章的目前排版（reference） | [docs/art-requests/previews/meow-palm-modes-now.jpg](../docs/art-requests/previews/meow-palm-modes-now.jpg) | 1800×877；不透明 | 相容路徑：需求單 docs/art-requests/meow-palm-modes.md 連結此圖。 |
 | IMG1701 | 青藍電源開關原型頁底圖原稿 PNG（可提供即夢使用）。（source） | [prototypes/power-switch-ui/source/images/cms_system_IMG1701_power-switch-plate.png](../prototypes/power-switch-ui/source/images/cms_system_IMG1701_power-switch-plate.png) | 941×1672；不透明 | 標準前綴編號 |
-| IMG1703 | 青藍電源開關原型：待機全暗畫面（開啟動畫第一格）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1703_psw-idle-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1703_psw-idle-frame.webp) | 480×852；不透明 | 標準前綴編號 |
-| IMG1704 | 青藍電源開關原型：亮燈畫面（開啟動畫末格，減少動態時替代）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1704_psw-lit-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1704_psw-lit-frame.webp) | 480×852；不透明 | 標準前綴編號 |
+| IMG1705 | 青藍電源開關原型：待機全暗畫面（開啟動畫第一格，1080×1912）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1705_psw-idle-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1705_psw-idle-frame.webp) | 1080×1912；不透明 | 標準前綴編號 |
+| IMG1706 | 青藍電源開關原型：亮燈畫面（開啟動畫末格，減少動態時替代，1080×1912）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1706_psw-lit-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1706_psw-lit-frame.webp) | 1080×1912；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 
@@ -1516,9 +1516,9 @@
 | VID006 | 設計驗證證據：docs/event-refine2/desert-motion.mp4（reference） | [docs/event-refine2/desert-motion.mp4](../docs/event-refine2/desert-motion.mp4) | 390×844；5.96 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
 | VID007 | 設計驗證證據：docs/event-unbox-jewel/card-motion.mp4（reference） | [docs/event-unbox-jewel/card-motion.mp4](../docs/event-unbox-jewel/card-motion.mp4) | 390×844；5.583 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
 | VID008 | 設計驗證證據：docs/event-unbox-jewel/desert-motion.mp4（reference） | [docs/event-unbox-jewel/desert-motion.mp4](../docs/event-unbox-jewel/desert-motion.mp4) | 390×844；5.542 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
-| VID012 | 青藍電源開關原型：開啟動畫（即夢原片 1.6～5.05 秒、1.5 倍速、480×852、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID012_psw-power-on.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID012_psw-power-on.mp4) | 480×852；2.25 秒； | 標準前綴編號 |
-| VID013 | 青藍電源開關原型：關閉動畫（亮燈 0.25 秒溶接＋原片 0～1.6 秒、1.5 倍速、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID013_psw-power-off.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID013_psw-power-off.mp4) | 480×852；1.333 秒； | 標準前綴編號 |
-| VID014 | 開關動畫即夢原片：待機暗態→開啟亮態（使用者 2026-12-24 上傳，480×852、含聲音）（source） | [prototypes/power-switch-ui/source/videos/cms_system_VID014_psw-jimeng-standby-to-on-source.mp4](../prototypes/power-switch-ui/source/videos/cms_system_VID014_psw-jimeng-standby-to-on-source.mp4) | 480×852；5.056 秒； | 標準前綴編號 |
+| VID015 | 青藍電源開關原型：開啟動畫（即夢高解析原片 1.6～5.05 秒、1.5 倍速、1080×1912、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID015_psw-power-on.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID015_psw-power-on.mp4) | 1080×1912；2.25 秒； | 標準前綴編號 |
+| VID016 | 青藍電源開關原型：關閉動畫（亮燈約 0.27 秒溶接＋高解析原片 0～1.6 秒、1.5 倍速、1080×1912、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID016_psw-power-off.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID016_psw-power-off.mp4) | 1080×1912；1.35 秒； | 標準前綴編號 |
+| VID017 | 開關動畫即夢高解析原片：待機暗態→開啟亮態（使用者 2026-12-24 上傳，2160×3824、含聲音）（source） | [prototypes/power-switch-ui/source/videos/cms_system_VID017_psw-jimeng-standby-to-on-source.mp4](../prototypes/power-switch-ui/source/videos/cms_system_VID017_psw-jimeng-standby-to-on-source.mp4) | 2160×3824；5.056 秒； | 標準前綴編號 |
 
 ## 字型
 

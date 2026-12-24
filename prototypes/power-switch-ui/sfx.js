@@ -33,25 +33,37 @@
   ["pointerdown", "keydown"].forEach(t => addEventListener(t, unlock, { capture: true, passive: true }));
 
   const device = document.querySelector("#device"), panel = document.querySelector("#information");
-  // Each clip only becomes visible once its first frame is on screen; the layer below already shows that same frame.
+  // Layer order: poster, off clip, on clip. The off clip stays painted underneath the on clip, resting on its first (lit) frame, so powering off only has to uncover it. Browsers can skip a paint while a covered video is uncovered, so .is-lit-under swaps the still below both clips to the lit frame for that moment.
   const onV = document.querySelector("#bootVideo"), offV = document.querySelector("#offVideo");
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const afterPaint = cb => requestAnimationFrame(() => requestAnimationFrame(cb));
   function firstFrame(v, cb) {
     let fired = false; const go = () => { if (!fired) { fired = true; cb(); } };
     if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(go); else v.addEventListener("playing", go, { once: true });
   }
   function rewind(v) { v.pause(); try { v.currentTime = 0; } catch (e) {} }
-  function run(v, under, showFirst) {
-    if (reduced()) return;
-    if (showFirst) v.classList.add("is-shown");
-    firstFrame(v, () => { v.classList.add("is-shown"); if (under !== v) { under.classList.remove("is-shown"); rewind(under); } });
-    const p = v.play(); if (p && p.catch) p.catch(() => {});
+  function start(v) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+  let turn = 0;
+  function powerOn() {
+    if (reduced()) return; const id = ++turn;
+    rewind(onV);
+    firstFrame(onV, () => { if (id !== turn) return; onV.classList.add("is-shown"); afterPaint(() => { if (id === turn) { rewind(offV); offV.classList.add("is-shown"); device.classList.add("is-lit-under"); } }); });
+    start(onV);
   }
+  function powerOff() {
+    if (reduced()) return; const id = ++turn;
+    rewind(offV); offV.classList.add("is-shown");
+    firstFrame(offV, () => afterPaint(() => { if (id !== turn) return; onV.classList.remove("is-shown"); setTimeout(() => { if (id === turn) { device.classList.remove("is-lit-under"); rewind(onV); } }, 250); }));
+    start(offV);
+  }
+  // Idle rests on the on clip's own first frame, so the first power-on involves no layer change.
+  const prime = () => { if (device.dataset.state === "off" && !turn) onV.classList.add("is-shown"); };
+  if (onV.readyState >= 2) prime(); else onV.addEventListener("loadeddata", prime, { once: true });
   let prev = device.dataset.state;
   new MutationObserver(() => {
     const s = device.dataset.state; if (s === prev) return;
-    if (s === "connecting") { play("on"); rewind(onV); run(onV, offV, false); }
-    else if (s === "off" && prev === "on") { play("off"); rewind(offV); run(offV, onV, true); }
+    if (s === "connecting") { play("on"); powerOn(); }
+    else if (s === "off" && prev === "on") { play("off"); powerOff(); }
     prev = s;
   }).observe(device, { attributes: true, attributeFilter: ["data-state"] });
   let vis = false, done = false;
