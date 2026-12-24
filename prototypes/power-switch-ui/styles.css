@@ -1,0 +1,94 @@
+:root{color-scheme:dark;font-family:Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff;background:#020405;--cyan:#27d9dd;}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#111c22 0,#05080a 48%,#020405 80%)}
+.device{position:relative;width:min(100vw,calc(100dvh * 941 / 1672),520px);aspect-ratio:941/1672;isolation:isolate;container-type:inline-size;overflow:hidden}
+.plate{position:absolute;inset:0;background:url("assets/cms_system_IMG1700_power-switch-plate.webp") center center/100% 100% no-repeat;pointer-events:none}
+.off-light{filter:grayscale(.95) brightness(.48);mask-image:radial-gradient(ellipse 42% 24% at 50% 47.3%,#000 83%,transparent 100%);opacity:1;transition:opacity .55s ease}
+.device[data-state="on"] .off-light{opacity:0}
+.device[data-state="connecting"] .off-light{animation:charge .75s ease-out forwards}
+@keyframes charge{0%{opacity:1}25%{opacity:.45}45%{opacity:.75}100%{opacity:0}}
+.readout{position:absolute;top:14.55%;left:6%;right:6%;text-align:center;pointer-events:none;text-shadow:0 2px 12px #06131c}
+.status{font-size:clamp(14px,3.7cqw,22px);font-weight:450;letter-spacing:.018em;color:#b8c6ca;line-height:1.2;margin-bottom:2.5cqw;transition:color .25s}
+[data-state="on"] .status,[data-state="connecting"] .status{color:var(--cyan)}
+.timer{font-size:clamp(38px,10.4cqw,66px);font-variant-numeric:tabular-nums;font-weight:400;line-height:1.1;letter-spacing:.015em;color:#effdff}
+.power{position:absolute;top:30.5%;left:21%;width:58%;aspect-ratio:1;border-radius:50%;border:0;background:transparent;cursor:pointer;touch-action:manipulation;outline-offset:4px;-webkit-tap-highlight-color:transparent}
+.power:active{background:radial-gradient(circle,#09364add,transparent 64%);box-shadow:inset 0 0 36px #00101588}
+.power:focus-visible{outline:2px solid #62f9f3}
+.power[aria-disabled="true"]{cursor:progress}
+.action-dock{position:absolute;left:7%;right:7%;bottom:3%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.details-button{background:#0b161cdd;border:1px solid #4a9da1;color:#aaf3f2;border-radius:999px;padding:10px 20px;min-height:44px;font:inherit;font-size:14px;letter-spacing:.01em;cursor:pointer}
+.details-button:hover{background:#13333c}
+.prototype-note{color:#a0b0b5;font-size:10px;text-align:center;letter-spacing:.01em}
+.information{position:absolute;bottom:7.2%;left:8.7%;right:8.7%;padding:4.1cqw 4cqw 3.7cqw;background:linear-gradient(135deg,rgba(24,43,51,.98),rgba(4,16,24,.98) 55%,rgba(10,32,39,.98));border:1px solid #318b92;border-radius:5.5cqw;box-shadow:0 1px 0 #a6e6e54d inset,0 14px 28px #000a;backdrop-filter:blur(10px);animation:rise .28s cubic-bezier(.2,.8,.2,1);z-index:4}
+@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.information-top{display:flex;align-items:center;justify-content:space-between}
+.panel-label{font-size:clamp(11px,2.65cqw,14px);letter-spacing:.025em;color:#b6c8cf}
+.close{font:inherit;font-size:28px;line-height:1;color:#d0e0e4;padding:0;background:transparent;border:0;width:44px;height:44px;cursor:pointer;border-radius:50%}
+.close:focus-visible,.details-button:focus-visible{outline:2px solid #62f9f3}
+.location{display:flex;gap:3cqw;align-items:center;justify-content:center;font-size:clamp(20px,4.8cqw,26px);font-weight:450;margin:0 0 5cqw}
+.flag{width:7cqw;height:7cqw;min-width:26px;min-height:26px;border-radius:50%;background:#fff;position:relative;box-shadow:0 0 12px #a7e2ea22}
+.flag:before{content:"";position:absolute;inset:25%;background:#d60038;border-radius:50%}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
+.metric{display:flex;gap:1.5cqw;align-items:center;justify-content:center}
+.metric+.metric{border-left:1px solid #63798655}
+.metric-icon{font-weight:500;font-size:5.5cqw;color:var(--cyan)}
+.number{font-size:clamp(19px,5.4cqw,30px);font-variant-numeric:tabular-nums}
+.unit{font-size:clamp(10px,2.6cqw,14px);color:var(--cyan)}
+.metric-label{font-size:clamp(11px,2.5cqw,13px);color:#adbec7;margin-top:.6cqw}
+.panel-note{font-size:11px;text-align:center;color:#9babb1;margin-top:3.5cqw}
+[hidden]{display:none!important}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Compact mandatory-update modal, in the same cyan gunmetal visual system. */
+.update-scrim{position:absolute;inset:0;background:rgba(0,6,10,.34);z-index:3;animation:fade-in .2s ease}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.update-panel{bottom:7.4%;padding:5.4cqw 5.2cqw 4.8cqw;text-align:center;border:1px solid #37a1a9;border-radius:5.3cqw;background:linear-gradient(140deg,#152c35f7 0%,#07141beF 53%,#09212af9 100%);box-shadow:inset 0 1px 0 #a4e7e42f,0 0 25px #07859022,0 18px 35px #000b}
+.update-close{position:absolute;right:3.3cqw;top:3.3cqw;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid #579ca4;background:linear-gradient(145deg,#2c4751,#111d23 44%,#061318 72%,#17363f);box-shadow:inset 0 1px 1px #b0d2d762,inset 0 -2px 3px #000a,0 3px 8px #0008;color:#c8eff0}
+.update-close svg{width:22px;height:22px}
+.update-close:hover{color:white;border-color:var(--cyan);box-shadow:0 0 9px #34cfd66b,inset 0 1px 1px #b0d2d762}
+.update-icon{width:13cqw;height:13cqw;max-width:62px;max-height:62px;min-width:42px;min-height:42px;border:1px solid #2b959c;border-radius:50%;color:#36eced;background:radial-gradient(circle,#0d4c55,#071d25 68%);display:grid;place-items:center;margin:0 auto 2.5cqw;box-shadow:0 0 18px #00b9c830,inset 0 0 10px #2be4e51c}
+.update-icon svg{width:60%;height:60%}
+.update-panel h1{font-size:clamp(20px,5.9cqw,31px);font-weight:620;letter-spacing:.005em;line-height:1.2;margin:0;color:#f2ffff}
+.update-panel p{font-size:clamp(13px,3.75cqw,20px);line-height:1.5;color:#b8ccd3;margin:2.7cqw 0 4.7cqw}
+.update-button{width:100%;min-height:48px;padding:3.2cqw 4cqw;border-radius:3cqw;border:1px solid #54ebed;background:linear-gradient(180deg,#4deef0 0%,#1bb5c4 51%,#097889);box-shadow:inset 0 1px 0 #afffff,0 0 15px #0bc8cf36,0 4px 8px #0007;color:#031a20;font:inherit;font-size:clamp(16px,4.4cqw,22px);font-weight:650;cursor:pointer}
+.update-button:hover{filter:brightness(1.12)}
+.update-button:active{box-shadow:inset 0 2px 5px #0048548a}
+.update-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.update-button:disabled{cursor:progress;filter:saturate(.6)}
+
+/* Original centered art direction, reduced to approximately 82% scale. */
+.update-panel{left:16%;right:16%;bottom:8%;padding:4.3cqw 4.2cqw 3.9cqw;text-align:center;border-radius:4.3cqw}
+.update-icon{width:10.4cqw;height:10.4cqw;max-width:50px;max-height:50px;min-width:34px;min-height:34px;margin:0 auto 2cqw}
+.update-panel h1{font-size:clamp(17px,4.75cqw,25px);line-height:1.2}
+.update-panel p{font-size:clamp(12px,3.05cqw,16px);line-height:1.45;margin:2.15cqw 0 3.65cqw}
+.update-button{min-height:44px;padding:2.35cqw 3cqw;border-radius:2.45cqw;font-size:clamp(14px,3.55cqw,18px)}
+.update-close{right:1.7cqw;top:1.7cqw;width:44px;height:44px;border:0;background:transparent;box-shadow:none}
+.update-close:before{content:"";width:34px;height:34px;position:absolute;inset:5px;border:1px solid #579ca4;border-radius:50%;background:linear-gradient(145deg,#2c4751,#111d23 44%,#061318 72%,#17363f);box-shadow:inset 0 1px 1px #b0d2d762,inset 0 -2px 3px #000a,0 3px 8px #0008}
+.update-close svg{position:relative;width:18px;height:18px}
+.update-close:hover{border:0;box-shadow:none}
+.update-close:hover:before{border-color:var(--cyan);box-shadow:0 0 9px #34cfd66b,inset 0 1px 1px #b0d2d762}
+@media(max-width:340px){.update-panel{left:12%;right:12%}.update-panel p{font-size:12px}}
+
+/* Dialog centered on both axes without changing its approved size and styling. */
+.update-panel{top:50%;bottom:auto;translate:0 -50%;}
+
+/* A restrained motion language: staged scrim, soft approach, controlled exit. */
+.update-scrim{animation:none;opacity:0;backdrop-filter:blur(0);transition:opacity 290ms ease,backdrop-filter 320ms ease}
+.update-scrim.is-visible{opacity:1;backdrop-filter:blur(2.5px)}
+.update-panel{animation:none;opacity:0;transform:translateY(10px) scale(.94);transform-origin:center;filter:blur(1.5px);transition:opacity 280ms cubic-bezier(.21,.72,.26,1),transform 340ms cubic-bezier(.2,.76,.2,1),filter 290ms ease;will-change:opacity,transform}
+.update-panel.is-visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.update-panel.is-closing{opacity:0;transform:translateY(6px) scale(.97);filter:blur(1px);transition:opacity 210ms ease,transform 220ms cubic-bezier(.4,0,.65,1),filter 210ms ease;pointer-events:none}
+.update-button,.update-close{transition:filter 120ms ease,transform 120ms ease,box-shadow 150ms ease}
+.update-button:active,.update-close:active{transform:scale(.975)}
+@media(prefers-reduced-motion:reduce){.update-panel,.update-panel.is-closing,.update-scrim,.update-button,.update-close{animation:none!important;transition:none!important;transform:none!important;filter:none!important;backdrop-filter:none!important}}
+
+/* Hairline progress replaces the CTA during an update, not another heavy button. */
+.update-progress{position:relative;width:100%;height:44px;min-height:44px;border:0;background:none;box-shadow:none;overflow:visible;isolation:isolate}
+.update-progress:before{content:"";position:absolute;left:0;right:0;bottom:12px;height:3px;border-radius:2px;background:#29464c}
+.update-progress-fill{position:absolute;left:0;bottom:12px;width:0%;height:3px;border-radius:2px;background:linear-gradient(90deg,#139ca6,#56e5e6);transition:width 150ms linear;box-shadow:none;z-index:1}
+.update-progress-value{position:absolute;top:2px;right:0;color:#bfe9ed;font-size:clamp(12px,3.1cqw,15px);font-weight:450;letter-spacing:.015em;font-variant-numeric:tabular-nums;text-shadow:none}
+.update-panel.is-updating .update-icon svg{animation:update-spin 1.7s linear infinite}
+@keyframes update-spin{to{transform:rotate(360deg)}}
+.update-panel.is-updating .update-close,.update-panel.is-complete .update-close{opacity:.32;cursor:default}
+.update-panel.is-complete .update-progress-fill{background:#50d7d8;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.update-panel.is-updating .update-icon svg,.update-progress-fill{animation:none!important;transition:none!important}}

@@ -866,3 +866,7 @@ v4 波特試玩採用 E26～28。每次載入重排 10 處，單開計 1、全�
 ## 2026-12-23 喵來神掌（進行中，未發布）
 
 分支 `claude/meow-palm-architecture`，完整交接見 [event/20261223_meow_palm/docs/HANDOFF.md](event/20261223_meow_palm/docs/HANDOFF.md)，素材接入規格見同資料夾 `STAGE_CONTRACT.md`。投幣到抽寶的簡單幾何版可操作；三招效果、16 個候選音效、對位截圖與遮罩、裝置與異常測試已完成一輪，真實手機未測；不推 main、不接真實金流，使用者說 OK 且製作完成後才備份。
+
+### 2026-12-24｜上傳青藍電源開關原型
+- 使用者上傳 Power-Switch-UI.zip，放在 prototypes/power-switch-ui/（原檔 index.html／styles.css／app.js／README.txt，未改互動）。底圖原稿 IMG1701 放 source/images，頁面改用壓縮 WebP IMG1700（2,426,330 → 219,078 bytes），已登錄素材清單。
+- 驗證：390／1440 開啟、點開關跳更新視窗、Update Now 跑完、再點變 Connected；console 0、無失效請求。

@@ -25876,6 +25876,38 @@
       "preserveReason": "需求單 docs/art-requests/meow-palm-modes.md 連結此圖。",
       "bytes": 577688,
       "sha256": "b9b04b5f0088e370d941ab3a561bd56e701068eebee832c9808d00e40949ff25"
+    },
+    {
+      "category": "images",
+      "id": "IMG1700",
+      "usage": "runtime",
+      "purpose": "青藍電源開關原型頁底圖：941×1672 壓縮交付（prototypes/power-switch-ui）。",
+      "prefix": "cms_system",
+      "path": "prototypes/power-switch-ui/assets/cms_system_IMG1700_power-switch-plate.webp",
+      "format": "webp",
+      "bytes": 219078,
+      "sha256": "4482011c98c9a2e55d709f614b5af167bef7ca27c959f83bb485b27e1399c43f",
+      "status": "delivered",
+      "width": 941,
+      "height": 1672,
+      "transparency": "不透明",
+      "pathPolicy": "standard"
+    },
+    {
+      "category": "images",
+      "id": "IMG1701",
+      "usage": "source",
+      "purpose": "青藍電源開關原型頁底圖原稿 PNG（可提供即夢使用）。",
+      "prefix": "cms_system",
+      "path": "prototypes/power-switch-ui/source/images/cms_system_IMG1701_power-switch-plate.png",
+      "format": "png",
+      "bytes": 2426330,
+      "sha256": "2c203ac53552e71fa63c75d283ad7d6f548a44f31ae95df8fed58d01983ac1fd",
+      "status": "delivered",
+      "width": 941,
+      "height": 1672,
+      "transparency": "不透明",
+      "pathPolicy": "standard"
     }
   ],
   "delegates": [

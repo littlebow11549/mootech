@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Connection | Power switch prototype</title>
+<meta name="description" content="A clean cyan power switch interaction, with a connection timer and required-update dialog. Visual prototype only.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="device" id="device" data-state="off" aria-label="Connection switch prototype">
+  <div class="plate" aria-hidden="true"></div>
+  <div class="plate off-light" aria-hidden="true"></div>
+  <div class="readout">
+    <div class="status" id="status" role="status">Disconnected</div>
+    <div class="timer" id="timer" aria-label="Connection duration">00:00:00</div>
+  </div>
+  <button class="power" id="power" aria-label="Connect (simulation)" aria-pressed="false" type="button">
+    <span class="visually-hidden">Power switch</span>
+  </button>
+  <div class="update-scrim" id="updateScrim" hidden></div>
+  <section class="information update-panel" id="information" role="dialog" aria-modal="true" aria-labelledby="information-title" aria-describedby="update-message" hidden>
+    <button id="close" type="button" class="close update-close" aria-label="Close update message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/></svg></button>
+    <div class="update-icon" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M26.5 11.5A12 12 0 1 0 30 20" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><path d="M26.5 5.5v7h-7" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1 id="information-title">Update Required</h1>
+    <p id="update-message">A new version is available.<br>Update to continue using the service.</p>
+    <button id="updateNow" type="button" class="update-button">Update Now</button>
+    <div id="updateProgress" class="update-progress" role="progressbar" aria-label="Simulated update progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="-1" hidden>
+      <div class="update-progress-fill" id="updateProgressFill"></div>
+      <span id="updatePercent" class="update-progress-value">0%</span>
+    </div>
+  </section>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1443,6 +1443,8 @@
 | IMG1684 | A12 體育頁首 原稿（source） | [v4/source/images/headers/cms_v7_IMG1684_header-sport.png](../v4/source/images/headers/cms_v7_IMG1684_header-sport.png) | 1600×640；不透明 | 標準前綴編號 |
 | IMG1694 | A12 體育頁首 1200 px 交付圖（runtime） | [v4/site/assets/images/headers/cms_v7_IMG1694_header-sport-1200.webp](../v4/site/assets/images/headers/cms_v7_IMG1694_header-sport-1200.webp) | 1200×480；不透明 | 標準前綴編號 |
 | IMG1696 | 喵來神掌模式介面需求單：門票、獎項階梯、挑戰標章的目前排版（reference） | [docs/art-requests/previews/meow-palm-modes-now.jpg](../docs/art-requests/previews/meow-palm-modes-now.jpg) | 1800×877；不透明 | 相容路徑：需求單 docs/art-requests/meow-palm-modes.md 連結此圖。 |
+| IMG1700 | 青藍電源開關原型頁底圖：941×1672 壓縮交付（prototypes/power-switch-ui）。（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1700_power-switch-plate.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1700_power-switch-plate.webp) | 941×1672；不透明 | 標準前綴編號 |
+| IMG1701 | 青藍電源開關原型頁底圖原稿 PNG（可提供即夢使用）。（source） | [prototypes/power-switch-ui/source/images/cms_system_IMG1701_power-switch-plate.png](../prototypes/power-switch-ui/source/images/cms_system_IMG1701_power-switch-plate.png) | 941×1672；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 
