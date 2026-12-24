@@ -139,6 +139,8 @@
 | IMG131 | [meow_palm_IMG131_rail-bottom-party.webp](../assets/images/ui/meow_palm_IMG131_rail-bottom-party.webp) | 派對戰鬥下框（SRC062） | 941×358 | 透明 · webp | `art.rail-bottom-party.file` |
 | IMG132 | [meow_palm_IMG132_ladder-locked.webp](../assets/images/ui/meow_palm_IMG132_ladder-locked.webp) | 階段獎座：未達成（SRC063） | 192×192 | 透明 · webp | `art.ladder-locked.file` |
 | IMG133 | [meow_palm_IMG133_ladder-fill.webp](../assets/images/ui/meow_palm_IMG133_ladder-fill.webp) | 階段條能量（SRC063） | 1200×40 | 透明 · webp | `art.ladder-fill.file` |
+| IMG134 | [meow_palm_IMG134_item-auto.webp](../assets/images/ui/meow_palm_IMG134_item-auto.webp) | 解說圖示：自動連打（暫用，由 SRC061 模型拍攝，待 P9 正式圖示） | 256×256 | 保留 alpha · webp | `art.item-auto.file` |
+| IMG135 | [meow_palm_IMG135_party-dot-large.webp](../assets/images/ui/meow_palm_IMG135_party-dot-large.webp) | 派對節奏圓點：大圓點（SRC057 P4） | 320×320 | 保留 alpha · webp | `party.dots.art.big` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -148,6 +150,7 @@
 | BGM002 | [meow_palm_BGM002_street.mp3](../assets/music/meow_palm_BGM002_street.mp3) | 街頭配樂（SRC026，去封面並裁去循環後的尾段） | 39.624 秒 | 音訊依音量配置；不得削波 · mp3 | `music.street.src` |
 | BGM003 | [meow_palm_BGM003_gym.mp3](../assets/music/meow_palm_BGM003_gym.mp3) | 練武場配樂（SRC026，去封面並裁去循環後的尾段） | 63.84 秒 | 音訊依音量配置；不得削波 · mp3 | `music.gym.src` |
 | BGM004 | [meow_palm_BGM004_forest.mp3](../assets/music/meow_palm_BGM004_forest.mp3) | 森林配樂（SRC026，去封面並裁去循環後的尾段） | 62.232 秒 | 音訊依音量配置；不得削波 · mp3 | `music.forest.src` |
+| BGM005 | [meow_palm_BGM005_party.mp3](../assets/music/meow_palm_BGM005_party.mp3) | 電音派對配樂（SRC064，第 24～84 小節，135.04 BPM） | 106.885 秒 | 音訊依音量配置；不得削波 · mp3 | `music.party.src` |
 
 ### 音效 — `assets/sounds/`
 
@@ -178,6 +181,7 @@
 | SFX027 | [meow_palm_SFX027_lady-scream.wav](../assets/sounds/meow_palm_SFX027_lady-scream.wav) | 使用者提供女人尖叫，誤擊美女貓（SRC053） | 1.33 秒 | 音訊依音量配置；不得削波 · wav | `sounds.lady.files.0` |
 | SFX028 | [meow_palm_SFX028_wave-voice.mp3](../assets/sounds/meow_palm_SFX028_wave-voice.mp3) | 使用者提供喵掌波配音（SRC054） | 0.96 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.waveVoice.files.0` |
 | SFX029 | [meow_palm_SFX029_flurry-voice.mp3](../assets/sounds/meow_palm_SFX029_flurry-voice.mp3) | 使用者提供喵亂打配音（SRC054） | 7.236 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.flurryVoice.files.0` |
+| SFX030 | [meow_palm_SFX030_beat-hit.mp3](../assets/sounds/meow_palm_SFX030_beat-hit.mp3) | 電音派對：打中節奏圓點的鼓點（SRC065，使用者提供） | 0.96 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.beat.files.0`、`sounds.beatSmall.files.0` |
 
 ### 視覺特效 — `assets/effects/`
 

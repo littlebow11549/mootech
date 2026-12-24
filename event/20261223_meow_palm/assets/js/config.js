@@ -1,7 +1,7 @@
 // Every tunable number for the prototype lives here.
 export const CONFIG = {
   storageKey: 'meow-palm:sim3',
-  wallet: { shop: 'cms', startCoins: 50, creditPerCoin: 1, creditPerRound: 1, packs: [{ id: 'p1', coins: 1 }, { id: 'p5', coins: 5 }, { id: 'p12', coins: 12 }], simDelayMs: 350, timeoutMs: 8000 },
+  wallet: { shop: 'cms', startCoins: 50, creditPerCoin: 1, coinsAtOnce: 10, creditPerRound: 1, packs: [{ id: 'p1', coins: 1 }, { id: 'p5', coins: 5 }, { id: 'p12', coins: 12 }], simDelayMs: 350, timeoutMs: 8000 },
   // keep: ledger entries held in the browser. The service that replaces the simulation keeps its own history.
   history: { prefix: 'MP-', keep: 1500 },
   round: { seconds: 60, countdown: 3, pointsPerDraw: 100, minScore: 0 },
@@ -13,23 +13,23 @@ export const CONFIG = {
   challenge: { coins: 10, score: 3, every: 3, max: 0.4, life: 0.55, rain: 2.2, rider: 0.08, bonusOver: 40, linger: 1500, call: 1700 },
   // The party stage. Not open to players until its art and music are in; ?party=demo opens it for trying the rules, with stand-ins.
   // `coins` put in at once buy one pass, which pays for the whole round; credit: how many CREDIT come back with it. stages: the prizes. Every stage the best combo has reached is paid, each with `draws` or `n` badges of a tier. Worth about 30 CREDIT together at a combo of 150, the price of the pass; points give no draws here.
-  // dots: what is hit instead of crates. steps: a slip falls back to the last one passed instead of zero; times: points of a dot from each step on. within: degrees off the view, r and y: metres, above: degrees over eye level, so none hides behind the prizes, apart: degrees between two, size: metres.
+  // dots: what is hit instead of crates. steps: a slip falls back to the last one passed instead of zero; times: points of a dot from each step on. within: degrees off the view, r and y: metres, above: degrees over eye level, so none hides behind the prizes, apart: degrees between two of `size` metres. small: from and to of the small ones; big: every so many a big one, not closer than `from`, with the full drum.
   // auto: that item strikes `rate` dots a second for `seconds` by itself, and nothing breaks the combo meanwhile. extraItems join the usual ones, mr mouse on his own feet among them.
   party: {
     // Its own stage, the fourth, locked without a pass. `frames`: the stage it borrows the portrait of the score bar from.
     // lasers: strength of the light show up to each second of the music; between the two last marks the music goes round.
-    stage: { id: 'party', glb: 'assets/3d/models/meow_palm_3D040_stage-party.glb', frames: 'gym', walk: { bound: 8.6, crates: 9.2 }, lasers: { bpm: 139, power: [[15.54, 0.46], [29.35, 0.61], [Infinity, 0.95]] } },
-    open: false, coins: 30, credit: 0, seconds: 90, cooldown: 0.2, 
+    stage: { id: 'party', glb: 'assets/3d/models/meow_palm_3D040_stage-party.glb', frames: 'gym', walk: { bound: 8.6, crates: 9.2 }, lasers: { bpm: 135.04, power: [[21.33, 0.62], [28.44, 0.42], [Infinity, 0.95]] } },
+    open: true, coins: 30, credit: 0, seconds: 90, cooldown: 0.2, 
     stages: [{ combo: 20, draws: 10 }, { combo: 50, badge: 'bronze', n: 5 }, { combo: 100, badge: 'silver', n: 5 }, { combo: 150, badge: 'gold', n: 4 }, { combo: 200, badge: 'gold', n: 6 }, { combo: 300, badge: 'gold', n: 6 }],
-    dots: { score: 1, mp: 2, steps: [0, 20, 50, 100, 150, 200, 300], times: [1, 2, 3, 4, 4, 5, 5], within: 33, r: [3.4, 7.6], y: [0.75, 2.7], above: 11, apart: 6.5, size: 0.62, art: { dot: 'assets/images/ui/meow_palm_IMG114_party-dot.webp', hit: 'assets/images/ui/meow_palm_IMG115_party-dot-hit.webp' } },
-    // In step with the music, 139 beats a minute: the build starts at bar 9, the drop at bar 17, and it comes round again at bar 37. `every` counts in beats: 1/2, 2/5 and 1/4.
+    dots: { score: 1, mp: 2, steps: [0, 20, 50, 100, 150, 200, 300], times: [1, 2, 3, 4, 4, 5, 5], within: 33, r: [3.4, 7.6], y: [0.75, 2.7], above: 11, apart: 6.5, size: 0.62, small: [0.44, 0.62], big: { every: 7, size: 1.08, from: 5 }, art: { big: 'assets/images/ui/meow_palm_IMG135_party-dot-large.webp', dot: 'assets/images/ui/meow_palm_IMG114_party-dot.webp', hit: 'assets/images/ui/meow_palm_IMG115_party-dot-hit.webp' } },
+    // In step with the music, 135.04 beats a minute: the chorus first, four quiet bars from 21.3 s, the drop at 28.44 s. `every` counts in beats: 1/2, 2/5 and 1/4.
     phases: [
-      { until: 15.54, every: 0.2158, max: 12, life: 3.4, bands: ['mid'], gold: 0, rider: 0 }, { until: 29.35, every: 0.1727, max: 16, life: 3.2, bands: ['mid'], gold: 0, rider: 0 },
-      { until: 63.89, every: 0.1079, max: 24, life: 3, bands: ['mid'], gold: 0, rider: 0 }, { until: 90, every: 0.1079, max: 24, life: 2.6, bands: ['mid'], gold: 0, rider: 0 }
+      { until: 14.22, every: 0.2222, max: 12, life: 3.4, bands: ['mid'], gold: 0, rider: 0 }, { until: 28.44, every: 0.1777, max: 16, life: 3.2, bands: ['mid'], gold: 0, rider: 0 },
+      { until: 63.98, every: 0.1111, max: 24, life: 3, bands: ['mid'], gold: 0, rider: 0 }, { until: 90, every: 0.1111, max: 24, life: 2.6, bands: ['mid'], gold: 0, rider: 0 }
     ],
     // The item that gives points elsewhere adds this much to the combo.
     boost: { score: 10 },
-    itemTimes: { first: [4, 6], every: [2.5, 4.5] }, auto: { rate: 9.27 },
+    itemTimes: { first: [4, 6], every: [2.5, 4.5] }, auto: { rate: 9 },
     extraItems: [
       { id: 'auto', glow: 0xc46bff, glowSize: 1.15, lit: 0.42, glb: 'assets/3d/models/meow_palm_3D041_item-auto.glb', weight: 1.4, perRound: 3, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 5, auto: 5, sound: ['gold', 1.4] },
       { id: 'rat', glow: 0xff6a5a, glowSize: 0.9, lit: 0.1, glb: 'assets/3d/models/meow_palm_3D006_rat.glb', scale: 1.9, weight: 1.6, perRound: 5, size: 1, y: 0.5, r: 4.4, yaws: [-9, -4, 4, 9], life: 4.5, points: -3, penalty: true, wide: 0.7, hurt: 0.5, sound: ['rat', 1] }
@@ -206,7 +206,7 @@ export const CONFIG = {
     'item-score': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG111_item-score.webp' },
     'item-lady': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG112_item-lady.webp' },
     // The party adds these two to the guide; their pictures come with its art.
-    'item-dot': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG114_party-dot.webp' }, 'item-auto': { group: 'guide', fit: 'contain', box: [64, 64] },
+    'item-dot': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG114_party-dot.webp' }, 'item-auto': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG134_item-auto.webp' },
     'item-rat': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG113_item-rat.webp' },
     // Modes and party: cut from the sheets by tools/event-meow-palm/cut-modes.py.
     'mode-badge-challenge': { group: 'modes', fit: 'contain', box: [160, 60], file: 'assets/images/ui/meow_palm_IMG116_mode-badge-challenge.webp' },
@@ -301,9 +301,9 @@ export const CONFIG = {
   // Candidate sounds, sources in docs/SOUND_SOURCES.md. Several files under one name play in turn.
   volume: 0.8,
   // Looped between start and end, in seconds. menu plays everywhere outside a round.
-  // A track plays from its beginning once, then round and round between `start` and `end`. One without `src` leaves the place to the music of the stage named in `until`.
+  // A track plays from its beginning once, then round and round between `start` and `end`.
   music: {
-    party: { src: null, until: 'gym', start: 36.2590, end: 63.8849, level: 0.38 },
+    party: { src: 'assets/music/meow_palm_BGM005_party.mp3', start: 49.763, end: 106.635, level: 0.38 },
     menu: { src: 'assets/music/meow_palm_BGM001_menu.mp3', start: 0.4084, end: 47.32825, level: 0.52 },
     street: { src: 'assets/music/meow_palm_BGM002_street.mp3', start: 0.01115, end: 39.13664, level: 0.38 },
     gym: { src: 'assets/music/meow_palm_BGM003_gym.mp3', start: 0.21446, end: 63.31919, level: 0.38 },
@@ -332,6 +332,8 @@ export const CONFIG = {
     crack: { files: ['assets/sounds/meow_palm_SFX019_wood-crack.wav'], gain: 0.51 },
     chisel: { files: ['assets/sounds/meow_palm_SFX020_gold-chisel-1.wav', 'assets/sounds/meow_palm_SFX021_gold-chisel-2.wav'], gain: 0.31 },
     beam: { files: ['assets/sounds/meow_palm_SFX011_meow-beam.mp3'], gain: 0.6 },
+    // The dots of the party: each one cuts the one before, so quick hits stay a beat and never pile up.
+    beat: { files: ['assets/sounds/meow_palm_SFX030_beat-hit.mp3'], gain: 0.85, solo: true }, beatSmall: { files: ['assets/sounds/meow_palm_SFX030_beat-hit.mp3'], gain: 0.36, solo: true },
     duelHit: { files: ['assets/sounds/meow_palm_SFX024_duel-green-orb.mp3'], gain: .55 },
     flurry: { files: ['assets/sounds/meow_palm_SFX012_flurry-open.mp3'], gain: 0.7 },
     last: { files: ['assets/sounds/meow_palm_SFX013_last-ten.mp3'], gain: 0.55 },

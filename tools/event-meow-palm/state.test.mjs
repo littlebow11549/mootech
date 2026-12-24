@@ -319,6 +319,11 @@ test('trade all: a lost reply asked again pays once', async () => {
   });
 }
 
+test('coin: ten at once cost ten, give ten CREDIT and one challenge ticket, once per request; short of ten nothing moves', () => {
+  const l = createLedger(mem(), live), have = l.state.coins; while (l.state.coins < 14) l.buy('b' + l.state.coins, cfg.wallet.packs[0].id); const c = l.state.coins; l.insertCoin('a'); l.insertCoin('b'); const r = l.insertCoin('t', 10); assert.ok(r.ok && r.ticket); assert.ok(l.insertCoin('t', 10).replay);
+  assert.deepEqual([c - l.state.coins, l.state.credit, l.state.streak, l.state.tickets], [12, 12, 2, 1]); assert.equal(l.insertCoin('x', 7).ok, false);
+  const poor = createLedger(mem(), live); assert.ok(poor.state.coins >= 0); if (poor.state.coins < 10) { const b = poor.state.coins; assert.equal(poor.insertCoin('n', 10).ok, false); assert.deepEqual([poor.state.coins, poor.state.credit], [b, 0]); }
+});
 // --- the party stage
 const fest = party({ ...cfg, items: { ...cfg.items, list: cfg.items.list.map(i => ({ ...i })) }, party: { ...cfg.party, extraItems: cfg.party.extraItems.map(i => ({ ...i })) } }), bare = { ...fest, phases: [{ until: 90, every: 999, max: 0, life: 1, bands: ['mid'] }], items: null, spawn: { ...fest.spawn, few: 0 } };
 const dot = (r, id, yaw = 0) => { const x = { id, kind: 'dot', x: Math.sin(yaw * Math.PI / 180) * 5, z: -Math.cos(yaw * Math.PI / 180) * 5, y: 1.5, yaw, band: 'mid', born: 0, dies: 99, claimed: false }; r.targets.push(x); return x; };
@@ -364,4 +369,4 @@ test('party: a stage is announced once a round, also when an item jumps over it'
   for (let i = 1; i <= 21; i++) hitDot(i); r.combo = 5; for (let i = 30; i < 48; i++) hitDot(i); assert.deepEqual(told, [20]); r.combo = 45; assert.equal(thing(r, 99, 'score').stage.combo, 50); assert.deepEqual(live.party.dots.steps.slice(1), live.party.stages.map(x => x.combo));
 });
 test('party: before it opens, the guide has a picture for its dot and for every item it adds', () => { if (live.party.open) for (const k of ['item-dot', ...live.party.extraItems.map(i => 'item-' + i.id)]) assert.ok(live.art[k] && live.art[k].file, k); });
-test('party: closed to players until its art is in', () => { assert.equal(live.party.open, false); assert.equal(live.music.party.src, null); assert.ok(!('item-auto' in live.art && live.art['item-auto'].file)); });
+test('party: open to players with its own music', () => { assert.equal(live.party.open, true); assert.match(live.music.party.src, /BGM005/); });

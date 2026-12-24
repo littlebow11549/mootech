@@ -71,13 +71,14 @@ export function createLedger(storage, cfg, now = () => Date.now(), random = Math
       }
       storage.setItem(key, '[]'); return got;
     },
-    insertCoin(id) {
+    // One coin, or several at once, all or none. Each counts toward challenge mode; coins past a ticket start the next count.
+    insertCoin(id, n = 1) {
       const done = find('coin', id); if (done) return { ok: true, replay: true, ...done };
-      if (s.coins < 1) return { ok: false, reason: 'no-coin' };
+      if (!(n === 1 || n === cfg.wallet.coinsAtOnce) || s.coins < n) return { ok: false, reason: 'no-coin' };
       const before = s.credit;
-      s.coins -= 1; s.credit += cfg.wallet.creditPerCoin; s.streak += 1;
-      const won = s.streak >= cfg.challenge.coins; if (won) { s.streak = 0; s.tickets += 1; }
-      return { ok: true, ...write('coin', id, { before, after: s.credit, ...(won && { ticket: true }) }) };
+      s.coins -= n; s.credit += n * cfg.wallet.creditPerCoin; s.streak += n;
+      const won = s.streak >= cfg.challenge.coins; while (s.streak >= cfg.challenge.coins) { s.streak -= cfg.challenge.coins; s.tickets += 1; }
+      return { ok: true, ...write('coin', id, { before, after: s.credit, ...(n > 1 && { coins: n }), ...(won && { ticket: true }) }) };
     },
     // All the coins of a party at once. They buy the pass and do not count toward challenge mode.
     insertParty(id) {
@@ -222,14 +223,15 @@ export function createRound(cfg, rng = Math.random, area = null) {
   // A slip ends the combo; among the dots it only falls back to the last step passed, and not at all while they are struck by themselves.
   const slip = () => { if (!cfg.dots) r.combo = 0; else if (!r.auto) { r.combo = cfg.dots.steps.findLast(n => n < r.combo) || 0; } };
   // Dots hang in front of the player wherever that is, none over another.
+  let hung = 0;
   function spawnDot(phase, at) {
-    const d = cfg.dots, side = area && edges(area.crates);
+    const d = cfg.dots, side = area && edges(area.crates), big = (hung + 1) % d.big.every === 0, size = big ? d.big.size : d.small[0] + rng() * (d.small[1] - d.small[0]), near = big ? d.big.from : d.r[0];
     for (let i = 0; i < 20; i++) {
-      const off = (rng() * 2 - 1) * d.within, dist = d.r[0] + rng() * (d.r[1] - d.r[0]), y = d.y[0] + rng() * (d.y[1] - d.y[0]), yaw = at.yaw + off, x = at.x + Math.sin(yaw * RAD) * dist, z = at.z - Math.cos(yaw * RAD) * dist;
+      const off = (rng() * 2 - 1) * d.within, dist = near + rng() * (d.r[1] - near), y = d.y[0] + rng() * (d.y[1] - d.y[0]), yaw = at.yaw + off, x = at.x + Math.sin(yaw * RAD) * dist, z = at.z - Math.cos(yaw * RAD) * dist;
       if (area && (Math.abs(x) > side.x || z < -side.north || z > side.south || inGear(area, x, z, cfg.walk.gearGap))) continue;
       const up = Math.atan2(y - cfg.camera.height, dist) / RAD; if (up > d.above) continue;
-      if (r.targets.some(t => { const s = seenFrom(at, t); return Math.hypot(wrap(s.yaw - off), Math.atan2((t.y ?? cfg.camera.height) - cfg.camera.height, s.r) / RAD - up) < d.apart; })) continue;
-      const target = { id: nextId++, kind: 'dot', rider: false, band: rowAt(dist), x, y, z, yaw: wrap(yaw), born: r.t, dies: r.t + phase.life, claimed: false }; r.targets.push(target); return target;
+      if (r.targets.some(t => { const s = seenFrom(at, t); return Math.hypot(wrap(s.yaw - off), Math.atan2((t.y ?? cfg.camera.height) - cfg.camera.height, s.r) / RAD - up) < d.apart * Math.max(1, (size + (t.size || d.size)) / (2.3 * d.size)); })) continue;
+      const target = { id: nextId++, kind: 'dot', size, big, rider: false, band: rowAt(dist), x, y, z, yaw: wrap(yaw), born: r.t, dies: r.t + phase.life, claimed: false }; r.targets.push(target); hung++; return target;
     }
     return null;
   }
