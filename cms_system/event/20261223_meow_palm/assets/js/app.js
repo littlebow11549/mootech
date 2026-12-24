@@ -645,7 +645,12 @@ if (dev) window.MeowPalm = {
   manual(on) { manual = on; }, seed(n) { seed = n; }, step(dt) { step(dt); view.render(); }, hitAt, fire, get seen() { return seen; }, set seen(v) { seen = v; }, cast, choose
 };
 
-apply(); toCoin(); const pictures = cfg.party.open ? art.want('party') : art.refresh();
+apply(); toCoin();
+window.EventDaily?.watch({
+  key: cfg.storageKey, busy: () => screen !== 'coin' || inserting || starting, read: () => wallet.state.coins,
+  write: n => { ledger.topUp(uid(), n); balances(); partyKey(); }, done: n => { if (n > 0) say('coinNotice', 'coin.daily', { n }); }
+});
+const pictures = cfg.party.open ? art.want('party') : art.refresh();
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
   view = await createScene(canvas, cfg, { calm, still: () => chosen === '1', beat: () => audio.playing === cfg.party.stage.id ? audio.at : null, onJab: heavy => audio.play('duelHit', { gain: heavy ? 1.18 : 1 }) });

@@ -3,6 +3,11 @@
 
 # cms_system — Codex／Claude 交接
 
+[每日補充](event/shared/daily.js)與[共用獎品](event/shared/hub-prizes.js)（2026-12-24），兩者只在 `?from=game-center` 生效，CMS 版不變：
+- 每日補充：六款每跨一天（玩家裝置日期）+10，上限 50，超過的不保留；喵來神掌補遊戲幣，不動 CREDIT。「用完再領 50」原樣保留。
+- 獎品：幸運轉盤、生存轉盤、魔幻卡包、聖誕星願改用狗狗波特的七種獎品、圖示與機率，愛心會退還該抽。爪印章在波特是挖寶，這四款沒有挖寶，改列三獎。獎品版本不同，舊的遊戲中心紀錄會重置並重發 50 抽。
+- 未測實體手機。
+
 [Android 全螢幕](event/shared/fullscreen.js)（2026-12-24）：從遊戲中心開啟的六款活動，第一次點畫面就進全螢幕；玩家自己退出後不再強制。瀏覽器換頁會退出全螢幕，所以每款入口各自載入本檔。CMS 內嵌與 iPhone 不變。`littlebow11549/games` 的 `assets/js/fullscreen.js` 是同一份，改動要兩邊同步。未測實體手機。
 
 [喵來神掌：遊戲中心版派對可用 CREDIT 買](event/20261223_meow_palm/docs/HANDOFF.md)（2026-12-24）：只在 `?from=game-center` 生效，遊戲幣先扣、不足用 CREDIT 補；一般 CMS 版規則不變。未測實體手機。

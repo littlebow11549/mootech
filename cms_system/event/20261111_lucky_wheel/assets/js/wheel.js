@@ -204,7 +204,7 @@
 
   function renderWheelLabels() {
     $('wheelLabels').innerHTML = prizes.map(function (p, i) {
-      var name = String(pick(p.name));
+      var name = String(pick(p.label || p.name));
       return '<li style="--ev-angle:' + (i * seg) + 'deg;--ev-label-color:' + wheelColor(i).text + '">' +
         '<span class="ev-wheel-label' + (name.length > 12 ? ' is-long' : '') + '">' +
         (p.icon ? '<img src="' + esc(p.icon) + '" alt="" />' : '') +
@@ -754,4 +754,11 @@
   if (cfg.mascot.poster) { mascot.decoding = 'async'; mascot.src = cfg.mascot.poster; }
   I18n.applyLocale();
   runLoading();
+  if (window.EventDaily) window.EventDaily.watch({
+    key: 'lucky_wheel',
+    busy: function () { return spinning || resultPending || autoRemaining > 0 || !modal.hidden || document.body.classList.contains('is-loading'); },
+    read: function () { return player.chances; },
+    write: function (chances) { player.chances = chances; savePlayer(); renderChances(); renderAutoControls(); },
+    done: function (added, message) { if (added > 0) showToast(message(I18n.getLocale())); }
+  });
 })();

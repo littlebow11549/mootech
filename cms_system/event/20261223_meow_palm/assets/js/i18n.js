@@ -14,6 +14,7 @@ const TEXT = {
   "coin.empty": { en: "No coins left. Tap + to get more.", ko: "코인이 없습니다. + 를 눌러 받으세요.", th: "เหรียญหมดแล้ว แตะ + เพื่อรับเพิ่ม", zh: "沒有遊戲幣了，點「+」購買。" },
   "coin.emptyHub": { en: "Out of coins. Tap the button below\nfor {n} free coins.", ko: "코인을 모두 사용했습니다.\n아래 버튼을 눌러 {n}개를 다시 받으세요.", th: "เหรียญหมดแล้ว\nแตะปุ่มด้านล่างเพื่อรับใหม่ {n} เหรียญ", zh: "遊戲幣用完了\n按下方按鈕，重新領取 {n} 枚" },
   "coin.refill": { en: "GET {n} COINS", ko: "코인 {n}개 받기", th: "รับ {n} เหรียญ", zh: "領取 {n} 枚" },
+  "coin.daily": { en: "Daily top-up: +{n} coins", ko: "일일 코인 +{n}개", th: "เหรียญประจำวัน +{n}", zh: "每日領取 +{n} 枚" },
   "coin.hub": { en: "Back to Game Center", ko: "게임 센터로 돌아가기", th: "กลับไปศูนย์เกม", zh: "返回遊戲中心" },
   "net.retry": { en: "No reply from the server. Tap again to retry. You will not be charged twice.", ko: "서버 응답이 없습니다. 다시 눌러 주세요. 중복 차감되지 않습니다.", th: "เซิร์ฟเวอร์ไม่ตอบ แตะอีกครั้งเพื่อลองใหม่ ระบบจะไม่หักซ้ำ", zh: "伺服器沒有回應，再點一次重試，不會重複扣款。" },
   "shop.title": { en: "Coin shop", ko: "코인 상점", th: "ร้านเหรียญ", zh: "遊戲幣商城" },
