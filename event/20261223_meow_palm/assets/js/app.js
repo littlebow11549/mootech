@@ -23,7 +23,7 @@ const calm = () => chosen == null ? device.matches : chosen === '1', showCalm = 
 showCalm(); device.addEventListener('change', showCalm);
 for (const i of cfg.items.list) i.shown = !!i.glb;
 // ?party=demo opens the unfinished party stage, with stand-ins for the art that is still being made.
-if (query.get('party') === 'demo') { cfg.party.open = true; cfg.party.extraItems.find(i => i.id === 'auto').glb ||= cfg.items.list.find(i => i.id === 'mp').glb; }
+if (query.get('party') === 'demo') cfg.party.open = true;
 if (cfg.party.open) { cfg.stages.push(cfg.party.stage); }
 const batch = query.get('trial') === '1' ? cfg.trial.latest : query.get('trial');
 const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.trial.hosts.includes(location.hostname) ? batch : null; k; k = cfg.trial[k].with) chain.push(k);
@@ -471,7 +471,7 @@ function skillButtons() {
   }));
 }
 // The frames of the stage being played; until they are in, or without them, the plain ones show.
-const rails = id => { const from = cfg.art['rail-top-' + id] ? id : cfg.stages.find(s => s.id === id).frames; return Promise.all(['top', 'bottom', 'face'].map(k => art.picture(`rail-${k}-${from}`))); };
+const rails = id => { const name = (k, by) => `rail-${k}-${by}`; return Promise.all(['top', 'bottom', 'face'].map(k => art.picture(cfg.art[name(k, id)] ? name(k, id) : name(k, cfg.stages.find(s => s.id === id).frames)))); };
 // Frames that are slow to arrive do not hold the round back: it opens in the plain ones and changes when they are in.
 const railsSoon = id => Promise.race([rails(id), new Promise(f => setTimeout(f, cfg.load.framesMs))]);
 function wear(id, [top, bottom, face]) {

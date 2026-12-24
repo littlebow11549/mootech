@@ -127,3 +127,5 @@
 - `IMG127` — `meow_palm_IMG127_ladder-done.webp`：派對獎座：已達成（SRC059 M6）；192×192。
 - `IMG128` — `meow_palm_IMG128_card-party.webp`：選場第四場景：電音派對，已解鎖（SRC057 P2）；680×440。
 - `IMG129` — `meow_palm_IMG129_card-party-locked.webp`：選場第四場景：電音派對，上鎖（SRC057 P2）；680×440。
+- `IMG130` — `meow_palm_IMG130_rail-top-party.webp`：派對戰鬥上框（SRC062）；941×168。
+- `IMG131` — `meow_palm_IMG131_rail-bottom-party.webp`：派對戰鬥下框（SRC062）；941×358。

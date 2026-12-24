@@ -32,6 +32,9 @@ body #hud[data-court] #hudTop #hudTime{inset:25% 39.1% 34% 39.2%;height:auto;bac
 #hud[data-court] #skills{position:absolute;inset:1% 5% 24%;display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;justify-items:center}
 #hud[data-court] #skills button{width:95%;height:100%;position:relative;pointer-events:auto;display:block}
 #hud[data-court] #mpBar{position:absolute;inset:80% 8.2% 8.9%;margin:0;height:auto;display:grid;grid-template-columns:29% 1fr;gap:1%;padding:0;border:none;background:var(--ink);border-radius:8px}
+/* The party frame has no lightning beside the costs, and a shorter well. */
+#hud[data-court=party] #skills small{translate:-2.3cqw 0}
+body #hud[data-court][data-court=party] #hudBottom #mpBar{left:10.4%;right:10.4%}
 #hud[data-court] #mpText{font-size:min(4.1cqw,2.3dvh);min-width:0;letter-spacing:-.04em}
 #hud[data-court] #mpBar div{height:89%;background:#0c1220;overflow:hidden;border-radius:12px;transform:skew(-16deg);box-shadow:inset 0 1px 3px #000,0 0 2px #84cafa}
 #hud[data-court] #mpFill{background:repeating-linear-gradient(110deg,transparent 0 6px,#00caec66 6px 10px),linear-gradient(#baffff,#1cecff 35%,#00bdec 71%,#067af3);box-shadow:0 0 9px cyan}

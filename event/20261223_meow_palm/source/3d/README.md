@@ -28,3 +28,4 @@
 - `meow_palm_SRC051_surface_detail`：三場景表面盤點、R2 木紋與 R3 金屬法線／皮革／植被返工，母稿與同視角驗證。
 - `meow_palm_SRC056_party_stage`：派對 R5 渲染/道具證據與雷射接入契約，GLB原檔待恢復。
 - `meow_palm_SRC060_party_stage_rebuild`：派對可載入場景 GLB、Blender 源檔、貼圖原稿及重建真實驗證。
+- `meow_palm_SRC061_auto_hit_rebuild`：P5 自動連打道具真實 GLB／Blender／貼圖與驗證。

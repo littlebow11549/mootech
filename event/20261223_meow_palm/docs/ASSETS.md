@@ -135,6 +135,8 @@
 | IMG127 | [meow_palm_IMG127_ladder-done.webp](../assets/images/ui/meow_palm_IMG127_ladder-done.webp) | 派對獎座：已達成（SRC059 M6） | 192×192 | 保留 alpha · webp | `art.ladder-done.file` |
 | IMG128 | [meow_palm_IMG128_card-party.webp](../assets/images/ui/meow_palm_IMG128_card-party.webp) | 選場第四場景：電音派對，已解鎖（SRC057 P2） | 680×440 | 不透明 · webp | `world.posters.party`、`art.card-party.file` |
 | IMG129 | [meow_palm_IMG129_card-party-locked.webp](../assets/images/ui/meow_palm_IMG129_card-party-locked.webp) | 選場第四場景：電音派對，上鎖（SRC057 P2） | 680×440 | 不透明 · webp | `art.card-party-locked.file` |
+| IMG130 | [meow_palm_IMG130_rail-top-party.webp](../assets/images/ui/meow_palm_IMG130_rail-top-party.webp) | 派對戰鬥上框（SRC062） | 941×168 | 透明 · webp | `art.rail-top-party.file` |
+| IMG131 | [meow_palm_IMG131_rail-bottom-party.webp](../assets/images/ui/meow_palm_IMG131_rail-bottom-party.webp) | 派對戰鬥下框（SRC062） | 941×358 | 透明 · webp | `art.rail-bottom-party.file` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -232,6 +234,7 @@
 | 3D038 | [meow_palm_3D038_prop-material-atlas.webp](../assets/3d/textures/meow_palm_3D038_prop-material-atlas.webp) | 三場景細節貼圖：皮革、拉絲金屬、消光金屬與帆布（SRC051 R2） | 1024×1024 | 不透明 · webp | `world.maps.prop_material_atlas` |
 | 3D039 | [meow_palm_3D039_material-detail-r3.webp](../assets/3d/textures/meow_palm_3D039_material-detail-r3.webp) | R3 專用金屬反射、皮面褶皺、葉脈及菌菇材質（保留 SRC051 R2 木紋） | 1024×1024 | 不透明 · webp | `world.maps.material_detail_r3` |
 | 3D040 | [meow_palm_3D040_stage-party.glb](../assets/3d/models/meow_palm_3D040_stage-party.glb) | 電音派對場景（SRC060 重建版，無損壓縮）：舞池、DJ 台、前後 LED 牆、22 個雷射發射點 | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.stage.glb` |
+| 3D041 | [meow_palm_3D041_item-auto.glb](../assets/3d/models/meow_palm_3D041_item-auto.glb) | 派對道具：自動連打（SRC061，依材質合併網格） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.extraItems.0.glb` |
 
 ## 程式生成的動態／3D 物件
 

@@ -22,3 +22,4 @@
 - `meow_palm_SRC055_item-icons`：玩法說明圖示：使用者指定設計圖與去背原稿。
 - `meow_palm_SRC057_party_ui`：派對場景概念、選場雙態、節奏圓點、道具三視圖、門票原稿。
 - `meow_palm_SRC059_modes`：挑戰與派對第一批概念待切件；不改 runtime。
+- `meow_palm_SRC062_party_hud_rebuild`：P3 派對戰鬥上下框 PNG/WebP 原稿及尺寸透明驗證。

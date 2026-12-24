@@ -9474,6 +9474,38 @@
     },
     {
       "event": "20261223_meow_palm",
+      "id": "IMG130",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG130_rail-top-party.webp",
+      "purpose": "派對戰鬥上框（SRC062）",
+      "bytes": 40396,
+      "sha256": "d9f58be3b9fb76c70c5465117b79d72161c29a6a06e38aae7312ee739e44dd9c",
+      "width": 941,
+      "height": 168,
+      "frames": 1,
+      "transparency": "透明",
+      "slots": [
+        "art.rail-top-party.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG131",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG131_rail-bottom-party.webp",
+      "purpose": "派對戰鬥下框（SRC062）",
+      "bytes": 71376,
+      "sha256": "de37cccf70d19b146d53d8a5b529f6d27bfcb002c6f5a6c4dfa693eb366381f2",
+      "width": 941,
+      "height": 358,
+      "frames": 1,
+      "transparency": "透明",
+      "slots": [
+        "art.rail-bottom-party.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
       "id": "SFX027",
       "category": "sounds",
       "path": "assets/sounds/meow_palm_SFX027_lady-scream.wav",
@@ -9536,6 +9568,18 @@
       "sha256": "7731395e266e8cfbeb65b4b9316dbee116728535c2b473eaaef6ff9c5235d9b2",
       "slots": [
         "party.stage.glb"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D041",
+      "category": "3d",
+      "path": "assets/3d/models/meow_palm_3D041_item-auto.glb",
+      "purpose": "派對道具：自動連打（SRC061，依材質合併網格）",
+      "bytes": 129428,
+      "sha256": "00a1200cdaaf4f2d68906489002b63b3cda47cabeb0a9fa25b46cf19649fd4b2",
+      "slots": [
+        "party.extraItems.0.glb"
       ]
     }
   ],

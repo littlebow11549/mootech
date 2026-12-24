@@ -16,7 +16,7 @@ export const CONFIG = {
   // dots: what is hit instead of crates. steps: a slip falls back to the last one passed instead of zero; times: points of a dot from each step on. within: degrees off the view, r and y: metres, above: degrees over eye level, so none hides behind the prizes, apart: degrees between two, size: metres.
   // auto: that item strikes `rate` dots a second for `seconds` by itself, and nothing breaks the combo meanwhile. extraItems join the usual ones, mr mouse on his own feet among them.
   party: {
-    // Its own stage, the fourth, locked without a pass. `frames`: the stage whose picture frames it borrows until it has its own.
+    // Its own stage, the fourth, locked without a pass. `frames`: the stage it borrows the portrait of the score bar from.
     // lasers: strength of the light show up to each second of the music; between the two last marks the music goes round.
     stage: { id: 'party', glb: 'assets/3d/models/meow_palm_3D040_stage-party.glb', frames: 'gym', walk: { bound: 8.6, crates: 9.2 }, lasers: { bpm: 139, power: [[15.54, 0.46], [29.35, 0.61], [Infinity, 0.95]] } },
     open: false, coins: 30, credit: 0, seconds: 90, cooldown: 0.2, 
@@ -31,7 +31,7 @@ export const CONFIG = {
     boost: { score: 10 },
     itemTimes: { first: [4, 6], every: [2.5, 4.5] }, auto: { rate: 9.27 },
     extraItems: [
-      { id: 'auto', glow: 0xc46bff, glowSize: 1.15, lit: 0.42, glb: null, weight: 1.4, perRound: 3, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 5, auto: 5, sound: ['gold', 1.4] },
+      { id: 'auto', glow: 0xc46bff, glowSize: 1.15, lit: 0.42, glb: 'assets/3d/models/meow_palm_3D041_item-auto.glb', weight: 1.4, perRound: 3, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 5, auto: 5, sound: ['gold', 1.4] },
       { id: 'rat', glow: 0xff6a5a, glowSize: 0.9, lit: 0.1, glb: 'assets/3d/models/meow_palm_3D006_rat.glb', scale: 1.9, weight: 1.6, perRound: 5, size: 1, y: 0.5, r: 4.4, yaws: [-9, -4, 4, 9], life: 4.5, points: -3, penalty: true, wide: 0.7, hurt: 0.5, sound: ['rat', 1] }
     ]
   },
@@ -256,6 +256,7 @@ export const CONFIG = {
     portrait: { fit: 'contain', box: [46, 46], file: 'assets/images/ui/meow_palm_IMG020_portrait.webp' },
     time: { fit: 'contain', box: [104, 44], file: 'assets/images/ui/meow_palm_IMG038_time.webp' },
     pause: { fit: 'contain', box: [44, 44], file: 'assets/images/ui/meow_palm_IMG039_pause.webp' },
+    'rail-top-party': { group: 'rail', fit: 'cover', box: [390, 70], file: 'assets/images/ui/meow_palm_IMG130_rail-top-party.webp' }, 'rail-bottom-party': { group: 'rail', fit: 'cover', box: [390, 148], file: 'assets/images/ui/meow_palm_IMG131_rail-bottom-party.webp' },
     'rail-face-street': { group: 'rail', fit: 'cover', box: [71, 70], file: 'assets/images/ui/meow_palm_IMG098_rail-face-street.webp' }, 'rail-face-gym': { group: 'rail', fit: 'cover', box: [71, 70], file: 'assets/images/ui/meow_palm_IMG099_rail-face-gym.webp' }, 'rail-face-forest': { group: 'rail', fit: 'cover', box: [71, 70], file: 'assets/images/ui/meow_palm_IMG100_rail-face-forest.webp' },
     'skill-wave-pressed': { fit: 'contain', box: [76, 76], file: 'assets/images/ui/meow_palm_IMG095_skill-wave-pressed.webp' }, 'skill-beam-pressed': { fit: 'contain', box: [76, 76], file: 'assets/images/ui/meow_palm_IMG096_skill-beam-pressed.webp' }, 'skill-flurry-pressed': { fit: 'contain', box: [76, 76], file: 'assets/images/ui/meow_palm_IMG097_skill-flurry-pressed.webp' },
     'skill-wave': { fit: 'contain', box: [76, 76], replacesText: true, file: 'assets/images/ui/meow_palm_IMG021_skill-wave.webp' },
