@@ -2,9 +2,9 @@
 (() => {
   const base = "assets/sounds/cms_system_";
   const files = {
-    on: "SFX052_psw-power-on", off: "SFX053_psw-power-off", loading: "SFX046_psw-loading-loop", open: "SFX042_psw-dialog-open"
+    on: "SFX052_psw-power-on", off: "SFX053_psw-power-off", loading: "SFX046_psw-loading-loop", open: "SFX042_psw-dialog-open", failed: "SFX054_psw-connect-failed"
   };
-  const gain = { on: .9, off: .9, loading: .7, open: .85 };
+  const gain = { on: .9, off: .9, loading: .7, open: .85, failed: .9 };
   let ctx = null, master = null; const buffers = {};
   function unlock() {
     if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
@@ -34,7 +34,7 @@
 
   const device = document.querySelector("#device"), panel = document.querySelector("#information");
   // Layer order: poster, off clip, on clip. The off clip stays painted underneath the on clip, resting on its first (lit) frame, so powering off only has to uncover it. Browsers can skip a paint while a covered video is uncovered, so .is-lit-under swaps the still below both clips to the lit frame for that moment.
-  const onV = document.querySelector("#bootVideo"), offV = document.querySelector("#offVideo");
+  const onV = document.querySelector("#bootVideo"), offV = document.querySelector("#offVideo"), failV = document.querySelector("#failVideo");
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const afterPaint = cb => requestAnimationFrame(() => requestAnimationFrame(cb));
   function firstFrame(v, cb) {
@@ -46,7 +46,9 @@
   let turn = 0;
   function powerOn() {
     if (reduced()) return; const id = ++turn;
+    failV.classList.remove("is-shown");
     rewind(onV);
+    onV.onended = null;
     firstFrame(onV, () => { if (id !== turn) return; onV.classList.add("is-shown"); afterPaint(() => { if (id === turn) { rewind(offV); offV.classList.add("is-shown"); device.classList.add("is-lit-under"); } }); });
     start(onV);
   }
@@ -56,6 +58,19 @@
     firstFrame(offV, () => afterPaint(() => { if (id !== turn) return; onV.classList.remove("is-shown"); setTimeout(() => { if (id === turn) { device.classList.remove("is-lit-under"); rewind(onV); } }, 250); }));
     start(offV);
   }
+  // Plays over the resting lit frame of the on clip, which the failure clip starts from; the layers below are reset once it covers them.
+  function powerFail() {
+    const id = ++turn; play("failed"); rewind(failV);
+    firstFrame(failV, () => { if (id !== turn) return; failV.classList.add("is-shown"); setTimeout(() => {
+      if (id !== turn) return; offV.classList.remove("is-shown"); rewind(onV); device.classList.remove("is-lit-under");
+    }, 250); });
+    start(failV);
+  }
+  // A failure reported mid-clip waits for the power-on clip to finish; a later one starts at once.
+  new MutationObserver(() => {
+    if (device.dataset.outcome !== "failed" || reduced()) return; const id = turn;
+    if (onV.ended) powerFail(); else onV.onended = () => { if (id === turn) powerFail(); };
+  }).observe(device, { attributes: true, attributeFilter: ["data-outcome"] });
   // Idle rests on the on clip's own first frame, so the first power-on involves no layer change.
   const prime = () => { if (device.dataset.state === "off" && !turn) onV.classList.add("is-shown"); };
   if (onV.readyState >= 2) prime(); else onV.addEventListener("loadeddata", prime, { once: true });
