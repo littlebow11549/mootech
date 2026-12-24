@@ -1,6 +1,6 @@
 <!-- 來源：MengTo/Skills（https://github.com/MengTo/Skills，提交 e822e1e，2026-12-21）。
      MIT License，Copyright (c) 2026 Meng To。改寫取用，非逐字；沒有搬入原始程式碼與素材。
-     全庫 310 份技能，本檔取自實際讀過的 23 份（主要見 §8，部分只讀重點），其餘未讀。
+     全庫 310 份技能，讀過哪些、哪些未讀見 docs/DESIGN_STUDY_NOTES.md §4。
      §3 的拍攝配方與數字是在本 repo 的卡包活動上實跑所得，不是原文。 -->
 
 # 做出來、看得見、改得準：證據式製作流程
@@ -153,21 +153,7 @@ document.getAnimations().filter(a => {
 4. 先找最接近的既有參考檔，能補進去就不另開。
 5. 寫明在哪裡驗過、哪裡沒驗。
 
-**讀過的原技能**（路徑接在 `agent-skills/` 後）：
-
-| 用途 | 路徑 |
-|---|---|
-| 寫技能 | `codex/web-technique-to-skill` |
-| 去除 AI 感 | `ui/no-ai-design-slop`、`ui/audit-ai-design-slop` |
-| 迴圈與複核 | `game-development/aaa-realism-persistence`、`workflow/workflow-score-to-target`、`game-combat/game-dev-combat-skill-polish` |
-| 演出時序與元素 | `game-development/game-vfx`、`game-combat/lightning-energy-skill-vfx`（部分）、`game-development/build-game-audio-feedback` |
-| 效能與原創 | `codex/optimize-web-animations`、`codex/audit-reference-originality` |
-| 生圖需求 | `ui/design-first-ui-prompting` |
-| 單一效果 | `3d/hover-particle-dissolve`、`3d/relight-painted-surfaces`、`3d/project-depth-mapped-layers`、`ui/shade-glass-button-press`、`ui/moss-glass-controls`、`web-design/css-alpha-masking`、`web-design/css-border-gradient`、`web-design/beautiful-shadows`、`web-design/reveal-ink-on-hover` |
-
-需要其他效果時，先到該庫按分類找（web-design 117、game-development 52、3d 51…），**讀完再用，不執行附帶腳本**。
-程式碼多為 React／GSAP／Lenis／寫死色碼，要照第二十一層改寫。部分技能依賴付費服務（Higgsfield、Tripo3D、
-Seedream 等），不採用。程式為 MIT；示範圖片與模型的授權未逐件核對，不得取用。
+原技能的路徑、授權界線與未讀候選，統一列在 [設計學習筆記](../../../../docs/DESIGN_STUDY_NOTES.md) §4，不在這裡重複。
 
 ## 自我檢查
 

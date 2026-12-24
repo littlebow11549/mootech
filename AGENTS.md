@@ -4,6 +4,8 @@
 
 **每次接單先讀**　[共用分工、技能前查與本案對照](MODULAR_WORKFLOW.md#skill-check) · [最新交接](HANDOFF.md)。進入部門先查技能並記錄選用決定，再製作或複核。小修和返工同樣適用。
 
+**新設計先查學習筆記（2026-12-24 使用者指示）**　每次做新的設計（新頁面、元件、活動、換主題、改版、動效、美術需求），動手前先讀 [設計學習筆記](docs/DESIGN_STUDY_NOTES.md)，依 §2 找出這次要調用的技能，填「設計調用紀錄」寫明採用、不用的原因與驗證方式。沒有紀錄不得開始製作，總監與 ⑥ 收件時退回。交件逐項附採用證據。新學到的方法當次寫回筆記；遊戲、活動、3D、特效類另收進 games 共用技能庫。修文字、修連結等非設計工作不適用。
+
 **派工鐵則（2026-12-14）**　中央核心 → 總監 → 既有主責部門 → 部門內工作分支 → 承辦代理。新增需求與臨時代理一律歸入既有部門。依 [共同工單](MODULAR_WORKFLOW.md#skill-check) 記錄總監指派、部門、工作分支及承辦，缺項退回。交件須經部門自檢、總監審核、獨立 QA、中央驗收。每次向使用者回報，逐項列出任務名稱、十格進度條、百分比、已完成數／總數與目前工作或卡點。未通過全項驗收不得報 100%。舊文件派工順序與此牴觸時，以本條為準。
 
 Read and follow `CLAUDE.md` before changing this repository. Its instructions apply to the entire repository, including the section **主題美術與設計品質鐵則（整個 repo 適用）**. Visual acceptance is separate from functional checks; use actual rendered sizes and visible motion evidence. For `event/` work, also read `.claude/skills/event-workflow/SKILL.md`.
