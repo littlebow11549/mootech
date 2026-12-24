@@ -1,0 +1,87 @@
+[
+  {
+    "width": 960,
+    "t": 42,
+    "yaw": 0,
+    "render": {
+      "calls": 21,
+      "triangles": 36464,
+      "fixtures": 22,
+      "beams": 154
+    }
+  },
+  {
+    "width": 960,
+    "t": 42.47,
+    "yaw": 0,
+    "render": {
+      "calls": 21,
+      "triangles": 36464,
+      "fixtures": 22,
+      "beams": 154
+    }
+  },
+  {
+    "width": 960,
+    "t": 42,
+    "yaw": 1.57,
+    "render": {
+      "calls": 18,
+      "triangles": 36252,
+      "fixtures": 22,
+      "beams": 154
+    }
+  },
+  {
+    "width": 960,
+    "t": 42,
+    "yaw": 3.14,
+    "render": {
+      "calls": 18,
+      "triangles": 36230,
+      "fixtures": 22,
+      "beams": 154
+    }
+  },
+  {
+    "width": 960,
+    "t": 42,
+    "yaw": -1.57,
+    "render": {
+      "calls": 18,
+      "triangles": 36252,
+      "fixtures": 22,
+      "beams": 154
+    }
+  },
+  {
+    "width": 960,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "t": 42,
+    "yaw": 0,
+    "render": {
+      "calls": 21,
+      "triangles": 36464,
+      "fixtures": 22,
+      "beams": 154
+    }
+  },
+  {
+    "width": 390,
+    "t": 42.47,
+    "yaw": 0,
+    "render": {
+      "calls": 21,
+      "triangles": 36464,
+      "fixtures": 22,
+      "beams": 154
+    }
+  },
+  {
+    "width": 390,
+    "errors": []
+  }
+]

@@ -295,6 +295,7 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC056_party_stage](../source/3d/meow_palm_SRC056_party_stage) | 派對 R5 渲染/道具證據與雷射接入契約，GLB原檔待恢復 | 6 |
 | 圖片 | [source/images/meow_palm_SRC057_party_ui](../source/images/meow_palm_SRC057_party_ui) | 派對場景概念、選場雙態、節奏圓點、道具三視圖、門票原稿 | 14 |
 | 圖片 | [source/images/meow_palm_SRC059_modes](../source/images/meow_palm_SRC059_modes) | 挑戰與派對第一批概念待切件；不改 runtime | 5 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC060_party_stage_rebuild](../source/3d/meow_palm_SRC060_party_stage_rebuild) | 派對可載入場景 GLB、Blender 源檔、貼圖原稿及重建真實驗證 | 14 |
 
 ## 製作／替換驗收
 
