@@ -3,6 +3,8 @@
 
 # cms_system — Codex／Claude 交接
 
+[Android 全螢幕](event/shared/fullscreen.js)（2026-12-24）：從遊戲中心開啟的六款活動，第一次點畫面就進全螢幕；玩家自己退出後不再強制。瀏覽器換頁會退出全螢幕，所以每款入口各自載入本檔。CMS 內嵌與 iPhone 不變。`littlebow11549/games` 的 `assets/js/fullscreen.js` 是同一份，改動要兩邊同步。未測實體手機。
+
 [喵來神掌：遊戲中心版派對可用 CREDIT 買](event/20261223_meow_palm/docs/HANDOFF.md)（2026-12-24）：只在 `?from=game-center` 生效，遊戲幣先扣、不足用 CREDIT 補；一般 CMS 版規則不變。未測實體手機。
 
 [鼠大哥／美女喵高解析原始骨架母版交接](event/20261223_meow_palm/source/3d/meow_palm_SRC046_lady/original-rigged-restore/README.md)：使用者 2026-12-24 要求先提交。兩個未減面原始 GLB，18 關節本機蒙皮、無損 zstd 封裝；原始貼圖、幾何及 UV 保留，附逐頂點驗證與渲染。非 Tripo Auto Rig；正式遊戲、R2／舞群 LOD 及玩法未變，Claude 接入及手機效能待驗。
