@@ -92,7 +92,7 @@ function contour24(own){
   });
 }
 
-export async function createScene(canvas, cfg, { calm = () => false, still = calm, onJab = null } = {}) {
+export async function createScene(canvas, cfg, { calm = () => false, still = calm, onJab = null, beat = () => null } = {}) {
   const css = getComputedStyle(document.documentElement);
   const color = name => new THREE.Color(css.getPropertyValue('--ev-3d-' + name).trim());
   const c = cfg.camera;
@@ -125,6 +125,8 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
       if (scenery) try { maps = await scenery.dress(base, id); art = scenery; } catch (e) { console.warn('Meow Palm: planting and water of ' + id + ' failed to load', e); }
       s.air = ambience(s.root, id, maps, art);
     }
+    // Without its light show the stage is only darker.
+    if (def.lasers) try { const { createLasers } = await import('./lasers.js'); s.lasers = createLasers(s.root, camera, def.lasers); s.power = def.lasers.power; } catch (e) { console.warn('Meow Palm: the lasers failed to load', e); }
     return stages[id] = s;
   }
   // Crates, mouse and paws are in every round, so a file that did not come is asked for again until it does; START stays off meanwhile.
@@ -142,7 +144,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
   function keepOnly(id) {
     for (const k in stages) {
       if (k === id) continue; const { root, mixer } = stages[k]; delete stages[k]; scene.remove(root); if (mixer) mixer.stopAllAction();
-      root.traverse(o => { if (o.geometry && o.geometry !== GEO.box) o.geometry.dispose(); for (const m of [].concat(o.material || [])) { if (m.map) m.map.dispose(); m.dispose(); } });
+      root.traverse(o => { if (o.geometry && o.geometry !== GEO.box) o.geometry.dispose(); for (const m of [].concat(o.material || [])) { if (m.map) m.map.dispose(); if (m.emissiveMap) m.emissiveMap.dispose(); m.dispose(); } });
     }
   }
   function useStage(id) {
@@ -203,7 +205,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     if (impact) { x.shadow = impact.shade(x.base); x.shadow.position.y = stage === stages.gym ? 0.098 : 0.056; x.shadow.position.x -= 0.14 * x.base.y; x.shadow.position.z += 0.09 * x.base.y; } g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
   }
   // A dot always faces the player; all of them share one shape and one material. Its picture comes with the party art.
-  let dots = null; if (cfg.party.demo) import('./demo-dots.js').then(m => { dots = m.createDots(scene, camera); });
+  let dots = null; if (cfg.party.open) import('./dots.js').then(m => m.createDots(scene, camera, props, cfg.party.dots.art)).then(d => { dots = d; }, e => console.warn('Meow Palm: dots failed', e));
   function buildDot(target) {
     const size = cfg.party.dots.size, g = new THREE.Group(), x = { g, target, dot: true, size, base: spot(target), areas: [], age: 0, leaving: -1, spin: 0, near: new THREE.Group() }; x.far = x.near; if (dots) x.near.add(dots.make()); g.add(x.near);
     x.k = grow(size, cfg.bands[target.band].r); area(x, g, 'box', [0, 0, 0], [x.k, x.k, 0.2]); g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
@@ -225,7 +227,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
       const p = x.g.position.clone(); drop(x, x.areas.slice()); if (impact) impact.flash(p, x.item.penalty ? 'wood' : 'gold', 0.6);
       if (x.item.penalty) { x.hurt = x.item.hurt; if (x.play) x.play(x.item.clips.hit, true); } else { x.leaving = 0; x.taken = true; } return p;
     }
-    if (x.dot) { const p = x.g.position.clone(); remove(target.id); if (dots) dots.burst(p, calm()); return p; }
+    if (x.dot) { const p = x.g.position.clone(); remove(target.id); if (dots) dots.burst(p, x.size, calm()); return p; }
     if (kind === 'rat') { const p = x.rat.getWorldPosition(new THREE.Vector3()); flee(x); return p; }
     const at = x.g.position.clone(); if (x.rat) flee(x); remove(target.id);
     if (moves.split(x, kind, at)) return at;
@@ -295,6 +297,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     if (stage && stage.mixer && !still()) stage.mixer.update(dt);
     if (stage && stage.air && stage.air.lod) stage.air.lod(camera.position);
     if (stage && stage.air && !still() && !frozen) stage.air.value += dt;
+    if (stage && stage.lasers) { const t = beat() ?? clock; stage.lasers.update(t, { reducedMotion: calm(), intensity: stage.power.find(p => t < p[0])[1] }); }
     for (const [id, x] of live) {
       if (!frozen || x.target.claimed) x.age += dt; let k = x.age < 0.18 ? ease(x.age / 0.18) : 1;
       if (x.leaving >= 0) { x.leaving += dt; k = 1 - x.leaving / (x.taken ? 0.34 : 0.16); if (k <= 0) { remove(id); continue; } }

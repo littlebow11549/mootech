@@ -351,7 +351,7 @@ test('party: a slip falls back to the last step passed, a dot that leaves by its
 });
 test('party: the auto item strikes by itself for five seconds, at most three a round, and nothing breaks the combo meanwhile', () => {
   const r = createRound(bare, seeded(1)); assert.equal(fest.items.list.find(i => i.id === 'auto').perRound, 3); r.score = 100; thing(r, 1, 'auto'); assert.ok(r.auto > 4.6 && r.auto <= 5); for (let i = 0; i < 60; i++) dot(r, 100 + i, i % 30 - 15); let n = 0;
-  for (let i = 0; i < 40; i++) n += r.tick(0.1).filter(e => e.byItem).length; assert.ok(n >= 33 && n <= 36, 'hits ' + n); const c = r.combo; r.miss(); assert.equal(r.combo, c); const e = thing(r, 2, 'lady'); assert.ok(e.safe && e.points === 0); assert.ok(r.combo >= c);
+  for (let i = 0; i < 40; i++) n += r.tick(0.1).filter(e => e.byItem).length; assert.ok(n >= 36 && n <= 39, 'hits ' + n); const c = r.combo; r.miss(); assert.equal(r.combo, c); const e = thing(r, 2, 'lady'); assert.ok(e.safe && e.points === 0); assert.ok(r.combo >= c);
   let off = false; for (let i = 0; i < 20; i++) off ||= r.tick(0.1).some(e => e.type === 'auto' && !e.on); assert.ok(off && r.auto === 0);
 });
 test('party: ninety seconds with the clock running through every skill, never out of dots, never more than 24, all ahead and apart', () => {
@@ -363,4 +363,5 @@ test('party: a stage is announced once a round, also when an item jumps over it'
   const r = createRound(bare, seeded(1)), told = []; const hitDot = id => { dot(r, id); r.strike(id); for (const e of r.tick(0.3)) if (e.stage) told.push(e.stage.combo); };
   for (let i = 1; i <= 21; i++) hitDot(i); r.combo = 5; for (let i = 30; i < 48; i++) hitDot(i); assert.deepEqual(told, [20]); r.combo = 45; assert.equal(thing(r, 99, 'score').stage.combo, 50); assert.deepEqual(live.party.dots.steps.slice(1), live.party.stages.map(x => x.combo));
 });
-test('party: closed to players until its art is in', () => { assert.equal(live.party.open, false); assert.equal(live.party.extraItems.find(i => i.id === 'auto').glb, null); });
+test('party: before it opens, the guide has a picture for its dot and for every item it adds', () => { if (live.party.open) for (const k of ['item-dot', ...live.party.extraItems.map(i => 'item-' + i.id)]) assert.ok(live.art[k] && live.art[k].file, k); });
+test('party: closed to players until its art is in', () => { assert.equal(live.party.open, false); assert.equal(live.music.party.src, null); assert.ok(!('item-auto' in live.art && live.art['item-auto'].file)); });

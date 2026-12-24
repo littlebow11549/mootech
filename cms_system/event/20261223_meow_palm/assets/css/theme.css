@@ -34,6 +34,7 @@
   --ev-color-vaulthead: #07152de8; --ev-fill-vault: linear-gradient(#172c53, #061328 60%); --ev-fill-dim: linear-gradient(#030b21aa, #07122b77 52%, #050d21ef 88%); --ev-color-tier-gold: #ffdda0; --ev-color-tier-silver: #bce8ff; --ev-color-tier-bronze: #ffb487;
   --ev-line-card: #61749a; --ev-line-gold: #f1bb61; --ev-line-chip: #d3bc97; --ev-line-nav: #b8b5bd;
   --ev-3d-street-sky: #a9c4e6; --ev-3d-street-sun: #ffd9a6; --ev-3d-street-ground: #4d5560;
+  --ev-3d-party-sky: #050a18; --ev-3d-party-sun: #cfe4ff; --ev-3d-party-ground: #0b1c3a;
   --ev-3d-gym-sky: #6d7484; --ev-3d-gym-sun: #ffe6bd; --ev-3d-gym-ground: #2c54a8;
   --ev-3d-forest-sky: #a8d3c8; --ev-3d-forest-sun: #fff0b8; --ev-3d-forest-ground: #6f9440;
 }
