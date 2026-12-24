@@ -43,3 +43,5 @@
 - `3D039` — `meow_palm_3D039_material-detail-r3.webp`：R3 專用金屬反射、皮面褶皺、葉脈及菌菇材質（保留 SRC051 R2 木紋）；1024×1024。
 - `3D040` — `meow_palm_3D040_stage-party.glb`：電音派對場景（SRC060 重建版，無損壓縮）：舞池、DJ 台、前後 LED 牆、22 個雷射發射點；依原交付規格。
 - `3D041` — `meow_palm_3D041_item-auto.glb`：派對道具：自動連打（SRC061，依材質合併網格）；依原交付規格。
+- `3D043` — `meow_palm_3D043_dancer-rat.glb`：派對舞群：老鼠精簡版（由 3D006 減面，貼圖共用 3D006）；依原交付規格。
+- `3D044` — `meow_palm_3D044_dancer-lady.glb`：派對舞群：美女貓精簡版（由 3D037 減面，貼圖共用 3D037）；依原交付規格。

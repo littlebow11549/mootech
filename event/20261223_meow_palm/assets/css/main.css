@@ -685,3 +685,9 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
   50% { rotate: 0deg; transform: translate(-74px, -106px) rotate(90deg) scale(.8); animation-timing-function: cubic-bezier(.45, .05, .6, 1); }
   100% { rotate: 0deg; transform: translate(-74px, 18px) rotate(90deg) scale(.8); }
 }
+/* Combo guards in hand, under the right half of the ladder. */
+.mp-guards { position: absolute; right: 3.6cqw; top: 19.6cqw; display: flex; gap: 1cqw; } .mp-guards i { position: static; width: 11.4cqw; height: 11.4cqw; margin: 0; opacity: .62; filter: grayscale(1) brightness(.72) drop-shadow(0 0 2px #cfe6ff); }
+.mp-guards i.is-on { opacity: 1; filter: drop-shadow(0 0 6px #ffd24a); animation: mp-guard-in .5s ease-out; } .mp-guards i.is-spent { animation: mp-guard-out .42s ease-out; }
+@keyframes mp-guard-in { 0% { scale: 2.4; } 40% { scale: 1.25 .8; } 62% { scale: .86 1.2; } 82% { scale: 1.08 .95; } 100% { scale: 1; } }
+@keyframes mp-guard-out { 0% { scale: 1; opacity: 1; filter: brightness(2.4); } 45% { scale: 1.7; opacity: .9; } 100% { scale: 1; } }
+.mp-pop.is-guard { left: 50%; top: 40%; color: #ffe98a; font-size: 26px; } .is-calm .mp-guards i { animation: none; }

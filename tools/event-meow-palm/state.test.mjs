@@ -369,4 +369,15 @@ test('party: a stage is announced once a round, also when an item jumps over it'
   for (let i = 1; i <= 21; i++) hitDot(i); r.combo = 5; for (let i = 30; i < 48; i++) hitDot(i); assert.deepEqual(told, [20]); r.combo = 45; assert.equal(thing(r, 99, 'score').stage.combo, 50); assert.deepEqual(live.party.dots.steps.slice(1), live.party.stages.map(x => x.combo));
 });
 test('party: before it opens, the guide has a picture for its dot and for every item it adds', () => { if (live.party.open) for (const k of ['item-dot', ...live.party.extraItems.map(i => 'item-' + i.id)]) assert.ok(live.art[k] && live.art[k].file, k); });
+test('party: each auto item stores one combo guard, three at most; a slip spends a guard before it costs any combo', () => {
+  const r = createRound(bare, seeded(1)); for (let i = 1; i <= 4; i++) thing(r, i, 'auto'); assert.equal(r.guards, 3); while (r.auto > 0) r.tick(0.25); r.combo = 130; r.targets.length = 0;
+  for (const left of [2, 1, 0]) { r.miss(); assert.deepEqual([r.combo, r.guards], [130, left]); } assert.equal(r.saved, 3); r.miss(); assert.equal(r.combo, 100); const z = createRound(bare, seeded(1)); z.guards = 1; z.miss(); assert.equal(z.guards, 1);
+});
+test('party: the crowd grows to the end, stands apart in front of the player, and one struck costs points and combo; skills leave it alone', () => {
+  const d = live.party.dancers, kinds = ['rat', 'lady'].map(id => [...live.items.list, ...live.party.extraItems].find(i => i.id === id)), rule = { ...fest, items: null, dancers: { ...d, ready: true, kinds } }, r = createRound(rule, seeded(3)), at = { x: 0, z: 0, yaw: 0 }, most = []; let start = 0;
+  assert.ok(d.crowd.every((c, i) => !i || (c[0] > d.crowd[i - 1][0] && c[1] > d.crowd[i - 1][1])));
+  for (const [until, n] of d.crowd) { let top = 0; while (!r.over && r.t < until - 0.05) { r.tick(0.05, at); const on = r.targets.filter(x => x.dancer); top = Math.max(top, on.length); for (const a of on) for (const b of on) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.z - b.z) >= d.apart - 1e-9); } most.push(top); assert.ok(top <= n + 0, `${top} of ${n}`); }
+  assert.ok(most.at(-1) >= 6 && most[0] === 1, most.join());
+  const q = createRound(rule, seeded(3)); while (!q.targets.some(x => x.dancer)) q.tick(0.05, at); const x = q.targets.find(x => x.dancer); q.combo = 60; q.score = 50; q.mp = 100; const cast = q.skill('flurry', at); assert.ok(!cast.hits.some(h => h.target.dancer)); while (q.freeze > 0) q.tick(0.1, at); if (q.targets.includes(x)) { q.combo = 60; const before = q.score; q.strike(x.id, 'box', at); for (let i = 0; i < 20 && q.combo === 60; i++) q.tick(0.05, at); assert.equal(q.combo, 50); assert.ok(q.score < before); }
+});
 test('party: open to players with its own music', () => { assert.equal(live.party.open, true); assert.match(live.music.party.src, /BGM005/); });

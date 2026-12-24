@@ -192,7 +192,7 @@ async function insertPass(cost) {
   await Promise.all([count(), new Promise(done => { copy.addEventListener('animationend', done, { once: true }); setTimeout(done, calm() ? 30 : 1700); })]); audio.play('coin', { late: 1.5 });
   return () => { box.hidden = true; box.replaceChildren(); key.style.visibility = ''; };
 }
-function toParty() { stageAt = cfg.stages.findIndex(s => s.id === cfg.party.stage.id); toSelect(); }
+function toParty() { art.want('guide'); stageAt = cfg.stages.findIndex(s => s.id === cfg.party.stage.id); toSelect(); }
 $('partyCoins').addEventListener('click', insertParty);
 async function refill() {
   inserting = true; $('slot').classList.add('is-busy'); const r = await ask('refill'); $('slot').classList.remove('is-busy'); inserting = false;
@@ -348,7 +348,7 @@ function start() {
     if (!r.ok) return refuse(r.reason === 'network' ? 'net.retry' : r.reason === 'no-ticket' ? mode === 'party' ? 'party.none' : 'challenge.none' : 'select.failed');
     // A retry after a lost reply answers with the stage the round was opened on.
     if (r.stage && r.stage !== id) { stageAt = cfg.stages.findIndex(s => s.id === r.stage); place(false); charging = true; gate({ id: r.stage, p: 0 }); try { await Promise.all([view.loadStage(r.stage, p => gate({ p })), railsSoon(r.stage)]); await enterStage(r.stage); } catch (e) { return refuse('net.retry'); } finally { charging = false; } }
-    starting = false; roundId = r.intent; hard = r.mode === 'challenge'; fest = r.mode === 'party'; rule = fest ? party(cfg) : hard ? challenge(cfg) : cfg; round = createRound(rule, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
+    starting = false; roundId = r.intent; hard = r.mode === 'challenge'; fest = r.mode === 'party'; if (fest) art.want('guide'); savedShown = 0; rule = fest ? party(cfg) : hard ? challenge(cfg) : cfg; round = createRound(rule, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
     // The results screen and the chest download now, while the round is played.
     art.want('result'); reveal.load(); if (walker.area) view.loadBody().catch(() => {}); viewKey();
     // Under manual control the clock is the caller's, so there is no countdown to wait for.
@@ -431,11 +431,18 @@ function sheet() {
 const prizeArt = x => x.badge ? 'badge-' + x.badge : 'prize-closed', prizeCount = x => '×' + (x.draws || x.n);
 for (const x of cfg.party.stages) { const n = document.createElement('span'); n.innerHTML = `<s data-art="ladder-locked"></s><i data-art="${prizeArt(x)}"></i><em>${prizeCount(x)}</em><b>${x.combo}</b>`; $('ladder').append(n); }
 $('ladder').append(document.createElement('u')); $('ladder').lastChild.dataset.art = 'ladder-fill';
+{ const box = document.createElement('div'); box.className = 'mp-guards'; box.id = 'guards'; for (let i = 0; i < cfg.party.guards; i++) { const n = document.createElement('i'); n.dataset.art = 'item-auto'; box.append(n); } $('ladder').append(box); }
+let savedShown = 0;
+function guardsView() {
+  [...$('guards').children].forEach((n, i) => { const on = i < round.guards; if (n.classList.contains('is-on') !== on) { n.classList.toggle('is-on', on); n.classList.toggle('is-spent', !on); } });
+  if (round.saved > savedShown) { const el = document.createElement('span'); el.className = 'mp-pop is-guard'; el.textContent = t('party.saved'); $('pops').append(el); setTimeout(() => el.remove(), 900); audio.play('badge', { gain: 0.6 }); } savedShown = round.saved;
+}
 function climb() {
+  guardsView();
   const list = cfg.party.stages, at = list.findIndex(x => round.best < x.combo), from = list.findLastIndex(x => round.combo >= x.combo), low = from < 0 ? 0 : list[from].combo, top = list[from + 1];
   const way = from + 1 + (top ? (round.combo - low) / (top.combo - low) : 0);
   // The light runs along the rail as far as the combo has come: from its left end to the first ring, then ring to ring.
-  $('ladder').lastChild.style.setProperty('--run', (way <= 1 ? way * 7.5 : 7.5 + (way - 1) * 17.07).toFixed(2) + '%');
+  $('ladder').querySelector('u').style.setProperty('--run', (way <= 1 ? way * 7.5 : 7.5 + (way - 1) * 17.07).toFixed(2) + '%');
   [...$('ladder').querySelectorAll('span')].forEach((n, i) => { const now = at < 0 || i < at ? 'done' : i === at ? 'next' : ''; if (n.className !== now) { n.className = now; n.firstChild.dataset.art = 'ladder-' + (now || 'locked'); } });
 }
 const prizeText = x => x.draws ? t('party.draws', { n: x.draws }) : `${t('badge.' + x.badge)} ×${x.n}`;

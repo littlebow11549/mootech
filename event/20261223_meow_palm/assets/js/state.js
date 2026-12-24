@@ -9,8 +9,8 @@ export function challenge(cfg) {
 // The rules of the party stage, made from the normal ones. The music has a fixed length, so no skill stops the clock.
 export function party(cfg) {
   const p = cfg.party;
-  return { ...cfg, dots: p.dots, auto: p.auto, round: { ...cfg.round, seconds: p.seconds }, strike: { ...cfg.strike, cooldown: p.cooldown }, phases: p.phases, bonus: { ...cfg.bonus, over: Infinity },
-    skills: cfg.skills.map(k => k.basic ? k : { ...k, clock: 'run' }), items: { ...cfg.items, ...p.itemTimes, list: [...cfg.items.list.map(i => p.boost[i.id] ? Object.assign(Object.create(i), { points: 0, combo: p.boost[i.id] }) : i), ...p.extraItems] } };
+  return { ...cfg, dots: p.dots, auto: p.auto, dancers: p.dancers, guards: p.guards, round: { ...cfg.round, seconds: p.seconds }, strike: { ...cfg.strike, cooldown: p.cooldown }, phases: p.phases, bonus: { ...cfg.bonus, over: Infinity },
+    skills: cfg.skills.map(k => k.basic ? k : { ...k, clock: 'run' }), items: { ...cfg.items, ...p.itemTimes, list: [...cfg.items.list.map(i => p.boost[i.id] ? Object.assign(Object.create(i), { points: 0, combo: p.boost[i.id] }) : i), ...p.extraItems].filter(i => !(p.dancers && p.dancers.ready && i.penalty)) } };
 }
 // The prize stages a best combo has reached.
 export const reached = (cfg, combo) => cfg.party.stages.filter(x => combo >= x.combo);
@@ -189,7 +189,7 @@ const viewer = v => typeof v === 'number' ? { x: 0, z: 0, yaw: v } : v;
 
 // area: null for a stage that only turns, or { crates, gear } for one that can be walked: how far from the centre a crate may stand, and what it keeps clear of.
 export function createRound(cfg, rng = Math.random, area = null) {
-  const r = { t: 0, score: 0, mp: 0, combo: 0, best: 0, freeze: 0, over: false, bonus: 0, extra: 0, bonuses: 0, counts: { wood: 0, gold: 0, rat: 0 }, targets: [], auto: 0 };
+  const r = { t: 0, score: 0, mp: 0, combo: 0, best: 0, freeze: 0, over: false, bonus: 0, extra: 0, bonuses: 0, counts: { wood: 0, gold: 0, rat: 0 }, targets: [], auto: 0, guards: 0, saved: 0 };
   // r.t runs for everything on the stage; r.extra is the part of it the round clock did not count.
   const played = () => r.t - r.extra; let due = false;
   let nextAuto = 0, nextId = 1, nextSpawn = cfg.spawn.first, cast = null; const tier = list => list.reduce((v, [from, x]) => r.combo >= from ? x : v, 0), again = {};
@@ -220,8 +220,8 @@ export function createRound(cfg, rng = Math.random, area = null) {
   // The prize stage this hit reached for the first time in the round.
   let paid = 0;
   const newStage = () => { let last = null; for (const list = cfg.dots ? cfg.party.stages : []; paid < list.length && r.best >= list[paid].combo; paid++) last = list[paid]; return last; };
-  // A slip ends the combo; among the dots it only falls back to the last step passed, and not at all while they are struck by themselves.
-  const slip = () => { if (!cfg.dots) r.combo = 0; else if (!r.auto) { r.combo = cfg.dots.steps.findLast(n => n < r.combo) || 0; } };
+  // A slip ends the combo; among the dots a guard is spent instead, and without one it falls back to the last step passed. Nothing is lost while they are struck by themselves.
+  const slip = () => { if (!cfg.dots) r.combo = 0; else if (r.auto || !r.combo) return; else if (r.guards) { r.guards -= 1; r.saved += 1; } else { r.combo = cfg.dots.steps.findLast(n => n < r.combo) || 0; } };
   // Dots hang in front of the player wherever that is, none over another.
   let hung = 0;
   function spawnDot(phase, at) {
@@ -269,6 +269,17 @@ export function createRound(cfg, rng = Math.random, area = null) {
     }
     return null;
   }
+  // Dancers stand on the floor in front of the player, apart from each other; dots may hang before or behind them.
+  let nextDancer = 1.2; const troupe = cfg.dancers && cfg.dancers.ready ? Object.fromEntries(cfg.dancers.kinds.map(i => [i.id, i])) : null, onFloor = () => r.targets.filter(x => x.dancer);
+  function spawnDancer(at) {
+    const d = cfg.dancers, side = area && edges(area.crates), id = rng() < d.ladies ? 'lady' : 'rat', item = troupe[id], here = onFloor();
+    for (let i = 0; i < 16; i++) {
+      const yaw = at.yaw + (rng() * 2 - 1) * d.within, dist = d.r[0] + rng() * (d.r[1] - d.r[0]), x = at.x + Math.sin(yaw * RAD) * dist, z = at.z - Math.cos(yaw * RAD) * dist;
+      if (area && (Math.abs(x) > side.x || z < -side.north || z > side.south || inGear(area, x, z, cfg.walk.gearGap)) || here.some(t => Math.hypot(t.x - x, t.z - z) < d.apart)) continue;
+      const target = { id: nextId++, kind: id, item, dancer: true, rider: false, band: rowAt(dist), x, z, yaw: wrap(yaw), born: r.t, dies: r.t + d.life[0] + rng() * (d.life[1] - d.life[0]), claimed: false }; r.targets.push(target); return target;
+    }
+    return null;
+  }
   function spawnItem(at) {
     const list = kit.filter(i => (used[i.id] || 0) < i.perRound); if (!list.length) return null;
     let n = rng() * list.reduce((v, i) => v + i.weight, 0); const item = list.find(i => (n -= i.weight) < 0) || list.at(-1);
@@ -278,7 +289,7 @@ export function createRound(cfg, rng = Math.random, area = null) {
   }
   function take(target) {
     const { id, mp = 0, seconds = 0, penalty, auto = 0, combo: more = 0 } = target.item, safe = penalty && r.auto > 0, points = safe ? 0 : target.item.points || 0, before = r.score, mpBefore = r.mp;
-    r.targets.splice(r.targets.indexOf(target), 1); r.counts[id] = (r.counts[id] || 0) + 1; if (penalty) slip(); if (more) { r.combo += more; r.best = Math.max(r.best, r.combo); } if (auto) { r.auto = Math.max(r.auto, auto); nextAuto = r.t; }
+    r.targets.splice(r.targets.indexOf(target), 1); r.counts[id] = (r.counts[id] || 0) + 1; if (penalty) slip(); if (more) { r.combo += more; r.best = Math.max(r.best, r.combo); } if (auto) { r.auto = Math.max(r.auto, auto); nextAuto = r.t; r.guards = Math.min(cfg.guards || 0, r.guards + 1); }
     r.score = Math.max(cfg.round.minScore, r.score + points); r.mp = Math.min(cfg.mp.max, r.mp + mp); r.extra += seconds;
     return { type: 'hit', target, kind: id, item: target.item, points, seconds, auto, safe, more, stage: more ? newStage() : null, delta: r.score - before, mpDelta: r.mp - mpBefore };
   }
@@ -382,7 +393,8 @@ export function createRound(cfg, rng = Math.random, area = null) {
       const phase = r.bonus ? cfg.bonus.phase : cfg.phases.find(p => played() < p.until);
       if (r.t >= nextSpawn) { nextSpawn = r.t + (area && crates() < cfg.spawn.few ? cfg.spawn.refill : phase.every); if (crates() < phase.max) { const target = spawn(phase, viewer(view)); if (target) events.push({ type: 'spawn', target }); } }
       // None during bonus time, and one that found no room tries again a second later.
-      if (r.t >= nextItem) { const target = r.bonus || r.targets.some(x => x.item) ? null : spawnItem(viewer(view)); nextItem = r.t + (target ? between(cfg.items.every) : 1); if (target && !target.passed) events.push({ type: 'spawn', target }); }
+      if (r.t >= nextItem) { const target = r.bonus || r.targets.some(x => x.item && !x.dancer) ? null : spawnItem(viewer(view)); nextItem = r.t + (target ? between(cfg.items.every) : 1); if (target && !target.passed) events.push({ type: 'spawn', target }); }
+      if (troupe && r.t >= nextDancer) { nextDancer = r.t + cfg.dancers.every; const most = (cfg.dancers.crowd.find(c => played() < c[0]) || cfg.dancers.crowd.at(-1))[1], target = onFloor().length < most ? spawnDancer(viewer(view)) : null; if (target) events.push({ type: 'spawn', target }); }
       return events;
     }
   });

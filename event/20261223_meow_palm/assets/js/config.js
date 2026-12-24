@@ -27,6 +27,11 @@ export const CONFIG = {
       { until: 14.22, every: 0.2222, max: 12, life: 3.4, bands: ['mid'], gold: 0, rider: 0 }, { until: 28.44, every: 0.1777, max: 16, life: 3.2, bands: ['mid'], gold: 0, rider: 0 },
       { until: 63.98, every: 0.1111, max: 24, life: 3, bands: ['mid'], gold: 0, rider: 0 }, { until: 90, every: 0.1111, max: 24, life: 2.6, bands: ['mid'], gold: 0, rider: 0 }
     ],
+    // Mice and cats dancing between the dots, more of them the longer it goes. They cost what they cost elsewhere: points and the combo.
+    // crowd: how many at once until each second; ladies: share of cats; r: metres from the player; within: degrees off the view; apart: metres; slide: metres to each side.
+    dancers: { glb: { rat: 'assets/3d/models/meow_palm_3D043_dancer-rat.glb', lady: 'assets/3d/models/meow_palm_3D044_dancer-lady.glb' }, crowd: [[8, 1], [18, 2], [28.44, 3], [46, 4], [63.98, 5], [76, 6], [90, 7]], ladies: 0.42, every: 0.8, r: [3.7, 7], within: 36, apart: 1.05, life: [6, 9], slide: 0.24, bpm: 135.04 },
+    // The combo guard: each one struck is kept, up to this many, and one is spent instead of the combo at a slip.
+    guards: 3,
     // The item that gives points elsewhere adds this much to the combo.
     boost: { score: 10 },
     itemTimes: { first: [4, 6], every: [2.5, 4.5] }, auto: { rate: 9 },
