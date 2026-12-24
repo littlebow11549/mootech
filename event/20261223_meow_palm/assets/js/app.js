@@ -410,14 +410,14 @@ function sheet() {
 }
 // The prizes of the party on one rail: the light runs with the combo, a stage passed stays lit, the next one stands out.
 const prizeArt = x => x.badge ? 'badge-' + x.badge : 'prize-closed', prizeCount = x => '×' + (x.draws || x.n);
-for (const x of cfg.party.stages) { const n = document.createElement('span'); n.innerHTML = `<s></s><i data-art="${prizeArt(x)}"></i><em>${prizeCount(x)}</em><b>${x.combo}</b>`; $('ladder').append(n); }
-for (const _ of cfg.party.stages) $('ladder').append(document.createElement('u'));
+for (const x of cfg.party.stages) { const n = document.createElement('span'); n.innerHTML = `<s data-art="ladder-locked"></s><i data-art="${prizeArt(x)}"></i><em>${prizeCount(x)}</em><b>${x.combo}</b>`; $('ladder').append(n); }
+$('ladder').append(document.createElement('u')); $('ladder').lastChild.dataset.art = 'ladder-fill';
 function climb() {
   const list = cfg.party.stages, at = list.findIndex(x => round.best < x.combo), from = list.findLastIndex(x => round.combo >= x.combo), low = from < 0 ? 0 : list[from].combo, top = list[from + 1];
-  // Each piece of the rail stays covered until the combo has run through it.
   const way = from + 1 + (top ? (round.combo - low) / (top.combo - low) : 0);
-  [...$('ladder').querySelectorAll('u')].forEach((u, i) => { u.style.transform = `scaleX(${Math.min(1, Math.max(0, i + 1 - way)).toFixed(3)})`; });
-  [...$('ladder').querySelectorAll('span')].forEach((n, i) => { const now = at < 0 || i < at ? 'done' : i === at ? 'next' : ''; if (n.className !== now) { n.className = now; n.firstChild.dataset.art = now ? 'ladder-' + now : ''; } });
+  // The light runs along the rail as far as the combo has come: from its left end to the first ring, then ring to ring.
+  $('ladder').lastChild.style.setProperty('--run', (way <= 1 ? way * 7.5 : 7.5 + (way - 1) * 17.07).toFixed(2) + '%');
+  [...$('ladder').querySelectorAll('span')].forEach((n, i) => { const now = at < 0 || i < at ? 'done' : i === at ? 'next' : ''; if (n.className !== now) { n.className = now; n.firstChild.dataset.art = 'ladder-' + (now || 'locked'); } });
 }
 const prizeText = x => x.draws ? t('party.draws', { n: x.draws }) : `${t('badge.' + x.badge)} ×${x.n}`;
 function finish() {

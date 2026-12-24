@@ -647,18 +647,16 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .mp-party[hidden], .mp-modes [hidden], .mp-ladder[hidden] { display: none; }
 /* In the round: the prizes as a ladder of combo stages. */
 .mp-modebadge { position: absolute; z-index: 2; left: 50%; top: calc(var(--bar, 68px) + 4px + env(safe-area-inset-top, 0px)); translate: -50% 0; width: 160px; height: 60px; padding: 0 12px 1px 64px; box-sizing: border-box; display: grid; place-items: center; font: italic 900 27px/1 var(--ev-font-display); color: #ffe98a; text-shadow: 0 2px 0 #5a0700, 0 0 6px #5a0700; pointer-events: none; } .mp-modebadge[hidden] { display: none; }
-.mp-ladder { position: absolute; z-index: 2; left: 50%; translate: -50% 0; top: calc(var(--bar, 68px) - 3px + env(safe-area-inset-top, 0px)); width: min(100%, 440px); aspect-ratio: 1754 / 272; pointer-events: none; container-type: inline-size; }
-.mp-ladder > span, .mp-ladder > u { position: absolute; } .mp-ladder > span { top: 39%; }
-.mp-ladder > span:nth-of-type(1) { left: 13.4%; } .mp-ladder > span:nth-of-type(2) { left: 30.05%; } .mp-ladder > span:nth-of-type(3) { left: 44.6%; } .mp-ladder > span:nth-of-type(4) { left: 59.1%; } .mp-ladder > span:nth-of-type(5) { left: 73.4%; } .mp-ladder > span:nth-of-type(6) { left: 87.6%; }
-/* Covers over the lit pieces of the rail, one before each ring. */
-.mp-ladder > u { top: 38.5%; height: 12.5%; background: #04101ce0; transform-origin: right; transition: transform .12s linear; }
-.mp-ladder > u:nth-of-type(1) { left: 4.2%; width: 4%; } .mp-ladder > u:nth-of-type(2) { left: 19%; width: 5.7%; } .mp-ladder > u:nth-of-type(3) { left: 35.6%; width: 3.8%; } .mp-ladder > u:nth-of-type(4) { left: 50%; width: 3.9%; } .mp-ladder > u:nth-of-type(5) { left: 64.4%; width: 3.8%; } .mp-ladder > u:nth-of-type(6) { left: 78.8%; width: 3.8%; }
-.mp-ladder s { position: absolute; width: 14.4cqw; height: 14.4cqw; margin: -7.2cqw; } .mp-ladder i { position: absolute; width: 8.6cqw; height: 8.6cqw; margin: -4.3cqw; filter: grayscale(.8) brightness(.5); }
-.mp-ladder b { position: absolute; top: 5.9cqw; translate: -50% 0; font: italic 900 3.2cqw/1.2 var(--ev-font-display); color: #b9c6ee; text-shadow: 0 1px 2px #000, 0 0 2px #000; font-variant-numeric: tabular-nums; }
+.mp-ladder { position: absolute; z-index: 2; left: 50%; translate: -50% 0; top: calc(var(--bar, 68px) - 1px + env(safe-area-inset-top, 0px)); width: min(100%, 440px); aspect-ratio: 1280 / 220; pointer-events: none; container-type: inline-size; }
+.mp-ladder > span { position: absolute; z-index: 1; top: 35.5%; } .mp-ladder > span:nth-of-type(1) { left: 10.1%; } .mp-ladder > span:nth-of-type(2) { left: 26.05%; } .mp-ladder > span:nth-of-type(3) { left: 42%; } .mp-ladder > span:nth-of-type(4) { left: 58%; } .mp-ladder > span:nth-of-type(5) { left: 73.9%; } .mp-ladder > span:nth-of-type(6) { left: 89.9%; }
+/* The light of the rail, shown up to --run. */
+.mp-ladder > u { position: absolute; left: 3.1%; width: 93.75%; top: 26.6%; height: 18.2%; clip-path: inset(0 calc(100% - var(--run, 0%)) 0 0); transition: clip-path .15s linear; }
+.mp-ladder s { position: absolute; width: 11.6cqw; height: 11.6cqw; margin: -5.8cqw; } .mp-ladder i { position: absolute; width: 8.8cqw; height: 8.8cqw; margin: -4.4cqw; filter: grayscale(.75) brightness(.55); }
+.mp-ladder b { position: absolute; top: 6.3cqw; translate: -50% 0; font: italic 900 3.4cqw/1.2 var(--ev-font-display); color: #b9c6ee; text-shadow: 0 1px 2px #000, 0 0 2px #000; font-variant-numeric: tabular-nums; }
 .mp-ladder em { display: none; }
 .mp-ladder .done i { filter: none; } .mp-ladder .done b { color: var(--ev-color-gold); }
-.mp-ladder .next { z-index: 1; } .mp-ladder .next s { width: 18cqw; height: 18cqw; margin: -9cqw; } .mp-ladder .next i { width: 11cqw; height: 11cqw; margin: -5.5cqw; filter: none; animation: mp-next .43165s ease-in-out infinite alternate; }
-.mp-ladder .next b { color: #fff; font-size: 4.4cqw; top: 5.2cqw; }
+.mp-ladder .next { z-index: 2; } .mp-ladder .next s { width: 14.6cqw; height: 14.6cqw; margin: -7.3cqw; } .mp-ladder .next i { width: 11.4cqw; height: 11.4cqw; margin: -5.7cqw; filter: none; animation: mp-next .43165s ease-in-out infinite alternate; }
+.mp-ladder .next b { color: #fff; font-size: 4.4cqw; top: 6.6cqw; }
 .mp-ladder .next em { display: block; position: absolute; left: 1.6cqw; top: .9cqw; font: italic 900 4.3cqw/1 var(--ev-font-display); color: #fff; -webkit-text-stroke: 4px #7a1200; paint-order: stroke fill; }
 @keyframes mp-next { to { translate: 0 -2px; filter: brightness(1.18); } }
 #hud.is-party[data-court] .mp-bonus { top: calc(var(--bar, 68px) + 76px + env(safe-area-inset-top, 0px)); }

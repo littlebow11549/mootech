@@ -219,6 +219,8 @@ export const CONFIG = {
     'party-ticket': { group: 'party', fit: 'contain', box: [160, 86], file: 'assets/images/ui/meow_palm_IMG123_party-ticket.webp' },
     'party-ticket-own': { group: 'party', fit: 'contain', box: [160, 86], file: 'assets/images/ui/meow_palm_IMG124_party-ticket-own.webp' },
     'ladder-rail': { group: 'party', fit: 'contain', box: [390, 60], file: 'assets/images/ui/meow_palm_IMG125_ladder-rail.webp' },
+    'ladder-fill': { group: 'party', fit: '100% 100%', box: [366, 12], file: 'assets/images/ui/meow_palm_IMG133_ladder-fill.webp' },
+    'ladder-locked': { group: 'party', fit: 'contain', box: [52, 52], file: 'assets/images/ui/meow_palm_IMG132_ladder-locked.webp' },
     'ladder-next': { group: 'party', fit: 'contain', box: [60, 60], file: 'assets/images/ui/meow_palm_IMG126_ladder-next.webp' },
     'ladder-done': { group: 'party', fit: 'contain', box: [52, 52], file: 'assets/images/ui/meow_palm_IMG127_ladder-done.webp' },
     'credit-ticket': { group: 'vault', fit: 'contain', box: [380, 196], file: 'assets/images/ui/meow_palm_IMG107_credit-ticket.webp' },
