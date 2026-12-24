@@ -122,4 +122,6 @@
   });
   document.addEventListener("visibilitychange",tick);
   setInterval(tick,250);update("off");
+  // The update is required on entry; the power button reopens it if the panel was closed without updating.
+  setPanel(true);
 })();
