@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Connection | Power switch prototype</title>
 <meta name="description" content="A clean cyan power switch interaction, with a connection timer and required-update dialog. Visual prototype only.">
-<link rel="stylesheet" href="styles.css?v=20261224hd">
+<link rel="stylesheet" href="styles.css?v=20261224fail">
 </head>
 <body>
 <main class="device" id="device" data-state="off" aria-label="Connection switch prototype">
@@ -14,6 +14,7 @@
   <img class="boot-poster" src="assets/cms_system_IMG1705_psw-idle-frame.webp" alt="" aria-hidden="true">
   <video class="boot-video" id="offVideo" src="assets/videos/cms_system_VID016_psw-power-off.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   <video class="boot-video" id="bootVideo" src="assets/videos/cms_system_VID015_psw-power-on.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <video class="boot-video" id="failVideo" src="assets/videos/cms_system_VID018_psw-connect-failed.mp4" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
   <div class="readout">
     <div class="status" id="status" role="status">Disconnected</div>
     <div class="timer" id="timer" aria-label="Connection duration">00:00:00</div>
@@ -21,6 +22,7 @@
   <button class="power" id="power" aria-label="Connect (simulation)" aria-pressed="false" type="button">
     <span class="visually-hidden">Power switch</span>
   </button>
+  <div class="action-dock"><button class="details-button fail-toggle" id="failToggle" type="button" aria-pressed="false">Test connection failure: Off</button></div>
   <div class="update-scrim" id="updateScrim" hidden></div>
   <section class="information update-panel" id="information" role="dialog" aria-modal="true" aria-labelledby="information-title" aria-describedby="update-message" hidden>
     <button id="close" type="button" class="close update-close" aria-label="Close update message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/></svg></button>
@@ -34,7 +36,7 @@
     </div>
   </section>
 </main>
-<script src="app.js?v=20261224hd" defer></script>
-<script src="sfx.js?v=20261224hd" defer></script>
+<script src="app.js?v=20261224fail" defer></script>
+<script src="sfx.js?v=20261224fail" defer></script>
 </body>
 </html>

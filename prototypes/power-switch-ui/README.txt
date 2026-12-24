@@ -13,3 +13,4 @@ source/images/cms_system_IMG1701_power-switch-plate.png 為最早的乾淨亮燈
 - 亮燈靜態圖 IMG1706（＝開啟動畫末格）作為減少動態偏好時的替代。
 - 強制更新：第一次按電源先彈出 Update Required（彈出音 SFX042＝9176.wav），按 Update Now 跑進度（loading 循環音 SFX046，100% 淡出），完成後再按電源才播開啟動畫。按鍵本身不另出聲。
 - 計時數字顯示在狀態文字下方。
+- 連線失敗（測試用）：下方「Test connection failure」按鈕切到 On 後，再按電源會先播開啟動畫，接著播失敗動畫（VID018，原片 0～2.3 秒、1.5 倍速，已對齊開啟動畫的位置與明暗；音效 SFX054 為原片同段聲音），約 3.5 秒轉紅並顯示 Connection failed，停在紅燈。紅燈時再按電源會重新連線；按鈕切回 Off 就會連上。原片在 source/videos/VID019。

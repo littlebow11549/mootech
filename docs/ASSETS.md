@@ -1446,6 +1446,7 @@
 | IMG1701 | 青藍電源開關原型頁底圖原稿 PNG（可提供即夢使用）。（source） | [prototypes/power-switch-ui/source/images/cms_system_IMG1701_power-switch-plate.png](../prototypes/power-switch-ui/source/images/cms_system_IMG1701_power-switch-plate.png) | 941×1672；不透明 | 標準前綴編號 |
 | IMG1705 | 青藍電源開關原型：待機全暗畫面（開啟動畫第一格，1080×1912）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1705_psw-idle-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1705_psw-idle-frame.webp) | 1080×1912；不透明 | 標準前綴編號 |
 | IMG1706 | 青藍電源開關原型：亮燈畫面（開啟動畫末格，減少動態時替代，1080×1912）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1706_psw-lit-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1706_psw-lit-frame.webp) | 1080×1912；不透明 | 標準前綴編號 |
+| IMG1707 | 青藍電源開關原型：連線失敗停格（失敗動畫末格）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1707_psw-failed-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1707_psw-failed-frame.webp) | 1080×1912；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 
@@ -1489,6 +1490,7 @@
 | SFX047 | loading 音原檔（使用者 2026-12-24 上傳 counting-518133.mp3）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX047_psw-loading-source.mp3](../prototypes/power-switch-ui/source/sounds/cms_system_SFX047_psw-loading-source.mp3) | mp3；2.56 秒； | 標準前綴編號 |
 | SFX052 | 青藍電源開關原型：開啟音（即夢原片 1.6 秒起同段聲音、1.5 倍速保持音高）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX052_psw-power-on.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX052_psw-power-on.mp3) | mp3；2.351 秒； | 標準前綴編號 |
 | SFX053 | 青藍電源開關原型：關閉音（即夢原片 0～1.6 秒同段聲音、1.5 倍速，前接 0.25 秒待機嗡聲）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX053_psw-power-off.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX053_psw-power-off.mp3) | mp3；1.358 秒； | 標準前綴編號 |
+| SFX054 | 青藍電源開關原型：連線失敗音（即夢原片同段聲音、1.5 倍速保持音高，尾音淡出）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX054_psw-connect-failed.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX054_psw-connect-failed.mp3) | mp3；3.422 秒； | 標準前綴編號 |
 
 ## 視覺特效
 
@@ -1519,6 +1521,8 @@
 | VID015 | 青藍電源開關原型：開啟動畫（即夢高解析原片 1.6～5.05 秒、1.5 倍速、1080×1912、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID015_psw-power-on.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID015_psw-power-on.mp4) | 1080×1912；2.25 秒； | 標準前綴編號 |
 | VID016 | 青藍電源開關原型：關閉動畫（亮燈約 0.27 秒溶接＋高解析原片 0～1.6 秒、1.5 倍速、1080×1912、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID016_psw-power-off.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID016_psw-power-off.mp4) | 1080×1912；1.35 秒； | 標準前綴編號 |
 | VID017 | 開關動畫即夢高解析原片：待機暗態→開啟亮態（使用者 2026-12-24 上傳，2160×3824、含聲音）（source） | [prototypes/power-switch-ui/source/videos/cms_system_VID017_psw-jimeng-standby-to-on-source.mp4](../prototypes/power-switch-ui/source/videos/cms_system_VID017_psw-jimeng-standby-to-on-source.mp4) | 2160×3824；5.056 秒； | 標準前綴編號 |
+| VID018 | 青藍電源開關原型：連線失敗動畫（即夢原片 0～2.3 秒、1.5 倍速，已對齊開啟動畫的位置與明暗，1080×1912、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID018_psw-connect-failed.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID018_psw-connect-failed.mp4) | 1080×1912；1.533 秒； | 標準前綴編號 |
+| VID019 | 連線失敗動畫即夢原片（使用者 2026-12-24 上傳，2160×3838、含聲音）（source） | [prototypes/power-switch-ui/source/videos/cms_system_VID019_psw-jimeng-connect-failed-source.mp4](../prototypes/power-switch-ui/source/videos/cms_system_VID019_psw-jimeng-connect-failed-source.mp4) | 2160×3838；5.056 秒； | 標準前綴編號 |
 
 ## 字型
 

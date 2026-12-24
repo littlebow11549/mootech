@@ -9,6 +9,7 @@
 .readout{position:absolute;top:14.55%;left:6%;right:6%;text-align:center;pointer-events:none;text-shadow:0 2px 12px #06131c}
 .status{font-size:clamp(14px,3.7cqw,22px);font-weight:450;letter-spacing:.018em;color:#b8c6ca;line-height:1.2;margin-bottom:2.5cqw;transition:color .25s}
 [data-state="on"] .status,[data-state="connecting"] .status{color:var(--cyan)}
+[data-state="failed"] .status{color:#ff7a5c}
 .timer{font-size:clamp(38px,10.4cqw,66px);font-variant-numeric:tabular-nums;font-weight:400;line-height:1.1;letter-spacing:.015em;color:#effdff}
 .power{position:absolute;top:30.5%;left:21%;width:58%;aspect-ratio:1;border-radius:50%;border:0;background:transparent;cursor:pointer;touch-action:manipulation;outline-offset:4px;-webkit-tap-highlight-color:transparent}
 .power:active{background:radial-gradient(circle,#09364add,transparent 64%);box-shadow:inset 0 0 36px #00101588}
@@ -17,6 +18,8 @@
 .action-dock{position:absolute;left:7%;right:7%;bottom:3%;display:flex;flex-direction:column;align-items:center;gap:14px}
 .details-button{background:#0b161cdd;border:1px solid #4a9da1;color:#aaf3f2;border-radius:999px;padding:10px 20px;min-height:44px;font:inherit;font-size:14px;letter-spacing:.01em;cursor:pointer}
 .details-button:hover{background:#13333c}
+.fail-toggle[aria-pressed="true"]{background:#2a120ddd;border-color:#ff7a5c;color:#ffc2b2}
+.fail-toggle[aria-pressed="true"]:hover{background:#3b1a13}
 .prototype-note{color:#a0b0b5;font-size:10px;text-align:center;letter-spacing:.01em}
 .information{position:absolute;bottom:7.2%;left:8.7%;right:8.7%;padding:4.1cqw 4cqw 3.7cqw;background:linear-gradient(135deg,rgba(24,43,51,.98),rgba(4,16,24,.98) 55%,rgba(10,32,39,.98));border:1px solid #318b92;border-radius:5.5cqw;box-shadow:0 1px 0 #a6e6e54d inset,0 14px 28px #000a;backdrop-filter:blur(10px);animation:rise .28s cubic-bezier(.2,.8,.2,1);z-index:4}
 @keyframes rise{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -97,5 +100,8 @@
 .boot-poster,.boot-video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
 .boot-video{opacity:0}
 .boot-video.is-shown{opacity:1}
+#failVideo{transition:opacity .3s ease}#failVideo.is-shown{transition:none}
+.device[data-state="failed"] .plate:not(.off-light){background-image:url("assets/cms_system_IMG1707_psw-failed-frame.webp")}
+.device[data-state="failed"] .boot-poster,.device[data-state="failed"] .off-light{opacity:0;transition:none}
 .device.is-lit-under .boot-poster,.device.is-lit-under .off-light{opacity:0;transition:none;animation:none}
 @media(prefers-reduced-motion:reduce){.boot-video{display:none}.boot-poster{transition:opacity .4s ease}.device[data-state="on"] .boot-poster{opacity:0}}
