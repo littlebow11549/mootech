@@ -1,0 +1,1 @@
+PASS: 12 assertions; acquisition; left-first spend; replenish; simultaneous gain/spend; reset.

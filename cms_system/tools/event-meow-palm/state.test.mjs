@@ -373,6 +373,10 @@ test('party: each auto item stores one combo guard, three at most; a slip spends
   const r = createRound(bare, seeded(1)); for (let i = 1; i <= 4; i++) thing(r, i, 'auto'); assert.equal(r.guards, 3); while (r.auto > 0) r.tick(0.25); r.combo = 130; r.targets.length = 0;
   for (const left of [2, 1, 0]) { r.miss(); assert.deepEqual([r.combo, r.guards], [130, left]); } assert.equal(r.saved, 3); r.miss(); assert.equal(r.combo, 100); const z = createRound(bare, seeded(1)); z.guards = 1; z.miss(); assert.equal(z.guards, 1);
 });
+test('party: the guard slots empty from the left, refill the leftmost gap and start each round empty', async () => {
+  const { createGuardDisplay } = await import('../../event/20261223_meow_palm/assets/js/guard-display.js'), g = createGuardDisplay(3), as = l => l.map(Number).join('');
+  assert.equal(as(g.sync(3, 0)), '111'); assert.equal(as(g.sync(2, 1)), '011'); assert.equal(as(g.sync(1, 2)), '001'); assert.equal(as(g.sync(2, 2)), '101'); assert.equal(as(g.sync(2, 3)), '101'); g.reset(); assert.equal(as(g.sync(0, 0)), '000');
+});
 test('party: the crowd grows to the end, stands apart in front of the player, and one struck costs points and combo; skills leave it alone', () => {
   const d = live.party.dancers, kinds = ['rat', 'lady'].map(id => [...live.items.list, ...live.party.extraItems].find(i => i.id === id)), rule = { ...fest, items: null, dancers: { ...d, ready: true, kinds } }, r = createRound(rule, seeded(3)), at = { x: 0, z: 0, yaw: 0 }, most = []; let start = 0;
   assert.ok(d.crowd.every((c, i) => !i || (c[0] > d.crowd[i - 1][0] && c[1] > d.crowd[i - 1][1])));
