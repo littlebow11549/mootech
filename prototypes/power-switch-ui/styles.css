@@ -1,7 +1,7 @@
 :root{color-scheme:dark;font-family:Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff;background:#020405;--cyan:#27d9dd;}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#111c22 0,#05080a 48%,#020405 80%)}
 .device{position:relative;width:min(100vw,calc(100dvh * 941 / 1672),520px);aspect-ratio:941/1672;isolation:isolate;container-type:inline-size;overflow:hidden}
-.plate{position:absolute;inset:0;background:url("assets/cms_system_IMG1700_power-switch-plate.webp") center center/100% 100% no-repeat;pointer-events:none}
+.plate{position:absolute;inset:0;background:url("assets/cms_system_IMG1704_psw-lit-frame.webp") center center/100% 100% no-repeat;pointer-events:none}
 .off-light{filter:grayscale(.95) brightness(.48);mask-image:radial-gradient(ellipse 42% 24% at 50% 47.3%,#000 83%,transparent 100%);opacity:1;transition:opacity .55s ease}
 .device[data-state="on"] .off-light{opacity:0}
 .device[data-state="connecting"] .off-light{animation:charge .75s ease-out forwards}

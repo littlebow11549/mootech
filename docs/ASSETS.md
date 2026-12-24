@@ -1443,9 +1443,9 @@
 | IMG1684 | A12 體育頁首 原稿（source） | [v4/source/images/headers/cms_v7_IMG1684_header-sport.png](../v4/source/images/headers/cms_v7_IMG1684_header-sport.png) | 1600×640；不透明 | 標準前綴編號 |
 | IMG1694 | A12 體育頁首 1200 px 交付圖（runtime） | [v4/site/assets/images/headers/cms_v7_IMG1694_header-sport-1200.webp](../v4/site/assets/images/headers/cms_v7_IMG1694_header-sport-1200.webp) | 1200×480；不透明 | 標準前綴編號 |
 | IMG1696 | 喵來神掌模式介面需求單：門票、獎項階梯、挑戰標章的目前排版（reference） | [docs/art-requests/previews/meow-palm-modes-now.jpg](../docs/art-requests/previews/meow-palm-modes-now.jpg) | 1800×877；不透明 | 相容路徑：需求單 docs/art-requests/meow-palm-modes.md 連結此圖。 |
-| IMG1700 | 青藍電源開關原型頁底圖：941×1672 壓縮交付（prototypes/power-switch-ui）。（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1700_power-switch-plate.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1700_power-switch-plate.webp) | 941×1672；不透明 | 標準前綴編號 |
 | IMG1701 | 青藍電源開關原型頁底圖原稿 PNG（可提供即夢使用）。（source） | [prototypes/power-switch-ui/source/images/cms_system_IMG1701_power-switch-plate.png](../prototypes/power-switch-ui/source/images/cms_system_IMG1701_power-switch-plate.png) | 941×1672；不透明 | 標準前綴編號 |
-| IMG1702 | 青藍電源開關原型：未開啟待機畫面（開啟動畫第一格，720×1278）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1702_psw-off-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1702_psw-off-frame.webp) | 720×1278；不透明 | 標準前綴編號 |
+| IMG1703 | 青藍電源開關原型：待機全暗畫面（開啟動畫第一格）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1703_psw-idle-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1703_psw-idle-frame.webp) | 480×852；不透明 | 標準前綴編號 |
+| IMG1704 | 青藍電源開關原型：亮燈畫面（開啟動畫末格，減少動態時替代）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1704_psw-lit-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1704_psw-lit-frame.webp) | 480×852；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 
@@ -1484,15 +1484,11 @@
 | SFX024 | 設計驗證證據：docs/audio-audition/seal-online/audio/level_up.mp3（reference） | [docs/audio-audition/seal-online/audio/level_up.mp3](../docs/audio-audition/seal-online/audio/level_up.mp3) | mp3；2.232 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
 | SFX025 | 設計驗證證據：docs/audio-audition/seal-online/audio/levelup.mp3（reference） | [docs/audio-audition/seal-online/audio/levelup.mp3](../docs/audio-audition/seal-online/audio/levelup.mp3) | mp3；4.56 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
 | SFX042 | 青藍電源開關原型：更新視窗彈出音（使用者提供 9176.wav）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX042_psw-dialog-open.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX042_psw-dialog-open.mp3) | mp3；2.638 秒； | 標準前綴編號 |
-| SFX043 | 青藍電源開關原型：開啟時的充能音（使用者提供 11020.wav 取 9.4 秒起 4.2 秒，重擊對準 1.0 秒）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX043_psw-power-charge.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX043_psw-power-charge.mp3) | mp3；4.232 秒； | 標準前綴編號 |
 | SFX044 | 更新視窗彈出音原檔（使用者 2026-12-24 上傳 9176.wav）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX044_psw-dialog-open-source.wav](../prototypes/power-switch-ui/source/sounds/cms_system_SFX044_psw-dialog-open-source.wav) | wav；2.608 秒； | 標準前綴編號 |
-| SFX045 | 充能音原檔（使用者 2026-12-24 上傳，15 秒）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX045_psw-power-charge-source.wav](../prototypes/power-switch-ui/source/sounds/cms_system_SFX045_psw-power-charge-source.wav) | wav；14.966 秒； | 標準前綴編號 |
 | SFX046 | 青藍電源開關原型：更新中 loading 循環音（使用者提供 counting-518133.mp3，取 0.12 秒起 2.3 秒、+20dB）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX046_psw-loading-loop.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX046_psw-loading-loop.mp3) | mp3；2.351 秒； | 標準前綴編號 |
 | SFX047 | loading 音原檔（使用者 2026-12-24 上傳 counting-518133.mp3）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX047_psw-loading-source.mp3](../prototypes/power-switch-ui/source/sounds/cms_system_SFX047_psw-loading-source.mp3) | mp3；2.56 秒； | 標準前綴編號 |
-| SFX048 | 青藍電源開關原型：按鍵聲（使用者提供 ElevenLabs Heavy metal switch clunk，去頭尾靜音）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX048_psw-press-clunk.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX048_psw-press-clunk.mp3) | mp3；0.366 秒； | 標準前綴編號 |
-| SFX049 | 按鍵聲原檔（使用者 2026-12-24 上傳）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX049_psw-press-clunk-source.mp3](../prototypes/power-switch-ui/source/sounds/cms_system_SFX049_psw-press-clunk-source.mp3) | mp3；1.045 秒； | 標準前綴編號 |
-| SFX050 | 青藍電源開關原型：關閉電源音（使用者提供 ElevenLabs Deep mechanical power-down hum）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX050_psw-power-down.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX050_psw-power-down.mp3) | mp3；1.045 秒； | 標準前綴編號 |
-| SFX051 | 關閉電源音原檔（使用者 2026-12-24 上傳）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX051_psw-power-down-source.mp3](../prototypes/power-switch-ui/source/sounds/cms_system_SFX051_psw-power-down-source.mp3) | mp3；1.045 秒； | 標準前綴編號 |
+| SFX052 | 青藍電源開關原型：開啟音（即夢原片 1.6 秒起同段聲音、1.5 倍速保持音高）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX052_psw-power-on.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX052_psw-power-on.mp3) | mp3；2.351 秒； | 標準前綴編號 |
+| SFX053 | 青藍電源開關原型：關閉音（即夢原片 0～1.6 秒同段聲音、1.5 倍速，前接 0.25 秒待機嗡聲）（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX053_psw-power-off.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX053_psw-power-off.mp3) | mp3；1.358 秒； | 標準前綴編號 |
 
 ## 視覺特效
 
@@ -1520,9 +1516,9 @@
 | VID006 | 設計驗證證據：docs/event-refine2/desert-motion.mp4（reference） | [docs/event-refine2/desert-motion.mp4](../docs/event-refine2/desert-motion.mp4) | 390×844；5.96 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
 | VID007 | 設計驗證證據：docs/event-unbox-jewel/card-motion.mp4（reference） | [docs/event-unbox-jewel/card-motion.mp4](../docs/event-unbox-jewel/card-motion.mp4) | 390×844；5.583 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
 | VID008 | 設計驗證證據：docs/event-unbox-jewel/desert-motion.mp4（reference） | [docs/event-unbox-jewel/desert-motion.mp4](../docs/event-unbox-jewel/desert-motion.mp4) | 390×844；5.542 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
-| VID009 | 青藍電源開關原型：開啟動畫（即夢原片 2.0～5.0 秒、1.5 倍速、720 寬、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID009_psw-power-on.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID009_psw-power-on.mp4) | 720×1278；2.017 秒； | 標準前綴編號 |
-| VID010 | 開啟動畫即夢原片（使用者 2026-12-24 上傳，1080×1918、60fps、5 秒）（source） | [prototypes/power-switch-ui/source/videos/cms_system_VID010_psw-power-on-jimeng-source.mp4](../prototypes/power-switch-ui/source/videos/cms_system_VID010_psw-power-on-jimeng-source.mp4) | 1080×1918；5.056 秒； | 標準前綴編號 |
-| VID011 | 青藍電源開關原型：關閉動畫（即夢原片 0～2.0 秒（含 2.0 秒那格）、2 倍速、720 寬、無聲；首格＝開啟動畫末格，末格＝待機暗燈格）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID011_psw-power-off.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID011_psw-power-off.mp4) | 720×1278；1.033 秒； | 標準前綴編號 |
+| VID012 | 青藍電源開關原型：開啟動畫（即夢原片 1.6～5.05 秒、1.5 倍速、480×852、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID012_psw-power-on.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID012_psw-power-on.mp4) | 480×852；2.25 秒； | 標準前綴編號 |
+| VID013 | 青藍電源開關原型：關閉動畫（亮燈 0.25 秒溶接＋原片 0～1.6 秒、1.5 倍速、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID013_psw-power-off.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID013_psw-power-off.mp4) | 480×852；1.333 秒； | 標準前綴編號 |
+| VID014 | 開關動畫即夢原片：待機暗態→開啟亮態（使用者 2026-12-24 上傳，480×852、含聲音）（source） | [prototypes/power-switch-ui/source/videos/cms_system_VID014_psw-jimeng-standby-to-on-source.mp4](../prototypes/power-switch-ui/source/videos/cms_system_VID014_psw-jimeng-standby-to-on-source.mp4) | 480×852；5.056 秒； | 標準前綴編號 |
 
 ## 字型
 

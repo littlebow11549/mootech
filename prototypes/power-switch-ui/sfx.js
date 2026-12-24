@@ -2,10 +2,9 @@
 (() => {
   const base = "assets/sounds/cms_system_";
   const files = {
-    press: "SFX048_psw-press-clunk", charge: "SFX043_psw-power-charge", loading: "SFX046_psw-loading-loop",
-    powerDown: "SFX050_psw-power-down", open: "SFX042_psw-dialog-open"
+    on: "SFX052_psw-power-on", off: "SFX053_psw-power-off", loading: "SFX046_psw-loading-loop", open: "SFX042_psw-dialog-open"
   };
-  const gain = { press: .8, charge: .8, loading: .7, powerDown: .8, open: .85 };
+  const gain = { on: .9, off: .9, loading: .7, open: .85 };
   let ctx = null, master = null; const buffers = {};
   function unlock() {
     if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
@@ -34,14 +33,6 @@
   ["pointerdown", "keydown"].forEach(t => addEventListener(t, unlock, { capture: true, passive: true }));
 
   const device = document.querySelector("#device"), panel = document.querySelector("#information");
-  // The power press waits one task: when it starts the power-on or opens the dialog, that sound replaces the click.
-  let booted = false;
-  document.addEventListener("click", e => {
-    const b = e.target.closest("#power, #updateNow, #close");
-    if (!b || b.disabled || b.getAttribute("aria-disabled") === "true") return;
-    if (b.id !== "power") { play("press"); return; }
-    booted = false; setTimeout(() => { if (!booted && panel.hidden) play("press"); }, 0);
-  }, true);
   // Each clip only becomes visible once its first frame is on screen; the layer below already shows that same frame.
   const onV = document.querySelector("#bootVideo"), offV = document.querySelector("#offVideo");
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -59,14 +50,14 @@
   let prev = device.dataset.state;
   new MutationObserver(() => {
     const s = device.dataset.state; if (s === prev) return;
-    if (s === "connecting") { booted = true; play("charge"); rewind(onV); run(onV, offV, false); }
-    else if (s === "off" && prev === "on") { play("powerDown"); rewind(offV); run(offV, onV, true); }
+    if (s === "connecting") { play("on"); rewind(onV); run(onV, offV, false); }
+    else if (s === "off" && prev === "on") { play("off"); rewind(offV); run(offV, onV, true); }
     prev = s;
   }).observe(device, { attributes: true, attributeFilter: ["data-state"] });
   let vis = false, done = false;
   new MutationObserver(() => {
     const c = panel.classList;
-    if (c.contains("is-visible") && !vis) { vis = true; done = false; booted = true; play("open"); }
+    if (c.contains("is-visible") && !vis) { vis = true; done = false; play("open"); }
     if (c.contains("is-updating") && !loop) startLoop("loading");
     if (!c.contains("is-updating") && loop) stopLoop();
     if (c.contains("is-complete") && vis) done = true;
