@@ -224,15 +224,19 @@ export function createRound(cfg, rng = Math.random, area = null) {
   const slip = () => { if (!cfg.dots) r.combo = 0; else if (r.auto || !r.combo) return; else if (r.guards) { r.guards -= 1; r.saved += 1; } else { const n = Math.min(r.combo, cfg.dots.slip); r.combo -= n; r.lost += n; } };
   // Dots hang in front of the player wherever that is, none over another.
   let hung = 0;
-  function spawnDot(phase, at) {
-    const d = cfg.dots, side = area && edges(area.crates), big = (hung + 1) % d.big.every === 0, size = big ? d.big.size : d.small[0] + rng() * (d.small[1] - d.small[0]), near = big ? d.big.from : d.r[0];
+  // One too large for the room left gives way to another size and is tried again next time.
+  const spawnDot = (phase, at) => (hung + 1) % cfg.dots.big.every === 0 && hangDot(phase, at, true) || hangDot(phase, at, false);
+  function hangDot(phase, at, big) {
+    const d = cfg.dots, side = area && edges(area.crates), n = rng(), kind = big ? { size: [d.big.size, d.big.size], r: [d.big.from, d.r[1]] } : d.sizes.find((k, i) => n < d.sizes.slice(0, i + 1).reduce((v, x) => v + x.share, 0)) || d.sizes.at(-1), size = kind.size[0] + rng() * (kind.size[1] - kind.size[0]), [near, far] = kind.r;
     const last = cfg.finale && played() >= cfg.finale.from, apart = last ? cfg.finale.apart : d.apart;
-    for (let i = 0; i < 20; i++) {
-      const off = (rng() * 2 - 1) * d.within, dist = near + rng() * (d.r[1] - near), y = d.y[0] + rng() * (d.y[1] - d.y[0]), yaw = at.yaw + off, x = at.x + Math.sin(yaw * RAD) * dist, z = at.z - Math.cos(yaw * RAD) * dist;
+    for (let i = 0; i < 30; i++) {
+      const off = (rng() * 2 - 1) * d.within, dist = near + rng() * (far - near), y = Math.max(d.y[0], size / 2 + 0.15) + rng() * (d.y[1] - Math.max(d.y[0], size / 2 + 0.15)), yaw = at.yaw + off, x = at.x + Math.sin(yaw * RAD) * dist, z = at.z - Math.cos(yaw * RAD) * dist;
       if (area && (Math.abs(x) > side.x || z < -side.north || z > side.south || inGear(area, x, z, cfg.walk.gearGap))) continue;
-      const up = Math.atan2(y - cfg.camera.height, dist) / RAD; if (up > d.above) continue;
-      if (r.targets.some(t => { if (last && t.dancer) return false; const s = seenFrom(at, t); return Math.hypot(wrap(s.yaw - off), Math.atan2((t.y ?? cfg.camera.height) - cfg.camera.height, s.r) / RAD - up) < apart * Math.max(1, (size + (t.size || d.size)) / (2.3 * d.size)); })) continue;
-      const target = { id: nextId++, kind: 'dot', size, big, rider: false, band: rowAt(dist), x, y, z, yaw: wrap(yaw), born: r.t, dies: r.t + phase.life, claimed: false }; r.targets.push(target); hung++; return target;
+      const up = Math.atan2(y - cfg.camera.height, dist) / RAD; if (up > d.above || up + size / 2 / dist / RAD > d.above + 6) continue;
+      if (r.targets.some(t => { if (last && t.dancer) return false; const s = seenFrom(at, t);
+        // Small ones may hang in front of a huge one, never behind it.
+        if (t.kind === 'dot' && (big && t.size < d.big.over && s.r < dist - 0.4 || t.big && size < d.big.over && dist < s.r - 0.4)) return false; return Math.hypot(wrap(s.yaw - off), Math.atan2((t.y ?? cfg.camera.height) - cfg.camera.height, s.r) / RAD - up) < Math.max(apart, ((size / dist + (t.size || d.size) / s.r) / 2 / RAD) * 1.12); })) continue;
+      const target = { id: nextId++, kind: 'dot', size, big, rider: false, band: rowAt(dist), x, y, z, yaw: wrap(yaw), born: r.t, dies: r.t + phase.life, claimed: false }; r.targets.push(target); if (big || (hung + 1) % d.big.every) hung++; return target;
     }
     return null;
   }

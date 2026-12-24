@@ -359,9 +359,9 @@ test('party: the auto item strikes by itself for five seconds, at most three a r
   for (let i = 0; i < 40; i++) n += r.tick(0.1).filter(e => e.byItem).length; assert.ok(n >= 36 && n <= 39, 'hits ' + n); const c = r.combo; r.miss(); assert.equal(r.combo, c); const e = thing(r, 2, 'lady'); assert.ok(e.safe && e.points === 0); assert.ok(r.combo >= c);
   let off = false; for (let i = 0; i < 20; i++) off ||= r.tick(0.1).some(e => e.type === 'auto' && !e.on); assert.ok(off && r.auto === 0);
 });
-test('party: ninety seconds with the clock running through every skill, never out of dots, never more than 24, all ahead and apart', () => {
-  const r = createRound(fest, seeded(4), { crates: 9.65 }); let t = 0, most = 0, few = 99; r.mp = 100; while (!r.over && t < 200) { r.tick(1 / 60, { x: 0, z: 0, yaw: 40 }); t += 1 / 60; const n = r.targets.length; most = Math.max(most, n); if (t > 5 && t < 89) few = Math.min(few, n); if (Math.abs(t - 30) < 0.01) r.skill('flurry', { x: 0, z: 0, yaw: 40 }); }
-  assert.ok(Math.abs(t - 90) < 0.1, 'lasted ' + t); assert.ok(most <= 24 + 1 && few >= 4, `${few}..${most}`);
+test('party: ninety seconds with the clock running through every skill, never out of dots, never more than 24, or 32 at the end, all ahead and apart', () => {
+  const r = createRound(fest, seeded(4), { crates: 9.65 }); let t = 0, most = 0, end = 0, few = 99; r.mp = 100; while (!r.over && t < 200) { r.tick(1 / 60, { x: 0, z: 0, yaw: 40 }); t += 1 / 60; const n = r.targets.length; if (t < 75) most = Math.max(most, n); else end = Math.max(end, n); if (t > 5 && t < 89) few = Math.min(few, n); if (Math.abs(t - 30) < 0.01) r.skill('flurry', { x: 0, z: 0, yaw: 40 }); }
+  assert.ok(Math.abs(t - 90) < 0.1, 'lasted ' + t); assert.ok(most <= 24 + 1 && end <= 32 + 1 && few >= 4, `${few}..${most}`);
   for (const x of r.targets.filter(x => x.kind === 'dot')) assert.ok(Math.abs(seenFrom({ x: 0, z: 0, yaw: 40 }, x).yaw) <= 33.01);
 });
 test('party: a stage is announced once a round, also when an item jumps over it', () => {
@@ -393,4 +393,8 @@ test('party: the last fifteen seconds fill the floor, hang more dots and bring t
     while (!r.over) { const own = r.extra, ev = r.tick(0.05, at), t = r.t - own; if (t > 60 && t < 75) { most.early = Math.max(most.early, r.targets.filter(x => x.dancer).length); dots.early.push(r.targets.filter(x => x.kind === 'dot').length); } if (t > 80) { most.late = Math.max(most.late, r.targets.filter(x => x.dancer).length); dots.late.push(r.targets.filter(x => x.kind === 'dot').length); } if (t >= 75) for (const e of ev) if (e.type === 'spawn' && e.target.kind === 'auto') came.push(t); }
     const mean = a => a.reduce((x, y) => x + y, 0) / a.length; assert.ok(most.early <= 6 && most.late >= 11 && most.late <= 13, JSON.stringify(most)); assert.ok(mean(dots.late) > mean(dots.early) * 1.25, mean(dots.early) + ' ' + mean(dots.late)); assert.ok(came.length >= 2, 'auto ' + came);
   }
+});
+test('party: dots come from tiny to huge, huge ones keep coming, and none sinks into the floor', () => {
+  const all = []; for (let k = 1; k <= 6; k++) { const r = createRound(fest, seeded(k), { crates: 9.65 }), at = { x: 0, z: 0, yaw: 0 }; while (!r.over) for (const e of r.tick(0.05, at)) if (e.type === 'spawn' && e.target.kind === 'dot') all.push(e.target); }
+  const share = f => all.filter(f).length / all.length; assert.ok(share(x => x.size < 0.37) > 0.3 && share(x => x.size >= 0.9 && !x.big) > 0.06 && share(x => x.big) > 0.04, [share(x => x.size < 0.37), share(x => x.size >= 0.9 && !x.big), share(x => x.big)].join()); assert.ok(all.every(x => x.y - x.size / 2 > 0.1)); assert.ok(Math.max(...all.map(x => x.size)) / Math.min(...all.map(x => x.size)) > 5);
 });
