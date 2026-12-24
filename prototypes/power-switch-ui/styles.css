@@ -103,3 +103,5 @@
 .device[data-state="failed"] .boot-poster,.device[data-state="failed"] .off-light{opacity:0;transition:none}
 .device.is-lit-under .boot-poster,.device.is-lit-under .off-light{opacity:0;transition:none;animation:none}
 @media(prefers-reduced-motion:reduce){.boot-video{display:none}.boot-poster{transition:opacity .4s ease}.device[data-state="on"] .boot-poster{opacity:0}}
+
+.device:not(.is-keyboard) :focus-visible{outline:none}
