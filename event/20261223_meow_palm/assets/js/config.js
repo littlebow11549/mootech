@@ -206,7 +206,7 @@ export const CONFIG = {
     'records-tab': { fit: 'slice', box: [328, 44], slice: [12, 16, 12, 16], file: 'assets/images/ui/meow_palm_IMG105_tally-carry.webp' },
     'records-row': { fit: 'slice', box: [328, 74], slice: [14, 18, 14, 18], file: 'assets/images/ui/meow_palm_IMG103_tally-count.webp' },
     // Pictures of the guide, cut from the approved paintings (tools/event-meow-palm/cut-items.py).
-    'fold-arrow': { group: 'guide', fit: 'contain', box: [26, 26], file: 'assets/images/ui/meow_palm_IMG137_fold-arrow.webp' },
+    'fold-arrow': { group: 'arrow', fit: 'contain', box: [26, 26], file: 'assets/images/ui/meow_palm_IMG137_fold-arrow.webp' },
     'item-time': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG109_item-time.webp' },
     'item-mp': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG110_item-mp.webp' },
     'item-score': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG111_item-score.webp' },

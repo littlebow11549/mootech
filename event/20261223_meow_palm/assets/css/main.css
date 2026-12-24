@@ -136,7 +136,7 @@ button.mp-chip { cursor: pointer; }
 .mp-card-box.is-gold { display: grid; justify-items: center; gap: 6px; border: 2px solid var(--ev-line-gold); text-align: center; font-size: 18px; } .mp-card-box.is-gold p { font-size: 14px; color: var(--ev-color-muted); }
 .mp-list { display: grid; gap: 10px; }
 .mp-row { width: 100%; min-height: 76px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--ev-line-card); border-radius: 16px; background: var(--ev-fill-card); text-align: left; }
-.mp-row.is-link { cursor: pointer; } .mp-row.is-link::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 3px; border: solid var(--ev-line-gold); border-width: 2px 2px 0 0; rotate: 45deg; }
+.mp-row.is-link { cursor: pointer; } .mp-rowarrow { flex: none; width: 24px; height: 24px; margin-inline: -4px -2px; rotate: -90deg; }
 .mp-row .mp-pic { flex: none; width: 78px; height: 58px; border: 1px solid var(--ev-line-gold) ; border-radius: 9px; }
 .mp-info { flex: 1; min-width: 0; } .mp-info b, .mp-info small { display: block; line-height: 1.4; overflow-wrap: anywhere; } .mp-info b { font-size: 18px; } .mp-info small { font-size: 14px; color: var(--ev-color-muted); font-variant-numeric: tabular-nums; }
 .mp-row em { font-size: 28px; font-variant-numeric: tabular-nums; }
@@ -574,7 +574,7 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
   min-width: 72px; min-height: 44px; height: 44px; padding-inline: 12px; border: 1px solid transparent;
   color: var(--ev-color-panel-ink); font-size: 14px; font-weight: 800; text-shadow: none;
 }
-[data-look=records] .mp-field { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+[data-look=records] .mp-field { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 [data-look=records] .mp-field > span { display: block; margin: 0; font-size: 12px; color: var(--ev-color-muted); font-weight: 700; line-height: 1.3; }
 [data-look=records] .mp-dates { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; align-items: start; }
 [data-look=records] .mp-filters :is(input,select) {
@@ -586,7 +586,6 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 [data-look=records] .mp-filters input[type=date]::-webkit-date-and-time-value { min-width: 0; text-align: left; }
 [data-look=records] .mp-filters input::-webkit-calendar-picker-indicator { padding: 0; margin: 0; flex-shrink: 0; }
 [data-look=records] .mp-row { border: 1px solid transparent; padding: 10px 10px; }
-[data-look=records] .mp-row.is-link[data-art=records-row]::after { visibility: visible !important; }
 [data-look=records] .mp-row.is-link:active { filter: brightness(1.15); }
 [data-look=records] .mp-row .mp-pic { border: 1px solid var(--ev-line-gold); border-radius: 5px; }
 [data-look=records] .mp-page h3 { margin: 4px 0 9px; }
@@ -604,7 +603,6 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
   [data-look=records] .mp-info small, [data-look=records] .mp-points small { font-size: 12px; }
   [data-look=records] .mp-won { width: 11%; min-width: 34px; }
   [data-look=records] .mp-won .mp-emblem { width: 34px; height: 34px; }
-  [data-look=records] .mp-row.is-link::after { width: 7px; height: 7px; margin-right: 1px; }
 }
 
 /* SRC052 R2 — one uninterrupted cabinet face, not a banner + independent panel + detached deck.
@@ -711,3 +709,5 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 @media (max-width: 350px) { .mp-fold summary { gap: 9px; padding: 0 12px 0 8px; } .mp-fold summary .mp-itempic { width: 44px; height: 44px; } .mp-fold summary small { font-size: 13px; } }
 /* Only the emblem at the left end of the challenge badge. */
 .mp-fold[data-fold=challenge] summary .mp-itempic { height: calc(50px * .947); background-position: 0 0 !important; background-size: 252.6% auto !important; clip-path: polygon(0 0, 78% 8%, 99% 9%, 99% 52%, 91% 76%, 71% 87%, 52% 100%, 0 100%) !important; }
+/* The stage list opens with the same gold arrow; the browser's own is off. */
+.mp-filters select { appearance: none; -webkit-appearance: none; padding-right: 34px !important; text-overflow: ellipsis; } .mp-field > .mp-listarrow { position: absolute; right: 7px; bottom: 11px; width: 24px; height: 24px; pointer-events: none; }
