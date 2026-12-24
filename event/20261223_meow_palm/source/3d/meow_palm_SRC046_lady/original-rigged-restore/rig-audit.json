@@ -1,0 +1,36 @@
+[
+  {
+    "kind": "lady",
+    "rawVertices": 2759638,
+    "triangles": 4812268,
+    "joints": 18,
+    "skin": "transferred from archived 18-joint reference; not Tripo Auto Rig",
+    "bindError": 4.4890166916999874e-08,
+    "rawBinPreserved": true,
+    "rawSHA": "68cafdcbfe13441847f095797e3dc1d5a4a55b26f6d23cb1a0bb7a24a8d0404f",
+    "file": "lady-original-rigged.glb",
+    "fileBytes": 207801484,
+    "nearestMedian": [
+      0.003220120002589402,
+      0.006853669860317222,
+      0.008746805107904713
+    ]
+  },
+  {
+    "kind": "rat",
+    "rawVertices": 2842683,
+    "triangles": 4925908,
+    "joints": 18,
+    "skin": "transferred from archived 18-joint reference; not Tripo Auto Rig",
+    "bindError": 5.7258147778682655e-08,
+    "rawBinPreserved": true,
+    "rawSHA": "3219c7d2d2fab3e9d180fd33eff9b3ef4c0cd3075894d9f5f3755b2d77ba0574",
+    "file": "rat-original-rigged.glb",
+    "fileBytes": 214399024,
+    "nearestMedian": [
+      0.001456561317100132,
+      0.003290391909414061,
+      0.004205339649369486
+    ]
+  }
+]

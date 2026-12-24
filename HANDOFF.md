@@ -3,6 +3,8 @@
 
 # cms_system — Codex／Claude 交接
 
+[鼠大哥／美女喵高解析原始骨架母版交接](event/20261223_meow_palm/source/3d/meow_palm_SRC046_lady/original-rigged-restore/README.md)：使用者 2026-12-24 要求先提交。兩個未減面原始 GLB，18 關節本機蒙皮、無損 zstd 封裝；原始貼圖、幾何及 UV 保留，附逐頂點驗證與渲染。非 Tripo Auto Rig；正式遊戲、R2／舞群 LOD 及玩法未變，Claude 接入及手機效能待驗。
+
 [SRC052 R2／053／054 與 SRC051 R3 同批更新](event/20261223_meow_palm/docs/HANDOFF.md)：使用者已核定連續紀錄畫面、短貓印票券、四支聲音、戰中金色箭頭及昨晚 R3 材質，保留玩法、木紋、Claude 最新架構。見 build 1c40ede8e3、實際瀏覽器證據與原稿；正式入口含 CMS 與 Game Center mirror。
 
 [SRC048 三件好道具細緻貼圖版](event/20261223_meow_palm/source/3d/meow_palm_SRC048_items/README.md)　使用者 21:48 指示先交；時間／MP／加分三件 2464／1324／888面、512 PBR 貼圖，三場局部驗證已完成，已接入遊戲，實體手機驗收待辦。
