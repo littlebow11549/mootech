@@ -2,11 +2,10 @@
 (() => {
   const base = "assets/sounds/cms_system_";
   const files = {
-    press: "SFX026_psw-press", boot: "SFX042_psw-boot-hit", charge: "SFX043_psw-power-charge",
-    powerDown: "SFX029_psw-power-down", open: "SFX030_psw-dialog-open", close: "SFX031_psw-dialog-close",
-    complete: "SFX033_psw-update-complete"
+    press: "SFX026_psw-press", charge: "SFX043_psw-power-charge",
+    powerDown: "SFX029_psw-power-down", open: "SFX042_psw-dialog-open", close: "SFX031_psw-dialog-close"
   };
-  const gain = { press: .7, boot: .85, charge: .8, powerDown: .5, open: .45, close: .4, complete: .6 };
+  const gain = { press: .7, charge: .8, powerDown: .5, open: .85, close: .4 };
   let ctx = null, master = null; const buffers = {};
   function unlock() {
     if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
@@ -23,13 +22,13 @@
   ["pointerdown", "keydown"].forEach(t => addEventListener(t, unlock, { capture: true, passive: true }));
 
   const device = document.querySelector("#device"), panel = document.querySelector("#information");
-  // The power press waits one task so a press that starts the power-on uses the boot sounds instead.
+  // The power press waits one task: when it starts the power-on or opens the dialog, that sound replaces the click.
   let booted = false;
   document.addEventListener("click", e => {
     const b = e.target.closest("#power, #updateNow, #close");
     if (!b || b.disabled || b.getAttribute("aria-disabled") === "true") return;
     if (b.id !== "power") { play("press"); return; }
-    booted = false; setTimeout(() => { if (!booted) play("press"); }, 0);
+    booted = false; setTimeout(() => { if (!booted && panel.hidden) play("press"); }, 0);
   }, true);
   const video = document.querySelector("#bootVideo");
   let leaveTimer = null;
@@ -51,15 +50,15 @@
   let prev = device.dataset.state;
   new MutationObserver(() => {
     const s = device.dataset.state; if (s === prev) return;
-    if (s === "connecting") { booted = true; play("boot"); play("charge"); playVideo(); }
+    if (s === "connecting") { booted = true; play("charge"); playVideo(); }
     else if (s === "off" && prev === "on") { hideVideo(true); play("powerDown"); }
     prev = s;
   }).observe(device, { attributes: true, attributeFilter: ["data-state"] });
   let vis = false, done = false;
   new MutationObserver(() => {
     const c = panel.classList;
-    if (c.contains("is-visible") && !vis) { vis = true; done = false; play("open"); }
-    if (c.contains("is-complete") && vis && !done) { done = true; play("complete"); }
+    if (c.contains("is-visible") && !vis) { vis = true; done = false; booted = true; play("open"); }
+    if (c.contains("is-complete") && vis) done = true;
     if (c.contains("is-closing") && vis) { vis = false; if (!done) play("close"); }
   }).observe(panel, { attributes: true, attributeFilter: ["class"] });
 })();
