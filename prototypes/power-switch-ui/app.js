@@ -7,7 +7,7 @@
     percent=document.querySelector("#updatePercent"),heading=document.querySelector("#information-title"),
     message=document.querySelector("#update-message");
   const originalHeading=heading.textContent,originalMessage=message.innerHTML;
-  let state="off",started=0,pending=null,updated=true,updating=false;
+  let state="off",started=0,pending=null,updated=false,updating=false;
   const format=seconds=>[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,"0")).join(":");
   function tick(){if(timer)timer.textContent=format(state==="on"?Math.max(0,Math.floor((Date.now()-started)/1000)):0)}
   // Keep the panel mounted during its exit so the close action has an actual transition.
