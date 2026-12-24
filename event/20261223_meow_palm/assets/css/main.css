@@ -707,3 +707,5 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .mp-foldbody .mp-row { min-height: 0; height: auto; padding: 5px 0; border: 0; border-radius: 0; background: none; } .mp-foldbody .mp-info b { font-size: 16px; } .mp-foldbody .mp-items .mp-amount b { font-size: 21px; }
 .mp-foldbody .mp-row :is(.mp-itempic, .mp-emblem, .mp-dial) { width: 46px; height: 46px; margin: 0; } .mp-foldbody .mp-partyitems { margin: 0; } .mp-foldbody :is(.mp-partyitems, .mp-stages) .mp-amount b { font-size: 15px; } .mp-foldbody .mp-keys { padding-top: 10px; border-top: 1px solid #5f7fb033; }
 @media (max-width: 350px) { .mp-fold summary { gap: 9px; padding: 0 12px 0 8px; } .mp-fold summary .mp-itempic { width: 44px; height: 44px; } .mp-fold summary small { font-size: 13px; } }
+/* Only the emblem at the left end of the challenge badge. */
+.mp-fold[data-fold=challenge] summary .mp-itempic { height: calc(50px * .947); background-position: 0 0 !important; background-size: 252.6% auto !important; clip-path: polygon(0 0, 78% 8%, 99% 9%, 99% 52%, 91% 76%, 71% 87%, 52% 100%, 0 100%) !important; }

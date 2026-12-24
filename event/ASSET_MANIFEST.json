@@ -9583,6 +9583,22 @@
     },
     {
       "event": "20261223_meow_palm",
+      "id": "IMG136",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG136_combo-guard.webp",
+      "purpose": "派對：連擊豁免剩餘數量圖示（SRC064）",
+      "bytes": 52620,
+      "sha256": "6a70d887fca5b743642f1ed103d143b280f04f88f7944fbf0027530c6d7464f1",
+      "width": 256,
+      "height": 256,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.combo-guard.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
       "id": "SFX027",
       "category": "sounds",
       "path": "assets/sounds/meow_palm_SFX027_lady-scream.wav",

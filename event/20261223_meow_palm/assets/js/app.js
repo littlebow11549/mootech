@@ -10,6 +10,7 @@ import { createArt } from './art.js';
 import { t, apply, rename, getLocale } from './i18n.js';
 import { createMenu } from './menu.js';
 import { createReveal } from './reveal.js';
+import { createGuardDisplay } from './guard-display.js';
 import { createVault } from './vault.js';
 
 const $ = id => document.getElementById(id);
@@ -139,7 +140,7 @@ function toShop() {
 // Orders left by that shop, also from another tab or when the browser brings this page back.
 const collect = () => { if (ledger.collect()) { balances(); if (screen === 'coin') coinHint(); } };
 addEventListener('storage', e => { if (e.key === cfg.mall.coinOrders.orders) collect(); }); addEventListener('pageshow', collect);
-function go(name) { if (name === 'shop' && !ownShop && !(starting || inserting || vault.busy)) return toShop(); if (starting || inserting || menu.locked || vault.busy) return; if (name === 'collection') return toVault(); if (name === 'home') return toCoin(); if (name === 'select') return toSelect(); if (name === 'rules') { art.want('guide'); art.want('result'); } const from = screen; if (screen !== 'menu') show('menu'); menu.open(name, from === 'select' ? 'select' : from === 'coin' ? 'home' : undefined); }
+function go(name) { if (name === 'shop' && !ownShop && !(starting || inserting || vault.busy)) return toShop(); if (starting || inserting || menu.locked || vault.busy) return; if (name === 'collection') return toVault(); if (name === 'home') return toCoin(); if (name === 'select') return toSelect(); if (name === 'rules') { art.want('guide'); art.want('modes'); art.want('result'); } const from = screen; if (screen !== 'menu') show('menu'); menu.open(name, from === 'select' ? 'select' : from === 'coin' ? 'home' : undefined); }
 $('selectBack').addEventListener('click', () => go('home'));
 
 // --- coin: tap, or drag into the slot. Releasing anywhere else changes nothing.
@@ -191,7 +192,7 @@ async function insertPass(cost, from) {
   await Promise.all([count(), new Promise(done => { copy.addEventListener('animationend', done, { once: true }); setTimeout(done, calm() ? 30 : 1700); })]); audio.play('coin', { late: 1.5 });
   return () => { box.hidden = true; box.replaceChildren(); key.style.visibility = ''; };
 }
-function toParty() { art.want('guide'); stageAt = cfg.stages.findIndex(s => s.id === cfg.party.stage.id); toSelect(); }
+function toParty() { stageAt = cfg.stages.findIndex(s => s.id === cfg.party.stage.id); toSelect(); }
 async function refill() {
   inserting = true; $('slot').classList.add('is-busy'); const r = await ask('refill'); $('slot').classList.remove('is-busy'); inserting = false;
   balances(); if (r.ok) { audio.play('badge'); coinHint(); } else say('coinNotice', 'net.retry');
@@ -349,7 +350,7 @@ function start() {
     if (!r.ok) return refuse(r.reason === 'network' ? 'net.retry' : r.reason === 'no-ticket' ? mode === 'party' ? 'party.none' : 'challenge.none' : 'select.failed');
     // A retry after a lost reply answers with the stage the round was opened on.
     if (r.stage && r.stage !== id) { stageAt = cfg.stages.findIndex(s => s.id === r.stage); place(false); charging = true; gate({ id: r.stage, p: 0 }); try { await Promise.all([view.loadStage(r.stage, p => gate({ p })), railsSoon(r.stage)]); await enterStage(r.stage); } catch (e) { return refuse('net.retry'); } finally { charging = false; } }
-    starting = false; roundId = r.intent; hard = r.mode === 'challenge'; fest = r.mode === 'party'; if (fest) art.want('guide'); savedShown = 0; rule = fest ? party(cfg) : hard ? challenge(cfg) : cfg; round = createRound(rule, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
+    starting = false; roundId = r.intent; hard = r.mode === 'challenge'; fest = r.mode === 'party'; savedShown = 0; guardSlots.reset(); for (const n of $('guards').children) n.className = ''; rule = fest ? party(cfg) : hard ? challenge(cfg) : cfg; round = createRound(rule, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
     // The results screen and the chest download now, while the round is played.
     art.want('result'); reveal.load(); if (walker.area) view.loadBody().catch(() => {}); viewKey();
     // Under manual control the clock is the caller's, so there is no countdown to wait for.
@@ -432,10 +433,10 @@ function sheet() {
 const prizeArt = x => x.badge ? 'badge-' + x.badge : 'prize-closed', prizeCount = x => '×' + (x.draws || x.n);
 for (const x of cfg.party.stages) { const n = document.createElement('span'); n.innerHTML = `<s data-art="ladder-locked"></s><i data-art="${prizeArt(x)}"></i><em>${prizeCount(x)}</em><b>${x.combo}</b>`; $('ladder').append(n); }
 $('ladder').append(document.createElement('u')); $('ladder').lastChild.dataset.art = 'ladder-fill';
-{ const box = document.createElement('div'); box.className = 'mp-guards'; box.id = 'guards'; for (let i = 0; i < cfg.party.guards; i++) { const n = document.createElement('i'); n.dataset.art = 'item-auto'; box.append(n); } $('ladder').append(box); }
-let savedShown = 0;
+{ const box = document.createElement('div'); box.className = 'mp-guards'; box.id = 'guards'; for (let i = 0; i < cfg.party.guards; i++) { const n = document.createElement('i'); n.dataset.art = 'combo-guard'; box.append(n); } $('ladder').append(box); }
+let savedShown = 0; const guardSlots = createGuardDisplay(cfg.party.guards);
 function guardsView() {
-  [...$('guards').children].forEach((n, i) => { const on = i < round.guards; if (n.classList.contains('is-on') !== on) { n.classList.toggle('is-on', on); n.classList.toggle('is-spent', !on); } });
+  const lit = guardSlots.sync(round.guards, round.saved); [...$('guards').children].forEach((n, i) => { const on = lit[i]; if (n.classList.contains('is-on') !== on) { n.classList.toggle('is-on', on); n.classList.toggle('is-spent', !on); } });
   if (round.saved > savedShown) { const el = document.createElement('span'); el.className = 'mp-pop is-guard'; el.textContent = t('party.saved'); $('pops').append(el); setTimeout(() => el.remove(), 900); audio.play('badge', { gain: 0.6 }); } savedShown = round.saved;
 }
 function climb() {
