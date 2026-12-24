@@ -134,7 +134,7 @@ const TEXT = {
   "stage.forest": { en: "FOREST", ko: "숲", th: "ป่า", zh: "森林" },
   "hud.score": { en: "SCORE", ko: "점수", th: "คะแนน", zh: "分數" },
   "hud.combo": { en: "COMBO", ko: "콤보", th: "คอมโบ", zh: "連擊" },
-  "rules.party": { en: "Insert {n} coins at once. Your best combo wins the prize of every stage it reached.", ko: "코인 {n}개를 한 번에 넣으세요. 최고 콤보가 도달한 모든 단계의 보상을 받습니다.", th: "หยอด {n} เหรียญในครั้งเดียว คอมโบสูงสุดถึงขั้นไหน รับรางวัลทุกขั้นที่ผ่าน", zh: "一次投 {n} 枚開場。最高連擊達到哪一階，就拿到那一階與之前每一階的獎。" },
+  "rules.party": { en: "Insert {n} coins at once. Your best combo wins the prize of every stage it reached. A slip at 130 drops the combo to 100, not to zero.", ko: "코인 {n}개를 한 번에 넣으세요. 최고 콤보가 도달한 모든 단계의 보상을 받습니다. 130에서 실수하면 0이 아니라 100으로 내려갑니다.", th: "หยอด {n} เหรียญในครั้งเดียว คอมโบสูงสุดถึงขั้นไหน รับรางวัลทุกขั้นที่ผ่าน ถ้าพลาดที่ 130 คอมโบจะลดเหลือ 100 ไม่ใช่ 0", zh: "一次投 {n} 枚開場。最高連擊達到哪一階，就拿到那一階與之前每一階的獎。打錯不會歸零，例如 130 連擊會退到 100。" },
   "party.more": { en: "{n} more hits: {prize}", ko: "{n}콤보 더 하면 {prize}", th: "อีก {n} คอมโบ ได้ {prize}", zh: "再 {n} 連擊就有 {prize}" },
   "party.dot": { en: "Rhythm dot", ko: "리듬 점", th: "จุดจังหวะ", zh: "節奏圓點" },
   "party.plus": { en: "+{n} combo", ko: "콤보 +{n}", th: "คอมโบ +{n}", zh: "連擊 +{n}" },
