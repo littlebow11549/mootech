@@ -3,6 +3,8 @@ name: cms-scaffold
 description: "Use this skill when starting a new CMS preview version in this repo (a new vN/site + vN/studio pair), when porting this repo's pattern to a brand-new project, or when doing an i18n/language-leak audit across versions. Triggers include: '新增一版', '做新的一套系統', '仿照這個架構', '中文/其他語言殘留稽核', 'new version', 'scaffold a new CMS', 'audit residual language'. Encodes the architecture, i18n conventions, git workflow, and audit methodology accumulated while building v1.5–v6 of this repo, so a new version starts from proven decisions instead of rediscovering them."
 ---
 
+> 正本在[共用技能庫](https://github.com/littlebow11549/skill-library/blob/main/skills/cms-scaffold/SKILL.md)。這裡是自動載入用的副本，修改只改正本；內容不同時以正本為準。
+
 # CMS 預覽站架構經驗值
 
 這份技能把打造 `cms_system`(v1.5–v6)過程中踩過的坑、驗證過可行的架構,整理成

@@ -9,7 +9,7 @@
 2. 本資料夾 `README.md`：使用者原話、v2／v3／v6 統整結論、M1–M9 工單、鎖定事項、視覺語言四項。
 3. `HANDOFF.md` 最上方的 v7 紀錄。
 4. 美術相關：`docs/GPT_TAKEOVER.md`、`docs/art-requests/README.md`（A1–A8）。
-5. 視覺製作：`.claude/skills/ui-craft/SKILL.md`（v7 用到第 1–23 層）。
+5. 視覺製作：[ui-craft](https://github.com/littlebow11549/skill-library/blob/main/skills/ui-craft/SKILL.md)（v7 用到第 1–23 層）。
 
 ## 2. 現況
 
