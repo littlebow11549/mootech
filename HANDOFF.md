@@ -3,6 +3,8 @@
 
 # cms_system — Codex／Claude 交接
 
+遊戲中心十款遊戲 QA 盤點（2026-12-24）：只蒐集，程式都沒有改。234 項清單在私人頁面 https://claude.ai/artifact/3WxYoyaPJ6h93R7x94driJ ，十份完整報告（含程式位置）存在同一頁的 `reports/`。修、優化或不修由使用者逐項決定，收到結果前不要動手。未測實體手機與 Safari。
+
 [聖誕星願](event/20261204_christmas_star/index.html)人物反應（2026-12-24）：
 - 按下抽獎，待機動作在 160ms 內收回共同站姿並接期待；期待動作循環到開獎，開獎立刻接歡呼。歡呼不會被截斷，排隊中的舊動作會被最新一次取代。
 - 現役 11 段圖集改為 600×750 一格重新壓縮，三段呼吸待機由 48 格取 24 格；高畫質原圖集在 `source/images/christmas_star_SRC012_hq-atlases`，改圖從那裡出。
