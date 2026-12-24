@@ -25858,6 +25858,24 @@
       "width": 1200,
       "height": 480,
       "transparency": "不透明"
+    },
+    {
+      "category": "images",
+      "id": "IMG1696",
+      "usage": "reference",
+      "purpose": "喵來神掌模式介面需求單：門票、獎項階梯、挑戰標章的目前排版",
+      "prefix": "meow_palm",
+      "path": "docs/art-requests/previews/meow-palm-modes-now.jpg",
+      "format": "jpg",
+      "status": "delivered",
+      "pathPolicy": "contract",
+      "width": 1800,
+      "height": 877,
+      "frames": 1,
+      "transparency": "不透明",
+      "preserveReason": "需求單 docs/art-requests/meow-palm-modes.md 連結此圖。",
+      "bytes": 577688,
+      "sha256": "b9b04b5f0088e370d941ab3a561bd56e701068eebee832c9808d00e40949ff25"
     }
   ],
   "delegates": [
