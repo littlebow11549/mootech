@@ -693,8 +693,8 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .mp-pop.is-guard { left: 50%; top: 40%; color: #ffe98a; font-size: 26px; } .is-calm .mp-guards i { animation: none; }
 .mp-ten, .mp-party { touch-action: none; cursor: grab; } .mp-machine .is-held { z-index: 3; cursor: grabbing; animation: none !important; filter: drop-shadow(0 8px 8px #000a); }
 /* The keys and the top of the HUD share one place: the keys have it during the countdown, the ladder and the challenge tag from the first beat. */
-#gate .mp-gatekeys { top: calc(min(17.8cqw, 10dvh) + 8px + env(safe-area-inset-top, 0px)); } #hud :is(.mp-ladder, .mp-modetag) { transition: opacity .3s; }
-@media (min-height: 630.1px) { body:has(#gate[data-mode=ready]:not([hidden]) #gateKeys:not([hidden])) #hud :is(.mp-ladder, .mp-modetag) { opacity: 0; transition: none; } }
+#gate .mp-gatekeys { top: calc(min(17.8cqw, 10dvh) + 8px + env(safe-area-inset-top, 0px)); }
+@media (min-height: 630.1px) { body:has(#gate[data-mode=ready]:not([hidden]) #gateKeys:not([hidden])) #hud :is(.mp-ladder, .mp-modetag) { visibility: hidden; } }
 
 /* --- the guide: one panel of lines that open */
 .mp-folds { border: 1px solid var(--ev-line-card); border-radius: 16px; background: var(--ev-fill-card); }
