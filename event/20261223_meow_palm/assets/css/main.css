@@ -648,6 +648,7 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .mp-party { position: absolute; left: calc(50% - 1px); bottom: -2px; width: 150px; height: 81px; padding: 0 15px 2px 67px; display: grid; align-content: center; justify-items: center; gap: 1px; border: 0; background: none; color: var(--ev-color-on-main); cursor: pointer; rotate: -3deg; }
 .mp-party b { color: transparent; background: var(--ev-fill-sun) text; filter: var(--ev-gold-rim); font: italic 900 15px/1.3 var(--ev-font-display); white-space: nowrap; padding-inline: 2px; }
 .mp-party small { font-size: 12px; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+.mp-party.is-two { gap: 0; } .mp-party.is-two small { font-size: 11px; line-height: 1.15; white-space: pre; text-align: center; }
 .mp-party[hidden], .mp-modes [hidden], .mp-ladder[hidden] { display: none; }
 /* In the round: the prizes as a ladder of combo stages. */
 .mp-modebadge { position: absolute; z-index: 2; left: 50%; top: calc(var(--bar, 68px) + 4px + env(safe-area-inset-top, 0px)); translate: -50% 0; width: 160px; height: 60px; padding: 0 12px 1px 64px; box-sizing: border-box; display: grid; place-items: center; font: italic 900 27px/1 var(--ev-font-display); color: #ffe98a; text-shadow: 0 2px 0 #5a0700, 0 0 6px #5a0700; pointer-events: none; } .mp-modebadge[hidden] { display: none; }

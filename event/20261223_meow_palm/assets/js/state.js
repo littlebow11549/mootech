@@ -14,6 +14,11 @@ export function party(cfg) {
 }
 // The prize stages a best combo has reached.
 export const reached = (cfg, combo) => cfg.party.stages.filter(x => combo >= x.combo);
+// How the price of a party splits over a balance: coins first, then CREDIT where it is accepted, and what is still short.
+export function partyShare(cfg, { coins, credit }) {
+  const n = cfg.party.coins, c = Math.min(coins, n), k = cfg.party.takesCredit ? Math.min(credit, n - c) : 0;
+  return { coins: c, credit: k, short: n - c - k };
+}
 export function createLedger(storage, cfg, now = () => Date.now(), random = Math.random) {
   // pool holds unspent draws with the round that earned them, oldest first.
   const fresh = coins => ({ coins, credit: 0, carry: 0, rounds: 0, drawn: 0, dry: 0, pool: [], badges: [], claims: {}, open: null, streak: 0, tickets: 0, passes: 0, log: [] });
@@ -80,12 +85,12 @@ export function createLedger(storage, cfg, now = () => Date.now(), random = Math
       const won = s.streak >= cfg.challenge.coins; while (s.streak >= cfg.challenge.coins) { s.streak -= cfg.challenge.coins; s.tickets += 1; }
       return { ok: true, ...write('coin', id, { before, after: s.credit, ...(n > 1 && { coins: n }), ...(won && { ticket: true }) }) };
     },
-    // All the coins of a party at once. They buy the pass and do not count toward challenge mode.
+    // The whole price of a party at once. It buys the pass and does not count toward challenge mode.
     insertParty(id) {
       const done = find('coin', id); if (done) return { ok: true, replay: true, ...done };
-      const n = cfg.party.coins; if (s.coins < n) return { ok: false, reason: 'no-coin' };
-      const before = s.credit; s.coins -= n; s.credit += cfg.party.credit; s.passes += 1;
-      return { ok: true, ...write('coin', id, { before, after: s.credit, coins: n, pass: true }) };
+      const n = partyShare(cfg, s); if (n.short) return { ok: false, reason: 'no-coin' };
+      const before = s.credit; s.coins -= n.coins; s.credit += cfg.party.credit - n.credit; s.passes += 1;
+      return { ok: true, ...write('coin', id, { before, after: s.credit, coins: n.coins, pass: true }) };
     },
     openRound(id, stage = null, mode = 'normal') {
       const done = find('open', id); if (done && s.open === id) return { ok: true, replay: true, ...done };
@@ -162,7 +167,7 @@ export function createLedger(storage, cfg, now = () => Date.now(), random = Math
         else if (e.type === 'draw') { const p = { id: e.id, at: e.at, tier: e.badge ? e.result : null, ...(e.stageAt && { stageAt: e.stageAt }), state: e.badge ? 'kept' : 'empty', no: r && r.no, stage: r && r.stage }; if (e.badge) won.set(e.badge, p); if (r) r.prizes.push(p); }
         else if (e.type === 'redeem' && won.has(e.badge)) Object.assign(won.get(e.badge), { state: 'redeemed', credit: e.after - e.before, redeemedAt: e.at, receipt: e.id });
         else if (e.type === 'claim') for (const b of e.spent) if (won.has(b)) Object.assign(won.get(b), { state: 'claimed', reward: e.reward, claimedAt: e.at, receipt: e.id });
-        if ((e.type === 'coin' || e.type === 'open' || e.type === 'redeem') && e.before !== e.after) credit.push({ id: e.id, type: e.type, at: e.at, before: e.before, after: e.after, tier: e.tier, no: e.no || (won.get(e.badge) || {}).no, stage: e.stage || (won.get(e.badge) || {}).stage });
+        if ((e.type === 'coin' || e.type === 'open' || e.type === 'redeem') && e.before !== e.after) credit.push({ id: e.id, type: e.type, pass: !!e.pass, at: e.at, before: e.before, after: e.after, tier: e.tier, no: e.no || (won.get(e.badge) || {}).no, stage: e.stage || (won.get(e.badge) || {}).stage });
       }
       const all = kind === 'rounds' ? [...rounds.values()] : kind === 'badges' ? [...won.values()] : credit;
       return { ok: true, source: 'sample', total: all.length, list: all.map(x => ({ ...x, source: 'sample' })).filter(x => x.at >= since && x.at < until && (!stage || x.stage === stage) && (!text || (x.no || '').includes(text))) };
