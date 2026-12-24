@@ -351,7 +351,7 @@ test('party: a slip falls back to the last step passed, a dot that leaves by its
 });
 test('party: the auto item strikes by itself for five seconds, at most three a round, and nothing breaks the combo meanwhile', () => {
   const r = createRound(bare, seeded(1)); assert.equal(fest.items.list.find(i => i.id === 'auto').perRound, 3); r.score = 100; thing(r, 1, 'auto'); assert.ok(r.auto > 4.6 && r.auto <= 5); for (let i = 0; i < 60; i++) dot(r, 100 + i, i % 30 - 15); let n = 0;
-  for (let i = 0; i < 40; i++) n += r.tick(0.1).filter(e => e.byItem).length; assert.ok(n >= 33 && n <= 36, 'hits ' + n); const c = r.combo; r.miss(); assert.equal(r.combo, c); const e = thing(r, 2, 'lady'); assert.ok(e.safe && e.points === 0); assert.ok(r.combo >= c);
+  for (let i = 0; i < 40; i++) n += r.tick(0.1).filter(e => e.byItem).length; assert.ok(n >= 36 && n <= 39, 'hits ' + n); const c = r.combo; r.miss(); assert.equal(r.combo, c); const e = thing(r, 2, 'lady'); assert.ok(e.safe && e.points === 0); assert.ok(r.combo >= c);
   let off = false; for (let i = 0; i < 20; i++) off ||= r.tick(0.1).some(e => e.type === 'auto' && !e.on); assert.ok(off && r.auto === 0);
 });
 test('party: ninety seconds with the clock running through every skill, never out of dots, never more than 24, all ahead and apart', () => {

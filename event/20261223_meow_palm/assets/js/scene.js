@@ -115,15 +115,15 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     return c.job || (c.job = fetchStage(id, p => { if (c.report) c.report(p); }).finally(() => { delete coming[id]; }));
   }
   async function fetchStage(id, onProgress) {
-    const sheets = flurryIn(), def = cfg.stages.find(s => s.id === id), pictures = def.ambience ? surfaces(id, cfg.surfaces || {}) : null, s = await loadModel(def.glb, cfg.load, onProgress);
+    const sheets = flurryIn(), def = cfg.stages.find(s => s.id === id), look = def.look || id, pictures = def.ambience ? surfaces(look, cfg.surfaces || {}) : null, s = await loadModel(def.glb, cfg.load, onProgress);
     const items = goodsIn(); await sheets; await Promise.race([items, new Promise(r => setTimeout(r, cfg.items ? cfg.items.wait : 0))]);
     s.root.visible = false; scene.add(s.root); s.root.updateMatrixWorld(true);
     if (s.clips && s.clips.length) { s.mixer = new THREE.AnimationMixer(s.root); s.clips.forEach(k => s.mixer.clipAction(k).play()); }
     if (def.ambience) {
       const base = textures31(s.root, await pictures); let art = null, maps = base;
       // Without its pictures the stage is still there, only plainer.
-      if (scenery) try { maps = await scenery.dress(base, id); art = scenery; } catch (e) { console.warn('Meow Palm: planting and water of ' + id + ' failed to load', e); }
-      s.air = ambience(s.root, id, maps, art);
+      if (scenery) try { maps = await scenery.dress(base, look); art = scenery; } catch (e) { console.warn('Meow Palm: planting and water of ' + id + ' failed to load', e); }
+      s.air = ambience(s.root, look, maps, art);
     }
     return stages[id] = s;
   }
@@ -203,7 +203,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
     if (impact) { x.shadow = impact.shade(x.base); x.shadow.position.y = stage === stages.gym ? 0.098 : 0.056; x.shadow.position.x -= 0.14 * x.base.y; x.shadow.position.z += 0.09 * x.base.y; } g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
   }
   // A dot always faces the player; all of them share one shape and one material. Its picture comes with the party art.
-  let dots = null; if (cfg.party.demo) import('./demo-dots.js').then(m => { dots = m.createDots(scene, camera); });
+  let dots = null; if (cfg.party.open) import('./dots.js').then(m => m.createDots(scene, camera, props, cfg.party.dots.art)).then(d => { dots = d; }, e => console.warn('Meow Palm: dots failed', e));
   function buildDot(target) {
     const size = cfg.party.dots.size, g = new THREE.Group(), x = { g, target, dot: true, size, base: spot(target), areas: [], age: 0, leaving: -1, spin: 0, near: new THREE.Group() }; x.far = x.near; if (dots) x.near.add(dots.make()); g.add(x.near);
     x.k = grow(size, cfg.bands[target.band].r); area(x, g, 'box', [0, 0, 0], [x.k, x.k, 0.2]); g.position.copy(x.base); g.scale.setScalar(0.001); scene.add(g); live.set(target.id, x);
@@ -225,7 +225,7 @@ export async function createScene(canvas, cfg, { calm = () => false, still = cal
       const p = x.g.position.clone(); drop(x, x.areas.slice()); if (impact) impact.flash(p, x.item.penalty ? 'wood' : 'gold', 0.6);
       if (x.item.penalty) { x.hurt = x.item.hurt; if (x.play) x.play(x.item.clips.hit, true); } else { x.leaving = 0; x.taken = true; } return p;
     }
-    if (x.dot) { const p = x.g.position.clone(); remove(target.id); if (dots) dots.burst(p, calm()); return p; }
+    if (x.dot) { const p = x.g.position.clone(); remove(target.id); if (dots) dots.burst(p, x.size, calm()); return p; }
     if (kind === 'rat') { const p = x.rat.getWorldPosition(new THREE.Vector3()); flee(x); return p; }
     const at = x.g.position.clone(); if (x.rat) flee(x); remove(target.id);
     if (moves.split(x, kind, at)) return at;

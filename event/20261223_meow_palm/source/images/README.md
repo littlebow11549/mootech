@@ -20,3 +20,5 @@
 - `meow_palm_SRC050_full_screen`：核准全畫面主選單及結算背景母稿、連續布局及實際繁中試接。
 - `meow_palm_SRC052_records_credit`：核定連續紀錄、短票根、左右箭頭、四語各尺寸及三場實際測試。
 - `meow_palm_SRC055_item-icons`：玩法說明圖示：使用者指定設計圖與去背原稿。
+- `meow_palm_SRC057_party_ui`：派對場景概念、選場雙態、節奏圓點、道具三視圖、門票原稿。
+- `meow_palm_SRC059_modes`：挑戰與派對第一批概念待切件；不改 runtime。

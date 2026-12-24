@@ -16,17 +16,19 @@ export const CONFIG = {
   // dots: what is hit instead of crates. steps: a slip falls back to the last one passed instead of zero; times: points of a dot from each step on. within: degrees off the view, r and y: metres, above: degrees over eye level, so none hides behind the prizes, apart: degrees between two, size: metres.
   // auto: that item strikes `rate` dots a second for `seconds` by itself, and nothing breaks the combo meanwhile. extraItems join the usual ones, mr mouse on his own feet among them.
   party: {
+    // Its own stage, the fourth, locked without a pass. `look`: the stage whose model and finish stand in until its own `glb` is in.
+    stage: { id: 'party', glb: null, look: 'gym', walk: { bound: { x: 7.65, north: 8.85, south: 4.72 }, crates: { x: 8.1, north: 9.73, south: 4.84 } } },
     open: false, coins: 30, credit: 0, seconds: 90, cooldown: 0.2, 
     stages: [{ combo: 20, draws: 10 }, { combo: 50, badge: 'bronze', n: 5 }, { combo: 100, badge: 'silver', n: 5 }, { combo: 150, badge: 'gold', n: 4 }, { combo: 200, badge: 'gold', n: 6 }, { combo: 300, badge: 'gold', n: 6 }],
-    dots: { score: 1, mp: 2, steps: [0, 20, 50, 100, 150, 200, 300], times: [1, 2, 3, 4, 4, 5, 5], within: 33, r: [3.4, 7.6], y: [0.75, 2.7], above: 11, apart: 6.5, size: 0.62 },
-    // 128 beats a minute: 8 bars to warm up, 12 to build, 16 of drop, 12 of the last drop.
+    dots: { score: 1, mp: 2, steps: [0, 20, 50, 100, 150, 200, 300], times: [1, 2, 3, 4, 4, 5, 5], within: 33, r: [3.4, 7.6], y: [0.75, 2.7], above: 11, apart: 6.5, size: 0.62, art: { dot: 'assets/images/ui/meow_palm_IMG114_party-dot.webp', hit: 'assets/images/ui/meow_palm_IMG115_party-dot-hit.webp' } },
+    // In step with the music, 139 beats a minute: the build starts at bar 9, the drop at bar 17, and it comes round again at bar 37. `every` counts in beats: 1/2, 2/5 and 1/4.
     phases: [
-      { until: 15, every: 0.234, max: 12, life: 3.4, bands: ['mid'], gold: 0, rider: 0 }, { until: 37.5, every: 0.176, max: 16, life: 3.2, bands: ['mid'], gold: 0, rider: 0 },
-      { until: 67.5, every: 0.117, max: 24, life: 3, bands: ['mid'], gold: 0, rider: 0 }, { until: 90, every: 0.117, max: 24, life: 2.6, bands: ['mid'], gold: 0, rider: 0 }
+      { until: 15.54, every: 0.2158, max: 12, life: 3.4, bands: ['mid'], gold: 0, rider: 0 }, { until: 29.35, every: 0.1727, max: 16, life: 3.2, bands: ['mid'], gold: 0, rider: 0 },
+      { until: 63.89, every: 0.1079, max: 24, life: 3, bands: ['mid'], gold: 0, rider: 0 }, { until: 90, every: 0.1079, max: 24, life: 2.6, bands: ['mid'], gold: 0, rider: 0 }
     ],
     // The item that gives points elsewhere adds this much to the combo.
     boost: { score: 10 },
-    itemTimes: { first: [4, 6], every: [2.5, 4.5] }, auto: { rate: 8.53 },
+    itemTimes: { first: [4, 6], every: [2.5, 4.5] }, auto: { rate: 9.27 },
     extraItems: [
       { id: 'auto', glow: 0xc46bff, glowSize: 1.15, lit: 0.42, glb: null, weight: 1.4, perRound: 3, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 5, auto: 5, sound: ['gold', 1.4] },
       { id: 'rat', glow: 0xff6a5a, glowSize: 0.9, lit: 0.1, glb: 'assets/3d/models/meow_palm_3D006_rat.glb', scale: 1.9, weight: 1.6, perRound: 5, size: 1, y: 0.5, r: 4.4, yaws: [-9, -4, 4, 9], life: 4.5, points: -3, penalty: true, wide: 0.7, hurt: 0.5, sound: ['rat', 1] }
@@ -154,7 +156,7 @@ export const CONFIG = {
       wool_boucle: 'assets/3d/textures/meow_palm_3D027_wool-boucle.webp'
     },
     flora: 'assets/3d/models/meow_palm_3D028_flora.bin',
-    posters: { gym: 'assets/images/ui/meow_palm_IMG076_load-gym.webp', street: 'assets/images/ui/meow_palm_IMG077_load-street.webp', forest: 'assets/images/ui/meow_palm_IMG078_load-forest.webp' }
+    posters: { gym: 'assets/images/ui/meow_palm_IMG076_load-gym.webp', street: 'assets/images/ui/meow_palm_IMG077_load-street.webp', forest: 'assets/images/ui/meow_palm_IMG078_load-forest.webp', party: 'assets/images/ui/meow_palm_IMG128_card-party.webp' }
   },
   // Hit pictures for impact.js, nine tiles each.
   impact: {
@@ -187,6 +189,7 @@ export const CONFIG = {
     start: { fit: 'contain', box: [172, 172], file: 'assets/images/ui/meow_palm_IMG016_start.webp' },
     'card-street': { fit: 'cover', box: [346, 230], file: 'assets/images/ui/meow_palm_IMG029_card-street.webp' },
     'card-gym': { fit: 'cover', box: [346, 230], file: 'assets/images/ui/meow_palm_IMG030_card-gym.webp' },
+    'card-party': { group: 'party', fit: 'cover', box: [346, 230], file: 'assets/images/ui/meow_palm_IMG128_card-party.webp' }, 'card-party-locked': { group: 'party', fit: 'cover', box: [346, 230], file: 'assets/images/ui/meow_palm_IMG129_card-party-locked.webp' },
     'card-forest': { fit: 'cover', box: [346, 230], file: 'assets/images/ui/meow_palm_IMG031_card-forest.webp' },
     'sound-on': { fit: '36px', box: [44, 44], file: 'assets/images/ui/meow_palm_IMG032_sound-on.webp' }, 'sound-off': { fit: '36px', box: [44, 44], file: 'assets/images/ui/meow_palm_IMG033_sound-off.webp' },
     nav: { fit: 'slice', box: [390, 72], slice: [16, 24, 8, 24], file: 'assets/images/ui/meow_palm_IMG080_nav.webp' },
@@ -202,9 +205,21 @@ export const CONFIG = {
     'item-score': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG111_item-score.webp' },
     'item-lady': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG112_item-lady.webp' },
     // The party adds these two to the guide; their pictures come with its art.
-    'item-dot': { group: 'guide', fit: 'contain', box: [64, 64] }, 'item-auto': { group: 'guide', fit: 'contain', box: [64, 64] },
+    'item-dot': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG114_party-dot.webp' }, 'item-auto': { group: 'guide', fit: 'contain', box: [64, 64] },
     'item-rat': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG113_item-rat.webp' },
-    'party-ticket': { group: 'party', fit: 'contain', box: [160, 82], file: 'assets/images/ui/meow_palm_IMG107_credit-ticket.webp' },
+    // Modes and party: cut from the sheets by tools/event-meow-palm/cut-modes.py.
+    'mode-badge-challenge': { group: 'modes', fit: 'contain', box: [160, 60], file: 'assets/images/ui/meow_palm_IMG116_mode-badge-challenge.webp' },
+    'mode-normal': { group: 'modes', fit: 'contain', box: [180, 42], file: 'assets/images/ui/meow_palm_IMG117_mode-normal.webp' },
+    'mode-normal-on': { group: 'modes', fit: 'contain', box: [180, 42], file: 'assets/images/ui/meow_palm_IMG118_mode-normal-on.webp' },
+    'mode-challenge': { group: 'modes', fit: 'contain', box: [180, 42], file: 'assets/images/ui/meow_palm_IMG119_mode-challenge.webp' },
+    'mode-challenge-on': { group: 'modes', fit: 'contain', box: [180, 42], file: 'assets/images/ui/meow_palm_IMG120_mode-challenge-on.webp' },
+    'mode-party': { group: 'party', fit: 'contain', box: [180, 42], file: 'assets/images/ui/meow_palm_IMG121_mode-party.webp' },
+    'mode-party-on': { group: 'party', fit: 'contain', box: [180, 42], file: 'assets/images/ui/meow_palm_IMG122_mode-party-on.webp' },
+    'party-ticket': { group: 'party', fit: 'contain', box: [160, 86], file: 'assets/images/ui/meow_palm_IMG123_party-ticket.webp' },
+    'party-ticket-own': { group: 'party', fit: 'contain', box: [160, 86], file: 'assets/images/ui/meow_palm_IMG124_party-ticket-own.webp' },
+    'ladder-rail': { group: 'party', fit: 'contain', box: [390, 60], file: 'assets/images/ui/meow_palm_IMG125_ladder-rail.webp' },
+    'ladder-next': { group: 'party', fit: 'contain', box: [60, 60], file: 'assets/images/ui/meow_palm_IMG126_ladder-next.webp' },
+    'ladder-done': { group: 'party', fit: 'contain', box: [52, 52], file: 'assets/images/ui/meow_palm_IMG127_ladder-done.webp' },
     'credit-ticket': { group: 'vault', fit: 'contain', box: [380, 196], file: 'assets/images/ui/meow_palm_IMG107_credit-ticket.webp' },
     'records-deck': { fit: '100% auto', at: 'top', box: [390, 78], file: 'assets/images/ui/meow_palm_IMG003_deck.webp' },
     // Coin shop: the banner keeps its title on the left; one picture for each pack id in wallet.packs.
@@ -282,7 +297,9 @@ export const CONFIG = {
   // Candidate sounds, sources in docs/SOUND_SOURCES.md. Several files under one name play in turn.
   volume: 0.8,
   // Looped between start and end, in seconds. menu plays everywhere outside a round.
+  // A track plays from its beginning once, then round and round between `start` and `end`. One without `src` leaves the place to the music of the stage named in `until`.
   music: {
+    party: { src: null, until: 'gym', start: 36.2590, end: 63.8849, level: 0.38 },
     menu: { src: 'assets/music/meow_palm_BGM001_menu.mp3', start: 0.4084, end: 47.32825, level: 0.52 },
     street: { src: 'assets/music/meow_palm_BGM002_street.mp3', start: 0.01115, end: 39.13664, level: 0.38 },
     gym: { src: 'assets/music/meow_palm_BGM003_gym.mp3', start: 0.21446, end: 63.31919, level: 0.38 },

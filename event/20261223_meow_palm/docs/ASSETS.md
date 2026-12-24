@@ -112,13 +112,29 @@
 | IMG104 | [meow_palm_IMG104_tally-draws.webp](../assets/images/ui/meow_palm_IMG104_tally-draws.webp) | 結算獲得抽數紅漆金邊底板 | 656×88 | 保留 alpha · webp | `art.tally-draws.file` |
 | IMG105 | [meow_palm_IMG105_tally-carry.webp](../assets/images/ui/meow_palm_IMG105_tally-carry.webp) | 結算保留分數深藍金邊底板 | 656×88 | 保留 alpha · webp | `art.records-tab.file`、`art.tally-carry.file` |
 | IMG106 | [meow_palm_IMG106_result-full.webp](../assets/images/ui/meow_palm_IMG106_result-full.webp) | 全畫面連續結算得分舞台主視覺 | 780×1482 | 不透明 · webp | `art.result-full.file` |
-| IMG107 | [meow_palm_IMG107_credit-ticket.webp](../assets/images/ui/meow_palm_IMG107_credit-ticket.webp) | 短版金屬貓印 CREDIT 票根（SRC052 R2） | 760×391 | 保留 alpha · webp | `art.party-ticket.file`、`art.credit-ticket.file` |
+| IMG107 | [meow_palm_IMG107_credit-ticket.webp](../assets/images/ui/meow_palm_IMG107_credit-ticket.webp) | 短版金屬貓印 CREDIT 票根（SRC052 R2） | 760×391 | 保留 alpha · webp | `art.credit-ticket.file` |
 | IMG108 | [meow_palm_IMG108_records-full.webp](../assets/images/ui/meow_palm_IMG108_records-full.webp) | 連續全畫面遊戲紀錄機台（SRC052 R2） | 780×1285 | 不透明 · webp | `art.records-full.file` |
 | IMG109 | [meow_palm_IMG109_item-time.webp](../assets/images/ui/meow_palm_IMG109_item-time.webp) | 玩法說明圖示：加時間鬧鐘（SRC055，核定設計圖去背） | 192×192 | 保留 alpha · webp | `art.item-time.file` |
 | IMG110 | [meow_palm_IMG110_item-mp.webp](../assets/images/ui/meow_palm_IMG110_item-mp.webp) | 玩法說明圖示：加 MP 能量罐（SRC055，核定設計圖去背） | 192×192 | 保留 alpha · webp | `art.item-mp.file` |
 | IMG111 | [meow_palm_IMG111_item-score.webp](../assets/images/ui/meow_palm_IMG111_item-score.webp) | 玩法說明圖示：加分星星（SRC055，核定設計圖去背） | 192×192 | 保留 alpha · webp | `art.item-score.file` |
 | IMG112 | [meow_palm_IMG112_item-lady.webp](../assets/images/ui/meow_palm_IMG112_item-lady.webp) | 玩法說明圖示：美女貓（扣分）（SRC055，核定設計圖去背） | 192×192 | 保留 alpha · webp | `art.item-lady.file` |
 | IMG113 | [meow_palm_IMG113_item-rat.webp](../assets/images/ui/meow_palm_IMG113_item-rat.webp) | 玩法說明圖示：老鼠（扣分）（SRC055，核定設計圖去背） | 192×192 | 保留 alpha · webp | `art.item-rat.file` |
+| IMG114 | [meow_palm_IMG114_party-dot.webp](../assets/images/ui/meow_palm_IMG114_party-dot.webp) | 派對節奏圓點：一般，也作解說圖示（SRC057 P4） | 256×256 | 保留 alpha · webp | `party.dots.art.dot`、`art.item-dot.file` |
+| IMG115 | [meow_palm_IMG115_party-dot-hit.webp](../assets/images/ui/meow_palm_IMG115_party-dot-hit.webp) | 派對節奏圓點：被打中（SRC057 P4） | 256×256 | 保留 alpha · webp | `party.dots.art.hit` |
+| IMG116 | [meow_palm_IMG116_mode-badge-challenge.webp](../assets/images/ui/meow_palm_IMG116_mode-badge-challenge.webp) | 挑戰模式標章，戰鬥中上方（SRC059 M1） | 480×180 | 保留 alpha · webp | `art.mode-badge-challenge.file` |
+| IMG117 | [meow_palm_IMG117_mode-normal.webp](../assets/images/ui/meow_palm_IMG117_mode-normal.webp) | 選場模式鍵：一般，未選（SRC059 M3） | 560×132 | 保留 alpha · webp | `art.mode-normal.file` |
+| IMG118 | [meow_palm_IMG118_mode-normal-on.webp](../assets/images/ui/meow_palm_IMG118_mode-normal-on.webp) | 選場模式鍵：一般，選中（SRC059 M3） | 560×132 | 保留 alpha · webp | `art.mode-normal-on.file` |
+| IMG119 | [meow_palm_IMG119_mode-challenge.webp](../assets/images/ui/meow_palm_IMG119_mode-challenge.webp) | 選場模式鍵：挑戰，未選（SRC059 M3） | 560×132 | 保留 alpha · webp | `art.mode-challenge.file` |
+| IMG120 | [meow_palm_IMG120_mode-challenge-on.webp](../assets/images/ui/meow_palm_IMG120_mode-challenge-on.webp) | 選場模式鍵：挑戰，選中（SRC059 M3） | 560×132 | 保留 alpha · webp | `art.mode-challenge-on.file` |
+| IMG121 | [meow_palm_IMG121_mode-party.webp](../assets/images/ui/meow_palm_IMG121_mode-party.webp) | 選場模式鍵：派對，未選（SRC059 M3） | 560×132 | 保留 alpha · webp | `art.mode-party.file` |
+| IMG122 | [meow_palm_IMG122_mode-party-on.webp](../assets/images/ui/meow_palm_IMG122_mode-party-on.webp) | 選場模式鍵：派對，選中（SRC059 M3） | 560×132 | 保留 alpha · webp | `art.mode-party-on.file` |
+| IMG123 | [meow_palm_IMG123_party-ticket.webp](../assets/images/ui/meow_palm_IMG123_party-ticket.webp) | 派對門票（SRC059 M4） | 520×281 | 保留 alpha · webp | `art.party-ticket.file` |
+| IMG124 | [meow_palm_IMG124_party-ticket-own.webp](../assets/images/ui/meow_palm_IMG124_party-ticket-own.webp) | 派對門票：已持有（SRC059 M4） | 520×281 | 保留 alpha · webp | `art.party-ticket-own.file` |
+| IMG125 | [meow_palm_IMG125_ladder-rail.webp](../assets/images/ui/meow_palm_IMG125_ladder-rail.webp) | 派對獎項階梯底座（SRC059 M5） | 1290×200 | 保留 alpha · webp | `art.ladder-rail.file` |
+| IMG126 | [meow_palm_IMG126_ladder-next.webp](../assets/images/ui/meow_palm_IMG126_ladder-next.webp) | 派對獎座：下一個（SRC059 M6） | 192×192 | 保留 alpha · webp | `art.ladder-next.file` |
+| IMG127 | [meow_palm_IMG127_ladder-done.webp](../assets/images/ui/meow_palm_IMG127_ladder-done.webp) | 派對獎座：已達成（SRC059 M6） | 192×192 | 保留 alpha · webp | `art.ladder-done.file` |
+| IMG128 | [meow_palm_IMG128_card-party.webp](../assets/images/ui/meow_palm_IMG128_card-party.webp) | 選場第四場景：電音派對，已解鎖（SRC057 P2） | 680×440 | 不透明 · webp | `world.posters.party`、`art.card-party.file` |
+| IMG129 | [meow_palm_IMG129_card-party-locked.webp](../assets/images/ui/meow_palm_IMG129_card-party-locked.webp) | 選場第四場景：電音派對，上鎖（SRC057 P2） | 680×440 | 不透明 · webp | `art.card-party-locked.file` |
 
 ### 背景音樂 — `assets/music/`
 

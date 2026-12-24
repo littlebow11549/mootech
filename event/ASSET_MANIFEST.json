@@ -9115,7 +9115,6 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "slots": [
-        "art.party-ticket.file",
         "art.credit-ticket.file"
       ]
     },
@@ -9213,6 +9212,264 @@
       "transparency": "保留 alpha",
       "slots": [
         "art.item-rat.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG114",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG114_party-dot.webp",
+      "purpose": "派對節奏圓點：一般，也作解說圖示（SRC057 P4）",
+      "bytes": 23372,
+      "sha256": "86b2d7025bd8d73e94ed79a7463e3c377f3a5bc45df4a975e403c79f46337091",
+      "width": 256,
+      "height": 256,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "party.dots.art.dot",
+        "art.item-dot.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG115",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG115_party-dot-hit.webp",
+      "purpose": "派對節奏圓點：被打中（SRC057 P4）",
+      "bytes": 22780,
+      "sha256": "70ccd13f018319bb34bc03b61f322f5282abc82b4e11f1b0f79c5cc5441d7b80",
+      "width": 256,
+      "height": 256,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "party.dots.art.hit"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG116",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG116_mode-badge-challenge.webp",
+      "purpose": "挑戰模式標章，戰鬥中上方（SRC059 M1）",
+      "bytes": 30178,
+      "sha256": "a9572df3b61f9bcd2fc72ad87148ae601ae6c57180b255da930ac18b87c37962",
+      "width": 480,
+      "height": 180,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.mode-badge-challenge.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG117",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG117_mode-normal.webp",
+      "purpose": "選場模式鍵：一般，未選（SRC059 M3）",
+      "bytes": 30058,
+      "sha256": "43d71623b256f3ec93a2d052791cee955998769cf95a67663ca92e62b071d2c6",
+      "width": 560,
+      "height": 132,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.mode-normal.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG118",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG118_mode-normal-on.webp",
+      "purpose": "選場模式鍵：一般，選中（SRC059 M3）",
+      "bytes": 31274,
+      "sha256": "a04e088e0b6992e5f76c4ff049e303ee1b6e6ad6ca1c4d57082d0e69f8644a53",
+      "width": 560,
+      "height": 132,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.mode-normal-on.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG119",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG119_mode-challenge.webp",
+      "purpose": "選場模式鍵：挑戰，未選（SRC059 M3）",
+      "bytes": 32086,
+      "sha256": "80e6f68ca260e73e5a7e589b1ca058617b20bc0cbd1ec371e23dc9b00ef9050f",
+      "width": 560,
+      "height": 132,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.mode-challenge.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG120",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG120_mode-challenge-on.webp",
+      "purpose": "選場模式鍵：挑戰，選中（SRC059 M3）",
+      "bytes": 32466,
+      "sha256": "3cdd7c86580e0e2cd80de365eb064ed9b1165e238297002346718e99ad8ec139",
+      "width": 560,
+      "height": 132,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.mode-challenge-on.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG121",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG121_mode-party.webp",
+      "purpose": "選場模式鍵：派對，未選（SRC059 M3）",
+      "bytes": 29256,
+      "sha256": "6763a75987e339f6f0088e59aff22612b0ccdb4ba8d0f28d9f4a7c4ac42ced44",
+      "width": 560,
+      "height": 132,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.mode-party.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG122",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG122_mode-party-on.webp",
+      "purpose": "選場模式鍵：派對，選中（SRC059 M3）",
+      "bytes": 30366,
+      "sha256": "dd5db294b81f0e34fef1d33d72fd70bf3b47e7eeab87d23e96d9223920c4e43b",
+      "width": 560,
+      "height": 132,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.mode-party-on.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG123",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG123_party-ticket.webp",
+      "purpose": "派對門票（SRC059 M4）",
+      "bytes": 39450,
+      "sha256": "c81d051caaf90aaf341e72735aee48b4600e7db31053dab0ac3e3534c1acd8cf",
+      "width": 520,
+      "height": 281,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.party-ticket.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG124",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG124_party-ticket-own.webp",
+      "purpose": "派對門票：已持有（SRC059 M4）",
+      "bytes": 39292,
+      "sha256": "d4c40a66c7ff4ac9dd166ffb442ec1d3fe0221b2bce154e2fe1a3aad19dd9539",
+      "width": 520,
+      "height": 281,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.party-ticket-own.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG125",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG125_ladder-rail.webp",
+      "purpose": "派對獎項階梯底座（SRC059 M5）",
+      "bytes": 102164,
+      "sha256": "f3d795ac7f3fadcb08442b9541429bd270806677956cc46fc8a7492f675997ed",
+      "width": 1290,
+      "height": 200,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.ladder-rail.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG126",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG126_ladder-next.webp",
+      "purpose": "派對獎座：下一個（SRC059 M6）",
+      "bytes": 16806,
+      "sha256": "7d5d6043459784d120e616d9718ac180b64f0a94cbadd72cd8ec7b9979a9671e",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.ladder-next.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG127",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG127_ladder-done.webp",
+      "purpose": "派對獎座：已達成（SRC059 M6）",
+      "bytes": 17106,
+      "sha256": "0bc17339e383009ccdc1187dc3b6ba06b11a52acda69825d9da51f6cc09c3c5f",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.ladder-done.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG128",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG128_card-party.webp",
+      "purpose": "選場第四場景：電音派對，已解鎖（SRC057 P2）",
+      "bytes": 88004,
+      "sha256": "2d6ab6a3262696f9aeae53cf2aaf6d8c8694a353abcf6b6617f57884369d6af0",
+      "width": 680,
+      "height": 440,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "world.posters.party",
+        "art.card-party.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG129",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG129_card-party-locked.webp",
+      "purpose": "選場第四場景：電音派對，上鎖（SRC057 P2）",
+      "bytes": 63970,
+      "sha256": "2613925e8254eca1c88a7c2b4e7d100fb1eb42af8021be5d25e0024a43a706e8",
+      "width": 680,
+      "height": 440,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "art.card-party-locked.file"
       ]
     },
     {

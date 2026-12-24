@@ -111,3 +111,19 @@
 - `IMG111` — `meow_palm_IMG111_item-score.webp`：玩法說明圖示：加分星星（SRC055，核定設計圖去背）；192×192。
 - `IMG112` — `meow_palm_IMG112_item-lady.webp`：玩法說明圖示：美女貓（扣分）（SRC055，核定設計圖去背）；192×192。
 - `IMG113` — `meow_palm_IMG113_item-rat.webp`：玩法說明圖示：老鼠（扣分）（SRC055，核定設計圖去背）；192×192。
+- `IMG114` — `meow_palm_IMG114_party-dot.webp`：派對節奏圓點：一般，也作解說圖示（SRC057 P4）；256×256。
+- `IMG115` — `meow_palm_IMG115_party-dot-hit.webp`：派對節奏圓點：被打中（SRC057 P4）；256×256。
+- `IMG116` — `meow_palm_IMG116_mode-badge-challenge.webp`：挑戰模式標章，戰鬥中上方（SRC059 M1）；480×180。
+- `IMG117` — `meow_palm_IMG117_mode-normal.webp`：選場模式鍵：一般，未選（SRC059 M3）；560×132。
+- `IMG118` — `meow_palm_IMG118_mode-normal-on.webp`：選場模式鍵：一般，選中（SRC059 M3）；560×132。
+- `IMG119` — `meow_palm_IMG119_mode-challenge.webp`：選場模式鍵：挑戰，未選（SRC059 M3）；560×132。
+- `IMG120` — `meow_palm_IMG120_mode-challenge-on.webp`：選場模式鍵：挑戰，選中（SRC059 M3）；560×132。
+- `IMG121` — `meow_palm_IMG121_mode-party.webp`：選場模式鍵：派對，未選（SRC059 M3）；560×132。
+- `IMG122` — `meow_palm_IMG122_mode-party-on.webp`：選場模式鍵：派對，選中（SRC059 M3）；560×132。
+- `IMG123` — `meow_palm_IMG123_party-ticket.webp`：派對門票（SRC059 M4）；520×281。
+- `IMG124` — `meow_palm_IMG124_party-ticket-own.webp`：派對門票：已持有（SRC059 M4）；520×281。
+- `IMG125` — `meow_palm_IMG125_ladder-rail.webp`：派對獎項階梯底座（SRC059 M5）；1290×200。
+- `IMG126` — `meow_palm_IMG126_ladder-next.webp`：派對獎座：下一個（SRC059 M6）；192×192。
+- `IMG127` — `meow_palm_IMG127_ladder-done.webp`：派對獎座：已達成（SRC059 M6）；192×192。
+- `IMG128` — `meow_palm_IMG128_card-party.webp`：選場第四場景：電音派對，已解鎖（SRC057 P2）；680×440。
+- `IMG129` — `meow_palm_IMG129_card-party-locked.webp`：選場第四場景：電音派對，上鎖（SRC057 P2）；680×440。

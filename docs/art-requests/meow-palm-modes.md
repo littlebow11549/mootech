@@ -1,6 +1,6 @@
 # 喵來神掌｜模式介面設計：挑戰模式與電音派對
 
-- 狀態：**開單，請 GPT／Kevin 先交設計圖**；使用者看過選定後才切圖
+- 狀態：**M1、M3～M6 已切圖接入**（使用者 2026-12-24：「該補上的美術先上吧」），原稿 [SRC059](../../event/20261223_meow_palm/source/images/meow_palm_SRC059_modes/README.md)，切圖工具 `tools/event-meow-palm/cut-modes.py`。**還缺 M2、M7、M8**
 - 主責：④ 美術（Kevin／Codex）；接入：Claude
 - 相關：派對的場景、圓點、道具、音樂在 [meow-palm-party.md](meow-palm-party.md)
 
@@ -10,7 +10,7 @@
 > （看紅色「連擊 50：銅喵紋章 ×5」字條）很醜。拜託再設計一下。
 > 挑戰模式也是。可以發美術需求去設計。
 
-## 目前的排版（用核定素材暫代，等這張單的圖替換）
+## 開單時的排版（用核定素材暫代，已由 M1、M3～M6 替換）
 
 ![投幣頁門票、派對獎項階梯、挑戰模式選場、挑戰模式戰鬥](previews/meow-palm-modes-now.jpg)
 
