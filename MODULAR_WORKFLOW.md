@@ -55,7 +55,7 @@
 ### 每次進入部門，先查技能再開工
 
 1. 中央列出需求、修改範圍、依賴及驗收條件。總監依第 1 節指定主責與協作部門，部門記錄工作分支及承辦。每次進入部門、換手或返工都重新核對。中央代辦、總監及品質複核也適用。
-2. 依第 7 節查本案技能、專案技能目錄與目前環境可用的工具。先看用途，讀完適用的 `SKILL.md` 和必要參考，再確認技術版本、授權、費用、工具與設備是否可用。只處理本案所需項目。製作時優先調用已有技能，並參考學習筆記。遊戲、活動、3D、特效與音效工作另查 games 的[共用技能庫](https://github.com/littlebow11549/games/tree/HEAD/game-library)與其逐作紀錄，找得到做法就沿用。
+2. 先查[共用技能庫](https://github.com/littlebow11549/skill-library)的守則與[本專案查表](https://github.com/littlebow11549/skill-library/blob/main/projects/cms_system.md)，再依第 7 節查本案技能與目前環境可用的工具。先看用途，讀完適用的 `SKILL.md` 和必要參考，再確認技術版本、授權、費用、工具與設備是否可用。只處理本案所需項目。製作時優先調用已有技能，並參考學習筆記。活動、3D、特效與音效工作另查技能庫的[遊戲經驗總表](https://github.com/littlebow11549/skill-library/blob/main/notes/games/USAGE.md)，找得到做法就沿用。
 3. **動手前**在工單記下選用技能與要採用的步驟。沒有對應技能、只能讀規格或工具不可用時，寫明原因與替代方式，依本案規格繼續可做部分。不得為補齊清單而安裝依賴、動用額度或改動其他專案。
 4. **交件時**列出技能實際用在哪裡、測試或畫面證據與未驗證項目。總監收件審查後交 QA 獨立重驗。中央驗收發現缺漏時，由總監退回原部門補驗。僅列技能名稱不足以證明已使用。
 
@@ -152,13 +152,13 @@
 
 ## 7. 本 repo 對照：mootech-asia/cms_system（CMS 與活動頁）
 
-**開工前**　依[中央與六部門](docs/DEPARTMENTS.md)派工。新設計一律先查[設計學習筆記](docs/DESIGN_STUDY_NOTES.md)選技能，把「設計調用紀錄」填進工單的「技能前查」欄。①②③⑤與總監、⑥審介面時查 [ui-craft](.claude/skills/ui-craft/SKILL.md)。新版本骨架由中央和②③查 [cms-scaffold](.claude/skills/cms-scaffold/SKILL.md)。涉及活動的各部門先讀 [event-workflow](.claude/skills/event-workflow/SKILL.md)，③④與複核涉及角色或吉祥物動畫時另讀 [character-motion-rabbit](.claude/skills/character-motion-rabbit/SKILL.md)。
+**開工前**　依[中央與六部門](docs/DEPARTMENTS.md)派工。每個新任務先依[技能庫查表](https://github.com/littlebow11549/skill-library/blob/main/projects/cms_system.md)選技能，新設計把「設計調用紀錄」填進工單的「技能前查」欄。①②③⑤與總監、⑥審介面時查 [ui-craft](https://github.com/littlebow11549/skill-library/blob/main/skills/ui-craft/SKILL.md)。新版本骨架由中央和②③查 [cms-scaffold](https://github.com/littlebow11549/skill-library/blob/main/skills/cms-scaffold/SKILL.md)。涉及活動的各部門先讀 [event-workflow](https://github.com/littlebow11549/skill-library/blob/main/skills/event-workflow/SKILL.md)，③④與複核涉及角色或吉祥物動畫時另讀 [character-motion-rabbit](https://github.com/littlebow11549/skill-library/blob/main/skills/character-motion-rabbit/SKILL.md)。
 
 [讀取本案最新交接](HANDOFF.md)
 
 - **部門制度**：本 repo 已有 [docs/DEPARTMENTS.md](docs/DEPARTMENTS.md) 的「中央＋六部門」（①設計系統 ②版面頁面 ③互動動效 ④美術（含④-A 交互設計組）⑤內容多語 ⑥品質驗收），就是本文件 §1 在本 repo 的具體版本，照它拆單與分工。⑥ 品質驗收部擔任本文件的「品質複核」。
 - **可分派 subagent**：依 `CLAUDE.md` 鐵則 2（使用者 2026-12-14 推翻原禁令），部門可分派給 subagent，照 §1 派代理鐵則分階段派、同時最多 1 個（上一個交付並檢查後才派下一個，派前在對話說明），各用獨立 worktree；總監與 ⑥ 驗收仍須獨立於製作部門。
-- **總監**：凡新設計（活動主題、主視覺、元件造型、吉祥物動畫、介面美術），在 ⑥ 驗收與送使用者之前，由中央以總監角色依 §4 審核。視覺方向依據：`CLAUDE.md`「主題美術與設計品質鐵則」、[docs/EVENT_THEME_RESKIN.md](docs/EVENT_THEME_RESKIN.md)、該活動的 `event/<活動>/docs/`；人物動畫另依 `.claude/skills/character-motion-rabbit/SKILL.md`。
+- **總監**：凡新設計（活動主題、主視覺、元件造型、吉祥物動畫、介面美術），在 ⑥ 驗收與送使用者之前，由中央以總監角色依 §4 審核。視覺方向依據：`CLAUDE.md`「主題美術與設計品質鐵則」、[docs/EVENT_THEME_RESKIN.md](docs/EVENT_THEME_RESKIN.md)、該活動的 `event/<活動>/docs/`；人物動畫另依 [character-motion-rabbit](https://github.com/littlebow11549/skill-library/blob/main/skills/character-motion-rabbit/SKILL.md)。
 - **確認期**：新活動、換主題或改版時，中央先用 §2 的選擇題確認方向；已定案的條件（共用配置鎖定、輔助按鈕、`EVENT_THEME_RESKIN.md` 的對照）不重問。修 bug 和小改動可以直接拆單。
 - **閘門**：`scripts/pre-report-check.sh` 全部 PASS、`python3 tools/assets.py check`、`scripts/event-assets.py check`；Tailwind 版改完要 `npm run build`；回報用 `CLAUDE.md` 的回報前檢查表。
 - **需求單與素材**：依 `docs/ASSET_STANDARD.md`、`ASSET_MANIFEST.json`；活動素材用 `event/ASSET_MANIFEST.json`。**交接**：`HANDOFF.md`。

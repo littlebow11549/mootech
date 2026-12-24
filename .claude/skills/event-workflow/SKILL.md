@@ -3,6 +3,8 @@ name: event-workflow
 description: "在 cms_system 的 event/ 底下新增或修改任何活動頁（轉盤、刮刮樂、簽到、抽獎、排行榜、限時活動…）時使用；也用在開美術需求單、交給 GPT 產素材、收美術檔套圖、核對美術是否交付、吉祥物 Moo Rabbit／熊北素材相關工作。Triggers include: '新增活動', '做一個活動頁', '活動 mock up', '開美術需求', '美術製作清單', '讓 GPT 做素材', '套圖', '收檔案', '吉祥物', 'Moo Rabbit', '兔比', '熊北', 'event page', 'campaign page', 'art brief', 'delivery checklist'。固定工作流：mock up → 製作美術圖 → 套用，並沿用 20261111_lucky_wheel 累積的規格、檢查與踩過的坑。"
 ---
 
+> 正本在[共用技能庫](https://github.com/littlebow11549/skill-library/blob/main/skills/event-workflow/SKILL.md)。這裡是自動載入用的副本，修改只改正本；內容不同時以正本為準。
+
 # 活動頁工作流（mock up → 製作美術圖 → 套用）
 
 範本：`event/20261111_lucky_wheel/`。新活動先讀它的 `docs/DESIGN_TASKS.md`、`docs/GPT_ASSET_BRIEF.md`、
@@ -10,7 +12,7 @@ description: "在 cms_system 的 event/ 底下新增或修改任何活動頁（�
 
 ## 開工先查學習筆記
 
-新活動、換主題、改演出或開美術需求單前，先查 [設計學習筆記](../../../docs/DESIGN_STUDY_NOTES.md) §2 選技能，填「設計調用紀錄」再動手。
+新活動、換主題、改演出或開美術需求單前，先查[技能庫查表](https://github.com/littlebow11549/skill-library/blob/main/projects/cms_system.md)選技能，填「設計調用紀錄」再動手。
 
 ## 音效來源（每次自動執行）
 

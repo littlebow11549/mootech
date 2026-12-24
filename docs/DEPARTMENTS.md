@@ -42,7 +42,7 @@ Informatica-Administrator（各 repo 都有 `docs/DEPARTMENTS.md`，共用規則
    | 模組 | 名稱與範圍 |
    | 負責部門 | 主責＋協作 |
    | 輸入 | 依據的原話、token、既有頁面、素材 |
-   | 技能前查 | 每次進入部門，先依[共用檢查與本案對照](../MODULAR_WORKFLOW.md#skill-check)記錄可用性、採用步驟或替代方式。交件附實際使用證據 |
+   | 技能前查 | 每次進入部門，先查[共用技能庫](https://github.com/littlebow11549/skill-library)，再依[共用檢查與本案對照](../MODULAR_WORKFLOW.md#skill-check)記錄可用性、採用步驟或替代方式。交件附實際使用證據 |
    | 產出 | 檔案、畫面 |
    | 驗收條件 | 寬度、語系、skin、互動點、效能數字 |
    | 狀態 | 待辦／製作中／待驗收／通過／退回 |
@@ -112,5 +112,5 @@ Informatica-Administrator（各 repo 都有 `docs/DEPARTMENTS.md`，共用規則
 - ④-A 與③分工：④-A 決定「看起來和感覺起來怎樣」（狀態造型、時長、緩動、分鏡），③負責寫成程式（`site.js`、元件 CSS 的 transition／animation）；規格變動經中央更新 token 或共用元件。
 - ② `vN/site`、`site-mobile` 頁面；③ `site.js`／`i18n.js`、活動互動與 3D；⑤ 四語 zh／en／ko／th（`data-i18n`）。
 - ④ 活動素材依 `event/ASSET_MANIFEST.json`、`scripts/event-assets.py`；⑥ `scripts/pre-report-check.sh`、Playwright 截圖。
-- 設計依據：`.claude/skills/ui-craft`（只有本 repo 有）、`.claude/skills/event-workflow`。
+- 設計依據：[共用技能庫](https://github.com/littlebow11549/skill-library)的 [ui-craft](https://github.com/littlebow11549/skill-library/blob/main/skills/ui-craft/SKILL.md)、[event-workflow](https://github.com/littlebow11549/skill-library/blob/main/skills/event-workflow/SKILL.md)。上表的「ui-craft 第 N 層」指這份正本。
 - 規則位置：CLAUDE.md 鐵則 4。

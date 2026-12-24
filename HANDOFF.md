@@ -408,7 +408,7 @@ python3 tools/assets.py brief --name feature_name
 - `event/`：Lucky Wheel、Survival Spin、Card Pack、Blind Box 四款活動。完整入口與素材清單見 [活動總覽](event/README.md)。
 - 卡包／寶箱共用 `event/shared/unbox-3d/`；兩個轉盤目前各有自己的 wheel.js，改共同行為需同步回歸兩款。
 - event 有獨立 `event/ASSET_MANIFEST.json`，repo 層級 checker 委派給 `scripts/event-assets.py check`；不要在兩份 manifest 重複登錄同一活動素材。
-- 改活動前讀 `.claude/skills/event-workflow/SKILL.md`；新活動從 [玩法範本](event/_template/README.md) 建立完整槽位，不複製舊主題素材當成新交付。
+- 改活動前讀 [event-workflow](https://github.com/littlebow11549/skill-library/blob/main/skills/event-workflow/SKILL.md)；新活動從 [玩法範本](event/_template/README.md) 建立完整槽位，不複製舊主題素材當成新交付。
 
 ## 活動行為與待辦界線
 
@@ -464,13 +464,20 @@ Playwright 腳本需 npm 相依套件與 Chromium；以腳本內指定的瀏覽�
 - 2026-12-01／Claude：用第十七／十八層對既有頁面做唯讀稽核（未改程式，待使用者決定是否修改）：(1) v4／v5／v6 `deposit.html` 首存加碼 50% 單選框預設 `checked`，選擇處未揭露流水條件，但提款與紀錄頁有「打碼量未達標」限制；v3 兩選項皆未預設、v1.5／v2 未找到此區塊。(2) `event/20261118_card_pack/index.html` 未宣告 `EVENT_CONTENT`，`store.js` 會無聲退回 `config.js` mock，跑馬燈顯示 6 筆假得獎紀錄；接後台時需確保正式環境不顯示 mock 名單。(3) v6 `withdrawal.html` 送出後直接跳「提款成功」，無金額／手續費確認步驟，標題「成功」與內文「申請已送出」不一致。(4) v6 全站未找到限額／自我排除等安全博弈工具，屬業務決策，未自行新增。站台頁尾註明為介面示範、不涉真實投注。
 - 2026-12-09／Claude：與另一個工作階段（7b6a237，第二十一層＋`references/inspiration-sources.md`）撞上同一份 10 站清單。合併時保留對方的編號與內容（來源 26、第二十一層、Shadertoy 授權說明），我這邊重複的 Shadertoy 授權條目與 `three-d.md` 第 6 條已刪除。只多留一項：來源 27 Awwwards 評審四面向（設計／可用性／創意／內容），放在「驗收時的自我檢查」的四面向檢視條，只當提問清單、不打分、不引用權重百分比（官方頁直接抓取失敗，只有搜尋摘要，權重未核實）。另修正第一層 F 型掃視的來源引用編號（原寫第 21 項，應為第 23 項）。只改文件，未跑站台測試；`references/` 連結檢查無缺檔。未驗證：Awwwards 權重原文；10 站中 godly.website 我這邊未獨立查證，採對方 inspiration-sources.md 的說法。
 - 2026-12-13／Claude：使用者說「更新設計能力」，沿用上次決定只更新 cms_system 的 ui-craft（populove 不動）。先 grep 技能找出四個沒覆蓋的缺口，再抓官方原文核實後新增第二十二層與來源 28~31：①`references/mobile-viewport.md`（新檔）：svh／lvh／dvh 選用、`env(safe-area-inset-*)` 與 `viewport-fit=cover` 成對、虛擬鍵盤與固定底部列；②`i18n-layout.md` 末段：lang、`text-autospace`（MDN 標 Baseline 2025）、`text-spacing-trim`（Limited）、`word-break: keep-all`、泰文行高；③`aria-patterns.md` 末段：WCAG 2.2 的 2.5.7／2.4.11／2.5.8／3.3.8／3.3.7／3.2.6；④`game-ui-art.md` 末段：活動音效重用 `sound.js`、WCAG 1.4.2。稽核發現（未改任何站台檔，等使用者決定）：a) v2／v4／v5／v6 `site` 的 HTML 用了 `env(safe-area-inset-bottom)`（12／25／25／32 頁）但 viewport meta 都沒有 `viewport-fit=cover`，只有 `v2/site-mobile` 26 頁成對，推論這些 env() 補償為 0、未實機驗證；b) v2~v6 `site/*.html` 共 62 個 password input、0 個有 `autocomplete`（v2 3、v3 34、v4 15、v5 5、v6 5）。未驗證：以上兩項沒在實機或瀏覽器操作；泰文行高 ≥1.6 為論壇經驗值；`keep-all` 對中文的影響依 MDN 定義推得、未實測；WCAG 2.4.11 在本 repo 固定底部列的實際遮擋未測。只改技能與文件，未跑站台測試。
+- 2026-12-24／Claude：使用者說「把game cms_system 累積的所有技能與學習筆記 獨立開一個repo」，並要求任何 repo 開新任務都先讀那裡、新筆記也歸檔到那裡、閱讀鐵則路徑全部更新。
+  **工單**：中央派單，總監指派 ①設計系統，分支 `claude/brave-hamilton-4bqlpj`，本對話代辦（未派代理）。
+  **成果**：[skill-library](https://github.com/littlebow11549/skill-library) 收錄 69 個技能、N01～N23、遊戲與活動經驗筆記、五份專案查表、第三方授權全文與查詢檢查工具。
+  本 repo 改了 `CLAUDE.md`、`AGENTS.md`、`MODULAR_WORKFLOW.md`、`docs/DEPARTMENTS.md`、`docs/GPT_TAKEOVER.md`、v7 `TAKEOVER.md`；
+  `docs/DESIGN_STUDY_NOTES.md` 改成轉址；`.claude/skills/` 四個技能標明是自動載入用的副本，正本在技能庫。
+  **自檢**：技能庫 `check` 0 錯誤，本 repo 指向技能庫的連結逐一比對存在。只改文件，未跑畫面測試。
+  **待辦**：獨立 QA、使用者認可；新流程尚未在實際任務走過一次。
 - 2026-12-24／Claude：使用者說「先做好學習筆記與技能歸檔／每次做新的設計時都要先調用學習筆記。看需要調哪些技能來用」。
   **工單**：中央派單，總監指派 ①設計系統，分支 `claude/brave-hamilton-4bqlpj`，本對話代辦（未派代理）。
   **成果**：新增 `docs/DESIGN_STUDY_NOTES.md`（任務對技能查表、N01～N23、外部原文索引與未讀候選、調用紀錄範本）；
   `CLAUDE.md`、`AGENTS.md`、`MODULAR_WORKFLOW.md` §7、ui-craft、event-workflow 都加上「新設計先查」。
   MengTo/Skills 再讀 25 份，累計 48 份，其餘 262 份只看過說明。
   **自檢**：引用的原文路徑、參考檔與筆記編號逐一比對存在。N04 實測過，N03 部分實測，其餘未在本 repo 試做。
-  **待辦**：獨立 QA、使用者認可；卡包節奏依使用者「先」字延後。另三個 mootech repo 尚未加這條規則。
+  **待辦**：獨立 QA、使用者認可；卡包節奏依使用者「先」字延後。（後續：筆記已移到共用技能庫，見上一則。）
 - 2026-12-24／Claude：使用者貼 MengTo/Skills 介紹並說「幫我充實技能庫／研究他的方法／然後歸檔」。
   **工單**：中央派單，總監指派 ①設計系統，工作分支 `claude/brave-hamilton-4bqlpj`，承辦為本對話代辦（未派代理）。
   **技能前查**：既有 ui-craft 全部參考檔標題與相近章節、games 共用技能庫 E01～E42，無 MengTo 紀錄。
