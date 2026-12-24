@@ -10110,6 +10110,13 @@
       "path": "source/images/meow_palm_SRC062_party_hud_rebuild",
       "purpose": "P3 派對戰鬥上下框 PNG/WebP 原稿及尺寸透明驗證",
       "files": 8
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC063_ladder_medals_r2",
+      "purpose": "階段連擊軌、三態座與金銀銅收藏紋章 R2 核定分件",
+      "files": 24
     }
   ],
   "cleanup": {

@@ -1,0 +1,130 @@
+{
+  "badge-bronze": {
+    "dimensions": [
+      232,
+      232
+    ],
+    "rgba": true,
+    "center_alpha": 255,
+    "alpha_bbox": [
+      8,
+      2,
+      223,
+      229
+    ],
+    "sha256_png": "22e1daa98d5dbb5a2381be49d7080d48033469140513fbdf4d4b89cb415d9988",
+    "sha256_webp": "c1248aee8a0761cf0df6d09d45a8c61c6ab55f1273fa524d3bc5071e840d5fbf"
+  },
+  "badge-silver": {
+    "dimensions": [
+      232,
+      232
+    ],
+    "rgba": true,
+    "center_alpha": 255,
+    "alpha_bbox": [
+      8,
+      2,
+      224,
+      229
+    ],
+    "sha256_png": "9bcc28677a7ab1ebda3a0aecf7391bd9ef3275e0ec11d714b521a91a325da2c6",
+    "sha256_webp": "ca69d39b2a13cba9fe56b59560b23898e9670fa997be792425b024e9f794a54b"
+  },
+  "badge-gold": {
+    "dimensions": [
+      232,
+      232
+    ],
+    "rgba": true,
+    "center_alpha": 255,
+    "alpha_bbox": [
+      8,
+      2,
+      224,
+      229
+    ],
+    "sha256_png": "af36746af9d3123d05dd351ecae330ee42d1fe0e20c28cfcf8449df16155cd55",
+    "sha256_webp": "c69ada155b93c089fd7c03208d677f88471bf76f88ef70ff5368790f559766ae"
+  },
+  "ladder-rail": {
+    "dimensions": [
+      1280,
+      220
+    ],
+    "rgba": true,
+    "center_alpha": 255,
+    "alpha_bbox": [
+      0,
+      0,
+      1280,
+      154
+    ],
+    "sha256_png": "dda18d419bc1fc6b70bc09a7eb6013d01f4a880339250cf8c177852dd2af8a2a",
+    "sha256_webp": "11e0dc37b99fff9db4709f11818eeabd8899b6aaaecb6fd457e1ccc2f77675c3"
+  },
+  "ladder-fill": {
+    "dimensions": [
+      1200,
+      40
+    ],
+    "rgba": true,
+    "center_alpha": 255,
+    "alpha_bbox": [
+      2,
+      2,
+      1198,
+      38
+    ],
+    "sha256_png": "1dbd30fa22b09f270415c7bb63c42d16aea3a23e7c256bda00c31880c987b6bb",
+    "sha256_webp": "4e73b318e63b8ffc46592cbbe2a918119d1a477aa39bee2d15bb588c65a18e89"
+  },
+  "ladder-seat-locked": {
+    "dimensions": [
+      192,
+      192
+    ],
+    "rgba": true,
+    "center_alpha": 0,
+    "alpha_bbox": [
+      4,
+      2,
+      187,
+      190
+    ],
+    "sha256_png": "0fe84b9aa12fe310678cbeaffa3f86fd4e08d5682a1846b53147a8216aa63d8a",
+    "sha256_webp": "dfb03c634b8f59573a709059a307970dbb63c4d8090f362162e9ca41cb90af0e"
+  },
+  "ladder-seat-next": {
+    "dimensions": [
+      192,
+      192
+    ],
+    "rgba": true,
+    "center_alpha": 0,
+    "alpha_bbox": [
+      4,
+      2,
+      188,
+      190
+    ],
+    "sha256_png": "a5dc080bbcc9a3b201cfbf38a07dbde2ce823bf6c7221abcfbd80759a53b5c86",
+    "sha256_webp": "481dee8c3ce1e65d51a66d4e8bbc6b6370b2aef89a2033677138d3b643885c67"
+  },
+  "ladder-seat-done": {
+    "dimensions": [
+      192,
+      192
+    ],
+    "rgba": true,
+    "center_alpha": 0,
+    "alpha_bbox": [
+      3,
+      2,
+      189,
+      190
+    ],
+    "sha256_png": "6b0576fd2e5f6e588deabeeed22cb4c9d302d9887cdfbc095c25cabd6d82d744",
+    "sha256_webp": "d7c2b158e46acca9ca68a3ca59ce626e9b537bec47be764276dba1280d2ed2c9"
+  }
+}
