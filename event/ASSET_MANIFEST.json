@@ -10068,6 +10068,27 @@
       "path": "source/sounds/meow_palm_SRC054_skill_voice",
       "purpose": "使用者喵掌波、喵亂打原始 WAV 與配音整合說明",
       "files": 3
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC056_party_stage",
+      "purpose": "派對 R5 渲染/道具證據與雷射接入契約，GLB原檔待恢復",
+      "files": 6
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC057_party_ui",
+      "purpose": "派對場景概念、選場雙態、節奏圓點、道具三視圖、門票原稿",
+      "files": 14
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC059_modes",
+      "purpose": "挑戰與派對第一批概念待切件；不改 runtime",
+      "files": 5
     }
   ],
   "cleanup": {

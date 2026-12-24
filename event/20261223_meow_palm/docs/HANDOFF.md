@@ -1,3 +1,5 @@
+> 2026-12-24｜派對美術第一批（先送非音樂）：[SRC056 R5/道具實際渲染證據與接手契約](../source/3d/meow_palm_SRC056_party_stage/README.md)、[SRC057 概念及分件原稿](../source/images/meow_palm_SRC057_party_ui/README.md)、[SRC059 模式第一批設計](../source/images/meow_palm_SRC059_modes/README.md)。中斷後未提交的 GLB、Blend、材質原圖、P3 上下分件待恢復，勿稱已接入。配樂使用者已定案從上傳音檔 2:25.000 開始至 3:40.971，75.971 秒／139 BPM，母檔已交使用者；本次按使用者要求不將音訊入 Git。後續保留 90 秒遊戲規則，依實際音訊驗證拍點及循環，需獨立測試存檔。M2/M7/M8/P7/P9 待指示。保留 Claude 已有版本，不推 main。
+
 > [SRC048 三件好道具](../source/3d/meow_palm_SRC048_items/README.md)、[SRC046 美女貓](../source/3d/meow_palm_SRC046_lady/README.md)、[SRC047 老鼠](../source/3d/meow_palm_SRC047_mouse/README.md)已接入正式入口。**貓和老鼠是暫用版**：使用者覺得減面後品質差，等 Kevin 重交後換 `3D037`、`3D006` 兩個檔，其他不用改。
 
 > 2026-12-23 20:25 台灣時間：SRC044 無框載入／失敗與深藍視角鍵已獲使用者認可。[原稿、測試與交接](../source/images/meow_palm_SRC044_loading-view/README.md)。本架構分支已套 CSS。正式發布由 Claude 處理；不改遊戲規則與其他美術。

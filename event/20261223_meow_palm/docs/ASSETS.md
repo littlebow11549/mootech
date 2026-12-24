@@ -292,6 +292,9 @@
 | 圖片 | [source/images/meow_palm_SRC055_item-icons](../source/images/meow_palm_SRC055_item-icons) | 玩法說明圖示：使用者指定設計圖與去背原稿 | 8 |
 | 音效 | [source/sounds/meow_palm_SRC053_penalty_voice](../source/sounds/meow_palm_SRC053_penalty_voice) | 使用者兩支尖叫原音、裁切與誤擊實際測試 | 5 |
 | 音效 | [source/sounds/meow_palm_SRC054_skill_voice](../source/sounds/meow_palm_SRC054_skill_voice) | 使用者喵掌波、喵亂打原始 WAV 與配音整合說明 | 3 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC056_party_stage](../source/3d/meow_palm_SRC056_party_stage) | 派對 R5 渲染/道具證據與雷射接入契約，GLB原檔待恢復 | 6 |
+| 圖片 | [source/images/meow_palm_SRC057_party_ui](../source/images/meow_palm_SRC057_party_ui) | 派對場景概念、選場雙態、節奏圓點、道具三視圖、門票原稿 | 14 |
+| 圖片 | [source/images/meow_palm_SRC059_modes](../source/images/meow_palm_SRC059_modes) | 挑戰與派對第一批概念待切件；不改 runtime | 5 |
 
 ## 製作／替換驗收
 
