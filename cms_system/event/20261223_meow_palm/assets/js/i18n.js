@@ -142,7 +142,6 @@ const TEXT = {
   "pop.time": { en: "+{n} s", ko: "+{n}초", th: "+{n} วิ", zh: "+{n} 秒" },
   "rules.items": { en: "Items", ko: "아이템", th: "ไอเทม", zh: "道具" },
   "rules.itemsHow": { en: "Items appear at random. Hit them before they are gone.", ko: "아이템은 무작위로 나타납니다. 사라지기 전에 치세요.", th: "ไอเทมจะโผล่แบบสุ่ม ตบก่อนหายไป", zh: "道具會隨機出現，消失前打到就能拿到。" },
-  "rules.itemsLady": { en: "But leave Miss Meow alone.", ko: "단, 냥 아가씨는 치면 안 됩니다.", th: "แต่อย่าตบสาวเหมียว", zh: "但不要打到喵小姐。" },
   "item.time": { en: "Extra time", ko: "시간 추가", th: "เพิ่มเวลา", zh: "加時間" },
   "item.mp": { en: "Extra MP", ko: "MP 추가", th: "เพิ่ม MP", zh: "加 MP" },
   "item.score": { en: "Bonus points", ko: "보너스 점수", th: "คะแนนพิเศษ", zh: "加分" },

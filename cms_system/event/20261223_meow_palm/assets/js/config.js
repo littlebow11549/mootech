@@ -175,6 +175,12 @@ export const CONFIG = {
     'records-full': { fit: 'slice', box: [390, 643], slice: [154, 20, 108, 20], file: 'assets/images/ui/meow_palm_IMG108_records-full.webp' },
     'records-tab': { fit: 'slice', box: [328, 44], slice: [12, 16, 12, 16], file: 'assets/images/ui/meow_palm_IMG105_tally-carry.webp' },
     'records-row': { fit: 'slice', box: [328, 74], slice: [14, 18, 14, 18], file: 'assets/images/ui/meow_palm_IMG103_tally-count.webp' },
+    // Pictures of the guide, cut from the approved paintings (tools/event-meow-palm/cut-items.py).
+    'item-time': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG109_item-time.webp' },
+    'item-mp': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG110_item-mp.webp' },
+    'item-score': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG111_item-score.webp' },
+    'item-lady': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG112_item-lady.webp' },
+    'item-rat': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG113_item-rat.webp' },
     'credit-ticket': { group: 'vault', fit: 'contain', box: [380, 196], file: 'assets/images/ui/meow_palm_IMG107_credit-ticket.webp' },
     'records-deck': { fit: '100% auto', at: 'top', box: [390, 78], file: 'assets/images/ui/meow_palm_IMG003_deck.webp' },
     // Coin shop: the banner keeps its title on the left; one picture for each pack id in wallet.packs.
@@ -247,8 +253,8 @@ export const CONFIG = {
       { id: 'bronze', rarity: 'rare', name: { en: 'Bronze badge · 1 CREDIT', zh: '銅喵紋章・1 CREDIT', ko: '동 배지 · 1 CREDIT', th: 'เหรียญตราทองแดง · 1 CREDIT' }, icon: 'assets/images/ui/meow_palm_IMG024_badge-bronze.webp' }
     ] }
   },
-  // timeoutMs: how long a download may stay silent. minMs keeps the loading screen from flashing past when the stage is already in memory.
-  load: { tries: 2, timeoutMs: 20000, minMs: 600 },
+  // timeoutMs: how long a download may stay silent. minMs keeps the loading screen from flashing past when the stage is already in memory. framesMs: how long the round waits for the frames of its stage.
+  load: { tries: 2, timeoutMs: 20000, minMs: 600, framesMs: 4000 },
   // Candidate sounds, sources in docs/SOUND_SOURCES.md. Several files under one name play in turn.
   volume: 0.8,
   // Looped between start and end, in seconds. menu plays everywhere outside a round.

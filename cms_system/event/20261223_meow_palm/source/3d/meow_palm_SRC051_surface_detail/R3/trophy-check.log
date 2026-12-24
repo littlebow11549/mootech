@@ -1,0 +1,11 @@
+{ gilded: 28, silver: 28, metalVertices: 6080 }
+Cup positions 8 [
+  '-inner-lower',
+  '-inner-upper',
+  '-outer-lower',
+  '-outer-upper',
+  '+inner-lower',
+  '+inner-upper',
+  '+outer-lower',
+  '+outer-upper'
+] invalid smoothed normals 0 original positions unchanged true indices preserved true

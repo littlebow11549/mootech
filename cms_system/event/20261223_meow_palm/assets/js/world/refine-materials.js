@@ -60,6 +60,15 @@ const triplanar35=(tile,scale,norm='normal35')=>{
       +texture2D(surface35,cell35+c35*.464).rgb*w35.z;
   `;
 };
+// For facets with one flat normal the strongest axis alone is enough: one texture read instead of three. The bias settles 45 degree facets.
+const flat35=(tile,scale)=>{
+  const [u,v]=[[0,.5],[.5,.5],[0,0],[.5,0]][tile];
+  return `
+    vec3 w35=abs(normal35)*vec3(1.,.97,.94);
+    vec2 plane35=w35.x>max(w35.y,w35.z)?pos14.zy:w35.y>w35.z?pos14.xz:pos14.xy;
+    vec3 material35=texture2D(surface35,vec2(${u.toFixed(2)},${v.toFixed(2)})+.018+abs(fract(plane35*${scale.toFixed(3)}*.5)*2.-1.)*.464).rgb;
+  `;
+};
 const trophy=`
     if(vTrophyKind35>.5){
       vec3 eye35=normalize(cameraPosition-pos14);
@@ -88,7 +97,7 @@ function vinyl(mat,mask='1.'){
   const base=red?'vec3(.44,.018,.035)':mid?'vec3(.018,.026,.080)':'vec3(.018,.065,.23)';
   return `
     vec3 normal35=normalize(cross(dFdx(pos14),dFdy(pos14)));
-    ${triplanar35(0,1.30)}
+    ${flat35(0,1.30)}
     float relief35=dot(material35,vec3(.26,.57,.17));
     float wrinkles35=pow(clamp(relief35*1.40,0.,1.),.65);
     vec3 eye35=normalize(cameraPosition-pos14);
@@ -100,7 +109,7 @@ function vinyl(mat,mask='1.'){
 }
 const foliage=`
     vec3 normal35=normalize(cross(dFdx(pos14),dFdy(pos14)));
-    ${triplanar35(2,1.38)}
+    ${flat35(2,1.38)}
     // Classify from the original vertex palette rather than the already shaded RGB.
     float baseGreen35=smoothstep(.004,.065,vColor.g-vColor.r)*(1.-smoothstep(.015,.17,vColor.b-vColor.g));
     vec3 painted35=pow(material35,vec3(1.95));
@@ -111,7 +120,7 @@ const foliage=`
 `;
 const fungus=`
     vec3 normal35=normalize(cross(dFdx(pos14),dFdy(pos14)));
-    ${triplanar35(3,1.1)}
+    ${flat35(3,1.1)}
     float fungi35=smoothstep(.04,.12,vColor.r-vColor.g)*smoothstep(.025,.23,vColor.r)*(1.-smoothstep(.35,.65,vColor.b/(vColor.r+.01)));
     float pores35=dot(material35,vec3(.34,.51,.15));
     float mass35=clamp(.28+1.34*pow(pores35,1.6),.25,1.6);

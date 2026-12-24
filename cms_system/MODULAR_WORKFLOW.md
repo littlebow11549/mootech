@@ -152,7 +152,7 @@
 
 ## 7. 本 repo 對照：mootech-asia/cms_system（CMS 與活動頁）
 
-**開工前**　依[中央與六部門](docs/DEPARTMENTS.md)派工。①②③⑤與總監、⑥審介面時查 [ui-craft](.claude/skills/ui-craft/SKILL.md)。新版本骨架由中央和②③查 [cms-scaffold](.claude/skills/cms-scaffold/SKILL.md)。涉及活動的各部門先讀 [event-workflow](.claude/skills/event-workflow/SKILL.md)，③④與複核涉及角色或吉祥物動畫時另讀 [character-motion-rabbit](.claude/skills/character-motion-rabbit/SKILL.md)。
+**開工前**　依[中央與六部門](docs/DEPARTMENTS.md)派工。新設計一律先查[設計學習筆記](docs/DESIGN_STUDY_NOTES.md)選技能，把「設計調用紀錄」填進工單的「技能前查」欄。①②③⑤與總監、⑥審介面時查 [ui-craft](.claude/skills/ui-craft/SKILL.md)。新版本骨架由中央和②③查 [cms-scaffold](.claude/skills/cms-scaffold/SKILL.md)。涉及活動的各部門先讀 [event-workflow](.claude/skills/event-workflow/SKILL.md)，③④與複核涉及角色或吉祥物動畫時另讀 [character-motion-rabbit](.claude/skills/character-motion-rabbit/SKILL.md)。
 
 [讀取本案最新交接](HANDOFF.md)
 

@@ -146,6 +146,13 @@ button.mp-chip { cursor: pointer; }
 .mp-page > .mp-pic { height: 132px; border-radius: 16px; }
 .mp-coinface { flex: none; width: 44px; height: 44px; }
 .mp-emblem, .mp-dial { flex: none; width: 56px; height: 56px; }
+.mp-itempic { flex: none; width: 64px; height: 64px; margin-block: -2px; } .mp-items .mp-amount b { font-size: 25px; white-space: nowrap; } .mp-items .is-penalty { border-color: #ff958266; } .mp-items .is-penalty .mp-amount b { color: #ff9582; background: none; filter: none; } .mp-items .mp-info b { text-wrap: balance; }
+/* Text whose length differs by language keeps the room of the longest one, so nothing below it moves when the language changes (tools/event-meow-palm/steady.cjs). */
+.mp-steps .mp-row { min-height: calc(3 * 1.55 * 15px + 22px); } .mp-steps p { flex: 1; min-width: 0; text-wrap: pretty; } .mp-two { min-height: calc(2 * 1.55 * 15px); display: grid; align-content: center; }
+.mp-items .mp-row { height: 82px; } .mp-tiers b { min-height: 2.7em; display: grid; place-items: center; } .mp-stats span { display: grid; min-height: 2.7em; align-content: start; justify-content: center; }
+.mp-message > p { min-height: calc(2 * 1.55 * 15px + 28px); display: grid; align-content: center; }
+@media (max-width: 374px) { .mp-steps .mp-row { min-height: calc(4 * 1.55 * 15px + 22px); } .mp-row:has(> .mp-dial) { min-height: 88px; } }
+@media (max-width: 340px) { #selectScreen .mp-deck .mp-notice { min-height: 4em; display: grid; align-content: center; } }
 .mp-dial[data-skill=attack] { background: var(--ev-color-wave); } .mp-dial[data-skill=beam] { background: var(--ev-color-beam); } .mp-dial[data-skill=flurry] { background: var(--ev-color-flurry); }
 .mp-stats { display: flex; justify-content: space-evenly; gap: 8px; padding: 14px 8px; border: 1px solid #916f3a; border-radius: 14px; background: #020c21ab; text-align: center; } .mp-stats > div { flex: 1; min-width: 0; }
 .mp-stats b { display: block; font-size: 28px; line-height: 1.25; font-variant-numeric: tabular-nums; } .mp-stats span { font-size: 14px; line-height: 1.35; color: var(--ev-color-muted); }
@@ -168,6 +175,8 @@ button.mp-chip { cursor: pointer; }
 .mp-track .mp-pic { flex: 0 0 100%; height: 100%; pointer-events: none; }
 .mp-arrow { position: absolute; top: calc(50% - 9px); width: 44px; height: 64px; translate: 0 -50%; border: 0; background: none; cursor: pointer; }
 .mp-arrow { z-index: 1; } .mp-plate { z-index: 1; } .mp-arrow-l { left: -22px; } .mp-arrow-r { right: -22px; }
+/* What lies over the sliding pictures keeps a layer of its own. Otherwise phones make one for each slide and drop it after, and the frame is decoded and painted anew every time. */
+.mp-track, .mp-frame, .mp-arrow, .mp-plate, .mp-plate b { will-change: transform; } .mp-plate b { display: block; font: inherit; color: inherit; }
 .mp-frame { position: absolute; inset: 0 0 18px; pointer-events: none; border: 4px solid transparent; }
 .mp-plate { position: absolute; left: 50%; bottom: 0; translate: -50% 0; min-width: 56%; padding: 5px 18px; border: 2px solid var(--ev-color-gold); border-radius: 10px; background: var(--ev-color-ink); text-align: center; font-size: 23px; line-height: 1.2; white-space: nowrap; }
 .mp-thumbs { flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 16px; }
@@ -482,7 +491,6 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .mp-info mark { margin-left: 6px; padding: 0 6px; border-radius: 5px; background: var(--ev-fill-red); color: var(--ev-color-gold); font-weight: 900; }
 .mp-unlocked { position: absolute; z-index: 5; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding-bottom: 12%; text-align: center; background: radial-gradient(ellipse at 50% 42%, #0a1c48c9 20%, #050d22ee 80%); }
 .mp-unlocked b { padding: 0 .15em; font: italic 900 42px/1.15 var(--ev-font-display); color: transparent; background: var(--ev-fill-sun) text; filter: var(--ev-gold-rim); animation: mp-unlock .5s ease-out; } .mp-unlocked span { font-size: 19px; line-height: 1.45; white-space: pre-line; }
-#coinScreen:has(#unlocked:not([hidden])) ~ #soundTop { filter: brightness(0.25); }
 @keyframes mp-unlock { from { transform: scale(2.1); opacity: 0; } 60% { transform: scale(.93); opacity: 1; } }
 .is-calm :is(.mp-unlocked b, .mp-streak i.is-on) { animation: none; }
 
@@ -548,7 +556,7 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .mp-filter-heading { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .mp-filter-heading > span { font-size: 14px; color: var(--ev-color-label); font-weight: 800; }
 [data-look=records] .mp-filter-heading .mp-reset {
-  min-width: 64px; min-height: 44px; height: 44px; padding-inline: 12px; border: 1px solid transparent;
+  min-width: 72px; min-height: 44px; height: 44px; padding-inline: 12px; border: 1px solid transparent;
   color: var(--ev-color-panel-ink); font-size: 14px; font-weight: 800; text-shadow: none;
 }
 [data-look=records] .mp-field { min-width: 0; display: flex; flex-direction: column; gap: 3px; }

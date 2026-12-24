@@ -8,7 +8,7 @@
 - `SFX005` — `meow_palm_SFX005_crate-break-1.mp3`：木箱破（使用者提供，第 一 下）；0.758 秒。
 - `SFX006` — `meow_palm_SFX006_crate-break-2.mp3`：木箱破（使用者提供，第 二 下）；0.549 秒。
 - `SFX008` — `meow_palm_SFX008_gold-chime.mp3`：金箱加成（候選，待試聽）；0.549 秒。
-- `SFX009` — `meow_palm_SFX009_mouse-squeak.mp3`：誤打老鼠（候選，待試聽）；0.392 秒。
+- `SFX009` — `meow_palm_SFX009_mouse-squeak.mp3`：使用者提供老鼠尖叫，誤擊老鼠（SRC053）；2.194 秒。
 - `SFX010` — `meow_palm_SFX010_palm-wave.mp3`：喵掌波（候選，待試聽）；0.549 秒。
 - `SFX011` — `meow_palm_SFX011_meow-beam.mp3`：喵光波（候選，待試聽）；1.332 秒。
 - `SFX012` — `meow_palm_SFX012_flurry-open.mp3`：喵亂打起手（候選，待試聽）；0.731 秒。
@@ -24,3 +24,6 @@
 - `SFX024` — `meow_palm_SFX024_duel-green-orb.mp3`：命中音・巨靈鬥氣綠寶玉命中原音（普攻、光波、亂打共用）；0.34 秒。
 - `SFX025` — `meow_palm_SFX025_count-tick.wav`：開局倒數 3、2、1（SRC041）；0.31 秒。
 - `SFX026` — `meow_palm_SFX026_round-go.wav`：戰鬥開始（SRC041）；1.05 秒。
+- `SFX027` — `meow_palm_SFX027_lady-scream.wav`：使用者提供女人尖叫，誤擊美女貓（SRC053）；1.33 秒。
+- `SFX028` — `meow_palm_SFX028_wave-voice.mp3`：使用者提供喵掌波配音（SRC054）；0.96 秒。
+- `SFX029` — `meow_palm_SFX029_flurry-voice.mp3`：使用者提供喵亂打配音（SRC054）；7.236 秒。

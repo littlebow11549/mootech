@@ -104,3 +104,10 @@
 - `IMG104` — `meow_palm_IMG104_tally-draws.webp`：結算獲得抽數紅漆金邊底板；656×88。
 - `IMG105` — `meow_palm_IMG105_tally-carry.webp`：結算保留分數深藍金邊底板；656×88。
 - `IMG106` — `meow_palm_IMG106_result-full.webp`：全畫面連續結算得分舞台主視覺；780×1482。
+- `IMG107` — `meow_palm_IMG107_credit-ticket.webp`：短版金屬貓印 CREDIT 票根（SRC052 R2）；760×391。
+- `IMG108` — `meow_palm_IMG108_records-full.webp`：連續全畫面遊戲紀錄機台（SRC052 R2）；780×1285。
+- `IMG109` — `meow_palm_IMG109_item-time.webp`：玩法說明圖示：加時間鬧鐘（SRC055，核定設計圖去背）；192×192。
+- `IMG110` — `meow_palm_IMG110_item-mp.webp`：玩法說明圖示：加 MP 能量罐（SRC055，核定設計圖去背）；192×192。
+- `IMG111` — `meow_palm_IMG111_item-score.webp`：玩法說明圖示：加分星星（SRC055，核定設計圖去背）；192×192。
+- `IMG112` — `meow_palm_IMG112_item-lady.webp`：玩法說明圖示：美女貓（扣分）（SRC055，核定設計圖去背）；192×192。
+- `IMG113` — `meow_palm_IMG113_item-rat.webp`：玩法說明圖示：老鼠（扣分）（SRC055，核定設計圖去背）；192×192。

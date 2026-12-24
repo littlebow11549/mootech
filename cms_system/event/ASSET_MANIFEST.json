@@ -6668,10 +6668,10 @@
       "id": "SFX009",
       "category": "sounds",
       "path": "assets/sounds/meow_palm_SFX009_mouse-squeak.mp3",
-      "purpose": "誤打老鼠（候選，待試聽）",
-      "bytes": 5060,
-      "sha256": "a82fee2b67a71a61316a3546b08991eaad5e5d528bf1d36a5c6e05f7742dbbe7",
-      "durationSeconds": 0.392,
+      "purpose": "使用者提供老鼠尖叫，誤擊老鼠（SRC053）",
+      "bytes": 35569,
+      "sha256": "590f99956e81d01ce5de0a8aee32ee5a00a901a284c88668930e4c3b25c3ce2b",
+      "durationSeconds": 2.194,
       "slots": [
         "sounds.rat.files.0"
       ]
@@ -9048,6 +9048,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "slots": [
+        "art.records-row.file",
         "art.tally-count.file"
       ]
     },
@@ -9080,6 +9081,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "slots": [
+        "art.records-tab.file",
         "art.tally-carry.file"
       ]
     },
@@ -9097,6 +9099,172 @@
       "transparency": "不透明",
       "slots": [
         "art.result-full.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG107",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG107_credit-ticket.webp",
+      "purpose": "短版金屬貓印 CREDIT 票根（SRC052 R2）",
+      "bytes": 68486,
+      "sha256": "dfe81923e4b3c0de852fb5066b715a19bc2c6e0c9d35d2ebf5fc54c7e476454a",
+      "width": 760,
+      "height": 391,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.credit-ticket.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG108",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG108_records-full.webp",
+      "purpose": "連續全畫面遊戲紀錄機台（SRC052 R2）",
+      "bytes": 151694,
+      "sha256": "e3d1079043399fbdfff93d93eedcda8f5ba89e2e5c554b3742b6cf31fef2d252",
+      "width": 780,
+      "height": 1285,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "art.records-full.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG109",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG109_item-time.webp",
+      "purpose": "玩法說明圖示：加時間鬧鐘（SRC055，核定設計圖去背）",
+      "bytes": 11966,
+      "sha256": "add3e26d1201ec08e4cac81b7d2841228a5a7bc321a630b8a8be2b32b4868ea1",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.item-time.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG110",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG110_item-mp.webp",
+      "purpose": "玩法說明圖示：加 MP 能量罐（SRC055，核定設計圖去背）",
+      "bytes": 8216,
+      "sha256": "49c0231a58ac8bda680097b96c3d26fa75d212c8bbc89345cf5901a40941a6ad",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.item-mp.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG111",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG111_item-score.webp",
+      "purpose": "玩法說明圖示：加分星星（SRC055，核定設計圖去背）",
+      "bytes": 12512,
+      "sha256": "8fb2098a2a63d86c60b12e7e03f97eecb968f827b0cf21190f9ca497b8bc2b24",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.item-score.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG112",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG112_item-lady.webp",
+      "purpose": "玩法說明圖示：美女貓（扣分）（SRC055，核定設計圖去背）",
+      "bytes": 13818,
+      "sha256": "37a23e5f165112fe58c832d92a72d46a40ae13378e54d87a5c5af2968a47e8a1",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.item-lady.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG113",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG113_item-rat.webp",
+      "purpose": "玩法說明圖示：老鼠（扣分）（SRC055，核定設計圖去背）",
+      "bytes": 11370,
+      "sha256": "2f3d9ef411f4cdd4dfe6f7a70828479aec65a5c79d08727876f9b5da1b61b6d5",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.item-rat.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX027",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX027_lady-scream.wav",
+      "purpose": "使用者提供女人尖叫，誤擊美女貓（SRC053）",
+      "bytes": 117406,
+      "sha256": "06ca3b5b4f037321a0c5a757d6624f5b66d1a5a862dbdebc3f7c4eac4f622b11",
+      "durationSeconds": 1.33,
+      "slots": [
+        "sounds.lady.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX028",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX028_wave-voice.mp3",
+      "purpose": "使用者提供喵掌波配音（SRC054）",
+      "bytes": 15788,
+      "sha256": "785f0c1f15e83cc476ad839b66bd837c1785d46a1a5ea19690ec1d3b3f6c5fae",
+      "durationSeconds": 0.96,
+      "slots": [
+        "sounds.waveVoice.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "SFX029",
+      "category": "sounds",
+      "path": "assets/sounds/meow_palm_SFX029_flurry-voice.mp3",
+      "purpose": "使用者提供喵亂打配音（SRC054）",
+      "bytes": 116235,
+      "sha256": "e195f615f76c1bb22ac3084f087c0fef31903b7afa0df5e512bc2bd4e88d1f07",
+      "durationSeconds": 7.236,
+      "slots": [
+        "sounds.flurryVoice.files.0"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "3D039",
+      "category": "3d",
+      "path": "assets/3d/textures/meow_palm_3D039_material-detail-r3.webp",
+      "purpose": "R3 專用金屬反射、皮面褶皺、葉脈及菌菇材質（保留 SRC051 R2 木紋）",
+      "bytes": 440546,
+      "sha256": "455850a63c34f2c933197f16e97f26324e25e5f38eefdb95aec7526be9a7281e",
+      "width": 1024,
+      "height": 1024,
+      "transparency": "不透明",
+      "slots": [
+        "world.maps.material_detail_r3"
       ]
     }
   ],
@@ -9861,8 +10029,8 @@
       "event": "20261223_meow_palm",
       "category": "3d",
       "path": "source/3d/meow_palm_SRC051_surface_detail",
-      "purpose": "三場景細緻貼圖母稿、138 primitive 全量盤點及 54 個 runtime mesh 遊戲驗證",
-      "files": 10
+      "purpose": "三場景表面盤點、R2 木紋與 R3 金屬法線／皮革／植被返工，母稿與同視角驗證",
+      "files": 24
     },
     {
       "event": "20261222_porters_surprise",
@@ -9870,6 +10038,34 @@
       "path": "source/3d/porters_surprise_SRC001_paw_bark",
       "purpose": "原骨架加四掌肉球、原叫聲嘴部形變、實際點擊與音訊同步驗證",
       "files": 10
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC052_records_credit",
+      "purpose": "核定連續紀錄、短票根、左右箭頭、四語各尺寸及三場實際測試",
+      "files": 14
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC055_item-icons",
+      "purpose": "玩法說明圖示：使用者指定設計圖與去背原稿",
+      "files": 8
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "sounds",
+      "path": "source/sounds/meow_palm_SRC053_penalty_voice",
+      "purpose": "使用者兩支尖叫原音、裁切與誤擊實際測試",
+      "files": 5
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "sounds",
+      "path": "source/sounds/meow_palm_SRC054_skill_voice",
+      "purpose": "使用者喵掌波、喵亂打原始 WAV 與配音整合說明",
+      "files": 3
     }
   ],
   "cleanup": {
@@ -10028,6 +10224,12 @@
       "id": "CODE007",
       "path": "assets/js/porter-details.js",
       "purpose": "現有皮膚四掌肉球幾何及原叫聲音量包絡"
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "CODE006",
+      "path": "assets/js/world/refine-materials.js",
+      "purpose": "R3 原獎盃平滑法線與反射材質及椅墊、籃球、植被表面精修"
     }
   ]
 }

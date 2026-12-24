@@ -42,8 +42,11 @@ let manual = false, seed = null, lost = false, dirty = true, last = performance.
 const notes = { coinNotice: ['coin.hint'], selectNotice: ['select.hint'], resultNotice: null, drawNotice: null, pauseNotice: null };
 function say(id, key, vars) { notes[id] = key ? [key, vars] : null; $(id).textContent = key ? t(key, vars) : ''; }
 const soundTo = slot => { if (!slot.contains(soundKey)) slot.append(soundKey); }, soundKey = $('btnSound');
+// The stage on offer plays its own track from the choice on, through the loading screen and into the round. Stages skipped on the way are not downloaded.
+let tuning = 0;
+function tune(name, wait = 0) { clearTimeout(tuning); const play = () => audio.score(['select', 'load', 'ready', 'play'].includes(name) ? cfg.stages[stageAt].id : 'menu'); if (wait) tuning = setTimeout(play, wait); else play(); }
 function show(name) {
-  if (name !== 'paused') audio.score(['play', 'ready'].includes(name) ? cfg.stages[stageAt].id : 'menu');
+  if (name !== 'paused') tune(name);
   // A stick already held during the countdown keeps its hold when the clock starts.
   if (!(screen === 'ready' && name === 'play')) { walker.stop(); stick.release(); } screen = name; document.body.dataset.screen = name; $('gate').hidden = name !== 'load' && name !== 'ready';
   $('stick').hidden = $('viewKey').hidden = !walker.area || !['ready', 'play'].includes(name); if (!['ready', 'play'].includes(name)) mouse.release();
@@ -103,7 +106,7 @@ function modesView() {
 for (const b of $('modes').children) b.addEventListener('click', () => { if (starting) return; wanted = b.dataset.mode; modesView(); });
 const coinHint = () => say('coinNotice', failed ? 'view.failed' : wallet.state.credit > 0 ? 'coin.ready' : wallet.state.coins > 0 ? 'coin.hint' : fromHub ? 'coin.emptyHub' : 'coin.empty', { n: spent() ? cfg.wallet.startCoins : wallet.state.credit });
 function toCoin() { clearTimeout(onward); show('coin'); $('coin').classList.remove('is-in', 'is-next'); $('coinDrop').hidden = true; coinHint(); streakView(); balances(); }
-function toSelect() { clearTimeout(onward); $('unlocked').hidden = true; show('select'); say('selectNotice', failed ? 'view.failed' : 'select.hint'); modesView(); balances(); place(false); }
+function toSelect() { clearTimeout(onward); $('unlocked').hidden = true; show('select'); say('selectNotice', failed ? 'view.failed' : 'select.hint'); modesView(); balances(); place(false); rails(cfg.stages[stageAt].id); }
 
 // --- menu pages. A stage picture is the finished card, or a snapshot of the current stage until one exists.
 const shots = {};
@@ -127,7 +130,7 @@ function toShop() {
 // Orders left by that shop, also from another tab or when the browser brings this page back.
 const collect = () => { if (ledger.collect()) { balances(); if (screen === 'coin') coinHint(); } };
 addEventListener('storage', e => { if (e.key === cfg.mall.coinOrders.orders) collect(); }); addEventListener('pageshow', collect);
-function go(name) { if (name === 'shop' && !ownShop && !(starting || inserting || vault.busy)) return toShop(); if (starting || inserting || menu.locked || vault.busy) return; if (name === 'collection') return toVault(); if (name === 'home') return toCoin(); if (name === 'select') return toSelect(); const from = screen; if (screen !== 'menu') show('menu'); menu.open(name, from === 'select' ? 'select' : from === 'coin' ? 'home' : undefined); }
+function go(name) { if (name === 'shop' && !ownShop && !(starting || inserting || vault.busy)) return toShop(); if (starting || inserting || menu.locked || vault.busy) return; if (name === 'collection') return toVault(); if (name === 'home') return toCoin(); if (name === 'select') return toSelect(); if (name === 'rules') { art.want('guide'); art.want('result'); } const from = screen; if (screen !== 'menu') show('menu'); menu.open(name, from === 'select' ? 'select' : from === 'coin' ? 'home' : undefined); }
 $('selectBack').addEventListener('click', () => go('home'));
 
 // --- coin: tap, or drag into the slot. Releasing anywhere else changes nothing.
@@ -175,8 +178,10 @@ cfg.stages.forEach((s, i) => {
 });
 function place(animate = true, offset = 0) {
   const track = $('track'); track.classList.toggle('is-drag', !animate); track.style.transform = `translateX(calc(${-stageAt * 100}% + ${offset}px))`;
-  $('stageName').textContent = t('stage.' + cfg.stages[stageAt].id);
-  [...$('thumbs').children].forEach((b, i) => { b.setAttribute('aria-pressed', i === stageAt); b.lastChild.textContent = t('stage.' + cfg.stages[i].id); });
+  // Only what changed is written: this runs on every move of the finger, and each write paints the plate again.
+  set($('stageName').firstElementChild, t('stage.' + cfg.stages[stageAt].id));
+  [...$('thumbs').children].forEach((b, i) => { if (b.getAttribute('aria-pressed') !== String(i === stageAt)) b.setAttribute('aria-pressed', i === stageAt); set(b.lastChild, t('stage.' + cfg.stages[i].id)); });
+  if (animate && screen === 'select') { rails(cfg.stages[stageAt].id); tune('select', 250); }
 }
 function choose(i) { if (starting) return; stageAt = (i + N) % N; place(); }
 {
@@ -200,7 +205,8 @@ $('prev').addEventListener('click', () => choose(stageAt - 1)); $('next').addEve
 
 // Puts the player at the centre of a loaded stage, walking and turning all round where the stage allows it.
 function enterStage(id) {
-  const area = cfg.stages.find(s => s.id === id).walk; view.useStage(id); view.keepOnly(id); dress(); view.setThird(behind(), area, seen); walker.enter(area); turner.range(area ? Infinity : undefined, area ? cfg.walk.pitch : null); turner.set(0); view.stand(0, 0, area ? turner.pitch : null);
+  const area = cfg.stages.find(s => s.id === id).walk; view.useStage(id); view.keepOnly(id); const dressed = dress(); view.setThird(behind(), area, seen); walker.enter(area); turner.range(area ? Infinity : undefined, area ? cfg.walk.pitch : null); turner.set(0); view.stand(0, 0, area ? turner.pitch : null);
+  return dressed;
 }
 // Switches the view in the middle of a round. The cat is one more download, made once; the first person stays until it is in.
 let swapping = false;
@@ -268,11 +274,12 @@ async function reach(id, arrive) {
   const mine = ++visit, ready = performance.now() + (manual ? 0 : cfg.load.minMs); starting = true; charging = false; retry = () => reach(id, arrive); gate({ mode: 'load', id, p: 0 }); show('load'); balances();
   // The third-person cat is one more download, made once, behind the same bar.
   const part = [0, behind() && !view.body ? 0 : 1], bar = (i, p) => { part[i] = p; if (mine === visit) gate({ p: part[0] * 0.7 + part[1] * 0.3 }); };
-  try { await Promise.all([view.loadStage(id, p => bar(0, p)), behind() && view.loadBody(p => bar(1, p))]); }
+  // The frames of this stage belong to the wait as well, or the round opens in the frames of the last one.
+  try { await Promise.all([view.loadStage(id, p => bar(0, p)), railsSoon(id), behind() && view.loadBody(p => bar(1, p))]); }
   catch (e) { if (mine === visit) { starting = false; gate({ mode: 'failed' }); $('gateRetry').focus({ preventScroll: true }); } return; }
   if (mine !== visit) return; gate({ p: 1 }); const left = ready - performance.now(); if (left > 0) await new Promise(f => setTimeout(f, left)); if (mine !== visit) return;
   if (lost) { leaveGate(); say('selectNotice', 'view.lost'); return; }
-  view.clear(); enterStage(id); await arrive();
+  view.clear(); await enterStage(id); if (mine !== visit) return; await arrive();
 }
 function leaveGate() { if (screen !== 'load' || charging) return; visit++; starting = false; toSelect(); }
 $('gateBack').addEventListener('click', leaveGate); $('gateRetry').addEventListener('click', () => { if (screen === 'load' && now.mode === 'failed') retry(); });
@@ -290,7 +297,7 @@ function start() {
     const refuse = key => { starting = false; toSelect(); $('modes').hidden = true; $('selectNotice').hidden = false; say('selectNotice', key, { n: cfg.challenge.coins }); };
     if (!r.ok) return refuse(r.reason === 'network' ? 'net.retry' : r.reason === 'no-ticket' ? 'challenge.none' : 'select.failed');
     // A retry after a lost reply answers with the stage the round was opened on.
-    if (r.stage && r.stage !== id) { stageAt = cfg.stages.findIndex(s => s.id === r.stage); place(false); charging = true; gate({ id: r.stage, p: 0 }); try { await view.loadStage(r.stage, p => gate({ p })); enterStage(r.stage); } catch (e) { return refuse('net.retry'); } finally { charging = false; } }
+    if (r.stage && r.stage !== id) { stageAt = cfg.stages.findIndex(s => s.id === r.stage); place(false); charging = true; gate({ id: r.stage, p: 0 }); try { await Promise.all([view.loadStage(r.stage, p => gate({ p })), railsSoon(r.stage)]); await enterStage(r.stage); } catch (e) { return refuse('net.retry'); } finally { charging = false; } }
     starting = false; roundId = r.intent; hard = r.mode === 'challenge'; round = createRound(hard ? challenge(cfg) : cfg, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
     // The results screen and the chest download now, while the round is played.
     art.want('result'); reveal.load(); if (walker.area) view.loadBody().catch(() => {}); viewKey();
@@ -409,10 +416,16 @@ function skillButtons() {
   }));
 }
 // The frames of the stage being played; until they are in, or without them, the plain ones show.
-async function dress() {
-  const id = cfg.stages[stageAt].id, [top, bottom, face] = await Promise.all(['top', 'bottom', 'face'].map(k => art.picture(`rail-${k}-${id}`))), el = $('hud');
-  if (cfg.stages[stageAt].id !== id) return; if (!top || !bottom) { delete el.dataset.court; return; }
+const rails = id => Promise.all(['top', 'bottom', 'face'].map(k => art.picture(`rail-${k}-${id}`)));
+// Frames that are slow to arrive do not hold the round back: it opens in the plain ones and changes when they are in.
+const railsSoon = id => Promise.race([rails(id), new Promise(f => setTimeout(f, cfg.load.framesMs))]);
+function wear(id, [top, bottom, face]) {
+  const el = $('hud'); if (cfg.stages[stageAt].id !== id) return; if (!top || !bottom) { delete el.dataset.court; return; }
+  if (el.dataset.court === id) return;
   el.dataset.court = id; for (const [k, img] of [['top', top], ['bottom', bottom], ['face', face]]) el.style.setProperty('--rail-' + k, img ? `url("${img.src}")` : 'none');
+}
+async function dress() {
+  const id = cfg.stages[stageAt].id, got = await railsSoon(id); wear(id, got || []); if (!got) rails(id).then(late => wear(id, late));
 }
 function hud() {
   $('score').toggleAttribute('data-long', round.score >= 1000); if (round.combo >= 10) $('combo').dataset.long = round.combo >= 100 ? 3 : ''; else delete $('combo').dataset.long;

@@ -1,0 +1,62 @@
+{
+  "trophy": {
+    "meanAbsoluteRGBDifference": 18.65,
+    "pixelsWithMaxChannelDifferenceOver12Pct": 58.8,
+    "roi": [
+      20,
+      186,
+      173,
+      351
+    ]
+  },
+  "chair cushion": {
+    "meanAbsoluteRGBDifference": 15.35,
+    "pixelsWithMaxChannelDifferenceOver12Pct": 64.71,
+    "roi": [
+      303,
+      720,
+      470,
+      821
+    ]
+  },
+  "chair wood": {
+    "meanAbsoluteRGBDifference": 0.0,
+    "pixelsWithMaxChannelDifferenceOver12Pct": 0.0,
+    "roi": [
+      302,
+      842,
+      470,
+      922
+    ]
+  },
+  "street basketball": {
+    "meanAbsoluteRGBDifference": 9.61,
+    "pixelsWithMaxChannelDifferenceOver12Pct": 49.15,
+    "roi": [
+      332,
+      320,
+      378,
+      371
+    ]
+  },
+  "street wood": {
+    "meanAbsoluteRGBDifference": 0.0,
+    "pixelsWithMaxChannelDifferenceOver12Pct": 0.0,
+    "roi": [
+      52,
+      360,
+      318,
+      384
+    ]
+  },
+  "forest broadleaves": {
+    "meanAbsoluteRGBDifference": 18.85,
+    "pixelsWithMaxChannelDifferenceOver12Pct": 58.5,
+    "roi": [
+      254,
+      323,
+      333,
+      389
+    ]
+  }
+}

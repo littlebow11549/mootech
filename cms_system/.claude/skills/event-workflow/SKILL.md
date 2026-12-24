@@ -8,6 +8,10 @@ description: "在 cms_system 的 event/ 底下新增或修改任何活動頁（�
 範本：`event/20261111_lucky_wheel/`。新活動先讀它的 `docs/DESIGN_TASKS.md`、`docs/GPT_ASSET_BRIEF.md`、
 `docs/DELIVERY_CHECKLIST.md`、`assets/js/*.js`，照同樣結構做，不要重新發明。
 
+## 開工先查學習筆記
+
+新活動、換主題、改演出或開美術需求單前，先查 [設計學習筆記](../../../docs/DESIGN_STUDY_NOTES.md) §2 選技能，填「設計調用紀錄」再動手。
+
 ## 音效來源（每次自動執行）
 
 新增或調整音效、配音、配樂時先執行共用遊戲庫 E32 音效搜尋，連同 E17 對時試聽。依序查可讀的 iCloud Drive / sound、共用遊戲庫前三作的 assets/source/sfx 子目錄及 CMS 各歷史活動 event/*/assets/sounds，含中文名、共用素材和歷史使用紀錄。不可讀的來源明列，繼續查其餘來源，不等使用者再次指定。先比對音檔與觸發點並提供直接可播的候選，確認授權與選用後才換正式音檔。找不到合適素材才另製作。
