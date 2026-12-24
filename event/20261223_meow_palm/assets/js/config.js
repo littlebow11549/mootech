@@ -71,7 +71,7 @@ export const CONFIG = {
     { id: 'time', glow: 0xff7a2e, glowSize: 1.05, lit: 0.42, glb: 'assets/3d/models/meow_palm_3D034_item-time.glb', weight: 1, perRound: 2, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 4.5, seconds: 5, sound: ['gold', 1.2] },
     { id: 'mp', glow: 0x35c4ff, glowSize: 1.05, lit: 0.42, glb: 'assets/3d/models/meow_palm_3D035_item-mp.glb', weight: 1.2, perRound: 3, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 4.5, mp: 30, sound: ['gold', 1] },
     { id: 'score', glow: 0xffc62e, glowSize: 1.05, lit: 0.42, glb: 'assets/3d/models/meow_palm_3D036_item-score.glb', weight: 1.2, perRound: 3, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 4, points: 20, sound: ['gold', 0.85] },
-    { id: 'lady', glow: 0xff6fb4, glowSize: 1.3, glowUp: 0.1, lit: 0.12, glb: 'assets/3d/models/meow_palm_3D037_item-lady.glb', weight: 1.6, perRound: 4, size: 1.5, y: 0.75, r: 4.4, yaws: [-8, -3, 3, 8], life: 5, points: -20, penalty: true, wide: 0.56, hurt: 0.7, clips: { idle: 'Lady_Pose', hit: 'Lady_Hit' }, sound: ['rat', 0.8] }
+    { id: 'lady', glow: 0xff6fb4, glowSize: 1.3, glowUp: 0.1, lit: 0.12, glb: 'assets/3d/models/meow_palm_3D037_item-lady.glb', weight: 1.6, perRound: 4, size: 1.5, y: 0.75, r: 4.4, yaws: [-8, -3, 3, 8], life: 5, points: -20, penalty: true, wide: 0.56, hurt: 0.7, clips: { idle: 'Lady_Pose', hit: 'Lady_Hit' }, sound: ['lady', 1] }
   ] },
   // Hitting a mouse. pattern: ms on, off, on for the phone's motor; px and ms: how far and how long the picture jolts.
   buzz: { pattern: [70, 40, 110], px: 9, ms: 360 },
@@ -117,6 +117,7 @@ export const CONFIG = {
   // Planting, running water and finish of the stages, and the pictures of the loading screen.
   world: {
     maps: {
+      material_detail_r3: 'assets/3d/textures/meow_palm_3D039_material-detail-r3.webp',
       prop_material_atlas: 'assets/3d/textures/meow_palm_3D038_prop-material-atlas.webp',
       concrete_floor_02: 'assets/3d/textures/meow_palm_3D016_concrete-floor-02.webp',
       fern_02: 'assets/3d/textures/meow_palm_3D017_fern-02.webp',
@@ -171,6 +172,10 @@ export const CONFIG = {
     'tab-home': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG081_tab-home.webp' }, 'tab-home-on': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG082_tab-home-on.webp' }, 'tab-history': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG083_tab-history.webp' }, 'tab-history-on': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG084_tab-history-on.webp' }, 'tab-collection': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG085_tab-collection.webp' }, 'tab-collection-on': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG086_tab-collection-on.webp' }, 'tab-rules': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG087_tab-rules.webp' }, 'tab-rules-on': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG088_tab-rules-on.webp' }, 'tab-settings': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG089_tab-settings.webp' }, 'tab-settings-on': { fit: 'contain', box: [30, 30], file: 'assets/images/ui/meow_palm_IMG090_tab-settings-on.webp' },
     // The records banner keeps its text on the left half; records-deck is the deck picture seen from the top at full width.
     'records-hero': { fit: 'cover', box: [390, 130], file: 'assets/images/ui/meow_palm_IMG009_banner.webp' },
+    'records-full': { fit: 'slice', box: [390, 643], slice: [154, 20, 108, 20], file: 'assets/images/ui/meow_palm_IMG108_records-full.webp' },
+    'records-tab': { fit: 'slice', box: [328, 44], slice: [12, 16, 12, 16], file: 'assets/images/ui/meow_palm_IMG105_tally-carry.webp' },
+    'records-row': { fit: 'slice', box: [328, 74], slice: [14, 18, 14, 18], file: 'assets/images/ui/meow_palm_IMG103_tally-count.webp' },
+    'credit-ticket': { group: 'vault', fit: 'contain', box: [380, 196], file: 'assets/images/ui/meow_palm_IMG107_credit-ticket.webp' },
     'records-deck': { fit: '100% auto', at: 'top', box: [390, 78], file: 'assets/images/ui/meow_palm_IMG003_deck.webp' },
     // Coin shop: the banner keeps its title on the left; one picture for each pack id in wallet.packs.
     'shop-hero': { fit: 'cover', box: [390, 130], file: 'assets/images/ui/meow_palm_IMG010_shop-hero.webp' },
@@ -267,7 +272,10 @@ export const CONFIG = {
     whoosh: { files: ['assets/sounds/meow_palm_SFX004_palm-whoosh.mp3'], gain: 0.4 },
     wood: { files: ['assets/sounds/meow_palm_SFX005_crate-break-1.mp3', 'assets/sounds/meow_palm_SFX006_crate-break-2.mp3'], gain: 0.55 },
     gold: { files: ['assets/sounds/meow_palm_SFX008_gold-chime.mp3'], gain: 0.9 },
-    rat: { files: ['assets/sounds/meow_palm_SFX009_mouse-squeak.mp3'], gain: 0.7 },
+    rat: { files: ['assets/sounds/meow_palm_SFX009_mouse-squeak.mp3?v=1c40ede8e3'], gain: 0.7 },
+    lady: { files: ['assets/sounds/meow_palm_SFX027_lady-scream.wav'], gain: 0.7 },
+    waveVoice: { files: ['assets/sounds/meow_palm_SFX028_wave-voice.mp3'], gain: .75, voice: 1 },
+    flurryVoice: { files: ['assets/sounds/meow_palm_SFX029_flurry-voice.mp3'], gain: .92, voice: 2 },
     wave: { files: ['assets/sounds/meow_palm_SFX010_palm-wave.mp3'], gain: 0.9 },
     impact: { files: ['assets/sounds/meow_palm_SFX017_impact-1.wav', 'assets/sounds/meow_palm_SFX018_impact-2.wav'], gain: 0.75 },
     crack: { files: ['assets/sounds/meow_palm_SFX019_wood-crack.wav'], gain: 0.51 },

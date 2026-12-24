@@ -1,0 +1,10 @@
+import fs from 'node:fs'; import {MeshoptDecoder} from './meshopt.mjs';
+await MeshoptDecoder.ready;
+let d='surface-r3/event/20261223_meow_palm/assets/3d/models/';
+for(const [label,id] of [['gym','002'],['street','001'],['forest','003']]){
+ let a=fs.readFileSync(d+'meow_palm_3D'+id+'_stage-'+label+'.glb'),s=a.readUInt32LE(12),g=JSON.parse(a.subarray(20,20+s).toString()),bin=a.subarray(28+s),cache=new Map();
+ function view(i){if(cache.has(i))return cache.get(i);let v=g.bufferViews[i],e=v.extensions?.EXT_meshopt_compression,out;if(e){out=new Uint8Array(e.count*e.byteStride);MeshoptDecoder.decodeGltfBuffer(out,e.count,e.byteStride,bin.subarray(e.byteOffset||0,(e.byteOffset||0)+e.byteLength),e.mode,e.filter||'NONE')}else out=bin.subarray(v.byteOffset||0,(v.byteOffset||0)+v.byteLength);cache.set(i,out);return out}
+ function acc(i){if(i==null)return null;let a=g.accessors[i],v=g.bufferViews[a.bufferView],buf=view(a.bufferView),dt=new DataView(buf.buffer,buf.byteOffset,buf.byteLength),fmt={5126:['getFloat32',4],5123:['getUint16',2],5125:['getUint32',4],5121:['getUint8',1],5120:['getInt8',1],5122:['getInt16',2]}[a.componentType],dim=a.type==='SCALAR'?1:Number(a.type.at(-1));let stride=v.byteStride||dim*fmt[1],out=[];for(let i=0;i<a.count;i++)for(let j=0;j<dim;j++){let x=dt[fmt[0]]((a.byteOffset||0)+i*stride+j*fmt[1],true);if(a.normalized)x/=({5121:255,5123:65535,5120:127,5122:32767}[a.componentType]||1);out.push(x)}return out}
+ let raw={};for(let n of g.nodes)if(n.mesh!==undefined && /^(Champions|Equipment|Grandstand|Ringside|Vault31|NightLeague|Stereo_plain|Undergrowth|Orchids|Bell31|Canopy29|LeafLitter)/.test(n.name)){let pp=g.meshes[n.mesh].primitives;pp.forEach((p,i)=>{let k=n.name+(pp.length>1?'_'+(i+1):'');raw[k]={verts:acc(p.attributes.POSITION),colors:acc(p.attributes.COLOR_0),norms:acc(p.attributes.NORMAL),indices:acc(p.indices),mat:g.materials[p.material].name,base:g.materials[p.material].pbrMetallicRoughness?.baseColorFactor}})}
+ fs.writeFileSync('surface-qa/'+label+'-geometry.json',JSON.stringify(raw));
+}

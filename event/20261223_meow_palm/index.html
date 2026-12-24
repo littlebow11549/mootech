@@ -9,7 +9,7 @@
 <script>
 // The browser may still hold the files of the last release: ask past its store, and open the new version under its own address.
 (() => {
-  const BUILD = '0573bf8db7';
+  const BUILD = '1c40ede8e3';
   fetch('version.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(n => {
     const to = new URL(location.href); if (!n || !n.version || n.version === BUILD || to.searchParams.get('build') === n.version) return;
     if (document.body && !['coin', 'load', ''].includes(document.body.dataset.screen || '')) return;
@@ -17,12 +17,12 @@
   }).catch(() => {});
 })();
 </script>
-<script type="importmap">{"imports":{"./assets/js/ambience.js":"./assets/js/ambience.js?v=0573bf8db7","./assets/js/app.js":"./assets/js/app.js?v=0573bf8db7","./assets/js/art.js":"./assets/js/art.js?v=0573bf8db7","./assets/js/audio.js":"./assets/js/audio.js?v=0573bf8db7","./assets/js/buzz.js":"./assets/js/buzz.js?v=0573bf8db7","./assets/js/config.js":"./assets/js/config.js?v=0573bf8db7","./assets/js/fighter.js":"./assets/js/fighter.js?v=0573bf8db7","./assets/js/flurry.js":"./assets/js/flurry.js?v=0573bf8db7","./assets/js/glow.js":"./assets/js/glow.js?v=0573bf8db7","./assets/js/i18n.js":"./assets/js/i18n.js?v=0573bf8db7","./assets/js/impact.js":"./assets/js/impact.js?v=0573bf8db7","./assets/js/input.js":"./assets/js/input.js?v=0573bf8db7","./assets/js/menu.js":"./assets/js/menu.js?v=0573bf8db7","./assets/js/miao.js":"./assets/js/miao.js?v=0573bf8db7","./assets/js/moves.js":"./assets/js/moves.js?v=0573bf8db7","./assets/js/overlay.js":"./assets/js/overlay.js?v=0573bf8db7","./assets/js/palm-light.js":"./assets/js/palm-light.js?v=0573bf8db7","./assets/js/points.js":"./assets/js/points.js?v=0573bf8db7","./assets/js/reveal.js":"./assets/js/reveal.js?v=0573bf8db7","./assets/js/scene.js":"./assets/js/scene.js?v=0573bf8db7","./assets/js/stages.js":"./assets/js/stages.js?v=0573bf8db7","./assets/js/state.js":"./assets/js/state.js?v=0573bf8db7","./assets/js/trade-show.js":"./assets/js/trade-show.js?v=0573bf8db7","./assets/js/vault.js":"./assets/js/vault.js?v=0573bf8db7","./assets/js/vendor/meshopt_decoder.min.js":"./assets/js/vendor/meshopt_decoder.min.js?v=0573bf8db7","./assets/js/vendor/three-gltf.min.js":"./assets/js/vendor/three-gltf.min.js?v=0573bf8db7","./assets/js/walk.js":"./assets/js/walk.js?v=0573bf8db7","./assets/js/wallet.js":"./assets/js/wallet.js?v=0573bf8db7","./assets/js/wave.js":"./assets/js/wave.js?v=0573bf8db7","./assets/js/world/court.js":"./assets/js/world/court.js?v=0573bf8db7","./assets/js/world/detail-textures.js":"./assets/js/world/detail-textures.js?v=0573bf8db7","./assets/js/world/distant.js":"./assets/js/world/distant.js?v=0573bf8db7","./assets/js/world/flora.js":"./assets/js/world/flora.js?v=0573bf8db7","./assets/js/world/living.js":"./assets/js/world/living.js?v=0573bf8db7","./assets/js/world/trees.js":"./assets/js/world/trees.js?v=0573bf8db7","./assets/js/world/variants.js":"./assets/js/world/variants.js?v=0573bf8db7","./assets/js/world/world.js":"./assets/js/world/world.js?v=0573bf8db7"}}</script>
+<script type="importmap">{"imports":{"./assets/js/ambience.js":"./assets/js/ambience.js?v=1c40ede8e3","./assets/js/app.js":"./assets/js/app.js?v=1c40ede8e3","./assets/js/art.js":"./assets/js/art.js?v=1c40ede8e3","./assets/js/audio.js":"./assets/js/audio.js?v=1c40ede8e3","./assets/js/buzz.js":"./assets/js/buzz.js?v=1c40ede8e3","./assets/js/config.js":"./assets/js/config.js?v=1c40ede8e3","./assets/js/fighter.js":"./assets/js/fighter.js?v=1c40ede8e3","./assets/js/flurry.js":"./assets/js/flurry.js?v=1c40ede8e3","./assets/js/glow.js":"./assets/js/glow.js?v=1c40ede8e3","./assets/js/i18n.js":"./assets/js/i18n.js?v=1c40ede8e3","./assets/js/impact.js":"./assets/js/impact.js?v=1c40ede8e3","./assets/js/input.js":"./assets/js/input.js?v=1c40ede8e3","./assets/js/menu.js":"./assets/js/menu.js?v=1c40ede8e3","./assets/js/miao.js":"./assets/js/miao.js?v=1c40ede8e3","./assets/js/moves.js":"./assets/js/moves.js?v=1c40ede8e3","./assets/js/overlay.js":"./assets/js/overlay.js?v=1c40ede8e3","./assets/js/palm-light.js":"./assets/js/palm-light.js?v=1c40ede8e3","./assets/js/points.js":"./assets/js/points.js?v=1c40ede8e3","./assets/js/reveal.js":"./assets/js/reveal.js?v=1c40ede8e3","./assets/js/scene.js":"./assets/js/scene.js?v=1c40ede8e3","./assets/js/stages.js":"./assets/js/stages.js?v=1c40ede8e3","./assets/js/state.js":"./assets/js/state.js?v=1c40ede8e3","./assets/js/trade-show.js":"./assets/js/trade-show.js?v=1c40ede8e3","./assets/js/vault.js":"./assets/js/vault.js?v=1c40ede8e3","./assets/js/vendor/meshopt_decoder.min.js":"./assets/js/vendor/meshopt_decoder.min.js?v=1c40ede8e3","./assets/js/vendor/three-gltf.min.js":"./assets/js/vendor/three-gltf.min.js?v=1c40ede8e3","./assets/js/walk.js":"./assets/js/walk.js?v=1c40ede8e3","./assets/js/wallet.js":"./assets/js/wallet.js?v=1c40ede8e3","./assets/js/wave.js":"./assets/js/wave.js?v=1c40ede8e3","./assets/js/world/court.js":"./assets/js/world/court.js?v=1c40ede8e3","./assets/js/world/detail-textures.js":"./assets/js/world/detail-textures.js?v=1c40ede8e3","./assets/js/world/distant.js":"./assets/js/world/distant.js?v=1c40ede8e3","./assets/js/world/flora.js":"./assets/js/world/flora.js?v=1c40ede8e3","./assets/js/world/living.js":"./assets/js/world/living.js?v=1c40ede8e3","./assets/js/world/trees.js":"./assets/js/world/trees.js?v=1c40ede8e3","./assets/js/world/variants.js":"./assets/js/world/variants.js?v=1c40ede8e3","./assets/js/world/world.js":"./assets/js/world/world.js?v=1c40ede8e3","./assets/js/world/refine-materials.js":"./assets/js/world/refine-materials.js?v=1c40ede8e3"}}</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/meow_palm_FNT001_display-latin.woff2">
-<link rel="stylesheet" href="assets/css/theme.css?v=0573bf8db7">
-<link rel="stylesheet" href="assets/css/main.css?v=0573bf8db7">
-<link rel="stylesheet" href="assets/css/hud.css?v=0573bf8db7">
-<link rel="stylesheet" href="assets/css/cabinet29.css?v=0573bf8db7">
+<link rel="stylesheet" href="assets/css/theme.css?v=1c40ede8e3">
+<link rel="stylesheet" href="assets/css/main.css?v=1c40ede8e3">
+<link rel="stylesheet" href="assets/css/hud.css?v=1c40ede8e3">
+<link rel="stylesheet" href="assets/css/cabinet29.css?v=1c40ede8e3">
 <link rel="stylesheet" href="../shared/buttons/buttons.css">
 </head>
 <body data-screen="coin">
@@ -40,8 +40,8 @@
     <div id="bonus" class="mp-bonus" role="status" hidden><span data-i18n="hud.bonus"></span><b id="bonusLeft"></b><i><i id="bonusFill"></i></i></div>
     <div id="modeTag" class="mp-modetag" hidden></div>
     <div id="cross" class="mp-cross" aria-hidden="true"></div>
-    <div id="edgeL" class="mp-edge mp-edge-l" hidden></div>
-    <div id="edgeR" class="mp-edge mp-edge-r" hidden></div>
+    <div id="edgeL" data-art="arrow-l" class="mp-edge mp-edge-l" hidden></div>
+    <div id="edgeR" data-art="arrow-r" class="mp-edge mp-edge-r" hidden></div>
     <div class="mp-bottom" id="hudBottom" data-art="hud-bottom">
       <i class="mp-gold-dial" aria-hidden="true"></i>
       <div class="mp-skills" id="skills"></div>
@@ -102,13 +102,13 @@
     </div>
   </section>
 
-  <div id="soundTop" class="mp-soundslot"><button id="btnSound" type="button" aria-pressed="true" data-i18n-aria="sound.label"></button></div>
+  <div id="soundTop" class="mp-soundslot"><button id="btnSound" type="button" aria-pressed="true" data-i18n-aria="sound.label"><svg class="mp-soundglyph" width="26" height="23" viewBox="0 0 28 24" aria-hidden="true"><defs><linearGradient id="mpSoundGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcee"/><stop offset=".39" stop-color="#fff6a5"/><stop offset=".54" stop-color="#ffc12c"/><stop offset=".84" stop-color="#ffe064"/><stop offset="1" stop-color="#ff9618"/></linearGradient></defs><path fill="url(#mpSoundGold)" d="M2 8h5l8-6v20l-8-6H2z"/><path class="is-on" fill="none" stroke="url(#mpSoundGold)" stroke-width="2.5" stroke-linecap="round" d="M18 7q5 5 0 10M22 3q9 9 0 18"/><path class="is-off" fill="none" stroke="url(#mpSoundGold)" stroke-width="2.8" stroke-linecap="round" d="m19 8 7 8m0-8-7 8"/></svg></button></div>
 
   <section id="menuScreen" class="mp-cabinet" hidden>
-    <header id="menuHead" class="mp-marquee" data-art="marquee"><button id="menuBack" class="mp-back" type="button" data-i18n-aria="nav.back"></button><small id="menuSample" class="mp-sample" data-i18n="records.sample" hidden></small><h2 id="menuTitle" tabindex="-1"></h2><p id="menuSub" class="mp-sub" hidden></p></header>
+    <header id="menuHead" class="mp-marquee" data-art="marquee"><button id="menuBack" class="mp-back" type="button" data-i18n-aria="nav.back"></button><h2 id="menuTitle" tabindex="-1"></h2><p id="menuSub" class="mp-sub" hidden></p></header>
     <div id="menuBody" class="mp-page"></div>
     <footer id="recordsFoot" class="mp-recordsfoot" data-art="records-deck" hidden><button id="recordsBack" class="mp-main" type="button" data-art="button"></button></footer>
-    <footer id="shopFoot" class="mp-recordsfoot" data-art="records-deck" hidden><small id="shopTest" data-i18n="shop.test"></small><div id="shopActs"></div></footer>
+    <footer id="shopFoot" class="mp-recordsfoot" data-art="records-deck" hidden><small id="shopTest" data-i18n="shop.free"></small><div id="shopActs"></div></footer>
   </section>
 
   <nav id="nav" class="mp-nav" data-art="nav" data-i18n-aria="nav.label"></nav>
@@ -130,13 +130,12 @@
       <p id="drawNotice" class="mp-drawnote" role="status"></p>
       <button id="drawSkip" data-art="button-quiet" class="mp-main is-quiet" type="button" hidden data-i18n="draw.skip"></button>
       <div class="mp-acts"><button id="drawMain" data-art="button" class="mp-main" type="button"></button><button id="drawAll" data-art="button-quiet" class="mp-main is-quiet" type="button" hidden></button><button id="drawKeep" data-art="button-quiet" class="mp-main is-quiet" type="button" hidden data-i18n="draw.keep"></button></div>
-      <small data-i18n="draw.test"></small>
     </footer>
   </section>
   <section id="vault" class="mp-scene mp-vault" aria-labelledby="vaultTitle" hidden>
     <header class="mp-vaulthead"><h2 id="vaultTitle" tabindex="-1" data-i18n="vault.title"></h2><span class="mp-chip is-credit" data-art="chip">CREDIT<b id="vaultCredit">00</b></span></header>
     <div class="mp-vaultmid"><i id="vaultStage" class="mp-backdrop" data-art="vault-stage" aria-hidden="true" hidden></i><div id="vaultBody" class="mp-vaultbody"></div></div>
-    <footer class="mp-tray" data-art="tray"><small id="vaultNote"></small><div id="vaultActs" class="mp-acts"></div></footer>
+    <footer class="mp-tray" data-art="tray"><small id="vaultNote" hidden></small><div id="vaultActs" class="mp-acts"></div></footer>
   </section>
   <section id="result" class="mp-scene" data-art="result-full" hidden>
     <header class="mp-resulthead"><h2 data-i18n="result.title"></h2><small id="resultMode" class="mp-modetag" hidden></small><div class="mp-final" id="finalScore">0</div></header>
@@ -157,6 +156,6 @@
   </section>
 </main>
 <script src="../shared/records/pager.js"></script>
-<script type="module" src="assets/js/app.js?v=0573bf8db7"></script>
+<script type="module" src="assets/js/app.js?v=1c40ede8e3"></script>
 </body>
 </html>

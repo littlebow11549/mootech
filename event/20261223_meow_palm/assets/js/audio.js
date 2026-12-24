@@ -30,7 +30,7 @@ function createMusic(cfg, on){
 }
 
 export function createAudio(cfg, store, { onPlay = null } = {}) {
-  const music = createMusic(cfg, () => on), KEY = 'meow-palm:sound', bank = {}, turn = {}, lastAt = {}, live = new Set(); let ctx = null, out = null, on = store.getItem(KEY) !== '0', loading = null;
+  const music = createMusic(cfg, () => on), KEY = 'meow-palm:sound', bank = {}, turn = {}, lastAt = {}, live = new Set(); let ctx = null, out = null, on = store.getItem(KEY) !== '0', loading = null, voice = null;
   // Sounds the very first touch may ask for are fetched before it; decoding has to wait for the touch.
   const get = f => fetch(f).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null), early = {}, jobs = {};
   for (const n of cfg.soundsFirst) for (const f of cfg.sounds[n].files) early[f] = get(f);
@@ -52,16 +52,22 @@ export function createAudio(cfg, store, { onPlay = null } = {}) {
     // late: seconds the sound may still come when the first touch has only just woken the audio.
     play(name, { gain = 1, rate = 1, delay = 0, late = 0 } = {}) {
       const s = cfg.sounds[name]; if (!s) return; const n = turn[name] = ((turn[name] ?? -1) + 1) % s.files.length, file = s.files[n], level = s.gain * gain;
-      if (onPlay) onPlay({ name, file, gain: level, rate, delay });
+      if (onPlay && !s.voice) onPlay({ name, file, gain: level, rate, delay });
       const start = () => {
       if (!ctx || !on || ctx.state !== 'running' || !bank[file]) return;
       // Many crates can break in one frame; copies closer than 25 ms only add loudness.
-      const at = ctx.currentTime + delay; if (at - (lastAt[name] ?? -1) < 0.025) return; lastAt[name] = at;
-      const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = bank[file]; src.playbackRate.value = rate; g.gain.value = level; src.connect(g).connect(out); live.add(src); src.onended = () => live.delete(src); src.start(at);
+      const at = ctx.currentTime + delay; if (at - (lastAt[name] ?? -1) < 0.025) return;
+      // One voice at a time: rapid basic attacks retain their SFX but never stack shouts. The ultimate interrupts a basic shout.
+      if (s.voice && voice && voice.priority >= s.voice) return;
+      if (s.voice && voice) { try { voice.src.stop(at); } catch (e) {} voice = null; }
+      lastAt[name] = at;
+      const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = bank[file]; src.playbackRate.value = rate; g.gain.value = level; src.connect(g).connect(out); live.add(src); src.onended = () => { live.delete(src); if (voice?.src === src) voice = null; };
+      if (s.voice) { voice = { src, priority: s.voice }; if (onPlay) onPlay({ name, file, gain: level, rate, delay }); }
+      src.start(at);
       };
       if (!late || !ctx || (ctx.state === 'running' && bank[file])) return start();
       const until = performance.now() + late * 1000; Promise.all([ready(file), ctx.state === 'running' ? null : ctx.resume()]).then(() => { if (performance.now() < until) start(); }, () => {});
     },
-    stopAll() { for (const s of live) try { s.stop(); } catch (e) { /* already ended */ } live.clear(); }
+    stopAll() { for (const s of live) try { s.stop(); } catch (e) { /* already ended */ } live.clear(); voice = null; }
   };
 }

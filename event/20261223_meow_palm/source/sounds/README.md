@@ -7,3 +7,5 @@
 - `meow_palm_SRC041_bell`：開局倒數與開戰雙鐘。
 - `meow_palm_SRC042_crate-smash`：木箱破裂原音（使用者提供，ElevenLabs 製作），剪成 SFX005、SFX006。
 - `meow_palm_SRC045_coin-drop`：硬幣落下原音（SFX Kit by Wyzowl，CC0），輸出為 SFX002。
+- `meow_palm_SRC053_penalty_voice`：使用者兩支尖叫原音、裁切與誤擊實際測試。
+- `meow_palm_SRC054_skill_voice`：使用者喵掌波、喵亂打原始 WAV 與配音整合說明。

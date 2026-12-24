@@ -76,7 +76,7 @@ body.is-calm #gateCount {animation:none}
 @media(prefers-reduced-motion:reduce){#gateCount,#gateCount.is-pic{animation:none}}
 
 /* SRC031 · enamel cabinet keys. The icon and bezel share the original tap area. */
-#stage :is(.mp-back,.mp-plus) {
+#stage :is(.mp-back,.mp-plus,#btnSound) {
   --glyph31:polygon(0 50%,49% 0,49% 28%,100% 28%,100% 72%,49% 72%,49% 100%);
   isolation:isolate; padding:0; border:3px solid transparent; border-radius:13px;
   background:radial-gradient(ellipse 70% 24% at 30% 9%,#ffffed94,transparent) padding-box,
@@ -89,15 +89,24 @@ body.is-calm #gateCount {animation:none}
   position:relative;flex-shrink:0;border-radius:10px;
   --glyph31:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%);
 }
-#stage :is(.mp-back,.mp-plus)::before, #stage :is(.mp-back,.mp-plus)::after {
+#stage :is(.mp-back,.mp-plus,#btnSound)::before, #stage :is(.mp-back,.mp-plus,#btnSound)::after {
   content:"";position:absolute;inset:0;margin:auto; width:var(--key-width31,25px);height:21px;
   pointer-events:none;border:0;rotate:0deg;clip-path:var(--glyph31);
   background:linear-gradient(#fffcee 6%,#fff6a5 39%,#ffc12c 54%,#ffe064 84%,#ff9618);
 }
 #stage .mp-plus { --key-width31:21px; }
-#stage :is(.mp-back,.mp-plus)::after {
+#stage :is(.mp-back,.mp-plus,#btnSound)::after {
   z-index:-1;transform:translateY(1.5px) scale(1.16);
   background:linear-gradient(#65210a,#350410 78%,#b13e06);
 }
-#stage :is(.mp-back,.mp-plus):active {translate:0 1px;filter:brightness(.87)}
-#stage :is(.mp-back,.mp-plus):focus-visible {outline:2px solid #ffe479;outline-offset:3px}
+#stage :is(.mp-back,.mp-plus,#btnSound):active {translate:0 1px;filter:brightness(.87)}
+#stage :is(.mp-back,.mp-plus,#btnSound):focus-visible {outline:2px solid #ffe479;outline-offset:3px}
+
+
+/* The sound key uses the same red enamel and chrome bezel as Back, with a centered native glyph. */
+#stage #btnSound { position:relative; display:grid; place-items:center; }
+#stage #btnSound::before, #stage #btnSound::after { content:none !important; }
+#stage #btnSound .mp-soundglyph { display:block; width:26px; height:23px; pointer-events:none; filter:drop-shadow(0 1.5px 0 #350410); }
+#stage #btnSound[aria-pressed=true] .is-off, #stage #btnSound[aria-pressed=false] .is-on { display:none; }
+#stage .mp-marquee #soundTop { position:absolute; top:calc(50% - 22px); right:13px; z-index:3; }
+#coinScreen:has(#unlocked:not([hidden])) #soundTop { filter:brightness(.25); }
