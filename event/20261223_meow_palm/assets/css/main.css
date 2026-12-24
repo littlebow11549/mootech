@@ -147,6 +147,12 @@ button.mp-chip { cursor: pointer; }
 .mp-coinface { flex: none; width: 44px; height: 44px; }
 .mp-emblem, .mp-dial { flex: none; width: 56px; height: 56px; }
 .mp-itempic { flex: none; width: 64px; height: 64px; margin-block: -2px; } .mp-items .mp-amount b { font-size: 25px; white-space: nowrap; } .mp-items .is-penalty { border-color: #ff958266; } .mp-items .is-penalty .mp-amount b { color: #ff9582; background: none; filter: none; } .mp-items .mp-info b { text-wrap: balance; }
+/* Text whose length differs by language keeps the room of the longest one, so nothing below it moves when the language changes (tools/event-meow-palm/steady.cjs). */
+.mp-steps .mp-row { min-height: calc(3 * 1.55 * 15px + 22px); } .mp-steps p { flex: 1; min-width: 0; text-wrap: pretty; } .mp-two { min-height: calc(2 * 1.55 * 15px); display: grid; align-content: center; }
+.mp-items .mp-row { height: 82px; } .mp-tiers b { min-height: 2.7em; display: grid; place-items: center; } .mp-stats span { display: grid; min-height: 2.7em; align-content: start; justify-content: center; }
+.mp-message > p { min-height: calc(2 * 1.55 * 15px + 28px); display: grid; align-content: center; }
+@media (max-width: 374px) { .mp-steps .mp-row { min-height: calc(4 * 1.55 * 15px + 22px); } .mp-row:has(> .mp-dial) { min-height: 88px; } }
+@media (max-width: 340px) { #selectScreen .mp-deck .mp-notice { min-height: 4em; display: grid; align-content: center; } }
 .mp-dial[data-skill=attack] { background: var(--ev-color-wave); } .mp-dial[data-skill=beam] { background: var(--ev-color-beam); } .mp-dial[data-skill=flurry] { background: var(--ev-color-flurry); }
 .mp-stats { display: flex; justify-content: space-evenly; gap: 8px; padding: 14px 8px; border: 1px solid #916f3a; border-radius: 14px; background: #020c21ab; text-align: center; } .mp-stats > div { flex: 1; min-width: 0; }
 .mp-stats b { display: block; font-size: 28px; line-height: 1.25; font-variant-numeric: tabular-nums; } .mp-stats span { font-size: 14px; line-height: 1.35; color: var(--ev-color-muted); }
@@ -550,7 +556,7 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 .mp-filter-heading { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .mp-filter-heading > span { font-size: 14px; color: var(--ev-color-label); font-weight: 800; }
 [data-look=records] .mp-filter-heading .mp-reset {
-  min-width: 64px; min-height: 44px; height: 44px; padding-inline: 12px; border: 1px solid transparent;
+  min-width: 72px; min-height: 44px; height: 44px; padding-inline: 12px; border: 1px solid transparent;
   color: var(--ev-color-panel-ink); font-size: 14px; font-weight: 800; text-shadow: none;
 }
 [data-look=records] .mp-field { min-width: 0; display: flex; flex-direction: column; gap: 3px; }

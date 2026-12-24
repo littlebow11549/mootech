@@ -118,14 +118,17 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
   }
   function rules() {
     const items = cfg.items.list.filter(i => i.shown), s = cfg.score, sign = n => (n > 0 ? '+' : '−') + Math.abs(n);
-    return [h('div', { className: 'mp-card-box' }, h('p', {}, t('rules.start')), h('p', {}, t('rules.play', { n: cfg.round.seconds })), cfg.stages.some(x => x.walk) && h('p', {}, t('rules.walk')), matchMedia('(pointer: fine)').matches && h('p', { id: 'ruleKeys', className: 'mp-keys' }, t('keys.play')), h('p', {}, t('rules.mp')), h('p', {}, t('rules.bonus', { combo: cfg.bonus.over, n: cfg.bonus.seconds })), h('p', {}, t('rules.challenge', { n: cfg.challenge.coins, x: cfg.challenge.score }))),
-      stats([[sign(s.wood), 'result.wood'], [sign(s.gold), 'result.gold'], [sign(s.rat), 'result.rat']]),
-      ...(items.length ? [h('h3', {}, t('rules.items')), h('p', { className: 'mp-message' }, t('rules.itemsHow')), h('div', { className: 'mp-list mp-items' }, items.map(i => h('div', { className: 'mp-row' + (i.penalty ? ' is-penalty' : '') }, h('i', { className: 'mp-itempic', 'data-art': 'item-' + i.id }), h('div', { className: 'mp-info' }, h('b', {}, t('item.' + i.id))), h('div', { className: 'mp-amount' + (i.penalty ? ' is-out' : '') }, h('b', {}, i.seconds ? t('pop.time', { n: i.seconds }) : i.mp ? `+${i.mp} MP` : sign(i.points))))))] : []),
+    // One line per thing: picture, name, what it gives.
+    const gain = (pic, name, text, bad) => h('div', { className: 'mp-row' + (bad ? ' is-penalty' : '') }, h('i', { className: 'mp-itempic', 'data-art': pic }), h('div', { className: 'mp-info' }, h('b', {}, t(name))), h('div', { className: 'mp-amount' }, h('b', {}, text)));
+    const steps = [t('rules.start'), t('rules.play', { n: cfg.round.seconds }), cfg.stages.some(x => x.walk) && t('rules.walk'), t('rules.mp'), t('rules.bonus', { combo: cfg.bonus.over, n: cfg.bonus.seconds }), t('rules.challenge', { n: cfg.challenge.coins, x: cfg.challenge.score })].filter(Boolean);
+    return [h('div', { className: 'mp-list mp-steps' }, steps.map(x => h('div', { className: 'mp-row' }, h('p', {}, x))), matchMedia('(pointer: fine)').matches && h('div', { className: 'mp-row' }, h('p', { id: 'ruleKeys', className: 'mp-keys' }, t('keys.play')))),
+      h('div', { className: 'mp-list mp-items' }, [['wood', s.wood], ['gold', s.gold], ['rat', s.rat]].map(([k, n]) => gain((n < 0 ? 'item-' : 'count-') + k, 'result.' + k, sign(n), n < 0))),
+      ...(items.length ? [h('h3', {}, t('rules.items')), h('p', { className: 'mp-message mp-two' }, t('rules.itemsHow')), h('div', { className: 'mp-list mp-items' }, items.map(i => gain('item-' + i.id, 'item.' + i.id, i.seconds ? t('pop.time', { n: i.seconds }) : i.mp ? `+${i.mp} MP` : sign(i.points), i.penalty)))] : []),
       h('h3', {}, t('rules.skills')),
       h('div', { className: 'mp-list' }, cfg.skills.map(k => h('div', { className: 'mp-row' }, h('i', { className: 'mp-dial', 'data-skill': k.id, 'data-art': 'skill-' + k.id }), h('div', { className: 'mp-info' }, h('b', {}, `${t('skill.' + k.id)} · ${k.cost + ' MP'}`), h('small', {}, t('rules.' + k.id)))))),
-      h('h3', {}, t('rules.prizes')), h('p', { className: 'mp-message' }, t('rules.draw', { n: cfg.round.pointsPerDraw })),
+      h('h3', {}, t('rules.prizes')), h('p', { className: 'mp-message mp-two' }, t('rules.draw', { n: cfg.round.pointsPerDraw })),
       h('div', { className: 'mp-tiers' }, TIERS.map(k => h('div', {}, emblem(k), h('b', {}, t('badge.' + k)), h('small', {}, `${cfg.draw.credit[k]} CREDIT`), h('small', { 'data-odds': k }, `${cfg.draw.odds[k]}%`)))),
-      h('p', { className: 'mp-message' }, t('rules.odds', { n: 100 - TIERS.reduce((n, k) => n + cfg.draw.odds[k], 0), within: cfg.draw.guarantee.within, badge: t('badge.' + cfg.draw.guarantee.tier) }))];
+      h('p', { className: 'mp-message mp-two' }, t('rules.odds', { n: 100 - TIERS.reduce((n, k) => n + cfg.draw.odds[k], 0), within: cfg.draw.guarantee.within, badge: t('badge.' + cfg.draw.guarantee.tier) }))];
   }
   function settings() {
     const toggle = h('button', { type: 'button', className: 'mp-switch', role: 'switch', id: 'calmSwitch', on: () => { setCalm(!calm()); state(); } }, h('i')); toggle.setAttribute('aria-label', t('settings.calm'));

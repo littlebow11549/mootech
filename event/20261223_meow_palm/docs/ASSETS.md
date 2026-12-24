@@ -114,10 +114,11 @@
 | IMG106 | [meow_palm_IMG106_result-full.webp](../assets/images/ui/meow_palm_IMG106_result-full.webp) | 全畫面連續結算得分舞台主視覺 | 780×1482 | 不透明 · webp | `art.result-full.file` |
 | IMG107 | [meow_palm_IMG107_credit-ticket.webp](../assets/images/ui/meow_palm_IMG107_credit-ticket.webp) | 短版金屬貓印 CREDIT 票根（SRC052 R2） | 760×391 | 保留 alpha · webp | `art.credit-ticket.file` |
 | IMG108 | [meow_palm_IMG108_records-full.webp](../assets/images/ui/meow_palm_IMG108_records-full.webp) | 連續全畫面遊戲紀錄機台（SRC052 R2） | 780×1285 | 不透明 · webp | `art.records-full.file` |
-| IMG109 | [meow_palm_IMG109_item-time.webp](../assets/images/ui/meow_palm_IMG109_item-time.webp) | 玩法說明道具圖示：加時間鬧鐘（SRC055，由遊戲模型算圖） | 192×192 | 保留 alpha · webp | `art.item-time.file` |
-| IMG110 | [meow_palm_IMG110_item-mp.webp](../assets/images/ui/meow_palm_IMG110_item-mp.webp) | 玩法說明道具圖示：加 MP 能量罐（SRC055，由遊戲模型算圖） | 192×192 | 保留 alpha · webp | `art.item-mp.file` |
-| IMG111 | [meow_palm_IMG111_item-score.webp](../assets/images/ui/meow_palm_IMG111_item-score.webp) | 玩法說明道具圖示：加分星星（SRC055，由遊戲模型算圖） | 192×192 | 保留 alpha · webp | `art.item-score.file` |
-| IMG112 | [meow_palm_IMG112_item-lady.webp](../assets/images/ui/meow_palm_IMG112_item-lady.webp) | 玩法說明道具圖示：美女貓（扣分）（SRC055，由遊戲模型算圖） | 192×192 | 保留 alpha · webp | `art.item-lady.file` |
+| IMG109 | [meow_palm_IMG109_item-time.webp](../assets/images/ui/meow_palm_IMG109_item-time.webp) | 玩法說明圖示：加時間鬧鐘（SRC055，核定設計圖去背） | 192×192 | 保留 alpha · webp | `art.item-time.file` |
+| IMG110 | [meow_palm_IMG110_item-mp.webp](../assets/images/ui/meow_palm_IMG110_item-mp.webp) | 玩法說明圖示：加 MP 能量罐（SRC055，核定設計圖去背） | 192×192 | 保留 alpha · webp | `art.item-mp.file` |
+| IMG111 | [meow_palm_IMG111_item-score.webp](../assets/images/ui/meow_palm_IMG111_item-score.webp) | 玩法說明圖示：加分星星（SRC055，核定設計圖去背） | 192×192 | 保留 alpha · webp | `art.item-score.file` |
+| IMG112 | [meow_palm_IMG112_item-lady.webp](../assets/images/ui/meow_palm_IMG112_item-lady.webp) | 玩法說明圖示：美女貓（扣分）（SRC055，核定設計圖去背） | 192×192 | 保留 alpha · webp | `art.item-lady.file` |
+| IMG113 | [meow_palm_IMG113_item-rat.webp](../assets/images/ui/meow_palm_IMG113_item-rat.webp) | 玩法說明圖示：老鼠（扣分）（SRC055，核定設計圖去背） | 192×192 | 保留 alpha · webp | `art.item-rat.file` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -288,7 +289,7 @@
 | 圖片 | [source/images/meow_palm_SRC050_full_screen](../source/images/meow_palm_SRC050_full_screen) | 核准全畫面主選單及結算背景母稿、連續布局及實際繁中試接 | 7 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC051_surface_detail](../source/3d/meow_palm_SRC051_surface_detail) | 三場景表面盤點、R2 木紋與 R3 金屬法線／皮革／植被返工，母稿與同視角驗證 | 24 |
 | 圖片 | [source/images/meow_palm_SRC052_records_credit](../source/images/meow_palm_SRC052_records_credit) | 核定連續紀錄、短票根、左右箭頭、四語各尺寸及三場實際測試 | 14 |
-| 圖片 | [source/images/meow_palm_SRC055_item-icons](../source/images/meow_palm_SRC055_item-icons) | 玩法說明四種道具圖示原稿（由遊戲模型算圖） | 5 |
+| 圖片 | [source/images/meow_palm_SRC055_item-icons](../source/images/meow_palm_SRC055_item-icons) | 玩法說明圖示：使用者指定設計圖與去背原稿 | 8 |
 | 音效 | [source/sounds/meow_palm_SRC053_penalty_voice](../source/sounds/meow_palm_SRC053_penalty_voice) | 使用者兩支尖叫原音、裁切與誤擊實際測試 | 5 |
 | 音效 | [source/sounds/meow_palm_SRC054_skill_voice](../source/sounds/meow_palm_SRC054_skill_voice) | 使用者喵掌波、喵亂打原始 WAV 與配音整合說明 | 3 |
 

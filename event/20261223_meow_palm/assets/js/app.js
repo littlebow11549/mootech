@@ -130,7 +130,7 @@ function toShop() {
 // Orders left by that shop, also from another tab or when the browser brings this page back.
 const collect = () => { if (ledger.collect()) { balances(); if (screen === 'coin') coinHint(); } };
 addEventListener('storage', e => { if (e.key === cfg.mall.coinOrders.orders) collect(); }); addEventListener('pageshow', collect);
-function go(name) { if (name === 'shop' && !ownShop && !(starting || inserting || vault.busy)) return toShop(); if (starting || inserting || menu.locked || vault.busy) return; if (name === 'collection') return toVault(); if (name === 'home') return toCoin(); if (name === 'select') return toSelect(); if (name === 'rules') art.want('guide'); const from = screen; if (screen !== 'menu') show('menu'); menu.open(name, from === 'select' ? 'select' : from === 'coin' ? 'home' : undefined); }
+function go(name) { if (name === 'shop' && !ownShop && !(starting || inserting || vault.busy)) return toShop(); if (starting || inserting || menu.locked || vault.busy) return; if (name === 'collection') return toVault(); if (name === 'home') return toCoin(); if (name === 'select') return toSelect(); if (name === 'rules') { art.want('guide'); art.want('result'); } const from = screen; if (screen !== 'menu') show('menu'); menu.open(name, from === 'select' ? 'select' : from === 'coin' ? 'home' : undefined); }
 $('selectBack').addEventListener('click', () => go('home'));
 
 // --- coin: tap, or drag into the slot. Releasing anywhere else changes nothing.

@@ -1,7 +1,12 @@
-# SRC055 道具圖示
+# SRC055 玩法說明圖示
 
-玩法說明的四個道具圖示。不是另畫的圖：由遊戲正在使用的模型 3D034～3D037 算圖，打亮比例與戰鬥中相同，模型更新後重跑即可。
+使用者 2026-12-24 指定的五張設計圖，去背後做成玩法說明的圖示，不重畫。
 
-- 產生：`node tools/event-meow-palm/item-icons.cjs <網站根網址> <輸出資料夾>`，輸出 1600×1600 透明 PNG。
-- 本資料夾：依透明範圍裁成正方形的原稿，四邊留 3%；美女貓取頭到腰。
-- 交付：192×192 WebP（`IMG109`～`IMG112`），美女貓下緣 32px 淡出。
+| 圖示 | 原圖 | 取景 |
+|---|---|---|
+| time、mp、score | `../meow_palm_SRC048_items/approved.png` | 整件 |
+| lady | `lady-approved.png` | 頭到胸口，下緣淡出，尾巴與底座不收 |
+| rat | `rat-approved.png` | 頭到胸口，下緣淡出 |
+
+- 產生：`python3 tools/event-meow-palm/cut-items.py`（需要 `opencv-python-headless`）。
+- 本資料夾的 `time/mp/score/lady/rat.png` 是去背後的正方形原稿；交付為 192×192 WebP（`IMG109`～`IMG113`）。
