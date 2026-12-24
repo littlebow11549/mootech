@@ -334,6 +334,13 @@ test('party: thirty coins at once buy one pass, give no CREDIT and do not count 
   assert.deepEqual([l.state.coins, l.state.credit, l.state.passes, l.state.streak, l.state.tickets], [was.coins - 30, was.credit, 1, was.streak, 0]);
   assert.equal(l.insertParty('q').reason, 'no-coin'); assert.equal(l.state.passes, 1); assert.equal(l.history('credit').total, 1);
 });
+test('party from the game centre: CREDIT makes up for missing coins one for one, coins first; elsewhere it never pays', () => {
+  const hub = { ...live, party: { ...live.party, takesCredit: true } }, give = (c, coins, credit) => { const box = mem(); const l = createLedger(box, c); l.resetForTest(coins + credit); for (let i = 0; i < credit; i++) l.insertCoin('c' + i); return l; };
+  for (const [coins, credit, left] of [[40, 5, [10, 5]], [20, 15, [0, 5]], [0, 30, [0, 0]]]) { const l = give(hub, coins, credit), r = l.insertParty('p'); assert.ok(r.ok); assert.deepEqual([l.state.coins, l.state.credit, l.state.passes], [...left, 1]); assert.ok(l.insertParty('p').replay); assert.equal(l.state.credit, left[1]); }
+  const short = give(hub, 10, 19); assert.equal(short.insertParty('p').reason, 'no-coin'); assert.deepEqual([short.state.coins, short.state.credit, short.state.passes], [10, 19, 0]);
+  assert.equal(give(live, 20, 15).insertParty('p').reason, 'no-coin');
+  const l = give(hub, 20, 15); l.insertParty('p'); const h = l.history('credit').list.find(x => x.pass); assert.deepEqual([h.before, h.after], [15, 5]);
+});
 test('party: a round takes the pass and nothing else; without a pass it does not open; one cut off by a reload gives the pass back', () => {
   const box = mem(), l = createLedger(box, live); assert.equal(l.openRound('x', 'gym', 'party').ok, false); l.insertParty('p'); assert.ok(l.openRound('r', 'gym', 'party').ok); assert.deepEqual([l.state.passes, l.state.credit], [0, 0]);
   const again = createLedger(box, live); assert.deepEqual([again.state.passes, again.state.open], [1, null]); assert.equal(again.settle('r', 500, { combo: 500 }).ok, false);

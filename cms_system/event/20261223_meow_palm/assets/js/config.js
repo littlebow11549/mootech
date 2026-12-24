@@ -19,7 +19,8 @@ export const CONFIG = {
     // Its own stage, the fourth, locked without a pass. `frames`: the stage it borrows the portrait of the score bar from.
     // lasers: strength of the light show up to each second of the music; between the two last marks the music goes round.
     stage: { id: 'party', glb: 'assets/3d/models/meow_palm_3D040_stage-party.glb', frames: 'gym', walk: { bound: 8.6, crates: 9.2 }, lasers: { bpm: 135.04, power: [[21.33, 0.62], [28.44, 0.42], [Infinity, 0.95]] } },
-    open: true, coins: 30, credit: 0, seconds: 90, cooldown: 0.2, 
+    // takesCredit: CREDIT makes up for missing coins, one for one, coins first. Switched on for visitors from the game centre.
+    open: true, coins: 30, credit: 0, takesCredit: false, seconds: 90, cooldown: 0.2, 
     stages: [{ combo: 20, draws: 10 }, { combo: 50, badge: 'bronze', n: 5 }, { combo: 100, badge: 'silver', n: 5 }, { combo: 150, badge: 'gold', n: 4 }, { combo: 200, badge: 'gold', n: 6 }, { combo: 300, badge: 'gold', n: 6 }],
     dots: { score: 1, mp: 2, slip: 30, steps: [0, 20, 50, 100, 150, 200, 300], times: [1, 2, 3, 4, 4, 5, 5], within: 33, r: [3.4, 7.6], y: [0.75, 2.7], above: 11, apart: 4.6, size: 0.62, sizes: [{ share: 0.42, size: [0.25, 0.36], r: [3.4, 4.8] }, { share: 0.38, size: [0.48, 0.7], r: [3.4, 7.6] }, { share: 0.2, size: [0.9, 1.12], r: [4.4, 7.6] }], big: { every: 7, size: 1.6, from: 5.6, over: 0.8 }, art: { big: 'assets/images/ui/meow_palm_IMG135_party-dot-large.webp', dot: 'assets/images/ui/meow_palm_IMG114_party-dot.webp', hit: 'assets/images/ui/meow_palm_IMG115_party-dot-hit.webp' } },
     // In step with the music, 135.04 beats a minute: the chorus first, four quiet bars from 21.3 s, the drop at 28.44 s. `every` counts in beats: 1/2, 2/5 and 1/4.

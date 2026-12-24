@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Connection | Power switch prototype</title>
 <meta name="description" content="A clean cyan power switch interaction, with a connection timer and required-update dialog. Visual prototype only.">
-<link rel="stylesheet" href="styles.css?v=20261224fail2">
+<link rel="stylesheet" href="styles.css?v=20261224low">
 </head>
 <body>
 <main class="device" id="device" data-state="off" aria-label="Connection switch prototype">
@@ -15,6 +15,8 @@
   <video class="boot-video" id="offVideo" src="assets/videos/cms_system_VID016_psw-power-off.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   <video class="boot-video" id="bootVideo" src="assets/videos/cms_system_VID015_psw-power-on.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   <video class="boot-video" id="failVideo" src="assets/videos/cms_system_VID018_psw-connect-failed.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <video class="boot-video" id="idleVideo" src="assets/videos/cms_system_VID024_psw-off-loop.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <video class="boot-video" id="loopVideo" src="assets/videos/cms_system_VID020_psw-connected-loop.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   <div class="readout">
     <div class="status" id="status" role="status">Disconnected</div>
     <div class="timer" id="timer" aria-label="Connection duration">00:00:00</div>
@@ -35,7 +37,7 @@
     </div>
   </section>
 </main>
-<script src="app.js?v=20261224fail2" defer></script>
-<script src="sfx.js?v=20261224fail2" defer></script>
+<script src="app.js?v=20261224low" defer></script>
+<script src="sfx.js?v=20261224low" defer></script>
 </body>
 </html>

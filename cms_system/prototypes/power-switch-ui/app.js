@@ -120,6 +120,11 @@
       if(!updating)(document.activeElement===updateNow?close:updateNow).focus();
     }
   });
+  // The panel moves focus by script, which browsers outline like keyboard focus. Show outlines only once a key is used.
+  document.addEventListener("keydown",()=>device.classList.add("is-keyboard"),true);
+  document.addEventListener("pointerdown",()=>device.classList.remove("is-keyboard"),true);
   document.addEventListener("visibilitychange",tick);
   setInterval(tick,250);update("off");
+  // The update is required on entry; the power button reopens it if the panel was closed without updating.
+  setPanel(true);
 })();
