@@ -18,7 +18,7 @@
   --ev-color-wave: #d23a26; --ev-color-beam: #1b78cf; --ev-color-flurry: #6a35ad;
   /* Cabinet fills, taken from the archived arcade style sheet (meow_palm_SRC002_arcade). */
   --ev-fill-sun: linear-gradient(#fffce0 12%, #ffe04a 42%, #ffb70f 62%, #ffe15c 90%);
-  --ev-fill-red: linear-gradient(#ff6359, #f40518 36%, #9d0213 70%, #e81d0c);
+  --ev-fill-red: linear-gradient(#ff6359, #f40518 36%, #9d0213 70%, #e81d0c); --ev-fill-blue: linear-gradient(#3b86f2, #1a4fb8 55%, #123c96);
   --ev-fill-leather: repeating-linear-gradient(49deg, #04071532 0 1px, #ffffff05 1px 2px, transparent 2px 4px), repeating-linear-gradient(-48deg, #0f173933 0 2px, #6680ae19 2px 3px), radial-gradient(ellipse at top, #24447b, #07142e 72%);
   --ev-fill-panel: linear-gradient(#fffdf6, #f6e3bf); --ev-fill-card: linear-gradient(#162d54dd, #081327f2); --ev-fill-well: linear-gradient(#01020c, #141321); --ev-fill-nav: linear-gradient(#283d65, #091431 45%, #060b19);
   --ev-fill-stick: radial-gradient(#05153133 44%, #0b1328b0 70%); --ev-line-stick: #ffdc97bb; --ev-fill-knob: radial-gradient(at 35% 20%, #fcf8df, #ff5540 22%, #9a1018 60%, #370812); --ev-line-knob: #ffe399;
