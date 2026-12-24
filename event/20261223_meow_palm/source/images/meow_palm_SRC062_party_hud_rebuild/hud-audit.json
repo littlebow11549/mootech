@@ -1,0 +1,38 @@
+{
+  "rail-top-party": {
+    "size": [
+      941,
+      168
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "png_webp_pixels_identical": false
+  },
+  "rail-bottom-party": {
+    "size": [
+      941,
+      358
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "png_webp_pixels_identical": false
+  }
+}
