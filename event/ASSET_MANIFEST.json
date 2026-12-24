@@ -10346,6 +10346,13 @@
       "path": "source/images/meow_palm_SRC059_modes",
       "purpose": "挑戰與派對第一批概念待切件；不改 runtime",
       "files": 5
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC060_party_stage_rebuild",
+      "purpose": "派對可載入場景 GLB、Blender 源檔、貼圖原稿及重建真實驗證",
+      "files": 14
     }
   ],
   "cleanup": {
