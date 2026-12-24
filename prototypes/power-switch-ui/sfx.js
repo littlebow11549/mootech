@@ -2,10 +2,10 @@
 (() => {
   const base = "assets/sounds/cms_system_";
   const files = {
-    press: "SFX026_psw-press", charge: "SFX043_psw-power-charge", loading: "SFX046_psw-loading-loop",
-    powerDown: "SFX029_psw-power-down", open: "SFX042_psw-dialog-open", close: "SFX031_psw-dialog-close"
+    press: "SFX048_psw-press-clunk", charge: "SFX043_psw-power-charge", loading: "SFX046_psw-loading-loop",
+    powerDown: "SFX050_psw-power-down", open: "SFX042_psw-dialog-open"
   };
-  const gain = { press: .7, charge: .8, loading: .7, powerDown: .5, open: .85, close: .4 };
+  const gain = { press: .8, charge: .8, loading: .7, powerDown: .8, open: .85 };
   let ctx = null, master = null; const buffers = {};
   function unlock() {
     if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
@@ -73,6 +73,6 @@
     if (c.contains("is-updating") && !loop) startLoop("loading");
     if (!c.contains("is-updating") && loop) stopLoop();
     if (c.contains("is-complete") && vis) done = true;
-    if (c.contains("is-closing") && vis) { vis = false; if (!done) play("close"); }
+    if (c.contains("is-closing") && vis) vis = false;
   }).observe(panel, { attributes: true, attributeFilter: ["class"] });
 })();
