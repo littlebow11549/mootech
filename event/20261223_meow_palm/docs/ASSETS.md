@@ -139,7 +139,7 @@
 | IMG131 | [meow_palm_IMG131_rail-bottom-party.webp](../assets/images/ui/meow_palm_IMG131_rail-bottom-party.webp) | 派對戰鬥下框（SRC062） | 941×358 | 透明 · webp | `art.rail-bottom-party.file` |
 | IMG132 | [meow_palm_IMG132_ladder-locked.webp](../assets/images/ui/meow_palm_IMG132_ladder-locked.webp) | 階段獎座：未達成（SRC063） | 192×192 | 透明 · webp | `art.ladder-locked.file` |
 | IMG133 | [meow_palm_IMG133_ladder-fill.webp](../assets/images/ui/meow_palm_IMG133_ladder-fill.webp) | 階段條能量（SRC063） | 1200×40 | 透明 · webp | `art.ladder-fill.file` |
-| IMG134 | [meow_palm_IMG134_item-auto.webp](../assets/images/ui/meow_palm_IMG134_item-auto.webp) | 解說圖示：自動連打（暫用，由 SRC061 模型拍攝，待 P9 正式圖示） | 256×256 | 保留 alpha · webp | `art.item-auto.file` |
+| IMG134 | [meow_palm_IMG134_item-auto.webp](../assets/images/ui/meow_palm_IMG134_item-auto.webp) | 解說圖示：自動連打（SRC068 正式圖） | 256×256 | 保留 alpha · webp | `art.item-auto.file` |
 | IMG135 | [meow_palm_IMG135_party-dot-large.webp](../assets/images/ui/meow_palm_IMG135_party-dot-large.webp) | 派對節奏圓點：大圓點（SRC057 P4） | 320×320 | 保留 alpha · webp | `party.dots.art.big` |
 | IMG136 | [meow_palm_IMG136_combo-guard.webp](../assets/images/ui/meow_palm_IMG136_combo-guard.webp) | 派對：連擊豁免剩餘數量圖示（SRC064） | 256×256 | 保留 alpha · webp | `art.combo-guard.file` |
 | IMG137 | [meow_palm_IMG137_fold-arrow.webp](../assets/images/ui/meow_palm_IMG137_fold-arrow.webp) | 玩法說明：展開箭頭（SRC066） | 256×256 | 保留 alpha · webp | `art.fold-arrow.file` |
@@ -333,6 +333,7 @@
 | 圖片 | [source/images/meow_palm_SRC063_ladder_medals_r2](../source/images/meow_palm_SRC063_ladder_medals_r2) | 階段連擊軌、三態座與金銀銅收藏紋章 R2 核定分件 | 24 |
 | 圖片 | [source/images/meow_palm_SRC064_combo_guard](../source/images/meow_palm_SRC064_combo_guard) | 連擊豁免獨立護盾圖示、左起扣除顯示 helper 與驗證 | 12 |
 | 圖片 | [source/images/meow_palm_SRC066_fold_arrow](../source/images/meow_palm_SRC066_fold_arrow) | 玩法說明展開箭頭 B 翼形核定稿 | 4 |
+| 圖片 | [source/images/meow_palm_SRC068_auto-guide-icon](../source/images/meow_palm_SRC068_auto-guide-icon) | 自動連打正式解說圖示原稿 | 3 |
 
 ## 製作／替換驗收
 

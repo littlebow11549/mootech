@@ -9567,9 +9567,9 @@
       "id": "IMG134",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG134_item-auto.webp",
-      "purpose": "解說圖示：自動連打（暫用，由 SRC061 模型拍攝，待 P9 正式圖示）",
-      "bytes": 20502,
-      "sha256": "dcf3dee8ab0bec693f9e34a42e4ecf05f386493e02353f2800124daff407120a",
+      "purpose": "解說圖示：自動連打（SRC068 正式圖）",
+      "bytes": 27988,
+      "sha256": "61deb8287bce8701e15fedc65b5a481fa8d0c74c619e5c047b066767f1fdfc9e",
       "width": 256,
       "height": 256,
       "frames": 1,
@@ -10611,6 +10611,13 @@
       "path": "source/images/meow_palm_SRC066_fold_arrow",
       "purpose": "玩法說明展開箭頭 B 翼形核定稿",
       "files": 4
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC068_auto-guide-icon",
+      "purpose": "自動連打正式解說圖示原稿",
+      "files": 3
     }
   ],
   "cleanup": {
