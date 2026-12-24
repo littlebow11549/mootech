@@ -11,6 +11,27 @@ export const CONFIG = {
   // between the crates that keep coming during the flurry, rider is added to the share of mice, bonusOver is the combo that opens bonus time.
   // linger: ms the machine waits for the next coin, call: ms the news stays up.
   challenge: { coins: 10, score: 3, every: 3, max: 0.4, life: 0.55, rain: 2.2, rider: 0.08, bonusOver: 40, linger: 1500, call: 1700 },
+  // The party stage. Not open to players until its art and music are in; ?party=demo opens it for trying the rules, with stand-ins.
+  // `coins` put in at once buy one pass, which pays for the whole round; credit: how many CREDIT come back with it. stages: the prizes. Every stage the best combo has reached is paid, each with `draws` or `n` badges of a tier. Worth about 30 CREDIT together at a combo of 150, the price of the pass; points give no draws here.
+  // dots: what is hit instead of crates. steps: a slip falls back to the last one passed instead of zero; times: points of a dot from each step on. within: degrees off the view, r and y: metres, above: degrees over eye level, so none hides behind the prizes, apart: degrees between two, size: metres.
+  // auto: that item strikes `rate` dots a second for `seconds` by itself, and nothing breaks the combo meanwhile. extraItems join the usual ones, mr mouse on his own feet among them.
+  party: {
+    open: false, coins: 30, credit: 0, seconds: 90, cooldown: 0.2, 
+    stages: [{ combo: 20, draws: 10 }, { combo: 50, badge: 'bronze', n: 5 }, { combo: 100, badge: 'silver', n: 5 }, { combo: 150, badge: 'gold', n: 4 }, { combo: 200, badge: 'gold', n: 6 }, { combo: 300, badge: 'gold', n: 6 }],
+    dots: { score: 1, mp: 2, steps: [0, 20, 50, 100, 150, 200, 300], times: [1, 2, 3, 4, 4, 5, 5], within: 33, r: [3.4, 7.6], y: [0.75, 2.7], above: 11, apart: 6.5, size: 0.62 },
+    // 128 beats a minute: 8 bars to warm up, 12 to build, 16 of drop, 12 of the last drop.
+    phases: [
+      { until: 15, every: 0.234, max: 12, life: 3.4, bands: ['mid'], gold: 0, rider: 0 }, { until: 37.5, every: 0.176, max: 16, life: 3.2, bands: ['mid'], gold: 0, rider: 0 },
+      { until: 67.5, every: 0.117, max: 24, life: 3, bands: ['mid'], gold: 0, rider: 0 }, { until: 90, every: 0.117, max: 24, life: 2.6, bands: ['mid'], gold: 0, rider: 0 }
+    ],
+    // The item that gives points elsewhere adds this much to the combo.
+    boost: { score: 10 },
+    itemTimes: { first: [4, 6], every: [2.5, 4.5] }, auto: { rate: 8.53 },
+    extraItems: [
+      { id: 'auto', glow: 0xc46bff, glowSize: 1.15, lit: 0.42, glb: null, weight: 1.4, perRound: 3, size: 0.72, y: 1.85, r: 5.2, yaws: [-10, -6, 0, 6, 10], life: 5, auto: 5, sound: ['gold', 1.4] },
+      { id: 'rat', glow: 0xff6a5a, glowSize: 0.9, lit: 0.1, glb: 'assets/3d/models/meow_palm_3D006_rat.glb', scale: 1.9, weight: 1.6, perRound: 5, size: 1, y: 0.5, r: 4.4, yaws: [-9, -4, 4, 9], life: 4.5, points: -3, penalty: true, wide: 0.7, hurt: 0.5, sound: ['rat', 1] }
+    ]
+  },
   // Hits in a row without a miss: [hits, times the MP of a crate] and [hits, extra loops of the flurry, 1.5 s each]. A palm that
   // breaks nothing, or a mouse, starts the count again.
   mp: { max: 100, wood: 5, gold: 10 }, combo: { mp: [[0, 1], [5, 1.25], [15, 1.5], [30, 2]], flurry: [[0, 0], [15, 1], [30, 2]], loop: 1.5 },
@@ -181,6 +202,7 @@ export const CONFIG = {
     'item-score': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG111_item-score.webp' },
     'item-lady': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG112_item-lady.webp' },
     'item-rat': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG113_item-rat.webp' },
+    'party-ticket': { group: 'party', fit: 'contain', box: [160, 82], file: 'assets/images/ui/meow_palm_IMG107_credit-ticket.webp' },
     'credit-ticket': { group: 'vault', fit: 'contain', box: [380, 196], file: 'assets/images/ui/meow_palm_IMG107_credit-ticket.webp' },
     'records-deck': { fit: '100% auto', at: 'top', box: [390, 78], file: 'assets/images/ui/meow_palm_IMG003_deck.webp' },
     // Coin shop: the banner keeps its title on the left; one picture for each pack id in wallet.packs.

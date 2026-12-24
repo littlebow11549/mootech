@@ -7820,6 +7820,7 @@
       "bytes": 1825892,
       "sha256": "fa26003a001e799ad8cb34c4a3e9c0f9188f1b5f0cf93e284030ffe7616e5ace",
       "slots": [
+        "party.extraItems.1.glb",
         "props.rat"
       ]
     },
@@ -9114,6 +9115,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "slots": [
+        "art.party-ticket.file",
         "art.credit-ticket.file"
       ]
     },

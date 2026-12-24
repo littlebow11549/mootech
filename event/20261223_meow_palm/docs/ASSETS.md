@@ -112,7 +112,7 @@
 | IMG104 | [meow_palm_IMG104_tally-draws.webp](../assets/images/ui/meow_palm_IMG104_tally-draws.webp) | 結算獲得抽數紅漆金邊底板 | 656×88 | 保留 alpha · webp | `art.tally-draws.file` |
 | IMG105 | [meow_palm_IMG105_tally-carry.webp](../assets/images/ui/meow_palm_IMG105_tally-carry.webp) | 結算保留分數深藍金邊底板 | 656×88 | 保留 alpha · webp | `art.records-tab.file`、`art.tally-carry.file` |
 | IMG106 | [meow_palm_IMG106_result-full.webp](../assets/images/ui/meow_palm_IMG106_result-full.webp) | 全畫面連續結算得分舞台主視覺 | 780×1482 | 不透明 · webp | `art.result-full.file` |
-| IMG107 | [meow_palm_IMG107_credit-ticket.webp](../assets/images/ui/meow_palm_IMG107_credit-ticket.webp) | 短版金屬貓印 CREDIT 票根（SRC052 R2） | 760×391 | 保留 alpha · webp | `art.credit-ticket.file` |
+| IMG107 | [meow_palm_IMG107_credit-ticket.webp](../assets/images/ui/meow_palm_IMG107_credit-ticket.webp) | 短版金屬貓印 CREDIT 票根（SRC052 R2） | 760×391 | 保留 alpha · webp | `art.party-ticket.file`、`art.credit-ticket.file` |
 | IMG108 | [meow_palm_IMG108_records-full.webp](../assets/images/ui/meow_palm_IMG108_records-full.webp) | 連續全畫面遊戲紀錄機台（SRC052 R2） | 780×1285 | 不透明 · webp | `art.records-full.file` |
 | IMG109 | [meow_palm_IMG109_item-time.webp](../assets/images/ui/meow_palm_IMG109_item-time.webp) | 玩法說明圖示：加時間鬧鐘（SRC055，核定設計圖去背） | 192×192 | 保留 alpha · webp | `art.item-time.file` |
 | IMG110 | [meow_palm_IMG110_item-mp.webp](../assets/images/ui/meow_palm_IMG110_item-mp.webp) | 玩法說明圖示：加 MP 能量罐（SRC055，核定設計圖去背） | 192×192 | 保留 alpha · webp | `art.item-mp.file` |
@@ -181,7 +181,7 @@
 | 3D003 | [meow_palm_3D003_stage-forest.glb](../assets/3d/models/meow_palm_3D003_stage-forest.glb) | 森林場景模型（SRC024，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `stages.2.glb` |
 | 3D004 | [meow_palm_3D004_wood.glb](../assets/3d/models/meow_palm_3D004_wood.glb) | 木箱與斷裂碎片（SRC025，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.wood` |
 | 3D005 | [meow_palm_3D005_gold.glb](../assets/3d/models/meow_palm_3D005_gold.glb) | 金箱與斷裂碎片（SRC025，合併重複頂點） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.gold` |
-| 3D006 | [meow_palm_3D006_rat.glb](../assets/3d/models/meow_palm_3D006_rat.glb) | 銀灰老鼠，眨眼與受驚形變（SRC047 R2） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.rat` |
+| 3D006 | [meow_palm_3D006_rat.glb](../assets/3d/models/meow_palm_3D006_rat.glb) | 銀灰老鼠，眨眼與受驚形變（SRC047 R2） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.extraItems.1.glb`、`props.rat` |
 | 3D007 | [meow_palm_3D007_paw-l.glb](../assets/3d/models/meow_palm_3D007_paw-l.glb) | 第一人稱左掌（SRC003 原檔） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.pawL` |
 | 3D008 | [meow_palm_3D008_paw-r.glb](../assets/3d/models/meow_palm_3D008_paw-r.glb) | 第一人稱右掌（SRC003 原檔） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `props.pawR` |
 | 3D009 | [meow_palm_3D009_miao-v10.glb](../assets/3d/models/meow_palm_3D009_miao-v10.glb) | 第三人稱喵喵（SRC035 V10 候選，走跑用原稿動作，飛踢由程式擺姿勢） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `fighter.glb` |

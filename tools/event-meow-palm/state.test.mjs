@@ -7,7 +7,7 @@ const load = f => import(url(f));
 const { CONFIG: live } = await load('config.js');
 // Bookkeeping is checked from an empty purse, with ten points a draw against a fixed order of prizes; `live` keeps the real odds.
 const cfg = { ...live, wallet: { ...live.wallet, startCoins: 0 }, round: { ...live.round, pointsPerDraw: 10 }, draw: { ...live.draw, testSequence: ['empty', 'bronze', 'silver', 'gold'] } };
-const { challenge, createLedger, createRound, seenFrom, seeded } = await load('state.js');
+const { challenge, createLedger, createRound, party, reached, seenFrom, seeded } = await load('state.js');
 const { createSimWallet, createIntents } = await load('wallet.js');
 const { createWalker } = await load('walk.js');
 const { createTurner } = await load('input.js');
@@ -318,3 +318,49 @@ test('trade all: a lost reply asked again pays once', async () => {
     for (let seed = 1; seed <= 12; seed++) { const c = items(['time', 'mp', 'score', 'lady']), n = {}, area = { crates: 9.65, gear: [] }, r = createRound(c, seeded(seed), area); while (!r.over) { const spawned = r.tick(1 / 30, { x: 1, z: -2, yaw: 40 }).filter(e => e.type === 'spawn' && e.target.item); if (r.targets.some(x => x.item)) assert.ok(r.targets.filter(x => x.item).length === 1); for (const e of spawned) { n[e.target.kind] = (n[e.target.kind] || 0) + 1; assert.ok(!r.bonus); for (const o of r.targets) if (o !== e.target) assert.ok(Math.hypot(o.x - e.target.x, o.z - e.target.z) >= cfg.walk.minTouch - 1e-9); } } assert.ok(Object.keys(n).length); for (const i of c.items.list) assert.ok((n[i.id] || 0) <= i.perRound); }
   });
 }
+
+// --- the party stage
+const fest = party({ ...cfg, items: { ...cfg.items, list: cfg.items.list.map(i => ({ ...i })) }, party: { ...cfg.party, extraItems: cfg.party.extraItems.map(i => ({ ...i })) } }), bare = { ...fest, phases: [{ until: 90, every: 999, max: 0, life: 1, bands: ['mid'] }], items: null, spawn: { ...fest.spawn, few: 0 } };
+const dot = (r, id, yaw = 0) => { const x = { id, kind: 'dot', x: Math.sin(yaw * Math.PI / 180) * 5, z: -Math.cos(yaw * Math.PI / 180) * 5, y: 1.5, yaw, band: 'mid', born: 0, dies: 99, claimed: false }; r.targets.push(x); return x; };
+const strikes = (r, n, from = 1) => { for (let i = 0; i < n; i++) { dot(r, from + i); r.strike(from + i); r.tick(0.3); } };
+const thing = (r, id, kind) => { const item = fest.items.list.find(i => i.id === kind), x = { id, kind, item, x: 0, z: -4, yaw: 0, band: 'mid', born: 0, dies: 99, claimed: false }; r.targets.push(x); r.strike(id); return r.tick(0.3).find(e => e.type === 'hit'); };
+test('party: thirty coins at once buy one pass, give no CREDIT and do not count toward challenge mode; the same request never charges twice', () => {
+  const l = createLedger(mem(), live); l.insertCoin('a'); const was = l.state; const r = l.insertParty('p'); assert.ok(r.ok && !r.replay); assert.ok(l.insertParty('p').replay);
+  assert.deepEqual([l.state.coins, l.state.credit, l.state.passes, l.state.streak, l.state.tickets], [was.coins - 30, was.credit, 1, was.streak, 0]);
+  assert.equal(l.insertParty('q').reason, 'no-coin'); assert.equal(l.state.passes, 1); assert.equal(l.history('credit').total, 1);
+});
+test('party: a round takes the pass and nothing else; without a pass it does not open; one cut off by a reload gives the pass back', () => {
+  const box = mem(), l = createLedger(box, live); assert.equal(l.openRound('x', 'gym', 'party').ok, false); l.insertParty('p'); assert.ok(l.openRound('r', 'gym', 'party').ok); assert.deepEqual([l.state.passes, l.state.credit], [0, 0]);
+  const again = createLedger(box, live); assert.deepEqual([again.state.passes, again.state.open], [1, null]); assert.equal(again.settle('r', 500, { combo: 500 }).ok, false);
+});
+test('party: the best combo alone decides the prizes: every stage reached is paid once, points give none and what was carried stays', () => {
+  assert.deepEqual([0, 19, 20, 99, 100, 299, 300].map(n => reached(live, n).length), [0, 0, 1, 2, 3, 5, 6]); assert.deepEqual(live.party.stages.map(x => x.combo), [20, 50, 100, 150, 200, 300]);
+  const worth = n => reached(live, n).reduce((v, x) => v + (x.draws ? x.draws * 0.277 : x.n * live.draw.credit[x.badge]), 0); assert.ok(Math.abs(worth(150) - live.party.coins) < 1, 'worth ' + worth(150));
+  const m = createLedger(mem(), live); m.insertParty('p'); m.openRound('r', 'gym', 'party'); const r = m.settle('r', 9000, { combo: 160 }); assert.deepEqual([r.draws, r.stages.length, m.state.draws, m.state.carry], [10, 4, 10, 0]);
+  const tiers = () => ['bronze', 'silver', 'gold'].map(k => m.state.badges.filter(b => b.tier === k).length); assert.deepEqual(tiers(), [5, 5, 4]); assert.ok(m.settle('r', 1, { combo: 999 }).replay); assert.deepEqual(tiers(), [5, 5, 4]); assert.equal(m.state.draws, 10);
+  const all = m.redeemAll('c', m.state.badges.map(b => b.id)); assert.equal(all.after, 27); assert.equal(m.redeem('d', 'r:150:0').ok, false);
+  const h = m.history('rounds').list[0]; assert.deepEqual([h.mode, h.stages.length, h.prizes.length, h.prizes[0].stageAt], ['party', 4, 14, 50]); assert.equal(m.history('badges').list[0].state, 'redeemed');
+});
+test('party: the item for points adds to the combo instead', () => { const r = createRound(bare, seeded(1)); r.combo = 15; const e = thing(r, 1, 'score'); assert.deepEqual([r.combo, r.best, r.score, e.more], [25, 25, 0, 10]); });
+test('party: every dot adds to the combo and is worth more at 20, 50, 100 and 200', () => {
+  const r = createRound(bare, seeded(1)); strikes(r, 19); assert.deepEqual([r.combo, r.score], [19, 19]); strikes(r, 1, 50); assert.deepEqual([r.combo, r.score], [20, 21]); strikes(r, 30, 100); assert.deepEqual([r.combo, r.score], [50, 21 + 29 * 2 + 3]); assert.equal(r.counts.dot, 50);
+});
+test('party: a slip falls back to the last step passed, a dot that leaves by itself costs nothing', () => {
+  const r = createRound(bare, seeded(1)); r.combo = 130; assert.ok(r.miss()); assert.equal(r.combo, 100); r.miss(); assert.equal(r.combo, 50); r.miss(); r.miss(); assert.equal(r.combo, 0);
+  r.combo = 33; dot(r, 9).dies = r.t + 0.1; assert.ok(r.tick(0.2).some(e => e.type === 'leave')); assert.equal(r.combo, 33); thing(r, 10, 'rat'); assert.equal(r.combo, 20); r.combo = 33; thing(r, 11, 'lady'); assert.equal(r.combo, 20);
+});
+test('party: the auto item strikes by itself for five seconds, at most three a round, and nothing breaks the combo meanwhile', () => {
+  const r = createRound(bare, seeded(1)); assert.equal(fest.items.list.find(i => i.id === 'auto').perRound, 3); r.score = 100; thing(r, 1, 'auto'); assert.ok(r.auto > 4.6 && r.auto <= 5); for (let i = 0; i < 60; i++) dot(r, 100 + i, i % 30 - 15); let n = 0;
+  for (let i = 0; i < 40; i++) n += r.tick(0.1).filter(e => e.byItem).length; assert.ok(n >= 33 && n <= 36, 'hits ' + n); const c = r.combo; r.miss(); assert.equal(r.combo, c); const e = thing(r, 2, 'lady'); assert.ok(e.safe && e.points === 0); assert.ok(r.combo >= c);
+  let off = false; for (let i = 0; i < 20; i++) off ||= r.tick(0.1).some(e => e.type === 'auto' && !e.on); assert.ok(off && r.auto === 0);
+});
+test('party: ninety seconds with the clock running through every skill, never out of dots, never more than 24, all ahead and apart', () => {
+  const r = createRound(fest, seeded(4), { crates: 9.65 }); let t = 0, most = 0, few = 99; r.mp = 100; while (!r.over && t < 200) { r.tick(1 / 60, { x: 0, z: 0, yaw: 40 }); t += 1 / 60; const n = r.targets.length; most = Math.max(most, n); if (t > 5 && t < 89) few = Math.min(few, n); if (Math.abs(t - 30) < 0.01) r.skill('flurry', { x: 0, z: 0, yaw: 40 }); }
+  assert.ok(Math.abs(t - 90) < 0.1, 'lasted ' + t); assert.ok(most <= 24 + 1 && few >= 4, `${few}..${most}`);
+  for (const x of r.targets.filter(x => x.kind === 'dot')) assert.ok(Math.abs(seenFrom({ x: 0, z: 0, yaw: 40 }, x).yaw) <= 33.01);
+});
+test('party: a stage is announced once a round, also when an item jumps over it', () => {
+  const r = createRound(bare, seeded(1)), told = []; const hitDot = id => { dot(r, id); r.strike(id); for (const e of r.tick(0.3)) if (e.stage) told.push(e.stage.combo); };
+  for (let i = 1; i <= 21; i++) hitDot(i); r.combo = 5; for (let i = 30; i < 48; i++) hitDot(i); assert.deepEqual(told, [20]); r.combo = 45; assert.equal(thing(r, 99, 'score').stage.combo, 50); assert.deepEqual(live.party.dots.steps.slice(1), live.party.stages.map(x => x.combo));
+});
+test('party: closed to players until its art is in', () => { assert.equal(live.party.open, false); assert.equal(live.party.extraItems.find(i => i.id === 'auto').glb, null); });

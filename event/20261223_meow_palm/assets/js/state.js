@@ -6,13 +6,21 @@ export function challenge(cfg) {
   return { ...cfg, score: { ...cfg.score, wood: cfg.score.wood * c.score, gold: cfg.score.gold * c.score }, phases: cfg.phases.map(fewer), skills: cfg.skills.map(k => k.rain ? { ...k, rain: { ...k.rain, every: k.rain.every * c.rain } } : k), bonus: { ...cfg.bonus, over: c.bonusOver },
     spawn: { ...cfg.spawn, few: 1, ahead: { ...cfg.spawn.ahead, count: 1 } } };
 }
+// The rules of the party stage, made from the normal ones. The music has a fixed length, so no skill stops the clock.
+export function party(cfg) {
+  const p = cfg.party;
+  return { ...cfg, dots: p.dots, auto: p.auto, round: { ...cfg.round, seconds: p.seconds }, strike: { ...cfg.strike, cooldown: p.cooldown }, phases: p.phases, bonus: { ...cfg.bonus, over: Infinity },
+    skills: cfg.skills.map(k => k.basic ? k : { ...k, clock: 'run' }), items: { ...cfg.items, ...p.itemTimes, list: [...cfg.items.list.map(i => p.boost[i.id] ? Object.assign(Object.create(i), { points: 0, combo: p.boost[i.id] }) : i), ...p.extraItems] } };
+}
+// The prize stages a best combo has reached.
+export const reached = (cfg, combo) => cfg.party.stages.filter(x => combo >= x.combo);
 export function createLedger(storage, cfg, now = () => Date.now(), random = Math.random) {
   // pool holds unspent draws with the round that earned them, oldest first.
-  const fresh = coins => ({ coins, credit: 0, carry: 0, rounds: 0, drawn: 0, dry: 0, pool: [], badges: [], claims: {}, open: null, streak: 0, tickets: 0, log: [] });
+  const fresh = coins => ({ coins, credit: 0, carry: 0, rounds: 0, drawn: 0, dry: 0, pool: [], badges: [], claims: {}, open: null, streak: 0, tickets: 0, passes: 0, log: [] });
   let s;
   try { s = JSON.parse(storage.getItem(cfg.storageKey)); } catch (e) { s = null; }
   // A ledger that was opened but never used gets the starting coins as well, so a raised startCoins reaches earlier visitors.
-  if (!s || !Array.isArray(s.log) || (!s.log.length && !s.coins && !s.credit)) s = fresh(cfg.wallet.startCoins); s.claims = s.claims || {}; s.dry = s.dry || 0; s.streak = s.streak || 0; s.tickets = s.tickets || 0;
+  if (!s || !Array.isArray(s.log) || (!s.log.length && !s.coins && !s.credit)) s = fresh(cfg.wallet.startCoins); s.claims = s.claims || {}; s.dry = s.dry || 0; s.streak = s.streak || 0; s.tickets = s.tickets || 0; s.passes = s.passes || 0;
   const save = () => { try { storage.setItem(cfg.storageKey, JSON.stringify(s)); } catch (e) { /* session only */ } };
   const find = (type, id) => s.log.find(e => e.type === type && e.id === id);
   const write = (type, id, data) => { const e = { type, id, at: now(), ...data }; s.log.push(e); if (s.log.length > cfg.history.keep) s.log.shift(); save(); return e; };
@@ -24,12 +32,20 @@ export function createLedger(storage, cfg, now = () => Date.now(), random = Math
     else { let n = random() * 100; for (const tier in odds) { n -= odds[tier]; if (n < 0) { result = tier; break; } } }
     s.dry = g && result === g.tier ? 0 : s.dry + 1; return result;
   }
+  // Settles a party: draws go to the pool, badges straight to the collection, each with an entry of its own. Points and what was carried stay as they are.
+  function prizes(id, score, detail) {
+    const won = reached(cfg, detail.combo || 0), draws = won.reduce((n, x) => n + (x.draws || 0), 0); s.open = null; if (draws) s.pool.push({ round: id, left: draws });
+    const e = write('settle', id, { score, draws, stages: won.map(x => ({ ...x })), counts: detail.counts || null, combo: detail.combo || 0, view: detail.view || null });
+    for (const x of won) if (x.badge) for (let i = 0; i < x.n; i++) { const badge = `${id}:${x.combo}:${i}`; s.badges.push({ id: badge, tier: x.badge, state: 'kept' }); write('draw', badge, { round: id, result: x.badge, badge, stageAt: x.combo, left: unspent() }); }
+    return { ok: true, replay: false, ...e };
+  }
   const unspent = () => s.pool.reduce((n, p) => n + p.left, 0);
   // A round left open by a reload is closed unscored; it can never be settled later.
-  if (s.open) { const id = s.open; s.open = null; write('void', id, {}); }
+  // A party pass costs thirty coins, so the one of a round cut off this way comes back.
+  if (s.open) { const id = s.open; s.open = null; if ((find('open', id) || {}).mode === 'party') s.passes += 1; write('void', id, {}); }
   save();
   return {
-    get state() { return { coins: s.coins, credit: s.credit, carry: s.carry, draws: unspent(), dry: s.dry, badges: s.badges.map(b => ({ ...b })), claims: { ...s.claims }, open: s.open, streak: s.streak, tickets: s.tickets }; },
+    get state() { return { coins: s.coins, credit: s.credit, carry: s.carry, draws: unspent(), dry: s.dry, badges: s.badges.map(b => ({ ...b })), claims: { ...s.claims }, open: s.open, streak: s.streak, tickets: s.tickets, passes: s.passes }; },
     // Every call repeats safely: the same id returns the first outcome and changes nothing.
     buy(id, packId) {
       const done = find('buy', id); if (done) return { ok: true, replay: true, ...done };
@@ -63,20 +79,30 @@ export function createLedger(storage, cfg, now = () => Date.now(), random = Math
       const won = s.streak >= cfg.challenge.coins; if (won) { s.streak = 0; s.tickets += 1; }
       return { ok: true, ...write('coin', id, { before, after: s.credit, ...(won && { ticket: true }) }) };
     },
+    // All the coins of a party at once. They buy the pass and do not count toward challenge mode.
+    insertParty(id) {
+      const done = find('coin', id); if (done) return { ok: true, replay: true, ...done };
+      const n = cfg.party.coins; if (s.coins < n) return { ok: false, reason: 'no-coin' };
+      const before = s.credit; s.coins -= n; s.credit += cfg.party.credit; s.passes += 1;
+      return { ok: true, ...write('coin', id, { before, after: s.credit, coins: n, pass: true }) };
+    },
     openRound(id, stage = null, mode = 'normal') {
       const done = find('open', id); if (done && s.open === id) return { ok: true, replay: true, ...done };
       if (s.open || done) return { ok: false, reason: 'already-open' };
-      if (s.credit < cfg.wallet.creditPerRound) return { ok: false, reason: 'no-credit' };
-      if (mode === 'challenge' && s.tickets < 1) return { ok: false, reason: 'no-ticket' };
+      const price = mode === 'party' ? 0 : cfg.wallet.creditPerRound;
+      if (s.credit < price) return { ok: false, reason: 'no-credit' };
+      if (mode === 'challenge' && s.tickets < 1 || mode === 'party' && s.passes < 1) return { ok: false, reason: 'no-ticket' };
       const before = s.credit;
-      s.credit -= cfg.wallet.creditPerRound; s.open = id; s.rounds += 1; s.streak = 0; if (mode === 'challenge') s.tickets -= 1;
+      s.credit -= price; s.open = id; s.rounds += 1; s.streak = 0; if (mode === 'challenge') s.tickets -= 1; if (mode === 'party') s.passes -= 1;
       return { ok: true, ...write('open', id, { no: cfg.history.prefix + String(s.rounds).padStart(4, '0'), stage, mode, before, after: s.credit }) };
     },
     settle(id, score, detail = {}) {
       const done = find('settle', id);
       if (done) return { ok: true, replay: true, ...done };
       if (s.open !== id) return { ok: false, reason: 'not-open' };
-      const carryIn = s.carry, total = score + carryIn, draws = Math.floor(total / cfg.round.pointsPerDraw);
+      const carryIn = s.carry, total = score + carryIn, fest = (find('open', id) || {}).mode === 'party';
+      if (fest) return prizes(id, score, detail);
+      const draws = Math.floor(total / cfg.round.pointsPerDraw);
       s.carry = total % cfg.round.pointsPerDraw; s.open = null; if (draws) s.pool.push({ round: id, left: draws });
       return { ok: true, replay: false, ...write('settle', id, { score, draws, carryIn, carry: s.carry, counts: detail.counts || null, combo: detail.combo || 0, view: detail.view || null }) };
     },
@@ -130,12 +156,12 @@ export function createLedger(storage, cfg, now = () => Date.now(), random = Math
       for (const e of s.log) {
         const r = rounds.get(e.type === 'draw' ? e.round : e.id);
         if (e.type === 'open') rounds.set(e.id, { id: e.id, no: e.no, stage: e.stage, mode: e.mode || 'normal', at: e.at, state: 'open', score: null, prizes: [] });
-        else if (e.type === 'settle' && r) Object.assign(r, { state: 'done', score: e.score, draws: e.draws, carryIn: e.carryIn, carry: e.carry, counts: e.counts, combo: e.combo, view: e.view });
+        else if (e.type === 'settle' && r) Object.assign(r, { state: 'done', score: e.score, draws: e.draws, carryIn: e.carryIn, carry: e.carry, stages: e.stages, counts: e.counts, combo: e.combo, view: e.view });
         else if (e.type === 'void' && r) r.state = 'void';
-        else if (e.type === 'draw') { const p = { id: e.id, at: e.at, tier: e.badge ? e.result : null, state: e.badge ? 'kept' : 'empty', no: r && r.no, stage: r && r.stage }; if (e.badge) won.set(e.badge, p); if (r) r.prizes.push(p); }
+        else if (e.type === 'draw') { const p = { id: e.id, at: e.at, tier: e.badge ? e.result : null, ...(e.stageAt && { stageAt: e.stageAt }), state: e.badge ? 'kept' : 'empty', no: r && r.no, stage: r && r.stage }; if (e.badge) won.set(e.badge, p); if (r) r.prizes.push(p); }
         else if (e.type === 'redeem' && won.has(e.badge)) Object.assign(won.get(e.badge), { state: 'redeemed', credit: e.after - e.before, redeemedAt: e.at, receipt: e.id });
         else if (e.type === 'claim') for (const b of e.spent) if (won.has(b)) Object.assign(won.get(b), { state: 'claimed', reward: e.reward, claimedAt: e.at, receipt: e.id });
-        if (e.type === 'coin' || e.type === 'open' || e.type === 'redeem') credit.push({ id: e.id, type: e.type, at: e.at, before: e.before, after: e.after, tier: e.tier, no: e.no || (won.get(e.badge) || {}).no, stage: e.stage || (won.get(e.badge) || {}).stage });
+        if ((e.type === 'coin' || e.type === 'open' || e.type === 'redeem') && e.before !== e.after) credit.push({ id: e.id, type: e.type, at: e.at, before: e.before, after: e.after, tier: e.tier, no: e.no || (won.get(e.badge) || {}).no, stage: e.stage || (won.get(e.badge) || {}).stage });
       }
       const all = kind === 'rounds' ? [...rounds.values()] : kind === 'badges' ? [...won.values()] : credit;
       return { ok: true, source: 'sample', total: all.length, list: all.map(x => ({ ...x, source: 'sample' })).filter(x => x.at >= since && x.at < until && (!stage || x.stage === stage) && (!text || (x.no || '').includes(text))) };
@@ -162,10 +188,10 @@ const viewer = v => typeof v === 'number' ? { x: 0, z: 0, yaw: v } : v;
 
 // area: null for a stage that only turns, or { crates, gear } for one that can be walked: how far from the centre a crate may stand, and what it keeps clear of.
 export function createRound(cfg, rng = Math.random, area = null) {
-  const r = { t: 0, score: 0, mp: 0, combo: 0, best: 0, freeze: 0, over: false, bonus: 0, extra: 0, bonuses: 0, counts: { wood: 0, gold: 0, rat: 0 }, targets: [] };
+  const r = { t: 0, score: 0, mp: 0, combo: 0, best: 0, freeze: 0, over: false, bonus: 0, extra: 0, bonuses: 0, counts: { wood: 0, gold: 0, rat: 0 }, targets: [], auto: 0 };
   // r.t runs for everything on the stage; r.extra is the part of it the round clock did not count.
   const played = () => r.t - r.extra; let due = false;
-  let nextId = 1, nextSpawn = cfg.spawn.first, cast = null; const tier = list => list.reduce((v, [from, x]) => r.combo >= from ? x : v, 0), again = {};
+  let nextAuto = 0, nextId = 1, nextSpawn = cfg.spawn.first, cast = null; const tier = list => list.reduce((v, [from, x]) => r.combo >= from ? x : v, 0), again = {};
   // Only items whose model has arrived take part; without any the crates come exactly as before.
   // An item whose model is missing still takes its turn, unseen, so that the others keep their share.
   const kit = cfg.items && cfg.items.list.some(i => i.ready) ? cfg.items.list : [], used = {}, between = ([a, b]) => a + rng() * (b - a); let nextItem = kit.length ? between(cfg.items.first) : Infinity;
@@ -190,9 +216,27 @@ export function createRound(cfg, rng = Math.random, area = null) {
     // A crowded spot is left empty rather than letting two crates touch.
     return best && Math.min(minGap, ...gaps(best.x, best.z)) >= cfg.walk.minTouch ? best : null;
   }
+  // The prize stage this hit reached for the first time in the round.
+  let paid = 0;
+  const newStage = () => { let last = null; for (const list = cfg.dots ? cfg.party.stages : []; paid < list.length && r.best >= list[paid].combo; paid++) last = list[paid]; return last; };
+  // A slip ends the combo; among the dots it only falls back to the last step passed, and not at all while they are struck by themselves.
+  const slip = () => { if (!cfg.dots) r.combo = 0; else if (!r.auto) { r.combo = cfg.dots.steps.findLast(n => n < r.combo) || 0; } };
+  // Dots hang in front of the player wherever that is, none over another.
+  function spawnDot(phase, at) {
+    const d = cfg.dots, side = area && edges(area.crates);
+    for (let i = 0; i < 20; i++) {
+      const off = (rng() * 2 - 1) * d.within, dist = d.r[0] + rng() * (d.r[1] - d.r[0]), y = d.y[0] + rng() * (d.y[1] - d.y[0]), yaw = at.yaw + off, x = at.x + Math.sin(yaw * RAD) * dist, z = at.z - Math.cos(yaw * RAD) * dist;
+      if (area && (Math.abs(x) > side.x || z < -side.north || z > side.south || inGear(area, x, z, cfg.walk.gearGap))) continue;
+      const up = Math.atan2(y - cfg.camera.height, dist) / RAD; if (up > d.above) continue;
+      if (r.targets.some(t => { const s = seenFrom(at, t); return Math.hypot(wrap(s.yaw - off), Math.atan2((t.y ?? cfg.camera.height) - cfg.camera.height, s.r) / RAD - up) < d.apart; })) continue;
+      const target = { id: nextId++, kind: 'dot', rider: false, band: rowAt(dist), x, y, z, yaw: wrap(yaw), born: r.t, dies: r.t + phase.life, claimed: false }; r.targets.push(target); return target;
+    }
+    return null;
+  }
   const crates = () => r.targets.reduce((n, x) => n + !x.item, 0), gaps = (x, z) => r.targets.map(t => Math.hypot(t.x - x, t.z - z));
 
   function spawn(phase, at, only = null) {
+    if (cfg.dots) return spawnDot(phase, at);
     const viewYaw = area ? 0 : at.yaw, used = new Set(area ? [] : r.targets.map(x => x.band + x.yaw));
     let free = phase.bands.flatMap(b => cfg.bands[b].yaws.filter(y => !used.has(b + y)).map(yaw => ({ band: b, yaw }))), more = 0;
     const inView = free.filter(a => Math.abs(a.yaw - viewYaw) <= cfg.spawnNearView.within);
@@ -231,15 +275,20 @@ export function createRound(cfg, rng = Math.random, area = null) {
     const target = { id: nextId++, kind: item.id, item, rider: false, band: rowAt(item.r), ...spot, born: r.t, dies: r.t + item.life, claimed: false }; r.targets.push(locate(target, cfg)); return target;
   }
   function take(target) {
-    const { id, points = 0, mp = 0, seconds = 0, penalty } = target.item, before = r.score, mpBefore = r.mp;
-    r.targets.splice(r.targets.indexOf(target), 1); r.counts[id] = (r.counts[id] || 0) + 1; if (penalty) r.combo = 0;
+    const { id, mp = 0, seconds = 0, penalty, auto = 0, combo: more = 0 } = target.item, safe = penalty && r.auto > 0, points = safe ? 0 : target.item.points || 0, before = r.score, mpBefore = r.mp;
+    r.targets.splice(r.targets.indexOf(target), 1); r.counts[id] = (r.counts[id] || 0) + 1; if (penalty) slip(); if (more) { r.combo += more; r.best = Math.max(r.best, r.combo); } if (auto) { r.auto = Math.max(r.auto, auto); nextAuto = r.t; }
     r.score = Math.max(cfg.round.minScore, r.score + points); r.mp = Math.min(cfg.mp.max, r.mp + mp); r.extra += seconds;
-    return { type: 'hit', target, kind: id, item: target.item, points, seconds, delta: r.score - before, mpDelta: r.mp - mpBefore };
+    return { type: 'hit', target, kind: id, item: target.item, points, seconds, auto, safe, more, stage: more ? newStage() : null, delta: r.score - before, mpDelta: r.mp - mpBefore };
   }
   // part: 'box' breaks the crate, 'rat' hits the mouse on top and leaves the crate standing.
   // Crates broken by a skill score and build combo but give no MP, so a skill cannot pay for the next one.
   function score(target, part = 'box', bySkill = false) {
     if (target.item) return take(target);
+    if (target.kind === 'dot') {
+      const d = cfg.dots, before = r.score, mpBefore = r.mp; r.targets.splice(r.targets.indexOf(target), 1); r.counts.dot = (r.counts.dot || 0) + 1; r.combo += 1; r.best = Math.max(r.best, r.combo);
+      const points = d.score * d.times[d.steps.findLastIndex(n => r.combo >= n)]; r.score += points; if (!bySkill) r.mp = Math.min(cfg.mp.max, r.mp + d.mp * tier(cfg.combo.mp));
+      return { type: 'hit', target, kind: 'dot', points, delta: points, mpDelta: r.mp - mpBefore, before, stage: newStage() };
+    }
     const kind = part === 'rat' ? 'rat' : target.kind, before = r.score, mpBefore = r.mp;
     if (kind === 'rat') { target.rider = false; target.claimed = false; r.combo = 0; }
     else r.targets.splice(r.targets.indexOf(target), 1);
@@ -264,7 +313,7 @@ export function createRound(cfg, rng = Math.random, area = null) {
     // What the hits in a row are worth now: times the MP, and seconds more for the flurry.
     worth: () => ({ mp: tier(cfg.combo.mp), flurry: tier(cfg.combo.flurry) * cfg.combo.loop }),
     // A palm that breaks nothing. One already on its way forgives it, since that crate can no longer be picked.
-    miss() { if (r.over || r.freeze > 0 || contacts.length) return false; r.combo = 0; return true; },
+    miss() { if (r.over || r.freeze > 0 || contacts.length) return false; slip(); return true; },
     // Seconds on the round clock.
     played,
     // Seconds until a skill with a cooldown is ready again.
@@ -320,6 +369,10 @@ export function createRound(cfg, rng = Math.random, area = null) {
       contacts.sort((a, b) => a.at - b.at);
       while (contacts.length && contacts[0].at <= end + 1e-9) { const c = contacts.shift(); r.t = c.at; events.push(score(c.target, c.part)); }
       r.t = end;
+      for (; r.auto > 0 && nextAuto <= r.t; nextAuto += 1 / cfg.auto.rate) {
+        const at = viewer(view), next = r.targets.filter(x => !x.claimed && x.kind === 'dot').sort((a, b) => Math.abs(seenFrom(at, a).yaw) - Math.abs(seenFrom(at, b).yaw))[0]; if (next) events.push({ ...score(next), byItem: true });
+      }
+      if (r.auto > 0) { r.auto = Math.max(0, r.auto - dt); if (!r.auto) events.push({ type: 'auto', on: false }); }
       if (free && !r.bonus) { events.push({ type: 'bonus', on: false }); for (const x of r.targets.filter(x => !x.claimed)) { r.targets.splice(r.targets.indexOf(x), 1); events.push({ type: 'leave', target: x }); } nextSpawn = r.t; }
       if (due) openBonus(events);
       for (const x of r.targets.filter(x => !x.claimed && r.t >= x.dies)) { r.targets.splice(r.targets.indexOf(x), 1); events.push({ type: 'leave', target: x }); }

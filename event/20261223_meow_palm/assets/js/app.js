@@ -1,7 +1,7 @@
 import { createPoints } from './points.js';
 import { createBuzz } from './buzz.js';
 import { CONFIG as cfg } from './config.js';
-import { challenge, createLedger, createRound, locate, seenFrom, seeded } from './state.js';
+import { challenge, createLedger, createRound, locate, party, reached, seenFrom, seeded } from './state.js';
 import { createSimWallet, createIntents } from './wallet.js';
 import { createTurner } from './input.js';
 import { createWalker } from './walk.js';
@@ -22,6 +22,8 @@ const CALM = 'meow-palm:calm', device = matchMedia('(prefers-reduced-motion: red
 const calm = () => chosen == null ? device.matches : chosen === '1', showCalm = () => { document.body.classList.toggle('is-calm', calm()); document.body.classList.toggle('is-still', chosen === '1'); };
 showCalm(); device.addEventListener('change', showCalm);
 for (const i of cfg.items.list) i.shown = !!i.glb;
+// ?party=demo opens the unfinished party stage, with stand-ins for the art that is still being made.
+if (query.get('party') === 'demo') { cfg.party.open = cfg.party.demo = true; cfg.party.extraItems.find(i => i.id === 'auto').glb ||= cfg.items.list.find(i => i.id === 'mp').glb; }
 const batch = query.get('trial') === '1' ? cfg.trial.latest : query.get('trial');
 const chain = []; for (let k = /^\d\d$/.test(batch) && cfg.trial[batch] && cfg.trial.hosts.includes(location.hostname) ? batch : null; k; k = cfg.trial[k].with) chain.push(k);
 const trial = chain.length ? chain.map(k => cfg.trial[k]).reduce((a, b) => ({ ...b, ...a, from: [...(a.from || []), ...(b.from || [])] }), {}) : null;
@@ -98,14 +100,16 @@ function streakView() {
   $('streak').firstChild.textContent = t('challenge.left', { n: cfg.challenge.coins - n }); [...$('streak').lastChild.children].forEach((c, i) => c.classList.toggle('is-on', i < n));
 }
 // The mode of the next round. A ticket is offered first, and can be kept for later.
-let wanted = 'challenge'; const modeNow = () => wallet.state.tickets > 0 ? wanted : 'normal';
+let wanted = 'challenge'; const modeNow = () => { const s = wallet.state; return wanted === 'party' && s.passes > 0 && cfg.party.open ? 'party' : wanted === 'challenge' && s.tickets > 0 ? 'challenge' : 'normal'; };
+const partyKey = () => { $('partyCoins').hidden = !cfg.party.open || failed; $('partyCoins').disabled = inserting; const [name, cost] = (wallet.state.passes ? t('party.go') : t('party.buy', { n: cfg.party.coins })).split('\n'); $('partyCoins').firstChild.textContent = name; $('partyCoins').lastChild.textContent = cost; $('partyCoins').parentNode.classList.toggle('has-party', cfg.party.open); };
+const price = () => { $('start').lastElementChild.textContent = modeNow() === 'party' ? t('party.pass') : '1 CREDIT'; };
 function modesView() {
-  const on = wallet.state.tickets > 0 && !failed; $('modes').hidden = !on; $('selectNotice').hidden = on; $('modes').lastElementChild.textContent = t('challenge.tag', { n: cfg.challenge.score });
-  for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === modeNow());
+  const { tickets, passes } = wallet.state, fun = passes > 0 && cfg.party.open, on = (tickets > 0 || fun) && !failed, key = m => $('modes').querySelector(`[data-mode=${m}]`); $('modes').hidden = !on; $('selectNotice').hidden = on; key('challenge').textContent = t('challenge.tag', { n: cfg.challenge.score }); key('challenge').hidden = !tickets; key('party').textContent = t('party.name'); key('party').hidden = !fun;
+  for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === modeNow()); price();
 }
 for (const b of $('modes').children) b.addEventListener('click', () => { if (starting) return; wanted = b.dataset.mode; modesView(); });
 const coinHint = () => say('coinNotice', failed ? 'view.failed' : wallet.state.credit > 0 ? 'coin.ready' : wallet.state.coins > 0 ? 'coin.hint' : fromHub ? 'coin.emptyHub' : 'coin.empty', { n: spent() ? cfg.wallet.startCoins : wallet.state.credit });
-function toCoin() { clearTimeout(onward); show('coin'); $('coin').classList.remove('is-in', 'is-next'); $('coinDrop').hidden = true; coinHint(); streakView(); balances(); }
+function toCoin() { clearTimeout(onward); show('coin'); $('coin').classList.remove('is-in', 'is-next'); $('coinDrop').hidden = true; coinHint(); streakView(); balances(); partyKey(); }
 function toSelect() { clearTimeout(onward); $('unlocked').hidden = true; show('select'); say('selectNotice', failed ? 'view.failed' : 'select.hint'); modesView(); balances(); place(false); rails(cfg.stages[stageAt].id); }
 
 // --- menu pages. A stage picture is the finished card, or a snapshot of the current stage until one exists.
@@ -138,7 +142,7 @@ $('selectBack').addEventListener('click', () => go('home'));
 let inserting = false, onward = 0;
 // Plays the coin into the slot, or back out of it, and resolves when it is through. A page in the background gets no animation events, so a timer ends it too.
 function dropCoin(from, back = false) {
-  const box = $('coinDrop'); box.hidden = true; box.classList.toggle('is-back', back); box.style.setProperty('--x', (back ? 0 : from.x) + 'px'); box.style.setProperty('--y', (back ? 0 : from.y) + 'px'); void box.offsetWidth; box.hidden = false;
+  const box = $('coinDrop'), coin = $('coin'), home = coin.offsetLeft + coin.offsetWidth / 2 - box.parentNode.clientWidth / 2; box.hidden = true; box.classList.toggle('is-back', back); box.style.setProperty('--x', home + (back ? 0 : from.x) + 'px'); box.style.setProperty('--y', (back ? 0 : from.y) + 'px'); void box.offsetWidth; box.hidden = false;
   return new Promise(done => { box.firstElementChild.addEventListener('animationend', done, { once: true }); setTimeout(done, calm() ? 30 : 1100); });
 }
 async function insert(from = { x: 0, y: 0 }) {
@@ -151,6 +155,20 @@ async function insert(from = { x: 0, y: 0 }) {
     inserting = false; onward = setTimeout(() => { if (screen === 'coin' && !inserting) toSelect(); }, wallet.state.coins > 0 ? cfg.challenge.linger : 520);
   } else { inserting = false; balances(); $('streak').hidden = true; $('coinNotice').hidden = false; say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); }
 }
+// A run of coins, counted in the window above the slot.
+async function pour() {
+  const box = $('coinDrop'), runs = 6, was = $('slotText').textContent; box.style.setProperty('--drop', '.24s');
+  for (let i = 1; i <= runs; i++) { audio.play('coin', { late: 1.5 }); $('slotText').textContent = `${Math.round(cfg.party.coins * i / runs)} / ${cfg.party.coins}`; await dropCoin({ x: 0, y: 0 }); }
+  box.style.removeProperty('--drop'); box.hidden = true; setTimeout(() => { $('slotText').textContent = was; }, 900);
+}
+// All the coins of a party in one go. Short of coins, the shop is next.
+async function insertParty() {
+  if (inserting || starting) return; if (wallet.state.passes) { wanted = 'party'; return toSelect(); } if (wallet.state.coins < cfg.party.coins) { say('coinNotice', 'party.short', { n: cfg.party.coins - wallet.state.coins }); $('streak').hidden = true; $('coinNotice').hidden = false; return; }
+  inserting = true; partyKey(); clearTimeout(onward); $('slot').classList.add('is-busy'); const [r] = await Promise.all([ask('insertParty'), pour()]); $('slot').classList.remove('is-busy'); $('coinDrop').hidden = true; balances();
+  if (!r.ok) { inserting = false; partyKey(); say('coinNotice', r.reason === 'network' ? 'net.retry' : 'coin.returned'); return; }
+  audio.play('badge'); wanted = 'party'; $('unlocked').firstChild.textContent = t('party.open'); $('unlocked').lastChild.textContent = t('party.how', { n: cfg.party.seconds }); $('unlocked').hidden = false; await new Promise(f => setTimeout(f, cfg.challenge.call)); $('unlocked').firstChild.textContent = t('challenge.open'); inserting = false; toSelect();
+}
+$('partyCoins').addEventListener('click', insertParty);
 async function refill() {
   inserting = true; $('slot').classList.add('is-busy'); const r = await ask('refill'); $('slot').classList.remove('is-busy'); inserting = false;
   balances(); if (r.ok) { audio.play('badge'); coinHint(); } else say('coinNotice', 'net.retry');
@@ -285,20 +303,20 @@ function leaveGate() { if (screen !== 'load' || charging) return; visit++; start
 $('gateBack').addEventListener('click', leaveGate); $('gateRetry').addEventListener('click', () => { if (screen === 'load' && now.mode === 'failed') retry(); });
 
 // `unanswered`: the last request to open a round got no reply, so its CREDIT may already be gone; START then asks about that same round.
-let unanswered = false, hard = false;
+let unanswered = false, hard = false, fest = false, rule = cfg;
 // CREDIT is taken only after the stage is loaded and drawn once behind the gate; the countdown follows.
 function start() {
   if (starting || !view || screen !== 'select') return;
   if (lost) { say('selectNotice', 'view.lost'); return; }
-  if (!unanswered && wallet.state.credit < cfg.wallet.creditPerRound) { toCoin(); return; }
+  if (!unanswered && modeNow() !== 'party' && wallet.state.credit < cfg.wallet.creditPerRound) { toCoin(); return; }
   const id = cfg.stages[stageAt].id, mode = modeNow();
   reach(id, async () => {
     view.warm(); view.update(0.001, 0, true); view.render(); charging = true; gate(); const r = await ask('openRound', id, mode); charging = false; unanswered = r.reason === 'network';
-    const refuse = key => { starting = false; toSelect(); $('modes').hidden = true; $('selectNotice').hidden = false; say('selectNotice', key, { n: cfg.challenge.coins }); };
-    if (!r.ok) return refuse(r.reason === 'network' ? 'net.retry' : r.reason === 'no-ticket' ? 'challenge.none' : 'select.failed');
+    const refuse = key => { starting = false; toSelect(); $('modes').hidden = true; $('selectNotice').hidden = false; say('selectNotice', key, { n: mode === 'party' ? cfg.party.coins : cfg.challenge.coins }); };
+    if (!r.ok) return refuse(r.reason === 'network' ? 'net.retry' : r.reason === 'no-ticket' ? mode === 'party' ? 'party.none' : 'challenge.none' : 'select.failed');
     // A retry after a lost reply answers with the stage the round was opened on.
     if (r.stage && r.stage !== id) { stageAt = cfg.stages.findIndex(s => s.id === r.stage); place(false); charging = true; gate({ id: r.stage, p: 0 }); try { await Promise.all([view.loadStage(r.stage, p => gate({ p })), railsSoon(r.stage)]); await enterStage(r.stage); } catch (e) { return refuse('net.retry'); } finally { charging = false; } }
-    starting = false; roundId = r.intent; hard = r.mode === 'challenge'; round = createRound(hard ? challenge(cfg) : cfg, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
+    starting = false; roundId = r.intent; hard = r.mode === 'challenge'; fest = r.mode === 'party'; rule = fest ? party(cfg) : hard ? challenge(cfg) : cfg; round = createRound(rule, seed == null ? Math.random : seeded(seed), cfg.stages[stageAt].walk); lastStrike = -1; saved = null; tickAt = 10;
     // The results screen and the chest download now, while the round is played.
     art.want('result'); reveal.load(); if (walker.area) view.loadBody().catch(() => {}); viewKey();
     // Under manual control the clock is the caller's, so there is no countdown to wait for.
@@ -322,10 +340,12 @@ async function settle(quiet = false) {
   $('again').disabled = $('toHome').hidden = $('toDraw').hidden = true; say('resultNotice', 'result.saving'); $('again').textContent = t('result.next');
   const r = await record();
   // The count-up runs on the saved receipt; an unsaved score is shown as it is.
-  if (r.ok) { say('resultNotice'); await reveal.score(r.score, r.draws, r.carry); } else { $('finalScore').textContent = round.score; say('resultNotice', 'result.unsaved'); }
+  if (r.ok) { say('resultNotice'); await (fest ? reveal.score(r.combo, r.draws, (r.counts || {}).dot || 0) : reveal.score(r.score, r.draws, r.carry)); if (fest) partyPrizes(r); } else { $('finalScore').textContent = round.score; say('resultNotice', 'result.unsaved'); }
   saved = r.ok ? r : null; $('again').disabled = false; $('toHome').hidden = !r.ok;
   againLabel(); balances(); return !!r.ok;
 }
+// How far the next prize was.
+function partyPrizes(r) { const next = cfg.party.stages.find(x => r.combo < x.combo); $('resultRatio').textContent = next ? t('party.more', { n: next.combo - r.combo, prize: prizeText(next) }) : ''; }
 // --- prize draw: the wallet fixes the result first, the picture only shows it.
 const reveal = createReveal({
   draw: $('draw'), canvas: $('drawFilm'), skip: $('drawSkip'), score: { points: $('finalScore'), draws: $('rDraws'), carry: $('rCarry') }, audio, calm,
@@ -364,11 +384,30 @@ $('drawMain').addEventListener('click', async () => {
 function againLabel() {
   const n = wallet.state.draws; $('toDraw').hidden = !saved || n < 1; $('toDraw').textContent = t('result.draw', { n }); $('again').dataset.art = $('toDraw').hidden ? 'button' : 'button-quiet';
   $('again').textContent = t(!saved ? 'result.retry' : wallet.state.credit > 0 ? 'result.next' : 'result.coin'); }
-const ratio = () => { $('resultRatio').textContent = t('result.ratio', { n: cfg.round.pointsPerDraw }); }; ratio();
+const ratio = () => { if (fest) return saved && partyPrizes(saved); $('resultRatio').textContent = t('result.ratio', { n: cfg.round.pointsPerDraw }); }; ratio();
+// After a party the big number is the best combo, and the rows show the badges it won.
+const TIER_ROWS = [['rWood', 'bronze', 'wood'], ['rGold', 'silver', 'gold'], ['rRat', 'gold', 'rat']];
+const wonOf = (tier, best) => reached(cfg, best).reduce((n, x) => n + (x.badge === tier ? x.n : 0), 0);
+function sheet() {
+  $('result').classList.toggle('is-party', fest); $('result').querySelector('h2').textContent = t(fest ? 'party.best' : 'result.title');
+  for (const [id, tier, kind] of TIER_ROWS) { const row = $(id).closest('div'); row.querySelector('i').dataset.art = fest ? 'badge-' + tier : 'count-' + kind; row.querySelector('span').textContent = t(fest ? 'badge.' + tier : 'result.' + kind); if (fest) $(id).textContent = wonOf(tier, round.best); }
+  $('rCarry').closest('div').querySelector('dt').textContent = t(fest ? 'party.dots' : 'result.carry');
+}
+// The prizes of the party on one rail: the light runs with the combo, a stage passed stays lit, the next one stands out.
+const prizeArt = x => x.badge ? 'badge-' + x.badge : 'prize-closed', prizeCount = x => '×' + (x.draws || x.n);
+for (const x of cfg.party.stages) { const n = document.createElement('span'); n.innerHTML = `<i data-art="${prizeArt(x)}"></i><em>${prizeCount(x)}</em><b>${x.combo}</b>`; $('ladder').append(n); }
+$('ladder').prepend(Object.assign(document.createElement('u'), { innerHTML: '<u></u>' }));
+function climb() {
+  const list = cfg.party.stages, at = list.findIndex(x => round.best < x.combo), from = list.findLastIndex(x => round.combo >= x.combo), low = from < 0 ? 0 : list[from].combo, top = list[from + 1];
+  const way = from + 1 + (top ? (round.combo - low) / (top.combo - low) : 0), full = Math.min(1, Math.max(0, (way - 0.5) / list.length + (from < 0 ? 0.5 * (1 - way) / list.length : 0)));
+  $('ladder').firstChild.firstChild.style.transform = `scaleX(${full.toFixed(3)})`;
+  [...$('ladder').children].slice(1).forEach((n, i) => { const now = at < 0 || i < at ? 'done' : i === at ? 'next' : ''; if (n.className !== now) n.className = now; });
+}
+const prizeText = x => x.draws ? t('party.draws', { n: x.draws }) : `${t('badge.' + x.badge)} ×${x.n}`;
 function finish() {
-  $('resultMode').hidden = !hard; $('resultMode').textContent = t('challenge.tag', { n: cfg.challenge.score });
+  $('resultMode').hidden = !hard && !fest; $('resultMode').textContent = fest ? t('party.name') : t('challenge.tag', { n: cfg.challenge.score }); sheet(); $('resultRatio').textContent = ''; if (!fest) ratio();
   turner.cancel(); $('finalScore').textContent = 0; $('rDraws').textContent = $('rCarry').textContent = '–';
-  $('rWood').textContent = round.counts.wood; $('rGold').textContent = round.counts.gold; $('rRat').textContent = round.counts.rat;
+  if (!fest) { $('rWood').textContent = round.counts.wood; $('rGold').textContent = round.counts.gold; $('rRat').textContent = round.counts.rat; }
   points.begin(); view.clear(); $('pops').replaceChildren(); audio.play('end'); show('result'); settle();
 }
 $('again').addEventListener('click', () => { if (!saved) settle(); else if (wallet.state.credit > 0) toSelect(); else toCoin(); });
@@ -429,11 +468,13 @@ async function dress() {
 }
 function hud() {
   $('score').toggleAttribute('data-long', round.score >= 1000); if (round.combo >= 10) $('combo').dataset.long = round.combo >= 100 ? 3 : ''; else delete $('combo').dataset.long;
-  const left = Math.max(0, Math.ceil(cfg.round.seconds - round.played() - 1e-6));
+  const left = Math.max(0, Math.ceil(rule.round.seconds - round.played() - 1e-6));
   set($('score'), round.score); set($('time'), `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`); set($('combo'), round.combo);
   $('hudCombo').classList.toggle('is-off', round.combo < 2); $('hudTime').classList.toggle('is-last', left <= 10); $('hudTime').classList.toggle('is-held', round.bonus > 0);
-  $('modeTag').hidden = !hard || round.bonus > 0; if (hard) set($('modeTag'), t('challenge.tag', { n: cfg.challenge.score }));
-  $('bonus').hidden = !round.bonus; if (round.bonus) { set($('bonusLeft'), Math.ceil(round.bonus - 1e-6)); $('bonusFill').style.transform = `scaleX(${round.bonus / cfg.bonus.seconds})`; }
+  $('ladder').hidden = !fest; $('hud').classList.toggle('is-party', fest); $('modeTag').hidden = !hard || round.bonus > 0; if (hard) set($('modeTag'), t('challenge.tag', { n: cfg.challenge.score }));
+  if (fest) climb();
+  $('bonus').hidden = !round.bonus && !round.auto; set($('bonus').firstChild, t(round.auto ? 'party.auto' : 'hud.bonus'));
+  if (round.auto) { const whole = cfg.party.extraItems.find(i => i.auto).auto; set($('bonusLeft'), Math.ceil(round.auto - 1e-6)); $('bonusFill').style.transform = `scaleX(${round.auto / whole})`; } else if (round.bonus) { set($('bonusLeft'), Math.ceil(round.bonus - 1e-6)); $('bonusFill').style.transform = `scaleX(${round.bonus / cfg.bonus.seconds})`; }
   const mp = Math.floor(round.mp + 1e-6); $('mpFill').style.transform = `scaleX(${round.mp / cfg.mp.max})`; const more = round.worth(); set($('mpText'), more.mp > 1 ? `MP ×${more.mp}` : `MP ${mp}/${cfg.mp.max}`); $('mpBar').classList.toggle('is-more', more.mp > 1); set($('flurryMore'), more.flurry ? `+${more.flurry}s` : ''); $('mpBar').setAttribute('aria-valuenow', mp);
   [...$('skills').children].forEach((b, i) => { const k = cfg.skills[i], rest = k.cooldown ? round.wait(k.id) / k.cooldown : 0; b.disabled = !k.basic && (round.mp < k.cost || round.freeze > 0 || rest > 0); b.style.setProperty('--rest', rest.toFixed(3)); });
   const half = Math.atan(Math.tan(cfg.camera.fov * Math.PI / 360) * view.camera.aspect) * 180 / Math.PI, off = round.targets.map(x => seenFrom(seat(), locate(x, cfg)).yaw);
@@ -446,8 +487,17 @@ function crack(kind) {
   if (gold) { audio.play('chisel', { delay: 0.046 }); audio.play('gold', { delay: 0.022 }); }
 }
 const points = createPoints($('pops')), buzz = createBuzz(cfg.buzz, () => document.querySelectorAll('#view,.mp-hits,.mp-moves,#hud'), calm);
+// Four notes of one chord in turn, so quick hits stay clear; the full drop is kept for the steps of the combo.
+const CHORD = [1, 1.19, 1.5, 1.78]; let note = 0;
+function onDot(e, at) {
+  audio.play('duelHit', { rate: CHORD[note = (note + 1) % 4], gain: 0.8 }); points.hit(e, view.project(at), round.freeze > 0); view.bump('wood'); onStage(e.stage);
+}
+function onStage(x) {
+  if (!x) return; audio.play('flurry', { gain: 0.9 }); view.bump('gold'); const el = document.createElement('div'); el.className = 'mp-stagecall';
+  el.innerHTML = `<i data-art="${prizeArt(x)}"></i><b>${prizeCount(x)}</b><span></span>`; el.lastChild.textContent = t('party.reached', { n: x.combo }); el.addEventListener('animationend', e => { if (e.target === el) el.remove(); }); $('pops').append(el);
+}
 function onHit(e) {
-  const at = view.hit(e.target, e.kind); if (!at) return;
+  const at = view.hit(e.target, e.kind); if (!at) return; if (e.kind === 'dot') return onDot(e, at); if (e.stage) onStage(e.stage); if (e.more) e.note = '+' + e.more; if (e.auto) e.note = t('party.auto');
   // The blows of the flurry carry the hit sound themselves.
   if (view.moves?.active === 'flurry') {
     if (e.kind === 'rat') audio.play('rat'); else { if (e.kind === 'gold') audio.play('gold', { gain: .42 }); audio.play('wood', { gain: 0.55 }); }
@@ -459,7 +509,7 @@ function onHit(e) {
 }
 // One energy palm at a point of the picture: the crosshair in play, any point for tests.
 function hitAt(x, y) {
-  if (screen !== 'play' || round.freeze > 0 || (lastStrike >= 0 && round.t - lastStrike < cfg.strike.cooldown)) return null;
+  if (screen !== 'play' || round.freeze > 0 || (lastStrike >= 0 && round.t - lastStrike < rule.strike.cooldown)) return null;
   const p = view.aim(x, y, cfg.crosshair.assist, cfg.strike.range), claim = p.id && !p.short && round.strike(p.id, p.part, seat()); lastStrike = round.t;
   if (p.short) tooFar(p); else if (!claim) round.miss();
   view.strike(p.rayPoint || p.point, claim ? claim.at - round.t : cfg.strike.contact.near + cfg.strike.beyond * p.point.distanceTo(view.camera.position)); audio.play('wave', { rate: 1.45, gain: 0.5 }); audio.play('waveVoice'); return { ...p, claimed: !!claim };
@@ -468,7 +518,7 @@ const fire = () => hitAt(mouse.x, mouse.y);
 // A tap during the short pause between two palms is kept and struck as soon as the paw is ready.
 let kept = null;
 // The crosshair moves with the palm that leaves for it, so it never marks a place nothing flies to.
-function tapFire(e) { const at = mouse.at(e); if (screen === 'play' && round.freeze <= 0 && lastStrike >= 0 && round.t - lastStrike < cfg.strike.cooldown) kept = at; else { mouse.mark(...at); fire(); } }
+function tapFire(e) { const at = mouse.at(e); if (screen === 'play' && round.freeze <= 0 && lastStrike >= 0 && round.t - lastStrike < rule.strike.cooldown) kept = at; else { mouse.mark(...at); fire(); } }
 // The crosshair tells what a shot would hit right now.
 let aimedAt = 0, farAt = -9;
 function sight() { if (clock < aimedAt && clock > aimedAt - 1) return; aimedAt = clock + 0.08; const p = view.aim(mouse.x, mouse.y, cfg.crosshair.assist, cfg.strike.range); $('cross').dataset.on = p.id && !p.short ? p.part : ''; }
@@ -520,8 +570,8 @@ function step(dt) {
   const frozen = round.freeze > 0, angle = look(dt, round.targets, frozen);
   view.update(dt, angle, frozen);
   for (const e of round.tick(dt, seat())) { if (e.type === 'spawn') view.spawn(e.target); else if (e.type === 'leave') view.leave(e.target.id); else if (e.type === 'hit') onHit(e); else if (e.type === 'bonus' && e.on) bonusOpens(); }
-  clock += dt; const left = Math.ceil(cfg.round.seconds - round.played()); if (left <= tickAt && left > 0 && !round.bonus) { tickAt = left - 1; audio.play('last'); }
-  if (kept && round.t - lastStrike >= cfg.strike.cooldown) { const [x, y] = kept; kept = null; mouse.mark(x, y); hitAt(x, y); }
+  clock += dt; const left = Math.ceil(rule.round.seconds - round.played()); if (left <= tickAt && left > 0 && !round.bonus) { tickAt = left - 1; audio.play('last'); }
+  if (kept && round.t - lastStrike >= rule.strike.cooldown) { const [x, y] = kept; kept = null; mouse.mark(x, y); hitAt(x, y); }
   hud(); sight(); if (round.over) { kept = null; finish(); }
 }
 let pace = 0, paced = 0;
@@ -536,14 +586,14 @@ function frame(now) {
 }
 function resize() { if (!view) return; const el = $('stage'); view.resize(el.clientWidth, el.clientHeight); dirty = true; if (['ready', 'play', 'paused'].includes(screen)) view.render(); }
 
-document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); menu.tabs('home'); menu.refresh(); vault.refresh(); quitView(); viewKey(); soundButton(); ratio(); gate(); balances(); if (screen === 'coin') streakView(); if (screen === 'select') modesView(); place(false); againLabel(); if (hard) $('resultMode').textContent = t('challenge.tag', { n: cfg.challenge.score }); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (prize && prize.haul && !notes.drawNotice) tellHaul(); if (round && view) hud(); });
+document.addEventListener('ev:locale', () => { art.refresh(); skillButtons(); menu.tabs('home'); menu.refresh(); vault.refresh(); quitView(); viewKey(); soundButton(); ratio(); gate(); balances(); partyKey(); if (screen === 'coin') streakView(); if (screen === 'select') modesView(); sheet(); place(false); againLabel(); if (hard) $('resultMode').textContent = t('challenge.tag', { n: cfg.challenge.score }); drawView(); for (const id in notes) $(id).textContent = notes[id] ? t(...notes[id]) : ''; if (prize && prize.haul && !notes.drawNotice) tellHaul(); if (round && view) hud(); });
 // Deterministic control for tests and camera captures; never exposed without ?dev=1.
 if (dev) window.MeowPalm = {
   cfg, ledger, wallet, sim, menu, vault, reveal, calm, turner, walker, audio, art, heard, get clock() { return clock; }, get view() { return view; }, get round() { return round; }, get screen() { return screen; }, get count() { return count; }, get stage() { return cfg.stages[stageAt].id; },
   manual(on) { manual = on; }, seed(n) { seed = n; }, step(dt) { step(dt); view.render(); }, hitAt, fire, get seen() { return seen; }, set seen(v) { seen = v; }, cast, choose
 };
 
-apply(); toCoin(); const pictures = art.refresh();
+apply(); toCoin(); const pictures = cfg.party.open ? art.want('party') : art.refresh();
 try {
   const { createScene } = await import('./scene.js'), canvas = $('view');
   view = await createScene(canvas, cfg, { calm, still: () => chosen === '1', onJab: heavy => audio.play('duelHit', { gain: heavy ? 1.18 : 1 }) });
