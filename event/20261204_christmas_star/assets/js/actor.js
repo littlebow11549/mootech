@@ -6,52 +6,66 @@
   var cfg = window.EVENT_CONFIG.mascot;
   var columns = cfg.atlas.columns;
   var partFrames = columns * cfg.atlas.rows;
+  // Decoded drawings by clip. Everything outside the clips in use and the wanted ones is freed.
   var cache = new Map();
-  var warmSrc = null, warmImages = null;
+  var wanted = [];
+  // A finished pose change: how long an interrupted gesture takes back to the shared stance.
+  var RETURN_MS = 160;
+  var returning = null;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function clip(src) { return cfg.clips[src]; }
-  function trim(keep) {
-    cache.forEach(function (_, key) { if (cache.size > 2 && key !== keep && (!current || key !== current.src) && (!queued || key !== queued.src)) cache.delete(key); });
+  function trim() {
+    var used = wanted.concat([current, queued, loading].concat(pending).map(function (item) { return item && item.src; }));
+    cache.forEach(function (entry, src) {
+      if (used.indexOf(src) >= 0) return;
+      cache.delete(src);
+      entry.then(function (images) { images.forEach(function (image) { if (image.close) image.close(); }); }, function () {});
+    });
   }
-  function imageFor(url, priority) {
+  function viaElement(url) {
     var image = new Image();
     image.decoding = 'async';
-    image.fetchPriority = priority;
     image.src = url;
-    return image;
+    return image.decode().then(function () { return image; });
   }
-  function warm(src) {
-    var network = navigator.connection || {};
-    if (!src || src === warmSrc || cache.has(src) || stopped() ||
-        network.saveData || /2g/.test(network.effectiveType || '')) return;
-    // Keep at most one upcoming gesture. Reuse these image requests on entry.
-    warmSrc = src;
-    warmImages = clip(src).images.map(function (url) { return imageFor(url, 'low'); });
+  // A bitmap stays decoded; an image element may be decoded again on first draw, which stalls phones.
+  function picture(url) {
+    if (!window.createImageBitmap || !window.fetch) return viaElement(url);
+    return fetch(url).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.blob();
+    }).then(createImageBitmap).catch(function () { return viaElement(url); });
   }
   function load(src) {
     if (!cache.has(src)) {
-      var images = warmSrc === src ? warmImages : [];
-      if (src === warmSrc) { warmSrc = null; warmImages = null; }
-      cache.set(src, Promise.all(clip(src).images.map(function (url, i) {
-        var image = images[i];
-        if (!image || (image.complete && !image.naturalWidth)) image = imageFor(url, 'auto');
-        else image.fetchPriority = 'auto';
-        return image.decode().then(function () { return image; });
-      })).then(function (decoded) { trim(src); return decoded; }).catch(function (error) { cache.delete(src); throw error; }));
+      var entry = Promise.all(clip(src).images.map(picture));
+      cache.set(src, entry);
+      entry.catch(function () { if (cache.get(src) === entry) cache.delete(src); });
     }
-    var pending = cache.get(src);
-    cache.delete(src); cache.set(src, pending);
-    return pending;
+    return cache.get(src);
+  }
+  // The clips the next tap needs, most urgent first, loaded one after another. Resolves with the first.
+  function keep(list) {
+    wanted = list;
+    trim();
+    var network = navigator.connection || {};
+    if (network.saveData || /2g/.test(network.effectiveType || '') || reduced.matches) return Promise.resolve();
+    var first = load(list[0]).catch(function () {});
+    list.slice(1).reduce(function (before, src) {
+      return before.then(function () { if (wanted === list) return load(src).catch(function () {}); });
+    }, first);
+    return first;
   }
   function activate() {
     current = queued;
     queued = null;
+    returning = null;
     frame = -1;
     resumeElapsed = 0;
     canvas.dataset.clip = current.src;
     poster.hidden = true;
     canvas.hidden = false;
-    trim(current.src);
+    trim();
     current.enter();
     queueNextAtFinalLoop();
     prepareNext();
@@ -80,6 +94,8 @@
       }
     }).catch(function () {
       next.enter();
+      // Without its picture a celebration still has to end the waiting pose.
+      if (!next.cancelled && next.onLastLoop) next.onLastLoop();
       if (!current) { canvas.hidden = true; poster.hidden = false; }
     }).finally(function () {
       loading = null;
@@ -122,6 +138,17 @@
       started += Math.max(0, time - previousTick - current.durationMs / current.frameCount);
     }
     previousTick = time;
+    if (queued && queued.urgent && !current.celebration) {
+      // Every clip starts and ends in the shared stance: take the shorter way back to it.
+      var last = current.frameCount - 1;
+      if (!returning) returning = { from: Math.max(0, frame), to: frame < last / 2 ? 0 : last, at: time };
+      var done = Math.min(1, (time - returning.at) / RETURN_MS);
+      var pose = Math.round(returning.from + (returning.to - returning.from) * done);
+      if (pose !== frame) { draw(pose); frame = pose; }
+      if (frame === returning.to) { activate(); started = time; }
+      raf = requestAnimationFrame(tick);
+      return;
+    }
     var elapsed = time - started;
     if (elapsed >= current.durationMs) {
       if (queued) {
@@ -154,6 +181,7 @@
     raf = 0;
     started = 0;
     previousTick = 0;
+    returning = null;
     if (current && frame >= 0 && !reduced.matches) {
       // Resume the displayed drawing after a scroll or tab switch.
       resumeElapsed = (Math.max(0, frame) + 0.5) * current.durationMs / current.frameCount;
@@ -168,8 +196,7 @@
     if (!stopped() && current) { queueNextAtFinalLoop(); raf = requestAnimationFrame(tick); }
   }
   window.ChristmasActor = {
-    load: load,
-    warm: warm,
+    keep: keep,
     init: function () {
       canvas = document.getElementById('mascotCanvas'); context = canvas.getContext('2d');
       poster = document.getElementById('mascot');
@@ -191,12 +218,13 @@
       prepareNext();
     },
     request: function (src, loops, onLastLoop) {
-      // Idle is replaceable. Each settled draw owns a full celebration, even
-      // when Collect or the next draw arrives while the atlas is decoding.
-      discardWaiting(function (item) { return cfg.idle.includes(item.src); });
+      // Idle waits for the running gesture. A draw or a reveal replaces whatever still waits
+      // and cuts a running idle or waiting pose short; a running celebration is played out.
+      var urgent = !cfg.idle.includes(src);
+      discardWaiting(function (item) { return urgent || cfg.idle.includes(item.src); });
       var spec = clip(src);
       return new Promise(function (entered) {
-        pending.push({ src: src, frameCount: spec.frameCount, durationMs: spec.durationMs,
+        pending.push({ src: src, urgent: urgent, celebration: cfg.result.includes(src), frameCount: spec.frameCount, durationMs: spec.durationMs,
           tileWidth: spec.tileWidth || cfg.atlas.tileWidth, tileHeight: spec.tileHeight || cfg.atlas.tileHeight,
           playOnce: spec.playOnce, loopsLeft: loops, onLastLoop: onLastLoop,
           celebrationPoseFrame: spec.celebrationPoseFrame, enter: entered });

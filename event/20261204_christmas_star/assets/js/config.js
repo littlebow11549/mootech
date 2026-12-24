@@ -56,33 +56,30 @@ window.EVENT_CONFIG = {
       "tileHeight": 750
     },
     "idle": [
-      "assets/images/mascot/christmas_star_IMG045_idle-1-atlas.webp?v=20261204-motion3-split",
-      "assets/images/mascot/christmas_star_IMG046_idle-2-atlas.webp?v=20261204-motion3-split",
-      "assets/images/mascot/christmas_star_IMG071_idle-wave.webp?v=gesture-audit1",
-      "assets/images/mascot/christmas_star_IMG047_idle-3-atlas.webp?v=20261204-motion3-split",
-      "assets/images/mascot/christmas_star_IMG072_idle-tree.webp?v=gesture-audit1",
-      "assets/images/mascot/christmas_star_IMG073_idle-beat.webp?v=gesture-audit1"
+      "assets/images/mascot/christmas_star_IMG045_idle-1-atlas.webp?v=light1",
+      "assets/images/mascot/christmas_star_IMG046_idle-2-atlas.webp?v=light1",
+      "assets/images/mascot/christmas_star_IMG071_idle-wave.webp?v=light1",
+      "assets/images/mascot/christmas_star_IMG047_idle-3-atlas.webp?v=light1",
+      "assets/images/mascot/christmas_star_IMG072_idle-tree.webp?v=light1",
+      "assets/images/mascot/christmas_star_IMG073_idle-beat.webp?v=light1"
     ],
     "spinning": [
-      "assets/images/mascot/christmas_star_IMG084_anticipation-eyes-1.webp?v=gesture-audit1",
-      "assets/images/mascot/christmas_star_IMG082_anticipation-wish-1.webp?v=gesture-audit1"
+      "assets/images/mascot/christmas_star_IMG084_anticipation-eyes-1.webp?v=light1",
+      "assets/images/mascot/christmas_star_IMG082_anticipation-wish-1.webp?v=light1"
     ],
     "result": [
-      "assets/images/mascot/christmas_star_IMG079_win-yes.webp?v=cheer09-clean1",
-      "assets/images/mascot/christmas_star_IMG070_cheer-jump.webp?v=20261204-hair-jump-seam2",
-      "assets/images/mascot/christmas_star_IMG075_win-clap.webp?v=gesture-audit1"
+      "assets/images/mascot/christmas_star_IMG079_win-yes.webp?v=light1",
+      "assets/images/mascot/christmas_star_IMG070_cheer-jump.webp?v=light1",
+      "assets/images/mascot/christmas_star_IMG075_win-clap.webp?v=light1"
     ],
-    "lose": "assets/images/mascot/christmas_star_IMG073_idle-beat.webp?v=gesture-audit1",
+    "lose": "assets/images/mascot/christmas_star_IMG073_idle-beat.webp?v=light1",
     "clips": {
-      "assets/images/mascot/christmas_star_IMG084_anticipation-eyes-1.webp?v=gesture-audit1": {
-        "tileWidth": 768,
-        "tileHeight": 960,
+      "assets/images/mascot/christmas_star_IMG084_anticipation-eyes-1.webp?v=light1": {
         "frameCount": 24,
         "durationMs": 2000,
-        "playOnce": true,
         "images": [
-          "assets/images/mascot/christmas_star_IMG084_anticipation-eyes-1.webp?v=gesture-audit1",
-          "assets/images/mascot/christmas_star_IMG085_anticipation-eyes-2.webp?v=gesture-audit1"
+          "assets/images/mascot/christmas_star_IMG084_anticipation-eyes-1.webp?v=light1",
+          "assets/images/mascot/christmas_star_IMG085_anticipation-eyes-2.webp?v=light1"
         ]
       },
       "assets/images/mascot/christmas_star_IMG080_anticipation-stamp-1.webp?v=rabbit-poses1": {
@@ -96,22 +93,19 @@ window.EVENT_CONFIG = {
           "assets/images/mascot/christmas_star_IMG081_anticipation-stamp-2.webp?v=rabbit-poses1"
         ]
       },
-      "assets/images/mascot/christmas_star_IMG082_anticipation-wish-1.webp?v=gesture-audit1": {
-        "tileWidth": 768,
-        "tileHeight": 960,
+      "assets/images/mascot/christmas_star_IMG082_anticipation-wish-1.webp?v=light1": {
         "frameCount": 22,
-        "durationMs": 1833.3333333333333,
-        "playOnce": true,
+        "durationMs": 2000,
         "images": [
-          "assets/images/mascot/christmas_star_IMG082_anticipation-wish-1.webp?v=gesture-audit1",
-          "assets/images/mascot/christmas_star_IMG083_anticipation-wish-2.webp?v=gesture-audit1"
+          "assets/images/mascot/christmas_star_IMG082_anticipation-wish-1.webp?v=light1",
+          "assets/images/mascot/christmas_star_IMG083_anticipation-wish-2.webp?v=light1"
         ]
       },
-      "assets/images/mascot/christmas_star_IMG079_win-yes.webp?v=cheer09-clean1": {
+      "assets/images/mascot/christmas_star_IMG079_win-yes.webp?v=light1": {
         "frameCount": 16,
         "durationMs": 1333.3333333333333,
         "celebrationPoseFrame": 9,
-        "images": ["assets/images/mascot/christmas_star_IMG079_win-yes.webp?v=cheer09-clean1"]
+        "images": ["assets/images/mascot/christmas_star_IMG079_win-yes.webp?v=light1"]
       },
       "assets/images/mascot/christmas_star_IMG077_raised-palms.webp?v=winter-palms1": {
         "frameCount": 16,
@@ -119,25 +113,25 @@ window.EVENT_CONFIG = {
         "celebrationPoseFrame": 9,
         "images": ["assets/images/mascot/christmas_star_IMG077_raised-palms.webp?v=winter-palms1"]
       },
-      "assets/images/mascot/christmas_star_IMG071_idle-wave.webp?v=gesture-audit1": {
+      "assets/images/mascot/christmas_star_IMG071_idle-wave.webp?v=light1": {
         "frameCount": 16,
         "durationMs": 1333.3333333333333,
         "images": [
-          "assets/images/mascot/christmas_star_IMG071_idle-wave.webp?v=gesture-audit1"
+          "assets/images/mascot/christmas_star_IMG071_idle-wave.webp?v=light1"
         ]
       },
-      "assets/images/mascot/christmas_star_IMG072_idle-tree.webp?v=gesture-audit1": {
+      "assets/images/mascot/christmas_star_IMG072_idle-tree.webp?v=light1": {
         "frameCount": 16,
         "durationMs": 1333.3333333333333,
         "images": [
-          "assets/images/mascot/christmas_star_IMG072_idle-tree.webp?v=gesture-audit1"
+          "assets/images/mascot/christmas_star_IMG072_idle-tree.webp?v=light1"
         ]
       },
-      "assets/images/mascot/christmas_star_IMG073_idle-beat.webp?v=gesture-audit1": {
+      "assets/images/mascot/christmas_star_IMG073_idle-beat.webp?v=light1": {
         "frameCount": 16,
         "durationMs": 1333.3333333333333,
         "images": [
-          "assets/images/mascot/christmas_star_IMG073_idle-beat.webp?v=gesture-audit1"
+          "assets/images/mascot/christmas_star_IMG073_idle-beat.webp?v=light1"
         ]
       },
       "assets/images/mascot/christmas_star_IMG074_anticipation.webp?v=host-native1": {
@@ -147,11 +141,11 @@ window.EVENT_CONFIG = {
           "assets/images/mascot/christmas_star_IMG074_anticipation.webp?v=host-native1"
         ]
       },
-      "assets/images/mascot/christmas_star_IMG075_win-clap.webp?v=gesture-audit1": {
+      "assets/images/mascot/christmas_star_IMG075_win-clap.webp?v=light1": {
         "frameCount": 16,
         "durationMs": 1333.3333333333333,
         "images": [
-          "assets/images/mascot/christmas_star_IMG075_win-clap.webp?v=gesture-audit1"
+          "assets/images/mascot/christmas_star_IMG075_win-clap.webp?v=light1"
         ],
         "celebrationPoseFrame": 5
       },
@@ -163,37 +157,34 @@ window.EVENT_CONFIG = {
         ],
         "celebrationPoseFrame": 6
       },
-      "assets/images/mascot/christmas_star_IMG070_cheer-jump.webp?v=20261204-hair-jump-seam2": {
+      "assets/images/mascot/christmas_star_IMG070_cheer-jump.webp?v=light1": {
         "celebrationPoseFrame": 6,
         "frameCount": 16,
         "durationMs": 1333.3333333333333,
-        "images": ["assets/images/mascot/christmas_star_IMG070_cheer-jump.webp?v=20261204-hair-jump-seam2"]
+        "images": ["assets/images/mascot/christmas_star_IMG070_cheer-jump.webp?v=light1"]
       },
-      "assets/images/mascot/christmas_star_IMG045_idle-1-atlas.webp?v=20261204-motion3-split": {
-        "frameCount": 48,
+      "assets/images/mascot/christmas_star_IMG045_idle-1-atlas.webp?v=light1": {
+        "frameCount": 24,
         "durationMs": 2000,
         "images": [
-          "assets/images/mascot/christmas_star_IMG045_idle-1-atlas.webp?v=20261204-motion3-split",
-          "assets/images/mascot/christmas_star_IMG056_idle-1-atlas-2.webp?v=20261204-motion3-split",
-          "assets/images/mascot/christmas_star_IMG063_idle-1-atlas-3.webp?v=20261204-motion3-split"
+          "assets/images/mascot/christmas_star_IMG045_idle-1-atlas.webp?v=light1",
+          "assets/images/mascot/christmas_star_IMG056_idle-1-atlas-2.webp?v=light1"
         ]
       },
-      "assets/images/mascot/christmas_star_IMG046_idle-2-atlas.webp?v=20261204-motion3-split": {
-        "frameCount": 48,
+      "assets/images/mascot/christmas_star_IMG046_idle-2-atlas.webp?v=light1": {
+        "frameCount": 24,
         "durationMs": 2000,
         "images": [
-          "assets/images/mascot/christmas_star_IMG046_idle-2-atlas.webp?v=20261204-motion3-split",
-          "assets/images/mascot/christmas_star_IMG057_idle-2-atlas-2.webp?v=20261204-motion3-split",
-          "assets/images/mascot/christmas_star_IMG064_idle-2-atlas-3.webp?v=20261204-motion3-split"
+          "assets/images/mascot/christmas_star_IMG046_idle-2-atlas.webp?v=light1",
+          "assets/images/mascot/christmas_star_IMG057_idle-2-atlas-2.webp?v=light1"
         ]
       },
-      "assets/images/mascot/christmas_star_IMG047_idle-3-atlas.webp?v=20261204-motion3-split": {
-        "frameCount": 48,
+      "assets/images/mascot/christmas_star_IMG047_idle-3-atlas.webp?v=light1": {
+        "frameCount": 24,
         "durationMs": 2000,
         "images": [
-          "assets/images/mascot/christmas_star_IMG047_idle-3-atlas.webp?v=20261204-motion3-split",
-          "assets/images/mascot/christmas_star_IMG058_idle-3-atlas-2.webp?v=20261204-motion3-split",
-          "assets/images/mascot/christmas_star_IMG065_idle-3-atlas-3.webp?v=20261204-motion3-split"
+          "assets/images/mascot/christmas_star_IMG047_idle-3-atlas.webp?v=light1",
+          "assets/images/mascot/christmas_star_IMG058_idle-3-atlas-2.webp?v=light1"
         ]
       },
       "assets/images/mascot/christmas_star_IMG048_anticipation-atlas.webp?v=20261204-motion3-split": {

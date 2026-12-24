@@ -338,6 +338,14 @@
     $('labelsState').textContent = t(on ? 'mock.on' : 'mock.off');
   }
 
+  // The waiting pose and the celebration of the next draw are ready before the tap.
+  function keepClips(state) {
+    var next = function (list, index) { return list[index % list.length]; };
+    var clips = [next(cfg.mascot.result, winIndex), cfg.mascot.idle[0]];
+    if (state !== 'spinning') clips.unshift(next(cfg.mascot.spinning, anticipationIndex));
+    return window.ChristmasActor.keep(clips);
+  }
+
   function setMascot(state) {
     var generation = ++performanceGeneration;
     mascotState = state;
@@ -349,11 +357,6 @@
         var src = breathing ? idle[0] : idle[1 + idleIndex++ % (idle.length - 1)];
         window.ChristmasActor.request(src, breathing ? cfg.idleBreathingLoops : 1, function () {
           schedule(!breathing);
-        }).then(function () {
-          if (breathing && player.chances > 0 && n && generation === performanceGeneration) {
-            var next = cfg.mascot.spinning;
-            window.ChristmasActor.warm(next[anticipationIndex % next.length]);
-          }
         });
       }
       schedule(true);
@@ -365,13 +368,9 @@
         window.ChristmasActor.request(clip, 1, function () {
           if (generation === performanceGeneration) window.ChristmasActor.request(cfg.mascot.idle[0]);
         });
-      } else window.ChristmasActor.request(clip).then(function () {
-        if (generation === performanceGeneration) {
-          var results = cfg.mascot.result;
-          window.ChristmasActor.warm(results[winIndex % results.length]);
-        }
-      });
+      } else window.ChristmasActor.request(clip);
     }
+    keepClips(state);
   }
 
   function finishChase(index) {
@@ -732,10 +731,15 @@
       $('loadingPct').textContent = pct + '%';
       $('loadingProgress').setAttribute('aria-valuenow', pct);
     }
+    // The first waiting pose joins the loading screen, for a limited time, so a quick first tap shows it.
+    var firstPose = Promise.race([keepClips('idle'), new Promise(function (done) { setTimeout(done, 4000); })]);
     function finish() {
       if (finished || failed) return;
       finished = true;
       clearTimeout(deadline);
+      firstPose.then(open);
+    }
+    function open() {
       overlay.hidden = true;
       document.body.classList.remove('is-loading');
       stage.inert = false;
