@@ -1,7 +1,8 @@
 // Short sounds only. The bank downloads after the first gesture, so it never competes with the page.
 // The music shares the gesture, mute and pause of the sounds. Only the playing track stays decoded, and none is fetched while sound is off.
 function createMusic(cfg, on){
-  let requested='menu',current=null,loading=null,serial=0;
+  let requested='menu',current=null,loading=null,serial=0;const early={};
+  const bytes=async src=>{const r=await fetch(src);if(!r.ok)throw Error(r.status);return r.arrayBuffer()};
   // `again` starts the track over from its beginning, for a round that runs in step with it.
   async function select(key,ctx,out,again=false){
     requested=key;
@@ -12,11 +13,11 @@ function createMusic(cfg, on){
     loading=key;
     const spec=cfg.music[key],data0=current?.key===key?current.node.buffer:null;
     try{
-      let data=data0;if(!data){const r=await fetch(spec.src);if(!r.ok)throw Error(r.status);data=await ctx.decodeAudioData(await r.arrayBuffer())}
+      let data=data0;if(!data){const got=early[key];delete early[key];data=await ctx.decodeAudioData(await got||await bytes(spec.src))}
       if(token!==serial)return;
       const node=ctx.createBufferSource(),gain=ctx.createGain(),time=ctx.currentTime;
-      node.buffer=data;node.loop=true;node.loopStart=spec.start;node.loopEnd=Math.min(data.duration,spec.end);
-      gain.gain.value=0;gain.gain.setValueAtTime(0,time);gain.gain.linearRampToValueAtTime(spec.level,time+(again?.02:.36));
+      node.buffer=data;node.loop=!spec.then;node.loopStart=spec.start;node.loopEnd=Math.min(data.duration,spec.end);
+      gain.gain.value=0;gain.gain.setValueAtTime(0,time);gain.gain.linearRampToValueAtTime(spec.level,time+(again||spec.then?.02:.36));
       node.connect(gain).connect(out);
       if(current){
         const old=current;old.gain.gain.cancelScheduledValues(time);
@@ -24,10 +25,11 @@ function createMusic(cfg, on){
         old.node.stop(time+.31);
       }
       node.start(time);current={key,node,gain,time,ctx,start:node.loopStart,end:node.loopEnd};
+      if(spec.then)node.onended=()=>{if(current?.node!==node)return;current=null;if(requested===key)select(spec.then,ctx,out)};
     }catch(e){console.warn('Meow Palm: music failed',key,e.message)}
     finally{if(token===serial)loading=null}
   }
-  return {select,unlock(ctx,out){select(requested,ctx,out)},get playing(){return current?.key},
+  return {select,warm(key){if(on()&&!early[key])early[key]=bytes(cfg.music[key].src).catch(()=>null)},unlock(ctx,out){select(requested,ctx,out)},get playing(){return current?.key},
     // Where the playing track is, in seconds of its own; null in silence.
     get at(){if(!current||current.ctx.state!=='running')return null;const {time,ctx,start,end}=current,t=ctx.currentTime-time;return t<end?t:start+(t-start)%(end-start)}};
 }
@@ -44,7 +46,7 @@ export function createAudio(cfg, store, { onPlay = null } = {}) {
     await Promise.all(files.map(ready));
   }
   return {
-    score(key, again) { music.select(key, ctx, out, again); }, get playing() { return music.playing; }, get at() { return music.at; },
+    score(key, again) { music.select(key, ctx, out, again); }, warm: music.warm, get playing() { return music.playing; }, get at() { return music.at; },
     get on() { return on; }, get ready() { return loading; }, get context() { return ctx; }, get loaded() { return Object.keys(bank).length; },
     // Browsers allow sound only from a gesture; call this from pointer and key handlers.
     unlock() {

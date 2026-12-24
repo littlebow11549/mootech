@@ -25,3 +25,4 @@
 - `meow_palm_SRC062_party_hud_rebuild`：P3 派對戰鬥上下框 PNG/WebP 原稿及尺寸透明驗證。
 - `meow_palm_SRC063_ladder_medals_r2`：階段連擊軌、三態座與金銀銅收藏紋章 R2 核定分件。
 - `meow_palm_SRC064_combo_guard`：連擊豁免獨立護盾圖示、左起扣除顯示 helper 與驗證。
+- `meow_palm_SRC066_fold_arrow`：玩法說明展開箭頭 B 翼形核定稿。

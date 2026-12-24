@@ -206,6 +206,7 @@ export const CONFIG = {
     'records-tab': { fit: 'slice', box: [328, 44], slice: [12, 16, 12, 16], file: 'assets/images/ui/meow_palm_IMG105_tally-carry.webp' },
     'records-row': { fit: 'slice', box: [328, 74], slice: [14, 18, 14, 18], file: 'assets/images/ui/meow_palm_IMG103_tally-count.webp' },
     // Pictures of the guide, cut from the approved paintings (tools/event-meow-palm/cut-items.py).
+    'fold-arrow': { group: 'guide', fit: 'contain', box: [26, 26], file: 'assets/images/ui/meow_palm_IMG137_fold-arrow.webp' },
     'item-time': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG109_item-time.webp' },
     'item-mp': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG110_item-mp.webp' },
     'item-score': { group: 'guide', fit: 'contain', box: [64, 64], file: 'assets/images/ui/meow_palm_IMG111_item-score.webp' },
@@ -308,6 +309,8 @@ export const CONFIG = {
   // Looped between start and end, in seconds. menu plays everywhere outside a round.
   // A track plays from its beginning once, then round and round between `start` and `end`.
   music: {
+    // Played once when a round is over; `then` takes over at its end.
+    result: { src: 'assets/music/meow_palm_BGM006_result.mp3', start: 0, end: 7.488, level: 0.52, then: 'menu' },
     party: { src: 'assets/music/meow_palm_BGM005_party.mp3', start: 49.763, end: 106.635, level: 0.38 },
     menu: { src: 'assets/music/meow_palm_BGM001_menu.mp3', start: 0.4084, end: 47.32825, level: 0.52 },
     street: { src: 'assets/music/meow_palm_BGM002_street.mp3', start: 0.01115, end: 39.13664, level: 0.38 },

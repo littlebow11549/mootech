@@ -134,3 +134,4 @@
 - `IMG134` — `meow_palm_IMG134_item-auto.webp`：解說圖示：自動連打（暫用，由 SRC061 模型拍攝，待 P9 正式圖示）；256×256。
 - `IMG135` — `meow_palm_IMG135_party-dot-large.webp`：派對節奏圓點：大圓點（SRC057 P4）；320×320。
 - `IMG136` — `meow_palm_IMG136_combo-guard.webp`：派對：連擊豁免剩餘數量圖示（SRC064）；256×256。
+- `IMG137` — `meow_palm_IMG137_fold-arrow.webp`：玩法說明：展開箭頭（SRC066）；256×256。

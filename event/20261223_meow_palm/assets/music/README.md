@@ -7,3 +7,4 @@
 - `BGM003` — `meow_palm_BGM003_gym.mp3`：練武場配樂（SRC026，去封面並裁去循環後的尾段）；63.84 秒。
 - `BGM004` — `meow_palm_BGM004_forest.mp3`：森林配樂（SRC026，去封面並裁去循環後的尾段）；62.232 秒。
 - `BGM005` — `meow_palm_BGM005_party.mp3`：電音派對配樂（SRC064，第 24～84 小節，135.04 BPM）；106.885 秒。
+- `BGM006` — `meow_palm_BGM006_result.mp3`：結算短曲，播一次（SRC067）；7.488 秒。
