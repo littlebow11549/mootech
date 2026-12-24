@@ -679,8 +679,8 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 @keyframes mp-pass-mask { 0% { clip-path: none; } 50%, 100% { clip-path: inset(-120px -60px calc(100% - var(--hole)) -60px); } }
 @keyframes mp-pass-shade { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
 @keyframes mp-pass-in {
-  0% { rotate: -3deg; transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  14% { rotate: 0deg; transform: translate(0, 5px) scale(1.08, .92); }
+  0% { rotate: -3deg; transform: translate(var(--x, 0px), var(--y, 0px)); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  14% { rotate: 0deg; transform: translate(var(--x, 0px), calc(var(--y, 0px) + 5px)) scale(1.08, .92); }
   40% { rotate: 0deg; transform: translate(-74px, -118px) rotate(90deg) scale(.84); animation-timing-function: ease-in-out; }
   50% { rotate: 0deg; transform: translate(-74px, -106px) rotate(90deg) scale(.8); animation-timing-function: cubic-bezier(.45, .05, .6, 1); }
   100% { rotate: 0deg; transform: translate(-74px, 18px) rotate(90deg) scale(.8); }
@@ -691,3 +691,4 @@ body.is-calm #pops .mp-points {rotate:0deg;animation-name:mp-fade}
 @keyframes mp-guard-in { 0% { scale: 2.4; } 40% { scale: 1.25 .8; } 62% { scale: .86 1.2; } 82% { scale: 1.08 .95; } 100% { scale: 1; } }
 @keyframes mp-guard-out { 0% { scale: 1; opacity: 1; filter: brightness(2.4); } 45% { scale: 1.7; opacity: .9; } 100% { scale: 1; } }
 .mp-pop.is-guard { left: 50%; top: 40%; color: #ffe98a; font-size: 26px; } .is-calm .mp-guards i { animation: none; }
+.mp-ten, .mp-party { touch-action: none; cursor: grab; } .mp-machine .is-held { z-index: 3; cursor: grabbing; animation: none !important; filter: drop-shadow(0 8px 8px #000a); }
