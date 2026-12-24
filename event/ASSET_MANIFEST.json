@@ -10096,6 +10096,20 @@
       "path": "source/3d/meow_palm_SRC060_party_stage_rebuild",
       "purpose": "派對可載入場景 GLB、Blender 源檔、貼圖原稿及重建真實驗證",
       "files": 14
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "3d",
+      "path": "source/3d/meow_palm_SRC061_auto_hit_rebuild",
+      "purpose": "P5 自動連打道具真實 GLB／Blender／貼圖與驗證",
+      "files": 11
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC062_party_hud_rebuild",
+      "purpose": "P3 派對戰鬥上下框 PNG/WebP 原稿及尺寸透明驗證",
+      "files": 8
     }
   ],
   "cleanup": {
