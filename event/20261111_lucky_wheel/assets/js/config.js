@@ -13,14 +13,16 @@ window.EVENT_CONFIG = {
     value: 'assets/images/mall/lucky_wheel_IMG037_mall-value.webp',
     vip: 'assets/images/mall/lucky_wheel_IMG038_mall-vip.webp'
   },
+  eventId: '20261111_lucky_wheel',
+  dailyKey: 'lucky_wheel',
   spinDurationMs: 5000,
+  quickSpinMs: 1800,
   minFullTurns: 6,
   bulbCount: 24,
   idleSwapMs: 6000,
   resultHoldMs: 600,
   prizeLimits: { min: 3, max: 12 },
   mockResetSpins: 50,
-  restartSpins: 50,
 
   /* 換皮：同一個活動程式，換一套圖＋色票就是另一個活動。skin 決定預設皮，網址 ?skin=<名稱> 可臨時切換。
      每套皮只需列出跟預設（broadway）不同的圖片槽；css 是該皮的色票覆寫檔。

@@ -13,7 +13,7 @@ window.EventI18n = (function () {
     { id: 'th', label: 'ไทย', name: 'ไทย' }
   ];
   var DEFAULT_LOCALE = 'en';
-  var LOCALE_KEY = 'event_20261111_lucky_wheel_locale';
+  var LOCALE_KEY = 'event_' + window.EVENT_CONFIG.eventId + '_locale';
   var ZH_PREVIEW_KEY = 'event-zh-preview';
   var URL_LOCALE = null;
 
@@ -24,22 +24,20 @@ window.EventI18n = (function () {
     'records.previous': { en: 'Previous', ko: '이전', th: 'ก่อนหน้า', zh: '上一頁' },
     'records.next': { en: 'Next', ko: '다음', th: 'ถัดไป', zh: '下一頁' },
 
-    'round.again': { en: 'Play again ×{n}', ko: '다시 하기 ×{n}', th: 'เล่นอีกครั้ง ×{n}', zh: '再玩一輪 ×{n}' },
-    'auto.start': { en: 'Auto ×{n}', ko: '자동 ×{n}', th: 'อัตโนมัติ ×{n}', zh: '自動轉 {n} 次' },
+    'auto.start': { en: 'Auto ×{n}', ko: '자동 ×{n}', th: 'อัตโนมัติ ×{n}', zh: '自動 {n} 抽' },
     'auto.skip': { en: 'Skip', ko: '건너뛰기', th: 'ข้าม', zh: '略過動畫' },
-    'auto.progress': { en: 'Auto {n} / {total}', ko: '자동 {n} / {total}', th: 'อัตโนมัติ {n} / {total}', zh: '自動轉 {n} / {total}' },
-    'auto.results': { en: '{n} spin results', ko: '{n}회 결과', th: 'ผลหมุน {n} ครั้ง', zh: '{n} 次抽獎結果' },
+    'auto.results': { en: '{n} spin results', ko: '{n}회 결과', th: 'ผลหมุน {n} ครั้ง', zh: '{n} 抽結果' },
     'loading.scene': {"en": "Preparing your next challenge", "ko": "다음 도전을 준비하고 있어요", "th": "กำลังเตรียมความท้าทายครั้งใหม่", "zh": "正在準備下一場挑戰"},
     'lang.aria': { en: 'Language', ko: '언어', th: 'ภาษา', zh: '語言' },
     'sound.off': { en: 'Turn sound off', ko: '사운드 끄기', th: 'ปิดเสียง', zh: '關閉音效' },
     'sound.on': { en: 'Turn sound on', ko: '사운드 켜기', th: 'เปิดเสียง', zh: '開啟音效' },
     'stage.aria': { en: 'Wheel game', ko: '룰렛 게임', th: 'เกมวงล้อ', zh: '轉盤遊戲' },
-    'title.alt': { en: 'Lucky Wheel', ko: '행운의 룰렛', th: 'วงล้อนำโชค', zh: '幸運大轉盤' },
+    'title.alt': { en: 'Lucky Wheel', ko: '행운의 룰렛', th: 'วงล้อนำโชค', zh: '幸運大轉盤', ja: 'ラッキーホイール' },
     'period': { en: 'Event period: {p}', ko: '이벤트 기간: {p}', th: 'ระยะเวลากิจกรรม: {p}', zh: '活動期間：{p}' },
     'spin.text': { en: 'SPIN', ko: '돌리기', th: 'หมุน', zh: '抽獎' },
     'spin.aria': { en: 'Spin the wheel', ko: '룰렛 돌리기', th: 'หมุนวงล้อ', zh: '開始抽獎' },
-    'chances.before': { en: 'Spins left', ko: '남은 기회', th: 'สิทธิ์หมุนคงเหลือ', zh: '剩餘抽獎次數' },
-    'chances.after': { en: '', ko: '회', th: 'ครั้ง', zh: '次' },
+    'chances.before': { en: 'Spins left', ko: '남은 기회', th: 'เหลือ', zh: '剩餘' },
+    'chances.after': { en: '', ko: '회', th: 'ครั้ง', zh: '抽' },
     'wheel.empty': { en: 'No prizes have been set up yet', ko: '아직 상품이 설정되지 않았습니다', th: 'ยังไม่ได้ตั้งค่ารางวัล', zh: '活動尚未設定獎項' },
     'info.aria': { en: 'Event details', ko: '이벤트 안내', th: 'รายละเอียดกิจกรรม', zh: '活動說明' },
     'rules.title': { en: 'Event Rules', ko: '이벤트 규칙', th: 'กติกากิจกรรม', zh: '活動規則' },
@@ -60,23 +58,26 @@ window.EventI18n = (function () {
     'share.copyFailed': { en: 'Could not copy. Please copy the link manually.', ko: '복사하지 못했습니다. 링크를 직접 복사해 주세요.', th: 'คัดลอกไม่สำเร็จ กรุณาคัดลอกลิงก์ด้วยตนเอง', zh: '無法複製，請手動複製連結。' },
     'share.more': { en: 'More sharing options', ko: '다른 방법으로 공유', th: 'ตัวเลือกการแชร์เพิ่มเติม', zh: '更多分享方式' },
     'share.urlLabel': { en: 'Event link', ko: '이벤트 링크', th: 'ลิงก์กิจกรรม', zh: '活動連結' },
-    'share.text': { en: 'Spin the Lucky Wheel and win prizes!', ko: '행운의 룰렛을 돌리고 상품을 받아 가세요!', th: 'หมุนวงล้อนำโชคแล้วรับรางวัลกันเลย!', zh: '來轉幸運大轉盤贏獎品！' },
+    'share.text': { en: 'Spin the Lucky Wheel and win prizes!', ko: '행운의 룰렛을 돌리고 상품을 받아 가세요!', th: 'หมุนวงล้อนำโชคแล้วรับรางวัลกันเลย!', zh: '來轉幸運大轉盤贏獎品！', ja: 'ラッキーホイールを回して賞品をゲット！' },
     'rotate.hint': { en: 'Please turn your phone upright to play.', ko: '휴대폰을 세로로 돌려서 플레이해 주세요.', th: 'กรุณาหมุนโทรศัพท์เป็นแนวตั้งเพื่อเล่น', zh: '請將手機轉為直向再遊玩' },
     'ticker.label': { en: 'Winners', ko: '당첨자', th: 'ผู้โชคดี', zh: '中獎名單' },
     'ticker.item': { en: '{name} won {prize}', ko: '{name}님 {prize} 당첨', th: '{name} ได้รับ {prize}', zh: '{name} 抽中 {prize}' },
     'modal.win': { en: 'Congratulations!', ko: '축하합니다!', th: 'ยินดีด้วย!', zh: '恭喜中獎' },
-    'modal.lose': { en: 'One more spin!', ko: '스핀 1회 추가!', th: 'ได้รับสิทธิ์หมุนเพิ่ม 1 ครั้ง!', zh: '多一次轉盤機會！' },
-    'modal.claim': { en: 'Claim Prize', ko: '상품 받기', th: 'รับรางวัล', zh: '收下獎勵' },
+    'modal.lose': { en: 'One more spin!', ko: '스핀 1회 추가!', th: 'ได้รับสิทธิ์หมุนเพิ่ม 1 ครั้ง!', zh: '多 1 抽！' },
+    'modal.claim': { en: 'Claim Prize', ko: '상품 받기', th: 'รับรางวัล', zh: '收下' },
     'modal.ok': { en: 'Got it', ko: '확인', th: 'ตกลง', zh: '知道了' },
     'toast.noPrizes': { en: 'No prizes have been set up yet', ko: '아직 상품이 설정되지 않았습니다', th: 'ยังไม่ได้ตั้งค่ารางวัล', zh: '活動尚未設定獎項' },
-    'toast.noChances': { en: 'No spins left', ko: '남은 기회가 없습니다', th: 'สิทธิ์หมุนหมดแล้ว', zh: '抽獎次數已用完' },
+    'toast.noChances': { en: 'No spins left', ko: '남은 기회가 없습니다', th: 'สิทธิ์หมุนหมดแล้ว', zh: '抽數用完了' },
     'toast.prizes': { en: 'Wheel preview: {n} prizes', ko: '룰렛 미리보기: 상품 {n}개', th: 'ตัวอย่างวงล้อ: {n} รางวัล', zh: '轉盤預覽：{n} 個獎項' },
     'toast.prizeLimit': { en: 'Prizes must be between {min} and {max}', ko: '상품 수는 {min}~{max}개입니다', th: 'จำนวนรางวัลต้องอยู่ระหว่าง {min}–{max}', zh: '獎項數需在 {min}～{max} 之間' },
     'mock.prize': { en: 'Prize {n}', ko: '상품 {n}', th: 'รางวัล {n}', zh: '獎項 {n}' },
-    'toast.reset': { en: 'Reset to {n} spins', ko: '{n}회로 초기화했습니다', th: 'รีเซ็ตเป็น {n} ครั้งแล้ว', zh: '已重設為 {n} 次' },
+    'toast.reset': { en: 'Reset to {n} spins', ko: '{n}회로 초기화했습니다', th: 'รีเซ็ตเป็น {n} ครั้งแล้ว', zh: '已補滿 {n} 抽' },
 
 
   };
+
+  // 共用文案補上本檔沒有的 key 與語系
+  Object.keys(window.EVENT_STRINGS || {}).forEach(function (k) { STRINGS[k] = Object.assign({}, window.EVENT_STRINGS[k], STRINGS[k]); });
 
   // 皮可以覆寫文字（例：活動名稱），寫在 config.skins.<名稱>.strings，格式同上
   var SKIN = window.EVENT_CONFIG && window.EVENT_CONFIG.skins && window.EVENT_CONFIG.skins[window.EVENT_CONFIG.activeSkin];
@@ -111,6 +112,7 @@ window.EventI18n = (function () {
   }
 
   function getLocale() {
+    if (window.EVENT_HUB && window.EVENT_HUB.lang) return window.EVENT_HUB.lang;
     var inherited = parentLocale();
     if (inherited) return inherited;
     if (zhPreviewOn()) return 'zh';
@@ -191,7 +193,7 @@ window.EventI18n = (function () {
   }
 
   function setLocale(id) {
-    if (parentLocale()) return;
+    if (parentLocale() || window.EVENT_HUB) return;
     if (!LOCALES.some(function (l) { return l.id === id; })) return;
     setZhPreview(false);
     URL_LOCALE = id;
@@ -207,7 +209,7 @@ window.EventI18n = (function () {
 
   function renderSwitcher(root) {
     if (!root) return;
-    if (parentLocale()) { root.hidden = true; return; }
+    if (parentLocale() || window.EVENT_HUB) { root.hidden = true; return; }
     root.setAttribute('role', 'group');
     root.setAttribute('data-i18n-aria', 'lang.aria');
     root.innerHTML = LOCALES.map(function (l) {

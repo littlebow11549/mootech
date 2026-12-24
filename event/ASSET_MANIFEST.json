@@ -1175,8 +1175,8 @@
       "path": "assets/images/ui/survival_spin_IMG021_modal-bg.webp",
       "previousPath": "assets/img/modal-bg.webp",
       "purpose": "開獎彈窗完整底圖",
-      "bytes": 16140,
-      "sha256": "dc8127f15b95a51db72100a8574ca1c994c7a385e35c398d340f77f2cf6198c5",
+      "bytes": 17998,
+      "sha256": "44101761e44e1fa133bafceb61ead5b0eafa4adac48af848293b6661ed82cbd4",
       "width": 600,
       "height": 760,
       "frames": 1,
@@ -6374,8 +6374,8 @@
       "category": "images",
       "path": "assets/images/icons/porters_surprise_IMG044_stamp.webp",
       "purpose": "爪印章・挖寶",
-      "bytes": 19700,
-      "sha256": "9200fbdd3772bf21b324fed95cf8ac69c17c20d3bbdf466c64e229f057ec507c",
+      "bytes": 10836,
+      "sha256": "1229bad039bb86654146f524e898d858933769bf0ad7c14b581bdf5666f6e12e",
       "slots": [
         "defaultContent.prizes.0.icon"
       ],
@@ -6389,8 +6389,8 @@
       "category": "images",
       "path": "assets/images/icons/porters_surprise_IMG045_diamond.webp",
       "purpose": "紫鑽・二獎",
-      "bytes": 16960,
-      "sha256": "96f9b82f5d19e8cac2c3083d2264fc765477fd4834826cfa459f8836530be893",
+      "bytes": 9980,
+      "sha256": "320691453189e8b22abae662dbef76f23ff12b0fc1e1d3b381342fccb6842d9f",
       "slots": [
         "defaultContent.prizes.1.icon"
       ],
@@ -6404,8 +6404,8 @@
       "category": "images",
       "path": "assets/images/icons/porters_surprise_IMG046_gold-gift.webp",
       "purpose": "黃禮物・普獎",
-      "bytes": 18414,
-      "sha256": "140c67bd667d252bd69c6eb7ea4c436dc933ab939a915bb33f23cd85992304bd",
+      "bytes": 11994,
+      "sha256": "892297367cb6a51f86b0daaf617441cfbdaccf31896d4d6c0ab6bbacb9acd768",
       "slots": [
         "defaultContent.prizes.2.icon"
       ],
@@ -6419,8 +6419,8 @@
       "category": "images",
       "path": "assets/images/icons/porters_surprise_IMG047_ticket.webp",
       "purpose": "票券・大獎",
-      "bytes": 19318,
-      "sha256": "950a8dae999b84f386567550bd1d8086c8bacf7d3dbf8cb9ef0728d2e89a7853",
+      "bytes": 12934,
+      "sha256": "9d59868c4c8b1fef6b5161c23248aaa88e37aaf18707ffae1f32c79efc551c9d",
       "slots": [
         "defaultContent.prizes.3.icon"
       ],
@@ -6434,8 +6434,8 @@
       "category": "images",
       "path": "assets/images/icons/porters_surprise_IMG048_heart.webp",
       "purpose": "愛心・再抽一次",
-      "bytes": 15642,
-      "sha256": "9337bcfc429df4d8897483ba4f0e65dac239ad74914c4ed41ed702b4d57a3895",
+      "bytes": 9226,
+      "sha256": "633a76dd9d6307bf48bb40f3c3581bfce172c3dc34d701ae391e1202eb996da6",
       "slots": [
         "defaultContent.prizes.4.icon"
       ],
@@ -6449,8 +6449,8 @@
       "category": "images",
       "path": "assets/images/icons/porters_surprise_IMG049_coins.webp",
       "purpose": "金幣・遊戲幣",
-      "bytes": 19594,
-      "sha256": "34c7ed49ef43c96672c6cb5c1cdbf3986e16495a10f08e8dfac21a9e13bf988d",
+      "bytes": 11106,
+      "sha256": "adc82db2e3e0bea059385c9df743d57f935488f59b65fbe0adc2b9dfada33b94",
       "slots": [
         "defaultContent.prizes.5.icon"
       ],
@@ -6464,8 +6464,8 @@
       "category": "images",
       "path": "assets/images/icons/porters_surprise_IMG050_green-gift.webp",
       "purpose": "綠禮物・普獎",
-      "bytes": 16600,
-      "sha256": "d8b786c0c6a79798425329bf31998cab4d5aee13e96da8ada601ab98f05b3af5",
+      "bytes": 11370,
+      "sha256": "906daa3614af7a1a8b7f2c80304c7d052cd03b88e5bd939fbd2242becb855831",
       "slots": [
         "defaultContent.prizes.6.icon"
       ],
