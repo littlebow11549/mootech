@@ -82,4 +82,4 @@ A9 取代 A4 封面（含退回的 01／03／07／08 `_v2`，不再另做）、A
 
 ## 喵來神掌
 
-[美術歸檔](../../event/20261223_meow_palm/docs/ART_HANDOFF.md) · [32 項盤點](meow-palm.md#美術製作盤點) · [Tripo](meow-palm-tripo.md) · [電音派對關卡（規格待確認）](meow-palm-party.md) · [隨機道具、白色美女貓、老鼠改版（都已接入；貓與老鼠待高品質版）](meow-palm-items.md)
+[美術歸檔](../../event/20261223_meow_palm/docs/ART_HANDOFF.md) · [32 項盤點](meow-palm.md#美術製作盤點) · [Tripo](meow-palm-tripo.md) · [電音派對關卡：場景、圓點、道具、Suno 音樂（第一批製作中）](meow-palm-party.md) · [隨機道具、白色美女貓、老鼠改版（都已接入；貓與老鼠待高品質版）](meow-palm-items.md)

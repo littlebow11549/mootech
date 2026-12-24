@@ -1,6 +1,6 @@
 # 喵來神掌｜電音派對關卡：玩法規格與素材需求
 
-- 狀態：**規格待使用者確認；程式與素材都還沒開始**
+- 狀態：**開單，請 GPT／Kevin 開始第一批（設計圖＋音樂）**；Claude 同步做玩法
 - 主責：④ 美術（Kevin／Codex）出場景、圓點、道具、音樂；玩法與接入：Claude
 
 ## 使用者原話（2026-12-24）
@@ -13,7 +13,7 @@
 | 項目 | 規則 |
 |---|---|
 | 進場 | 一次投 30 枚得一張派對門票，開一場用掉一張。★門票沒用會留著；★這 30 枚不另送挑戰門票；★30 CREDIT 留給玩家，開場用 1 |
-| 時間 | ★90 秒，照音樂分四段：暖場 15、推進 25、Drop 30、最終 Drop 20 |
+| 時間 | ★90 秒，照音樂分四段：暖場 15、推進 22.5、Drop 30、最終 Drop 22.5 |
 | 目標 | 節奏圓點，照八分音符在準心前方左右 35 度內冒出，不用回頭找。★場上最多 24 顆，永遠打不完 |
 | 出手 | 點哪打哪，和一般局相同。★發射間隔由 0.24 秒縮短為 0.2 秒 |
 | 連擊 | 打到圓點 +1。★圓點自己消失**不斷**連擊；★點空、打到鼠先生或喵小姐才會掉 |
@@ -45,12 +45,64 @@ big room drop 完整一段約 2 秒，每秒打中 4 下時會糊成一團，所
 | P3 | `rail-top-party`、`rail-bottom-party` | 戰鬥上下外框，尺寸同現有三場 | 待 P1 定案 |
 | P4 | `dot` | 節奏圓點：一般、被打中、大圓點三種。512×512 透明 PNG，縮到 40 px 仍清楚 | 先交設計圖 |
 | P5 | `item-auto` | 自動連打道具 3D 模型，做法同 SRC048（約 0.72 公尺、2,500 面內）。看圖就知道是連打，不可和加 MP 混淆 | 先交設計圖 |
-| P6 | `BGM party` | progressive trance，128 BPM，90 秒，另交可無縫循環的最終 Drop 8 小節。無人聲。附每段開始秒數與調性 | 待製作 |
-| P7 | `SFX hit ×4`、`SFX drop` | 見上表，和 P6 同調，檔頭不留空白 | 待 P6 定調 |
+| P6 | `BGM party` | 用 Suno 製作，見下方「音樂製作單」 | 第一批 |
+| P7 | `SFX hit ×4`、`SFX drop`、`SFX auto` | 見下方「音效製作單」 | P6 選定後 |
 | P8 | `coin-30` | 投幣頁「一次投 30 枚」按鈕圖示與派對門票圖，512×512 透明 | 先交設計圖 |
 
 - 設計圖先給使用者看過才建模。喵小姐、鼠先生、另外三種道具沿用現有模型，不重做。
 - 閃光每秒不超過 3 次、不用整片純紅閃；開啟「減少動態」時改成柔和漸變。
+
+## 交件順序
+
+1. **第一批（現在開始）**：P1、P2、P4、P5、P8 的設計圖，加上 P6 音樂兩版。圖直接貼在對話給使用者選，音樂附 Suno 連結。
+2. **第二批（使用者選定後）**：P1、P5 建模，P3 外框，P7 音效。Tripo 由使用者安排。
+3. 全部歸檔到 `claude/meow-palm-architecture` 的 `event/20261223_meow_palm/source/`，附來源與授權說明，不推 main，由 Claude 接入。
+
+## 音樂製作單（給 GPT 發 Suno）
+
+做法同 [SRC026](../../event/20261223_meow_palm/source/music/meow_palm_SRC026_suno/README.md)：純音樂、設為私人、每次出兩版、記錄曲目 ID 與提示詞。
+
+**Style**
+
+```text
+progressive trance with a big room festival drop, 128 BPM, F minor, instrumental, no vocals, no vocal chops, rolling offbeat bass, plucked arpeggio, wide supersaw lead, clean punchy kick, white noise risers, snare build, euphoric and playful arcade energy, bright club mix, steady tempo
+```
+
+**Lyrics 欄（只放段落標記）**
+
+```text
+[Instrumental]
+[Intro: kick, offbeat bass, plucked arpeggio]
+[Build: arpeggio opens up, snare roll, riser]
+[Drop: big room kick, supersaw lead, full energy]
+[Final Drop: same melody, higher octave, extra percussion]
+[End: hard stop]
+```
+
+**剪成遊戲版**（Suno 長度無法精準指定，出完再剪；128 BPM 一小節 1.875 秒）
+
+| 段落 | 小節 | 秒數 | 遊戲裡 |
+|---|---:|---|---|
+| 暖場 | 8 | 0–15 | 圓點少，熟悉手感 |
+| 推進 | 12 | 15–37.5 | 圓點越來越密，燈光收暗 |
+| Drop | 16 | 37.5–67.5 | 全場燈光爆開 |
+| 最終 Drop | 12 | 67.5–90 | 最密的一段 |
+
+- 交三個檔：① 90 秒完整版 ② 最終 Drop 前 8 小節的無縫循環（加時間道具用）③ Suno 原檔。
+- 48 kHz 立體聲 WAV 或最高品質 MP3，第一個大鼓對齊 0.000 秒，全程速度不變。
+- 附上：實測 BPM、調性、每段開始秒數、整體響度（目標約 −15 LUFS，和現有四首一致）。
+- 合格條件：聽得出推進和 Drop 的落差；手機喇叭也聽得到主旋律；**沒有人聲**。
+- 不可在提示詞寫歌手名或歌名，也不可上傳別人的歌當參考。
+
+## 音效製作單
+
+| 檔案 | 長度 | 內容 |
+|---|---|---|
+| `hit-1`～`hit-4` | 各 0.2 秒 | big room 大鼓加短和弦，依序為 F、A♭、C、E♭（和 F 小調同調；音樂定案的調不同時一起換） |
+| `drop` | 約 2 秒 | 重低音＋主旋律一擊，開頭就到最大聲，尾音自然收掉 |
+| `auto` | 約 0.6 秒 | 撿到自動連打道具：快速上升的琶音 |
+
+- WAV、檔頭空白 5 毫秒以內。連續每秒播 8 次不可糊掉。
 
 ## 製作時要驗的
 
