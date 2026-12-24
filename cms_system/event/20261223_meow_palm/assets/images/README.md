@@ -131,6 +131,7 @@
 - `IMG131` — `meow_palm_IMG131_rail-bottom-party.webp`：派對戰鬥下框（SRC062）；941×358。
 - `IMG132` — `meow_palm_IMG132_ladder-locked.webp`：階段獎座：未達成（SRC063）；192×192。
 - `IMG133` — `meow_palm_IMG133_ladder-fill.webp`：階段條能量（SRC063）；1200×40。
-- `IMG134` — `meow_palm_IMG134_item-auto.webp`：解說圖示：自動連打（暫用，由 SRC061 模型拍攝，待 P9 正式圖示）；256×256。
+- `IMG134` — `meow_palm_IMG134_item-auto.webp`：解說圖示：自動連打（SRC068 正式圖）；256×256。
 - `IMG135` — `meow_palm_IMG135_party-dot-large.webp`：派對節奏圓點：大圓點（SRC057 P4）；320×320。
 - `IMG136` — `meow_palm_IMG136_combo-guard.webp`：派對：連擊豁免剩餘數量圖示（SRC064）；256×256。
+- `IMG137` — `meow_palm_IMG137_fold-arrow.webp`：玩法說明：展開箭頭（SRC066）；256×256。

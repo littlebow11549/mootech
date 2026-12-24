@@ -139,9 +139,10 @@
 | IMG131 | [meow_palm_IMG131_rail-bottom-party.webp](../assets/images/ui/meow_palm_IMG131_rail-bottom-party.webp) | 派對戰鬥下框（SRC062） | 941×358 | 透明 · webp | `art.rail-bottom-party.file` |
 | IMG132 | [meow_palm_IMG132_ladder-locked.webp](../assets/images/ui/meow_palm_IMG132_ladder-locked.webp) | 階段獎座：未達成（SRC063） | 192×192 | 透明 · webp | `art.ladder-locked.file` |
 | IMG133 | [meow_palm_IMG133_ladder-fill.webp](../assets/images/ui/meow_palm_IMG133_ladder-fill.webp) | 階段條能量（SRC063） | 1200×40 | 透明 · webp | `art.ladder-fill.file` |
-| IMG134 | [meow_palm_IMG134_item-auto.webp](../assets/images/ui/meow_palm_IMG134_item-auto.webp) | 解說圖示：自動連打（暫用，由 SRC061 模型拍攝，待 P9 正式圖示） | 256×256 | 保留 alpha · webp | `art.item-auto.file` |
+| IMG134 | [meow_palm_IMG134_item-auto.webp](../assets/images/ui/meow_palm_IMG134_item-auto.webp) | 解說圖示：自動連打（SRC068 正式圖） | 256×256 | 保留 alpha · webp | `art.item-auto.file` |
 | IMG135 | [meow_palm_IMG135_party-dot-large.webp](../assets/images/ui/meow_palm_IMG135_party-dot-large.webp) | 派對節奏圓點：大圓點（SRC057 P4） | 320×320 | 保留 alpha · webp | `party.dots.art.big` |
 | IMG136 | [meow_palm_IMG136_combo-guard.webp](../assets/images/ui/meow_palm_IMG136_combo-guard.webp) | 派對：連擊豁免剩餘數量圖示（SRC064） | 256×256 | 保留 alpha · webp | `art.combo-guard.file` |
+| IMG137 | [meow_palm_IMG137_fold-arrow.webp](../assets/images/ui/meow_palm_IMG137_fold-arrow.webp) | 玩法說明：展開箭頭（SRC066） | 256×256 | 保留 alpha · webp | `art.fold-arrow.file` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -152,6 +153,7 @@
 | BGM003 | [meow_palm_BGM003_gym.mp3](../assets/music/meow_palm_BGM003_gym.mp3) | 練武場配樂（SRC026，去封面並裁去循環後的尾段） | 63.84 秒 | 音訊依音量配置；不得削波 · mp3 | `music.gym.src` |
 | BGM004 | [meow_palm_BGM004_forest.mp3](../assets/music/meow_palm_BGM004_forest.mp3) | 森林配樂（SRC026，去封面並裁去循環後的尾段） | 62.232 秒 | 音訊依音量配置；不得削波 · mp3 | `music.forest.src` |
 | BGM005 | [meow_palm_BGM005_party.mp3](../assets/music/meow_palm_BGM005_party.mp3) | 電音派對配樂（SRC064，第 24～84 小節，135.04 BPM） | 106.885 秒 | 音訊依音量配置；不得削波 · mp3 | `music.party.src` |
+| BGM006 | [meow_palm_BGM006_result.mp3](../assets/music/meow_palm_BGM006_result.mp3) | 結算短曲，播一次（SRC067） | 7.488 秒 | 音訊依音量配置；不得削波 · mp3 | `music.result.src` |
 
 ### 音效 — `assets/sounds/`
 
@@ -289,6 +291,7 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC024_courts](../source/3d/meow_palm_SRC024_courts) | MP-02 SRC024 三座場景、核定介面試接、練武場命中畫面與有聲錄影 | 19 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC025_strike](../source/3d/meow_palm_SRC025_strike) | SRC025 雙掌毛流、箱體斷面、練武場打擊音效、有聲實戰與試玩包 | 18 |
 | 背景音樂 | [source/music/meow_palm_SRC026_suno](../source/music/meow_palm_SRC026_suno) | SRC026 選單與三場景配樂、共用原聲帶封面及來源 | 13 |
+| 背景音樂 | [source/music/meow_palm_SRC067_result](../source/music/meow_palm_SRC067_result) | 結算短曲 B 原檔與交付檔 | 3 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC027_gym](../source/3d/meow_palm_SRC027_gym) | SRC027 練武場雙掌毛流、木箱與金箱材質、命中碎片、實戰錄影及試玩包 | 14 |
 | 視覺特效 | [source/effects/meow_palm_SRC028_fps](../source/effects/meow_palm_SRC028_fps) | SRC028 金色喵亂打重畫稿、免 MP 單發與 50 MP 橫掃、實機截圖與有聲試玩包 | 6 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC029_light](../source/3d/meow_palm_SRC029_light) | SRC029 三場光影、風與流水、金箱、機台倒數與操作介面、有聲場景及試玩包 | 28 |
@@ -329,6 +332,8 @@
 | 圖片 | [source/images/meow_palm_SRC062_party_hud_rebuild](../source/images/meow_palm_SRC062_party_hud_rebuild) | P3 派對戰鬥上下框 PNG/WebP 原稿及尺寸透明驗證 | 8 |
 | 圖片 | [source/images/meow_palm_SRC063_ladder_medals_r2](../source/images/meow_palm_SRC063_ladder_medals_r2) | 階段連擊軌、三態座與金銀銅收藏紋章 R2 核定分件 | 24 |
 | 圖片 | [source/images/meow_palm_SRC064_combo_guard](../source/images/meow_palm_SRC064_combo_guard) | 連擊豁免獨立護盾圖示、左起扣除顯示 helper 與驗證 | 12 |
+| 圖片 | [source/images/meow_palm_SRC066_fold_arrow](../source/images/meow_palm_SRC066_fold_arrow) | 玩法說明展開箭頭 B 翼形核定稿 | 4 |
+| 圖片 | [source/images/meow_palm_SRC068_auto-guide-icon](../source/images/meow_palm_SRC068_auto-guide-icon) | 自動連打正式解說圖示原稿 | 3 |
 
 ## 製作／替換驗收
 

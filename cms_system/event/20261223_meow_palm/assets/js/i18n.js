@@ -107,7 +107,7 @@ const TEXT = {
   "rules.mp": { en: "Break crates with Palm Wave to build MP for Meow Beam (50) and Cat Flurry (100).", ko: "냥장풍으로 상자를 부수면 냥광파(50)와 냥난타(100)에 쓸 MP를 얻습니다.", th: "ทำลายกล่องด้วยคลื่นฝ่ามือเพื่อสะสม MP สำหรับลำแสงเหมียว (50) และรัวฝ่ามือ (100)", zh: "喵掌波打碎箱子可累積 MP，供喵光波（50）和喵亂打（100）使用。" },
   "rules.score": { en: "Scoring", ko: "점수", th: "คะแนน", zh: "得分" },
   "rules.guard": { en: "Each AUTO HIT item stores one combo guard, up to {n}. A slip spends a guard first; without one, a slip at 130 drops the combo to 100. Do not hit the dancing cats and mice.", ko: "자동 연타 아이템은 콤보 보호를 1개씩, 최대 {n}개까지 저장합니다. 실수하면 보호가 먼저 쓰이고, 없으면 130이 100으로 내려갑니다. 춤추는 고양이와 쥐는 치지 마세요.", th: "ไอเทมตบอัตโนมัติจะเก็บตัวกันคอมโบไว้ชิ้นละ 1 สูงสุด {n} เมื่อพลาดจะใช้ตัวกันก่อน ถ้าไม่มี 130 จะลดเหลือ 100 อย่าตบแมวและหนูที่เต้นอยู่", zh: "每打到一個自動連打道具，就存 1 個連擊豁免，最多 {n} 個。打錯先扣豁免，沒有豁免時，130 連擊會退到 100。別打到跳舞的美女貓和老鼠。" },
-  "brief.play": { en: "Insert a coin, break crates, {n} s", ko: "코인 넣고 {n}초 동안 상자 부수기", th: "หยอดเหรียญ ทุบกล่อง {n} วินาที", zh: "投幣選場景，{n} 秒內打箱子" },
+  "brief.play": { en: "Insert a coin, break crates, {n} s", ko: "코인 넣고 {n}초간 상자 부수기", th: "หยอดเหรียญ ทุบกล่อง {n} วินาที", zh: "投幣選場景，{n} 秒內打箱子" },
   "brief.score": { en: "Wood +{a}, gold +{b}, avoid mice", ko: "나무 +{a}, 황금 +{b}, 쥐는 피하기", th: "ไม้ +{a} ทอง +{b} อย่าตบหนู", zh: "木箱 +{a}、金箱 +{b}，別打老鼠" },
   "brief.skills": { en: "Three moves; two need MP", ko: "기술 3개, 2개는 MP 사용", th: "3 ท่า มี 2 ท่าใช้ MP", zh: "三種招式，其中兩招要用 MP" },
   "brief.items": { en: "Hit them for time, MP or points", ko: "치면 시간, MP, 점수 획득", th: "ตบเพื่อรับเวลา MP หรือคะแนน", zh: "打到可加時間、MP 或分數" },

@@ -366,7 +366,7 @@ $('start').addEventListener('pointerup', e => { if (e.pointerType !== 'touch' ||
 // The player can already look around; walking and striking wait for the whistle.
 function tally(sound) { const n = String(Math.ceil(count)), el = $('gateCount'); gate({ mode: 'ready' }); if (el.textContent !== n || sound) { el.textContent = n; el.dataset.art = 'count-' + n; el.classList.toggle('is-pic', art.has('count-' + n)); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; if (sound) audio.play('count'); } }
 function countdown(dt) { const was = Math.ceil(count); count = Math.max(0, count - dt); view.update(dt, look(dt, [], true), false); if (count <= 0) whistle(); else if (Math.ceil(count) < was) tally(true); }
-function whistle() { count = 0; audio.play('start'); show('play'); if (fest) audio.score(cfg.party.stage.id, true); hud(); }
+function whistle() { count = 0; audio.play('start'); show('play'); audio.warm('result'); if (fest) audio.score(cfg.party.stage.id, true); hud(); }
 
 // --- result
 const record = () => Promise.race([wallet.settle(roundId, round.score, { counts: { ...round.counts }, combo: round.best, view: seen }), new Promise(f => setTimeout(f, cfg.wallet.timeoutMs, { ok: false }))]).catch(() => ({ ok: false }));
@@ -452,7 +452,7 @@ function finish() {
   $('resultMode').hidden = !hard && !fest; $('resultMode').textContent = fest ? t('party.name') : t('challenge.tag', { n: cfg.challenge.score }); sheet(); $('resultRatio').textContent = ''; if (!fest) ratio();
   turner.cancel(); $('finalScore').textContent = 0; $('rDraws').textContent = $('rCarry').textContent = '–';
   if (!fest) { $('rWood').textContent = round.counts.wood; $('rGold').textContent = round.counts.gold; $('rRat').textContent = round.counts.rat; }
-  points.begin(); view.clear(); $('pops').replaceChildren(); audio.play('end'); show('result'); settle();
+  points.begin(); view.clear(); $('pops').replaceChildren(); audio.play('end'); show('result'); clearTimeout(tuning); audio.score('result'); settle();
 }
 $('again').addEventListener('click', () => { if (!saved) settle(); else if (wallet.state.credit > 0) toSelect(); else toCoin(); });
 // Without a voice file the mouth follows a short viseme track: [seconds, mouthClose, jawOpen, mouthWide, mouthRound].

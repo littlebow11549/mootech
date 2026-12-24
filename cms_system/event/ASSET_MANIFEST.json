@@ -8137,6 +8137,19 @@
     },
     {
       "event": "20261223_meow_palm",
+      "id": "BGM006",
+      "category": "music",
+      "path": "assets/music/meow_palm_BGM006_result.mp3",
+      "purpose": "結算短曲，播一次（SRC067）",
+      "bytes": 165452,
+      "sha256": "a2bea844b1d7aa6134b0319bcd81f3a9abdb949d1294c7fd1b752f8c2750459b",
+      "durationSeconds": 7.488,
+      "slots": [
+        "music.result.src"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
       "id": "SFX017",
       "category": "sounds",
       "path": "assets/sounds/meow_palm_SFX017_impact-1.wav",
@@ -9554,9 +9567,9 @@
       "id": "IMG134",
       "category": "images",
       "path": "assets/images/ui/meow_palm_IMG134_item-auto.webp",
-      "purpose": "解說圖示：自動連打（暫用，由 SRC061 模型拍攝，待 P9 正式圖示）",
-      "bytes": 20502,
-      "sha256": "dcf3dee8ab0bec693f9e34a42e4ecf05f386493e02353f2800124daff407120a",
+      "purpose": "解說圖示：自動連打（SRC068 正式圖）",
+      "bytes": 27988,
+      "sha256": "61deb8287bce8701e15fedc65b5a481fa8d0c74c619e5c047b066767f1fdfc9e",
       "width": 256,
       "height": 256,
       "frames": 1,
@@ -9595,6 +9608,22 @@
       "transparency": "保留 alpha",
       "slots": [
         "art.combo-guard.file"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG137",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG137_fold-arrow.webp",
+      "purpose": "玩法說明：展開箭頭（SRC066）",
+      "bytes": 16396,
+      "sha256": "eae8977bebe87359f89161db78afd60368d8fd9b5d2ca2142c1b721116fae697",
+      "width": 256,
+      "height": 256,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.fold-arrow.file"
       ]
     },
     {
@@ -10284,6 +10313,13 @@
     },
     {
       "event": "20261223_meow_palm",
+      "category": "music",
+      "path": "source/music/meow_palm_SRC067_result",
+      "purpose": "結算短曲 B 原檔與交付檔",
+      "files": 3
+    },
+    {
+      "event": "20261223_meow_palm",
       "category": "3d",
       "path": "source/3d/meow_palm_SRC027_gym",
       "purpose": "SRC027 練武場雙掌毛流、木箱與金箱材質、命中碎片、實戰錄影及試玩包",
@@ -10568,6 +10604,20 @@
       "path": "source/images/meow_palm_SRC064_combo_guard",
       "purpose": "連擊豁免獨立護盾圖示、左起扣除顯示 helper 與驗證",
       "files": 12
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC066_fold_arrow",
+      "purpose": "玩法說明展開箭頭 B 翼形核定稿",
+      "files": 4
+    },
+    {
+      "event": "20261223_meow_palm",
+      "category": "images",
+      "path": "source/images/meow_palm_SRC068_auto-guide-icon",
+      "purpose": "自動連打正式解說圖示原稿",
+      "files": 3
     }
   ],
   "cleanup": {
