@@ -242,8 +242,8 @@ export const CONFIG = {
       { id: 'bronze', rarity: 'rare', name: { en: 'Bronze badge · 1 CREDIT', zh: '銅喵紋章・1 CREDIT', ko: '동 배지 · 1 CREDIT', th: 'เหรียญตราทองแดง · 1 CREDIT' }, icon: 'assets/images/ui/meow_palm_IMG024_badge-bronze.webp' }
     ] }
   },
-  // timeoutMs: how long a download may stay silent. minMs keeps the loading screen from flashing past when the stage is already in memory.
-  load: { tries: 2, timeoutMs: 20000, minMs: 600 },
+  // timeoutMs: how long a download may stay silent. minMs keeps the loading screen from flashing past when the stage is already in memory. framesMs: how long the round waits for the frames of its stage.
+  load: { tries: 2, timeoutMs: 20000, minMs: 600, framesMs: 4000 },
   // Candidate sounds, sources in docs/SOUND_SOURCES.md. Several files under one name play in turn.
   volume: 0.8,
   // Looped between start and end, in seconds. menu plays everywhere outside a round.
