@@ -870,3 +870,4 @@ v4 波特試玩採用 E26～28。每次載入重排 10 處，單開計 1、全�
 ### 2026-12-24｜上傳青藍電源開關原型
 - 使用者上傳 Power-Switch-UI.zip，放在 prototypes/power-switch-ui/（原檔 index.html／styles.css／app.js／README.txt，未改互動）。底圖原稿 IMG1701 放 source/images，頁面改用壓縮 WebP IMG1700（2,426,330 → 219,078 bytes），已登錄素材清單。
 - 驗證：390／1440 開啟、點開關跳更新視窗、Update Now 跑完、再點變 Connected；console 0、無失效請求。
+- 2026-12-24 音效：使用者「要配上高科技按鈕音效」→ 新增 sfx.js（不改 app.js）與 8 個合成音效 SFX026～033（WAV 原稿 SFX034～041 與合成腳本在 source/sounds/），已登錄素材清單。驗證：按下、開機、連線、關機、更新視窗開／關、進度、完成皆各響一次。

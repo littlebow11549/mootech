@@ -1482,6 +1482,22 @@
 | SFX023 | 設計驗證證據：docs/audio-audition/seal-online/audio/itemget.mp3（reference） | [docs/audio-audition/seal-online/audio/itemget.mp3](../docs/audio-audition/seal-online/audio/itemget.mp3) | mp3；0.624 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
 | SFX024 | 設計驗證證據：docs/audio-audition/seal-online/audio/level_up.mp3（reference） | [docs/audio-audition/seal-online/audio/level_up.mp3](../docs/audio-audition/seal-online/audio/level_up.mp3) | mp3；2.232 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
 | SFX025 | 設計驗證證據：docs/audio-audition/seal-online/audio/levelup.mp3（reference） | [docs/audio-audition/seal-online/audio/levelup.mp3](../docs/audio-audition/seal-online/audio/levelup.mp3) | mp3；4.56 秒； | 相容路徑：歷史設計驗證文件的關聯圖片，不作新美術交付 |
+| SFX026 | 青藍電源開關原型音效：按下（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX026_psw-press.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX026_psw-press.mp3) | mp3；0.12 秒； | 標準前綴編號 |
+| SFX027 | 青藍電源開關原型音效：開機充能（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX027_psw-power-up.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX027_psw-power-up.mp3) | mp3；0.864 秒； | 標準前綴編號 |
+| SFX028 | 青藍電源開關原型音效：連線成功（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX028_psw-connected.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX028_psw-connected.mp3) | mp3；1.224 秒； | 標準前綴編號 |
+| SFX029 | 青藍電源開關原型音效：關機（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX029_psw-power-down.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX029_psw-power-down.mp3) | mp3；0.528 秒； | 標準前綴編號 |
+| SFX030 | 青藍電源開關原型音效：更新視窗開啟（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX030_psw-dialog-open.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX030_psw-dialog-open.mp3) | mp3；0.672 秒； | 標準前綴編號 |
+| SFX031 | 青藍電源開關原型音效：更新視窗關閉（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX031_psw-dialog-close.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX031_psw-dialog-close.mp3) | mp3；0.384 秒； | 標準前綴編號 |
+| SFX032 | 青藍電源開關原型音效：更新進度每 10%（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX032_psw-update-tick.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX032_psw-update-tick.mp3) | mp3；0.096 秒； | 標準前綴編號 |
+| SFX033 | 青藍電源開關原型音效：更新完成（runtime） | [prototypes/power-switch-ui/assets/sounds/cms_system_SFX033_psw-update-complete.mp3](../prototypes/power-switch-ui/assets/sounds/cms_system_SFX033_psw-update-complete.mp3) | mp3；1.704 秒； | 標準前綴編號 |
+| SFX034 | 青藍電源開關原型音效：按下（WAV 原稿）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX034_psw-press.wav](../prototypes/power-switch-ui/source/sounds/cms_system_SFX034_psw-press.wav) | wav；0.09 秒； | 標準前綴編號 |
+| SFX035 | 青藍電源開關原型音效：開機充能（WAV 原稿）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX035_psw-power-up.wav](../prototypes/power-switch-ui/source/sounds/cms_system_SFX035_psw-power-up.wav) | wav；0.82 秒； | 標準前綴編號 |
+| SFX036 | 青藍電源開關原型音效：連線成功（WAV 原稿）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX036_psw-connected.wav](../prototypes/power-switch-ui/source/sounds/cms_system_SFX036_psw-connected.wav) | wav；1.18 秒； | 標準前綴編號 |
+| SFX037 | 青藍電源開關原型音效：關機（WAV 原稿）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX037_psw-power-down.wav](../prototypes/power-switch-ui/source/sounds/cms_system_SFX037_psw-power-down.wav) | wav；0.5 秒； | 標準前綴編號 |
+| SFX038 | 青藍電源開關原型音效：更新視窗開啟（WAV 原稿）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX038_psw-dialog-open.wav](../prototypes/power-switch-ui/source/sounds/cms_system_SFX038_psw-dialog-open.wav) | wav；0.63 秒； | 標準前綴編號 |
+| SFX039 | 青藍電源開關原型音效：更新視窗關閉（WAV 原稿）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX039_psw-dialog-close.wav](../prototypes/power-switch-ui/source/sounds/cms_system_SFX039_psw-dialog-close.wav) | wav；0.34 秒； | 標準前綴編號 |
+| SFX040 | 青藍電源開關原型音效：更新進度每 10%（WAV 原稿）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX040_psw-update-tick.wav](../prototypes/power-switch-ui/source/sounds/cms_system_SFX040_psw-update-tick.wav) | wav；0.06 秒； | 標準前綴編號 |
+| SFX041 | 青藍電源開關原型音效：更新完成（WAV 原稿）（source） | [prototypes/power-switch-ui/source/sounds/cms_system_SFX041_psw-update-complete.wav](../prototypes/power-switch-ui/source/sounds/cms_system_SFX041_psw-update-complete.wav) | wav；1.66 秒； | 標準前綴編號 |
 
 ## 視覺特效
 
