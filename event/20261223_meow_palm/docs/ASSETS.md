@@ -244,10 +244,10 @@
 | 3D039 | [meow_palm_3D039_material-detail-r3.webp](../assets/3d/textures/meow_palm_3D039_material-detail-r3.webp) | R3 專用金屬反射、皮面褶皺、葉脈及菌菇材質（保留 SRC051 R2 木紋） | 1024×1024 | 不透明 · webp | `world.maps.material_detail_r3` |
 | 3D040 | [meow_palm_3D040_stage-party.glb](../assets/3d/models/meow_palm_3D040_stage-party.glb) | 電音派對場景（SRC060 重建版，無損壓縮）：舞池、DJ 台、前後 LED 牆、22 個雷射發射點 | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.stage.glb` |
 | 3D041 | [meow_palm_3D041_item-auto.glb](../assets/3d/models/meow_palm_3D041_item-auto.glb) | 派對道具：自動連打（SRC061，依材質合併網格） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.extraItems.0.glb` |
-| 3D043 | [meow_palm_3D043_dancer-rat.glb](../assets/3d/models/meow_palm_3D043_dancer-rat.glb) | 派對舞群：老鼠精簡版（由 3D006 減面，貼圖共用 3D006） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.dancers.glb.rat` |
-| 3D044 | [meow_palm_3D044_dancer-lady.glb](../assets/3d/models/meow_palm_3D044_dancer-lady.glb) | 派對舞群：美女貓精簡版（由 3D037 減面，貼圖共用 3D037） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.dancers.glb.lady` |
-| 3D045 | [meow_palm_3D045_dancer-rat-far.glb](../assets/3d/models/meow_palm_3D045_dancer-rat-far.glb) | 派對舞群：老鼠遠景版（由 3D006 減面，貼圖共用 3D006） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.dancers.far.rat` |
-| 3D046 | [meow_palm_3D046_dancer-lady-far.glb](../assets/3d/models/meow_palm_3D046_dancer-lady-far.glb) | 派對舞群：美女貓遠景版（由 3D037 減面，貼圖共用 3D037） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.dancers.far.lady` |
+| 3D043 | [meow_palm_3D043_dancer-rat-baked.glb](../assets/3d/models/meow_palm_3D043_dancer-rat-baked.glb) | 派對舞群：老鼠近景版（1.4 萬面，由 SRC047 原始高模烘焙毛色與細節，18 關節） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.dancers.glb.rat` |
+| 3D044 | [meow_palm_3D044_dancer-lady-baked.glb](../assets/3d/models/meow_palm_3D044_dancer-lady-baked.glb) | 派對舞群：美女貓近景版（1.6 萬面，由 SRC046 原始高模烘焙毛色與細節，18 關節） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.dancers.glb.lady` |
+| 3D045 | [meow_palm_3D045_dancer-rat-far-baked.glb](../assets/3d/models/meow_palm_3D045_dancer-rat-far-baked.glb) | 派對舞群：老鼠遠景版（8 千面，貼圖共用 3D043） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.dancers.far.rat` |
+| 3D046 | [meow_palm_3D046_dancer-lady-far-baked.glb](../assets/3d/models/meow_palm_3D046_dancer-lady-far-baked.glb) | 派對舞群：美女貓遠景版（7,500 面，貼圖共用 3D044） | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `party.dancers.far.lady` |
 
 ## 程式生成的動態／3D 物件
 
@@ -317,8 +317,8 @@
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC048_items](../source/3d/meow_palm_SRC048_items) | 三個低面數獎勵 GLB、512px PBR 原圖、Blender 工程與三場試接證據 | 16 |
 | 圖片 | [source/images/meow_palm_SRC046_lady](../source/images/meow_palm_SRC046_lady) | 白色美女貓核定造型、T-pose、動作及台座 | 4 |
 | 圖片 | [source/images/meow_palm_SRC047_mouse](../source/images/meow_palm_SRC047_mouse) | 銀灰老鼠核定造型、T-pose、表情 | 3 |
-| 3D 物件與貼圖 | [source/3d/meow_palm_SRC046_lady](../source/3d/meow_palm_SRC046_lady) | R2 核定修復美女貓高品質 GLB、無台座真骨架肉球、原稿、實際試接 | 16 |
-| 3D 物件與貼圖 | [source/3d/meow_palm_SRC047_mouse](../source/3d/meow_palm_SRC047_mouse) | R2 核定修復銀灰鼠高品質 GLB、形變及骨架雙工程、透明結算圖 | 6 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC046_lady](../source/3d/meow_palm_SRC046_lady) | R2 核定修復美女貓高品質 GLB、無台座真骨架肉球、原稿、實際試接、未減面蒙皮高模母版（分件） | 37 |
+| 3D 物件與貼圖 | [source/3d/meow_palm_SRC047_mouse](../source/3d/meow_palm_SRC047_mouse) | R2 核定修復銀灰鼠高品質 GLB、形變及骨架雙工程、透明結算圖、未減面蒙皮高模母版（分件） | 22 |
 | 圖片 | [source/images/meow_palm_SRC049_menu_result](../source/images/meow_palm_SRC049_menu_result) | 主選單頂端延伸及結算五列深藍織紋／紅金底板、來源與三尺寸實際試接 | 11 |
 | 圖片 | [source/images/meow_palm_SRC050_full_screen](../source/images/meow_palm_SRC050_full_screen) | 核准全畫面主選單及結算背景母稿、連續布局及實際繁中試接 | 7 |
 | 3D 物件與貼圖 | [source/3d/meow_palm_SRC051_surface_detail](../source/3d/meow_palm_SRC051_surface_detail) | 三場景表面盤點、R2 木紋與 R3 金屬法線／皮革／植被返工，母稿與同視角驗證 | 24 |

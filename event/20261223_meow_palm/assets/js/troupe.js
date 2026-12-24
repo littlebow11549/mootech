@@ -1,17 +1,33 @@
-// The crowd on the dance floor. All cats share one skeleton that is danced here, on the beat of the music, and all mice share the motion of ratlife.js,
-// so another dancer costs only its picture. Meshes are lighter copies; the materials are those of the full models.
+// The crowd on the dance floor, danced on the beat of the music. Cats and mice have the same joints, so one set of steps serves both. Each kind has a few
+// skeletons a few moves apart, shared by all its dancers: another dancer costs only its picture. Those further off are lighter copies with the same textures.
 import { Group, Quaternion, Vector3 } from './vendor/three-gltf.min.js';
-const X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1), TAU = Math.PI * 2;
+const X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1), TAU = Math.PI * 2, plain = n => n.replace(/\W/g, '');
 const turn = (axis, a) => new Quaternion().setFromAxisAngle(axis, a);
-export function createTroupe(models, light, full) {
-  const looks = {}; for (const id in full) full[id].traverse(o => { if (o.isMesh) looks[o.material.name] = o.material; });
-  const gather = from => { const all = {}; for (const id in from) { all[id] = []; from[id].root.updateMatrixWorld(true); from[id].root.traverse(o => { if (o.isMesh) { if (looks[o.material.name]) o.material = looks[o.material.name]; all[id].push(o); } }); } return all; };
-  const meshes = gather(models), distant = gather(light);
-  // The cat: every joint by name, with the pose the model rests in.
-  const cat = models.lady.root, joints = {}, rest = {}; cat.position.set(0, 0, 0); cat.updateMatrixWorld(true);
-  cat.traverse(o => { if (o.isBone) { joints[o.name.replace(/\W/g, '')] = o; rest[o.name.replace(/\W/g, '')] = { world: o.getWorldQuaternion(new Quaternion()), at: o.position.clone(), local: o.quaternion.clone() }; } });
-  // The lighter cat hangs on the joints of the first one, so both dance the same steps.
-  for (const o of distant.lady) if (o.isSkinnedMesh) o.skeleton = new o.skeleton.constructor(o.skeleton.bones.map(b => joints[b.name.replace(/\W/g, '')] || b), o.skeleton.boneInverses);
+// models, light: { id: loaded GLB }, facing away as exported; tall: { id: metres from sole to ear }; groups: skeletons of each kind; `ahead`: beats between two of them.
+export function createTroupe(models, light, { groups = 3, ahead = 10, tall = {} } = {}) {
+  const kinds = {};
+  for (const id in models) {
+    const near = [], far = [], root = models[id].root; let look = null;
+    models[id].root.traverse(o => { if (o.isSkinnedMesh) { near.push(o); look = o.material; } }); light[id].root.traverse(o => { if (o.isSkinnedMesh) { o.material = look; far.push(o); } });
+    root.position.set(0, 0, 0); root.updateMatrixWorld(true); let low = Infinity, high = -Infinity;
+    for (const o of near) { o.computeBoundingBox(); const b = o.boundingBox.clone().applyMatrix4(o.matrixWorld); low = Math.min(low, b.min.y); high = Math.max(high, b.max.y); }
+    const size = (tall[id] || high - low) / (high - low), stand = new Group(); root.scale.multiplyScalar(size); root.rotation.y += Math.PI; root.position.y = -low * size; stand.add(root);
+    kinds[id] = { near, far, rigs: Array.from({ length: groups }, (_, i) => createRig(stand.clone(true), near, far, i * ahead)) };
+  }
+  return {
+    dance(beat) { for (const id in kinds) for (const r of kinds[id].rigs) if (r.used) r.dance(beat); },
+    make(id, far = false, group = 0) {
+      const g = new Group(), k = kinds[id], rig = k.rigs[group % groups]; rig.used = true;
+      (far ? k.far : k.near).forEach((o, i) => { const m = new o.constructor(o.geometry, o.material); m.bindMode = 'detached'; m.bind((far ? rig.far : rig.near)[i], o.bindMatrix); m.frustumCulled = false; g.add(m); });
+      return g;
+    }
+  };
+}
+function createRig(cat, near, far, offset) {
+  // Every joint by name, with the pose the model rests in.
+  const joints = {}, rest = {}; cat.updateMatrixWorld(true);
+  cat.traverse(o => { if (o.isBone) { joints[plain(o.name)] = o; rest[plain(o.name)] = { world: o.getWorldQuaternion(new Quaternion()), at: o.position.clone(), local: o.quaternion.clone() }; } });
+  const hang = o => new o.skeleton.constructor(o.skeleton.bones.map(b => joints[plain(b.name)]), o.skeleton.boneInverses);
   const order = ['Hips', 'Spine', 'Head', 'UpperArmL', 'ForearmL', 'HandL', 'UpperArmR', 'ForearmR', 'HandR', 'ThighL', 'ShinL', 'FootL', 'ThighR', 'ShinR', 'FootR', 'TailBase', 'TailTip'].filter(n => joints[n]), now = {}, back = new Quaternion();
   const along = new Vector3(), aim = (name, x, y, z) => new Quaternion().setFromUnitVectors(along.copy(Y).applyQuaternion(rest[name].world), new Vector3(x, y, z).normalize());
   // beat: counted from the start of the music. Eight beats of arms in the air, eight of pumping, and so on.
@@ -31,15 +47,5 @@ export function createTroupe(models, light, full) {
     cat.updateMatrixWorld(true);
   }
   dance(0);
-  return {
-    dance,
-    make(id, far = false) {
-      const g = new Group();
-      for (const o of (far ? distant : meshes)[id]) {
-        const m = o.isSkinnedMesh ? new o.constructor(o.geometry, o.material) : o.clone(false); if (o.isSkinnedMesh) { m.bindMode = 'detached'; m.bind(o.skeleton, o.bindMatrix); } else m.applyMatrix4(o.parent.matrixWorld);
-        m.frustumCulled = false; g.add(m);
-      }
-      return g;
-    }
-  };
+  return { used: false, near: near.map(hang), far: far.map(hang), dance: beat => dance(beat + offset) };
 }
