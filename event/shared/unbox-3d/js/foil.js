@@ -122,7 +122,7 @@ export function createFoil(options) {
     raf = 0;
     const dt = before ? Math.min(.05, (now - before) / 1000) : 0; before = now; if (!still.matches) clock += dt;
     cards = cards.filter(c => c.el.isConnected && !c.el.hidden && c.canvas.isConnected);
-    if (options.host.hidden) { cards = []; halo = null; layer.remove(); return; }
+    if (options.host.hidden) { cards.forEach(c => { c.el.style.transform = ''; }); cards = []; halo = null; layer.remove(); return; }
     for (const c of cards) {
       c.age += dt;
       const held = pointer && pointer.el === c.el, turn = still.matches ? 0 : Math.PI * (1 - Math.min(1, c.age / .6)) ** 3;
