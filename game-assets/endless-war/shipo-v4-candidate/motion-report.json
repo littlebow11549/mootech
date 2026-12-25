@@ -1,0 +1,237 @@
+{
+ "idle": {
+  "sec": 4.0,
+  "frames": 121,
+  "min_z": [
+   0.0,
+   0.0
+  ],
+  "shield_min_z": 0.827,
+  "fist_low": [
+   0.91,
+   3.267
+  ],
+  "shield_overlap_mm": {}
+ },
+ "run": {
+  "sec": 0.68,
+  "frames": 42,
+  "min_z": [
+   -0.007,
+   0.008
+  ],
+  "shield_min_z": 0.865,
+  "fist_low": [
+   0.914,
+   0.033
+  ],
+  "shield_overlap_mm": {},
+  "foot_slip_mm": 0.0
+ },
+ "punch_right": {
+  "sec": 0.36,
+  "frames": 23,
+  "min_z": [
+   0.001,
+   0.001
+  ],
+  "shield_min_z": 0.819,
+  "fist_low": [
+   0.987,
+   0.344
+  ],
+  "shield_overlap_mm": {},
+  "foot_slide_mm": [
+   0,
+   0
+  ]
+ },
+ "punch_left": {
+  "sec": 0.36,
+  "frames": 23,
+  "min_z": [
+   0.0,
+   0.0
+  ],
+  "shield_min_z": 0.815,
+  "fist_low": [
+   0.989,
+   0.344
+  ],
+  "shield_overlap_mm": {},
+  "foot_slide_mm": [
+   0,
+   0
+  ]
+ },
+ "punch_finish": {
+  "sec": 0.62,
+  "frames": 38,
+  "min_z": [
+   0.0,
+   0.0
+  ],
+  "shield_min_z": 0.668,
+  "fist_low": [
+   0.018,
+   0.302
+  ],
+  "shield_overlap_mm": {
+   "head": 27
+  },
+  "foot_slide_mm": [
+   0,
+   0
+  ]
+ },
+ "guard_up": {
+  "sec": 0.32,
+  "frames": 20,
+  "min_z": [
+   0.0,
+   0.0
+  ],
+  "shield_min_z": 0.643,
+  "fist_low": [
+   0.9,
+   0.034
+  ],
+  "shield_overlap_mm": {
+   "l_arm": 21,
+   "hands": 25
+  },
+  "foot_slide_mm": [
+   0,
+   0
+  ]
+ },
+ "guard_hold": {
+  "sec": 1.6,
+  "frames": 49,
+  "min_z": [
+   0.0,
+   0.0
+  ],
+  "shield_min_z": 0.635,
+  "fist_low": [
+   0.912,
+   1.133
+  ],
+  "shield_overlap_mm": {
+   "l_arm": 21,
+   "hands": 23
+  }
+ },
+ "guard_bash": {
+  "sec": 0.5,
+  "frames": 31,
+  "min_z": [
+   0.0,
+   0.0
+  ],
+  "shield_min_z": 0.433,
+  "fist_low": [
+   0.728,
+   0.15
+  ],
+  "shield_overlap_mm": {
+   "l_arm": 21,
+   "hands": 59
+  },
+  "foot_slide_mm": [
+   0,
+   0
+  ]
+ },
+ "quake": {
+  "sec": 0.7,
+  "frames": 43,
+  "min_z": [
+   0.0,
+   0.001
+  ],
+  "shield_min_z": 0.645,
+  "fist_low": [
+   0.018,
+   0.183
+  ],
+  "shield_overlap_mm": {
+   "head": 30,
+   "legs": 10
+  },
+  "foot_slide_mm": [
+   20,
+   309
+  ]
+ },
+ "arrival": {
+  "sec": 0.55,
+  "frames": 34,
+  "min_z": [
+   0.0,
+   0.379
+  ],
+  "shield_min_z": 0.064,
+  "fist_low": [
+   0.412,
+   0.167
+  ],
+  "shield_overlap_mm": {
+   "l_arm": 21,
+   "hands": 23,
+   "legs": 47
+  }
+ },
+ "invoke": {
+  "sec": 1.35,
+  "frames": 82,
+  "min_z": [
+   0.0,
+   0.0
+  ],
+  "shield_min_z": 0.058,
+  "fist_low": [
+   0.387,
+   0.8
+  ],
+  "shield_overlap_mm": {
+   "l_arm": 21,
+   "hands": 54,
+   "legs": 22
+  },
+  "foot_slide_mm": [
+   0,
+   0
+  ]
+ },
+ "roll": {
+  "sec": 0.34,
+  "frames": 21,
+  "min_z": [
+   0.0,
+   0.625
+  ],
+  "shield_min_z": 0.0,
+  "fist_low": [
+   0.062,
+   0.068
+  ],
+  "shield_overlap_mm": {}
+ },
+ "hurt": {
+  "sec": 0.73,
+  "frames": 23,
+  "lift_corrected": [
+   -0.061000000685453415,
+   -0.052000001072883606
+  ]
+ },
+ "fall": {
+  "sec": 3.0,
+  "frames": 91,
+  "lift_corrected": [
+   -0.07599999755620956,
+   0.057999998331069946
+  ]
+ }
+}
