@@ -439,6 +439,19 @@
     }
   }
 
+  /** 開獎光效等級：後台沒給 tier 的獎項，依中獎機率高低換算。 */
+  function glowTier(prize) {
+    if (prize.isLose) return 0;
+    if (prize.tier) return prize.tier + (prize.tier > 1 ? 1 : 0);
+    var share = Number(prize.weight) / prizes.reduce(function (s, p) { return s + Number(p.weight); }, 0);
+    return share < 0.02 ? 4 : share < 0.06 ? 3 : share < 0.15 ? 2 : 1;
+  }
+  /** 指針正下方、中獎扇區所在的位置。 */
+  function winnerSpot() {
+    var b = disc.getBoundingClientRect(), r = disc.offsetWidth / 2;
+    return { x: b.left + b.width / 2, y: b.top + b.height / 2 - r * 0.62, r: r * 0.42 };
+  }
+
   function setStage(state) {
     stage.classList.toggle('is-spinning', state === 'spinning');
     stage.classList.toggle('is-result', state === 'result');
@@ -480,6 +493,7 @@
     stopHoverMotion();
     Sound.click();
     btnSpin.classList.add('is-pressing');
+    if (window.EventGlow) window.EventGlow.press(btnSpin);
     setTimeout(function () { btnSpin.classList.remove('is-pressing'); }, 140);
     // Vibration is optional: unsupported or denied devices retain visual feedback.
     try {
@@ -527,6 +541,7 @@
     btnSpin.setAttribute('aria-busy', 'true');
     if (!autoFast) { setStage('spinning'); setMascot('spinning'); }
     if (!autoFast) Sound.drumroll(duration);
+    var charge = !autoFast && window.EventGlow ? window.EventGlow.charge({ x: winnerSpot().x, y: winnerSpot().y + disc.offsetWidth * 0.31, r: disc.offsetWidth / 2 }, duration / 1000) : null;
 
     disc.style.transitionDuration = duration + 'ms';
     disc.style.transform = 'rotate(' + rotation + 'deg)';
@@ -542,6 +557,11 @@
       void disc.offsetWidth;
       disc.style.transition = '';
       if (!autoFast) { setStage('result'); setMascot('result'); Sound.finale(false); renderRecords(); }
+      if (charge) {
+        charge.stop();
+        // 大獎後面還有全螢幕慶祝，轉盤上先收著點。
+        window.EventGlow.hit(winnerSpot(), HUB && prize.tier > 1 ? 2 : glowTier(prize));
+      }
       renderChances();
       renderFloors();
       if (floor) showToast(t('floor.done', { f: floor }));
@@ -609,6 +629,7 @@
     modal.hidden = false;
     renderAutoControls();
     if (!(HUB && !autoResults && prize.tier > 1)) Sound.reward(false);
+    if (autoFast && window.EventGlow) window.EventGlow.hit(modal.querySelector('.ev-modal-box'), Math.min(3, Math.max.apply(null, autoResults.map(glowTier))));
     $('btnClose').focus();
   }
 

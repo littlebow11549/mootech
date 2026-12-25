@@ -7,7 +7,9 @@
 
 **遊戲特效重做：無盡之戰疊加特效、巨獸戰招式、共鳴技變身守護獸（六位依定位各有普攻與技能，設定在 resonance.json beastForm.kits）、祝福／毒池／自爆／鎖定特效與變身強度調整，已推上 games `07fb0902`、版號 `20261225k1`。衛焰用畢方 3D 模型；其餘角色暫以守護靈原畫附身。等 GPT：AR-073 守護獸魔法陣（先 C1 畢方）、AR-076 守護獸模型 5 隻（原 AR-074 撞號已改；使用者指定由 Kevin 製作，先 B1 夔，不用使用者的 Tripo 點數）。無盡之戰特效已做完，勇氣超人兩招樣本（勇氣衝拳、超勇氣波）已推上 games `7d455bf6`，只在 `play.html?dev=all&fx=new`，待使用者確認後轉正。未做：其他遊戲。實體手機與石破實戰未驗證。紀錄在 games `docs/handoffs/2026-12-25-additive-fx.md`。** **第二版樣本**（games `85797199`、版本鍵 `20261225ez`）：打擊改巨靈戰橘紅爆擊、光效全加色、速度線、震動與擊中閃光、普攻到大招五級遞增；使用者確認後已轉正式預設（games `10deee97`、版本鍵 `20261225fa`，`?fx=old` 看舊版）。未驗證實機幀率；下一步衝啊小巴隊長、星之旅途特效。
 
-**勇氣超人的小天使、惡夢超人專屬招式發光特效（2026-12-25）已推上 games `f6484610`，為預設畫法，`?fx=old` 可開回舊特效。** 傷害、範圍、招式秒數不變；交接在 games `docs/handoffs/2026-12-25-brave-guy-glow-fx.md` 最後一節。實體手機幀率未驗證。下一步：六款抽獎活動特效，再盤點可帶回 CMS 的改動。
+**七款抽獎活動開獎光效（2026-12-25）：共用 `event/shared/glow/glow.js`（WebGL2 全頁加色疊層，不依賴 Three.js），`?fx=old` 可開回舊畫法。** 按下→蓄力→依獎項分 0～4 級爆發（光圈、次爆、光柱、速度線、壓暗、震動），主題色寫在各頁 script 的 `data-pal`／`data-alt`。接入點：兩款轉盤 `wheel.js`、`celebrate.js`、`unbox-3d/js/app.js`（卡包、寶箱、彩虹慶典）、`tree.js`、波特 `index.html`（另重畫挖寶提示光）。機率、扣次、發獎、秒數、版面未改；減少動態、背景分頁、無 WebGL2 時不播。技能查詢：event-workflow、ui-craft evidence-method／three-d；沿用勇氣超人 glow-fx 著色器。`verify-wheel-auto`、`verify-wheel-result-art`、`verify-unbox-secret` 改前即失敗，`verify-reveal-compat` 缺舊 commit 無法執行。實體手機幀率與隱藏卡包扇形光效未驗證。下一步：盤點可帶回 CMS 的改動。
+
+**勇氣超人的小天使、惡夢超人專屬招式發光特效（2026-12-25）已推上 games `f6484610`，為預設畫法，`?fx=old` 可開回舊特效。** 傷害、範圍、招式秒數不變；交接在 games `docs/handoffs/2026-12-25-brave-guy-glow-fx.md` 最後一節。實體手機幀率未驗證。
 
 **星之旅途戰鬥發光特效（2026-12-25）已設為 games `04_idle_party/` 預設，`?fx=old` 可開回舊特效。** 四級由小到大、全部疊加，36 位角色各有顏色；交接在 games `docs/handoffs/2026-12-25-star-journey-glow-fx.md`。實體手機幀率未驗證。下一步：勇氣超人的小天使與惡夢超人專屬招式，再來六款抽獎活動特效。
 

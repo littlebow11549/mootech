@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8">
-<script src="../shared/fullscreen.js?v=1" data-from="game-center" defer></script><script src="../shared/daily.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="../shared/fullscreen.js?v=1" data-from="game-center" defer></script><script src="../shared/daily.js?v=1"></script><script defer src="../shared/glow/glow.js?v=glow1" data-pal="frost" data-alt="gold"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" as="image" href="assets/images/ui/porters_surprise_IMG039_loader.webp" fetchpriority="high">
 <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/3d/porter/porters_surprise_3D006_garden-0cbb0db96c598fbc.bin">
 <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/3d/porter/porters_surprise_3D007_garden-7eefe4af993813ac.bin">
@@ -3133,10 +3133,25 @@ function createJourney(){
  home.rotation.x=-Math.PI/2;home.position.y=.026;
  ring(home,.265,.017,light);ring(home,.306,.007,gold);paw(home,.218);
  const spark=new T.OctahedronGeometry(1);
+ // 挖寶提示：面向鏡頭的加色光——細長四角星、地面光圈與往上飄的金粉。
+ const cueClock={value:0},cueShape=new T.PlaneGeometry(1,1),cueLight=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,uniforms:{clock:cueClock},
+  vertexShader:`varying vec2 p; void main(){p=position.xy*vec2(2.,4.)+vec2(0.,1.);float s=length(modelMatrix[1].xyz);
+   vec4 v=modelViewMatrix*vec4(0.,0.,0.,1.);v.xy+=vec2(position.x*.62,(position.y+.25)*1.24)*s;gl_Position=projectionMatrix*v;}`,
+  fragmentShader:`uniform float clock; varying vec2 p;
+   float h(float n){return fract(sin(n*127.1)*43758.5453);}
+   void main(){vec2 q=p;float beat=.75+.25*sin(clock*4.),r=length(q);
+    float a=abs(q.x),b=abs(q.y),star=exp(-a*(9.+b*38.))*exp(-b*1.9)+exp(-b*(9.+a*46.))*exp(-a*3.6);
+    float core=exp(-r*r*46.),halo=exp(-r*3.4)*.34;
+    vec2 g=vec2(q.x,(q.y+.12)*2.3);float w=fract(clock*.55),ring=exp(-abs(length(g)-.2-w*.62)*34.)*(1.-w)*.8;
+    vec3 c=vec3(1.,.6,.14)*(star*.75*beat+halo+ring)+vec3(1.,.93,.7)*(core*1.1+star*star*.7);
+    for(int i=0;i<9;i++){float k=float(i),t=fract(clock*(.28+.2*h(k))+h(k+4.)),x=(h(k+9.)-.5)*.95*(1.-t*.45)+.06*sin(t*9.+k);
+     float d=length(vec2(q.x-x,(q.y-t*2.5+.05)*.8));c+=vec3(1.,.8,.36)*exp(-d*d*1500.)*smoothstep(0.,.12,t)*(1.-t)*1.5;}
+    c*=smoothstep(1.,.72,abs(q.x))*smoothstep(-1.,-.6,q.y)*smoothstep(3.,2.4,q.y);
+    if(max(c.r,c.g)<.006)discard;gl_FragColor=vec4(c,0.);}`});
  for(const [x,z] of gardenPoints()){
   const glint=new T.Group();world.add(glint);glint.position.set(x,.09,z);
-  put(glint,spark,light,0,0,0).scale.set(.035,.118,.035);
-  put(glint,spark,gold,0,0,0).scale.set(.09,.032,.045);
+  const cue=put(glint,cueShape,cueLight,0,0,0);cue.frustumCulled=false;cue.renderOrder=9;
   spots.push({x,z,glint})
  }
  // Floating treasure coffer. Normals shade the small bevels independently of the baked garden.
@@ -3433,7 +3448,11 @@ function createJourney(){
    prize+=dt;
    api.dig=reduced.matches?0:Math.sin(Math.PI*Math.min(1,prize/.88))*(.8-.2*Math.cos(prize*19));
    info.textContent=prize<.72?msg[3]:demo?t[14]:msg[4]+' · '+dug+'/'+DIG_LIMIT;
-   orb.visible=prize>=.72;
+   const shown=orb.visible;orb.visible=prize>=.72;
+   if(orb.visible&&!shown&&window.EventGlow){
+    projected.copy(orb.position).project(cam);const b=canvas.getBoundingClientRect();
+    window.EventGlow.hit({x:b.left+b.width*(.5+.5*projected.x),y:b.top+b.height*(.5-.5*projected.y),r:b.width*.17},3,{pal:'gold',alt:'jade'});
+   }
    const rise=Math.min(1,Math.max(0,(prize-.72)/.55));
    orb.scale.setScalar(Math.max(.001,Math.min(rise*1.5,1,(3.45-prize)*3)*1.24));
    orb.position.set(api.x*.58,.45+rise*1.14,api.z*.58);
@@ -3475,8 +3494,9 @@ function createJourney(){
   const r=Math.hypot(api.x,api.z);
   if(r>.46)away=true;
   if(away&&r<.25){toggle(false);return}
+  if(!reduced.matches)cueClock.value=elapsed;
   for(const [i,spot] of spots.entries()){
-   if(!reduced.matches)spot.glint.scale.setScalar(.92+.32*Math.sin(elapsed*4+i*2));
+   if(!reduced.matches)spot.glint.scale.setScalar(1+.08*Math.sin(elapsed*4+i*2));
    if(!spot.glint.visible||Math.hypot(api.x-spot.x,api.z-spot.z)>.235)continue;
    discover();break
   }
@@ -3538,7 +3558,28 @@ function paint(f,t){
  rr.autoClear=false;rr.clearDepth();rr.render(fx,cam);rr.autoClear=true;
  return slots;
 }
-function finish(immediate=false){const prizeStarted=timeline>=165;
+// 泡泡爆開的光效：依獎品稀有度分級，全開時每顆各閃一下、中央爆最大的那一級。
+let glowCharge=null;
+const glowTiers=[3,3,1,4,1,1,1],glowTones=[{pal:'jade',alt:'gold'},{pal:'night',alt:'rose'},,{pal:'gold',alt:'fire'}];
+function beadSpot(i,size=.16){
+ projected.copy(rig.beads[i].obj.position).project(cam);const b=canvas.getBoundingClientRect();
+ return {x:b.left+b.width*(.5+.5*projected.x),y:b.top+b.height*(.5-.5*projected.y),r:b.width*size}
+}
+function glowStart(){
+ if(!window.EventGlow)return;
+ const b=canvas.getBoundingClientRect();
+ glowCharge=window.EventGlow.charge(singleSlot<0?{x:b.left+b.width/2,y:b.top+b.height*.45,r:b.width*.3}:{x:b.left+b.width/2,y:b.top+b.height*.45,r:b.width*.24},(BURST-1)/24/(singleSlot<0?1:1.54))
+}
+function glowBurst(){
+ if(!window.EventGlow)return;
+ glowCharge?.stop();glowCharge=null;
+ const best=roundIds.reduce((a,b)=>glowTiers[a]>=glowTiers[b]?a:b),tone=glowTones[best];
+ if(singleSlot>=0)return window.EventGlow.hit(beadSpot(singleSlot,.2),glowTiers[best],tone);
+ const b=canvas.getBoundingClientRect();
+ for(let j=0;j<roundIds.length;j++)window.EventGlow.press(beadSpot(order[j],.12),glowTones[roundIds[j]]);
+ window.EventGlow.hit({x:b.left+b.width/2,y:b.top+b.height*.45,r:b.width*.24},Math.max(2,glowTiers[best]),tone)
+}
+function finish(immediate=false){glowCharge?.stop();glowCharge=null;const prizeStarted=timeline>=165;
  if(mode!=='playing')return;
  mode=singleSlot<0?'result':'single';
 
@@ -3554,7 +3595,7 @@ function start(all){
  if(!reserve(all))return;
  journey.expressions.beginDraw();singleSlot=all?-1:order[selected];
  pending=false;timeline=1;prev=0;mode='playing';render();stopSounds();
- if(reduced.matches)finish(true);else playRange(0,1,singleSlot)
+ if(reduced.matches)finish(true);else{playRange(0,1,singleSlot);glowStart()}
 }
 function reset(){
  if(mode!=='result'&&mode!=='single')return;
@@ -3570,6 +3611,7 @@ function tick(now){
    timeline+=24*Math.min(.18,dt)*(singleSlot<0?1:1.54);
    if(last<BURST&&timeline>=BURST){
     timeline=Math.min(timeline,BURST+1.5);
+    glowBurst();
    }
    if(reduced.matches)finish(true);
    else{playRange(last,timeline,singleSlot);if(timeline>=240)finish()}
