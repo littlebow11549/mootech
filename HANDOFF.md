@@ -3,6 +3,13 @@
 
 # cms_system — Codex／Claude 交接
 
+## 2026-12-25｜八款活動設計系統基準（DS-01）
+
+依使用者要求，整理 [event/DESIGN_SYSTEMS.md](event/DESIGN_SYSTEMS.md)；八款各一份 `docs/DESIGN_SYSTEM.md`，取現行 HTML、CSS、config、素材表、既有鎖規與交接，保留舊規格。包含色彩／字體／間距、造型材質、元件狀態、響應式、多語、音效動效、可及性與驗收。本次只新增文檔，未變更遊戲程式或媒體，未實測真機與視覺認可，未手動發布；下一次修改先讀對應 DS，再以最新實際畫面核對。
+
+續接提示詞「從八款活動 DS-01 接手：先查共用技能庫與本 repo 鐵則、event/DESIGN_SYSTEMS.md、目標活動 docs/DESIGN_SYSTEM.md 和現行來源，保留已定案設計。新改版另立工單，實際畫面驗收後才能發布。」
+
+
 遊戲中心十款遊戲 QA 盤點（2026-12-24）：只蒐集，程式都沒有改。234 項清單在私人頁面 https://claude.ai/artifact/3WxYoyaPJ6h93R7x94driJ ，十份完整報告（含程式位置）存在同一頁的 `reports/`。修、優化或不修由使用者逐項決定，收到結果前不要動手。未測實體手機與 Safari。
 
 [聖誕星願](event/20261204_christmas_star/index.html)人物反應（2026-12-24）：
