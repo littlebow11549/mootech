@@ -388,7 +388,7 @@
       var progress = Math.min(1, (performance.now() - chaseStarted) / duration);
       var active = progress > 0.9 ? index : step++ % n;
       if (!document.hidden) document.querySelectorAll('.cs-gift').forEach(function (el) { el.classList.toggle('is-lit', Number(el.dataset.prize) === active); });
-      if (progress > 0.45 && window.EventGlow && giftEl(active)) window.EventGlow.tick(giftEl(active));
+      if (window.EventGlow && giftEl(active)) window.EventGlow.tick(giftEl(active));
       if (progress < 1) chaseTimer = setTimeout(next, 45 + Math.pow(progress, 3) * 240);
     }
     next();
@@ -403,6 +403,8 @@
   }
   /** 禮物本身很小，爆發範圍放大到看得清楚。 */
   function bigger(el) { var b = el.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, r: Math.max(70, b.width) }; }
+  /** 樹頂星星的位置：光從這裡開始。 */
+  function treeTop() { var b = disc.getBoundingClientRect(); return { x: b.left + b.width * 0.5, y: b.top + b.height * 0.095 }; }
   function giftEl(index) { return document.querySelector('.cs-gift[data-prize="' + index + '"]'); }
 
   function setStage(state) {
@@ -436,7 +438,6 @@
 
   function pressFeedback() {
     btnSpin.classList.add('is-pressing');
-    if (window.EventGlow) window.EventGlow.press(btnSpin);
     setTimeout(function () { btnSpin.classList.remove('is-pressing'); }, 140);
     // Vibration is optional: unsupported or denied devices retain visual feedback.
     try {
@@ -464,7 +465,7 @@
     renderAutoControls();
     if (!autoFast) Sound.drumroll(duration);
 
-    var charge = !autoFast && window.EventGlow ? window.EventGlow.charge(disc, duration / 1000, { power: 0.8 }) : null;
+    var charge = !autoFast && window.EventGlow ? window.EventGlow.charge(disc, duration / 1000, { home: treeTop() }) : null;
     startChase(idx, duration);
     disc.dataset.selected = String(idx);
 
@@ -477,7 +478,7 @@
       var prize = prizes[idx];
       if (!autoFast) setStage('result');
       setMascot('result');
-      if (charge) { charge.stop(); window.EventGlow.hit(giftEl(idx) ? bigger(giftEl(idx)) : disc, glowTier(prize)); }
+      if (charge) { charge.stop(); window.EventGlow.hit(giftEl(idx) ? bigger(giftEl(idx)) : disc, glowTier(prize), { home: treeTop() }); }
       if (!autoFast) Sound.finale(prize.isLose);
       if (prize.isLose) player.chances += 1;
       player.records.push({ name: prize.name, time: now() });
@@ -553,12 +554,12 @@
     resultPending = false;
     btnSpin.removeAttribute('aria-busy');
     modal.hidden = false;
+    if (window.EventGlow) window.EventGlow.settle();
     syncRewardRopes();
     stage.classList.add('has-reward');
     modal.scrollIntoView({ block: 'nearest', behavior: 'auto' });
     renderAutoControls();
     Sound.reward(autoResults ? !autoResults.some(function (result) { return !result.isLose; }) : prize.isLose);
-    if (autoFast && window.EventGlow) window.EventGlow.hit(modal.querySelector('.ev-modal-box'), Math.min(3, Math.max.apply(null, autoResults.map(glowTier))));
     $('btnClose').focus({ preventScroll: true });
   }
 

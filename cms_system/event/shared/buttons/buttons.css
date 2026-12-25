@@ -52,13 +52,17 @@ body #btnBackTop::after { left:50%; top:calc(50% + var(--ev-control-size) * .04)
 .ev-console .ev-shop { position:relative; z-index:2; display:flex; justify-content:center; width:100%; }
 .ev-shop .ev-shop-link {
   position:relative; inset:auto; display:flex; align-items:center; justify-content:center; gap:8px;
-  width:min(100%,280px); height:auto; min-height:44px; aspect-ratio:40 / 11; margin:0; padding:12px 36px;
-  border:0; border-radius:0; transform:none; box-shadow:none;
-  background:var(--ev-img-btnPrimary) center / 100% 100% no-repeat;
+  margin:0; transform:none; box-shadow:none;
   color:var(--ev-control-label,var(--ev-color-on-primary));
-  font:700 14px/1.3 var(--ev-font); letter-spacing:0; text-decoration:none; text-align:center;
+  letter-spacing:0; text-decoration:none; text-align:center;
 }
-.ev-shop .ev-action.ev-shop-link { aspect-ratio:10 / 3; }
+/* Wheels: as wide as the control row above; only the middle of the art stretches, so the round ends keep their shape. */
+.ev-shop .ev-btn.ev-shop-link {
+  width:100%; height:54px; padding:0 36px; background-size:0 0; border:1px solid transparent; border-radius:0;
+  border-image:var(--ev-img-btnPrimary) 0 60 fill / 0 29px / 0 stretch;
+  font:700 15px/1.3 var(--ev-font);
+}
+/* Unboxing events: .ev-action already gives the size and art of the main button above. */
 .ev-shop-link svg { width:18px; height:18px; flex:none; }
 .ev-shop .ev-shop-link:focus-visible { outline:3px solid var(--ev-color-focus,var(--ev-color-gold)); outline-offset:3px; }
 .ev-shop .ev-shop-link:active { transform:translateY(2px); }

@@ -3020,21 +3020,6 @@
       ]
     },
     {
-      "event": "shared",
-      "id": "VFX001",
-      "category": "effects",
-      "path": "assets/effects/shared_VFX001_glow-hits-6x5.webp",
-      "previousPath": null,
-      "purpose": "開獎爆發貼圖（6 影格 × 5 款，黑底加色疊加）",
-      "bytes": 105800,
-      "sha256": "1f1bf7d08c8d09f8d06abd4c40be2d56f163a3c52e787560d2e5963ac9b9f9fa",
-      "width": 1152,
-      "height": 960,
-      "frames": 1,
-      "transparency": "黑底、加色混合",
-      "slots": []
-    },
-    {
       "event": "20261118_card_pack",
       "id": "IMG025",
       "category": "images",
@@ -3227,6 +3212,38 @@
       ]
     },
     {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG039",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG039_btn-quick.webp",
+      "purpose": "快速鍵（關）底圖，由同活動主按鈕衍生",
+      "bytes": 7878,
+      "sha256": "e0409d203d7a71eece4b9bdf19c789c93c3c57a1dbe6ac57f887a5e6fd11ae0e",
+      "width": 160,
+      "height": 110,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.btnQuick"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG040",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG040_btn-quick-on.webp",
+      "purpose": "快速鍵（開）底圖，由同活動主按鈕衍生",
+      "bytes": 7964,
+      "sha256": "4d58ce6f16f1300ddefcf5a95a0f5cec3d2abc41d589e05df76db670a0e90fc0",
+      "width": 160,
+      "height": 110,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.btnQuickOn"
+      ]
+    },
+    {
       "event": "20261111_survival_spin",
       "id": "IMG033",
       "category": "images",
@@ -3288,6 +3305,38 @@
       "transparency": "不透明",
       "slots": [
         "mallProducts.vip"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG037",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG037_btn-quick.webp",
+      "purpose": "快速鍵（關）底圖，由同活動主按鈕衍生",
+      "bytes": 7526,
+      "sha256": "6b6173e6610a04b5d9db869687d739f3475cce1c974f4fa3d2b770673665bb35",
+      "width": 160,
+      "height": 110,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "skins.survival.images.btnQuick"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG038",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG038_btn-quick-on.webp",
+      "purpose": "快速鍵（開）底圖，由同活動主按鈕衍生",
+      "bytes": 7552,
+      "sha256": "5908e9b399ea733c7273a7750af43ab21bedcce522625a18907c16fc6281e217",
+      "width": 160,
+      "height": 110,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "skins.survival.images.btnQuickOn"
       ]
     },
     {
@@ -10734,7 +10783,7 @@
       "event": "shared",
       "id": "CODE001",
       "path": "glow/glow.js",
-      "purpose": "全活動共用的加色開獎光效：蓄力、分級爆發、速度線與震動"
+      "purpose": "開獎光效，依主題各自演出：舞台燈、霓虹○△□、寶箱漏光、聖誕星塵、泡泡虹彩"
     }
   ]
 }

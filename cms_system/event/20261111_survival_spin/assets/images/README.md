@@ -38,3 +38,5 @@
 - `IMG034` — `survival_spin_IMG034_mall-ten.webp`：商城活動商品宣傳圖：ten；所有 CMS 版本共用；768×512。
 - `IMG035` — `survival_spin_IMG035_mall-value.webp`：商城活動商品宣傳圖：value；所有 CMS 版本共用；768×512。
 - `IMG036` — `survival_spin_IMG036_mall-vip.webp`：商城活動商品宣傳圖：vip；所有 CMS 版本共用；768×512。
+- `IMG037` — `survival_spin_IMG037_btn-quick.webp`：快速鍵（關）底圖，由同活動主按鈕衍生；160×110。
+- `IMG038` — `survival_spin_IMG038_btn-quick-on.webp`：快速鍵（開）底圖，由同活動主按鈕衍生；160×110。

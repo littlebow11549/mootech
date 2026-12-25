@@ -1,6 +1,7 @@
 // 卡面鐳射箔與卡外星光。箔光讀取卡面原圖：雕花金屬、星雲窗與邊框各自反光，隨卡片角度流動。
 // 一個離屏 WebGL2 畫布輪流畫各層，再貼到各自的 2D 畫布，翻三張牌也只用一個 GL 環境。
 const TINT = [[.72, .8, .95], [.25, .78, 1], [.72, .38, 1], [1, .76, .32]];
+const CANDY = [[1, .5, .68], [.3, .68, 1], [.68, .4, 1], [1, .68, .16]];
 const STARS = [0, 6, 12, 24];
 const VERT = `#version 300 es
   in vec2 p; out vec2 uv; void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
@@ -50,6 +51,42 @@ const FOIL = COMMON + `
     }
     light=vec4(c*power,1.);
   }`;
+// 珍珠糖果卡：卡面是奶白色，箔光改用粉彩薄膜疊上去，不靠加亮。
+const PEARL = COMMON + `
+  uniform sampler2D art;
+  float heart(vec2 p){p.x=abs(p.x);p.y+=.1;if(p.y+p.x>1.)return length(p-vec2(.25,.75))-.354;vec2 a=p-vec2(0.,1.),b=p-.5*max(p.x+p.y,0.);return sqrt(min(dot(a,a),dot(b,b)))*sign(p.x-p.y);}
+  void main(){
+    vec3 a=texture(art,uv).rgb;float mx=max(a.r,max(a.g,a.b)),mn=min(a.r,min(a.g,a.b)),sat=(mx-mn)/max(mx,.01);
+    vec2 p=(uv-.5)*vec2(1.,1.5);float gold=smoothstep(.35,.6,sat)*smoothstep(.02,.16,a.g-a.b),gem=smoothstep(.35,.6,sat)*(1.-gold);
+    float along=dot(p,normalize(vec2(1.,.62))),g=along-tilt.x*1.55,sheen=exp(-g*g*16.),thin=exp(-pow(g-.24,2.)*520.);
+    float milk=n2(p*3.+vec2(tilt.x*1.2,tilt.y+time*.05)),phase=along*.9+milk*.55-tilt.x*1.1+tilt.y*.7;
+    vec3 pastel=mix(vec3(1.),mix(spectrum(phase),mix(vec3(1.,.62,.8),vec3(.62,.8,1.),.5+.5*sin(phase*6.28)),.55),.6);
+    float area=(1.-gold)*(1.-gem);
+    // 粉彩薄膜：一般淡淡一層，稀有度越高越飽滿。
+    float film=area*(.16+tier*.1+sheen*(.16+tier*.06))*(1.-.35*smoothstep(.36,.3,uv.y));
+    vec3 c=pastel*film;float k=film;
+    float add=(gold+gem*.7)*(sheen*.75+.22*pow(.5+.5*sin(phase*22.),6.)*(.5+tier*.3))+thin*.6*(1.-area*.4)+sheen*.05;c+=add*vec3(1.,.96,.86);k=max(k,min(add,1.));
+    if(tier>1.5)for(int l=0;l<2;l++){float n=l==0?9.:15.;vec2 q=p*n,i=floor(q);float s=h2(i+float(l)*7.),face=pow(max(0.,cos(6.28318*(s+tilt.x*1.6+tilt.y+time*.04))),6.);
+      vec2 v=(fract(q)-.5-(vec2(s,h2(i+3.))-.5)*.4)*5.2;float d=heart(v/(.55+.35*s)),m=smoothstep(.12,-.08,d)*face*step(.5,h2(i+11.))*(.35+sheen)*(tier-1.)*area*.6;
+      c=c*(1.-m)+mix(tint,spectrum(s),.35)*m;k=k+m*(1.-k);}
+    if(tier>2.5){vec2 s=p-vec2(0.,.02);float r=length(s),t=atan(s.x,s.y),fan=pow(.5+.5*cos(t*8.-tilt.x*8.+tilt.y*4.),4.)*smoothstep(.1,.3,r)*area*.34;c=c*(1.-fan)+mix(vec3(1.,.8,.4),mix(vec3(1.,.56,.78),vec3(.55,.78,1.),.5+.5*sin(r*9.-tilt.x*6.+t*2.)),.6)*fan;k=k+fan*(1.-k);}
+    light=vec4(min(c*power,1.),min(k*power,1.));light.rgb=min(light.rgb,light.a);
+  }`;
+const HEARTS = COMMON + `
+  uniform vec2 card; uniform float pulse,open;
+  float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+  float heart(vec2 p){p.x=abs(p.x);p.y+=.1;if(p.y+p.x>1.)return length(p-vec2(.25,.75))-.354;vec2 a=p-vec2(0.,1.),b=p-.5*max(p.x+p.y,0.);return sqrt(min(dot(a,a),dot(b,b)))*sign(p.x-p.y);}
+  void main(){
+    vec2 p=(uv-.5)*size;float o=max(box(p,card,12.),0.);
+    float mist=(exp(-o/8.)*.5+exp(-o/36.)*(.2+tier*.1))*(.6+pulse*.8)*min(1.,.35+open);vec3 c=mix(tint,vec3(1.,.55,.72),.2)*mist;float k=mist;
+    // 糖霜愛心與方糖星緩緩上飄
+    for(int l=0;l<3;l++){float f=float(l),n=66.-f*15.;vec2 q=p+vec2(sin(p.y*.02+time*.7+f*2.)*9.,-time*(11.+f*7.))*vec2(1.,1.),i=floor(q/n),v=(fract(q/n)-.5)*n;float s=h2(i+f*13.);
+      v-=(vec2(h2(i+3.+f),h2(i+9.+f))-.5)*n*.5;if(s<1.-.1-tier*.15)continue;float z=n*(.13+.1*h2(i+5.)),near=smoothstep(130.,30.,o)*open,w=sin(time*.8+s*40.)*.4;v=mat2(cos(w),-sin(w),sin(w),cos(w))*v;
+      vec3 hue=mix(tint,mix(vec3(1.,.42,.66),vec3(.62,.5,1.),step(.6,h2(i+21.))),.6);float d=f>1.5?9.:heart(v/z)*z,m=smoothstep(.8,-.8,d);vec3 body=mix(hue,vec3(1.),.35+.45*smoothstep(z*.9,0.,length(v-vec2(-z*.28,z*.68))));
+      if(f>1.5){m=min(1.,exp(-dot(v,v)*.5)+exp(-abs(v.x)*1.6)*exp(-abs(v.y)*.32)+exp(-abs(v.y)*1.6)*exp(-abs(v.x)*.32))*pow(.5+.5*sin(time*2.4+s*50.),2.);body=mix(vec3(1.,.78,.3),vec3(1.),.35);}
+      m*=near;c=c*(1.-m)+body*m;k=k+m*(1.-k);}
+    vec2 fade=smoothstep(vec2(0.),vec2(.12,.2),uv)*smoothstep(vec2(0.),vec2(.12,.2),1.-uv);float g=fade.x*fade.y*power;light=vec4(c,k)*g;light=min(light,1.);
+  }`;
 const AURA = COMMON + `
   uniform vec2 card; uniform vec3 star[24]; uniform float count,drawn,pulse;
   float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
@@ -88,8 +125,9 @@ export function createFoil(options) {
     const cache = {};
     return { p, at: name => name in cache ? cache[name] : cache[name] = gl.getUniformLocation(p, name) };
   }
+  const candy = options.theme === 'candy', tints = candy ? CANDY : TINT;
   let foil, aura;
-  try { foil = program(FOIL); aura = program(AURA); } catch (e) { return null; }
+  try { foil = program(candy ? PEARL : FOIL); aura = program(candy ? HEARTS : AURA); } catch (e) { return null; }
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -133,7 +171,7 @@ export function createFoil(options) {
       const scale = Math.min(devicePixelRatio || 1, 2), w = Math.round(c.canvas.clientWidth * scale), h = Math.round(c.canvas.clientHeight * scale);
       if (!w || !h) continue;
       paint(foil, c.canvas, w, h, u => {
-        gl.bindTexture(gl.TEXTURE_2D, arts[c.art]); gl.uniform1f(u('tier'), c.tier); gl.uniform3fv(u('tint'), TINT[c.tier]);
+        gl.bindTexture(gl.TEXTURE_2D, arts[c.art]); gl.uniform1f(u('tier'), c.tier); gl.uniform3fv(u('tint'), tints[c.tier]);
         gl.uniform2f(u('tilt'), c.tilt[0] - turn * .42, c.tilt[1]); gl.uniform1f(u('power'), 1 + Math.exp(-c.age * 2.2) * .35 * c.tier);
       });
     }
@@ -143,8 +181,8 @@ export function createFoil(options) {
       halo.power += ((halo.open ? 1 : .38) - halo.power) * (still.matches ? 1 : 1 - Math.exp(-dt * 5));
       const pulse = halo.open && !still.matches ? Math.exp(-halo.since * 2) * Math.min(1, halo.since * 9) * (.35 + halo.tier * .3) : 0;
       if (w && h) paint(aura, layer, w, h, u => {
-        gl.uniform2f(u('size'), w, h); gl.uniform2f(u('card'), box.offsetWidth / 2, box.offsetHeight / 2); gl.uniform1f(u('tier'), halo.tier); gl.uniform3fv(u('tint'), TINT[halo.tier]);
-        gl.uniform1f(u('power'), halo.power); gl.uniform1f(u('pulse'), pulse); gl.uniform1f(u('count'), STARS[halo.tier]); gl.uniform3fv(u('star'), halo.stars);
+        gl.uniform2f(u('size'), w, h); gl.uniform2f(u('card'), box.offsetWidth / 2, box.offsetHeight / 2); gl.uniform1f(u('tier'), halo.tier); gl.uniform3fv(u('tint'), tints[halo.tier]);
+        gl.uniform1f(u('power'), halo.power); gl.uniform1f(u('pulse'), pulse); gl.uniform1f(u('open'), halo.open ? still.matches ? 1 : Math.min(1, halo.since * 2) : 0); gl.uniform1f(u('count'), STARS[halo.tier]); gl.uniform3fv(u('star'), halo.stars);
         gl.uniform1f(u('drawn'), halo.open ? (still.matches ? 99 : Math.max(0, halo.since - .3) * (6 + halo.tier * 4)) : 0);
       });
     }

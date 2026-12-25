@@ -39,6 +39,7 @@ window.EVENT_CONFIG = {
     "value": "assets/images/mall/sweet_kingdom_IMG025_mall-single.webp?v=20261202-qa1",
     "vip": "assets/images/mall/sweet_kingdom_IMG025_mall-single.webp?v=20261202-qa1"
   },
+  "foil": "candy",
   "images": {
     "secretPack": "assets/3d/textures/sweet_kingdom_3D008_secret-gold.webp?v=20261202-hug12-spacing",
     "secretSide": "assets/3d/textures/sweet_kingdom_3D009_secret-side.webp?v=20261202-hug12-spacing",
