@@ -3020,21 +3020,6 @@
       ]
     },
     {
-      "event": "shared",
-      "id": "VFX001",
-      "category": "effects",
-      "path": "assets/effects/shared_VFX001_glow-hits-6x5.webp",
-      "previousPath": null,
-      "purpose": "開獎爆發貼圖（6 影格 × 5 款，黑底加色疊加）",
-      "bytes": 105800,
-      "sha256": "1f1bf7d08c8d09f8d06abd4c40be2d56f163a3c52e787560d2e5963ac9b9f9fa",
-      "width": 1152,
-      "height": 960,
-      "frames": 1,
-      "transparency": "黑底、加色混合",
-      "slots": []
-    },
-    {
       "event": "20261118_card_pack",
       "id": "IMG025",
       "category": "images",
@@ -10734,7 +10719,7 @@
       "event": "shared",
       "id": "CODE001",
       "path": "glow/glow.js",
-      "purpose": "全活動共用的加色開獎光效：蓄力、分級爆發、速度線與震動"
+      "purpose": "開獎光效，依主題各自演出：舞台燈、霓虹○△□、寶箱漏光、聖誕星塵、泡泡虹彩"
     }
   ]
 }

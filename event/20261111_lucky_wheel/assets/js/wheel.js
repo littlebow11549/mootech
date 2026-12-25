@@ -446,10 +446,10 @@
     var share = Number(prize.weight) / prizes.reduce(function (s, p) { return s + Number(p.weight); }, 0);
     return share < 0.02 ? 4 : share < 0.06 ? 3 : share < 0.15 ? 2 : 1;
   }
-  /** 指針正下方、中獎扇區所在的位置。 */
-  function winnerSpot() {
-    var b = disc.getBoundingClientRect(), r = disc.offsetWidth / 2;
-    return { x: b.left + b.width / 2, y: b.top + b.height / 2 - r * 0.62, r: r * 0.42 };
+  /** 輪盤在畫面上的圓心與半徑；旋轉中的外框會變大，半徑改用版面寬度。 */
+  function wheelSpot() {
+    var b = disc.getBoundingClientRect();
+    return { x: b.left + b.width / 2, y: b.top + b.height / 2, r: disc.offsetWidth / 2 };
   }
 
   function setStage(state) {
@@ -493,7 +493,6 @@
     stopHoverMotion();
     Sound.click();
     btnSpin.classList.add('is-pressing');
-    if (window.EventGlow) window.EventGlow.press(btnSpin);
     setTimeout(function () { btnSpin.classList.remove('is-pressing'); }, 140);
     // Vibration is optional: unsupported or denied devices retain visual feedback.
     try {
@@ -541,7 +540,7 @@
     btnSpin.setAttribute('aria-busy', 'true');
     if (!autoFast) { setStage('spinning'); setMascot('spinning'); }
     if (!autoFast) Sound.drumroll(duration);
-    var charge = !autoFast && window.EventGlow ? window.EventGlow.charge({ x: winnerSpot().x, y: winnerSpot().y + disc.offsetWidth * 0.31, r: disc.offsetWidth / 2 }, duration / 1000) : null;
+    var charge = !autoFast && window.EventGlow ? window.EventGlow.charge(wheelSpot(), duration / 1000) : null;
 
     disc.style.transitionDuration = duration + 'ms';
     disc.style.transform = 'rotate(' + rotation + 'deg)';
@@ -560,7 +559,7 @@
       if (charge) {
         charge.stop();
         // 大獎後面還有全螢幕慶祝，轉盤上先收著點。
-        window.EventGlow.hit(winnerSpot(), HUB && prize.tier > 1 ? 2 : glowTier(prize));
+        window.EventGlow.hit(wheelSpot(), HUB && prize.tier > 1 ? 2 : glowTier(prize), { half: seg * Math.PI / 360, turn: jitter * Math.PI / 180 });
       }
       renderChances();
       renderFloors();
@@ -627,9 +626,9 @@
     resultPending = false;
     btnSpin.removeAttribute('aria-busy');
     modal.hidden = false;
+    if (window.EventGlow) window.EventGlow.settle();
     renderAutoControls();
     if (!(HUB && !autoResults && prize.tier > 1)) Sound.reward(false);
-    if (autoFast && window.EventGlow) window.EventGlow.hit(modal.querySelector('.ev-modal-box'), Math.min(3, Math.max.apply(null, autoResults.map(glowTier))));
     $('btnClose').focus();
   }
 

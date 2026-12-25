@@ -187,7 +187,7 @@ export function createScene(stage, opts) {
   var leak = null, leakGoal = null, leakLevel = 0;
   if (!box && opts.leak) {
     var glow = function (tex, w, h) {
-      var material = keep(new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: 2, fog: false }));
+      var material = keep(new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: opts.leak === 'candy' ? 1 : 2, fog: false }));
       return new THREE.Mesh(keep(new THREE.PlaneGeometry(w, h)), material);
     };
     leak = {
@@ -874,6 +874,13 @@ export function createScene(stage, opts) {
   return {
     ready: Promise.all(pending),
     selected: function () { return selected; },
+    /** 箱口在畫面上的中心與半徑；開箱時鏡頭會動，每格重新取。 */
+    mouth: function () {
+      var r = renderer.domElement.getBoundingClientRect(), body = items[selected].body, half = chest ? CW / 2 : PACK_HALF;
+      body.updateWorldMatrix(true, false);
+      var ends = [-half, half].map(function (x) { return new THREE.Vector3(x, chest ? LID_Y : 0, chest ? CD / 2 : 0).applyMatrix4(body.matrixWorld).project(camera); });
+      return { x: r.left + (ends[0].x + ends[1].x + 2) * r.width / 4, y: r.top + (2 - ends[0].y - ends[1].y) * r.height / 4, r: Math.max(40, Math.abs(ends[1].x - ends[0].x) * r.width / 4 / .46) };
+    },
     move: move,
     setItems: function (ids) { if (mode === 'select') arrangeSlots(ids); },
     goTo: goTo,

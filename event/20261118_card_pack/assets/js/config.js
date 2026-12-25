@@ -35,7 +35,7 @@ window.EVENT_CONFIG = {
     vip: 'assets/images/mall/card_pack_IMG028_mall-vip.webp'
   },
   // 閃卡演出：撕口漏光、卡面箔光與星座。
-  foil: true,
+  foil: 'cosmic',
   images: {
     secretPack: 'assets/3d/textures/card_pack_3D008_secret-pack.webp?v=20261214-seal2',
     secretSide: 'assets/3d/textures/card_pack_3D009_secret-side.webp?v=20261118-vortex1',

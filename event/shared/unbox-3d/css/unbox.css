@@ -859,3 +859,4 @@ button { font: inherit; -webkit-tap-highlight-color: transparent; }
 .has-foil .ev-reveal-glow, .has-foil .ev-reveal-rays { display:none; }
 .has-foil .ev-prize-face::after { background:none; }
 .has-foil .ev-prize-card { touch-action:pan-y; }
+.is-foil-candy .ev-foil { mix-blend-mode:normal; }

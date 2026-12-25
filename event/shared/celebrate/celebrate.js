@@ -96,10 +96,10 @@ window.EventCelebrate = (function () {
       var openMs = still ? 0 : time.open, stop = still ? null : particles(root.querySelector('canvas'), o, openMs), audio = null, over = false;
       if (o.sound) { try { prime(); audio = fanfare(o.tier, openMs); } catch (e) { /* the reveal does not depend on sound */ } }
       var glow = still ? null : window.EventGlow, heart = { x: innerWidth / 2, y: innerHeight * 0.42, r: Math.min(innerWidth * 0.26, 115) };
-      var charge = glow ? glow.charge(heart, openMs / 1000, { pal: 'gold', alt: 'fire', power: 1.3 }) : null;
+      if (glow) glow.settle();
       var opening = setTimeout(function () {
         root.classList.add('is-open');
-        if (glow) { charge.stop(); glow.hit(heart, o.tier + 1, o.tier === 3 ? { pal: 'gold', alt: 'fire' } : { pal: 'night', alt: 'gold' }); }
+        if (glow) { glow.hit(heart, o.tier + 1, { dim: 0 }); }
         try { if (navigator.vibrate) navigator.vibrate(o.tier === 3 ? [40, 60, 40, 60, 160] : [40, 40, 60]); } catch (e) { /* optional */ }
       }, openMs);
       var ending = setTimeout(end, time.end);
