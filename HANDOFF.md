@@ -4,6 +4,9 @@
 # cms_system — Codex／Claude 交接
 
 **遊戲重製與未完成事項，新對話先讀 [docs/HANDOFF_GAMES_2026-12-25.md](docs/HANDOFF_GAMES_2026-12-25.md)。**
+
+**遊戲特效重做：無盡之戰代表招式樣本已推 games `03699b65`，網址加 `?fx=new` 預覽，未轉預設；等使用者看過再擴充。紀錄在 games `docs/handoffs/2026-12-25-additive-fx.md`。**
+
 ## 2026-12-25｜八款活動設計系統基準（DS-01）
 
 依使用者要求，整理 [event/DESIGN_SYSTEMS.md](event/DESIGN_SYSTEMS.md)；八款各一份 `docs/DESIGN_SYSTEM.md`，取現行 HTML、CSS、config、素材表、既有鎖規與交接，保留舊規格。包含色彩／字體／間距、造型材質、元件狀態、響應式、多語、音效動效、可及性與驗收。本次只新增文檔，未變更遊戲程式或媒體，未實測真機與視覺認可，未手動發布；下一次修改先讀對應 DS，再以最新實際畫面核對。
