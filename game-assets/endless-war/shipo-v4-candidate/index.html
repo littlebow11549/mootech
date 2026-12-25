@@ -51,6 +51,7 @@ ul{padding-left:1.2em;margin-block:0}li{margin-bottom:6px}
 import * as T from 'three';
 import { GLTFLoader } from './GLTFLoader.js';
 import { mountShield, updateShield } from './hero-shield.js';
+self.createImageBitmap=undefined; // use plain images: the page frame may refuse fetch() on blob: links
 const $=i=>document.getElementById(i), U=1/1.32; // game units to metres
 const CLIPS=[
  ['idle','待機','沉肩張臂，慢慢呼吸，偶爾轉頭看。'],
