@@ -173,6 +173,54 @@ export function createScene(stage, opts) {
     contactCtx.beginPath(); contactCtx.roundRect(18, 18, 220, 220, 12); contactCtx.fill();
     contactTex = keep(new THREE.CanvasTexture(contactCanvas));
   }
+  // 撕口漏光：沿封條延伸的細光、往上散的光幕與撕裂端點的星芒。
+  function lightTexture(w, h, draw) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var ctx = c.getContext('2d'), image = ctx.createImageData(w, h);
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+      var v = Math.max(0, Math.min(1, draw((x + .5) / w, 1 - (y + .5) / h))) * 255, i = (y * w + x) * 4;
+      image.data[i] = image.data[i + 1] = image.data[i + 2] = 255; image.data[i + 3] = v;
+    }
+    ctx.putImageData(image, 0, 0);
+    return keep(new THREE.CanvasTexture(c));
+  }
+  var leak = null, leakGoal = null, leakLevel = 0;
+  if (!box && opts.leak) {
+    var glow = function (tex, w, h) {
+      var material = keep(new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: 2, fog: false }));
+      return new THREE.Mesh(keep(new THREE.PlaneGeometry(w, h)), material);
+    };
+    leak = {
+      group: new THREE.Group(),
+      line: glow(lightTexture(128, 64, function (x, y) { var d = Math.abs(y - .5), e = Math.min(1, Math.min(x, 1 - x) * 9); return (Math.exp(-d * 60) + Math.exp(-d * 13) * .42) * e; }), 1, .5),
+      veil: glow(lightTexture(256, 128, function (x, y) {
+        var spread = .62 + y * .38, u = (x - .5) / spread + .5, e = Math.max(0, Math.min(1, Math.min(u, 1 - u) * 5));
+        var ray = .5 + .5 * Math.sin(u * 23 + Math.sin(u * 9) * 2), fine = .5 + .5 * Math.sin(u * 61 + 1.7);
+        return Math.pow(1 - y, 2.4) * e * e * (3 - 2 * e) * (.5 + ray * .24 + fine * .08) * Math.min(1, y * 14);
+      }), 1, 1),
+      tip: glow(lightTexture(96, 96, function (x, y) {
+        var a = Math.abs(x - .5) * 2, b = Math.abs(y - .5) * 2, r = Math.hypot(a, b);
+        return (Math.exp(-r * r * 90) + Math.exp(-a * 46) * Math.exp(-b * 4.2) + Math.exp(-b * 46) * Math.exp(-a * 4.2) * .8 + Math.exp(-r * 7) * .28) * Math.max(0, 1 - r);
+      }), .8, .8),
+      color: new THREE.Color('#dfe6ff')
+    };
+    leak.group.add(leak.veil, leak.line, leak.tip);
+    leak.group.visible = false;
+  }
+  function placeLeak(it, tear, p, dt) {
+    var show = tear > .004;
+    leak.group.visible = show;
+    if (!show) { leakGoal = null; leakLevel = 0; leak.color.set('#dfe6ff'); return; }
+    if (leak.group.parent !== it.body) it.body.add(leak.group);
+    if (leakGoal) leak.color.lerp(leakGoal, Math.min(1, dt * 7));
+    // 卡片升起後光幕留在袋口，隨演出收尾淡出。
+    var fade = 1 - Math.max(0, (p - .82) / .18), width = PACK_WIDTH * Math.max(.04, tear), x = tearDirection * (width - PACK_WIDTH) / 2, y = LID_Y - .1;
+    var power = (.55 + tear * .45) * (1 + leakLevel * .16) * fade;
+    leak.line.position.set(x, y, .1); leak.line.scale.set(width, .55 + leakLevel * .1, 1);
+    leak.veil.scale.set(width * 1.35, .34 + tear * (.3 + leakLevel * .05), 1); leak.veil.position.set(x, y + leak.veil.scale.y / 2, -.05);
+    leak.tip.position.set(x + tearDirection * width / 2, y + .03, .24); leak.tip.scale.setScalar((.75 + leakLevel * .13) * (tear < 1 ? 1 : Math.max(0, 1 - (p - .64) * 6)));
+    [[leak.line, 1], [leak.veil, .8], [leak.tip, 1]].forEach(function (part) { part[0].material.color.copy(leak.color); part[0].material.opacity = Math.min(1, part[1] * power); });
+  }
   var batchLightGeo = box ? keep(new THREE.PlaneGeometry(1.3, 1.3)) : null;
   var shadowGeo = keep(new THREE.PlaneGeometry(chest ? 3.0 : box ? 2.6 : 2.2, chest ? 2.0 : box ? 1.3 : 0.9));
   var tinted = [];
@@ -758,6 +806,7 @@ export function createScene(stage, opts) {
         }
         attr.needsUpdate = true;
         it.lid.geometry.computeVertexNormals();
+        if (leak && mine && !batch) placeLeak(it, tear, p, dt);
         it.lid.position.set(release * .8 * (mine && !batch ? tearDirection : 1), LID_Y + release * 1.2, release * .15);
         it.lid.rotation.z = -release * .65 * (mine && !batch ? tearDirection : 1);
       } else if (box) {
@@ -810,8 +859,11 @@ export function createScene(stage, opts) {
   renderReady = true;
   raf = requestAnimationFrame(frame);
 
-  function startOpening(ms) {
+  function startOpening(ms, rarity) {
     openMs = ms || openMs;
+    leakLevel = ['common', 'rare', 'epic', 'legendary'].indexOf(rarity);
+    leakGoal = leakLevel > 0 ? new THREE.Color(token('--ev-rarity-' + rarity, '#ffffff')) : null;
+    leakLevel = Math.max(0, leakLevel);
     mode = 'opening';
     scene.fog = batch ? null : groundFog;
     progress = 0;

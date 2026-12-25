@@ -852,3 +852,10 @@ button { font: inherit; -webkit-tap-highlight-color: transparent; }
 
 .ev-scene.is-flat.is-card-pack .ev-scene-fallback { scale:1.09 1; }
 .ev-scene[data-gesture="tear"] .ev-pack-seal-cue { opacity:.35; }
+
+/* 閃卡演出：箔光疊在卡圖上、獎品與文字之下；星光在卡片後方。 */
+.ev-foil { position:absolute; z-index:1; inset:0; width:100%; height:100%; border-radius:inherit; pointer-events:none; mix-blend-mode:screen; mix-blend-mode:plus-lighter; }
+.ev-foil-aura { position:absolute; left:50%; top:50%; width:min(100vw, var(--ev-page-max)); height:calc(100% + 240px); translate:-50% -50%; pointer-events:none; }
+.has-foil .ev-reveal-glow, .has-foil .ev-reveal-rays { display:none; }
+.has-foil .ev-prize-face::after { background:none; }
+.has-foil .ev-prize-card { touch-action:pan-y; }
