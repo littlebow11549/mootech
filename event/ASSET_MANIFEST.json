@@ -3020,6 +3020,21 @@
       ]
     },
     {
+      "event": "shared",
+      "id": "VFX001",
+      "category": "effects",
+      "path": "assets/effects/shared_VFX001_glow-hits-6x5.webp",
+      "previousPath": null,
+      "purpose": "開獎爆發貼圖（6 影格 × 5 款，黑底加色疊加）",
+      "bytes": 105800,
+      "sha256": "1f1bf7d08c8d09f8d06abd4c40be2d56f163a3c52e787560d2e5963ac9b9f9fa",
+      "width": 1152,
+      "height": 960,
+      "frames": 1,
+      "transparency": "黑底、加色混合",
+      "slots": []
+    },
+    {
       "event": "20261118_card_pack",
       "id": "IMG025",
       "category": "images",
@@ -4444,7 +4459,7 @@
       ],
       "slots": [
         "mascot.idle.0",
-        "mascot.clips.assets/images/mascot/christmas_star_IMG045_idle-1-atlas.webp?v=20261204-motion3-split.images.0"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG045_idle-1-atlas.webp?v=light1.images.0"
       ],
       "sourceMethod": "Single retained HD texture / continuous UV deformation; authorized first smooth revision, not the later whole-pose redesign",
       "clipFrames": 24,
@@ -4478,7 +4493,7 @@
       ],
       "slots": [
         "mascot.idle.1",
-        "mascot.clips.assets/images/mascot/christmas_star_IMG046_idle-2-atlas.webp?v=20261204-motion3-split.images.0"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG046_idle-2-atlas.webp?v=light1.images.0"
       ],
       "sourceMethod": "Single retained HD texture / continuous UV deformation; authorized first smooth revision, not the later whole-pose redesign",
       "clipFrames": 24,
@@ -4512,7 +4527,7 @@
       ],
       "slots": [
         "mascot.idle.3",
-        "mascot.clips.assets/images/mascot/christmas_star_IMG047_idle-3-atlas.webp?v=20261204-motion3-split.images.0"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG047_idle-3-atlas.webp?v=light1.images.0"
       ],
       "sourceMethod": "Single retained HD texture / continuous UV deformation; authorized first smooth revision, not the later whole-pose redesign",
       "clipFrames": 24,
@@ -4938,7 +4953,7 @@
       ],
       "sourceMethod": "Single retained HD texture / continuous UV deformation; authorized first smooth revision, not the later whole-pose redesign",
       "slots": [
-        "mascot.clips.assets/images/mascot/christmas_star_IMG045_idle-1-atlas.webp?v=20261204-motion3-split.images.1"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG045_idle-1-atlas.webp?v=light1.images.1"
       ]
     },
     {
@@ -4971,7 +4986,7 @@
       ],
       "sourceMethod": "Single retained HD texture / continuous UV deformation; authorized first smooth revision, not the later whole-pose redesign",
       "slots": [
-        "mascot.clips.assets/images/mascot/christmas_star_IMG046_idle-2-atlas.webp?v=20261204-motion3-split.images.1"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG046_idle-2-atlas.webp?v=light1.images.1"
       ]
     },
     {
@@ -5004,7 +5019,7 @@
       ],
       "sourceMethod": "Single retained HD texture / continuous UV deformation; authorized first smooth revision, not the later whole-pose redesign",
       "slots": [
-        "mascot.clips.assets/images/mascot/christmas_star_IMG047_idle-3-atlas.webp?v=20261204-motion3-split.images.1"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG047_idle-3-atlas.webp?v=light1.images.1"
       ]
     },
     {
@@ -5296,7 +5311,7 @@
       ],
       "slots": [
         "mascot.result.1",
-        "mascot.clips.assets/images/mascot/christmas_star_IMG070_cheer-jump.webp?v=20261204-hair-jump-seam2.images.0"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG070_cheer-jump.webp?v=light1.images.0"
       ]
     },
     {
@@ -5338,7 +5353,7 @@
       ],
       "slots": [
         "mascot.idle.2",
-        "mascot.clips.assets/images/mascot/christmas_star_IMG071_idle-wave.webp?v=gesture-audit1.images.0"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG071_idle-wave.webp?v=light1.images.0"
       ]
     },
     {
@@ -5366,7 +5381,7 @@
       ],
       "slots": [
         "mascot.idle.4",
-        "mascot.clips.assets/images/mascot/christmas_star_IMG072_idle-tree.webp?v=gesture-audit1.images.0"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG072_idle-tree.webp?v=light1.images.0"
       ]
     },
     {
@@ -5395,7 +5410,7 @@
       "slots": [
         "mascot.idle.5",
         "mascot.lose",
-        "mascot.clips.assets/images/mascot/christmas_star_IMG073_idle-beat.webp?v=gesture-audit1.images.0"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG073_idle-beat.webp?v=light1.images.0"
       ]
     },
     {
@@ -5450,7 +5465,7 @@
       ],
       "slots": [
         "mascot.result.2",
-        "mascot.clips.assets/images/mascot/christmas_star_IMG075_win-clap.webp?v=gesture-audit1.images.0"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG075_win-clap.webp?v=light1.images.0"
       ]
     },
     {
@@ -5532,7 +5547,7 @@
       ],
       "slots": [
         "mascot.result.0",
-        "mascot.clips.assets/images/mascot/christmas_star_IMG079_win-yes.webp?v=cheer09-clean1.images.0"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG079_win-yes.webp?v=light1.images.0"
       ]
     },
     {
@@ -5614,7 +5629,7 @@
       ],
       "slots": [
         "mascot.spinning.1",
-        "mascot.clips.assets/images/mascot/christmas_star_IMG082_anticipation-wish-1.webp?v=gesture-audit1.images.0"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG082_anticipation-wish-1.webp?v=light1.images.0"
       ]
     },
     {
@@ -5641,7 +5656,7 @@
         21
       ],
       "slots": [
-        "mascot.clips.assets/images/mascot/christmas_star_IMG082_anticipation-wish-1.webp?v=gesture-audit1.images.1"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG082_anticipation-wish-1.webp?v=light1.images.1"
       ]
     },
     {
@@ -5669,7 +5684,7 @@
       ],
       "slots": [
         "mascot.spinning.0",
-        "mascot.clips.assets/images/mascot/christmas_star_IMG084_anticipation-eyes-1.webp?v=gesture-audit1.images.0"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG084_anticipation-eyes-1.webp?v=light1.images.0"
       ]
     },
     {
@@ -5696,7 +5711,7 @@
         23
       ],
       "slots": [
-        "mascot.clips.assets/images/mascot/christmas_star_IMG084_anticipation-eyes-1.webp?v=gesture-audit1.images.1"
+        "mascot.clips.assets/images/mascot/christmas_star_IMG084_anticipation-eyes-1.webp?v=light1.images.1"
       ]
     },
     {
@@ -10714,6 +10729,12 @@
       "id": "CODE006",
       "path": "assets/js/world/refine-materials.js",
       "purpose": "R3 原獎盃平滑法線與反射材質及椅墊、籃球、植被表面精修"
+    },
+    {
+      "event": "shared",
+      "id": "CODE001",
+      "path": "glow/glow.js",
+      "purpose": "全活動共用的加色開獎光效：蓄力、分級爆發、速度線與震動"
     }
   ]
 }

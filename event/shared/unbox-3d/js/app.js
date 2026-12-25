@@ -433,6 +433,13 @@ function now() {
   return d.getFullYear() + '/' + p(d.getMonth() + 1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
 }
 
+// 開獎光效：稀有度越高顏色與規模越強；沒載入共用特效時略過。
+var Glow = window.EventGlow || null;
+var GLOW_TONE = [null, { pal: 'volt', alt: 'frost' }, { pal: 'night', alt: 'rose' }, { pal: 'gold', alt: 'fire' }];
+function glowPrize(at, r) {
+  if (!Glow || !at) return;
+  if (Store.isEmpty(r)) Glow.hit(at, 0); else Glow.hit(at, Store.rarityRank(r) + 1, GLOW_TONE[Store.rarityRank(r)]);
+}
 function press() {
   btnAction.classList.add('is-pressing');
   setTimeout(function () { btnAction.classList.remove('is-pressing'); }, 140);
@@ -443,6 +450,7 @@ function choose(autoOpen) {
   if (!valid) { Sound.play('error'); showToast(t('empty.prizes')); return; }
   if (player.chances <= 0) { Sound.play('error'); showToast(t('toast.noChances')); return; }
   Sound.play('select');
+  if (Glow) Glow.press(sceneEl);
   btnAction.classList.add('is-pressing');
   setTimeout(function () { btnAction.classList.remove('is-pressing'); }, 140);
   if (scene && cfg.type === 'card-pack') {
@@ -546,6 +554,7 @@ async function openSlots(slots, duration, batch) {
   Sound.stopEffects();
   Sound.play('tear', duration);
   stage.classList.add('is-opening');
+  var charge = Glow ? Glow.charge(sceneEl, duration / 1000) : null;
   if (scene) {
     // Off-screen rendering may pause; settlement must still reach the result.
     var deadline = setTimeout(function () { scene.skip(); }, duration + 1400);
@@ -554,6 +563,9 @@ async function openSlots(slots, duration, batch) {
   } else await showFlatOpening(opened, batch, duration);
   openingCount = 0;
   stage.classList.remove('is-opening', 'is-batch-opening');
+  if (charge) charge.stop();
+  // 寶箱會直接亮出獎品，由獎品自己的爆發接手。
+  if (Glow && (batch || !treasureMode)) Glow.hit(sceneEl, batch ? Math.max(2, 1 + Math.max.apply(null, rewards.map(Store.rarityRank))) : 1);
   showReveal();
 }
 
@@ -680,6 +692,7 @@ function flipSecretFan() {
   secretFanTimer = setTimeout(function () {
     if (reveal.hidden || !secretFanMode) return;
     Sound.play('reveal', Store.rarityRank(r));
+    glowPrize(card, r);
     secretFanTimer = setTimeout(function () {
       if (secretFanRevealed === 3) cards.forEach(function (item) { item.classList.remove('is-presenting'); });
       secretFanBusy = false; renderSecretFanText();
@@ -733,6 +746,7 @@ function renderRevealCard() {
       Sound.stopEffects();
       Sound.play(Store.isEmpty(r) ? 'empty' : 'reveal', Store.rarityRank(r));
       treasureCuePlayed = true;
+      glowPrize($('treasureDisplay'), r);
     }
     renderRevealText();
     return;
@@ -780,7 +794,7 @@ function flip() {
   $('revealCard').classList.add('is-flipped');
   $('revealGlow').setAttribute('data-rarity', rarityOf(r));
   Sound.play('flip');
-  setTimeout(function () { Sound.play(Store.isEmpty(r) ? 'empty' : 'reveal', Store.rarityRank(r)); }, 180);
+  setTimeout(function () { Sound.play(Store.isEmpty(r) ? 'empty' : 'reveal', Store.rarityRank(r)); if (!reveal.hidden) glowPrize($('revealCard'), r); }, 180);
   renderRevealText();
 }
 
