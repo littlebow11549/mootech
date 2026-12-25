@@ -71,6 +71,8 @@ window.EVENT_CONFIG = {
         pointer: 'assets/images/ui/survival_spin_IMG023_pointer.webp',
         btnGo: 'assets/images/ui/survival_spin_IMG001_btn-go.webp',
         btnPrimary: 'assets/images/ui/survival_spin_IMG002_btn-primary.webp',
+        btnQuick: 'assets/images/ui/survival_spin_IMG037_btn-quick.webp',
+        btnQuickOn: 'assets/images/ui/survival_spin_IMG038_btn-quick-on.webp',
         modalBg: 'assets/images/ui/survival_spin_IMG021_modal-bg.webp?v=qa1',
         periodBadge: 'assets/images/ui/survival_spin_IMG022_period-badge.webp?v=20261118-perf1',
         chancesBadge: 'assets/images/ui/survival_spin_IMG005_chances-badge.webp?v=20261118-perf1',

@@ -1032,10 +1032,12 @@ html { touch-action: manipulation; }
 }
 
 .ev-auto-controls { position:absolute; bottom:calc(100% + var(--ev-space-2)); left:0; width:100%; height:44px; z-index:3; display:flex; justify-content:center; align-items:center; gap:var(--ev-space-2); pointer-events:none; }
-.ev-auto-controls .ev-btn { position:static; transform:none; flex:1 1 0; min-width:0; max-width:170px; height:44px; padding:0 var(--ev-space-2); line-height:1.2; font-size:14px; pointer-events:auto; }
+.ev-auto-controls .ev-btn { position:static; transform:none; flex:1 1 0; min-width:0; max-width:none; height:44px; padding:0 var(--ev-space-2); line-height:1.2; font-size:14px; pointer-events:auto; }
 .ev-auto-controls .ev-btn:disabled { filter:grayscale(1) brightness(.8); color:#fff; cursor:default; }
-.ev-quick { flex:none; min-width:60px; height:44px; padding:0 var(--ev-space-3); border:2px solid var(--ev-color-gold); border-radius:var(--ev-radius); background:var(--ev-color-backdrop); color:#fff; font:700 14px/1.2 var(--ev-font); cursor:pointer; pointer-events:auto; }
-.ev-quick[aria-pressed="true"] { background:var(--ev-color-gold); color:var(--ev-color-backdrop); }
+.ev-quick { flex:none; min-width:68px; height:44px; padding:0 var(--ev-space-3); border:1px solid transparent; border-radius:var(--ev-radius-pill); background:none; border-image:var(--ev-img-btnQuick) 0 60 fill / 0 24px / 0 stretch; color:#fff; font:700 14px/1.2 var(--ev-font); text-shadow:0 1px 2px rgba(0,0,0,.45); cursor:pointer; pointer-events:auto; }
+.ev-quick[aria-pressed="true"] { border-image-source:var(--ev-img-btnQuickOn); color:var(--ev-color-backdrop); text-shadow:none; }
+.ev-quick:active { transform:translateY(2px); }
+@media (max-width:360px) { .ev-quick { min-width:60px; } }
 .ev-quick:focus-visible { outline:3px solid var(--ev-color-gold); outline-offset:3px; }
 .ev-auto-results { position:absolute; inset:23% 9% 27%; overflow:auto; display:flex; flex-wrap:wrap; justify-content:center; align-content:center; gap:var(--ev-space-2) var(--ev-space-1); margin:0; padding:0; list-style:none; color:var(--ev-color-text); }
 .ev-auto-results li { position:relative; width:23.5%; min-width:0; font-size:12px; font-weight:700; line-height:1.25; overflow-wrap:anywhere; }
