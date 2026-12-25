@@ -47,6 +47,8 @@
 | IMG036 | [lucky_wheel_IMG036_mall-ten.webp](../assets/images/mall/lucky_wheel_IMG036_mall-ten.webp) | 商城活動商品宣傳圖：ten；所有 CMS 版本共用 | 768×512 | 不透明 · webp | `mallProducts.ten` |
 | IMG037 | [lucky_wheel_IMG037_mall-value.webp](../assets/images/mall/lucky_wheel_IMG037_mall-value.webp) | 商城活動商品宣傳圖：value；所有 CMS 版本共用 | 768×512 | 不透明 · webp | `mallProducts.value` |
 | IMG038 | [lucky_wheel_IMG038_mall-vip.webp](../assets/images/mall/lucky_wheel_IMG038_mall-vip.webp) | 商城活動商品宣傳圖：vip；所有 CMS 版本共用 | 768×512 | 不透明 · webp | `mallProducts.vip` |
+| IMG039 | [lucky_wheel_IMG039_btn-quick.webp](../assets/images/ui/lucky_wheel_IMG039_btn-quick.webp) | 快速鍵（關）底圖，由同活動主按鈕衍生 | 160×110 | 保留 alpha · webp | `images.btnQuick` |
+| IMG040 | [lucky_wheel_IMG040_btn-quick-on.webp](../assets/images/ui/lucky_wheel_IMG040_btn-quick-on.webp) | 快速鍵（開）底圖，由同活動主按鈕衍生 | 160×110 | 保留 alpha · webp | `images.btnQuickOn` |
 
 ### 背景音樂 — `assets/music/`
 

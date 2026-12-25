@@ -3212,6 +3212,38 @@
       ]
     },
     {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG039",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG039_btn-quick.webp",
+      "purpose": "快速鍵（關）底圖，由同活動主按鈕衍生",
+      "bytes": 7878,
+      "sha256": "e0409d203d7a71eece4b9bdf19c789c93c3c57a1dbe6ac57f887a5e6fd11ae0e",
+      "width": 160,
+      "height": 110,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.btnQuick"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG040",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG040_btn-quick-on.webp",
+      "purpose": "快速鍵（開）底圖，由同活動主按鈕衍生",
+      "bytes": 7964,
+      "sha256": "4d58ce6f16f1300ddefcf5a95a0f5cec3d2abc41d589e05df76db670a0e90fc0",
+      "width": 160,
+      "height": 110,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.btnQuickOn"
+      ]
+    },
+    {
       "event": "20261111_survival_spin",
       "id": "IMG033",
       "category": "images",
@@ -3273,6 +3305,38 @@
       "transparency": "不透明",
       "slots": [
         "mallProducts.vip"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG037",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG037_btn-quick.webp",
+      "purpose": "快速鍵（關）底圖，由同活動主按鈕衍生",
+      "bytes": 7526,
+      "sha256": "6b6173e6610a04b5d9db869687d739f3475cce1c974f4fa3d2b770673665bb35",
+      "width": 160,
+      "height": 110,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "skins.survival.images.btnQuick"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG038",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG038_btn-quick-on.webp",
+      "purpose": "快速鍵（開）底圖，由同活動主按鈕衍生",
+      "bytes": 7552,
+      "sha256": "5908e9b399ea733c7273a7750af43ab21bedcce522625a18907c16fc6281e217",
+      "width": 160,
+      "height": 110,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "skins.survival.images.btnQuickOn"
       ]
     },
     {

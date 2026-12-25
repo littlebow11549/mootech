@@ -52,6 +52,8 @@ window.EVENT_CONFIG = {
     pointer: 'assets/images/ui/lucky_wheel_IMG024_pointer.webp',
     btnGo: 'assets/images/ui/lucky_wheel_IMG001_btn-go.webp?v=20261118-perf1',
     btnPrimary: 'assets/images/ui/lucky_wheel_IMG002_btn-primary.webp?v=20261118-perf1',
+    btnQuick: 'assets/images/ui/lucky_wheel_IMG039_btn-quick.webp',
+    btnQuickOn: 'assets/images/ui/lucky_wheel_IMG040_btn-quick-on.webp',
     modalBg: 'assets/images/ui/lucky_wheel_IMG022_modal-bg.webp?v=20261118-perf1',
     soundOn: '../shared/assets/images/shared_IMG004_icon-sound-on.webp',
     soundOff: '../shared/assets/images/shared_IMG003_icon-sound-off.webp',
