@@ -1,0 +1,197 @@
+/* 票根 GUI 元件：只在 [data-ui="new"] 時生效，圖片變數由 assets/js/ui.js 寫入。 */
+[data-ui="new"] {
+  --ui-ink: #1c2624;
+  --ui-light: #fffaf2;
+  --ui-off: #a39ba0;
+  --ui-paper-w: calc(min(100vw, 480px) - 32px);
+}
+
+/* ---------- 舞台 ---------- */
+[data-ui="new"] :is(.ev-lang, .ev-ticker, .ev-period-wrap) { display: none; }
+/* 遊戲中心有樓層票根；CMS 沒有，日期列的高度留給主標與轉盤之間 */
+[data-ui="new"] .ev-wheel-area { margin-top: 36px; }
+[data-ui="new"] .ev-floors {
+  width: 250px;
+  height: 46px;
+  margin-top: 10px;
+  margin-bottom: -10px;
+  padding: 0 20px 0 66px;
+  gap: 2px 10px;
+  flex-wrap: wrap;
+  align-content: center;
+  border-radius: 0;
+  background: var(--ui-floor-stairs-icon) 19px 11px / 24px 24px no-repeat, var(--ui-floor-ticket) center / 100% 100% no-repeat;
+  color: #0a0208;
+  line-height: 1.15;
+}
+[data-ui="new"] .ev-floors b { font-size: 17px; font-weight: 900; }
+[data-ui="new"] .ev-floors em { font-size: 14px; font-weight: 800; }
+[data-ui="new"] .ev-floors span { order: 3; flex: 0 0 100%; gap: 2px; }
+[data-ui="new"] .ev-floors i { flex: 1; width: auto; height: 4px; border-radius: 2px; background: rgb(6 35 31 / .38); }
+[data-ui="new"] .ev-floors i.is-on { background: var(--ui-light); }
+
+/* ---------- 轉盤中央鍵 ---------- */
+[data-ui="new"] .ev-wheel-go { background: var(--ui-button-spin-normal) center / 100% 100% no-repeat; }
+[data-ui="new"] .ev-wheel-go:is(:active, .is-pressing, [aria-busy="true"]) { background-image: var(--ui-button-spin-pressed); }
+[data-ui="new"] .ev-wheel-go.is-disabled { background-image: var(--ui-button-spin-disabled); filter: none; }
+[data-ui="new"] .ev-wheel-go > img, [data-ui="new"] .ev-wheel-go::before { display: none; }
+[data-ui="new"] .ev-wheel-go-text { padding: 0 12%; font-style: normal; font-size: clamp(14px, 23cqi, 25px); letter-spacing: 0; }
+[data-ui="new"] .ev-led-letter { animation: none; padding: 0; }
+[data-ui="new"] .ev-led-core { background: none; color: var(--ui-light); -webkit-text-stroke: 0; text-shadow: 0 2px 3px #6d0635; }
+[data-ui="new"] :is(.ev-led-glow, .ev-led-sweep) { display: none; }
+[data-ui="new"] .ev-wheel-go.is-disabled .ev-led-core { color: var(--ui-off); text-shadow: none; }
+
+/* ---------- 剩餘次數 ---------- */
+[data-ui="new"] .ev-chances {
+  align-items: center;
+  justify-content: center;
+  min-width: 192px;
+  height: 46px;
+  padding: 0 26px;
+  background: var(--ui-spins-left-ticket) center / 100% 100% no-repeat;
+  color: var(--ui-ink);
+  transform: translateX(-50%);
+}
+[data-ui="new"] .ev-chances strong { font-size: 24px; }
+
+/* ---------- 控制列：三顆等寬、商城同整排寬，都是 54px 高 ---------- */
+[data-ui="new"] .ev-console { margin-top: max(calc(var(--ev-wheel-size) * .3), 120px); }
+@media (min-height: 760px) { [data-ui="new"] .ev-console { padding-bottom: 48px; } }
+[data-ui="new"] .ev-auto-controls { height: 54px; gap: 8px; }
+[data-ui="new"] :is(.ev-auto-controls .ev-btn, .ev-quick, .ev-shop .ev-shop-link) {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 54px;
+  padding: 7px 12px;
+  border: 0 solid transparent;
+  border-radius: 27px;
+  /* 底下順著鍵形墊同色，九宮格在非整數倍率時不會露縫 */
+  background: linear-gradient(var(--key-face), var(--key-face)) content-box, linear-gradient(#0c0c0d, #0c0c0d) center / calc(100% - 54px) 50px no-repeat border-box !important;
+  border-image: var(--key-art) 0 54 fill / 0 27px / 0 stretch;
+  color: var(--ui-light);
+  font: 700 15px/1.15 var(--ev-font);
+  text-shadow: 0 1px 2px rgb(0 0 0 / .55);
+  text-wrap: balance;
+  word-break: keep-all;
+}
+[data-ui="new"] #btnAutoSpin { --key-art: var(--ui-button-auto-normal); --key-face: #e2005f; }
+[data-ui="new"] #btnAutoSpin:active { --key-art: var(--ui-button-auto-pressed); --key-face: #b8004d; }
+[data-ui="new"] #btnAutoSpin:disabled { --key-art: var(--ui-button-auto-disabled); --key-face: #321622; }
+[data-ui="new"] #btnQuick { --key-art: var(--ui-fast-off-normal); --key-face: #158874; text-shadow: 0 0 2px #03241e, 0 1px 3px #03241e, 0 0 4px #03241e; }
+[data-ui="new"] #btnQuick:active { --key-art: var(--ui-fast-off-pressed); --key-face: #107060; }
+[data-ui="new"] #btnQuick:disabled { --key-art: var(--ui-fast-off-disabled); --key-face: #37504a; }
+[data-ui="new"] #btnQuick[aria-pressed="true"] { --key-art: var(--ui-fast-on-normal); --key-face: #7fe6c4; color: #06231f; text-shadow: none; }
+[data-ui="new"] #btnQuick[aria-pressed="true"]:active { --key-art: var(--ui-fast-on-pressed); --key-face: #7cc5ad; }
+[data-ui="new"] #btnQuick[aria-pressed="true"]:disabled { --key-art: var(--ui-fast-on-disabled); --key-face: #77877f; }
+[data-ui="new"] #btnSkipSpin { --key-art: var(--ui-button-skip-normal); --key-face: #303032; }
+[data-ui="new"] #btnSkipSpin:active { --key-art: var(--ui-button-skip-pressed); --key-face: #252527; }
+[data-ui="new"] #btnSkipSpin:disabled { --key-art: var(--ui-button-skip-disabled); --key-face: #18181a; }
+[data-ui="new"] .ev-auto-controls .ev-btn:disabled { filter: none; color: var(--ui-off); }
+[data-ui="new"] #btnShop { --key-art: var(--ui-button-shop-normal); --key-face: #6d0a3a; width: 100%; }
+[data-ui="new"] #btnShop:active { --key-art: var(--ui-button-shop-pressed); --key-face: #5a0830; }
+
+/* ---------- 圖示鍵 ---------- */
+[data-ui="new"] body :is(#btnSound, #btnBackTop)::before { filter: none; }
+[data-ui="new"] body #btnBackTop::after { content: none; }
+[data-ui="new"] body #btnBackTop { --ev-control-art: var(--ui-icon-up-normal); }
+[data-ui="new"] body #btnBackTop:active { --ev-control-art: var(--ui-icon-up-pressed); }
+[data-ui="new"] body #btnSound { --ev-control-art: var(--ui-icon-sound-on-normal); }
+[data-ui="new"] body #btnSound:active { --ev-control-art: var(--ui-icon-sound-on-pressed); }
+[data-ui="new"] body #btnSound[aria-pressed="false"] { --ev-control-art: var(--ui-icon-sound-off-normal); }
+[data-ui="new"] body #btnSound[aria-pressed="false"]:active { --ev-control-art: var(--ui-icon-sound-off-pressed); }
+[data-ui="new"] body #btnSound::after { content: ''; display: block; position: absolute; inset: -6px; background: none; border: 0; }
+
+/* ---------- 結果票根 ---------- */
+[data-ui="new"] .ev-modal-box:not(.is-art-fallback) { background-image: var(--ui-ticket-win) !important; }
+[data-ui="new"] .ev-modal[data-grade="retry"] .ev-modal-box:not(.is-art-fallback) { background-image: var(--ui-ticket-retry) !important; }
+[data-ui="new"] .ev-modal[data-grade="grand"] .ev-modal-box:not(.is-art-fallback) { background-image: var(--ui-ticket-grand) !important; }
+[data-ui="new"] .ev-modal-box::before { padding-top: 127.59%; }
+[data-ui="new"] .ev-modal-title { top: 12.6%; left: 15%; right: 15%; height: 11.6%; font-size: 19px; }
+[data-ui="new"] .ev-modal-icon { top: 33%; width: 36%; }
+[data-ui="new"] .ev-modal-prize { top: 60%; left: 14%; right: 14%; height: 13%; display: grid; place-items: center; line-height: 1.2; }
+[data-ui="new"] .ev-modal-prize[hidden] { display: none; }
+[data-ui="new"] .ev-auto-results { inset: 30.5% 11% 27.5%; }
+/* 票根底部已經有按鈕槽，按鍵只放文字與按下的明暗 */
+[data-ui="new"] .ev-modal-box .ev-btn {
+  bottom: 5.8%;
+  width: 77%;
+  height: 13.6%;
+  padding: 0 24px;
+  background: none !important;
+  clip-path: polygon(6% 0, 94% 0, 100% 26%, 100% 74%, 94% 100%, 6% 100%, 0 74%, 0 26%);
+  color: var(--ui-ink);
+  font-size: 18px;
+  line-height: 1.2;
+}
+[data-ui="new"] .ev-modal-box .ev-btn:active { background: rgb(60 20 40 / .2) !important; }
+[data-ui="new"] .ev-modal-box .ev-btn:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px var(--ev-color-primary); }
+
+/* ---------- 規則與紀錄：上段、下段、缺口固定比例，中間直邊平鋪 ---------- */
+[data-ui="new"] .ev-info {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='64'%3E%3Cpath fill='%23093d2d' d='M0 0h44v64H0z'/%3E%3Cpath fill='%230d4c38' d='M22 0l22 32-22 32L0 32z'/%3E%3C/svg%3E") center top / 44px 64px !important;
+}
+[data-ui="new"] .ev-info-inner { gap: 60px; padding-top: 64px; }
+[data-ui="new"] .ev-card {
+  isolation: isolate;
+  min-height: calc(var(--ui-paper-w) * .56);
+  padding: 58px 40px 40px;
+  border: 0;
+  border-image: none;
+  background: var(--ui-rules-notch) center / 100% calc(var(--ui-paper-w) * .1257) no-repeat;
+  filter: drop-shadow(0 6px 10px rgb(4 30 26 / .4));
+}
+[data-ui="new"] .ev-card::before,
+[data-ui="new"] .ev-card::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  width: 100%;
+  height: calc(50% - var(--ui-paper-w) * .0628 + 1px);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+[data-ui="new"] .ev-card::before {
+  top: 0;
+  padding-top: calc(var(--ui-paper-w) * .1786 - 1px);
+  background: var(--ui-rules-cap-top) top / 100% calc(var(--ui-paper-w) * .1786) no-repeat border-box, var(--ui-rules-strip) top / 100% calc(var(--ui-paper-w) * .0371) repeat-y content-box;
+  background-repeat: no-repeat, no-repeat round;
+}
+[data-ui="new"] .ev-card::after {
+  bottom: 0;
+  padding-bottom: calc(var(--ui-paper-w) * .1314 - 1px);
+  background: var(--ui-rules-cap-bottom) bottom / 100% calc(var(--ui-paper-w) * .1314) no-repeat border-box, var(--ui-rules-strip) top / 100% calc(var(--ui-paper-w) * .0371) repeat-y content-box;
+  background-repeat: no-repeat, no-repeat round;
+}
+[data-ui="new"] .ev-card-title {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 244px;
+  min-width: 0;
+  height: 62px;
+  margin: 0;
+  padding: 10px 40px 2px;
+  transform: translateX(-50%);
+  background: var(--ui-section-heading) center / 100% 100% no-repeat;
+  font-size: 17px;
+  line-height: 1.15;
+}
+[data-ui="new"] .ev-info .ev-record-pagination button {
+  height: 48px;
+  background: var(--ui-button-secondary-normal) center / 100% 100% no-repeat;
+  color: var(--ui-light);
+}
+[data-ui="new"] .ev-info .ev-record-pagination button:active { background-image: var(--ui-button-secondary-pressed); }
+[data-ui="new"] .ev-info .ev-record-pagination button:disabled { opacity: 1; background-image: var(--ui-button-secondary-disabled); color: var(--ui-off); }
+
+[data-ui="new"] .ev-host { bottom: calc(100% - 46px); }
+
+/* ---------- 3D 守衛：站位與原角色圖相同，上方多留跳起的空間 ---------- */
+.ev-guard { position: absolute; z-index: 1; left: -4%; top: -20%; width: 120%; height: 120%; pointer-events: none; }
+/* 遊戲中心沒有商城鍵，站位往上提，腳不踩到舞台邊 */
+[data-ui="new"] .ev-console:has(#btnShop[style*="none"]) .ev-host { bottom: calc(100% - 20px); }
+.ev-host.has-guard::after { content: ''; position: absolute; z-index: 0; left: 20%; bottom: 1%; width: 60%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgb(4 20 17 / .55), transparent); }
+.ev-host.has-guard .ev-mascot { visibility: hidden; }

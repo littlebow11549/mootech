@@ -465,6 +465,7 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
  <path fill="#fff2ab" d="M17 5Q17 14 25 15Q17 16 17 25Q16 16 9 15Q16 14 17 5M76 41Q76 49 83 50Q76 51 76 59Q75 51 69 50Q75 49 76 41"/>
 </svg>
 </main>
+<script type="application/json" id="uiTable">{"css": "assets/css/ui-garden.css?v=ar087e", "images": {"book_top": "assets/images/ui/porters_surprise_IMG051_ui-book-top.webp?v=ar087e", "book_strip": "assets/images/ui/porters_surprise_IMG052_ui-book-strip.webp?v=ar087e", "book_bottom": "assets/images/ui/porters_surprise_IMG053_ui-book-bottom.webp?v=ar087e", "book_heading_plaque": "assets/images/ui/porters_surprise_IMG054_ui-book-heading-plaque.webp?v=ar087e", "book_empty_wreath": "assets/images/ui/porters_surprise_IMG055_ui-book-empty-wreath.webp?v=ar087e", "walk_instruction_sign": "assets/images/ui/porters_surprise_IMG056_ui-walk-instruction-sign.webp?v=ar087e", "walk_return_plaque": "assets/images/ui/porters_surprise_IMG057_ui-walk-return-plaque.webp?v=ar087e", "walk_paw_icon": "assets/images/ui/porters_surprise_IMG058_ui-walk-paw-icon.webp?v=ar087e", "treasure_direction_arrow": "assets/images/ui/porters_surprise_IMG059_ui-treasure-direction-arrow.webp?v=ar087e", "reward_reveal_ordinary": "assets/images/ui/porters_surprise_IMG060_ui-reward-reveal-ordinary.webp?v=ar087e", "reward_reveal_grand": "assets/images/ui/porters_surprise_IMG061_ui-reward-reveal-grand.webp?v=ar087e", "footer_rules_normal": "assets/images/ui/porters_surprise_IMG062_ui-footer-rules-normal.webp?v=ar087e", "footer_rules_pressed": "assets/images/ui/porters_surprise_IMG063_ui-footer-rules-pressed.webp?v=ar087e", "footer_tickets_normal": "assets/images/ui/porters_surprise_IMG064_ui-footer-tickets-normal.webp?v=ar087e", "footer_history_normal": "assets/images/ui/porters_surprise_IMG065_ui-footer-history-normal.webp?v=ar087e", "footer_history_pressed": "assets/images/ui/porters_surprise_IMG066_ui-footer-history-pressed.webp?v=ar087e", "icon_close_normal": "assets/images/ui/porters_surprise_IMG067_ui-icon-close-normal.webp?v=ar087e", "icon_close_pressed": "assets/images/ui/porters_surprise_IMG068_ui-icon-close-pressed.webp?v=ar087e"}}</script><script src="assets/js/ui.js?v=ar087e"></script>
 <!-- The MIT License
 
 Copyright © 2010-2024 three.js authors
@@ -949,7 +950,7 @@ function render(){
  $('#hint').textContent=mode==='result'?text[12]:mode==='single'?text[19]+' '+results()[selected]:pending?text[10]:selected<0?text[1]:text[11].replace('#',selected+1);
 
  $('#skip').hidden=!busy;$('footer').hidden=busy||loading;$('#one').hidden=$('#all').hidden=won;$('#again').hidden=!won;
- drawControls(won);$('#loading').hidden=!loading;
+ drawControls(won);showReward(won);$('#loading').hidden=!loading;
  $('#percent').hidden=$('progress').hidden=mode==='error';$('#retry').hidden=mode!=='error';
  $('#retry').textContent=loadCopy[lang][2];
  if(loading)$('#loading span').textContent=loadCopy[lang][Number(mode==='error')];
@@ -957,6 +958,11 @@ function render(){
   b.disabled=i>=bubbleCount();b.hidden=mode!=='idle'||b.disabled;b.setAttribute('aria-pressed',i===selected);
   b.setAttribute('aria-label',text[13]+' '+(i+1))
  });
+}
+// The plaque only names prizes that are already on screen. Open-all shows it for the grand prize alone.
+function showReward(shown){
+ const count=roundIds.filter(id=>id===3).length,id=count?3:roundIds[0];
+ window.PorterUI?.reward(shown&&(count||roundIds.length===1)?{id,count,grand:!!count,name:results()[id]}:null)
 }
 // Actual draws only. As before, the book lasts for the page session.
 function log(ids){
@@ -1143,7 +1149,8 @@ try{
  const [{scene,cameras:[A,B]},approved,tessera]=await Promise.all([
    unpack(files.garden).then(decodeGarden),
    unpack(files.dog).then(decodePorter),
-   new T.TextureLoader().loadAsync('assets/3d/porter/porters_surprise_3D005_tile.jpg')
+   new T.TextureLoader().loadAsync('assets/3d/porter/porters_surprise_3D005_tile.jpg'),
+   window.PorterUI?.ready
  ]);
 
 
@@ -3428,6 +3435,13 @@ function createJourney(){
   }
  });
  window.addEventListener('keyup',e=>keys.delete(e.key));
+ // Screen-space pointer to the one glint that is really unlocked and still some steps away.
+ function pointTrail(){
+  if(!window.PorterUI)return;
+  const spot=spots.find(s=>s.glint.visible),b=canvas.getBoundingClientRect(),o=game.getBoundingClientRect();
+  const at=(x,z)=>{point.set(x,.1,z).project(cam);return {x:b.left-o.left+b.width*(.5+.5*point.x),y:b.top-o.top+b.height*(.5-.5*point.y)}};
+  window.PorterUI.trail(at(api.x,api.z),spot&&Math.hypot(api.x-spot.x,api.z-spot.z)>.42?at(spot.x,spot.z):null)
+ }
  function step(dt){
   expressions.frame(dt);
   if(mode!=='idle')goal=0;
@@ -3442,6 +3456,7 @@ function createJourney(){
   syncSpots();
   const hint=prize?'':demo?(testBubble?'TEST · '+t[1]:t[13]):ready?t[1]+'\n'+t[6]+' '+ready:dug===DIG_LIMIT?t[2]:t[3];
   if($('#guide p').textContent!==hint)$('#guide p').textContent=hint;
+  $('#guide p').dataset.steer=msg[1].split('\n')[0];pointTrail();
   if(!prize&&info.textContent!==msg[2])info.textContent=msg[2];
   api.moving=false;
   if(prize){
@@ -3614,7 +3629,7 @@ function tick(now){
     glowBurst();
    }
    if(reduced.matches)finish(true);
-   else{playRange(last,timeline,singleSlot);if(timeline>=240)finish()}
+   else{playRange(last,timeline,singleSlot);if(last<BURST+18&&timeline>=BURST+18)showReward(true);if(timeline>=240)finish()}
   }else if(!reduced.matches){
    settle+=dt;
    timeline=mode==='idle'?1+16*Math.sin(settle*1.1):240+24*settle;

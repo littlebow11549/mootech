@@ -11,3 +11,4 @@
 - `christmas_star_SRC009_draw-anticipation`：前版睜眼、跺腳與合掌原畫及編排紀錄。
 - `christmas_star_SRC010_native-anticipation`：三段期待動作的完整人物逐格原畫、共用站姿定位與無損圖集匯出器。
 - `christmas_star_SRC011_rabbit-anticipation`：兔比式雙向光流開獎期待，六個完整關鍵姿勢、三段時間軸、遮擋定位與無損逐格指紋。
+- `christmas_star_SRC012_hq-atlases`：現役人物動作的高畫質圖集，網頁版由此縮至 600×750 一格再壓縮。
