@@ -80,3 +80,5 @@
 ### 沒用到的元件
 `modal_parchment`、`icon_close_*`、`icon_sound_*_disabled`、`icon_up_disabled`：目前沒有對應的視窗或狀態。規則區的綠絨底沒有交付圖，先用同色系漸層。
 
+### AR-066 opt-in host representative preview
+- `assets/3d/models/christmas_star_3D001_host-preview-v1.glb`: SHA-256 `11b08cfefb0137f10ddc549bd6d5d59db7df24911004110073ae273767814b41`, 1693268 bytes, verified original candidate artifact; idle and joy_big only. 2D fallback retained. Original source: art/ar066-rabbit-christmas@d716c7869acfcd4a6b4f0767bb793413212e1755. Not a complete animation package.

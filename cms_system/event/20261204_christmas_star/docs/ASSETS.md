@@ -130,8 +130,7 @@
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-
-此活動目前未使用此類素材；新主題有需要時新增正式槽位。
+| 3D001 | [christmas_star_3D001_host-preview-v1.glb](../assets/3d/models/christmas_star_3D001_host-preview-v1.glb) | AR-066 opt-in representative host GLB (idle / joy_big only) | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `host3d.model` |
 
 ## 程式生成的動態／3D 物件
 

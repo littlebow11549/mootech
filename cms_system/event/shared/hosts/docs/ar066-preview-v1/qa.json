@@ -1,0 +1,204 @@
+{
+  "cases": [
+    {
+      "event": "20261111_lucky_wheel",
+      "ok": true,
+      "phase": "active",
+      "loaded": true,
+      "url": "http://127.0.0.1:18766/event/20261111_lucky_wheel/index.html?host=3d&lang=en",
+      "idle": {
+        "active": true,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb?v=ar066preview1",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      },
+      "spinning": {
+        "active": false,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb?v=ar066preview1",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      },
+      "result": {
+        "active": true,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb?v=ar066preview1",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      },
+      "diff": true,
+      "loss": {
+        "active": false,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb?v=ar066preview1",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      },
+      "mockSpin": {
+        "state": {
+          "active": false,
+          "motion": "idle",
+          "clips": [
+            "idle",
+            "joy_big"
+          ],
+          "source": "assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb?v=ar066preview1",
+          "mouthTracks": [
+            4,
+            4
+          ]
+        },
+        "busy": "true"
+      },
+      "mockAfterSkip": {
+        "state": {
+          "active": true,
+          "motion": "joy_big",
+          "clips": [
+            "idle",
+            "joy_big"
+          ],
+          "source": "assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb?v=ar066preview1",
+          "mouthTracks": [
+            4,
+            4
+          ]
+        },
+        "busy": null
+      },
+      "default": {
+        "canvas": false,
+        "hasPreview": false
+      }
+    },
+    {
+      "event": "20261204_christmas_star",
+      "ok": true,
+      "phase": "active",
+      "loaded": true,
+      "url": "http://127.0.0.1:18766/event/20261204_christmas_star/index.html?host=3d&lang=en",
+      "idle": {
+        "active": true,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D001_host-preview-v1.glb?v=ar066preview1",
+        "mouthTracks": [
+          3,
+          3
+        ]
+      },
+      "spinning": {
+        "active": false,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D001_host-preview-v1.glb?v=ar066preview1",
+        "mouthTracks": [
+          3,
+          3
+        ]
+      },
+      "result": {
+        "active": true,
+        "motion": "joy_big",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D001_host-preview-v1.glb?v=ar066preview1",
+        "mouthTracks": [
+          3,
+          3
+        ]
+      },
+      "diff": true,
+      "loss": {
+        "active": false,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D001_host-preview-v1.glb?v=ar066preview1",
+        "mouthTracks": [
+          3,
+          3
+        ]
+      },
+      "mockSpin": {
+        "state": {
+          "active": false,
+          "motion": "idle",
+          "clips": [
+            "idle",
+            "joy_big"
+          ],
+          "source": "assets/3d/models/christmas_star_3D001_host-preview-v1.glb?v=ar066preview1",
+          "mouthTracks": [
+            3,
+            3
+          ]
+        },
+        "busy": "true"
+      },
+      "mockAfterSkip": {
+        "state": {
+          "active": true,
+          "motion": "joy_big",
+          "clips": [
+            "idle",
+            "joy_big"
+          ],
+          "source": "assets/3d/models/christmas_star_3D001_host-preview-v1.glb?v=ar066preview1",
+          "mouthTracks": [
+            3,
+            3
+          ]
+        },
+        "busy": null
+      },
+      "default": {
+        "canvas": false,
+        "hasPreview": false
+      }
+    }
+  ],
+  "errors": [],
+  "failed": [
+    {
+      "url": "http://127.0.0.1:18766/favicon.ico",
+      "status": 404
+    }
+  ],
+  "console": []
+}
