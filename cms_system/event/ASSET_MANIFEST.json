@@ -3720,7 +3720,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品底座，普通（AR-089 預覽）",
+      "purpose": "獎品底座，普通（AR-089）",
       "slots": [
         "ui.images.plinth_common"
       ]
@@ -3737,7 +3737,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品底座，稀有（AR-089 預覽）",
+      "purpose": "獎品底座，稀有（AR-089）",
       "slots": [
         "ui.images.plinth_rare"
       ]
@@ -3754,7 +3754,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品底座，史詩（AR-089 預覽）",
+      "purpose": "獎品底座，史詩（AR-089）",
       "slots": [
         "ui.images.plinth_epic"
       ]
@@ -3771,7 +3771,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品底座，最高級（AR-089 預覽）",
+      "purpose": "獎品底座，最高級（AR-089）",
       "slots": [
         "ui.images.plinth_legendary"
       ]
@@ -3788,7 +3788,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品底座，再來一次（AR-089 預覽）",
+      "purpose": "獎品底座，再來一次（AR-089）",
       "slots": [
         "ui.images.plinth_empty"
       ]
@@ -3805,7 +3805,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品名牌，普通（AR-089 預覽）",
+      "purpose": "獎品名牌，普通（AR-089）",
       "slots": [
         "ui.images.caption_common"
       ]
@@ -3822,7 +3822,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品名牌，稀有（AR-089 預覽）",
+      "purpose": "獎品名牌，稀有（AR-089）",
       "slots": [
         "ui.images.caption_rare"
       ]
@@ -3839,7 +3839,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品名牌，史詩（AR-089 預覽）",
+      "purpose": "獎品名牌，史詩（AR-089）",
       "slots": [
         "ui.images.caption_epic"
       ]
@@ -3856,7 +3856,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品名牌，最高級（AR-089 預覽）",
+      "purpose": "獎品名牌，最高級（AR-089）",
       "slots": [
         "ui.images.caption_legendary"
       ]
@@ -3873,7 +3873,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品名牌，再來一次（AR-089 預覽）",
+      "purpose": "獎品名牌，再來一次（AR-089）",
       "slots": [
         "ui.images.caption_empty"
       ]
@@ -3890,7 +3890,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品燈光，普通（AR-089 預覽）",
+      "purpose": "獎品燈光，普通（AR-089）",
       "slots": [
         "ui.images.light_common"
       ]
@@ -3907,7 +3907,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品燈光，稀有（AR-089 預覽）",
+      "purpose": "獎品燈光，稀有（AR-089）",
       "slots": [
         "ui.images.light_rare"
       ]
@@ -3924,7 +3924,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品燈光，史詩（AR-089 預覽）",
+      "purpose": "獎品燈光，史詩（AR-089）",
       "slots": [
         "ui.images.light_epic"
       ]
@@ -3941,7 +3941,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品燈光，最高級（AR-089 預覽）",
+      "purpose": "獎品燈光，最高級（AR-089）",
       "slots": [
         "ui.images.light_legendary"
       ]
@@ -3958,7 +3958,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "寶庫格（AR-089 預覽）",
+      "purpose": "寶庫格（AR-089）",
       "slots": [
         "ui.images.vault_alcove"
       ]
@@ -3975,7 +3975,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "寶庫封閉拱門，純裝飾（AR-089 預覽）",
+      "purpose": "寶庫封閉拱門，純裝飾（AR-089）",
       "slots": [
         "ui.images.vault_alcove_closed"
       ]
@@ -3992,7 +3992,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "寶庫門楣（AR-089 預覽）",
+      "purpose": "寶庫門楣（AR-089）",
       "slots": [
         "ui.images.vault_header"
       ]
@@ -4009,7 +4009,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "寶庫地面（AR-089 預覽）",
+      "purpose": "寶庫地面（AR-089）",
       "slots": [
         "ui.images.vault_floor"
       ]
@@ -4026,7 +4026,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "提示牌（AR-089 預覽）",
+      "purpose": "提示牌（AR-089）",
       "slots": [
         "ui.images.hint_plaque"
       ]
@@ -4043,7 +4043,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "規則面板（AR-089 預覽）",
+      "purpose": "規則面板（AR-089）",
       "slots": [
         "ui.images.rules_panel"
       ]
@@ -4060,7 +4060,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "紀錄面板（AR-089 預覽）",
+      "purpose": "紀錄面板（AR-089）",
       "slots": [
         "ui.images.history_panel"
       ]
@@ -4077,7 +4077,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "規則編號底（AR-089 預覽）",
+      "purpose": "規則編號底（AR-089）",
       "slots": [
         "ui.images.rule_number_chip"
       ]
@@ -4094,7 +4094,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "主鍵，一般（AR-089 預覽）",
+      "purpose": "主鍵，一般（AR-089）",
       "slots": [
         "ui.images.button_primary_normal"
       ]
@@ -4111,7 +4111,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "主鍵，按下（AR-089 預覽）",
+      "purpose": "主鍵，按下（AR-089）",
       "slots": [
         "ui.images.button_primary_pressed"
       ]
@@ -4128,7 +4128,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "主鍵，停用（AR-089 預覽）",
+      "purpose": "主鍵，停用（AR-089）",
       "slots": [
         "ui.images.button_primary_disabled"
       ]
@@ -4145,7 +4145,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "次要鍵，一般（AR-089 預覽）",
+      "purpose": "次要鍵，一般（AR-089）",
       "slots": [
         "ui.images.button_secondary_normal"
       ]
@@ -4162,7 +4162,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "次要鍵，按下（AR-089 預覽）",
+      "purpose": "次要鍵，按下（AR-089）",
       "slots": [
         "ui.images.button_secondary_pressed"
       ]
@@ -4179,7 +4179,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "左箭頭，一般（AR-089 預覽）",
+      "purpose": "左箭頭，一般（AR-089）",
       "slots": [
         "ui.images.icon_left_normal"
       ]
@@ -4196,7 +4196,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "左箭頭，按下（AR-089 預覽）",
+      "purpose": "左箭頭，按下（AR-089）",
       "slots": [
         "ui.images.icon_left_pressed"
       ]
@@ -4213,7 +4213,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "右箭頭，一般（AR-089 預覽）",
+      "purpose": "右箭頭，一般（AR-089）",
       "slots": [
         "ui.images.icon_right_normal"
       ]
@@ -4230,7 +4230,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "右箭頭，按下（AR-089 預覽）",
+      "purpose": "右箭頭，按下（AR-089）",
       "slots": [
         "ui.images.icon_right_pressed"
       ]
@@ -4247,7 +4247,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "回頂端，一般（AR-089 預覽）",
+      "purpose": "回頂端，一般（AR-089）",
       "slots": [
         "ui.images.icon_up_normal"
       ]
@@ -4264,7 +4264,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "回頂端，按下（AR-089 預覽）",
+      "purpose": "回頂端，按下（AR-089）",
       "slots": [
         "ui.images.icon_up_pressed"
       ]
@@ -13612,6 +13612,30 @@
       "sha256": "6957cdd0df3842193142e582fdcc0aca8dea9cc85c240e2f47d369a2530b2b80",
       "slots": [
         "party.dancers.far.lady"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "3D001",
+      "category": "3d",
+      "path": "assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb",
+      "bytes": 3328216,
+      "sha256": "4fc20efe220e7898ac5e226a3cf39dbebc23acfbc25bdb7551c522a0f4ff0331",
+      "purpose": "AR-066 opt-in representative host GLB (idle / joy_big only)",
+      "slots": [
+        "host3d.model"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "3D001",
+      "category": "3d",
+      "path": "assets/3d/models/christmas_star_3D001_host-preview-v1.glb",
+      "bytes": 1693268,
+      "sha256": "11b08cfefb0137f10ddc549bd6d5d59db7df24911004110073ae273767814b41",
+      "purpose": "AR-066 opt-in representative host GLB (idle / joy_big only)",
+      "slots": [
+        "host3d.model"
       ]
     }
   ],

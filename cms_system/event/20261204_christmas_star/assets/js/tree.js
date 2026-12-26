@@ -351,7 +351,8 @@
     return window.ChristmasActor.keep(clips);
   }
 
-  function setMascot(state) {
+  function setMascot(state, outcome) {
+    if (new URLSearchParams(location.search).get("host") === "3d") window.dispatchEvent(new CustomEvent("ar066-host-state", { detail: { state: state, win: !!outcome && !outcome.isLose } }));
     var generation = ++performanceGeneration;
     mascotState = state;
     renderAssetLabels();
@@ -482,7 +483,7 @@
       finishChase(idx);
       var prize = prizes[idx];
       if (!autoFast) setStage('result');
-      setMascot('result');
+      setMascot('result', prize);
       if (charge) { charge.stop(); window.EventGlow.hit(giftEl(idx) ? bigger(giftEl(idx)) : disc, glowTier(prize), { home: treeTop() }); }
       if (!autoFast) Sound.finale(prize.isLose);
       if (prize.isLose) player.chances += 1;
