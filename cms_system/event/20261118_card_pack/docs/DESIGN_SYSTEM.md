@@ -55,6 +55,20 @@ CMS en/ko/th；zh 僅內部、預設/缺譯 en。遊戲中心版的入口三語 
 - [專案美術與品質鐵則](../../../CLAUDE.md) · [換主題規格](../../../docs/EVENT_THEME_RESKIN.md) · [素材規格](../../../docs/ASSET_STANDARD.md) · [最新根交接](../../../HANDOFF.md)
 - 技能庫：已查 [event-workflow](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/event-workflow/SKILL.md)、[game-ui-art](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/ui-craft/references/game-ui-art.md)、[mobile-viewport](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/ui-craft/references/mobile-viewport.md)；本輪用於盤點與未來驗收規格，不做新設計/新色票。
 
+## 8. 星界 GUI 元件（預覽 `?ui=new`，2026-12-26）
+
+AR-084 的 48 張元件接入其中 33 張，正式網址外觀未變，等使用者確認後才換。原稿在 `art/gui-2026`（`94835634`）。
+
+- `config.ui` 列圖片與 `assets/css/ui-astral.css`；`assets/js/ui.js` 套用，圖片一併交給進站載入畫面，任一張載不到就整組退回原外觀。樣式都限定 `[data-ui="new"]`，不改 `shared/unbox-3d`。
+- 主鍵 332px 寬、次鍵 272px 寬，都照原圖比例整張縮放，不切九宮格；規則冊框用九宮格 45px。文字、數字、星數由程式排。
+- 多包結果：第一個最高稀有度的卡放大（124px），其餘 94px 三欄、保持開出順序；再試一次的卡排在普通獎之後。只加顯示用的 class，不動結果資料。
+- 隱藏珍藏版卡沿用原卡面。語言切換、日期列、中獎跑馬燈依認可稿不顯示；高度 700px 以下日期列不佔位。
+- 沒用到的 15 張：四階透明框、獨立牌面（已用合成正面）、左右合成飾邊、`modal_panel`、關閉鍵三態、音效／箭頭／回頂部的停用態。
+
+## 設計調用紀錄（AR-084 接入）
+
+參照 `AR084_COMPONENTS_README_v1.md`、`AR084_TEN_REVEAL_LAYOUT_v1.json`、三張認可稿、聖誕星願第 9 節的整組退回做法。
+
 ### 貼到新對話
 
 > 接手 宇宙卡包（魔幻卡包）｜Cosmic Magic Card Pack，先更新 CMS 最新分支，讀 AGENTS.md、CLAUDE.md、HANDOFF.md、event/DESIGN_SYSTEMS.md、此文件及其來源（若新版本有變先核對差異）。依共用技能庫選技能。保留已定案造型與資料/玩法邊界；先按任務做實際代表狀態的前後對比，分開記錄功能模擬、真機視覺驗收、使用者認可與發布。不自行扣點、不把候選改正式版。

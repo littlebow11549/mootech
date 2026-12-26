@@ -8,9 +8,9 @@
 - `IMG037` — `christmas_star_IMG037_mall-value.webp`：商城超值主題宣傳圖；768×512。
 - `IMG038` — `christmas_star_IMG038_mall-vip.webp`：商城 VIP 主題宣傳圖；768×512。
 - `IMG019` — `christmas_star_IMG019_poster.webp`：全動作共用角色基準幀；600×750。
-- `IMG045` — `christmas_star_IMG045_idle-1-atlas.webp`：idle-1 第一版平滑微動圖集，第1/3段；2400×3000。
-- `IMG046` — `christmas_star_IMG046_idle-2-atlas.webp`：idle-2 第一版平滑微動圖集，第1/3段；2400×3000。
-- `IMG047` — `christmas_star_IMG047_idle-3-atlas.webp`：idle-3 第一版平滑微動圖集，第1/3段；2400×3000。
+- `IMG045` — `christmas_star_IMG045_idle-1-atlas.webp`：idle-1 第一版平滑微動圖集，第1/2段；2400×3000。
+- `IMG046` — `christmas_star_IMG046_idle-2-atlas.webp`：idle-2 第一版平滑微動圖集，第1/2段；2400×3000。
+- `IMG047` — `christmas_star_IMG047_idle-3-atlas.webp`：idle-3 第一版平滑微動圖集，第1/2段；2400×3000。
 - `IMG048` — `christmas_star_IMG048_anticipation-atlas.webp`：anticipation 第一版平滑微動圖集，第1/3段；2400×3000。
 - `IMG049` — `christmas_star_IMG049_win-1-atlas.webp`：win-1 第一版平滑微動圖集，第1/3段；2400×3000。
 - `IMG050` — `christmas_star_IMG050_win-2-atlas.webp`：win-2 第一版平滑微動圖集，第1/3段；2400×3000。
@@ -30,12 +30,9 @@
 - `IMG053` — `christmas_star_IMG053_sound-on.webp`：紅絲絨金框音效開啟；128×128。
 - `IMG054` — `christmas_star_IMG054_sound-off.webp`：紅絲絨金框音效關閉；128×128。
 - `IMG055` — `christmas_star_IMG055_arrow-frame.webp`：紅絲絨金框左右切換底圖；128×128。
-- `IMG056` — `christmas_star_IMG056_idle-1-atlas-2.webp`：idle-1 第一版平滑微動圖集，第2/3段；2400×3000。
-- `IMG063` — `christmas_star_IMG063_idle-1-atlas-3.webp`：idle-1 第一版平滑微動圖集，第3/3段；2400×3000。
-- `IMG057` — `christmas_star_IMG057_idle-2-atlas-2.webp`：idle-2 第一版平滑微動圖集，第2/3段；2400×3000。
-- `IMG064` — `christmas_star_IMG064_idle-2-atlas-3.webp`：idle-2 第一版平滑微動圖集，第3/3段；2400×3000。
-- `IMG058` — `christmas_star_IMG058_idle-3-atlas-2.webp`：idle-3 第一版平滑微動圖集，第2/3段；2400×3000。
-- `IMG065` — `christmas_star_IMG065_idle-3-atlas-3.webp`：idle-3 第一版平滑微動圖集，第3/3段；2400×3000。
+- `IMG056` — `christmas_star_IMG056_idle-1-atlas-2.webp`：idle-1 第一版平滑微動圖集，第2/2段；2400×1500。
+- `IMG057` — `christmas_star_IMG057_idle-2-atlas-2.webp`：idle-2 第一版平滑微動圖集，第2/2段；2400×1500。
+- `IMG058` — `christmas_star_IMG058_idle-3-atlas-2.webp`：idle-3 第一版平滑微動圖集，第2/2段；2400×1500。
 - `IMG059` — `christmas_star_IMG059_anticipation-atlas-2.webp`：anticipation 第一版平滑微動圖集，第2/3段；2400×3000。
 - `IMG066` — `christmas_star_IMG066_anticipation-atlas-3.webp`：anticipation 第一版平滑微動圖集，第3/3段；2400×3000。
 - `IMG060` — `christmas_star_IMG060_win-1-atlas-2.webp`：win-1 第一版平滑微動圖集，第2/3段；2400×3000。
@@ -55,7 +52,48 @@
 - `IMG079` — `christmas_star_IMG079_win-yes.webp`：揭曉時側踏握拳收肘，朝觀眾微笑歡呼；2400×3000。
 - `IMG080` — `christmas_star_IMG080_anticipation-stamp-1.webp`：原地交替跺腳，第 0–15 格；3072×3840。
 - `IMG081` — `christmas_star_IMG081_anticipation-stamp-2.webp`：原地交替跺腳，第 16–23 格；3072×1920。
-- `IMG082` — `christmas_star_IMG082_anticipation-wish-1.webp`：正面合掌期待，第 0–15 格；3072×3840。
-- `IMG083` — `christmas_star_IMG083_anticipation-wish-2.webp`：正面合掌期待，第 16–21 格；3072×1920。
-- `IMG084` — `christmas_star_IMG084_anticipation-eyes-1.webp`：抬眼、胸前握拳等待揭曉，第 0–15 格；3072×3840。
-- `IMG085` — `christmas_star_IMG085_anticipation-eyes-2.webp`：抬眼、胸前握拳等待揭曉，第 16–23 格；3072×1920。
+- `IMG082` — `christmas_star_IMG082_anticipation-wish-1.webp`：正面合掌期待，第 0–15 格；2400×3000。
+- `IMG083` — `christmas_star_IMG083_anticipation-wish-2.webp`：正面合掌期待，第 16–21 格；2400×1500。
+- `IMG084` — `christmas_star_IMG084_anticipation-eyes-1.webp`：抬眼、胸前握拳等待揭曉，第 0–15 格；2400×3000。
+- `IMG085` — `christmas_star_IMG085_anticipation-eyes-2.webp`：抬眼、胸前握拳等待揭曉，第 16–23 格；2400×1500。
+- `IMG086` — `christmas_star_IMG086_ui-button-draw-normal.webp`：抽獎主鍵，一般（AR-083）；700×140。
+- `IMG087` — `christmas_star_IMG087_ui-button-draw-pressed.webp`：抽獎主鍵，按下（AR-083）；700×140。
+- `IMG088` — `christmas_star_IMG088_ui-button-draw-disabled.webp`：抽獎主鍵，停用（AR-083）；700×140。
+- `IMG089` — `christmas_star_IMG089_ui-button-secondary-normal.webp`：自動抽／商城次鍵，一般（AR-083）；300×92。
+- `IMG090` — `christmas_star_IMG090_ui-button-secondary-pressed.webp`：自動抽／商城次鍵，按下（AR-083）；300×92。
+- `IMG091` — `christmas_star_IMG091_ui-button-secondary-disabled.webp`：自動抽／商城次鍵，停用（AR-083）；300×92。
+- `IMG092` — `christmas_star_IMG092_ui-button-skip-normal.webp`：略過次鍵，一般（AR-083）；300×92。
+- `IMG093` — `christmas_star_IMG093_ui-button-skip-pressed.webp`：略過次鍵，按下（AR-083）；300×92。
+- `IMG094` — `christmas_star_IMG094_ui-button-skip-disabled.webp`：略過次鍵，停用（AR-083）；300×92。
+- `IMG095` — `christmas_star_IMG095_ui-button-collect-normal.webp`：領獎鍵，一般（AR-083）；444×96。
+- `IMG096` — `christmas_star_IMG096_ui-button-collect-pressed.webp`：領獎鍵，按下（AR-083）；444×96。
+- `IMG097` — `christmas_star_IMG097_ui-button-collect-disabled.webp`：領獎鍵，停用（AR-083）；444×96。
+- `IMG098` — `christmas_star_IMG098_ui-hanging-reward-ordinary.webp`：普通獎垂降吊牌（AR-083）；516×680。
+- `IMG099` — `christmas_star_IMG099_ui-hanging-reward-grand.webp`：大獎垂降吊牌（AR-083）；516×680。
+- `IMG100` — `christmas_star_IMG100_ui-hanging-rope.webp`：吊牌單條繩索，可直向平鋪（AR-083）；25×345。
+- `IMG101` — `christmas_star_IMG101_ui-gift-number-medallion.webp`：樹上禮物號碼牌（AR-083）；172×172。
+- `IMG102` — `christmas_star_IMG102_ui-draws-left-plate.webp`：剩餘次數牌（AR-083）；680×124。
+- `IMG103` — `christmas_star_IMG103_ui-section-heading-ribbon.webp`：規則／紀錄標題緞帶（AR-083）；500×92。
+- `IMG104` — `christmas_star_IMG104_ui-rules-records-parchment.webp`：規則／紀錄紙卷框（AR-083）；680×430。
+- `IMG105` — `christmas_star_IMG105_ui-tab-selected.webp`：紀錄翻頁鍵，一般（AR-083）；300×76。
+- `IMG106` — `christmas_star_IMG106_ui-tab-unselected.webp`：紀錄翻頁鍵，按下（AR-083）；300×76。
+- `IMG107` — `christmas_star_IMG107_ui-tab-disabled.webp`：紀錄翻頁鍵，停用（AR-083）；300×76。
+- `IMG108` — `christmas_star_IMG108_ui-prize-cash.webp`：獎品圖示：現金（AR-083）；172×172。
+- `IMG109` — `christmas_star_IMG109_ui-prize-free-spin.webp`：獎品圖示：免費旋轉（AR-083）；172×172。
+- `IMG110` — `christmas_star_IMG110_ui-prize-deposit-bonus.webp`：獎品圖示：儲值加碼（AR-083）；172×172。
+- `IMG111` — `christmas_star_IMG111_ui-prize-points.webp`：獎品圖示：積分（AR-083）；172×172。
+- `IMG112` — `christmas_star_IMG112_ui-prize-coins.webp`：獎品圖示：金幣（AR-083）；172×172。
+- `IMG113` — `christmas_star_IMG113_ui-prize-mystery-gift.webp`：獎品圖示：神祕禮物（AR-083）；172×172。
+- `IMG114` — `christmas_star_IMG114_ui-prize-retry.webp`：獎品圖示：再試一次（AR-083）；172×172。
+- `IMG115` — `christmas_star_IMG115_ui-icon-sound-on-normal.webp`：音效開，一般（AR-083）；172×172。
+- `IMG116` — `christmas_star_IMG116_ui-icon-sound-on-pressed.webp`：音效開，按下（AR-083）；172×172。
+- `IMG117` — `christmas_star_IMG117_ui-icon-sound-off-normal.webp`：音效關，一般（AR-083）；172×172。
+- `IMG118` — `christmas_star_IMG118_ui-icon-sound-off-pressed.webp`：音效關，按下（AR-083）；172×172。
+- `IMG119` — `christmas_star_IMG119_ui-icon-up-normal.webp`：回頂部，一般（AR-083）；172×172。
+- `IMG120` — `christmas_star_IMG120_ui-icon-up-pressed.webp`：回頂部，按下（AR-083）；172×172。
+- `IMG121` — `christmas_star_IMG121_ui-icon-previous-normal.webp`：上一個結果，一般（AR-083）；172×172。
+- `IMG122` — `christmas_star_IMG122_ui-icon-previous-pressed.webp`：上一個結果，按下（AR-083）；172×172。
+- `IMG123` — `christmas_star_IMG123_ui-icon-previous-disabled.webp`：上一個結果，停用（AR-083）；172×172。
+- `IMG124` — `christmas_star_IMG124_ui-icon-next-normal.webp`：下一個結果，一般（AR-083）；172×172。
+- `IMG125` — `christmas_star_IMG125_ui-icon-next-pressed.webp`：下一個結果，按下（AR-083）；172×172。
+- `IMG126` — `christmas_star_IMG126_ui-icon-next-disabled.webp`：下一個結果，停用（AR-083）；172×172。
