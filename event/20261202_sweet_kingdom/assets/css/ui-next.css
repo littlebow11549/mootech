@@ -1,0 +1,6 @@
+/* 甜點王國小按鍵補狀態（AR-090，網址 ?ui=next 預覽）：左右箭頭、聲音與回頂端的按下圖；位置與大小沿用共用設定。 */
+html[data-ui-next] body[data-event-controls="candy"] #btnPrev:active { --ev-control-art: var(--ui-arrow-left-pressed); }
+html[data-ui-next] body[data-event-controls="candy"] #btnNext:active { --ev-control-art: var(--ui-arrow-right-pressed); }
+html[data-ui-next] body[data-event-controls="candy"] :is(#btnSound[aria-pressed], #btnShare, #btnBackTop):active { --ev-control-art: var(--ui-utility-pressed); }
+/* 紀錄的稀有度標籤：最長的 LEGENDARY 不斷字。 */
+html[data-ui-next] .ev-record-list .ev-record .ev-rarity-tag { max-width: 8em; overflow-wrap: normal; }

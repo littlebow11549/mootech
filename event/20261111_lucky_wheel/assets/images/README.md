@@ -66,3 +66,7 @@
 - `IMG063` — `lucky_wheel_IMG063_ui-icon-thanks.webp`：獎項圖示，再轉一次（AR-085）；192×192。
 - `IMG064` — `lucky_wheel_IMG064_ui-primary-pressed.webp`：結果主鍵，按下（AR-085）；560×150。
 - `IMG065` — `lucky_wheel_IMG065_ui-shop-pressed.webp`：商城鍵，按下（AR-085）；718×108。
+- `IMG066` — `lucky_wheel_IMG066_next-close-normal.webp`：關閉鍵，一般（AR-085 補狀態）；88×88。
+- `IMG067` — `lucky_wheel_IMG067_next-close-pressed.webp`：關閉鍵，按下（AR-085 補狀態）；88×88。
+- `IMG068` — `lucky_wheel_IMG068_next-secondary-normal.webp`：次要鍵，一般（AR-085 補狀態）；560×150。
+- `IMG069` — `lucky_wheel_IMG069_next-secondary-pressed.webp`：次要鍵，按下（AR-085 補狀態）；560×150。
