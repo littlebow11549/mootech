@@ -60,3 +60,23 @@
 ### 貼到新對話
 
 > 接手 聖誕星願｜Christmas Star，先更新 CMS 最新分支，讀 AGENTS.md、CLAUDE.md、HANDOFF.md、event/DESIGN_SYSTEMS.md、此文件及其來源（若新版本有變先核對差異）。依共用技能庫選技能。保留已定案造型與資料/玩法邊界；先按任務做實際代表狀態的前後對比，分開記錄功能模擬、真機視覺驗收、使用者認可與發布。不自行扣點、不把候選改正式版。
+
+## 9. AR-083 GUI 元件接入（預覽 `?ui=new`，2026-12-26）
+
+元件原稿、尺寸與九切在 `art/gui-2026` 分支 `assets/source/gui_v2/`；正式網址外觀未變，等使用者確認後才換。
+
+### 設計調用紀錄
+查 skill-library `projects/cms_system.md`：event-workflow、ui-craft `game-ui-art`、`mobile-viewport`、`i18n-layout`。簽名形是絲絨吊牌與蝴蝶結，材質為紅絨、金線、奶油紙，左上暖光；顏色沿用本活動 token。
+
+### 結構
+- `config.uiPreview`：樣式、41 張執行圖（IMG086–126）、獎品圖示對照。`skin.js` 以 `--ui-<name>` 提供圖片並標 `data-ui="new"`；任一張載不到就整組退回原外觀。
+- `assets/css/ui-velvet.css`：全部只在 `[data-ui="new"]` 生效。樹、女孩、12 個掛點、字標、獎池、機率、扣次未動。
+- 按鈕用 `border-image`，兩端寬度與高度用整數 px；圖下墊同色底，非整數螢幕倍率才不會從接縫透出舞台。
+- 主鍵高 80／72／66／60px（依寬度），次鍵 48px，領獎鍵 42／36px 但觸控範圍 ≥46px，圓形圖示 36px、觸控 44px。
+- 文字留在兩側葉紋之間；放不下就折兩行，≤379px 與韓文的商城鍵收掉圖示。
+- 吊牌最寬 204px，只在舞台左側；標題從蝴蝶結下方開始。批次結果的左右鍵在獎品圖兩側、頁數在圖下。大獎吊牌：獎項 `tier` ≥3，沒有 tier 時看原本的開獎等級。
+- 語系列、日期列、跑馬燈依 AR-091 不顯示；日期列保留高度，樹的位置不變。
+
+### 沒用到的元件
+`modal_parchment`、`icon_close_*`、`icon_sound_*_disabled`、`icon_up_disabled`：目前沒有對應的視窗或狀態。規則區的綠絨底沒有交付圖，先用同色系漸層。
+

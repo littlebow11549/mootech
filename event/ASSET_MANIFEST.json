@@ -5764,6 +5764,703 @@
       ]
     },
     {
+      "event": "20261204_christmas_star",
+      "id": "IMG086",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG086_ui-button-draw-normal.webp",
+      "bytes": 33624,
+      "sha256": "6df5fba57af43b5f3639c996e689c1d373b279e860475b4b528d87e12c99ab3d",
+      "width": 700,
+      "height": 140,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "抽獎主鍵，一般（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.button_draw_normal"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG087",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG087_ui-button-draw-pressed.webp",
+      "bytes": 29650,
+      "sha256": "5c3cce9ac7d77dd0a62ef3da9a9417730529da6f7416f06772d10df5ed25042d",
+      "width": 700,
+      "height": 140,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "抽獎主鍵，按下（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.button_draw_pressed"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG088",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG088_ui-button-draw-disabled.webp",
+      "bytes": 20610,
+      "sha256": "611903f3043d90bfa1095357485b0037920648fdd94b44251b28b39c5bc4c364",
+      "width": 700,
+      "height": 140,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "抽獎主鍵，停用（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.button_draw_disabled"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG089",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG089_ui-button-secondary-normal.webp",
+      "bytes": 10764,
+      "sha256": "5da3c6ce0dfe54b3a067689b1f6d046e777d0359d75d0df5621e923b60a04e89",
+      "width": 300,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "自動抽／商城次鍵，一般（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.button_secondary_normal"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG090",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG090_ui-button-secondary-pressed.webp",
+      "bytes": 9686,
+      "sha256": "101035d77bd0a18df6320e08952b68c1c44571f1c6382a1b2bd50ae33282a068",
+      "width": 300,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "自動抽／商城次鍵，按下（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.button_secondary_pressed"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG091",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG091_ui-button-secondary-disabled.webp",
+      "bytes": 7604,
+      "sha256": "deef0ea2270a112d7b4b0dde5a26553a8d443c35a7b7a76f79918e9f38c74fd6",
+      "width": 300,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "自動抽／商城次鍵，停用（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.button_secondary_disabled"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG092",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG092_ui-button-skip-normal.webp",
+      "bytes": 8910,
+      "sha256": "e47291065099b17c1e030f631d680cf31fbb60fd2fcb3b3630fec9d6f1822955",
+      "width": 300,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "略過次鍵，一般（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.button_skip_normal"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG093",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG093_ui-button-skip-pressed.webp",
+      "bytes": 7714,
+      "sha256": "7151144c9e1f92d9abdfb803b0e0fa907082fb3afb387144270964bf2ca756e6",
+      "width": 300,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "略過次鍵，按下（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.button_skip_pressed"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG094",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG094_ui-button-skip-disabled.webp",
+      "bytes": 5646,
+      "sha256": "a8720d3f852981f28b7ea02bc96e1c50804bf2e0206e78b9c8e3945b9e1b5c56",
+      "width": 300,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "略過次鍵，停用（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.button_skip_disabled"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG095",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG095_ui-button-collect-normal.webp",
+      "bytes": 11062,
+      "sha256": "d62011051d6634453011e477e7d200396cb80c40752a109da45887d0b65f2168",
+      "width": 444,
+      "height": 96,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "領獎鍵，一般（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.button_collect_normal"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG096",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG096_ui-button-collect-pressed.webp",
+      "bytes": 9618,
+      "sha256": "94d3bbe6e07a06d5a77a5f224d905aacdff2e0b0756d4169d1f5d7305d33b464",
+      "width": 444,
+      "height": 96,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "領獎鍵，按下（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.button_collect_pressed"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG097",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG097_ui-button-collect-disabled.webp",
+      "bytes": 6818,
+      "sha256": "33067fd602eea61d74b735de56a8a505bf891dda2e03296604f4ce7da2ba0354",
+      "width": 444,
+      "height": 96,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "領獎鍵，停用（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.button_collect_disabled"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG098",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG098_ui-hanging-reward-ordinary.webp",
+      "bytes": 56136,
+      "sha256": "acc1c1a77ccf56ef01264c541ba099060b01056e9b85ed2897eb1562f700fdfd",
+      "width": 516,
+      "height": 680,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "普通獎垂降吊牌（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.hanging_reward_ordinary"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG099",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG099_ui-hanging-reward-grand.webp",
+      "bytes": 60376,
+      "sha256": "a90d1066676661d1dbcfc969826644e96197447bebefaab410169c47db36e344",
+      "width": 516,
+      "height": 680,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "大獎垂降吊牌（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.hanging_reward_grand"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG100",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG100_ui-hanging-rope.webp",
+      "bytes": 8710,
+      "sha256": "4147c08c293fbafd1d2234cbb0df589a75ff6537a5b3c1b26f1daebcdf9fcea2",
+      "width": 25,
+      "height": 345,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "吊牌單條繩索，可直向平鋪（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.hanging_rope"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG101",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG101_ui-gift-number-medallion.webp",
+      "bytes": 10006,
+      "sha256": "af01b0b644e1ea9157d1c2501164a5de014b57bf213042bdeffe530085f54577",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "樹上禮物號碼牌（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.gift_number_medallion"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG102",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG102_ui-draws-left-plate.webp",
+      "bytes": 29796,
+      "sha256": "5e034c870b3a3d9a33766e41b0ef2374ba465adb4c7157abeea9820a94dbdb33",
+      "width": 680,
+      "height": 124,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "剩餘次數牌（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.draws_left_plate"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG103",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG103_ui-section-heading-ribbon.webp",
+      "bytes": 20356,
+      "sha256": "3b3a5fcc16d70c2ec8eadcd7c63f6257d766056241a6196f1747b9f57582bbcb",
+      "width": 500,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "規則／紀錄標題緞帶（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.section_heading_ribbon"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG104",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG104_ui-rules-records-parchment.webp",
+      "bytes": 38428,
+      "sha256": "98334667f804667422bec780ead19dc95478eef42a88704af0d1fa9eca6ac5f5",
+      "width": 680,
+      "height": 430,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "規則／紀錄紙卷框（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.rules_records_parchment"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG105",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG105_ui-tab-selected.webp",
+      "bytes": 6942,
+      "sha256": "ec3b6098ea93f790d5645ba5fc7f08e4e17a9ece4012859eecbd479d9c6e864b",
+      "width": 300,
+      "height": 76,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "紀錄翻頁鍵，一般（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.tab_selected"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG106",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG106_ui-tab-unselected.webp",
+      "bytes": 5794,
+      "sha256": "5c41715a957568f19fda4640d78ada91ff9cb37dd2e831b9f528cd42e94fa8d8",
+      "width": 300,
+      "height": 76,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "紀錄翻頁鍵，按下（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.tab_unselected"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG107",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG107_ui-tab-disabled.webp",
+      "bytes": 4000,
+      "sha256": "2f507fd3cee38b56e4c3f8e1c70b10c7e6900e9bcd7f87d757cf7eda5f2c8b71",
+      "width": 300,
+      "height": 76,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "紀錄翻頁鍵，停用（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.tab_disabled"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG108",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG108_ui-prize-cash.webp",
+      "bytes": 8028,
+      "sha256": "359d166b4ad0eb95d3d4b079671b3f14e2638dd9053fb75d88b301307c6bb0c4",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎品圖示：現金（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.prize_cash"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG109",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG109_ui-prize-free-spin.webp",
+      "bytes": 12194,
+      "sha256": "142b4ec68681f83a278fd860fca07b3bd91b053a0bdd8678547001eeee914e64",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎品圖示：免費旋轉（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.prize_free_spin"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG110",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG110_ui-prize-deposit-bonus.webp",
+      "bytes": 9892,
+      "sha256": "2ee9ba9881e1d07769b724ec8a2e6542c89dabedb9a90760919ba1d951806dcb",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎品圖示：儲值加碼（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.prize_deposit_bonus"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG111",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG111_ui-prize-points.webp",
+      "bytes": 8966,
+      "sha256": "b3e830b03bcac2a8950487831a0aea2ebb26dab5ef00a49a52c257456581a694",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎品圖示：積分（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.prize_points"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG112",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG112_ui-prize-coins.webp",
+      "bytes": 11522,
+      "sha256": "8af54405aef633e5c2be578ab6e3857706e345c1e205dbc594e8fdfa107ec62f",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎品圖示：金幣（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.prize_coins"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG113",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG113_ui-prize-mystery-gift.webp",
+      "bytes": 10896,
+      "sha256": "83ea2b47df68c05e65307359302b9ab5b753d0c7e62188fe9a7fd9b93c56b424",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎品圖示：神祕禮物（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.prize_mystery_gift"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG114",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG114_ui-prize-retry.webp",
+      "bytes": 8914,
+      "sha256": "9c3d86c6c9897e3efe5d1577422c1e77ef1ab4f03f1c131dbd84a2657222fe61",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎品圖示：再試一次（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.prize_retry"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG115",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG115_ui-icon-sound-on-normal.webp",
+      "bytes": 9582,
+      "sha256": "69129253b13f2cff3ff18bede30c3fdf55f57f2395753b7c3fed5f526ab7a0dd",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "音效開，一般（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.icon_sound_on_normal"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG116",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG116_ui-icon-sound-on-pressed.webp",
+      "bytes": 8848,
+      "sha256": "572bf8a1aed788df302a34436e6e9cc84d0e195cde53422cd208046fb79b1620",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "音效開，按下（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.icon_sound_on_pressed"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG117",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG117_ui-icon-sound-off-normal.webp",
+      "bytes": 9588,
+      "sha256": "e938bfc884e2c7fc2669ffc1c61d5d2836435b6a0c76cc75b10ec412e5f02285",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "音效關，一般（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.icon_sound_off_normal"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG118",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG118_ui-icon-sound-off-pressed.webp",
+      "bytes": 8958,
+      "sha256": "e4bc6477089f788959b2c954bac00fce455bf3636abc56067c9ab99c56c271af",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "音效關，按下（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.icon_sound_off_pressed"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG119",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG119_ui-icon-up-normal.webp",
+      "bytes": 8998,
+      "sha256": "53df8b75c3258c9416845a47652431c3e70449f05ebb041f70703b8a2988fbad",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "回頂部，一般（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.icon_up_normal"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG120",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG120_ui-icon-up-pressed.webp",
+      "bytes": 8336,
+      "sha256": "60183c739989edc2e0ffd97cc9b82a0373ebe027c08ec2652a03fb8a663ac9e6",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "回頂部，按下（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.icon_up_pressed"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG121",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG121_ui-icon-previous-normal.webp",
+      "bytes": 8780,
+      "sha256": "421569b0448551b3af07fec95ad1dc39a1b5283e75c3a3a79cc398acb5aef6f3",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "上一個結果，一般（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.icon_previous_normal"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG122",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG122_ui-icon-previous-pressed.webp",
+      "bytes": 8144,
+      "sha256": "c3d292eae5501f1cdee0efbd5f7d7c2c98f66e74f6606a822134f63ac0246861",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "上一個結果，按下（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.icon_previous_pressed"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG123",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG123_ui-icon-previous-disabled.webp",
+      "bytes": 5974,
+      "sha256": "934baa6cd706c7ceb0c5cf474b9b84172663d7ae34c894bb65904687c1dff3d3",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "上一個結果，停用（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.icon_previous_disabled"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG124",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG124_ui-icon-next-normal.webp",
+      "bytes": 8854,
+      "sha256": "c33fefe8127a35f12182dfcbef172c86112ac2272a4787610b7ce6d2188ef468",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "下一個結果，一般（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.icon_next_normal"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG125",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG125_ui-icon-next-pressed.webp",
+      "bytes": 8180,
+      "sha256": "653dd694746e7353a1f51e8b6059da701bbb84fb7e28f8ee65c3de756ae04a39",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "下一個結果，按下（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.icon_next_pressed"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG126",
+      "category": "images",
+      "path": "assets/images/ui/christmas_star_IMG126_ui-icon-next-disabled.webp",
+      "bytes": 6044,
+      "sha256": "ce2daac639829eaedecd372a2afa70ec87e7db91374d9c25f8a234a9c277cf03",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "下一個結果，停用（AR-083 預覽）",
+      "slots": [
+        "uiPreview.images.icon_next_disabled"
+      ]
+    },
+    {
       "event": "20261222_porters_surprise",
       "id": "3D005",
       "category": "3d",
