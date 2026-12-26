@@ -143,6 +143,29 @@
 | IMG135 | [meow_palm_IMG135_party-dot-large.webp](../assets/images/ui/meow_palm_IMG135_party-dot-large.webp) | 派對節奏圓點：大圓點（SRC057 P4） | 320×320 | 保留 alpha · webp | `party.dots.art.big` |
 | IMG136 | [meow_palm_IMG136_combo-guard.webp](../assets/images/ui/meow_palm_IMG136_combo-guard.webp) | 派對：連擊豁免剩餘數量圖示（SRC064） | 256×256 | 保留 alpha · webp | `art.combo-guard.file` |
 | IMG137 | [meow_palm_IMG137_fold-arrow.webp](../assets/images/ui/meow_palm_IMG137_fold-arrow.webp) | 玩法說明：展開箭頭（SRC066） | 256×256 | 保留 alpha · webp | `art.fold-arrow.file` |
+| IMG138 | [meow_palm_IMG138_ui-modal-panel.webp](../assets/images/ui/meow_palm_IMG138_ui-modal-panel.webp) | 暫停視窗框（AR-088 預覽） | 700×530 | 保留 alpha · webp | `ui.modal-panel` |
+| IMG139 | [meow_palm_IMG139_ui-modal-title.webp](../assets/images/ui/meow_palm_IMG139_ui-modal-title.webp) | 暫停標題牌（AR-088 預覽） | 600×92 | 保留 alpha · webp | `ui.modal-title` |
+| IMG140 | [meow_palm_IMG140_ui-setting-row.webp](../assets/images/ui/meow_palm_IMG140_ui-setting-row.webp) | 設定列（AR-088 預覽） | 600×100 | 保留 alpha · webp | `ui.setting-row` |
+| IMG141 | [meow_palm_IMG141_ui-settings-panel.webp](../assets/images/ui/meow_palm_IMG141_ui-settings-panel.webp) | 設定面板框（AR-088 預覽） | 700×430 | 保留 alpha · webp | `ui.settings-panel` |
+| IMG142 | [meow_palm_IMG142_ui-button-primary-normal.webp](../assets/images/ui/meow_palm_IMG142_ui-button-primary-normal.webp) | 主要鍵，一般（AR-088 預覽） | 620×108 | 保留 alpha · webp | `ui.button-primary` |
+| IMG143 | [meow_palm_IMG143_ui-button-primary-pressed.webp](../assets/images/ui/meow_palm_IMG143_ui-button-primary-pressed.webp) | 主要鍵，按下（AR-088 預覽） | 620×108 | 保留 alpha · webp | `ui.button-primary-pressed` |
+| IMG144 | [meow_palm_IMG144_ui-button-primary-disabled.webp](../assets/images/ui/meow_palm_IMG144_ui-button-primary-disabled.webp) | 主要鍵，停用（AR-088 預覽） | 620×108 | 保留 alpha · webp | `ui.button-primary-disabled` |
+| IMG145 | [meow_palm_IMG145_ui-button-secondary-normal.webp](../assets/images/ui/meow_palm_IMG145_ui-button-secondary-normal.webp) | 次要鍵，一般（AR-088 預覽） | 620×108 | 保留 alpha · webp | `ui.button-secondary` |
+| IMG146 | [meow_palm_IMG146_ui-button-secondary-pressed.webp](../assets/images/ui/meow_palm_IMG146_ui-button-secondary-pressed.webp) | 次要鍵，按下（AR-088 預覽） | 620×108 | 保留 alpha · webp | `ui.button-secondary-pressed` |
+| IMG147 | [meow_palm_IMG147_ui-button-secondary-disabled.webp](../assets/images/ui/meow_palm_IMG147_ui-button-secondary-disabled.webp) | 次要鍵，停用（AR-088 預覽） | 620×108 | 保留 alpha · webp | `ui.button-secondary-disabled` |
+| IMG148 | [meow_palm_IMG148_ui-button-quiet-normal.webp](../assets/images/ui/meow_palm_IMG148_ui-button-quiet-normal.webp) | 安靜鍵，一般（AR-088 預覽） | 188×88 | 保留 alpha · webp | `ui.button-quiet` |
+| IMG149 | [meow_palm_IMG149_ui-button-quiet-pressed.webp](../assets/images/ui/meow_palm_IMG149_ui-button-quiet-pressed.webp) | 安靜鍵，按下（AR-088 預覽） | 188×88 | 保留 alpha · webp | `ui.button-quiet-pressed` |
+| IMG150 | [meow_palm_IMG150_ui-tab-selected.webp](../assets/images/ui/meow_palm_IMG150_ui-tab-selected.webp) | 紀錄分頁，選中（AR-088 預覽） | 212×91 | 保留 alpha · webp | `ui.tab-selected` |
+| IMG151 | [meow_palm_IMG151_ui-tab-unselected.webp](../assets/images/ui/meow_palm_IMG151_ui-tab-unselected.webp) | 紀錄分頁，未選（AR-088 預覽） | 212×91 | 保留 alpha · webp | `ui.tab-unselected` |
+| IMG152 | [meow_palm_IMG152_ui-field-normal.webp](../assets/images/ui/meow_palm_IMG152_ui-field-normal.webp) | 篩選欄，一般（AR-088 預覽） | 320×92 | 保留 alpha · webp | `ui.field` |
+| IMG153 | [meow_palm_IMG153_ui-field-focus.webp](../assets/images/ui/meow_palm_IMG153_ui-field-focus.webp) | 篩選欄，焦點（AR-088 預覽） | 320×92 | 保留 alpha · webp | `ui.field-focus` |
+| IMG154 | [meow_palm_IMG154_ui-record-score-row-normal.webp](../assets/images/ui/meow_palm_IMG154_ui-record-score-row-normal.webp) | 戰績列，一般（AR-088 預覽） | 680×160 | 保留 alpha · webp | `ui.record-score-row` |
+| IMG155 | [meow_palm_IMG155_ui-record-score-row-pressed.webp](../assets/images/ui/meow_palm_IMG155_ui-record-score-row-pressed.webp) | 戰績列，按下（AR-088 預覽） | 680×160 | 保留 alpha · webp | `ui.record-score-row-pressed` |
+| IMG156 | [meow_palm_IMG156_ui-history-no-records.webp](../assets/images/ui/meow_palm_IMG156_ui-history-no-records.webp) | 紀錄空狀態票根機（AR-088 預覽） | 420×300 | 保留 alpha · webp | `ui.history-no-records` |
+| IMG157 | [meow_palm_IMG157_ui-glyph-chevron.webp](../assets/images/ui/meow_palm_IMG157_ui-glyph-chevron.webp) | 下拉箭頭（AR-088 預覽） | 72×46 | 保留 alpha · webp | `ui.glyph-chevron` |
+| IMG158 | [meow_palm_IMG158_ui-glyph-calendar.webp](../assets/images/ui/meow_palm_IMG158_ui-glyph-calendar.webp) | 日期圖示（AR-088 預覽） | 72×70 | 保留 alpha · webp | `ui.glyph-calendar` |
+| IMG159 | [meow_palm_IMG159_ui-switch-off.webp](../assets/images/ui/meow_palm_IMG159_ui-switch-off.webp) | 設定開關，關（AR-088 預覽） | 220×78 | 保留 alpha · webp | `ui.switch-off` |
+| IMG160 | [meow_palm_IMG160_ui-switch-on.webp](../assets/images/ui/meow_palm_IMG160_ui-switch-on.webp) | 設定開關，開（AR-088 預覽） | 220×78 | 保留 alpha · webp | `ui.switch-on` |
 
 ### 背景音樂 — `assets/music/`
 

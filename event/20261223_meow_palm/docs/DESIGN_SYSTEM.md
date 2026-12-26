@@ -59,6 +59,17 @@
 - [專案美術與品質鐵則](../../../CLAUDE.md) · [換主題規格](../../../docs/EVENT_THEME_RESKIN.md) · [素材規格](../../../docs/ASSET_STANDARD.md) · [最新根交接](../../../HANDOFF.md)
 - 技能庫：已查 [event-workflow](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/event-workflow/SKILL.md)、[game-ui-art](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/ui-craft/references/game-ui-art.md)、[mobile-viewport](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/ui-craft/references/mobile-viewport.md)；本輪用於盤點與未來驗收規格，不做新設計/新色票。
 
+## 8. 機台 GUI 元件（預覽 `?ui=new`，2026-12-26）
+
+AR-088 的 40 張元件接入 23 張（約 280 KB），正式網址外觀未變，等使用者確認後才換。原稿在 `art/gui-2026`（`0b74c6b3`）。
+
+- 入口：圖表在 `config.js` 的 `ui`，`assets/js/ui.js` 於背景載入圖與 `assets/css/ui-cabinet.css`，全部到齊才換上；任一檔載不到就維持原外觀，不影響進場。
+- 換了：暫停視窗、標題、設定列；紀錄三分頁、重設、四個欄位、日期圖示、戰績列、空狀態；設定面板與開關；首頁紀錄入口改安靜鍵；共用紅鍵與次要鍵（結算、抽寶、收藏、商城、載入重試）一致換上。
+- 空狀態票根機只在 `history.empty`（該分頁完全沒有資料）出現；篩選無結果、日期顛倒、載入中、載入失敗維持原訊息與重試。高度 640 以下改為圖左字右，避免說明被擠出畫面。
+- 日期仍是原生 `type=date`，只換指示圖示；欄位標籤與內容 14px，按鍵文字 16px 以上，點擊高度 44px 以上。
+- 沒換：機台、喵喵、場景、HUD、招式、準心、模式、投幣口、START、音效鍵與所有聲音。
+- 沒用到：`record_score_track`（沒有對應的數值條）、`icon_close`（沒有既有關閉鍵）、`glyph_reset`、`sound_on/off`（沿用原 SVG）、停用態分頁／欄位／戰績列／安靜鍵（沒有對應狀態）。欄位三種圖內容相同，只交付一組。
+
 ### 貼到新對話
 
 > 接手 喵來神掌｜Meow Fu Master，先更新 CMS 最新分支，讀 AGENTS.md、CLAUDE.md、HANDOFF.md、event/DESIGN_SYSTEMS.md、此文件及其來源（若新版本有變先核對差異）。依共用技能庫選技能。保留已定案造型與資料/玩法邊界；先按任務做實際代表狀態的前後對比，分開記錄功能模擬、真機視覺驗收、使用者認可與發布。不自行扣點、不把候選改正式版。

@@ -11827,6 +11827,397 @@
     },
     {
       "event": "20261223_meow_palm",
+      "id": "IMG138",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG138_ui-modal-panel.webp",
+      "bytes": 48546,
+      "sha256": "7483df9dc0bf825a21c2c441f273a708c5d68b2f04c7eabbac4526e98059ea9d",
+      "width": 700,
+      "height": 530,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "暫停視窗框（AR-088 預覽）",
+      "slots": [
+        "ui.modal-panel"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG139",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG139_ui-modal-title.webp",
+      "bytes": 9304,
+      "sha256": "1def03a82ed131c1220145957b72bc4cd0680b582c2d7a0b55a1af8a11ce6a60",
+      "width": 600,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "暫停標題牌（AR-088 預覽）",
+      "slots": [
+        "ui.modal-title"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG140",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG140_ui-setting-row.webp",
+      "bytes": 8226,
+      "sha256": "1cff08207d78c461bf3ae4a00ca6f1380f5f72e9d356f27e01b17f9fbce1148d",
+      "width": 600,
+      "height": 100,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "設定列（AR-088 預覽）",
+      "slots": [
+        "ui.setting-row"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG141",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG141_ui-settings-panel.webp",
+      "bytes": 39860,
+      "sha256": "03c6ae633a032e037a0deb7b8ac65f74f3d519f68d3b3ac86d978ff655832bb7",
+      "width": 700,
+      "height": 430,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "設定面板框（AR-088 預覽）",
+      "slots": [
+        "ui.settings-panel"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG142",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG142_ui-button-primary-normal.webp",
+      "bytes": 8306,
+      "sha256": "5f23f7d5ad7a6f06f328e0c81a49fea37f3720ceca64aeef2cdccb9f06d26f53",
+      "width": 620,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "主要鍵，一般（AR-088 預覽）",
+      "slots": [
+        "ui.button-primary"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG143",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG143_ui-button-primary-pressed.webp",
+      "bytes": 7544,
+      "sha256": "624b4561cb8f3c7aa0b45db62826f815048a1f00cd8ad987bad5ce83de516583",
+      "width": 620,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "主要鍵，按下（AR-088 預覽）",
+      "slots": [
+        "ui.button-primary-pressed"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG144",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG144_ui-button-primary-disabled.webp",
+      "bytes": 6354,
+      "sha256": "70abd3b95515a726adaf94ec0c51c16b803a544b54df6380e22870a4597676c4",
+      "width": 620,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "主要鍵，停用（AR-088 預覽）",
+      "slots": [
+        "ui.button-primary-disabled"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG145",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG145_ui-button-secondary-normal.webp",
+      "bytes": 10500,
+      "sha256": "b8470c934805e282848f9721a2f6f8a482f25ca15540720449912b640ec74ab8",
+      "width": 620,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "次要鍵，一般（AR-088 預覽）",
+      "slots": [
+        "ui.button-secondary"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG146",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG146_ui-button-secondary-pressed.webp",
+      "bytes": 8626,
+      "sha256": "c6c50e03454f0d8f7f2f2a1ca89b47e1b6cb5183fb9995c7de2b6649287e3422",
+      "width": 620,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "次要鍵，按下（AR-088 預覽）",
+      "slots": [
+        "ui.button-secondary-pressed"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG147",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG147_ui-button-secondary-disabled.webp",
+      "bytes": 7052,
+      "sha256": "5ea1aa6990b9669e41de6850ee4c2147420bfc3fd17a0adf0a9149f0f84fdbdf",
+      "width": 620,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "次要鍵，停用（AR-088 預覽）",
+      "slots": [
+        "ui.button-secondary-disabled"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG148",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG148_ui-button-quiet-normal.webp",
+      "bytes": 4428,
+      "sha256": "e797035d5837a923a76cdef5da2f4e85c5381fa57a36fb5658431be8293c118d",
+      "width": 188,
+      "height": 88,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "安靜鍵，一般（AR-088 預覽）",
+      "slots": [
+        "ui.button-quiet"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG149",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG149_ui-button-quiet-pressed.webp",
+      "bytes": 4088,
+      "sha256": "f2f82d598a29e2ff823e09dc43a27becdd5165dfda8600c90737065d3955bf56",
+      "width": 188,
+      "height": 88,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "安靜鍵，按下（AR-088 預覽）",
+      "slots": [
+        "ui.button-quiet-pressed"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG150",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG150_ui-tab-selected.webp",
+      "bytes": 5350,
+      "sha256": "9c35fca585474e159c1e39e579dd2f2a79a0c8149b16303d9e869a4124014325",
+      "width": 212,
+      "height": 91,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "紀錄分頁，選中（AR-088 預覽）",
+      "slots": [
+        "ui.tab-selected"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG151",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG151_ui-tab-unselected.webp",
+      "bytes": 4994,
+      "sha256": "7da7a760f3c19d913abf7089b330d10319cc7f125896c958af6d1ed63c05bc67",
+      "width": 212,
+      "height": 91,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "紀錄分頁，未選（AR-088 預覽）",
+      "slots": [
+        "ui.tab-unselected"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG152",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG152_ui-field-normal.webp",
+      "bytes": 5728,
+      "sha256": "cac09f455433680636587c5dbd092d370cc1e20c9f719c52d9d52dc4430b09ba",
+      "width": 320,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "篩選欄，一般（AR-088 預覽）",
+      "slots": [
+        "ui.field"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG153",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG153_ui-field-focus.webp",
+      "bytes": 6054,
+      "sha256": "82df58aae206dad9f1d97da863a2ec2d1cf1de791f66d8b8c627ac8d6627822d",
+      "width": 320,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "篩選欄，焦點（AR-088 預覽）",
+      "slots": [
+        "ui.field-focus"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG154",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG154_ui-record-score-row-normal.webp",
+      "bytes": 26046,
+      "sha256": "59eac3426942f947d55c28236051454cc8b52f47c0cd7b146865e4368946955e",
+      "width": 680,
+      "height": 160,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "戰績列，一般（AR-088 預覽）",
+      "slots": [
+        "ui.record-score-row"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG155",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG155_ui-record-score-row-pressed.webp",
+      "bytes": 22368,
+      "sha256": "415828c652dada678191ce41ead8137303715429009b6efdb648ae04b4d3fe85",
+      "width": 680,
+      "height": 160,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "戰績列，按下（AR-088 預覽）",
+      "slots": [
+        "ui.record-score-row-pressed"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG156",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG156_ui-history-no-records.webp",
+      "bytes": 32670,
+      "sha256": "777dcb12de7251b5c378885bd825ce97a82c74a0cfd96d22a3476f6ae28f0c4e",
+      "width": 420,
+      "height": 300,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "紀錄空狀態票根機（AR-088 預覽）",
+      "slots": [
+        "ui.history-no-records"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG157",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG157_ui-glyph-chevron.webp",
+      "bytes": 2290,
+      "sha256": "8c9824e409c453a7a1f93f48a7e42dae6cdc8f0b886a62c6460408224d62b25c",
+      "width": 72,
+      "height": 46,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "下拉箭頭（AR-088 預覽）",
+      "slots": [
+        "ui.glyph-chevron"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG158",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG158_ui-glyph-calendar.webp",
+      "bytes": 3664,
+      "sha256": "b93b0a798266722427ce4226c512bce269a1533b6f65e9706ec29702c34bd2ba",
+      "width": 72,
+      "height": 70,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "日期圖示（AR-088 預覽）",
+      "slots": [
+        "ui.glyph-calendar"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG159",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG159_ui-switch-off.webp",
+      "bytes": 5814,
+      "sha256": "545a285d6c8fa909b69236b613588cdf931cc521e0f265754b0fe35d7c835e01",
+      "width": 220,
+      "height": 78,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "設定開關，關（AR-088 預覽）",
+      "slots": [
+        "ui.switch-off"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG160",
+      "category": "images",
+      "path": "assets/images/ui/meow_palm_IMG160_ui-switch-on.webp",
+      "bytes": 5850,
+      "sha256": "32f223ff7c4b185211488ca49878ea80559c934bf113886b9ff4d41923c8b481",
+      "width": 220,
+      "height": 78,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "設定開關，開（AR-088 預覽）",
+      "slots": [
+        "ui.switch-on"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
       "id": "SFX027",
       "category": "sounds",
       "path": "assets/sounds/meow_palm_SFX027_lady-scream.wav",

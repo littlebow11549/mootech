@@ -188,6 +188,32 @@ export const CONFIG = {
   // Interface pictures. file: null: no picture yet, the CSS drawing stays. box is the CSS size on a 390x844 screen; draw at 2x or 3x.
   // contain keeps proportions, cover crops the edges, slice is a stretching frame whose [top, right, bottom, left]
   // edges (CSS px) never stretch. replacesText: the picture carries the word, the page keeps it for screen readers.
+  // Cabinet GUI parts behind ?ui=new (AR-088): each becomes --ui-<name> for ui-cabinet.css. See ui.js.
+  ui: {
+    'modal-panel': 'assets/images/ui/meow_palm_IMG138_ui-modal-panel.webp',
+    'modal-title': 'assets/images/ui/meow_palm_IMG139_ui-modal-title.webp',
+    'setting-row': 'assets/images/ui/meow_palm_IMG140_ui-setting-row.webp',
+    'settings-panel': 'assets/images/ui/meow_palm_IMG141_ui-settings-panel.webp',
+    'button-primary': 'assets/images/ui/meow_palm_IMG142_ui-button-primary-normal.webp',
+    'button-primary-pressed': 'assets/images/ui/meow_palm_IMG143_ui-button-primary-pressed.webp',
+    'button-primary-disabled': 'assets/images/ui/meow_palm_IMG144_ui-button-primary-disabled.webp',
+    'button-secondary': 'assets/images/ui/meow_palm_IMG145_ui-button-secondary-normal.webp',
+    'button-secondary-pressed': 'assets/images/ui/meow_palm_IMG146_ui-button-secondary-pressed.webp',
+    'button-secondary-disabled': 'assets/images/ui/meow_palm_IMG147_ui-button-secondary-disabled.webp',
+    'button-quiet': 'assets/images/ui/meow_palm_IMG148_ui-button-quiet-normal.webp',
+    'button-quiet-pressed': 'assets/images/ui/meow_palm_IMG149_ui-button-quiet-pressed.webp',
+    'tab-selected': 'assets/images/ui/meow_palm_IMG150_ui-tab-selected.webp',
+    'tab-unselected': 'assets/images/ui/meow_palm_IMG151_ui-tab-unselected.webp',
+    'field': 'assets/images/ui/meow_palm_IMG152_ui-field-normal.webp',
+    'field-focus': 'assets/images/ui/meow_palm_IMG153_ui-field-focus.webp',
+    'record-score-row': 'assets/images/ui/meow_palm_IMG154_ui-record-score-row-normal.webp',
+    'record-score-row-pressed': 'assets/images/ui/meow_palm_IMG155_ui-record-score-row-pressed.webp',
+    'history-no-records': 'assets/images/ui/meow_palm_IMG156_ui-history-no-records.webp',
+    'glyph-chevron': 'assets/images/ui/meow_palm_IMG157_ui-glyph-chevron.webp',
+    'glyph-calendar': 'assets/images/ui/meow_palm_IMG158_ui-glyph-calendar.webp',
+    'switch-off': 'assets/images/ui/meow_palm_IMG159_ui-switch-off.webp',
+    'switch-on': 'assets/images/ui/meow_palm_IMG160_ui-switch-on.webp'
+  },
   art: {
     title: { fit: 'contain', box: [278, 120], replacesText: true, file: { en: 'assets/images/title/meow_palm_IMG043_title-en.webp', ko: 'assets/images/title/meow_palm_IMG043_title-en.webp', th: 'assets/images/title/meow_palm_IMG043_title-en.webp', zh: 'assets/images/title/meow_palm_IMG046_title-zh.webp' } },
     keyart: { fit: 'cover', at: 'center top', box: [390, 780], file: 'assets/images/ui/meow_palm_IMG001_keyart.webp' },

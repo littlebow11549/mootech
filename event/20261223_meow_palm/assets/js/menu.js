@@ -62,6 +62,7 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
     } else msg = 'history.' + s;
     const rounds = s === 'done' && F.kind === 'rounds' && found.list.length ? found.list : null; sub(rounds ? `${t('history.best')} ${Math.max(...rounds.map(x => x.score || 0))}` : '');
     box.querySelector('[data-stats]').replaceChildren(...(top ? [stats(top)] : rounds ? [h('h3', {}, `${t('records.list')} · ${rounds.length}`)] : []));
+    box.querySelector('[data-message]').toggleAttribute('data-empty', msg === 'history.empty');
     box.querySelector('[data-message]').replaceChildren(...(msg ? [h('p', {}, t(msg)), s === 'failed' && button(t('history.retry'), search, true)].filter(Boolean) : []));
     list.replaceChildren(...pager.slice(s === 'done' ? found.list : []).map(row)); card.paint();
   }
@@ -149,7 +150,7 @@ export function createMenu({ cfg, wallet, ask, card, go, onBalance, sound, calm,
     // Built like the sound row of the pause panel: name, ON or OFF, and the control. The sound switch itself is on the home screen.
     const row = h('div', { className: 'mp-soundrow', 'data-art': 'chip' }, h('b', {}, t('settings.calm')), h('output'), toggle);
     const state = () => { toggle.setAttribute('aria-checked', calm()); row.querySelector('output').textContent = t(calm() ? 'sound.on' : 'sound.off'); row.classList.toggle('is-off', !calm()); };
-    state(); row.addEventListener('click', e => { if (!toggle.contains(e.target)) toggle.click(); }); return [row];
+    state(); row.addEventListener('click', e => { if (!toggle.contains(e.target)) toggle.click(); }); return [h('div', { className: 'mp-setbox' }, row)];
   }
 
   const PAGES = { shop: ['shop.title', shop, null], history: ['history.title', history, 'history'], detail: ['history.title', details, 'history'], rules: ['rules.title', rules, 'rules'], settings: ['settings.title', settings, 'settings'] };
