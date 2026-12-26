@@ -44,8 +44,8 @@
     link.remove();
   });
 
-  /* 小按鍵補狀態的預覽（網址 ?ui=next）：全部載到才加樣式，缺一張就維持上面的正式外觀。 */
-  if (!ui.next || !/[?&]ui=next(&|$)/.test(location.search)) return;
+  /* 小按鍵補狀態：全部載到才加樣式，缺一張只退回小按鍵，其餘新外觀不受影響。 */
+  if (!ui.next) return;
   Promise.all(waits.concat(Object.keys(ui.next.images).map(function (name) {
     var src = new URL(ui.next.images[name], document.baseURI).href;
     root.style.setProperty('--ui-' + name.replace(/_/g, '-'), 'url("' + src + '")');

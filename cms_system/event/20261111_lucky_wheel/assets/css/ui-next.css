@@ -1,4 +1,4 @@
-/* 幸運轉盤小按鍵補狀態（AR-085，網址 ?ui=next 預覽）：分享面板的關閉鍵與次要鍵。 */
+/* 幸運轉盤小按鍵補狀態（AR-085）：分享面板的關閉鍵與次要鍵。 */
 html[data-ui-next] #btnShareClose {
   width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; font-size: 0;
   background: var(--ui-close-normal) center / contain no-repeat;
