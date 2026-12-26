@@ -971,3 +971,11 @@ v4 波特試玩採用 E26～28。每次載入重排 10 處，單開計 1、全�
 - 2026-12-24 進頁彈出更新視窗後，程式移動焦點使電源鈕留下藍綠焦點框 → 焦點框改為只在使用鍵盤後顯示。
 - 2026-12-24 使用者「讀取的音太尖銳。調低音量」→ 更新中循環音 SFX046 音量 0.7 改 0.3（約小 7 dB），音檔不變。
 - 2026-12-24 使用者「還是有點刺耳，把高音削掉」→ 原音幾乎全是 7.4 kHz 的滴答聲，直接濾掉會變無聲；改為把原檔每一下降兩個八度（主音約 1.85 kHz）、節奏不變、再濾掉高頻 → SFX055 取代 SFX046，音量維持 0.3。
+
+
+## AR-066 host representative opt-in preview (2026-12-27)
+- Scope: Lucky Wheel Rabbit and Christmas Star Christmas Girl. Guard unchanged. Skill lookup: skill-library README, CMS project map, event-workflow and character-motion-rabbit; adopted current user-approved 3D approach and existing Guard renderer baseline, not historical DIS 2D production.
+- Existing source art branch d716c78 contains only two verified clips per character, no full 3D animation package accessible. Reuse as opt-in preview (`?host=3d`) only: idle and positive result joy_big. Existing 2D assets handle anticipation, losses, normal default, loading/GLB/WebGL failure. Original GLBs preserved; no new Tripo generation or credit.
+- Host slots preserve existing CSS container and poster alpha anchor, programmatic rendering only. No game rules, records, outcome selection, audio, existing source or Guard changes. Verify actual scene via Chrome, no real draws; production 3D replacement waits verified complete models and approval.
+
+- Local isolated 390x844 Chrome: both actual two-clip assets loaded, idle/positive mock result joy_big, 2D fallback on spinning/loss, default no 3D canvas; no JS exceptions, no real draws. Rabbit optimized 3,328,216 bytes (197 nonimage views identical); Christmas 1,693,268 bytes unchanged. Proof: event/shared/hosts/docs/ar066-preview-v1/README.md. Physical device and full clip pack remain pending.

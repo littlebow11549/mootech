@@ -199,3 +199,7 @@
 | `defaultContent.prizes.9.icon` | `../20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG007_icon-bonus.svg` |
 | `defaultContent.prizes.10.icon` | `../20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG011_icon-points.svg` |
 | `defaultContent.prizes.11.icon` | `../20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG009_icon-coin.svg` |
+
+
+### AR-066 opt-in host representative preview
+- `assets/3d/models/christmas_star_3D001_host-preview-v1.glb`: SHA-256 `11b08cfefb0137f10ddc549bd6d5d59db7df24911004110073ae273767814b41`, 1693268 bytes, verified original candidate artifact; idle and joy_big only. 2D fallback retained. Original source: art/ar066-rabbit-christmas@d716c7869acfcd4a6b4f0767bb793413212e1755. Not a complete animation package.

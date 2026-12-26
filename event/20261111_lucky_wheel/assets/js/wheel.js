@@ -422,7 +422,8 @@
     });
   }
 
-  function setMascot(state) {
+  function setMascot(state, outcome) {
+    if (new URLSearchParams(location.search).get("host") === "3d") window.dispatchEvent(new CustomEvent("ar066-host-state", { detail: { state: state, win: !!outcome && !outcome.isLose } }));
     clearTimeout(idleTimer);
     if (state === 'idle') {
       var i = idleIndex % cfg.mascot.idle.length;
@@ -555,7 +556,7 @@
       disc.style.transform = 'rotate(' + rotation + 'deg)';
       void disc.offsetWidth;
       disc.style.transition = '';
-      if (!autoFast) { setStage('result'); setMascot('result'); Sound.finale(false); renderRecords(); }
+      if (!autoFast) { setStage('result'); setMascot('result', prize); Sound.finale(false); renderRecords(); }
       if (charge) {
         charge.stop();
         // 大獎後面還有全螢幕慶祝，轉盤上先收著點。
@@ -579,7 +580,7 @@
           btnSpin.removeAttribute('aria-busy');
           if (more && autoRemaining > 0) { spin(true); if (spinning) return; }
           autoRemaining = 0;
-          if (autoFast) { renderRecords(); setStage('result'); setMascot('result'); }
+          if (autoFast) { renderRecords(); setStage('result'); setMascot('result', prize); }
           openModal(prize);
           renderAutoControls();
         }

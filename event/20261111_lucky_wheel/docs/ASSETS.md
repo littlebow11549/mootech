@@ -155,3 +155,7 @@
 | `sounds.click` | `../20261111_survival_spin/assets/sounds/survival_spin_SFX001_click.mp3` |
 | `sounds.rewardLose` | `../20261111_survival_spin/assets/sounds/survival_spin_SFX003_reward-lose.mp3` |
 | `assetSpecs.share` | `../shared/assets/images/shared_IMG002_icon-share.webp` |
+
+
+### AR-066 opt-in host representative preview
+- `assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb`: SHA-256 `4fc20efe220e7898ac5e226a3cf39dbebc23acfbc25bdb7551c522a0f4ff0331`, 3328216 bytes, 1024px texture-only reduction of candidate (original 18386356 bytes, SHA-256 `7d368bea6be03f1fb4d68c481b298a5b28965b3f7bd527775f285c20f92d4147`; non-image data byte-identical); idle and joy_big only. 2D fallback retained. Original source: art/ar066-rabbit-christmas@d716c7869acfcd4a6b4f0767bb793413212e1755. Not a complete animation package.

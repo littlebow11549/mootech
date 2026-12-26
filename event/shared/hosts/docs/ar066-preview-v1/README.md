@@ -1,0 +1,8 @@
+# AR-066 representative opt-in render proof
+
+Only two animation clips are accessible in the existing candidate source branch art/ar066-rabbit-christmas d716c7869acfcd4a6b4f0767bb793413212e1755, consistent with local transfer packages. No complete runtime animation pack was found. Do not treat this as full 3D production acceptance. No rebuilding or Tripo credits.
+
+- Rabbit: candidate skin and 2 clips, texture-only rewrite at 1024px. 18,386,356 -> 3,328,216 bytes; 197 non-image buffer views bit-identical. Nodes/materials/meshes/skins/accessors/animation/morph data unchanged. Full source remains at original art branch. Christmas candidate unchanged 1,693,268 bytes.
+- Entry: Lucky Wheel and Christmas Star `?host=3d` only. Idle/positive result -> existing idle/joy_big GLBs. Spinning/loss/unsupported states -> existing 2D. Existing default and old sprites are untouched, Guard untouched. Load/context failures restore old poster/actor. Existing stage layout, locked art, prize rules and audio not edited.
+- Chrome (390 x 844, local isolated proxy to exact pinned main assets) verified actual GLB load, clip names, mouth track names (Rabbit 4 / 4, Christmas 3 / 3), active idle, original 2D spinning/loss, deterministic positive mock spin and skip triggering joy_big, busy cleared, normal entry does not instantiate preview. Screenshots include real rendered idle models and Christmas joy; Rabbit joy verified by actual mock action state. No real draws or transactions. No runtime JS exceptions/console errors, only favicon 404. Not physical phone QA; visual review is still required, and missing full model files/anticipation/loss/all other motion clips remain.
+- Screenshots local Chrome proof, not production release. See qa.json and rabbit-optimization.json.

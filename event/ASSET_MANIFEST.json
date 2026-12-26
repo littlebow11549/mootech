@@ -13613,6 +13613,30 @@
       "slots": [
         "party.dancers.far.lady"
       ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "3D001",
+      "category": "3d",
+      "path": "assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb",
+      "bytes": 3328216,
+      "sha256": "4fc20efe220e7898ac5e226a3cf39dbebc23acfbc25bdb7551c522a0f4ff0331",
+      "purpose": "AR-066 opt-in representative host GLB (idle / joy_big only)",
+      "slots": [
+        "host3d.model"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "3D001",
+      "category": "3d",
+      "path": "assets/3d/models/christmas_star_3D001_host-preview-v1.glb",
+      "bytes": 1693268,
+      "sha256": "11b08cfefb0137f10ddc549bd6d5d59db7df24911004110073ae273767814b41",
+      "purpose": "AR-066 opt-in representative host GLB (idle / joy_big only)",
+      "slots": [
+        "host3d.model"
+      ]
     }
   ],
   "sources": [
