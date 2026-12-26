@@ -1,0 +1,82 @@
+/* AR-088 cabinet GUI parts, the default look; ?ui=old keeps the previous one. Pictures come from config.js `ui` as --ui-<name>.
+   Slices are source pixels (2x) after the 10 px clear margin was cut off. !important answers the rules art.js writes. */
+[data-ui=new] :is(.mp-main, .mp-small, .mp-tierpick > b, .mp-offer strong, .mp-entry, .mp-reset, .mp-kinds button, #paused .mp-panel, #pauseTitle, .mp-setbox, .mp-soundrow,
+  #menuScreen[data-look=records] .mp-row, #menuScreen[data-look=records] .mp-filters :is(input, select)) {
+  border: 1px solid transparent !important; border-radius: 0 !important; background: none !important;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .004) !important; border-image: var(--skin) var(--cut) fill / var(--edge) / 0 stretch !important;
+}
+[data-ui=new] :is(.mp-main, .mp-small, .mp-tierpick > b, .mp-offer strong, .mp-entry, .mp-reset, .mp-kinds button, #paused .mp-panel, #pauseTitle, .mp-soundrow)::before { visibility: hidden; }
+
+/* --- keys */
+[data-ui=new] :is(.mp-main, .mp-small, .mp-tierpick > b, .mp-offer strong) {
+  --skin: var(--ui-button-primary); --cut: 20 50; --edge: 10px 25px;
+  color: var(--ev-color-text) !important; text-shadow: 0 2px 2px #3a0504, 0 0 3px #3a0504 !important;
+}
+[data-ui=new] :is(.mp-main, .mp-small, .mp-tierpick > b, .mp-offer strong):active { --skin: var(--ui-button-primary-pressed); }
+[data-ui=new] :is(.mp-main, .mp-small, .mp-tierpick > b, .mp-offer strong):disabled { --skin: var(--ui-button-primary-disabled); }
+[data-ui=new] :is(.mp-main, .mp-small, .mp-tierpick > b, .mp-offer strong)[data-art=button-quiet] { --skin: var(--ui-button-secondary); text-shadow: 0 2px 2px #020817, 0 0 3px #020817 !important; }
+[data-ui=new] :is(.mp-main, .mp-small, .mp-tierpick > b, .mp-offer strong)[data-art=button-quiet]:active { --skin: var(--ui-button-secondary-pressed); }
+[data-ui=new] :is(.mp-main, .mp-small, .mp-tierpick > b, .mp-offer strong)[data-art=button-quiet]:disabled { --skin: var(--ui-button-secondary-disabled); }
+[data-ui=new] :is(.mp-main, .mp-small, .mp-tierpick > b, .mp-offer strong):disabled { color: #c9c2b2 !important; filter: none; }
+[data-ui=new] :is(.mp-small, .mp-tierpick > b, .mp-offer strong) { --cut: 20 40; --edge: 8px 16px; }
+[data-ui=new] .mp-tierpick:disabled > b { --skin: var(--ui-button-primary-disabled); color: #c9c2b2 !important; filter: none; }
+[data-ui=new] :is(.mp-offer:active strong, .mp-tierpick:active:not(:disabled) > b) { --skin: var(--ui-button-primary-pressed); }
+[data-ui=new] :is(.mp-entry, .mp-reset) {
+  --skin: var(--ui-button-quiet); --cut: 16 34; --edge: 8px 17px;
+  color: var(--ev-color-text) !important; font: 700 16px/1.15 var(--ev-font-text) !important; text-shadow: 0 1px 2px #020817 !important;
+}
+[data-ui=new] :is(.mp-entry, .mp-reset):active { --skin: var(--ui-button-quiet-pressed); }
+
+/* --- pause */
+[data-ui=new] #paused .mp-panel { --skin: var(--ui-modal-panel); --cut: 60; --edge: 30px; padding: 24px 24px 22px; color: var(--ev-color-text); }
+[data-ui=new] #pauseTitle {
+  --skin: var(--ui-modal-title); --cut: 16 80; --edge: 8px 40px;
+  display: grid; place-items: center; min-height: 48px; margin: 0 0 12px; padding: 5px 24px; overflow: visible;
+  color: var(--ev-color-label); font-size: 25px; line-height: 1.25;
+}
+[data-ui=new] #pauseNotice { color: var(--ev-color-text); }
+[data-ui=new] #paused .mp-main { min-height: 56px; }
+[data-ui=new] .mp-soundrow { --skin: var(--ui-setting-row); --cut: 18 56; --edge: 9px 28px; min-height: 58px; padding: 5px 12px 5px 20px; }
+[data-ui=new] .mp-soundrow :is(b, output) { font-size: 18px; }
+
+/* --- settings */
+[data-ui=new] .mp-setbox { --skin: var(--ui-settings-panel); --cut: 60; --edge: 30px; padding: 24px; }
+[data-ui=new] .mp-setbox .mp-soundrow { min-height: 64px; padding-left: 18px; }
+[data-ui=new] .mp-switch { width: 90px; background: var(--ui-switch-off) center / 90px auto no-repeat; }
+[data-ui=new] .mp-switch[aria-checked=true] { background-image: var(--ui-switch-on); }
+[data-ui=new] .mp-switch::before, [data-ui=new] .mp-switch i { visibility: hidden; }
+
+/* --- records */
+[data-ui=new] #menuScreen .mp-kinds button {
+  --skin: var(--ui-tab-unselected); --cut: 16 56; --edge: 8px 24px;
+  min-height: 46px; color: #d9e6ff; font-size: clamp(15px, 4.1vw, 17px);
+}
+[data-ui=new] #menuScreen .mp-kinds [aria-pressed=true] { --skin: var(--ui-tab-selected); color: var(--ev-color-text); }
+[data-ui=new] #menuScreen .mp-field > span { font-size: 14px; }
+[data-ui=new] #menuScreen .mp-filters :is(input, select) {
+  --skin: var(--ui-field); --cut: 16 54; --edge: 8px 22px;
+  height: 46px; padding-inline: 12px 10px; font-size: 14px;
+}
+[data-ui=new] #menuScreen .mp-filters :is(input, select):focus { --skin: var(--ui-field-focus); outline: 0; filter: brightness(1.2) drop-shadow(0 0 4px #ffcf4f); }
+[data-ui=new] .mp-filters option { background: #0d1732; color: var(--ev-color-text); }
+[data-ui=new] #menuScreen .mp-filters input::-webkit-calendar-picker-indicator { width: 20px; height: 20px; background: var(--ui-glyph-calendar) center / contain no-repeat; cursor: pointer; }
+[data-ui=new] .mp-field > .mp-listarrow { right: 12px; bottom: 13px; width: 20px; height: 20px; background: var(--ui-glyph-chevron) center / contain no-repeat !important; }
+[data-ui=new] #menuScreen[data-look=records] .mp-row { --skin: var(--ui-record-score-row); --cut: 32 78; --edge: 14px 34px; padding: 14px 16px 14px 22px; }
+[data-ui=new] #menuScreen[data-look=records] .mp-row.is-link:active { --skin: var(--ui-record-score-row-pressed); filter: none; }
+[data-ui=new] [data-message][data-empty]::before {
+  content: ""; display: block; width: min(56%, 200px); aspect-ratio: 420 / 300; margin: 4px auto -6px;
+  background: var(--ui-history-no-records) center / contain no-repeat;
+}
+
+@media (max-width: 359px) {
+  [data-ui=new] #menuScreen .mp-filters :is(input, select) { padding-inline: 9px 6px; }
+  [data-ui=new] #menuScreen .mp-filters input::-webkit-calendar-picker-indicator { width: 17px; height: 17px; }
+  [data-ui=new] #menuScreen .mp-kinds button { --edge: 8px 18px; }
+  [data-ui=new] .mp-setbox { padding: 20px; }
+  [data-ui=new] .mp-setbox .mp-soundrow { gap: 6px; padding-inline: 14px 8px; }
+}
+/* A short screen has no room under the filters: the machine stands beside its words. */
+@media (max-height: 640px) {
+  [data-ui=new] [data-message][data-empty] { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; text-align: left; }
+  [data-ui=new] [data-message][data-empty]::before { flex: none; width: 92px; margin: 0; }
+}

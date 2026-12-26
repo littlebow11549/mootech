@@ -465,7 +465,8 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
  <path fill="#fff2ab" d="M17 5Q17 14 25 15Q17 16 17 25Q16 16 9 15Q16 14 17 5M76 41Q76 49 83 50Q76 51 76 59Q75 51 69 50Q75 49 76 41"/>
 </svg>
 </main>
-<script type="application/json" id="uiTable">{"css": "assets/css/ui-garden.css?v=ar087e", "images": {"book_top": "assets/images/ui/porters_surprise_IMG051_ui-book-top.webp?v=ar087e", "book_strip": "assets/images/ui/porters_surprise_IMG052_ui-book-strip.webp?v=ar087e", "book_bottom": "assets/images/ui/porters_surprise_IMG053_ui-book-bottom.webp?v=ar087e", "book_heading_plaque": "assets/images/ui/porters_surprise_IMG054_ui-book-heading-plaque.webp?v=ar087e", "book_empty_wreath": "assets/images/ui/porters_surprise_IMG055_ui-book-empty-wreath.webp?v=ar087e", "walk_instruction_sign": "assets/images/ui/porters_surprise_IMG056_ui-walk-instruction-sign.webp?v=ar087e", "walk_return_plaque": "assets/images/ui/porters_surprise_IMG057_ui-walk-return-plaque.webp?v=ar087e", "walk_paw_icon": "assets/images/ui/porters_surprise_IMG058_ui-walk-paw-icon.webp?v=ar087e", "treasure_direction_arrow": "assets/images/ui/porters_surprise_IMG059_ui-treasure-direction-arrow.webp?v=ar087e", "reward_reveal_ordinary": "assets/images/ui/porters_surprise_IMG060_ui-reward-reveal-ordinary.webp?v=ar087e", "reward_reveal_grand": "assets/images/ui/porters_surprise_IMG061_ui-reward-reveal-grand.webp?v=ar087e", "footer_rules_normal": "assets/images/ui/porters_surprise_IMG062_ui-footer-rules-normal.webp?v=ar087e", "footer_rules_pressed": "assets/images/ui/porters_surprise_IMG063_ui-footer-rules-pressed.webp?v=ar087e", "footer_tickets_normal": "assets/images/ui/porters_surprise_IMG064_ui-footer-tickets-normal.webp?v=ar087e", "footer_history_normal": "assets/images/ui/porters_surprise_IMG065_ui-footer-history-normal.webp?v=ar087e", "footer_history_pressed": "assets/images/ui/porters_surprise_IMG066_ui-footer-history-pressed.webp?v=ar087e", "icon_close_normal": "assets/images/ui/porters_surprise_IMG067_ui-icon-close-normal.webp?v=ar087e", "icon_close_pressed": "assets/images/ui/porters_surprise_IMG068_ui-icon-close-pressed.webp?v=ar087e"}}</script><script src="assets/js/ui.js?v=ar087e"></script>
+<script type="application/json" id="uiTable">{"css": "assets/css/ui-garden.css?v=ar087e", "images": {"book_top": "assets/images/ui/porters_surprise_IMG051_ui-book-top.webp?v=ar087e", "book_strip": "assets/images/ui/porters_surprise_IMG052_ui-book-strip.webp?v=ar087e", "book_bottom": "assets/images/ui/porters_surprise_IMG053_ui-book-bottom.webp?v=ar087e", "book_heading_plaque": "assets/images/ui/porters_surprise_IMG054_ui-book-heading-plaque.webp?v=ar087e", "book_empty_wreath": "assets/images/ui/porters_surprise_IMG055_ui-book-empty-wreath.webp?v=ar087e", "walk_instruction_sign": "assets/images/ui/porters_surprise_IMG056_ui-walk-instruction-sign.webp?v=ar087e", "walk_return_plaque": "assets/images/ui/porters_surprise_IMG057_ui-walk-return-plaque.webp?v=ar087e", "walk_paw_icon": "assets/images/ui/porters_surprise_IMG058_ui-walk-paw-icon.webp?v=ar087e", "treasure_direction_arrow": "assets/images/ui/porters_surprise_IMG059_ui-treasure-direction-arrow.webp?v=ar087e", "reward_reveal_ordinary": "assets/images/ui/porters_surprise_IMG060_ui-reward-reveal-ordinary.webp?v=ar087e", "reward_reveal_grand": "assets/images/ui/porters_surprise_IMG061_ui-reward-reveal-grand.webp?v=ar087e", "footer_rules_normal": "assets/images/ui/porters_surprise_IMG062_ui-footer-rules-normal.webp?v=ar087e", "footer_rules_pressed": "assets/images/ui/porters_surprise_IMG063_ui-footer-rules-pressed.webp?v=ar087e", "footer_tickets_normal": "assets/images/ui/porters_surprise_IMG064_ui-footer-tickets-normal.webp?v=ar087e", "footer_history_normal": "assets/images/ui/porters_surprise_IMG065_ui-footer-history-normal.webp?v=ar087e", "footer_history_pressed": "assets/images/ui/porters_surprise_IMG066_ui-footer-history-pressed.webp?v=ar087e", "icon_close_normal": "assets/images/ui/porters_surprise_IMG067_ui-icon-close-normal.webp?v=ar087e", "icon_close_pressed": "assets/images/ui/porters_surprise_IMG068_ui-icon-close-pressed.webp?v=ar087e"}, "chest": {"frames": "assets/images/ui/porters_surprise_IMG069_ui-garden-chest-open.webp?v=bx2", "items": "assets/images/ui/porters_surprise_IMG070_ui-garden-chest-items.webp?v=bx2"}}</script><script src="assets/js/ui.js?v=ar087e"></script>
+<script src="assets/js/chest.js?v=bx3"></script>
 <!-- The MIT License
 
 Copyright © 2010-2024 three.js authors
@@ -3236,6 +3237,13 @@ function createJourney(){
   const o=put(halo,spark,i%2?gold:light,r*Math.cos(theta),r*Math.sin(theta),.02);
   o.userData.phase=i*2.63
  }
+ // 新寶箱（?ui=old 維持原寶箱）。圖都到了才換，每次挖寶開始時決定一次，演到一半不會換。
+ const trove=window.PorterChest?.(T,orb,rr);
+ let fresh=false;
+ function dress(){
+  fresh=!!trove?.ready;shell.visible=coffer.visible=halo.visible=!fresh;
+  if(fresh)trove.start(reduced.matches);else trove?.hide()
+ }
  function glimmer(t){
   const k=reduced.matches?0:t;
   const open=reduced.matches?1:Math.min(1,Math.max(0,(k-1.36)*2.5));
@@ -3278,7 +3286,7 @@ function createJourney(){
  function discover(directPreview=false){
   if(demo&&!testBubble)return;
   if(!demo&&!garden.dig()){syncSpots();updateGarden();return}
-  testBubble=false;prize=.001;target=null;showTarget();release();brake();
+  testBubble=false;prize=.001;dress();target=null;showTarget();release();brake();
   api.yaw=az();syncSpots();updateGarden();porterSound(directPreview?'testFound':'found')
  }
  info.onclick=()=>{if(api.on&&!prize)aim(0,0)};
@@ -3463,15 +3471,15 @@ function createJourney(){
    prize+=dt;
    api.dig=reduced.matches?0:Math.sin(Math.PI*Math.min(1,prize/.88))*(.8-.2*Math.cos(prize*19));
    info.textContent=prize<.72?msg[3]:demo?t[14]:msg[4]+' · '+dug+'/'+DIG_LIMIT;
-   const shown=orb.visible;orb.visible=prize>=.72;
-   if(orb.visible&&!shown&&window.EventGlow){
+   const burst=.72+(fresh&&!reduced.matches?trove.openAt+.06:0),shown=prize-dt>=burst;orb.visible=prize>=.72;
+   if(prize>=burst&&!shown&&window.EventGlow){
     projected.copy(orb.position).project(cam);const b=canvas.getBoundingClientRect();
     window.EventGlow.hit({x:b.left+b.width*(.5+.5*projected.x),y:b.top+b.height*(.5-.5*projected.y),r:b.width*.24},3);
    }
    const rise=Math.min(1,Math.max(0,(prize-.72)/.55));
    orb.scale.setScalar(Math.max(.001,Math.min(rise*1.5,1,(3.45-prize)*3)*1.24));
    orb.position.set(api.x*.58,.45+rise*1.14,api.z*.58);
-   glimmer(prize);
+   if(fresh){orb.scale.setScalar(1);orb.position.y=1.59;trove.frame(prize-.72,3.45-prize,cam)}else glimmer(prize);
    if(prize>=3.45){orb.visible=false;prize=api.dig=0}
    return
   }

@@ -39,3 +39,5 @@
 - `IMG066` — `porters_surprise_IMG066_ui-footer-history-pressed.webp`：紀錄項圈吊牌，按下（AR-087 預覽）；232×92。
 - `IMG067` — `porters_surprise_IMG067_ui-icon-close-normal.webp`：收藏簿關閉鍵，一般（AR-087 預覽）；172×172。
 - `IMG068` — `porters_surprise_IMG068_ui-icon-close-pressed.webp`：收藏簿關閉鍵，按下（AR-087 預覽）；172×172。
+- `IMG069` — `porters_surprise_IMG069_ui-garden-chest-open.webp`：庭園寶箱開蓋 16 格（4×4）（預覽）；1792×1792。
+- `IMG070` — `porters_surprise_IMG070_ui-garden-chest-items.webp`：庭園寶箱噴出的掌印金幣與四色寶石（5 格）（預覽）；800×160。

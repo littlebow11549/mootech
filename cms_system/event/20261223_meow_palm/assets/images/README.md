@@ -135,3 +135,26 @@
 - `IMG135` — `meow_palm_IMG135_party-dot-large.webp`：派對節奏圓點：大圓點（SRC057 P4）；320×320。
 - `IMG136` — `meow_palm_IMG136_combo-guard.webp`：派對：連擊豁免剩餘數量圖示（SRC064）；256×256。
 - `IMG137` — `meow_palm_IMG137_fold-arrow.webp`：玩法說明：展開箭頭（SRC066）；256×256。
+- `IMG138` — `meow_palm_IMG138_ui-modal-panel.webp`：暫停視窗框（AR-088 預覽）；700×530。
+- `IMG139` — `meow_palm_IMG139_ui-modal-title.webp`：暫停標題牌（AR-088 預覽）；600×92。
+- `IMG140` — `meow_palm_IMG140_ui-setting-row.webp`：設定列（AR-088 預覽）；600×100。
+- `IMG141` — `meow_palm_IMG141_ui-settings-panel.webp`：設定面板框（AR-088 預覽）；700×430。
+- `IMG142` — `meow_palm_IMG142_ui-button-primary-normal.webp`：主要鍵，一般（AR-088 預覽）；620×108。
+- `IMG143` — `meow_palm_IMG143_ui-button-primary-pressed.webp`：主要鍵，按下（AR-088 預覽）；620×108。
+- `IMG144` — `meow_palm_IMG144_ui-button-primary-disabled.webp`：主要鍵，停用（AR-088 預覽）；620×108。
+- `IMG145` — `meow_palm_IMG145_ui-button-secondary-normal.webp`：次要鍵，一般（AR-088 預覽）；620×108。
+- `IMG146` — `meow_palm_IMG146_ui-button-secondary-pressed.webp`：次要鍵，按下（AR-088 預覽）；620×108。
+- `IMG147` — `meow_palm_IMG147_ui-button-secondary-disabled.webp`：次要鍵，停用（AR-088 預覽）；620×108。
+- `IMG148` — `meow_palm_IMG148_ui-button-quiet-normal.webp`：安靜鍵，一般（AR-088 預覽）；188×88。
+- `IMG149` — `meow_palm_IMG149_ui-button-quiet-pressed.webp`：安靜鍵，按下（AR-088 預覽）；188×88。
+- `IMG150` — `meow_palm_IMG150_ui-tab-selected.webp`：紀錄分頁，選中（AR-088 預覽）；212×91。
+- `IMG151` — `meow_palm_IMG151_ui-tab-unselected.webp`：紀錄分頁，未選（AR-088 預覽）；212×91。
+- `IMG152` — `meow_palm_IMG152_ui-field-normal.webp`：篩選欄，一般（AR-088 預覽）；320×92。
+- `IMG153` — `meow_palm_IMG153_ui-field-focus.webp`：篩選欄，焦點（AR-088 預覽）；320×92。
+- `IMG154` — `meow_palm_IMG154_ui-record-score-row-normal.webp`：戰績列，一般（AR-088 預覽）；680×160。
+- `IMG155` — `meow_palm_IMG155_ui-record-score-row-pressed.webp`：戰績列，按下（AR-088 預覽）；680×160。
+- `IMG156` — `meow_palm_IMG156_ui-history-no-records.webp`：紀錄空狀態票根機（AR-088 預覽）；420×300。
+- `IMG157` — `meow_palm_IMG157_ui-glyph-chevron.webp`：下拉箭頭（AR-088 預覽）；72×46。
+- `IMG158` — `meow_palm_IMG158_ui-glyph-calendar.webp`：日期圖示（AR-088 預覽）；72×70。
+- `IMG159` — `meow_palm_IMG159_ui-switch-off.webp`：設定開關，關（AR-088 預覽）；220×78。
+- `IMG160` — `meow_palm_IMG160_ui-switch-on.webp`：設定開關，開（AR-088 預覽）；220×78。

@@ -59,6 +59,10 @@ window.EVENT_CONFIG = {
       "footer_history_pressed": "assets/images/ui/porters_surprise_IMG066_ui-footer-history-pressed.webp?v=ar087e",
       "icon_close_normal": "assets/images/ui/porters_surprise_IMG067_ui-icon-close-normal.webp?v=ar087e",
       "icon_close_pressed": "assets/images/ui/porters_surprise_IMG068_ui-icon-close-pressed.webp?v=ar087e"
+    },
+    "chest": {
+      "frames": "assets/images/ui/porters_surprise_IMG069_ui-garden-chest-open.webp?v=bx2",
+      "items": "assets/images/ui/porters_surprise_IMG070_ui-garden-chest-items.webp?v=bx2"
     }
   },
   "sounds": {

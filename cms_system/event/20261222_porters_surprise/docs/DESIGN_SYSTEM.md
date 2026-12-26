@@ -52,9 +52,9 @@
 - [專案美術與品質鐵則](../../../CLAUDE.md) · [換主題規格](../../../docs/EVENT_THEME_RESKIN.md) · [素材規格](../../../docs/ASSET_STANDARD.md) · [最新根交接](../../../HANDOFF.md)
 - 技能庫：已查 [event-workflow](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/event-workflow/SKILL.md)、[game-ui-art](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/ui-craft/references/game-ui-art.md)、[mobile-viewport](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/ui-craft/references/mobile-viewport.md)；本輪用於盤點與未來驗收規格，不做新設計/新色票。
 
-## 8. 庭園收藏簿 GUI 元件（預覽 `?ui=new`，2026-12-26）
+## 8. 庭園收藏簿 GUI 元件（正式外觀，2026-12-26；`?ui=old` 看回舊版）
 
-AR-087 的 49 張元件接入 16 張（收藏簿內頁拆三段，共 18 個檔），正式網址外觀未變，等使用者確認後才換。原稿在 `art/gui-2026`（`7ee248f3`）。
+AR-087 的 49 張元件接入 16 張（收藏簿內頁拆三段，共 18 個檔），使用者 2026-12-26 核准，已是正式外觀。原稿在 `art/gui-2026`（`7ee248f3`）。
 
 - 入口：圖表內嵌在 `index.html` 的 `#uiTable`，`assets/js/ui.js` 套用 `assets/css/ui-garden.css`；`config.js` 的 `ui` 是同一份資料，供素材檢查。進站載入會等圖到齊；任一張圖或樣式載不到、或超過 12 秒，就整組退回原外觀。文件提到的 `web-preview.py` 不在任何倉庫，掛接點直接改在 `index.html`。
 - 收藏簿：上段、下段固定比例，只拉長中間書背直邊，花飾與金角不變形；內容照原本捲動、展開。空頁花環疊原 IMG035 黃禮物。
@@ -64,6 +64,13 @@ AR-087 的 49 張元件接入 16 張（收藏簿內頁拆三段，共 18 個檔�
 - 揭曉獎牌在泡泡爆開、獎品長出來之後才出現。單開顯示該獎品；全開只有真的抽到票券時才顯示大獎牌，其餘維持原提示句。
 - 沒換：波特、七泡、庭園、Logo、藍單開／橘全開、Skip、散步鍵、零次泡泡框、音效開關與所有聲音。
 - 沒用到：封面、`footer_tag`、`glyph`、輔助鍵、`generic_panel`、`nav_divider_plaque`、其他控制圖示（畫面上沒有對應的現有控制）。
+
+### 庭園寶箱（正式）
+
+- 藍漆木箱、金框、狗掌徽章、紫藤，與收藏簿同一套配色。Blender 建模，程式在 `source/3d/porters_surprise_SRC002_garden_chest/`。
+- `assets/js/chest.js`：16 格開蓋圖＋寶石、掌印金幣與光芒。演出仍在原本的 2.73 秒內，音效、保底、次數不變。
+- 箱底固定在波特頭上；上方或左右空間不夠時等比縮小、往內移，不會切到。
+- 減少動態時直接顯示開好的箱子，不噴寶石。圖還沒載到或載不到，演原本的寶箱。
 
 ### 貼到新對話
 
