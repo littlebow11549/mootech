@@ -154,3 +154,7 @@
 | `sounds.click` | `../20261111_survival_spin/assets/sounds/survival_spin_SFX001_click.mp3` |
 | `sounds.rewardLose` | `../20261111_survival_spin/assets/sounds/survival_spin_SFX003_reward-lose.mp3` |
 | `assetSpecs.share` | `../shared/assets/images/shared_IMG002_icon-share.webp` |
+
+
+### AR-066 V2 quality preview
+- `assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb`: 6796560 bytes, SHA256 `06d815cb3627b0e3131bb73968d7eca41ff2d2afeaad1f8b060d42adaa686696`; 2048px textures, non-image buffer data unchanged vs archived source. V1 retained. Preview only, two clips.

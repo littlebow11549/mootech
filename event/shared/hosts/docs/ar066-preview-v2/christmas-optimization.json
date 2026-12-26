@@ -1,0 +1,37 @@
+{
+  "original": 18278508,
+  "runtime": 6926400,
+  "sourceSha": "a13f3e59592d1cfc61cf035a7627809af3b81678155e95e949be8ab105969786",
+  "runtimeSha": "334b712186267a406ce73d3cc7ed83c862e5688c72187801289458cfe739f57d",
+  "identicalNonImageBufferViews": 257,
+  "imageStats": [
+    {
+      "name": "Christmas_Jiyoon_Body_H35_4K_normal",
+      "original": 11239405,
+      "optimized": 3617431,
+      "resolution": 2048
+    },
+    {
+      "name": "Christmas_Jiyoon_Body_H35_4K_basecolor",
+      "original": 3096100,
+      "optimized": 928404,
+      "resolution": 2048
+    },
+    {
+      "name": "Christmas_Jiyoon_Body_H35_4K_rm",
+      "original": 2171452,
+      "optimized": 609304,
+      "resolution": 2048
+    }
+  ],
+  "unchanged": [
+    "nodes",
+    "meshes",
+    "materials",
+    "animations",
+    "skins",
+    "accessors",
+    "textures",
+    "images"
+  ]
+}

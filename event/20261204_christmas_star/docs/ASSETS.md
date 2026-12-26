@@ -198,3 +198,7 @@
 | `defaultContent.prizes.9.icon` | `../20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG007_icon-bonus.svg` |
 | `defaultContent.prizes.10.icon` | `../20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG011_icon-points.svg` |
 | `defaultContent.prizes.11.icon` | `../20261111_lucky_wheel/assets/images/icons/lucky_wheel_IMG009_icon-coin.svg` |
+
+
+### AR-066 V2 quality preview
+- `assets/3d/models/christmas_star_3D002_host-preview-v2.glb`: 6926400 bytes, SHA256 `334b712186267a406ce73d3cc7ed83c862e5688c72187801289458cfe739f57d`; 2048px textures, non-image buffer data unchanged vs archived source. V1 retained. Preview only, two clips.

@@ -979,3 +979,8 @@ v4 波特試玩採用 E26～28。每次載入重排 10 處，單開計 1、全�
 - Host slots preserve existing CSS container and poster alpha anchor, programmatic rendering only. No game rules, records, outcome selection, audio, existing source or Guard changes. Verify actual scene via Chrome, no real draws; production 3D replacement waits verified complete models and approval.
 
 - Local isolated 390x844 Chrome: both actual two-clip assets loaded, idle/positive mock result joy_big, 2D fallback on spinning/loss, default no 3D canvas; no JS exceptions, no real draws. Rabbit optimized 3,328,216 bytes (197 nonimage views identical); Christmas 1,693,268 bytes unchanged. Proof: event/shared/hosts/docs/ar066-preview-v1/README.md. Physical device and full clip pack remain pending.
+
+
+## AR-066 V2 visual-quality opt-in preview (2026-12-27)
+- User review of first opt-in: visual quality insufficient. Preserved V1 and default; V2 uses archive review PMREM studio panels, ACES exposure, cool/warm fill and rim, ortho camera, transparent 3D contact shadow and larger safe game framing. Existing two motion clip source, no new Tripo. 2K source texture derivatives only; original 4K raw remains intact.
+- Skill lookup reused AR066 prior character review/AR074, event-workflow and character-motion-rabbit. No Guard/other games changes. Existing 2D fallback for spinning/loss/loading or error. No full-model pack; do not claim fixed topology or accepted art.

@@ -1,0 +1,37 @@
+{
+  "original": 18386356,
+  "runtime": 6796560,
+  "sourceSha": "7d368bea6be03f1fb4d68c481b298a5b28965b3f7bd527775f285c20f92d4147",
+  "runtimeSha": "06d815cb3627b0e3131bb73968d7eca41ff2d2afeaad1f8b060d42adaa686696",
+  "identicalNonImageBufferViews": 197,
+  "imageStats": [
+    {
+      "name": "Rabbit_Body_H35_4K_normal",
+      "original": 11755206,
+      "optimized": 3520552,
+      "resolution": 2048
+    },
+    {
+      "name": "Rabbit_Body_H35_4K_basecolor",
+      "original": 2803631,
+      "optimized": 838584,
+      "resolution": 2048
+    },
+    {
+      "name": "Rabbit_Body_H35_4K_rm",
+      "original": 1914767,
+      "optimized": 524887,
+      "resolution": 2048
+    }
+  ],
+  "unchanged": [
+    "nodes",
+    "meshes",
+    "materials",
+    "animations",
+    "skins",
+    "accessors",
+    "textures",
+    "images"
+  ]
+}
