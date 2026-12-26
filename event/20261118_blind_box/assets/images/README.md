@@ -32,3 +32,36 @@
 - `IMG028` — `blind_box_IMG028_mall-ten.webp`：商城活動商品宣傳圖：ten；所有 CMS 版本共用；768×512。
 - `IMG029` — `blind_box_IMG029_mall-value.webp`：商城活動商品宣傳圖：value；所有 CMS 版本共用；768×512。
 - `IMG030` — `blind_box_IMG030_mall-vip.webp`：商城活動商品宣傳圖：vip；所有 CMS 版本共用；768×512。
+- `IMG031` — `blind_box_IMG031_ui-plinth-common.webp`：獎品底座，普通（AR-089 預覽）；320×128。
+- `IMG032` — `blind_box_IMG032_ui-plinth-rare.webp`：獎品底座，稀有（AR-089 預覽）；320×128。
+- `IMG033` — `blind_box_IMG033_ui-plinth-epic.webp`：獎品底座，史詩（AR-089 預覽）；320×128。
+- `IMG034` — `blind_box_IMG034_ui-plinth-legendary.webp`：獎品底座，最高級（AR-089 預覽）；320×128。
+- `IMG035` — `blind_box_IMG035_ui-plinth-empty.webp`：獎品底座，再來一次（AR-089 預覽）；320×128。
+- `IMG036` — `blind_box_IMG036_ui-caption-common.webp`：獎品名牌，普通（AR-089 預覽）；240×98。
+- `IMG037` — `blind_box_IMG037_ui-caption-rare.webp`：獎品名牌，稀有（AR-089 預覽）；240×98。
+- `IMG038` — `blind_box_IMG038_ui-caption-epic.webp`：獎品名牌，史詩（AR-089 預覽）；240×98。
+- `IMG039` — `blind_box_IMG039_ui-caption-legendary.webp`：獎品名牌，最高級（AR-089 預覽）；240×98。
+- `IMG040` — `blind_box_IMG040_ui-caption-empty.webp`：獎品名牌，再來一次（AR-089 預覽）；240×98。
+- `IMG041` — `blind_box_IMG041_ui-light-common.webp`：獎品燈光，普通（AR-089 預覽）；260×274。
+- `IMG042` — `blind_box_IMG042_ui-light-rare.webp`：獎品燈光，稀有（AR-089 預覽）；260×274。
+- `IMG043` — `blind_box_IMG043_ui-light-epic.webp`：獎品燈光，史詩（AR-089 預覽）；260×274。
+- `IMG044` — `blind_box_IMG044_ui-light-legendary.webp`：獎品燈光，最高級（AR-089 預覽）；260×274。
+- `IMG045` — `blind_box_IMG045_ui-vault-alcove.webp`：寶庫格（AR-089 預覽）；232×256。
+- `IMG046` — `blind_box_IMG046_ui-vault-alcove-closed.webp`：寶庫封閉拱門，純裝飾（AR-089 預覽）；232×256。
+- `IMG047` — `blind_box_IMG047_ui-vault-header.webp`：寶庫門楣（AR-089 預覽）；720×210。
+- `IMG048` — `blind_box_IMG048_ui-vault-floor.webp`：寶庫地面（AR-089 預覽）；720×138。
+- `IMG049` — `blind_box_IMG049_ui-hint-plaque.webp`：提示牌（AR-089 預覽）；600×114。
+- `IMG050` — `blind_box_IMG050_ui-rules-panel.webp`：規則面板（AR-089 預覽）；720×980。
+- `IMG051` — `blind_box_IMG051_ui-history-panel.webp`：紀錄面板（AR-089 預覽）；720×980。
+- `IMG052` — `blind_box_IMG052_ui-rule-number-chip.webp`：規則編號底（AR-089 預覽）；84×84。
+- `IMG053` — `blind_box_IMG053_ui-button-primary-normal.webp`：主鍵，一般（AR-089 預覽）；660×198。
+- `IMG054` — `blind_box_IMG054_ui-button-primary-pressed.webp`：主鍵，按下（AR-089 預覽）；660×198。
+- `IMG055` — `blind_box_IMG055_ui-button-primary-disabled.webp`：主鍵，停用（AR-089 預覽）；660×198。
+- `IMG056` — `blind_box_IMG056_ui-button-secondary-normal.webp`：次要鍵，一般（AR-089 預覽）；560×152。
+- `IMG057` — `blind_box_IMG057_ui-button-secondary-pressed.webp`：次要鍵，按下（AR-089 預覽）；560×152。
+- `IMG058` — `blind_box_IMG058_ui-icon-left-normal.webp`：左箭頭，一般（AR-089 預覽）；112×112。
+- `IMG059` — `blind_box_IMG059_ui-icon-left-pressed.webp`：左箭頭，按下（AR-089 預覽）；112×112。
+- `IMG060` — `blind_box_IMG060_ui-icon-right-normal.webp`：右箭頭，一般（AR-089 預覽）；112×112。
+- `IMG061` — `blind_box_IMG061_ui-icon-right-pressed.webp`：右箭頭，按下（AR-089 預覽）；112×112。
+- `IMG062` — `blind_box_IMG062_ui-icon-up-normal.webp`：回頂端，一般（AR-089 預覽）；112×112。
+- `IMG063` — `blind_box_IMG063_ui-icon-up-pressed.webp`：回頂端，按下（AR-089 預覽）；112×112。

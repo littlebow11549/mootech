@@ -18,6 +18,21 @@
 
 八個活動以 [event/README.md](README.md) 的現行清單核對；shared、_template、歸檔與相容轉址不是獨立玩法。Sweet Kingdom、Christmas Star 既有 SPEC_LOCK 及 Meow Palm STAGE_CONTRACT 仍適用；新文件只聚合現行來源，不取代。
 
+## 新 GUI 上線狀態（2026-12-26）
+
+新外觀都由各活動的 `config.js` 的元件清單與開關程式套用；`?ui=old` 看回舊版，缺圖整組退回舊版。CMS 各版活動頁與遊戲中心用的是同一份活動，會一起更新。
+
+| 活動 | 需求單 | 狀態 | 規格 |
+|---|---|---|---|
+| 幸運轉盤 | AR-085 | 正式 | [第 8 節](20261111_lucky_wheel/docs/DESIGN_SYSTEM.md) |
+| 生存轉盤＋3D 守衛 | AR-086／AR-100 | 正式 | [最後一節](20261111_survival_spin/docs/DESIGN_SYSTEM.md) |
+| 魔幻卡包 | AR-084 | 正式 | [第 8 節](20261118_card_pack/docs/DESIGN_SYSTEM.md) |
+| 沙漠寶箱 | AR-089 | 預覽 `?ui=new`，等認可 | [第 8 節](20261118_blind_box/docs/DESIGN_SYSTEM.md) |
+| 彩虹慶典（甜點王國） | AR-090 | 正式 | [第 8 節](20261202_sweet_kingdom/docs/DESIGN_SYSTEM.md) |
+| 聖誕星願 | AR-083 | 正式 | [第 9 節](20261204_christmas_star/docs/DESIGN_SYSTEM.md) |
+| 狗狗波特的驚喜 | AR-087 | 正式 | [第 8 節](20261222_porters_surprise/docs/DESIGN_SYSTEM.md) |
+| 喵來神掌 | AR-088 | 正式 | [DESIGN_SYSTEM](20261223_meow_palm/docs/DESIGN_SYSTEM.md) |
+
 ## 共用鐵則與差異
 
 1. **以每款現役簽名形狀、材質、光源、紋樣及 token 為基準**；不能用通用 CSS 框染色充數。UI 文字可伸縮，四角雕花保留；背景、裝飾不遮操作。不同活動 palette 不合併成一套，也不引入新顏色。
