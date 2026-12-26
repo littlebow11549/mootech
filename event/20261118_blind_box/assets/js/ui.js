@@ -1,5 +1,5 @@
 /*
- * 寶庫 GUI 元件（預覽：網址 ?ui=new 開啟）：圖片以 --ui-<name> 提供給 config.ui.css，並在 <html> 標上 data-ui。
+ * 寶庫 GUI 元件（正式外觀；網址 ?ui=old 看回舊版）：圖片以 --ui-<name> 提供給 config.ui.css，並在 <html> 標上 data-ui。
  * 圖片同時交給進站載入畫面等待；任一張圖或樣式載不到就整組退回原本外觀。
  */
 (function () {
@@ -7,7 +7,7 @@
 
   var cfg = window.EVENT_CONFIG;
   var ui = cfg.ui;
-  if (!ui || !/[?&]ui=new(&|$)/.test(location.search)) return;
+  if (!ui || /[?&]ui=old(&|$)/.test(location.search)) return;
 
   var root = document.documentElement;
   var link = document.createElement('link');

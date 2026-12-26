@@ -27,7 +27,7 @@
 | 幸運轉盤 | AR-085 | 正式 | [第 8 節](20261111_lucky_wheel/docs/DESIGN_SYSTEM.md) |
 | 生存轉盤＋3D 守衛 | AR-086／AR-100 | 正式 | [最後一節](20261111_survival_spin/docs/DESIGN_SYSTEM.md) |
 | 魔幻卡包 | AR-084 | 正式 | [第 8 節](20261118_card_pack/docs/DESIGN_SYSTEM.md) |
-| 沙漠寶箱 | AR-089 | 預覽 `?ui=new`，等認可 | [第 8 節](20261118_blind_box/docs/DESIGN_SYSTEM.md) |
+| 沙漠寶箱 | AR-089 | 正式 | [第 8 節](20261118_blind_box/docs/DESIGN_SYSTEM.md) |
 | 彩虹慶典（甜點王國） | AR-090 | 正式 | [第 8 節](20261202_sweet_kingdom/docs/DESIGN_SYSTEM.md) |
 | 聖誕星願 | AR-083 | 正式 | [第 9 節](20261204_christmas_star/docs/DESIGN_SYSTEM.md) |
 | 狗狗波特的驚喜 | AR-087 | 正式 | [第 8 節](20261222_porters_surprise/docs/DESIGN_SYSTEM.md) |
