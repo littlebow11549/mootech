@@ -44,9 +44,11 @@
 | IMG006 | [sweet_kingdom_IMG006_secret-front.webp](../assets/images/reveal/sweet_kingdom_IMG006_secret-front.webp) | 隱藏版獎卡金色皇冠正面 | 600×900 | 不透明 · webp | `images.secretFront` |
 | IMG039 | [sweet_kingdom_IMG039_ui-rule-medallion.webp](../assets/images/ui/sweet_kingdom_IMG039_ui-rule-medallion.webp) | 規則編號徽章（AR-090） | 192×192 | 保留 alpha · webp | `ui.images.rule_medallion` |
 | IMG040 | [sweet_kingdom_IMG040_ui-reveal-display.webp](../assets/images/ui/sweet_kingdom_IMG040_ui-reveal-display.webp) | 多包結果糖果櫥窗（AR-090） | 900×1350 | 不透明 · webp | `ui.images.reveal_display` |
-| IMG041 | [sweet_kingdom_IMG041_ui-frame-common.webp](../assets/images/ui/sweet_kingdom_IMG041_ui-frame-common.webp) | 獎卡框，普通（AR-090） | 323×459 | 保留 alpha · webp | `ui.images.frame_common` |
-| IMG042 | [sweet_kingdom_IMG042_ui-frame-rare.webp](../assets/images/ui/sweet_kingdom_IMG042_ui-frame-rare.webp) | 獎卡框，稀有（AR-090） | 313×493 | 保留 alpha · webp | `ui.images.frame_rare` |
-| IMG043 | [sweet_kingdom_IMG043_ui-frame-epic.webp](../assets/images/ui/sweet_kingdom_IMG043_ui-frame-epic.webp) | 獎卡框，史詩（AR-090） | 325×535 | 保留 alpha · webp | `ui.images.frame_epic` |
+| IMG041 | [sweet_kingdom_IMG041_ui-frame-common.webp](../assets/images/ui/sweet_kingdom_IMG041_ui-frame-common.webp) | 獎卡框，普通（AR-090） | 581×839 | 保留 alpha · webp | `ui.images.frame_common` |
+| IMG042 | [sweet_kingdom_IMG042_ui-frame-rare.webp](../assets/images/ui/sweet_kingdom_IMG042_ui-frame-rare.webp) | 獎卡框，稀有（AR-090） | 564×881 | 保留 alpha · webp | `ui.images.frame_rare` |
+| IMG043 | [sweet_kingdom_IMG043_ui-frame-epic.webp](../assets/images/ui/sweet_kingdom_IMG043_ui-frame-epic.webp) | 獎卡框，史詩（AR-090） | 556×882 | 保留 alpha · webp | `ui.images.frame_epic` |
+| IMG044 | [sweet_kingdom_IMG044_ui-button-primary-pressed.webp](../assets/images/ui/sweet_kingdom_IMG044_ui-button-primary-pressed.webp) | 主鍵，按下（AR-090） | 675×203 | 保留 alpha · webp | `ui.images.button_primary_pressed` |
+| IMG045 | [sweet_kingdom_IMG045_ui-button-primary-disabled.webp](../assets/images/ui/sweet_kingdom_IMG045_ui-button-primary-disabled.webp) | 主鍵，停用（AR-090） | 675×203 | 保留 alpha · webp | `ui.images.button_primary_disabled` |
 
 ### 背景音樂 — `assets/music/`
 

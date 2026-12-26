@@ -59,7 +59,7 @@ CMS 公開 en/ko/th、內部 zh；遊戲中心版另有 ja 文案（`shared/stri
 
 ## 8. AR-085 舞台 GUI（正式，2026-12-26）
 
-- 預設就是新外觀；`?ui=old` 看回舊版。`assets/js/ui.js` 讀 `config.js` 的 `ui`，把 IMG041–063 設成 `--ui-<name>`，樣式在 `assets/css/ui-stage.css`；任一張圖載不到就整組退回舊外觀。
+- 預設就是新外觀；`?ui=old` 看回舊版。`assets/js/ui.js` 讀 `config.js` 的 `ui`，把 IMG041–065 設成 `--ui-<name>`，樣式在 `assets/css/ui-stage.css`；任一張圖載不到就整組退回舊外觀。
 - 三顆控制鍵同為 54px 高：自動（紅）、快速（橘棕，開啟轉亮橘並顯示 ON／OFF）、跳過（黑）；商城鍵同寬。
 - 結果框分三種：`data-grade` 為 `win`、`grand`（稀有度高的獎，與光效共用同一個分級）、`retry`（再轉一次）。十連結果依當次最高的一項決定。
 - 七個獎項圖示採 V5 簡潔版，只換活動自己的圖；後台或遊戲中心給的獎項圖不動。
