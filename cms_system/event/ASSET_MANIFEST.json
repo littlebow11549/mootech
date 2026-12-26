@@ -3084,6 +3084,567 @@
       ]
     },
     {
+      "event": "20261118_card_pack",
+      "id": "IMG029",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG029_ui-reward-front-common.webp",
+      "bytes": 82110,
+      "sha256": "b7422f776b387663403a884b9de36a428ed0f42c825503d63cca52aefcdc2f6c",
+      "width": 580,
+      "height": 880,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "普通獎卡正面（AR-084 預覽）",
+      "slots": [
+        "ui.images.reward_front_common"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG030",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG030_ui-reward-front-rare.webp",
+      "bytes": 90542,
+      "sha256": "cb1f2f392a272f027589bb592a2244a7d7b57b67ddc3015e8fcdbc4795aeed74",
+      "width": 580,
+      "height": 880,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "稀有獎卡正面（AR-084 預覽）",
+      "slots": [
+        "ui.images.reward_front_rare"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG031",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG031_ui-reward-front-epic.webp",
+      "bytes": 86828,
+      "sha256": "e7d74135f36031cad51e8d76b9d5198b2e1c5b92fb75f88cff312f7157cea5fb",
+      "width": 580,
+      "height": 880,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "史詩獎卡正面（AR-084 預覽）",
+      "slots": [
+        "ui.images.reward_front_epic"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG032",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG032_ui-reward-front-legendary.webp",
+      "bytes": 88868,
+      "sha256": "ef494a126ce0d506ffbe7674b764cd8db9be150212e3b4eff4cda0ec46df3186",
+      "width": 580,
+      "height": 880,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "傳說獎卡正面（AR-084 預覽）",
+      "slots": [
+        "ui.images.reward_front_legendary"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG033",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG033_ui-reward-back.webp",
+      "bytes": 101374,
+      "sha256": "aa58a6a361e321e9f11262e8e20d1571cd3c298002ace261d86f1bcfb17445ee",
+      "width": 580,
+      "height": 880,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎卡背面（AR-084 預覽）",
+      "slots": [
+        "ui.images.reward_back"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG034",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG034_ui-reveal-stage-side-left.webp",
+      "bytes": 18142,
+      "sha256": "0ec9916be9522c24efe8602e6895bddef824e9de8cf15f66fbb8fbaae8283b52",
+      "width": 44,
+      "height": 1460,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "揭曉畫面左側飾邊（AR-084 預覽）",
+      "slots": [
+        "ui.images.reveal_stage_side_left"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG035",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG035_ui-reveal-stage-side-right.webp",
+      "bytes": 17746,
+      "sha256": "2b104c31ee758aa81a3185b54d12c6596830c0aa8db3a1c6542638839065e703",
+      "width": 44,
+      "height": 1460,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "揭曉畫面右側飾邊（AR-084 預覽）",
+      "slots": [
+        "ui.images.reveal_stage_side_right"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG036",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG036_ui-reveal-halo.webp",
+      "bytes": 22254,
+      "sha256": "7646626fe341dcb6dda454db3a2a2b23ec3b110ea6ba60de9629b52e3206c693",
+      "width": 720,
+      "height": 110,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "揭曉畫面卡片底部光環（AR-084 預覽）",
+      "slots": [
+        "ui.images.reveal_halo"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG037",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG037_ui-folio-panel.webp",
+      "bytes": 50874,
+      "sha256": "6ab8ea2376700a0ccaa2b9dadc51acb6c670aa6d66888088bdf9463cede2bd89",
+      "width": 680,
+      "height": 940,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "規則／紀錄星圖冊外框（AR-084 預覽）",
+      "slots": [
+        "ui.images.folio_panel"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG038",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG038_ui-folio-heading.webp",
+      "bytes": 15040,
+      "sha256": "5685716494f41e82325c3939f333b080eb423eae7d670fb9b371b283ae7184a5",
+      "width": 580,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "規則／紀錄標題牌（AR-084 預覽）",
+      "slots": [
+        "ui.images.folio_heading"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG039",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG039_ui-button-primary-normal.webp",
+      "bytes": 33216,
+      "sha256": "08616e046e2d78fde202044e64585d01847a81874730b0ddde45c18f5d1001d8",
+      "width": 700,
+      "height": 188,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "主鍵，一般（AR-084 預覽）",
+      "slots": [
+        "ui.images.button_primary_normal"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG040",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG040_ui-button-primary-pressed.webp",
+      "bytes": 31374,
+      "sha256": "fca6348b455ee5a1f8498e03a31034644b84b4fc476c79cb70696d03be290e1f",
+      "width": 700,
+      "height": 188,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "主鍵，按下（AR-084 預覽）",
+      "slots": [
+        "ui.images.button_primary_pressed"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG041",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG041_ui-button-primary-disabled.webp",
+      "bytes": 24490,
+      "sha256": "f5aeb0eb3c4b15e00a98b30d519e8b9abc8f02cfa484399576763a652f8f3b69",
+      "width": 700,
+      "height": 188,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "主鍵，停用（AR-084 預覽）",
+      "slots": [
+        "ui.images.button_primary_disabled"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG042",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG042_ui-button-secondary-normal.webp",
+      "bytes": 11538,
+      "sha256": "37cf64e61d8aa585118c6e8124bb75e4989eb79391244cd38d5c6814ea41c7ab",
+      "width": 588,
+      "height": 104,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "次鍵，一般（AR-084 預覽）",
+      "slots": [
+        "ui.images.button_secondary_normal"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG043",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG043_ui-button-secondary-pressed.webp",
+      "bytes": 10714,
+      "sha256": "82911ba1ef333c1c1596cfcb993dbd8fb574248f27bcc462bc5c23f125ba3758",
+      "width": 588,
+      "height": 104,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "次鍵，按下（AR-084 預覽）",
+      "slots": [
+        "ui.images.button_secondary_pressed"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG044",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG044_ui-button-secondary-disabled.webp",
+      "bytes": 8658,
+      "sha256": "f6eb303c4689ea186c06e27eff4c1a8b5237a5f7bb6d4141f02cdcbeec1a4ed3",
+      "width": 588,
+      "height": 104,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "次鍵，停用（AR-084 預覽）",
+      "slots": [
+        "ui.images.button_secondary_disabled"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG045",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG045_ui-pick-hint-plate.webp",
+      "bytes": 12728,
+      "sha256": "f554dbf07f7810966008fd6781e3b61e38911b8fd1bd6d2e4d52a26e799bc600",
+      "width": 620,
+      "height": 80,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "選卡包提示牌（AR-084 預覽）",
+      "slots": [
+        "ui.images.pick_hint_plate"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG046",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG046_ui-packs-left-plate.webp",
+      "bytes": 16230,
+      "sha256": "d8a133c29e5ea4870f3be3078420f85f0f96016a2eec7112a6279a9953fcc1a0",
+      "width": 540,
+      "height": 116,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "剩餘包數牌（AR-084 預覽）",
+      "slots": [
+        "ui.images.packs_left_plate"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG047",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG047_ui-tab-selected.webp",
+      "bytes": 6260,
+      "sha256": "a5feb6cf0ad099c1355c246df525d22dca5d0f0986a3422a3e056a8f561ee35a",
+      "width": 316,
+      "height": 76,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "紀錄翻頁鍵，一般（AR-084 預覽）",
+      "slots": [
+        "ui.images.tab_selected"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG048",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG048_ui-tab-unselected.webp",
+      "bytes": 5904,
+      "sha256": "c9efa25170bacfa715c0d93306c988bcab80a35f36e0c9d0a891a508695042bb",
+      "width": 316,
+      "height": 76,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "紀錄翻頁鍵，按下（AR-084 預覽）",
+      "slots": [
+        "ui.images.tab_unselected"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG049",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG049_ui-tab-disabled.webp",
+      "bytes": 4774,
+      "sha256": "5e2d03450bcc770055c147315bd585d0338a09cdce910ceba3a8feae1fb114aa",
+      "width": 316,
+      "height": 76,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "紀錄翻頁鍵，停用（AR-084 預覽）",
+      "slots": [
+        "ui.images.tab_disabled"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG050",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG050_ui-icon-previous-normal.webp",
+      "bytes": 8548,
+      "sha256": "6b549fe16436935ea5fd7e76b97c2e980fb526a1857860dce9f8e5c70f7f3e6f",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "上一包，一般（AR-084 預覽）",
+      "slots": [
+        "ui.images.icon_previous_normal"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG051",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG051_ui-icon-previous-pressed.webp",
+      "bytes": 7932,
+      "sha256": "a2299d7381ae4a7d2423176217aa81666ca710d52750e78d7e203e8447b15761",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "上一包，按下（AR-084 預覽）",
+      "slots": [
+        "ui.images.icon_previous_pressed"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG052",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG052_ui-icon-next-normal.webp",
+      "bytes": 8608,
+      "sha256": "e466ba1bc815a4d9ea9b3b5909782298576df423d75530fcac8e354b27b52b5f",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "下一包，一般（AR-084 預覽）",
+      "slots": [
+        "ui.images.icon_next_normal"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG053",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG053_ui-icon-next-pressed.webp",
+      "bytes": 7954,
+      "sha256": "0dd8ebc04c7b62df5094791b3673c2cb3f90143f90f68d72bc73bf1df1c6f943",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "下一包，按下（AR-084 預覽）",
+      "slots": [
+        "ui.images.icon_next_pressed"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG054",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG054_ui-icon-up-normal.webp",
+      "bytes": 8622,
+      "sha256": "472bcad854c62a097abd7c2ffe803d66da01e034710f2ea2ec792c664bacb962",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "回頂部，一般（AR-084 預覽）",
+      "slots": [
+        "ui.images.icon_up_normal"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG055",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG055_ui-icon-up-pressed.webp",
+      "bytes": 7972,
+      "sha256": "56f8e7c527e639cbee57d565538f42e72c334ce7b74f0c94c472f80a3b23fb45",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "回頂部，按下（AR-084 預覽）",
+      "slots": [
+        "ui.images.icon_up_pressed"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG056",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG056_ui-icon-sound-on-normal.webp",
+      "bytes": 9352,
+      "sha256": "6546534110e6830edbc094cdb849cdb22985c4093c38cfde654788cb77f016cc",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "音效開，一般（AR-084 預覽）",
+      "slots": [
+        "ui.images.icon_sound_on_normal"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG057",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG057_ui-icon-sound-on-pressed.webp",
+      "bytes": 8696,
+      "sha256": "24244669e56d8bd91657a130e6c79b77075196b2cf39a24972dbc1b8ce0e9a95",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "音效開，按下（AR-084 預覽）",
+      "slots": [
+        "ui.images.icon_sound_on_pressed"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG058",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG058_ui-icon-sound-off-normal.webp",
+      "bytes": 9948,
+      "sha256": "007345eded687e422cd23ed74d23eb53e4fcd3411d8d57ad6009a08045a4218d",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "音效關，一般（AR-084 預覽）",
+      "slots": [
+        "ui.images.icon_sound_off_normal"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG059",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG059_ui-icon-sound-off-pressed.webp",
+      "bytes": 9292,
+      "sha256": "9346006451a648e55cf40c7cf98e24547b1506c7f5faff27fb3e2a2e25ad3dda",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "音效關，按下（AR-084 預覽）",
+      "slots": [
+        "ui.images.icon_sound_off_pressed"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG060",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG060_ui-icon-tap.webp",
+      "bytes": 9680,
+      "sha256": "6eb0f7b48420f10d6fef86577765792572bf85e639fc0195564e582201b15ef3",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "點選圖示（AR-084 預覽）",
+      "slots": [
+        "ui.images.icon_tap"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG061",
+      "category": "images",
+      "path": "assets/images/ui/card_pack_IMG061_ui-icon-step-medallion.webp",
+      "bytes": 9614,
+      "sha256": "4b54a599a6648f4b002abad6492e8eefb7899637d90f1e1074a041df87c47295",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "規則序號圓章（AR-084 預覽）",
+      "slots": [
+        "ui.images.icon_step_medallion"
+      ]
+    },
+    {
       "event": "20261118_blind_box",
       "id": "IMG027",
       "category": "images",
