@@ -32,14 +32,14 @@ window.EVENT_CONFIG = {
 
   /* GUI 元件（assets/js/ui.js 套用；網址 ?ui=old 看回舊版） */
   ui: {
-    /* 補狀態（網址 ?ui=next 預覽） */
+    /* 小按鍵補狀態（正式） */
     next: {
-      css: 'assets/css/ui-next.css?v=ar085c',
+      css: 'assets/css/ui-next.css?v=ar085d',
       images: {
-        close_normal: 'assets/images/ui/lucky_wheel_IMG066_next-close-normal.webp?v=ar085c',
-        close_pressed: 'assets/images/ui/lucky_wheel_IMG067_next-close-pressed.webp?v=ar085c',
-        secondary_normal: 'assets/images/ui/lucky_wheel_IMG068_next-secondary-normal.webp?v=ar085c',
-        secondary_pressed: 'assets/images/ui/lucky_wheel_IMG069_next-secondary-pressed.webp?v=ar085c'
+        close_normal: 'assets/images/ui/lucky_wheel_IMG066_next-close-normal.webp?v=ar085d',
+        close_pressed: 'assets/images/ui/lucky_wheel_IMG067_next-close-pressed.webp?v=ar085d',
+        secondary_normal: 'assets/images/ui/lucky_wheel_IMG068_next-secondary-normal.webp?v=ar085d',
+        secondary_pressed: 'assets/images/ui/lucky_wheel_IMG069_next-secondary-pressed.webp?v=ar085d'
       }
     },
     css: 'assets/css/ui-stage.css?v=ar085b',
