@@ -1,4 +1,4 @@
-/* AR-088 cabinet GUI parts, only under ?ui=new. Pictures come from config.js `ui` as --ui-<name>.
+/* AR-088 cabinet GUI parts, the default look; ?ui=old keeps the previous one. Pictures come from config.js `ui` as --ui-<name>.
    Slices are source pixels (2x) after the 10 px clear margin was cut off. !important answers the rules art.js writes. */
 [data-ui=new] :is(.mp-main, .mp-small, .mp-tierpick > b, .mp-offer strong, .mp-entry, .mp-reset, .mp-kinds button, #paused .mp-panel, #pauseTitle, .mp-setbox, .mp-soundrow,
   #menuScreen[data-look=records] .mp-row, #menuScreen[data-look=records] .mp-filters :is(input, select)) {

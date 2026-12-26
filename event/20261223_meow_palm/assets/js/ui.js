@@ -1,4 +1,4 @@
-// The cabinet GUI parts (?ui=new). Styles and pictures load in the background; the page changes over only once every one of them is in,
+// The cabinet GUI parts (default; ?ui=old keeps the previous look). Styles and pictures load in the background; the page changes over only once every one of them is in,
 // so a missing file leaves the published look untouched. Pictures reach ui-cabinet.css as --ui-<name>.
 export function skinCabinet(pictures) {
   const root = document.documentElement, link = document.createElement('link');

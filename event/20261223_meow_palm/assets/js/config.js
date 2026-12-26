@@ -188,7 +188,7 @@ export const CONFIG = {
   // Interface pictures. file: null: no picture yet, the CSS drawing stays. box is the CSS size on a 390x844 screen; draw at 2x or 3x.
   // contain keeps proportions, cover crops the edges, slice is a stretching frame whose [top, right, bottom, left]
   // edges (CSS px) never stretch. replacesText: the picture carries the word, the page keeps it for screen readers.
-  // Cabinet GUI parts behind ?ui=new (AR-088): each becomes --ui-<name> for ui-cabinet.css. See ui.js.
+  // Cabinet GUI parts, default look, ?ui=old turns them off (AR-088): each becomes --ui-<name> for ui-cabinet.css. See ui.js.
   ui: {
     'modal-panel': 'assets/images/ui/meow_palm_IMG138_ui-modal-panel.webp',
     'modal-title': 'assets/images/ui/meow_palm_IMG139_ui-modal-title.webp',

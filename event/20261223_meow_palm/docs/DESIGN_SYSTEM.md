@@ -59,9 +59,9 @@
 - [專案美術與品質鐵則](../../../CLAUDE.md) · [換主題規格](../../../docs/EVENT_THEME_RESKIN.md) · [素材規格](../../../docs/ASSET_STANDARD.md) · [最新根交接](../../../HANDOFF.md)
 - 技能庫：已查 [event-workflow](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/event-workflow/SKILL.md)、[game-ui-art](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/ui-craft/references/game-ui-art.md)、[mobile-viewport](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/ui-craft/references/mobile-viewport.md)；本輪用於盤點與未來驗收規格，不做新設計/新色票。
 
-## 8. 機台 GUI 元件（預覽 `?ui=new`，2026-12-26）
+## 8. 機台 GUI 元件（正式外觀，2026-12-26；`?ui=old` 看回舊版）
 
-AR-088 的 40 張元件接入 23 張（約 280 KB），正式網址外觀未變，等使用者確認後才換。原稿在 `art/gui-2026`（`0b74c6b3`）。
+AR-088 的 40 張元件接入 23 張（約 280 KB），使用者 2026-12-26 核准，已是正式外觀。原稿在 `art/gui-2026`（`0b74c6b3`）。
 
 - 入口：圖表在 `config.js` 的 `ui`，`assets/js/ui.js` 於背景載入圖與 `assets/css/ui-cabinet.css`，全部到齊才換上；任一檔載不到就維持原外觀，不影響進場。
 - 換了：暫停視窗、標題、設定列；紀錄三分頁、重設、四個欄位、日期圖示、戰績列、空狀態；設定面板與開關；首頁紀錄入口改安靜鍵；共用紅鍵與次要鍵（結算、抽寶、收藏、商城、載入重試）一致換上。

@@ -1,12 +1,12 @@
 /*
- * 庭園寶箱（網址 ?ui=new）：算圖好的開蓋格圖，加上光芒與噴出的寶石、掌印金幣。
+ * 庭園寶箱（正式外觀；網址 ?ui=old 看回舊版）：算圖好的開蓋格圖，加上光芒與噴出的寶石、掌印金幣。
  * 背景載入，不擋進站；圖還沒到或載不到，就照舊演原本的寶箱。
  * PorterChest(T, orb, renderer) → { ready, start(still), frame(t, left, cam) }；t 是現身後的秒數、left 是剩餘秒數。
  */
 (function () {
   'use strict';
 
-  if (!/[?&]ui=new(&|$)/.test(location.search)) return;
+  if (/[?&]ui=old(&|$)/.test(location.search)) return;
   var table = JSON.parse(document.getElementById('uiTable').textContent).chest;
   var SIZE = 2.45, LIFT = .70, OPEN = .74, CELLS = 5;
   var clamp = function (x) { return Math.min(1, Math.max(0, x)); };

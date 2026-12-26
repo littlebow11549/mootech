@@ -1,11 +1,11 @@
 /*
- * 庭園收藏簿 GUI 元件（網址 ?ui=new）：圖表讀自 index.html 內嵌的 #uiTable，以 --ui-<name> 提供給樣式。
+ * 庭園收藏簿 GUI 元件（正式外觀；網址 ?ui=old 看回舊版）：圖表讀自 index.html 內嵌的 #uiTable，以 --ui-<name> 提供給樣式。
  * 進站載入會等 PorterUI.ready；任一張圖或樣式載不到、或等太久，就整組退回原本外觀。
  */
 (function () {
   'use strict';
 
-  if (!/[?&]ui=new(&|$)/.test(location.search)) return;
+  if (/[?&]ui=old(&|$)/.test(location.search)) return;
   var table = JSON.parse(document.getElementById('uiTable').textContent);
   var root = document.documentElement;
   var game = document.getElementById('game');

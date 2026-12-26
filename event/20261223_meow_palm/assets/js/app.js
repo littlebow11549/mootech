@@ -40,7 +40,7 @@ const ledger = createLedger(store, cfg), sim = {};
 if (dev && query.has('coins')) ledger.resetForTest(Math.max(0, parseInt(query.get('coins'), 10) || 0));
 ledger.collect();
 const wallet = createSimWallet(ledger, cfg, sim), ask = createIntents(wallet, uid, cfg.wallet.timeoutMs);
-if (query.get('ui') === 'new') skinCabinet(cfg.ui);
+if (query.get('ui') !== 'old') skinCabinet(cfg.ui);
 const art = createArt(cfg.art, getLocale, trial), turner = createTurner(cfg.drag, calm), walker = createWalker(cfg.walk), heard = [], audio = createAudio(cfg, store, { onPlay: dev ? e => { if (heard) heard.push({ at: clock, ...e }); } : null });
 
 // Flow: coin (home) -> select -> load -> ready (3, 2, 1) -> play <-> paused -> result -> draw -> select or coin. Menu pages open from the bottom tabs; the badge vault from a tab, the shop or the draw.
