@@ -49,6 +49,9 @@
 | IMG043 | [sweet_kingdom_IMG043_ui-frame-epic.webp](../assets/images/ui/sweet_kingdom_IMG043_ui-frame-epic.webp) | 獎卡框，史詩（AR-090） | 556×882 | 保留 alpha · webp | `ui.images.frame_epic` |
 | IMG044 | [sweet_kingdom_IMG044_ui-button-primary-pressed.webp](../assets/images/ui/sweet_kingdom_IMG044_ui-button-primary-pressed.webp) | 主鍵，按下（AR-090） | 675×203 | 保留 alpha · webp | `ui.images.button_primary_pressed` |
 | IMG045 | [sweet_kingdom_IMG045_ui-button-primary-disabled.webp](../assets/images/ui/sweet_kingdom_IMG045_ui-button-primary-disabled.webp) | 主鍵，停用（AR-090） | 675×203 | 保留 alpha · webp | `ui.images.button_primary_disabled` |
+| IMG046 | [sweet_kingdom_IMG046_next-arrow-left-pressed.webp](../assets/images/ui/sweet_kingdom_IMG046_next-arrow-left-pressed.webp) | 左箭頭，按下（AR-090 補狀態） | 112×112 | 保留 alpha · webp | `ui.next.images.arrow_left_pressed` |
+| IMG047 | [sweet_kingdom_IMG047_next-arrow-right-pressed.webp](../assets/images/ui/sweet_kingdom_IMG047_next-arrow-right-pressed.webp) | 右箭頭，按下（AR-090 補狀態） | 112×112 | 保留 alpha · webp | `ui.next.images.arrow_right_pressed` |
+| IMG048 | [sweet_kingdom_IMG048_next-utility-pressed.webp](../assets/images/ui/sweet_kingdom_IMG048_next-utility-pressed.webp) | 工具鍵，按下（AR-090 補狀態） | 112×112 | 保留 alpha · webp | `ui.next.images.utility_pressed` |
 
 ### 背景音樂 — `assets/music/`
 

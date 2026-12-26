@@ -1,0 +1,14 @@
+/* 幸運轉盤小按鍵補狀態（AR-085，網址 ?ui=next 預覽）：分享面板的關閉鍵與次要鍵。 */
+html[data-ui-next] #btnShareClose {
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; font-size: 0;
+  background: var(--ui-close-normal) center / contain no-repeat;
+}
+html[data-ui-next] #btnShareClose:active { background-image: var(--ui-close-pressed); }
+html[data-ui-next] :is(#btnShareCopy, #btnShareNative) {
+  min-height: 44px; padding: 6px 22px; border: 0; border-radius: 22px;
+  background: var(--ui-secondary-normal) center / 100% 100% no-repeat;
+  color: #fff8eb; font-size: 14px; font-weight: 700; text-decoration: none; text-shadow: 0 1px 1px #301406;
+}
+html[data-ui-next] :is(#btnShareCopy, #btnShareNative):active { background-image: var(--ui-secondary-pressed); }
+html[data-ui-next] #btnShareNative { min-width: 180px; }
+html[data-ui-next] :is(#btnShareClose, #btnShareCopy, #btnShareNative):focus-visible { outline: 3px solid #f7be5a; outline-offset: 2px; }
