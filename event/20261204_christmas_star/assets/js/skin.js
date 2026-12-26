@@ -27,16 +27,16 @@
 })();
 
 /*
- * GUI 元件預覽（網址 ?ui=new）：圖片以 --ui-<name> 提供給 config.uiPreview.css，並在 <html> 標上 data-ui。
+ * 紅絲絨 GUI 元件：圖片以 --ui-<name> 提供給 config.ui.css，並在 <html> 標上 data-ui。網址 ?ui=old 看換裝前的外觀。
  * 任一張圖或樣式載不到就整組退回原本外觀。EVENT_UI_READY 給載入畫面等待用。
  */
 (function () {
   'use strict';
 
   var cfg = window.EVENT_CONFIG;
-  var ui = cfg.uiPreview;
+  var ui = cfg.ui;
   window.EVENT_UI_READY = Promise.resolve();
-  if (!ui || !/[?&]ui=new(&|$)/.test(location.search)) return;
+  if (!ui || /[?&]ui=old(&|$)/.test(location.search)) return;
 
   var root = document.documentElement;
   var link = document.createElement('link');

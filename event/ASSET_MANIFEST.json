@@ -5775,9 +5775,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "抽獎主鍵，一般（AR-083 預覽）",
+      "purpose": "抽獎主鍵，一般（AR-083）",
       "slots": [
-        "uiPreview.images.button_draw_normal"
+        "ui.images.button_draw_normal"
       ]
     },
     {
@@ -5792,9 +5792,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "抽獎主鍵，按下（AR-083 預覽）",
+      "purpose": "抽獎主鍵，按下（AR-083）",
       "slots": [
-        "uiPreview.images.button_draw_pressed"
+        "ui.images.button_draw_pressed"
       ]
     },
     {
@@ -5809,9 +5809,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "抽獎主鍵，停用（AR-083 預覽）",
+      "purpose": "抽獎主鍵，停用（AR-083）",
       "slots": [
-        "uiPreview.images.button_draw_disabled"
+        "ui.images.button_draw_disabled"
       ]
     },
     {
@@ -5826,9 +5826,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "自動抽／商城次鍵，一般（AR-083 預覽）",
+      "purpose": "自動抽／商城次鍵，一般（AR-083）",
       "slots": [
-        "uiPreview.images.button_secondary_normal"
+        "ui.images.button_secondary_normal"
       ]
     },
     {
@@ -5843,9 +5843,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "自動抽／商城次鍵，按下（AR-083 預覽）",
+      "purpose": "自動抽／商城次鍵，按下（AR-083）",
       "slots": [
-        "uiPreview.images.button_secondary_pressed"
+        "ui.images.button_secondary_pressed"
       ]
     },
     {
@@ -5860,9 +5860,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "自動抽／商城次鍵，停用（AR-083 預覽）",
+      "purpose": "自動抽／商城次鍵，停用（AR-083）",
       "slots": [
-        "uiPreview.images.button_secondary_disabled"
+        "ui.images.button_secondary_disabled"
       ]
     },
     {
@@ -5877,9 +5877,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "略過次鍵，一般（AR-083 預覽）",
+      "purpose": "略過次鍵，一般（AR-083）",
       "slots": [
-        "uiPreview.images.button_skip_normal"
+        "ui.images.button_skip_normal"
       ]
     },
     {
@@ -5894,9 +5894,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "略過次鍵，按下（AR-083 預覽）",
+      "purpose": "略過次鍵，按下（AR-083）",
       "slots": [
-        "uiPreview.images.button_skip_pressed"
+        "ui.images.button_skip_pressed"
       ]
     },
     {
@@ -5911,9 +5911,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "略過次鍵，停用（AR-083 預覽）",
+      "purpose": "略過次鍵，停用（AR-083）",
       "slots": [
-        "uiPreview.images.button_skip_disabled"
+        "ui.images.button_skip_disabled"
       ]
     },
     {
@@ -5928,9 +5928,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "領獎鍵，一般（AR-083 預覽）",
+      "purpose": "領獎鍵，一般（AR-083）",
       "slots": [
-        "uiPreview.images.button_collect_normal"
+        "ui.images.button_collect_normal"
       ]
     },
     {
@@ -5945,9 +5945,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "領獎鍵，按下（AR-083 預覽）",
+      "purpose": "領獎鍵，按下（AR-083）",
       "slots": [
-        "uiPreview.images.button_collect_pressed"
+        "ui.images.button_collect_pressed"
       ]
     },
     {
@@ -5962,9 +5962,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "領獎鍵，停用（AR-083 預覽）",
+      "purpose": "領獎鍵，停用（AR-083）",
       "slots": [
-        "uiPreview.images.button_collect_disabled"
+        "ui.images.button_collect_disabled"
       ]
     },
     {
@@ -5979,9 +5979,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "普通獎垂降吊牌（AR-083 預覽）",
+      "purpose": "普通獎垂降吊牌（AR-083）",
       "slots": [
-        "uiPreview.images.hanging_reward_ordinary"
+        "ui.images.hanging_reward_ordinary"
       ]
     },
     {
@@ -5996,9 +5996,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "大獎垂降吊牌（AR-083 預覽）",
+      "purpose": "大獎垂降吊牌（AR-083）",
       "slots": [
-        "uiPreview.images.hanging_reward_grand"
+        "ui.images.hanging_reward_grand"
       ]
     },
     {
@@ -6013,9 +6013,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "吊牌單條繩索，可直向平鋪（AR-083 預覽）",
+      "purpose": "吊牌單條繩索，可直向平鋪（AR-083）",
       "slots": [
-        "uiPreview.images.hanging_rope"
+        "ui.images.hanging_rope"
       ]
     },
     {
@@ -6030,9 +6030,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "樹上禮物號碼牌（AR-083 預覽）",
+      "purpose": "樹上禮物號碼牌（AR-083）",
       "slots": [
-        "uiPreview.images.gift_number_medallion"
+        "ui.images.gift_number_medallion"
       ]
     },
     {
@@ -6047,9 +6047,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "剩餘次數牌（AR-083 預覽）",
+      "purpose": "剩餘次數牌（AR-083）",
       "slots": [
-        "uiPreview.images.draws_left_plate"
+        "ui.images.draws_left_plate"
       ]
     },
     {
@@ -6064,9 +6064,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "規則／紀錄標題緞帶（AR-083 預覽）",
+      "purpose": "規則／紀錄標題緞帶（AR-083）",
       "slots": [
-        "uiPreview.images.section_heading_ribbon"
+        "ui.images.section_heading_ribbon"
       ]
     },
     {
@@ -6081,9 +6081,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "規則／紀錄紙卷框（AR-083 預覽）",
+      "purpose": "規則／紀錄紙卷框（AR-083）",
       "slots": [
-        "uiPreview.images.rules_records_parchment"
+        "ui.images.rules_records_parchment"
       ]
     },
     {
@@ -6098,9 +6098,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "紀錄翻頁鍵，一般（AR-083 預覽）",
+      "purpose": "紀錄翻頁鍵，一般（AR-083）",
       "slots": [
-        "uiPreview.images.tab_selected"
+        "ui.images.tab_selected"
       ]
     },
     {
@@ -6115,9 +6115,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "紀錄翻頁鍵，按下（AR-083 預覽）",
+      "purpose": "紀錄翻頁鍵，按下（AR-083）",
       "slots": [
-        "uiPreview.images.tab_unselected"
+        "ui.images.tab_unselected"
       ]
     },
     {
@@ -6132,9 +6132,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "紀錄翻頁鍵，停用（AR-083 預覽）",
+      "purpose": "紀錄翻頁鍵，停用（AR-083）",
       "slots": [
-        "uiPreview.images.tab_disabled"
+        "ui.images.tab_disabled"
       ]
     },
     {
@@ -6149,9 +6149,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品圖示：現金（AR-083 預覽）",
+      "purpose": "獎品圖示：現金（AR-083）",
       "slots": [
-        "uiPreview.images.prize_cash"
+        "ui.images.prize_cash"
       ]
     },
     {
@@ -6166,9 +6166,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品圖示：免費旋轉（AR-083 預覽）",
+      "purpose": "獎品圖示：免費旋轉（AR-083）",
       "slots": [
-        "uiPreview.images.prize_free_spin"
+        "ui.images.prize_free_spin"
       ]
     },
     {
@@ -6183,9 +6183,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品圖示：儲值加碼（AR-083 預覽）",
+      "purpose": "獎品圖示：儲值加碼（AR-083）",
       "slots": [
-        "uiPreview.images.prize_deposit_bonus"
+        "ui.images.prize_deposit_bonus"
       ]
     },
     {
@@ -6200,9 +6200,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品圖示：積分（AR-083 預覽）",
+      "purpose": "獎品圖示：積分（AR-083）",
       "slots": [
-        "uiPreview.images.prize_points"
+        "ui.images.prize_points"
       ]
     },
     {
@@ -6217,9 +6217,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品圖示：金幣（AR-083 預覽）",
+      "purpose": "獎品圖示：金幣（AR-083）",
       "slots": [
-        "uiPreview.images.prize_coins"
+        "ui.images.prize_coins"
       ]
     },
     {
@@ -6234,9 +6234,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品圖示：神祕禮物（AR-083 預覽）",
+      "purpose": "獎品圖示：神祕禮物（AR-083）",
       "slots": [
-        "uiPreview.images.prize_mystery_gift"
+        "ui.images.prize_mystery_gift"
       ]
     },
     {
@@ -6251,9 +6251,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "獎品圖示：再試一次（AR-083 預覽）",
+      "purpose": "獎品圖示：再試一次（AR-083）",
       "slots": [
-        "uiPreview.images.prize_retry"
+        "ui.images.prize_retry"
       ]
     },
     {
@@ -6268,9 +6268,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "音效開，一般（AR-083 預覽）",
+      "purpose": "音效開，一般（AR-083）",
       "slots": [
-        "uiPreview.images.icon_sound_on_normal"
+        "ui.images.icon_sound_on_normal"
       ]
     },
     {
@@ -6285,9 +6285,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "音效開，按下（AR-083 預覽）",
+      "purpose": "音效開，按下（AR-083）",
       "slots": [
-        "uiPreview.images.icon_sound_on_pressed"
+        "ui.images.icon_sound_on_pressed"
       ]
     },
     {
@@ -6302,9 +6302,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "音效關，一般（AR-083 預覽）",
+      "purpose": "音效關，一般（AR-083）",
       "slots": [
-        "uiPreview.images.icon_sound_off_normal"
+        "ui.images.icon_sound_off_normal"
       ]
     },
     {
@@ -6319,9 +6319,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "音效關，按下（AR-083 預覽）",
+      "purpose": "音效關，按下（AR-083）",
       "slots": [
-        "uiPreview.images.icon_sound_off_pressed"
+        "ui.images.icon_sound_off_pressed"
       ]
     },
     {
@@ -6336,9 +6336,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "回頂部，一般（AR-083 預覽）",
+      "purpose": "回頂部，一般（AR-083）",
       "slots": [
-        "uiPreview.images.icon_up_normal"
+        "ui.images.icon_up_normal"
       ]
     },
     {
@@ -6353,9 +6353,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "回頂部，按下（AR-083 預覽）",
+      "purpose": "回頂部，按下（AR-083）",
       "slots": [
-        "uiPreview.images.icon_up_pressed"
+        "ui.images.icon_up_pressed"
       ]
     },
     {
@@ -6370,9 +6370,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "上一個結果，一般（AR-083 預覽）",
+      "purpose": "上一個結果，一般（AR-083）",
       "slots": [
-        "uiPreview.images.icon_previous_normal"
+        "ui.images.icon_previous_normal"
       ]
     },
     {
@@ -6387,9 +6387,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "上一個結果，按下（AR-083 預覽）",
+      "purpose": "上一個結果，按下（AR-083）",
       "slots": [
-        "uiPreview.images.icon_previous_pressed"
+        "ui.images.icon_previous_pressed"
       ]
     },
     {
@@ -6404,9 +6404,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "上一個結果，停用（AR-083 預覽）",
+      "purpose": "上一個結果，停用（AR-083）",
       "slots": [
-        "uiPreview.images.icon_previous_disabled"
+        "ui.images.icon_previous_disabled"
       ]
     },
     {
@@ -6421,9 +6421,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "下一個結果，一般（AR-083 預覽）",
+      "purpose": "下一個結果，一般（AR-083）",
       "slots": [
-        "uiPreview.images.icon_next_normal"
+        "ui.images.icon_next_normal"
       ]
     },
     {
@@ -6438,9 +6438,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "下一個結果，按下（AR-083 預覽）",
+      "purpose": "下一個結果，按下（AR-083）",
       "slots": [
-        "uiPreview.images.icon_next_pressed"
+        "ui.images.icon_next_pressed"
       ]
     },
     {
@@ -6455,9 +6455,9 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "purpose": "下一個結果，停用（AR-083 預覽）",
+      "purpose": "下一個結果，停用（AR-083）",
       "slots": [
-        "uiPreview.images.icon_next_disabled"
+        "ui.images.icon_next_disabled"
       ]
     },
     {

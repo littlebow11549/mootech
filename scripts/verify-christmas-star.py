@@ -37,12 +37,8 @@ async def main():
       return Math.abs(center(stage)-center(stage.querySelector('.cs-tree')));
     }''')
     assert center_error<.5,(locale,width,'tree off the stage center',center_error)
-    ticker_safe=await p.locator('#ticker').evaluate("""bar=>{
-     const frame=bar.getBoundingClientRect(), track=bar.querySelector('.ev-ticker-track');
-     // The green interior at text height ends around x=645 on the 690px artwork.
-     return getComputedStyle(track).overflowX==='hidden' && track.getBoundingClientRect().right<=frame.left+frame.width*645/690;
-    }""")
-    assert ticker_safe,(locale,width,'winner text extends onto the right gold cap')
+    assert await p.locator('html').get_attribute('data-ui')=='new',(locale,width,'GUI components fell back')
+    assert await p.locator('#ticker').is_hidden() and await p.locator('#langSwitch').is_hidden()
     assert await p.evaluate("""()=>Number(getComputedStyle(document.querySelector('.cs-host')).zIndex)>
       Number(getComputedStyle(document.querySelector('.cs-tree')).zIndex)""")
     gifts_visible=await p.evaluate("""()=>Array.from(document.querySelectorAll('.cs-gift-button')).every(gift=>{
@@ -54,20 +50,19 @@ async def main():
     assert not await p.evaluate('document.documentElement.scrollWidth>innerWidth')
     assert await p.locator('body').bounding_box() is not None
     assert await p.locator('#btnSound').evaluate('(el)=>el.getBoundingClientRect().width')==36
-    for arrow in ('#btnPrev', '#btnNext', '#btnBackTop'):
+    for arrow,art in (('#btnPrev','previous'), ('#btnNext','next'), ('#btnBackTop','up')):
      background = await p.locator(arrow).evaluate("(el) => getComputedStyle(el, '::before').backgroundImage")
-     assert 'christmas_star_IMG055_arrow-frame.webp' in background, (arrow, background)
+     assert f'_ui-icon-{art}-' in background, (arrow, background)
     assert not re.search('[\u4e00-\u9fff]',await p.locator('body').inner_text())
     assert await p.locator('#drawQuantity').count()==0
     layout=await p.evaluate("""()=>{let sels=['.ev-chances','#btnSpin','#btnAutoSpin','#btnSkipSpin','#btnShop'];return sels.map(s=>{let r=document.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom}})}""")
     badge,draw,auto,skip,shop=layout
-    assert max(x['w']for x in layout[1:])-min(x['w']for x in layout[1:])<.2,layout
-    assert max(x['h']for x in layout[1:])-min(x['h']for x in layout[1:])<.2,layout
-    assert all(x['h']>=44 for x in layout[1:]),layout
-    assert abs(draw['y']-auto['y'])<.2 and abs(skip['y']-shop['y'])<.2,layout
-    assert abs(draw['x']-skip['x'])<.2 and abs(auto['x']-shop['x'])<.2,layout
-    assert badge['bottom']<draw['y']<skip['y'] and abs(badge['x']-draw['x'])<.2,layout
-    assert abs(badge['w']-(shop['x']+shop['w']-draw['x']))<.2,layout
+    # One dominant draw key above three smaller keys that share its width.
+    assert draw['h']>=56 and all(x['h']>=44 for x in layout[1:]),layout
+    assert max(x['y']for x in layout[2:])-min(x['y']for x in layout[2:])<.2,layout
+    assert auto['x']<skip['x']<shop['x'] and badge['bottom']<draw['y']<draw['bottom']<auto['y'],layout
+    assert abs(draw['x']-auto['x'])<.2 and abs(draw['w']-(shop['x']+shop['w']-auto['x']))<.2,layout
+    assert abs(badge['x']+badge['w']/2-draw['x']-draw['w']/2)<.5,layout
     await p.locator('#btnAutoSpin').click();await p.locator('#resultModal').wait_for(state='visible')
     assert await p.locator('#autoResults li').count()==10
     assert await p.locator('#chances').inner_text()=='0'
