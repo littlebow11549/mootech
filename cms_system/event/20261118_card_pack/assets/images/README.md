@@ -30,3 +30,36 @@
 - `IMG026` — `card_pack_IMG026_mall-ten.webp`：商城卡包商品宣傳圖：ten；所有版本共用；768×512。
 - `IMG027` — `card_pack_IMG027_mall-value.webp`：商城卡包商品宣傳圖：value；所有版本共用；768×512。
 - `IMG028` — `card_pack_IMG028_mall-vip.webp`：商城卡包商品宣傳圖：vip；所有版本共用；768×512。
+- `IMG029` — `card_pack_IMG029_ui-reward-front-common.webp`：普通獎卡正面（AR-084 預覽）；580×880。
+- `IMG030` — `card_pack_IMG030_ui-reward-front-rare.webp`：稀有獎卡正面（AR-084 預覽）；580×880。
+- `IMG031` — `card_pack_IMG031_ui-reward-front-epic.webp`：史詩獎卡正面（AR-084 預覽）；580×880。
+- `IMG032` — `card_pack_IMG032_ui-reward-front-legendary.webp`：傳說獎卡正面（AR-084 預覽）；580×880。
+- `IMG033` — `card_pack_IMG033_ui-reward-back.webp`：獎卡背面（AR-084 預覽）；580×880。
+- `IMG034` — `card_pack_IMG034_ui-reveal-stage-side-left.webp`：揭曉畫面左側飾邊（AR-084 預覽）；44×1460。
+- `IMG035` — `card_pack_IMG035_ui-reveal-stage-side-right.webp`：揭曉畫面右側飾邊（AR-084 預覽）；44×1460。
+- `IMG036` — `card_pack_IMG036_ui-reveal-halo.webp`：揭曉畫面卡片底部光環（AR-084 預覽）；720×110。
+- `IMG037` — `card_pack_IMG037_ui-folio-panel.webp`：規則／紀錄星圖冊外框（AR-084 預覽）；680×940。
+- `IMG038` — `card_pack_IMG038_ui-folio-heading.webp`：規則／紀錄標題牌（AR-084 預覽）；580×108。
+- `IMG039` — `card_pack_IMG039_ui-button-primary-normal.webp`：主鍵，一般（AR-084 預覽）；700×188。
+- `IMG040` — `card_pack_IMG040_ui-button-primary-pressed.webp`：主鍵，按下（AR-084 預覽）；700×188。
+- `IMG041` — `card_pack_IMG041_ui-button-primary-disabled.webp`：主鍵，停用（AR-084 預覽）；700×188。
+- `IMG042` — `card_pack_IMG042_ui-button-secondary-normal.webp`：次鍵，一般（AR-084 預覽）；588×104。
+- `IMG043` — `card_pack_IMG043_ui-button-secondary-pressed.webp`：次鍵，按下（AR-084 預覽）；588×104。
+- `IMG044` — `card_pack_IMG044_ui-button-secondary-disabled.webp`：次鍵，停用（AR-084 預覽）；588×104。
+- `IMG045` — `card_pack_IMG045_ui-pick-hint-plate.webp`：選卡包提示牌（AR-084 預覽）；620×80。
+- `IMG046` — `card_pack_IMG046_ui-packs-left-plate.webp`：剩餘包數牌（AR-084 預覽）；540×116。
+- `IMG047` — `card_pack_IMG047_ui-tab-selected.webp`：紀錄翻頁鍵，一般（AR-084 預覽）；316×76。
+- `IMG048` — `card_pack_IMG048_ui-tab-unselected.webp`：紀錄翻頁鍵，按下（AR-084 預覽）；316×76。
+- `IMG049` — `card_pack_IMG049_ui-tab-disabled.webp`：紀錄翻頁鍵，停用（AR-084 預覽）；316×76。
+- `IMG050` — `card_pack_IMG050_ui-icon-previous-normal.webp`：上一包，一般（AR-084 預覽）；172×172。
+- `IMG051` — `card_pack_IMG051_ui-icon-previous-pressed.webp`：上一包，按下（AR-084 預覽）；172×172。
+- `IMG052` — `card_pack_IMG052_ui-icon-next-normal.webp`：下一包，一般（AR-084 預覽）；172×172。
+- `IMG053` — `card_pack_IMG053_ui-icon-next-pressed.webp`：下一包，按下（AR-084 預覽）；172×172。
+- `IMG054` — `card_pack_IMG054_ui-icon-up-normal.webp`：回頂部，一般（AR-084 預覽）；172×172。
+- `IMG055` — `card_pack_IMG055_ui-icon-up-pressed.webp`：回頂部，按下（AR-084 預覽）；172×172。
+- `IMG056` — `card_pack_IMG056_ui-icon-sound-on-normal.webp`：音效開，一般（AR-084 預覽）；172×172。
+- `IMG057` — `card_pack_IMG057_ui-icon-sound-on-pressed.webp`：音效開，按下（AR-084 預覽）；172×172。
+- `IMG058` — `card_pack_IMG058_ui-icon-sound-off-normal.webp`：音效關，一般（AR-084 預覽）；172×172。
+- `IMG059` — `card_pack_IMG059_ui-icon-sound-off-pressed.webp`：音效關，按下（AR-084 預覽）；172×172。
+- `IMG060` — `card_pack_IMG060_ui-icon-tap.webp`：點選圖示（AR-084 預覽）；172×172。
+- `IMG061` — `card_pack_IMG061_ui-icon-step-medallion.webp`：規則序號圓章（AR-084 預覽）；172×172。

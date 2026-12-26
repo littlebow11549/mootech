@@ -21,3 +21,23 @@
 - `IMG048` — `porters_surprise_IMG048_heart.webp`：愛心・再抽一次；192×192。
 - `IMG049` — `porters_surprise_IMG049_coins.webp`：金幣・遊戲幣；192×192。
 - `IMG050` — `porters_surprise_IMG050_green-gift.webp`：綠禮物・普獎；192×192。
+- `IMG051` — `porters_surprise_IMG051_ui-book-top.webp`：收藏簿內頁上段（AR-087 預覽）；720×480。
+- `IMG052` — `porters_surprise_IMG052_ui-book-strip.webp`：收藏簿內頁中段直邊，可直向拉長（AR-087 預覽）；720×20。
+- `IMG053` — `porters_surprise_IMG053_ui-book-bottom.webp`：收藏簿內頁下段（AR-087 預覽）；720×420。
+- `IMG054` — `porters_surprise_IMG054_ui-book-heading-plaque.webp`：收藏簿標題牌（AR-087 預覽）；520×116。
+- `IMG055` — `porters_surprise_IMG055_ui-book-empty-wreath.webp`：收藏簿空頁花環（AR-087 預覽）；340×340。
+- `IMG056` — `porters_surprise_IMG056_ui-walk-instruction-sign.webp`：散步告示牌（AR-087 預覽）；710×256。
+- `IMG057` — `porters_surprise_IMG057_ui-walk-return-plaque.webp`：散步回程牌（AR-087 預覽）；670×104。
+- `IMG058` — `porters_surprise_IMG058_ui-walk-paw-icon.webp`：回程牌腳印（AR-087 預覽）；170×172。
+- `IMG059` — `porters_surprise_IMG059_ui-treasure-direction-arrow.webp`：寶物方向箭頭（AR-087 預覽）；154×172。
+- `IMG060` — `porters_surprise_IMG060_ui-reward-reveal-ordinary.webp`：揭曉獎牌，一般（AR-087 預覽）；700×164。
+- `IMG061` — `porters_surprise_IMG061_ui-reward-reveal-grand.webp`：揭曉獎牌，大獎（AR-087 預覽）；700×164。
+- `IMG062` — `porters_surprise_IMG062_ui-footer-rules-normal.webp`：玩法項圈吊牌，一般（AR-087 預覽）；232×92。
+- `IMG063` — `porters_surprise_IMG063_ui-footer-rules-pressed.webp`：玩法項圈吊牌，按下（AR-087 預覽）；232×92。
+- `IMG064` — `porters_surprise_IMG064_ui-footer-tickets-normal.webp`：次數項圈吊牌，一般（AR-087 預覽）；232×92。
+- `IMG065` — `porters_surprise_IMG065_ui-footer-history-normal.webp`：紀錄項圈吊牌，一般（AR-087 預覽）；232×92。
+- `IMG066` — `porters_surprise_IMG066_ui-footer-history-pressed.webp`：紀錄項圈吊牌，按下（AR-087 預覽）；232×92。
+- `IMG067` — `porters_surprise_IMG067_ui-icon-close-normal.webp`：收藏簿關閉鍵，一般（AR-087 預覽）；172×172。
+- `IMG068` — `porters_surprise_IMG068_ui-icon-close-pressed.webp`：收藏簿關閉鍵，按下（AR-087 預覽）；172×172。
+- `IMG069` — `porters_surprise_IMG069_ui-garden-chest-open.webp`：庭園寶箱開蓋 16 格（4×4）（預覽）；1792×1792。
+- `IMG070` — `porters_surprise_IMG070_ui-garden-chest-items.webp`：庭園寶箱噴出的掌印金幣與四色寶石（5 格）（預覽）；800×160。

@@ -66,8 +66,13 @@
     return entry.promise;
   }
 
+  function iconOf(prize) {
+    var file = String(prize.icon || '').split('?')[0].split('/').pop();
+    return (cfg.prizeIcons && cfg.prizeIcons[file]) || prize.icon;
+  }
+
   function prepareResultArt(priority, prize) {
-    if (prize && prize.icon) loadResultArt(prize.icon, priority);
+    if (prize && prize.icon) loadResultArt(iconOf(prize), priority);
     return Promise.all([
       loadResultArt(pick(cfg.images.modalBg), priority),
       loadResultArt(pick(cfg.images.btnPrimary), priority)
@@ -523,7 +528,8 @@
     $('resultName').textContent = pick(prize.name);
     $('resultName').title = pick(prize.name);
     $('resultIcon').hidden = !prize.icon;
-    if (prize.icon) $('resultIcon').src = prize.icon;
+    if (prize.icon) $('resultIcon').src = iconOf(prize);
+    modal.dataset.grade = (prize.tier || glowTier(prize)) >= 3 ? 'grand' : 'ordinary';
     $('btnClose').textContent = t(autoResults ? 'modal.collectAll' : prize.isLose ? 'modal.ok' : 'modal.claim');
     $('resultPager').hidden = results.length < 2;
     $('resultPage').textContent = (resultIndex + 1) + ' / ' + results.length;
@@ -754,7 +760,8 @@
       if (finished || failed) return;
       finished = true;
       clearTimeout(deadline);
-      firstPose.then(open);
+      // The new controls join the loading screen for a limited time as well.
+      Promise.all([firstPose, Promise.race([window.EVENT_UI_READY, new Promise(function (done) { setTimeout(done, 6000); })])]).then(open);
     }
     function open() {
       overlay.hidden = true;

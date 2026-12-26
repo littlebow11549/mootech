@@ -84,6 +84,51 @@ window.EVENT_CONFIG = {
     }
   },
 
+  /* 票根 GUI 元件與 3D 守衛（assets/js/ui.js 套用；網址 ?ui=new 開啟） */
+  ui: {
+    css: 'assets/css/ui-ticket.css?v=ar086b',
+    guard: { script: 'assets/js/guard.js?v=ar086b', near: 'assets/3d/models/survival_spin_3D001_guard-near.glb?v=ar086b', far: 'assets/3d/models/survival_spin_3D002_guard-far.glb?v=ar086b' },
+    images: {
+      ticket_win: 'assets/images/ui/survival_spin_IMG039_ui-ticket-win.webp?v=ar086b',
+      ticket_retry: 'assets/images/ui/survival_spin_IMG040_ui-ticket-retry.webp?v=ar086b',
+      ticket_grand: 'assets/images/ui/survival_spin_IMG041_ui-ticket-grand.webp?v=ar086b',
+      button_spin_normal: 'assets/images/ui/survival_spin_IMG042_ui-button-spin-normal.webp?v=ar086b',
+      button_spin_pressed: 'assets/images/ui/survival_spin_IMG043_ui-button-spin-pressed.webp?v=ar086b',
+      button_spin_disabled: 'assets/images/ui/survival_spin_IMG044_ui-button-spin-disabled.webp?v=ar086b',
+      button_auto_normal: 'assets/images/ui/survival_spin_IMG045_ui-button-auto-normal.webp?v=ar086b',
+      button_auto_pressed: 'assets/images/ui/survival_spin_IMG046_ui-button-auto-pressed.webp?v=ar086b',
+      button_auto_disabled: 'assets/images/ui/survival_spin_IMG047_ui-button-auto-disabled.webp?v=ar086b',
+      fast_off_normal: 'assets/images/ui/survival_spin_IMG048_ui-fast-off-normal.webp?v=ar086b',
+      fast_off_pressed: 'assets/images/ui/survival_spin_IMG049_ui-fast-off-pressed.webp?v=ar086b',
+      fast_off_disabled: 'assets/images/ui/survival_spin_IMG050_ui-fast-off-disabled.webp?v=ar086b',
+      fast_on_normal: 'assets/images/ui/survival_spin_IMG051_ui-fast-on-normal.webp?v=ar086b',
+      fast_on_pressed: 'assets/images/ui/survival_spin_IMG052_ui-fast-on-pressed.webp?v=ar086b',
+      fast_on_disabled: 'assets/images/ui/survival_spin_IMG053_ui-fast-on-disabled.webp?v=ar086b',
+      button_skip_normal: 'assets/images/ui/survival_spin_IMG054_ui-button-skip-normal.webp?v=ar086b',
+      button_skip_pressed: 'assets/images/ui/survival_spin_IMG055_ui-button-skip-pressed.webp?v=ar086b',
+      button_skip_disabled: 'assets/images/ui/survival_spin_IMG056_ui-button-skip-disabled.webp?v=ar086b',
+      button_shop_normal: 'assets/images/ui/survival_spin_IMG057_ui-button-shop-normal.webp?v=ar086b',
+      button_shop_pressed: 'assets/images/ui/survival_spin_IMG058_ui-button-shop-pressed.webp?v=ar086b',
+      button_shop_disabled: 'assets/images/ui/survival_spin_IMG059_ui-button-shop-disabled.webp?v=ar086b',
+      button_secondary_normal: 'assets/images/ui/survival_spin_IMG060_ui-button-secondary-normal.webp?v=ar086b',
+      button_secondary_pressed: 'assets/images/ui/survival_spin_IMG061_ui-button-secondary-pressed.webp?v=ar086b',
+      button_secondary_disabled: 'assets/images/ui/survival_spin_IMG062_ui-button-secondary-disabled.webp?v=ar086b',
+      floor_ticket: 'assets/images/ui/survival_spin_IMG063_ui-floor-ticket.webp?v=ar086b',
+      floor_stairs_icon: 'assets/images/ui/survival_spin_IMG064_ui-floor-stairs-icon.webp?v=ar086b',
+      spins_left_ticket: 'assets/images/ui/survival_spin_IMG065_ui-spins-left-ticket.webp?v=ar086b',
+      section_heading: 'assets/images/ui/survival_spin_IMG066_ui-section-heading.webp?v=ar086b',
+      rules_cap_top: 'assets/images/ui/survival_spin_IMG067_ui-rules-cap-top.webp?v=ar086b',
+      rules_strip: 'assets/images/ui/survival_spin_IMG068_ui-rules-strip.webp?v=ar086b',
+      rules_notch: 'assets/images/ui/survival_spin_IMG069_ui-rules-notch.webp?v=ar086b',
+      rules_cap_bottom: 'assets/images/ui/survival_spin_IMG070_ui-rules-cap-bottom.webp?v=ar086b',
+      icon_up_normal: 'assets/images/ui/survival_spin_IMG071_ui-icon-up-normal.webp?v=ar086b',
+      icon_up_pressed: 'assets/images/ui/survival_spin_IMG072_ui-icon-up-pressed.webp?v=ar086b',
+      icon_sound_on_normal: 'assets/images/ui/survival_spin_IMG073_ui-icon-sound-on-normal.webp?v=ar086b',
+      icon_sound_on_pressed: 'assets/images/ui/survival_spin_IMG074_ui-icon-sound-on-pressed.webp?v=ar086b',
+      icon_sound_off_normal: 'assets/images/ui/survival_spin_IMG075_ui-icon-sound-off-normal.webp?v=ar086b',
+      icon_sound_off_pressed: 'assets/images/ui/survival_spin_IMG076_ui-icon-sound-off-pressed.webp?v=ar086b'
+    }
+  },
   images: { loadingEmblem: 'assets/images/ui/survival_spin_IMG016_loading-emblem.webp?v=20261118-loading1', },
 
   /* 吉祥物：每個狀態一個循環 GIF，全部共用同一張基準幀（頭尾）且長度相同（loopMs），

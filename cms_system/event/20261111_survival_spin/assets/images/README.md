@@ -40,3 +40,41 @@
 - `IMG036` — `survival_spin_IMG036_mall-vip.webp`：商城活動商品宣傳圖：vip；所有 CMS 版本共用；768×512。
 - `IMG037` — `survival_spin_IMG037_btn-quick.webp`：快速鍵（關）底圖，由同活動主按鈕衍生；160×110。
 - `IMG038` — `survival_spin_IMG038_btn-quick-on.webp`：快速鍵（開）底圖，由同活動主按鈕衍生；160×110。
+- `IMG039` — `survival_spin_IMG039_ui-ticket-win.webp`：結果票根，中獎（AR-086 預覽）；580×740。
+- `IMG040` — `survival_spin_IMG040_ui-ticket-retry.webp`：結果票根，再試一次（AR-086 預覽）；580×740。
+- `IMG041` — `survival_spin_IMG041_ui-ticket-grand.webp`：結果票根，大獎（AR-086 預覽）；580×740。
+- `IMG042` — `survival_spin_IMG042_ui-button-spin-normal.webp`：轉盤中央鍵，一般（AR-086 預覽）；180×180。
+- `IMG043` — `survival_spin_IMG043_ui-button-spin-pressed.webp`：轉盤中央鍵，按下（AR-086 預覽）；180×180。
+- `IMG044` — `survival_spin_IMG044_ui-button-spin-disabled.webp`：轉盤中央鍵，停用（AR-086 預覽）；180×180。
+- `IMG045` — `survival_spin_IMG045_ui-button-auto-normal.webp`：自動抽鍵，一般（AR-086 預覽）；236×108。
+- `IMG046` — `survival_spin_IMG046_ui-button-auto-pressed.webp`：自動抽鍵，按下（AR-086 預覽）；236×108。
+- `IMG047` — `survival_spin_IMG047_ui-button-auto-disabled.webp`：自動抽鍵，停用（AR-086 預覽）；236×108。
+- `IMG048` — `survival_spin_IMG048_ui-fast-off-normal.webp`：快速鍵關，一般（AR-086 預覽）；236×108。
+- `IMG049` — `survival_spin_IMG049_ui-fast-off-pressed.webp`：快速鍵關，按下（AR-086 預覽）；236×108。
+- `IMG050` — `survival_spin_IMG050_ui-fast-off-disabled.webp`：快速鍵關，停用（AR-086 預覽）；236×108。
+- `IMG051` — `survival_spin_IMG051_ui-fast-on-normal.webp`：快速鍵開，一般（AR-086 預覽）；236×108。
+- `IMG052` — `survival_spin_IMG052_ui-fast-on-pressed.webp`：快速鍵開，按下（AR-086 預覽）；236×108。
+- `IMG053` — `survival_spin_IMG053_ui-fast-on-disabled.webp`：快速鍵開，停用（AR-086 預覽）；236×108。
+- `IMG054` — `survival_spin_IMG054_ui-button-skip-normal.webp`：略過鍵，一般（AR-086 預覽）；236×108。
+- `IMG055` — `survival_spin_IMG055_ui-button-skip-pressed.webp`：略過鍵，按下（AR-086 預覽）；236×108。
+- `IMG056` — `survival_spin_IMG056_ui-button-skip-disabled.webp`：略過鍵，停用（AR-086 預覽）；236×108。
+- `IMG057` — `survival_spin_IMG057_ui-button-shop-normal.webp`：商城鍵，一般（AR-086 預覽）；720×108。
+- `IMG058` — `survival_spin_IMG058_ui-button-shop-pressed.webp`：商城鍵，按下（AR-086 預覽）；720×108。
+- `IMG059` — `survival_spin_IMG059_ui-button-shop-disabled.webp`：商城鍵，停用（AR-086 預覽）；720×108。
+- `IMG060` — `survival_spin_IMG060_ui-button-secondary-normal.webp`：紀錄翻頁鍵，一般（AR-086 預覽）；236×108。
+- `IMG061` — `survival_spin_IMG061_ui-button-secondary-pressed.webp`：紀錄翻頁鍵，按下（AR-086 預覽）；236×108。
+- `IMG062` — `survival_spin_IMG062_ui-button-secondary-disabled.webp`：紀錄翻頁鍵，停用（AR-086 預覽）；236×108。
+- `IMG063` — `survival_spin_IMG063_ui-floor-ticket.webp`：樓層票根（AR-086 預覽）；700×112。
+- `IMG064` — `survival_spin_IMG064_ui-floor-stairs-icon.webp`：樓層階梯圖示（AR-086 預覽）；172×172。
+- `IMG065` — `survival_spin_IMG065_ui-spins-left-ticket.webp`：剩餘次數票根（AR-086 預覽）；500×116。
+- `IMG066` — `survival_spin_IMG066_ui-section-heading.webp`：規則／紀錄標題牌（AR-086 預覽）；540×134。
+- `IMG067` — `survival_spin_IMG067_ui-rules-cap-top.webp`：規則／紀錄票框上段（AR-086 預覽）；700×125。
+- `IMG068` — `survival_spin_IMG068_ui-rules-strip.webp`：規則／紀錄票框直邊，可直向平鋪（AR-086 預覽）；700×26。
+- `IMG069` — `survival_spin_IMG069_ui-rules-notch.webp`：規則／紀錄票框缺口段（AR-086 預覽）；700×88。
+- `IMG070` — `survival_spin_IMG070_ui-rules-cap-bottom.webp`：規則／紀錄票框下段（AR-086 預覽）；700×92。
+- `IMG071` — `survival_spin_IMG071_ui-icon-up-normal.webp`：回頂部，一般（AR-086 預覽）；172×172。
+- `IMG072` — `survival_spin_IMG072_ui-icon-up-pressed.webp`：回頂部，按下（AR-086 預覽）；172×172。
+- `IMG073` — `survival_spin_IMG073_ui-icon-sound-on-normal.webp`：音效開，一般（AR-086 預覽）；172×172。
+- `IMG074` — `survival_spin_IMG074_ui-icon-sound-on-pressed.webp`：音效開，按下（AR-086 預覽）；172×172。
+- `IMG075` — `survival_spin_IMG075_ui-icon-sound-off-normal.webp`：音效關，一般（AR-086 預覽）；172×172。
+- `IMG076` — `survival_spin_IMG076_ui-icon-sound-off-pressed.webp`：音效關，按下（AR-086 預覽）；172×172。
