@@ -60,6 +60,9 @@ html[data-ui="new"] {
 [data-ui="new"] .cs-actions #btnSkipSpin:active { --cs-ui-art: var(--ui-button-skip-pressed); --cs-ui-under: #392b20; }
 [data-ui="new"] .cs-actions #btnSkipSpin:disabled { --cs-ui-art: var(--ui-button-skip-disabled); --cs-ui-under: #221f1e; color: var(--cs-ui-dim); }
 
+/* 從遊戲中心進來沒有商城鍵，剩兩顆等寬 */
+[data-ui="new"] .cs-actions:has(#btnShop[style*="none"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
 /* 高度與兩端寬度都用整數 px，九宮格接縫才不會露線 */
 @media (max-width: 429px) { [data-ui="new"] .cs-actions #btnSpin { --cs-ui-h: 72px; --cs-ui-cap: 20px 76px; } }
 @media (max-width: 379px) { [data-ui="new"] .cs-actions #btnSpin { --cs-ui-h: 66px; --cs-ui-cap: 18px 69px; } }
@@ -67,7 +70,7 @@ html[data-ui="new"] {
 
 /* 窄手機：字留在兩側葉紋之間，長文案折兩行 */
 @media (max-width: 379px) {
-  [data-ui="new"] .cs-actions { grid-template-columns: minmax(0, 1.2fr) minmax(0, .66fr) minmax(0, 1.2fr); }
+  [data-ui="new"] .cs-actions:not(:has(#btnShop[style*="none"])) { grid-template-columns: minmax(0, 1.2fr) minmax(0, .66fr) minmax(0, 1.2fr); }
   [data-ui="new"] .cs-actions :is(#btnAutoSpin, #btnShop) { font-size: 12px; }
   [data-ui="new"] .cs-actions #btnShop svg { display: none; }
 }
