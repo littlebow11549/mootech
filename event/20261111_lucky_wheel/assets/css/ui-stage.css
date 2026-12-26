@@ -54,3 +54,6 @@ html[data-ui="new"] .ev-auto-results {
 html[data-ui="new"] .ev-auto-results :is(li, li.is-big) { width: 32%; font-size: 12px; }
 html[data-ui="new"] .ev-auto-results :is(img, .is-big img) { width: 42px; height: 42px; }
 html[data-ui="new"] .ev-auto-results b { color: #a3122a; }
+
+html[data-ui="new"] .ev-shop .ev-btn.ev-shop-link:active { background-image: var(--ui-shop-pressed) !important; }
+html[data-ui="new"] #btnClose:active { background-image: var(--ui-primary-pressed) !important; }

@@ -4757,6 +4757,40 @@
       ]
     },
     {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG064",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG064_ui-primary-pressed.webp",
+      "bytes": 12936,
+      "sha256": "8db262ea4fa136ab46c3126f867bb848f0705c22d2963e43fe47db97532ecfc1",
+      "width": 560,
+      "height": 150,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "結果主鍵，按下（AR-085）",
+      "slots": [
+        "ui.images.primary_pressed"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG065",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG065_ui-shop-pressed.webp",
+      "bytes": 9048,
+      "sha256": "a9f7c7ac36c4c68bc153f1b43e6825ab72434e86ba40cae1a366e84cb5ea625f",
+      "width": 718,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "商城鍵，按下（AR-085）",
+      "slots": [
+        "ui.images.shop_pressed"
+      ]
+    },
+    {
       "event": "20261111_survival_spin",
       "id": "IMG033",
       "category": "images",
@@ -6604,10 +6638,10 @@
       "id": "IMG041",
       "category": "images",
       "path": "assets/images/ui/sweet_kingdom_IMG041_ui-frame-common.webp",
-      "bytes": 9132,
-      "sha256": "cb7b8c09274bcf03c5b16912df2ec0f4edef56c07eeab9274fa17c7c19abefdd",
-      "width": 323,
-      "height": 459,
+      "bytes": 39918,
+      "sha256": "455608bac08939315a97eada6329cc2e4a503fc5be4b2795c3946aad239a5126",
+      "width": 581,
+      "height": 839,
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
@@ -6621,10 +6655,10 @@
       "id": "IMG042",
       "category": "images",
       "path": "assets/images/ui/sweet_kingdom_IMG042_ui-frame-rare.webp",
-      "bytes": 22472,
-      "sha256": "be5aa9b0d02790cc6e71a74a539eb5d7df658b8652f144c3dc3f2d013aaad1d7",
-      "width": 313,
-      "height": 493,
+      "bytes": 65404,
+      "sha256": "d501fdf8b7bbaa6b8db64f909a18248e61cda1d6eb31576698430b898f4cf8f9",
+      "width": 564,
+      "height": 881,
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
@@ -6638,16 +6672,50 @@
       "id": "IMG043",
       "category": "images",
       "path": "assets/images/ui/sweet_kingdom_IMG043_ui-frame-epic.webp",
-      "bytes": 29566,
-      "sha256": "e4dec7512e7650cc5e7d97f98f496ba9bc7ff02dccc63e44559cbd087afc95ed",
-      "width": 325,
-      "height": 535,
+      "bytes": 80194,
+      "sha256": "c1146b134437489b62a3122fb0f47b034880093348b1e18f92856a0ee914452c",
+      "width": 556,
+      "height": 882,
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
       "purpose": "獎卡框，史詩（AR-090）",
       "slots": [
         "ui.images.frame_epic"
+      ]
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "id": "IMG044",
+      "category": "images",
+      "path": "assets/images/ui/sweet_kingdom_IMG044_ui-button-primary-pressed.webp",
+      "bytes": 18576,
+      "sha256": "78305ce7e52150a2a307266ec2793cdd0755087b1f4cb1a2eb4e08aa567833d8",
+      "width": 675,
+      "height": 203,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "主鍵，按下（AR-090）",
+      "slots": [
+        "ui.images.button_primary_pressed"
+      ]
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "id": "IMG045",
+      "category": "images",
+      "path": "assets/images/ui/sweet_kingdom_IMG045_ui-button-primary-disabled.webp",
+      "bytes": 16368,
+      "sha256": "6fbbee507e157008b08115504fd16dfb2736316b9b0dc7a01dbc6ccb45b290ae",
+      "width": 675,
+      "height": 203,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "主鍵，停用（AR-090）",
+      "slots": [
+        "ui.images.button_primary_disabled"
       ]
     },
     {

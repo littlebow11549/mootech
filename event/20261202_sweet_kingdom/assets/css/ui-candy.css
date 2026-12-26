@@ -114,5 +114,9 @@ html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) .ev-reveal-actions
  html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) #btnReveal {min-height:72px; padding-block:16px;}
 }
 /* 史詩框頂端有花飾，稀有度往下讓開；最後一列只剩一張時置中。 */
-html[data-ui="new"] .ev-prize-front[data-rarity="epic"]:not([data-edition="secret"]) .ev-rarity-tag { top: 21%; }
+html[data-ui="new"] .ev-prize-front[data-rarity="epic"]:not([data-edition="secret"]) .ev-rarity-tag { top: 26%; }
 html[data-ui="new"] .ev-reveal-grid > li:last-child:nth-child(3n + 1) { grid-column: 2; }
+
+/* 主鍵按下與停用：同一張圖的另外兩態，位置與留邊相同。 */
+html[data-ui="new"] body :is(#btnAction, #btnReveal, #btnShop):active { background-image: var(--ui-button-primary-pressed) !important; }
+html[data-ui="new"] body :is(#btnAction, #btnReveal):disabled { background-image: var(--ui-button-primary-disabled) !important; }

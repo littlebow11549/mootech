@@ -64,3 +64,5 @@
 - `IMG061` — `lucky_wheel_IMG061_ui-icon-coin.webp`：獎項圖示，金幣（AR-085）；192×192。
 - `IMG062` — `lucky_wheel_IMG062_ui-icon-gift.webp`：獎項圖示，神秘禮物（AR-085）；192×192。
 - `IMG063` — `lucky_wheel_IMG063_ui-icon-thanks.webp`：獎項圖示，再轉一次（AR-085）；192×192。
+- `IMG064` — `lucky_wheel_IMG064_ui-primary-pressed.webp`：結果主鍵，按下（AR-085）；560×150。
+- `IMG065` — `lucky_wheel_IMG065_ui-shop-pressed.webp`：商城鍵，按下（AR-085）；718×108。

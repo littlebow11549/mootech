@@ -42,13 +42,15 @@ window.EVENT_CONFIG = {
   "foil": "candy",
   /* GUI 元件（assets/js/ui.js 套用；網址 ?ui=old 看回舊版） */
   ui: {
-    css: 'assets/css/ui-candy.css?v=ar090a',
+    css: 'assets/css/ui-candy.css?v=ar090b',
     images: {
-      rule_medallion: 'assets/images/ui/sweet_kingdom_IMG039_ui-rule-medallion.webp?v=ar090a',
-      reveal_display: 'assets/images/ui/sweet_kingdom_IMG040_ui-reveal-display.webp?v=ar090a',
-      frame_common: 'assets/images/ui/sweet_kingdom_IMG041_ui-frame-common.webp?v=ar090a',
-      frame_rare: 'assets/images/ui/sweet_kingdom_IMG042_ui-frame-rare.webp?v=ar090a',
-      frame_epic: 'assets/images/ui/sweet_kingdom_IMG043_ui-frame-epic.webp?v=ar090a'
+      rule_medallion: 'assets/images/ui/sweet_kingdom_IMG039_ui-rule-medallion.webp?v=ar090b',
+      reveal_display: 'assets/images/ui/sweet_kingdom_IMG040_ui-reveal-display.webp?v=ar090b',
+      frame_common: 'assets/images/ui/sweet_kingdom_IMG041_ui-frame-common.webp?v=ar090b',
+      frame_rare: 'assets/images/ui/sweet_kingdom_IMG042_ui-frame-rare.webp?v=ar090b',
+      frame_epic: 'assets/images/ui/sweet_kingdom_IMG043_ui-frame-epic.webp?v=ar090b',
+      button_primary_pressed: 'assets/images/ui/sweet_kingdom_IMG044_ui-button-primary-pressed.webp?v=ar090b',
+      button_primary_disabled: 'assets/images/ui/sweet_kingdom_IMG045_ui-button-primary-disabled.webp?v=ar090b'
     }
   },
   "images": {
