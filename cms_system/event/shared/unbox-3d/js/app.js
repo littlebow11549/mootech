@@ -5,7 +5,8 @@
 import { createAtmosphere } from './atmosphere.js?v=20261119-desert1';
 import { createRevealVortex } from './reveal-vortex.js?v=20261119-hd-motion';
 import { createSecretCycle } from './secret-cycle.js?v=20261119-fixed100';
-import { createScene } from './scene.js?v=tear2';
+import { createScene } from './scene.js?v=foil3';
+import { createFoil } from './foil.js?v=foil4';
 
 var cfg = window.EVENT_CONFIG;
 var I18n = window.EventI18n;
@@ -433,6 +434,19 @@ function now() {
   return d.getFullYear() + '/' + p(d.getMonth() + 1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
 }
 
+// 開獎光效：稀有度越高顏色與規模越強；沒載入共用特效時略過。
+var Glow = window.EventGlow || null;
+function glowPrize(at, r) {
+  if (!Glow || !at) return;
+  // 揭曉畫面本身已是深色，不再壓暗。
+  Glow.hit(at, Store.isEmpty(r) ? 0 : Store.rarityRank(r) + 1, { dim: 0 });
+}
+// 閃卡演出：活動設定 foil 時，由卡面箔光取代通用光效。
+var Foil = null;
+if (cfg.foil && new URLSearchParams(location.search).get('fx') !== 'old') {
+  Foil = createFoil({ theme: cfg.foil, host: $('reveal'), art: { front: cfg.images.rewardFront || cfg.images.rewardFrameCommon, secret: cfg.images.secretFront } });
+  if (Foil) $('reveal').classList.add('has-foil', 'is-foil-' + cfg.foil);
+}
 function press() {
   btnAction.classList.add('is-pressing');
   setTimeout(function () { btnAction.classList.remove('is-pressing'); }, 140);
@@ -546,14 +560,16 @@ async function openSlots(slots, duration, batch) {
   Sound.stopEffects();
   Sound.play('tear', duration);
   stage.classList.add('is-opening');
+  var charge = Glow && scene && !batch ? Glow.charge(scene.mouth, duration / 1000) : null;
   if (scene) {
     // Off-screen rendering may pause; settlement must still reach the result.
     var deadline = setTimeout(function () { scene.skip(); }, duration + 1400);
-    await (batch ? scene.openBatch(opened, duration) : scene.open(duration));
+    await (batch ? scene.openBatch(opened, duration) : scene.open(duration, Foil ? rarityOf(rewards[0]) : ''));
     clearTimeout(deadline);
   } else await showFlatOpening(opened, batch, duration);
   openingCount = 0;
   stage.classList.remove('is-opening', 'is-batch-opening');
+  if (charge) charge.stop();
   showReveal();
 }
 
@@ -676,10 +692,12 @@ function flipSecretFan() {
   secretFanRevealed += 1;
   secretFanBusy = true;
   Sound.play('flip');
+  if (Foil) Foil.show(card, Store.rarityRank(r), 'secret');
   renderSecretFanText();
   secretFanTimer = setTimeout(function () {
     if (reveal.hidden || !secretFanMode) return;
     Sound.play('reveal', Store.rarityRank(r));
+    glowPrize(card, r);
     secretFanTimer = setTimeout(function () {
       if (secretFanRevealed === 3) cards.forEach(function (item) { item.classList.remove('is-presenting'); });
       secretFanBusy = false; renderSecretFanText();
@@ -733,6 +751,7 @@ function renderRevealCard() {
       Sound.stopEffects();
       Sound.play(Store.isEmpty(r) ? 'empty' : 'reveal', Store.rarityRank(r));
       treasureCuePlayed = true;
+      glowPrize($('treasureDisplay').querySelector('.ev-treasure-object'), r);
     }
     renderRevealText();
     return;
@@ -741,6 +760,7 @@ function renderRevealCard() {
   card.setAttribute('data-rarity', rarityOf(r));
   card.setAttribute('data-edition',r.edition || 'standard');
   $('revealGlow').setAttribute('data-rarity', 'common');
+  if (Foil) Foil.wait(card, Store.isEmpty(r) ? 0 : Store.rarityRank(r));
   card.innerHTML = '<span class="ev-prize-face ev-prize-back" aria-hidden="true"></span>' + cardHtml(r);
   card.classList.remove('is-enter');
   void card.offsetWidth;
@@ -780,7 +800,8 @@ function flip() {
   $('revealCard').classList.add('is-flipped');
   $('revealGlow').setAttribute('data-rarity', rarityOf(r));
   Sound.play('flip');
-  setTimeout(function () { Sound.play(Store.isEmpty(r) ? 'empty' : 'reveal', Store.rarityRank(r)); }, 180);
+  if (Foil && !Store.isEmpty(r)) Foil.show($('revealCard'), Store.rarityRank(r), r.edition === 'secret' ? 'secret' : 'front');
+  setTimeout(function () { Sound.play(Store.isEmpty(r) ? 'empty' : 'reveal', Store.rarityRank(r)); if (!reveal.hidden) glowPrize($('revealCard'), r); }, 180);
   renderRevealText();
 }
 
@@ -914,6 +935,7 @@ scene = createScene(sceneEl, {
   images: imagesFor,
   material: cfg.material,
   scale: cfg.sceneScale,
+  leak: Foil ? cfg.foil : '',
   carouselCameraY: cfg.carouselCameraY,
   shape: cfg.shape,
   sceneArt: cfg.sceneArt,

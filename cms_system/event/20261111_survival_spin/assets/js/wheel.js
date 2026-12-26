@@ -439,6 +439,19 @@
     }
   }
 
+  /** 開獎光效等級：後台沒給 tier 的獎項，依中獎機率高低換算。 */
+  function glowTier(prize) {
+    if (prize.isLose) return 0;
+    if (prize.tier) return prize.tier + (prize.tier > 1 ? 1 : 0);
+    var share = Number(prize.weight) / prizes.reduce(function (s, p) { return s + Number(p.weight); }, 0);
+    return share < 0.02 ? 4 : share < 0.06 ? 3 : share < 0.15 ? 2 : 1;
+  }
+  /** 輪盤在畫面上的圓心與半徑；旋轉中的外框會變大，半徑改用版面寬度。 */
+  function wheelSpot() {
+    var b = disc.getBoundingClientRect();
+    return { x: b.left + b.width / 2, y: b.top + b.height / 2, r: disc.offsetWidth / 2 };
+  }
+
   function setStage(state) {
     stage.classList.toggle('is-spinning', state === 'spinning');
     stage.classList.toggle('is-result', state === 'result');
@@ -527,6 +540,7 @@
     btnSpin.setAttribute('aria-busy', 'true');
     if (!autoFast) { setStage('spinning'); setMascot('spinning'); }
     if (!autoFast) Sound.drumroll(duration);
+    var charge = !autoFast && window.EventGlow ? window.EventGlow.charge(wheelSpot(), duration / 1000) : null;
 
     disc.style.transitionDuration = duration + 'ms';
     disc.style.transform = 'rotate(' + rotation + 'deg)';
@@ -542,6 +556,11 @@
       void disc.offsetWidth;
       disc.style.transition = '';
       if (!autoFast) { setStage('result'); setMascot('result'); Sound.finale(false); renderRecords(); }
+      if (charge) {
+        charge.stop();
+        // 大獎後面還有全螢幕慶祝，轉盤上先收著點。
+        window.EventGlow.hit(wheelSpot(), HUB && prize.tier > 1 ? 2 : glowTier(prize), { half: seg * Math.PI / 360, turn: jitter * Math.PI / 180 });
+      }
       renderChances();
       renderFloors();
       if (floor) showToast(t('floor.done', { f: floor }));
@@ -607,6 +626,7 @@
     resultPending = false;
     btnSpin.removeAttribute('aria-busy');
     modal.hidden = false;
+    if (window.EventGlow) window.EventGlow.settle();
     renderAutoControls();
     if (!(HUB && !autoResults && prize.tier > 1)) Sound.reward(false);
     $('btnClose').focus();

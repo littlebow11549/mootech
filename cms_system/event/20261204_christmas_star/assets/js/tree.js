@@ -66,8 +66,13 @@
     return entry.promise;
   }
 
+  function iconOf(prize) {
+    var file = String(prize.icon || '').split('?')[0].split('/').pop();
+    return (cfg.prizeIcons && cfg.prizeIcons[file]) || prize.icon;
+  }
+
   function prepareResultArt(priority, prize) {
-    if (prize && prize.icon) loadResultArt(prize.icon, priority);
+    if (prize && prize.icon) loadResultArt(iconOf(prize), priority);
     return Promise.all([
       loadResultArt(pick(cfg.images.modalBg), priority),
       loadResultArt(pick(cfg.images.btnPrimary), priority)
@@ -388,10 +393,24 @@
       var progress = Math.min(1, (performance.now() - chaseStarted) / duration);
       var active = progress > 0.9 ? index : step++ % n;
       if (!document.hidden) document.querySelectorAll('.cs-gift').forEach(function (el) { el.classList.toggle('is-lit', Number(el.dataset.prize) === active); });
+      if (window.EventGlow && giftEl(active)) window.EventGlow.tick(giftEl(active));
       if (progress < 1) chaseTimer = setTimeout(next, 45 + Math.pow(progress, 3) * 240);
     }
     next();
   }
+
+  /** 開獎光效等級：後台沒給 tier 的獎項，依中獎機率高低換算。 */
+  function glowTier(prize) {
+    if (prize.isLose) return 0;
+    if (prize.tier) return prize.tier + (prize.tier > 1 ? 1 : 0);
+    var share = Number(prize.weight) / prizes.reduce(function (s, p) { return s + Number(p.weight); }, 0);
+    return share < 0.02 ? 4 : share < 0.06 ? 3 : share < 0.15 ? 2 : 1;
+  }
+  /** 禮物本身很小，爆發範圍放大到看得清楚。 */
+  function bigger(el) { var b = el.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, r: Math.max(70, b.width) }; }
+  /** 樹頂星星的位置：光從這裡開始。 */
+  function treeTop() { var b = disc.getBoundingClientRect(); return { x: b.left + b.width * 0.5, y: b.top + b.height * 0.095 }; }
+  function giftEl(index) { return document.querySelector('.cs-gift[data-prize="' + index + '"]'); }
 
   function setStage(state) {
     if (state === 'idle') document.querySelectorAll('.cs-gift').forEach(function (el) { el.classList.remove('is-lit'); });
@@ -451,6 +470,7 @@
     renderAutoControls();
     if (!autoFast) Sound.drumroll(duration);
 
+    var charge = !autoFast && window.EventGlow ? window.EventGlow.charge(disc, duration / 1000, { home: treeTop() }) : null;
     startChase(idx, duration);
     disc.dataset.selected = String(idx);
 
@@ -463,6 +483,7 @@
       var prize = prizes[idx];
       if (!autoFast) setStage('result');
       setMascot('result');
+      if (charge) { charge.stop(); window.EventGlow.hit(giftEl(idx) ? bigger(giftEl(idx)) : disc, glowTier(prize), { home: treeTop() }); }
       if (!autoFast) Sound.finale(prize.isLose);
       if (prize.isLose) player.chances += 1;
       player.records.push({ name: prize.name, time: now() });
@@ -507,7 +528,8 @@
     $('resultName').textContent = pick(prize.name);
     $('resultName').title = pick(prize.name);
     $('resultIcon').hidden = !prize.icon;
-    if (prize.icon) $('resultIcon').src = prize.icon;
+    if (prize.icon) $('resultIcon').src = iconOf(prize);
+    modal.dataset.grade = (prize.tier || glowTier(prize)) >= 3 ? 'grand' : 'ordinary';
     $('btnClose').textContent = t(autoResults ? 'modal.collectAll' : prize.isLose ? 'modal.ok' : 'modal.claim');
     $('resultPager').hidden = results.length < 2;
     $('resultPage').textContent = (resultIndex + 1) + ' / ' + results.length;
@@ -538,6 +560,7 @@
     resultPending = false;
     btnSpin.removeAttribute('aria-busy');
     modal.hidden = false;
+    if (window.EventGlow) window.EventGlow.settle();
     syncRewardRopes();
     stage.classList.add('has-reward');
     modal.scrollIntoView({ block: 'nearest', behavior: 'auto' });
@@ -737,7 +760,8 @@
       if (finished || failed) return;
       finished = true;
       clearTimeout(deadline);
-      firstPose.then(open);
+      // The new controls join the loading screen for a limited time as well.
+      Promise.all([firstPose, Promise.race([window.EVENT_UI_READY, new Promise(function (done) { setTimeout(done, 6000); })])]).then(open);
     }
     function open() {
       overlay.hidden = true;
