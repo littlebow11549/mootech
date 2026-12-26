@@ -29,6 +29,24 @@
 | IMG048 | [porters_surprise_IMG048_heart.webp](../assets/images/icons/porters_surprise_IMG048_heart.webp) | 愛心・再抽一次 | 192×192 | 保留 alpha · webp | `defaultContent.prizes.4.icon` |
 | IMG049 | [porters_surprise_IMG049_coins.webp](../assets/images/icons/porters_surprise_IMG049_coins.webp) | 金幣・遊戲幣 | 192×192 | 保留 alpha · webp | `defaultContent.prizes.5.icon` |
 | IMG050 | [porters_surprise_IMG050_green-gift.webp](../assets/images/icons/porters_surprise_IMG050_green-gift.webp) | 綠禮物・普獎 | 192×192 | 保留 alpha · webp | `defaultContent.prizes.6.icon` |
+| IMG051 | [porters_surprise_IMG051_ui-book-top.webp](../assets/images/ui/porters_surprise_IMG051_ui-book-top.webp) | 收藏簿內頁上段（AR-087 預覽） | 720×480 | 保留 alpha · webp | `ui.images.book_top` |
+| IMG052 | [porters_surprise_IMG052_ui-book-strip.webp](../assets/images/ui/porters_surprise_IMG052_ui-book-strip.webp) | 收藏簿內頁中段直邊，可直向拉長（AR-087 預覽） | 720×20 | 保留 alpha · webp | `ui.images.book_strip` |
+| IMG053 | [porters_surprise_IMG053_ui-book-bottom.webp](../assets/images/ui/porters_surprise_IMG053_ui-book-bottom.webp) | 收藏簿內頁下段（AR-087 預覽） | 720×420 | 保留 alpha · webp | `ui.images.book_bottom` |
+| IMG054 | [porters_surprise_IMG054_ui-book-heading-plaque.webp](../assets/images/ui/porters_surprise_IMG054_ui-book-heading-plaque.webp) | 收藏簿標題牌（AR-087 預覽） | 520×116 | 保留 alpha · webp | `ui.images.book_heading_plaque` |
+| IMG055 | [porters_surprise_IMG055_ui-book-empty-wreath.webp](../assets/images/ui/porters_surprise_IMG055_ui-book-empty-wreath.webp) | 收藏簿空頁花環（AR-087 預覽） | 340×340 | 保留 alpha · webp | `ui.images.book_empty_wreath` |
+| IMG056 | [porters_surprise_IMG056_ui-walk-instruction-sign.webp](../assets/images/ui/porters_surprise_IMG056_ui-walk-instruction-sign.webp) | 散步告示牌（AR-087 預覽） | 710×256 | 保留 alpha · webp | `ui.images.walk_instruction_sign` |
+| IMG057 | [porters_surprise_IMG057_ui-walk-return-plaque.webp](../assets/images/ui/porters_surprise_IMG057_ui-walk-return-plaque.webp) | 散步回程牌（AR-087 預覽） | 670×104 | 保留 alpha · webp | `ui.images.walk_return_plaque` |
+| IMG058 | [porters_surprise_IMG058_ui-walk-paw-icon.webp](../assets/images/ui/porters_surprise_IMG058_ui-walk-paw-icon.webp) | 回程牌腳印（AR-087 預覽） | 170×172 | 保留 alpha · webp | `ui.images.walk_paw_icon` |
+| IMG059 | [porters_surprise_IMG059_ui-treasure-direction-arrow.webp](../assets/images/ui/porters_surprise_IMG059_ui-treasure-direction-arrow.webp) | 寶物方向箭頭（AR-087 預覽） | 154×172 | 保留 alpha · webp | `ui.images.treasure_direction_arrow` |
+| IMG060 | [porters_surprise_IMG060_ui-reward-reveal-ordinary.webp](../assets/images/ui/porters_surprise_IMG060_ui-reward-reveal-ordinary.webp) | 揭曉獎牌，一般（AR-087 預覽） | 700×164 | 保留 alpha · webp | `ui.images.reward_reveal_ordinary` |
+| IMG061 | [porters_surprise_IMG061_ui-reward-reveal-grand.webp](../assets/images/ui/porters_surprise_IMG061_ui-reward-reveal-grand.webp) | 揭曉獎牌，大獎（AR-087 預覽） | 700×164 | 保留 alpha · webp | `ui.images.reward_reveal_grand` |
+| IMG062 | [porters_surprise_IMG062_ui-footer-rules-normal.webp](../assets/images/ui/porters_surprise_IMG062_ui-footer-rules-normal.webp) | 玩法項圈吊牌，一般（AR-087 預覽） | 232×92 | 保留 alpha · webp | `ui.images.footer_rules_normal` |
+| IMG063 | [porters_surprise_IMG063_ui-footer-rules-pressed.webp](../assets/images/ui/porters_surprise_IMG063_ui-footer-rules-pressed.webp) | 玩法項圈吊牌，按下（AR-087 預覽） | 232×92 | 保留 alpha · webp | `ui.images.footer_rules_pressed` |
+| IMG064 | [porters_surprise_IMG064_ui-footer-tickets-normal.webp](../assets/images/ui/porters_surprise_IMG064_ui-footer-tickets-normal.webp) | 次數項圈吊牌，一般（AR-087 預覽） | 232×92 | 保留 alpha · webp | `ui.images.footer_tickets_normal` |
+| IMG065 | [porters_surprise_IMG065_ui-footer-history-normal.webp](../assets/images/ui/porters_surprise_IMG065_ui-footer-history-normal.webp) | 紀錄項圈吊牌，一般（AR-087 預覽） | 232×92 | 保留 alpha · webp | `ui.images.footer_history_normal` |
+| IMG066 | [porters_surprise_IMG066_ui-footer-history-pressed.webp](../assets/images/ui/porters_surprise_IMG066_ui-footer-history-pressed.webp) | 紀錄項圈吊牌，按下（AR-087 預覽） | 232×92 | 保留 alpha · webp | `ui.images.footer_history_pressed` |
+| IMG067 | [porters_surprise_IMG067_ui-icon-close-normal.webp](../assets/images/ui/porters_surprise_IMG067_ui-icon-close-normal.webp) | 收藏簿關閉鍵，一般（AR-087 預覽） | 172×172 | 保留 alpha · webp | `ui.images.icon_close_normal` |
+| IMG068 | [porters_surprise_IMG068_ui-icon-close-pressed.webp](../assets/images/ui/porters_surprise_IMG068_ui-icon-close-pressed.webp) | 收藏簿關閉鍵，按下（AR-087 預覽） | 172×172 | 保留 alpha · webp | `ui.images.icon_close_pressed` |
 
 ### 背景音樂 — `assets/music/`
 
