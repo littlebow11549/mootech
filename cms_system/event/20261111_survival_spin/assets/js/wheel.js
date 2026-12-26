@@ -422,8 +422,12 @@
     });
   }
 
+  /** 3D 角色（有掛上時）跟著同樣的狀態動作。 */
+  function hostReact(state, detail) { if (window.EventHost) window.EventHost.react(state, detail); }
+
   function setMascot(state) {
     clearTimeout(idleTimer);
+    if (state !== 'result') hostReact(state);
     if (state === 'idle') {
       var i = idleIndex % cfg.mascot.idle.length;
       var src = cfg.mascot.idle[i];
@@ -555,7 +559,7 @@
       disc.style.transform = 'rotate(' + rotation + 'deg)';
       void disc.offsetWidth;
       disc.style.transition = '';
-      if (!autoFast) { setStage('result'); setMascot('result'); Sound.finale(false); renderRecords(); }
+      if (!autoFast) { setStage('result'); setMascot('result'); hostReact('result', { tier: glowTier(prize), floor: floor }); Sound.finale(false); renderRecords(); }
       if (charge) {
         charge.stop();
         // 大獎後面還有全螢幕慶祝，轉盤上先收著點。
@@ -579,7 +583,7 @@
           btnSpin.removeAttribute('aria-busy');
           if (more && autoRemaining > 0) { spin(true); if (spinning) return; }
           autoRemaining = 0;
-          if (autoFast) { renderRecords(); setStage('result'); setMascot('result'); }
+          if (autoFast) { renderRecords(); setStage('result'); setMascot('result'); hostReact('result', { tier: Math.max.apply(null, autoResults.map(glowTier)) }); }
           openModal(prize);
           renderAutoControls();
         }
@@ -594,6 +598,8 @@
     if (!lastPrize) return;
     var summary = $('autoResults');
     summary.hidden = !autoResults;
+    var best = Math.max.apply(null, (autoResults || [lastPrize]).map(glowTier));
+    modal.dataset.grade = best === 0 ? 'retry' : best >= 3 ? 'grand' : 'win';
     $('resultName').hidden = !!autoResults;
     if (autoResults) {
       $('resultTitle').textContent = t('auto.results', { n: autoResults.length });
@@ -833,6 +839,7 @@
       'share', 'soundOn'];
     function add(src) { if (typeof src === 'string' && src) urls[new URL(src, document.baseURI).href] = true; }
     keys.forEach(function (key) { add(pick(cfg.images[key])); });
+    (cfg.loadingImages || []).forEach(add);
     add(cfg.mascot.poster);
     prizes.forEach(function (p) { add(p.icon); });
     var list = Object.keys(urls);

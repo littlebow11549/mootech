@@ -3901,6 +3901,676 @@
       ]
     },
     {
+      "event": "20261111_survival_spin",
+      "id": "IMG039",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG039_ui-ticket-win.webp",
+      "bytes": 51140,
+      "sha256": "2e22171ffe0233b170c425f2c404de39af2940394f8e61b301963be4b179a656",
+      "width": 580,
+      "height": 740,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "結果票根，中獎（AR-086 預覽）",
+      "slots": [
+        "ui.images.ticket_win"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG040",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG040_ui-ticket-retry.webp",
+      "bytes": 57786,
+      "sha256": "f47f1a02fd4232590bebc17ff1a857e1618b0d45ffb3f537ab86c5df182c3312",
+      "width": 580,
+      "height": 740,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "結果票根，再試一次（AR-086 預覽）",
+      "slots": [
+        "ui.images.ticket_retry"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG041",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG041_ui-ticket-grand.webp",
+      "bytes": 50558,
+      "sha256": "9a6933bb8aa3a4d904c42bc043253d4c7d220bc846e4e2d8c14164348f222e7d",
+      "width": 580,
+      "height": 740,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "結果票根，大獎（AR-086 預覽）",
+      "slots": [
+        "ui.images.ticket_grand"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG042",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG042_ui-button-spin-normal.webp",
+      "bytes": 7508,
+      "sha256": "226f3982a0003eaefee0fde617ac36ef8c8b4dfe66aa434622616c9e3a5496a3",
+      "width": 180,
+      "height": 180,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "轉盤中央鍵，一般（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_spin_normal"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG043",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG043_ui-button-spin-pressed.webp",
+      "bytes": 6968,
+      "sha256": "11fc3bc4473b208edf7389bb1e6d5cb9fabf73e05db2cad17b630bd2b0b1ed5c",
+      "width": 180,
+      "height": 180,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "轉盤中央鍵，按下（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_spin_pressed"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG044",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG044_ui-button-spin-disabled.webp",
+      "bytes": 5726,
+      "sha256": "a40c1acd2d2721d644d9e6fd07c33da46101f4891fa38a81076c2f1f2ad0837f",
+      "width": 180,
+      "height": 180,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "轉盤中央鍵，停用（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_spin_disabled"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG045",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG045_ui-button-auto-normal.webp",
+      "bytes": 4956,
+      "sha256": "1d4b366916651e91884b983899bfa72e2408495100d0ff08afde2f963f765174",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "自動抽鍵，一般（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_auto_normal"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG046",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG046_ui-button-auto-pressed.webp",
+      "bytes": 4664,
+      "sha256": "835d51be1268f523e61b38ef2586eebd56ba49bd1107e2df8d64d1f27c323bd6",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "自動抽鍵，按下（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_auto_pressed"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG047",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG047_ui-button-auto-disabled.webp",
+      "bytes": 3792,
+      "sha256": "a04024245696112dfa266001676da9851b13dd0aa0e57f92e87d1a5bd7ede050",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "自動抽鍵，停用（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_auto_disabled"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG048",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG048_ui-fast-off-normal.webp",
+      "bytes": 8336,
+      "sha256": "c5aed8988bf07444f83d4b242e7bf46f516690e6c866de898ac386c888166f61",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "快速鍵關，一般（AR-086 預覽）",
+      "slots": [
+        "ui.images.fast_off_normal"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG049",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG049_ui-fast-off-pressed.webp",
+      "bytes": 7970,
+      "sha256": "fbb03f72918825c57966e31d76f7a6b6b5422d6e97c4bf1cd16ca1d7067304ed",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "快速鍵關，按下（AR-086 預覽）",
+      "slots": [
+        "ui.images.fast_off_pressed"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG050",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG050_ui-fast-off-disabled.webp",
+      "bytes": 7286,
+      "sha256": "d13aac6b260e9600bc31a66a58614ee5051020ace6d7ea105105826ccaef382f",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "快速鍵關，停用（AR-086 預覽）",
+      "slots": [
+        "ui.images.fast_off_disabled"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG051",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG051_ui-fast-on-normal.webp",
+      "bytes": 8268,
+      "sha256": "06bd26406d7e48cf044c13265f8705a4238929c902a959660556281cf6db046e",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "快速鍵開，一般（AR-086 預覽）",
+      "slots": [
+        "ui.images.fast_on_normal"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG052",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG052_ui-fast-on-pressed.webp",
+      "bytes": 7916,
+      "sha256": "2d2d1f69bed2461e4c208d5ede0d61f823ad5fd49bb8f53b4cb8445816b1bafb",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "快速鍵開，按下（AR-086 預覽）",
+      "slots": [
+        "ui.images.fast_on_pressed"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG053",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG053_ui-fast-on-disabled.webp",
+      "bytes": 7190,
+      "sha256": "aea064db760b8e7fb9bfc4e7144af5b96261f43f1cd2c0b7aaedb3f9477d3973",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "快速鍵開，停用（AR-086 預覽）",
+      "slots": [
+        "ui.images.fast_on_disabled"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG054",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG054_ui-button-skip-normal.webp",
+      "bytes": 4570,
+      "sha256": "40c1a3777875e06bb44d3827b846c945573988637919ceb33545bbe8aa73dc8b",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "略過鍵，一般（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_skip_normal"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG055",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG055_ui-button-skip-pressed.webp",
+      "bytes": 4370,
+      "sha256": "ac88fc03bf9988837f2039c250b4b38dd43b26003c1117409cb2d20a8bf16459",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "略過鍵，按下（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_skip_pressed"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG056",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG056_ui-button-skip-disabled.webp",
+      "bytes": 3974,
+      "sha256": "a0290c3cef84d305664fd29fc83f01fb6233d7ec7665c7dfa427048d24637ea3",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "略過鍵，停用（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_skip_disabled"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG057",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG057_ui-button-shop-normal.webp",
+      "bytes": 6918,
+      "sha256": "bbc63a57dd18948d92fd0cc4f1807968f392e5bb0b05065c452e3dddd9b9c604",
+      "width": 720,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "商城鍵，一般（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_shop_normal"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG058",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG058_ui-button-shop-pressed.webp",
+      "bytes": 6468,
+      "sha256": "bf4e90d0d81a67711cf307094cf2bb675bbbfd7bb92cee6e978bdd096677a92c",
+      "width": 720,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "商城鍵，按下（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_shop_pressed"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG059",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG059_ui-button-shop-disabled.webp",
+      "bytes": 5464,
+      "sha256": "8dbc269c9936fa909e4d78722e94552b69aa34526330a90596b92b6b1a8b74b0",
+      "width": 720,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "商城鍵，停用（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_shop_disabled"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG060",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG060_ui-button-secondary-normal.webp",
+      "bytes": 4312,
+      "sha256": "bb5203db1db7c33c89cc30ea4d390c1c8d3dc0cfc05e190c7e580f1242f3d102",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "紀錄翻頁鍵，一般（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_secondary_normal"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG061",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG061_ui-button-secondary-pressed.webp",
+      "bytes": 4102,
+      "sha256": "18fe8cd1bb2aca23f8f4cd29e01667054f4b39fc40960df3ef73fa6a7ad3997b",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "紀錄翻頁鍵，按下（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_secondary_pressed"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG062",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG062_ui-button-secondary-disabled.webp",
+      "bytes": 3618,
+      "sha256": "43acbd2207fdc17c46e787dd023cf07d809e86290e2cbcbd1661bf969603515b",
+      "width": 236,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "紀錄翻頁鍵，停用（AR-086 預覽）",
+      "slots": [
+        "ui.images.button_secondary_disabled"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG063",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG063_ui-floor-ticket.webp",
+      "bytes": 10650,
+      "sha256": "20088937004405c494baf23e871e314bd7d2809d3ab510ae42894178167390d2",
+      "width": 700,
+      "height": 112,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "樓層票根（AR-086 預覽）",
+      "slots": [
+        "ui.images.floor_ticket"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG064",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG064_ui-floor-stairs-icon.webp",
+      "bytes": 4120,
+      "sha256": "12725ede3b679fd46a5e045ca7683ab996f3dd936a92f117a6ed36af1ae8898d",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "樓層階梯圖示（AR-086 預覽）",
+      "slots": [
+        "ui.images.floor_stairs_icon"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG065",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG065_ui-spins-left-ticket.webp",
+      "bytes": 10406,
+      "sha256": "3cc3bdc8355adc1e838d98947546a1a405f67fd5e9d097c0f614a0c7200fe9ac",
+      "width": 500,
+      "height": 116,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "剩餘次數票根（AR-086 預覽）",
+      "slots": [
+        "ui.images.spins_left_ticket"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG066",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG066_ui-section-heading.webp",
+      "bytes": 11132,
+      "sha256": "7ac75ea2963edc9cd00275167a42ff76cf38b315b20e97ea4e1f20573359b8d8",
+      "width": 540,
+      "height": 134,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "規則／紀錄標題牌（AR-086 預覽）",
+      "slots": [
+        "ui.images.section_heading"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG067",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG067_ui-rules-cap-top.webp",
+      "bytes": 11206,
+      "sha256": "995528f74946f43788b70f49455bd31cf12cf3e853c6494bc3ea5e96480e381d",
+      "width": 700,
+      "height": 125,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "規則／紀錄票框上段（AR-086 預覽）",
+      "slots": [
+        "ui.images.rules_cap_top"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG068",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG068_ui-rules-strip.webp",
+      "bytes": 1556,
+      "sha256": "eaef4a3746c9a5082b3ee854275a967449daca807f54dcbf89659e7b25c52eb7",
+      "width": 700,
+      "height": 26,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "規則／紀錄票框直邊，可直向平鋪（AR-086 預覽）",
+      "slots": [
+        "ui.images.rules_strip"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG069",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG069_ui-rules-notch.webp",
+      "bytes": 6126,
+      "sha256": "f3b30459f3b64015ad535acc5fc82ccec2f58da0bd152cbd8dbe47d4dfa83695",
+      "width": 700,
+      "height": 88,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "規則／紀錄票框缺口段（AR-086 預覽）",
+      "slots": [
+        "ui.images.rules_notch"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG070",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG070_ui-rules-cap-bottom.webp",
+      "bytes": 9218,
+      "sha256": "33344b895d5f14f7d60c8e45b1e2cb98eaca6afad5544066400793082770f4e2",
+      "width": 700,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "規則／紀錄票框下段（AR-086 預覽）",
+      "slots": [
+        "ui.images.rules_cap_bottom"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG071",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG071_ui-icon-up-normal.webp",
+      "bytes": 6772,
+      "sha256": "74329cb2a89cc1f5bebe7b87f6aca4887d6e8fac4bf6ef1f2adfa2b185627c42",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "回頂部，一般（AR-086 預覽）",
+      "slots": [
+        "ui.images.icon_up_normal"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG072",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG072_ui-icon-up-pressed.webp",
+      "bytes": 6360,
+      "sha256": "c80771b2fd0080049204675b78a1b338747ef3c8b5c2478417a7aea58a0da894",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "回頂部，按下（AR-086 預覽）",
+      "slots": [
+        "ui.images.icon_up_pressed"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG073",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG073_ui-icon-sound-on-normal.webp",
+      "bytes": 7604,
+      "sha256": "2d2bfacff1b6c5caea2533354f598d15b54fd4ef940c803320849202ed26d4e0",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "音效開，一般（AR-086 預覽）",
+      "slots": [
+        "ui.images.icon_sound_on_normal"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG074",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG074_ui-icon-sound-on-pressed.webp",
+      "bytes": 7100,
+      "sha256": "9e00ed358e54acbca85d4a82d5c6ce4f907d913e10bb2de8c7fa43134d9e6070",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "音效開，按下（AR-086 預覽）",
+      "slots": [
+        "ui.images.icon_sound_on_pressed"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG075",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG075_ui-icon-sound-off-normal.webp",
+      "bytes": 7326,
+      "sha256": "3b1f3783ba7fdb735f2814f4ca953e8e15d7bb704e882990cd4f9ec282c94f9b",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "音效關，一般（AR-086 預覽）",
+      "slots": [
+        "ui.images.icon_sound_off_normal"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG076",
+      "category": "images",
+      "path": "assets/images/ui/survival_spin_IMG076_ui-icon-sound-off-pressed.webp",
+      "bytes": 6738,
+      "sha256": "23abd6c8b70cfe5be45fcf52abbb5616ab220f8c3b38ca32600b4be6abb54387",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "音效關，按下（AR-086 預覽）",
+      "slots": [
+        "ui.images.icon_sound_off_pressed"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "3D001",
+      "category": "3d",
+      "path": "assets/3d/models/survival_spin_3D001_guard-near.glb",
+      "bytes": 1142392,
+      "sha256": "f108b83d303f458ff6bbed894960a7fa2b32cb030e6f1c25383a54baebd8c4b6",
+      "purpose": "守衛 3D 模型，桌機與高倍率，十段動作（AR-100 預覽）",
+      "slots": [
+        "ui.guard.near"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "3D002",
+      "category": "3d",
+      "path": "assets/3d/models/survival_spin_3D002_guard-far.glb",
+      "bytes": 497620,
+      "sha256": "de7238b981e9d1ca5da9d306cb59ec270155afd4cd67c152a8d1febab0e94258",
+      "purpose": "守衛 3D 模型，手機，十段動作（AR-100 預覽）",
+      "slots": [
+        "ui.guard.far"
+      ]
+    },
+    {
       "event": "20261202_sweet_kingdom",
       "id": "3D001",
       "category": "3d",
