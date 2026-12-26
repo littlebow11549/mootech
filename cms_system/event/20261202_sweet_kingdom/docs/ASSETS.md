@@ -42,6 +42,11 @@
 | IMG037 | [sweet_kingdom_IMG037_utilityCandy.webp](../assets/images/ui/sweet_kingdom_IMG037_utilityCandy.webp) | 粉色糖果控制鍵底圖 | 128×128 | 保留 alpha · webp | `images.utilityCandy` |
 | IMG038 | [sweet_kingdom_IMG038_rules-wreath.webp](../assets/images/ui/sweet_kingdom_IMG038_rules-wreath.webp) | 規則項目編號立體花圈 | 160×160 | 保留 alpha · webp | `images.rulesWreath` |
 | IMG006 | [sweet_kingdom_IMG006_secret-front.webp](../assets/images/reveal/sweet_kingdom_IMG006_secret-front.webp) | 隱藏版獎卡金色皇冠正面 | 600×900 | 不透明 · webp | `images.secretFront` |
+| IMG039 | [sweet_kingdom_IMG039_ui-rule-medallion.webp](../assets/images/ui/sweet_kingdom_IMG039_ui-rule-medallion.webp) | 規則編號徽章（AR-090） | 192×192 | 保留 alpha · webp | `ui.images.rule_medallion` |
+| IMG040 | [sweet_kingdom_IMG040_ui-reveal-display.webp](../assets/images/ui/sweet_kingdom_IMG040_ui-reveal-display.webp) | 多包結果糖果櫥窗（AR-090） | 900×1350 | 不透明 · webp | `ui.images.reveal_display` |
+| IMG041 | [sweet_kingdom_IMG041_ui-frame-common.webp](../assets/images/ui/sweet_kingdom_IMG041_ui-frame-common.webp) | 獎卡框，普通（AR-090） | 323×459 | 保留 alpha · webp | `ui.images.frame_common` |
+| IMG042 | [sweet_kingdom_IMG042_ui-frame-rare.webp](../assets/images/ui/sweet_kingdom_IMG042_ui-frame-rare.webp) | 獎卡框，稀有（AR-090） | 313×493 | 保留 alpha · webp | `ui.images.frame_rare` |
+| IMG043 | [sweet_kingdom_IMG043_ui-frame-epic.webp](../assets/images/ui/sweet_kingdom_IMG043_ui-frame-epic.webp) | 獎卡框，史詩（AR-090） | 325×535 | 保留 alpha · webp | `ui.images.frame_epic` |
 
 ### 背景音樂 — `assets/music/`
 

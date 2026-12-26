@@ -622,6 +622,8 @@
     var icon = $('resultIcon');
     icon.hidden = !!autoResults || !prize.icon;
     if (prize.icon) icon.src = prize.icon;
+    var best = Math.max.apply(null, (autoResults || [prize]).map(glowTier));
+    modal.dataset.grade = best === 0 ? 'retry' : best >= 3 ? 'grand' : 'win';
     renderModal();
     resultPending = false;
     btnSpin.removeAttribute('aria-busy');
@@ -833,6 +835,7 @@
       'share', 'soundOn'];
     function add(src) { if (typeof src === 'string' && src) urls[new URL(src, document.baseURI).href] = true; }
     keys.forEach(function (key) { add(pick(cfg.images[key])); });
+    (cfg.loadingImages || []).forEach(add);
     add(cfg.mascot.poster);
     prizes.forEach(function (p) { add(p.icon); });
     var list = Object.keys(urls);

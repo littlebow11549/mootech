@@ -1,5 +1,5 @@
 /*
- * 票根 GUI 元件（網址 ?ui=new）：圖片以 --ui-<name> 提供給 config.ui.css，並在 <html> 標上 data-ui。
+ * 票根 GUI 元件（正式外觀；網址 ?ui=old 看回舊版）：圖片以 --ui-<name> 提供給 config.ui.css，並在 <html> 標上 data-ui。
  * 圖片同時交給進站載入畫面等待；任一張圖或樣式載不到就整組退回原本外觀。
  * 3D 守衛接在同一個開關後面，?host=2d 只看新外觀與原本的角色圖。
  */
@@ -8,7 +8,7 @@
 
   var cfg = window.EVENT_CONFIG;
   var ui = cfg.ui;
-  if (!ui || !/[?&]ui=new(&|$)/.test(location.search)) return;
+  if (!ui || /[?&]ui=old(&|$)/.test(location.search)) return;
 
   var root = document.documentElement;
   var link = document.createElement('link');

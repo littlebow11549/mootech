@@ -1,0 +1,118 @@
+/* 甜點王國糖霜 GUI（AR-090）。素材變數由 ../js/ui.js 提供；文字、稀有度與獎品仍由程式排。最高級沿用原本的金卡。 */
+html[data-ui="new"] :is(#btnAction,#btnReveal,#btnShop),
+html[data-ui="new"] :is(#btnAction,#btnReveal,#btnShop) span {
+  color: #fff;
+  font-weight: 750;
+  text-shadow: 0 1px 1px #6c1739, 0 2px 3px #852248;
+}
+html[data-ui="new"] .ev-rules li {
+  padding-inline-start: 48px;
+  min-height: 56px;
+  color: #411830;
+  font-weight: 600;
+}
+html[data-ui="new"] .ev-rules li::before {
+  left: 0;
+  top: 10px;
+  width: 40px;
+  height: 40px;
+  background: var(--ui-rule-medallion) center/contain no-repeat;
+  color: #411830;
+  font-size: 12px;
+  font-weight: 800;
+  text-shadow: none;
+  border: 0;
+  box-shadow: none;
+}
+html[data-ui="new"] .ev-prize-front:not([data-edition="secret"]) {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+html[data-ui="new"] .ev-prize-front:not([data-edition="secret"])::before { content: none; }
+html[data-ui="new"] .ev-prize-front:not([data-edition="secret"])::after { border: 0; }
+html[data-ui="new"] .ev-prize-front[data-rarity="common"]:not([data-edition="secret"]) > .ev-prize-frame { background-image:var(--ui-frame-common); }
+html[data-ui="new"] .ev-prize-front[data-rarity="rare"]:not([data-edition="secret"]) > .ev-prize-frame { background-image:var(--ui-frame-rare); }
+html[data-ui="new"] .ev-prize-front[data-rarity="epic"]:not([data-edition="secret"]) > .ev-prize-frame { background-image:var(--ui-frame-epic); }
+/* The existing legendary/secret artwork is intentionally not replaced by another rarity. */
+html[data-ui="new"] .ev-prize-front[data-rarity="legendary"]:not([data-edition="secret"]) > .ev-prize-frame {
+  background-image: var(--ev-img-secretFront);
+}
+html[data-ui="new"] .ev-prize-front:not([data-edition="secret"]) :is(.ev-prize-name,.ev-rarity-tag,.ev-card-stars) { color: #411830; text-shadow: none; }
+html[data-ui="new"] .ev-prize-front[data-rarity="rare"]:not([data-edition="secret"]) :is(.ev-prize-name,.ev-rarity-tag,.ev-card-stars) { color:#0f505b; }
+html[data-ui="new"] .ev-prize-front[data-rarity="epic"]:not([data-edition="secret"]) :is(.ev-prize-name,.ev-rarity-tag,.ev-card-stars) { color:#5f1b78; }
+html[data-ui="new"] .ev-prize-front:not([data-edition="secret"]) .ev-rarity-tag { top:16%; font-weight: 850; }
+html[data-ui="new"] .ev-prize-front:not([data-edition="secret"]) .ev-prize-icon { top:46%; width:58%; height:34%; }
+html[data-ui="new"] .ev-prize-front:not([data-edition="secret"]) .ev-prize-name { left:11%; width:78%; bottom:14%; font-weight:750; }
+html[data-ui="new"] .ev-prize-front:not([data-edition="secret"]) .ev-card-stars { bottom:7%; }
+html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) {
+  display: block;
+  padding: 0;
+  background: rgb(58 22 43 / .86);
+}
+html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) .ev-reveal-inner {
+  box-sizing: border-box;
+  position: relative;
+  width: min(100%, 450px);
+  max-width: none;
+  min-height: 100%;
+  margin-inline:auto;
+  padding: clamp(58px, 13vw, 78px) 15px 12px;
+  background: var(--ui-reveal-display) center / 100% 100% no-repeat;
+  color: #411830;
+}
+html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) .ev-reveal-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+html[data-ui="new"] .ev-reveal-grid .ev-prize-card { width:100%; border-radius:7px; }
+html[data-ui="new"] .ev-reveal-grid .ev-prize-name {font-size:clamp(9px,2.8vw,13px);}
+html[data-ui="new"] .ev-reveal-grid .ev-rarity-tag {font-size:clamp(8px,2.45vw,11px);}
+html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) .ev-reveal-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  padding-bottom: env(safe-area-inset-bottom,0px);
+}
+html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) .ev-link { color:#411830; }
+@media(max-width:340px) {
+ html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) .ev-reveal-inner { padding-inline:9px; }
+ html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) .ev-reveal-grid { gap:4px; }
+}
+/* QA pass: align the heading clear of the canopy; fit the 10th result instead
+   of obscuring it behind the Collect button at the reference 390px size. */
+html[data-ui="new"] .ev-card-title {
+  font-family: var(--ev-font, system-ui, sans-serif);
+  font-weight: 800;
+  font-size: 22px;
+  color: #411830;
+}
+html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) .ev-reveal-inner {
+  max-width: 420px;
+  padding-top: clamp(67px, 18.8vw, 83px);
+}
+html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) .ev-reveal-title {
+  font-size: 20px;
+  line-height: 1.2;
+}
+html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) .ev-reveal-count:empty { display:none; }
+html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) .ev-reveal-grid {
+  margin-block:8px 10px;
+  gap:6px;
+}
+html[data-ui="new"] .ev-reveal-grid .ev-prize-card { aspect-ratio: 3 / 4; }
+html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) .ev-reveal-actions {
+  position: static;
+}
+@media(max-width:340px) {
+ html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) .ev-reveal-grid { gap:4px; }
+ html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) .ev-reveal-title {font-size:18px;}
+}
+@media(max-width:340px) {
+ html[data-ui="new"] .ev-reveal-grid .ev-prize-card {aspect-ratio:4 / 5;}
+ html[data-ui="new"] .ev-reveal:has(#revealGrid:not([hidden])) #btnReveal {min-height:72px; padding-block:16px;}
+}
+/* 史詩框頂端有花飾，稀有度往下讓開；最後一列只剩一張時置中。 */
+html[data-ui="new"] .ev-prize-front[data-rarity="epic"]:not([data-edition="secret"]) .ev-rarity-tag { top: 21%; }
+html[data-ui="new"] .ev-reveal-grid > li:last-child:nth-child(3n + 1) { grid-column: 2; }
