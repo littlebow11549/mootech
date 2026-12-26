@@ -55,9 +55,9 @@ CMS en/ko/th；zh 僅內部、預設/缺譯 en。遊戲中心版的入口三語 
 - [專案美術與品質鐵則](../../../CLAUDE.md) · [換主題規格](../../../docs/EVENT_THEME_RESKIN.md) · [素材規格](../../../docs/ASSET_STANDARD.md) · [最新根交接](../../../HANDOFF.md)
 - 技能庫：已查 [event-workflow](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/event-workflow/SKILL.md)、[game-ui-art](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/ui-craft/references/game-ui-art.md)、[mobile-viewport](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/ui-craft/references/mobile-viewport.md)；本輪用於盤點與未來驗收規格，不做新設計/新色票。
 
-## 8. 星界 GUI 元件（預覽 `?ui=new`，2026-12-26）
+## 8. 星界 GUI 元件（正式外觀，2026-12-26；`?ui=old` 看回舊版）
 
-AR-084 的 48 張元件接入其中 33 張，正式網址外觀未變，等使用者確認後才換。原稿在 `art/gui-2026`（`94835634`）。
+AR-084 的 48 張元件接入其中 33 張，使用者 2026-12-26 核准，已是正式外觀。原稿在 `art/gui-2026`（`94835634`）。
 
 - `config.ui` 列圖片與 `assets/css/ui-astral.css`；`assets/js/ui.js` 套用，圖片一併交給進站載入畫面，任一張載不到就整組退回原外觀。樣式都限定 `[data-ui="new"]`，不改 `shared/unbox-3d`。
 - 主鍵 332px 寬、次鍵 272px 寬，都照原圖比例整張縮放，不切九宮格；規則冊框用九宮格 45px。文字、數字、星數由程式排。
