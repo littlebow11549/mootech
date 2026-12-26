@@ -4791,6 +4791,74 @@
       ]
     },
     {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG066",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG066_next-close-normal.webp",
+      "bytes": 5058,
+      "sha256": "2ceba5bf52157d3e71429581f14f35c592d99c60c14153d10f3424fdc71ac672",
+      "width": 88,
+      "height": 88,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "關閉鍵，一般（AR-085 補狀態）",
+      "slots": [
+        "ui.next.images.close_normal"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG067",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG067_next-close-pressed.webp",
+      "bytes": 4738,
+      "sha256": "8f4844bc5d891d752575cb2cb7afc2abd950021135dbfffa05788f5f0bcbc17c",
+      "width": 88,
+      "height": 88,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "關閉鍵，按下（AR-085 補狀態）",
+      "slots": [
+        "ui.next.images.close_pressed"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG068",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG068_next-secondary-normal.webp",
+      "bytes": 12866,
+      "sha256": "d7dae792613f4cdb266b4f761d1bfd7dcd764f7bfa197ed96ca62514ac2c6b16",
+      "width": 560,
+      "height": 150,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "次要鍵，一般（AR-085 補狀態）",
+      "slots": [
+        "ui.next.images.secondary_normal"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG069",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG069_next-secondary-pressed.webp",
+      "bytes": 11880,
+      "sha256": "60047fcae4b426ddd7c7e118082baa8db05f224465dc4a3a5d178e0e2d1e3ff8",
+      "width": 560,
+      "height": 150,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "次要鍵，按下（AR-085 補狀態）",
+      "slots": [
+        "ui.next.images.secondary_pressed"
+      ]
+    },
+    {
       "event": "20261111_survival_spin",
       "id": "IMG033",
       "category": "images",
@@ -6716,6 +6784,57 @@
       "purpose": "主鍵，停用（AR-090）",
       "slots": [
         "ui.images.button_primary_disabled"
+      ]
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "id": "IMG046",
+      "category": "images",
+      "path": "assets/images/ui/sweet_kingdom_IMG046_next-arrow-left-pressed.webp",
+      "bytes": 4678,
+      "sha256": "9ad1912d9ef9c02f80885cd6e6fd9bbdb91fd2fee3a1adedf804f279c1303bda",
+      "width": 112,
+      "height": 112,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "左箭頭，按下（AR-090 補狀態）",
+      "slots": [
+        "ui.next.images.arrow_left_pressed"
+      ]
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "id": "IMG047",
+      "category": "images",
+      "path": "assets/images/ui/sweet_kingdom_IMG047_next-arrow-right-pressed.webp",
+      "bytes": 4686,
+      "sha256": "3ca54642d276abcf613011ff190220ed25070d8ac7197fa74ea5dec2f8f64ed4",
+      "width": 112,
+      "height": 112,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "右箭頭，按下（AR-090 補狀態）",
+      "slots": [
+        "ui.next.images.arrow_right_pressed"
+      ]
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "id": "IMG048",
+      "category": "images",
+      "path": "assets/images/ui/sweet_kingdom_IMG048_next-utility-pressed.webp",
+      "bytes": 4532,
+      "sha256": "4b217026afbe73244a798ed6bc6b2e48f0f73c61006a73eb0f42e960a950ce5f",
+      "width": 112,
+      "height": 112,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "工具鍵，按下（AR-090 補狀態）",
+      "slots": [
+        "ui.next.images.utility_pressed"
       ]
     },
     {

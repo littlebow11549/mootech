@@ -74,6 +74,10 @@
 | IMG063 | [lucky_wheel_IMG063_ui-icon-thanks.webp](../assets/images/ui/lucky_wheel_IMG063_ui-icon-thanks.webp) | 獎項圖示，再轉一次（AR-085） | 192×192 | 保留 alpha · webp | `ui.images.icon_thanks` |
 | IMG064 | [lucky_wheel_IMG064_ui-primary-pressed.webp](../assets/images/ui/lucky_wheel_IMG064_ui-primary-pressed.webp) | 結果主鍵，按下（AR-085） | 560×150 | 保留 alpha · webp | `ui.images.primary_pressed` |
 | IMG065 | [lucky_wheel_IMG065_ui-shop-pressed.webp](../assets/images/ui/lucky_wheel_IMG065_ui-shop-pressed.webp) | 商城鍵，按下（AR-085） | 718×108 | 保留 alpha · webp | `ui.images.shop_pressed` |
+| IMG066 | [lucky_wheel_IMG066_next-close-normal.webp](../assets/images/ui/lucky_wheel_IMG066_next-close-normal.webp) | 關閉鍵，一般（AR-085 補狀態） | 88×88 | 保留 alpha · webp | `ui.next.images.close_normal` |
+| IMG067 | [lucky_wheel_IMG067_next-close-pressed.webp](../assets/images/ui/lucky_wheel_IMG067_next-close-pressed.webp) | 關閉鍵，按下（AR-085 補狀態） | 88×88 | 保留 alpha · webp | `ui.next.images.close_pressed` |
+| IMG068 | [lucky_wheel_IMG068_next-secondary-normal.webp](../assets/images/ui/lucky_wheel_IMG068_next-secondary-normal.webp) | 次要鍵，一般（AR-085 補狀態） | 560×150 | 保留 alpha · webp | `ui.next.images.secondary_normal` |
+| IMG069 | [lucky_wheel_IMG069_next-secondary-pressed.webp](../assets/images/ui/lucky_wheel_IMG069_next-secondary-pressed.webp) | 次要鍵，按下（AR-085 補狀態） | 560×150 | 保留 alpha · webp | `ui.next.images.secondary_pressed` |
 
 ### 背景音樂 — `assets/music/`
 
