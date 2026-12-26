@@ -1,0 +1,276 @@
+/* 寶庫 GUI 元件（AR-089）：只在 [data-ui="new"] 時生效，圖片變數由 ../js/ui.js 寫入。 */
+[data-ui="new"] {
+  --ui-ink: #fff3d6;
+  --ui-key-shadow: 0 2px 3px #04231c;
+  --ui-page: min(100vw, var(--ev-page-max, 480px));
+}
+
+/* ---------- 舞台：提示放在原本日期的位置，不蓋精靈與寶箱 ---------- */
+[data-ui="new"] :is(.ev-lang, .ev-ticker) { display: none; }
+[data-ui="new"] .ev-period-wrap { visibility: hidden; }
+[data-ui="new"] .ev-scene .ev-pick-hint {
+  inset: auto auto 100% 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: min(300px, 100%);
+  max-width: none;
+  min-height: 54px;
+  padding: 6px 34px;
+  gap: 8px;
+  border-radius: 0;
+  background: var(--ui-hint-plaque) center / 100% 100% no-repeat;
+  color: var(--ui-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+[data-ui="new"] .ev-scene .ev-pick-hint .ev-pick-hint-icon { width: 22px; height: 24px; }
+[data-ui="new"] .ev-pick-hint.is-empty { filter: none; opacity: 1; }
+[data-ui="new"] .ev-pick-label { font-size: 12px; }
+
+[data-ui="new"] .ev-chances { width: max-content; min-width: 210px; max-width: 100%; padding-right: 30px; }
+
+/* ---------- 圖示鍵 ---------- */
+[data-ui="new"] body :is(#btnPrev, #btnNext, #btnBackTop)::before { filter: none; border-radius: 0; box-shadow: none; }
+[data-ui="new"] body :is(#btnPrev, #btnNext, #btnBackTop)::after { content: none; }
+[data-ui="new"] body #btnPrev { --ev-control-art: var(--ui-icon-left-normal); }
+[data-ui="new"] body #btnPrev:active { --ev-control-art: var(--ui-icon-left-pressed); }
+[data-ui="new"] body #btnNext { --ev-control-art: var(--ui-icon-right-normal); }
+[data-ui="new"] body #btnNext:active { --ev-control-art: var(--ui-icon-right-pressed); }
+[data-ui="new"] body #btnBackTop { --ev-control-art: var(--ui-icon-up-normal); }
+[data-ui="new"] body #btnBackTop:active { --ev-control-art: var(--ui-icon-up-pressed); }
+
+/* ---------- 按鍵：開箱、領取、商城同一張圖同一尺寸 ---------- */
+[data-ui="new"] .ev-action,
+[data-ui="new"] .ev-shop .ev-shop-link {
+  box-sizing: border-box;
+  width: min(100%, 330px);
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 660 / 198;
+  padding: 10px 52px 4px;
+  border-radius: 0;
+  background: var(--ui-button-primary-normal) center / 100% 100% no-repeat !important;
+  color: var(--ui-ink);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: var(--ui-key-shadow);
+  text-wrap: balance;
+}
+[data-ui="new"] .ev-action:active,
+[data-ui="new"] .ev-shop .ev-shop-link:active { background-image: var(--ui-button-primary-pressed) !important; }
+[data-ui="new"] .ev-action:disabled { opacity: 1; background-image: var(--ui-button-primary-disabled) !important; color: #c9c4b8; }
+[data-ui="new"] .ev-stage .ev-console-links .ev-link,
+[data-ui="new"] .ev-reveal-actions .ev-link {
+  min-width: 164px;
+  min-height: 48px;
+  padding: 6px 30px 4px;
+  background: var(--ui-button-secondary-normal) center / 100% 100% no-repeat;
+  color: var(--ui-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  text-shadow: var(--ui-key-shadow);
+}
+[data-ui="new"] .ev-stage .ev-console-links .ev-link:active,
+[data-ui="new"] .ev-reveal-actions .ev-link:active { background-image: var(--ui-button-secondary-pressed); }
+
+/* ---------- 揭曉：門楣＋寶庫格＋地面，格數跟著實際結果 ---------- */
+[data-ui="new"] .ev-reveal { padding: 0; background: #0d2019; }
+[data-ui="new"] .ev-reveal-inner {
+  --ui-vault: min(100vw, 450px);
+  --ui-cell: calc(var(--ui-vault) / 3);
+  width: var(--ui-vault);
+  max-width: none;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(rgb(28 15 6 / .62), rgb(28 15 6 / .62)), var(--ui-vault-alcove-closed) center / var(--ui-cell) calc(var(--ui-cell) * 1.103), #5e3a1d;
+}
+[data-ui="new"] .ev-reveal-title {
+  box-sizing: border-box;
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: clamp(88px, calc((100svh - 640px) * .4 + 88px), calc(var(--ui-vault) * .292));
+  padding: 24px 22% 4px;
+  background: var(--ui-vault-header) center / 100% 100% no-repeat, #0b3529;
+  color: var(--ui-ink);
+  font-size: 22px;
+  line-height: 1.2;
+  text-shadow: var(--ui-key-shadow);
+}
+[data-ui="new"] .ev-reveal-count { min-height: 0; margin: 0; padding: 4px 12px; background: #0b3529; color: var(--ui-ink); font-size: 14px; opacity: 1; }
+[data-ui="new"] .ev-reveal-count:empty { display: none; }
+[data-ui="new"] :is(.ev-reveal-glow, .ev-reveal-rays) { display: none; }
+[data-ui="new"] .ev-reveal-actions {
+  flex: 1 0 auto;
+  align-content: start;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: #6b4322 var(--ui-vault-floor) center top / 100% 100% no-repeat;
+}
+
+[data-ui="new"] .ev-reveal-grid,
+[data-ui="new"] .ev-reveal-grid.is-batch-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+[data-ui="new"] .ev-reveal-grid[hidden] { display: none; }
+[data-ui="new"] .ev-reveal-grid .ev-treasure.is-small,
+[data-ui="new"] .ev-reveal-grid.is-batch-grid .ev-treasure.is-small {
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+  width: var(--ui-cell);
+  height: clamp(118px, calc((100svh - 226px) / 4), calc(var(--ui-cell) * 1.103));
+  min-height: 0;
+  aspect-ratio: auto;
+  margin: 0;
+  background: var(--ui-vault-alcove) center / 100% 100% no-repeat;
+}
+/* 最後一排空位用封閉拱門補滿；純裝飾，不是獎品也不進朗讀。 */
+[data-ui="new"] .ev-reveal-grid:has(> li:nth-child(4)):has(> li:last-child:nth-child(3n + 1))::after,
+[data-ui="new"] .ev-reveal-grid:has(> li:nth-child(4)):has(> li:last-child:nth-child(3n + 2))::after {
+  content: '';
+  width: calc(var(--ui-cell) * 2);
+  background: var(--ui-vault-alcove-closed) left center / var(--ui-cell) 100% repeat-x;
+}
+[data-ui="new"] .ev-reveal-grid:has(> li:nth-child(4)):has(> li:last-child:nth-child(3n + 2))::after { width: var(--ui-cell); }
+
+[data-ui="new"] .ev-treasure::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 8% 16% 26%;
+  background: center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  opacity: .85;
+  pointer-events: none;
+}
+[data-ui="new"] .ev-treasure:has([data-rarity="common"])::before { background-image: var(--ui-light-common); }
+[data-ui="new"] .ev-treasure:has([data-rarity="rare"])::before { background-image: var(--ui-light-rare); }
+[data-ui="new"] .ev-treasure:has([data-rarity="epic"])::before { background-image: var(--ui-light-epic); }
+[data-ui="new"] .ev-treasure:has([data-rarity="legendary"])::before { background-image: var(--ui-light-legendary); }
+[data-ui="new"] .ev-treasure:is(.is-best, #treasureDisplay)::before { inset: 4% 6% 22%; opacity: 1; filter: brightness(1.25); }
+
+[data-ui="new"] .ev-treasure .ev-treasure-plinth,
+[data-ui="new"] .ev-reveal-grid.is-batch-grid .ev-treasure-plinth {
+  position: absolute;
+  justify-self: stretch;
+  inset: 56% 18% auto;
+  width: auto;
+  height: 27%;
+  background: var(--ui-plinth-empty) center / 100% 100% no-repeat;
+}
+[data-ui="new"] .ev-treasure .ev-treasure-object,
+[data-ui="new"] .ev-reveal-grid.is-batch-grid .ev-treasure-object {
+  position: absolute;
+  z-index: 2;
+  justify-self: stretch;
+  inset: 15% 27% auto;
+  width: auto;
+  height: 46%;
+}
+[data-ui="new"] .ev-treasure-object img { filter: drop-shadow(0 3px 3px rgb(0 0 0 / .5)); }
+[data-ui="new"] .ev-treasure .ev-treasure-caption,
+[data-ui="new"] .ev-reveal-grid.is-batch-grid .ev-treasure-caption {
+  position: absolute;
+  z-index: 3;
+  justify-self: stretch;
+  inset: auto 7% 2%;
+  box-sizing: border-box;
+  width: auto;
+  min-height: 40px;
+  justify-content: center;
+  gap: 1px;
+  padding: 5px 9px;
+  border: 0 solid transparent;
+  border-image: var(--ui-caption-empty) 21 56 fill / 9px 24px;
+  color: var(--ui-ink);
+}
+[data-ui="new"] .ev-treasure .ev-treasure-caption strong,
+[data-ui="new"] .ev-reveal-grid.is-batch-grid .ev-treasure-caption strong { font-size: 12px; font-weight: 700; line-height: 1.15; text-shadow: 0 1px 2px #000; word-break: keep-all; overflow-wrap: anywhere; }
+[data-ui="new"] .ev-treasure .ev-treasure-caption .ev-rarity-tag,
+[data-ui="new"] .ev-reveal-grid.is-batch-grid .ev-treasure-caption .ev-rarity-tag {
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: none;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .3px;
+  color: #f0c987;
+}
+[data-ui="new"] .ev-treasure:has([data-rarity="common"]) .ev-treasure-plinth { background-image: var(--ui-plinth-common) !important; }
+[data-ui="new"] .ev-treasure:has([data-rarity="rare"]) .ev-treasure-plinth { background-image: var(--ui-plinth-rare) !important; }
+[data-ui="new"] .ev-treasure:has([data-rarity="epic"]) .ev-treasure-plinth { background-image: var(--ui-plinth-epic) !important; }
+[data-ui="new"] .ev-treasure:has([data-rarity="legendary"]) .ev-treasure-plinth { background-image: var(--ui-plinth-legendary) !important; }
+[data-ui="new"] .ev-treasure:has([data-rarity="common"]) .ev-treasure-caption { border-image-source: var(--ui-caption-common) !important; }
+[data-ui="new"] .ev-treasure:has([data-rarity="rare"]) .ev-treasure-caption { border-image-source: var(--ui-caption-rare) !important; }
+[data-ui="new"] .ev-treasure:has([data-rarity="epic"]) .ev-treasure-caption { border-image-source: var(--ui-caption-epic) !important; }
+[data-ui="new"] .ev-treasure:has([data-rarity="legendary"]) .ev-treasure-caption { border-image-source: var(--ui-caption-legendary) !important; }
+[data-ui="new"] .ev-treasure-caption .ev-rarity-tag[data-rarity="rare"] { color: #7fe8da !important; }
+[data-ui="new"] .ev-treasure-caption .ev-rarity-tag[data-rarity="epic"] { color: #ffb3c0 !important; }
+[data-ui="new"] .ev-treasure-caption .ev-rarity-tag[data-rarity="legendary"] { color: #ffd36b !important; }
+
+[data-ui="new"] .ev-reveal-grid:not(.is-batch-grid) { flex: 1 1 auto; align-content: center; }
+[data-ui="new"] :is(.ev-reveal-single, .ev-reveal-grid:not(.is-batch-grid)):not([hidden]) ~ .ev-reveal-actions { flex: none; padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)); }
+/* 單箱：同一套元件放大成一格 */
+[data-ui="new"] .ev-reveal-single { flex: 1 1 auto; margin: 0; padding: 18px 0; }
+[data-ui="new"] .ev-reveal-single[hidden] { display: none; }
+[data-ui="new"] #treasureDisplay {
+  width: min(74vw, 300px, calc((100svh - 300px) * .9));
+  aspect-ratio: 232 / 256;
+  margin: 0 auto;
+  background: var(--ui-vault-alcove) center / 100% 100% no-repeat;
+}
+[data-ui="new"] #treasureDisplay .ev-treasure-caption { min-height: 66px; inset: auto 10% 3%; border-image-width: 14px 38px; }
+[data-ui="new"] #treasureDisplay .ev-treasure-caption strong { font-size: 17px; }
+[data-ui="new"] #treasureDisplay .ev-treasure-caption .ev-rarity-tag { font-size: 13px; }
+
+/* ---------- 規則與紀錄 ---------- */
+[data-ui="new"] .ev-info { background: #07291f !important; }
+[data-ui="new"] .ev-card {
+  --ui-k: calc((var(--ui-page) - 32px) / 720);
+  --ev-folio-line: rgb(120 78 30 / .4);
+  --ev-folio-accent: #7a4d14;
+  --ev-folio-muted: #6a4a28;
+  padding: calc(var(--ui-k) * 176) calc(var(--ui-k) * 80) calc(var(--ui-k) * 84);
+  border: 0 solid transparent;
+  border-image: var(--ui-rules-panel) 164 70 72 fill / calc(var(--ui-k) * 164) calc(var(--ui-k) * 70) calc(var(--ui-k) * 72);
+  color: #3b2412;
+}
+[data-ui="new"] .ev-card--collection { border-image-source: var(--ui-history-panel); }
+[data-ui="new"] .ev-card::before, [data-ui="new"] .ev-card::after,
+[data-ui="new"] :is(.ev-section-art, .ev-section-rule) { display: none; }
+[data-ui="new"] .ev-section-heading { position: absolute; top: calc(var(--ui-k) * 80); left: 27%; right: 27%; height: calc(var(--ui-k) * 64); display: grid; place-items: center; padding: 0; }
+[data-ui="new"] .ev-card--collection .ev-section-heading { top: calc(var(--ui-k) * 74); height: calc(var(--ui-k) * 48); }
+[data-ui="new"] .ev-card-title { margin: 0; color: #3b2412; font-family: inherit; font-size: clamp(14px, 4.3vw, 17px); font-weight: 800; line-height: 1.1; text-shadow: 0 1px 0 #ffe7ae; }
+[data-ui="new"] .ev-rules { font-size: 15px; font-weight: 600; line-height: 1.55; }
+[data-ui="new"] .ev-rules li { min-height: 40px; padding: 12px 0 12px 46px; }
+[data-ui="new"] .ev-rules li:first-child { border-top: 0; }
+[data-ui="new"] .ev-rules li::before { top: 11px; width: 34px; height: 34px; border: 0; border-radius: 0; background: var(--ui-rule-number-chip) center / 100% 100% no-repeat; color: var(--ui-ink); font-size: 13px; font-weight: 700; }
+[data-ui="new"] .ev-record-art { border-color: #b9853f; background: #0c3a2e; box-shadow: none; }
+[data-ui="new"] .ev-record-list .ev-record .ev-rarity-tag { color: #7a4d14; font-size: 11px; }
+[data-ui="new"] .ev-record-list .ev-record[data-rarity="rare"] .ev-rarity-tag { color: #0b6258; }
+[data-ui="new"] .ev-record-list .ev-record[data-rarity="epic"] .ev-rarity-tag { color: #9c1f3b; }
+[data-ui="new"] .ev-record time { font-size: 12px; }
+[data-ui="new"] .ev-empty { border: 0; font-size: 14px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-ui="new"] .ev-treasure.is-best::before, [data-ui="new"] #treasureDisplay::before { animation: ui-light 2.4s ease-in-out infinite alternate; }
+  @keyframes ui-light { from { opacity: .75; } to { opacity: 1; } }
+}
+
+/* 音效鍵圖示 36px，點擊範圍補到 48px。 */
+[data-ui="new"] body #btnSound { overflow: visible; }
+[data-ui="new"] body #btnSound::after { content: ''; display: block; position: absolute; inset: -6px; background: none; border: 0; }
