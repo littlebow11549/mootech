@@ -68,3 +68,6 @@ CMS 公開 en/ko/th、內部 zh；遊戲中心版另有 ja 文案（`shared/stri
 ### 小按鍵補狀態（AR-085，正式）
 
 分享面板的關閉鍵（IMG066–067）與次要鍵（IMG068–069），一般與按下。關閉鍵原稿中央有直接縫，轉檔時取左半鏡射補平，原稿不改。這兩種按鍵沒有停用情境，停用圖未接。樣式在 `assets/css/ui-next.css`，任一張圖載不到就維持正式外觀。
+
+### AR-066 opt-in host representative preview
+- `assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb`: SHA-256 `4fc20efe220e7898ac5e226a3cf39dbebc23acfbc25bdb7551c522a0f4ff0331`, 3328216 bytes, 1024px texture-only reduction of candidate (original 18386356 bytes, SHA-256 `7d368bea6be03f1fb4d68c481b298a5b28965b3f7bd527775f285c20f92d4147`; non-image data byte-identical); idle and joy_big only. 2D fallback retained. Original source: art/ar066-rabbit-christmas@d716c7869acfcd4a6b4f0767bb793413212e1755. Not a complete animation package.
