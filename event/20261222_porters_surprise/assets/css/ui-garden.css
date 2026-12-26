@@ -1,0 +1,186 @@
+/* 庭園收藏簿 GUI 元件：只在 [data-ui="new"] 時生效，圖片變數由 assets/js/ui.js 寫入。 */
+[data-ui="new"] { --ui-ink: #222e4b; --ui-light: #fff4cd; --ui-book: min(94vw, 400px); }
+
+/* ---------- 底列：三個項圈吊牌（圖示已在圖上，次數牌只是資訊） ---------- */
+[data-ui="new"] #bar { gap: 2cqw; padding: 0 2cqw; justify-content: center; }
+[data-ui="new"] #bar > * {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 30.5cqw;
+  min-height: max(44px, 12.2cqw);
+  padding: 0 1.6cqw 0 7.9cqw;
+  background: var(--tag) center / 100% auto no-repeat;
+  color: var(--ui-light);
+  font-size: 3.7cqw;
+  line-height: 1.1;
+}
+[data-ui="new"] #bar svg, [data-ui="new"] #tickets::before, [data-ui="new"] #tickets::after { display: none; }
+[data-ui="new"] #bar span { max-width: 100%; text-wrap: balance; word-break: keep-all; }
+[data-ui="new"] #rules { --tag: var(--ui-footer-rules-normal); }
+[data-ui="new"] #rules:active { --tag: var(--ui-footer-rules-pressed); }
+[data-ui="new"] #tickets { --tag: var(--ui-footer-tickets-normal); }
+[data-ui="new"] #history { --tag: var(--ui-footer-history-normal); }
+[data-ui="new"] #history:active { --tag: var(--ui-footer-history-pressed); }
+[data-ui="new"] #bar:lang(th) > *, [data-ui="new"] #bar:lang(ko) > * { font-size: 3.35cqw; }
+
+/* ---------- 揭曉獎牌：開出後才出現，位置蓋在提示列上 ---------- */
+[data-ui="new"] #reward {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(23cqw + max(44px, 12.2cqw) + max(2cqh, env(safe-area-inset-bottom)));
+  width: 80cqw;
+  aspect-ratio: 700 / 164;
+  display: grid;
+  align-content: center;
+  padding: 0 11cqw 0 23.5cqw;
+  transform: translateX(-50%);
+  background: var(--ui-reward-reveal-ordinary) center / 100% 100% no-repeat;
+  color: var(--ui-light);
+  line-height: 1.2;
+  pointer-events: none;
+  filter: drop-shadow(0 1cqw 2cqw #050a1fa6);
+}
+[data-ui="new"] #reward.is-grand { background-image: var(--ui-reward-reveal-grand); }
+[data-ui="new"] #reward i {
+  position: absolute;
+  left: 14.4%;
+  top: 49%;
+  width: 14.5%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: url(../images/ui/porters_surprise_IMG035_collectibles.webp) 0 0 / 300% 300% no-repeat;
+}
+[data-ui="new"] #reward .jewel-1 { background-position: 50% 0; }
+[data-ui="new"] #reward .jewel-2 { background-position: 100% 0; }
+[data-ui="new"] #reward .jewel-3 { background-position: 0 50%; }
+[data-ui="new"] #reward .jewel-4 { background-position: 50% 50%; }
+[data-ui="new"] #reward .jewel-5 { background-position: 100% 50%; }
+[data-ui="new"] #reward .jewel-6 { background-position: 0 100%; }
+[data-ui="new"] #reward b { font-size: 4.6cqw; font-weight: 900; }
+[data-ui="new"] #reward span { font-size: 3.6cqw; font-weight: 700; color: #dfe6ff; }
+[data-ui="new"] #reward span:empty { display: none; }
+[data-ui="new"] #reward.is-grand b { font-size: 5.2cqw; color: #ffdf83; }
+[data-ui="new"] #reward.is-grand span { color: #fff; }
+[data-ui="new"] .has-reward #hint { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-ui="new"] #reward { animation: rewardIn .34s ease-out; }
+  @keyframes rewardIn { from { opacity: 0; transform: translateX(-50%) scale(.86); } }
+}
+
+/* ---------- 散步：吊掛告示、回程牌、寶物方向 ---------- */
+[data-ui="new"] #guide p {
+  top: max(2.5%, env(safe-area-inset-top));
+  left: 4cqw;
+  width: 92cqw;
+  aspect-ratio: 710 / 256;
+  margin: 0;
+  padding: 8.4cqw 15cqw 2.6cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--ui-walk-instruction-sign) center / 100% 100% no-repeat;
+  color: var(--ui-ink);
+  font-size: 3.7cqw;
+  font-weight: 800;
+  line-height: 1.3;
+  text-shadow: none;
+  text-wrap: balance;
+}
+[data-ui="new"] #guide p::before { content: attr(data-steer); font-weight: 600; font-size: 3.35cqw; margin-bottom: .6cqw; }
+[data-ui="new"] #guide p:empty { display: none; }
+[data-ui="new"] #guide p:lang(th), [data-ui="new"] #guide p:lang(ko) { font-size: 3.4cqw; }
+[data-ui="new"] #guide output {
+  width: 78cqw;
+  max-width: none;
+  min-height: 44px;
+  aspect-ratio: 670 / 104;
+  bottom: 7%;
+  display: grid;
+  place-items: center;
+  padding: 0 6cqw 0 13cqw;
+  border: 0;
+  border-radius: 6cqw;
+  background: var(--ui-walk-paw-icon) 2.6cqw center / 7.6cqw auto no-repeat, var(--ui-walk-return-plaque) center / 100% 100% no-repeat;
+  color: #ffe6a0;
+  font-size: 3.8cqw;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+[data-ui="new"] #trail {
+  position: absolute;
+  width: 11cqw;
+  aspect-ratio: 154 / 172;
+  translate: -50% -50%;
+  background: var(--ui-treasure-direction-arrow) center / contain no-repeat;
+  filter: drop-shadow(0 .6cqw .8cqw #050a1fb3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-ui="new"] #trail { animation: trailNudge .9s ease-in-out infinite alternate; }
+  @keyframes trailNudge { from { transform: translateY(1.2cqw); } to { transform: translateY(-1.2cqw); } }
+}
+
+/* ---------- 收藏簿：上段、下段固定比例，中間書背直邊拉長，花飾不變形 ---------- */
+[data-ui="new"] #book {
+  width: var(--ui-book);
+  min-height: calc(var(--ui-book) * 1.2778);
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 14px 26px rgb(2 5 29 / .55));
+  background:
+    var(--ui-book-top) top / 100% calc(var(--ui-book) * .6667) no-repeat,
+    var(--ui-book-bottom) bottom / 100% calc(var(--ui-book) * .5834) no-repeat,
+    var(--ui-book-strip) 0 calc(var(--ui-book) * .6667 - 3px) / 100% calc(100% - var(--ui-book) * 1.25 + 6px) no-repeat;
+}
+[data-ui="new"] #book:not([open]) { display: none; }
+[data-ui="new"] #book[data-page="rules"]::before { bottom: calc(100% - 2cqi); }
+[data-ui="new"] #bookTitle {
+  align-self: center;
+  justify-content: center;
+  flex: none;
+  width: 57cqi;
+  height: 12.8cqi;
+  margin: 9.4cqi 0 0 3cqi;
+  padding: 0 7cqi .4cqi;
+  background: var(--ui-book-heading-plaque) center / 100% 100% no-repeat;
+  color: var(--ui-ink);
+  font-size: 5.3cqi;
+  letter-spacing: -.02em;
+  text-align: center;
+  line-height: 1.1;
+}
+[data-ui="new"] #book #content {
+  position: relative;
+  flex: 1 1 auto;
+  margin: 6cqi 11.5cqi 0 17cqi;
+  max-height: calc(94dvh - 50cqi);
+  color: var(--ui-ink);
+  scrollbar-color: #8a6a3a88 transparent;
+}
+[data-ui="new"] #book .tray:not(.solo) .collectible { width: 9.3cqi; }
+[data-ui="new"] #book .stats, [data-ui="new"] #book .entry-line time { color: #4a4a5c; }
+[data-ui="new"] #book .progress-card { margin-top: 1.6cqi; background: #d9ecdf; color: #10484b; }
+[data-ui="new"] #book .reward-list { background: #fff8e6a6; }
+[data-ui="new"] #book :is(.lesson + .lesson, .entry + .entry) { border-top-color: #7a5a2a3d; }
+[data-ui="new"] #book .blank-book { min-height: 100%; justify-content: center; padding: 0 2cqi; }
+[data-ui="new"] #book .blank-book::before { content: ""; width: 44cqi; aspect-ratio: 1; margin-bottom: 1cqi; background: var(--ui-book-empty-wreath) center / contain no-repeat; }
+[data-ui="new"] #book .blank-book .collectible { width: 23cqi; margin: -36cqi 0 13cqi; }
+[data-ui="new"] #bookNote {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 21cqi;
+  margin: 0 24cqi 0 28cqi;
+  padding: 0 0 7.5cqi;
+  word-break: keep-all;
+  color: #55506a;
+  font-size: max(11px, 3.1cqi);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+[data-ui="new"] #book #close { top: 1cqi; right: .5cqi; transform: none; width: 46px; height: 46px; border-radius: 50%; background: var(--ui-icon-close-normal) center / contain no-repeat; }
+[data-ui="new"] #book #close:active { background-image: var(--ui-icon-close-pressed); }
+[data-ui="new"] #book #close::before, [data-ui="new"] #book #close::after { display: none; }
+@media (max-height: 430px) { [data-ui="new"] #book { --ui-book: min(94vw, 68dvh); } }

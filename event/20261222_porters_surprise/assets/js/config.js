@@ -38,6 +38,29 @@ window.EVENT_CONFIG = {
   "title-ko": "assets/images/ui/porters_surprise_IMG037_title-ko.webp",
   "title-th": "assets/images/ui/porters_surprise_IMG038_title-th.webp",
   "loader": "assets/images/ui/porters_surprise_IMG039_loader.webp",
+  "ui": {
+    "css": "assets/css/ui-garden.css?v=ar087e",
+    "images": {
+      "book_top": "assets/images/ui/porters_surprise_IMG051_ui-book-top.webp?v=ar087e",
+      "book_strip": "assets/images/ui/porters_surprise_IMG052_ui-book-strip.webp?v=ar087e",
+      "book_bottom": "assets/images/ui/porters_surprise_IMG053_ui-book-bottom.webp?v=ar087e",
+      "book_heading_plaque": "assets/images/ui/porters_surprise_IMG054_ui-book-heading-plaque.webp?v=ar087e",
+      "book_empty_wreath": "assets/images/ui/porters_surprise_IMG055_ui-book-empty-wreath.webp?v=ar087e",
+      "walk_instruction_sign": "assets/images/ui/porters_surprise_IMG056_ui-walk-instruction-sign.webp?v=ar087e",
+      "walk_return_plaque": "assets/images/ui/porters_surprise_IMG057_ui-walk-return-plaque.webp?v=ar087e",
+      "walk_paw_icon": "assets/images/ui/porters_surprise_IMG058_ui-walk-paw-icon.webp?v=ar087e",
+      "treasure_direction_arrow": "assets/images/ui/porters_surprise_IMG059_ui-treasure-direction-arrow.webp?v=ar087e",
+      "reward_reveal_ordinary": "assets/images/ui/porters_surprise_IMG060_ui-reward-reveal-ordinary.webp?v=ar087e",
+      "reward_reveal_grand": "assets/images/ui/porters_surprise_IMG061_ui-reward-reveal-grand.webp?v=ar087e",
+      "footer_rules_normal": "assets/images/ui/porters_surprise_IMG062_ui-footer-rules-normal.webp?v=ar087e",
+      "footer_rules_pressed": "assets/images/ui/porters_surprise_IMG063_ui-footer-rules-pressed.webp?v=ar087e",
+      "footer_tickets_normal": "assets/images/ui/porters_surprise_IMG064_ui-footer-tickets-normal.webp?v=ar087e",
+      "footer_history_normal": "assets/images/ui/porters_surprise_IMG065_ui-footer-history-normal.webp?v=ar087e",
+      "footer_history_pressed": "assets/images/ui/porters_surprise_IMG066_ui-footer-history-pressed.webp?v=ar087e",
+      "icon_close_normal": "assets/images/ui/porters_surprise_IMG067_ui-icon-close-normal.webp?v=ar087e",
+      "icon_close_pressed": "assets/images/ui/porters_surprise_IMG068_ui-icon-close-pressed.webp?v=ar087e"
+    }
+  },
   "sounds": {
     "bgm": "assets/music/porters_surprise_BGM001_pawprints.mp3",
     "aim": "assets/sounds/porters_surprise_SFX021_aim.wav",

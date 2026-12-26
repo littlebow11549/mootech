@@ -8467,6 +8467,312 @@
     },
     {
       "event": "20261222_porters_surprise",
+      "id": "IMG051",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG051_ui-book-top.webp",
+      "bytes": 52742,
+      "sha256": "ddf01d585f56341a8a20391088214099023833c906f55b3b65be89846ce962e6",
+      "width": 720,
+      "height": 480,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "收藏簿內頁上段（AR-087 預覽）",
+      "slots": [
+        "ui.images.book_top"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG052",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG052_ui-book-strip.webp",
+      "bytes": 836,
+      "sha256": "6e390273916a98109b54bb1463aa5d521bb270d186174c8016b93c6fa4d80c01",
+      "width": 720,
+      "height": 20,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "收藏簿內頁中段直邊，可直向拉長（AR-087 預覽）",
+      "slots": [
+        "ui.images.book_strip"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG053",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG053_ui-book-bottom.webp",
+      "bytes": 47714,
+      "sha256": "6c2a903f3ca2eca4d23b8a7a81ed8a4243e4f39444bb4e7880d9214c950aceab",
+      "width": 720,
+      "height": 420,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "收藏簿內頁下段（AR-087 預覽）",
+      "slots": [
+        "ui.images.book_bottom"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG054",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG054_ui-book-heading-plaque.webp",
+      "bytes": 15286,
+      "sha256": "55868b0e0a4536e8f920d9eb72aa427181738e2268116581011ae5947d573009",
+      "width": 520,
+      "height": 116,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "收藏簿標題牌（AR-087 預覽）",
+      "slots": [
+        "ui.images.book_heading_plaque"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG055",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG055_ui-book-empty-wreath.webp",
+      "bytes": 36116,
+      "sha256": "ac9a86ed4249a79897b6e9c97b81976bf209ec9e1d27faf0d2fafcf17cd66b20",
+      "width": 340,
+      "height": 340,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "收藏簿空頁花環（AR-087 預覽）",
+      "slots": [
+        "ui.images.book_empty_wreath"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG056",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG056_ui-walk-instruction-sign.webp",
+      "bytes": 40228,
+      "sha256": "c068e575aaab9f9fb9d632cf4879f3ac014499d59ccdc1fb00c1cbabb0ea2a62",
+      "width": 710,
+      "height": 256,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "散步告示牌（AR-087 預覽）",
+      "slots": [
+        "ui.images.walk_instruction_sign"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG057",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG057_ui-walk-return-plaque.webp",
+      "bytes": 13934,
+      "sha256": "8b3670f3cf17424fdc6aa259078db37e06792895b63e4394dbe72e272cfd6e91",
+      "width": 670,
+      "height": 104,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "散步回程牌（AR-087 預覽）",
+      "slots": [
+        "ui.images.walk_return_plaque"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG058",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG058_ui-walk-paw-icon.webp",
+      "bytes": 10736,
+      "sha256": "5eeeea3f2e7415afa544d8b4c0502aa5c0a777c3c665cd7e34a0f7278801fb0d",
+      "width": 170,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "回程牌腳印（AR-087 預覽）",
+      "slots": [
+        "ui.images.walk_paw_icon"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG059",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG059_ui-treasure-direction-arrow.webp",
+      "bytes": 7774,
+      "sha256": "d7128e3df2952c0dac4b63ed2e637e4ce7c41b99f003221389205a1bbb72e332",
+      "width": 154,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "寶物方向箭頭（AR-087 預覽）",
+      "slots": [
+        "ui.images.treasure_direction_arrow"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG060",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG060_ui-reward-reveal-ordinary.webp",
+      "bytes": 20236,
+      "sha256": "e12171fd0d241667c63d54ca6077468de611a58a0fa1426af4204b06d7cdde7d",
+      "width": 700,
+      "height": 164,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "揭曉獎牌，一般（AR-087 預覽）",
+      "slots": [
+        "ui.images.reward_reveal_ordinary"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG061",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG061_ui-reward-reveal-grand.webp",
+      "bytes": 22222,
+      "sha256": "1d85b95742d0ce6b4521466730f6da6d5c4b53afcefb52a23e801f03293f74da",
+      "width": 700,
+      "height": 164,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "揭曉獎牌，大獎（AR-087 預覽）",
+      "slots": [
+        "ui.images.reward_reveal_grand"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG062",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG062_ui-footer-rules-normal.webp",
+      "bytes": 6990,
+      "sha256": "d280877d57bd9d2f4475a6e8ab47614339659bf0f9729968275d72f0b77fa9e1",
+      "width": 232,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "玩法項圈吊牌，一般（AR-087 預覽）",
+      "slots": [
+        "ui.images.footer_rules_normal"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG063",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG063_ui-footer-rules-pressed.webp",
+      "bytes": 6416,
+      "sha256": "e252eb82d76d74c6681060807df44fd2043d3650d61e1c04f6acdec269cb696d",
+      "width": 232,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "玩法項圈吊牌，按下（AR-087 預覽）",
+      "slots": [
+        "ui.images.footer_rules_pressed"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG064",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG064_ui-footer-tickets-normal.webp",
+      "bytes": 6818,
+      "sha256": "34b4b58808c14d41325e5fa540c09e6a479c40b4e1db96c0919efd99d8dd5d78",
+      "width": 232,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "次數項圈吊牌，一般（AR-087 預覽）",
+      "slots": [
+        "ui.images.footer_tickets_normal"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG065",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG065_ui-footer-history-normal.webp",
+      "bytes": 6914,
+      "sha256": "016777567938379ef5576de29a89d9b281c99b6df4e0da71a6c042bc42c449b5",
+      "width": 232,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "紀錄項圈吊牌，一般（AR-087 預覽）",
+      "slots": [
+        "ui.images.footer_history_normal"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG066",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG066_ui-footer-history-pressed.webp",
+      "bytes": 6328,
+      "sha256": "2fbbdc25a5e9ae54a0bc183c37bf70c75e8eac5bc952d22b40f5dd2cddd17029",
+      "width": 232,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "紀錄項圈吊牌，按下（AR-087 預覽）",
+      "slots": [
+        "ui.images.footer_history_pressed"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG067",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG067_ui-icon-close-normal.webp",
+      "bytes": 9164,
+      "sha256": "df3c38780c91646d85420050a3f68f9a3aa892dc15b97326e09e6d7da29b165a",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "收藏簿關閉鍵，一般（AR-087 預覽）",
+      "slots": [
+        "ui.images.icon_close_normal"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG068",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG068_ui-icon-close-pressed.webp",
+      "bytes": 8598,
+      "sha256": "caaccd4b7fe3fcf08eaa19be0f72f434b52bfcaf63e502a42c2b2a461718958e",
+      "width": 172,
+      "height": 172,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "收藏簿關閉鍵，按下（AR-087 預覽）",
+      "slots": [
+        "ui.images.icon_close_pressed"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
       "id": "SFX023",
       "category": "sounds",
       "path": "assets/sounds/porters_surprise_SFX023_button3026.wav",

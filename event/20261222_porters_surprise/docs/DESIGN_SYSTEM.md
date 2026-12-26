@@ -52,6 +52,19 @@
 - [專案美術與品質鐵則](../../../CLAUDE.md) · [換主題規格](../../../docs/EVENT_THEME_RESKIN.md) · [素材規格](../../../docs/ASSET_STANDARD.md) · [最新根交接](../../../HANDOFF.md)
 - 技能庫：已查 [event-workflow](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/event-workflow/SKILL.md)、[game-ui-art](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/ui-craft/references/game-ui-art.md)、[mobile-viewport](https://github.com/littlebow11549/skill-library/blob/2d29dd217622dbe9498f24c2c34e7d8aa095e77f/skills/ui-craft/references/mobile-viewport.md)；本輪用於盤點與未來驗收規格，不做新設計/新色票。
 
+## 8. 庭園收藏簿 GUI 元件（預覽 `?ui=new`，2026-12-26）
+
+AR-087 的 49 張元件接入 16 張（收藏簿內頁拆三段，共 18 個檔），正式網址外觀未變，等使用者確認後才換。原稿在 `art/gui-2026`（`7ee248f3`）。
+
+- 入口：圖表內嵌在 `index.html` 的 `#uiTable`，`assets/js/ui.js` 套用 `assets/css/ui-garden.css`；`config.js` 的 `ui` 是同一份資料，供素材檢查。進站載入會等圖到齊；任一張圖或樣式載不到、或超過 12 秒，就整組退回原外觀。文件提到的 `web-preview.py` 不在任何倉庫，掛接點直接改在 `index.html`。
+- 收藏簿：上段、下段固定比例，只拉長中間書背直邊，花飾與金角不變形；內容照原本捲動、展開。空頁花環疊原 IMG035 黃禮物。
+- 底列三個項圈吊牌等寬，圖示已在圖上；次數牌只是資訊，沒有按下態。
+- 散步告示牌放原有提示，加上原 `roamCopy` 的操作句；挖寶與領獎時收起。回程牌沿用原點擊。
+- 寶物方向箭頭只跟著目前真正發光的那一點，走近、挖到、沒有寶物時都不顯示；原 3D 箭頭、金爪與閃光不變。
+- 揭曉獎牌在泡泡爆開、獎品長出來之後才出現。單開顯示該獎品；全開只有真的抽到票券時才顯示大獎牌，其餘維持原提示句。
+- 沒換：波特、七泡、庭園、Logo、藍單開／橘全開、Skip、散步鍵、零次泡泡框、音效開關與所有聲音。
+- 沒用到：封面、`footer_tag`、`glyph`、輔助鍵、`generic_panel`、`nav_divider_plaque`、其他控制圖示（畫面上沒有對應的現有控制）。
+
 ### 貼到新對話
 
 > 接手 狗狗波特的驚喜｜Porter's Surprise，先更新 CMS 最新分支，讀 AGENTS.md、CLAUDE.md、HANDOFF.md、event/DESIGN_SYSTEMS.md、此文件及其來源（若新版本有變先核對差異）。依共用技能庫選技能。保留已定案造型與資料/玩法邊界；先按任務做實際代表狀態的前後對比，分開記錄功能模擬、真機視覺驗收、使用者認可與發布。不自行扣點、不把候選改正式版。
