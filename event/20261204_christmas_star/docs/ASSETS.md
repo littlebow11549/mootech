@@ -202,3 +202,7 @@
 
 ### AR-066 V2 quality preview
 - `assets/3d/models/christmas_star_3D002_host-preview-v2.glb`: 6926400 bytes, SHA256 `334b712186267a406ce73d3cc7ed83c862e5688c72187801289458cfe739f57d`; 2048px textures, non-image buffer data unchanged vs archived source. V1 retained. Preview only, two clips.
+
+
+### AR-066 V3 candidate (quality rework, opt-in only)
+- `assets/3d/models/christmas_star_3D003_host-preview-v3.glb`: 7280324 bytes, SHA256 `c7b0092d22dd458e84f9c74e25cc6082616adbeafa680544245524db3fb7871a`; Repaired eye morph deltas, warm skin/hair finish, stockings, clasped-hands idle, stage lighting. Existing 2D formal default and V1/V2 routes preserved. Existing idle and joy_big only; no acceptance claimed.

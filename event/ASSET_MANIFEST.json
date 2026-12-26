@@ -13661,6 +13661,30 @@
       "slots": [
         "host3dV2.model"
       ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "3D003",
+      "category": "3d",
+      "path": "assets/3d/models/lucky_wheel_3D003_host-preview-v3.glb",
+      "bytes": 6796680,
+      "sha256": "7e87dc4d7d5cc925f9d9d838d96cecb668c6bb10825e18663b818ff97f6acae4",
+      "purpose": "AR066 V3 handmade source model correction, opt-in quality candidate",
+      "slots": [
+        "host3dV3.model"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "3D003",
+      "category": "3d",
+      "path": "assets/3d/models/christmas_star_3D003_host-preview-v3.glb",
+      "bytes": 7280324,
+      "sha256": "c7b0092d22dd458e84f9c74e25cc6082616adbeafa680544245524db3fb7871a",
+      "purpose": "AR066 V3 handmade source model correction, opt-in quality candidate",
+      "slots": [
+        "host3dV3.model"
+      ]
     }
   ],
   "sources": [

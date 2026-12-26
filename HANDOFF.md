@@ -984,3 +984,8 @@ v4 波特試玩採用 E26～28。每次載入重排 10 處，單開計 1、全�
 ## AR-066 V2 visual-quality opt-in preview (2026-12-27)
 - User review of first opt-in: visual quality insufficient. Preserved V1 and default; V2 uses archive review PMREM studio panels, ACES exposure, cool/warm fill and rim, ortho camera, transparent 3D contact shadow and larger safe game framing. Existing two motion clip source, no new Tripo. 2K source texture derivatives only; original 4K raw remains intact.
 - Skill lookup reused AR066 prior character review/AR074, event-workflow and character-motion-rabbit. No Guard/other games changes. Existing 2D fallback for spinning/loss/loading or error. No full-model pack; do not claim fixed topology or accepted art.
+
+
+## AR-066 V3 quality rework (2026-12-27)
+- User rejected V2 and requested one further quality attempt. The two source models were manually repaired and rendered, not regenerated. No Tripo credits. V3 is opt-in `?host=3d-v3`; formal 2D, guard, V1 and V2 untouched. Compare to original 2D and V2 before approving. Only existing idle / joy_big in candidate, spinning and loss use original fallback.
+- Skills: existing character review/AR-066 and character-motion-rabbit; AR066 source model repair, runtime event-workflow and per-character PBR QA. See event/shared/hosts/docs/ar066-preview-v3/README.md for exact evidence and limitations.

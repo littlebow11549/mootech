@@ -1,0 +1,153 @@
+{
+  "cases": [
+    {
+      "event": "20261204_christmas_star",
+      "label": "v3-final",
+      "ok": true,
+      "phase": "active",
+      "idle": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "238",
+        "active": true,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          5,
+          5
+        ]
+      },
+      "viewport": {
+        "w": 390,
+        "scrollWidth": 390,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 358,
+            "h": 72,
+            "visible": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 80.765625,
+            "h": 48,
+            "visible": true
+          },
+          {
+            "id": "btnShop",
+            "w": 139.71875,
+            "h": 48,
+            "visible": true
+          }
+        ]
+      },
+      "joy": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "238",
+        "active": true,
+        "motion": "joy_big",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "event": "20261204_christmas_star",
+      "label": "v3-final-320",
+      "ok": true,
+      "phase": "active",
+      "idle": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "195",
+        "active": true,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          5,
+          5
+        ]
+      },
+      "viewport": {
+        "w": 320,
+        "scrollWidth": 320,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 288,
+            "h": 60,
+            "visible": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 59.515625,
+            "h": 48,
+            "visible": true
+          },
+          {
+            "id": "btnShop",
+            "w": 108.25,
+            "h": 48,
+            "visible": true
+          }
+        ]
+      },
+      "joy": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "195",
+        "active": true,
+        "motion": "joy_big",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "event": "20261204_christmas_star",
+      "label": "default",
+      "normal": {
+        "canvas": false,
+        "hasPreview": false
+      }
+    }
+  ],
+  "errors": [],
+  "failed": [
+    {
+      "url": "http://127.0.0.1:18812/favicon.ico",
+      "status": 404
+    }
+  ],
+  "console": [],
+  "rawServed": []
+}

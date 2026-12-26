@@ -1,4 +1,5 @@
 window.EVENT_CONFIG = {
+  "host3dV3": {"model": "assets/3d/models/christmas_star_3D003_host-preview-v3.glb?v=ar066v3"},
   "host3dV2": {"model": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2"},
   "host3d": {"model": "assets/3d/models/christmas_star_3D001_host-preview-v1.glb?v=ar066preview1"},
   "mallProducts": {

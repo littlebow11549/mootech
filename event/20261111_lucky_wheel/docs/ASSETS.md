@@ -158,3 +158,7 @@
 
 ### AR-066 V2 quality preview
 - `assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb`: 6796560 bytes, SHA256 `06d815cb3627b0e3131bb73968d7eca41ff2d2afeaad1f8b060d42adaa686696`; 2048px textures, non-image buffer data unchanged vs archived source. V1 retained. Preview only, two clips.
+
+
+### AR-066 V3 candidate (quality rework, opt-in only)
+- `assets/3d/models/lucky_wheel_3D003_host-preview-v3.glb`: 6796680 bytes, SHA256 `7e87dc4d7d5cc925f9d9d838d96cecb668c6bb10825e18663b818ff97f6acae4`; Localized fur/vest mesh and welded-seam normal repair; reduced fur normal strength, independent PBR, relaxed idle shoulders. Existing 2D formal default and V1/V2 routes preserved. Existing idle and joy_big only; no acceptance claimed.

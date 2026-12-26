@@ -7,6 +7,7 @@
  * 第 1 個獎項的扇區中心對準正上方指針，其餘順時針排列。
  */
 window.EVENT_CONFIG = {
+  "host3dV3": {"model": "assets/3d/models/lucky_wheel_3D003_host-preview-v3.glb?v=ar066v3"},
   "host3dV2": {"model": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2"},
   "host3d": {"model": "assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb?v=ar066preview1"},
   mallProducts: {
