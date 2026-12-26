@@ -49,6 +49,29 @@
 | IMG038 | [lucky_wheel_IMG038_mall-vip.webp](../assets/images/mall/lucky_wheel_IMG038_mall-vip.webp) | 商城活動商品宣傳圖：vip；所有 CMS 版本共用 | 768×512 | 不透明 · webp | `mallProducts.vip` |
 | IMG039 | [lucky_wheel_IMG039_btn-quick.webp](../assets/images/ui/lucky_wheel_IMG039_btn-quick.webp) | 快速鍵（關）底圖，由同活動主按鈕衍生 | 160×110 | 保留 alpha · webp | `images.btnQuick` |
 | IMG040 | [lucky_wheel_IMG040_btn-quick-on.webp](../assets/images/ui/lucky_wheel_IMG040_btn-quick-on.webp) | 快速鍵（開）底圖，由同活動主按鈕衍生 | 160×110 | 保留 alpha · webp | `images.btnQuickOn` |
+| IMG041 | [lucky_wheel_IMG041_ui-auto-normal.webp](../assets/images/ui/lucky_wheel_IMG041_ui-auto-normal.webp) | 自動旋轉鍵，一般（AR-085） | 230×108 | 保留 alpha · webp | `ui.images.auto_normal` |
+| IMG042 | [lucky_wheel_IMG042_ui-auto-on.webp](../assets/images/ui/lucky_wheel_IMG042_ui-auto-on.webp) | 自動旋轉鍵，按下／開啟（AR-085） | 230×108 | 保留 alpha · webp | `ui.images.auto_on` |
+| IMG043 | [lucky_wheel_IMG043_ui-auto-disabled.webp](../assets/images/ui/lucky_wheel_IMG043_ui-auto-disabled.webp) | 自動旋轉鍵，停用（AR-085） | 230×108 | 保留 alpha · webp | `ui.images.auto_disabled` |
+| IMG044 | [lucky_wheel_IMG044_ui-fast-normal.webp](../assets/images/ui/lucky_wheel_IMG044_ui-fast-normal.webp) | 快速鍵，一般（AR-085） | 230×108 | 保留 alpha · webp | `ui.images.fast_normal` |
+| IMG045 | [lucky_wheel_IMG045_ui-fast-on.webp](../assets/images/ui/lucky_wheel_IMG045_ui-fast-on.webp) | 快速鍵，按下／開啟（AR-085） | 230×108 | 保留 alpha · webp | `ui.images.fast_on` |
+| IMG046 | [lucky_wheel_IMG046_ui-fast-disabled.webp](../assets/images/ui/lucky_wheel_IMG046_ui-fast-disabled.webp) | 快速鍵，停用（AR-085） | 230×108 | 保留 alpha · webp | `ui.images.fast_disabled` |
+| IMG047 | [lucky_wheel_IMG047_ui-skip-normal.webp](../assets/images/ui/lucky_wheel_IMG047_ui-skip-normal.webp) | 跳過鍵，一般（AR-085） | 230×108 | 保留 alpha · webp | `ui.images.skip_normal` |
+| IMG048 | [lucky_wheel_IMG048_ui-skip-on.webp](../assets/images/ui/lucky_wheel_IMG048_ui-skip-on.webp) | 跳過鍵，按下／開啟（AR-085） | 230×108 | 保留 alpha · webp | `ui.images.skip_on` |
+| IMG049 | [lucky_wheel_IMG049_ui-skip-disabled.webp](../assets/images/ui/lucky_wheel_IMG049_ui-skip-disabled.webp) | 跳過鍵，停用（AR-085） | 230×108 | 保留 alpha · webp | `ui.images.skip_disabled` |
+| IMG050 | [lucky_wheel_IMG050_ui-shop.webp](../assets/images/ui/lucky_wheel_IMG050_ui-shop.webp) | 商城鍵（AR-085） | 718×108 | 保留 alpha · webp | `ui.images.shop` |
+| IMG051 | [lucky_wheel_IMG051_ui-primary.webp](../assets/images/ui/lucky_wheel_IMG051_ui-primary.webp) | 結果主鍵（AR-085） | 560×150 | 保留 alpha · webp | `ui.images.primary` |
+| IMG052 | [lucky_wheel_IMG052_ui-panel.webp](../assets/images/ui/lucky_wheel_IMG052_ui-panel.webp) | 規則與紀錄面板（AR-085） | 764×764 | 保留 alpha · webp | `ui.images.panel` |
+| IMG053 | [lucky_wheel_IMG053_ui-heading.webp](../assets/images/ui/lucky_wheel_IMG053_ui-heading.webp) | 面板標題牌（AR-085） | 644×92 | 保留 alpha · webp | `ui.images.heading` |
+| IMG054 | [lucky_wheel_IMG054_ui-result-win.webp](../assets/images/ui/lucky_wheel_IMG054_ui-result-win.webp) | 中獎結果框（AR-085） | 644×1010 | 保留 alpha · webp | `ui.images.result_win` |
+| IMG055 | [lucky_wheel_IMG055_ui-result-grand.webp](../assets/images/ui/lucky_wheel_IMG055_ui-result-grand.webp) | 大獎結果框（AR-085） | 644×1010 | 保留 alpha · webp | `ui.images.result_grand` |
+| IMG056 | [lucky_wheel_IMG056_ui-result-retry.webp](../assets/images/ui/lucky_wheel_IMG056_ui-result-retry.webp) | 再試一次結果框（AR-085） | 644×1010 | 保留 alpha · webp | `ui.images.result_retry` |
+| IMG057 | [lucky_wheel_IMG057_ui-icon-cash.webp](../assets/images/ui/lucky_wheel_IMG057_ui-icon-cash.webp) | 獎項圖示，現金（AR-085） | 192×192 | 保留 alpha · webp | `ui.images.icon_cash` |
+| IMG058 | [lucky_wheel_IMG058_ui-icon-spin.webp](../assets/images/ui/lucky_wheel_IMG058_ui-icon-spin.webp) | 獎項圖示，免費旋轉（AR-085） | 192×192 | 保留 alpha · webp | `ui.images.icon_spin` |
+| IMG059 | [lucky_wheel_IMG059_ui-icon-bonus.webp](../assets/images/ui/lucky_wheel_IMG059_ui-icon-bonus.webp) | 獎項圖示，儲值加碼（AR-085） | 192×192 | 保留 alpha · webp | `ui.images.icon_bonus` |
+| IMG060 | [lucky_wheel_IMG060_ui-icon-points.webp](../assets/images/ui/lucky_wheel_IMG060_ui-icon-points.webp) | 獎項圖示，積分（AR-085） | 192×192 | 保留 alpha · webp | `ui.images.icon_points` |
+| IMG061 | [lucky_wheel_IMG061_ui-icon-coin.webp](../assets/images/ui/lucky_wheel_IMG061_ui-icon-coin.webp) | 獎項圖示，金幣（AR-085） | 192×192 | 保留 alpha · webp | `ui.images.icon_coin` |
+| IMG062 | [lucky_wheel_IMG062_ui-icon-gift.webp](../assets/images/ui/lucky_wheel_IMG062_ui-icon-gift.webp) | 獎項圖示，神秘禮物（AR-085） | 192×192 | 保留 alpha · webp | `ui.images.icon_gift` |
+| IMG063 | [lucky_wheel_IMG063_ui-icon-thanks.webp](../assets/images/ui/lucky_wheel_IMG063_ui-icon-thanks.webp) | 獎項圖示，再轉一次（AR-085） | 192×192 | 保留 alpha · webp | `ui.images.icon_thanks` |
 
 ### 背景音樂 — `assets/music/`
 

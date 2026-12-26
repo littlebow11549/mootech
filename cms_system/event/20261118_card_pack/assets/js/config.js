@@ -36,7 +36,7 @@ window.EVENT_CONFIG = {
   },
   // 閃卡演出：撕口漏光、卡面箔光與星座。
   foil: 'cosmic',
-  /* 星界 GUI 元件（assets/js/ui.js 套用；網址 ?ui=new 開啟） */
+  /* 星界 GUI 元件（assets/js/ui.js 套用；網址 ?ui=old 關閉） */
   ui: {
     css: 'assets/css/ui-astral.css?v=ar084a',
     images: {

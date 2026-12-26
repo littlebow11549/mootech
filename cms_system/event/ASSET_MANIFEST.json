@@ -3805,6 +3805,397 @@
       ]
     },
     {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG041",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG041_ui-auto-normal.webp",
+      "bytes": 6808,
+      "sha256": "3e4f02a6f7c2a3ecb8ffe8be1d56be319d475944a1889badb87918f305dadb91",
+      "width": 230,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "自動旋轉鍵，一般（AR-085）",
+      "slots": [
+        "ui.images.auto_normal"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG042",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG042_ui-auto-on.webp",
+      "bytes": 7148,
+      "sha256": "c299688e3bcb522b01e59c8690c51cdd0c3ba167821c02722b10fc5712867002",
+      "width": 230,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "自動旋轉鍵，按下／開啟（AR-085）",
+      "slots": [
+        "ui.images.auto_on"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG043",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG043_ui-auto-disabled.webp",
+      "bytes": 5492,
+      "sha256": "8fbbeccfa592fdea3c63b3e3212766d26cc8b598f3c93a72f69daf88ba7a09ff",
+      "width": 230,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "自動旋轉鍵，停用（AR-085）",
+      "slots": [
+        "ui.images.auto_disabled"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG044",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG044_ui-fast-normal.webp",
+      "bytes": 9948,
+      "sha256": "994039b2442acf91a0128e26569df6d383e4e0485beae36f8772cc4770a56da8",
+      "width": 230,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "快速鍵，一般（AR-085）",
+      "slots": [
+        "ui.images.fast_normal"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG045",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG045_ui-fast-on.webp",
+      "bytes": 9646,
+      "sha256": "8e0202fea7cf44a92dccb909a61cad019ae2769c4366af6c386c32e72d858735",
+      "width": 230,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "快速鍵，按下／開啟（AR-085）",
+      "slots": [
+        "ui.images.fast_on"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG046",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG046_ui-fast-disabled.webp",
+      "bytes": 8724,
+      "sha256": "33987b648663bc7106706b13abffd255dd25eee95c5c0adb48e081ed0457e7cd",
+      "width": 230,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "快速鍵，停用（AR-085）",
+      "slots": [
+        "ui.images.fast_disabled"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG047",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG047_ui-skip-normal.webp",
+      "bytes": 5284,
+      "sha256": "7d801dce0ed5aef7b77d324f859c638d5bcd9fffda96681fbace0779d47345bb",
+      "width": 230,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "跳過鍵，一般（AR-085）",
+      "slots": [
+        "ui.images.skip_normal"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG048",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG048_ui-skip-on.webp",
+      "bytes": 5744,
+      "sha256": "3b5d92c069ba8d29ac75cdefaf87c18a1d2aa4a967e3638376c7bd29ebb80992",
+      "width": 230,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "跳過鍵，按下／開啟（AR-085）",
+      "slots": [
+        "ui.images.skip_on"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG049",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG049_ui-skip-disabled.webp",
+      "bytes": 4550,
+      "sha256": "a3b15f76374a178180ada497bb4655c6de1e6ea6543fcf5fce37c47bf9355846",
+      "width": 230,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "跳過鍵，停用（AR-085）",
+      "slots": [
+        "ui.images.skip_disabled"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG050",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG050_ui-shop.webp",
+      "bytes": 9916,
+      "sha256": "e9825d055c4f93d868be17a9ae7ba127d699faf29c50abf8bfba8cc1b60eaef8",
+      "width": 718,
+      "height": 108,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "商城鍵（AR-085）",
+      "slots": [
+        "ui.images.shop"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG051",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG051_ui-primary.webp",
+      "bytes": 13826,
+      "sha256": "8c79db6a35f3bccbeac1f40de63775ada89133d9f6e17b79cbf00dafea0823e1",
+      "width": 560,
+      "height": 150,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "結果主鍵（AR-085）",
+      "slots": [
+        "ui.images.primary"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG052",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG052_ui-panel.webp",
+      "bytes": 39196,
+      "sha256": "e8b0db170ec202c7071bcfa6503047fbf9777be232461e269973292dde9ed5f4",
+      "width": 764,
+      "height": 764,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "規則與紀錄面板（AR-085）",
+      "slots": [
+        "ui.images.panel"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG053",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG053_ui-heading.webp",
+      "bytes": 12098,
+      "sha256": "122bf868f9b40884ed6f16dd76e851fac7a3f3222d08613618056c918f4679bf",
+      "width": 644,
+      "height": 92,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "面板標題牌（AR-085）",
+      "slots": [
+        "ui.images.heading"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG054",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG054_ui-result-win.webp",
+      "bytes": 81624,
+      "sha256": "5e09064c38c771a268736dca4aa59d7d88cf32218a1528dc1d72457dfb82104f",
+      "width": 644,
+      "height": 1010,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "中獎結果框（AR-085）",
+      "slots": [
+        "ui.images.result_win"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG055",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG055_ui-result-grand.webp",
+      "bytes": 109630,
+      "sha256": "cd3b297704ce95ad8375e04b5c53b8d7554e39cc7e88f18c1422d868897fd9c4",
+      "width": 644,
+      "height": 1010,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "大獎結果框（AR-085）",
+      "slots": [
+        "ui.images.result_grand"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG056",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG056_ui-result-retry.webp",
+      "bytes": 74494,
+      "sha256": "a9de76ff23d96001c332e34d75190dbebb650a26cc7dec7a8a9ee5d465b5a918",
+      "width": 644,
+      "height": 1010,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "再試一次結果框（AR-085）",
+      "slots": [
+        "ui.images.result_retry"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG057",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG057_ui-icon-cash.webp",
+      "bytes": 5732,
+      "sha256": "d8e26ed1eeb9d8c9574659a5dd312a1cbb6af0f2f126436ed04fd1337350741a",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎項圖示，現金（AR-085）",
+      "slots": [
+        "ui.images.icon_cash"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG058",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG058_ui-icon-spin.webp",
+      "bytes": 5880,
+      "sha256": "fb4d05bea2b76ee4c3c972108619d9c5575e34286d7bc69586de551b7dcda16b",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎項圖示，免費旋轉（AR-085）",
+      "slots": [
+        "ui.images.icon_spin"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG059",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG059_ui-icon-bonus.webp",
+      "bytes": 4626,
+      "sha256": "9b15481ac1cb5b314c5764c7cc1a65a7f35a63e930f688e327e1e9058bd034de",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎項圖示，儲值加碼（AR-085）",
+      "slots": [
+        "ui.images.icon_bonus"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG060",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG060_ui-icon-points.webp",
+      "bytes": 4248,
+      "sha256": "01c1d53b1ff26ea220fc27e1db2425ec7d01a65e1d5b47d4a2d12d8679549caf",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎項圖示，積分（AR-085）",
+      "slots": [
+        "ui.images.icon_points"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG061",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG061_ui-icon-coin.webp",
+      "bytes": 5848,
+      "sha256": "d0b8ba21f9b55d64d497c2b54e68af55e959bd1a7a17922d7b22382b65cf97ad",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎項圖示，金幣（AR-085）",
+      "slots": [
+        "ui.images.icon_coin"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG062",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG062_ui-icon-gift.webp",
+      "bytes": 5650,
+      "sha256": "32c5371258cd576c30a080b4d92a732a3d82d6e0271744df1adcc2ccd75de496",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎項圖示，神秘禮物（AR-085）",
+      "slots": [
+        "ui.images.icon_gift"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG063",
+      "category": "images",
+      "path": "assets/images/ui/lucky_wheel_IMG063_ui-icon-thanks.webp",
+      "bytes": 4500,
+      "sha256": "5ff04759f235d7bf5bec2472056b0880a899b821902c68c12a140f38d3cd2d09",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎項圖示，再轉一次（AR-085）",
+      "slots": [
+        "ui.images.icon_thanks"
+      ]
+    },
+    {
       "event": "20261111_survival_spin",
       "id": "IMG033",
       "category": "images",
@@ -5612,6 +6003,91 @@
       "status": "已交付",
       "bytes": 126468,
       "sha256": "ed2bf10fa6855cf1a7b9083c40e00c0d911e78f69ce50eed35e618db459eaa88"
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "id": "IMG039",
+      "category": "images",
+      "path": "assets/images/ui/sweet_kingdom_IMG039_ui-rule-medallion.webp",
+      "bytes": 9004,
+      "sha256": "691ad0378ff074342f6b9c2d97de5db42e08a58159988e1efa7f8112ca89cf80",
+      "width": 192,
+      "height": 192,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "規則編號徽章（AR-090）",
+      "slots": [
+        "ui.images.rule_medallion"
+      ]
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "id": "IMG040",
+      "category": "images",
+      "path": "assets/images/ui/sweet_kingdom_IMG040_ui-reveal-display.webp",
+      "bytes": 201772,
+      "sha256": "d1d6c51aba55f2cef05eb7f487c92968fd9a9ddd753c91eb283008a76ff77a30",
+      "width": 900,
+      "height": 1350,
+      "frames": 1,
+      "transparency": "不透明",
+      "status": "已交付",
+      "purpose": "多包結果糖果櫥窗（AR-090）",
+      "slots": [
+        "ui.images.reveal_display"
+      ]
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "id": "IMG041",
+      "category": "images",
+      "path": "assets/images/ui/sweet_kingdom_IMG041_ui-frame-common.webp",
+      "bytes": 9132,
+      "sha256": "cb7b8c09274bcf03c5b16912df2ec0f4edef56c07eeab9274fa17c7c19abefdd",
+      "width": 323,
+      "height": 459,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎卡框，普通（AR-090）",
+      "slots": [
+        "ui.images.frame_common"
+      ]
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "id": "IMG042",
+      "category": "images",
+      "path": "assets/images/ui/sweet_kingdom_IMG042_ui-frame-rare.webp",
+      "bytes": 22472,
+      "sha256": "be5aa9b0d02790cc6e71a74a539eb5d7df658b8652f144c3dc3f2d013aaad1d7",
+      "width": 313,
+      "height": 493,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎卡框，稀有（AR-090）",
+      "slots": [
+        "ui.images.frame_rare"
+      ]
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "id": "IMG043",
+      "category": "images",
+      "path": "assets/images/ui/sweet_kingdom_IMG043_ui-frame-epic.webp",
+      "bytes": 29566,
+      "sha256": "e4dec7512e7650cc5e7d97f98f496ba9bc7ff02dccc63e44559cbd087afc95ed",
+      "width": 325,
+      "height": 535,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "獎卡框，史詩（AR-090）",
+      "slots": [
+        "ui.images.frame_epic"
+      ]
     },
     {
       "event": "20261204_christmas_star",
