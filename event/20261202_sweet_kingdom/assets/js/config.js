@@ -42,13 +42,13 @@ window.EVENT_CONFIG = {
   "foil": "candy",
   /* GUI 元件（assets/js/ui.js 套用；網址 ?ui=old 看回舊版） */
   ui: {
-    /* 補狀態（網址 ?ui=next 預覽） */
+    /* 小按鍵補狀態（正式） */
     next: {
-      css: 'assets/css/ui-next.css?v=ar090c',
+      css: 'assets/css/ui-next.css?v=ar090d',
       images: {
-        arrow_left_pressed: 'assets/images/ui/sweet_kingdom_IMG046_next-arrow-left-pressed.webp?v=ar090c',
-        arrow_right_pressed: 'assets/images/ui/sweet_kingdom_IMG047_next-arrow-right-pressed.webp?v=ar090c',
-        utility_pressed: 'assets/images/ui/sweet_kingdom_IMG048_next-utility-pressed.webp?v=ar090c'
+        arrow_left_pressed: 'assets/images/ui/sweet_kingdom_IMG046_next-arrow-left-pressed.webp?v=ar090d',
+        arrow_right_pressed: 'assets/images/ui/sweet_kingdom_IMG047_next-arrow-right-pressed.webp?v=ar090d',
+        utility_pressed: 'assets/images/ui/sweet_kingdom_IMG048_next-utility-pressed.webp?v=ar090d'
       }
     },
     css: 'assets/css/ui-candy.css?v=ar090b',
