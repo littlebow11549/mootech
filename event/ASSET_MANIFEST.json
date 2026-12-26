@@ -8773,6 +8773,40 @@
     },
     {
       "event": "20261222_porters_surprise",
+      "id": "IMG069",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG069_ui-garden-chest-open.webp",
+      "bytes": 560300,
+      "sha256": "b359b339cf8ce671d8f8d9232fbc8980e378ab6f57736dc4491e0757a57d52bd",
+      "width": 1792,
+      "height": 1792,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "庭園寶箱開蓋 16 格（4×4）（預覽）",
+      "slots": [
+        "ui.chest.frames"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "id": "IMG070",
+      "category": "images",
+      "path": "assets/images/ui/porters_surprise_IMG070_ui-garden-chest-items.webp",
+      "bytes": 26406,
+      "sha256": "14a7e51b10c96adb0fdb65a22a64e6386a3e110d6887871ff7e05ae91dfe1d29",
+      "width": 800,
+      "height": 160,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "庭園寶箱噴出的掌印金幣與四色寶石（5 格）（預覽）",
+      "slots": [
+        "ui.chest.items"
+      ]
+    },
+    {
+      "event": "20261222_porters_surprise",
       "id": "SFX023",
       "category": "sounds",
       "path": "assets/sounds/porters_surprise_SFX023_button3026.wav",
@@ -13141,6 +13175,13 @@
       "path": "source/3d/porters_surprise_SRC001_paw_bark",
       "purpose": "原骨架加四掌肉球、原叫聲嘴部形變、實際點擊與音訊同步驗證",
       "files": 10
+    },
+    {
+      "event": "20261222_porters_surprise",
+      "category": "3d",
+      "path": "source/3d/porters_surprise_SRC002_garden_chest",
+      "purpose": "庭園寶箱建模與出圖程式",
+      "files": 2
     },
     {
       "event": "20261223_meow_palm",

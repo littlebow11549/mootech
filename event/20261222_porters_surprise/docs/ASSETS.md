@@ -47,6 +47,8 @@
 | IMG066 | [porters_surprise_IMG066_ui-footer-history-pressed.webp](../assets/images/ui/porters_surprise_IMG066_ui-footer-history-pressed.webp) | 紀錄項圈吊牌，按下（AR-087 預覽） | 232×92 | 保留 alpha · webp | `ui.images.footer_history_pressed` |
 | IMG067 | [porters_surprise_IMG067_ui-icon-close-normal.webp](../assets/images/ui/porters_surprise_IMG067_ui-icon-close-normal.webp) | 收藏簿關閉鍵，一般（AR-087 預覽） | 172×172 | 保留 alpha · webp | `ui.images.icon_close_normal` |
 | IMG068 | [porters_surprise_IMG068_ui-icon-close-pressed.webp](../assets/images/ui/porters_surprise_IMG068_ui-icon-close-pressed.webp) | 收藏簿關閉鍵，按下（AR-087 預覽） | 172×172 | 保留 alpha · webp | `ui.images.icon_close_pressed` |
+| IMG069 | [porters_surprise_IMG069_ui-garden-chest-open.webp](../assets/images/ui/porters_surprise_IMG069_ui-garden-chest-open.webp) | 庭園寶箱開蓋 16 格（4×4）（預覽） | 1792×1792 | 保留 alpha · webp | `ui.chest.frames` |
+| IMG070 | [porters_surprise_IMG070_ui-garden-chest-items.webp](../assets/images/ui/porters_surprise_IMG070_ui-garden-chest-items.webp) | 庭園寶箱噴出的掌印金幣與四色寶石（5 格）（預覽） | 800×160 | 保留 alpha · webp | `ui.chest.items` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -126,6 +128,7 @@
 | 分類 | 原稿包 | 用途 | 檔案數 |
 |---|---|---|---|
 | 3D 物件與貼圖 | [source/3d/porters_surprise_SRC001_paw_bark](../source/3d/porters_surprise_SRC001_paw_bark) | 原骨架加四掌肉球、原叫聲嘴部形變、實際點擊與音訊同步驗證 | 10 |
+| 3D 物件與貼圖 | [source/3d/porters_surprise_SRC002_garden_chest](../source/3d/porters_surprise_SRC002_garden_chest) | 庭園寶箱建模與出圖程式 | 2 |
 
 ## 製作／替換驗收
 
