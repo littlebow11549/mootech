@@ -40,6 +40,17 @@ window.EVENT_CONFIG = {
     "vip": "assets/images/mall/sweet_kingdom_IMG025_mall-single.webp?v=20261202-qa1"
   },
   "foil": "candy",
+  /* GUI 元件（assets/js/ui.js 套用；網址 ?ui=old 看回舊版） */
+  ui: {
+    css: 'assets/css/ui-candy.css?v=ar090a',
+    images: {
+      rule_medallion: 'assets/images/ui/sweet_kingdom_IMG039_ui-rule-medallion.webp?v=ar090a',
+      reveal_display: 'assets/images/ui/sweet_kingdom_IMG040_ui-reveal-display.webp?v=ar090a',
+      frame_common: 'assets/images/ui/sweet_kingdom_IMG041_ui-frame-common.webp?v=ar090a',
+      frame_rare: 'assets/images/ui/sweet_kingdom_IMG042_ui-frame-rare.webp?v=ar090a',
+      frame_epic: 'assets/images/ui/sweet_kingdom_IMG043_ui-frame-epic.webp?v=ar090a'
+    }
+  },
   "images": {
     "secretPack": "assets/3d/textures/sweet_kingdom_3D008_secret-gold.webp?v=20261202-hug12-spacing",
     "secretSide": "assets/3d/textures/sweet_kingdom_3D009_secret-side.webp?v=20261202-hug12-spacing",
