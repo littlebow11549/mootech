@@ -5,7 +5,7 @@
 - 技能前查：已讀共用技能庫 README／cms_system 查表，採用 evidence-method §1–2，核對每張卡的活動來源、實際尺寸和裁切；本案為既有圖片引用修正，沒有新增美術。三 skin（琥珀／紫晶／藍寶）在 390／1600 寬驗證八張圖載入、來源與無橫向溢出；分享圖區使用 40:21 避免裁掉內嵌字標。
 - 自檢／總監審核／QA：JS 語法、git diff --check；八張來源皆為各活動自己的 event 資產；六份桌機／手機截圖。首頁另含簽到卡，圖片對應只核對 [data-events] 內八款活動。
 - 素材檢查：tools/assets.py check 已執行；稀疏 checkout 未取全站素材，因其他目錄缺檔而未通過，未修改任何圖片或 manifest。不宣稱全庫素材驗證通過。未測實體手機。
-- 發布：待此提交推送與 Pages 部署確認；備份待同步。
+- 發布：程式 b096ca1 已推 main；Deploy GitHub Pages #1146、Validate asset standard #716 均 success。正式站八張活動圖載入與 20261227-event-art 快取鍵已核對。備份 littlebow11549/mootech 66fca43。
 
 > v7 後續接手先讀 [docs/modules/v7-redesign/TAKEOVER.md](docs/modules/v7-redesign/TAKEOVER.md)。
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
