@@ -1,0 +1,22 @@
+[
+  {
+    "path": "assets/images/mascot/lucky_wheel_IMG075_mascot-spinning-2d-v6.webp",
+    "sha256": "97f61677d62ae173c09964570a47b580fe5d0657bd84ddbf81b0fe732e5e1845",
+    "size": [
+      480,
+      600
+    ],
+    "frames": 41,
+    "durationMs": 2000
+  },
+  {
+    "path": "assets/images/mascot/lucky_wheel_IMG076_mascot-lose-2d-v6.webp",
+    "sha256": "a98a5b899a3c06a65a058a85b73930977403a5cf070ae529d3cbb0112cd41c8f",
+    "size": [
+      480,
+      600
+    ],
+    "frames": 46,
+    "durationMs": 2000
+  }
+]

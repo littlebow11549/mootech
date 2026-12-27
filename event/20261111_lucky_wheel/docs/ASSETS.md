@@ -175,3 +175,13 @@
 | IMG074 | [lucky_wheel_IMG074_mascot-lose-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG074_mascot-lose-2d-v5.webp) | 未中獎回復 2D 高畫質動畫（獨立候選 ?host=2d-v5） | 480×600 | `92b11281412f20b280224289c0c3368a8d6b7773d612d02442bf53052a3f554e` |
 
 Full native poses, exact source prompts, shared approved 2D, original PNG frame ZIPs, rebuild scripts, review video, QA: [source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5](../source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5). 86 source files; original runtime/formal unchanged. Candidate `?host=2d-v5`.
+
+
+### AR-066 2D v6 candidate: host feedback
+
+| ID | File | Size | Duration | SHA256 |
+|---|---|---|---|---|
+| IMG075 | [lucky_wheel_IMG075_mascot-spinning-2d-v6.webp](../assets/images/mascot/lucky_wheel_IMG075_mascot-spinning-2d-v6.webp) | 480×600 | 2000ms | 97f61677d62ae173c09964570a47b580fe5d0657bd84ddbf81b0fe732e5e1845 |
+| IMG076 | [lucky_wheel_IMG076_mascot-lose-2d-v6.webp](../assets/images/mascot/lucky_wheel_IMG076_mascot-lose-2d-v6.webp) | 480×600 | 2000ms | a98a5b899a3c06a65a058a85b73930977403a5cf070ae529d3cbb0112cd41c8f |
+
+Full native poses, 96 PNG frame records and reproduction: [source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6](../source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6). Poster/idle/celebration reuse approved v5 assets. New host sizes and floor-contact shadows are scoped to ?host=2d-v6. Historical v5 and no-query original remain unchanged.

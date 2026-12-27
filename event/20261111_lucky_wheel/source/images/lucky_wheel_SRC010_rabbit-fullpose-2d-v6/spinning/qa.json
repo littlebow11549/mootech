@@ -1,0 +1,111 @@
+{
+  "state": "spinning",
+  "native_drawings": 6,
+  "input_sheet_size": [
+    1536,
+    1024
+  ],
+  "native_pose_sizes": [
+    [
+      297,
+      492
+    ],
+    [
+      272,
+      495
+    ],
+    [
+      268,
+      494
+    ],
+    [
+      274,
+      495
+    ],
+    [
+      250,
+      493
+    ],
+    [
+      305,
+      497
+    ]
+  ],
+  "master_frames": 48,
+  "unique_master_frames": 36,
+  "frame_duration_ms": [
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42
+  ],
+  "master_duration_ms": 2000,
+  "webp_frames": 41,
+  "webp_duration_ms": 2000,
+  "runtime_size": [
+    480,
+    600
+  ],
+  "runtime_bytes": 1924828,
+  "runtime_sha256": "97f61677d62ae173c09964570a47b580fe5d0657bd84ddbf81b0fe732e5e1845",
+  "common_start_end": true,
+  "min_edge_margin": 23,
+  "scale": 1.119496855345912,
+  "alpha_foot_bands": [
+    576,
+    577
+  ],
+  "review_whole_pose_frame_substitutions": {
+    "6": 5,
+    "7": 8,
+    "12": 11,
+    "41": 40,
+    "42": 43
+  },
+  "imagegen_raw_sha256": "7f400e7582ac834a5cf616e5ba4b87538619224dc021f91727173f66191601c0",
+  "alpha_restored_from_prior_sheet": false
+}

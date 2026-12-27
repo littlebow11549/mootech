@@ -1,0 +1,49 @@
+{
+  "assets": [
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG075",
+      "category": "images",
+      "path": "assets/images/mascot/lucky_wheel_IMG075_mascot-spinning-2d-v6.webp",
+      "bytes": 1924828,
+      "sha256": "97f61677d62ae173c09964570a47b580fe5d0657bd84ddbf81b0fe732e5e1845",
+      "width": 480,
+      "height": 600,
+      "frames": 41,
+      "durationMs": 2000,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 V6 兔比無眉毛 spinning（候選）",
+      "slots": [
+        "mascot2dV6.spinning"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG076",
+      "category": "images",
+      "path": "assets/images/mascot/lucky_wheel_IMG076_mascot-lose-2d-v6.webp",
+      "bytes": 2069540,
+      "sha256": "a98a5b899a3c06a65a058a85b73930977403a5cf070ae529d3cbb0112cd41c8f",
+      "width": 480,
+      "height": 600,
+      "frames": 46,
+      "durationMs": 2000,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 V6 兔比無眉毛 lose（候選）",
+      "slots": [
+        "mascot2dV6.lose"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "event": "20261111_lucky_wheel",
+      "category": "images",
+      "path": "source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6",
+      "purpose": "AR-066 兔比無眉毛 V6 兩段重製動作母稿與96張PNG幀、提示詞、QA",
+      "files": 39
+    }
+  ]
+}

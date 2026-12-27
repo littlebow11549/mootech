@@ -1076,3 +1076,8 @@ html { touch-action: manipulation; }
 
 /* Candidate host is fully visible and clear of controls at 320/390px. */
 .host-2d-v5 .ev-host { width:52%; right:-7%; bottom:calc(100% + 72px); }
+
+
+/* The floor shadow is a separate contact ellipse, not a dark silhouette. */
+.host-2d-v6 .ev-host { width:60%; right:-11.2%; bottom:calc(100% + 72px); --host-contact-ink: 56 24 12; }
+.host-2d-v6 .ev-host::after { content:''; position:absolute; left:49%; top:95.5%; width:65%; height:8%; z-index:0; transform:translate(-50%,-50%); background:radial-gradient(ellipse, rgb(var(--host-contact-ink) / .68) 0%, rgb(var(--host-contact-ink) / .38) 32%, rgb(var(--host-contact-ink) / .12) 59%, transparent 77%); filter:blur(1px); pointer-events:none; }

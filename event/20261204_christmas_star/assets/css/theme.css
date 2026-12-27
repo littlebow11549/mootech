@@ -159,3 +159,9 @@ body[data-event-controls="christmas"] #btnShare > svg {
 
 /* Candidate host is fully visible and clear of controls at 320/390px. */
 .host-2d-v5 .cs-host { --cs-host-size: min(calc((var(--ev-wheel-size) + 18px) * .79), calc(min(100vw, 480px) * .63)); right: calc((var(--ev-wheel-size) - min(100vw, 480px)) / 2 + 8px - var(--cs-host-size) * .20); }
+
+
+/* Match the floor lighting with a soft ellipse beneath the boots. */
+.host-2d-v6 .cs-host { --cs-host-size: min(calc((var(--ev-wheel-size) + 18px) * .79), calc(min(100vw, 480px) * .63)); right: calc((var(--ev-wheel-size) - min(100vw, 480px)) / 2 + 8px - var(--cs-host-size) * .20); --host-contact-ink: 48 25 20; }
+.host-2d-v6 .cs-host::before { content:''; position:absolute; left:50%; top:91.7%; width:39%; height:6.5%; z-index:0; transform:translate(-50%,-50%); background:radial-gradient(ellipse, rgb(var(--host-contact-ink) / .70) 0%, rgb(var(--host-contact-ink) / .38) 35%, rgb(var(--host-contact-ink) / .13) 60%, transparent 78%); filter:blur(1px); pointer-events:none; }
+.host-2d-v6 .cs-host canvas, .host-2d-v6 .cs-host .ev-mascot { z-index:1; }

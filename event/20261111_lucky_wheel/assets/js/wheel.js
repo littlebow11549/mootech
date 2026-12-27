@@ -404,7 +404,7 @@
 
   var mascotWant = null;
   function showMascot(src, state) {
-    if (new URLSearchParams(location.search).get('host') === '2d-v5' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) src = cfg.mascot.poster;
+    if (['2d-v5', '2d-v6'].includes(new URLSearchParams(location.search).get('host')) && window.matchMedia('(prefers-reduced-motion: reduce)').matches) src = cfg.mascot.poster;
     clearTimeout(mascotSwapTimer);
     mascotWant = src;
     var swap = function () {
@@ -424,7 +424,7 @@
   }
 
   function setMascot(state, outcome) {
-    if (new URLSearchParams(location.search).get('host') === '2d-v5' && state === 'result' && outcome && outcome.isLose) state = 'lose';
+    if (['2d-v5', '2d-v6'].includes(new URLSearchParams(location.search).get('host')) && state === 'result' && outcome && outcome.isLose) state = 'lose';
     if (["3d","3d-v2","3d-v3"].includes(new URLSearchParams(location.search).get("host"))) window.dispatchEvent(new CustomEvent("ar066-host-state", { detail: { state: state, win: !!outcome && !outcome.isLose } }));
     clearTimeout(idleTimer);
     if (state === 'idle') {

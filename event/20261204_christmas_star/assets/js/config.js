@@ -689,3 +689,10 @@ if (typeof location !== 'undefined' && typeof URLSearchParams !== 'undefined' &&
   window.EVENT_CONFIG.mascot = window.EVENT_CONFIG.mascot2dV5;
   document.documentElement.classList.add('host-2d-v5');
 }
+
+
+window.EVENT_CONFIG.mascot2dV6 = Object.assign({}, window.EVENT_CONFIG.mascot2dV5);
+if (typeof location !== 'undefined' && typeof URLSearchParams !== 'undefined' && new URLSearchParams(location.search).get('host') === '2d-v6') {
+  window.EVENT_CONFIG.mascot = window.EVENT_CONFIG.mascot2dV6;
+  document.documentElement.classList.add('host-2d-v6');
+}

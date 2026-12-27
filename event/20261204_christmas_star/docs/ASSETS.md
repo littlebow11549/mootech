@@ -245,3 +245,8 @@
 | IMG157 | [christmas_star_IMG157_2d-v4-lose-atlas-03.webp](../assets/images/mascot/christmas_star_IMG157_2d-v4-lose-atlas-03.webp) | AR-066 Christmas 2D remaster atlas page, opt-in | 2400×3000 | `5951ab730e05c34c6da99c921e8d8033fb40313d18f6b2f5fb0b06c04435c060` |
 
 Full native poses, exact source prompts, shared approved 2D, original PNG frame ZIPs, rebuild scripts, review video, QA: [source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4](../source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4). 170 source files; original runtime/formal unchanged. Candidate `?host=2d-v5`.
+
+
+### AR-066 2D v6 candidate: host feedback
+
+No new imagery; all 12 approved-design v4 motion sources reused. New host sizes and floor-contact shadows are scoped to ?host=2d-v6. Historical v5 and no-query original remain unchanged.

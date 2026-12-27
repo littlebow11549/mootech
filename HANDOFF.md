@@ -993,3 +993,8 @@ v4 波特試玩採用 E26～28。每次載入重排 10 處，單開計 1、全�
 
 ## AR-066, high-quality 2D remaster 2026-12-27
 User rejected 3D visual quality and approved the shared 2D neutral before remaking all motions. New 2D opt-in only `?host=2d-v5`; original 2D formal default, existing 3D previews and guard untouched. No Tripo or paid service. Lucky Rabbit four distinct 2s full-pose sequences, 480×600, PNG frame records 192; breathing, anticipation, cheer, loss/recovery. Christmas girl 12 existing-state motions, 600×750 atlas frame size, 480 PNG frame records at 24fps. Each raw key pose and full lossless frame sequence archived, not all frames native drawings. Preview-only result→lose presentation mapping when isLose, no reward/draw/odds/accounting changes. Source packages: event/20261111_lucky_wheel/source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5 and event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4. User art acceptance of motion and formal promotion pending. Browser/controller QA evidence separate from physical-device tests.
+
+
+## AR-066 2D host remaster v6, 2026-12-27
+
+Opt-in ?host=2d-v6: enlarged Rabbit from 52% to 60%, natural separate floor shadows on both hosts, remove brow marks from Rabbit spinning and losing native poses. Two new versioned WebP clips and SRC010, poster/idle/celebration retained. Christmas existing 12 source clips retained. No paid generation, odds, reward/transaction, gameplay, controls layout, or original/default 2D changes; historical ?host=2d-v5 remains. User motion and v6 preview acceptance pending. [QA and work order](event/shared/hosts/docs/ar066-preview-2d-v6/README.md).

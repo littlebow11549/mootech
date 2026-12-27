@@ -1,0 +1,5 @@
+# AR-066 2D v6 - revision work order
+- Request: Rabbit slightly bigger; both hosts need natural contact shadow; remove unsightly Rabbit eyebrows on spinning and loss. Keep original default and v5 available.
+- Central: root; art (④) root exact generated poses; layout/interaction (②/③) host_layout, isolated main-candidate; QA (⑥) actual Chrome plus root review.
+- Skill check: CMS AGENTS/CLAUDE/ASSET_STANDARD, project map, event-workflow and character-motion-rabbit. Use existing full-pose motion pipeline with 6 native poses per motion and record merged WebP frame counts separately; preserve aspect, anchor, controls and runtime contracts. No new layout outside hosts; no new 3D or paid service. Use scoped CSS contact shadows, not silhouette-drop-shadow.
+- Acceptance: no brow marks on revised artwork, rabbit 15.4% broader subject box, feet/shadows visible without obstructing controls/counter at 320/390, all actual motion transitions, old v5/default gates, accurate asset manifest/hash and Pages readback. No draw transaction or physical phone.
