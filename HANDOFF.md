@@ -998,3 +998,8 @@ User rejected 3D visual quality and approved the shared 2D neutral before remaki
 ## AR-066 2D host remaster v6, 2026-12-27
 
 Opt-in ?host=2d-v6: enlarged Rabbit from 52% to 60%, natural separate floor shadows on both hosts, remove brow marks from Rabbit spinning and losing native poses. Two new versioned WebP clips and SRC010, poster/idle/celebration retained. Christmas existing 12 source clips retained. No paid generation, odds, reward/transaction, gameplay, controls layout, or original/default 2D changes; historical ?host=2d-v5 remains. User motion and v6 preview acceptance pending. [QA and work order](event/shared/hosts/docs/ar066-preview-2d-v6/README.md).
+
+
+## AR-066 V6 2D 正式版，2026-12-27
+
+使用者先認可 V6 較大且無眉毛兔比及兩款接地陰影的實機預覽，後明確要求「推到正式」及「把這兩個設計更新也推到cms」。兩活動 CMS 主線預設 V6；保留 ?host=old 原 2D、?host=2d-v5 歷史預覽與既有 3D 預覽，未更改玩法、機率、交易。原始圖／動作／提示詞／母檔已在 CMS V5/V6 提交中註冊；兩活動 DESIGN_SYSTEM 與 ASSETS 已更新。遊戲中心仍開啟 littlebow11549/mootech/cms_system/event/ 鏡像，待 CMS Pages 驗證後依 CLAUDE.md 同步整套現行 CMS 子樹。正式 QA：[ar066-formal-2d-v6](event/shared/hosts/docs/ar066-formal-2d-v6/README.md)。

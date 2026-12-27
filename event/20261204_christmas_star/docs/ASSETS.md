@@ -250,3 +250,9 @@ Full native poses, exact source prompts, shared approved 2D, original PNG frame 
 ### AR-066 2D v6 candidate: host feedback
 
 No new imagery; all 12 approved-design v4 motion sources reused. New host sizes and floor-contact shadows are scoped to ?host=2d-v6. Historical v5 and no-query original remain unchanged.
+
+
+### AR-066 V6 正式採用（2026-12-27）
+
+原先 V6 預覽於使用者核准後升為正式預設，既有歷史素材不刪除、不覆蓋。聖誕妹以核准高畫質 2D 成年韓系 Q 版造型為定案，保留栗色髮型、星髮飾、既有服裝與角色尺寸；12 段全身動作，600×750/格（IMG127 海報、IMG128–157 24fps 分頁 atlas），保留 V4 素材。角色靴子下使用獨立柔和地面接觸陰影；不變更樹、禮物、結果吊牌及控制區。
+正式與歷史入口：無 host＝V6；?host=2d-v6＝同正式；?host=2d-v5＝歷史 V5；?host=old＝原 2D。原稿 ../source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/，正式 QA 見 ../../shared/hosts/docs/ar066-formal-2d-v6/README.md。

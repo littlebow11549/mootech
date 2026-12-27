@@ -185,3 +185,9 @@ Full native poses, exact source prompts, shared approved 2D, original PNG frame 
 | IMG076 | [lucky_wheel_IMG076_mascot-lose-2d-v6.webp](../assets/images/mascot/lucky_wheel_IMG076_mascot-lose-2d-v6.webp) | 480×600 | 2000ms | a98a5b899a3c06a65a058a85b73930977403a5cf070ae529d3cbb0112cd41c8f |
 
 Full native poses, 96 PNG frame records and reproduction: [source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6](../source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6). Poster/idle/celebration reuse approved v5 assets. New host sizes and floor-contact shadows are scoped to ?host=2d-v6. Historical v5 and no-query original remain unchanged.
+
+
+### AR-066 V6 正式採用（2026-12-27）
+
+原先 V6 預覽於使用者核准後升為正式預設，既有歷史素材不刪除、不覆蓋。兔比以核准高畫質 2D 白毛、彩色墨鏡、耳機及海軍藍背心為定案；角色框寬 60%（原 V5 52%，放大約 15.38%），right:-11.2%，bottom:calc(100% + 72px)。四段待機／旋轉期待／慶祝／失落皆已保留全身；IMG075 與 IMG076 的期待及失落已去除眉毛，另三個 IMG070/071/073（海報、待機及慶祝）沿用核准 V5。兩段 48 PNG 記錄，皆為 2 秒／24 fps 目標，等同幀合併後分別 41、46 個 WebP 幀；使用獨立柔和地面接觸陰影，而非輪廓陰影。
+正式與歷史入口：無 host＝V6；?host=2d-v6＝同正式；?host=2d-v5＝歷史 V5；?host=old＝原 2D。原稿 ../source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6/，正式 QA 見 ../../shared/hosts/docs/ar066-formal-2d-v6/README.md。

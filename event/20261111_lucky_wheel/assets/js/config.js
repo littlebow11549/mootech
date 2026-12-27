@@ -237,7 +237,7 @@ window.EVENT_CONFIG.mascot2dV6 = Object.assign({}, window.EVENT_CONFIG.mascot2dV
   spinning: 'assets/images/mascot/lucky_wheel_IMG075_mascot-spinning-2d-v6.webp?v=ar066-2dv6',
   lose: 'assets/images/mascot/lucky_wheel_IMG076_mascot-lose-2d-v6.webp?v=ar066-2dv6'
 });
-if (typeof location !== 'undefined' && typeof URLSearchParams !== 'undefined' && new URLSearchParams(location.search).get('host') === '2d-v6') {
+if (typeof location !== 'undefined' && typeof URLSearchParams !== 'undefined' && [null, '', '2d-v6'].includes(new URLSearchParams(location.search).get('host'))) {
   window.EVENT_CONFIG.mascot = window.EVENT_CONFIG.mascot2dV6;
   document.documentElement.classList.add('host-2d-v6');
 }
