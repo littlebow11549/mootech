@@ -1,0 +1,86 @@
+{
+  "name": "tree",
+  "source": "generated_images/exec-2b024d90-3576-4f0e-b29e-a454f1d45c8b.png",
+  "sourcePixels": [
+    1536,
+    1024
+  ],
+  "nativePoseCount": 6,
+  "generatedDistinctIntermediatePoses": 4,
+  "commonNeutralEndpoints": true,
+  "nativeCrops": [
+    [
+      214,
+      478
+    ],
+    [
+      211,
+      477
+    ],
+    [
+      214,
+      477
+    ],
+    [
+      234,
+      478
+    ],
+    [
+      295,
+      477
+    ],
+    [
+      214,
+      478
+    ]
+  ],
+  "tileWidth": 600,
+  "tileHeight": 750,
+  "columns": 4,
+  "rows": 4,
+  "frameCount": 32,
+  "uniqueRGBA": 31,
+  "durationMs": 1333.3333333333333,
+  "frameDurationsMs": [
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41
+  ],
+  "images": [
+    "tree-atlas-01.webp",
+    "tree-atlas-02.webp"
+  ],
+  "celebrationPoseFrame": 0,
+  "method": "whole-pose DIS bidirectional optical flow, premultiplied RGBA; no detached limbs",
+  "firstLastEqual": true,
+  "losslessFrameArchive": "full-rgba-png-sequence.zip"
+}

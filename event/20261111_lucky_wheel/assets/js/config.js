@@ -215,3 +215,19 @@ window.EVENT_CONFIG = {
     }
   }
 };
+
+
+window.EVENT_CONFIG.mascot2dV5 = {
+  "poster": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp?v=ar066-2dv5",
+  "idle": [
+    "assets/images/mascot/lucky_wheel_IMG071_mascot-idle-2d-v5.webp?v=ar066-2dv5"
+  ],
+  "spinning": "assets/images/mascot/lucky_wheel_IMG072_mascot-spinning-2d-v5.webp?v=ar066-2dv5",
+  "result": "assets/images/mascot/lucky_wheel_IMG073_mascot-result-2d-v5.webp?v=ar066-2dv5",
+  "lose": "assets/images/mascot/lucky_wheel_IMG074_mascot-lose-2d-v5.webp?v=ar066-2dv5",
+  "loopMs": 2000
+};
+if (typeof location !== 'undefined' && typeof URLSearchParams !== 'undefined' && new URLSearchParams(location.search).get('host') === '2d-v5') {
+  window.EVENT_CONFIG.mascot = window.EVENT_CONFIG.mascot2dV5;
+  document.documentElement.classList.add('host-2d-v5');
+}

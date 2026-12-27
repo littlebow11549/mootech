@@ -1,0 +1,103 @@
+{
+  "assets": [
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG070",
+      "category": "images",
+      "path": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp",
+      "bytes": 66038,
+      "sha256": "1483499ebd75ac0c8929e6467b081836bf4d160df70e65dacf5eac69a8d33755",
+      "width": 480,
+      "height": 600,
+      "frames": 1,
+      "durationMs": 0,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "共同中立高畫質 2D 海報（獨立候選 ?host=2d-v5）",
+      "slots": [
+        "mascot2dV5.poster"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG071",
+      "category": "images",
+      "path": "assets/images/mascot/lucky_wheel_IMG071_mascot-idle-2d-v5.webp",
+      "bytes": 2238902,
+      "sha256": "66132d25635e7b992fc511b6247bfdb8e68fd70f214c96b0e00ed713a03cc7ab",
+      "width": 480,
+      "height": 600,
+      "frames": 48,
+      "durationMs": 2000,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "待機 2D 高畫質動畫（獨立候選 ?host=2d-v5）",
+      "slots": [
+        "mascot2dV5.idle.0"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG072",
+      "category": "images",
+      "path": "assets/images/mascot/lucky_wheel_IMG072_mascot-spinning-2d-v5.webp",
+      "bytes": 2219546,
+      "sha256": "33b40945493eeeb0246cd912a8a9f8e3c9496793aec86534589b48ae128418d8",
+      "width": 480,
+      "height": 600,
+      "frames": 45,
+      "durationMs": 2000,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "期待 2D 高畫質動畫（獨立候選 ?host=2d-v5）",
+      "slots": [
+        "mascot2dV5.spinning"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG073",
+      "category": "images",
+      "path": "assets/images/mascot/lucky_wheel_IMG073_mascot-result-2d-v5.webp",
+      "bytes": 1942058,
+      "sha256": "f7a41b16c5cc15ca509ab6edfd5bc948a83a491046ed30b7801f403fd6ac45eb",
+      "width": 480,
+      "height": 600,
+      "frames": 38,
+      "durationMs": 2000,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "中獎 2D 高畫質動畫（獨立候選 ?host=2d-v5）",
+      "slots": [
+        "mascot2dV5.result"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG074",
+      "category": "images",
+      "path": "assets/images/mascot/lucky_wheel_IMG074_mascot-lose-2d-v5.webp",
+      "bytes": 2120252,
+      "sha256": "92b11281412f20b280224289c0c3368a8d6b7773d612d02442bf53052a3f554e",
+      "width": 480,
+      "height": 600,
+      "frames": 46,
+      "durationMs": 2000,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "未中獎回復 2D 高畫質動畫（獨立候選 ?host=2d-v5）",
+      "slots": [
+        "mascot2dV5.lose"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "event": "20261111_lucky_wheel",
+      "category": "images",
+      "path": "source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5",
+      "purpose": "AR-066 兔比 2D 高畫質四動作母稿、原生姿勢/完整無損PNG序列/提示詞/QA候選可重建",
+      "files": 86
+    }
+  ]
+}

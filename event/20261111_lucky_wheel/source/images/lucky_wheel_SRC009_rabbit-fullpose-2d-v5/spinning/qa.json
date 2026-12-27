@@ -1,0 +1,107 @@
+{
+  "state": "spinning",
+  "native_drawings": 6,
+  "input_sheet_size": [
+    1536,
+    1024
+  ],
+  "native_pose_sizes": [
+    [
+      300,
+      496
+    ],
+    [
+      271,
+      497
+    ],
+    [
+      269,
+      497
+    ],
+    [
+      273,
+      499
+    ],
+    [
+      249,
+      498
+    ],
+    [
+      307,
+      501
+    ]
+  ],
+  "master_frames": 48,
+  "unique_master_frames": 40,
+  "frame_duration_ms": [
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42
+  ],
+  "master_duration_ms": 2000,
+  "webp_frames": 45,
+  "webp_duration_ms": 2000,
+  "runtime_size": [
+    480,
+    600
+  ],
+  "runtime_bytes": 2219546,
+  "runtime_sha256": "33b40945493eeeb0246cd912a8a9f8e3c9496793aec86534589b48ae128418d8",
+  "common_start_end": true,
+  "min_edge_margin": 22,
+  "scale": 1.1171548117154813,
+  "alpha_foot_bands": [
+    576,
+    578
+  ],
+  "review_whole_pose_frame_substitutions": {
+    "7": 8,
+    "42": 43
+  },
+  "source_sheet_sha256": "4ffaf47b972cdfae1eeb5fad23a804635ee66912a18d3ed64aa12f9d92878659"
+}

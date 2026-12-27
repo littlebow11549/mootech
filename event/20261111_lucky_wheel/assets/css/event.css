@@ -1072,3 +1072,7 @@ html { touch-action: manipulation; }
 .ev-modal-box.is-art-fallback { background-image:none !important; background-color:var(--ev-color-surface); border:2px solid var(--ev-color-border); border-radius:var(--ev-radius); }
 .ev-modal-box.is-art-fallback .ev-modal-title { color:var(--ev-color-text); }
 .ev-modal-box.is-art-fallback .ev-btn { background-color:var(--ev-color-primary); border-radius:var(--ev-radius-pill); }
+
+
+/* Candidate host is fully visible and clear of controls at 320/390px. */
+.host-2d-v5 .ev-host { width:52%; right:-7%; bottom:calc(100% + 72px); }

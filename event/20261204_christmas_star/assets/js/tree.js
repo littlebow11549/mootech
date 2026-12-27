@@ -352,6 +352,7 @@
   }
 
   function setMascot(state, outcome) {
+    if (new URLSearchParams(location.search).get('host') === '2d-v5' && state === 'result' && outcome && outcome.isLose) state = 'lose';
     if (["3d","3d-v2","3d-v3"].includes(new URLSearchParams(location.search).get("host"))) window.dispatchEvent(new CustomEvent("ar066-host-state", { detail: { state: state, win: !!outcome && !outcome.isLose } }));
     var generation = ++performanceGeneration;
     mascotState = state;
@@ -370,7 +371,7 @@
       var clip = cfg.mascot[state];
       if (state === 'spinning') clip = clip[anticipationIndex++ % clip.length];
       if (state === 'result') clip = clip[winIndex++ % clip.length];
-      if (state === 'result') {
+      if (state === 'result' || (new URLSearchParams(location.search).get('host') === '2d-v5' && state === 'lose')) {
         window.ChristmasActor.request(clip, 1, function () {
           if (generation === performanceGeneration) window.ChristmasActor.request(cfg.mascot.idle[0]);
         });

@@ -1,0 +1,3 @@
+# AR-066 2D remaster preview QA
+
+Local Chrome (APHASEN), deterministic mocked result, not live draw or transaction. 390 and 320 pixels, both titles: idle, spinning/anticipation, win, lose, return-to-idle pass. Wheel Fast and Skip exercised. Both no-query defaults verified unchanged. No JS errors; localhost favicon only 404. Full source art and animations retained separately. Runtime asset dimensions, alpha, SHA256, decoded frame count and WebP duration verified. Visual board shows expected Lucky result card overlays mascot as in original. No physical phone test or final approval. Preview-only host=2d-v5.

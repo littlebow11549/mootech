@@ -1,0 +1,893 @@
+{
+  "base": "5f455cc2d571b42015abed1aac9e9c7ea85336ac",
+  "cases": [
+    {
+      "event": "20261111_lucky_wheel",
+      "w": 390,
+      "h": 844,
+      "preview": true,
+      "ready": true,
+      "idleOK": true,
+      "idle": {
+        "poster": "http://127.0.0.1:18818/event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG071_mascot-idle-2d-v5.webp?v=ar066-2dv5",
+        "canvasVisible": false,
+        "host3D": false,
+        "config": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp?v=ar066-2dv5",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 96.3125,
+            "h": 96.3125,
+            "disabled": false
+          },
+          {
+            "id": "btnQuick",
+            "w": 115.34375,
+            "h": 54,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 115.328125,
+            "h": 54,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 358,
+            "h": 54
+          }
+        ],
+        "w": 390,
+        "scroll": 390
+      },
+      "spinOK": true,
+      "spin": {
+        "poster": "http://127.0.0.1:18818/event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG072_mascot-spinning-2d-v5.webp?v=ar066-2dv5",
+        "canvasVisible": false,
+        "host3D": false,
+        "config": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp?v=ar066-2dv5",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 96.3125,
+            "h": 96.3125,
+            "disabled": false
+          },
+          {
+            "id": "btnQuick",
+            "w": 115.34375,
+            "h": 54,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 115.328125,
+            "h": 54,
+            "disabled": false
+          },
+          {
+            "id": "btnShop",
+            "w": 358,
+            "h": 54
+          }
+        ],
+        "w": 390,
+        "scroll": 390
+      },
+      "winOK": true,
+      "win": {
+        "poster": "http://127.0.0.1:18818/event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG073_mascot-result-2d-v5.webp?v=ar066-2dv5",
+        "canvasVisible": false,
+        "host3D": false,
+        "config": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp?v=ar066-2dv5",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 96.3125,
+            "h": 96.3125,
+            "disabled": false
+          },
+          {
+            "id": "btnQuick",
+            "w": 115.34375,
+            "h": 54,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 115.328125,
+            "h": 54,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 358,
+            "h": 54
+          }
+        ],
+        "w": 390,
+        "scroll": 390
+      },
+      "returnAfterWin": true,
+      "fastPressed": "true",
+      "loseOK": true,
+      "lose": {
+        "poster": "http://127.0.0.1:18818/event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG074_mascot-lose-2d-v5.webp?v=ar066-2dv5",
+        "canvasVisible": false,
+        "host3D": false,
+        "config": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp?v=ar066-2dv5",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 96.3125,
+            "h": 96.3125,
+            "disabled": false
+          },
+          {
+            "id": "btnQuick",
+            "w": 115.34375,
+            "h": 54,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 115.328125,
+            "h": 54,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 358,
+            "h": 54
+          }
+        ],
+        "w": 390,
+        "scroll": 390
+      },
+      "returnAfterLose": true,
+      "final": {
+        "poster": "http://127.0.0.1:18818/event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG071_mascot-idle-2d-v5.webp?v=ar066-2dv5",
+        "canvasVisible": false,
+        "host3D": false,
+        "config": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp?v=ar066-2dv5",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 96.3125,
+            "h": 96.3125,
+            "disabled": false
+          },
+          {
+            "id": "btnQuick",
+            "w": 115.34375,
+            "h": 54,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 115.328125,
+            "h": 54,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 358,
+            "h": 54
+          }
+        ],
+        "w": 390,
+        "scroll": 390
+      }
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "w": 320,
+      "h": 640,
+      "preview": true,
+      "ready": true,
+      "idleOK": true,
+      "idle": {
+        "poster": "http://127.0.0.1:18818/event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG071_mascot-idle-2d-v5.webp?v=ar066-2dv5",
+        "canvasVisible": false,
+        "host3D": false,
+        "config": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp?v=ar066-2dv5",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 70.546875,
+            "h": 70.546875,
+            "disabled": false
+          },
+          {
+            "id": "btnQuick",
+            "w": 92,
+            "h": 54,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 92,
+            "h": 54,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 288,
+            "h": 54
+          }
+        ],
+        "w": 320,
+        "scroll": 320
+      },
+      "spinOK": true,
+      "spin": {
+        "poster": "http://127.0.0.1:18818/event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG072_mascot-spinning-2d-v5.webp?v=ar066-2dv5",
+        "canvasVisible": false,
+        "host3D": false,
+        "config": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp?v=ar066-2dv5",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 70.546875,
+            "h": 70.546875,
+            "disabled": false
+          },
+          {
+            "id": "btnQuick",
+            "w": 92,
+            "h": 54,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 92,
+            "h": 54,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 288,
+            "h": 54
+          }
+        ],
+        "w": 320,
+        "scroll": 320
+      },
+      "winOK": true,
+      "win": {
+        "poster": "http://127.0.0.1:18818/event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG073_mascot-result-2d-v5.webp?v=ar066-2dv5",
+        "canvasVisible": false,
+        "host3D": false,
+        "config": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp?v=ar066-2dv5",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 70.546875,
+            "h": 70.546875,
+            "disabled": false
+          },
+          {
+            "id": "btnQuick",
+            "w": 92,
+            "h": 54,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 92,
+            "h": 54,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 288,
+            "h": 54
+          }
+        ],
+        "w": 320,
+        "scroll": 320
+      },
+      "returnAfterWin": true,
+      "fastPressed": "false",
+      "loseOK": true,
+      "lose": {
+        "poster": "http://127.0.0.1:18818/event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG074_mascot-lose-2d-v5.webp?v=ar066-2dv5",
+        "canvasVisible": false,
+        "host3D": false,
+        "config": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp?v=ar066-2dv5",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 70.546875,
+            "h": 70.546875,
+            "disabled": false
+          },
+          {
+            "id": "btnQuick",
+            "w": 92,
+            "h": 54,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 92,
+            "h": 54,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 288,
+            "h": 54
+          }
+        ],
+        "w": 320,
+        "scroll": 320
+      },
+      "returnAfterLose": true,
+      "final": {
+        "poster": "http://127.0.0.1:18818/event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG071_mascot-idle-2d-v5.webp?v=ar066-2dv5",
+        "canvasVisible": false,
+        "host3D": false,
+        "config": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp?v=ar066-2dv5",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 70.546875,
+            "h": 70.546875,
+            "disabled": false
+          },
+          {
+            "id": "btnQuick",
+            "w": 92,
+            "h": 54,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 92,
+            "h": 54,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 288,
+            "h": 54
+          }
+        ],
+        "w": 320,
+        "scroll": 320
+      }
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "default": true,
+      "unchanged": true,
+      "actual": {
+        "poster": "http://127.0.0.1:18818/event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG017_idle-1.webp?v=vest-2042-r1",
+        "canvasVisible": false,
+        "host3D": false,
+        "config": "assets/images/mascot/lucky_wheel_IMG019_poster.webp?v=vest-2042-r1",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 70.546875,
+            "h": 70.546875,
+            "disabled": false
+          },
+          {
+            "id": "btnQuick",
+            "w": 92,
+            "h": 54,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 92,
+            "h": 54,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 288,
+            "h": 54
+          }
+        ],
+        "w": 320,
+        "scroll": 320
+      }
+    },
+    {
+      "event": "20261204_christmas_star",
+      "w": 390,
+      "h": 844,
+      "preview": true,
+      "ready": true,
+      "idleOK": true,
+      "idle": {
+        "poster": "http://127.0.0.1:18818/event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "clip": "assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp?v=ar066-2dv4",
+        "frame": "1",
+        "canvasVisible": true,
+        "host3D": false,
+        "config": "assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 358,
+            "h": 72,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 80.765625,
+            "h": 48,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 139.71875,
+            "h": 48
+          }
+        ],
+        "w": 390,
+        "scroll": 390
+      },
+      "spinOK": true,
+      "spin": {
+        "poster": "http://127.0.0.1:18818/event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "clip": "assets/images/mascot/christmas_star_IMG143_2d-v4-eyes-atlas-01.webp?v=ar066-2dv4",
+        "frame": "5",
+        "canvasVisible": true,
+        "host3D": false,
+        "config": "assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 358,
+            "h": 72,
+            "disabled": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 80.765625,
+            "h": 48,
+            "disabled": false
+          },
+          {
+            "id": "btnShop",
+            "w": 139.71875,
+            "h": 48
+          }
+        ],
+        "w": 390,
+        "scroll": 390
+      },
+      "winOK": true,
+      "win": {
+        "poster": "http://127.0.0.1:18818/event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "clip": "assets/images/mascot/christmas_star_IMG149_2d-v4-yes-atlas-01.webp?v=ar066-2dv4",
+        "frame": "4",
+        "canvasVisible": true,
+        "host3D": false,
+        "config": "assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 358,
+            "h": 72,
+            "disabled": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 80.765625,
+            "h": 48,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 139.71875,
+            "h": 48
+          }
+        ],
+        "w": 390,
+        "scroll": 390
+      },
+      "returnAfterWin": true,
+      "loseOK": true,
+      "lose": {
+        "poster": "http://127.0.0.1:18818/event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "clip": "assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4",
+        "frame": "6",
+        "canvasVisible": true,
+        "host3D": false,
+        "config": "assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 358,
+            "h": 72,
+            "disabled": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 80.765625,
+            "h": 48,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 139.71875,
+            "h": 48
+          }
+        ],
+        "w": 390,
+        "scroll": 390
+      },
+      "returnAfterLose": true,
+      "final": {
+        "poster": "http://127.0.0.1:18818/event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "clip": "assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp?v=ar066-2dv4",
+        "frame": "0",
+        "canvasVisible": true,
+        "host3D": false,
+        "config": "assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 358,
+            "h": 72,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 80.765625,
+            "h": 48,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 139.71875,
+            "h": 48
+          }
+        ],
+        "w": 390,
+        "scroll": 390
+      }
+    },
+    {
+      "event": "20261204_christmas_star",
+      "w": 320,
+      "h": 640,
+      "preview": true,
+      "ready": true,
+      "idleOK": true,
+      "idle": {
+        "poster": "http://127.0.0.1:18818/event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "clip": "assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp?v=ar066-2dv4",
+        "frame": "0",
+        "canvasVisible": true,
+        "host3D": false,
+        "config": "assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 288,
+            "h": 60,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 59.515625,
+            "h": 48,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 108.25,
+            "h": 48
+          }
+        ],
+        "w": 320,
+        "scroll": 320
+      },
+      "spinOK": true,
+      "spin": {
+        "poster": "http://127.0.0.1:18818/event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "clip": "assets/images/mascot/christmas_star_IMG143_2d-v4-eyes-atlas-01.webp?v=ar066-2dv4",
+        "frame": "5",
+        "canvasVisible": true,
+        "host3D": false,
+        "config": "assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 288,
+            "h": 60,
+            "disabled": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 59.515625,
+            "h": 48,
+            "disabled": false
+          },
+          {
+            "id": "btnShop",
+            "w": 108.25,
+            "h": 48
+          }
+        ],
+        "w": 320,
+        "scroll": 320
+      },
+      "winOK": true,
+      "win": {
+        "poster": "http://127.0.0.1:18818/event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "clip": "assets/images/mascot/christmas_star_IMG149_2d-v4-yes-atlas-01.webp?v=ar066-2dv4",
+        "frame": "4",
+        "canvasVisible": true,
+        "host3D": false,
+        "config": "assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 288,
+            "h": 60,
+            "disabled": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 59.515625,
+            "h": 48,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 108.25,
+            "h": 48
+          }
+        ],
+        "w": 320,
+        "scroll": 320
+      },
+      "returnAfterWin": true,
+      "loseOK": true,
+      "lose": {
+        "poster": "http://127.0.0.1:18818/event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "clip": "assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4",
+        "frame": "6",
+        "canvasVisible": true,
+        "host3D": false,
+        "config": "assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 288,
+            "h": 60,
+            "disabled": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 59.515625,
+            "h": 48,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 108.25,
+            "h": 48
+          }
+        ],
+        "w": 320,
+        "scroll": 320
+      },
+      "returnAfterLose": true,
+      "final": {
+        "poster": "http://127.0.0.1:18818/event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "clip": "assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp?v=ar066-2dv4",
+        "frame": "0",
+        "canvasVisible": true,
+        "host3D": false,
+        "config": "assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp?v=ar066-2dv4",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 288,
+            "h": 60,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 59.515625,
+            "h": 48,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 108.25,
+            "h": 48
+          }
+        ],
+        "w": 320,
+        "scroll": 320
+      }
+    },
+    {
+      "event": "20261204_christmas_star",
+      "default": true,
+      "unchanged": true,
+      "actual": {
+        "poster": "http://127.0.0.1:18818/event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG019_poster.webp?v=20261204-motion3-split",
+        "clip": "assets/images/mascot/christmas_star_IMG045_idle-1-atlas.webp?v=light1",
+        "frame": "1",
+        "canvasVisible": true,
+        "host3D": false,
+        "config": "assets/images/mascot/christmas_star_IMG019_poster.webp?v=20261204-motion3-split",
+        "modal": true,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 288,
+            "h": 60,
+            "disabled": false
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 59.515625,
+            "h": 48,
+            "disabled": true
+          },
+          {
+            "id": "btnShop",
+            "w": 108.25,
+            "h": 48
+          }
+        ],
+        "w": 320,
+        "scroll": 320
+      }
+    }
+  ],
+  "errors": [],
+  "failed": [
+    {
+      "url": "http://127.0.0.1:18818/favicon.ico",
+      "status": 404
+    }
+  ],
+  "console": [],
+  "served": [
+    {
+      "rel": "event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp",
+      "bytes": 66038,
+      "sha": "1483499ebd75ac0c8929e6467b081836bf4d160df70e65dacf5eac69a8d33755"
+    },
+    {
+      "rel": "event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG071_mascot-idle-2d-v5.webp",
+      "bytes": 2238902,
+      "sha": "66132d25635e7b992fc511b6247bfdb8e68fd70f214c96b0e00ed713a03cc7ab"
+    },
+    {
+      "rel": "event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG072_mascot-spinning-2d-v5.webp",
+      "bytes": 2219546,
+      "sha": "33b40945493eeeb0246cd912a8a9f8e3c9496793aec86534589b48ae128418d8"
+    },
+    {
+      "rel": "event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG073_mascot-result-2d-v5.webp",
+      "bytes": 1942058,
+      "sha": "f7a41b16c5cc15ca509ab6edfd5bc948a83a491046ed30b7801f403fd6ac45eb"
+    },
+    {
+      "rel": "event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG074_mascot-lose-2d-v5.webp",
+      "bytes": 2120252,
+      "sha": "92b11281412f20b280224289c0c3368a8d6b7773d612d02442bf53052a3f554e"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG143_2d-v4-eyes-atlas-01.webp",
+      "bytes": 945884,
+      "sha": "dad2e17ef32fb6e364d61888160c3cf9873679942c9a848ad918f7efe0d15bf1"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG144_2d-v4-eyes-atlas-02.webp",
+      "bytes": 899692,
+      "sha": "3c64ef4dbe9c87712b60d3618fa32f01df91e5cd635e3d0da4ca390c696fc48a"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG145_2d-v4-eyes-atlas-03.webp",
+      "bytes": 922028,
+      "sha": "e6f1bbe8fe6cc8abdbe0b6d28072027fd8472de47ea5560d67893e671fbc1b08"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp",
+      "bytes": 87968,
+      "sha": "78ed305713f0e8dd85c79433d5e65344c84902c35733d3d0c6c4522711005b2f"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG149_2d-v4-yes-atlas-01.webp",
+      "bytes": 976866,
+      "sha": "e4e66370bd6b1f47329ed7a1e058737a34389a376f81405a7237897ba84d4e13"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG150_2d-v4-yes-atlas-02.webp",
+      "bytes": 969944,
+      "sha": "f0b2741a6102ca05a01dd9a760de25aed07e69829bc410f86cd2c7824046774e"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp",
+      "bytes": 939490,
+      "sha": "b9dd38823bb3346e537516ca8c8f73ef3c1a683798e383b62c6144124d396788"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG129_2d-v4-idle1-atlas-02.webp",
+      "bytes": 878616,
+      "sha": "09e3fb7d74ad7a07d0ff170c0bd80085ddc7e325183e7534dbca441c6d17720c"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG130_2d-v4-idle1-atlas-03.webp",
+      "bytes": 933250,
+      "sha": "a52c35d0bc39543664b054a27a7daf39619c8861a485b4dcdf0bb0da7da1668b"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG146_2d-v4-wish-atlas-01.webp",
+      "bytes": 954676,
+      "sha": "dd01d28aee8ee3e7d9d21e7045834a45d506069586d0eb4421f1d91c63ffa699"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG147_2d-v4-wish-atlas-02.webp",
+      "bytes": 895136,
+      "sha": "a87099de25261a177ccf4e9c28df13c0593ce7160bbf496e0927dd3ef2a1f051"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG148_2d-v4-wish-atlas-03.webp",
+      "bytes": 951272,
+      "sha": "84c16a7e00da264b70a13eadfb7ae706c1e3ca683b475252a2b74079f7a163f4"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG151_2d-v4-jump-atlas-01.webp",
+      "bytes": 1071072,
+      "sha": "e1f8409dca076bdf7f599f42aa9033989a15da79a3d7f9a587548c4edbfcd274"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG152_2d-v4-jump-atlas-02.webp",
+      "bytes": 1132654,
+      "sha": "248356fed3125f5d8d82da00d0a27b301fbd736b0591d187c90149df0733b716"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp",
+      "bytes": 940736,
+      "sha": "bad0810c2dc57cf43bc3261df6173c225a8bd90fe67c4b9e9aa2197e3a70cfd9"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG156_2d-v4-lose-atlas-02.webp",
+      "bytes": 896998,
+      "sha": "57ff6ba6a78113bac65823364dbb6eea3a490e0487d666a27864b5055cabc6e8"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG157_2d-v4-lose-atlas-03.webp",
+      "bytes": 948340,
+      "sha": "5951ab730e05c34c6da99c921e8d8033fb40313d18f6b2f5fb0b06c04435c060"
+    }
+  ]
+}

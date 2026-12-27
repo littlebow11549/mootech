@@ -162,3 +162,16 @@
 
 ### AR-066 V3 candidate (quality rework, opt-in only)
 - `assets/3d/models/lucky_wheel_3D003_host-preview-v3.glb`: 6796680 bytes, SHA256 `7e87dc4d7d5cc925f9d9d838d96cecb668c6bb10825e18663b818ff97f6acae4`; Localized fur/vest mesh and welded-seam normal repair; reduced fur normal strength, independent PBR, relaxed idle shoulders. Existing 2D formal default and V1/V2 routes preserved. Existing idle and joy_big only; no acceptance claimed.
+
+
+### AR-066 high quality 2D host remaster (opt-in preview only)
+
+| ID | New file | Purpose | Dimensions | SHA256 |
+|---|---|---|---|---|
+| IMG070 | [lucky_wheel_IMG070_mascot-poster-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp) | 共同中立高畫質 2D 海報（獨立候選 ?host=2d-v5） | 480×600 | `1483499ebd75ac0c8929e6467b081836bf4d160df70e65dacf5eac69a8d33755` |
+| IMG071 | [lucky_wheel_IMG071_mascot-idle-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG071_mascot-idle-2d-v5.webp) | 待機 2D 高畫質動畫（獨立候選 ?host=2d-v5） | 480×600 | `66132d25635e7b992fc511b6247bfdb8e68fd70f214c96b0e00ed713a03cc7ab` |
+| IMG072 | [lucky_wheel_IMG072_mascot-spinning-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG072_mascot-spinning-2d-v5.webp) | 期待 2D 高畫質動畫（獨立候選 ?host=2d-v5） | 480×600 | `33b40945493eeeb0246cd912a8a9f8e3c9496793aec86534589b48ae128418d8` |
+| IMG073 | [lucky_wheel_IMG073_mascot-result-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG073_mascot-result-2d-v5.webp) | 中獎 2D 高畫質動畫（獨立候選 ?host=2d-v5） | 480×600 | `f7a41b16c5cc15ca509ab6edfd5bc948a83a491046ed30b7801f403fd6ac45eb` |
+| IMG074 | [lucky_wheel_IMG074_mascot-lose-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG074_mascot-lose-2d-v5.webp) | 未中獎回復 2D 高畫質動畫（獨立候選 ?host=2d-v5） | 480×600 | `92b11281412f20b280224289c0c3368a8d6b7773d612d02442bf53052a3f554e` |
+
+Full native poses, exact source prompts, shared approved 2D, original PNG frame ZIPs, rebuild scripts, review video, QA: [source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5](../source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5). 86 source files; original runtime/formal unchanged. Candidate `?host=2d-v5`.
