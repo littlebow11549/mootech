@@ -1,0 +1,26 @@
+{
+  "base": "Create a production-quality 2D animated sprite KEYFRAME SHEET based EXACTLY on the attached approved rabbit character. Not 3D mesh. 3 columns x 2 rows, SIX equally spaced full-body character poses, numbered conceptually only, no text or borders or extra symbols. Every cell includes full ears, feet, all paws fully inside, no crossing borders, transparent separation, same height/scale, camera straight-on, same face/fur/gradient orange-blue spectacles, black headphone mic, navy quilted vest zipper, round body and feet, studio lighting, no identity drift, no background, no shadows, genuine alpha. Each pose independently illustrated with high fidelity fur and cloth, no extra limbs. First pose neutral as source, then sequential action changes left to right top to bottom. Largest available landscape sheet. Keep enough padding at every cell edge especially ears. No text.",
+  "ref": "rabbit-approved.png",
+  "actions": {
+    "idle": [
+      "exec-61e9fa12-135e-4e27-acfb-35c262365687.png",
+      "Subtle charismatic idle loop: neutral upright smiling, anticipatory tiny head tilt and ears twitch, slight weight shift toward left, softly breathe; no hand action beyond relaxed paws. Six poses show smooth natural changes."
+    ],
+    "spinning": [
+      "exec-f5f415c3-fc4f-4b6e-a338-8b8bfa9cbb8d.png",
+      "Excited anticipation: from neutral, paws move in toward chest, lean slightly toward left watching the wheel, eyebrows and mouth show anticipation, small ear twitch, then back toward neutral. Six meaningful distinct sequential poses."
+    ],
+    "celebration": [
+      "exec-4a0a938e-889f-4c62-8199-1bc4d6e388c2.png",
+      "Celebration: neutral, compress knees slightly, raise both paws in joyful cheer, bright open-mouth delighted smile, lifting one foot or small hop, then settle back. Six sequential distinct poses, both ears fully visible in jump."
+    ],
+    "lose_draft": [
+      "exec-50af352b-6212-4de7-91d6-a6502671497f.png",
+      "Gentle disappointment: neutral, ears bend outward slightly, shoulders droop, head tilts, mouth small sympathetic frown, paws open in a modest shrug, then recover subtle reassuring smile. Six sequential expression and posture changes; no crying."
+    ],
+    "lose_final": [
+      "exec-7aea26d7-ad3e-4b1b-80e5-10d80f1b165f.png",
+      "Create a production-quality 2D animated sprite KEYFRAME SHEET based EXACTLY on attached approved rabbit. 3 columns x 2 rows, six equally spaced full-body poses, no text/grid. Generous transparent gap; all ears, feet, paws fully inside. Same scale/straight on camera, identical face/fur/gradient glasses/headset/navy vest zipper, round body. Fine white fur and cloth, transparent alpha, no shadows/no other objects. First pose original neutral; five consecutive continuous poses. ACTION: Gentle disappointment loop: neutral then head bows a little, ears droop slightly outward, shoulders relax, eyes lower behind sunglasses, a small frown then reassuring smile. Both paws remain at sides all frames; no shrug or hand raise. Continuous tiny changes; same scale and anchor."
+    ]
+  }
+}

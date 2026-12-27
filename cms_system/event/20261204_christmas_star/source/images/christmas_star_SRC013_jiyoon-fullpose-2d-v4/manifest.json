@@ -1,0 +1,1006 @@
+{
+  "files": [
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp",
+      "bytes": 87968,
+      "sha256": "78ed305713f0e8dd85c79433d5e65344c84902c35733d3d0c6c4522711005b2f"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp",
+      "bytes": 939490,
+      "sha256": "b9dd38823bb3346e537516ca8c8f73ef3c1a683798e383b62c6144124d396788"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG129_2d-v4-idle1-atlas-02.webp",
+      "bytes": 878616,
+      "sha256": "09e3fb7d74ad7a07d0ff170c0bd80085ddc7e325183e7534dbca441c6d17720c"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG130_2d-v4-idle1-atlas-03.webp",
+      "bytes": 933250,
+      "sha256": "a52c35d0bc39543664b054a27a7daf39619c8861a485b4dcdf0bb0da7da1668b"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG131_2d-v4-idle2-atlas-01.webp",
+      "bytes": 980222,
+      "sha256": "0892d07cc966ea20808b3132911a7884d23597a70be43e567e4fe3f790dcd95d"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG132_2d-v4-idle2-atlas-02.webp",
+      "bytes": 986252,
+      "sha256": "61aa6904a2255071dd5b45371cd00474b8a4c7ab59fe025d9e15ebd7a07f895b"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG133_2d-v4-idle2-atlas-03.webp",
+      "bytes": 1003856,
+      "sha256": "60589186793451b48a6c4b08839bab237688c292b437c38e3bff1e5d7dc7ffd6"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG134_2d-v4-wave-atlas-01.webp",
+      "bytes": 920214,
+      "sha256": "bc6893cd1732dd2414e30d2c0489188937b5e6db9cda3bf2e0ff1772eba0e3a3"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG135_2d-v4-wave-atlas-02.webp",
+      "bytes": 920592,
+      "sha256": "1f120b20312b8db8f91a2966fbcbd206cd6b2546388b9942618899fedf19f8ef"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG136_2d-v4-idle3-atlas-01.webp",
+      "bytes": 962024,
+      "sha256": "c98e56f8d93695760f530837ff7e9d0a265542c662abb45715e8eb36f6185d95"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG137_2d-v4-idle3-atlas-02.webp",
+      "bytes": 927192,
+      "sha256": "e8485da64887213c0cd8b12221c7e9c9079fbf60274196b3d36e6d7362d76b21"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG138_2d-v4-idle3-atlas-03.webp",
+      "bytes": 964770,
+      "sha256": "876f570924d73e76e9675b8bb4b88168a924d2631b47283cca1bd067d70e71b3"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG139_2d-v4-tree-atlas-01.webp",
+      "bytes": 920890,
+      "sha256": "47d817f9dfad98310950a6e8b6f6b0625dfb915ed873c958318d2df5b7f6e6de"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG140_2d-v4-tree-atlas-02.webp",
+      "bytes": 950650,
+      "sha256": "3efc612b736e82a59ac36ed5fd98cf14a353e158df8f46f91a92ab110a9edaa1"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG141_2d-v4-beat-atlas-01.webp",
+      "bytes": 885576,
+      "sha256": "1453ddccec2e19f45b4fa60a28db10228531915530511b45595f4fb807e443f2"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG142_2d-v4-beat-atlas-02.webp",
+      "bytes": 934566,
+      "sha256": "41fbfea4713f7142c66cf77c7c0f7eb8343b5b28f5aa8f03c3956dc13556c1f6"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG143_2d-v4-eyes-atlas-01.webp",
+      "bytes": 945884,
+      "sha256": "dad2e17ef32fb6e364d61888160c3cf9873679942c9a848ad918f7efe0d15bf1"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG144_2d-v4-eyes-atlas-02.webp",
+      "bytes": 899692,
+      "sha256": "3c64ef4dbe9c87712b60d3618fa32f01df91e5cd635e3d0da4ca390c696fc48a"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG145_2d-v4-eyes-atlas-03.webp",
+      "bytes": 922028,
+      "sha256": "e6f1bbe8fe6cc8abdbe0b6d28072027fd8472de47ea5560d67893e671fbc1b08"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG146_2d-v4-wish-atlas-01.webp",
+      "bytes": 954676,
+      "sha256": "dd01d28aee8ee3e7d9d21e7045834a45d506069586d0eb4421f1d91c63ffa699"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG147_2d-v4-wish-atlas-02.webp",
+      "bytes": 895136,
+      "sha256": "a87099de25261a177ccf4e9c28df13c0593ce7160bbf496e0927dd3ef2a1f051"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG148_2d-v4-wish-atlas-03.webp",
+      "bytes": 951272,
+      "sha256": "84c16a7e00da264b70a13eadfb7ae706c1e3ca683b475252a2b74079f7a163f4"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG149_2d-v4-yes-atlas-01.webp",
+      "bytes": 976866,
+      "sha256": "e4e66370bd6b1f47329ed7a1e058737a34389a376f81405a7237897ba84d4e13"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG150_2d-v4-yes-atlas-02.webp",
+      "bytes": 969944,
+      "sha256": "f0b2741a6102ca05a01dd9a760de25aed07e69829bc410f86cd2c7824046774e"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG151_2d-v4-jump-atlas-01.webp",
+      "bytes": 1071072,
+      "sha256": "e1f8409dca076bdf7f599f42aa9033989a15da79a3d7f9a587548c4edbfcd274"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG152_2d-v4-jump-atlas-02.webp",
+      "bytes": 1132654,
+      "sha256": "248356fed3125f5d8d82da00d0a27b301fbd736b0591d187c90149df0733b716"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG153_2d-v4-clap-atlas-01.webp",
+      "bytes": 953706,
+      "sha256": "f6b69af980078331bee81181cc0b49dd30ec47267fc2d2b5d02c566a47883e98"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG154_2d-v4-clap-atlas-02.webp",
+      "bytes": 940298,
+      "sha256": "9b0095f4d2d618f249c7c163b681fb76bdb2f544b6bf381f340246461a9ca20b"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp",
+      "bytes": 940736,
+      "sha256": "bad0810c2dc57cf43bc3261df6173c225a8bd90fe67c4b9e9aa2197e3a70cfd9"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG156_2d-v4-lose-atlas-02.webp",
+      "bytes": 896998,
+      "sha256": "57ff6ba6a78113bac65823364dbb6eea3a490e0487d666a27864b5055cabc6e8"
+    },
+    {
+      "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG157_2d-v4-lose-atlas-03.webp",
+      "bytes": 948340,
+      "sha256": "5951ab730e05c34c6da99c921e8d8033fb40313d18f6b2f5fb0b06c04435c060"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/all-12-motion-review.mp4",
+      "bytes": 1335277,
+      "sha256": "da2ae16b80760013cc2000ca422a508a289e71814db05561a6f68bac57212e68"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/all-12.jpg",
+      "bytes": 217607,
+      "sha256": "a1399ad46851a14039836286775513281be7d2f40eb3859f25e51bd8d1ad1a8e"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/approved-neutral-master.png",
+      "bytes": 1093356,
+      "sha256": "3adbe71a0632f55043ad43d25d091694446501d82fdb7f42957f5d4bf59dfb5b"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/beat/contact.jpg",
+      "bytes": 164220,
+      "sha256": "73fc92987e40bc5e4891560aba9fba272f0492bda9e6197a5ee9586a2a8c2115"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/beat/flow-all.jpg",
+      "bytes": 262797,
+      "sha256": "c2833547e7a7ae81b615c073b67bb0dc614744d69637603ecad9bf433c5aa787"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/beat/frame-bounds.json",
+      "bytes": 672,
+      "sha256": "6a64514f2c2489a62d99825ac18ddd74f3343256ee96f77a20fa7f30b31ec462"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/beat/full-rgba-png-sequence.zip",
+      "bytes": 10621305,
+      "sha256": "2478292d8d323f28047807c976c80298f45dd52da03031fcab3b696da5db666d"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/beat/imagegen-master.png",
+      "bytes": 2484658,
+      "sha256": "7aa5eb0cb917d2a1a616558a2c327b5bd5f0720dc7df137f014ef492fb295137"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/beat/keys/00.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/beat/keys/01.png",
+      "bytes": 305301,
+      "sha256": "3646896698780e1d828b2859169f6adde8200d75357a462009cd14f9e6be082b"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/beat/keys/02.png",
+      "bytes": 305368,
+      "sha256": "dbbc7b3e25d2f145a78535497253f6509eea25e23784bd773a90ec2d35191003"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/beat/keys/03.png",
+      "bytes": 305779,
+      "sha256": "d1a94ae028417ae41a69498ba2d81d8d02566c3ea693fca75c3c9447a95a34cf"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/beat/keys/04.png",
+      "bytes": 306234,
+      "sha256": "2b210b8a9725ec1a9bad23fbdb2b61afc5b5ebca07c99370b9f5a43f406482a6"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/beat/keys/05.png",
+      "bytes": 311153,
+      "sha256": "029454e2c9262a959e264e8bb88346bfb6e58f16b0dbd232093290200028c1b4"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/beat/keys/06.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/beat/metadata.json",
+      "bytes": 1177,
+      "sha256": "b70604beedc7195d568aa52e18c00098277cc5c4ec378e91a24cdfc7c6de8e99"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/beat/preview.webp",
+      "bytes": 544922,
+      "sha256": "4d881594535825f3cdce33c6a1339b73c6e717493dfd307ff68125fb6b325e8d"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/build.py",
+      "bytes": 8854,
+      "sha256": "3edbec41b8d801731af5670fce5072cc3dd8d8352846496261c85d5f5a9c2eb9"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/clap/contact.jpg",
+      "bytes": 134923,
+      "sha256": "d5048d360cd4350921e69c14ee4f1437653c1626525bc3140adda2b24de97cf3"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/clap/flow-all.jpg",
+      "bytes": 248891,
+      "sha256": "2999f7b51ad07a44262166719bc8b47ef7e4bda90da1280f5e8d411640aa1f30"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/clap/frame-bounds.json",
+      "bytes": 672,
+      "sha256": "cdb3ac6cc4be2d686008303144b3f26542a808bd11cd68fbc01e7a6300320c22"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/clap/full-rgba-png-sequence.zip",
+      "bytes": 10746027,
+      "sha256": "93a6201263dcfc912a4f19cc2bb1a1e9c0948d77256903c67e671f0bc6126d03"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/clap/imagegen-master.png",
+      "bytes": 2076070,
+      "sha256": "aee1588eedfb95d7ec4857a2c76fd0971f954c86484e3bc6e01536442e4a6ad7"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/clap/keys/00.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/clap/keys/01.png",
+      "bytes": 310529,
+      "sha256": "29a10547105aa31eafee41548b6ae7018c55b2702bf74da3ab86ce724fa72650"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/clap/keys/02.png",
+      "bytes": 309796,
+      "sha256": "950c00f5e1a53903bca297b354c11e0c0dd049e1a905d099d75ebdeda9e723d6"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/clap/keys/03.png",
+      "bytes": 308760,
+      "sha256": "eb9f6af94cd132f25aeeeff0f4ade0d2112689e4d741d1493468408f0bb9663a"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/clap/keys/04.png",
+      "bytes": 307788,
+      "sha256": "c52c1eaebc7864f5345c38625ab0c0aa41c674003aae02589806c7220f5e8cb2"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/clap/keys/05.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/clap/metadata.json",
+      "bytes": 1178,
+      "sha256": "6f3a3d31a44a4b916a0fd1a953e0a91b0dedce1395f64e0cf8651912c3cb495b"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/clap/preview.webp",
+      "bytes": 569728,
+      "sha256": "97a0a73b8d8041987e4cba74003d33b3dad70590c3f19f65974ce6c5c3b9c4c7"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/eyes/contact.jpg",
+      "bytes": 133828,
+      "sha256": "e7f40bbb07974a31dbc8e4ed7b81a215e9bba2bf5918b4b837ac78382d65ffff"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/eyes/flow-all.jpg",
+      "bytes": 365742,
+      "sha256": "3413fad5d864ecc9dae11c61ca8fc08414f41c2f096ac5a468df171e9299bd34"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/eyes/frame-bounds.json",
+      "bytes": 1008,
+      "sha256": "37787dc57f52db294fa9363f7cf410cb6285d8fe14885596f84b04333ecf87ae"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/eyes/full-rgba-png-sequence.zip",
+      "bytes": 15590348,
+      "sha256": "5b766749806c858d9082ae01bf50bde3a3359fae11dd529476cf7578926709f6"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/eyes/imagegen-master.png",
+      "bytes": 2057315,
+      "sha256": "1350a92131b31c39a801f5f9d773d8dd00dae5020ad4fa2f5c6f865d5882d2c0"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/eyes/keys/00.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/eyes/keys/01.png",
+      "bytes": 305811,
+      "sha256": "b074225b90cf6f64bae2d4e36c2b2e4e1772be0e7894d2b17500a396e855888f"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/eyes/keys/02.png",
+      "bytes": 301569,
+      "sha256": "caddf10de99747dac9e97ffe6696d443688e441225f54138c32f0611997314ea"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/eyes/keys/03.png",
+      "bytes": 304083,
+      "sha256": "199ef40e499526294eea71cfdaa92eafd96171b317510e5c93faa0edb4707c3a"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/eyes/keys/04.png",
+      "bytes": 298681,
+      "sha256": "9b78c18d3dedfae217cab593e0aaffb6e8a8a6d0cd9de36d75fd9f17108fc7e3"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/eyes/keys/05.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/eyes/metadata.json",
+      "bytes": 1317,
+      "sha256": "1a9f68d66ad69015201033b243abb43c56f4b3b14b47ec26a11b61be3da3e79c"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/eyes/preview.webp",
+      "bytes": 841604,
+      "sha256": "0e949eb0ee6c61fc14620b0798409d7068397fa5783d0d6e6dfbe0a9a130a411"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle1/contact.jpg",
+      "bytes": 134179,
+      "sha256": "a15c5346ff355d7485a7ef7f6215abb6f80c7667b629fc3d1aac64469fe0314f"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle1/flow-all.jpg",
+      "bytes": 367371,
+      "sha256": "cdfff6a3fb6638dbb2071854305a5a8f74ea12de9718511da8b7316a7a39c154"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle1/frame-bounds.json",
+      "bytes": 1008,
+      "sha256": "189e76166aec67a891dded1aa41a3132fc95cf510f0e8c4d8cc5b47230ac8f31"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle1/full-rgba-png-sequence.zip",
+      "bytes": 15629396,
+      "sha256": "116817a258b4b05dd2f13954c3ec19b66d5eba8129ebdceeef1df59064abf125"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle1/imagegen-master.png",
+      "bytes": 2078064,
+      "sha256": "3f32523ad645d6888588695893a18e20d55203cf8f79b7c941d27f0a3b576da8"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle1/keys/00.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle1/keys/01.png",
+      "bytes": 302768,
+      "sha256": "4714774b808f87883a1aa16d95c4f53bd08256d986639abf0b5c397a53e92b71"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle1/keys/02.png",
+      "bytes": 304388,
+      "sha256": "3af9f45bd052c904e1e6be58add25f7fd61bd2fca91565de11160014004479c0"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle1/keys/03.png",
+      "bytes": 300176,
+      "sha256": "273fda65170b070d71ec4b1c91465778615e210803a0e33f7e7677195689100f"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle1/keys/04.png",
+      "bytes": 301097,
+      "sha256": "d6dd22b507686bf1f916d3edf58ec07f5eec5a562fce85e8e764fafc73290b83"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle1/keys/05.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle1/metadata.json",
+      "bytes": 1321,
+      "sha256": "eff6bddc7963973ba41432bd9766cf589f2692c0e0fe56f6e2c4f77d3a146e68"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle1/preview.webp",
+      "bytes": 840708,
+      "sha256": "1e1b9b87e3d828a7875dde8a99dd0c2e5b54e3cf538d422cba3f393befde4d27"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle2/contact.jpg",
+      "bytes": 136950,
+      "sha256": "09568770de33353c9a3b3270857ead5b3ce2cfe284accfe0843c2c21503a722f"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle2/flow-all.jpg",
+      "bytes": 375997,
+      "sha256": "f75fdc97535626c11abf6e05919af15bdbaeda2f59ad749eeb3ae3957d2ce121"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle2/frame-bounds.json",
+      "bytes": 1008,
+      "sha256": "08153331970fa2efc0c306ef4040caf32ccc4b75915755436a42d5cd1a57c775"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle2/full-rgba-png-sequence.zip",
+      "bytes": 16463134,
+      "sha256": "a6c7fb3612d85517ebb9842ddfd64c226c55b8462d4d2b4bd389bdff7aab8dc5"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle2/imagegen-master.png",
+      "bytes": 2077983,
+      "sha256": "a620434104f884ae32c5ab753806b288dc917bdb3b4d8d8eda97f6d30a455e5e"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle2/keys/00.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle2/keys/01.png",
+      "bytes": 314139,
+      "sha256": "ef1e2c2fbbe432abae806506430cfe434ae3f415e4f3326139a74b0992ec0717"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle2/keys/02.png",
+      "bytes": 320292,
+      "sha256": "4aa205a8283b25f582ffb5995b1ddeb2e7425a1e7cc8496ccb5595d53aa213f5"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle2/keys/03.png",
+      "bytes": 327073,
+      "sha256": "a8ce15f72dd475affa04b3f28a3993ce86f43346bb043e5a6eb96cd0a2b275a5"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle2/keys/04.png",
+      "bytes": 321980,
+      "sha256": "fcf9ea30f81f43f9629f7e92e938b2aab832e672d290a2da861c80e4d354edad"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle2/keys/05.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle2/metadata.json",
+      "bytes": 1321,
+      "sha256": "e6d5fe7bff0f66cb2f20c0987539d4f984aaa9d7b5184fc7aa5f32229db6f41a"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle2/preview.webp",
+      "bytes": 879820,
+      "sha256": "64283f5add614429ec76242fc749f947e39cc6b0db0d60f82373d189a812d9c1"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle3/contact.jpg",
+      "bytes": 135095,
+      "sha256": "4df6f69426368c3d4870ac1112daddfe420b7454232f84987b5bfaafe03c1863"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle3/flow-all.jpg",
+      "bytes": 370985,
+      "sha256": "9852a5db0b7c936f848a7956bee4fdbda998309d102ceb9ada79f536f2610d58"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle3/frame-bounds.json",
+      "bytes": 1008,
+      "sha256": "d42d057fc9f7d3852d90c7f10bc7341226ed50143d6fb8bfe5c5a801c47b6c8e"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle3/full-rgba-png-sequence.zip",
+      "bytes": 16214967,
+      "sha256": "21fcc466a796cef50c1bc4fb4f530a78874bf59ea922b3f5ed3539d650d84309"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle3/imagegen-master.png",
+      "bytes": 2108733,
+      "sha256": "4a33141d0d56e4d9932f4646004d7f6522af68c9aa32c272b14fa8b8971f82c1"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle3/keys/00.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle3/keys/01.png",
+      "bytes": 314265,
+      "sha256": "e7ad3e64325923ad01738af250d7d4ef8232b8faed0af6844fee9eafbc05a729"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle3/keys/02.png",
+      "bytes": 315525,
+      "sha256": "5aa12f40be9d0bffc70ad9ef1a06a74aeb8b12d8c0e5904884214b4bd5f248d9"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle3/keys/03.png",
+      "bytes": 314817,
+      "sha256": "0b3967dac1bd4f84094f6acd56a92469c62f6934f786a9fcac645f088053cf82"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle3/keys/04.png",
+      "bytes": 313950,
+      "sha256": "2ea03b460c6e5d68342992880aaf33549dd3ed74457c529d90803a518f595682"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle3/keys/05.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle3/metadata.json",
+      "bytes": 1321,
+      "sha256": "eb84b2b0a812d98ab1460bfd359004831dcb7a6e259fd1fcc98f524a3239e121"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/idle3/preview.webp",
+      "bytes": 854320,
+      "sha256": "af11fb623a8e97177f978ef14d33251217fb5ce6af2bec87738390d66c896d57"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/jump/contact.jpg",
+      "bytes": 167456,
+      "sha256": "306d445db5655522013510dbbe15eb1ef33a297229e0b16709f9f3677d7a1194"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/jump/flow-all.jpg",
+      "bytes": 266190,
+      "sha256": "0a4f7dabd39df4ccd62a9b6301ea73b48b781dc7d85ed54f4647a209644a0d1e"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/jump/frame-bounds.json",
+      "bytes": 656,
+      "sha256": "2c9b1183fa2373f63bff05b350f53073ae1991e2d9d11afad4c8bf89f692c53c"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/jump/full-rgba-png-sequence.zip",
+      "bytes": 11638263,
+      "sha256": "ca31ecb928e32b9672ac43be812af5e321bed7218a49fcd75cadb1a1267b6c3e"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/jump/imagegen-master.png",
+      "bytes": 2200930,
+      "sha256": "6d0d57be6ee038cd474d436f7890337b345c3ea94310e8cb1f1619f013cef702"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/jump/keys/00.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/jump/keys/01.png",
+      "bytes": 318068,
+      "sha256": "16263b8a5b9eab9ee105ee3a71aa8de5d682705f610cff78abd4fdcdf1c61e95"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/jump/keys/02.png",
+      "bytes": 340394,
+      "sha256": "4ad50fc9576ca6a39b8e78213c319d021133c447a9699b9f74423fcb283998a3"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/jump/keys/03.png",
+      "bytes": 362384,
+      "sha256": "dd2e1126d5242a479a74898d90e9aaf1aa6b7780155e6c330720806208bfc1ce"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/jump/keys/04.png",
+      "bytes": 349899,
+      "sha256": "e03b424f66d0e78ba356c863e35b957eb9d42fe806db84bf8ade4698be3447fe"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/jump/keys/05.png",
+      "bytes": 355660,
+      "sha256": "0a0cea9274f1f39968a2ffb9bca2800f58018328c7a276579cf48363f9662df4"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/jump/keys/06.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/jump/metadata.json",
+      "bytes": 1178,
+      "sha256": "c54b05fcf7c7a61fb75983283e8a53e15612e907ba0b61aed4615784089052da"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/jump/preview.webp",
+      "bytes": 647830,
+      "sha256": "33c0b234dea9616631b9ab66e68b278158c0a833c1fe145af0a9631826117634"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/lose/contact.jpg",
+      "bytes": 133459,
+      "sha256": "cd0263c1ee1dd5534ca5138e62a48271b52cd83911c5f5917ab0bc8a656e5cf8"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/lose/flow-all.jpg",
+      "bytes": 364598,
+      "sha256": "3c2aef649b6846786c9154215a63212b5ee06dff6e16db2c41c6468ae37d7cc0"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/lose/frame-bounds.json",
+      "bytes": 1008,
+      "sha256": "5a91c0c5e942b3555843af21b8b46928e9441114d24df0209f1b1f4dbdbf2fba"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/lose/full-rgba-png-sequence.zip",
+      "bytes": 15629782,
+      "sha256": "7a6168592978f5a0960ee0421af9c6c2f136b7525b7d42143abe2ad00c185bef"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/lose/imagegen-master.png",
+      "bytes": 2072941,
+      "sha256": "63f23ed048c521a1f373756e87bdd17cfd026b3b0ea61b2340173b42c390209f"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/lose/keys/00.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/lose/keys/01.png",
+      "bytes": 302965,
+      "sha256": "bd32fd392c95f68f28b9c41d93f30bf70231fd70760f6fb0373743ff9e0b3c00"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/lose/keys/02.png",
+      "bytes": 298760,
+      "sha256": "95e336c9d49398197d49f0e38774e5175334e814b266dad19312b4c02ba0113c"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/lose/keys/03.png",
+      "bytes": 302228,
+      "sha256": "f0b8722ccd2e17d2677a999e1e1c31e2bd334323b43e15f5b83df886d730837f"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/lose/keys/04.png",
+      "bytes": 302966,
+      "sha256": "9b0c9829f710f1ba0ca7ef64bab6235990cb64a5fb8ceafa24685480762f3dc9"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/lose/keys/05.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/lose/metadata.json",
+      "bytes": 1317,
+      "sha256": "7f86353d61274fdf595e070ff47206c30f37cdd4357feaedac8158c858635e63"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/lose/preview.webp",
+      "bytes": 837194,
+      "sha256": "394157c7ff3e92923f14d74cc442406edc60b8f59659f7d57a7c0122bcabfb22"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/mascot-config.json",
+      "bytes": 7514,
+      "sha256": "8cfbf29efe7ddfaab34a0a24119635e151eb032ca72c3d2ac02d476bd6023824"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/motion-ledger.json",
+      "bytes": 9507,
+      "sha256": "cdcdeb42fd853dc7edcca7c3af9e8d470c8e1a19cd2c3841c93b9bba7f89c625"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/neutral-600x750.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/neutral-comparison.jpg",
+      "bytes": 56730,
+      "sha256": "357ce394744afdf3a18f567b1ae481bd995c30f7e0483d35668965b7a93ac243"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/qa_frames.py",
+      "bytes": 844,
+      "sha256": "8c60b22225b996168a7bda7b80926c68fca2e394db791a3af4dfda6f7274b26a"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/source-prompts.json",
+      "bytes": 6060,
+      "sha256": "6ba97de0bf85250e3ffb725755167f3b8cf48c51f3614530909eb8f6a841695b"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/tree/contact.jpg",
+      "bytes": 135044,
+      "sha256": "41b27f1a0fbb7a06c70cb69ee37b9631f9699ed8f6a60090cdad03d268e59518"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/tree/flow-all.jpg",
+      "bytes": 247735,
+      "sha256": "860eeb6c5b8b9a9c2c2a5e7fe65caa9fc172b76def2e1e1e5cbc2727ef73f609"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/tree/frame-bounds.json",
+      "bytes": 667,
+      "sha256": "b5d98dccc4855f163a77e46af5708e0c6e402d270cdb53450051e6fd5b3a6d37"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/tree/full-rgba-png-sequence.zip",
+      "bytes": 10545345,
+      "sha256": "c197bd62b94a1ac8aa165336eeac85bd536ff3109e8a034d27cbfcfa9e850f17"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/tree/imagegen-master.png",
+      "bytes": 2054938,
+      "sha256": "5cf8e60bb23f12aaa14793d9545e7166d3f56524ac16eeae1a9dff4b36599390"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/tree/keys/00.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/tree/keys/01.png",
+      "bytes": 300153,
+      "sha256": "64bd367a76ffd0a4dd181b3e1d84778a8cb0bb0ba322181ea04831e77b673ea1"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/tree/keys/02.png",
+      "bytes": 302125,
+      "sha256": "7b542319354614807131badff870f7ee3259c09e489f42faa85cd8a0afb1b336"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/tree/keys/03.png",
+      "bytes": 304867,
+      "sha256": "48bac8f6b9ebd60255576ae3004798589958b963ec0dda6f41e73d79606939b9"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/tree/keys/04.png",
+      "bytes": 313996,
+      "sha256": "4218e573c08ae4c767f5fda96181557e1e45d61cb6bd7387589799b3244fca42"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/tree/keys/05.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/tree/metadata.json",
+      "bytes": 1177,
+      "sha256": "d71aacf0dc2283c4b55e2d0a76a3207c1dc5bb2b677410270d962eeee83fd2ed"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/tree/preview.webp",
+      "bytes": 571922,
+      "sha256": "da3c76496260385861f830221733a6824b06e73a4743b1f5427c3495bfe15f59"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wave/contact.jpg",
+      "bytes": 132738,
+      "sha256": "03ebfdcca7b20b30f76d89751d41999f14661ac4b04523a33c468136de8d39a0"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wave/flow-all.jpg",
+      "bytes": 242514,
+      "sha256": "e45bf78a4e163176f775e83e711f8cb5e887e06d5c35f64348824493935c097b"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wave/frame-bounds.json",
+      "bytes": 672,
+      "sha256": "a97b33dfbf50360f773fe57bfe406bbad4cdd0e6bc2536b34345bd9f49046501"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wave/full-rgba-png-sequence.zip",
+      "bytes": 10318072,
+      "sha256": "e48c105cca4b1cc04a95d75106c5050e32b0be0a41d31e458b765a525124e3e8"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wave/imagegen-master.png",
+      "bytes": 2021190,
+      "sha256": "a4bfcba19a2af656a99eba06655441168d6548ac7cd16594061a8f6b2521dbe4"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wave/keys/00.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wave/keys/01.png",
+      "bytes": 296855,
+      "sha256": "1c78be1541088d5db665f20db81c4e7e5674593e6eacd26429e187bb7d6e4b26"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wave/keys/02.png",
+      "bytes": 291974,
+      "sha256": "fa51677bb338554909aac06c194805e4438150ffe495d67f9bd33899354dd646"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wave/keys/03.png",
+      "bytes": 296229,
+      "sha256": "94956121605a3399ebefa71918a680147efaae9c5732e582265f6378505adf2e"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wave/keys/04.png",
+      "bytes": 294340,
+      "sha256": "44f60f57d327e433379d21daa22799f26f90c2ac6a1cfdcab67370248fe07c52"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wave/keys/05.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wave/metadata.json",
+      "bytes": 1177,
+      "sha256": "1b1a39b3c8cd7094ab30a1578bcd6fae955eff8f6804fd4020560cd435096aa6"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wave/preview.webp",
+      "bytes": 555266,
+      "sha256": "ee8390b35c70b99ce09a8634a2a9358b0d87c5a1564d97b6fdf4d24e5a2f766f"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wish/contact.jpg",
+      "bytes": 133181,
+      "sha256": "beb3066db7ea64acec2d000b098ec4886f161977a463f4637ffc0b344fecf96b"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wish/flow-all.jpg",
+      "bytes": 363403,
+      "sha256": "4be32c6f6be8dd77985c97ac7e92b640b0be3e0b13d07e92a2c2ac44c4e30e19"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wish/frame-bounds.json",
+      "bytes": 1008,
+      "sha256": "b91479b288bbf642861d869c58762dde9330b0cca2ad5a477a7bda111a3bbfb1"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wish/full-rgba-png-sequence.zip",
+      "bytes": 15642308,
+      "sha256": "d72af9a7c4730dc07bcd172a3f91bb7cb0683565e56d7458c7f39164905eddba"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wish/imagegen-master.png",
+      "bytes": 2014364,
+      "sha256": "f039683269347a982680a1e1108f2d1fd92b2cf95b755ce4232e47877acb0b30"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wish/keys/00.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wish/keys/01.png",
+      "bytes": 305892,
+      "sha256": "77ed34b0d98f66e757cf4e65e0fc62a5d546a9f573da31021358a7ddb582ac77"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wish/keys/02.png",
+      "bytes": 300695,
+      "sha256": "91ba3380bbb316de5c50b7d4dcfa8119b8ab59522bad68ce09866ab14290f90c"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wish/keys/03.png",
+      "bytes": 302678,
+      "sha256": "c9146a23f4b90b78bf6408045c89c76298aa8357ca97781f2b93bae638017317"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wish/keys/04.png",
+      "bytes": 303062,
+      "sha256": "3163040aa5988e13f28a5aae6ddad5c49580a49ec4f1fbfc81c632078e141f5f"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wish/keys/05.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wish/metadata.json",
+      "bytes": 1317,
+      "sha256": "9ac9419ec7c80fe0430b303d868345af822662544d32a0ec8d84edb6a0ac7ef4"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/wish/preview.webp",
+      "bytes": 841298,
+      "sha256": "c7575de0768ab49a1e62c559ff84be1d9f4c071560e534b4efa7a6d5f5c655f8"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/yes/contact.jpg",
+      "bytes": 136910,
+      "sha256": "77c2441ec6792172c3b4f0fe1fce426fcf422e6f65ed1c02874334f98c212570"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/yes/flow-all.jpg",
+      "bytes": 251605,
+      "sha256": "58c040d02ad6e5ac9aa2f4776eb0070eb6dc5189f34df3333a891a011c52706f"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/yes/frame-bounds.json",
+      "bytes": 672,
+      "sha256": "2bfc65105801a85b9cc33f580b40ae435a2ecebfe5dc2cd278069b166b08b0c4"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/yes/full-rgba-png-sequence.zip",
+      "bytes": 10924564,
+      "sha256": "ab22c78db9ca65de30a60850336d38ff71b2de1bbf5c93f93a210b4529107f91"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/yes/imagegen-master.png",
+      "bytes": 2066957,
+      "sha256": "d34528a92e9a323566819123e6fac7e9afd06c48451716f4a64c4d2985535c4a"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/yes/keys/00.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/yes/keys/01.png",
+      "bytes": 318037,
+      "sha256": "c8fb80c79de7423864b0c7944d4adad0c6e381f4733322e0fbbcdb8ae16aed2a"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/yes/keys/02.png",
+      "bytes": 326447,
+      "sha256": "f6cb3f1f2c6d13ecf1aa1203463f0193862160afe11fe21d343f6aee20acdaa2"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/yes/keys/03.png",
+      "bytes": 316041,
+      "sha256": "08ca5c8105663808376f8e6f2b1f12b0386bb88eef5ef205496d7b94ccb0d786"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/yes/keys/04.png",
+      "bytes": 312420,
+      "sha256": "fdc8bc0b97380c53c200b87d41524a9de190a787500ac5bf00da277df4e95a1a"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/yes/keys/05.png",
+      "bytes": 341911,
+      "sha256": "0fbf2ebc74e5df718d4ec433364862a6df17ff2015ef59b95ec90179fb971c54"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/yes/metadata.json",
+      "bytes": 1175,
+      "sha256": "f4db329f285a0c57f4b74eb3573391f504832f6b4e5e524873cd1c0b39552ab7"
+    },
+    {
+      "path": "event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/yes/preview.webp",
+      "bytes": 583666,
+      "sha256": "3f07be402eaed22110c4f2baa93779734b91e2cf5f5d529651b9b2f5e201f074"
+    }
+  ],
+  "nativeSourceSheets": 12,
+  "activeClips": 12,
+  "totalFrames": 480,
+  "totalAtlasPages": 30,
+  "method": "whole-pose premultiplied RGBA DIS bidirectional optical flow; native artwork and interpolated outputs labeled separately",
+  "approval": "visual direction approved; complete animation package pending user review; formal game unchanged",
+  "constraints": "No Tripo points; source original preserved; user-provided exact neutral and approved art."
+}

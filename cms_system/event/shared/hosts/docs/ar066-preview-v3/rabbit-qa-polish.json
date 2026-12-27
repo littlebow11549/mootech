@@ -1,0 +1,172 @@
+{
+  "cases": [
+    {
+      "event": "20261111_lucky_wheel",
+      "label": "polish",
+      "ok": true,
+      "phase": "active",
+      "idle": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "222",
+        "active": true,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      },
+      "viewport": {
+        "w": 390,
+        "scrollWidth": 390,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 96.3125,
+            "h": 96.3125,
+            "visible": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 115.328125,
+            "h": 54,
+            "visible": true
+          },
+          {
+            "id": "btnShop",
+            "w": 358,
+            "h": 54,
+            "visible": true
+          }
+        ]
+      },
+      "joy": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "222",
+        "active": true,
+        "motion": "joy_big",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "label": "polish-320",
+      "ok": true,
+      "phase": "active",
+      "idle": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "182",
+        "active": true,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      },
+      "viewport": {
+        "w": 320,
+        "scrollWidth": 320,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 70.546875,
+            "h": 70.546875,
+            "visible": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 92,
+            "h": 54,
+            "visible": true
+          },
+          {
+            "id": "btnShop",
+            "w": 288,
+            "h": 54,
+            "visible": true
+          }
+        ]
+      },
+      "joy": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "182",
+        "active": true,
+        "motion": "joy_big",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "label": "default",
+      "normal": {
+        "canvas": false,
+        "hasPreview": false
+      }
+    }
+  ],
+  "errors": [],
+  "failed": [
+    {
+      "url": "http://127.0.0.1:18782/favicon.ico",
+      "status": 404
+    }
+  ],
+  "console": [],
+  "rawServed": [
+    {
+      "variant": "polish",
+      "type": "js"
+    },
+    {
+      "variant": "polish",
+      "file": "C:\\Users\\user\\AppData\\Local\\Temp\\ar066-rabbit-v3\\rabbit-v3-polish.glb",
+      "sha": "7e87dc4d7d5cc925f9d9d838d96cecb668c6bb10825e18663b818ff97f6acae4"
+    },
+    {
+      "variant": "polish-320",
+      "type": "js"
+    },
+    {
+      "variant": "polish-320",
+      "file": "C:\\Users\\user\\AppData\\Local\\Temp\\ar066-rabbit-v3\\rabbit-v3-polish.glb",
+      "sha": "7e87dc4d7d5cc925f9d9d838d96cecb668c6bb10825e18663b818ff97f6acae4"
+    }
+  ]
+}

@@ -979,3 +979,27 @@ v4 波特試玩採用 E26～28。每次載入重排 10 處，單開計 1、全�
 - Host slots preserve existing CSS container and poster alpha anchor, programmatic rendering only. No game rules, records, outcome selection, audio, existing source or Guard changes. Verify actual scene via Chrome, no real draws; production 3D replacement waits verified complete models and approval.
 
 - Local isolated 390x844 Chrome: both actual two-clip assets loaded, idle/positive mock result joy_big, 2D fallback on spinning/loss, default no 3D canvas; no JS exceptions, no real draws. Rabbit optimized 3,328,216 bytes (197 nonimage views identical); Christmas 1,693,268 bytes unchanged. Proof: event/shared/hosts/docs/ar066-preview-v1/README.md. Physical device and full clip pack remain pending.
+
+
+## AR-066 V2 visual-quality opt-in preview (2026-12-27)
+- User review of first opt-in: visual quality insufficient. Preserved V1 and default; V2 uses archive review PMREM studio panels, ACES exposure, cool/warm fill and rim, ortho camera, transparent 3D contact shadow and larger safe game framing. Existing two motion clip source, no new Tripo. 2K source texture derivatives only; original 4K raw remains intact.
+- Skill lookup reused AR066 prior character review/AR074, event-workflow and character-motion-rabbit. No Guard/other games changes. Existing 2D fallback for spinning/loss/loading or error. No full-model pack; do not claim fixed topology or accepted art.
+
+
+## AR-066 V3 quality rework (2026-12-27)
+- User rejected V2 and requested one further quality attempt. The two source models were manually repaired and rendered, not regenerated. No Tripo credits. V3 is opt-in `?host=3d-v3`; formal 2D, guard, V1 and V2 untouched. Compare to original 2D and V2 before approving. Only existing idle / joy_big in candidate, spinning and loss use original fallback.
+- Skills: existing character review/AR-066 and character-motion-rabbit; AR066 source model repair, runtime event-workflow and per-character PBR QA. See event/shared/hosts/docs/ar066-preview-v3/README.md for exact evidence and limitations.
+
+
+## AR-066, high-quality 2D remaster 2026-12-27
+User rejected 3D visual quality and approved the shared 2D neutral before remaking all motions. New 2D opt-in only `?host=2d-v5`; original 2D formal default, existing 3D previews and guard untouched. No Tripo or paid service. Lucky Rabbit four distinct 2s full-pose sequences, 480×600, PNG frame records 192; breathing, anticipation, cheer, loss/recovery. Christmas girl 12 existing-state motions, 600×750 atlas frame size, 480 PNG frame records at 24fps. Each raw key pose and full lossless frame sequence archived, not all frames native drawings. Preview-only result→lose presentation mapping when isLose, no reward/draw/odds/accounting changes. Source packages: event/20261111_lucky_wheel/source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5 and event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4. User art acceptance of motion and formal promotion pending. Browser/controller QA evidence separate from physical-device tests.
+
+
+## AR-066 2D host remaster v6, 2026-12-27
+
+Opt-in ?host=2d-v6: enlarged Rabbit from 52% to 60%, natural separate floor shadows on both hosts, remove brow marks from Rabbit spinning and losing native poses. Two new versioned WebP clips and SRC010, poster/idle/celebration retained. Christmas existing 12 source clips retained. No paid generation, odds, reward/transaction, gameplay, controls layout, or original/default 2D changes; historical ?host=2d-v5 remains. User motion and v6 preview acceptance pending. [QA and work order](event/shared/hosts/docs/ar066-preview-2d-v6/README.md).
+
+
+## AR-066 V6 2D 正式版，2026-12-27
+
+使用者先認可 V6 較大且無眉毛兔比及兩款接地陰影的實機預覽，後明確要求「推到正式」及「把這兩個設計更新也推到cms」。兩活動 CMS 主線預設 V6；保留 ?host=old 原 2D、?host=2d-v5 歷史預覽與既有 3D 預覽，未更改玩法、機率、交易。原始圖／動作／提示詞／母檔已在 CMS V5/V6 提交中註冊；兩活動 DESIGN_SYSTEM 與 ASSETS 已更新。遊戲中心仍開啟 littlebow11549/mootech/cms_system/event/ 鏡像，待 CMS Pages 驗證後依 CLAUDE.md 同步整套現行 CMS 子樹。正式 QA：[ar066-formal-2d-v6](event/shared/hosts/docs/ar066-formal-2d-v6/README.md)。

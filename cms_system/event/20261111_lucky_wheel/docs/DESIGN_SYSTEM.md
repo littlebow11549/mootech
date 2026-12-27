@@ -71,3 +71,12 @@ CMS 公開 en/ko/th、內部 zh；遊戲中心版另有 ja 文案（`shared/stri
 
 ### AR-066 opt-in host representative preview
 - `assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb`: SHA-256 `4fc20efe220e7898ac5e226a3cf39dbebc23acfbc25bdb7551c522a0f4ff0331`, 3328216 bytes, 1024px texture-only reduction of candidate (original 18386356 bytes, SHA-256 `7d368bea6be03f1fb4d68c481b298a5b28965b3f7bd527775f285c20f92d4147`; non-image data byte-identical); idle and joy_big only. 2D fallback retained. Original source: art/ar066-rabbit-christmas@d716c7869acfcd4a6b4f0767bb793413212e1755. Not a complete animation package.
+
+
+## 2026-12-27｜兔比 V6 全動作正式定案（AR-066）
+
+兔比以核准高畫質 2D 白毛、彩色墨鏡、耳機及海軍藍背心為定案；角色框寬 60%（原 V5 52%，放大約 15.38%），right:-11.2%，bottom:calc(100% + 72px)。四段待機／旋轉期待／慶祝／失落皆已保留全身；IMG075 與 IMG076 的期待及失落已去除眉毛，另三個 IMG070/071/073（海報、待機及慶祝）沿用核准 V5。兩段 48 PNG 記錄，皆為 2 秒／24 fps 目標，等同幀合併後分別 41、46 個 WebP 幀；使用獨立柔和地面接觸陰影，而非輪廓陰影。
+
+- 使用者已核准推到正式。無 host 查詢參數為 V6；?host=2d-v6 同正式，?host=2d-v5 保留歷史預覽；?host=old 明確回到升級前原 2D，原有 3D 參數保留，不改抽獎、機率、扣次或獎勵。正式 CSS 沿用已核准的 V6 佈局；若修復需重新發布，不覆蓋舊素材。
+- 原稿與製程：[版本素材](../source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6/)；[V6 驗收、全動作與源資料](../../shared/hosts/docs/ar066-preview-2d-v6/README.md)；[正式驗收](../../shared/hosts/docs/ar066-formal-2d-v6/README.md)。
+- 320／390px Chrome 測試為隔離 mock，未進行真實支付、抽獎交易或實體手機驗證；正式發布狀態及 Git 提交另見根 HANDOFF。

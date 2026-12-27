@@ -1,0 +1,10 @@
+{
+  "poster": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp?v=ar066-2dv5",
+  "idle": [
+    "assets/images/mascot/lucky_wheel_IMG071_mascot-idle-2d-v5.webp?v=ar066-2dv5"
+  ],
+  "spinning": "assets/images/mascot/lucky_wheel_IMG072_mascot-spinning-2d-v5.webp?v=ar066-2dv5",
+  "result": "assets/images/mascot/lucky_wheel_IMG073_mascot-result-2d-v5.webp?v=ar066-2dv5",
+  "lose": "assets/images/mascot/lucky_wheel_IMG074_mascot-lose-2d-v5.webp?v=ar066-2dv5",
+  "loopMs": 2000
+}

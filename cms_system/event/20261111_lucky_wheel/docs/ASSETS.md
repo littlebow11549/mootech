@@ -154,3 +154,40 @@
 | `sounds.click` | `../20261111_survival_spin/assets/sounds/survival_spin_SFX001_click.mp3` |
 | `sounds.rewardLose` | `../20261111_survival_spin/assets/sounds/survival_spin_SFX003_reward-lose.mp3` |
 | `assetSpecs.share` | `../shared/assets/images/shared_IMG002_icon-share.webp` |
+
+
+### AR-066 V2 quality preview
+- `assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb`: 6796560 bytes, SHA256 `06d815cb3627b0e3131bb73968d7eca41ff2d2afeaad1f8b060d42adaa686696`; 2048px textures, non-image buffer data unchanged vs archived source. V1 retained. Preview only, two clips.
+
+
+### AR-066 V3 candidate (quality rework, opt-in only)
+- `assets/3d/models/lucky_wheel_3D003_host-preview-v3.glb`: 6796680 bytes, SHA256 `7e87dc4d7d5cc925f9d9d838d96cecb668c6bb10825e18663b818ff97f6acae4`; Localized fur/vest mesh and welded-seam normal repair; reduced fur normal strength, independent PBR, relaxed idle shoulders. Existing 2D formal default and V1/V2 routes preserved. Existing idle and joy_big only; no acceptance claimed.
+
+
+### AR-066 high quality 2D host remaster (opt-in preview only)
+
+| ID | New file | Purpose | Dimensions | SHA256 |
+|---|---|---|---|---|
+| IMG070 | [lucky_wheel_IMG070_mascot-poster-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp) | 共同中立高畫質 2D 海報（獨立候選 ?host=2d-v5） | 480×600 | `1483499ebd75ac0c8929e6467b081836bf4d160df70e65dacf5eac69a8d33755` |
+| IMG071 | [lucky_wheel_IMG071_mascot-idle-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG071_mascot-idle-2d-v5.webp) | 待機 2D 高畫質動畫（獨立候選 ?host=2d-v5） | 480×600 | `66132d25635e7b992fc511b6247bfdb8e68fd70f214c96b0e00ed713a03cc7ab` |
+| IMG072 | [lucky_wheel_IMG072_mascot-spinning-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG072_mascot-spinning-2d-v5.webp) | 期待 2D 高畫質動畫（獨立候選 ?host=2d-v5） | 480×600 | `33b40945493eeeb0246cd912a8a9f8e3c9496793aec86534589b48ae128418d8` |
+| IMG073 | [lucky_wheel_IMG073_mascot-result-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG073_mascot-result-2d-v5.webp) | 中獎 2D 高畫質動畫（獨立候選 ?host=2d-v5） | 480×600 | `f7a41b16c5cc15ca509ab6edfd5bc948a83a491046ed30b7801f403fd6ac45eb` |
+| IMG074 | [lucky_wheel_IMG074_mascot-lose-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG074_mascot-lose-2d-v5.webp) | 未中獎回復 2D 高畫質動畫（獨立候選 ?host=2d-v5） | 480×600 | `92b11281412f20b280224289c0c3368a8d6b7773d612d02442bf53052a3f554e` |
+
+Full native poses, exact source prompts, shared approved 2D, original PNG frame ZIPs, rebuild scripts, review video, QA: [source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5](../source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5). 86 source files; original runtime/formal unchanged. Candidate `?host=2d-v5`.
+
+
+### AR-066 2D v6 candidate: host feedback
+
+| ID | File | Size | Duration | SHA256 |
+|---|---|---|---|---|
+| IMG075 | [lucky_wheel_IMG075_mascot-spinning-2d-v6.webp](../assets/images/mascot/lucky_wheel_IMG075_mascot-spinning-2d-v6.webp) | 480×600 | 2000ms | 97f61677d62ae173c09964570a47b580fe5d0657bd84ddbf81b0fe732e5e1845 |
+| IMG076 | [lucky_wheel_IMG076_mascot-lose-2d-v6.webp](../assets/images/mascot/lucky_wheel_IMG076_mascot-lose-2d-v6.webp) | 480×600 | 2000ms | a98a5b899a3c06a65a058a85b73930977403a5cf070ae529d3cbb0112cd41c8f |
+
+Full native poses, 96 PNG frame records and reproduction: [source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6](../source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6). Poster/idle/celebration reuse approved v5 assets. New host sizes and floor-contact shadows are scoped to ?host=2d-v6. Historical v5 and no-query original remain unchanged.
+
+
+### AR-066 V6 正式採用（2026-12-27）
+
+原先 V6 預覽於使用者核准後升為正式預設，既有歷史素材不刪除、不覆蓋。兔比以核准高畫質 2D 白毛、彩色墨鏡、耳機及海軍藍背心為定案；角色框寬 60%（原 V5 52%，放大約 15.38%），right:-11.2%，bottom:calc(100% + 72px)。四段待機／旋轉期待／慶祝／失落皆已保留全身；IMG075 與 IMG076 的期待及失落已去除眉毛，另三個 IMG070/071/073（海報、待機及慶祝）沿用核准 V5。兩段 48 PNG 記錄，皆為 2 秒／24 fps 目標，等同幀合併後分別 41、46 個 WebP 幀；使用獨立柔和地面接觸陰影，而非輪廓陰影。
+正式與歷史入口：無 host＝V6；?host=2d-v6＝同正式；?host=2d-v5＝歷史 V5；?host=old＝原 2D。原稿 ../source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6/，正式 QA 見 ../../shared/hosts/docs/ar066-formal-2d-v6/README.md。

@@ -1,0 +1,86 @@
+{
+  "name": "jump",
+  "source": "generated_images/exec-502afcdc-4542-45dd-80bb-7dff60d44bb7.png",
+  "sourcePixels": [
+    1536,
+    1024
+  ],
+  "nativePoseCount": 6,
+  "generatedDistinctIntermediatePoses": 5,
+  "commonNeutralEndpoints": true,
+  "nativeCrops": [
+    [
+      204,
+      467
+    ],
+    [
+      218,
+      449
+    ],
+    [
+      265,
+      449
+    ],
+    [
+      300,
+      477
+    ],
+    [
+      324,
+      426
+    ],
+    [
+      299,
+      465
+    ]
+  ],
+  "tileWidth": 600,
+  "tileHeight": 750,
+  "columns": 4,
+  "rows": 4,
+  "frameCount": 32,
+  "uniqueRGBA": 31,
+  "durationMs": 1333.3333333333333,
+  "frameDurationsMs": [
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41
+  ],
+  "images": [
+    "jump-atlas-01.webp",
+    "jump-atlas-02.webp"
+  ],
+  "celebrationPoseFrame": 19,
+  "method": "whole-pose DIS bidirectional optical flow, premultiplied RGBA; no detached limbs",
+  "firstLastEqual": true,
+  "losslessFrameArchive": "full-rgba-png-sequence.zip"
+}

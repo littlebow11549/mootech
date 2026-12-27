@@ -82,3 +82,12 @@
 
 ### AR-066 opt-in host representative preview
 - `assets/3d/models/christmas_star_3D001_host-preview-v1.glb`: SHA-256 `11b08cfefb0137f10ddc549bd6d5d59db7df24911004110073ae273767814b41`, 1693268 bytes, verified original candidate artifact; idle and joy_big only. 2D fallback retained. Original source: art/ar066-rabbit-christmas@d716c7869acfcd4a6b4f0767bb793413212e1755. Not a complete animation package.
+
+
+## 2026-12-27｜聖誕妹 V6 全動作正式定案（AR-066）
+
+聖誕妹以核准高畫質 2D 成年韓系 Q 版造型為定案，保留栗色髮型、星髮飾、既有服裝與角色尺寸；12 段全身動作，600×750/格（IMG127 海報、IMG128–157 24fps 分頁 atlas），保留 V4 素材。角色靴子下使用獨立柔和地面接觸陰影；不變更樹、禮物、結果吊牌及控制區。
+
+- 使用者已核准推到正式。無 host 查詢參數為 V6；?host=2d-v6 同正式，?host=2d-v5 保留歷史預覽；?host=old 明確回到升級前原 2D，原有 3D 參數保留，不改抽獎、機率、扣次或獎勵。正式 CSS 沿用已核准的 V6 佈局；若修復需重新發布，不覆蓋舊素材。
+- 原稿與製程：[版本素材](../source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4/)；[V6 驗收、全動作與源資料](../../shared/hosts/docs/ar066-preview-2d-v6/README.md)；[正式驗收](../../shared/hosts/docs/ar066-formal-2d-v6/README.md)。
+- 320／390px Chrome 測試為隔離 mock，未進行真實支付、抽獎交易或實體手機驗證；正式發布狀態及 Git 提交另見根 HANDOFF。

@@ -1,0 +1,362 @@
+[
+  {
+    "path": "event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp",
+    "dimensions": [
+      480,
+      600
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "1483499ebd75ac0c8929e6467b081836bf4d160df70e65dacf5eac69a8d33755"
+  },
+  {
+    "path": "event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG071_mascot-idle-2d-v5.webp",
+    "dimensions": [
+      480,
+      600
+    ],
+    "frames": 48,
+    "durationMs": 2000,
+    "sha256": "66132d25635e7b992fc511b6247bfdb8e68fd70f214c96b0e00ed713a03cc7ab"
+  },
+  {
+    "path": "event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG072_mascot-spinning-2d-v5.webp",
+    "dimensions": [
+      480,
+      600
+    ],
+    "frames": 45,
+    "durationMs": 2000,
+    "sha256": "33b40945493eeeb0246cd912a8a9f8e3c9496793aec86534589b48ae128418d8"
+  },
+  {
+    "path": "event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG073_mascot-result-2d-v5.webp",
+    "dimensions": [
+      480,
+      600
+    ],
+    "frames": 38,
+    "durationMs": 2000,
+    "sha256": "f7a41b16c5cc15ca509ab6edfd5bc948a83a491046ed30b7801f403fd6ac45eb"
+  },
+  {
+    "path": "event/20261111_lucky_wheel/assets/images/mascot/lucky_wheel_IMG074_mascot-lose-2d-v5.webp",
+    "dimensions": [
+      480,
+      600
+    ],
+    "frames": 46,
+    "durationMs": 2000,
+    "sha256": "92b11281412f20b280224289c0c3368a8d6b7773d612d02442bf53052a3f554e"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp",
+    "dimensions": [
+      600,
+      750
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "78ed305713f0e8dd85c79433d5e65344c84902c35733d3d0c6c4522711005b2f"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "b9dd38823bb3346e537516ca8c8f73ef3c1a683798e383b62c6144124d396788"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG129_2d-v4-idle1-atlas-02.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "09e3fb7d74ad7a07d0ff170c0bd80085ddc7e325183e7534dbca441c6d17720c"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG130_2d-v4-idle1-atlas-03.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "a52c35d0bc39543664b054a27a7daf39619c8861a485b4dcdf0bb0da7da1668b"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG131_2d-v4-idle2-atlas-01.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "0892d07cc966ea20808b3132911a7884d23597a70be43e567e4fe3f790dcd95d"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG132_2d-v4-idle2-atlas-02.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "61aa6904a2255071dd5b45371cd00474b8a4c7ab59fe025d9e15ebd7a07f895b"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG133_2d-v4-idle2-atlas-03.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "60589186793451b48a6c4b08839bab237688c292b437c38e3bff1e5d7dc7ffd6"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG134_2d-v4-wave-atlas-01.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "bc6893cd1732dd2414e30d2c0489188937b5e6db9cda3bf2e0ff1772eba0e3a3"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG135_2d-v4-wave-atlas-02.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "1f120b20312b8db8f91a2966fbcbd206cd6b2546388b9942618899fedf19f8ef"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG136_2d-v4-idle3-atlas-01.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "c98e56f8d93695760f530837ff7e9d0a265542c662abb45715e8eb36f6185d95"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG137_2d-v4-idle3-atlas-02.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "e8485da64887213c0cd8b12221c7e9c9079fbf60274196b3d36e6d7362d76b21"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG138_2d-v4-idle3-atlas-03.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "876f570924d73e76e9675b8bb4b88168a924d2631b47283cca1bd067d70e71b3"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG139_2d-v4-tree-atlas-01.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "47d817f9dfad98310950a6e8b6f6b0625dfb915ed873c958318d2df5b7f6e6de"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG140_2d-v4-tree-atlas-02.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "3efc612b736e82a59ac36ed5fd98cf14a353e158df8f46f91a92ab110a9edaa1"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG141_2d-v4-beat-atlas-01.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "1453ddccec2e19f45b4fa60a28db10228531915530511b45595f4fb807e443f2"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG142_2d-v4-beat-atlas-02.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "41fbfea4713f7142c66cf77c7c0f7eb8343b5b28f5aa8f03c3956dc13556c1f6"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG143_2d-v4-eyes-atlas-01.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "dad2e17ef32fb6e364d61888160c3cf9873679942c9a848ad918f7efe0d15bf1"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG144_2d-v4-eyes-atlas-02.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "3c64ef4dbe9c87712b60d3618fa32f01df91e5cd635e3d0da4ca390c696fc48a"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG145_2d-v4-eyes-atlas-03.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "e6f1bbe8fe6cc8abdbe0b6d28072027fd8472de47ea5560d67893e671fbc1b08"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG146_2d-v4-wish-atlas-01.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "dd01d28aee8ee3e7d9d21e7045834a45d506069586d0eb4421f1d91c63ffa699"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG147_2d-v4-wish-atlas-02.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "a87099de25261a177ccf4e9c28df13c0593ce7160bbf496e0927dd3ef2a1f051"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG148_2d-v4-wish-atlas-03.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "84c16a7e00da264b70a13eadfb7ae706c1e3ca683b475252a2b74079f7a163f4"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG149_2d-v4-yes-atlas-01.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "e4e66370bd6b1f47329ed7a1e058737a34389a376f81405a7237897ba84d4e13"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG150_2d-v4-yes-atlas-02.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "f0b2741a6102ca05a01dd9a760de25aed07e69829bc410f86cd2c7824046774e"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG151_2d-v4-jump-atlas-01.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "e1f8409dca076bdf7f599f42aa9033989a15da79a3d7f9a587548c4edbfcd274"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG152_2d-v4-jump-atlas-02.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "248356fed3125f5d8d82da00d0a27b301fbd736b0591d187c90149df0733b716"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG153_2d-v4-clap-atlas-01.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "f6b69af980078331bee81181cc0b49dd30ec47267fc2d2b5d02c566a47883e98"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG154_2d-v4-clap-atlas-02.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "9b0095f4d2d618f249c7c163b681fb76bdb2f544b6bf381f340246461a9ca20b"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "bad0810c2dc57cf43bc3261df6173c225a8bd90fe67c4b9e9aa2197e3a70cfd9"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG156_2d-v4-lose-atlas-02.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "57ff6ba6a78113bac65823364dbb6eea3a490e0487d666a27864b5055cabc6e8"
+  },
+  {
+    "path": "event/20261204_christmas_star/assets/images/mascot/christmas_star_IMG157_2d-v4-lose-atlas-03.webp",
+    "dimensions": [
+      2400,
+      3000
+    ],
+    "frames": 1,
+    "durationMs": 0,
+    "sha256": "5951ab730e05c34c6da99c921e8d8033fb40313d18f6b2f5fb0b06c04435c060"
+  }
+]
