@@ -1,3 +1,12 @@
+## 2026-12-27｜v4 活動卡片使用各活動主視覺
+
+- 工單：EV-COVER-01；總監指定②版面與工程／活動卡片圖片對應分支，Codex 代辦；⑥品質驗收由同對話完成製作後獨立重驗。
+- 需求：使用者「每張圖要用該活動的視覺活動圖」。沿用 EVENTS 已登錄的八款 event 分享／封面圖，移除六款舊兔比 art 覆寫；首頁與活動總覽共用 eventCard。僅更新兩個入口的 JS 快取鍵，不改活動流程與狀態資料。
+- 技能前查：已讀共用技能庫 README／cms_system 查表，採用 evidence-method §1–2，核對每張卡的活動來源、實際尺寸和裁切；本案為既有圖片引用修正，沒有新增美術。三 skin（琥珀／紫晶／藍寶）在 390／1600 寬驗證八張圖載入、來源與無橫向溢出；分享圖區使用 40:21 避免裁掉內嵌字標。
+- 自檢／總監審核／QA：JS 語法、git diff --check；八張來源皆為各活動自己的 event 資產；六份桌機／手機截圖。首頁另含簽到卡，圖片對應只核對 [data-events] 內八款活動。
+- 素材檢查：tools/assets.py check 已執行；稀疏 checkout 未取全站素材，因其他目錄缺檔而未通過，未修改任何圖片或 manifest。不宣稱全庫素材驗證通過。未測實體手機。
+- 發布：待此提交推送與 Pages 部署確認；備份待同步。
+
 > v7 後續接手先讀 [docs/modules/v7-redesign/TAKEOVER.md](docs/modules/v7-redesign/TAKEOVER.md)。
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
