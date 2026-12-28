@@ -602,11 +602,12 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .promo-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(0deg, color-mix(in srgb, var(--bg-1) 70%, transparent), transparent 40%), linear-gradient(90deg, color-mix(in srgb, var(--bg-1) 90%, transparent) 0%, color-mix(in srgb, var(--bg-1) 62%, transparent) 42%, transparent 74%); }
 .promo-card-art { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; transition: transform 300ms cubic-bezier(.23,1,.32,1); }
 .promo-card > :not(img) { max-width: 64%; }
+.promo-card > .promo-card-s { max-width: 54%; }
 /* The Christmas art has Tubi in the middle of the frame; show its left side so he sits right of the copy. */
 .promo-card-art-left { object-position: 18% 100%; }
 .promo-card-t { margin: 2px 0 0; font-size: var(--fs-h3); font-weight: 900; line-height: 1.2; text-wrap: balance; text-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 60%, transparent); }
 :lang(ko) .promo-card-t { word-break: keep-all; }
-:lang(th) .promo-card-t { overflow-wrap: anywhere; }
+:lang(th) .promo-card-t { word-break: keep-all; text-wrap: wrap; }
 .promo-card-s { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--text-mid); text-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 60%, transparent); }
 .promo-card > .promo-card-cta { max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: auto; padding-top: 10px; }
 .promo-card > .jp-amt { max-width: none; white-space: nowrap; }
