@@ -2,9 +2,9 @@
 (() => {
   const base = "assets/sounds/cms_system_";
   const files = {
-    on: "SFX052_psw-power-on", off: "SFX053_psw-power-off", loading: "SFX055_psw-loading-loop", open: "SFX042_psw-dialog-open", failed: "SFX054_psw-connect-failed"
+    on: "SFX052_psw-power-on", off: "SFX053_psw-power-off", open: "SFX042_psw-dialog-open", failed: "SFX054_psw-connect-failed"
   };
-  const gain = { on: .9, off: .9, loading: .3, open: .85, failed: .9 };
+  const gain = { on: .9, off: .9, open: .85, failed: .9 };
   let ctx = null, master = null; const buffers = {};
   // Downloaded up front: the first gesture is the Update button, whose sound has to follow at once.
   const bytes = Object.entries(files).map(([k, f]) => [k, fetch(base + f + ".mp3").then(r => r.arrayBuffer())]);
@@ -14,25 +14,13 @@
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     ctx = new AC(); master = ctx.createGain(); master.gain.value = .9; master.connect(ctx.destination);
     bytes.forEach(([k, b]) => b.then(d => ctx.decodeAudioData(d)).then(buf => {
-      buffers[k] = buf; if (k === "loading" && !loop && panel.classList.contains("is-updating")) startLoop(k);
+      buffers[k] = buf;
     }).catch(() => {}));
   }
   function play(k) {
     if (!ctx || !buffers[k]) return;
     const s = ctx.createBufferSource(), g = ctx.createGain();
     s.buffer = buffers[k]; g.gain.value = gain[k]; s.connect(g).connect(master); s.start();
-  }
-  // Loading runs as a loop for the whole update and fades out at 100%.
-  let loop = null;
-  function startLoop(k) {
-    stopLoop(); if (!ctx || !buffers[k]) return;
-    const s = ctx.createBufferSource(), g = ctx.createGain();
-    s.buffer = buffers[k]; s.loop = true; g.gain.value = gain[k]; s.connect(g).connect(master); s.start();
-    loop = { s, g };
-  }
-  function stopLoop() {
-    if (!loop) return; const { s, g } = loop, t = ctx.currentTime; loop = null;
-    g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .12); s.stop(t + .14);
   }
   ["pointerdown", "click", "keydown"].forEach(t => addEventListener(t, unlock, { capture: true, passive: true }));
 
@@ -105,8 +93,6 @@
   new MutationObserver(() => {
     const c = panel.classList;
     if (c.contains("is-visible") && !vis) { vis = true; done = false; play("open"); }
-    if (c.contains("is-updating") && !loop) startLoop("loading");
-    if (!c.contains("is-updating") && loop) stopLoop();
     if (c.contains("is-complete") && vis) done = true;
     if (c.contains("is-closing") && vis) { vis = false; if (done && !turn && !reduced()) runLoop(idleV); }
   }).observe(panel, { attributes: true, attributeFilter: ["class"] });

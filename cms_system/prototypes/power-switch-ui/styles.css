@@ -118,7 +118,7 @@
 @keyframes cue{0%,100%{opacity:.12}50%{opacity:.75}}
 .device:not([data-state="off"]) .cue-ring{animation-play-state:paused}
 .power{z-index:1}
-.hint{position:absolute;left:50%;top:132%;translate:-50% -50%;min-height:44px;display:grid;place-items:center;padding:0 8cqw;border:1px solid #54ebed;border-radius:999px;background:linear-gradient(180deg,#4deef0 0%,#1bb5c4 51%,#097889);box-shadow:inset 0 1px 0 #afffff,0 0 22px #0bc8cf4d,0 4px 8px #0007;white-space:nowrap;font:650 clamp(17px,4.9cqw,24px)/1.2 Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#031a20;transition:filter .12s ease}
+.hint{position:absolute;left:50%;top:132%;translate:-50% -50%;min-height:44px;display:grid;place-items:center;min-width:52cqw;padding:0 8cqw;border:1px solid #54ebed;border-radius:999px;background:linear-gradient(180deg,#4deef0 0%,#1bb5c4 51%,#097889);box-shadow:inset 0 1px 0 #afffff,0 0 22px #0bc8cf4d,0 4px 8px #0007;white-space:nowrap;font:650 clamp(14px,4cqw,20px)/1.2 Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#031a20;transition:filter .12s ease}
 .power:hover .hint{filter:brightness(1.12)}.power:active .hint{scale:.975}
 [data-state="failed"] .hint{border-color:#ff9a80;background:linear-gradient(180deg,#ffab92,#f0694a 51%,#b93c22);box-shadow:inset 0 1px 0 #ffe0d6,0 4px 8px #0007}
 [data-state="on"] .hint,[data-state="connecting"] .hint{border-color:transparent;background:none;box-shadow:none;font-weight:450;font-size:clamp(14px,3.9cqw,19px);color:#c3d0d4;text-shadow:0 1px 8px #020405}
