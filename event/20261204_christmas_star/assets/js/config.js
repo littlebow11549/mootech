@@ -104,7 +104,7 @@ window.EVENT_CONFIG = {
     "gift": "assets/images/icons/christmas_star_IMG040_gift.webp?v=20261204-art1"
   },
   "mascot": {
-    "poster": "assets/images/mascot/christmas_star_IMG019_poster.webp?v=20261204-motion3-split",
+    "poster": "assets/images/mascot/christmas_star_IMG019_poster.webp?v=perf1228",
     "loopMs": 1333.3333333333333,
     "fps": 12,
     "atlas": {

@@ -2,7 +2,7 @@
 
 完整編號、用途、尺寸與程式引用見 [素材製作清單](../../docs/ASSETS.md)。
 
-- `IMG031` — `porters_surprise_IMG031_title.png`：紅橘英文遊戲標題；1774×887。
+- `IMG031` — `porters_surprise_IMG031_title.webp`：紅橘英文遊戲標題；1774×887。
 - `IMG032` — `porters_surprise_IMG032_porter-garden.webp`：波特庭院活動卡及桌面活動主視覺；1280×832。
 - `IMG033` — `porters_surprise_IMG033_peek.webp`：玩法視窗小波特；360×270。
 - `IMG035` — `porters_surprise_IMG035_collectibles.webp`：九格透明獎品圖集；756×756。

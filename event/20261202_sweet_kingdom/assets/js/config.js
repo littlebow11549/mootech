@@ -71,7 +71,7 @@ window.EVENT_CONFIG = {
     "loadingEmblem": "assets/images/ui/sweet_kingdom_IMG035_hug-poster.webp?v=20261202-hug12-spacing",
     "panelFrame": "assets/images/ui/sweet_kingdom_IMG021_panel-frame.webp?v=20261202-hug12-spacing",
     "starSprite": "assets/effects/sweet_kingdom_VFX004_star-glint.webp?v=20261202-hug12-spacing",
-    "packContents": "assets/3d/textures/sweet_kingdom_3D002_pack-contents.webp?v=20261202-hug12-spacing",
+    "packContents": "assets/3d/textures/sweet_kingdom_3D002_pack-contents.webp?v=perf1228",
     "toolMedallion": "assets/images/ui/sweet_kingdom_IMG024_tool-medallion.webp?v=20261202-hug12-spacing",
     "atmosphereSprite": "assets/effects/sweet_kingdom_VFX001_atmosphere.webp?v=20261202-hug12-spacing",
     "folioHeader": "assets/images/ui/sweet_kingdom_IMG019_folio-header.webp?v=20261202-hug12-spacing",
@@ -85,9 +85,9 @@ window.EVENT_CONFIG = {
     },
     "periodBadge": "assets/images/ui/sweet_kingdom_IMG022_period-badge.webp?v=20261202-hug12-spacing",
     "chancesBadge": "assets/images/ui/sweet_kingdom_IMG018_chances-badge.webp?v=20261202-hug12-spacing",
-    "btnPrimary": "assets/images/ui/sweet_kingdom_IMG015_btn-primary.webp?v=20261202-hug12-spacing",
+    "btnPrimary": "assets/images/ui/sweet_kingdom_IMG015_btn-primary.webp?v=perf1228",
     "btnArrow": "../shared/assets/images/shared_IMG001_arrow-frame.webp",
-    "tickerBar": "assets/images/ui/sweet_kingdom_IMG023_ticker-bar.webp?v=20261202-hug12-spacing",
+    "tickerBar": "assets/images/ui/sweet_kingdom_IMG023_ticker-bar.webp?v=perf1228",
     "cardFrame": "assets/images/ui/sweet_kingdom_IMG016_card-frame.webp?v=20261202-hug12-spacing",
     "cardTitle": "assets/images/ui/sweet_kingdom_IMG017_card-title.webp?v=20261202-hug12-spacing",
     "footerDeco": "assets/images/scene/sweet_kingdom_IMG007_footer-deco.webp?v=20261202-hug12-spacing",
@@ -97,9 +97,9 @@ window.EVENT_CONFIG = {
     "rotateHint": "../20261118_card_pack/assets/images/icons/card_pack_IMG001_icon-rotate.svg",
     "tapHint": "../20261118_card_pack/assets/images/icons/card_pack_IMG002_icon-tap.svg",
     "packFront": [
-      "assets/3d/textures/sweet_kingdom_3D004_pack-front-1.webp?v=20261202-hug12-spacing",
-      "assets/3d/textures/sweet_kingdom_3D005_pack-front-2.webp?v=20261202-hug12-spacing",
-      "assets/3d/textures/sweet_kingdom_3D006_pack-front-3.webp?v=20261202-hug12-spacing"
+      "assets/3d/textures/sweet_kingdom_3D004_pack-front-1.webp?v=perf1228",
+      "assets/3d/textures/sweet_kingdom_3D005_pack-front-2.webp?v=perf1228",
+      "assets/3d/textures/sweet_kingdom_3D006_pack-front-3.webp?v=perf1228"
     ],
     "packSide": [
       "assets/3d/textures/sweet_kingdom_3D007_pack-side.webp?v=20261202-hug12-spacing",
@@ -108,7 +108,7 @@ window.EVENT_CONFIG = {
     ],
     "packBack": [
       "assets/3d/textures/sweet_kingdom_3D001_pack-back.webp?v=20261202-hug12-spacing",
-      "assets/3d/textures/sweet_kingdom_3D013_back-cyan.webp?v=20261202-hug12-spacing",
+      "assets/3d/textures/sweet_kingdom_3D013_back-cyan.webp?v=perf1228",
       "assets/3d/textures/sweet_kingdom_3D014_back-purple.webp?v=20261202-hug12-spacing"
     ],
     "packCrimp": [

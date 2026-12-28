@@ -70,3 +70,10 @@
 - `IMG067` — `lucky_wheel_IMG067_next-close-pressed.webp`：關閉鍵，按下（AR-085 補狀態）；88×88。
 - `IMG068` — `lucky_wheel_IMG068_next-secondary-normal.webp`：次要鍵，一般（AR-085 補狀態）；560×150。
 - `IMG069` — `lucky_wheel_IMG069_next-secondary-pressed.webp`：次要鍵，按下（AR-085 補狀態）；560×150。
+- `IMG070` — `lucky_wheel_IMG070_mascot-poster-2d-v5.webp`：共同中立高畫質 2D 海報（獨立候選 ?host=2d-v5）；480×600。
+- `IMG071` — `lucky_wheel_IMG071_mascot-idle-2d-v5.webp`：待機 2D 高畫質動畫（獨立候選 ?host=2d-v5）；480×600；48 幀／2000ms 無縫循環。
+- `IMG072` — `lucky_wheel_IMG072_mascot-spinning-2d-v5.webp`：期待 2D 高畫質動畫（獨立候選 ?host=2d-v5）；480×600；45 幀／2000ms 無縫循環。
+- `IMG073` — `lucky_wheel_IMG073_mascot-result-2d-v5.webp`：中獎 2D 高畫質動畫（獨立候選 ?host=2d-v5）；480×600；38 幀／2000ms 無縫循環。
+- `IMG074` — `lucky_wheel_IMG074_mascot-lose-2d-v5.webp`：未中獎回復 2D 高畫質動畫（獨立候選 ?host=2d-v5）；480×600；46 幀／2000ms 無縫循環。
+- `IMG075` — `lucky_wheel_IMG075_mascot-spinning-2d-v6.webp`：AR-066 V6 兔比無眉毛 spinning（候選）；480×600；41 幀／2000ms 無縫循環。
+- `IMG076` — `lucky_wheel_IMG076_mascot-lose-2d-v6.webp`：AR-066 V6 兔比無眉毛 lose（候選）；480×600；46 幀／2000ms 無縫循環。
