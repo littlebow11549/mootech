@@ -53,11 +53,9 @@
 @keyframes cue{0%,100%{opacity:.12}50%{opacity:.75}}
 .device:not([data-state="off"]) .cue-ring{animation-play-state:paused}
 .power{z-index:1}
-.hint{position:absolute;left:50%;top:132%;translate:-50% -50%;min-height:44px;display:grid;place-items:center;min-width:52cqw;padding:0 8cqw;border:1px solid #54ebed;border-radius:999px;background:linear-gradient(180deg,#4deef0 0%,#1bb5c4 51%,#097889);box-shadow:inset 0 1px 0 #afffff,0 0 22px #0bc8cf4d,0 4px 8px #0007;white-space:nowrap;font:650 clamp(14px,4cqw,20px)/1.2 Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#031a20;transition:filter .12s ease}
-.power:hover .hint{filter:brightness(1.12)}.power:active .hint{scale:.975}
-[data-state="updating"] .hint{border-color:#2f6d74;background:linear-gradient(90deg,#1c7680 var(--progress,0%),#13232a 0);box-shadow:none;color:#fff;font-variant-numeric:tabular-nums}
-[data-state="failed"] .hint{border-color:#ff9a80;background:linear-gradient(180deg,#ffab92,#f0694a 51%,#b93c22);box-shadow:inset 0 1px 0 #ffe0d6,0 4px 8px #0007}
-[data-state="on"] .hint,[data-state="connecting"] .hint{border-color:transparent;background:none;box-shadow:none;font-weight:450;font-size:clamp(14px,3.9cqw,19px);color:#c3d0d4;text-shadow:0 1px 8px #020405}
+.hint{position:absolute;left:50%;top:132%;translate:-50% -50%;min-width:52cqw;min-height:44px;display:grid;place-items:center;white-space:nowrap;font:450 clamp(14px,3.9cqw,19px)/1.2 Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#c3d0d4;text-shadow:0 1px 8px #020405;transition:color .12s ease}
+@media(hover:hover){.power:not([aria-disabled="true"]):hover .hint{color:#fff}}.power:not([aria-disabled="true"]):active .hint{scale:.975}
+[data-state="updating"] .hint{font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#56e5e6 var(--progress,0%),#29464c 0) center bottom/100% 3px no-repeat}
 /* The timer only exists while connected; otherwise the status takes its place at headline size. */
 .status{transform-origin:50% 0;transition:color .25s,transform .35s cubic-bezier(.2,.76,.2,1)}
 .device:not([data-state="on"]) .status{transform:translateY(4.4cqw) scale(1.3)}
