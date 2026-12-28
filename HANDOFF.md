@@ -1,3 +1,10 @@
+## 2026-12-28｜電源開關原型：連線引導與底部橫幅
+
+- 工單 PSW-UI-02。總監指派②版面頁面／電源原型分支，中央代辦；⑥同對話完成製作後重驗。需求（老闆英文原話）：「simplify the design and clearly show how to connect」「need banner space for the vpn design」「Leave some space at the bottom, or design the banner area first with placeholder images」。
+- 設計調用紀錄：關鍵一刻是進頁後一眼知道按哪裡連線。技能庫已查，採用 evidence-method（同視窗前後對照、開關連續圖）與 micro-interactions（不自動輪播）；三 skin 不適用，本頁為單一造型的獨立原型；未新增生圖，占位圖裁自 IMG1682／1684／1681。
+- 改動：電源下方加 Tap to connect 按鈕（與電源同一顆）；未連線時電源圖示疊亮；計時只在連線後顯示；底板外框淡入背景；底部三張 3:1 占位橫幅，可滑動。影片、底圖、音效、更新流程與 connectVPN 接口未改。換圖做法見原型 README。
+- 驗證（桌面 Chromium 模擬）：320×568、360×640、390×664、390×844、820×1180、1440×900 一頁放得下，844×390 橫向需捲動；更新→連線→斷線→失敗、關掉更新視窗後再按會重新彈出、觸控滑動、鍵盤、減少動態；console 無訊息。未驗：實體手機。橫幅沒有連結，屬占位。
+
 ## 2026-12-27｜v4 活動頁手機版
 
 - EV-COVER-03。使用者補充「手機版本的活動頁」。總監指派②版面與工程／響應式版面，Codex 代辦。依原截圖限定在 v4 活動總覽。標題區及卡片的預留間距只在手機版隱藏，桌機恢復 EV-COVER-01 版面。保留讀屏標題、各活動主視覺、活動連結及每日簽到。

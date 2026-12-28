@@ -1,6 +1,6 @@
 (() => {
   const device=document.querySelector("#device"), power=document.querySelector("#power"), 
-    status=document.querySelector("#status"), timer=document.querySelector("#timer"),
+    status=document.querySelector("#status"), timer=document.querySelector("#timer"),hint=document.querySelector("#hint"),
     popup=document.querySelector("#information"), close=document.querySelector("#close"),
     scrim=document.querySelector("#updateScrim"), updateNow=document.querySelector("#updateNow"),
     progress=document.querySelector("#updateProgress"),fill=document.querySelector("#updateProgressFill"),
@@ -44,7 +44,7 @@
     state=next;device.dataset.state=next;
     power.setAttribute("aria-pressed",String(next==="on"));
     power.setAttribute("aria-disabled",String(next==="connecting"));
-    power.setAttribute("aria-label",next==="on"?"Disconnect (simulation)":next==="connecting"?"Connecting (simulation)":next==="failed"?"Connection failed, try again (simulation)":"Connect (simulation)");
+    hint.textContent=next==="on"?"Tap to disconnect":next==="connecting"?"Please wait…":next==="failed"?"Tap to try again":"Tap to connect";
     status.textContent=next==="on"?"Connected":next==="connecting"?"Connecting…":next==="failed"?"Connection failed":"Disconnected";
     if(next==="on")started=Date.now();else started=0;
     tick();

@@ -1447,6 +1447,9 @@
 | IMG1705 | 青藍電源開關原型：待機全暗畫面（開啟動畫第一格，1080×1912）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1705_psw-idle-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1705_psw-idle-frame.webp) | 1080×1912；不透明 | 標準前綴編號 |
 | IMG1706 | 青藍電源開關原型：亮燈畫面（開啟動畫末格，減少動態時替代，1080×1912）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1706_psw-lit-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1706_psw-lit-frame.webp) | 1080×1912；不透明 | 標準前綴編號 |
 | IMG1707 | 青藍電源開關原型：連線失敗停格（失敗動畫末格）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1707_psw-failed-frame.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1707_psw-failed-frame.webp) | 1080×1912；不透明 | 標準前綴編號 |
+| IMG1708 | 青藍電源開關原型：底部橫幅占位圖 1（保全門，由 IMG1682 裁成 3:1，正式橫幅到位後替換）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1708_psw-banner-placeholder-1.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1708_psw-banner-placeholder-1.webp) | 1080×360；不透明 | 標準前綴編號 |
+| IMG1709 | 青藍電源開關原型：底部橫幅占位圖 2（體育，由 IMG1684 裁成 3:1，正式橫幅到位後替換）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1709_psw-banner-placeholder-2.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1709_psw-banner-placeholder-2.webp) | 1080×360；不透明 | 標準前綴編號 |
+| IMG1710 | 青藍電源開關原型：底部橫幅占位圖 3（推薦，由 IMG1681 裁成 3:1，正式橫幅到位後替換）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1710_psw-banner-placeholder-3.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1710_psw-banner-placeholder-3.webp) | 1080×360；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 
