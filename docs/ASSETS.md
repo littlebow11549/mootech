@@ -1450,6 +1450,12 @@
 | IMG1708 | 青藍電源開關原型：底部橫幅占位圖 1（保全門，由 IMG1682 裁成 3:1，正式橫幅到位後替換）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1708_psw-banner-placeholder-1.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1708_psw-banner-placeholder-1.webp) | 1080×360；不透明 | 標準前綴編號 |
 | IMG1709 | 青藍電源開關原型：底部橫幅占位圖 2（體育，由 IMG1684 裁成 3:1，正式橫幅到位後替換）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1709_psw-banner-placeholder-2.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1709_psw-banner-placeholder-2.webp) | 1080×360；不透明 | 標準前綴編號 |
 | IMG1710 | 青藍電源開關原型：底部橫幅占位圖 3（推薦，由 IMG1681 裁成 3:1，正式橫幅到位後替換）（runtime） | [prototypes/power-switch-ui/assets/cms_system_IMG1710_psw-banner-placeholder-3.webp](../prototypes/power-switch-ui/assets/cms_system_IMG1710_psw-banner-placeholder-3.webp) | 1080×360；不透明 | 標準前綴編號 |
+| IMG1711 | 聖誕星願滿版版，由 IMG1402 向上延展背景、移除破格透明區（source） | [v4/source/images/events/cms_v7_IMG1711_christmas-wish-full.png](../v4/source/images/events/cms_v7_IMG1711_christmas-wish-full.png) | 1600×1040；不透明 | 標準前綴編號 |
+| IMG1714 | IMG1711 聖誕星願滿版版的 WebP 交付版（v4 首頁橫幅）（delivery） | [v4/site/assets/images/tubi/cms_v7_IMG1714_christmas-wish-full.webp](../v4/site/assets/images/tubi/cms_v7_IMG1714_christmas-wish-full.webp) | 1280×832；不透明 | 標準前綴編號 |
+| IMG1712 | 沙漠精靈的贈禮滿版版，由 IMG1404 向上延展背景、移除破格透明區（source） | [v4/source/images/events/cms_v7_IMG1712_desert-genie-gift-full.png](../v4/source/images/events/cms_v7_IMG1712_desert-genie-gift-full.png) | 1600×1040；不透明 | 標準前綴編號 |
+| IMG1715 | IMG1712 沙漠精靈的贈禮滿版版的 WebP 交付版（v4 首頁橫幅）（delivery） | [v4/site/assets/images/tubi/cms_v7_IMG1715_desert-genie-gift-full.webp](../v4/site/assets/images/tubi/cms_v7_IMG1715_desert-genie-gift-full.webp) | 1280×832；不透明 | 標準前綴編號 |
+| IMG1713 | 宇宙魔幻卡包滿版版，由 IMG1403 向上延展背景、移除破格透明區（source） | [v4/source/images/events/cms_v7_IMG1713_cosmic-card-pack-full.png](../v4/source/images/events/cms_v7_IMG1713_cosmic-card-pack-full.png) | 1600×1040；不透明 | 標準前綴編號 |
+| IMG1716 | IMG1713 宇宙魔幻卡包滿版版的 WebP 交付版（v4 首頁橫幅）（delivery） | [v4/site/assets/images/tubi/cms_v7_IMG1716_cosmic-card-pack-full.webp](../v4/site/assets/images/tubi/cms_v7_IMG1716_cosmic-card-pack-full.webp) | 1280×832；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 
