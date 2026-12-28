@@ -1,3 +1,10 @@
+## 2026-12-28｜VPN 連線頁簡約版（與電源開關版並存）
+
+- 工單 PSW-UI-03。總監指派②版面頁面／電源原型分支，中央代辦；⑥同對話完成製作後重驗。需求：「參考surshark」「做一個簡約版本」「這個也保留。但是在做一版簡約版本設計。」並附三張 Surfshark 手機截圖。電源開關版維持不動。
+- 設計調用紀錄：關鍵一刻是進頁後一眼看到 Connect 並知道目前有沒有連上。技能庫已查，採用 evidence-method（同視窗、同狀態截圖）與 micro-interactions（單一動態重點，不自動輪播）。採自參考圖的有深灰底、細線圓環、左對齊大標、滿版主按鈕、黃色提示條；不採分頁列、地點選擇與防詐功能，因原型沒有這些功能，也不使用其商標與文案。三 skin 不適用，獨立原型。沒有新增圖檔。
+- 成果：`prototypes/power-switch-simple/`。強制更新由彈窗改成頂端提示條，未更新按 Connect 會先更新再自動連線。沒有音效。橫幅圖與 banners.js 共用電源開關版。
+- 驗證（桌面 Chromium 模擬）：320×568、360×640、390×664、390×844、820×1180、1440×900 一頁放得下，844×390 橫向需捲動；更新、連線、斷線、失敗、重試、更新中重複點擊、鍵盤、頁點換張、減少動態；console 無訊息。未驗：實體手機。橫幅沒有連結，屬占位。
+
 ## 2026-12-28｜電源開關原型：連線引導與底部橫幅
 
 - 工單 PSW-UI-02。總監指派②版面頁面／電源原型分支，中央代辦；⑥同對話完成製作後重驗。需求（老闆英文原話）：「simplify the design and clearly show how to connect」「need banner space for the vpn design」「Leave some space at the bottom, or design the banner area first with placeholder images」。
