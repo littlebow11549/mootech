@@ -1026,3 +1026,7 @@ Opt-in ?host=2d-v6: enlarged Rabbit from 52% to 60%, natural separate floor shad
 ## AR-066 V6 2D 正式版，2026-12-27
 
 使用者先認可 V6 較大且無眉毛兔比及兩款接地陰影的實機預覽，後明確要求「推到正式」及「把這兩個設計更新也推到cms」。兩活動 CMS 主線預設 V6；保留 ?host=old 原 2D、?host=2d-v5 歷史預覽與既有 3D 預覽，未更改玩法、機率、交易。原始圖／動作／提示詞／母檔已在 CMS V5/V6 提交中註冊；兩活動 DESIGN_SYSTEM 與 ASSETS 已更新。遊戲中心仍開啟 littlebow11549/mootech/cms_system/event/ 鏡像，待 CMS Pages 驗證後依 CLAUDE.md 同步整套現行 CMS 子樹。正式 QA：[ar066-formal-2d-v6](event/shared/hosts/docs/ar066-formal-2d-v6/README.md)。
+
+### 2026-12-28｜v4 活動頁手機版移除頂部活動橫幅
+- 使用者截圖（聖誕星願 390）「手機版本移除紅匡」→ components.css 新增 @media (max-width:53.8124rem) .ev-hero{display:none}（dt 斷點以下），8 個活動頁 tailwind.css 版本參數 20261228-ev-mobile。只有 v4 有此橫幅（其他版本與封存區活動頁無對應元件）。
+- 驗證：6 個活動頁 × 360／390／860（隱藏）與 862／1024／1440（保留），iframe 位置正常、無橫向溢出、console 0。
