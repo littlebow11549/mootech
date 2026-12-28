@@ -188,10 +188,11 @@
 [data-ui="new"] .ev-info .ev-record-pagination button:disabled { opacity: 1; background-image: var(--ui-button-secondary-disabled); color: var(--ui-off); }
 
 [data-ui="new"] .ev-host { bottom: calc(100% - 46px); }
+[data-ui="new"] .ev-host.has-guard:not(.guard-old) { right: -12%; }
 
 /* ---------- 3D 守衛：站位與原角色圖相同，上方多留跳起的空間 ---------- */
 .ev-guard { position: absolute; z-index: 1; left: -4%; top: -20%; width: 120%; height: 120%; pointer-events: none; }
 /* 遊戲中心沒有商城鍵，站位往上提，腳不踩到舞台邊 */
 [data-ui="new"] .ev-console:has(#btnShop[style*="none"]) .ev-host { bottom: calc(100% - 20px); }
-.ev-host.has-guard::after { content: ''; position: absolute; z-index: 0; left: 20%; bottom: 1%; width: 60%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgb(4 20 17 / .55), transparent); }
+.ev-host.has-guard::after { content: ''; position: absolute; z-index: 0; left: 26%; bottom: 1%; width: 60%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgb(4 20 17 / .55), transparent); }
 .ev-host.has-guard .ev-mascot { visibility: hidden; }

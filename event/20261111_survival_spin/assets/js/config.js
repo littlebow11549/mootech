@@ -86,8 +86,8 @@ window.EVENT_CONFIG = {
 
   /* 票根 GUI 元件與 3D 守衛（assets/js/ui.js 套用；網址 ?ui=old 關閉） */
   ui: {
-    css: 'assets/css/ui-ticket.css?v=ar086b',
-    guard: { script: 'assets/js/guard.js?v=ar086b', near: 'assets/3d/models/survival_spin_3D001_guard-near.glb?v=ar086b', far: 'assets/3d/models/survival_spin_3D002_guard-far.glb?v=ar086b' },
+    css: 'assets/css/ui-ticket.css?v=20261228-guard1',
+    guard: { script: 'assets/js/guard.js?v=20261228-guard1', near: 'assets/3d/models/survival_spin_3D001_guard-near.glb?v=ar086b', far: 'assets/3d/models/survival_spin_3D002_guard-far.glb?v=ar086b' },
     images: {
       ticket_win: 'assets/images/ui/survival_spin_IMG039_ui-ticket-win.webp?v=ar086b',
       ticket_retry: 'assets/images/ui/survival_spin_IMG040_ui-ticket-retry.webp?v=ar086b',
