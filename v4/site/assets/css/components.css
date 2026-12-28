@@ -619,6 +619,16 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .promo-card .jp-tiers dt { color: var(--text-dim); font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
 @container pc (min-width: 380px) { .promo-card > .jp-tiers { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: 4px; text-align: center; } .promo-card .jp-tiers > div { display: block; } }
 .promo-card .jp-tiers dd { margin: 0; font-weight: 800; white-space: nowrap; }
+/* Phone cards are too narrow for a strip: the tiers become a plain list in the copy column and the art shifts so Tubi stands clear of it, pointing at the list. */
+@media (max-width: 860px) {
+  @container pc (max-width: 379.98px) {
+    .promo-card > .jp-tiers { align-self: flex-start; grid-template-columns: repeat(2, max-content); gap: 3px 10px; margin-top: 10px; padding: 0; background: none; box-shadow: none; backdrop-filter: none; text-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 60%, transparent); }
+    .promo-card .jp-tiers > div { display: contents; }
+    .promo-card .jp-tiers dt { color: var(--text-mid); }
+    .promo-card:has(.jp-tiers) .promo-card-art { object-position: 50% 100%; }
+  }
+  @container pc (max-width: 250px) { .promo-card:has(.jp-tiers) .promo-card-art { object-position: 36% 100%; } }
+}
 .promo-card > .promo-card-cta { position: relative; }
 @container pc (min-width: 300px) { .promo-card-t { font-size: var(--fs-h2); line-height: var(--lh-h2); } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .promo-card:hover .promo-card-art { transform: scale(1.03); } }
