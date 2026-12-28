@@ -594,11 +594,12 @@ dialog.v7-drawer { transform: translateX(-16px); }
 
 /* Home banner row: phone = snap scroller; desktop 2×2; 4 across once the column is wide enough to hold the jackpot figure. */
 [data-section="hero"] { container: hero / inline-size; }
-.promo-row { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; scroll-padding-inline: 12px; }
+.promo-row { display: grid; grid-auto-flow: column; grid-auto-columns: min(84%, 360px); gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; scroll-padding-inline: 12px; }
 .promo-row::-webkit-scrollbar { display: none; }
 @media (min-width: 861px) { .promo-row { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-inner); overflow: visible; margin-inline: 0; padding-inline: 0; } }
 @container hero (min-width: 1040px) { .promo-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .promo-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; min-height: 176px; padding: 16px 18px; border: 1px solid var(--line-hi); border-radius: var(--r-lg); background: var(--tone, var(--bg-2)); scroll-snap-align: start; container: pc / inline-size; }
+@media (min-width: 861px) { .promo-card { min-height: 224px; } }
 .promo-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(0deg, color-mix(in srgb, var(--bg-1) 70%, transparent), transparent 40%), linear-gradient(90deg, color-mix(in srgb, var(--bg-1) 90%, transparent) 0%, color-mix(in srgb, var(--bg-1) 62%, transparent) 42%, transparent 74%); }
 .promo-card-art { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; transition: transform 300ms cubic-bezier(.23,1,.32,1); }
 .promo-card > :not(img) { max-width: 64%; }
@@ -613,22 +614,15 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .promo-card > .jp-amt { max-width: none; white-space: nowrap; }
 .promo-card-link { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--fs-xs); font-weight: 700; color: var(--text); text-shadow: 0 1px 3px var(--shade); text-decoration: underline; text-underline-offset: 3px; }
 .promo-card-link:hover { color: var(--text); }
-/* Jackpot tiers: a glass strip across the card so the four figures never sit on the art. */
-.promo-card > .jp-tiers { max-width: none; align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 10px; margin: 8px 0 0; padding: 6px 8px; border-radius: var(--r-md); background: color-mix(in srgb, var(--bg-0) 72%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent); font-size: var(--fs-xs); line-height: var(--lh-xs); backdrop-filter: blur(6px); }
-.promo-card .jp-tiers > div { display: flex; justify-content: space-between; gap: 6px; }
-.promo-card .jp-tiers dt { color: var(--text-dim); font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
-@container pc (min-width: 380px) { .promo-card > .jp-tiers { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: 4px; text-align: center; } .promo-card .jp-tiers > div { display: block; } }
+/* Jackpot tiers: a plain list in the copy column; the art shifts so Tubi stands clear of it, pointing at the list. */
+.promo-card > .jp-tiers { max-width: none; display: grid; grid-template-columns: repeat(2, max-content); gap: 3px 10px; margin: 10px 0 0; font-size: var(--fs-xs); line-height: var(--lh-xs); text-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 60%, transparent); }
+.promo-card .jp-tiers > div { display: contents; }
+.promo-card .jp-tiers dt { color: var(--text-mid); font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
 .promo-card .jp-tiers dd { margin: 0; font-weight: 800; white-space: nowrap; }
-/* Phone cards are too narrow for a strip: the tiers become a plain list in the copy column and the art shifts so Tubi stands clear of it, pointing at the list. */
-@media (max-width: 860px) {
-  @container pc (max-width: 379.98px) {
-    .promo-card > .jp-tiers { align-self: flex-start; grid-template-columns: repeat(2, max-content); gap: 3px 10px; margin-top: 10px; padding: 0; background: none; box-shadow: none; backdrop-filter: none; text-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 60%, transparent); }
-    .promo-card .jp-tiers > div { display: contents; }
-    .promo-card .jp-tiers dt { color: var(--text-mid); }
-    .promo-card:has(.jp-tiers) .promo-card-art { object-position: 50% 100%; }
-  }
-  @container pc (max-width: 250px) { .promo-card:has(.jp-tiers) .promo-card-art { object-position: 36% 100%; } }
-}
+.promo-card:has(.jp-tiers) .promo-card-art { object-position: 50% 100%; }
+@container pc (max-width: 250px) { .promo-card:has(.jp-tiers) .promo-card-art { object-position: 36% 100%; } .promo-card-art-left { object-position: 55% 100%; } }
+/* Wide cards crop the art top or bottom: keep the top, where the faces are. */
+@container pc (min-width: 380px) { .promo-card .promo-card-art, .promo-card:has(.jp-tiers) .promo-card-art { object-position: 50% 0; } }
 .promo-card > .promo-card-cta { position: relative; }
 @container pc (min-width: 300px) { .promo-card-t { font-size: var(--fs-h2); line-height: var(--lh-h2); } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .promo-card:hover .promo-card-art { transform: scale(1.03); } }
