@@ -1039,3 +1039,7 @@ Opt-in ?host=2d-v6: enlarged Rabbit from 52% to 60%, natural separate floor shad
 
 ## 2026-12-28 生存轉盤守衛持握與站位 guard1
 依熊隊長要求，沿用已上線 AR-100 近、遠 GLB，補上非功能性舞台道具隨右手持握、待機／期待左手輔助，揮手等由自由手演出。舞台右側定位 -36% → -12%，陰影對齊，保留原 3D `?host=guard-old` 與 2D `?host=2d`。不改玩法、事件扣次、獎項、音訊、原 GLB，0 點。修改只限 Survival 的 CSS、guard.js、config.js、index.html；保留上游 perf1228 延遲掛載變更。驗收：隔離 Chrome 截圖、近遠版實際模型請求、無橫向溢出、以 EventHost.react 模擬動作（不扣次、不發獎）。正式部署及公開鏡像需另行讀回確認；未測實體手機。
+## 生存轉盤 2026-12-28 host2d
+
+### 2026-12-28 恢復原版 2D（host2d）
+依熊隊長選擇，原本的 IMG019 待機、IMG017 期待／揭曉、IMG018 失落與 IMG020 poster 恢復為正式預設，使用原始 2D 動畫及站位，沒有重繪。票根介面保留。3D guard1 僅以 `?host=3d` 預覽，原 3D 仍可用 `?host=guard-old`；`?host=2d` 明確回退仍有效。原 GLB、素材、轉盤玩法、聲音及扣次均不動，0 點。
