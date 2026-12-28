@@ -792,8 +792,8 @@
     return '<article class="game" data-game="' + g.id + '">' +
       '<img src="' + cover(g) + '" alt="" width="480" height="640"' + (eager ? '' : ' loading="lazy"') + ' />' +
       badge + (g.rtp && !noRtp ? '<span class="badge game-rtp num absolute left-2 top-2 text-win">RTP ' + g.rtp + '%</span>' : '') +
-      '<button type="button" data-fav="' + g.id + '" aria-pressed="' + fav + '" data-i18n-aria="' + (fav ? 'ui.unfav' : 'ui.fav') + '" aria-label="' + esc(t(fav ? 'ui.unfav' : 'ui.fav')) + '" class="absolute right-0 top-0 z-[1] grid size-11 place-items-center">' +
-      '<span class="game-rtp grid size-8 place-items-center rounded-full ' + (fav ? 'text-gold-hi' : 'text-text') + '"><svg class="size-4" viewBox="0 0 24 24" fill="' + (fav ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">' + ICON.star + '</svg></span></button>' +
+      '<button type="button" data-fav="' + g.id + '" aria-pressed="' + fav + '" data-i18n-aria="' + (fav ? 'ui.unfav' : 'ui.fav') + '" aria-label="' + esc(t(fav ? 'ui.unfav' : 'ui.fav')) + '" class="absolute right-0 top-0 z-[1] grid ' + (noRtp ? 'size-9 content-start justify-end p-1.5' : 'size-11 place-items-center') + '">' +
+      '<span class="game-rtp grid ' + (noRtp ? 'size-6' : 'size-8') + ' place-items-center rounded-full ' + (fav ? 'text-gold-hi' : 'text-text') + '"><svg class="' + (noRtp ? 'size-3.5' : 'size-4') + '" viewBox="0 0 24 24" fill="' + (fav ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">' + ICON.star + '</svg></span></button>' +
       '<div class="game-play"><button type="button" data-play="' + g.id + '" class="btn btn-gold btn-sm">' + icon('play', 'size-3.5') + tx('ui.play') + '</button></div>' +
       '<div class="game-info"><h3 class="line-clamp-2 text-sm font-bold">' + name + '</h3><p class="truncate text-xs text-text-dim">' + sub + '</p></div></article>';
   }
@@ -812,7 +812,7 @@
         if (again) again.focus();
         return;
       }
-      if (e.target.closest('[data-play]')) toast(t('hot.mockPlay'));
+      if (e.target.closest('[data-game]')) toast(t('hot.mockPlay'));
     });
   }
 
