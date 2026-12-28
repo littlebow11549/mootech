@@ -353,29 +353,6 @@ dialog.v7-drawer { transform: translateX(-16px); }
 /* 首頁分類格四欄：窄手機縮字級，讓單一長字（Promotions、เซียนยิงปลา）不被硬切 */
 @media (max-width: 480px), (min-width: 861px) and (max-width: 1160px) { .cat-name { font-size: var(--fs-sm); line-height: var(--lh-sm); } }
 @media (max-width: 374px) { .cat-name { font-size: var(--fs-xs); line-height: var(--lh-xs); } }
-/* 獎池插畫對齊獎級列上緣；手機從金額下方起畫。 */
-.jp-hero { display: grid; grid-template-columns: minmax(0, 1fr) var(--jp-lane); grid-template-rows: auto auto auto auto 1fr auto; column-gap: 8px;
-  --jp-lane: clamp(88px, 30%, 150px); }
-.jp-hero > * { grid-column: 1 / -1; }
-.jp-hero > .jp-sub, .jp-hero > .jp-cta { grid-column: 1; }
-.jp-hero > .jp-sub { grid-row: 3; }
-.jp-hero > .jp-cta { grid-row: 4; }
-.jp-hero > .jp-tiers { grid-row: 6; }
-.jp-hero > :not(.jp-tubi) { position: relative; z-index: 1; }
-.jp-hero > .jp-tubi { position: absolute; z-index: 0; grid-column: 1 / -1; grid-row: 1 / 6;
-  top: calc(-1 * var(--pad-panel)); right: calc(-1 * var(--pad-panel)); width: auto; max-width: none;
-  height: calc(100% + var(--pad-panel)); aspect-ratio: 8 / 5; pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent, black 32%), linear-gradient(180deg, transparent, black 6%, black 86%, transparent);
-  mask-composite: intersect; }
-@media (max-width: 519px) {
-  .jp-hero > .jp-tubi { grid-row: 3 / 6; top: 0; height: 100%; }
-}
-.jp-sub { max-width: 40ch; }
-@media (max-width: 860px) { .jp-sub { font-size: var(--fs-sm); line-height: var(--lh-sm); } }
-@media (min-width: 520px) and (max-width: 860px), (min-width: 1220px) {
-  .jp-hero { --jp-lane: clamp(0px, 100% - 8.1 * var(--fs-display) - 8px, 220px); }
-}
-
 .tubi-avatar, .rail-list .tubi-avatar {
   width: 48px; height: 48px; flex: none; padding: 1px; border-radius: var(--r-sm);
   background: radial-gradient(circle at 50% 35%, var(--bg-3), var(--bg-1)); border: 1px solid var(--line-hi); object-fit: contain;
@@ -392,31 +369,9 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .auth-art-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .auth-art-tubi { position: absolute; right: 12px; bottom: -3%; height: 100%; width: auto; }
 
-.rail-vip { position: relative; isolation: isolate; overflow: hidden; }
-.rail-vip-art { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
-.rail-vip-bg { width: 100%; height: 100%; object-fit: cover; }
-.rail-vip-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--bg-1) 96%, transparent), color-mix(in srgb, var(--bg-2) 80%, transparent) 47%, transparent 85%); }
-.rail-vip-tubi { position: absolute; z-index: 1; right: 4px; top: 4px; height: 78px; width: auto; }
-.rail-vip > div { min-height: 66px; padding-right: 72px; }
-.rail-vip > p { margin-top: 6px; padding: 4px 6px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--bg-1) 93%, transparent); color: var(--text); }
-
-/* Hero promo: title sits in the art's quiet left zone; at desktop both hero cards share a top
-   line and the ears break into the row's top padding (band ≈ 8.75% of the promo column). */
+/* Hero caption on the event page art (.ev-hero). */
 .hero-promo-cap { position: absolute; z-index: 1; left: 16px; bottom: 14px; max-width: 52%; display: grid; gap: 4px; text-shadow: 0 2px 14px color-mix(in srgb, var(--shade) 75%, transparent); }
-@media (min-width: 1024px) {
-  [data-section="hero"] { padding-top: 3.4%; }
-  .ev-card.hero-promo { margin-top: 0; }
-  .hero-promo-cap { left: 20px; bottom: 18px; }
-}
-/* 桌機窄欄（獎池卡撐高整列時）：標題移到插畫下方，插畫維持原比例，卡內空白由標題吸收 */
-.hero-promo { container: promo / inline-size; }
-@media (min-width: 861px) {
-  @container promo (max-width: 400px) {
-    .hero-promo .ev-art { aspect-ratio: auto; padding-top: 65%; }
-    .hero-promo .ev-art img { bottom: auto; height: auto; aspect-ratio: 1280 / 832; }
-    .hero-promo .hero-promo-cap { position: static; max-width: none; padding: 12px var(--pad-panel) 0; text-shadow: none; }
-  }
-}
+@media (min-width: 1024px) { .hero-promo-cap { left: 20px; bottom: 18px; } }
 
 /* Event page top (A10-2). Phone: page-head, then the 480px H5 iframe (no art banner). Narrow desktop: page-head, the art as a banner, then the iframe. Once .ev-page fits a side
    column next to the 30rem game, .ev-side becomes one card (art, title, rule line, actions) and the
@@ -477,15 +432,15 @@ dialog.v7-drawer { transform: translateX(-16px); }
 @media (prefers-reduced-motion: reduce) { .ev-art img, .ev-hero .ev-art::after, .lift { transition: none; } .rv { opacity: 1; transform: none; } }
 
 /* ── 首頁章節：#main 的列距就是 --gap-chapter；緊接在前一章節之後的延伸區塊（紀錄條、合作廠商）收成章節內距。 ── */
-[data-section="vip-checkin-mall"]:not([hidden]) + [data-section="my-records"]:not([data-span]),
-[data-section="intro"]:not([hidden]) + [data-section="vendors"]:not([data-span]) { margin-top: calc(var(--gap-inner) - var(--gap-chapter)); }
+[data-section="hero"]:not([hidden]) + [data-section="categories"]:not([data-span]),
+[data-section="vip-checkin-mall"]:not([hidden]) + [data-section="my-records"]:not([data-span]) { margin-top: calc(var(--gap-inner) - var(--gap-chapter)); }
 
 
 /* Horizontal snap scroller with arrow buttons (data-rail-step) at every breakpoint; focusable for arrow keys. */
 .hscroll { display: grid; grid-auto-flow: column; grid-auto-columns: var(--hs-w, 80%); gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--r-lg); }
 .hscroll::-webkit-scrollbar { display: none; }
 .hscroll > * { scroll-snap-align: start; }
-.hscroll:focus-visible, .vd-viewport:focus-visible { outline-offset: 3px; }
+.hscroll:focus-visible { outline-offset: 3px; }
 @media (max-width: 860px) { .hscroll { margin-inline: -12px; padding-inline: 12px; scroll-padding-inline: 12px; border-radius: 0; } }
 .hs-poker { --hs-w: 62%; }
 .hs-reviews { --hs-w: 84%; }
@@ -585,25 +540,127 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .skel-card { aspect-ratio: 3 / 4; border-radius: var(--r-md); }
 @keyframes v7-skel { from { background-position: 100% 0; } to { background-position: -120% 0; } }
 @media (prefers-reduced-motion: reduce) { .skel { animation: none; background: var(--bg-2); } }
+@media (prefers-reduced-motion: reduce) { .feat-hero-img, .sec-more svg { transition: none; } }
 
-/* Partner strip: low-weight monogram tiles on a slow marquee (pauses on hover, focus or the toggle). */
-.vd .sec-kicker { color: var(--text-dim); }
-.vd .sec-kicker::before { background: var(--line-hi); }
-.vd-viewport { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, black 6%, black 94%, transparent); mask: linear-gradient(90deg, transparent, black 6%, black 94%, transparent); }
-.vd-track { display: flex; width: max-content; animation: v7-marquee 90s linear infinite; }
-.vd-list { display: flex; gap: 8px; margin: 0; padding: 0 8px 0 0; list-style: none; }
-.vd-tile { display: grid; place-items: center; min-width: 64px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-sm); font-size: var(--fs-xs); font-weight: 800; letter-spacing: .12em; color: var(--text-dim); transition: color 160ms, border-color 160ms; }
-.vd-tile:hover { color: var(--text); border-color: var(--line-hi); }
-.vd:hover .vd-track, .vd:focus-within .vd-track, .vd[data-paused] .vd-track { animation-play-state: paused; }
-@keyframes v7-marquee { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .vd-track { width: auto; animation: none; }
-  .vd-list { flex-wrap: wrap; padding: 0; }
-  .vd-list[aria-hidden="true"], .vd-pause { display: none; }
-  .vd-viewport { -webkit-mask: none; mask: none; }
-  .feat-hero-img, .sec-more svg { transition: none; }
-}
-@media (prefers-reduced-motion: reduce) and (max-width: 860px) {
-  .vd-viewport { overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
-  .vd-list { flex-wrap: nowrap; }
-}
+/* ── Lobby shell (casino-lobby layout) ── */
+/* Desktop top nav: one row, scrolls sideways when it doesn't fit; active item gets a short accent bar on the header edge. */
+.top-nav { display: flex; align-self: stretch; flex: 0 1 auto; min-width: 0; gap: 2px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.top-nav::-webkit-scrollbar { display: none; }
+.top-nav[data-more] { -webkit-mask: linear-gradient(90deg, black calc(100% - 40px), transparent); mask: linear-gradient(90deg, black calc(100% - 40px), transparent); }
+.top-link { position: relative; display: inline-flex; flex: none; align-items: center; gap: 6px; padding: 0 10px; color: var(--text-mid); font-size: var(--fs-sm); font-weight: 700; white-space: nowrap; transition: color 120ms; }
+.top-link:hover { color: var(--text); }
+.top-link[aria-current="page"] { color: var(--text); }
+.top-link[aria-current="page"]::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 22px; height: 3px; transform: translateX(-50%); border-radius: var(--r-full) var(--r-full) 0 0; background: var(--gold); }
+.top-link:focus-visible { outline-offset: -4px; }
+.top-badge { min-height: 18px; padding: 0 5px; letter-spacing: .04em; }
+.search-pop { position: absolute; z-index: 30; right: 0; top: calc(100% + 10px); width: min(420px, calc(100vw - 48px)); padding: 10px; border: 1px solid var(--line-hi); border-radius: var(--r-lg); background: var(--bg-1); box-shadow: var(--sh-pop); }
+.search-pop[hidden] { display: none; }
+
+/* Sidebar nav groups as rounded panels; items end in a chevron. */
+.nav-panel { padding: 4px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-2); }
+.nav-panel > .nav-title { min-height: 40px; color: var(--text); font-size: var(--fs-sm); font-weight: 800; letter-spacing: 0; }
+.nav-panel > .nav-title:hover { background: var(--bg-3); }
+.nav-panel .nav-link:hover { background: var(--bg-3); }
+.nav-panel .nav-link:is([aria-current="page"], [data-current]) { background: linear-gradient(90deg, var(--gold-glow), var(--bg-3) 72%); }
+.nav-link > .nav-chev { margin-left: auto; color: var(--text-dim); }
+.nav-link > .badge + .nav-chev { display: none; }
+@media (min-width: 861px) { :root[data-sb="mini"] #v7-sidebar .nav-panel { padding: 2px; } }
+
+/* Accent tones for promo tiles and banners: only skin tokens, so each skin recolours them. */
+:is(.promo-tile, .promo-card)[data-tone="1"] { --tone: linear-gradient(105deg, var(--gold-deep) 30%, color-mix(in srgb, var(--gold) 62%, var(--gold-deep))); }
+:is(.promo-tile, .promo-card)[data-tone="2"] { --tone: linear-gradient(105deg, color-mix(in srgb, var(--gold-deep) 55%, var(--bg-1)) 20%, var(--gold-deep) 65%, color-mix(in srgb, var(--gold-hi) 35%, var(--gold-deep))); }
+:is(.promo-tile, .promo-card)[data-tone="3"] { --tone: radial-gradient(130% 150% at 88% 10%, color-mix(in srgb, var(--gold) 58%, var(--gold-deep)), var(--gold-deep) 48%, color-mix(in srgb, var(--gold-deep) 45%, var(--bg-0))); }
+:is(.promo-tile, .promo-card)[data-tone="4"] { --tone: linear-gradient(160deg, color-mix(in srgb, var(--gold-deep) 45%, var(--bg-2)), var(--gold-deep) 70%, color-mix(in srgb, var(--gold) 40%, var(--gold-deep))); }
+
+/* Promo tile: bold uppercase title, small subtitle, Tubi art bleeding off the right edge. */
+.promo-tile { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; min-height: 56px; padding: 8px 12px; border-radius: var(--r-md); background: var(--tone, var(--bg-3)); color: var(--text);
+  box-shadow: inset 0 1px 0 var(--hi-gold), inset 0 0 0 1px color-mix(in srgb, var(--gold-hi) 16%, transparent); text-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 60%, transparent); transition: filter 160ms, transform 160ms cubic-bezier(.23,1,.32,1); }
+.promo-tile:hover { filter: brightness(1.08); }
+.promo-tile:active { transform: scale(.985); }
+.promo-tile-t { max-width: 64%; font-size: var(--fs-sm); font-weight: 900; line-height: 1.1; letter-spacing: .02em; text-transform: uppercase; text-wrap: balance; }
+.promo-tile-s { max-width: 64%; font-size: var(--fs-xs); font-weight: 600; line-height: 1.25; color: color-mix(in srgb, var(--text) 80%, transparent); }
+:lang(th) :is(.promo-tile-t, .promo-tile-s) { line-height: 1.35; letter-spacing: 0; }
+:lang(ko) .promo-tile-t { word-break: keep-all; }
+.promo-tile-art { position: absolute; z-index: -1; right: -4px; bottom: -12px; width: auto; max-width: none; height: 76px; pointer-events: none; filter: drop-shadow(-4px 4px 8px color-mix(in srgb, var(--shade) 45%, transparent)); transition: transform 220ms cubic-bezier(.23,1,.32,1); }
+.promo-tile-lg { min-height: 124px; justify-content: flex-start; gap: 0; padding: 16px; border-radius: var(--r-lg); }
+.promo-tile-lg .promo-tile-t { max-width: min(58%, 8ch); font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.01em; text-transform: none; }
+:lang(th) .promo-tile-lg .promo-tile-t, :lang(ko) .promo-tile-lg .promo-tile-t { max-width: 58%; font-size: var(--fs-h3); }
+.promo-tile-lg .promo-tile-art { height: 136px; right: -6px; bottom: -16px; }
+.promo-tile-cta { margin-top: auto; text-shadow: none; }
+:is(.promo-tile, .promo-card) .btn-dark { background: color-mix(in srgb, var(--bg-0) 78%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent); letter-spacing: .04em; text-transform: uppercase; }
+:is(.promo-tile, .promo-card) .btn-dark:hover { background: var(--bg-0); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .promo-tile:hover .promo-tile-art { transform: translate(-3px, -3px) scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .promo-tile, .promo-tile-art { transition: none; } }
+
+/* Home banner row: phone = snap scroller; desktop 2×2; 4 across once the column is wide enough to hold the jackpot figure. */
+[data-section="hero"] { container: hero / inline-size; }
+.promo-row { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; scroll-padding-inline: 12px; }
+.promo-row::-webkit-scrollbar { display: none; }
+@media (min-width: 861px) { .promo-row { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-inner); overflow: visible; margin-inline: 0; padding-inline: 0; } }
+@container hero (min-width: 1040px) { .promo-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.promo-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; min-height: 176px; padding: 16px 18px; border: 1px solid var(--line-hi); border-radius: var(--r-lg); background: var(--tone, var(--bg-2)); scroll-snap-align: start; container: pc / inline-size; }
+.promo-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(0deg, color-mix(in srgb, var(--bg-1) 70%, transparent), transparent 40%), linear-gradient(90deg, color-mix(in srgb, var(--bg-1) 90%, transparent) 0%, color-mix(in srgb, var(--bg-1) 62%, transparent) 42%, transparent 74%); }
+.promo-card-art { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; transition: transform 300ms cubic-bezier(.23,1,.32,1); }
+.promo-card > :not(img) { max-width: 64%; }
+.promo-card-t { margin: 2px 0 0; font-size: var(--fs-h3); font-weight: 900; line-height: 1.2; text-wrap: balance; text-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 60%, transparent); }
+:lang(ko) .promo-card-t { word-break: keep-all; }
+:lang(th) .promo-card-t { overflow-wrap: anywhere; }
+.promo-card-s { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--text-mid); text-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 60%, transparent); }
+.promo-card > .promo-card-cta { max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: auto; padding-top: 10px; }
+.promo-card > .jp-amt { max-width: none; white-space: nowrap; }
+.promo-card-link { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--fs-xs); font-weight: 700; color: var(--text); text-shadow: 0 1px 3px var(--shade); text-decoration: underline; text-underline-offset: 3px; }
+.promo-card-link:hover { color: var(--text); }
+/* Jackpot tiers: a glass strip across the card so the four figures never sit on the art. */
+.promo-card > .jp-tiers { max-width: none; align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 10px; margin: 8px 0 0; padding: 6px 8px; border-radius: var(--r-md); background: color-mix(in srgb, var(--bg-0) 72%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent); font-size: var(--fs-xs); line-height: var(--lh-xs); backdrop-filter: blur(6px); }
+.promo-card .jp-tiers > div { display: flex; justify-content: space-between; gap: 6px; }
+.promo-card .jp-tiers dt { color: var(--text-dim); font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+@container pc (min-width: 380px) { .promo-card > .jp-tiers { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: 4px; text-align: center; } .promo-card .jp-tiers > div { display: block; } }
+.promo-card .jp-tiers dd { margin: 0; font-weight: 800; white-space: nowrap; }
+.promo-card > .promo-card-cta { position: relative; }
+@container pc (min-width: 300px) { .promo-card-t { font-size: var(--fs-h2); line-height: var(--lh-h2); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .promo-card:hover .promo-card-art { transform: scale(1.03); } }
+
+/* Category chips: one scrolling row; arrow buttons only on desktop and only while there is more to scroll. */
+.chip-row { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+.chip-row::-webkit-scrollbar { display: none; }
+@media (max-width: 860px) { .chip-row { margin-inline: -12px; padding-inline: 12px; scroll-padding-inline: 12px; } }
+.pill.chip { flex: none; min-height: 44px; gap: 8px; padding: 0 14px 0 8px; color: var(--text); scroll-snap-align: start; }
+.pill.chip img { transition: transform 200ms cubic-bezier(.23,1,.32,1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .pill.chip:hover img { transform: translateY(-2px) rotate(-6deg); } }
+.chip-step { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); background: var(--bg-3); border-color: var(--line-hi); color: var(--text); box-shadow: var(--sh-pop); }
+.chip-prev { left: -10px; }
+.chip-next { right: -10px; }
+.chip-step[hidden] { display: none; }
+@media (max-width: 860px) { .chip-step { display: none; } }
+
+/* Popular: one row of portrait covers with a player-count line under each. */
+[data-section="hot-games"] { container: hot / inline-size; }
+.cover-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 20px) / 3.3); gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.cover-row::-webkit-scrollbar { display: none; }
+@media (max-width: 860px) { .cover-row { margin-inline: -12px; padding-inline: 12px; scroll-padding-inline: 12px; } }
+@container hot (min-width: 560px) { .cover-row { grid-auto-columns: calc((100% - 40px) / 5); } }
+@container hot (min-width: 760px) { .cover-row { grid-auto-columns: calc((100% - 72px) / 7); gap: 12px; } }
+@container hot (min-width: 1040px) { .cover-row { grid-auto-columns: calc((100% - 108px) / 10); } }
+.cover-item { min-width: 0; scroll-snap-align: start; }
+.cover-item { container: cover / inline-size; }
+.cover-meta { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: var(--fs-xs); font-weight: 700; line-height: var(--lh-xs); color: var(--text-mid); white-space: nowrap; }
+@container cover (max-width: 129px) { .cover-rtp-l { display: none; } }
+
+/* Latest winners strip: 48px cover, game, player, payout pill; the top payout is outlined and tagged HOT. */
+.hs-wins { --hs-w: 78%; }
+@media (min-width: 861px) { .hs-wins { --hs-w: clamp(230px, calc((100% - 48px) / 4.4), 260px); } }
+.win-card { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-1); overflow: hidden; }
+.win-card.is-hot { border-color: var(--gold); background: linear-gradient(180deg, var(--gold-glow), var(--bg-1) 70%); }
+.win-thumb { width: 48px; height: 64px; flex: none; border-radius: var(--r-sm); object-fit: cover; object-position: 50% 20%; }
+.win-amt { display: inline-flex; align-items: center; min-height: 22px; margin-top: 4px; padding: 0 8px; border-radius: var(--r-sm); background: var(--gold); color: var(--gold-ink); font-size: var(--fs-xs); font-weight: 800; }
+.win-hot { position: absolute; right: 0; bottom: 0; gap: 2px; min-height: 20px; padding: 0 6px; border-radius: var(--r-sm) 0 0 0; }
+
+/* Providers: name, game count and four cover thumbnails per card. */
+.hs-vendors { --hs-w: 78%; }
+@media (min-width: 861px) { .hs-vendors { --hs-w: clamp(240px, calc((100% - 48px) / 4.4), 280px); } }
+.vd-card { display: grid; gap: 10px; height: 100%; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-1); color: var(--text); transition: border-color 120ms, background-color 120ms; }
+.vd-card:hover { border-color: var(--line-hi); background: var(--bg-2); }
+.vd-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.vd-logo { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--r-sm); background: var(--gold); color: var(--gold-ink); font-size: var(--fs-xs); font-weight: 900; letter-spacing: .02em; }
+.vd-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.vd-thumbs img { width: 100%; height: auto; aspect-ratio: 3 / 4; border-radius: var(--r-sm); object-fit: cover; }

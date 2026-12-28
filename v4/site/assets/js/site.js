@@ -192,38 +192,28 @@
     return '<a href="index.html" class="flex shrink-0 items-center' + (a ? ' ' + a : '') + '"><img src="' + LOGO + '" alt="Bet100" width="314" height="104" class="' + h + ' w-auto" /></a>';
   }
 
-  function walletCard() {
-    if (authed()) {
-      return '<div class="card mb-3.5">' +
-        '<p class="text-xs text-text-dim" data-i18n="wallet.label">' + esc(t('wallet.label')) + '</p>' +
-        '<p class="num mt-0.5 text-h2"><small class="mr-1 text-xs font-semibold text-text-dim">₩</small>' + fmt(USER.balance) + '</p>' +
-        '<p class="num mb-2.5 mt-0.5 flex justify-between text-xs text-text-dim">' + tx('wallet.points') + '<b class="text-text-mid">' + USER.points + '</b></p>' +
-        '<div class="grid grid-cols-2 gap-2"><a class="btn btn-gold btn-sm" href="deposit.html">' + tx('nav.deposit') + '</a><a class="btn btn-dark btn-sm" href="withdrawal.html">' + tx('nav.withdraw') + '</a></div></div>';
-    }
-    return '<div class="card mb-3.5">' +
-      '<p class="mb-2.5 text-xs text-text-mid" data-i18n="wallet.guest">' + esc(t('wallet.guest')) + '</p>' +
-      '<div class="grid grid-cols-2 gap-2"><button type="button" data-open-login class="btn btn-dark btn-sm">' + tx('auth.login') + '</button><button type="button" data-open-register class="btn btn-gold btn-sm">' + tx('auth.register') + '</button></div></div>';
-  }
-
   function navItem(it) {
     var on = it.href === navPage;
     return '<a class="nav-link" href="' + it.href + '"' + (on ? ' aria-current="page"' : '') + '><span class="ico">' + icon(it.ico, 'size-5') + '</span>' +
       '<span class="min-w-0 truncate" data-i18n="' + it.key + '">' + esc(t(it.key)) + '</span>' +
-      (it.tag ? '<span class="badge ' + it.tag[0] + '">' + it.tag[1] + '</span>' : '') + '</a>';
+      (it.tag ? '<span class="badge ' + it.tag[0] + '">' + it.tag[1] + '</span>' : '') + icon('right', 'nav-chev size-3.5') + '</a>';
   }
 
-  function sideCards() {
-    function card(tag, attrs, ico, titleKey, subKey) {
-      return '<' + tag + ' ' + attrs + ' class="card flex min-w-0 flex-col items-start gap-1.5 p-2.5 text-left">' +
-        '<span class="grid size-7 place-items-center rounded-sm bg-bg-3 text-gold">' + icon(ico, 'size-4') + '</span>' +
-        '<span class="min-w-0 max-w-full"><b class="block text-xs leading-snug [overflow-wrap:anywhere]" data-i18n="' + titleKey + '">' + esc(t(titleKey)) + '</b>' +
-        '<small class="block text-xs text-text-dim" data-i18n="' + subKey + '">' + esc(t(subKey)) + '</small></span></' + tag + '>';
-    }
-    return '<div data-sb-full class="mb-1 grid grid-cols-2 gap-2">' +
-      card('a', 'href="promotion.html"', 'gift', 'sidebar.bonusShop', 'sidebar.viewBonuses') +
-      card('a', 'href="promotion.html"', 'crown', 'sidebar.rewardsClub', 'sidebar.join') +
-      card('button', 'type="button" data-mock', 'phone', 'sidebar.androidApp', 'sidebar.download') +
-      card('button', 'type="button" data-mock', 'phone', 'sidebar.iosApp', 'sidebar.download') + '</div>';
+  /* Promo tiles: accent gradient from skin tokens with Tubi art bleeding off the right edge. */
+  function promoTile(o, lg) {
+    return '<a class="promo-tile' + (lg ? ' promo-tile-lg' : '') + '" data-tone="' + o.tone + '" href="' + o.href + '">' +
+      '<img class="promo-tile-art" src="' + IMG + 'tubi/' + o.art + '" alt="" width="' + o.w + '" height="' + o.h + '" loading="lazy" decoding="async" />' +
+      '<b class="promo-tile-t" data-i18n="' + o.title + '">' + esc(t(o.title)) + '</b>' +
+      (o.sub ? '<small class="promo-tile-s" data-i18n="' + o.sub + '">' + esc(t(o.sub)) + '</small>' : '') +
+      (o.cta ? '<span class="btn btn-dark btn-sm promo-tile-cta" data-i18n="' + o.cta + '">' + esc(t(o.cta)) + '</span>' : '') + '</a>';
+  }
+  var SIDE_TILES = [
+    { href: 'check-in.html', tone: 1, title: 'nav.Check-in', sub: 'tile.checkinSub', art: 'cms_v7_IMG1444_login-welcome.webp', w: 360, h: 280 },
+    { href: 'mall.html', tone: 2, title: 'sidebar.bonusShop', sub: 'sidebar.viewBonuses', art: 'cms_v7_IMG1439_avatar-coins.webp', w: 192, h: 192 },
+    { href: 'account.html', tone: 3, title: 'nav.vip', sub: 'tile.vipSub', art: 'cms_v7_IMG1443_avatar-crown.webp', w: 192, h: 192 }
+  ];
+  function sideTiles() {
+    return '<div data-sb-full class="mb-1 grid gap-2">' + SIDE_TILES.map(function (o) { return promoTile(o); }).join('') + '</div>';
   }
 
   function sbToggle() {
@@ -260,7 +250,11 @@
     return el && el.closest ? el.closest('#v7-sidebar .nav-link') : null;
   }
   document.addEventListener('focusin', function (e) { var a = sbTipTarget(e.target); if (a && a.matches(':focus-visible')) sbTip(a); else sbTip(null); });
-  document.addEventListener('focusout', function () { sbTip(null); });
+  document.addEventListener('focusout', function (e) {
+    sbTip(null);
+    var w = e.target.closest && e.target.closest('[data-search-wrap]');
+    if (w && !(e.relatedTarget && w.contains(e.relatedTarget)) && !$('#v7-search-pop').hidden) searchOpen(false);
+  });
   document.addEventListener('mouseover', function (e) { var a = sbTipTarget(e.target); if (a) sbTip(a); else if (tipEl && !tipEl.hidden && !sbTipTarget(document.activeElement)) sbTip(null); });
   document.addEventListener('scroll', function () { sbTip(null); }, true);
 
@@ -269,7 +263,7 @@
     var groups = GROUPS.map(function (g) {
       var open = closed.indexOf(g.id) < 0;
       var id = prefix + '-ng-' + g.id;
-      return '<div class="mt-2.5"><button type="button" class="nav-title" data-nav-group="' + g.id + '" aria-expanded="' + open + '" aria-controls="' + id + '">' +
+      return '<div class="nav-panel"><button type="button" class="nav-title" data-nav-group="' + g.id + '" aria-expanded="' + open + '" aria-controls="' + id + '">' +
         '<span data-i18n="' + g.key + '">' + esc(t(g.key)) + '</span>' + icon('chev', 'chev size-3.5') + '</button>' +
         '<div class="nav-items' + (open ? '' : ' closed') + '" id="' + id + '"><div>' + g.items.map(navItem).join('') + '</div></div></div>';
     }).join('');
@@ -279,8 +273,8 @@
     if (SKINS.indexOf(skin) < 0) skin = 'amber';
     return '<div class="flex min-h-full flex-col">' +
       '<div data-sb-top class="flex items-center justify-between gap-2 pb-3"><div data-sb-full>' + logo('-my-1 -ml-1 h-10') + '</div>' + (prefix === 'sb' ? sbToggle() : '') + '</div>' +
-      '<div data-wallet data-sb-full>' + walletCard() + '</div>' + sideCards() +
-      '<nav data-i18n-aria="nav.main" aria-label="' + esc(t('nav.main')) + '">' + groups + '</nav>' +
+      sideTiles() +
+      '<nav class="mt-2.5 grid gap-2.5" data-i18n-aria="nav.main" aria-label="' + esc(t('nav.main')) + '">' + groups + '</nav>' +
       '<div class="mt-auto grid gap-1 border-t border-line pt-3.5">' +
       '<label class="nav-link ring-within relative cursor-pointer"><span class="ico">' + icon('globe') + '</span><span class="sr-only" data-i18n="ui.lang">' + esc(t('ui.lang')) + '</span>' +
       '<select data-locale class="absolute inset-0 cursor-pointer opacity-0">' + (I.visible().indexOf(loc) < 0 ? '<option value="" disabled selected hidden></option>' : '') + I.visible().map(function (l) { return '<option value="' + l + '"' + (l === loc ? ' selected' : '') + '>' + names[l] + '</option>'; }).join('') + '</select>' +
@@ -291,8 +285,50 @@
       '</div></div>';
   }
 
-  function topBar() {
+  /* Desktop top nav: one row that scrolls sideways when it doesn't fit (data-more adds the edge fade). */
+  var TOP_NAV = [
+    { href: 'index.html', key: 'nav.lobby' },
+    { href: 'slot.html', key: 'cat.slot' },
+    { href: 'live.html', key: 'cat.live' },
+    { href: 'sport.html', key: 'cat.sport' },
+    { href: 'fish.html', key: 'cat.fish' },
+    { href: 'mini-games.html', key: 'cat.mini' },
+    { href: 'promotion.html', key: 'cat.promo' },
+    { href: 'account.html', key: 'nav.vip', badge: 'NEW' },
+    { href: 'events.html', key: 'cat.event', match: EVENT_PAGES },
+    { href: 'mall.html', key: 'nav.mall' }
+  ];
+  function topNav() {
+    return '<nav class="top-nav max-dt:hidden" data-top-nav data-i18n-aria="nav.top" aria-label="' + esc(t('nav.top')) + '">' + TOP_NAV.map(function (it) {
+      var on = it.match ? it.match.indexOf(page) >= 0 : it.href === page;
+      return '<a class="top-link" href="' + it.href + '"' + (on ? ' aria-current="page"' : '') + '>' + tx(it.key) + (it.badge ? '<span class="badge badge-new top-badge">' + it.badge + '</span>' : '') + '</a>';
+    }).join('') + '</nav>';
+  }
+  function syncTopNav() {
+    var n = $('[data-top-nav]');
+    if (n) n.toggleAttribute('data-more', n.scrollWidth - n.scrollLeft > n.clientWidth + 2);
+  }
+  function topSearch() {
     var q = new URLSearchParams(location.search).get('q') || '';
+    return '<div class="relative max-dt:hidden" data-search-wrap>' +
+      '<button type="button" class="icon-btn icon-btn-ghost" data-search-toggle aria-expanded="false" aria-controls="v7-search-pop" data-i18n-aria="ui.search" aria-label="' + esc(t('ui.search')) + '">' + icon('search', 'size-5') + '</button>' +
+      '<div id="v7-search-pop" class="search-pop" hidden>' +
+      '<form action="hot-games.html" role="search" class="relative">' +
+      '<span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-text-dim">' + icon('search', 'size-4') + '</span>' +
+      '<input name="q" type="search" data-top-search value="' + esc(q) + '" data-i18n-placeholder="ui.search" placeholder="' + esc(t('ui.search')) + '" data-i18n-aria="ui.search" aria-label="' + esc(t('ui.search')) + '" class="field pl-10 pr-11" />' +
+      '<kbd class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-sm border border-line bg-bg-2 px-1.5 text-xs font-semibold text-text-dim">/</kbd></form></div></div>';
+  }
+  function searchOpen(open, refocus) {
+    var b = $('[data-search-toggle]');
+    var pop = $('#v7-search-pop');
+    if (!b || !pop) return;
+    pop.hidden = !open;
+    b.setAttribute('aria-expanded', String(open));
+    if (open) { var s = $('[data-top-search]', pop); s.focus(); s.select(); }
+    else if (refocus) b.focus();
+  }
+
+  function topBar() {
     var right = authed()
       ? '<p class="num grid text-right text-xs text-text-dim max-sm:hidden">' + tx('wallet.points') + '<b class="text-sm text-text">' + USER.points + '</b></p>' +
         '<a href="account.html" class="btn btn-dark num px-3 max-[420px]:px-2.5"><small class="text-xs font-semibold text-text-mid">₩</small>' + fmt(USER.balance) + '</a>' +
@@ -300,14 +336,13 @@
         '<button type="button" class="icon-btn max-dt:hidden" data-bell aria-haspopup="dialog" aria-expanded="false" data-i18n-aria="ui.notice" aria-label="' + esc(t('ui.notice')) + '">' + icon('bell') + (load('v7.notifSeen', '') ? '' : '<i data-bell-dot class="absolute right-2.5 top-2.5 size-[7px] rounded-full bg-live ring-2 ring-bg-2"></i>') + '</button>' +
         '<a href="account.html" class="icon-btn rounded-full border-line-hi bg-bg-3 font-extrabold text-gold-hi max-dt:hidden" data-i18n-aria="nav.account" aria-label="' + esc(t('nav.account')) + '">' + esc(USER.name.charAt(0).toUpperCase()) + '</a>'
       : '<button type="button" data-open-login class="btn btn-ghost">' + tx('auth.login') + '</button><button type="button" data-open-register class="btn btn-gold max-[420px]:hidden">' + tx('auth.register') + '</button>';
-    return '<div class="flex h-full items-center gap-3 px-3 dt:px-6">' +
+    return '<div class="flex h-full items-center gap-3 px-3 dt:gap-4 dt:px-6">' +
       '<button type="button" data-open-drawer class="icon-btn icon-btn-ghost -ml-1.5 dt:hidden" data-i18n-aria="nav.openMenu" aria-label="' + esc(t('nav.openMenu')) + '">' + icon('menu', 'size-5') + '</button>' +
       '<div class="dt:hidden">' + logo('-my-0.5 -ml-1 h-8', 'min-h-11') + '</div>' +
-      '<form action="hot-games.html" role="search" class="relative hidden max-w-[460px] flex-1 dt:block">' +
-      '<span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-text-dim">' + icon('search', 'size-4') + '</span>' +
-      '<input name="q" type="search" data-top-search value="' + esc(q) + '" data-i18n-placeholder="ui.search" placeholder="' + esc(t('ui.search')) + '" data-i18n-aria="ui.search" aria-label="' + esc(t('ui.search')) + '" class="field pl-10 pr-11" />' +
-      '<kbd class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-sm border border-line bg-bg-2 px-1.5 text-xs font-semibold text-text-dim">/</kbd></form>' +
-      '<div class="ml-auto flex items-center gap-2">' + right + '</div></div>';
+      topNav() +
+      '<div class="ml-auto flex flex-none items-center gap-2">' + topSearch() +
+      '<a href="promotion.html" class="icon-btn icon-btn-ghost max-dt:hidden" data-i18n-aria="cat.promo" aria-label="' + esc(t('cat.promo')) + '">' + icon('gift', 'size-5') + '</a>' +
+      '<span class="mx-1 h-6 w-px bg-line max-dt:hidden" aria-hidden="true"></span>' + right + '</div></div>';
   }
 
   function footer() {
@@ -333,29 +368,36 @@
       it('account.html', 'nav.me', 'user', ME_PAGES.indexOf(page) >= 0) + '</nav>';
   }
 
+  var RAIL_TILES = [
+    { href: 'slot.html', tone: 1, title: 'tile.topSlots', cta: 'home.playNow', art: 'cms_v7_IMG1450_jackpot.webp', w: 448, h: 560 },
+    { href: 'live.html', tone: 4, title: 'tile.liveTables', cta: 'tile.joinAction', art: 'cms_v7_IMG1445_vip-toast.webp', w: 240, h: 240 },
+    { href: 'account.html', tone: 3, title: 'tile.loyalty', cta: 'tile.benefits', art: 'cms_v7_IMG1443_avatar-crown.webp', w: 192, h: 192 },
+    { href: 'sport.html', tone: 2, title: 'nav.sportBet', cta: 'tile.betNow', art: 'cms_v7_IMG1438_avatar-whistle.webp', w: 192, h: 192 }
+  ];
   function rail() {
-    var vip = '<section class="rail-card rail-vip"><span class="rail-vip-art" aria-hidden="true"><img src="' + IMG + 'tubi/cms_v7_IMG1447_vip-observatory.webp" alt="" width="1000" height="465" loading="lazy" class="rail-vip-bg" /><img src="' + IMG + 'tubi/cms_v7_IMG1445_vip-toast.webp" alt="" width="240" height="240" loading="lazy" class="rail-vip-tubi" /></span>' +
-      '<div class="flex items-center gap-3"><img src="' + IMG + 'vip/cms_v7_IMG1662_vip-tier-3-96.webp" alt="" width="48" height="48" loading="lazy" class="size-12" />' +
-      '<div class="min-w-0 flex-1"><h2 class="mb-0">' + tx('vip.title') + '</h2><div class="bar my-2"><i style="width:64%"></i></div></div></div>' +
-      '<p class="num m-0 text-xs text-text-dim">' + tx('vip.next') + '</p></section>';
     var evs = '<section class="rail-card"><h2>' + tx('rail.myEvents') + '<a class="text-xs font-bold text-text-mid hover:text-text" href="events.html">' + tx('ui.viewAll') + '</a></h2><ul class="rail-list">' +
       EVENTS.map(function (e) {
         return '<li><a href="' + e.href + '"><span class="ico">' + icon(e.ico, 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b><small class="num font-bold text-gold-hi">' + (e.preview || !authed() ? evSchedule(e) : txn(e.left[0], e.left[1])) + '</small></span></a></li>';
       }).join('') +
       '<li><a href="check-in.html"><span class="ico">' + icon('cal', 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="nav.Check-in">' + esc(t('nav.Check-in')) + '</b><small>' + txn('checkin.streak', CI_STREAK) + '</small></span></a></li></ul></section>';
-    var wins = '<section class="rail-card"><h2>' + tx('home.bigWins') + '<span class="inline-flex items-center gap-1.5 text-xs font-bold text-live"><i class="size-2 rounded-full bg-live"></i>' + tx('home.realtime') + '</span></h2><ul class="rail-list">' +
-      WINS.slice(0, 5).map(function (w) {
-        var g = gameById(w.g);
-        return '<li><div>' + leaderboardAvatar(w) + '<span class="min-w-0 flex-1"><b>' + esc(g.name) + '</b><small>' + w.p + ' · ×' + w.x + '</small></span><span class="num text-sm font-extrabold text-win">' + w.pay + '</span></div></li>';
-      }).join('') + '</ul></section>';
-    return vip + evs + wins;
+    var tiles = '<div class="grid gap-3">' + RAIL_TILES.map(function (o) { return promoTile(o, true); }).join('') + '</div>';
+    return evs + tiles;
   }
 
   function renderShell() {
     var side = $('#v7-sidebar');
     if (side) { side.innerHTML = sidebarInner('sb'); applySb(); }
     var head = $('#v7-header');
-    if (head) head.innerHTML = topBar();
+    if (head) {
+      head.innerHTML = topBar();
+      var tn = $('[data-top-nav]', head);
+      if (tn) {
+        var cur = $('[aria-current]', tn);
+        if (cur && cur.offsetLeft + cur.offsetWidth > tn.clientWidth) tn.scrollLeft = cur.offsetLeft - 24;
+        tn.addEventListener('scroll', syncTopNav, { passive: true });
+        if (window.ResizeObserver) new ResizeObserver(syncTopNav).observe(tn); else syncTopNav();
+      }
+    }
     var foot = $('#v7-footer');
     if (foot) foot.innerHTML = footer();
     var tb = $('#v7-tabbar');
@@ -741,14 +783,14 @@
   }
 
   /* ── 遊戲卡 ── */
-  function gameCard(g, eager) {
+  function gameCard(g, eager, noRtp) {
     var fav = favs().indexOf(g.id) >= 0;
     var sub = g.sub ? tx(g.sub) : g.mock ? tx('cat.live') : 'Bet100 Originals';
     var name = g.key ? tx(g.key) : esc(g.name);
     var badge = g.tag ? '<span class="badge absolute left-2 top-2 ' + GAME_TAGS[g.tag][1] + '" data-i18n="' + GAME_TAGS[g.tag][0] + '">' + esc(t(GAME_TAGS[g.tag][0])) + '</span>' : '';
     return '<article class="game" data-game="' + g.id + '">' +
       '<img src="' + cover(g) + '" alt="" width="480" height="640"' + (eager ? '' : ' loading="lazy"') + ' />' +
-      badge + (g.rtp ? '<span class="badge game-rtp num absolute left-2 top-2 text-win">RTP ' + g.rtp + '%</span>' : '') +
+      badge + (g.rtp && !noRtp ? '<span class="badge game-rtp num absolute left-2 top-2 text-win">RTP ' + g.rtp + '%</span>' : '') +
       '<button type="button" data-fav="' + g.id + '" aria-pressed="' + fav + '" data-i18n-aria="' + (fav ? 'ui.unfav' : 'ui.fav') + '" aria-label="' + esc(t(fav ? 'ui.unfav' : 'ui.fav')) + '" class="absolute right-0 top-0 z-[1] grid size-11 place-items-center">' +
       '<span class="game-rtp grid size-8 place-items-center rounded-full ' + (fav ? 'text-gold-hi' : 'text-text') + '"><svg class="size-4" viewBox="0 0 24 24" fill="' + (fav ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">' + ICON.star + '</svg></span></button>' +
       '<div class="game-play"><button type="button" data-play="' + g.id + '" class="btn btn-gold btn-sm">' + icon('play', 'size-3.5') + tx('ui.play') + '</button></div>' +
@@ -880,26 +922,30 @@
       return '<li class="panel flex min-w-0 items-center gap-3 p-2 pr-(--pad-card)"><img src="' + x[1] + '" alt="" width="480" height="640" loading="lazy" class="size-14 flex-none rounded-md object-cover object-top dt:size-16" />' +
         '<h3 class="min-w-0 text-sm font-bold leading-snug [overflow-wrap:anywhere]" data-i18n="' + x[0] + '">' + esc(t(x[0])) + '</h3></li>';
     }).join('');
+    /* Winners strip: thumb, game, player, payout pill; the largest payout carries the HOT tag. */
     var wn = $('[data-winners]');
-    if (wn) wn.innerHTML = WINNERS.map(function (w, i) {
-      return '<li class="card flex min-w-0 flex-col gap-1">' +
-        '<span class="flex items-center gap-2.5 text-xs font-bold text-text-mid">' + avatarImage(AVATARS[i % AVATARS.length]) + '' + txn('winners.won', w[0]) + '</span>' +
-        '<b class="num text-h3 text-gold-hi jp-amt">' + esc(w[1]) + '</b>' +
-        '<span class="flex flex-wrap items-center gap-1.5 text-xs text-text-dim"><span class="badge">' + tx(w[2]) + '</span><span class="[overflow-wrap:anywhere]">' + esc(w[3]) + '</span></span></li>';
-    }).join('');
-    /* Partner strip: the visible list is the real one; the copy only completes the marquee loop. */
+    if (wn) {
+      var amt = function (w) { return Number(w[1].replace(/[^\d]/g, '')); };
+      var top = WINNERS.reduce(function (m, w, i) { return amt(w) > amt(WINNERS[m]) ? i : m; }, 0);
+      wn.innerHTML = WINNERS.map(function (w, i) {
+        return '<li class="win-card' + (i === top ? ' is-hot' : '') + '"><img src="' + coverN(COVER_OK[(i * 3 + 1) % COVER_OK.length]) + '" alt="" width="480" height="640" loading="lazy" class="win-thumb" />' +
+          '<span class="min-w-0 flex-1"><b class="block truncate text-sm">' + esc(w[3]) + '</b>' +
+          '<span class="flex min-w-0 items-center gap-1.5 text-xs text-text-dim"><span class="truncate">' + esc(w[0]) + '</span><span class="text-text-dim" aria-hidden="true">·</span>' + tx(w[2], ' class="truncate"') + '</span>' +
+          '<span class="win-amt num">' + esc(w[1]) + '</span></span>' +
+          (i === top ? '<span class="badge badge-live win-hot">' + icon('fire', 'size-3') + 'HOT</span>' : '') + '</li>';
+      }).join('');
+    }
+    /* Provider cards: game counts are stable mock numbers derived from the code. */
     var vd = $('[data-vendors]');
-    var tile = function (v) { return '<li class="vd-tile num">' + v + '</li>'; };
-    if (vd) vd.innerHTML = VENDORS.map(tile).join('');
-    var vdup = $('[data-vendors-dup]');
-    if (vdup) vdup.innerHTML = VENDORS.map(tile).join('');
-    var vp = $('[data-vd-pause]');
-    if (vp) vp.addEventListener('click', function () {
-      var on = vp.getAttribute('aria-pressed') !== 'true';
-      vp.setAttribute('aria-pressed', String(on));
-      vp.closest('.vd').toggleAttribute('data-paused', on);
-      $('[data-vd-icon]', vp).setAttribute('d', on ? 'M8 5.5v13l10.5-6.5z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z');
-    });
+    if (vd) vd.innerHTML = VENDORS.map(function (v, i) {
+      var h = 0;
+      for (var k = 0; k < v.length; k++) h = (Math.imul(h, 31) + v.charCodeAt(k)) >>> 0;
+      var thumbs = '';
+      for (var j = 0; j < 4; j++) thumbs += '<img src="' + coverN(COVER_OK[(i + j * 3) % COVER_OK.length]) + '" alt="" width="480" height="640" loading="lazy" />';
+      return '<li><a class="vd-card" href="slot.html"><span class="vd-head"><span class="vd-logo num" aria-hidden="true">' + v.slice(0, 3) + '</span>' +
+        '<span class="min-w-0 flex-1"><b class="block truncate text-sm">' + v + '</b><small class="block text-xs text-text-dim">' + txn('unit.games', 12 + h % 280) + '</small></span>' + icon('right', 'size-4 text-text-dim') + '</span>' +
+        '<span class="vd-thumbs" aria-hidden="true">' + thumbs + '</span></a></li>';
+    }).join('');
   }
 
   function popKey() { var d = new Date(); return 'v7.popupHide.' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -964,9 +1010,8 @@
         ['promotion.html', '1224_icon-promo-192', 'cat.promo', 'unit.offers', '8'], ['events.html', '1226_icon-event-192', 'cat.event', 'unit.events', '7']
       ];
       cats.innerHTML = C.map(function (c) {
-        return '<a class="card lift flex min-w-0 flex-col items-center gap-1.5 px-1.5 text-center font-bold text-text-mid hover:text-text max-[480px]:px-1 dt:max-[1160px]:px-1" href="' + c[0] + '">' +
-          '<img src="' + ic(c[1]) + '" alt="" width="48" height="48" class="size-12" /><span class="cat-name max-w-full" data-i18n="' + c[2] + '">' + esc(t(c[2])) + '</span>' +
-          '<small class="num mt-auto text-xs font-semibold text-text-dim">' + txn(c[3], c[4]) + '</small></a>';
+        return '<a class="pill chip" href="' + c[0] + '"><img src="' + ic((Number(c[1].slice(0, 4)) - 1) + c[1].slice(4).replace('-192', '-96')) + '" alt="" width="28" height="28" class="size-7" />' +
+          '<span data-i18n="' + c[2] + '">' + esc(t(c[2])) + '</span><small class="num text-xs font-semibold text-text-dim">' + esc(c[4]) + '</small></a>';
       }).join('');
     }
     var ev = $('[data-events]');
@@ -976,7 +1021,14 @@
     if (!again) { homeExtras(); initPopup(); }
     var rail = $('[data-hot-rail]');
     if (rail) {
-      var draw = function () { rail.innerHTML = GAMES.filter(function (g) { return !g.mock; }).slice(0, 8).map(function (g) { return gameCard(g); }).join(''); };
+      /* Player counts are mock data: a stable number derived from the game id. */
+      var players = function (id) { var h = 0; for (var k = 0; k < id.length; k++) h = (Math.imul(h, 131) + id.charCodeAt(k)) >>> 0; return 8 + h % 140; };
+      var draw = function () {
+        rail.innerHTML = GAMES.filter(function (g) { return !g.mock; }).slice(0, 10).map(function (g) {
+          return '<div class="cover-item">' + gameCard(g, false, true) +
+            '<p class="cover-meta num">' + icon('user', 'size-3.5') + '<span>' + players(g.id) + '</span>' + (g.rtp ? '<span class="cover-rtp ml-auto text-win"><span class="cover-rtp-l">RTP </span>' + g.rtp + '%</span>' : '') + '</p></div>';
+        }).join('');
+      };
       draw();
       if (!again) bindGames(rail, draw);
     }
@@ -987,9 +1039,10 @@
       function sync() {
         var max = target.scrollWidth - target.clientWidth - 2;
         b.disabled = max <= 0 ? false : dirOf < 0 ? target.scrollLeft <= 2 : target.scrollLeft >= max;
+        if (b.hasAttribute('data-rail-hide')) b.hidden = max <= 0 || b.disabled;
       }
       target.addEventListener('scroll', sync, { passive: true });
-      window.addEventListener('resize', sync);
+      if (window.ResizeObserver) new ResizeObserver(sync).observe(target); else window.addEventListener('resize', sync);
       sync();
       b.addEventListener('click', function () {
         var dir = Number(b.getAttribute('data-rail-step'));
@@ -2474,6 +2527,10 @@
   }
 
   document.addEventListener('click', function (e) {
+    var st = e.target.closest('[data-search-toggle]');
+    if (st) { searchOpen(st.getAttribute('aria-expanded') !== 'true'); return; }
+    var sp = $('#v7-search-pop');
+    if (sp && !sp.hidden && !e.target.closest('[data-search-wrap]')) searchOpen(false);
     var au = e.target.closest('[data-open-login],[data-open-register]');
     if (au) { e.preventDefault(); var dr = document.getElementById('v7-drawer'); if (dr && dr.open) dr.close(); openAuth(au.hasAttribute('data-open-register') ? 'register' : 'login'); return; }
     if (e.target.closest('[data-open-drawer]')) { openDrawer(); return; }
@@ -2531,8 +2588,14 @@
     if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
     var tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
-    var s = $('[data-top-search]');
-    if (s && s.offsetParent) { e.preventDefault(); s.focus(); }
+    var b = $('[data-search-toggle]');
+    if (b && b.offsetParent) { e.preventDefault(); searchOpen(true); }
+  });
+  if (!window.ResizeObserver) addEventListener('resize', syncTopNav);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var pop = $('#v7-search-pop');
+    if (pop && !pop.hidden) { e.preventDefault(); searchOpen(false, true); }
   });
 
   function initReveal() {
