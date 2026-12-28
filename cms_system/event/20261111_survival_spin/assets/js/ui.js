@@ -1,7 +1,7 @@
 /*
  * 票根 GUI 元件（正式外觀；網址 ?ui=old 看回舊版）：圖片以 --ui-<name> 提供給 config.ui.css，並在 <html> 標上 data-ui。
  * 圖片同時交給進站載入畫面等待；任一張圖或樣式載不到就整組退回原本外觀。
- * 3D 守衛接在同一個開關後面，?host=2d 只看新外觀與原本的角色圖。
+ * 原本的 2D 守衛為預設；?host=3d 或 ?host=guard-old 只供 3D 歷史預覽。
  */
 (function () {
   'use strict';
@@ -32,7 +32,8 @@
     link.remove();
   });
 
-  if (ui.guard && !/[?&]host=2d(&|$)/.test(location.search)) {
+  var hostMode = new URLSearchParams(location.search).get('host');
+  if (ui.guard && (hostMode === '3d' || hostMode === 'guard-old')) {
     import(new URL(ui.guard.script, document.baseURI).href).then(function (module) {
       return module.mount(document.querySelector('.ev-host'), ui.guard);
     }).catch(function () { /* 沒有 WebGL2 或模型載不到：留著原本的角色圖 */ });
