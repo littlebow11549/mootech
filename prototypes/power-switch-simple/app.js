@@ -1,7 +1,7 @@
 // Visual prototype: no files are installed and no network connection is changed.
 (() => {
   const $ = id => document.getElementById(id);
-  const app = $("app"), title = $("title"), detail = $("detail"), timer = $("timer"), action = $("action"), label = $("label"), fill = $("fill"), notice = $("notice");
+  const app = $("app"), title = $("title"), detail = $("detail"), timer = $("timer"), action = $("action"), label = $("label"), fill = $("fill");
   // Same integration point as ../power-switch-ui: define window.connectVPN returning a promise; false or a rejection means failure. Without it the connection always succeeds.
   const connectVPN = () => new Promise(done => done(typeof window.connectVPN === "function" ? window.connectVPN() : true)).then(ok => ok !== false, () => false);
   const wait = ms => new Promise(done => setTimeout(done, ms));
@@ -30,7 +30,7 @@
     if (next === "on") { since = Date.now(); tick(); }
   }
   function update() {
-    show("updating"); notice.hidden = true;
+    show("updating"); app.dataset.updated = ""; // hidden by CSS but still laid out, so nothing below it moves
     return new Promise(done => {
       const start = performance.now();
       const step = now => {
