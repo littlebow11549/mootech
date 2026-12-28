@@ -654,6 +654,8 @@ window.EventDaily?.watch({
 });
 const pictures = cfg.party.open ? art.want('party') : art.refresh();
 try {
+  // Let the first screen's pictures take the bandwidth before the 3D props (~7.7 MB) start downloading.
+  await Promise.race([Promise.resolve(pictures).catch(() => {}), new Promise(r => setTimeout(r, 4000))]);
   const { createScene } = await import('./scene.js'), canvas = $('view');
   view = await createScene(canvas, cfg, { calm, still: () => chosen === '1', beat: () => audio.playing === cfg.party.stage.id ? audio.at : null, onJab: heavy => audio.play('duelHit', { gain: heavy ? 1.18 : 1 }) });
   const picture = gone => { lost = gone; if (gone) { pause(); } else resize(); quitView(); if (screen === 'select') say('selectNotice', gone ? 'view.lost' : 'select.hint'); };

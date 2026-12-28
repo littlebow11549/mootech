@@ -28,8 +28,10 @@
   var SECTIONS = [
     ['hero', '主視覺與累積獎池'],
     ['categories', '遊戲分類'],
-    ['events', '進行中活動'],
     ['hot-games', '熱門遊戲'],
+    ['vendors', '合作廠商'],
+    ['recent-winners', '近期贏家'],
+    ['events', '進行中活動'],
     ['sports-wins', '體育直播與最新大獎'],
     ['vip-checkin-mall', 'VIP、每日簽到、商城'],
     ['my-records', '我的紀錄'],
@@ -37,10 +39,8 @@
     ['poker-games', '熱門撲克遊戲與錦標賽'],
     ['features', '火力全開，盡情暢玩'],
     ['explore-more', '探索更多'],
-    ['recent-winners', '近期贏家'],
     ['reviews', '玩家評價'],
-    ['intro', '平台介紹'],
-    ['vendors', '合作廠商']
+    ['intro', '平台介紹']
   ];
   var SPANS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   var PAGES = [

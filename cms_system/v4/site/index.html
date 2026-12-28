@@ -6,7 +6,7 @@
   <title data-i18n-title>CMS_Frontend_v4</title>
   <meta name="theme-color" content="#0A0E16" />
   <script>try{var k=localStorage.getItem('v7.skin')||'amber';if(k==='jade')k='sapphire';if(k==='sapphire'||k==='amethyst')document.documentElement.setAttribute('data-skin',k);if(localStorage.getItem('v7.sb')==='mini')document.documentElement.setAttribute('data-sb','mini');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
-  <link rel="stylesheet" href="assets/css/tailwind.css?v=20261221-fill" />
+  <link rel="stylesheet" href="assets/css/tailwind.css?v=20261228-lobby2" />
 </head>
 <body>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-gold-ink" data-i18n="ui.skip">跳到主要內容</a>
@@ -15,37 +15,54 @@
     <div class="flex min-w-0 flex-col">
       <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-bg-0/90 backdrop-blur-md"></header>
       <main id="main" tabindex="-1" class="mx-auto w-full max-w-400 flex-1 px-3 pb-24 pt-4 dt:px-6 dt:pb-10 dt:pt-6 grid grid-cols-[minmax(0,1fr)] content-start gap-(--gap-chapter) wide:grid-cols-12" data-grid12>
-        <section data-section="hero" class="grid grid-cols-[minmax(0,1fr)] gap-4 dt:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]" aria-labelledby="jp-title">
+        <section data-section="hero" aria-labelledby="jp-title">
           <h1 class="sr-only" data-i18n="brand.name">Bet100</h1>
-          <div class="panel-feature jp-hero relative overflow-hidden dt:min-h-75"><img src="assets/images/tubi/cms_v7_IMG1453_jackpot-v2.webp" alt="" width="1280" height="800" fetchpriority="high" class="jp-tubi" />
-            <p id="jp-title" class="eyebrow"><i class="pulse" aria-hidden="true"></i><span data-i18n="home.jpLabel">全站累積獎池</span></p>
-            <p class="jp-amt num mb-1 mt-2 text-display font-extrabold tracking-tight text-gold-hi"><small class="mr-1.5 text-h2 text-gold">₩</small><span data-jp>3,284,917,402</span></p>
-            <p class="jp-sub text-text-mid" data-i18n="home.jpSub">每一筆電子遊戲投注都在累積，任何一轉都可能開出 Grand。</p>
-            <div class="jp-cta mt-(--gap-inner) flex flex-wrap gap-2"><a class="btn btn-gold btn-lg" href="hot-games.html" data-i18n="home.playNow">立即遊戲</a><a class="btn btn-ghost btn-lg" href="promotion.html" data-i18n="home.jpRules">獎池規則</a></div>
-            <div class="jp-tiers num grid grid-cols-2 gap-2 pt-(--pad-panel) wide:grid-cols-4"><div class="card py-2.5"><b class="block text-xs tracking-widest text-text-dim">GRAND</b><span class="text-base font-extrabold text-gold-hi">₩ 2.81B</span></div><div class="card py-2.5"><b class="block text-xs tracking-widest text-text-dim">MAJOR</b><span class="text-base font-extrabold">₩ 386.4M</span></div><div class="card py-2.5"><b class="block text-xs tracking-widest text-text-dim">MINOR</b><span class="text-base font-extrabold">₩ 71.2M</span></div><div class="card py-2.5"><b class="block text-xs tracking-widest text-text-dim">MINI</b><span class="text-base font-extrabold">₩ 9.8M</span></div></div>
+          <div class="promo-row">
+            <article class="promo-card" data-tone="1"><img class="promo-card-art" src="assets/images/tubi/cms_v7_IMG1453_jackpot-v2.webp" alt="" width="1280" height="800" fetchpriority="high" />
+              <p id="jp-title" class="eyebrow"><i class="pulse" aria-hidden="true"></i><span data-i18n="home.jpLabel">全站累積獎池</span></p>
+              <p class="promo-card-t jp-amt num text-gold-hi"><small class="mr-1 text-gold">₩</small><span data-jp>3,284,917,402</span></p>
+              <dl class="jp-tiers num"><div><dt>GRAND</dt><dd class="text-gold-hi">₩ 2.81B</dd></div><div><dt>MAJOR</dt><dd>₩ 386.4M</dd></div><div><dt>MINOR</dt><dd>₩ 71.2M</dd></div><div><dt>MINI</dt><dd>₩ 9.8M</dd></div></dl>
+              <div class="promo-card-cta"><a class="btn btn-dark btn-sm" href="hot-games.html" data-i18n="home.playNow">立即遊戲</a><a class="promo-card-link" href="promotion.html" data-i18n="home.jpRules">獎池規則</a></div>
+            </article>
+            <article class="promo-card" data-tone="3"><img class="promo-card-art promo-card-art-left" src="assets/images/tubi/cms_v7_IMG1451_christmas-wish.webp" alt="" width="1280" height="832" decoding="async" />
+              <p class="eyebrow" data-i18n="home.limited">限時活動</p>
+              <h2 class="promo-card-t" data-i18n="home.promoTitle">聖誕星願：每天 3 次免費許願</h2>
+              <p class="promo-card-s" data-i18n="home.promoBody">集滿星光開出 EPIC 以上的隱藏獎品。</p>
+              <div class="promo-card-cta"><a class="btn btn-dark btn-sm" href="christmas-star.html" data-i18n="home.join">參加活動</a><span class="num text-xs font-extrabold text-text-mid"><span data-countdown></span> <b class="text-text" data-countdown-clock></b></span></div>
+            </article>
+            <article class="promo-card" data-tone="2"><img class="promo-card-art" src="assets/images/tubi/cms_v7_IMG1432_desert-genie-gift.webp" alt="" width="1280" height="832" loading="lazy" decoding="async" />
+              <h2 class="promo-card-t" data-i18n="home.bnPromoT">每週加碼優惠</h2>
+              <p class="promo-card-s" data-i18n="home.bnPromoS">儲值紅利、返水與免費旋轉</p>
+              <div class="promo-card-cta"><a class="btn btn-dark btn-sm" href="promotion.html" data-i18n="sidebar.viewBonuses">查看獎勵</a></div>
+            </article>
+            <article class="promo-card" data-tone="4"><img class="promo-card-art" src="assets/images/tubi/cms_v7_IMG1431_cosmic-card-pack.webp" alt="" width="1280" height="832" loading="lazy" decoding="async" />
+              <h2 class="promo-card-t" data-i18n="home.bnMallT">點數商城：加購抽獎</h2>
+              <p class="promo-card-s" data-i18n="mall.sub">用點數換抽獎次數，加購越多送越多</p>
+              <div class="promo-card-cta"><a class="btn btn-dark btn-sm" href="mall.html" data-i18n="mall.enter">進入商城</a></div>
+            </article>
           </div>
-          <article class="ev-card hero-promo lift flex flex-col rounded-lg border border-line bg-bg-1">
-            <div class="ev-art"><img src="assets/images/tubi/cms_v7_IMG1451_christmas-wish.webp" alt="" width="1280" height="832" fetchpriority="high" />
-              <div class="hero-promo-cap"><span class="eyebrow" data-i18n="home.limited">限時活動</span>
-              <h2 class="ev-title text-h3 dt:text-h2" data-i18n="home.promoTitle">聖誕星願：每天 3 次免費許願</h2></div></div>
-            <div class="flex flex-1 flex-col gap-1.5 p-(--pad-panel) pt-3">
-              <p class="text-sm text-text-mid" data-i18n="home.promoBody">集滿星光開出 EPIC 以上的隱藏獎品。</p>
-              <div class="mt-auto flex flex-wrap items-center gap-2.5 pt-2"><a class="btn btn-gold" href="christmas-star.html" data-i18n="home.join">參加活動</a>
-                <span class="num text-sm font-extrabold text-text-mid"><span data-countdown></span> <b class="text-text" data-countdown-clock></b></span></div>
-            </div>
-          </article>
         </section>
-        <section data-section="categories" aria-labelledby="cats-title">
+        <section data-section="categories" aria-labelledby="cats-title" class="relative">
           <h2 id="cats-title" class="sr-only" data-i18n="home.cats">遊戲分類</h2>
-          <div data-cats class="grid auto-rows-fr grid-cols-4 gap-2 max-[374px]:gap-1.5 dt:grid-cols-8"></div>
+          <div data-cats class="chip-row" tabindex="-1"></div>
+          <button type="button" class="icon-btn icon-btn-sm chip-step chip-prev" data-rail-step="-1" data-rail-target="[data-cats]" data-rail-hide data-i18n-aria="ui.prev" aria-label="上一組"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" class="icon-btn icon-btn-sm chip-step chip-next" data-rail-step="1" data-rail-target="[data-cats]" data-rail-hide data-i18n-aria="ui.next" aria-label="下一組"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </section>
+        <section data-section="hot-games" aria-labelledby="hot-title">
+          <div class="sec-head"><h2 id="hot-title" class="sec-title" data-i18n="nav.hot">熱門遊戲</h2><a class="sec-more" href="hot-games.html"><span data-i18n="ui.viewAll">查看全部</span><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
+          <div data-hot-rail class="cover-row"></div>
+        </section>
+        <section data-section="vendors" aria-labelledby="vendor-title">
+          <div class="sec-head"><h2 id="vendor-title" class="sec-title" data-i18n="vendor.title">合作廠商</h2><span class="sec-ctrl"><button type="button" class="icon-btn" data-rail-step="-1" data-rail-target="[data-vendors]" data-i18n-aria="ui.prev" aria-label="上一組"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="icon-btn" data-rail-step="1" data-rail-target="[data-vendors]" data-i18n-aria="ui.next" aria-label="下一組"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div>
+          <ul data-vendors class="hscroll hs-vendors m-0 list-none p-0" tabindex="0" aria-labelledby="vendor-title"></ul>
+        </section>
+        <section data-section="recent-winners" aria-labelledby="winners-title">
+          <div class="sec-head"><div><p class="sec-kicker sec-kicker-live"><i class="pulse" aria-hidden="true"></i><span data-i18n="home.realtime">即時</span></p><h2 id="winners-title" class="sec-title" data-i18n="winners.title">加入近期贏家行列</h2></div><a class="sec-more" href="promotion.html"><span data-i18n="ui.viewMore">查看更多</span><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
+          <ul data-winners class="hscroll hs-wins m-0 list-none p-0" tabindex="0" aria-labelledby="winners-title"></ul>
         </section>
         <section data-section="events" aria-labelledby="events-title">
           <div class="sec-head"><h2 id="events-title" class="sec-title" data-i18n="home.events">進行中活動</h2><a class="sec-more" href="events.html"><span data-i18n="home.allEvents" data-i18n-n="7">全部 7 檔</span><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
           <div data-events class="rail rail-wide grid gap-(--gap-inner) dt:grid-cols-3 wide:grid-cols-6"></div>
-        </section>
-        <section data-section="hot-games" aria-labelledby="hot-title">
-          <div class="sec-head"><h2 id="hot-title" class="sec-title" data-i18n="nav.hot">熱門遊戲</h2><a class="sec-more" href="hot-games.html"><span data-i18n="ui.viewAll">查看全部</span><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
-          <div data-hot-rail class="rail grid gap-(--gap-inner) dt:grid-cols-4 wide:grid-cols-8"></div>
         </section>
         <section data-section="sports-wins" class="grid grid-cols-[minmax(0,1fr)] gap-(--gap-inner) wide:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]" aria-labelledby="sports-title">
           <div class="sec-head col-span-full mb-0"><div><p class="sec-kicker" data-i18n="grp.sport">體育</p><h2 id="sports-title" class="sec-title" data-i18n="home.sportsLive">體育直播</h2></div><a class="sec-more" href="sport.html"><span data-i18n="home.liveCount" data-i18n-n="32">32 場進行中</span><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
@@ -102,10 +119,6 @@
           <div class="sec-head"><h2 id="explore-title" class="sec-title" data-i18n="explore.title">探索更多</h2></div>
           <ul data-explore class="m-0 grid list-none grid-cols-2 gap-2 p-0 dt:grid-cols-3"></ul>
         </section>
-        <section data-section="recent-winners" aria-labelledby="winners-title" class="panel @container overflow-hidden">
-          <div class="sec-head"><div><p class="sec-kicker sec-kicker-live"><i class="pulse" aria-hidden="true"></i><span data-i18n="home.realtime">即時</span></p><h2 id="winners-title" class="sec-title" data-i18n="winners.title">加入近期贏家行列</h2></div><a class="sec-more" href="promotion.html"><span data-i18n="ui.viewMore">查看更多</span><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
-          <ul data-winners class="m-0 grid list-none grid-cols-2 gap-2 p-0 @xl:grid-cols-3 @4xl:grid-cols-6"></ul>
-        </section>
         <section data-section="reviews" aria-labelledby="reviews-title">
           <div class="sec-head"><h2 id="reviews-title" class="sec-title" data-i18n="reviews.title">聽聽玩家怎麼說</h2><span class="sec-ctrl"><button type="button" class="icon-btn" data-rail-step="-1" data-rail-target="[data-reviews]" data-i18n-aria="ui.prev" aria-label="上一組"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="icon-btn" data-rail-step="1" data-rail-target="[data-reviews]" data-i18n-aria="ui.next" aria-label="下一組"><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div>
           <div data-reviews class="hscroll hs-reviews" tabindex="0" role="group" aria-labelledby="reviews-title"></div>
@@ -114,16 +127,12 @@
           <h2 id="intro-title" class="sec-title mt-0" data-i18n="intro.title">頂級線上娛樂平台</h2>
           <p class="max-w-[72ch] text-base text-text-mid"><span data-i18n="intro.a">我們的頂級</span><b class="text-text" data-i18n="intro.l1">線上撲克</b><span data-i18n="intro.b">早已聲名遠播，也歡迎您探索多元的</span><a class="font-bold text-gold-hi underline underline-offset-4" href="slot.html" data-i18n="intro.l2">娛樂場遊戲</a><span data-i18n="intro.c">、真人娛樂選項，以及我們的</span><a class="font-bold text-gold-hi underline underline-offset-4" href="deposit.html" data-i18n="intro.l3">比特幣娛樂場</a><span data-i18n="intro.d">。</span></p>
         </section>
-        <section data-section="vendors" aria-labelledby="vendor-title" class="vd">
-          <div class="sec-head items-center"><h2 id="vendor-title" class="sec-kicker" data-i18n="vendor.title">合作廠商</h2><button type="button" class="icon-btn icon-btn-sm vd-pause" data-vd-pause aria-pressed="false" data-i18n-aria="vendor.pause" aria-label="暫停捲動"><svg class="size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path data-vd-icon d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button></div>
-          <div class="vd-viewport" tabindex="0" role="group" aria-labelledby="vendor-title"><div class="vd-track"><ul data-vendors class="vd-list"></ul><ul data-vendors-dup class="vd-list" aria-hidden="true"></ul></div></div>
-        </section>
       </main>
       <footer id="v7-footer" class="pb-[calc(var(--tabbar-h)+env(safe-area-inset-bottom)+--spacing(13))] dt:pb-15"></footer>
     </div>
   </div>
   <div id="v7-tabbar" class="fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))] border-t border-line bg-bg-1 pb-[env(safe-area-inset-bottom)] dt:hidden"></div>
-  <script src="assets/js/i18n.js?v=meow1"></script>
-  <script src="assets/js/site.js?v=20261227-event-art"></script>
+  <script src="assets/js/i18n.js?v=20261228-lobby"></script>
+  <script src="assets/js/site.js?v=20261228-lobby2"></script>
 </body>
 </html>

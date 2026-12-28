@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Connection | Power switch prototype</title>
 <meta name="description" content="A clean cyan power switch interaction, with a connection timer and required-update dialog. Visual prototype only.">
-<link rel="stylesheet" href="styles.css?v=20261224low">
+<link rel="stylesheet" href="styles.css?v=20261228banner">
 </head>
 <body>
 <main class="device" id="device" data-state="off" aria-label="Connection switch prototype">
+  <div class="stage">
   <div class="plate" aria-hidden="true"></div>
   <div class="plate off-light" aria-hidden="true"></div>
   <img class="boot-poster" src="assets/cms_system_IMG1705_psw-idle-frame.webp" alt="" aria-hidden="true">
@@ -21,9 +22,21 @@
     <div class="status" id="status" role="status">Disconnected</div>
     <div class="timer" id="timer" aria-label="Connection duration">00:00:00</div>
   </div>
-  <button class="power" id="power" aria-label="Connect (simulation)" aria-pressed="false" type="button">
-    <span class="visually-hidden">Power switch</span>
+  <!-- Same coordinates as the 1080x1912 idle frame, so the lit icon sits exactly on the unlit one in the artwork. -->
+  <svg class="cue" viewBox="0 0 1080 1912" preserveAspectRatio="none" aria-hidden="true"><circle class="cue-ring" cx="542" cy="899" r="240"/><path class="cue-icon" d="M503.5 893.5a57.5 57.5 0 1 0 79 0M543 882v40"/></svg>
+  <button class="power" id="power" aria-pressed="false" type="button">
+    <span class="hint" id="hint">Tap to connect</span>
   </button>
+  </div>
+  <section class="banners" aria-label="Promotions">
+    <!-- Placeholder artwork. Replace each image with the final 1080x360 banner and remove the .banner-note text. -->
+    <div class="banner-track" id="bannerTrack" tabindex="0">
+      <figure class="banner"><img src="assets/cms_system_IMG1708_psw-banner-placeholder-1.webp" width="1080" height="360" alt=""><figcaption class="banner-note"><b>Your banner here</b><span>1080 × 360 px</span></figcaption></figure>
+      <figure class="banner"><img src="assets/cms_system_IMG1709_psw-banner-placeholder-2.webp" width="1080" height="360" alt=""><figcaption class="banner-note"><b>Your banner here</b><span>1080 × 360 px</span></figcaption></figure>
+      <figure class="banner"><img src="assets/cms_system_IMG1710_psw-banner-placeholder-3.webp" width="1080" height="360" alt=""><figcaption class="banner-note"><b>Your banner here</b><span>1080 × 360 px</span></figcaption></figure>
+    </div>
+    <div class="banner-dots" id="bannerDots"></div>
+  </section>
   <div class="update-scrim" id="updateScrim" hidden></div>
   <section class="information update-panel" id="information" role="dialog" aria-modal="true" aria-labelledby="information-title" aria-describedby="update-message" hidden>
     <button id="close" type="button" class="close update-close" aria-label="Close update message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/></svg></button>
@@ -37,7 +50,8 @@
     </div>
   </section>
 </main>
-<script src="app.js?v=20261224low" defer></script>
-<script src="sfx.js?v=20261224low" defer></script>
+<script src="app.js?v=20261228banner" defer></script>
+<script src="banners.js?v=20261228banner" defer></script>
+<script src="sfx.js?v=20261228banner" defer></script>
 </body>
 </html>
