@@ -1,0 +1,3 @@
+# AR-066 2D V6 formal acceptance, 2026-12-27
+
+Both no-host entry points passed actual local Chrome deterministic mock at 320/390 px: idle, anticipation, win, loss, return to idle, Fast/Skip. Both explicit host=old rollbacks and both host=2d-v5 history entry points remained unchanged. 8/8 cases, zero JavaScript errors and only favicon 404. Verified no horizontal scroll and V6 class/ground shadow active. Screenshots and raw test JSON are included. No real money, reward transaction or physical phone test. Visual appearance and exact V6 assets were accepted by the user; no further paid credits or asset regeneration. Game Center cards target the separate littlebow11549/mootech mirror; publish mirror after the CMS Pages success and confirm its actual public URLs.

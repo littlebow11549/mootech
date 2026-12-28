@@ -5,7 +5,7 @@
 <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/3d/porter/porters_surprise_3D007_garden-7eefe4af993813ac.bin">
 <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/3d/porter/porters_surprise_3D019_dog-40f22167bb77e3a2.bin">
 <link rel="preload" as="fetch" crossorigin="anonymous" href="assets/3d/porter/porters_surprise_3D020_dog-51fddb0d354a546f.bin">
-<title>Porter’s Surprise</title><link rel="icon" href="data:,">
+<title>Porter’s Surprise</title><script src="../shared/hub-title.js?v=1"></script><link rel="icon" href="data:,">
 <style>/* Shared utility artwork and toolbar geometry. */
 :root { --ev-control-size: 36px; --ev-control-tint: hue-rotate(0deg); --ev-control-ink: #fff4cd; }
 body[data-event-controls="cosmic"] { --ev-control-tint: hue-rotate(305deg); }
@@ -159,7 +159,7 @@ h2{margin:0 0 14px;color:#ffdd8c;font-size:1.25em}
 <div id="loading" role="status"><div class="loader" aria-hidden="true"></div><span>Loading the garden…</span><progress max="100" value="0" style="accent-color:#ffc141;width:52%"></progress><output id="percent">0%</output><button hidden id="retry" type="button">Retry</button></div>
 </div>
 <div id="sky"></div>
-<img id="title" src="assets/3d/porter/porters_surprise_IMG031_title.png" alt="Porter’s Surprise">
+<img id="title" src="assets/3d/porter/porters_surprise_IMG031_title.webp" alt="Porter’s Surprise">
 <header class="ev-topbar">
 <div class="ev-sound-wrap"><button id="btnSound" aria-pressed="false"></button></div></header>
 <footer hidden>
@@ -898,7 +898,7 @@ window.addEventListener('pagehide',leaveGarden);
 window.addEventListener('pageshow',e=>{if(e.persisted)unlock()});
 sheet.addEventListener('close',()=>playCue('tap',.85));
 const titles={
- en:'assets/3d/porter/porters_surprise_IMG031_title.png',
+ en:'assets/3d/porter/porters_surprise_IMG031_title.webp',
  'zh-Hant':'assets/images/ui/porters_surprise_IMG036_title-zh.webp',
  ko:'assets/images/ui/porters_surprise_IMG037_title-ko.webp',
  th:'assets/images/ui/porters_surprise_IMG038_title-th.webp'

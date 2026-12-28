@@ -1,0 +1,104 @@
+{
+  "state": "idle",
+  "native_drawings": 6,
+  "input_sheet_size": [
+    1536,
+    1024
+  ],
+  "native_pose_sizes": [
+    [
+      299,
+      495
+    ],
+    [
+      298,
+      489
+    ],
+    [
+      303,
+      499
+    ],
+    [
+      304,
+      502
+    ],
+    [
+      302,
+      498
+    ],
+    [
+      307,
+      497
+    ]
+  ],
+  "master_frames": 48,
+  "unique_master_frames": 47,
+  "frame_duration_ms": [
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42
+  ],
+  "master_duration_ms": 2000,
+  "webp_frames": 48,
+  "webp_duration_ms": 2000,
+  "runtime_size": [
+    480,
+    600
+  ],
+  "runtime_bytes": 2238902,
+  "runtime_sha256": "66132d25635e7b992fc511b6247bfdb8e68fd70f214c96b0e00ed713a03cc7ab",
+  "common_start_end": true,
+  "min_edge_margin": 23,
+  "scale": 1.1101871101871101,
+  "alpha_foot_bands": [
+    576,
+    577
+  ],
+  "review_whole_pose_frame_substitutions": {},
+  "source_sheet_sha256": "078e829b3bf5c65866519d49e0896ea4b6d29887729c19cca1ab5c2ee4a4c472"
+}

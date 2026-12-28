@@ -404,6 +404,7 @@
 
   var mascotWant = null;
   function showMascot(src, state) {
+    if ((document.documentElement.classList.contains('host-2d-v5') || document.documentElement.classList.contains('host-2d-v6')) && window.matchMedia('(prefers-reduced-motion: reduce)').matches) src = cfg.mascot.poster;
     clearTimeout(mascotSwapTimer);
     mascotWant = src;
     var swap = function () {
@@ -423,7 +424,8 @@
   }
 
   function setMascot(state, outcome) {
-    if (new URLSearchParams(location.search).get("host") === "3d") window.dispatchEvent(new CustomEvent("ar066-host-state", { detail: { state: state, win: !!outcome && !outcome.isLose } }));
+    if ((document.documentElement.classList.contains('host-2d-v5') || document.documentElement.classList.contains('host-2d-v6')) && state === 'result' && outcome && outcome.isLose) state = 'lose';
+    if (["3d","3d-v2","3d-v3"].includes(new URLSearchParams(location.search).get("host"))) window.dispatchEvent(new CustomEvent("ar066-host-state", { detail: { state: state, win: !!outcome && !outcome.isLose } }));
     clearTimeout(idleTimer);
     if (state === 'idle') {
       var i = idleIndex % cfg.mascot.idle.length;

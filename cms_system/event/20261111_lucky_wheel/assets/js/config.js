@@ -7,6 +7,8 @@
  * 第 1 個獎項的扇區中心對準正上方指針，其餘順時針排列。
  */
 window.EVENT_CONFIG = {
+  "host3dV3": {"model": "assets/3d/models/lucky_wheel_3D003_host-preview-v3.glb?v=ar066v3"},
+  "host3dV2": {"model": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2"},
   "host3d": {"model": "assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb?v=ar066preview1"},
   mallProducts: {
     single: 'assets/images/mall/lucky_wheel_IMG035_mall-single.webp',
@@ -213,3 +215,29 @@ window.EVENT_CONFIG = {
     }
   }
 };
+
+
+window.EVENT_CONFIG.mascot2dV5 = {
+  "poster": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp?v=ar066-2dv5",
+  "idle": [
+    "assets/images/mascot/lucky_wheel_IMG071_mascot-idle-2d-v5.webp?v=ar066-2dv5"
+  ],
+  "spinning": "assets/images/mascot/lucky_wheel_IMG072_mascot-spinning-2d-v5.webp?v=ar066-2dv5",
+  "result": "assets/images/mascot/lucky_wheel_IMG073_mascot-result-2d-v5.webp?v=ar066-2dv5",
+  "lose": "assets/images/mascot/lucky_wheel_IMG074_mascot-lose-2d-v5.webp?v=ar066-2dv5",
+  "loopMs": 2000
+};
+if (typeof location !== 'undefined' && typeof URLSearchParams !== 'undefined' && new URLSearchParams(location.search).get('host') === '2d-v5') {
+  window.EVENT_CONFIG.mascot = window.EVENT_CONFIG.mascot2dV5;
+  document.documentElement.classList.add('host-2d-v5');
+}
+
+
+window.EVENT_CONFIG.mascot2dV6 = Object.assign({}, window.EVENT_CONFIG.mascot2dV5, {
+  spinning: 'assets/images/mascot/lucky_wheel_IMG075_mascot-spinning-2d-v6.webp?v=ar066-2dv6',
+  lose: 'assets/images/mascot/lucky_wheel_IMG076_mascot-lose-2d-v6.webp?v=ar066-2dv6'
+});
+if (typeof location !== 'undefined' && typeof URLSearchParams !== 'undefined' && [null, '', '2d-v6'].includes(new URLSearchParams(location.search).get('host'))) {
+  window.EVENT_CONFIG.mascot = window.EVENT_CONFIG.mascot2dV6;
+  document.documentElement.classList.add('host-2d-v6');
+}

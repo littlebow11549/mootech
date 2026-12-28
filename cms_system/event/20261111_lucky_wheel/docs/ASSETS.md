@@ -78,6 +78,13 @@
 | IMG067 | [lucky_wheel_IMG067_next-close-pressed.webp](../assets/images/ui/lucky_wheel_IMG067_next-close-pressed.webp) | 關閉鍵，按下（AR-085 補狀態） | 88×88 | 保留 alpha · webp | `ui.next.images.close_pressed` |
 | IMG068 | [lucky_wheel_IMG068_next-secondary-normal.webp](../assets/images/ui/lucky_wheel_IMG068_next-secondary-normal.webp) | 次要鍵，一般（AR-085 補狀態） | 560×150 | 保留 alpha · webp | `ui.next.images.secondary_normal` |
 | IMG069 | [lucky_wheel_IMG069_next-secondary-pressed.webp](../assets/images/ui/lucky_wheel_IMG069_next-secondary-pressed.webp) | 次要鍵，按下（AR-085 補狀態） | 560×150 | 保留 alpha · webp | `ui.next.images.secondary_pressed` |
+| IMG070 | [lucky_wheel_IMG070_mascot-poster-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp) | 共同中立高畫質 2D 海報（獨立候選 ?host=2d-v5） | 480×600 | 保留 alpha · webp | `mascot2dV5.poster`、`mascot2dV6.poster` |
+| IMG071 | [lucky_wheel_IMG071_mascot-idle-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG071_mascot-idle-2d-v5.webp) | 待機 2D 高畫質動畫（獨立候選 ?host=2d-v5） | 480×600；48 幀／2000ms 無縫循環 | 保留 alpha · webp | `mascot2dV5.idle.0`、`mascot2dV6.idle.0` |
+| IMG072 | [lucky_wheel_IMG072_mascot-spinning-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG072_mascot-spinning-2d-v5.webp) | 期待 2D 高畫質動畫（獨立候選 ?host=2d-v5） | 480×600；45 幀／2000ms 無縫循環 | 保留 alpha · webp | `mascot2dV5.spinning` |
+| IMG073 | [lucky_wheel_IMG073_mascot-result-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG073_mascot-result-2d-v5.webp) | 中獎 2D 高畫質動畫（獨立候選 ?host=2d-v5） | 480×600；38 幀／2000ms 無縫循環 | 保留 alpha · webp | `mascot2dV5.result`、`mascot2dV6.result` |
+| IMG074 | [lucky_wheel_IMG074_mascot-lose-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG074_mascot-lose-2d-v5.webp) | 未中獎回復 2D 高畫質動畫（獨立候選 ?host=2d-v5） | 480×600；46 幀／2000ms 無縫循環 | 保留 alpha · webp | `mascot2dV5.lose` |
+| IMG075 | [lucky_wheel_IMG075_mascot-spinning-2d-v6.webp](../assets/images/mascot/lucky_wheel_IMG075_mascot-spinning-2d-v6.webp) | AR-066 V6 兔比無眉毛 spinning（候選） | 480×600；41 幀／2000ms 無縫循環 | 保留 alpha · webp | `mascot2dV6.spinning` |
+| IMG076 | [lucky_wheel_IMG076_mascot-lose-2d-v6.webp](../assets/images/mascot/lucky_wheel_IMG076_mascot-lose-2d-v6.webp) | AR-066 V6 兔比無眉毛 lose（候選） | 480×600；46 幀／2000ms 無縫循環 | 保留 alpha · webp | `mascot2dV6.lose` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -108,6 +115,8 @@
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
 | 3D001 | [lucky_wheel_3D001_host-preview-v1.glb](../assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb) | AR-066 opt-in representative host GLB (idle / joy_big only) | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `host3d.model` |
+| 3D002 | [lucky_wheel_3D002_host-preview-v2.glb](../assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb) | AR066 V2 quality opt-in host model, 2K texture-only candidate | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `host3dV2.model` |
+| 3D003 | [lucky_wheel_3D003_host-preview-v3.glb](../assets/3d/models/lucky_wheel_3D003_host-preview-v3.glb) | AR066 V3 handmade source model correction, opt-in quality candidate | 依原交付規格 | 音訊依音量配置；不得削波 · glb | `host3dV3.model` |
 
 ## 程式生成的動態／3D 物件
 
@@ -134,6 +143,8 @@
 | 圖片 | [source/images/lucky_wheel_SRC006_title-v4](../source/images/lucky_wheel_SRC006_title-v4) | 可編輯原稿／製作來源：title-v4 | 4 |
 | 圖片 | [source/images/lucky_wheel_SRC007_ui-components](../source/images/lucky_wheel_SRC007_ui-components) | 可編輯原稿／製作來源：ui-components | 14 |
 | 圖片 | [source/images/lucky_wheel_SRC008_mall-products.png](../source/images/lucky_wheel_SRC008_mall-products.png) | 四方案商城宣傳圖母稿；2×2 等分，左上／右上／左下／右下為 single／ten／value／vip，影像生成，依現行活動美術製作 | 1 |
+| 圖片 | [source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5](../source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5) | AR-066 兔比 2D 高畫質四動作母稿、原生姿勢/完整無損PNG序列/提示詞/QA候選可重建 | 86 |
+| 圖片 | [source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6](../source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6) | AR-066 兔比無眉毛 V6 兩段重製動作母稿與96張PNG幀、提示詞、QA | 39 |
 
 ## 製作／替換驗收
 

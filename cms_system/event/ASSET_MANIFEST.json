@@ -2360,8 +2360,8 @@
       "path": "assets/3d/textures/card_pack_3D006_pack-front-3.webp",
       "previousPath": "assets/img/3d/pack-front-3.webp",
       "purpose": "3D 卡包貼圖：pack-front-3",
-      "bytes": 701398,
-      "sha256": "9b9433c9d164ceb5a60ed82d653d9d5363b42cfd95b774732620807528080d41",
+      "bytes": 195206,
+      "sha256": "3c23675746d94b516688bef33925d928222d3c6a92e2b4ba8f46f65eae4118ab",
       "width": 512,
       "height": 768,
       "frames": 1,
@@ -3009,8 +3009,8 @@
       "path": "assets/images/shared_IMG006_status-badges.webp",
       "previousPath": "unbox-3d/img/status-badges.webp",
       "purpose": "卡包／寶箱耗盡狀態徽章",
-      "bytes": 1506000,
-      "sha256": "aa87eab12fa86111fd1c42b36b7d58bfab749f227b49cf36e0ad91422f89a398",
+      "bytes": 330330,
+      "sha256": "471ba711391a3728f6afd3770c41112bfb7f0498495a6ab2de059b51fd80a5fc",
       "width": 1536,
       "height": 1024,
       "frames": 1,
@@ -5655,8 +5655,8 @@
         "images.packContents"
       ],
       "status": "已交付",
-      "bytes": 150136,
-      "sha256": "fa929994f9014eed4746443624884038ee0a062e934f1af0bfcf58a9f27341bd"
+      "bytes": 39308,
+      "sha256": "e2cfad2f03ec3c866b537eb3f310b9ea0010755fe2ef82762883cce444efe878"
     },
     {
       "event": "20261202_sweet_kingdom",
@@ -5672,8 +5672,8 @@
         "images.packFront.0"
       ],
       "status": "已交付",
-      "bytes": 522554,
-      "sha256": "dfb381fe8bd06d9741b54f2c54d46375576f4d4e4e8505d8c053eab94f3a5b8b"
+      "bytes": 122516,
+      "sha256": "35ab2ded3fc65cc6c6cbf22b28aea12210c8fe9bff3a2572346bccfacec917b9"
     },
     {
       "event": "20261202_sweet_kingdom",
@@ -5689,8 +5689,8 @@
         "images.packFront.1"
       ],
       "status": "已交付",
-      "bytes": 516246,
-      "sha256": "23366681a6054069d9c160885e19d51d7465e47962e2a0957cd470143fb774c2"
+      "bytes": 117972,
+      "sha256": "f5d4ec3d7f95639bf0891cf4c5dc1365a7a90f5dca04d42ac1d6812b65ee4235"
     },
     {
       "event": "20261202_sweet_kingdom",
@@ -5706,8 +5706,8 @@
         "images.packFront.2"
       ],
       "status": "已交付",
-      "bytes": 591558,
-      "sha256": "d339a6203468215a11cd8aad86cb9d1e6befa6fa3b8541a12c1cc178f7e88b2f"
+      "bytes": 145844,
+      "sha256": "d683f2b2e9c711b077a2123746ffb83a63e01ac206668be1d937dd5a699d931c"
     },
     {
       "event": "20261202_sweet_kingdom",
@@ -5912,8 +5912,8 @@
         "images.btnPrimary"
       ],
       "status": "已交付",
-      "bytes": 185912,
-      "sha256": "ad02d29cad19a7ce32c46dd56ac040517bf63ee231a5d7e5a57836da01678246"
+      "bytes": 64630,
+      "sha256": "7b39288a7e97a99a50b53e9ecaef3a8a863244c1073ca5c9c366177f61f58d30"
     },
     {
       "event": "20261202_sweet_kingdom",
@@ -6085,8 +6085,8 @@
         "images.tickerBar"
       ],
       "status": "已交付",
-      "bytes": 148400,
-      "sha256": "5634f9cf8f616eca7e55a41eb4de5bd49550951a5b5e0c48fa94db21e07a0464"
+      "bytes": 51946,
+      "sha256": "7db88ab75578086f9c4a97f0c8654dba4b65d4f1bab6e3b9d6ae79188a4a878c"
     },
     {
       "event": "20261202_sweet_kingdom",
@@ -6443,8 +6443,8 @@
         "images.packBack.1"
       ],
       "status": "已交付",
-      "bytes": 467772,
-      "sha256": "060e44d2dca81427f6060938d4edde956de11ce32877501681bc00f49958c29e"
+      "bytes": 103344,
+      "sha256": "286483e8456bceb0a5d3cb7148c223e371a19b9311da9b67e9ec02a19569ca77"
     },
     {
       "event": "20261202_sweet_kingdom",
@@ -6933,8 +6933,8 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "status": "已交付",
-      "bytes": 223742,
-      "sha256": "01e9fbdb9f59a92378dbebe781057d9699f6c3d888d597191dbb472eb665a700",
+      "bytes": 83422,
+      "sha256": "d163fb2ef09eae31f20799abbeeb777c206b591aa0e61f90990296710d452a11",
       "slots": [
         "mascot.poster"
       ]
@@ -9210,10 +9210,10 @@
       "event": "20261222_porters_surprise",
       "id": "IMG031",
       "category": "images",
-      "path": "assets/3d/porter/porters_surprise_IMG031_title.png",
+      "path": "assets/3d/porter/porters_surprise_IMG031_title.webp",
       "purpose": "紅橘英文遊戲標題",
-      "bytes": 1718062,
-      "sha256": "09bd634591b2ba343f33000fdc8a0ad537758d4d84efdca0d286e8ba4efed8ad",
+      "bytes": 432280,
+      "sha256": "6ad8f2ed1d9e5b203564684159fda9618fe5fe1eb201d33e021c15a63345b93e",
       "slots": [
         "title"
       ],
@@ -13637,6 +13637,765 @@
       "slots": [
         "host3d.model"
       ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "3D002",
+      "category": "3d",
+      "path": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb",
+      "bytes": 6796560,
+      "sha256": "06d815cb3627b0e3131bb73968d7eca41ff2d2afeaad1f8b060d42adaa686696",
+      "purpose": "AR066 V2 quality opt-in host model, 2K texture-only candidate",
+      "slots": [
+        "host3dV2.model"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "3D002",
+      "category": "3d",
+      "path": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb",
+      "bytes": 6926400,
+      "sha256": "334b712186267a406ce73d3cc7ed83c862e5688c72187801289458cfe739f57d",
+      "purpose": "AR066 V2 quality opt-in host model, 2K texture-only candidate",
+      "slots": [
+        "host3dV2.model"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "3D003",
+      "category": "3d",
+      "path": "assets/3d/models/lucky_wheel_3D003_host-preview-v3.glb",
+      "bytes": 6796680,
+      "sha256": "7e87dc4d7d5cc925f9d9d838d96cecb668c6bb10825e18663b818ff97f6acae4",
+      "purpose": "AR066 V3 handmade source model correction, opt-in quality candidate",
+      "slots": [
+        "host3dV3.model"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "3D003",
+      "category": "3d",
+      "path": "assets/3d/models/christmas_star_3D003_host-preview-v3.glb",
+      "bytes": 7280324,
+      "sha256": "c7b0092d22dd458e84f9c74e25cc6082616adbeafa680544245524db3fb7871a",
+      "purpose": "AR066 V3 handmade source model correction, opt-in quality candidate",
+      "slots": [
+        "host3dV3.model"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG070",
+      "category": "images",
+      "path": "assets/images/mascot/lucky_wheel_IMG070_mascot-poster-2d-v5.webp",
+      "bytes": 66038,
+      "sha256": "1483499ebd75ac0c8929e6467b081836bf4d160df70e65dacf5eac69a8d33755",
+      "width": 480,
+      "height": 600,
+      "frames": 1,
+      "durationMs": 0,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "共同中立高畫質 2D 海報（獨立候選 ?host=2d-v5）",
+      "slots": [
+        "mascot2dV5.poster",
+        "mascot2dV6.poster"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG071",
+      "category": "images",
+      "path": "assets/images/mascot/lucky_wheel_IMG071_mascot-idle-2d-v5.webp",
+      "bytes": 2238902,
+      "sha256": "66132d25635e7b992fc511b6247bfdb8e68fd70f214c96b0e00ed713a03cc7ab",
+      "width": 480,
+      "height": 600,
+      "frames": 48,
+      "durationMs": 2000,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "待機 2D 高畫質動畫（獨立候選 ?host=2d-v5）",
+      "slots": [
+        "mascot2dV5.idle.0",
+        "mascot2dV6.idle.0"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG072",
+      "category": "images",
+      "path": "assets/images/mascot/lucky_wheel_IMG072_mascot-spinning-2d-v5.webp",
+      "bytes": 2219546,
+      "sha256": "33b40945493eeeb0246cd912a8a9f8e3c9496793aec86534589b48ae128418d8",
+      "width": 480,
+      "height": 600,
+      "frames": 45,
+      "durationMs": 2000,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "期待 2D 高畫質動畫（獨立候選 ?host=2d-v5）",
+      "slots": [
+        "mascot2dV5.spinning"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG073",
+      "category": "images",
+      "path": "assets/images/mascot/lucky_wheel_IMG073_mascot-result-2d-v5.webp",
+      "bytes": 1942058,
+      "sha256": "f7a41b16c5cc15ca509ab6edfd5bc948a83a491046ed30b7801f403fd6ac45eb",
+      "width": 480,
+      "height": 600,
+      "frames": 38,
+      "durationMs": 2000,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "中獎 2D 高畫質動畫（獨立候選 ?host=2d-v5）",
+      "slots": [
+        "mascot2dV5.result",
+        "mascot2dV6.result"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG074",
+      "category": "images",
+      "path": "assets/images/mascot/lucky_wheel_IMG074_mascot-lose-2d-v5.webp",
+      "bytes": 2120252,
+      "sha256": "92b11281412f20b280224289c0c3368a8d6b7773d612d02442bf53052a3f554e",
+      "width": 480,
+      "height": 600,
+      "frames": 46,
+      "durationMs": 2000,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "未中獎回復 2D 高畫質動畫（獨立候選 ?host=2d-v5）",
+      "slots": [
+        "mascot2dV5.lose"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG127",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG127_2d-v4-neutral.webp",
+      "bytes": 87968,
+      "sha256": "78ed305713f0e8dd85c79433d5e65344c84902c35733d3d0c6c4522711005b2f",
+      "width": 600,
+      "height": 750,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster neutral, opt-in",
+      "slots": [
+        "mascot2dV5.poster",
+        "mascot2dV6.poster"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG128",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp",
+      "bytes": 939490,
+      "sha256": "b9dd38823bb3346e537516ca8c8f73ef3c1a683798e383b62c6144124d396788",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV5.idle.0",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV6.idle.0"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG129",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG129_2d-v4-idle1-atlas-02.webp",
+      "bytes": 878616,
+      "sha256": "09e3fb7d74ad7a07d0ff170c0bd80085ddc7e325183e7534dbca441c6d17720c",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp?v=ar066-2dv4.images.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp?v=ar066-2dv4.images.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG130",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG130_2d-v4-idle1-atlas-03.webp",
+      "bytes": 933250,
+      "sha256": "a52c35d0bc39543664b054a27a7daf39619c8861a485b4dcdf0bb0da7da1668b",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp?v=ar066-2dv4.images.2",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp?v=ar066-2dv4.images.2"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG131",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG131_2d-v4-idle2-atlas-01.webp",
+      "bytes": 980222,
+      "sha256": "0892d07cc966ea20808b3132911a7884d23597a70be43e567e4fe3f790dcd95d",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG131_2d-v4-idle2-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV5.idle.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG131_2d-v4-idle2-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV6.idle.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG132",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG132_2d-v4-idle2-atlas-02.webp",
+      "bytes": 986252,
+      "sha256": "61aa6904a2255071dd5b45371cd00474b8a4c7ab59fe025d9e15ebd7a07f895b",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG131_2d-v4-idle2-atlas-01.webp?v=ar066-2dv4.images.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG131_2d-v4-idle2-atlas-01.webp?v=ar066-2dv4.images.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG133",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG133_2d-v4-idle2-atlas-03.webp",
+      "bytes": 1003856,
+      "sha256": "60589186793451b48a6c4b08839bab237688c292b437c38e3bff1e5d7dc7ffd6",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG131_2d-v4-idle2-atlas-01.webp?v=ar066-2dv4.images.2",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG131_2d-v4-idle2-atlas-01.webp?v=ar066-2dv4.images.2"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG134",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG134_2d-v4-wave-atlas-01.webp",
+      "bytes": 920214,
+      "sha256": "bc6893cd1732dd2414e30d2c0489188937b5e6db9cda3bf2e0ff1772eba0e3a3",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG134_2d-v4-wave-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV5.idle.2",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG134_2d-v4-wave-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV6.idle.2"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG135",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG135_2d-v4-wave-atlas-02.webp",
+      "bytes": 920592,
+      "sha256": "1f120b20312b8db8f91a2966fbcbd206cd6b2546388b9942618899fedf19f8ef",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG134_2d-v4-wave-atlas-01.webp?v=ar066-2dv4.images.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG134_2d-v4-wave-atlas-01.webp?v=ar066-2dv4.images.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG136",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG136_2d-v4-idle3-atlas-01.webp",
+      "bytes": 962024,
+      "sha256": "c98e56f8d93695760f530837ff7e9d0a265542c662abb45715e8eb36f6185d95",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG136_2d-v4-idle3-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV5.idle.3",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG136_2d-v4-idle3-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV6.idle.3"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG137",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG137_2d-v4-idle3-atlas-02.webp",
+      "bytes": 927192,
+      "sha256": "e8485da64887213c0cd8b12221c7e9c9079fbf60274196b3d36e6d7362d76b21",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG136_2d-v4-idle3-atlas-01.webp?v=ar066-2dv4.images.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG136_2d-v4-idle3-atlas-01.webp?v=ar066-2dv4.images.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG138",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG138_2d-v4-idle3-atlas-03.webp",
+      "bytes": 964770,
+      "sha256": "876f570924d73e76e9675b8bb4b88168a924d2631b47283cca1bd067d70e71b3",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG136_2d-v4-idle3-atlas-01.webp?v=ar066-2dv4.images.2",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG136_2d-v4-idle3-atlas-01.webp?v=ar066-2dv4.images.2"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG139",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG139_2d-v4-tree-atlas-01.webp",
+      "bytes": 920890,
+      "sha256": "47d817f9dfad98310950a6e8b6f6b0625dfb915ed873c958318d2df5b7f6e6de",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG139_2d-v4-tree-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV5.idle.4",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG139_2d-v4-tree-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV6.idle.4"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG140",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG140_2d-v4-tree-atlas-02.webp",
+      "bytes": 950650,
+      "sha256": "3efc612b736e82a59ac36ed5fd98cf14a353e158df8f46f91a92ab110a9edaa1",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG139_2d-v4-tree-atlas-01.webp?v=ar066-2dv4.images.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG139_2d-v4-tree-atlas-01.webp?v=ar066-2dv4.images.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG141",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG141_2d-v4-beat-atlas-01.webp",
+      "bytes": 885576,
+      "sha256": "1453ddccec2e19f45b4fa60a28db10228531915530511b45595f4fb807e443f2",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG141_2d-v4-beat-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV5.idle.5",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG141_2d-v4-beat-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV6.idle.5"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG142",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG142_2d-v4-beat-atlas-02.webp",
+      "bytes": 934566,
+      "sha256": "41fbfea4713f7142c66cf77c7c0f7eb8343b5b28f5aa8f03c3956dc13556c1f6",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG141_2d-v4-beat-atlas-01.webp?v=ar066-2dv4.images.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG141_2d-v4-beat-atlas-01.webp?v=ar066-2dv4.images.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG143",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG143_2d-v4-eyes-atlas-01.webp",
+      "bytes": 945884,
+      "sha256": "dad2e17ef32fb6e364d61888160c3cf9873679942c9a848ad918f7efe0d15bf1",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG143_2d-v4-eyes-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV5.spinning.0",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG143_2d-v4-eyes-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV6.spinning.0"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG144",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG144_2d-v4-eyes-atlas-02.webp",
+      "bytes": 899692,
+      "sha256": "3c64ef4dbe9c87712b60d3618fa32f01df91e5cd635e3d0da4ca390c696fc48a",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG143_2d-v4-eyes-atlas-01.webp?v=ar066-2dv4.images.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG143_2d-v4-eyes-atlas-01.webp?v=ar066-2dv4.images.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG145",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG145_2d-v4-eyes-atlas-03.webp",
+      "bytes": 922028,
+      "sha256": "e6f1bbe8fe6cc8abdbe0b6d28072027fd8472de47ea5560d67893e671fbc1b08",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG143_2d-v4-eyes-atlas-01.webp?v=ar066-2dv4.images.2",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG143_2d-v4-eyes-atlas-01.webp?v=ar066-2dv4.images.2"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG146",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG146_2d-v4-wish-atlas-01.webp",
+      "bytes": 954676,
+      "sha256": "dd01d28aee8ee3e7d9d21e7045834a45d506069586d0eb4421f1d91c63ffa699",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG146_2d-v4-wish-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV5.spinning.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG146_2d-v4-wish-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV6.spinning.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG147",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG147_2d-v4-wish-atlas-02.webp",
+      "bytes": 895136,
+      "sha256": "a87099de25261a177ccf4e9c28df13c0593ce7160bbf496e0927dd3ef2a1f051",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG146_2d-v4-wish-atlas-01.webp?v=ar066-2dv4.images.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG146_2d-v4-wish-atlas-01.webp?v=ar066-2dv4.images.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG148",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG148_2d-v4-wish-atlas-03.webp",
+      "bytes": 951272,
+      "sha256": "84c16a7e00da264b70a13eadfb7ae706c1e3ca683b475252a2b74079f7a163f4",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG146_2d-v4-wish-atlas-01.webp?v=ar066-2dv4.images.2",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG146_2d-v4-wish-atlas-01.webp?v=ar066-2dv4.images.2"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG149",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG149_2d-v4-yes-atlas-01.webp",
+      "bytes": 976866,
+      "sha256": "e4e66370bd6b1f47329ed7a1e058737a34389a376f81405a7237897ba84d4e13",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG149_2d-v4-yes-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV5.result.0",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG149_2d-v4-yes-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV6.result.0"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG150",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG150_2d-v4-yes-atlas-02.webp",
+      "bytes": 969944,
+      "sha256": "f0b2741a6102ca05a01dd9a760de25aed07e69829bc410f86cd2c7824046774e",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG149_2d-v4-yes-atlas-01.webp?v=ar066-2dv4.images.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG149_2d-v4-yes-atlas-01.webp?v=ar066-2dv4.images.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG151",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG151_2d-v4-jump-atlas-01.webp",
+      "bytes": 1071072,
+      "sha256": "e1f8409dca076bdf7f599f42aa9033989a15da79a3d7f9a587548c4edbfcd274",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG151_2d-v4-jump-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV5.result.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG151_2d-v4-jump-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV6.result.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG152",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG152_2d-v4-jump-atlas-02.webp",
+      "bytes": 1132654,
+      "sha256": "248356fed3125f5d8d82da00d0a27b301fbd736b0591d187c90149df0733b716",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG151_2d-v4-jump-atlas-01.webp?v=ar066-2dv4.images.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG151_2d-v4-jump-atlas-01.webp?v=ar066-2dv4.images.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG153",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG153_2d-v4-clap-atlas-01.webp",
+      "bytes": 953706,
+      "sha256": "f6b69af980078331bee81181cc0b49dd30ec47267fc2d2b5d02c566a47883e98",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG153_2d-v4-clap-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV5.result.2",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG153_2d-v4-clap-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV6.result.2"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG154",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG154_2d-v4-clap-atlas-02.webp",
+      "bytes": 940298,
+      "sha256": "9b0095f4d2d618f249c7c163b681fb76bdb2f544b6bf381f340246461a9ca20b",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG153_2d-v4-clap-atlas-01.webp?v=ar066-2dv4.images.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG153_2d-v4-clap-atlas-01.webp?v=ar066-2dv4.images.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG155",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp",
+      "bytes": 940736,
+      "sha256": "bad0810c2dc57cf43bc3261df6173c225a8bd90fe67c4b9e9aa2197e3a70cfd9",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV5.lose",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4.images.0",
+        "mascot2dV6.lose"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG156",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG156_2d-v4-lose-atlas-02.webp",
+      "bytes": 896998,
+      "sha256": "57ff6ba6a78113bac65823364dbb6eea3a490e0487d666a27864b5055cabc6e8",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4.images.1",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4.images.1"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG157",
+      "category": "images",
+      "path": "assets/images/mascot/christmas_star_IMG157_2d-v4-lose-atlas-03.webp",
+      "bytes": 948340,
+      "sha256": "5951ab730e05c34c6da99c921e8d8033fb40313d18f6b2f5fb0b06c04435c060",
+      "width": 2400,
+      "height": 3000,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 Christmas 2D remaster atlas page, opt-in",
+      "slots": [
+        "mascot2dV5.clips.assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4.images.2",
+        "mascot2dV6.clips.assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4.images.2"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG075",
+      "category": "images",
+      "path": "assets/images/mascot/lucky_wheel_IMG075_mascot-spinning-2d-v6.webp",
+      "bytes": 1924828,
+      "sha256": "97f61677d62ae173c09964570a47b580fe5d0657bd84ddbf81b0fe732e5e1845",
+      "width": 480,
+      "height": 600,
+      "frames": 41,
+      "durationMs": 2000,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 V6 兔比無眉毛 spinning（候選）",
+      "slots": [
+        "mascot2dV6.spinning"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG076",
+      "category": "images",
+      "path": "assets/images/mascot/lucky_wheel_IMG076_mascot-lose-2d-v6.webp",
+      "bytes": 2069540,
+      "sha256": "a98a5b899a3c06a65a058a85b73930977403a5cf070ae529d3cbb0112cd41c8f",
+      "width": 480,
+      "height": 600,
+      "frames": 46,
+      "durationMs": 2000,
+      "transparency": "保留 alpha",
+      "status": "已交付",
+      "purpose": "AR-066 V6 兔比無眉毛 lose（候選）",
+      "slots": [
+        "mascot2dV6.lose"
+      ]
     }
   ],
   "sources": [
@@ -14528,6 +15287,27 @@
       "path": "source/images/meow_palm_SRC068_auto-guide-icon",
       "purpose": "自動連打正式解說圖示原稿",
       "files": 3
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "category": "images",
+      "path": "source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5",
+      "purpose": "AR-066 兔比 2D 高畫質四動作母稿、原生姿勢/完整無損PNG序列/提示詞/QA候選可重建",
+      "files": 86
+    },
+    {
+      "event": "20261204_christmas_star",
+      "category": "images",
+      "path": "source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4",
+      "purpose": "AR-066 聖誕妹 2D 12段高畫質全身原生姿勢、PNG母帶、提示詞與驗證候選",
+      "files": 170
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "category": "images",
+      "path": "source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6",
+      "purpose": "AR-066 兔比無眉毛 V6 兩段重製動作母稿與96張PNG幀、提示詞、QA",
+      "files": 39
     }
   ],
   "cleanup": {

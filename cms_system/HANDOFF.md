@@ -1,3 +1,26 @@
+## 2026-12-27｜v4 活動頁手機版
+
+- EV-COVER-03。使用者補充「手機版本的活動頁」。總監指派②版面與工程／響應式版面，Codex 代辦。依原截圖限定在 v4 活動總覽。標題區及卡片的預留間距只在手機版隱藏，桌機恢復 EV-COVER-01 版面。保留讀屏標題、各活動主視覺、活動連結及每日簽到。
+- 技能庫已查，沿用 evidence-method。②建置及差異檢查通過，總監檢視 390 與 1600 截圖。⑥重新量測三種外觀，手機寬 360、390、860 第一排均從 y=72 開始。861、1101、1600 均顯示原標題，1600 第一排回到 y=188。六組均有八張活動圖、八個連結及簽到入口，無橫向溢出。瀏覽器模擬，未測實體手機。
+
+- 中央驗收。主線 `2f74941`，部署 #1148、素材驗證 #718 皆成功。正式站以 390 與 1600 寬確認標題分別隱藏與顯示，八張主視覺均載入。備份 `9babe83` 的 cms_system 目錄與主線程式提交一致。
+
+## 2026-12-27｜v4 活動總覽頂部
+
+- EV-COVER-02。總監指派②版面與工程／活動總覽，Codex 代辦。依截圖將「不用show上面那一塊」理解為活動卡片上方的星章、標題與副標。保留可供讀屏的多語標題、導覽和八張活動卡，移除總覽卡片舊插畫預留的頂部空間。
+- 技能庫已查，沿用 evidence-method 同視窗對照第一排位置。②自檢建置與差異，總監檢視 1600、390 畫面。⑥複核三種外觀，寬度 360、390、1024、1440、1600 均有 8 張獨立圖片、8 個活動連結與簽到入口，無橫向溢出。第一排在 1600 寬由 y=188 移至 88，在 390 寬由 y=170 移至 72。另以本機模擬登入核對剩餘次數和截止日。未測實體裝置。
+
+- 中央驗收與發布。程式 `588e193`，Pages #1147 與素材驗證 #717 均成功。正式網址以 1600 和 390 寬複核第一排位置、8 張圖載入、簽到入口及標題區隱藏。備份 `f61951d` 的 cms_system 目錄與該程式提交的 Git tree 相同。
+
+## 2026-12-27｜v4 活動卡片使用各活動主視覺
+
+- 工單：EV-COVER-01；總監指定②版面與工程／活動卡片圖片對應分支，Codex 代辦；⑥品質驗收由同對話完成製作後獨立重驗。
+- 需求：使用者「每張圖要用該活動的視覺活動圖」。沿用 EVENTS 已登錄的八款 event 分享／封面圖，移除六款舊兔比 art 覆寫；首頁與活動總覽共用 eventCard。僅更新兩個入口的 JS 快取鍵，不改活動流程與狀態資料。
+- 技能前查：已讀共用技能庫 README／cms_system 查表，採用 evidence-method §1–2，核對每張卡的活動來源、實際尺寸和裁切；本案為既有圖片引用修正，沒有新增美術。三 skin（琥珀／紫晶／藍寶）在 390／1600 寬驗證八張圖載入、來源與無橫向溢出；分享圖區使用 40:21 避免裁掉內嵌字標。
+- 自檢／總監審核／QA：JS 語法、git diff --check；八張來源皆為各活動自己的 event 資產；六份桌機／手機截圖。首頁另含簽到卡，圖片對應只核對 [data-events] 內八款活動。
+- 素材檢查：tools/assets.py check 已執行；稀疏 checkout 未取全站素材，因其他目錄缺檔而未通過，未修改任何圖片或 manifest。不宣稱全庫素材驗證通過。未測實體手機。
+- 發布：程式 b096ca1 已推 main；Deploy GitHub Pages #1146、Validate asset standard #716 均 success。正式站八張活動圖載入與 20261227-event-art 快取鍵已核對。備份 littlebow11549/mootech 66fca43。
+
 > v7 後續接手先讀 [docs/modules/v7-redesign/TAKEOVER.md](docs/modules/v7-redesign/TAKEOVER.md)。
 > GPT／美術接手先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)，需求單索引在 [docs/art-requests/README.md](docs/art-requests/README.md)。
 
@@ -979,3 +1002,44 @@ v4 波特試玩採用 E26～28。每次載入重排 10 處，單開計 1、全�
 - Host slots preserve existing CSS container and poster alpha anchor, programmatic rendering only. No game rules, records, outcome selection, audio, existing source or Guard changes. Verify actual scene via Chrome, no real draws; production 3D replacement waits verified complete models and approval.
 
 - Local isolated 390x844 Chrome: both actual two-clip assets loaded, idle/positive mock result joy_big, 2D fallback on spinning/loss, default no 3D canvas; no JS exceptions, no real draws. Rabbit optimized 3,328,216 bytes (197 nonimage views identical); Christmas 1,693,268 bytes unchanged. Proof: event/shared/hosts/docs/ar066-preview-v1/README.md. Physical device and full clip pack remain pending.
+
+
+## AR-066 V2 visual-quality opt-in preview (2026-12-27)
+- User review of first opt-in: visual quality insufficient. Preserved V1 and default; V2 uses archive review PMREM studio panels, ACES exposure, cool/warm fill and rim, ortho camera, transparent 3D contact shadow and larger safe game framing. Existing two motion clip source, no new Tripo. 2K source texture derivatives only; original 4K raw remains intact.
+- Skill lookup reused AR066 prior character review/AR074, event-workflow and character-motion-rabbit. No Guard/other games changes. Existing 2D fallback for spinning/loss/loading or error. No full-model pack; do not claim fixed topology or accepted art.
+
+
+## AR-066 V3 quality rework (2026-12-27)
+- User rejected V2 and requested one further quality attempt. The two source models were manually repaired and rendered, not regenerated. No Tripo credits. V3 is opt-in `?host=3d-v3`; formal 2D, guard, V1 and V2 untouched. Compare to original 2D and V2 before approving. Only existing idle / joy_big in candidate, spinning and loss use original fallback.
+- Skills: existing character review/AR-066 and character-motion-rabbit; AR066 source model repair, runtime event-workflow and per-character PBR QA. See event/shared/hosts/docs/ar066-preview-v3/README.md for exact evidence and limitations.
+
+
+## AR-066, high-quality 2D remaster 2026-12-27
+User rejected 3D visual quality and approved the shared 2D neutral before remaking all motions. New 2D opt-in only `?host=2d-v5`; original 2D formal default, existing 3D previews and guard untouched. No Tripo or paid service. Lucky Rabbit four distinct 2s full-pose sequences, 480×600, PNG frame records 192; breathing, anticipation, cheer, loss/recovery. Christmas girl 12 existing-state motions, 600×750 atlas frame size, 480 PNG frame records at 24fps. Each raw key pose and full lossless frame sequence archived, not all frames native drawings. Preview-only result→lose presentation mapping when isLose, no reward/draw/odds/accounting changes. Source packages: event/20261111_lucky_wheel/source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5 and event/20261204_christmas_star/source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4. User art acceptance of motion and formal promotion pending. Browser/controller QA evidence separate from physical-device tests.
+
+
+## AR-066 2D host remaster v6, 2026-12-27
+
+Opt-in ?host=2d-v6: enlarged Rabbit from 52% to 60%, natural separate floor shadows on both hosts, remove brow marks from Rabbit spinning and losing native poses. Two new versioned WebP clips and SRC010, poster/idle/celebration retained. Christmas existing 12 source clips retained. No paid generation, odds, reward/transaction, gameplay, controls layout, or original/default 2D changes; historical ?host=2d-v5 remains. User motion and v6 preview acceptance pending. [QA and work order](event/shared/hosts/docs/ar066-preview-2d-v6/README.md).
+
+
+## AR-066 V6 2D 正式版，2026-12-27
+
+使用者先認可 V6 較大且無眉毛兔比及兩款接地陰影的實機預覽，後明確要求「推到正式」及「把這兩個設計更新也推到cms」。兩活動 CMS 主線預設 V6；保留 ?host=old 原 2D、?host=2d-v5 歷史預覽與既有 3D 預覽，未更改玩法、機率、交易。原始圖／動作／提示詞／母檔已在 CMS V5/V6 提交中註冊；兩活動 DESIGN_SYSTEM 與 ASSETS 已更新。遊戲中心仍開啟 littlebow11549/mootech/cms_system/event/ 鏡像，待 CMS Pages 驗證後依 CLAUDE.md 同步整套現行 CMS 子樹。正式 QA：[ar066-formal-2d-v6](event/shared/hosts/docs/ar066-formal-2d-v6/README.md)。
+
+### 2026-12-28｜v4 活動頁手機版移除頂部活動橫幅
+- 使用者截圖（聖誕星願 390）「手機版本移除紅匡」→ components.css 新增 @media (max-width:53.8124rem) .ev-hero{display:none}（dt 斷點以下），8 個活動頁 tailwind.css 版本參數 20261228-ev-mobile。只有 v4 有此橫幅（其他版本與封存區活動頁無對應元件）。
+- 驗證：6 個活動頁 × 360／390／860（隱藏）與 862／1024／1440（保留），iframe 位置正常、無橫向溢出、console 0。
+
+### 2026-12-28｜活動一次性效能優化
+- 11 張首屏圖片重新壓縮（無損 WebP／PNG 改高品質 WebP，平均誤差 ≤4.4/255，透明保留）：共 6.6 MB → 1.6 MB；波特標題 PNG 改 WebP。版本參數 perf1228。
+- 卡包、盲盒：three.js 預載參數與 import 不一致導致下載兩次（619 KB），已統一。生存轉盤：3D 守衛（three.js＋模型約 1.9 MB）改在頁面載入完成後的閒置時間再載。
+- 量測（390 手機、150ms 延遲、1.6 Mbps、CPU 4 倍降速，非實機保證）：生存轉盤 load 20.0→12.8 s；卡包 25.6→19.9 s；盲盒 27.2→18.1 s；甜蜜王國 35.6→27.4 s；聖誕星願 16.8→15.8 s；波特 70.7→64.1 s。
+- 未處理：幸運轉盤（已延後載入動畫）、喵來神掌與波特的 3D 模型／內嵌腳本（需改建置流程，另案）。
+
+## 2026-12-28 生存轉盤守衛持握與站位 guard1
+依熊隊長要求，沿用已上線 AR-100 近、遠 GLB，補上非功能性舞台道具隨右手持握、待機／期待左手輔助，揮手等由自由手演出。舞台右側定位 -36% → -12%，陰影對齊，保留原 3D `?host=guard-old` 與 2D `?host=2d`。不改玩法、事件扣次、獎項、音訊、原 GLB，0 點。修改只限 Survival 的 CSS、guard.js、config.js、index.html；保留上游 perf1228 延遲掛載變更。驗收：隔離 Chrome 截圖、近遠版實際模型請求、無橫向溢出、以 EventHost.react 模擬動作（不扣次、不發獎）。正式部署及公開鏡像需另行讀回確認；未測實體手機。
+## 生存轉盤 2026-12-28 host2d
+
+### 2026-12-28 恢復原版 2D（host2d）
+依熊隊長選擇，原本的 IMG019 待機、IMG017 期待／揭曉、IMG018 失落與 IMG020 poster 恢復為正式預設，使用原始 2D 動畫及站位，沒有重繪。票根介面保留。3D guard1 僅以 `?host=3d` 預覽，原 3D 仍可用 `?host=guard-old`；`?host=2d` 明確回退仍有效。原 GLB、素材、轉盤玩法、聲音及扣次均不動，0 點。

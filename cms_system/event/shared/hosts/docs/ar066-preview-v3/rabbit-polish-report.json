@@ -1,0 +1,20 @@
+{
+  "sha": "7e87dc4d7d5cc925f9d9d838d96cecb668c6bb10825e18663b818ff97f6acae4",
+  "uniqueGroups": 10371,
+  "changedGroups": 7006,
+  "maxDisplacementM": 0.03197884149772416,
+  "meanDisplacementM": 0.004441026062138251,
+  "unchangedBoneWeightsMorphsAndAnimations": true,
+  "positionBounds": {
+    "min": [
+      -0.7733863592147827,
+      0.000057263019698439166,
+      -0.32940757274627686
+    ],
+    "max": [
+      0.7737859487533569,
+      1.5472469329833984,
+      0.3320361077785492
+    ]
+  }
+}

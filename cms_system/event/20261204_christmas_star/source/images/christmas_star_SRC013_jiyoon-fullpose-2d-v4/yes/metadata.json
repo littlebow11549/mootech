@@ -1,0 +1,86 @@
+{
+  "name": "yes",
+  "source": "generated_images/exec-38bd3be2-313d-4523-a759-7ada8afe69ac.png",
+  "sourcePixels": [
+    1536,
+    1024
+  ],
+  "nativePoseCount": 6,
+  "generatedDistinctIntermediatePoses": 4,
+  "commonNeutralEndpoints": true,
+  "nativeCrops": [
+    [
+      215,
+      466
+    ],
+    [
+      222,
+      465
+    ],
+    [
+      237,
+      466
+    ],
+    [
+      222,
+      466
+    ],
+    [
+      212,
+      465
+    ],
+    [
+      208,
+      465
+    ]
+  ],
+  "tileWidth": 600,
+  "tileHeight": 750,
+  "columns": 4,
+  "rows": 4,
+  "frameCount": 32,
+  "uniqueRGBA": 31,
+  "durationMs": 1333.3333333333333,
+  "frameDurationsMs": [
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41
+  ],
+  "images": [
+    "yes-atlas-01.webp",
+    "yes-atlas-02.webp"
+  ],
+  "celebrationPoseFrame": 17,
+  "method": "whole-pose DIS bidirectional optical flow, premultiplied RGBA; no detached limbs",
+  "firstLastEqual": true,
+  "losslessFrameArchive": "full-rgba-png-sequence.zip"
+}

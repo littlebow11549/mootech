@@ -1,0 +1,43 @@
+{
+  "stats": [
+    {
+      "name": "Rabbit white fur, navy vest and paws",
+      "normal": 0.12,
+      "metal": 0,
+      "rough": 1
+    },
+    {
+      "name": "Rabbit_Ear_Left",
+      "normal": 0.12,
+      "metal": 0,
+      "rough": 1
+    },
+    {
+      "name": "Rabbit_Ear_Right",
+      "normal": 0.12,
+      "metal": 0,
+      "rough": 1
+    },
+    {
+      "name": "Rabbit_Headset_Metal_and_Plastic",
+      "normal": 0.25,
+      "metal": 0.45,
+      "rough": 0.7
+    },
+    {
+      "name": "Rabbit_Lenses_Gradient",
+      "normal": 0.08,
+      "metal": 0.2,
+      "rough": 0.35
+    },
+    {
+      "name": "Rabbit_Zipper_Metal",
+      "normal": 0.25,
+      "metal": 0.45,
+      "rough": 0.7
+    }
+  ],
+  "source": 6796560,
+  "candidate": 6796680,
+  "identicalBIN": true
+}

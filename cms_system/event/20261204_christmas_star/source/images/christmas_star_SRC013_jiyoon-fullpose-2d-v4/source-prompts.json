@@ -1,0 +1,58 @@
+{
+  "base": "Production-quality premium 2D animated sprite KEYFRAME SHEET based EXACTLY on attached approved Christmas girl. 3 columns x 2 rows, SIX equally spaced full body illustrations, one character each cell, no labels no grid lines. Every cell full hair, hands and boots, no clipped limbs, no crossing cells, clean transparent alpha with generous separation. Same apparent height and straight-on orthographic front camera, gorgeous identical expressive chocolate eyes, shiny layered dark cocoa hair, same hair stars on her left, earrings, red velvet cape/dress gold embroidered stars, ivory knitted stockings and red leather boots. Preserve exact identity and proportions, pretty face, anatomically natural hands, finely detailed textures and consistent warm theatre illumination. All poses separately drawn, no extra props, no text, no effects, no floor/shadow. First pose neutral clasped hands as source, next five meaningfully distinct sequential keyframes left to right then top row to bottom row, full body, ample padding around each. Landscape high-res sheet.",
+  "ref": "christmas-approved.png",
+  "actions": {
+    "idle1": [
+      "exec-bd6ae2ab-8ff9-4738-b624-a50d038b9d91.png",
+      "Gentle calm breathing and blink: relaxed clasped hands, head softly settles, once blink naturally, subtle chest and shoulders rise and fall, sweet smile. No huge gesture."
+    ],
+    "idle2": [
+      "exec-78587561-288c-4a14-88fd-9cbecfab7ee1.png",
+      "Quiet friendly head tilt with small charming smile, eyes look left then forward, slight hair sway, clasped hands stay natural."
+    ],
+    "idle_wave": [
+      "exec-97efbcef-5176-476c-8e83-2fbeea8edad8.png",
+      "Friendly wave: release her right hand from clasped pose, raise beside her cheek, wave with natural bent elbows and spread fingers, lower hand. Joyful small smile."
+    ],
+    "idle3": [
+      "exec-99bcdd7b-4492-4a48-a571-43707a6fd29a.png",
+      "Subtle playful shy gesture: tilt head slightly to right, glance down and return with gentle smile, hands remain near waist; small shoulder shifts."
+    ],
+    "idle_tree_draft": [
+      "exec-94c63717-929e-4409-9ae2-73066cec1ff0.png",
+      "Admire Christmas tree: neutral clasped pose, turns head and upper body slightly toward her RIGHT (viewer left), opens one palm softly presenting tree offscreen, looks toward it, smiles, then returns. Full feet planted."
+    ],
+    "idle_beat": [
+      "exec-8b0433f3-358d-44f2-9c9a-440bb3280243.png",
+      "Cute rhythm groove: subtle left then right weight shift like swaying to music, one hand releases and gently taps rhythm, tiny heel lift, soft hair sway, relaxed friendly smile. No dance jump."
+    ],
+    "anticipation_eyes": [
+      "exec-80194050-cd9a-4680-b729-64fb3a7fb497.png",
+      "Draw anticipation: neutral, eyes widen with sparkling hopeful focus, hands draw up near chest, leans forward slightly and rises on tiptoe looking to viewer left, then breathes. No win celebration, no effects."
+    ],
+    "anticipation_wish": [
+      "exec-83a2e6d5-1614-4cbc-8397-00a559c6d778.png",
+      "Make a wish before reveal: neutral, hands clasp together prayer-like close to chest, eyes softly close with hopeful smile, head bows a little, then eyes reopen and hands settle. Wholesome joyful anticipation rather than victory."
+    ],
+    "win_yes": [
+      "exec-38bd3be2-313d-4523-a759-7ada8afe69ac.png",
+      "Joyful win: starts neutral, raises one small clenched fist naturally beside shoulder and opens mouth into delighted yes smile, other hand near waist. She briefly pumps her fist while feet stay grounded and returns. Sequential continuous pose changes."
+    ],
+    "win_jump": [
+      "exec-502afcdc-4542-45dd-80bb-7dff60d44bb7.png",
+      "Big cheer and small celebratory jump: starts neutral, bends knees slightly, opens arms beside chest, raises arms in V while both boots rise a little above a common virtual ground, happy open smile, then land. All stages continuous modest changes, boots, fingers, head and hair visible, no extreme size changes."
+    ],
+    "win_clap": [
+      "exec-72bfb9bb-1783-414c-a259-b79bee686768.png",
+      "Delighted applause: starts neutral with hands together at waist, hands move up near chest close together, gently separate for one small clap then meet, cheerful eyes and mouth, return. Keep hand separation modest so animation consistent."
+    ],
+    "lose": [
+      "exec-eea060fa-24e7-466f-b4eb-f24e2fbb9a6e.png",
+      "Gentle disappointment then encouragement: neutral clasped pose, softly drops shoulders and head slightly, mouth tiny disappointed frown, eyes lower briefly, hands stay gently clasped, then warm reassuring half-smile. No big arm motions, whole-bodily natural emotional progression."
+    ],
+    "idle_tree_final": [
+      "exec-2b024d90-3576-4f0e-b29e-a454f1d45c8b.png",
+      "Premium 2D animation sprite sheet of EXACT approved Christmas girl attached. Six separate full-body poses, 3 columns x 2 rows, very generous transparent gap, no text/grid/background/props/shadow. Keep identical eyes, shiny cocoa wavy hair, golden star hair clip at viewer-right, gold earrings, red velvet gold embroidery, ivory knit stockings, red boots. Same scale and straight-on camera each cell. Action is clearly an inviting LEFTWARD gesture as seen on the image SCREEN: the Christmas tree is OUTSIDE THE LEFT EDGE of the entire image; she looks to HER RIGHT (viewer-left) and extends HER RIGHT hand to the VIEWER-LEFT with open palm toward the LEFT EDGE, her hand must reach left of her torso, never right of her torso. Do NOT mirror the character or move hair clip. Sequence: neutral with hands clasped; eyes glance viewer-left; face turns slightly viewer-left; right hand lifts near torso; right hand softly presents toward viewer-left, palm open; smile while looking left, return toward neutral. Full boots, face, hair, fingers, no cell clipping, gorgeous high-detail gold embroidery, knit and velvet. Native independently illustrated frames with smooth changes. Landscape high-resolution sheet, true transparent alpha."
+    ]
+  }
+}

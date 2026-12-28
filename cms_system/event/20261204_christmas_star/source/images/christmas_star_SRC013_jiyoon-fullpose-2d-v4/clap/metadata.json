@@ -1,0 +1,86 @@
+{
+  "name": "clap",
+  "source": "generated_images/exec-72bfb9bb-1783-414c-a259-b79bee686768.png",
+  "sourcePixels": [
+    1536,
+    1024
+  ],
+  "nativePoseCount": 6,
+  "generatedDistinctIntermediatePoses": 4,
+  "commonNeutralEndpoints": true,
+  "nativeCrops": [
+    [
+      219,
+      476
+    ],
+    [
+      219,
+      477
+    ],
+    [
+      219,
+      477
+    ],
+    [
+      219,
+      476
+    ],
+    [
+      219,
+      476
+    ],
+    [
+      218,
+      476
+    ]
+  ],
+  "tileWidth": 600,
+  "tileHeight": 750,
+  "columns": 4,
+  "rows": 4,
+  "frameCount": 32,
+  "uniqueRGBA": 31,
+  "durationMs": 1333.3333333333333,
+  "frameDurationsMs": [
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41
+  ],
+  "images": [
+    "clap-atlas-01.webp",
+    "clap-atlas-02.webp"
+  ],
+  "celebrationPoseFrame": 12,
+  "method": "whole-pose DIS bidirectional optical flow, premultiplied RGBA; no detached limbs",
+  "firstLastEqual": true,
+  "losslessFrameArchive": "full-rgba-png-sequence.zip"
+}

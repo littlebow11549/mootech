@@ -1,0 +1,488 @@
+[
+  {
+    "state": "idle1",
+    "label": "Breathing & blink",
+    "nativePoseCount": 6,
+    "sourceCrops": [
+      [
+        222,
+        482
+      ],
+      [
+        222,
+        481
+      ],
+      [
+        223,
+        481
+      ],
+      [
+        222,
+        480
+      ],
+      [
+        221,
+        480
+      ],
+      [
+        221,
+        482
+      ]
+    ],
+    "frames": 48,
+    "uniqueRGBA": 47,
+    "durationMs": 2000,
+    "images": [
+      "assets/images/mascot/christmas_star_IMG128_2d-v4-idle1-atlas-01.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG129_2d-v4-idle1-atlas-02.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG130_2d-v4-idle1-atlas-03.webp?v=ar066-2dv4"
+    ],
+    "firstLastEqual": true,
+    "source": "generated_images/exec-bd6ae2ab-8ff9-4738-b624-a50d038b9d91.png"
+  },
+  {
+    "state": "idle2",
+    "label": "Head tilt",
+    "nativePoseCount": 6,
+    "sourceCrops": [
+      [
+        209,
+        457
+      ],
+      [
+        209,
+        457
+      ],
+      [
+        218,
+        457
+      ],
+      [
+        230,
+        459
+      ],
+      [
+        217,
+        459
+      ],
+      [
+        215,
+        457
+      ]
+    ],
+    "frames": 48,
+    "uniqueRGBA": 47,
+    "durationMs": 2000,
+    "images": [
+      "assets/images/mascot/christmas_star_IMG131_2d-v4-idle2-atlas-01.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG132_2d-v4-idle2-atlas-02.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG133_2d-v4-idle2-atlas-03.webp?v=ar066-2dv4"
+    ],
+    "firstLastEqual": true,
+    "source": "generated_images/exec-78587561-288c-4a14-88fd-9cbecfab7ee1.png"
+  },
+  {
+    "state": "wave",
+    "label": "Greeting wave",
+    "nativePoseCount": 6,
+    "sourceCrops": [
+      [
+        204,
+        470
+      ],
+      [
+        205,
+        470
+      ],
+      [
+        204,
+        470
+      ],
+      [
+        208,
+        470
+      ],
+      [
+        205,
+        470
+      ],
+      [
+        205,
+        470
+      ]
+    ],
+    "frames": 32,
+    "uniqueRGBA": 31,
+    "durationMs": 1333.3333333333333,
+    "images": [
+      "assets/images/mascot/christmas_star_IMG134_2d-v4-wave-atlas-01.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG135_2d-v4-wave-atlas-02.webp?v=ar066-2dv4"
+    ],
+    "firstLastEqual": true,
+    "source": "generated_images/exec-97efbcef-5176-476c-8e83-2fbeea8edad8.png"
+  },
+  {
+    "state": "idle3",
+    "label": "Shy smile",
+    "nativePoseCount": 6,
+    "sourceCrops": [
+      [
+        223,
+        481
+      ],
+      [
+        223,
+        477
+      ],
+      [
+        226,
+        476
+      ],
+      [
+        226,
+        474
+      ],
+      [
+        224,
+        477
+      ],
+      [
+        227,
+        480
+      ]
+    ],
+    "frames": 48,
+    "uniqueRGBA": 47,
+    "durationMs": 2000,
+    "images": [
+      "assets/images/mascot/christmas_star_IMG136_2d-v4-idle3-atlas-01.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG137_2d-v4-idle3-atlas-02.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG138_2d-v4-idle3-atlas-03.webp?v=ar066-2dv4"
+    ],
+    "firstLastEqual": true,
+    "source": "generated_images/exec-99bcdd7b-4492-4a48-a571-43707a6fd29a.png"
+  },
+  {
+    "state": "tree",
+    "label": "Present tree",
+    "nativePoseCount": 6,
+    "sourceCrops": [
+      [
+        214,
+        478
+      ],
+      [
+        211,
+        477
+      ],
+      [
+        214,
+        477
+      ],
+      [
+        234,
+        478
+      ],
+      [
+        295,
+        477
+      ],
+      [
+        214,
+        478
+      ]
+    ],
+    "frames": 32,
+    "uniqueRGBA": 31,
+    "durationMs": 1333.3333333333333,
+    "images": [
+      "assets/images/mascot/christmas_star_IMG139_2d-v4-tree-atlas-01.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG140_2d-v4-tree-atlas-02.webp?v=ar066-2dv4"
+    ],
+    "firstLastEqual": true,
+    "source": "generated_images/exec-2b024d90-3576-4f0e-b29e-a454f1d45c8b.png"
+  },
+  {
+    "state": "beat",
+    "label": "Left/right steps",
+    "nativePoseCount": 6,
+    "sourceCrops": [
+      [
+        203,
+        460
+      ],
+      [
+        211,
+        459
+      ],
+      [
+        219,
+        457
+      ],
+      [
+        211,
+        465
+      ],
+      [
+        207,
+        468
+      ],
+      [
+        222,
+        465
+      ]
+    ],
+    "frames": 32,
+    "uniqueRGBA": 31,
+    "durationMs": 1333.3333333333333,
+    "images": [
+      "assets/images/mascot/christmas_star_IMG141_2d-v4-beat-atlas-01.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG142_2d-v4-beat-atlas-02.webp?v=ar066-2dv4"
+    ],
+    "firstLastEqual": true,
+    "source": "generated_images/exec-8b0433f3-358d-44f2-9c9a-440bb3280243.png"
+  },
+  {
+    "state": "eyes",
+    "label": "Excited anticipation",
+    "nativePoseCount": 6,
+    "sourceCrops": [
+      [
+        219,
+        477
+      ],
+      [
+        218,
+        477
+      ],
+      [
+        214,
+        478
+      ],
+      [
+        225,
+        479
+      ],
+      [
+        224,
+        487
+      ],
+      [
+        227,
+        483
+      ]
+    ],
+    "frames": 48,
+    "uniqueRGBA": 47,
+    "durationMs": 2000,
+    "images": [
+      "assets/images/mascot/christmas_star_IMG143_2d-v4-eyes-atlas-01.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG144_2d-v4-eyes-atlas-02.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG145_2d-v4-eyes-atlas-03.webp?v=ar066-2dv4"
+    ],
+    "firstLastEqual": true,
+    "source": "generated_images/exec-80194050-cd9a-4680-b729-64fb3a7fb497.png"
+  },
+  {
+    "state": "wish",
+    "label": "Make a wish",
+    "nativePoseCount": 6,
+    "sourceCrops": [
+      [
+        202,
+        459
+      ],
+      [
+        204,
+        461
+      ],
+      [
+        203,
+        459
+      ],
+      [
+        204,
+        458
+      ],
+      [
+        210,
+        454
+      ],
+      [
+        202,
+        465
+      ]
+    ],
+    "frames": 48,
+    "uniqueRGBA": 47,
+    "durationMs": 2000,
+    "images": [
+      "assets/images/mascot/christmas_star_IMG146_2d-v4-wish-atlas-01.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG147_2d-v4-wish-atlas-02.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG148_2d-v4-wish-atlas-03.webp?v=ar066-2dv4"
+    ],
+    "firstLastEqual": true,
+    "source": "generated_images/exec-83a2e6d5-1614-4cbc-8397-00a559c6d778.png"
+  },
+  {
+    "state": "yes",
+    "label": "Fist-pump celebration",
+    "nativePoseCount": 6,
+    "sourceCrops": [
+      [
+        215,
+        466
+      ],
+      [
+        222,
+        465
+      ],
+      [
+        237,
+        466
+      ],
+      [
+        222,
+        466
+      ],
+      [
+        212,
+        465
+      ],
+      [
+        208,
+        465
+      ]
+    ],
+    "frames": 32,
+    "uniqueRGBA": 31,
+    "durationMs": 1333.3333333333333,
+    "images": [
+      "assets/images/mascot/christmas_star_IMG149_2d-v4-yes-atlas-01.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG150_2d-v4-yes-atlas-02.webp?v=ar066-2dv4"
+    ],
+    "firstLastEqual": true,
+    "source": "generated_images/exec-38bd3be2-313d-4523-a759-7ada8afe69ac.png"
+  },
+  {
+    "state": "jump",
+    "label": "Jump celebration",
+    "nativePoseCount": 6,
+    "sourceCrops": [
+      [
+        204,
+        467
+      ],
+      [
+        218,
+        449
+      ],
+      [
+        265,
+        449
+      ],
+      [
+        300,
+        477
+      ],
+      [
+        324,
+        426
+      ],
+      [
+        299,
+        465
+      ]
+    ],
+    "frames": 32,
+    "uniqueRGBA": 31,
+    "durationMs": 1333.3333333333333,
+    "images": [
+      "assets/images/mascot/christmas_star_IMG151_2d-v4-jump-atlas-01.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG152_2d-v4-jump-atlas-02.webp?v=ar066-2dv4"
+    ],
+    "firstLastEqual": true,
+    "source": "generated_images/exec-502afcdc-4542-45dd-80bb-7dff60d44bb7.png"
+  },
+  {
+    "state": "clap",
+    "label": "Clap celebration",
+    "nativePoseCount": 6,
+    "sourceCrops": [
+      [
+        219,
+        476
+      ],
+      [
+        219,
+        477
+      ],
+      [
+        219,
+        477
+      ],
+      [
+        219,
+        476
+      ],
+      [
+        219,
+        476
+      ],
+      [
+        218,
+        476
+      ]
+    ],
+    "frames": 32,
+    "uniqueRGBA": 31,
+    "durationMs": 1333.3333333333333,
+    "images": [
+      "assets/images/mascot/christmas_star_IMG153_2d-v4-clap-atlas-01.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG154_2d-v4-clap-atlas-02.webp?v=ar066-2dv4"
+    ],
+    "firstLastEqual": true,
+    "source": "generated_images/exec-72bfb9bb-1783-414c-a259-b79bee686768.png"
+  },
+  {
+    "state": "lose",
+    "label": "Gentle retry",
+    "nativePoseCount": 6,
+    "sourceCrops": [
+      [
+        209,
+        475
+      ],
+      [
+        202,
+        473
+      ],
+      [
+        203,
+        467
+      ],
+      [
+        205,
+        468
+      ],
+      [
+        207,
+        471
+      ],
+      [
+        208,
+        473
+      ]
+    ],
+    "frames": 48,
+    "uniqueRGBA": 47,
+    "durationMs": 2000,
+    "images": [
+      "assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG156_2d-v4-lose-atlas-02.webp?v=ar066-2dv4",
+      "assets/images/mascot/christmas_star_IMG157_2d-v4-lose-atlas-03.webp?v=ar066-2dv4"
+    ],
+    "firstLastEqual": true,
+    "source": "generated_images/exec-eea060fa-24e7-466f-b4eb-f24e2fbb9a6e.png"
+  }
+]

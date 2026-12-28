@@ -1,0 +1,556 @@
+{
+  "cases": [
+    {
+      "event": "20261111_lucky_wheel",
+      "label": "v2",
+      "ok": true,
+      "phase": "active",
+      "idle": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "211",
+        "active": true,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      },
+      "viewport": {
+        "w": 390,
+        "scrollWidth": 390,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 96.3125,
+            "h": 96.3125,
+            "visible": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 115.328125,
+            "h": 54,
+            "visible": true
+          },
+          {
+            "id": "btnShop",
+            "w": 358,
+            "h": 54,
+            "visible": true
+          }
+        ]
+      },
+      "joy": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "211",
+        "active": true,
+        "motion": "joy_big",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      },
+      "mockSpin": {
+        "state": {
+          "version": "v2",
+          "pmrem": true,
+          "toneMapping": 4,
+          "shadowEnabled": true,
+          "apparentHeight": "211",
+          "active": false,
+          "motion": "idle",
+          "clips": [
+            "idle",
+            "joy_big"
+          ],
+          "source": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2",
+          "mouthTracks": [
+            4,
+            4
+          ]
+        },
+        "busy": "true"
+      },
+      "mockAfterSkip": {
+        "state": {
+          "version": "v2",
+          "pmrem": true,
+          "toneMapping": 4,
+          "shadowEnabled": true,
+          "apparentHeight": "211",
+          "active": true,
+          "motion": "joy_big",
+          "clips": [
+            "idle",
+            "joy_big"
+          ],
+          "source": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2",
+          "mouthTracks": [
+            4,
+            4
+          ]
+        },
+        "busy": null
+      },
+      "loss": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "211",
+        "active": false,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "label": "raw4k",
+      "ok": true,
+      "phase": "active",
+      "idle": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "211",
+        "active": true,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      },
+      "viewport": {
+        "w": 390,
+        "scrollWidth": 390,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 96.3125,
+            "h": 96.3125,
+            "visible": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 115.328125,
+            "h": 54,
+            "visible": true
+          },
+          {
+            "id": "btnShop",
+            "w": 358,
+            "h": 54,
+            "visible": true
+          }
+        ]
+      },
+      "joy": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "211",
+        "active": true,
+        "motion": "joy_big",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "label": "v2-320",
+      "ok": true,
+      "phase": "active",
+      "idle": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "173",
+        "active": true,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      },
+      "viewport": {
+        "w": 320,
+        "scrollWidth": 320,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 70.546875,
+            "h": 70.546875,
+            "visible": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 92,
+            "h": 54,
+            "visible": true
+          },
+          {
+            "id": "btnShop",
+            "w": 288,
+            "h": 54,
+            "visible": true
+          }
+        ]
+      },
+      "joy": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "173",
+        "active": true,
+        "motion": "joy_big",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "label": "default",
+      "normal": {
+        "canvas": false,
+        "hasPreview": false
+      }
+    },
+    {
+      "event": "20261204_christmas_star",
+      "label": "v2",
+      "ok": true,
+      "phase": "active",
+      "idle": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "238",
+        "active": true,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          5,
+          5
+        ]
+      },
+      "viewport": {
+        "w": 390,
+        "scrollWidth": 390,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 358,
+            "h": 72,
+            "visible": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 80.765625,
+            "h": 48,
+            "visible": true
+          },
+          {
+            "id": "btnShop",
+            "w": 139.71875,
+            "h": 48,
+            "visible": true
+          }
+        ]
+      },
+      "joy": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "238",
+        "active": true,
+        "motion": "joy_big",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          5,
+          5
+        ]
+      },
+      "mockSpin": {
+        "state": {
+          "version": "v2",
+          "pmrem": true,
+          "toneMapping": 4,
+          "shadowEnabled": true,
+          "apparentHeight": "238",
+          "active": false,
+          "motion": "idle",
+          "clips": [
+            "idle",
+            "joy_big"
+          ],
+          "source": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2",
+          "mouthTracks": [
+            5,
+            5
+          ]
+        },
+        "busy": "true"
+      },
+      "mockAfterSkip": {
+        "state": {
+          "version": "v2",
+          "pmrem": true,
+          "toneMapping": 4,
+          "shadowEnabled": true,
+          "apparentHeight": "238",
+          "active": true,
+          "motion": "joy_big",
+          "clips": [
+            "idle",
+            "joy_big"
+          ],
+          "source": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2",
+          "mouthTracks": [
+            5,
+            5
+          ]
+        },
+        "busy": null
+      },
+      "loss": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "238",
+        "active": false,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "event": "20261204_christmas_star",
+      "label": "raw4k",
+      "ok": true,
+      "phase": "active",
+      "idle": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "238",
+        "active": true,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          5,
+          5
+        ]
+      },
+      "viewport": {
+        "w": 390,
+        "scrollWidth": 390,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 358,
+            "h": 72,
+            "visible": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 80.765625,
+            "h": 48,
+            "visible": true
+          },
+          {
+            "id": "btnShop",
+            "w": 139.71875,
+            "h": 48,
+            "visible": true
+          }
+        ]
+      },
+      "joy": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "238",
+        "active": true,
+        "motion": "joy_big",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "event": "20261204_christmas_star",
+      "label": "v2-320",
+      "ok": true,
+      "phase": "active",
+      "idle": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "195",
+        "active": true,
+        "motion": "idle",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          5,
+          5
+        ]
+      },
+      "viewport": {
+        "w": 320,
+        "scrollWidth": 320,
+        "controls": [
+          {
+            "id": "btnSpin",
+            "w": 288,
+            "h": 60,
+            "visible": true
+          },
+          {
+            "id": "btnSkipSpin",
+            "w": 59.515625,
+            "h": 48,
+            "visible": true
+          },
+          {
+            "id": "btnShop",
+            "w": 108.25,
+            "h": 48,
+            "visible": true
+          }
+        ]
+      },
+      "joy": {
+        "version": "v2",
+        "pmrem": true,
+        "toneMapping": 4,
+        "shadowEnabled": true,
+        "apparentHeight": "195",
+        "active": true,
+        "motion": "joy_big",
+        "clips": [
+          "idle",
+          "joy_big"
+        ],
+        "source": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2",
+        "mouthTracks": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "event": "20261204_christmas_star",
+      "label": "default",
+      "normal": {
+        "canvas": false,
+        "hasPreview": false
+      }
+    }
+  ],
+  "errors": [],
+  "failed": [
+    {
+      "url": "http://127.0.0.1:18767/favicon.ico",
+      "status": 404
+    }
+  ],
+  "console": [],
+  "rawServed": [
+    {
+      "rel": "event/20261111_lucky_wheel/assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb",
+      "bytes": 18386356,
+      "sha": "7d368bea6be03f1fb4d68c481b298a5b28965b3f7bd527775f285c20f92d4147"
+    },
+    {
+      "rel": "event/20261204_christmas_star/assets/3d/models/christmas_star_3D002_host-preview-v2.glb",
+      "bytes": 18278508,
+      "sha": "a13f3e59592d1cfc61cf035a7627809af3b81678155e95e949be8ab105969786"
+    }
+  ]
+}

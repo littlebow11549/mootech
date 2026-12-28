@@ -1,0 +1,8 @@
+{
+  "reference": "SRC009 prior spinning/lose source sheets and approved neutral",
+  "edit_prompt": "Precisely retouch this EXISTING 3×2 six-pose game animation sprite sheet. The only alteration: completely erase every eyebrow on every rabbit face, including dark curved eyebrow lines, faint dots or pale raised fur ridges above glasses, replacing them with clean continuous fine white rabbit fur that matches the surrounding forehead. No humanlike eyebrows or brow ridges at all. Keep the colored orange-to-blue eyeglass frame and transparent lenses, eyes, mouth expressions, nose, all poses, ears, paws, clothes, headset microphone, camera, pose scale, exact six cell positions, proportions, visual lighting and alpha as unchanged as possible. Preserve their original gentle expressions via eyes and mouth alone. Do not alter arms, legs, silhouette, costumes, or introduce any symbols or text. High quality white furry premium game mascot, transparent background, six full body poses in original arrangement.",
+  "tool": "GPT ImageGen",
+  "no_new_paid_points": true,
+  "alpha": "lose edited sheet positioned identically; previous exact silhouette alpha restored using ImageMagick CopyOpacity; raw preserved",
+  "unchanged": "prior poster, idle, celebration inspected and brow-free"
+}

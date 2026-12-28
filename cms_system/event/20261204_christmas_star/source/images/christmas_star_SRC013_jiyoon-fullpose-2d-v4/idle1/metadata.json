@@ -1,0 +1,103 @@
+{
+  "name": "idle1",
+  "source": "generated_images/exec-bd6ae2ab-8ff9-4738-b624-a50d038b9d91.png",
+  "sourcePixels": [
+    1536,
+    1024
+  ],
+  "nativePoseCount": 6,
+  "generatedDistinctIntermediatePoses": 4,
+  "commonNeutralEndpoints": true,
+  "nativeCrops": [
+    [
+      222,
+      482
+    ],
+    [
+      222,
+      481
+    ],
+    [
+      223,
+      481
+    ],
+    [
+      222,
+      480
+    ],
+    [
+      221,
+      480
+    ],
+    [
+      221,
+      482
+    ]
+  ],
+  "tileWidth": 600,
+  "tileHeight": 750,
+  "columns": 4,
+  "rows": 4,
+  "frameCount": 48,
+  "uniqueRGBA": 47,
+  "durationMs": 2000,
+  "frameDurationsMs": [
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42,
+    42,
+    41,
+    42
+  ],
+  "images": [
+    "idle1-atlas-01.webp",
+    "idle1-atlas-02.webp",
+    "idle1-atlas-03.webp"
+  ],
+  "celebrationPoseFrame": 0,
+  "method": "whole-pose DIS bidirectional optical flow, premultiplied RGBA; no detached limbs",
+  "firstLastEqual": true,
+  "losslessFrameArchive": "full-rgba-png-sequence.zip"
+}
