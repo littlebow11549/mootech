@@ -6,12 +6,18 @@
   const scale = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
   canvas.width = canvas.height = SIZE * scale;
   // Narrow opposite highlights turn slowly around the rings, so each line reads as a lit crest instead of a flat circle.
+  const rgb = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim().split(/\s+/).map(Number);
+  let wave, crest;
+  const paint = () => { wave = rgb("--wave"); crest = rgb("--crest"); };
+  paint();
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   const sheen = angle => {
-    if (!g.createConicGradient) return "rgb(53,214,218)";
+    if (!g.createConicGradient) return `rgb(${wave})`;
     const s = g.createConicGradient(angle, C, C);
     for (let i = 0; i <= 24; i++) {
       const lit = Math.pow(.5 + .5 * Math.cos(i / 24 * Math.PI * 4), 3);
-      s.addColorStop(i / 24, `rgba(${Math.round(53 + 130 * lit)},${Math.round(214 + 34 * lit)},${Math.round(218 + 30 * lit)},${(.34 + .66 * lit).toFixed(3)})`);
+const tone = wave.map((v, k) => Math.round(v + (crest[k] - v) * lit));
+      s.addColorStop(i / 24, `rgba(${tone},${(.34 + .66 * lit).toFixed(3)})`);
     }
     return s;
   };
