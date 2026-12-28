@@ -6,7 +6,7 @@
 <title>Connection | Simple VPN prototype</title>
 <meta name="description" content="A minimal VPN connection screen: status, one button and a banner strip. Visual prototype only.">
 <meta name="theme-color" content="#15191c">
-<link rel="stylesheet" href="styles.css?v=20261228wave">
+<link rel="stylesheet" href="styles.css?v=20261228ripple">
 </head>
 <body>
 <main class="app" id="app" data-state="off">
@@ -17,8 +17,8 @@
   </div>
   <div class="hero">
     <div class="mark" aria-hidden="true">
-      <div class="rings"><i></i><i></i><i></i><i></i><div class="waves"><b></b><b></b><b></b></div></div>
-      <svg viewBox="0 0 48 48"><path class="shield" d="M24 4.5 40 10v13c0 10-6.7 16.8-16 20.5C14.7 39.8 8 33 8 23V10z"/><path class="check" d="m16.5 24 5.3 5.3 9.9-10.6"/></svg>
+      <div class="rings"><i></i><i></i><i></i><i></i></div><canvas id="ripple" width="400" height="400"></canvas>
+      <svg viewBox="0 0 48 48"><defs><linearGradient id="shieldFill" x1=".2" y1="0" x2=".75" y2="1"><stop stop-color="#a5f8f4"/><stop offset=".42" stop-color="#3fdadd"/><stop offset="1" stop-color="#128a98"/></linearGradient><linearGradient id="shieldEdge" x1=".1" y1="0" x2=".7" y2="1"><stop stop-color="#e9fffe"/><stop offset=".45" stop-color="#5ee3e4"/><stop offset="1" stop-color="#16707d"/></linearGradient></defs><path class="shield" d="M24 4.5 40 10v13c0 10-6.7 16.8-16 20.5C14.7 39.8 8 33 8 23V10z"/><path class="check" d="m16.5 24 5.3 5.3 9.9-10.6"/></svg>
     </div>
     <div role="status">
       <h1 id="title">Not connected</h1>
@@ -26,7 +26,7 @@
     </div>
     <p class="timer" id="timer" role="timer" aria-label="Connection duration" hidden>00:00:00</p>
   </div>
-  <button type="button" class="action" id="action"><span class="fill" id="fill"></span><span id="label">Connect</span></button>
+  <button type="button" class="action" id="action"><span class="track"><span class="fill" id="fill"></span></span><span id="label">Connect</span></button>
   <section class="banners" aria-label="Promotions">
     <!-- Placeholder artwork shared with ../power-switch-ui. Replace each image with the final 1080x360 banner and remove its figcaption. -->
     <div class="banner-track" id="bannerTrack" tabindex="0">
@@ -38,6 +38,7 @@
   </section>
 </main>
 <script src="app.js?v=20261228center" defer></script>
+<script src="ripple.js?v=20261228ripple" defer></script>
 <script src="../power-switch-ui/banners.js?v=20261228banner" defer></script>
 </body>
 </html>
