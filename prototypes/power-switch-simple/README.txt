@@ -1,0 +1,6 @@
+VPN 連線頁｜簡約版（與 ../power-switch-ui 電源開關版並存，供對照）
+
+- 畫面只有連線狀態、一顆主按鈕、底部橫幅；需要更新時頂端多一條黃色提示。更新與連線都是視覺模擬，沒有音效。
+- 按 Update：跑完更新回到未連線。沒更新直接按 Connect：先更新，完成後自動接著連線。
+- 接上實際連線：定義 window.connectVPN（回傳 Promise），false 或 reject 顯示 Connection failed；沒有定義時一律連線成功。與電源開關版相同。
+- 橫幅圖與 banners.js 共用 ../power-switch-ui，搬移或打包時兩個資料夾要一起帶。正式圖規格 1080×360（3:1），換圖後刪掉該張的 figcaption。
