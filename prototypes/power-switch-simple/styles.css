@@ -1,5 +1,11 @@
-:root{color-scheme:dark;--bg:#15191c;--line:#ffffff24;--text:#f6f8f8;--muted:#aab5b9;--accent:#35d6da;--on-accent:#04191b;--warn:#ffd23f;--danger:#ff8064;--gap:16px;
+:root{color-scheme:dark;--bg:#15191c;--line:#ffffff24;--text:#f6f8f8;--muted:#aab5b9;--accent:#35d6da;--on-accent:#04191b;
+  --action:var(--accent);--on-action:var(--on-accent);--busy:#262d31;--outline:#ffffff59;--idle:var(--muted);--hover:1.08;--thumb:linear-gradient(#4a565c,#363f44);--thumb-edge:#ffffff2e;
+  --f1:#a5f8f4;--f2:#3fdadd;--f3:#128a98;--e1:#e9fffe;--e2:#5ee3e4;--e3:#16707d;--wave:53 214 218;--crest:183 248 248;--warn:#ffd23f;--danger:#ff8064;--gap:16px;
   font-family:Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg)}
+/* White version: cyan is too pale for text on white, so it deepens and is kept for progress and the connected state; the main button is ink. */
+:root[data-theme="light"]{color-scheme:light;--bg:#fff;--line:#0f1c2021;--text:#101a1d;--muted:#56656a;--accent:#077f89;--on-accent:#fff;--danger:#c93a1e;
+  --action:#101a1d;--on-action:#fff;--busy:#eef2f3;--outline:#101a1d59;--idle:#6d7c82;--hover:1.5;--thumb:linear-gradient(#fff,#f7fafa);--thumb-edge:#101a1d1f;
+  --f1:#4fd6d8;--f2:#14a6b0;--f3:#066773;--e1:#8fe9e8;--e2:#1fb0b8;--e3:#04545f;--wave:9 140 150;--crest:4 84 96}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);min-height:100dvh;display:grid;place-items:center;overflow-x:clip}
@@ -7,10 +13,23 @@ h1,p,figure{margin:0}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--text);outline-offset:3px}
 
-.app{--tone:var(--muted);position:relative;overflow-x:clip;width:min(100%,440px);height:clamp(540px,100dvh,860px);display:flex;flex-direction:column;
+.app{--tone:var(--idle);position:relative;overflow-x:clip;width:min(100%,440px);height:clamp(540px,100dvh,860px);display:flex;flex-direction:column;
   padding:max(var(--gap),env(safe-area-inset-top)) var(--gap) max(var(--gap),env(safe-area-inset-bottom))}
 .app[data-state="on"],.app[data-state="connecting"],.app[data-state="updating"]{--tone:var(--accent)}
 .app[data-state="failed"]{--tone:var(--danger)}
+
+/* Theme switch: both icons sit in the track and the thumb slides onto the active one. */
+.theme{position:relative;z-index:1;flex:none;align-self:flex-end;width:64px;height:34px;margin:-4px 0 10px;padding:0;border:0;border-radius:17px;background:var(--busy);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+.theme:before{content:"";position:absolute;inset:-5px -8px}
+.theme .thumb{position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:var(--thumb);box-shadow:0 0 0 1px var(--thumb-edge),0 2px 6px #0000003d;transform:translateX(30px);transition:transform .32s cubic-bezier(.3,.9,.3,1)}
+.theme svg{position:absolute;top:8px;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.theme .sun{left:8px}.theme .moon{right:8px;color:var(--text)}
+[data-theme="light"] .theme .thumb{transform:none}
+[data-theme="light"] .theme .sun{color:var(--text)}[data-theme="light"] .theme .moon{color:var(--muted)}
+/* The new theme opens as a circle from the switch; theme.js sets --x, --y and --r. */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:reveal .55s cubic-bezier(.3,.7,.2,1)}
+@keyframes reveal{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
 
 .notice{position:relative;z-index:1;display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 6px 6px 16px;border-radius:12px;background:var(--warn);color:#1b1700}
 .app[data-updated] .notice{visibility:hidden}
@@ -22,6 +41,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
 .hero{flex:1;min-height:0;display:flex;flex-direction:column;text-align:center;padding:0 8px 28px}
 .mark{position:relative;width:64px;height:64px;margin:auto;color:var(--tone);transition:color .3s}
 .mark svg{position:absolute;inset:4px;width:56px;height:56px;overflow:visible;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.f1{stop-color:var(--f1)}.f2{stop-color:var(--f2)}.f3{stop-color:var(--f3)}.e1{stop-color:var(--e1)}.e2{stop-color:var(--e2)}.e3{stop-color:var(--e3)}
 .shield{fill:url(#shieldFill);fill-opacity:0;transition:fill-opacity .35s}
 .check{stroke-dasharray:23;stroke-dashoffset:23;opacity:0}
 [data-state="on"] .shield{fill-opacity:1;stroke:url(#shieldEdge);stroke-width:1.4}
@@ -42,28 +62,28 @@ h1{position:relative;font-size:clamp(30px,9.2vw,38px);font-weight:750;line-heigh
 #detail{position:relative;margin-top:8px;font-size:17px;line-height:1.4;color:var(--muted)}
 .timer{position:relative;margin-top:8px;font-size:17px;line-height:1.4;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
 
-.action{position:relative;flex:none;width:100%;min-height:60px;padding:0 20px;border:1.5px solid transparent;border-radius:14px;overflow:hidden;background:var(--accent);color:var(--on-accent);font-size:19px;font-weight:700;transition:background-color .2s,filter .15s,scale .12s}
+.action{position:relative;flex:none;width:100%;min-height:60px;padding:0 20px;border:1.5px solid transparent;border-radius:14px;overflow:hidden;background:var(--action);color:var(--on-action);font-size:19px;font-weight:700;transition:background-color .2s,filter .15s,scale .12s}
 .action:active{scale:.985}
-@media(hover:hover){.action:hover{filter:brightness(1.08)}}
+@media(hover:hover){.action:hover{filter:brightness(var(--hover))}}
 .action span{position:relative}
 /* Hairline progress along the lower edge of the button, only while updating. */
-.action .track{position:absolute;left:20px;right:20px;bottom:11px;height:1.5px;border-radius:1px;background:#ffffff24;opacity:0}
+.action .track{position:absolute;left:20px;right:20px;bottom:11px;height:1.5px;border-radius:1px;background:var(--line);opacity:0}
 [data-state="updating"] .action .track{opacity:1}
 .action .fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:1px;background:var(--accent)}
-[data-state="on"] .action{background:none;border-color:#ffffff59;color:var(--text)}
-[data-state="connecting"] .action,[data-state="updating"] .action{background:#262d31;color:var(--text);cursor:progress;filter:none;scale:none}
+[data-state="on"] .action{background:none;border-color:var(--outline);color:var(--text)}
+[data-state="connecting"] .action,[data-state="updating"] .action{background:var(--busy);color:var(--text);cursor:progress;filter:none;scale:none}
 
 .banners{position:relative;flex:none;margin-top:24px}
 .banner-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px}
 .banner-track::-webkit-scrollbar{display:none}
 .banner{position:relative;flex:0 0 100%;aspect-ratio:3/1;border-radius:14px;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:#0d1a26}
 .banner img{display:block;width:100%;height:100%;object-fit:cover}
-.banner:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--line)}
+.banner:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff24}
 .banner figcaption{position:absolute;left:18px;top:50%;translate:0 -58%;display:grid;gap:3px}
-.banner b{font-size:17px;font-weight:650;line-height:1.2}
+.banner b{color:#f6f8f8;font-size:17px;font-weight:650;line-height:1.2}
 .banner figcaption span{font-size:13px;color:#c0cbd0}
 .banner-dots{position:absolute;left:9px;bottom:1px;display:flex}
 .banner-dots button{width:24px;height:24px;padding:0;border:0;background:none;display:grid;place-items:center}
 .banner-dots button:before{content:"";width:6px;height:6px;border-radius:50%;background:#ffffff73}
-.banner-dots button[aria-current="true"]:before{background:var(--text)}
+.banner-dots button[aria-current="true"]:before{background:#f6f8f8}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
