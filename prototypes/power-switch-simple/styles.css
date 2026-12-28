@@ -7,7 +7,7 @@ h1,p,figure{margin:0}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--text);outline-offset:3px}
 
-.app{--tone:var(--muted);position:relative;width:min(100%,440px);height:clamp(540px,100dvh,860px);display:flex;flex-direction:column;
+.app{--tone:var(--muted);position:relative;overflow-x:clip;width:min(100%,440px);height:clamp(540px,100dvh,860px);display:flex;flex-direction:column;
   padding:max(var(--gap),env(safe-area-inset-top)) var(--gap) max(var(--gap),env(safe-area-inset-bottom))}
 .app[data-state="on"],.app[data-state="connecting"],.app[data-state="updating"]{--tone:var(--accent)}
 .app[data-state="failed"]{--tone:var(--danger)}
@@ -22,22 +22,20 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
 .hero{flex:1;min-height:0;display:flex;flex-direction:column;text-align:center;padding:0 8px 28px}
 .mark{position:relative;width:64px;height:64px;margin:auto;color:var(--tone);transition:color .3s}
 .mark svg{position:absolute;inset:4px;width:56px;height:56px;overflow:visible;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.shield{transition:fill .3s}
+.shield{fill:url(#shieldFill);fill-opacity:0;transition:fill-opacity .35s}
 .check{stroke-dasharray:23;stroke-dashoffset:23;opacity:0}
-[data-state="on"] .shield{fill:var(--accent)}
+[data-state="on"] .shield{fill-opacity:1;stroke:url(#shieldEdge);stroke-width:1.4}
 [data-state="on"] .check{opacity:1;stroke:var(--on-accent);stroke-width:4;stroke-dashoffset:0;transition:stroke-dashoffset .35s ease .1s}
 /* The rings thin out toward the heading so no line runs through the text. */
 .rings{position:absolute;inset:-128px;mask-image:linear-gradient(#000 58%,transparent 84%)}
 .mark i{position:absolute;inset:calc(102px - 34px*var(--n));border:1px solid currentColor;border-radius:50%;opacity:calc(.42 - .1*var(--n))}
 .mark i:nth-child(1){--n:0}.mark i:nth-child(2){--n:1}.mark i:nth-child(3){--n:2}.mark i:nth-child(4){--n:3}
 [data-state="connecting"] .mark i,[data-state="updating"] .mark i{animation:out 1.5s ease-in-out calc(var(--n)*.16s) infinite}
-/* While connected, soft wavefronts drift out from the shield over the still rings. */
-.waves{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
-[data-state="on"] .waves{opacity:1}
-.waves b{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,transparent 52%,#35d6da4d 88%,transparent);opacity:0;animation:wave 6s cubic-bezier(.25,.5,.5,1) infinite paused}
-.waves b:nth-child(2){animation-delay:-2s}.waves b:nth-child(3){animation-delay:-4s}
-[data-state="on"] .waves b{animation-play-state:running}
-@keyframes wave{0%{transform:scale(.22);opacity:0}22%{opacity:.65}100%{transform:scale(1);opacity:0}}
+/* While connected the still rings hand over to ripple.js, which draws the same hairlines travelling outward. */
+.rings{transition:opacity .6s ease}
+#ripple{position:absolute;inset:-168px;width:400px;height:400px;opacity:0;transition:opacity .6s ease;pointer-events:none;mask-image:linear-gradient(#000 56%,transparent 77%)}
+.is-rippling #ripple{opacity:1}
+.is-rippling .rings{opacity:0}
 @keyframes out{0%,70%,100%{opacity:calc(.42 - .1*var(--n))}30%{opacity:calc(.95 - .27*var(--n))}}
 
 h1{position:relative;font-size:clamp(30px,9.2vw,38px);font-weight:750;line-height:1.12;letter-spacing:-.02em}
@@ -48,7 +46,10 @@ h1{position:relative;font-size:clamp(30px,9.2vw,38px);font-weight:750;line-heigh
 .action:active{scale:.985}
 @media(hover:hover){.action:hover{filter:brightness(1.08)}}
 .action span{position:relative}
-.action .fill{position:absolute;inset:0 auto 0 0;width:0;background:#ffffff26}
+/* Hairline progress along the lower edge of the button, only while updating. */
+.action .track{position:absolute;left:20px;right:20px;bottom:11px;height:1.5px;border-radius:1px;background:#ffffff24;opacity:0}
+[data-state="updating"] .action .track{opacity:1}
+.action .fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:1px;background:var(--accent)}
 [data-state="on"] .action{background:none;border-color:#ffffff59;color:var(--text)}
 [data-state="connecting"] .action,[data-state="updating"] .action{background:#262d31;color:var(--text);cursor:progress;filter:none;scale:none}
 
