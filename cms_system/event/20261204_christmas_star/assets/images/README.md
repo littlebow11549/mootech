@@ -97,3 +97,34 @@
 - `IMG124` — `christmas_star_IMG124_ui-icon-next-normal.webp`：下一個結果，一般（AR-083）；172×172。
 - `IMG125` — `christmas_star_IMG125_ui-icon-next-pressed.webp`：下一個結果，按下（AR-083）；172×172。
 - `IMG126` — `christmas_star_IMG126_ui-icon-next-disabled.webp`：下一個結果，停用（AR-083）；172×172。
+- `IMG127` — `christmas_star_IMG127_2d-v4-neutral.webp`：AR-066 Christmas 2D remaster neutral, opt-in；600×750。
+- `IMG128` — `christmas_star_IMG128_2d-v4-idle1-atlas-01.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG129` — `christmas_star_IMG129_2d-v4-idle1-atlas-02.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG130` — `christmas_star_IMG130_2d-v4-idle1-atlas-03.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG131` — `christmas_star_IMG131_2d-v4-idle2-atlas-01.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG132` — `christmas_star_IMG132_2d-v4-idle2-atlas-02.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG133` — `christmas_star_IMG133_2d-v4-idle2-atlas-03.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG134` — `christmas_star_IMG134_2d-v4-wave-atlas-01.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG135` — `christmas_star_IMG135_2d-v4-wave-atlas-02.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG136` — `christmas_star_IMG136_2d-v4-idle3-atlas-01.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG137` — `christmas_star_IMG137_2d-v4-idle3-atlas-02.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG138` — `christmas_star_IMG138_2d-v4-idle3-atlas-03.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG139` — `christmas_star_IMG139_2d-v4-tree-atlas-01.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG140` — `christmas_star_IMG140_2d-v4-tree-atlas-02.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG141` — `christmas_star_IMG141_2d-v4-beat-atlas-01.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG142` — `christmas_star_IMG142_2d-v4-beat-atlas-02.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG143` — `christmas_star_IMG143_2d-v4-eyes-atlas-01.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG144` — `christmas_star_IMG144_2d-v4-eyes-atlas-02.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG145` — `christmas_star_IMG145_2d-v4-eyes-atlas-03.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG146` — `christmas_star_IMG146_2d-v4-wish-atlas-01.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG147` — `christmas_star_IMG147_2d-v4-wish-atlas-02.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG148` — `christmas_star_IMG148_2d-v4-wish-atlas-03.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG149` — `christmas_star_IMG149_2d-v4-yes-atlas-01.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG150` — `christmas_star_IMG150_2d-v4-yes-atlas-02.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG151` — `christmas_star_IMG151_2d-v4-jump-atlas-01.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG152` — `christmas_star_IMG152_2d-v4-jump-atlas-02.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG153` — `christmas_star_IMG153_2d-v4-clap-atlas-01.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG154` — `christmas_star_IMG154_2d-v4-clap-atlas-02.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG155` — `christmas_star_IMG155_2d-v4-lose-atlas-01.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG156` — `christmas_star_IMG156_2d-v4-lose-atlas-02.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG157` — `christmas_star_IMG157_2d-v4-lose-atlas-03.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。

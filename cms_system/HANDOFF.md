@@ -1026,3 +1026,20 @@ Opt-in ?host=2d-v6: enlarged Rabbit from 52% to 60%, natural separate floor shad
 ## AR-066 V6 2D 正式版，2026-12-27
 
 使用者先認可 V6 較大且無眉毛兔比及兩款接地陰影的實機預覽，後明確要求「推到正式」及「把這兩個設計更新也推到cms」。兩活動 CMS 主線預設 V6；保留 ?host=old 原 2D、?host=2d-v5 歷史預覽與既有 3D 預覽，未更改玩法、機率、交易。原始圖／動作／提示詞／母檔已在 CMS V5/V6 提交中註冊；兩活動 DESIGN_SYSTEM 與 ASSETS 已更新。遊戲中心仍開啟 littlebow11549/mootech/cms_system/event/ 鏡像，待 CMS Pages 驗證後依 CLAUDE.md 同步整套現行 CMS 子樹。正式 QA：[ar066-formal-2d-v6](event/shared/hosts/docs/ar066-formal-2d-v6/README.md)。
+
+### 2026-12-28｜v4 活動頁手機版移除頂部活動橫幅
+- 使用者截圖（聖誕星願 390）「手機版本移除紅匡」→ components.css 新增 @media (max-width:53.8124rem) .ev-hero{display:none}（dt 斷點以下），8 個活動頁 tailwind.css 版本參數 20261228-ev-mobile。只有 v4 有此橫幅（其他版本與封存區活動頁無對應元件）。
+- 驗證：6 個活動頁 × 360／390／860（隱藏）與 862／1024／1440（保留），iframe 位置正常、無橫向溢出、console 0。
+
+### 2026-12-28｜活動一次性效能優化
+- 11 張首屏圖片重新壓縮（無損 WebP／PNG 改高品質 WebP，平均誤差 ≤4.4/255，透明保留）：共 6.6 MB → 1.6 MB；波特標題 PNG 改 WebP。版本參數 perf1228。
+- 卡包、盲盒：three.js 預載參數與 import 不一致導致下載兩次（619 KB），已統一。生存轉盤：3D 守衛（three.js＋模型約 1.9 MB）改在頁面載入完成後的閒置時間再載。
+- 量測（390 手機、150ms 延遲、1.6 Mbps、CPU 4 倍降速，非實機保證）：生存轉盤 load 20.0→12.8 s；卡包 25.6→19.9 s；盲盒 27.2→18.1 s；甜蜜王國 35.6→27.4 s；聖誕星願 16.8→15.8 s；波特 70.7→64.1 s。
+- 未處理：幸運轉盤（已延後載入動畫）、喵來神掌與波特的 3D 模型／內嵌腳本（需改建置流程，另案）。
+
+## 2026-12-28 生存轉盤守衛持握與站位 guard1
+依熊隊長要求，沿用已上線 AR-100 近、遠 GLB，補上非功能性舞台道具隨右手持握、待機／期待左手輔助，揮手等由自由手演出。舞台右側定位 -36% → -12%，陰影對齊，保留原 3D `?host=guard-old` 與 2D `?host=2d`。不改玩法、事件扣次、獎項、音訊、原 GLB，0 點。修改只限 Survival 的 CSS、guard.js、config.js、index.html；保留上游 perf1228 延遲掛載變更。驗收：隔離 Chrome 截圖、近遠版實際模型請求、無橫向溢出、以 EventHost.react 模擬動作（不扣次、不發獎）。正式部署及公開鏡像需另行讀回確認；未測實體手機。
+## 生存轉盤 2026-12-28 host2d
+
+### 2026-12-28 恢復原版 2D（host2d）
+依熊隊長選擇，原本的 IMG019 待機、IMG017 期待／揭曉、IMG018 失落與 IMG020 poster 恢復為正式預設，使用原始 2D 動畫及站位，沒有重繪。票根介面保留。3D guard1 僅以 `?host=3d` 預覽，原 3D 仍可用 `?host=guard-old`；`?host=2d` 明確回退仍有效。原 GLB、素材、轉盤玩法、聲音及扣次均不動，0 點。

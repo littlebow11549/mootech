@@ -10,7 +10,7 @@
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-| IMG031 | [porters_surprise_IMG031_title.png](../assets/3d/porter/porters_surprise_IMG031_title.png) | 紅橘英文遊戲標題 | 1774×887 | 保留 alpha · png | `title` |
+| IMG031 | [porters_surprise_IMG031_title.webp](../assets/3d/porter/porters_surprise_IMG031_title.webp) | 紅橘英文遊戲標題 | 1774×887 | 保留 alpha · webp | `title` |
 | IMG032 | [porters_surprise_IMG032_porter-garden.webp](../assets/images/share/porters_surprise_IMG032_porter-garden.webp) | 波特庭院活動卡及桌面活動主視覺 | 1280×832 | 不透明 · webp | `cover` |
 | IMG033 | [porters_surprise_IMG033_peek.webp](../assets/images/ui/porters_surprise_IMG033_peek.webp) | 玩法視窗小波特 | 360×270 | 保留 alpha · webp | `peek` |
 | IMG035 | [porters_surprise_IMG035_collectibles.webp](../assets/images/ui/porters_surprise_IMG035_collectibles.webp) | 九格透明獎品圖集 | 756×756 | 保留 alpha · webp | `collectibles` |

@@ -75,7 +75,7 @@ window.EVENT_CONFIG = {
     }
   },
   images: {
-    statusBadges: '../shared/assets/images/shared_IMG006_status-badges.webp?v=20261119-badge1',
+    statusBadges: '../shared/assets/images/shared_IMG006_status-badges.webp?v=perf1228',
     treasurePlinth: 'assets/images/ui/blind_box_IMG026_treasure-plinth.webp?v=20261119-plinth1',
     loadingEmblem: 'assets/images/ui/blind_box_IMG021_loading-emblem.webp?v=20261118-loading1',
     toolMedallion: 'assets/images/ui/blind_box_IMG025_tool-medallion.webp?v=20261118-refine2',

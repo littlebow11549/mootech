@@ -418,8 +418,7 @@ dialog.v7-drawer { transform: translateX(-16px); }
   }
 }
 
-/* Event page top (A10-2). Phone / narrow: page-head, then the event art as a banner (ears over its
-   top edge, meta over the art's dark left zone), then the 480px H5 iframe. Once .ev-page fits a side
+/* Event page top (A10-2). Phone: page-head, then the 480px H5 iframe (no art banner). Narrow desktop: page-head, the art as a banner, then the iframe. Once .ev-page fits a side
    column next to the 30rem game, .ev-side becomes one card (art, title, rule line, actions) and the
    frame column is padded by the art's ear band so the card and the game share one top line.
    50.25rem = 300px side column + 24px gap + 30rem game; narrower side columns crop the art and wrap the title badly. */
@@ -432,6 +431,8 @@ dialog.v7-drawer { transform: translateX(-16px); }
   background: linear-gradient(90deg, var(--img-fade), var(--img-dim) 28%, transparent 58%); }
 .ev-hero .hero-promo-cap { max-width: 56%; gap: 2px; }
 .ev-info { display: none; }
+/* Phone layout (below the dt breakpoint): no banner; the page goes from the title row straight into the game. */
+@media (max-width: 53.8124rem) { .ev-hero { display: none; } }
 @media (max-width: 860.98px) { .ev-frame { margin-inline: -12px; } }
 @container evp (min-width: 50.25rem) {
   .ev-layout { grid-template-columns: minmax(0, 52rem) 30rem; justify-content: center; column-gap: 24px; }

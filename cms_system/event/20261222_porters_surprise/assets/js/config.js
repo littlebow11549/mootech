@@ -31,7 +31,7 @@ window.EVENT_CONFIG = {
     "assets/3d/porter/porters_surprise_3D028_dog-de27e4b1340c1737.bin"
   ],
   "tile": "assets/3d/porter/porters_surprise_3D005_tile.jpg",
-  "title": "assets/3d/porter/porters_surprise_IMG031_title.png",
+  "title": "assets/3d/porter/porters_surprise_IMG031_title.webp",
   "collectibles": "assets/images/ui/porters_surprise_IMG035_collectibles.webp",
   "peek": "assets/images/ui/porters_surprise_IMG033_peek.webp",
   "title-zh": "assets/images/ui/porters_surprise_IMG036_title-zh.webp",

@@ -34,8 +34,13 @@
 
   var hostMode = new URLSearchParams(location.search).get('host');
   if (ui.guard && (hostMode === '3d' || hostMode === 'guard-old')) {
-    import(new URL(ui.guard.script, document.baseURI).href).then(function (module) {
-      return module.mount(document.querySelector('.ev-host'), ui.guard);
-    }).catch(function () { /* 沒有 WebGL2 或模型載不到：留著原本的角色圖 */ });
+    // The 3D guard (~1.9 MB with three.js and the model) only replaces the 2D art, so fetch it after first paint.
+    var mountGuard = function () {
+      import(new URL(ui.guard.script, document.baseURI).href).then(function (module) {
+        return module.mount(document.querySelector('.ev-host'), ui.guard);
+      }).catch(function () { /* 沒有 WebGL2 或模型載不到：留著原本的角色圖 */ });
+    };
+    var idle = function () { (window.requestIdleCallback || function (cb) { setTimeout(cb, 300); })(mountGuard, { timeout: 2000 }); };
+    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
   }
 })();
