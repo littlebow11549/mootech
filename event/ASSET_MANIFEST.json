@@ -8934,10 +8934,10 @@
       "event": "20261222_porters_surprise",
       "id": "3D006",
       "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D006_garden-0cbb0db96c598fbc.bin",
-      "purpose": "即時 3D 庭院 分片 1",
+      "path": "assets/3d/porter/porters_surprise_3D006_garden-df6731e2117a4f7f.bin",
+      "purpose": "即時 3D 庭院（meshopt 壓縮）分片 1",
       "bytes": 2097152,
-      "sha256": "0cbb0db96c598fbc0afa694bde5b07d823f1e7ca45c23258e09156764bbc8c7e",
+      "sha256": "df6731e2117a4f7f83d8e82a8911e31974e37be8e1b409ee882aef108d258c6a",
       "slots": [
         "garden.0"
       ]
@@ -8946,10 +8946,10 @@
       "event": "20261222_porters_surprise",
       "id": "3D007",
       "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D007_garden-7eefe4af993813ac.bin",
-      "purpose": "即時 3D 庭院 分片 2",
+      "path": "assets/3d/porter/porters_surprise_3D007_garden-2e6f2f602b77d768.bin",
+      "purpose": "即時 3D 庭院（meshopt 壓縮）分片 2",
       "bytes": 2097152,
-      "sha256": "7eefe4af993813acf605ff82e613fd3e76d2ba1843902aef1545b4b748845b31",
+      "sha256": "2e6f2f602b77d768434e0b9f9eab5af41914659d9b84fa5d58f859c7ff687def",
       "slots": [
         "garden.1"
       ]
@@ -8958,10 +8958,10 @@
       "event": "20261222_porters_surprise",
       "id": "3D008",
       "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D008_garden-6839f02decc73dff.bin",
-      "purpose": "即時 3D 庭院 分片 3",
+      "path": "assets/3d/porter/porters_surprise_3D008_garden-63736c5d3f31dfd1.bin",
+      "purpose": "即時 3D 庭院（meshopt 壓縮）分片 3",
       "bytes": 2097152,
-      "sha256": "6839f02decc73dff9f124f5c73624ebf612c3bd7dcf22875be794069aaecea0d",
+      "sha256": "63736c5d3f31dfd1ef8b28c16c18987bc52ac5139a9e7595b15300ab1f92b457",
       "slots": [
         "garden.2"
       ]
@@ -8970,10 +8970,10 @@
       "event": "20261222_porters_surprise",
       "id": "3D009",
       "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D009_garden-30a4d17e736f1736.bin",
-      "purpose": "即時 3D 庭院 分片 4",
+      "path": "assets/3d/porter/porters_surprise_3D009_garden-ec586879fc3ad1c4.bin",
+      "purpose": "即時 3D 庭院（meshopt 壓縮）分片 4",
       "bytes": 2097152,
-      "sha256": "30a4d17e736f17363625161dd45e0287663502cddedb63200ade7b87b9aff225",
+      "sha256": "ec586879fc3ad1c4becbad5c1e3e58ccb2f652e6df29c143f1dc11e39b4da94c",
       "slots": [
         "garden.3"
       ]
@@ -8982,10 +8982,10 @@
       "event": "20261222_porters_surprise",
       "id": "3D010",
       "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D010_garden-f9aeb4720d1eb0cb.bin",
-      "purpose": "即時 3D 庭院 分片 5",
+      "path": "assets/3d/porter/porters_surprise_3D010_garden-8bf90b6a161803eb.bin",
+      "purpose": "即時 3D 庭院（meshopt 壓縮）分片 5",
       "bytes": 2097152,
-      "sha256": "f9aeb4720d1eb0cb3d71674bfdf8a5f8b8dbb5cb34d27c364ed3324d905b8a4f",
+      "sha256": "8bf90b6a161803ebf1ef145de7b4254c4991a53f92e43defb1d030d2da0f5735",
       "slots": [
         "garden.4"
       ]
@@ -8994,10 +8994,10 @@
       "event": "20261222_porters_surprise",
       "id": "3D011",
       "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D011_garden-d7766b8394e74225.bin",
-      "purpose": "即時 3D 庭院 分片 6",
+      "path": "assets/3d/porter/porters_surprise_3D011_garden-f7616082b394a99a.bin",
+      "purpose": "即時 3D 庭院（meshopt 壓縮）分片 6",
       "bytes": 2097152,
-      "sha256": "d7766b8394e742253b9049a13c04e82014f92bd6157dce65e7861a81d79c96d6",
+      "sha256": "f7616082b394a99a3892c98e1e3ab170edaf3daa15973c8fab11dfe6f6f41bd9",
       "slots": [
         "garden.5"
       ]
@@ -9006,10 +9006,10 @@
       "event": "20261222_porters_surprise",
       "id": "3D012",
       "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D012_garden-8521b0fb9205f7b7.bin",
-      "purpose": "即時 3D 庭院 分片 7",
+      "path": "assets/3d/porter/porters_surprise_3D012_garden-714fc25d54e162b1.bin",
+      "purpose": "即時 3D 庭院（meshopt 壓縮）分片 7",
       "bytes": 2097152,
-      "sha256": "8521b0fb9205f7b7947156aaef40646a0db91a936ce0e3e3070f1b755784ca77",
+      "sha256": "714fc25d54e162b13e5c34cf6ccdd499c27af511a4008ad318f0de3dc4b99048",
       "slots": [
         "garden.6"
       ]
@@ -9018,10 +9018,10 @@
       "event": "20261222_porters_surprise",
       "id": "3D013",
       "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D013_garden-d5d75a278abd299c.bin",
-      "purpose": "即時 3D 庭院 分片 8",
+      "path": "assets/3d/porter/porters_surprise_3D013_garden-ea1ff824a37576db.bin",
+      "purpose": "即時 3D 庭院（meshopt 壓縮）分片 8",
       "bytes": 2097152,
-      "sha256": "d5d75a278abd299ca72d9e9e46fabcf9b0737e02ba226083fee69ef2824a246b",
+      "sha256": "ea1ff824a37576db5c6c81e03ee2d4b0217f51ae2aa67b49549062ffe5f0a18d",
       "slots": [
         "garden.7"
       ]
@@ -9030,10 +9030,10 @@
       "event": "20261222_porters_surprise",
       "id": "3D014",
       "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D014_garden-19265e14ef35dc5f.bin",
-      "purpose": "即時 3D 庭院 分片 9",
+      "path": "assets/3d/porter/porters_surprise_3D014_garden-e8ef1eb83fc41b60.bin",
+      "purpose": "即時 3D 庭院（meshopt 壓縮）分片 9",
       "bytes": 2097152,
-      "sha256": "19265e14ef35dc5f5791e54722684699b8b09816be174e2e142e2d2e15f6a1f7",
+      "sha256": "e8ef1eb83fc41b6021888395332cd5a65be4e82f408542dbd9f4b25a56105bbf",
       "slots": [
         "garden.8"
       ]
@@ -9042,10 +9042,10 @@
       "event": "20261222_porters_surprise",
       "id": "3D015",
       "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D015_garden-1a15cd19b96a5072.bin",
-      "purpose": "即時 3D 庭院 分片 10",
+      "path": "assets/3d/porter/porters_surprise_3D015_garden-47392af9b116b22d.bin",
+      "purpose": "即時 3D 庭院（meshopt 壓縮）分片 10",
       "bytes": 2097152,
-      "sha256": "1a15cd19b96a507244cf01a8966c493b9baf3b63d4149ba64c5be3c80fffd51e",
+      "sha256": "47392af9b116b22dc77ebba88badea7f262455d555e92cf731d0dd05aaf39d08",
       "slots": [
         "garden.9"
       ]
@@ -9054,46 +9054,22 @@
       "event": "20261222_porters_surprise",
       "id": "3D016",
       "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D016_garden-b64c304a4e0d4de9.bin",
-      "purpose": "即時 3D 庭院 分片 11",
-      "bytes": 2097152,
-      "sha256": "b64c304a4e0d4de9891acf185a2f0193f771864e7d0bf6343496a3aecd20a6b2",
+      "path": "assets/3d/porter/porters_surprise_3D016_garden-5fab63dddd926c8a.bin",
+      "purpose": "即時 3D 庭院（meshopt 壓縮）分片 11",
+      "bytes": 515294,
+      "sha256": "5fab63dddd926c8a960a7b8a79e535e8a1a1fbf99c365b44d6d44f514fef2e0f",
       "slots": [
         "garden.10"
       ]
     },
     {
       "event": "20261222_porters_surprise",
-      "id": "3D017",
-      "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D017_garden-fda8dfe0de0fcb05.bin",
-      "purpose": "即時 3D 庭院 分片 12",
-      "bytes": 2097152,
-      "sha256": "fda8dfe0de0fcb05ef4f6100d057f584910be2bae3387f8e66f3d1f765c91704",
-      "slots": [
-        "garden.11"
-      ]
-    },
-    {
-      "event": "20261222_porters_surprise",
-      "id": "3D018",
-      "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D018_garden-af9b4e67b1041936.bin",
-      "purpose": "即時 3D 庭院 分片 13",
-      "bytes": 584982,
-      "sha256": "af9b4e67b10419363ae83665afde770dc26c5984cf08b7a624a7c6fdab7fd4c6",
-      "slots": [
-        "garden.12"
-      ]
-    },
-    {
-      "event": "20261222_porters_surprise",
       "id": "3D019",
       "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D019_dog-40f22167bb77e3a2.bin",
-      "purpose": "核准 T 字 GLB 分片 1",
+      "path": "assets/3d/porter/porters_surprise_3D019_dog-8ca8c4064a83f52f.bin",
+      "purpose": "核准 T 字 GLB（貼圖 2048、meshopt 壓縮）分片 1",
       "bytes": 2097152,
-      "sha256": "40f22167bb77e3a2f52004b64404cb0b2cd4dc913aac4875513b40584f8102af",
+      "sha256": "8ca8c4064a83f52f1b031f2580cab7abba36fd5456ac64387cefb71131a662f8",
       "slots": [
         "dog.0"
       ]
@@ -9102,10 +9078,10 @@
       "event": "20261222_porters_surprise",
       "id": "3D020",
       "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D020_dog-51fddb0d354a546f.bin",
-      "purpose": "核准 T 字 GLB 分片 2",
+      "path": "assets/3d/porter/porters_surprise_3D020_dog-0148ed026083bc9b.bin",
+      "purpose": "核准 T 字 GLB（貼圖 2048、meshopt 壓縮）分片 2",
       "bytes": 2097152,
-      "sha256": "51fddb0d354a546ffdabcc365b1789f17825cd5b94cc3c4de23803da82ada7e4",
+      "sha256": "0148ed026083bc9bb85f909586ef1e08a83ecd731439c86aa64648fccca01709",
       "slots": [
         "dog.1"
       ]
@@ -9114,96 +9090,12 @@
       "event": "20261222_porters_surprise",
       "id": "3D021",
       "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D021_dog-5301ec1e26511c81.bin",
-      "purpose": "核准 T 字 GLB 分片 3",
-      "bytes": 2097152,
-      "sha256": "5301ec1e26511c81f647373b40fb7b89fbde66b72841f1234052e17765df205c",
+      "path": "assets/3d/porter/porters_surprise_3D021_dog-080b646c1aef669d.bin",
+      "purpose": "核准 T 字 GLB（貼圖 2048、meshopt 壓縮）分片 3",
+      "bytes": 1985456,
+      "sha256": "080b646c1aef669dbe4a7eec434c13b1de38ddd6ae23bc7086d3c057ecf7d2ec",
       "slots": [
         "dog.2"
-      ]
-    },
-    {
-      "event": "20261222_porters_surprise",
-      "id": "3D022",
-      "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D022_dog-25d8cd622951161e.bin",
-      "purpose": "核准 T 字 GLB 分片 4",
-      "bytes": 2097152,
-      "sha256": "25d8cd622951161e54ee1a5969832649f6a08629f4a21136ab66223c81b84744",
-      "slots": [
-        "dog.3"
-      ]
-    },
-    {
-      "event": "20261222_porters_surprise",
-      "id": "3D023",
-      "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D023_dog-f5f82de10f81195a.bin",
-      "purpose": "核准 T 字 GLB 分片 5",
-      "bytes": 2097152,
-      "sha256": "f5f82de10f81195ac5c1253d59a5265aa59ae855c2385f0fdbb71804fedf4446",
-      "slots": [
-        "dog.4"
-      ]
-    },
-    {
-      "event": "20261222_porters_surprise",
-      "id": "3D024",
-      "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D024_dog-acba4b48f3319146.bin",
-      "purpose": "核准 T 字 GLB 分片 6",
-      "bytes": 2097152,
-      "sha256": "acba4b48f33191464c3d05afe87bb306f919be5139d167df73071281dd2e1f5d",
-      "slots": [
-        "dog.5"
-      ]
-    },
-    {
-      "event": "20261222_porters_surprise",
-      "id": "3D025",
-      "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D025_dog-8c458d306bb56fce.bin",
-      "purpose": "核准 T 字 GLB 分片 7",
-      "bytes": 2097152,
-      "sha256": "8c458d306bb56fcece6a3c559c468230ac2f068badbe9c2bf85bb1062187bdf2",
-      "slots": [
-        "dog.6"
-      ]
-    },
-    {
-      "event": "20261222_porters_surprise",
-      "id": "3D026",
-      "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D026_dog-548fb93075df41d2.bin",
-      "purpose": "核准 T 字 GLB 分片 8",
-      "bytes": 2097152,
-      "sha256": "548fb93075df41d29d338bf082f836871a28d4d3a88479c2a51823ab3513921b",
-      "slots": [
-        "dog.7"
-      ]
-    },
-    {
-      "event": "20261222_porters_surprise",
-      "id": "3D027",
-      "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D027_dog-cb5da876fbfedac0.bin",
-      "purpose": "核准 T 字 GLB 分片 9",
-      "bytes": 2097152,
-      "sha256": "cb5da876fbfedac05b2d39396f673f5f6954429c232f4dde5f85f50b5815a6ef",
-      "slots": [
-        "dog.8"
-      ]
-    },
-    {
-      "event": "20261222_porters_surprise",
-      "id": "3D028",
-      "category": "3d",
-      "path": "assets/3d/porter/porters_surprise_3D028_dog-de27e4b1340c1737.bin",
-      "purpose": "核准 T 字 GLB 分片 10",
-      "bytes": 1466972,
-      "sha256": "de27e4b1340c17379783a2e73ac4fb3f4ffb51aab5b878566daf73849d4081e5",
-      "slots": [
-        "dog.9"
       ]
     },
     {
