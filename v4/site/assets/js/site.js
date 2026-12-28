@@ -273,6 +273,7 @@
     if (SKINS.indexOf(skin) < 0) skin = 'amber';
     return '<div class="flex min-h-full flex-col">' +
       '<div data-sb-top class="flex items-center justify-between gap-2 pb-3"><div data-sb-full>' + logo('-my-1 -ml-1 h-10') + '</div>' + (prefix === 'sb' ? sbToggle() : '') + '</div>' +
+      (prefix === 'dr' && !authed() ? '<div class="mb-2.5 grid grid-cols-2 gap-2"><button type="button" data-open-login class="btn btn-dark btn-sm">' + tx('auth.login') + '</button><button type="button" data-open-register class="btn btn-gold btn-sm">' + tx('auth.register') + '</button></div>' : '') +
       sideTiles() +
       '<nav class="mt-2.5 grid gap-2.5" data-i18n-aria="nav.main" aria-label="' + esc(t('nav.main')) + '">' + groups + '</nav>' +
       '<div class="mt-auto grid gap-1 border-t border-line pt-3.5">' +
