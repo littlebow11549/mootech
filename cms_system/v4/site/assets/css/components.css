@@ -146,8 +146,8 @@
 @keyframes v7-pulse { 50% { box-shadow: 0 0 0 7px transparent; } }
 @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
 
-/* ── 遊戲卡：hover／focus 浮出開始鍵，只動 opacity／transform ── */
-.game { position: relative; display: block; border-radius: var(--r-md); overflow: hidden; background: var(--bg-2); }
+/* ── 遊戲卡：整張可點開始；開始鍵只在滑鼠 hover 或鍵盤 focus 時浮出，觸控裝置不顯示以免蓋住封面 ── */
+.game { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 160ms cubic-bezier(.23,1,.32,1); border-radius: var(--r-md); overflow: hidden; background: var(--bg-2); }
 .game img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 240ms cubic-bezier(.23,1,.32,1); }
 .game-info { position: absolute; inset: auto 0 0 0; padding: 28px 10px 10px; background: linear-gradient(180deg, transparent, var(--img-fade) 55%); }
 .game-play { position: absolute; inset: 0 0 auto 0; bottom: 58px; display: grid; place-items: center; opacity: 0; transition: opacity 160ms ease-out; }
@@ -156,9 +156,9 @@
   .game:hover img { transform: scale(1.03); }
   .game:hover .game-play { opacity: 1; }
 }
-.game:focus-within .game-play { opacity: 1; }
-@media (hover: none) { .game-play { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .game img { transition: none; } .game:hover img { transform: none; } }
+.game:has([data-play]:focus-visible) .game-play { opacity: 1; }
+@media (hover: none) { .game:active:not(:has([data-fav]:active)) { transform: scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .game, .game img { transition: none; } .game:hover img, .game:active { transform: none; } }
 .lift { transition: transform 160ms cubic-bezier(.23,1,.32,1), border-color 160ms; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .lift:hover { transform: translateY(-2px); } }
 
@@ -650,6 +650,12 @@ dialog.v7-drawer { transform: translateX(-16px); }
 @container hot (min-width: 1040px) { .cover-row { grid-auto-columns: calc((100% - 108px) / 10); } }
 .cover-item { min-width: 0; scroll-snap-align: start; }
 .cover-item { container: cover / inline-size; }
+/* Small covers: a round icon-only play key, so it does not run under the star. */
+@container cover (max-width: 129px) {
+  .cover-item .game-play { bottom: 40px; }
+  .cover-item .game-play .btn { width: 36px; min-width: 0; padding: 0; gap: 0; border-radius: var(--r-full); }
+  .cover-item .game-play .btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 .cover-meta { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: var(--fs-xs); font-weight: 700; line-height: var(--lh-xs); color: var(--text-mid); white-space: nowrap; }
 @container cover (max-width: 129px) { .cover-rtp-l { display: none; } }
 
