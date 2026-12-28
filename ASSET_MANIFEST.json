@@ -25894,34 +25894,6 @@
       "pathPolicy": "standard"
     },
     {
-      "category": "sounds",
-      "id": "SFX042",
-      "usage": "runtime",
-      "purpose": "青藍電源開關原型：更新視窗彈出音（使用者提供 9176.wav）",
-      "prefix": "cms_system",
-      "path": "prototypes/power-switch-ui/assets/sounds/cms_system_SFX042_psw-dialog-open.mp3",
-      "format": "mp3",
-      "bytes": 42675,
-      "sha256": "482213c17050a22ca592f1fd3f2aceda299dae1b88afb62183addf3f4dbc2052",
-      "status": "delivered",
-      "pathPolicy": "standard",
-      "durationSeconds": 2.638
-    },
-    {
-      "category": "sounds",
-      "id": "SFX044",
-      "usage": "source",
-      "purpose": "更新視窗彈出音原檔（使用者 2026-12-24 上傳 9176.wav）",
-      "prefix": "cms_system",
-      "path": "prototypes/power-switch-ui/source/sounds/cms_system_SFX044_psw-dialog-open-source.wav",
-      "format": "wav",
-      "bytes": 230044,
-      "sha256": "450a610e5a48d3750cbc6233b3e22aec3827cd7b4abf45cf185783d3a537ccb5",
-      "status": "delivered",
-      "pathPolicy": "standard",
-      "durationSeconds": 2.608
-    },
-    {
       "category": "videos",
       "id": "VID015",
       "usage": "runtime",
