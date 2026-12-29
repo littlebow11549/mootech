@@ -12,7 +12,7 @@
 | Christmas Star 聖誕星願 | [20261204_christmas_star](20261204_christmas_star/index.html) | [製作規格](20261204_christmas_star/docs/DESIGN_TASKS.md)／[規格鎖定](20261204_christmas_star/docs/SPEC_LOCK.json) |
 | 狗狗波特的驚喜 | [CMS 活動](../v4/site/porter.html) · [試玩](20261222_porters_surprise/index.html) | [素材表](20261222_porters_surprise/docs/ASSETS.md) |
 | 喵來神掌（試玩，不扣款） | [CMS 活動](../v4/site/meow-palm.html) · [試玩](20261223_meow_palm/index.html) | [素材表](20261223_meow_palm/docs/ASSETS.md)／[接入規格](20261223_meow_palm/docs/STAGE_CONTRACT.md) |
-| 巨鯊狂襲（繁中流程設計稿） | [介面流程圖](20261229_shark_attack/index.html) | [素材清單](20261229_shark_attack/docs/ASSETS.md) |
+| 巨鯊狂襲（繁中 UI v1.0 定稿） | [介面流程圖](20261229_shark_attack/index.html) | [素材清單](20261229_shark_attack/docs/ASSETS.md) |
 | Shared 共用素材 | 按鈕、耗盡狀態徽章、批次計數提示音 | [共用清單](shared/docs/ASSETS.md) |
 
 正式站的獎項、次數與紀錄仍使用 mock 資料，尚未串接正式後台。美術交付和人工審核狀態另見各活動 docs/DELIVERY_CHECKLIST.md；歷史淘汰列不再當成現行交付需求。
