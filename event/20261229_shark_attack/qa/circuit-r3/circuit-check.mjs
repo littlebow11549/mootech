@@ -26,3 +26,14 @@ for(const wide of [false,true]){
   }
   console.log(wide?'Landscape':'Portrait',meshes.length,'stations, lap transforms and environment boundaries OK')
 }
+// The inbound harbor must stay on center. In portrait a curved approach
+// previously brought the camera through the island at 3587 m.
+for(const wide of [false,true]){
+  for(let d=lapLength-206;d<=lapLength;d++){
+    snapshot(d,wide)
+    assert.ok(bay.visible)
+    assert.equal(Math.abs(bay.position.x),0)
+    assert.equal(Math.abs(bay.rotation.y),0)
+  }
+}
+console.log('Inbound quay aligned in both orientations')
