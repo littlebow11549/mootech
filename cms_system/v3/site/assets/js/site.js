@@ -1023,6 +1023,9 @@
   function applyHeroBanners(banners) {
     var hero = document.querySelector('.hero');
     if (!hero || !Array.isArray(banners) || !banners.length) return;
+    /* The studio edits the home banner; category pages keep their own clip. */
+    var own = hero.getAttribute('data-live-banner');
+    if (own && own !== 'home') return;
     /* A set edited in the studio takes over from the video banner. */
     var live = hero.querySelector('.live-bn');
     if (live) live.parentNode.removeChild(live);
