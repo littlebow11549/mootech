@@ -1406,7 +1406,6 @@
 | IMG1363 | A9 連線錯誤・通訊接頭原稿（source） | [v4/source/images/empty/cms_v7_IMG1363_empty-offline.png](../v4/source/images/empty/cms_v7_IMG1363_empty-offline.png) | 1024×1024；透明 | 標準前綴編號 |
 | IMG1366 | A9 連線錯誤・通訊接頭網頁交付圖（runtime） | [v4/site/assets/images/empty/cms_v7_IMG1366_empty-offline-400.webp](../v4/site/assets/images/empty/cms_v7_IMG1366_empty-offline-400.webp) | 400×400；透明 | 標準前綴編號 |
 | IMG1620 | A12 銀行卡 原稿（source） | [v4/source/images/payment/cms_v7_IMG1620_pay-bank.png](../v4/source/images/payment/cms_v7_IMG1620_pay-bank.png) | 1024×1024；透明 | 標準前綴編號 |
-| IMG1630 | A12 銀行卡 96 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1630_pay-bank-96.webp](../v4/site/assets/images/payment/cms_v7_IMG1630_pay-bank-96.webp) | 96×96；透明 | 標準前綴編號 |
 | IMG1640 | A12 銀行卡 192 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1640_pay-bank-192.webp](../v4/site/assets/images/payment/cms_v7_IMG1640_pay-bank-192.webp) | 192×192；透明 | 標準前綴編號 |
 | IMG1652 | A12 VIP 3 金框紫晶 原稿（source） | [v4/source/images/vip/cms_v7_IMG1652_vip-tier-3.png](../v4/source/images/vip/cms_v7_IMG1652_vip-tier-3.png) | 1024×1024；透明 | 標準前綴編號 |
 | IMG1662 | A12 VIP 3 金框紫晶 96 px 交付圖（runtime） | [v4/site/assets/images/vip/cms_v7_IMG1662_vip-tier-3-96.webp](../v4/site/assets/images/vip/cms_v7_IMG1662_vip-tier-3-96.webp) | 96×96；透明 | 標準前綴編號 |
@@ -1414,10 +1413,8 @@
 | IMG1680 | A12 每日簽到頁首 原稿（source） | [v4/source/images/headers/cms_v7_IMG1680_header-checkin.png](../v4/source/images/headers/cms_v7_IMG1680_header-checkin.png) | 1600×640；不透明 | 標準前綴編號 |
 | IMG1690 | A12 每日簽到頁首 1200 px 交付圖（runtime） | [v4/site/assets/images/headers/cms_v7_IMG1690_header-checkin-1200.webp](../v4/site/assets/images/headers/cms_v7_IMG1690_header-checkin-1200.webp) | 1200×480；不透明 | 標準前綴編號 |
 | IMG1621 | A12 電子錢包 原稿（source） | [v4/source/images/payment/cms_v7_IMG1621_pay-ewallet.png](../v4/source/images/payment/cms_v7_IMG1621_pay-ewallet.png) | 1024×1024；透明 | 標準前綴編號 |
-| IMG1631 | A12 電子錢包 96 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1631_pay-ewallet-96.webp](../v4/site/assets/images/payment/cms_v7_IMG1631_pay-ewallet-96.webp) | 96×96；透明 | 標準前綴編號 |
 | IMG1641 | A12 電子錢包 192 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1641_pay-ewallet-192.webp](../v4/site/assets/images/payment/cms_v7_IMG1641_pay-ewallet-192.webp) | 192×192；透明 | 標準前綴編號 |
 | IMG1622 | A12 加密支付 原稿（source） | [v4/source/images/payment/cms_v7_IMG1622_pay-crypto.png](../v4/source/images/payment/cms_v7_IMG1622_pay-crypto.png) | 1024×1024；透明 | 標準前綴編號 |
-| IMG1632 | A12 加密支付 96 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1632_pay-crypto-96.webp](../v4/site/assets/images/payment/cms_v7_IMG1632_pay-crypto-96.webp) | 96×96；透明 | 標準前綴編號 |
 | IMG1642 | A12 加密支付 192 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1642_pay-crypto-192.webp](../v4/site/assets/images/payment/cms_v7_IMG1642_pay-crypto-192.webp) | 192×192；透明 | 標準前綴編號 |
 | IMG1623 | A12 信用卡 原稿（source） | [v4/source/images/payment/cms_v7_IMG1623_pay-card.png](../v4/source/images/payment/cms_v7_IMG1623_pay-card.png) | 1024×1024；透明 | 標準前綴編號 |
 | IMG1633 | A12 信用卡 96 px 交付圖（runtime） | [v4/site/assets/images/payment/cms_v7_IMG1633_pay-card-96.webp](../v4/site/assets/images/payment/cms_v7_IMG1633_pay-card-96.webp) | 96×96；透明 | 標準前綴編號 |
@@ -1456,6 +1453,33 @@
 | IMG1715 | IMG1712 沙漠精靈的贈禮滿版版的 WebP 交付版（v4 首頁橫幅）（delivery） | [v4/site/assets/images/tubi/cms_v7_IMG1715_desert-genie-gift-full.webp](../v4/site/assets/images/tubi/cms_v7_IMG1715_desert-genie-gift-full.webp) | 1280×832；不透明 | 標準前綴編號 |
 | IMG1713 | 宇宙魔幻卡包滿版版，由 IMG1403 向上延展背景、移除破格透明區（source） | [v4/source/images/events/cms_v7_IMG1713_cosmic-card-pack-full.png](../v4/source/images/events/cms_v7_IMG1713_cosmic-card-pack-full.png) | 1600×1040；不透明 | 標準前綴編號 |
 | IMG1716 | IMG1713 宇宙魔幻卡包滿版版的 WebP 交付版（v4 首頁橫幅）（delivery） | [v4/site/assets/images/tubi/cms_v7_IMG1716_cosmic-card-pack-full.webp](../v4/site/assets/images/tubi/cms_v7_IMG1716_cosmic-card-pack-full.webp) | 1280×832；不透明 | 標準前綴編號 |
+| IMG1717 | 遊戲廠商 EVO 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1717_evolution.webp](../v4/site/assets/images/providers/cms_v7_IMG1717_evolution.webp) | 170×33；透明 | 標準前綴編號 |
+| IMG1718 | 遊戲廠商 BG 真實標誌（v4 首頁合作廠商），裁取主圖形（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1718_big-gaming.webp](../v4/site/assets/images/providers/cms_v7_IMG1718_big-gaming.webp) | 109×96；透明 | 標準前綴編號 |
+| IMG1719 | 遊戲廠商 PP 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1719_pragmatic-play.webp](../v4/site/assets/images/providers/cms_v7_IMG1719_pragmatic-play.webp) | 240×96；透明 | 標準前綴編號 |
+| IMG1720 | 遊戲廠商 AB 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1720_allbet.webp](../v4/site/assets/images/providers/cms_v7_IMG1720_allbet.webp) | 89×96；透明 | 標準前綴編號 |
+| IMG1721 | 遊戲廠商 YB 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1721_yeebet.webp](../v4/site/assets/images/providers/cms_v7_IMG1721_yeebet.webp) | 240×90；透明 | 標準前綴編號 |
+| IMG1722 | 遊戲廠商 SA 真實標誌（v4 首頁合作廠商），裁取主圖形（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1722_sa-gaming.webp](../v4/site/assets/images/providers/cms_v7_IMG1722_sa-gaming.webp) | 77×96；透明 | 標準前綴編號 |
+| IMG1723 | 遊戲廠商 WM 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1723_wm-casino.webp](../v4/site/assets/images/providers/cms_v7_IMG1723_wm-casino.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1724 | 遊戲廠商 PT 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1724_playtech.webp](../v4/site/assets/images/providers/cms_v7_IMG1724_playtech.webp) | 127×86；透明 | 標準前綴編號 |
+| IMG1725 | 遊戲廠商 DG 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1725_dream-gaming.webp](../v4/site/assets/images/providers/cms_v7_IMG1725_dream-gaming.webp) | 158×96；透明 | 標準前綴編號 |
+| IMG1726 | 遊戲廠商 SG 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1726_sexy-gaming.webp](../v4/site/assets/images/providers/cms_v7_IMG1726_sexy-gaming.webp) | 187×96；透明 | 標準前綴編號 |
+| IMG1727 | 遊戲廠商 EZ 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1727_ezugi.webp](../v4/site/assets/images/providers/cms_v7_IMG1727_ezugi.webp) | 211×96；透明 | 標準前綴編號 |
+| IMG1728 | 遊戲廠商 JDB 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1728_jdb.webp](../v4/site/assets/images/providers/cms_v7_IMG1728_jdb.webp) | 156×85；透明 | 標準前綴編號 |
+| IMG1729 | 遊戲廠商 OG 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1729_oriental-game.webp](../v4/site/assets/images/providers/cms_v7_IMG1729_oriental-game.webp) | 119×96；透明 | 標準前綴編號 |
+| IMG1730 | 遊戲廠商 MG 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1730_microgaming.webp](../v4/site/assets/images/providers/cms_v7_IMG1730_microgaming.webp) | 240×73；透明 | 標準前綴編號 |
+| IMG1731 | 遊戲廠商 PGS 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1731_pg-soft.webp](../v4/site/assets/images/providers/cms_v7_IMG1731_pg-soft.webp) | 149×73；透明 | 標準前綴編號 |
+| IMG1732 | 遊戲廠商 JILI 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1732_jili.webp](../v4/site/assets/images/providers/cms_v7_IMG1732_jili.webp) | 168×67；透明 | 標準前綴編號 |
+| IMG1733 | 遊戲廠商 CQ9 真實標誌（v4 首頁合作廠商），裁取主圖形（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1733_cq9.webp](../v4/site/assets/images/providers/cms_v7_IMG1733_cq9.webp) | 240×85；透明 | 標準前綴編號 |
+| IMG1734 | 遊戲廠商 HB 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1734_habanero.webp](../v4/site/assets/images/providers/cms_v7_IMG1734_habanero.webp) | 64×96；透明 | 標準前綴編號 |
+| IMG1735 | 遊戲廠商 RT 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1735_red-tiger.webp](../v4/site/assets/images/providers/cms_v7_IMG1735_red-tiger.webp) | 101×96；透明 | 標準前綴編號 |
+| IMG1736 | 遊戲廠商 NE 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1736_netent.webp](../v4/site/assets/images/providers/cms_v7_IMG1736_netent.webp) | 188×96；透明 | 標準前綴編號 |
+| IMG1737 | 遊戲廠商 PNG 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1737_playn-go.webp](../v4/site/assets/images/providers/cms_v7_IMG1737_playn-go.webp) | 240×66；透明 | 標準前綴編號 |
+| IMG1738 | 遊戲廠商 BNG 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1738_booongo.webp](../v4/site/assets/images/providers/cms_v7_IMG1738_booongo.webp) | 240×73；透明 | 標準前綴編號 |
+| IMG1739 | 遊戲廠商 SPG 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1739_spadegaming.webp](../v4/site/assets/images/providers/cms_v7_IMG1739_spadegaming.webp) | 83×96；透明 | 標準前綴編號 |
+| IMG1740 | 遊戲廠商 FC 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1740_fa-chai.webp](../v4/site/assets/images/providers/cms_v7_IMG1740_fa-chai.webp) | 133×96；透明 | 標準前綴編號 |
+| IMG1741 | 遊戲廠商 YGG 真實標誌（v4 首頁合作廠商），裁取主圖形（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1741_yggdrasil.webp](../v4/site/assets/images/providers/cms_v7_IMG1741_yggdrasil.webp) | 96×96；透明 | 標準前綴編號 |
+| IMG1743 | 遊戲廠商 Funky Games 標誌原檔，取自官方網站 funkygames.co（source） | [v4/source/images/providers/cms_v7_IMG1743_funky-games.png](../v4/source/images/providers/cms_v7_IMG1743_funky-games.png) | 574×231；透明 | 標準前綴編號 |
+| IMG1742 | 遊戲廠商 FKG 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1742_funky-games.webp](../v4/site/assets/images/providers/cms_v7_IMG1742_funky-games.webp) | 239×96；透明 | 標準前綴編號 |
 
 ## 背景音樂
 

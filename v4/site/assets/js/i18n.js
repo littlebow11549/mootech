@@ -38,7 +38,7 @@
     'ui.search': { zh: '搜尋遊戲', en: 'Search games', ko: '게임 검색', th: 'ค้นหาเกม' },
     'ui.lang': { zh: '語言', en: 'Language', ko: '언어', th: 'ภาษา' },
     'ui.skin': { zh: '換膚', en: 'Theme', ko: '테마', th: 'ธีม' },
-    'skin.amber': { zh: '琥珀', en: 'Amber', ko: '앰버', th: 'อำพัน' },
+    'skin.amber': { zh: '珊瑚', en: 'Coral', ko: '코랄', th: 'คอรัล' },
     'skin.amethyst': { zh: '紫晶', en: 'Amethyst', ko: '자수정', th: 'อเมทิสต์' },
     'skin.sapphire': { zh: '藍寶', en: 'Sapphire', ko: '사파이어', th: 'ไพลิน' },
     'ui.skip': { zh: '跳到主要內容', en: 'Skip to content', ko: '본문으로 건너뛰기', th: 'ข้ามไปยังเนื้อหาหลัก' },

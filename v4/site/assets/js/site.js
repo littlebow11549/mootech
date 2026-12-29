@@ -887,6 +887,35 @@
     ['Andre D.', '$27,181', 'winners.poker', 'Mad Monday Tournament']
   ];
   var VENDORS = 'EVO WE BG PP BBIN AB YB SA WM PT DG AG SG EZ VR GD JDB KM OG MG PGS JILI CQ9 HB RT NE PNG BNG SPG FC YGG FKG'.split(' ');
+  /* [file, width, height]; a provider without an entry falls back to its code. */
+  var VENDOR_LOGO = {
+    EVO: ['cms_v7_IMG1717_evolution', 170, 33],
+    BG: ['cms_v7_IMG1718_big-gaming', 109, 96],
+    PP: ['cms_v7_IMG1719_pragmatic-play', 240, 96],
+    AB: ['cms_v7_IMG1720_allbet', 89, 96],
+    YB: ['cms_v7_IMG1721_yeebet', 240, 90],
+    SA: ['cms_v7_IMG1722_sa-gaming', 77, 96],
+    WM: ['cms_v7_IMG1723_wm-casino', 96, 96],
+    PT: ['cms_v7_IMG1724_playtech', 127, 86],
+    DG: ['cms_v7_IMG1725_dream-gaming', 158, 96],
+    SG: ['cms_v7_IMG1726_sexy-gaming', 187, 96],
+    EZ: ['cms_v7_IMG1727_ezugi', 211, 96],
+    JDB: ['cms_v7_IMG1728_jdb', 156, 85],
+    OG: ['cms_v7_IMG1729_oriental-game', 119, 96],
+    MG: ['cms_v7_IMG1730_microgaming', 240, 73],
+    PGS: ['cms_v7_IMG1731_pg-soft', 149, 73],
+    JILI: ['cms_v7_IMG1732_jili', 168, 67],
+    CQ9: ['cms_v7_IMG1733_cq9', 240, 85],
+    HB: ['cms_v7_IMG1734_habanero', 64, 96],
+    RT: ['cms_v7_IMG1735_red-tiger', 101, 96],
+    NE: ['cms_v7_IMG1736_netent', 188, 96],
+    PNG: ['cms_v7_IMG1737_playn-go', 240, 66],
+    BNG: ['cms_v7_IMG1738_booongo', 240, 73],
+    SPG: ['cms_v7_IMG1739_spadegaming', 83, 96],
+    FC: ['cms_v7_IMG1740_fa-chai', 133, 96],
+    YGG: ['cms_v7_IMG1741_yggdrasil', 96, 96],
+    FKG: ['cms_v7_IMG1742_funky-games', 239, 96]
+  };
   var POPUPS = [
     { id: 1, img: IMG + 'announcements/cms_v7_IMG1565_announcement-deposit.webp' },
     { id: 2, img: IMG + 'announcements/cms_v7_IMG1566_announcement-checkin.webp' },
@@ -939,11 +968,11 @@
     /* Provider cards: game counts are stable mock numbers derived from the code. */
     var vd = $('[data-vendors]');
     if (vd) vd.innerHTML = VENDORS.map(function (v, i) {
-      var h = 0;
+      var h = 0, lg = VENDOR_LOGO[v];
       for (var k = 0; k < v.length; k++) h = (Math.imul(h, 31) + v.charCodeAt(k)) >>> 0;
       var thumbs = '';
       for (var j = 0; j < 4; j++) thumbs += '<img src="' + coverN(COVER_OK[(i + j * 3) % COVER_OK.length]) + '" alt="" width="480" height="640" loading="lazy" />';
-      return '<li><a class="vd-card" href="slot.html"><span class="vd-head"><span class="vd-logo num" aria-hidden="true">' + v.slice(0, 3) + '</span>' +
+      return '<li><a class="vd-card" href="slot.html"><span class="vd-head"><span class="vd-logo num" aria-hidden="true">' + (lg ? '<img src="' + IMG + 'providers/' + lg[0] + '.webp" alt="" width="' + lg[1] + '" height="' + lg[2] + '" loading="lazy" />' : v) + '</span>' +
         '<span class="min-w-0 flex-1"><b class="block truncate text-sm">' + v + '</b><small class="block text-xs text-text-dim">' + txn('unit.games', 12 + h % 280) + '</small></span>' + icon('right', 'size-4 text-text-dim') + '</span>' +
         '<span class="vd-thumbs" aria-hidden="true">' + thumbs + '</span></a></li>';
     }).join('');
@@ -1225,10 +1254,10 @@
 
   /* ── 儲值 ── */
   var METHODS = [
-    { id: 'bank', key: 'dep.bank', img: 'cms_v7_IMG1630_pay-bank-96' },
-    { id: 'linepay', label: 'LinePay', img: 'cms_v7_IMG1631_pay-ewallet-96' },
-    { id: 'trc20', label: 'USDT-TRC20', img: 'cms_v7_IMG1632_pay-crypto-96' },
-    { id: 'erc20', label: 'USDT-ERC20', img: 'cms_v7_IMG1632_pay-crypto-96' }
+    { id: 'bank', key: 'dep.bank' },
+    { id: 'linepay', label: 'LinePay' },
+    { id: 'trc20', label: 'USDT-TRC20' },
+    { id: 'erc20', label: 'USDT-ERC20' }
   ];
   var depositReady = false;
   function amountField(input, chips, min, max, errEl, emptyKey) {
@@ -1270,8 +1299,7 @@
       var label = m.key ? tx(m.key) : esc(m.label);
       return '<label class="relative block cursor-pointer">' +
         '<input type="radio" name="method" value="' + m.id + '" class="peer sr-only"' + (i === 0 ? ' checked' : '') + ' />' +
-        '<span class="card flex min-h-16 items-center gap-2 pl-3 pr-6 text-sm dt:gap-3 font-bold text-text-mid peer-checked:border-gold peer-checked:bg-bg-3 peer-checked:text-text peer-focus-visible:outline-2 peer-focus-visible:outline-gold-hi">' +
-        '<img src="' + IMG + 'payment/' + m.img + '.webp" alt="" width="128" height="128" class="size-9" />' +
+        '<span class="card flex min-h-16 items-center px-(--pad-card) text-sm font-bold text-text-mid peer-checked:border-gold peer-checked:bg-bg-3 peer-checked:text-text peer-focus-visible:outline-2 peer-focus-visible:outline-gold-hi">' +
         '<span class="min-w-0"><span class="block text-xs font-semibold text-text-dim"><span data-i18n="dep.channel">' + esc(t('dep.channel')) + '</span> ' + 'ABCD'[i] + '</span>' + label + '</span></span>' +
         '<span class="pointer-events-none absolute right-2 top-2 hidden size-4 rounded-full border-4 border-gold peer-checked:block" aria-hidden="true"></span></label>';
     }).join('');
