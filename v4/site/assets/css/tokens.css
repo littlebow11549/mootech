@@ -144,8 +144,6 @@
   --gold: #2473FF;
   --gold-fg: #38BDF8;
   --gold-fill: linear-gradient(180deg, #38BDF8, #2473FF);
-  --tile-fill: var(--bg-2); /* promo tiles match the category chips */
-  --tile-edge: inset 0 0 0 1px var(--line);
   --gold-hi: #9ADDFB;
   --gold-hover: #38BDF8;
   --gold-deep: #143F8F;
