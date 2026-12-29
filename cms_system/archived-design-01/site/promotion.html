@@ -6,6 +6,7 @@
   <title>Archived_Design_01</title>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-logo" />
+  <link rel="stylesheet" href="../../shared/live-banner/live-banner.css?v=20261229-2" />
 </head>
 <body>
   <header class="bg-[image:var(--header-grad)]">
@@ -33,16 +34,7 @@
 
   <main>
     <div class="pt-4 max-w-[1360px] mx-auto px-5">
-      <div class="relative rounded-lg overflow-hidden h-[320px] max-[720px]:h-[220px] max-[520px]:h-[180px] isolate" id="categoryHero">
-        <div class="absolute inset-0 flex items-center opacity-0 pointer-events-none transition-opacity duration-[600ms] ease-in-out [&.active]:opacity-100 [&.active]:pointer-events-auto hero-slide active">
-          <div class="absolute inset-0 bg-[image:linear-gradient(100deg,color-mix(in_oklch,var(--red-deep)_94%,transparent)_0%,color-mix(in_oklch,var(--red)_55%,transparent)_42%,color-mix(in_oklch,var(--red)_6%,transparent)_78%),var(--hero-image)] bg-cover bg-[position:var(--hero-position,center)] z-[-1]" style="--hero-image: url(../mock/hero-1.webp); --hero-position: center;"></div>
-          <div class="relative px-14 max-w-[620px] max-[720px]:px-6 max-[520px]:px-4 max-[520px]:max-w-full text-text-on-header">
-            <span class="inline-flex items-center gap-2 p-[4px_12px] max-[520px]:p-[3px_10px] rounded-full border border-gold-hi bg-[rgba(0,0,0,0.22)] text-gold-hi text-[11.5px] max-[520px]:text-[10.5px] font-bold tracking-[0.06em] mb-3.5 max-[520px]:mb-2.5">PROMOTIONS</span>
-            <h1 class="text-[40px] max-[720px]:text-[26px] max-[520px]:text-[21px] font-extrabold leading-[1.15] m-[0_0_10px] [text-shadow:0_3px_12px_rgba(0,0,0,0.35)] hero-title" data-i18n="nav.promotion">優惠活動</h1>
-            <p class="text-[14.5px] max-[520px]:text-[12.5px] text-[rgba(255,246,234,0.85)] m-[0_0_20px]" data-i18n="hero.promotionSub">最新加碼、返水與回饋活動，天天都有新驚喜。</p>
-          </div>
-        </div>
-      </div>
+      <div class="block aspect-[1920/460] overflow-hidden rounded-lg" data-live-banner="home" id="categoryHero"><h1 class="sr-only" data-i18n="nav.promotion">優惠活動</h1><img class="block size-full object-cover" src="../../v1.5/site/assets/images/banner/cms_system_IMG1942_home-first-deposit.webp" alt="WIN100% 신규 첫입금" width="1920" height="460" fetchpriority="high" decoding="async" /></div>
     </div>
 
     <div class="max-w-[1360px] mx-auto pt-5 pb-10 pl-5 pr-24 max-[720px]:pr-5 listing-wrap">
@@ -199,5 +191,6 @@
 
   <script src="assets/js/i18n.js?v=20261229-1g"></script>
   <script src="assets/js/site.js?v=meow1"></script>
+  <script src="../../shared/live-banner/live-banner.js?v=20261229-3"></script>
 </body>
 </html>
