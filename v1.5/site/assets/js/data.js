@@ -1366,7 +1366,6 @@
 
   /* ---- 真實遊戲與首頁橫幅(shared/games/catalog.js,各版共用) ---- */
   var REAL = window.CMS_GAMES || { slot: [], live: [], fish: [], mini: [], mix: [] };
-  var BANNERS = window.CMS_BANNERS || [];
   /* 圖片路徑:共用清單給的是完整網址,其餘是相對 assets/images/ 的檔名 */
   function gameImg(path) { return /^\w+:/.test(path) ? path : 'assets/images/' + path; }
 
@@ -2068,7 +2067,6 @@
     FOOTER_PARTNERS: FOOTER_PARTNERS,
     LANGUAGES: LANGUAGES,
     MARQUEE_ITEMS: MARQUEE_ITEMS,
-    BANNERS: BANNERS,
     gameImg: gameImg,
     vendorGames: vendorGames,
     HOT_GAMES: HOT_GAMES,

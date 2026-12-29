@@ -34,11 +34,11 @@
 }
 
 .promo-detail-art {
-  height: 220px;
   margin: 14px 0;
   border-radius: var(--radius-control);
   background-position: center;
   background-size: cover;
+  aspect-ratio: 4 / 1;
 }
 
 .promo-detail-desc {

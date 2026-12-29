@@ -1061,6 +1061,9 @@
     try { parsed = JSON.parse(raw); } catch (e) { return; }
     /* A saved set made only of the retired placeholder pictures is an untouched copy of the old defaults. */
     if (Array.isArray(parsed) && parsed.every(function (b) { return /assets\/mock\/hero-\d/.test(b && b.image); })) return;
+    /* An untouched copy of the shared set would replace the pages that ship their own banner. */
+    var shared = (window.CMS_BANNERS || []).map(function (b) { return b.img; }).join();
+    if (Array.isArray(parsed) && parsed.map(function (b) { return b && b.image; }).join() === shared) return;
     applyHeroBanners(parsed);
   }
   window.__cmsApplyHeroBanners = applyHeroBanners;
@@ -2928,19 +2931,19 @@
    * ========================================================== */
   var PROMOTION_ACTION_TARGETS = {
     'first-deposit': 'deposit.html',
-    'daily-reload': 'deposit.html',
-    'refer-and-earn': 'referral.html',
-    'vip-cashback': 'account-overview.html'
+    'unlimited-deposit': 'deposit.html',
+    'cashback-10': 'account-overview.html',
+    'daily-first-deposit': 'deposit.html'
   };
   var PROMOTION_ART = {
-    'first-deposit': 'assets/mock/promo-1-v2.jpg',
-    'daily-reload': 'assets/mock/promo-2-v2.jpg',
-    'refer-and-earn': 'assets/mock/promo-3-v2.jpg',
-    'vip-cashback': 'assets/mock/promo-4-v2.jpg'
+    'first-deposit': 'assets/images/promotions/cms_system_IMG1943_first-deposit.webp',
+    'unlimited-deposit': 'assets/images/promotions/cms_system_IMG1944_unlimited-deposit.webp',
+    'cashback-10': 'assets/images/promotions/cms_system_IMG1945_cashback.webp',
+    'daily-first-deposit': 'assets/images/promotions/cms_system_IMG1946_daily-first-deposit.webp'
   };
   var PROMOTION_EXTRA_CARDS_HTML = [
-    '<button class="promo-card promo-card-link" type="button" data-promo-id="refer-and-earn" aria-label="查看 推薦好友賺 25%" style="--promo-hue: var(--accent);"><span class="promo-card-tag" data-i18n="PROMOTION_COPY.refer-and-earn.tag">推薦</span><div class="promo-card-art" aria-hidden="true" style="background-image: url(&quot;assets/mock/promo-3-v2.jpg&quot;);"></div><h3 class="promo-card-title" data-i18n="PROMOTION_COPY.refer-and-earn.title">推薦好友賺 25%</h3><p class="promo-card-sub" data-i18n="PROMOTION_COPY.refer-and-earn.sub">邀請好友後可獲得長期佣金。</p><span class="promo-card-cta" data-i18n="PROMOTION_COPY.first-deposit.cta" data-i18n-suffix=" →">查看 →</span></button>',
-    '<button class="promo-card promo-card-link" type="button" data-promo-id="vip-cashback" aria-label="查看 最高 20% 返水" style="--promo-hue: var(--accent);"><span class="promo-card-tag" data-i18n="PROMOTION_COPY.vip-cashback.tag">VIP</span><div class="promo-card-art" aria-hidden="true" style="background-image: url(&quot;assets/mock/promo-4-v2.jpg&quot;);"></div><h3 class="promo-card-title" data-i18n="PROMOTION_COPY.vip-cashback.title">最高 20% 返水</h3><p class="promo-card-sub" data-i18n="PROMOTION_COPY.vip-cashback.sub">每週依 VIP 等級返水，無上限。</p><span class="promo-card-cta" data-i18n="PROMOTION_COPY.first-deposit.cta" data-i18n-suffix=" →">查看 →</span></button>'
+    '<button class="promo-card promo-card-link" type="button" data-promo-id="cashback-10" aria-label="查看 返現 10%" style="--promo-hue: var(--accent);"><span class="promo-card-tag" data-i18n="PROMOTION_COPY.cashback-10.tag">返現</span><div class="promo-card-art" aria-hidden="true" style="background-image: url(&quot;assets/images/promotions/cms_system_IMG1945_cashback.webp&quot;);"></div><h3 class="promo-card-title" data-i18n="PROMOTION_COPY.cashback-10.title">返現 10%</h3><p class="promo-card-sub" data-i18n="PROMOTION_COPY.cashback-10.sub">每週返現兩次。</p><span class="promo-card-cta" data-i18n="PROMOTION_COPY.first-deposit.cta" data-i18n-suffix=" →">查看 →</span></button>',
+    '<button class="promo-card promo-card-link" type="button" data-promo-id="daily-first-deposit" aria-label="查看 每日首儲" style="--promo-hue: var(--accent);"><span class="promo-card-tag" data-i18n="PROMOTION_COPY.daily-first-deposit.tag">每日</span><div class="promo-card-art" aria-hidden="true" style="background-image: url(&quot;assets/images/promotions/cms_system_IMG1946_daily-first-deposit.webp&quot;);"></div><h3 class="promo-card-title" data-i18n="PROMOTION_COPY.daily-first-deposit.title">每日首儲</h3><p class="promo-card-sub" data-i18n="PROMOTION_COPY.daily-first-deposit.sub">每天第一筆儲值享紅利，體育、真人、老虎機與小遊戲都適用。</p><span class="promo-card-cta" data-i18n="PROMOTION_COPY.first-deposit.cta" data-i18n-suffix=" →">查看 →</span></button>'
   ];
   function initPromotionCards() {
     var grid = document.querySelector('.promo-grid');
