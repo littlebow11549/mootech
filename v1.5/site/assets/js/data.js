@@ -1546,7 +1546,7 @@
       { vendor: 'SAGaming', logo: 'SAGaming.png' },
       { vendor: 'AllbetLive', logo: 'AllbetLive.png' },
       { vendor: 'SexyCasino', logo: 'SexyCasino.png' },
-      { vendor: 'DreamGame', logo: 'DreamGame.png' },
+      { vendor: 'DreamGame', logo: 'DG.png' },
       { vendor: 'WMLIVE', logo: 'WMLIVE.png' },
       { vendor: 'PrettyGaming', logo: 'PrettyGaming.png' },
       { vendor: 'HoGaming', logo: 'HoGaming.png' },
