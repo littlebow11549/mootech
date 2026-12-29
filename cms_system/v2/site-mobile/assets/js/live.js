@@ -35,6 +35,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     var grid = document.getElementById('category-grid');
     if (!grid) return;
+    if (window.__v2mRealGrid && window.__v2mRealGrid(grid, 'live', !!window.__v2mVendorTags)) return;
     // 廠商標籤單選時每家至少 3 桌
     var count = Math.max(names.length, vendors.length * 3, 18);
     var html = '';

@@ -1621,7 +1621,7 @@ select.pay-field {
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 0.15s;
 }
 .game-listing-card:hover { border-color: rgb(var(--c-primary) / 1); }
-.game-listing-card-media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
+.game-listing-card-media { position: relative; overflow: hidden; aspect-ratio: 3 / 4; }
 .game-listing-card-img { height: 100%; width: 100%; object-fit: cover; transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 0.5s; }
 .game-listing-card:hover .game-listing-card-img { transform: scale(1.05); }
 /* 圖片載入失敗時 site.js 會設 hidden 並掛 .is-broken；Tailwind preflight
@@ -2274,6 +2274,14 @@ select.pay-field {
   color: rgb(var(--c-gold));
   text-shadow: 0 3px 0 rgb(var(--c-bg) / 0.9), 0 0 18px rgb(var(--c-gold) / 0.82), 0 0 54px rgb(var(--c-gold) / 0.52);
 }
+/* 橫幅圖固定深色底，文字用反白 token，不隨 skin 的內文色變暗 */
+.campaign-hero-art { position: absolute; inset: 0; }
+.campaign-hero:has(.cms-bn) .campaign-hero-title, .campaign-hero:has(.cms-bn) .campaign-hero-sub { color: #fff; white-space: normal; text-shadow: 0 2px 12px rgb(var(--c-scrim) / 0.6); }
+.campaign-hero:has(.cms-bn) .campaign-hero-title { max-width: 14em; font-size: clamp(22px, 3.02vw, 52px); text-wrap: balance; }
+.campaign-hero:has(.cms-bn) .campaign-hero-highlight { font-size: clamp(24px, 4vw, 72px); margin-top: 0.35rem; }
+.campaign-hero:has(.cms-bn) .campaign-hero-cta { align-self: flex-start; display: inline-flex; }
+.campaign-hero-copy [hidden], .campaign-hero-eyebrow[hidden] { display: none; }
+.campaign-hero:has(.cms-bn) .campaign-hero-copy { max-width: min(720px, 50%); }
 .campaign-hero-arrow {
   position: absolute; top: 50%; z-index: 20; display: flex; width: 44px; height: 44px;
   align-items: center; justify-content: center; border: 1px solid rgb(var(--c-border) / 0.9); border-radius: 50%;
@@ -2380,7 +2388,7 @@ select.pay-field {
 .game-rail { display: flex; overflow-x: auto; gap: 0.75rem; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; }
 .game-card { flex-shrink: 0; width: 130px; scroll-snap-align: start; cursor: pointer; }
 @media (min-width: 768px) { .game-card { width: 150px; } }
-.game-card-media { position: relative; border-radius: 0.75rem; overflow: hidden; background-color: rgb(var(--c-surface) / 1); height: 170px; }
+.game-card-media { position: relative; border-radius: 0.75rem; overflow: hidden; background-color: rgb(var(--c-surface) / 1); aspect-ratio: 3 / 4; }
 .game-card-img { width: 100%; height: 100%; object-fit: cover; transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 0.3s; }
 .game-card:hover .game-card-img { transform: scale(1.05); }
 .game-card-boost { position: absolute; top: 0.5rem; left: 0.5rem; background-color: rgb(var(--c-scrim) / 0.7); color: rgb(var(--c-text) / 1); font-size: 10px; padding: 0.125rem 0.5rem; border-radius: 0.25rem; }
@@ -2439,11 +2447,11 @@ select.pay-field {
 .mini-game-card { flex-shrink: 0; width: 7rem; scroll-snap-align: start; cursor: pointer; }
 @media (min-width: 768px) { .mini-game-card { width: 8rem; } }
 .mini-game-card-media {
-  height: 7rem; width: 7rem; overflow: hidden; border-radius: 0.5rem; border-width: 2px; border-color: rgb(var(--c-border) / 1);
+  aspect-ratio: 3 / 4; width: 7rem; overflow: hidden; border-radius: 0.5rem; border-width: 2px; border-color: rgb(var(--c-border) / 1);
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 0.15s;
 }
-@media (min-width: 768px) { .mini-game-card-media { height: 8rem; width: 8rem; } }
+@media (min-width: 768px) { .mini-game-card-media { width: 8rem; } }
 .mini-game-card:hover .mini-game-card-media { border-color: rgb(var(--c-primary) / 1); }
 .mini-game-card-img { height: 100%; width: 100%; object-fit: cover; transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 0.3s; }
 .mini-game-card:hover .mini-game-card-img { transform: scale(1.05); }

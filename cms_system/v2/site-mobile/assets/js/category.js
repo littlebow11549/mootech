@@ -46,6 +46,7 @@
     var grid = document.getElementById('category-grid');
     if (!grid) return;
     var withTags = TAG_CATEGORIES.indexOf(category) !== -1 && window.__v2mVendorTags;
+    if (window.__v2mRealGrid && window.__v2mRealGrid(grid, category, withTags)) return;
     // 有廠商標籤時每家至少 3 款，單選某廠商時不會只剩一張卡
     var count = Math.max(withTags ? vendors.length * 3 : vendors.length, media.length * 3, 24);
     var html = '';

@@ -1,0 +1,20 @@
+/* Home banner art shared by every CMS version: the picture sits on the right and fades into the dark slide on the left. */
+.cms-bn {
+  position: absolute;
+  inset: 0 0 0 auto !important;
+  z-index: -1;
+  background-position: var(--hero-position, 80% 6%);
+  background-size: cover;
+  background-repeat: no-repeat;
+  width: min(100%, max(62%, 640px));
+  --hero-overlay: linear-gradient(transparent, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 44%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 44%);
+}
+:has(> .cms-bn) { background-color: #0b1222; isolation: isolate; }
+.cms-bn ~ * { max-width: 58%; }
+/* 韓文只在詞與詞之間換行 */
+:lang(ko) .cms-bn ~ * { word-break: keep-all; }
+@media (max-width: 520px) {
+  .cms-bn { width: 80%; background-position: var(--hero-mobile-position, 88% 6%); }
+}

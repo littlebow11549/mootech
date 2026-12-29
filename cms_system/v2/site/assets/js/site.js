@@ -131,6 +131,7 @@
   }
   function parseFavId(id) {
     var sep = id.indexOf('|');
+    if (id.slice(0, sep) === 'game') return { kind: 'game', provider: '', i: 0, game: D.realById ? D.realById(id.slice(sep + 1)) : null };
     var kind = id.slice(0, sep);
     var rest = id.slice(sep + 1);
     if (kind === 'live') return { kind: kind, provider: '', i: (D.LIVE_GAME_NAMES || []).indexOf(rest) };
@@ -419,6 +420,7 @@
       bannerEls.forEach(function (el) { el.textContent = el.getAttribute('data-i18n-orig'); });
     }
     document.documentElement.setAttribute('lang', LOCALE_LANG_ATTR[target] || target);
+    document.dispatchEvent(new CustomEvent('win100-locale-change', { detail: { locale: target } }));
     var entry = (D.LOCALES || []).filter(function (l) { return l.code === target; })[0];
     localeTriggerSpans().forEach(function (trigger) {
       trigger.textContent = entry ? (entry.short || entry.label) : target;
@@ -1111,12 +1113,9 @@
     if (!section || !banners.length) return;
 
     var idx = 0;
-    var initId = section.getAttribute('data-campaign');
-    for (var bi = 0; bi < banners.length; bi++) { if (String(banners[bi].id) === String(initId)) { idx = bi; break; } }
-
-    var media = section.querySelector('.campaign-hero-media');
-    var eyebrowSpans = $all('.campaign-hero-eyebrow span', section);
-    var badge = eyebrowSpans[eyebrowSpans.length - 1];
+    var art = section.querySelector('.cms-bn');
+    var badgeWrap = section.querySelector('.campaign-hero-eyebrow');
+    var badge = section.querySelector('.campaign-hero-eyebrow-text');
     var title = section.querySelector('.campaign-hero-title');
     var highlight = section.querySelector('.campaign-hero-highlight');
     var sub = section.querySelector('.campaign-hero-sub');
@@ -1129,13 +1128,16 @@
     function render(i) {
       idx = i;
       var b = banners[idx];
-      section.setAttribute('data-campaign', b.id);
-      if (media) { media.src = b.img; media.alt = b.title; media.style.objectPosition = b.focalPoint || 'center'; media.hidden = false; }
-      if (badge) badge.textContent = b.badge;
-      if (title) title.textContent = b.title;
-      if (highlight) highlight.textContent = b.highlight;
-      if (sub) sub.textContent = b.sub;
-      if (cta) cta.textContent = b.cta;
+      var loc = currentLocale();
+      function tr(o) { return o ? (o[loc] || o.en) : ''; }
+      section.setAttribute('data-campaign', String(idx + 1));
+      if (art) art.style.backgroundImage = 'url("' + b.img + '")';
+      if (badgeWrap) badgeWrap.hidden = !b.eyebrow;
+      if (badge) badge.textContent = tr(b.eyebrow);
+      if (title) title.textContent = tr(b.title);
+      if (highlight) { highlight.textContent = b.amount || ''; highlight.hidden = !b.amount; }
+      if (sub) { sub.textContent = tr(b.sub); sub.hidden = !b.sub; }
+      if (cta) { cta.textContent = tr(b.cta); cta.setAttribute('href', b.href); }
       dots.forEach(function (d, di) {
         var active = di === idx;
         d.classList.toggle('campaign-hero-dot--active', active);
@@ -1151,7 +1153,7 @@
     on(prevBtn, 'click', function () { prev(); restart(); });
     on(nextBtn, 'click', function () { next(); restart(); });
     dots.forEach(function (d, di) { on(d, 'click', function () { render(di); restart(); }); });
-    on(media, 'error', function () { media.hidden = true; });
+    on(document, 'win100-locale-change', function () { render(idx); });
     on(section, 'mouseenter', function () { if (timer) clearInterval(timer); });
     on(section, 'mouseleave', restart);
 
@@ -1284,6 +1286,8 @@
      panels are rebuilt from data.js on tab switch. */
 
   function miniGamesFor(key) {
+    var real = D.realGames ? D.realGames(key) : [];
+    if (real.length) return real.map(function (g) { return { title: g.name, img: g.img, focalPoint: 'center' }; });
     var names = (D.MINI_NAMES || {})[key] || [];
     if (key === 'live') {
       var tables = D.LIVE_TABLES || [];
@@ -1550,12 +1554,13 @@
       (isLive ? '<span class="vnd-card-live-badge"><span class="vnd-card-live-dot"></span>' + escapeHtml(T.liveStudio) + '</span>' : '') +
       '</span></button>';
   }
-  function buildGameCard(provider, i, kind) {
-    var isLive = kind === 'live';
-    var m = operationalMedia(kind, i);
+  function buildGameCard(provider, i, kind, game) {
+    var isLive = game ? game.cat === 'live' : kind === 'live';
+    var m = game ? { image: game.img, focalPoint: 'center' } : operationalMedia(kind, i);
+    if (game) provider = D.realStudio(game);
     var T = D.T || {};
-    var title = isLive ? (D.LIVE_GAME_NAMES || ['Game'])[i % (D.LIVE_GAME_NAMES || ['Game']).length] : T.gamePlaceholder;
-    var favId = favIdFor(provider, i, kind);
+    var title = game ? game.name : isLive ? (D.LIVE_GAME_NAMES || ['Game'])[i % (D.LIVE_GAME_NAMES || ['Game']).length] : T.gamePlaceholder;
+    var favId = game ? 'game|' + game.id : favIdFor(provider, i, kind);
     return '<div class="game-listing-card">' +
       '<div class="game-listing-card-media">' +
       '<img src="' + m.image + '" alt="' + escapeHtml(title) + '" class="game-listing-card-img" style="object-position:' + m.focalPoint + ';" loading="lazy">' +
@@ -1572,7 +1577,8 @@
     if (!head) return;
     var container = head.parentElement;
     var direct = kind === 'hot-games';
-    var vendors = (kind === 'live' ? D.LIVE_VENDORS : D.SLOT_VENDORS) || [];
+    var vendors = (D.vendorsFor ? D.vendorsFor(kind) : kind === 'live' ? D.LIVE_VENDORS : D.SLOT_VENDORS) || [];
+    var real = D.realGames ? D.realGames(kind) : [];
     var titleEl = head.querySelector('.vnd-title');
     var titleBase = titleEl ? titleEl.textContent.trim() : '';
     var searchWrap = head.querySelector('.vnd-search');
@@ -1585,7 +1591,17 @@
       var s = state.q.trim().toLowerCase();
       return !s ? vendors : vendors.filter(function (v) { return v.toLowerCase().indexOf(s) !== -1; });
     }
+    function realList() {
+      return direct ? real : real.filter(function (g) { return D.realStudio(g) === state.provider; });
+    }
     function gamesList() {
+      var found = realList();
+      if (found.length) {
+        var word = state.q.trim().toLowerCase();
+        return found
+          .filter(function (g) { return !word || (g.name + ' ' + g.studio).toLowerCase().indexOf(word) !== -1; })
+          .map(function (g) { return { provider: g.studio, i: 0, game: g }; });
+      }
       var base = direct ? 30 : 24;
       var total = base + state.loads * 12;
       var list = [];
@@ -1664,8 +1680,8 @@
         if (oldVnd) oldVnd.remove();
         var gGrid = oldGame;
         if (!gGrid) { gGrid = document.createElement('div'); gGrid.className = 'game-listing-grid'; container.appendChild(gGrid); }
-        gGrid.innerHTML = gamesList().map(function (g) { return buildGameCard(g.provider, g.i, kind); }).join('');
-        updateLoadMore(true);
+        gGrid.innerHTML = gamesList().map(function (g) { return buildGameCard(g.provider, g.i, kind, g.game); }).join('');
+        updateLoadMore(!realList().length);
       }
     }
 
@@ -1675,7 +1691,7 @@
     function favoritesGamesList() {
       return favoriteIds()
         .map(parseFavId)
-        .filter(function (p) { return p.kind !== 'live' || p.i !== -1; });
+        .filter(function (p) { return p.kind === 'game' ? !!p.game : p.kind !== 'live' || p.i !== -1; });
     }
     function renderFavorites() {
       var oldVnd = container.querySelector('.vnd-grid');
@@ -1684,7 +1700,7 @@
       if (!gGrid) { gGrid = document.createElement('div'); gGrid.className = 'game-listing-grid'; container.appendChild(gGrid); }
       var list = favoritesGamesList();
       gGrid.innerHTML = list.length
-        ? list.map(function (p) { return buildGameCard(p.provider, p.i, p.kind); }).join('')
+        ? list.map(function (p) { return buildGameCard(p.provider, p.i, p.kind, p.game); }).join('')
         : '<div class="fav-empty">' + escapeHtml(T.noFavorites) + '</div>';
       updateLoadMore(false);
     }
@@ -1745,8 +1761,7 @@
        其餘頁面初始畫面是廠商格(baked 已經正確,不需重繪),但 placeholder
        仍需補上一次(baked HTML 原本寫死「遊戲名稱」層級的字,非 direct 頁
        開機不會走 renderGrid())。 */
-    if (direct) renderGrid();
-    else updateSearchPlaceholder();
+    renderGrid();
   }
 
   /* ============================ about.html tabs =========================== */

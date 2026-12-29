@@ -8,36 +8,14 @@ const LANGS = Object.freeze({
   zh: Object.freeze({ label: '中文', shortLabel: '中', htmlLang: 'zh-Hant' }),
 });
 
-const HERO_COPY = Object.freeze({
-  zh: Object.freeze([
-    Object.freeze({ eyebrow: '每週獎池', title: '$250,000 金庫\n週六解鎖', sub: '參與指定老虎機即可入場，投注越高，分潤越大。', badge: '進行中' }),
-    Object.freeze({ eyebrow: '全新原創', title: 'Crash 100\n測試版上線', sub: '旗艦原創遊戲，公平驗證倍率最高可達 1,000,000x。', badge: 'BETA' }),
-    Object.freeze({ eyebrow: '錦標賽', title: '72 小時\n爭奪 $50K', sub: '前 100 名玩家瓜分獎池，排行榜即時更新。', badge: '剩 2 天 14 小時' }),
-    Object.freeze({ eyebrow: '私人席位', title: '私人牌桌\n優先回饋', sub: '高端遊戲體驗，搭配快速結算與清楚的帳戶控管。', badge: '邀請制' }),
-    Object.freeze({ eyebrow: '全球足球', title: '世界開賽\n你掌握賠率', sub: '從同一個安全帳戶追蹤焦點賽事、即時盤口與冠軍時刻。', badge: '比賽日' }),
-  ]),
-  en: Object.freeze([
-    Object.freeze({ eyebrow: 'WEEKLY DROP', title: '$250,000 Vault\nUnlock Saturday', sub: 'Spin any qualifying slot to enter. The bigger you bet, the bigger your slice.', badge: 'LIVE NOW' }),
-    Object.freeze({ eyebrow: 'NEW ORIGINAL', title: 'Crash 100 is\nlive in beta', sub: 'Our flagship original, provably fair multipliers up to 1,000,000x.', badge: 'BETA' }),
-    Object.freeze({ eyebrow: 'TOURNAMENT', title: 'Race for $50K\nin 72 hours', sub: 'Top 100 players split the prize pool. Climb the leaderboard live.', badge: 'ENDS 2D 14H' }),
-    Object.freeze({ eyebrow: 'PRIVATE ACCESS', title: 'Private tables.\nPriority rewards.', sub: 'A premium gaming experience backed by fast settlement and transparent account controls.', badge: 'INVITATION' }),
-    Object.freeze({ eyebrow: 'GLOBAL FOOTBALL', title: 'The world plays.\nYou set the odds.', sub: 'Follow marquee matches, live markets, and championship moments from one secure account.', badge: 'MATCHDAY' }),
-  ]),
-  ko: Object.freeze([
-    Object.freeze({ eyebrow: '주간 드롭', title: '$250,000 금고\n토요일 오픈', sub: '대상 슬롯을 플레이하고 참여하세요. 베팅이 클수록 보상도 커집니다.', badge: '진행 중' }),
-    Object.freeze({ eyebrow: '신규 오리지널', title: 'Crash 100\n베타 오픈', sub: '공정성 검증 기반의 대표 오리지널 게임, 최대 1,000,000x 배수.', badge: 'BETA' }),
-    Object.freeze({ eyebrow: '토너먼트', title: '72시간 안에\n$50K 경쟁', sub: '상위 100명이 상금을 나눕니다. 실시간 순위를 올려보세요.', badge: '2일 14시간' }),
-    Object.freeze({ eyebrow: '프라이빗 액세스', title: '프라이빗 테이블\n우선 리워드', sub: '빠른 정산과 투명한 계정 관리가 결합된 프리미엄 경험.', badge: '초대 전용' }),
-    Object.freeze({ eyebrow: '글로벌 축구', title: '세계가 경기하고\n당신이 배당을 정합니다', sub: '하나의 안전한 계정에서 주요 경기와 라이브 마켓을 확인하세요.', badge: '매치데이' }),
-  ]),
-  th: Object.freeze([
-    Object.freeze({ eyebrow: 'โปรโมชันรายสัปดาห์', title: '$250,000 คลังสมบัติ\nปลดล็อกวันเสาร์', sub: 'ร่วมสนุกกับสล็อตที่ร่วมรายการเพื่อรับสิทธิ์เข้าร่วม ยิ่งเดิมพันสูง ยิ่งได้รับส่วนแบ่งมาก', badge: 'กำลังดำเนินการ' }),
-    Object.freeze({ eyebrow: 'เกมต้นฉบับใหม่', title: 'Crash 100\nเปิดให้ทดลองเล่นแล้ว', sub: 'เกมต้นฉบับเรือธง ตรวจสอบความเป็นธรรมได้ ทวีคูณสูงสุดถึง 1,000,000x', badge: 'BETA' }),
-    Object.freeze({ eyebrow: 'ทัวร์นาเมนต์', title: '72 ชั่วโมง\nชิงเงินรางวัล $50K', sub: 'ผู้เล่น 100 อันดับแรกร่วมแบ่งเงินรางวัล อัปเดตกระดานผู้นำแบบเรียลไทม์', badge: 'เหลือ 2 วัน 14 ชม.' }),
-    Object.freeze({ eyebrow: 'สิทธิ์พิเศษเฉพาะบุคคล', title: 'โต๊ะส่วนตัว\nสิทธิพิเศษก่อนใคร', sub: 'ประสบการณ์เกมระดับพรีเมียม พร้อมการชำระเงินที่รวดเร็วและการควบคุมบัญชีที่โปร่งใส', badge: 'ระบบเชิญเท่านั้น' }),
-    Object.freeze({ eyebrow: 'ฟุตบอลทั่วโลก', title: 'โลกกำลังแข่งขัน\nคุณกำหนดอัตราต่อรอง', sub: 'ติดตามแมตช์เด่น ตลาดเดิมพันสด และช่วงเวลาแห่งแชมป์จากบัญชีที่ปลอดภัยเดียว', badge: 'วันแข่งขัน' }),
-  ]),
-});
+const HERO_COPY = Object.freeze(['zh', 'en', 'ko', 'th'].reduce((all, lang) => {
+  all[lang] = window.CMS_BANNERS.map((b) => ({
+    title: b.title[lang] + (b.amount ? '\n' + b.amount : ''),
+    sub: b.sub ? b.sub[lang] : '',
+    cta: b.cta[lang],
+  }));
+  return all;
+}, {}));
 
 const PROMO_RIBBON_COPY = Object.freeze({
   zh: Object.freeze(['最高派彩保證', '大型區塊鏈獎池', '超值回饋', '最大社群', '極速交易', '公平可驗證', '加密貨幣即時派彩', '24/7 線上支援']),

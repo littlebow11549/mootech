@@ -518,3 +518,10 @@
 /* 幸運轉盤活動頁（lucky-wheel.html）的 H5 內嵌 iframe；本資料夾不吃 Tailwind，所以另寫 */
 .lw-embed { padding: var(--space-4) 0; }
 .lw-embed-frame { display: block; width: 100%; max-width: 480px; margin: 0 auto; border: 0; }
+
+/* 首頁橫幅：兔比在右半邊，文字只占左半邊，手機不放說明文字 */
+@media (max-width: 720px) {
+  .cms-bn ~ .hero-content .hero-title { font-size: clamp(15px, 4.8vw, 20px); margin-bottom: 10px; }
+  .cms-bn ~ .hero-content .hero-sub { display: none; }
+  .cms-bn ~ .hero-content .hero-cta .btn.primary { padding: 7px 14px; font-size: 12.5px; }
+}
