@@ -918,7 +918,7 @@
     FKG: ['cms_v7_IMG1742_funky-games', 239, 96],
     WE: ['cms_v7_IMG1744_world-entertainment', 240, 85],
     BBIN: ['cms_v7_IMG1745_bbin', 95, 37],
-    AG: ['cms_v7_IMG1746_asia-gaming', 166, 96],
+    AG: ['cms_v7_IMG1755_playace', 240, 66],
     VR: ['cms_v7_IMG1747_venus-casino', 184, 96],
     GD: ['cms_v7_IMG1748_gold-deluxe', 111, 46],
     KM: ['cms_v7_IMG1749_kingmidas', 240, 34]
