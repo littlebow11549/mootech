@@ -344,7 +344,6 @@
     'home.jpLabel': { zh: '全站累積獎池', en: 'Site-wide jackpot', ko: '전체 누적 잭팟', th: 'แจ็กพอตสะสมทั้งเว็บ' },
     'home.jpSub': { zh: '每一筆電子遊戲投注都在累積，任何一轉都可能開出 Grand。', en: 'Every slot bet adds to the pool. Any spin could land the Grand.', ko: '모든 슬롯 베팅이 누적됩니다. 어느 스핀에서든 Grand가 터질 수 있습니다.', th: 'ทุกการเดิมพันสล็อตช่วยสะสมยอด หมุนครั้งไหนก็อาจได้ Grand' },
     'home.playNow': { zh: '立即遊戲', en: 'Play now', ko: '지금 플레이', th: 'เล่นเลย' },
-    'home.jpRules': { zh: '獎池規則', en: 'Jackpot rules', ko: '잭팟 규칙', th: 'กติกาแจ็กพอต' },
     'home.limited': { zh: '限時活動', en: 'Limited-time event', ko: '기간 한정 이벤트', th: 'กิจกรรมจำกัดเวลา' },
     'home.promoTitle': { zh: '聖誕星願：每天 3 次免費許願', en: 'Christmas Star: 3 free wishes every day', ko: '크리스마스 스타: 매일 무료 소원 3회', th: 'คริสต์มาส สตาร์: อธิษฐานฟรีวันละ 3 ครั้ง' },
     'home.promoBody': { zh: '集滿星光開出 EPIC 以上的隱藏獎品。', en: 'Collect starlight to unlock hidden prizes of EPIC and above.', ko: '별빛을 모아 EPIC 이상의 숨은 상품을 여세요.', th: 'สะสมแสงดาวเพื่อเปิดรางวัลลับระดับ EPIC ขึ้นไป' },

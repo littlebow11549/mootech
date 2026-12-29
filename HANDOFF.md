@@ -1,3 +1,10 @@
+## 2026-12-29｜v4 移除獎池規則連結；v3 AG 改名 PlayAce
+
+- 需求：「獎池規則連結先拿掉，v3 的 AG 也改成 PlayAce」。技能庫：小修，無新設計。②⑤，中央代辦。
+- v4 首頁獎池卡只剩「立即遊戲」；`.promo-card-link` 與 `home.jpRules` 一併移除，有規則內容時再加回。
+- v3 說明中心「Exclusion turnover list」兩筆廠商改為 PlayAce（site 與 site-mobile 共用 site.js）。v1.5 只剩 Nuxt 原始語系檔仍寫 AG，不影響網站。
+- 驗證（桌面 Chromium 模擬）：v4 首頁 320～1920 共 8 種寬度；v3 support.html site 1440／393、site-mobile 393／320 點開分頁確認；無橫向溢出、無程式錯誤。實體裝置未驗。
+
 ## 2026-12-29｜v4 首頁獎池卡：移除四級獎池，只留總獎池
 
 - 需求：「把這四行移除，只留總獎池」（GRAND／MAJOR／MINOR／MINI）。技能庫：小修，無新設計。②版面頁面，中央代辦。
