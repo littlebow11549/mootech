@@ -92,23 +92,28 @@
 }
 
 :root:not([data-skin]) {
-  /* Platinum, the default (no data-skin): neutral black surfaces, near-white accent with dark ink. */
-  --bg-0: #0A0B0E;
-  --bg-1: #111216;
-  --bg-2: #191B20;
-  --bg-3: #23262D;
-  --bg-4: #30343D;
-  --line: #282B33;
-  --line-hi: #434854;
-  --text-mid: #B0B4BE;
-  --text-dim: #8D929E;
-  --gold: #E8EBF2;
-  --gold-hi: #FFFFFF;
-  --gold-hover: #FFFFFF;
-  --gold-deep: #3A3F4B;
-  --gold-ink: #0E1014;
-  --tag-new: #566074;
-  --gold-glow: #2C3038;
+  /* Azure, the default (no data-skin): based on the default palette of v3, with the fills a step deeper so white labels stay readable. Accent text and icons use the lighter --gold-fg. */
+  --bg-0: #05080F;
+  --bg-1: #0A0F1A;
+  --bg-2: #0F1623;
+  --bg-3: #161F30;
+  --bg-4: #1F2B41;
+  --line: #1A2434;
+  --line-hi: #2C3C54;
+  --text: #EAF5FF;
+  --text-mid: #A8B3BE;
+  --text-dim: #8290A3;
+  --gold: #1F6BF2;
+  --gold-fg: #38BDF8;
+  --gold-fill: linear-gradient(180deg, #2A78FA, #1D62E8);
+  --gold-hi: #9ADDFB;
+  --gold-hover: linear-gradient(180deg, #236CEB, #1857D3);
+  --gold-deep: #143F8F;
+  --gold-ink: #FFFFFF;
+  --tag-new: #1F6BF2;
+  --gold-glow: #0B234F;
+  --live: #FF3B3B;
+  --info: #B49BFF;
 }
 
 :root[data-skin="rose"] {
@@ -135,53 +140,29 @@
   --warn: #FFC24B;
 }
 
-:root[data-skin="azure"] {
-  /* Azure: based on the default palette of v3, with the fills a step deeper so white labels stay readable. Accent text and icons use the lighter --gold-fg. */
-  --bg-0: #05080F;
-  --bg-1: #0A0F1A;
-  --bg-2: #0F1623;
-  --bg-3: #161F30;
-  --bg-4: #1F2B41;
-  --line: #1A2434;
-  --line-hi: #2C3C54;
-  --text: #EAF5FF;
-  --text-mid: #A8B3BE;
-  --text-dim: #8290A3;
-  --gold: #1F6BF2;
-  --gold-fg: #38BDF8;
-  --gold-fill: linear-gradient(180deg, #2A78FA, #1D62E8);
-  --gold-hi: #9ADDFB;
-  --gold-hover: linear-gradient(180deg, #236CEB, #1857D3);
-  --gold-deep: #143F8F;
-  --gold-ink: #FFFFFF;
-  --tag-new: #1F6BF2;
-  --gold-glow: #0B234F;
-  --live: #FF3B3B;
-  --info: #B49BFF;
-}
-
 :root[data-skin="teal"] {
-  /* Teal: wins move to yellow-green so they do not read as the accent. */
-  --bg-0: #050F10;
-  --bg-1: #0A181A;
-  --bg-2: #102326;
-  --bg-3: #183135;
-  --bg-4: #224146;
-  --line: #1B3539;
-  --line-hi: #2F565C;
-  --text-mid: #A6BEC0;
-  --text-dim: #7F9A9D;
-  --gold: #0C8274;
-  --gold-fg: #2EDDC4;
-  --gold-hi: #A8F5E9;
-  --gold-hover: #0A7165;
-  --gold-deep: #0D6B63;
+  /* Esports green. The id stays "teal" so saved choices keep working. Neon green cannot carry white text, so
+     fills are a deep green and the neon is kept for icons, lines and accent text; wins move to aqua to stay apart. */
+  --bg-0: #050B06;
+  --bg-1: #0A130C;
+  --bg-2: #111F14;
+  --bg-3: #19301E;
+  --bg-4: #244229;
+  --line: #1D3422;
+  --line-hi: #33593A;
+  --text-mid: #A6B8A9;
+  --text-dim: #7F9484;
+  --gold: #12852A;
+  --gold-fg: #4CF03A;
+  --gold-hi: #B4FFA8;
+  --gold-hover: #0C7A29;
+  --gold-deep: #0E5C20;
   --gold-ink: #FFFFFF;
-  --tag-new: #0C8274;
-  --gold-glow: #0D3C3A;
-  --win: #8BE04E;
-  --win-bg: #1D3010;
-  --win-line: #3B5E22;
+  --tag-new: #12852A;
+  --gold-glow: #0E3D16;
+  --win: #45D9D0;
+  --win-bg: #0D2E2E;
+  --win-line: #1F5C5A;
 }
 
 @media (max-width: 860px) {

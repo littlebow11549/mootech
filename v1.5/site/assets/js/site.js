@@ -1180,14 +1180,14 @@
       '</div>'
     );
   }
-  /* 滑入、點按與左右捲動時的果凍效果 */
-  function vendorJelly(row) {
-    if (window.CmsJelly) window.CmsJelly(row, { item: '[data-vendor-card]', parts: [{ sel: 'img', spin: 6, x: .1, y: .2 }, { sel: 'span', spin: 2, x: -.12, y: -.22 }] });
+  /* 像 macOS Dock 一樣放大並讓位；view 是捲動容器，room 是卡片上方可用的空間 */
+  function vendorDock(track, view, room) {
+    if (window.CmsDock) window.CmsDock(track, { item: '[data-vendor-card]', view: view, room: room });
   }
 
   window.WIN15 = {
     vendorCardHtml: vendorCardHtml,
-    vendorJelly: vendorJelly,
+    vendorDock: vendorDock,
     t: t,
     currentLocale: currentLocale,
     setLocale: setLocale,
