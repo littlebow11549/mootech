@@ -2,26 +2,9 @@
    換膚只覆寫 :root[data-skin=...]，頁面不得寫任意色碼。
    深度靠 bg-0 → bg-4 逐階變亮，不靠陰影。 */
 :root {
-  --bg-0: #0A0E16;
-  --bg-1: #0F1520;
-  --bg-2: #151D2B;
-  --bg-3: #1C2638;
-  --bg-4: #253149;
-  --line: #222D42;
-  --line-hi: #33415D;
-
   --text: #EEF2F8;
-  --text-mid: #A3AEC2;
-  /* 設計稿 #6F7B92 在 bg-1 上只有 4.3:1，調亮到 bg-1 5.7:1、bg-3 4.7:1。 */
-  --text-dim: #8590A8;
-
-  /* Coral default skin. The saved id is still "amber", and --gold is simply the accent role. */
-  --gold: #FF7F50;
-  --gold-hi: #FFB599;
-  --gold-hover: #FF966E;
-  --gold-deep: #8C3416;
-  --gold-ink: #1C0903;
-  --gold-glow: #3B1D17;
+  /* Surfaces, secondary text and the accent (--gold-*) belong to the skins below. --gold-fg is the accent used as text or icon colour. */
+  --gold-fg: var(--gold);
 
   --win: #2FD08B;
   --win-bg: #0F2E22;
@@ -32,7 +15,7 @@
   --live: #FF4D5E;
   --on-live: #1A0507;
   --info: #5AA9FF;
-  --warn: #FFC24B;
+  --warn: #FF9F43;
   --danger: var(--loss);
   --shade: #000000;
 
@@ -84,6 +67,31 @@
   --tabbar-h: 64px;
 }
 
+:root:not([data-skin]) {
+  /* Cobalt, the default (saved id: "amber"): charcoal surfaces, one saturated blue for actions. The blue is too dark for text on charcoal, so text and icons take --gold-fg. */
+  --bg-0: #0F1115;
+  --bg-1: #14171E;
+  --bg-2: #1A1D26;
+  --bg-3: #252831;
+  --bg-4: #323643;
+  --line: #262A35;
+  --line-hi: #3D4353;
+  --text: #FFFFFF;
+  --text-mid: #B1BAD3;
+  --text-dim: #8A93AB;
+  --gold: #1475E1;
+  --gold-fg: #3996FF;
+  --gold-hi: #A9D0FF;
+  --gold-hover: #1268C8;
+  --gold-deep: #0D478C;
+  --gold-ink: #FFFFFF;
+  --gold-glow: #14305A;
+  --win: #00EA69;
+  --loss: #FF5A5A;
+  --live: #FF4545;
+  --info: #B49BFF;
+}
+
 :root[data-skin="amethyst"] {
   /* 紫晶：連表面一起換成紫黑系，主色為飽和紫配白字（--gold-ink 為白）；--gold-hi 只當淺色強調字，按鈕 hover 用 --gold-hover。 */
   --bg-0: #0D0A16;
@@ -95,7 +103,6 @@
   --line-hi: #3F3566;
   --text-mid: #B4ACCB;
   --text-dim: #8F87AB;
-  --warn: #FF9F43;
   --gold: #8657F2;
   --gold-hi: #C4B5FD;
   --gold-hover: #7444E8;
@@ -115,7 +122,6 @@
   --line-hi: #2C4474;
   --text-mid: #A9B9D8;
   --text-dim: #8394B8;
-  --warn: #FF9F43;
   --gold: #4CC3FF;
   --gold-hi: #B3E6FF;
   --gold-hover: #7AD3FF;
@@ -123,6 +129,88 @@
   --gold-ink: #04121F;
   --gold-glow: #0B2A48;
   --info: #B49BFF;
+}
+
+:root[data-skin="platinum"] {
+  /* Platinum: neutral black surfaces, near-white accent with dark ink. */
+  --bg-0: #0A0B0E;
+  --bg-1: #111216;
+  --bg-2: #191B20;
+  --bg-3: #23262D;
+  --bg-4: #30343D;
+  --line: #282B33;
+  --line-hi: #434854;
+  --text-mid: #B0B4BE;
+  --text-dim: #8D929E;
+  --gold: #E8EBF2;
+  --gold-hi: #FFFFFF;
+  --gold-hover: #FFFFFF;
+  --gold-deep: #3A3F4B;
+  --gold-ink: #0E1014;
+  --gold-glow: #2C3038;
+}
+
+:root[data-skin="rose"] {
+  /* Rose: wine-black surfaces. Losses move to orange so they do not read as the accent. */
+  --bg-0: #10080D;
+  --bg-1: #190E15;
+  --bg-2: #22141D;
+  --bg-3: #2F1C28;
+  --bg-4: #3E2535;
+  --line: #33202C;
+  --line-hi: #553549;
+  --text-mid: #C6AFBB;
+  --text-dim: #A08896;
+  --gold: #FF5C8F;
+  --gold-hi: #FFB3CB;
+  --gold-hover: #FF7BA5;
+  --gold-deep: #8A1F4C;
+  --gold-ink: #22040F;
+  --gold-glow: #441529;
+  --loss: #FF9A5C;
+  --loss-bg: #3A2012;
+  --warn: #FFC24B;
+}
+
+:root[data-skin="teal"] {
+  /* Teal: wins move to yellow-green so they do not read as the accent. */
+  --bg-0: #050F10;
+  --bg-1: #0A181A;
+  --bg-2: #102326;
+  --bg-3: #183135;
+  --bg-4: #224146;
+  --line: #1B3539;
+  --line-hi: #2F565C;
+  --text-mid: #A6BEC0;
+  --text-dim: #7F9A9D;
+  --gold: #2EDDC4;
+  --gold-hi: #A8F5E9;
+  --gold-hover: #5FE8D4;
+  --gold-deep: #0D6B63;
+  --gold-ink: #02201C;
+  --gold-glow: #0D3C3A;
+  --win: #8BE04E;
+  --win-bg: #1D3010;
+  --win-line: #3B5E22;
+}
+
+:root[data-skin="lime"] {
+  /* Lime: green-black surfaces, bright lime accent with dark ink. */
+  --bg-0: #090B0A;
+  --bg-1: #101412;
+  --bg-2: #181D1A;
+  --bg-3: #222925;
+  --bg-4: #2F3833;
+  --line: #262D29;
+  --line-hi: #414B45;
+  --text-mid: #AEB8B1;
+  --text-dim: #8B968F;
+  --gold: #A8F04B;
+  --gold-hi: #D7FBA6;
+  --gold-hover: #BDF76F;
+  --gold-deep: #3C6A12;
+  --gold-ink: #0F1A03;
+  --gold-glow: #25381A;
 }
 
 @media (max-width: 860px) {
