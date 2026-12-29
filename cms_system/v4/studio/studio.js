@@ -29,7 +29,7 @@
   var SKIN_DEFAULT = 'platinum';
   /* 順序＝首頁 index.html 的 [data-section] 預設順序 */
   var SECTIONS = [
-    ['hero', '主視覺與累積獎池'],
+    ['hero', '主視覺橫幅'],
     ['categories', '遊戲分類'],
     ['hot-games', '熱門遊戲'],
     ['vendors', '合作廠商'],

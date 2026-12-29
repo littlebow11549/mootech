@@ -6,7 +6,7 @@
   <title data-i18n-title>CMS_Frontend_v4</title>
   <meta name="theme-color" content="#0A0E16" />
   <script>try{var k=localStorage.getItem('v7.skin')||'';if(/^(sapphire|amethyst|rose|teal)$/.test(k))document.documentElement.setAttribute('data-skin',k);if(localStorage.getItem('v7.sb')==='mini')document.documentElement.setAttribute('data-sb','mini');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
-  <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-shared" />
+  <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-live" />
 </head>
 <body>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-gold-ink" data-i18n="ui.skip">跳到主要內容</a>
@@ -15,31 +15,9 @@
     <div class="flex min-w-0 flex-col">
       <header id="v7-header" class="sticky top-0 z-20 h-(--header-h) border-b border-line bg-bg-0/90 backdrop-blur-md"></header>
       <main id="main" tabindex="-1" class="mx-auto w-full max-w-400 flex-1 px-3 pb-24 pt-4 dt:px-6 dt:pb-10 dt:pt-6 grid grid-cols-[minmax(0,1fr)] content-start gap-(--gap-chapter) wide:grid-cols-12" data-grid12>
-        <section data-section="hero" aria-labelledby="jp-title">
+        <section data-section="hero">
           <h1 class="sr-only" data-i18n="brand.name">Bet100</h1>
-          <div class="promo-row">
-            <article class="promo-card" data-tone="1"><img class="promo-card-art" src="assets/images/tubi/cms_v7_IMG1453_jackpot-v2.webp" alt="" width="1280" height="800" fetchpriority="high" />
-              <p id="jp-title" class="eyebrow"><i class="pulse" aria-hidden="true"></i><span data-i18n="home.jpLabel">全站累積獎池</span></p>
-              <p class="promo-card-t jp-amt num text-gold-hi"><small class="mr-1 text-gold">₩</small><span data-jp>3,284,917,402</span></p>
-              <div class="promo-card-cta"><a class="btn btn-dark btn-sm" href="hot-games.html" data-i18n="home.playNow">立即遊戲</a></div>
-            </article>
-            <article class="promo-card" data-tone="3"><img class="promo-card-art promo-card-art-left" src="assets/images/tubi/cms_v7_IMG1714_christmas-wish-full.webp" alt="" width="1280" height="832" decoding="async" />
-              <p class="eyebrow" data-i18n="home.limited">限時活動</p>
-              <h2 class="promo-card-t" data-i18n="home.promoTitle">聖誕星願：每天 3 次免費許願</h2>
-              <p class="promo-card-s" data-i18n="home.promoBody">集滿星光開出 EPIC 以上的隱藏獎品。</p>
-              <div class="promo-card-cta"><a class="btn btn-dark btn-sm" href="christmas-star.html" data-i18n="home.join">參加活動</a><span class="num text-xs font-extrabold text-text-mid"><span data-countdown></span> <b class="text-text" data-countdown-clock></b></span></div>
-            </article>
-            <article class="promo-card" data-tone="2"><img class="promo-card-art" src="assets/images/tubi/cms_v7_IMG1715_desert-genie-gift-full.webp" alt="" width="1280" height="832" loading="lazy" decoding="async" />
-              <h2 class="promo-card-t" data-i18n="home.bnPromoT">每週加碼優惠</h2>
-              <p class="promo-card-s" data-i18n="home.bnPromoS">儲值紅利、返水與免費旋轉</p>
-              <div class="promo-card-cta"><a class="btn btn-dark btn-sm" href="promotion.html" data-i18n="sidebar.viewBonuses">查看獎勵</a></div>
-            </article>
-            <article class="promo-card" data-tone="4"><img class="promo-card-art" src="assets/images/tubi/cms_v7_IMG1716_cosmic-card-pack-full.webp" alt="" width="1280" height="832" loading="lazy" decoding="async" />
-              <h2 class="promo-card-t" data-i18n="home.bnMallT">點數商城：加購抽獎</h2>
-              <p class="promo-card-s" data-i18n="mall.sub">用點數換抽獎次數，加購越多送越多</p>
-              <div class="promo-card-cta"><a class="btn btn-dark btn-sm" href="mall.html" data-i18n="mall.enter">進入商城</a></div>
-            </article>
-          </div>
+          <a class="block aspect-[1958/466] overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white" href="promotion.html" data-live-banner="home"><img class="block size-full object-cover" src="../../v1.5/site/assets/images/banner/cms_system_IMG1942_home-first-deposit.webp" alt="신규 첫입금" width="1958" height="466" fetchpriority="high" decoding="async" /></a>
         </section>
         <section data-section="categories" aria-labelledby="cats-title" class="relative">
           <h2 id="cats-title" class="sr-only" data-i18n="home.cats">遊戲分類</h2>
