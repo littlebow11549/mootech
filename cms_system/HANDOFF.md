@@ -1,3 +1,11 @@
+## 2026-12-29｜v4：AG 廠商 logo 換成 PlayAce
+
+- 需求：「AG 換成 PlayAce 的新 logo」。技能庫：小修，沿用 `.vd-logo`，無新設計、不生圖。④美術，中央代辦。
+- Asia Gaming 已改名 PlayAce。官網 playace.com 在本環境連不上，標誌取自 plusroulette.com 的改名報導圖，並與 lcb.org 的小圖核對為同一標誌；依 lcb.org 的橫式排列，黑字反白供深色底使用。取得官方檔後可直接替換。
+- 交付 IMG1755、原檔 IMG1756；舊 AG 標誌 IMG1746、IMG1752 已移除。卡片上的代號仍為 AG。
+- 注意：v1.5 圖庫的 `PlayAce.png`、`PlayAceSlot.png` 內容其實是 Choice Gaming，未使用也未修改。
+- 驗證（桌面 Chromium 模擬）：1440 中文鈷藍、393 韓文白金黑、320 泰文玫瑰紅，32/32 logo 載入、無橫向溢出、console 0；素材檢查 PASS。實體裝置未驗。
+
 ## 2026-12-29｜v4：補齊最後 6 家廠商 logo
 
 - 需求：「你自己上網找啊」（WE、BBIN、AG、VR、GD、KM）；「藍寶保留」。技能庫：小修，沿用 `.vd-logo`，無新設計、不生圖。④美術，中央代辦。
