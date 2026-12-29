@@ -14294,9 +14294,9 @@
       "id": "IMG001",
       "category": "images",
       "path": "assets/images/shark_attack_IMG001_crest.webp",
-      "purpose": "繁中鯊魚盾徽字標",
-      "bytes": 154212,
-      "sha256": "d6af867c44f29700bf0d87d919780bb419870d223ea836af33f71f5aa23779e5",
+      "purpose": "巨鯊狂襲與 Shark Rush 雙語浪花字標、圓胖笑鯊",
+      "bytes": 179974,
+      "sha256": "8ada6bf228a325a5f7a6326b411aa8ed6f8c773875af94d120f76d277c589a2f",
       "width": 960,
       "height": 480,
       "frames": 1,
@@ -14310,10 +14310,10 @@
       "id": "IMG002",
       "category": "images",
       "path": "assets/images/shark_attack_IMG002_pursuit.webp",
-      "purpose": "海面追逐、標題與開場畫面",
-      "bytes": 424852,
-      "sha256": "ad50179ab727756435f5ce3137b79f3a6a639709e85d23f850df29c8d4dcc9c8",
-      "width": 1860,
+      "purpose": "海面破浪追逐、開場與桌機橫幅",
+      "bytes": 302816,
+      "sha256": "ddbd153128e41e9ad6e5a3801df14ebd2ea0a2d27923e1346d3e7b3a4c428245",
+      "width": 1859,
       "height": 846,
       "frames": 1,
       "transparency": "不透明",
@@ -14326,11 +14326,11 @@
       "id": "IMG003",
       "category": "images",
       "path": "assets/images/shark_attack_IMG003_ambush.webp",
-      "purpose": "深淵巨口水下鏡位",
-      "bytes": 404822,
-      "sha256": "5e397495b3118357061afdc9bc373a78bd41f4e85cb153cacda7620e7306a3da",
-      "width": 1859,
-      "height": 846,
+      "purpose": "深淵巨口水下近景",
+      "bytes": 440174,
+      "sha256": "a1c2e8358de1a4970ab1aaacf9be69a8f81282ebf981fac10609817c59b43220",
+      "width": 1254,
+      "height": 1254,
       "frames": 1,
       "transparency": "不透明",
       "slots": [
@@ -14342,15 +14342,31 @@
       "id": "IMG004",
       "category": "images",
       "path": "assets/images/shark_attack_IMG004_storyboard.webp",
-      "purpose": "船尾、俯視、逃生、爆炸四鏡分鏡",
-      "bytes": 610686,
-      "sha256": "8e242c3149a6c32786ed1cc3903aca1422bf37825c82156de24aa250e7298da2",
+      "purpose": "出航、俯視、躍出與爆炸分鏡",
+      "bytes": 480234,
+      "sha256": "f870dd2c965bdd88561ed945f6290d552d3c646dc059ba33b0c51774db8dc230",
       "width": 1254,
       "height": 1254,
       "frames": 1,
       "transparency": "不透明",
       "slots": [
         "images.stills"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG005",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG005_rescue.webp",
+      "purpose": "遊艇救援與橘色快艇",
+      "bytes": 437922,
+      "sha256": "03b9b1d8acd8266e2dc7460695cc1c798cea04d6b735cb5e77cd81e83a79ca60",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "images.rescue"
       ]
     }
   ],
@@ -15269,28 +15285,35 @@
       "event": "20261229_shark_attack",
       "category": "images",
       "path": "source/images/shark_attack_SRC001_crest.png",
-      "purpose": "繁中鯊魚盾徽字標 PNG 原稿",
+      "purpose": "巨鯊狂襲與 Shark Rush 雙語浪花字標、圓胖笑鯊 PNG 原稿",
       "files": 1
     },
     {
       "event": "20261229_shark_attack",
       "category": "images",
       "path": "source/images/shark_attack_SRC002_pursuit.png",
-      "purpose": "海面追逐、標題與開場畫面 PNG 原稿",
+      "purpose": "海面破浪追逐、開場與桌機橫幅 PNG 原稿",
       "files": 1
     },
     {
       "event": "20261229_shark_attack",
       "category": "images",
       "path": "source/images/shark_attack_SRC003_ambush.png",
-      "purpose": "深淵巨口水下鏡位 PNG 原稿",
+      "purpose": "深淵巨口水下近景 PNG 原稿",
       "files": 1
     },
     {
       "event": "20261229_shark_attack",
       "category": "images",
       "path": "source/images/shark_attack_SRC004_storyboard.png",
-      "purpose": "船尾、俯視、逃生、爆炸四鏡分鏡 PNG 原稿",
+      "purpose": "出航、俯視、躍出與爆炸分鏡 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC005_rescue.png",
+      "purpose": "遊艇救援與橘色快艇 PNG 原稿",
       "files": 1
     }
   ],

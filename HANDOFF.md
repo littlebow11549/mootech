@@ -1,3 +1,9 @@
+## 2026-12-29｜巨鯊狂襲 · 笑鯊版
+
+- 分支 `event/20261229_shark_attack`，基準 `916c58b`。[互動稿](event/20261229_shark_attack/index.html) · [素材規格](event/20261229_shark_attack/docs/GPT_ASSET_BRIEF.md)。
+- 使用者確認新版字標。21 幕採藍色玻璃按鈕、白字倍率、立體胖鯊，B06 新增專屬救援遊艇。舊盾徽與舊標語停用。
+- Chromium 三種寬度、離線版三分支、862 項活動素材及 135 組原稿、1760 項根素材與建置通過。靜態分鏡待審，尚未實作即時 3D 或接入正式服務。
+
 ## 2026-12-29｜巨鯊狂襲介面流程稿
 
 - 分支 `event/20261229_shark_attack`，基準 `7615cf9`。[21 幕互動流程](event/20261229_shark_attack/index.html) · [設計調用與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。

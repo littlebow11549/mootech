@@ -2,7 +2,8 @@
 
 正式交付規格見 [素材清單](../../docs/ASSETS.md)。本目錄放可編輯來源、母帶、授權與關聯序列幀；網頁不可直接引用原稿。
 
-- `shark_attack_SRC001_crest.png`：繁中鯊魚盾徽字標 PNG 原稿。
-- `shark_attack_SRC002_pursuit.png`：海面追逐、標題與開場畫面 PNG 原稿。
-- `shark_attack_SRC003_ambush.png`：深淵巨口水下鏡位 PNG 原稿。
-- `shark_attack_SRC004_storyboard.png`：船尾、俯視、逃生、爆炸四鏡分鏡 PNG 原稿。
+- `shark_attack_SRC001_crest.png`：巨鯊狂襲與 Shark Rush 雙語浪花字標、圓胖笑鯊 PNG 原稿。
+- `shark_attack_SRC002_pursuit.png`：海面破浪追逐、開場與桌機橫幅 PNG 原稿。
+- `shark_attack_SRC003_ambush.png`：深淵巨口水下近景 PNG 原稿。
+- `shark_attack_SRC004_storyboard.png`：出航、俯視、躍出與爆炸分鏡 PNG 原稿。
+- `shark_attack_SRC005_rescue.png`：遊艇救援與橘色快艇 PNG 原稿。
