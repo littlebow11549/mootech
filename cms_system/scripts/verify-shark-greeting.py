@@ -42,7 +42,7 @@ def check(browser, case):
         page.route('**/*VID001*', lambda route: route.abort())
     if case == 'blocked':
         page.add_init_script("HTMLVideoElement.prototype.play = () => Promise.reject(new DOMException('Blocked','NotAllowedError'))")
-    page.goto(URL, wait_until='domcontentloaded')
+    page.goto(URL + ('&' if '?' in URL else '?') + 'standalone=1', wait_until='domcontentloaded')
     page.locator('.greeting img').evaluate('img => img.decode()')
     assert page.locator('.greeting img').evaluate('img=>img.naturalWidth===1440&&img.naturalHeight===900')
     still = colors(page.locator('.greeting img'))

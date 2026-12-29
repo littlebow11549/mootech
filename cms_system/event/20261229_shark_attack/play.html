@@ -9,6 +9,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <title>巨鯊狂襲 · Shark Rush</title>
+<script>
+  // Old CMS shortcuts opened the player directly. Only wrap top-level public visits.
+  if (window === window.top && location.protocol !== 'file:') {
+    const params = new URLSearchParams(location.search);
+    if (params.get('review') !== '1' && params.get('standalone') !== '1') {
+      location.replace('../../v4/site/shark-rush.html' + location.search + location.hash);
+    }
+  }
+</script>
 <link rel="icon" href="data:,">
 <link rel="preload" as="image" fetchpriority="high" href="assets/images/shark_attack_IMG012_greeting.webp?v=sr14">
 <link rel="stylesheet" href="assets/css/flow.css">

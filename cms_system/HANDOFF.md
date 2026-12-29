@@ -1,3 +1,11 @@
+## UI-15.1　巨鯊狂襲｜CMS 總覽的「試玩」入口
+
+基準 dd79877，UI-15 追加。中央交②版面與③互動由 Codex 修正 CMS 總覽與舊連結，⑥品質用手機視窗從總覽實點重驗。查共用 event-workflow、mobile-viewport 及 evidence-method。依使用者提供的 Meow Fu Master 截圖，沿用 v4 的返回列，無新增美術。
+
+[總覽](index.html) v4「試玩 →」與 [舊目錄](event/20261229_shark_attack/index.html) 改走 [v4 巨鯊狂襲](v4/site/shark-rush.html)，舊 play.html 在最上層開啟時也導向此頁。iframe、review=1、standalone=1 仍可獨立使用。總覽圖示依 v4 語系從活動資產目錄載入。修正前點總覽會直接載入 play.html?lang=en，漏掉整列頁首。
+
+[Chromium 行動觸控驗收](scripts/verify-shark-hub.py) 在 430 × 932 對照喵來神掌按鈕位置與大小，從總覽進入四語版、核對字標、實點返回，再檢查三條舊路徑。實體手機未驗。發布後以同一流程核對公開站及私有備份。
+
 ## UI-15　巨鯊狂襲｜v4 回到全部活動
 
 基準 d7831a8，中央指派②版面頁面與③語系互動由 Codex 代辦，⑥品質由中央另行重驗。限 v4 活動導覽、Studio 頁面清單、驗收腳本與交接。依 event-workflow、ui-craft 的 mobile-viewport N16、evidence-method 沿用活動頁返回設計，無新增美術。
