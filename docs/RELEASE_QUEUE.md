@@ -261,3 +261,5 @@ Chromium 音訊驗證含 22 個短音、循環背景曲、靜音與恢復。Thre
 「你先把所有介面都完成」「驗證機制先移除」 · event/20261229_shark_attack 分支 play.html，20 幕互動試玩及流程圖已走查。玩法待討論，僅限本機模擬，未部署。
 
 「這裡做成水下」 · event/20261229_shark_attack/play.html 直式水下倍率區與流程圖。工作分支供試玩，未部署。
+
+「該建立在cms的圖先做好」「我要在cms_system裡可以點開來」 · UI-04 CMS 首頁和 V4 活動圖卡新增巨鯊狂襲試玩，使用 event/20261229_shark_attack/play.html。隨 main 發布，僅模擬積分。

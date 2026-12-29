@@ -1,3 +1,9 @@
+## 巨鯊狂襲 ｜ UI-04 CMS 可點擊試玩入口
+
+依「我要在cms_system裡可以點開來」，CMS 首頁 V4 區塊、V4 首頁活動列、活動總覽第一張與活動導覽接到 [巨鯊狂襲試玩](event/20261229_shark_attack/play.html)。IMG007 沿用 SRC001、SRC002。活動根目錄自動進入試玩，原稿移至 [flow.html](event/20261229_shark_attack/flow.html)。試玩以繁中提供，獨立模擬積分，不收費、不動 CMS 帳戶。
+
+Chromium 模擬 320、390、1440 寬，從首頁及 V4 活動卡實際點入並確認開始按鈕。390 首頁、1440 活動總覽以實際計時出航並兌現，檢查活動清單共 9 項、圖卡載入、活動根路徑和流程圖 20 幕。npm run build、兩份素材檢查通過。未測實體裝置。 以 Deploy GitHub Pages 與實際網站重測記錄為準。3D 模型及正式服務不在本期。
+
 ## 巨鯊狂襲 ｜ UI-03 水下倍率區
 
 依「這裡做成水下」「你直接做在cms_system的event裡」「我從那邊試玩」，在 [活動試玩頁](event/20261229_shark_attack/play.html) 與直式流程圖加入 IMG006。桌機橫式、操作列與遊戲規則維持原樣。補登本活動兩張建模交接預覽，未更動其圖檔。
@@ -24,13 +30,13 @@
 
 - 使用者確認「訂版吧」。本機標籤 `shark-rush-ui-v1.0` 對應 [定稿紀錄](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。已核對 20 張手機稿、1 張桌機稿、字標及離線版與交付檔一致。畫面維持 `6c79ba3`。
 
-- 分支 `event/20261229_shark_attack`，基準 `916c58b`。[互動稿](event/20261229_shark_attack/index.html) · [素材規格](event/20261229_shark_attack/docs/GPT_ASSET_BRIEF.md)。
+- 分支 `event/20261229_shark_attack`，基準 `916c58b`。[互動稿](event/20261229_shark_attack/flow.html) · [素材規格](event/20261229_shark_attack/docs/GPT_ASSET_BRIEF.md)。
 - 使用者確認新版字標。21 幕採藍色玻璃按鈕、白字倍率、立體胖鯊，B06 新增專屬救援遊艇。舊盾徽與舊標語停用。
 - Chromium 三種寬度、離線版三分支、862 項活動素材及 135 組原稿、1760 項根素材與建置通過。靜態分鏡已定稿，尚未實作即時 3D 或接入正式服務。
 
 ## 2026-12-29｜巨鯊狂襲介面流程稿
 
-- 分支 `event/20261229_shark_attack`，基準 `7615cf9`。[21 幕互動流程](event/20261229_shark_attack/index.html) · [設計調用與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。
+- 分支 `event/20261229_shark_attack`，基準 `7615cf9`。[21 幕互動流程](event/20261229_shark_attack/flow.html) · [設計調用與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。
 - 依提供的 Figma 截圖重畫。繁中盾徽下緣採浪刃與三道抓痕，B00 標語「衝出巨口，甩開狂鯊！」。未改原 Figma。B06、B09、B21-F、提前兌現為提案。
 - 獨立走查三種寬度，各開啟 21 幕和 19 次連續跳轉。活動素材 861、原稿 134 組，根素材 1760，npm run build 均通過。未測實機及 Safari。
 - 只有流程設計，尚待審閱。未接正式選單、服務或部署。下一期依確認規則製作即時 3D 追逐，非本期靜態分鏡。

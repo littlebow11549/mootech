@@ -16,6 +16,7 @@
 | IMG004 | [shark_attack_IMG004_storyboard.webp](../assets/images/shark_attack_IMG004_storyboard.webp) | 出航、俯視、躍出與爆炸分鏡 | 1254×1254 | 不透明 · webp | `images.stills` |
 | IMG005 | [shark_attack_IMG005_rescue.webp](../assets/images/shark_attack_IMG005_rescue.webp) | 遊艇救援與橘色快艇 | 1254×1254 | 不透明 · webp | `images.rescue` |
 | IMG006 | [shark_attack_IMG006_underwater.webp](../assets/images/shark_attack_IMG006_underwater.webp) | 直式倍率與進度條下方的水下光束、氣泡與礁石 | 1931×814 | 不透明 · webp | `images.underwater` |
+| IMG007 | [shark_attack_IMG007_cover.webp](../assets/images/share/shark_attack_IMG007_cover.webp) | CMS 首頁捷徑、V4 活動圖卡與分享封面 | 1200×630 | 不透明 · webp | 共用 CSS／社群 metadata 引用 |
 
 ### 背景音樂 — `assets/music/`
 
@@ -64,6 +65,7 @@
 | 圖片 | [source/images/shark_attack_SRC004_storyboard.png](../source/images/shark_attack_SRC004_storyboard.png) | 出航、俯視、躍出與爆炸分鏡 PNG 原稿 | 1 |
 | 圖片 | [source/images/shark_attack_SRC005_rescue.png](../source/images/shark_attack_SRC005_rescue.png) | 遊艇救援與橘色快艇 PNG 原稿 | 1 |
 | 圖片 | [source/images/shark_attack_SRC006_underwater.png](../source/images/shark_attack_SRC006_underwater.png) | 直式倍率與進度條下方的水下光束、氣泡與礁石 PNG 原稿 | 1 |
+| 圖片 | [source/images/shark_attack_SRC007_cover.html](../source/images/shark_attack_SRC007_cover.html) | CMS 首頁捷徑、V4 活動圖卡與分享封面 版面原稿，使用 SRC001、SRC002 | 1 |
 
 ## 製作／替換驗收
 

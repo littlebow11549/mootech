@@ -8,3 +8,4 @@
 - `IMG004` — `shark_attack_IMG004_storyboard.webp`：出航、俯視、躍出與爆炸分鏡；1254×1254。
 - `IMG005` — `shark_attack_IMG005_rescue.webp`：遊艇救援與橘色快艇；1254×1254。
 - `IMG006` — `shark_attack_IMG006_underwater.webp`：直式倍率與進度條下方的水下光束、氣泡與礁石；1931×814。
+- `IMG007` — `shark_attack_IMG007_cover.webp`：CMS 首頁捷徑、V4 活動圖卡與分享封面；1200×630。

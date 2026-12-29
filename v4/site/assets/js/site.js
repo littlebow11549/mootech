@@ -36,6 +36,7 @@
   var HOME_HOT = window.CMS_GAMES.hot;
 
   var EVENTS = [
+    { href: '../../event/20261229_shark_attack/play.html', ico: 'shark', key: 'nav.SharkRush', img: '20261229_shark_attack/assets/images/share/shark_attack_IMG007_cover.webp', preview: true, badge: 'new' },
     { href: 'meow-palm.html', ico: 'cat', key: 'nav.MeowPalm', img: '20261223_meow_palm/assets/images/share/meow_palm_IMG068_cover.webp', preview: true, badge: 'new' },
     { href: 'porter.html', ico: 'paw', key: 'nav.Porter', img: '20261222_porters_surprise/assets/images/share/porters_surprise_IMG032_porter-garden.webp', preview: true, badge: 'new' },
     { href: 'christmas-star.html', ico: 'star', key: 'nav.ChristmasStar', img: '20261204_christmas_star/assets/images/share/christmas_star_IMG025_share-preview.jpg', badge: 'new', left: ['ev.leftTimes', 3], end: ['ev.endsOn', '12/31'] },
@@ -48,6 +49,7 @@
 
   /* ── 圖示（24 格線稿，currentColor） ── */
   var ICON = {
+    shark: '<path d="M4 16C11 13 8 7 18 3c-2 4-2 9 1 13M2 17q2.5-2 5 0t5 0 5 0 5 0M2 21q2.5-2 5 0t5 0 5 0 5 0"/>',
     cat: '<path d="M4.2 11V4.2l4.3 2.5a9.6 9.6 0 0 1 7 0l4.3-2.5V11a7.8 8.3 0 1 1-15.6 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 11.4v.9M15 11.4v.9M9.8 15.2c.8.9 1.6.9 2.2 0 .6.9 1.4.9 2.2 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
     paw: '<path fill="currentColor" stroke="none" d="M6.2 13.9C8 12 9 9.8 12 9.8s4 2.2 5.8 4.1c3.7 3.8 1.9 8.1-1.9 7.5-1.4-.2-2.4-.9-3.9-.9s-2.5.7-3.9.9c-3.8.6-5.6-3.7-1.9-7.5Z"/><ellipse fill="currentColor" stroke="none" cx="3.3" cy="9" rx="2.15" ry="3" transform="rotate(-23 3.3 9)"/><ellipse fill="currentColor" stroke="none" cx="9" cy="5" rx="2.15" ry="3" transform="rotate(-9 9 5)"/><ellipse fill="currentColor" stroke="none" cx="15" cy="5" rx="2.15" ry="3" transform="rotate(9 15 5)"/><ellipse fill="currentColor" stroke="none" cx="20.7" cy="9" rx="2.15" ry="3" transform="rotate(23 20.7 9)"/>',
     home: '<path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -1088,7 +1090,7 @@
         ['hot-games.html', '1212_icon-hot-192', 'cat.hot', 'unit.games', '1,280'], ['slot.html', '1214_icon-slots-192', 'cat.slot', 'unit.games', '860'],
         ['live.html', '1216_icon-live-192', 'cat.live', 'unit.tables', '142'], ['sport.html', '1218_icon-sports-192', 'cat.sport', 'unit.liveMatches', '32'],
         ['fish.html', '1220_icon-fishing-192', 'cat.fish', 'unit.games', '24'], ['mini-games.html', '1222_icon-mini-192', 'cat.mini', 'unit.games', '36'],
-        ['promotion.html', '1224_icon-promo-192', 'cat.promo', 'unit.offers', '8'], ['events.html', '1226_icon-event-192', 'cat.event', 'unit.events', '7']
+        ['promotion.html', '1224_icon-promo-192', 'cat.promo', 'unit.offers', '8'], ['events.html', '1226_icon-event-192', 'cat.event', 'unit.events', String(EVENTS.length)]
       ];
       cats.innerHTML = '<div class="chip-grid">' + C.map(function (c) {
         return '<a class="pill chip" href="' + c[0] + '"><img src="' + ic((Number(c[1].slice(0, 4)) - 1) + c[1].slice(4).replace('-192', '-96')) + '" alt="" width="28" height="28" class="size-7" />' +
@@ -1098,6 +1100,11 @@
     }
     var ev = $('[data-events]');
     if (ev) {
+      var total = $('[data-i18n="home.allEvents"]');
+      if (total) {
+        total.dataset.i18nN = EVENTS.length;
+        total.textContent = t('home.allEvents', { n: EVENTS.length });
+      }
       ev.innerHTML = EVENTS.map(eventCard).join('');
     }
     if (!again) { homeExtras(); initPopup(); }

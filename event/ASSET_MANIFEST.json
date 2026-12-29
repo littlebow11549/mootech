@@ -14384,6 +14384,20 @@
       "slots": [
         "images.underwater"
       ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG007",
+      "category": "images",
+      "path": "assets/images/share/shark_attack_IMG007_cover.webp",
+      "purpose": "CMS 首頁捷徑、V4 活動圖卡與分享封面",
+      "bytes": 223582,
+      "sha256": "3ab2c20cc8b4f9bdb8754c6c50638877d888e30f1545a48d49bc34df36d8cbbd",
+      "width": 1200,
+      "height": 630,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": []
     }
   ],
   "sources": [
@@ -15337,6 +15351,13 @@
       "category": "images",
       "path": "source/images/shark_attack_SRC006_underwater.png",
       "purpose": "直式倍率與進度條下方的水下光束、氣泡與礁石 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC007_cover.html",
+      "purpose": "CMS 首頁捷徑、V4 活動圖卡與分享封面 版面原稿，使用 SRC001、SRC002",
       "files": 1
     }
   ],

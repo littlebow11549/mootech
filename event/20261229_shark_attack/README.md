@@ -1,6 +1,6 @@
 # 巨鯊狂襲
 
-[進入遊戲](play.html) · [開啟介面流程圖](index.html) · [可編輯的流程關係](docs/flow.mmd) · [素材表](docs/ASSETS.md)
+[進入遊戲](play.html) · [開啟介面流程圖](flow.html) · [可編輯的流程關係](docs/flow.mmd) · [素材表](docs/ASSETS.md)
 
 ### 互動試玩
 

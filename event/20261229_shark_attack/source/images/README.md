@@ -8,3 +8,4 @@
 - `shark_attack_SRC004_storyboard.png`：出航、俯視、躍出與爆炸分鏡 PNG 原稿。
 - `shark_attack_SRC005_rescue.png`：遊艇救援與橘色快艇 PNG 原稿。
 - `shark_attack_SRC006_underwater.png`：直式倍率與進度條下方的水下光束、氣泡與礁石 PNG 原稿。
+- `shark_attack_SRC007_cover.html`：CMS 首頁捷徑、V4 活動圖卡與分享封面 版面原稿，使用 SRC001、SRC002。
