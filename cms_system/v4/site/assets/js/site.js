@@ -7,6 +7,16 @@
   var I = window.V7I18N;
   var t = I.t;
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/\?.*$/, '') || 'index.html';
+  if (page === 'shark-rush.html') {
+    var entryLang = new URLSearchParams(location.search).get('lang');
+    if (entryLang && I.current() !== 'zh' && entryLang !== I.current()) I.set(entryLang);
+    // Consume the entry locale once so a later reload keeps the player's latest choice.
+    if (entryLang) {
+      var entryUrl = new URL(location.href);
+      entryUrl.searchParams.delete('lang');
+      history.replaceState(history.state, '', entryUrl.href);
+    }
+  }
   var IMG = 'assets/images/';
   var LOGO = IMG + 'brand/cms_v7_IMG1367_logo-bet100.webp';
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,7 +46,7 @@
   var HOME_HOT = window.CMS_GAMES.hot;
 
   var EVENTS = [
-    { href: '../../event/20261229_shark_attack/play.html', ico: 'shark', key: 'nav.SharkRush', preview: true, badge: 'new' },
+    { href: 'shark-rush.html', ico: 'shark', key: 'nav.SharkRush', preview: true, badge: 'new' },
     { href: 'meow-palm.html', ico: 'cat', key: 'nav.MeowPalm', preview: true, badge: 'new' },
     { href: 'porter.html', ico: 'paw', key: 'nav.Porter', preview: true, badge: 'new' },
     { href: 'christmas-star.html', ico: 'star', key: 'nav.ChristmasStar', badge: 'new', left: ['ev.leftTimes', 3], end: ['ev.endsOn', '12/31'] },
@@ -1011,7 +1021,7 @@
       if (img.getAttribute('src') !== src) img.src = src;
     });
     // Carry the current Studio locale even when browser storage is unavailable.
-    $$('a[href*="/20261229_shark_attack/play.html"]').forEach(function (link) {
+    $$('a[href*="shark-rush.html"]').forEach(function (link) {
       var url = new URL(link.href);
       url.searchParams.set('lang', lang);
       link.href = url.href;
@@ -2322,13 +2332,16 @@
       '<span class="num text-h3 text-gold-hi">' + (e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing')) + '</span>';
   }
 
-  /* ── 活動頁：沿用 v6 以 H5 寬 iframe 嵌入 event/，語系帶 ?lang=（活動只有 en／ko／th），高度填滿視窗 ── */
+  /* ── 活動頁：沿用 v6 以 H5 寬 iframe 嵌入 event/，語系帶 ?lang=（巨鯊另支援中文預覽），高度填滿視窗 ── */
   function initEventFrame(again) {
     var frame = document.getElementById('luckyWheelFrame');
     if (!frame || again) return;
     eventHero();
     var base = frame.getAttribute('data-src');
-    function lang() { var l = I.current(); return l === 'ko' || l === 'th' ? l : 'en'; }
+    function lang() {
+      var l = I.current();
+      return l === 'zh' && page !== 'shark-rush.html' ? 'en' : l;
+    }
     function load() {
       try { if (frame.contentWindow && frame.contentWindow.EventI18n && frame.getAttribute('src')) { frame.contentWindow.EventI18n.applyLocale(); if (frame.hasAttribute('data-sync-locale')) return; } } catch (e) { /* 跨來源時改用重新載入 */ }
       var target = new URL(base, location.href);
@@ -2339,6 +2352,11 @@
       var tb = document.getElementById('v7-tabbar');
       var bottom = tb && tb.offsetHeight && getComputedStyle(tb).display !== 'none' ? tb.offsetHeight : 0;
       var top = frame.getBoundingClientRect().top + window.pageYOffset;
+      // Shark Rush scales to its viewport. Keep the return row and game visible together.
+      if (page === 'shark-rush.html') {
+        frame.style.height = Math.max(360, window.innerHeight - top - bottom - 12) + 'px';
+        return;
+      }
       // Stacked layout: size the game as if it started where the hero banner starts, so the banner does not shrink the H5 scene.
       var side = document.querySelector('.ev-side');
       if (side) { var sr = side.getBoundingClientRect(); if (sr.bottom <= frame.getBoundingClientRect().top + 1) top = sr.top + window.pageYOffset; }
