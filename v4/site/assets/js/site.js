@@ -2,7 +2,7 @@
    示意資料沿用 v6 對應頁；登入、儲值、提款、收藏、改密碼只寫 localStorage，不連後端。 */
 (function () {
   /* The first skin is the default: it sets no data-skin, and saved ids that no longer exist fall back to it. */
-  var SKINS = ['sapphire', 'azure', 'amethyst', 'teal', 'platinum', 'rose'];
+  var SKINS = ['azure', 'amethyst', 'teal', 'platinum', 'rose'];
   var SKIN_DEFAULT = 'platinum';
   var I = window.V7I18N;
   var t = I.t;
@@ -825,6 +825,78 @@
     rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
     rail.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
+  /* Providers run as an endless marquee. Arrows and drag move the same animation clock, so they never jump.
+     With reduced motion the row stays a plain scroll rail. */
+  function bindVendorMarquee(track) {
+    var view = track.parentNode, SPEED = 45, STEP = 384, off = { view: true }, anim, raf = 0;
+    var still = !track.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('[data-vendor-step]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var dir = Number(b.getAttribute('data-vendor-step'));
+        if (still) { track.scrollBy({ left: dir * STEP }); return; }
+        cancelAnimationFrame(raf);
+        var start = performance.now(), done = 0;
+        (function tick(now) {
+          var p = Math.min(1, Math.max(0, now - start) / 420), to = STEP * dir * (1 - Math.pow(1 - p, 3));
+          shift(to - done); done = to;
+          if (p < 1) raf = requestAnimationFrame(tick);
+        })(start);
+      });
+    });
+    if (still) return;
+    var count = track.children.length, loop = count * 128 / SPEED * 1000;
+    var clones = track.innerHTML.replace(/<li>/g, '<li aria-hidden="true">').replace(/<a /g, '<a tabindex="-1" ').replace(/alt="[^"]*"/g, 'alt=""');
+    track.insertAdjacentHTML('beforeend', clones + clones);
+    track.removeAttribute('tabindex');
+    view.classList.add('is-marquee');
+    anim = track.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-33.33333%)' }], { duration: loop, iterations: Infinity });
+    function seek(ms) { anim.currentTime = ((ms % loop) + loop) % loop; }
+    function shift(px) { seek(Number(anim.currentTime) + px / SPEED * 1000); }
+    function hold(key, on) { off[key] = on; if (off.view || off.hover || off.drag || off.focus) anim.pause(); else anim.play(); }
+    anim.pause();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        var on = es[es.length - 1].isIntersecting;
+        if (on) $$('img', track).forEach(function (i) { i.loading = 'eager'; });
+        hold('view', !on);
+      }).observe(view);
+    } else hold('view', false);
+    view.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold('hover', true); });
+    view.addEventListener('pointerleave', function () { hold('hover', false); });
+    view.addEventListener('focusin', function (e) {
+      if (!e.target.matches(':focus-visible')) return;
+      hold('focus', true);
+      view.scrollLeft = 0;
+      seek(Math.max(0, e.target.closest('li').offsetLeft - 48) / SPEED * 1000);
+    });
+    view.addEventListener('focusout', function () { hold('focus', false); });
+    var moved = false;
+    view.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      var id = e.pointerId, x = e.clientX, x0 = x;
+      moved = false;
+      hold('drag', true);
+      function mv(ev) {
+        if (ev.pointerId !== id || (!moved && Math.abs(ev.clientX - x0) < 5)) return;
+        moved = true;
+        view.classList.add('is-dragging');
+        shift(x - ev.clientX); x = ev.clientX;
+      }
+      function up(ev) {
+        if (ev.pointerId !== id) return;
+        window.removeEventListener('pointermove', mv);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        view.classList.remove('is-dragging');
+        hold('drag', false);
+      }
+      window.addEventListener('pointermove', mv);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    });
+    view.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    view.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  }
   function eventCard(e) {
     var badge = e.badge ? '<span class="badge absolute left-2 top-2 z-10 ' + (e.badge === 'new' ? 'badge-new' : 'badge-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '';
     var art = '<span class="ev-art" style="margin-top:0;aspect-ratio:40/21;overflow:hidden;border-radius:var(--r-lg) var(--r-lg) 0 0"><img style="mask:none;object-position:50% 30%" src="../../event/' + e.img + '" width="1280" height="832" alt="" loading="lazy" /></span>';
@@ -953,6 +1025,7 @@
         var file = 'cms_v7_IMG' + (1925 + i) + '_' + name.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-');
         return '<li><a class="prov" href="slot.html"><img src="' + IMG + 'providers/' + file + '.webp" alt="' + esc(name) + '" width="100" height="60" loading="lazy" draggable="false" /></a></li>';
       }).join('');
+      bindVendorMarquee(vd);
     }
   }
 
@@ -1017,10 +1090,10 @@
         ['fish.html', '1220_icon-fishing-192', 'cat.fish', 'unit.games', '24'], ['mini-games.html', '1222_icon-mini-192', 'cat.mini', 'unit.games', '36'],
         ['promotion.html', '1224_icon-promo-192', 'cat.promo', 'unit.offers', '8'], ['events.html', '1226_icon-event-192', 'cat.event', 'unit.events', '7']
       ];
-      cats.innerHTML = C.map(function (c) {
+      cats.innerHTML = '<div class="chip-grid">' + C.map(function (c) {
         return '<a class="pill chip" href="' + c[0] + '"><img src="' + ic((Number(c[1].slice(0, 4)) - 1) + c[1].slice(4).replace('-192', '-96')) + '" alt="" width="28" height="28" class="size-7" />' +
           '<span data-i18n="' + c[2] + '">' + esc(t(c[2])) + '</span><small class="num text-xs font-semibold text-text-dim">' + esc(c[4]) + '</small></a>';
-      }).join('');
+      }).join('') + '</div>';
     }
     var ev = $('[data-events]');
     if (ev) {

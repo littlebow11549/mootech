@@ -39,7 +39,6 @@
     'ui.lang': { zh: '語言', en: 'Language', ko: '언어', th: 'ภาษา' },
     'ui.skin': { zh: '換膚', en: 'Theme', ko: '테마', th: 'ธีม' },
     'skin.amethyst': { zh: '紫晶', en: 'Amethyst', ko: '자수정', th: 'อเมทิสต์' },
-    'skin.sapphire': { zh: '藍寶', en: 'Sapphire', ko: '사파이어', th: 'ไพลิน' },
     'skin.azure': { zh: '湛藍', en: 'Azure', ko: '애저', th: 'ฟ้าคราม' },
     'skin.platinum': { zh: '白金黑', en: 'Platinum', ko: '플래티넘', th: 'แพลทินัม' },
     'skin.rose': { zh: '玫瑰紅', en: 'Rose', ko: '로즈', th: 'โรส' },
