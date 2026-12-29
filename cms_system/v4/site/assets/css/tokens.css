@@ -150,7 +150,7 @@
   --gold-fg: #38BDF8;
   --gold-fill: linear-gradient(180deg, #38BDF8, #2473FF);
   --gold-hi: #9ADDFB;
-  --gold-hover: #38BDF8;
+  --gold-hover: linear-gradient(180deg, #55C8FA, #3B82FF);
   --gold-deep: #143F8F;
   --gold-ink: #04101A;
   --tag-new: #1F6BF2;
