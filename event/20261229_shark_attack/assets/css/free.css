@@ -103,3 +103,4 @@ article{width:min(91%,390px);border-radius:28px;background:var(--wash);color:var
 #race[data-state=play]:before{background:linear-gradient(#00398c80,transparent 31%,transparent 63%,#001346be)}
 #race[data-state=play].boosting:after{background:radial-gradient(ellipse,transparent 55%,#32f8ffab 99%),repeating-conic-gradient(from 5deg at 50% 52%,transparent 0deg 6deg,#b2ffffb0 6.4deg,transparent 6.55deg 9deg);mask-image:radial-gradient(ellipse,transparent 46%,black 78%)}
 @container wide (min-width:0px){#stats{padding:.5em .85em;background:linear-gradient(140deg,#073d9bc9,#07245d91);border:1px solid #abcfff8a;border-radius:22px}}
+#race.fierce #zone{color:#fff4c5;text-shadow:0 1px 3px #6d1004;background:linear-gradient(#ff723b,#be2a19);border:1px solid #ffcf89;border-radius:22px;padding:.18em .75em;width:max-content;margin:0 auto;box-shadow:0 2px 6px #80300360}

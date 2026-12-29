@@ -14676,6 +14676,19 @@
       "slots": [
         "bay"
       ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "3D003",
+      "category": "3d",
+      "path": "assets/3d/models/shark_attack_3D003_sunshine-bay.glb",
+      "purpose": "陽光島環線出發港 · 圖一校準，燈塔、雙瀑布、石拱及碼頭 · 11 組網格",
+      "bytes": 2454284,
+      "sha256": "e106a212e0ef886c152df349321fd3d73a6cb3df7e8fa7f6849059c2bf942264",
+      "transparency": "投影用 UV，色稿 IMG011 由 bay.js 套用",
+      "slots": [
+        "models.coast"
+      ]
     }
   ],
   "sources": [
@@ -15734,6 +15747,13 @@
       "category": "images",
       "path": "source/images/shark_attack_SRC011_race-bay.png",
       "purpose": "海灣賽道遠景原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "3d",
+      "path": "source/3d/shark_attack_SRC012_bay",
+      "purpose": "陽光島海灣場景可重建原稿",
       "files": 1
     }
   ],

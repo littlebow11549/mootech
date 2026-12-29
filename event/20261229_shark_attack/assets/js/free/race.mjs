@@ -1,16 +1,21 @@
 // All times in seconds. The lane is fixed when an attack is scheduled.
 export const names={side:'側翼撲咬',front:'正面突襲',dive:'潛水突襲',fake:'假動作',double:'狂暴連咬',wave:'巨浪衝擊',jaw:'深淵巨口'}
 export const zones=['陽光島','珊瑚礁','火山灣','暴風海峽','星夜群島']
+export const sectorLength=750
+export const lapLength=zones.length*sectorLength
 export class Race {
   constructor(random=Math.random){this.random=random;this.reset()}
   reset(){
     Object.assign(this,{time:0,distance:0,points:0,energy:0,boost:0,boosts:0,perfect:0,combo:0,bestCombo:0,
-      dodges:0,streak:0,lastSide:0,choice:0,ended:false,serial:0,notice:'',slow:0,last:null})
+      dodges:0,fierceAt:null,streak:0,lastSide:0,choice:0,ended:false,serial:0,notice:'',slow:0,last:null})
     this.schedule()
   }
   get score(){return Math.floor(this.distance)+this.points}
-  get zone(){return Math.min(4,Math.floor(this.time/30))}
-  get mood(){return Math.min(3,Math.floor(this.time/30)+Math.floor(this.perfect/4))}
+  get lap(){return 1+Math.floor(this.distance/lapLength)}
+  get sector(){return this.distance%lapLength/sectorLength}
+  get zone(){return Math.floor(this.sector)}
+  get fierce(){return this.fierceAt!==null}
+  get mood(){return this.fierce?3:this.dodges}
   get left(){return this.attack.at-this.time}
   get protectedHit(){return this.boost>0 && this.boost+1e-8>=this.left}
   get warning(){return this.left<=this.attack.window && !this.ended}
@@ -63,6 +68,7 @@ export class Race {
       const gain=perfect?200:great?150:100
       if(perfect){this.perfect++;this.slow=.25}
       this.dodges++;this.combo++;this.bestCombo=Math.max(this.bestCombo,this.combo)
+      if(this.dodges===3)this.fierceAt=this.time
       this.streak=d===this.lastSide?this.streak+1:1;this.lastSide=d
       this.points+=gain
       const bonus=a.bonus===d?25:0

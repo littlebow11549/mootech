@@ -110,8 +110,9 @@ function hud(){
   const playing=state()==='play',warn=playing&&g.warning&&!g.protectedHit
   const a=g.attack,side=a.side
   txt('#distance',Math.floor(g.distance).toLocaleString())
-  txt('#zone',zones[g.zone]+' · '+['悠游','警戒','暴怒','狂暴'][g.mood])
+  txt('#zone',(g.lap>1?'第 '+g.lap+' 圈 · ':'')+zones[g.zone]+' · '+['悠游','警戒','瞄準','兇狠模式'][g.mood])
   txt('#score',g.score+' 分');txt('#combo','COMBO × '+g.combo)
+  race.classList.toggle('fierce',g.fierce)
   race.classList.toggle('full',g.energy===100)
   race.classList.toggle('boosting',g.boost>0)
   $('#charge').style.setProperty('--fill',(g.boost?g.boost/3*100:g.energy)+'%')
@@ -140,8 +141,8 @@ function hud(){
 function showcase(t){
   const bt=Math.max(0,t-4),mt=Math.max(0,t-5.5)
   const bite=smooth(4,4.15,t)*(1-smooth(5.4,5.55,t)),miss=smooth(5.4,5.55,t)*(1-smooth(7.1,7.25,t))
-  txt('#demo b',t<4?'01　循環追游':t<5.5?'02　前撲咬擊':t<7.25?'03　撲空復位':t<9?'04　回到追游':'05　船底翻轉')
-  return {bite,bt,miss,mt,flip:smooth(9,11,t)}
+  txt('#demo b',t<2?'01　悠游':t<3.65?'02　鎖定快艇':t<5.5?'03　兇狠撲咬':t<7.25?'04　撲空復位':t<9?'05　回到追游':'06　船底翻轉')
+  return {bite,bt,miss,mt,expressionTime:t,flip:smooth(9,11,t)}
 }
 let count=0,total=0,quality=1
 function loop(now){

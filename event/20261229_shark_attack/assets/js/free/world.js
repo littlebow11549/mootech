@@ -1,3 +1,6 @@
+import {makeCircuit} from './circuit.js'
+import {loadBay} from './bay.js'
+import {createExpression,expressionAt} from './expression.js'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 import {GLTFLoader} from '../../../../20261222_porters_surprise/assets/js/vendor/GLTFLoader.js'
 import {mergeGeometries} from '../../../../20261222_porters_surprise/assets/js/vendor/BufferGeometryUtils.js'
@@ -23,7 +26,7 @@ function markers(scene){
   return (t,wide)=>{
     for(let j=0;j<14;j++){
       const z=10-((j>>1)*10+t*9)%70
-      obj.position.set((j%2?1:-1)*(wide?7.8:4.2),.12*sin(3*t+j),z)
+      obj.position.set((j%2?1:-1)*(wide?5.45:4.2),.12*sin(3*t+j),z)
       obj.scale.setScalar(smooth(-29,-20,z));obj.rotation.z=.12*cos(t*4+j);obj.updateMatrix();mesh.setMatrixAt(j,obj.matrix)
     }
     mesh.instanceMatrix.needsUpdate=true
@@ -55,19 +58,20 @@ function spray(scene){
 }
 export async function createWorld(canvas){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
-  const scene=new T.Scene(), camera=new T.PerspectiveCamera(48,1,.15,155)
+  const scene=new T.Scene(), camera=new T.PerspectiveCamera(48,1,.15,1400)
   const sun=new T.DirectionalLight(0xfff1d4,1.84);sun.position.set(5,9,6)
   const rim=new T.DirectionalLight(0xc1efff,2.8);rim.position.set(-3,5,-6)
   const sky=new T.HemisphereLight(0xeeffff,0xb6e8ff,1.52)
   scene.add(sun,sky,rim);scene.fog=new T.FogExp2(0x8fddff,.012)
   const loader=new GLTFLoader()
-  const [sharkGLB,boatGLB,bay]=await Promise.all([
-    loader.loadAsync(EVENT_CONFIG.models.shark),loader.loadAsync(EVENT_CONFIG.models.boat),
-    new T.TextureLoader().loadAsync(EVENT_CONFIG.bay)
+  const [buildBay,sharkGLB,boatGLB]=await Promise.all([
+    loadBay(loader),
+    loader.loadAsync(EVENT_CONFIG.models.shark),loader.loadAsync(EVENT_CONFIG.models.boat)
   ])
   const fish=sharkGLB.scene,boat=boatGLB.scene
   scene.add(fish,boat)
   const mixer=new T.AnimationMixer(fish)
+  const express=createExpression(fish)
   const actions=['chase_swim','lunge_bite','miss_recover'].map((name,i)=>{
     const clip=T.AnimationClip.findByName(sharkGLB.animations,name)
     // The source starts at Blender frame 1. Remove the common leading 1/24 s, never rescale the rig.
@@ -81,7 +85,9 @@ export async function createWorld(canvas){
     action.clampWhenFinished=true;action.paused=true;action.play()
     return action
   })
-  const sea=makeWater(scene,bay),foam=spray(scene),buoys=markers(scene)
+  const {update:sea,uniforms}=makeWater(scene),foam=spray(scene),buoys=markers(scene)
+  const coast=buildBay(scene,uniforms)
+  const circuit=makeCircuit(scene,coast,uniforms)
   let time=0,water=0,quality=1,width=0,height=0
   function size(q=quality){
     quality=q;width=canvas.clientWidth;height=canvas.clientHeight
@@ -111,6 +117,8 @@ export async function createWorld(canvas){
     const times=[time%2,review?review.bt:active>0&&!g.ended?active*1.16:1.16+elapsed,review?review.mt:age]
     actions.forEach((act,i)=>{act.time=Math.min(act.getClip().duration,Math.max(0,times[i]));act.setEffectiveWeight(weights[i])})
     mixer.update(0)
+    const pose=expressionAt(g,time,review,crash)
+    express(...pose)
     const dominant=actions[weights.indexOf(Math.max(...weights))].getClip().name
     if(canvas.dataset.clip!==dominant)canvas.dataset.clip=dominant
     const turn=g.choice?smooth(0,.18,g.early-u)*g.choice:(g.last?.d||0)*(1-smooth(.16,.68,age))
@@ -128,13 +136,22 @@ export async function createWorld(canvas){
       boat.position.set(0,.32+2.35*sin(PI*review.flip),4.25)
       boat.rotation.set(-.15+1.08*sin(PI*review.flip),.18,review.flip*2*PI)
     }
+    fish.rotation.z+=pose[2]*.16
     const pull=boost*1.6+air*1.7
     camera.position.set(.29*sin(.64*time)+turn*.42,wide?4.6:5.15,(wide?16:16.3)+pull)
-    camera.lookAt(turn*.38,wide?1.2:1.11,0)
+    // Orbit around the chase so near piers and distant cliffs separate in the model viewer.
+    if(review){
+      const t=review.expressionTime
+      const arc=sin(t*PI/4)*(1-smooth(7,8,t))* (wide?.047:.034)
+      camera.position.x=sin(arc)*16
+      camera.position.z=cos(arc)*16
+    }
+    camera.lookAt(turn*.38,wide?2.41:1.56,0)
     const zone=g.zone
+    circuit(g,wide,camera)
     buoys(water,wide)
-    sky.intensity=[1.52,1.75,1.46,1.23,1.05][zone]
-    sea(water,camera,boat,fish,clamp(sy+1),hit,canvas,zone)
+    sky.intensity=1.52*(.45+.55*uniforms.tint.value.z)
+    sea(water,camera,boat,fish,clamp(sy+1),hit,canvas)
     foam(water,Object.assign(boat.position,{yaw:boat.rotation.y}),fish.position,hit,boost,canvas.height)
     renderer.render(scene,camera)
   }

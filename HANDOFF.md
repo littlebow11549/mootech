@@ -1,3 +1,7 @@
+## UI-07　巨鯊狂襲｜環島與表情審圖
+
+event/shark-free-chase，基準 a576153，僅本機未發布。依「給我照設計圖做」「你可以做一個圈圈循環」在[自由追逐](event/20261229_shark_attack/free.html)接出發港及環線樣板。五段合計 3.75 km，第三次閃躲進兇狠模式。場景採指定追逐鏡位的分層投影，其他海域仍是路線草稿。依使用者上傳的 game-3d-scene-qa 查驗，[驗收報告](event/20261229_shark_attack/qa/bay-r2/report.md)待補。先查 K02 岸邊與 K08 塔頂，再測手機和長時間運行。參考[交付紀錄](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。
+
 ## UI-06　巨鯊狂襲自由追逐 · 畫面審核
 
 event/shark-free-chase 基準 8071e32，未發布。依「你原來的ＵＩ介面很ok。我要的是你把3D做精緻一點」「至於新加的功能。先做畫面預覽圖」，預覽沿用藍色玻璃介面。從 [經典模式](event/20261229_shark_attack/play.html) 進 [自由追逐](event/20261229_shark_attack/free.html)，模型採 games ea3072d 的原比例胖鯊、快艇及原骨架，未重新生成。首輪僅提交畫面供審核。請見 [測試與限制](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。尚待實體手機檢查與美術確認。

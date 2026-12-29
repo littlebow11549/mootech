@@ -49,6 +49,7 @@
 |---|---|---|---|---|---|
 | 3D001 | [shark_attack_3D001_shark_runtime.glb](../assets/3d/models/shark_attack_3D001_shark_runtime.glb) | 胖鯊 · 8.50m · 18 骨 · 三動作 · V2 games ea3072d | 依原交付規格 | 2K PBR · glb | `models.shark` |
 | 3D002 | [shark_attack_3D002_boat_runtime.glb](../assets/3d/models/shark_attack_3D002_boat_runtime.glb) | 雙白條快艇 · 5.00m · 獨立引擎蓋 · V2 games ea3072d | 依原交付規格 | 2K PBR · glb | `models.boat` |
+| 3D003 | [shark_attack_3D003_sunshine-bay.glb](../assets/3d/models/shark_attack_3D003_sunshine-bay.glb) | 陽光島環線出發港 · 圖一校準，燈塔、雙瀑布、石拱及碼頭 · 11 組網格 | 依原交付規格 | 投影用 UV，色稿 IMG011 由 bay.js 套用 · glb | `models.coast` |
 
 ## 程式生成的動態／3D 物件
 
@@ -74,6 +75,7 @@
 | 圖片 | [source/images/shark_attack_SRC009_crest-ko.png](../source/images/shark_attack_SRC009_crest-ko.png) | 韓文笑鯊字標 原稿 | 1 |
 | 圖片 | [source/images/shark_attack_SRC010_crest-th.png](../source/images/shark_attack_SRC010_crest-th.png) | 泰文笑鯊字標 原稿 | 1 |
 | 圖片 | [source/images/shark_attack_SRC011_race-bay.png](../source/images/shark_attack_SRC011_race-bay.png) | 海灣賽道遠景原稿 | 1 |
+| 3D 物件與貼圖 | [source/3d/shark_attack_SRC012_bay](../source/3d/shark_attack_SRC012_bay) | 陽光島海灣場景可重建原稿 | 1 |
 
 ## 製作／替換驗收
 

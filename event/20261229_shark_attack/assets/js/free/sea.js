@@ -25,35 +25,36 @@ function noiseMap(){
  tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearMipmapLinearFilter;tex.needsUpdate=true
  return tex
 }
-export const bayShader=`
-  uniform vec2 resolution;
-  uniform sampler2D backdrop;
-  uniform float pan;
-  uniform vec3 tint;
-  vec3 bay(){
-    vec2 uv=gl_FragCoord.xy/resolution;
-    bool wide=resolution.x>resolution.y;
-    float x=.50+(uv.x-.50)*(wide?.96:.58)+pan;
-    float t=uv.y-.635;
-    float y=wide?t*1.97+.29:t*2.82+.29;
-    if(y>.94)y=.94+.06*(1.-exp(-17.*(y-.94)));
-    vec3 img=texture2D(backdrop,vec2(x,min(1.,y))).rgb;
-    vec3 upper=mix(vec3(.018,.255,.64),vec3(.03,.48,.83),x);
-    return mix(img,upper,smoothstep(.858,1.,y))*tint;
-  }
-`
-export function makeWater(scene,backdrop){
- const uniforms={backdrop:{value:backdrop},resolution:{value:new T.Vector2()},pan:{value:0},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
- const sky=mesh(scene,new T.SphereGeometry(115,32,20),new T.ShaderMaterial({
+export function makeWater(scene){
+ const uniforms={atlas:{value:null},resolution:{value:new T.Vector2()},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
+ const sky=mesh(scene,new T.SphereGeometry(1220,32,20),new T.ShaderMaterial({
   uniforms,side:T.BackSide,depthWrite:false,
   vertexShader:`varying vec3 V;
     void main(){V=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:bayShader+'void main(){gl_FragColor=vec4(bay(),1.);}'
+  fragmentShader:`
+    varying vec3 V;uniform vec3 tint;uniform sampler2D noiseTex,atlas;
+    void main(){
+      vec3 v=normalize(V);
+      vec3 col=mix(vec3(.86,.985,1.),vec3(.075,.63,1.),smoothstep(-.10,.10,v.y));
+      col=mix(col,vec3(.018,.31,.78),smoothstep(.05,.34,v.y));
+      vec3 sun=normalize(vec3(.39,.21,-1.));
+      vec2 u=v.xy/vec2(1.,.65);
+      float a=texture2D(noiseTex,u*.77).r+.36*texture2D(noiseTex,u*2.1).r+.11*texture2D(noiseTex,u*5.5).g;
+      float cloud=smoothstep(.69,.79,a+.01)*(1.-smoothstep(.065,.218,v.y));
+      col=mix(col,mix(vec3(.59,.83,1.),vec3(1.,.99,.93),smoothstep(.68,.825,a)),cloud);
+      col+=vec3(1.,.91,.61)*pow(max(dot(v,sun),0.),260.)*.7;
+      col+=vec3(1.,.94,.65)*pow(max(dot(v,sun),0.),10.)*.38;
+      col+=vec3(.25,.31,.36)*smoothstep(.5,.76,texture2D(noiseTex,v.xy*vec2(.8,5.)).r)*.38;
+      vec2 cumulus=vec2(.458+.089*(.5+.5*sin(v.x*12.)),.46-.63*max(.0,v.y));
+      vec3 cumulusColor=texture2D(atlas,cumulus).rgb;
+      col=mix(col,cumulusColor,.54*smoothstep(.01,.14,v.y)*(1.-smoothstep(.18,.29,v.y)));
+      gl_FragColor=vec4(col*tint,1.);
+    }`
  }))
  const grid=new T.PlaneGeometry(2,2,108,96),attr=grid.attributes.position
  for(let i=0;i<attr.count;i++){
   const x=attr.getX(i),z=attr.getY(i)
-  attr.setXYZ(i,17*x+65*x**7,0,18*z+62*z**7-3)
+  attr.setXYZ(i,17*x+890*x**7,0,18*z+815*z**7-3)
  }
  const sea=mesh(scene,grid,new T.ShaderMaterial({
   side:T.DoubleSide,uniforms,
@@ -62,15 +63,17 @@ export function makeWater(scene,backdrop){
    void main(){
     P=position;float x=P.x,z=P.z+10.*t;
     float a=x*.87+z*1.25663706,b=-x*1.8+z*.81681409,c=x*2.8+z*2.07345115;
-    P.y=.084*sin(a)+.072*sin(b)+.034*sin(c);
+    P.y=(.084*sin(a)+.072*sin(b)+.034*sin(c))*(1.-smoothstep(18.,74.,-P.z));
     slope=vec2(.073*cos(a)-.13*cos(b)+.095*cos(c),.106*cos(a)+.059*cos(b)+.07*cos(c));
     gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
    }`,
-  fragmentShader:bayShader+`
+  fragmentShader:`
+   uniform vec3 tint;uniform vec2 resolution;uniform sampler2D atlas;
    varying vec3 P;varying vec2 slope;
    uniform vec3 boat,fish;uniform float t,hit;uniform sampler2D noiseTex;
    void main(){
     vec3 E=cameraPosition-P;float dist=length(E);E/=dist;
+
     vec2 uv=vec2(P.x,P.z+10.*t);
     vec2 n=texture2D(noiseTex,uv*vec2(.057,.10)).rg;
     vec2 m=texture2D(noiseTex,uv*vec2(.135,.32)+n*.049+vec2(.1*t,0.)).rg;
@@ -83,6 +86,17 @@ export function makeWater(scene,backdrop){
     float spec=max(0.,dot(R,normalize(vec3(.47,.47,-.84))));
     c+=vec3(1.,.98,.91)*(pow(spec,265.)*1.65+pow(spec,28.)*.14);
     c+=vec3(.7,.99,1.)*smoothstep(.75,.89,m.y+P.y*.76)*.48;
+    // The channel is continuous geometry. Sample the original sea palette
+    // along the reflected sightline for continuity at the waterline.
+    float near=clamp(10./max(7.,16.-P.z),0.,1.);
+    float u=.5+(P.x-.2)*.56/max(9.,16.-P.z);
+    u=1.-abs(mod(u,2.)-1.);
+    float band=mix(.728,.803,smoothstep(.045,.39,abs(u-.50)));
+    vec2 wave=(n.xy-.5)*vec2(.036,.028)+(m.xy-.5)*.026;
+    vec2 lookup=vec2(u,mix(band,.992,near))+wave;
+    lookup.y=clamp(lookup.y,band,.997);
+    vec3 lagoon=texture2D(atlas,lookup).rgb;
+    c=mix(c*vec3(.64,.95,.85),lagoon,.54);
     vec2 q=P.xz-boat.xz,h=P.xz-fish.xz;
     vec2 detail=texture2D(noiseTex,uv*vec2(.49,1.4)+m*.35).rg;
     c+=.145*(detail.x-.52)+.22*(detail.y-.52);
@@ -100,11 +114,12 @@ export function makeWater(scene,backdrop){
     float foam=wake+exp(-crest*1.42)*fish.y*(1.12+hit);
     foam=smoothstep(.12,.98,foam+(m.y-.5)*2.1+(n.y-.5)*1.1+(detail.y-.5)*2.7-.23);
     c=mix(c,mix(vec3(.34,.89,.99),vec3(1.),.5+m.x*.52),foam);
-    c=mix(c,vec3(.22,.63,.91),smoothstep(25.,84.,dist)*.84);
+    c=mix(c,vec3(.01,.59,.76)+vec3(.13,.39,.36)*m.x,smoothstep(25.,96.,dist)*.51);
+    c+=vec3(.35,.82,.99)*smoothstep(.58,.74,texture2D(noiseTex,vec2(P.x*.086,P.z*.38+t*.11)).g)*.65;
     float v=gl_FragCoord.y/resolution.y;
     c+=vec3(.28,.5,.65)*smoothstep(.65,.94,n.y)*smoothstep(.36,.65,v);
-    c=mix(c,c*vec3(.75,1.28,1.12),smoothstep(.27,.6,v));
-    gl_FragColor=vec4(mix(c*tint,bay(),smoothstep(.535,.615,v)),1.);
+    c=mix(c,c*vec3(.77,1.08,1.04),smoothstep(.27,.6,v));
+    gl_FragColor=vec4(mix(c,vec3(.39,.81,.97),smoothstep(170.,610.,dist))*tint,1.);
    }`
  }))
  // Curled bow waves with a broken lip. Kept in the same water plane as the hull.
@@ -137,7 +152,7 @@ export function makeWater(scene,backdrop){
    curls.push({node:mesh(scene,new T.PlaneGeometry(1,1,44,9),mat),hull})
  }
  sea.frustumCulled=false
- return (time,camera,boat,fish,contact,impact,canvas,zone)=>{
+ function update(time,camera,boat,fish,contact,impact,canvas){
   for(const {node,hull} of curls){
     const target=hull?boat:fish
     node.position.set(target.position.x,hull?0:Math.min(0,fish.position.y),target.position.z)
@@ -146,11 +161,11 @@ export function makeWater(scene,backdrop){
     node.visible=hull?boat.position.y<1:contact>0
   }
   uniforms.resolution.value.set(canvas.width,canvas.height)
-  uniforms.pan.value=camera.position.x*.013
-  uniforms.tint.value.fromArray([[1,1,1],[.86,1.06,1.03],[1.21,.74,.54],[.57,.69,.83],[.33,.46,.78]][zone])
+
   sky.position.copy(camera.position);uniforms.t.value=time
   uniforms.boat.value.set(boat.position.x,boat.rotation.y,boat.position.z)
   uniforms.fish.value.set(fish.position.x,contact,fish.position.z)
   uniforms.hit.value=impact
  }
+ return {update,uniforms}
 }

@@ -79,3 +79,14 @@
 
 ## UI-06　自由追逐及 V2 同框預覽
 基準 8071e32，event/shark-free-chase，僅預覽。依「可以。照你建議」及 V2 接入單，總監分配 ②版面、③互動與場景、④模型接入、⑥QA 由 Codex 整合。採用技能庫 event-workflow、threejs-game-director、game-feel、H5 game production 和 design production。直接使用 games ea3072d 兩個原比例 GLB 和骨架動作，不生成替代模型。遊戲判斷與渲染分開，預先選邊，閃躲增加能量，滿格加速。驗收經典往返、20 幕回歸、直橫切換、雙模型與翻船、動作、觸控及實際幀率。真機另列。僅活動目錄及素材清單，無正式發布、無扣點。
+
+## UI-07　巨鯊的表情與兇狠模式
+依「鯊魚要有表情。要有兇狠模式」，基準 a576153，event/shark-free-chase。③動作、④角色、⑥QA 由 Codex 整合。技能庫 a4711f8，採用 character-motion-rabbit 的代表段、首尾與小尺寸核對方法，沿用本案指定真 3D GLB、AnimationMixer 和同一份材質，不使用圖像補間。試作追游、鎖定、兇狠撲咬與撲空反應，核對同鏡位、手機與三段動作交接。僅審圖，保留造型、判定、計分及藍色 UI。
+
+依「你既然做這個場景。就要用3D重現」，將原海灣遠景改為 WebGL 幾何場景。以 IMG011 的左燈塔、右側石拱與瀑布、兩岸碼頭及海灣為構圖參照。檢查鏡頭偏移、遮擋、表情與原介面相容性。
+
+依「參考喵大師遊戲的場景設計模式」再檢視 design-production-3d、h5-game-production、threejs-aaa-graphics-builder、threejs-scene-setup、threejs-materials-lighting 和 scene-review。比對《喵來神掌》WORLD_33、SURFACE_51、Stages.jpg 與 world.js、flora.js、refine-materials.js。保留 Three r170 與現有迴圈，沿用其分件 GLB、區域材質、流水、植栽與反射做法。以同機位成品、灰模、線框及實際入口確認。海灣屬直線追逐，無需搬入擂台碰撞、360° 操控或喵角色。
+
+圖一對位及循環追加。以 IMG011 作為鏡位、配色和場景 UV 依據，原型以 3,750 公尺環形路徑連接五區，檢查 0 與一圈、每區中段、加速越界與累積分數。設計圖對位、自由移動實體地圖及裝置效能分開驗收。
+
+追加使用者打包的 game-3d-scene-qa，範圍為首段樣板及環島接縫。依 production、measurement、brief、criteria 建立 qa/bay-r2 與對照取樣，使用遊戲本身場景、原海灣圖和角色，不借其他活動專屬貼圖。區分受控時鐘、實機和人工確認。
