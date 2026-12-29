@@ -20,7 +20,7 @@
     { id: 'th', label: 'ไทย' }
   ];
   var SKINS = [
-    { id: 'amber', label: '琥珀', desc: '金系主強調（預設）' },
+    { id: 'amber', label: '珊瑚', desc: '珊瑚橘主強調（預設）' },
     { id: 'amethyst', label: '紫晶', desc: '紫黑底＋紫色主強調' },
     { id: 'sapphire', label: '藍寶', desc: '深海軍藍＋電光藍主強調' }
   ];

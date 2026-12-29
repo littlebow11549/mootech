@@ -15,11 +15,13 @@
   /* 設計稿 #6F7B92 在 bg-1 上只有 4.3:1，調亮到 bg-1 5.7:1、bg-3 4.7:1。 */
   --text-dim: #8590A8;
 
-  --gold: #F2B544;
-  --gold-hi: #FFD27A;
-  --gold-deep: #7A5310;
-  --gold-ink: #1A1205;
-  --gold-glow: #3A2A10;
+  /* Coral default skin. The saved id is still "amber", and --gold is simply the accent role. */
+  --gold: #FF7F50;
+  --gold-hi: #FFB599;
+  --gold-hover: #FF966E;
+  --gold-deep: #8C3416;
+  --gold-ink: #1C0903;
+  --gold-glow: #3B1D17;
 
   --win: #2FD08B;
   --win-bg: #0F2E22;
@@ -30,7 +32,7 @@
   --live: #FF4D5E;
   --on-live: #1A0507;
   --info: #5AA9FF;
-  --warn: #FF9F43;
+  --warn: #FFC24B;
   --danger: var(--loss);
   --shade: #000000;
 
@@ -93,6 +95,7 @@
   --line-hi: #3F3566;
   --text-mid: #B4ACCB;
   --text-dim: #8F87AB;
+  --warn: #FF9F43;
   --gold: #8657F2;
   --gold-hi: #C4B5FD;
   --gold-hover: #7444E8;
@@ -112,6 +115,7 @@
   --line-hi: #2C4474;
   --text-mid: #A9B9D8;
   --text-dim: #8394B8;
+  --warn: #FF9F43;
   --gold: #4CC3FF;
   --gold-hi: #B3E6FF;
   --gold-hover: #7AD3FF;
