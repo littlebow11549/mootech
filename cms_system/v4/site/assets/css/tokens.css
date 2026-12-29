@@ -5,6 +5,8 @@
   --text: #EEF2F8;
   /* Surfaces, secondary text and the accent (--gold-*) belong to the skins below. --gold-fg is the accent used as text or icon colour. */
   --gold-fg: var(--gold);
+  /* Fill of the main button; a skin may replace it with a gradient. */
+  --gold-fill: var(--gold);
 
   --win: #2FD08B;
   --win-bg: #0F2E22;
@@ -145,6 +147,30 @@
   --loss: #FF9A5C;
   --loss-bg: #3A2012;
   --warn: #FFC24B;
+}
+
+:root[data-skin="azure"] {
+  /* Azure: the default palette of v3. #2473FF is too dark for small text on these surfaces, so text and icons use v3's lighter --accent-text. */
+  --bg-0: #05080F;
+  --bg-1: #0A0F1A;
+  --bg-2: #0F1623;
+  --bg-3: #161F30;
+  --bg-4: #1F2B41;
+  --line: #1A2434;
+  --line-hi: #2C3C54;
+  --text: #EAF5FF;
+  --text-mid: #A8B3BE;
+  --text-dim: #8290A3;
+  --gold: #2473FF;
+  --gold-fg: #38BDF8;
+  --gold-fill: linear-gradient(180deg, #38BDF8, #2473FF);
+  --gold-hi: #9ADDFB;
+  --gold-hover: #38BDF8;
+  --gold-deep: #143F8F;
+  --gold-ink: #04101A;
+  --gold-glow: #0B234F;
+  --live: #FF3B3B;
+  --info: #B49BFF;
 }
 
 :root[data-skin="teal"] {

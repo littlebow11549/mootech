@@ -1,3 +1,14 @@
+## 2026-12-29｜各版供應商 logo、v2 優惠區換正式站圖、v4 新增「湛藍」外觀
+
+- 需求：v3 供應商列「你這邊沒換logo啊」；v2 優惠區「換成正確的圖」；「把v3的配色也帶一個skin到v4」。承辦：①設計系統＋②版面頁面，中央代辦；⑥ 以瀏覽器重驗。
+- 設計調用紀錄：沿用 v4 供應商 logo（IMG1925～1941）、v3 優惠圖（IMG1943～1946）、v3 `blue` 外觀 token；採用 ui-craft 的 token／對比檢查，不用生圖技能（無新美術）。
+- v3 首頁供應商列與封存 01～03 每頁頁尾合作廠商：文字換成 17 家 logo（與 v4 同一組）。深色底墊片：01 新增 `--logo-plate`，02／03 用 `--header-bg`。原清單（含 PlayAce）由這 17 家取代。
+- v2 廠商入口卡：`data.js` 的 `VENDOR_LOGOS` 對照 logo，沒有對照的顯示名稱（Push Gaming、ELK Studios、Playson、Kalamba、Fantasma、eBET、VIVO Gaming、Green Dragon、N2 Live、Royal Gaming、Lucky Streak、Betradar Live、Atmosfera）。新增 IMG1953～1966（由 v1.5 圖庫裁邊壓縮）。
+- v2 首頁、優惠頁、ui-kit、詳情頁與手機版優惠頁：四張活動換成正式站優惠圖與名稱，`PROMOS` 欄位改為 title／sub，網址參數改為 first-deposit 等。
+- v4 外觀 `azure`（湛藍）：取自 v3 預設配色；新增 `--gold-fill` 供主按鈕漸層，其他外觀維持純色。預設仍是白金黑。
+- 驗證（桌面 Chromium 模擬 1440／390）：logo 與圖無缺檔、無橫向溢出、無腳本錯誤；v2 四張優惠在首頁／優惠頁／手機版都開到對應活動，en／ko／th 有譯文；封存版各抽 3 種外觀；湛藍切換、重整保留、登入／未登入頁面，抽查頁文字對比達 4.5。
+- 未驗證：實體手機；v4 與封存版的優惠卡未換（圖只有 430×107）；優惠條件細節為示意；logo 使用授權。
+
 ## 2026-12-29｜所有版本分類頁：正式站原版動態橫幅
 
 - 需求：「你沒有套用每一個動態啊。每一個項目都要抓下來並且套用」，使用者提供 Mini Games、Slots、Sports、Live、Fish 五支網址，並註明 Fish 是首頁桌機第一支。

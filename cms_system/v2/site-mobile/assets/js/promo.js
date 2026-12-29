@@ -19,7 +19,7 @@
     return '<div class="rounded-2xl border border-white/15 bg-black/25 p-3 backdrop-blur-sm">' +
       '<span class="grid h-6 w-6 place-items-center rounded-full bg-[image:var(--g-primary)] text-[11px] font-bold text-on-primary">' + n + '</span>' +
       '<p class="mt-2 text-[12px] font-semibold text-white/85">' + esc(tx(label)) + '</p>' +
-      '<strong class="mt-0.5 block text-[22px] font-extrabold text-white">' + esc(rate) + '</strong>' +
+      '<strong class="mt-0.5 block text-[20px] leading-tight font-extrabold text-white">' + esc(tx(rate)) + '</strong>' +
       '<span class="text-[10.5px] text-white/65">' + esc(tx('Max reward / rollover applies')) + '</span></div>';
   }
 
@@ -27,13 +27,13 @@
     return '<button type="button" class="mb-3 flex items-center gap-1 text-[13px] font-semibold text-text-2" data-promo-back>' +
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>' + esc(tx('Back')) + '</button>' +
       '<div class="relative overflow-hidden rounded-3xl ring-1 ring-white/15">' +
-      '<img src="' + esc(p.img) + '" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" style="object-position:' + esc(p.focalPoint) + '">' +
+      '<img src="' + esc(p.img) + '" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover">' +
       '<div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/70 to-black/90"></div>' +
       '<div class="relative p-4">' +
-      '<img src="../site/logo.png" alt="WIN100%" class="h-7 w-auto">' +
-      '<p class="mt-6 text-[12px] font-bold uppercase tracking-wide text-primary">' + esc(tx('Special Offer')) + '</p>' +
-      '<h2 class="mt-1 text-[24px] font-extrabold leading-tight text-white">' + esc(tx(p.headline)) + '</h2>' +
-      '<p class="mt-1 text-[13px] font-semibold text-white/80">' + esc(p.title) + '</p>' +
+      '<img src="' + esc(p.img) + '" alt="" width="430" height="107" class="block h-auto w-full rounded-xl">' +
+      '<p class="mt-4 text-[12px] font-bold uppercase tracking-wide text-primary">' + esc(tx('Special Offer')) + '</p>' +
+      '<h2 class="mt-1 text-[24px] font-extrabold leading-tight text-white">' + esc(tx(p.title)) + '</h2>' +
+      '<p class="mt-1 text-[13px] font-semibold text-white/80">' + esc(tx(p.sub)) + '</p>' +
       '<div class="mt-4 grid grid-cols-2 gap-2.5">' + statCard(1, p.primary, p.primaryRate) + statCard(2, p.secondary, p.secondaryRate) + '</div>' +
       '</div></div>' +
       '<div class="mt-4 rounded-2xl border border-border-soft bg-surface p-4">' +

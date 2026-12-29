@@ -2,7 +2,7 @@
    示意資料沿用 v6 對應頁；登入、儲值、提款、收藏、改密碼只寫 localStorage，不連後端。 */
 (function () {
   /* The first skin is the default: it sets no data-skin, and saved ids that no longer exist fall back to it. */
-  var SKINS = ['sapphire', 'amethyst', 'teal', 'platinum', 'rose'];
+  var SKINS = ['sapphire', 'azure', 'amethyst', 'teal', 'platinum', 'rose'];
   var SKIN_DEFAULT = 'platinum';
   var I = window.V7I18N;
   var t = I.t;
