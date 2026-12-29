@@ -1,3 +1,7 @@
+## UI-09　巨鯊狂襲｜環島全程
+
+接續已發布的 7de8dae。「追逐模式」下方新增「環島預覽」，點「下一區」可逐區比對。相同場景用於實戰。94 處岸景共用幾何，天色、海水和雨幕沿一圈變化。維持獎金和本機計分。見 [UI-09 驗收紀錄](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md) 及 [取景表](event/20261229_shark_attack/qa/circuit-r3/shots.csv)。待確認四區設計、手機效能及長測。
+
 ## UI-08　正式發布交接
 
 依「上去正式」，中央與⑥驗收由 Codex 執行。技能庫 7b644cb 已查，沿用 event-workflow 與 game-3d-scene-qa。以 457d5c8 合入 27cc078，保留既有 VPN 交接。部署使用 Deploy GitHub Pages，入口為 event/20261229_shark_attack/play.html，維持本機試玩積分。後續四區場景另行記錄。

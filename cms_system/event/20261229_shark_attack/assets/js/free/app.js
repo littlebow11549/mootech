@@ -1,6 +1,6 @@
-import {Race,names,zones} from './race.mjs'
-import {createWorld} from './world.js'
-import {smooth} from './sea.js'
+import {Race,names,zones,lapLength} from './race.mjs'
+import {createWorld} from './world.js?v=sr09'
+import {smooth} from './sea.js?v=sr09'
 
 const $=s=>document.querySelector(s), race=$('#race'),canvas=$('#water'),overlay=$('#overlay')
 const g=new Race()
@@ -8,7 +8,7 @@ const txt=(sel,value)=>{const e=$(sel);if(e.textContent!==value)e.textContent=va
 const show=(sel,visible)=>{$(sel).hidden=!visible}
 const state=()=>race.dataset.state
 const setState=v=>{race.dataset.state=v}
-let world,last=0,crash=0,preview=0,pointer,returnFocus
+let world,last=0,crash=0,preview=0,touring=false,pointer,returnFocus
 let lang=new URLSearchParams(location.search).get('lang')
 try{if(!lang)lang=sessionStorage.getItem('cms-zh-preview')==='1'?'zh':localStorage.getItem('v7.locale')}catch{}
 if(!Object.hasOwn(EVENT_CONFIG.logos,lang))lang='zh'
@@ -47,6 +47,7 @@ function pause(){
   sheet('暫停追逐','<strong>'+Math.floor(g.distance)+' m</strong>航行 '+clock(g.time)+' · 連擊 '+g.combo,'繼續追逐',null,true)
 }
 function home(){
+  touring=false;show('#nextArea',false)
   dismiss();g.reset();preview=crash=0;setState('ready');hud()
   $('#go').focus({preventScroll:true})
 }
@@ -76,6 +77,16 @@ $('#records').onclick=()=>{
 $('#pause').onclick=pause;$('#exit').onclick=()=>location.assign($('#classic').href)
 $('#go').onclick=start
 $('#back').onclick=home
+// Jump to views with the landmark in frame behind the boat. No race ticks or score writes.
+const viewpoints=[0,950,1600,2375,3065]
+$('#tour').onclick=()=>{
+  g.reset();touring=true;setState('demo');hud()
+  txt('#demo b',zones[0]);show('#nextArea',true)
+}
+$('#nextArea').onclick=()=>{
+  g.distance=viewpoints[(g.zone+1)%zones.length]
+  txt('#demo b',zones[g.zone])
+}
 $('#showcase').onclick=()=>{g.reset();preview=0;setState('demo');hud()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();last=performance.now()})
 window.addEventListener('blur',pause)
@@ -168,7 +179,12 @@ function loop(now){
       crash+=dt
       if(crash>1.4)finish()
     }else if(state()==='demo'){
-      preview=(preview+dt)%12;review=showcase(preview)
+      if(touring){
+        g.distance=(g.distance+dt*25)%lapLength
+        txt('#demo b',zones[g.zone])
+      }else{
+        preview=(preview+dt)%12;review=showcase(preview)
+      }
     }
     world.draw(g,dt,crash,review)
   }

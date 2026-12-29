@@ -1,3 +1,4 @@
+import {skyEffects,reflection} from './weather.js'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 export const {sin,cos,PI,sqrt,pow,abs,max,min}=Math, tau=PI*2
 export const clamp=x=>min(1,max(0,x)), mix=(a,b,t)=>a+(b-a)*t
@@ -26,13 +27,14 @@ function noiseMap(){
  return tex
 }
 export function makeWater(scene){
- const uniforms={resolution:{value:new T.Vector2()},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
+ const uniforms={seconds:{value:0},climate:{value:new T.Vector4()},haze:{value:new T.Vector3()},flash:{value:0},resolution:{value:new T.Vector2()},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
  const sky=mesh(scene,new T.SphereGeometry(1220,32,20),new T.ShaderMaterial({
   uniforms,side:T.BackSide,depthWrite:false,
   vertexShader:`varying vec3 V;
     void main(){V=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`
     varying vec3 V;uniform vec3 tint;uniform sampler2D noiseTex;
+    ${skyEffects}
     void main(){
       vec3 v=normalize(V);
       vec3 col=mix(vec3(.86,.985,1.),vec3(.075,.63,1.),smoothstep(-.10,.10,v.y));
@@ -48,7 +50,7 @@ export function makeWater(scene){
       float heading=atan(v.x-.77,v.y-.54);
       float shafts=texture2D(noiseTex,vec2(heading*.62,.12)).g;
       col+=vec3(.99,.81,.44)*smoothstep(.3,.82,shafts)*smoothstep(.33,.9,v.x+v.y*.63)*.38;
-      gl_FragColor=vec4(col*tint,1.);
+      gl_FragColor=vec4(weatherSky(col,v),1.);
     }`
  }))
  const grid=new T.PlaneGeometry(2,2,108,96),attr=grid.attributes.position
@@ -59,11 +61,12 @@ export function makeWater(scene){
  const sea=mesh(scene,grid,new T.ShaderMaterial({
   side:T.DoubleSide,uniforms,
   vertexShader:`
-   uniform float t;varying vec3 P;varying vec2 slope;
+   uniform float t;uniform vec4 climate;varying vec3 P;varying vec2 slope;
    void main(){
     P=position;float x=P.x,z=P.z+10.*t;
     float a=x*.87+z*1.25663706,b=-x*1.8+z*.81681409,c=x*2.8+z*2.07345115;
     P.y=(.084*sin(a)+.072*sin(b)+.034*sin(c))*(1.-smoothstep(18.,74.,-P.z));
+    P.y+=climate.z*.46*sin(.55*x+.7*z)*smoothstep(6.,25.,-P.z)*(1.-smoothstep(69.,142.,-P.z));
     slope=vec2(.073*cos(a)-.13*cos(b)+.095*cos(c),.106*cos(a)+.059*cos(b)+.07*cos(c));
     gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
    }`,
@@ -71,6 +74,7 @@ export function makeWater(scene){
    uniform vec3 tint;uniform vec2 resolution;
    varying vec3 P;varying vec2 slope;
    uniform vec3 boat,fish;uniform float t,hit;uniform sampler2D noiseTex;
+   ${reflection}
    void main(){
     vec3 E=cameraPosition-P;float dist=length(E);E/=dist;
 
@@ -115,7 +119,8 @@ export function makeWater(scene){
     float v=gl_FragCoord.y/resolution.y;
     c+=vec3(.28,.5,.65)*smoothstep(.65,.94,n.y)*smoothstep(.36,.65,v);
     c=mix(c,c*vec3(.77,1.08,1.04),smoothstep(.27,.6,v));
-    gl_FragColor=vec4(mix(c,vec3(.39,.81,.97),smoothstep(170.,610.,dist))*tint,1.);
+    vec3 seaColor=reflectSky(c,E,ripple.g,P.y,dist);
+    gl_FragColor=vec4(mix(seaColor,c,foam*.84),1.);
    }`
  }))
  // Curled bow waves with a broken lip. Kept in the same water plane as the hull.

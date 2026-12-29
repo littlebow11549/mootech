@@ -1,0 +1,140 @@
+{
+  "schema": "SceneQA-1",
+  "meta": {
+    "project": "巨鯊狂襲",
+    "stage": "full-circuit",
+    "build": "UI-09",
+    "ref": "陽光島 IMG011，其他四區待看圖",
+    "route": "scroll-01",
+    "device": "Chromium SwiftShader",
+    "fps": "30",
+    "owner": "Codex",
+    "block": "",
+    "notes": "直橫視角和環線迴歸已測，待實機及美術驗收。",
+    "thermal": "",
+    "thermalRef": ""
+  },
+  "rows": {
+    "A1": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "A2": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "A3": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "A4": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "B1": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "B2": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "B3": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "B4": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "C1": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "C2": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "C3": {
+      "ok": 5,
+      "n": 5,
+      "ref": "shots.csv K01–05。各區日光、薄暮、雨天與月夜檢查白條、艇窗與鯊齒。",
+      "na": false
+    },
+    "C4": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "D1": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "D2": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "D3": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "D4": {
+      "ok": 4,
+      "n": 4,
+      "ref": "起終點固定時間截圖相同，另測三種尺寸暫停、恢復。詳見 DELIVERY_CHECKLIST.md。",
+      "na": false
+    },
+    "E1": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "E2": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "E3": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "E4": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    }
+  },
+  "logs": []
+}

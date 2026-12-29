@@ -1,4 +1,4 @@
-import {smooth} from './sea.js'
+import {smooth} from './sea.js?v=sr09'
 
 // Work in the bind coordinates of the approved 8.5 m shark. The underlying
 // eye is part of the skinned face. Its pigment, lids and brow move with it.
