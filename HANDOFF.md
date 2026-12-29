@@ -1,3 +1,19 @@
+## UI-08　正式發布交接
+
+依「上去正式」，中央與⑥驗收由 Codex 執行。技能庫 7b644cb 已查，沿用 event-workflow 與 game-3d-scene-qa。以 457d5c8 合入 27cc078，保留既有 VPN 交接。部署使用 Deploy GitHub Pages，入口為 event/20261229_shark_attack/play.html，維持本機試玩積分。後續四區場景另行記錄。
+
+## UI-08　巨鯊狂襲｜先選模式、陽光島 3D 樣板
+
+event/shark-free-chase，以 64aad8f 為基準，僅本機。CMS 進入 [play.html](event/20261229_shark_attack/play.html) 必先選追逐或獎金。遊玩頁首「主選單」取代 Logo。獎金沿用本機模擬，確認後才續局。追逐使用無原畫投影的陽光島 GLB，保留兩款 V2 主角。見[測試與重建紀錄](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。已測 CMS 入口、重新整理、暫停返回、三段動畫、20 個倍率畫面與環線接合。尚待實機效能、獨立驗收及使用者看圖，未推正式。
+
+## UI-07　巨鯊狂襲｜環島與表情審圖
+
+event/shark-free-chase，基準 a576153，僅本機未發布。依「給我照設計圖做」「你可以做一個圈圈循環」在[自由追逐](event/20261229_shark_attack/free.html)接出發港及環線樣板。五段合計 3.75 km，第三次閃躲進兇狠模式。場景採指定追逐鏡位的分層投影，其他海域仍是路線草稿。依使用者上傳的 game-3d-scene-qa 查驗，[驗收報告](event/20261229_shark_attack/qa/bay-r2/report.md)待補。先查 K02 岸邊與 K08 塔頂，再測手機和長時間運行。參考[交付紀錄](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。
+
+## UI-06　巨鯊狂襲自由追逐 · 畫面審核
+
+event/shark-free-chase 基準 8071e32，未發布。依「你原來的ＵＩ介面很ok。我要的是你把3D做精緻一點」「至於新加的功能。先做畫面預覽圖」，預覽沿用藍色玻璃介面。從 [經典模式](event/20261229_shark_attack/play.html) 進 [自由追逐](event/20261229_shark_attack/free.html)，模型採 games ea3072d 的原比例胖鯊、快艇及原骨架，未重新生成。首輪僅提交畫面供審核。請見 [測試與限制](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。尚待實體手機檢查與美術確認。
+
 ## VPN 簡約版｜W 頁籤圖示
 
 總監指派②版面頁面／VPN 簡約版，中央代辦。技能庫已查，依 ui-craft 的實際尺寸驗收方式，沿用指定的黑底青綠 W。以 32×32 PNG 內嵌於 `prototypes/power-switch-simple/index.html` 與 `prototypes/downloads/vpn-page.zip` 的 HTML，深淺色共用，離線不依賴外部圖檔。

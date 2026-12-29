@@ -1,0 +1,140 @@
+{
+  "schema": "SceneQA-1",
+  "meta": {
+    "project": "巨鯊狂襲",
+    "stage": "sunshine-bay",
+    "build": "UI-07-R2",
+    "ref": "IMG011 (1942×809)",
+    "route": "scroll-01",
+    "device": "Linux Chromium SwiftShader",
+    "fps": "30",
+    "owner": "Codex",
+    "block": "",
+    "notes": "離港邊緣淡出、近岸素材密度及回港方式待改善，其他海域為佈局樣板，人工與實機尚未驗收。",
+    "thermal": "",
+    "thermalRef": ""
+  },
+  "rows": {
+    "A1": {
+      "ok": 5,
+      "n": 5,
+      "ref": "landmarks.csv，圖一及 harbor.jpg 同機位。地標由原畫投影，僅驗證對位。",
+      "na": false
+    },
+    "A2": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "A3": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "A4": {
+      "ok": 7,
+      "n": 9,
+      "ref": "shots.csv K01–09。K02 右岸淡出，K08 塔頂超框。",
+      "na": false
+    },
+    "B1": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "B2": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "B3": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "B4": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "C1": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "C2": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "C3": {
+      "ok": 3,
+      "n": 3,
+      "ref": "route0.jpg、route1850.jpg、route3250.jpg。明亮、右側夕照及暗光下的鯊齒和艇身。",
+      "na": false
+    },
+    "C4": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "D1": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "D2": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "D3": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "D4": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "E1": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "E2": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    },
+    "E3": {
+      "ok": 5,
+      "n": 5,
+      "ref": "chase.mp4 畫格 1、48、57、164、207。起航、預警、右閃、撲空、金眼追擊。",
+      "na": false
+    },
+    "E4": {
+      "ok": null,
+      "n": null,
+      "ref": "",
+      "na": false
+    }
+  },
+  "logs": []
+}

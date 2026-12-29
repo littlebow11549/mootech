@@ -12,3 +12,4 @@
 - `shark_attack_SRC008_crest-en.png`：英文笑鯊字標 原稿。
 - `shark_attack_SRC009_crest-ko.png`：韓文笑鯊字標 原稿。
 - `shark_attack_SRC010_crest-th.png`：泰文笑鯊字標 原稿。
+- `shark_attack_SRC011_race-bay.png`：海灣賽道遠景原稿。
