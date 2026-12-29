@@ -30,27 +30,25 @@
   /* 目前連續簽到天數（含今天）；簽到頁示意資料、右側欄與首頁卡片共用 */
   var CI_STREAK = 4;
   var USER = { name: 'meqomcao', balance: 1284500, points: '0.00', turnover: '16,517.41', card: '**** **** **** 1234' };
-  var GAMES = [
-    { id: 'g01', name: 'Lucky Carrot Bank', n: '01', img: IMG + 'games/cms_v7_IMG1313_game-cover-01.webp', cat: 'slot', rtp: '96.7' },
-    { id: 'g04', name: 'Diamond Vault', n: '04', img: IMG + 'games/cms_v7_IMG1316_game-cover-04.webp', cat: 'slot', rtp: '96.2' },
-    { id: 'g03', name: 'Safari Rush', n: '05', img: IMG + 'games/cms_v7_IMG1317_game-cover-05.webp', cat: 'slot', rtp: '96.3' },
-    { id: 'g06', name: 'Royal Roulette', n: '06', img: IMG + 'games/cms_v7_IMG1318_game-cover-06.webp', cat: 'slot', rtp: '96.0' },
-    { id: 'g07', name: 'Cosmic Cascade', n: '07', img: IMG + 'games/cms_v7_IMG1319_game-cover-07.webp', cat: 'slot', rtp: '96.9' },
-    { id: 'g05', name: 'Golden Pharaoh', n: '05', img: IMG + 'games/cms_v7_IMG1315_game-cover-03.webp', cat: 'slot', rtp: '97.1' },
-    { id: 'g08', name: 'Neon Reels', n: '08', img: IMG + 'games/cms_v7_IMG1320_game-cover-08.webp', cat: 'slot', rtp: '96.1' },
-    { id: 'g13', name: 'Treasure Hunt', n: '09', img: IMG + 'games/cms_v7_IMG1321_game-cover-09.webp', cat: 'slot', rtp: '95.9' },
-    { id: 'g02', name: "Lion's Crown", n: '02', img: IMG + 'games/cms_v7_IMG1314_game-cover-02.webp', cat: 'slot', rtp: '96.5' },
-    { id: 'g09', name: 'Wild Harvest', n: '09', img: IMG + 'games/cms_v7_IMG1322_game-cover-10.webp', cat: 'slot', rtp: '95.8' },
-    { id: 'g10', name: 'Grand Roulette', n: '10', img: IMG + 'games/cms_v7_IMG1371_game-cover-grand-roulette.webp', cat: 'live', rtp: '97.3' },
-    { id: 'g11', name: 'Ace Table', n: '11', img: IMG + 'games/cms_v7_IMG1323_game-cover-11.webp', cat: 'live', rtp: '98.6' },
-    { id: 'g12', name: 'Ocean Reef', n: '12', img: IMG + 'games/cms_v7_IMG1324_game-cover-12.webp', cat: 'slot', rtp: '96.4' },
-    { id: 'l01', name: 'Evolution Gaming', mock: 'live-01', cat: 'live' },
-    { id: 'l02', name: 'SA Gaming', mock: 'live-02', cat: 'live' },
-    { id: 'l04', name: 'Dream Gaming', mock: 'live-04', cat: 'live' },
-    { id: 'l05', name: 'Sexy Gaming', mock: 'live-05', cat: 'live' }
-  ];
-  function cover(g) { return g.img ? g.img : g.mock ? 'assets/mock/' + g.mock + '.webp' : IMG + 'games/cms_v7_IMG' + (1234 + Number(g.n)) + '_game-cover-' + g.n + '.webp'; }
-  function gameById(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
+  /* category: [number of the first cover, 'name~studio~rtp|…']; covers are numbered in list order and named after the game. */
+  var CATALOG = {
+    slot: [1757, "Mahjong Ways~pg~96.92|Dragon Gems Mega Wheel~yb|Fortune Tiger~pg~96.81|Wanted Dead or a Wild~hs|Mahjong Ways 2~pg~96.95|Mahjong Legend~am|Fortune Ox~pg~96.75|Bone Bone Fiesta~yb|Fortune Rabbit~pg~96.75|Le Bandit~hs|Fortune Dragon~pg~96.74|Subway Runner~am|Fortune Snake~pg~96.76|Matsing Fortuna~yb|Wild Bounty Showdown~pg~96.75|Chaos Crew~hs|Wild Bandito~pg~96.73|Aztec Empire 1000~am|Fortune Mouse~pg~96.96|Super Tiger~yb|Fortune Horse~pg~96.76|Hand of Anubis~hs|Ganesha Gold~pg~96.08|The Beat of Olympus 1000~am|Dragon Hatch~pg~96.83|Sugar Crush 1000~yb|Captain's Bounty~pg~96.15|Le Pharaoh~hs|Candy Burst~pg~96.95|Neko Reborn~am|Cash Mania~pg~96.75|Pirate Legends~yb|Shark Bounty~pg~96.75|RIP City~hs|Queen of Bounty~pg~96.74|The Monkey King~am|Phoenix Rises~pg~96.7|Light of Apollo~yb|Mermaid Riches~pg~96.71|Le Viking~hs|Medusa II~pg~94.96|Supermarket Spree~pg~96.71|Happy Dragon~yb|Pinata Wins~pg~96.76|Le Zeus~hs|The Great Icescape~pg~96.33|Golden Ace~yb|Royal Hunter~yb|Lucky Meow~yb|Mega Bandit~yb"],
+    live: [1807, "Crazy Time~ev|Lightning Roulette~ev|MONOPOLY Live~ev|XXXtreme Lightning Roulette~ev|Funky Time~ev|Super Sic Bo~ev|Dragon Tiger~ev|Lightning Blackjack~ev|Mega Ball~ev|Immersive Roulette~ev|Speed Roulette~ev|Golden Wealth Baccarat~ev|Dream Catcher~ev|Bac Bo~ev|Infinite Blackjack~ev|Crazy Coin Flip~ev|Arcade Roulette~ev|American Roulette~ev|Gold Vault Roulette~ev|Auto Roulette~ev|Double Ball Roulette~ev|Instant Roulette~ev|Game Night~ev|Big Cock Knockout~ev|Disco Balls~ev|MONOPOLY Roll 'em~ev|Ride Free Blackjack~ev|MONOPOLY Roulette~ev|Dragon Dragon~ev|Always 6 Blackjack~ev|Teen Patti 3 Card~ev|Insurance Baccarat~ev|Super Speed Baccarat~ev|Lightning Sic Bo~ev|Prosperity Tree Baccarat~ev|XXXtreme Lightning Baccarat~ev|Peek Baccarat~ev|Fan Tan~ev|Easy Blackjack~ev|Infinite Bet Stacker Blackjack~ev|Infinite Fun Fun 21 Blackjack~ev|Blackjack Party~ev|Football Studio Dice~ev|Extra Chilli Epic Spins~ev|MONOPOLY Big Baller~ev|Lightning Dice~ev|Live Craps~ev"],
+    fish: [1854, "Jackpot Fishing~ji|Royal Fishing~ji|Cai Shen Fishing Jackpot~jd|Mega Fishing~ji|Happy Fishing~ji|Cai Shen Fishing~jd|Ocean King Jackpot~ji|Bombing Fishing~ji|Dragon of Demons~jd|All-Star Fishing~ji|Jackpot Fishing 2~ji|Fishing Disco~jd|Dragon Fortune~ji|Boom Legend~ji|Shade Dragons Fishing~jd|Dinosaur Tycoon~ji|Dinosaur Tycoon II~ji|Fishing Yilufa~jd|Dragon Treasure~ji|Secret Treasure~ji|Fighter Fire~jd|Fortune King Jackpot~ji|Fortune Zombie~ji|Spirit Tide Legend~jd|Circus Jackpot~ji|Dragon Master~jd"],
+    mini: [1880, "Crash X~tg|Go Rush~ji|Mines~tg|Crash Bonus~ji|Vortex~tg|Plinko~ji|AeroMasters~tg|Tower~ji|Plinko 3000~tg|HiLo~ji|Thimbles 10000~tg|Limbo~ji|Coin Prime XXL~tg|Wheel~ji|Chicken Pirate Route~tg|Mines Gold~ji|Kitty Rush~tg|Color Game~ji|Vault Express~tg|Crash Goal~ji|Turbo Keno~tg|Chicken Dash 10000~ji|Chicken Zap!~tg|Keno~ji|Chicken Goal~tg|Frog Dash~ji|Vortex Power Kick~tg|Crash Cricket~ji|Tiki Coins~tg|Mines Grand~ji|Pinata Mines~tg|Plinko Football~ji|Teen Patti 20-20~tg|Crash Touchdown~ji|Chu Wow 1000~tg|Cash Stack~ji|Cloud Piggies~tg|Thai Hilo~ji|Lucky Mango Mama~tg|Crash Trader~ji|Jewel Clicker: Rockageddon~tg|Crash Fruit~ji|Coin Prime Lucky Stepper~tg|Mines Football~ji|Vortex 2 Xmas~tg"]
+  };
+  var STUDIOS = { pg: 'PG Soft', yb: 'Yellow Bat', am: 'Askmeslot', hs: 'Hacksaw Gaming', ev: 'Evolution', tg: 'Turbo Games', ji: 'JILI', jd: 'JDB' };
+  var GAMES = [], GAME_BY_NAME = {};
+  Object.keys(CATALOG).forEach(function (cat) {
+    CATALOG[cat][1].split('|').forEach(function (row, i) {
+      var f = row.split('~'), slug = f[0].toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      var g = { id: cat + '-' + slug, name: f[0], studio: STUDIOS[f[1]], rtp: f[2] || '', cat: cat, img: IMG + 'games/cms_v7_IMG' + (CATALOG[cat][0] + i) + '_' + slug + '.webp' };
+      GAMES.push(g);
+      GAME_BY_NAME[g.name] = g;
+    });
+  });
+  function gamesIn(cat) { return GAMES.filter(function (g) { return g.cat === cat; }); }
+  var HOME_HOT = ['Mahjong Ways', 'Dragon Gems Mega Wheel', 'Fortune Tiger', 'Crazy Time', 'Sugar Crush 1000', 'Mega Fishing', 'Le Bandit', 'Lightning Roulette', 'Fortune Rabbit', 'Chicken Pirate Route'];
 
   var EVENTS = [
     { href: 'meow-palm.html', ico: 'cat', key: 'nav.MeowPalm', img: '20261223_meow_palm/assets/images/share/meow_palm_IMG068_cover.webp', preview: true, badge: 'new' },
@@ -787,16 +785,14 @@
   /* ── 遊戲卡 ── */
   function gameCard(g, eager, noRtp) {
     var fav = favs().indexOf(g.id) >= 0;
-    var sub = g.sub ? tx(g.sub) : g.mock ? tx('cat.live') : 'Bet100 Originals';
-    var name = g.key ? tx(g.key) : esc(g.name);
     var badge = g.tag ? '<span class="badge absolute left-2 top-2 ' + GAME_TAGS[g.tag][1] + '" data-i18n="' + GAME_TAGS[g.tag][0] + '">' + esc(t(GAME_TAGS[g.tag][0])) + '</span>' : '';
     return '<article class="game" data-game="' + g.id + '">' +
-      '<img src="' + cover(g) + '" alt="" width="480" height="640"' + (eager ? '' : ' loading="lazy"') + ' />' +
+      '<img src="' + g.img + '" alt="" width="480" height="640"' + (eager ? '' : ' loading="lazy"') + ' />' +
       badge + (g.rtp && !noRtp ? '<span class="badge game-rtp num absolute left-2 top-2 text-win">RTP ' + g.rtp + '%</span>' : '') +
       '<button type="button" data-fav="' + g.id + '" aria-pressed="' + fav + '" data-i18n-aria="' + (fav ? 'ui.unfav' : 'ui.fav') + '" aria-label="' + esc(t(fav ? 'ui.unfav' : 'ui.fav')) + '" class="absolute right-0 top-0 z-[1] grid ' + (noRtp ? 'size-9 content-start justify-end p-1.5' : 'size-11 place-items-center') + '">' +
       '<span class="game-rtp grid ' + (noRtp ? 'size-6' : 'size-8') + ' place-items-center rounded-full ' + (fav ? 'text-gold-hi' : 'text-text') + '"><svg class="' + (noRtp ? 'size-3.5' : 'size-4') + '" viewBox="0 0 24 24" fill="' + (fav ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">' + ICON.star + '</svg></span></button>' +
       '<div class="game-play"><button type="button" data-play="' + g.id + '" class="btn btn-gold btn-sm">' + icon('play', 'size-3.5') + tx('ui.play') + '</button></div>' +
-      '<div class="game-info"><h3 class="line-clamp-2 text-sm font-bold">' + name + '</h3><p class="truncate text-xs text-text-dim">' + sub + '</p></div></article>';
+      '<div class="game-info"><h3 class="line-clamp-2 text-sm font-bold">' + esc(g.name) + '</h3><p class="truncate text-xs text-text-dim">' + esc(g.studio) + '</p></div></article>';
   }
   var GAME_TAGS = { h: ['game.tagHot', 'badge-live'], n: ['game.tagNew', 'badge-new'], e: ['game.tagExclusive', 'badge-win'] };
   function bindGames(root, redraw) {
@@ -884,14 +880,14 @@
     { sp: 'esports', lg: 'lg.lol', when: ['when.tomorrow', '19:00'], h: 'T1', a: 'Gen.G', o: ['1.88', '—', '1.92'] }
   ];
   var WINS = [
-    { g: 'g05', p: 'k***9', avatar: 0, bet: '50,000', x: '986', pay: '49,308,000' },
-    { g: 'g10', p: 'm***2', avatar: 1, bet: '100,000', x: '36', pay: '3,600,000' },
-    { g: 'g04', p: 's***7', avatar: 2, bet: '20,000', x: '128', pay: '2,560,000' },
-    { g: 'g11', p: 'j***1', avatar: 3, bet: '200,000', x: '8', pay: '1,600,000' },
-    { g: 'g06', p: 'p***5', avatar: 4, bet: '10,000', x: '102', pay: '1,020,000' },
-    { g: 'g09', p: 'a***8', avatar: 5, bet: '10,000', x: '88', pay: '880,000' },
-    { g: 'g12', p: 't***3', avatar: 6, bet: '5,000', x: '120', pay: '600,000' },
-    { g: 'g02', p: 'r***6', avatar: 7, bet: '5,000', x: '96', pay: '480,000' }
+    { g: 'Mahjong Ways', p: 'k***9', avatar: 0, bet: '50,000', x: '986', pay: '49,308,000' },
+    { g: 'Lightning Roulette', p: 'm***2', avatar: 1, bet: '100,000', x: '36', pay: '3,600,000' },
+    { g: 'Fortune Tiger', p: 's***7', avatar: 2, bet: '20,000', x: '128', pay: '2,560,000' },
+    { g: 'Speed Roulette', p: 'j***1', avatar: 3, bet: '200,000', x: '8', pay: '1,600,000' },
+    { g: 'Sugar Crush 1000', p: 'p***5', avatar: 4, bet: '10,000', x: '102', pay: '1,020,000' },
+    { g: 'Wild Bounty Showdown', p: 'a***8', avatar: 5, bet: '10,000', x: '88', pay: '880,000' },
+    { g: 'Mega Fishing', p: 't***3', avatar: 6, bet: '5,000', x: '120', pay: '600,000' },
+    { g: 'Fortune Ox', p: 'r***6', avatar: 7, bet: '5,000', x: '96', pay: '480,000' }
   ];
   var homeState = { sport: 'hot', picks: null, checked: false };
 
@@ -927,51 +923,15 @@
     return avatarImage(src);
   }
   var WINNERS = [
-    ['Bryan F.', '$293,909', 'winners.casino', 'Live Blackjack - 777 Jackpot'],
-    ['Michael W.', '$31,964', 'winners.poker', 'Super Saturday Series'],
-    ['Kris L.', '$373,018', 'winners.casino', 'A Night with Cleo'],
-    ['Sarah G.', '$28,627', 'winners.poker', 'Black Diamond Poker Open'],
-    ['Shawn S.', '$146,521', 'winners.casino', 'Mystic Elements'],
-    ['Andre D.', '$27,181', 'winners.poker', 'Mad Monday Tournament']
+    ['Bryan F.', '$293,909', 'Crazy Time'],
+    ['Michael W.', '$31,964', 'Le Bandit'],
+    ['Kris L.', '$373,018', 'Lightning Blackjack'],
+    ['Sarah G.', '$28,627', 'Mega Fishing'],
+    ['Shawn S.', '$146,521', 'Mahjong Ways 2'],
+    ['Andre D.', '$27,181', 'Plinko 3000']
   ];
-  var VENDORS = 'EVO WE BG PP BBIN AB YB SA WM PT DG AG SG EZ VR GD JDB KM OG MG PGS JILI CQ9 HB RT NE PNG BNG SPG FC YGG FKG'.split(' ');
-  /* Shown instead of the code; with a logo it is only the image's alt text. The code stays the key for the logo and the mock game count. */
-  var VENDOR_NAME = { AG: 'PlayAce' };
-  /* [file, width, height]; a provider without an entry falls back to its code. */
-  var VENDOR_LOGO = {
-    EVO: ['cms_v7_IMG1717_evolution', 170, 33],
-    BG: ['cms_v7_IMG1718_big-gaming', 109, 96],
-    PP: ['cms_v7_IMG1719_pragmatic-play', 240, 96],
-    AB: ['cms_v7_IMG1720_allbet', 89, 96],
-    YB: ['cms_v7_IMG1721_yeebet', 240, 90],
-    SA: ['cms_v7_IMG1722_sa-gaming', 77, 96],
-    WM: ['cms_v7_IMG1723_wm-casino', 96, 96],
-    PT: ['cms_v7_IMG1724_playtech', 127, 86],
-    DG: ['cms_v7_IMG1725_dream-gaming', 158, 96],
-    SG: ['cms_v7_IMG1726_sexy-gaming', 187, 96],
-    EZ: ['cms_v7_IMG1727_ezugi', 211, 96],
-    JDB: ['cms_v7_IMG1728_jdb', 156, 85],
-    OG: ['cms_v7_IMG1729_oriental-game', 119, 96],
-    MG: ['cms_v7_IMG1730_microgaming', 240, 73],
-    PGS: ['cms_v7_IMG1731_pg-soft', 149, 73],
-    JILI: ['cms_v7_IMG1732_jili', 168, 67],
-    CQ9: ['cms_v7_IMG1733_cq9', 240, 85],
-    HB: ['cms_v7_IMG1734_habanero', 64, 96],
-    RT: ['cms_v7_IMG1735_red-tiger', 101, 96],
-    NE: ['cms_v7_IMG1736_netent', 188, 96],
-    PNG: ['cms_v7_IMG1737_playn-go', 240, 66],
-    BNG: ['cms_v7_IMG1738_booongo', 240, 73],
-    SPG: ['cms_v7_IMG1739_spadegaming', 83, 96],
-    FC: ['cms_v7_IMG1740_fa-chai', 133, 96],
-    YGG: ['cms_v7_IMG1741_yggdrasil', 96, 96],
-    FKG: ['cms_v7_IMG1742_funky-games', 239, 96],
-    WE: ['cms_v7_IMG1744_world-entertainment', 240, 85],
-    BBIN: ['cms_v7_IMG1745_bbin', 95, 37],
-    AG: ['cms_v7_IMG1755_playace', 240, 66],
-    VR: ['cms_v7_IMG1747_venus-casino', 184, 96],
-    GD: ['cms_v7_IMG1748_gold-deluxe', 111, 46],
-    KM: ['cms_v7_IMG1749_kingmidas', 240, 34]
-  };
+  /* Alphabetical, in the order of their logo numbers. */
+  var VENDORS = ["7Mojos", "AdvantPlay", "Alize", "AP Gaming", "Askmeslot", "Hacksaw Gaming", "I Love U", "KingMidas", "Live88", "PG Soft", "Play'n GO", "Spinomenal", "Turbo Games", "UPUP Games", "Winfinity", "YeeBet", "Yellow Bat"];
   var POPUPS = [
     { id: 1, img: IMG + 'announcements/cms_v7_IMG1565_announcement-deposit.webp' },
     { id: 2, img: IMG + 'announcements/cms_v7_IMG1566_announcement-checkin.webp' },
@@ -1014,24 +974,22 @@
       var amt = function (w) { return Number(w[1].replace(/[^\d]/g, '')); };
       var top = WINNERS.reduce(function (m, w, i) { return amt(w) > amt(WINNERS[m]) ? i : m; }, 0);
       wn.innerHTML = WINNERS.map(function (w, i) {
-        return '<li class="win-card' + (i === top ? ' is-hot' : '') + '"><img src="' + coverN(COVER_OK[(i * 3 + 1) % COVER_OK.length]) + '" alt="" width="480" height="640" loading="lazy" class="win-thumb" />' +
-          '<span class="min-w-0 flex-1"><b class="block truncate text-sm">' + esc(w[3]) + '</b>' +
-          '<span class="flex min-w-0 items-center gap-1.5 text-xs text-text-dim"><span class="truncate">' + esc(w[0]) + '</span><span class="text-text-dim" aria-hidden="true">·</span>' + tx(w[2], ' class="truncate"') + '</span>' +
+        var g = GAME_BY_NAME[w[2]];
+        return '<li class="win-card' + (i === top ? ' is-hot' : '') + '"><img src="' + g.img + '" alt="" width="480" height="640" loading="lazy" class="win-thumb" />' +
+          '<span class="min-w-0 flex-1"><b class="block truncate text-sm">' + esc(g.name) + '</b>' +
+          '<span class="flex min-w-0 items-center gap-1.5 text-xs text-text-dim"><span class="truncate">' + esc(w[0]) + '</span><span class="text-text-dim" aria-hidden="true">·</span>' + tx('cat.' + g.cat, ' class="truncate"') + '</span>' +
           '<span class="win-amt num">' + esc(w[1]) + '</span></span>' +
           (i === top ? '<span class="badge badge-live win-hot">' + icon('fire', 'size-3') + 'HOT</span>' : '') + '</li>';
       }).join('');
     }
-    /* Provider cards: game counts are stable mock numbers derived from the code. */
     var vd = $('[data-vendors]');
-    if (vd) vd.innerHTML = VENDORS.map(function (v, i) {
-      var h = 0, lg = VENDOR_LOGO[v], name = VENDOR_NAME[v] || v;
-      for (var k = 0; k < v.length; k++) h = (Math.imul(h, 31) + v.charCodeAt(k)) >>> 0;
-      var thumbs = '';
-      for (var j = 0; j < 4; j++) thumbs += '<img src="' + coverN(COVER_OK[(i + j * 3) % COVER_OK.length]) + '" alt="" width="480" height="640" loading="lazy" />';
-      return '<li><a class="vd-card" href="slot.html"><span class="vd-head"><span class="vd-logo num"' + (lg ? '' : ' aria-hidden="true"') + '>' + (lg ? '<img src="' + IMG + 'providers/' + lg[0] + '.webp" alt="' + name + '" width="' + lg[1] + '" height="' + lg[2] + '" loading="lazy" />' : v) + '</span>' +
-        '<span class="min-w-0 flex-1">' + (lg ? '' : '<b class="block truncate text-sm">' + name + '</b>') + '<small class="block text-xs text-text-dim">' + txn('unit.games', 12 + h % 280) + '</small></span>' + icon('right', 'size-4 text-text-dim') + '</span>' +
-        '<span class="vd-thumbs" aria-hidden="true">' + thumbs + '</span></a></li>';
-    }).join('');
+    if (vd) {
+      $('[data-vendor-count]').textContent = VENDORS.length;
+      vd.innerHTML = VENDORS.map(function (name, i) {
+        var file = 'cms_v7_IMG' + (1925 + i) + '_' + name.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-');
+        return '<li><a class="prov" href="slot.html"><img src="' + IMG + 'providers/' + file + '.webp" alt="' + esc(name) + '" width="100" height="60" loading="lazy" draggable="false" /></a></li>';
+      }).join('');
+    }
   }
 
   function popKey() { var d = new Date(); return 'v7.popupHide.' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -1110,7 +1068,8 @@
       /* Player counts are mock data: a stable number derived from the game id. */
       var players = function (id) { var h = 0; for (var k = 0; k < id.length; k++) h = (Math.imul(h, 131) + id.charCodeAt(k)) >>> 0; return 8 + h % 140; };
       var draw = function () {
-        rail.innerHTML = GAMES.filter(function (g) { return !g.mock; }).slice(0, 10).map(function (g) {
+        rail.innerHTML = HOME_HOT.map(function (n) {
+          var g = GAME_BY_NAME[n];
           return '<div class="cover-item">' + gameCard(g, false, true) +
             '<p class="cover-meta num">' + icon('user', 'size-3.5') + '<span>' + players(g.id) + '</span>' + (g.rtp ? '<span class="cover-rtp ml-auto text-win"><span class="cover-rtp-l">RTP </span>' + g.rtp + '%</span>' : '') + '</p></div>';
         }).join('');
@@ -1180,8 +1139,8 @@
     var wb = $('[data-wins]');
     if (wb && !again) {
       wb.innerHTML = WINS.map(function (w) {
-        var g = gameById(w.g);
-        return '<tr><td class="max-dt:hidden"><span class="flex items-center gap-2 font-bold"><img src="' + cover(g) + '" alt="" width="32" height="32" loading="lazy" class="size-8 rounded-sm object-cover object-top" />' + esc(g.name) + '</span></td>' +
+        var g = GAME_BY_NAME[w.g];
+        return '<tr><td class="max-dt:hidden"><span class="flex items-center gap-2 font-bold"><img src="' + g.img + '" alt="" width="32" height="32" loading="lazy" class="size-8 rounded-sm object-cover object-top" />' + esc(g.name) + '</span></td>' +
           '<td><span class="wins-player">' + leaderboardAvatar(w) + '<span><b>' + esc(g.name) + '</b>' + esc(w.p) + '</span></span></td><td class="r max-dt:hidden">' + w.bet + '</td><td class="r text-text-mid">×' + w.x + '</td><td class="r font-extrabold text-win">' + w.pay + '</td></tr>';
       }).join('');
     }
@@ -1230,18 +1189,7 @@
     }
   }
 
-  /* ── 熱門遊戲：v7 精選在前，其後接 v6 熱門遊戲清單；每次顯示 20 款，「顯示更多」再加 20 ── */
-  var HOT_V6 = "Sugar Rush 9000|Golden Hex|Crown of Aether|Diamond Vortex|Phoenix Reels|Emperor's Fortune|Frost Bandit|Inferno Strike|Arctic Drift|Jade Serpent|Solar Flare Deluxe|Midnight Panther|Celestial Gates|Thunder Bison|Royal Falcon|Crimson Vault|Mystic Lotus|Star Voyager|Dragon's Hoard|Lucky Cascade|Neon Samurai|Shadow Wolf|Golden Pharaoh|Storm Rider|Velvet Fortune|Iron Titan|Moonlight Reels|Blaze Runner|Silver Lynx|Eternal Jackpot|Cursed Blaze|Blazing Rush|Storm Gems|Electric Eclipse|Twilight Dynasty|Lucky Legends|Velvet Dragon|Silver Vault|Cursed Fortune|Cosmic Legends|Velvet Odyssey|Enchanted Reels|Royal Throne|Savage Frontier|Cursed Falcon|Emerald Throne|Neon Bounty|Ancient Phoenix|Golden Phoenix|Molten Phoenix";
-  var hotList = null;
-  function hotGames() {
-    if (hotList) return hotList;
-    var have = GAMES.map(function (g) { return g.name; });
-    hotList = GAMES.concat(HOT_V6.split('|').filter(function (n) { return have.indexOf(n) < 0; }).map(function (n, i) {
-      var c = COVER_OK[i % COVER_OK.length];
-      return { id: 'hot-' + i, name: n, cat: 'slot', img: coverN(c) };
-    }));
-    return hotList;
-  }
+  /* ── 熱門遊戲：老虎機在前、真人在後；老虎機每次顯示 20 款，「顯示更多」再加 20 ── */
   function initHot(again) {
     var grid = $('[data-game-grid]');
     if (!grid) return;
@@ -1254,11 +1202,11 @@
     function draw() {
       var q = state.q.trim().toLowerCase();
       var fl = favs();
-      var list = hotGames().filter(function (g) {
-        return (state.cat === 'all' || g.cat === state.cat) && (!q || g.name.toLowerCase().indexOf(q) >= 0) && (!state.fav || fl.indexOf(g.id) >= 0);
+      var list = GAMES.filter(function (g) {
+        return (g.cat === 'slot' || g.cat === 'live') && (state.cat === 'all' || g.cat === state.cat) && (!q || g.name.toLowerCase().indexOf(q) >= 0) && (!state.fav || fl.indexOf(g.id) >= 0);
       });
-      var orig = list.filter(function (g) { return !g.mock; });
-      var third = list.filter(function (g) { return g.mock; });
+      var orig = list.filter(function (g) { return g.cat === 'slot'; });
+      var third = list.filter(function (g) { return g.cat === 'live'; }).slice(0, q || state.fav || state.cat === 'live' ? undefined : 12);
       var shown = q ? orig : orig.slice(0, state.limit);
       more.hidden = !!q || orig.length <= state.limit;
       $$('[data-cat]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === state.cat)); });
@@ -1641,16 +1589,16 @@
     detail: { title: 'sidebar.withdrawalDetail', date: 'date', filter: { key: 'record.type', field: 'type', opts: ['tx.deposit', 'tx.bonus'] },
       cols: [{ k: 'date', h: 'record.date' }, { k: 'type', h: 'record.type', i18n: true }, { k: 'game', h: 'record.gameName' }, { k: 'act', h: 'record.activityName', i18n: true, wrap: true }, { k: 'dep', h: 'record.depositTurnover', num: true }, { k: 'bonus', h: 'record.bonusTurnover', num: true }, { k: 'prog', h: 'record.progress', progress: true }],
       rows: [
-        ['2025-08-12 10:20', 'tx.deposit', 'Sugar Rush 9000', 'remark.firstDepositBonus100', 50000, 50000, 100],
-        ['2025-08-11 16:50', 'tx.deposit', 'European Roulette', 'remark.wedDeposit10', 30000, 3000, 100],
-        ['2025-08-10 21:05', 'tx.bonus', 'Speed Baccarat', 'remark.weekendRebate5', 0, 12000, 68],
-        ['2025-08-09 14:32', 'tx.deposit', 'Crown of Aether', 'remark.depositFullGift', 20000, 20000, 100],
+        ['2025-08-12 10:20', 'tx.deposit', 'Sugar Crush 1000', 'remark.firstDepositBonus100', 50000, 50000, 100],
+        ['2025-08-11 16:50', 'tx.deposit', 'Speed Roulette', 'remark.wedDeposit10', 30000, 3000, 100],
+        ['2025-08-10 21:05', 'tx.bonus', 'Super Speed Baccarat', 'remark.weekendRebate5', 0, 12000, 68],
+        ['2025-08-09 14:32', 'tx.deposit', 'Mahjong Ways', 'remark.depositFullGift', 20000, 20000, 100],
         ['2025-08-08 09:15', 'tx.bonus', 'Lightning Roulette', 'remark.vipBonus', 0, 8000, 42],
-        ['2025-08-07 19:47', 'tx.deposit', 'Golden Hex', 'remark.firstDepositBonus100', 15000, 15000, 100],
-        ['2025-08-06 12:03', 'tx.bonus', 'Diamond Vortex', 'remark.birthdayGift', 0, 5000, 100],
-        ['2025-08-05 23:18', 'tx.deposit', 'Pai Gow', 'remark.dailyCheckIn', 10000, 1000, 100],
-        ['2025-08-04 08:50', 'tx.bonus', "Texas Hold'em", 'remark.referralBonus', 0, 3000, 25],
-        ['2025-08-03 17:26', 'tx.deposit', 'Three Card Poker', 'remark.sunDeposit', 25000, 2500, 100]
+        ['2025-08-07 19:47', 'tx.deposit', 'Fortune Tiger', 'remark.firstDepositBonus100', 15000, 15000, 100],
+        ['2025-08-06 12:03', 'tx.bonus', 'Le Bandit', 'remark.birthdayGift', 0, 5000, 100],
+        ['2025-08-05 23:18', 'tx.deposit', 'Bac Bo', 'remark.dailyCheckIn', 10000, 1000, 100],
+        ['2025-08-04 08:50', 'tx.bonus', 'Mega Fishing', 'remark.referralBonus', 0, 3000, 25],
+        ['2025-08-03 17:26', 'tx.deposit', 'Teen Patti 3 Card', 'remark.sunDeposit', 25000, 2500, 100]
       ].map(function (r) { return { date: r[0], type: r[1], game: r[2], act: r[3], dep: r[4], bonus: r[5], prog: r[6] }; }) },
     account: { title: 'sidebar.accountRecord', date: 'time', filter: { key: 'record.txType', field: 'type', opts: ['tx.deposit', 'tx.bet', 'tx.payout', 'tx.withdrawal'] },
       cols: [{ k: 'type', h: 'record.txType', i18n: true }, { k: 'time', h: 'record.time' }, { k: 'amt', h: 'record.txAmount', signed: true }, { k: 'bal', h: 'record.currentBalance', num: true }, { k: 'no', h: 'record.txNo' }, { k: 'content', h: 'record.content', i18n: true }],
@@ -1998,43 +1946,28 @@
     if (root) renderRecords(root, REC.friends);
   }
 
-  /* ── 遊戲分類頁（老虎機／真人／捕魚／小遊戲）：名單與標籤沿用 v6，封面用 v7 允許的佔位圖 ── */
+  /* ── 遊戲分類頁（老虎機／真人／捕魚／小遊戲）：名單來自 CATALOG，tags 以清單順序標記 ── */
   var LISTS = {
-    'slot.html': { sub: 'cat.slot', tags: { 0: 'e', 5: 'h', 12: 'n', 21: 'h', 33: 'h', 36: 'n', 40: 'e', 44: 'h' },
-      names: "Sugar Rush 9000|Golden Hex|Crown of Aether|Diamond Vortex|Phoenix Reels|Emperor's Fortune|Frost Bandit|Inferno Strike|Arctic Drift|Jade Serpent|Solar Flare Deluxe|Midnight Panther|Celestial Gates|Thunder Bison|Royal Falcon|Crimson Vault|Mystic Lotus|Star Voyager|Dragon's Hoard|Lucky Cascade|Neon Samurai|Shadow Wolf|Golden Pharaoh|Storm Rider|Velvet Fortune|Iron Titan|Moonlight Reels|Blaze Runner|Silver Lynx|Eternal Jackpot|Mystic Throne|Silver Dragon|Molten Phoenix|Mystic Warrior|Neon Galaxy|Savage Phoenix|Mystic Fortune|Enchanted Fury|Wild Warrior|Vivid Bounty|Fierce Gems|Vivid Vault|Diamond Voyage|Royal Oracle|Golden Gems|Radiant Blaze|Twilight Empire|Silver Kingdom|Storm Reels|Diamond Oracle",
-      img: function (i) { var n = COVER_OK[i % COVER_OK.length]; return coverN(n); } },
-    'live.html': { sub: 'cat.live', tags: { 0: 'h', 1: 'e', 9: 'h', 17: 'n', 33: 'h', 36: 'n', 40: 'e', 44: 'h' },
-      names: "Lightning Roulette|Crazy Time Live|Speed Baccarat|Immersive Roulette|Blackjack Party|Dragon Tiger Live|Sic Bo Deluxe|Baccarat Squeeze|Mega Wheel|Football Studio|Casino Hold'em Live|Andar Bahar|Teen Patti Live|Auto Roulette|Speed Blackjack|VIP Baccarat|Dream Catcher|Monopoly Live|Side Bet City|Lightning Dice|Infinite Blackjack|Free Bet Blackjack|Salon Privé Baccarat|No Commission Baccarat|Power Blackjack|Fan Tan|Bac Bo|Craps Live|Mega Ball|Gonzo's Treasure Hunt|Silver Fury|Emerald Riches|Royal Blaze|Wild Legends|Wild Harvest|Radiant Odyssey|Blazing Fortune|Astral Vault|Savage Fury|Cursed Galaxy|Shadow Throne|Frozen Vault|Frozen Eclipse|Ancient Serpent|Cosmic Riches|Shadow Dragon|Shadow Warrior|Frozen Dynasty|Crimson Gems|Turbo Galaxy",
-      img: function (i) { return 'assets/mock/live-0' + [1, 2, 4, 5][i % 4] + '.webp'; } },
-    'fish.html': { sub: 'cat.fish', tags: { 0: 'h', 6: 'e', 14: 'h', 22: 'n', 33: 'h', 36: 'n', 40: 'e', 44: 'h' },
-      names: 'fish.deepSeaHunter|fish.goldenReef|fish.stormTide|fish.beastOnslaught|fish.coralTreasure|fish.abyssOverlord|fish.poseidonsWrath|fish.frozenFishingGround|fish.lavaEruption|fish.polarWhaleHunt|fish.dragonPalaceTreasure|fish.midnightHarbor|fish.electricShoal|fish.goldenSharkBay|fish.deepSeaTyrant|fish.tidalStrike|fish.rainbowCoral|fish.giantWaveAssault|fish.deepSeaMystery|fish.volcanoFishingGround|fish.glacierBeast|fish.mythicSeaMonster|fish.turboFishing|fish.goldenWaters|fish.deepSeaTreasure|fish.stormFisherman|fish.cosmicFishingGround|fish.tornadoStorm|fish.deepBlueHuntingGround|fish.ultimateFishingKing|Mega Hunter|Royal Master|Mega Party|Thunder Storm|Ocean Legend|Deep Sea Party|Royal King|Royal Storm|Thunder War|Golden Party|Dragon Empire|Ocean War|Mega Legend|Ocean Party|Deep Sea Storm|Royal Party|Dragon King|Dragon Master|Deep Sea King|Thunder Empire',
-      img: function (i) {
-        var slot = i % 8;
-        return IMG + 'games/cms_v7_IMG' + (1611 + slot) + '_fish-cover-0' + (slot + 1) + '.webp';
-      } },
-    'mini-games.html': { sub: 'cat.mini', tags: { 0: 'h', 3: 'e', 11: 'n', 20: 'h', 33: 'h', 36: 'n', 40: 'e', 44: 'h' },
-      names: 'Crash 100|Mines|Plinko|Dice Duel|Tower Climb|Hi-Lo Rush|Wheel of Fate|Coin Flip Royale|Balloon Pop|Rocket Dash|Lucky Ladder|Keno Blitz|Aviator Sprint|Chicken Cross|Limbo Drop|Golden Cups|Speed Wheel|Mystery Box|Fruit Slice|Dragon Tower|Cash Cascade|Spin & Win|Number Rush|Treasure Dig|Bomb Squad|Fast Track|Card Flip Frenzy|Sky Jump|Loot Crate|Turbo Dice|Ancient Oracle|Cursed Kingdom|Storm Serpent|Crimson Carnival|Neon Frontier|Radiant Bounty|Storm Riches|Sacred Tiger|Frozen Vault|Electric Galaxy|Astral Phoenix|Lucky Fortune|Blazing Warrior|Vivid Tiger|Hidden Kingdom|Sacred Oracle|Emerald Dynasty|Enchanted Kingdom|Hidden Throne|Astral Warrior',
-      img: function (i) { var n = COVER_OK[(i + 3) % COVER_OK.length]; return coverN(n); } }
+    'slot.html': { cat: 'slot', tags: { 0: 'e', 5: 'h', 12: 'n', 21: 'h', 33: 'h', 36: 'n', 40: 'e', 44: 'h' } },
+    'live.html': { cat: 'live', tags: { 0: 'h', 1: 'e', 9: 'h', 17: 'n', 33: 'h', 36: 'n', 40: 'e', 44: 'h' } },
+    'fish.html': { cat: 'fish', tags: { 0: 'h', 6: 'e', 14: 'h', 22: 'n', 33: 'h', 36: 'n', 40: 'e', 44: 'h' } },
+    'mini-games.html': { cat: 'mini', tags: { 0: 'h', 3: 'e', 11: 'n', 20: 'h', 33: 'h', 36: 'n', 40: 'e', 44: 'h' } }
   };
   var PAGE_SIZE = 20;
   function initListing(again) {
     var cfg = LISTS[page];
     var grid = $('[data-list-grid]');
     if (!cfg || !grid) return;
-    var prefix = page.replace('.html', '');
-    var games = cfg.list || (cfg.list = cfg.names.split('|').map(function (n, i) {
-      var isKey = /^[a-z]+\.[A-Za-z]+$/.test(n);
-      return { id: prefix + '-' + i, name: isKey ? '' : n, key: isKey ? n : '', img: cfg.img(i), sub: cfg.sub, tag: cfg.tags[i] || '' };
-    }));
+    var games = cfg.list || (cfg.list = gamesIn(cfg.cat));
+    games.forEach(function (g, i) { g.tag = cfg.tags[i] || ''; });
     var state = window.__v7list || (window.__v7list = { tag: 'all', q: '', fav: false, limit: PAGE_SIZE });
     var input = $('[data-list-search]');
-    function label(g) { return g.key ? t(g.key) : g.name; }
     function draw() {
       var q = state.q.trim().toLowerCase();
       var fl = favs();
       var matched = games.filter(function (g) {
         return (state.tag === 'all' || g.tag === state.tag) && (!state.fav || fl.indexOf(g.id) >= 0) &&
-          (!q || label(g).toLowerCase().indexOf(q) >= 0);
+          (!q || g.name.toLowerCase().indexOf(q) >= 0);
       });
       var shown = q ? matched : matched.slice(0, state.limit);
       $$('[data-list-tag]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-list-tag') === state.tag)); });
