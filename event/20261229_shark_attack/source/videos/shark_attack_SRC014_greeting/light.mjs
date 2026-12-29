@@ -47,13 +47,16 @@ export function visibility(T,g,n=160){
 // Lighting and lid lines are evaluated in each pose. The eye pigment follows
 // the moving surface of this particular rig; lidL and lidR can close separately.
 export function portrait(T,mesh){
-  const eyes={value:new T.Vector4()}, affect={value:new T.Vector2()}
+  const eyes={value:new T.Vector4()}, affect={value:new T.Vector4()}
   mesh.material.normalScale.set(.55,.55)
   mesh.material.onBeforeCompile=s=>{
     s.uniforms.eyes=eyes;s.uniforms.affect=affect
     const common=`
       uniform vec4 eyes;
-      uniform vec2 affect;
+      uniform vec4 affect; // raised brow, convergence, focus, amber iris
+      float scowl(float dx){
+        return -.024+.86*dx+.48*dx*dx;
+      }
       varying vec3 rest;
       varying float visibleSky;
     `
@@ -65,6 +68,11 @@ export function portrait(T,mesh){
       float eyeHeight=(position.x<0.?eyes.z:eyes.w);
       float m=smoothstep(2.4,2.93,position.z)*exp(-6.0*pow(abs(abs(position.x)-1.16),2.0));
       transformed.y+=m*(.11*affect.x-.048*eyeHeight)*smoothstep(.36,1.1,position.y);
+      float dx=abs(position.x)-1.201;
+      float fold=position.y-.811+1.34*dx*dx-scowl(dx)-.11;
+      transformed+=normal*(.101*m*affect.z*exp(-35.*fold*fold));
+      float snout=length((vec2(abs(position.x),position.y)-vec2(.74,.68))*vec2(3.7,4.));
+      transformed.y+=.055*affect.z*exp(-snout*snout)*smoothstep(3.,3.4,position.z);
     `)
     s.fragmentShader=common+s.fragmentShader.replace('#include <opaque_fragment>',`
       float ao=clamp(visibleSky,0.,1.);
@@ -110,17 +118,24 @@ export function portrait(T,mesh){
         float arch=1.-smoothstep(.953,1.038,oval);
         float fill=max(arch,max(smoothstep(.045,.31,paint.r),1.-smoothstep(.032,.166,paint.b)));
         float ridge=dy+1.34*dx*dx-.012;
-        float upper=mix(.625-.75*dx*dx,.012,lid);
+        float focus=affect.z, fury=affect.w;
+        float upper=mix(mix(.625-.75*dx*dx,scowl(dx),focus),.012,lid);
         float lower=mix(-.53+1.24*dx*dx,-.01,lid);
         float open=smoothstep(lower-.012,lower+.006,ridge)*(1.-smoothstep(upper-.008,upper+.014,ridge));
         vec2 iris=vec2((dx+.071-.09*(3.05-z)-side*eyes.x+.047*affect.y)*1.03,dy-eyes.y);
+        iris.x-=.028*focus;
         float distance=length(iris)*(1.+affect.x*.12);
         float bottom=smoothstep(-.1,.205,-iris.y);
         vec3 pupil=mix(vec3(.002,.003,.014),vec3(.009,.029,.055),smoothstep(.03,.21,iris.y));
         vec3 ring=mix(vec3(.006,.027,.082),vec3(.015,.28,.61),bottom);
         pupil=mix(pupil,ring,smoothstep(.153,.187,distance));
         pupil=mix(pupil,vec3(.004,.009,.036),smoothstep(.203,.229,distance));
-        float glint=1.-smoothstep(.044,.058,length(iris-vec2(-side*.078,.078)));
+        vec3 gold=mix(vec3(.99,.061,.002),vec3(1.5,.89,.046),smoothstep(-.15,.15,-iris.y));
+        gold+=vec3(.76,.49,.05)*exp(-58.*abs(distance-.183));
+        vec3 ember=mix(vec3(.009,.001,.014),gold,smoothstep(.087,.105,distance));
+        ember=mix(ember,vec3(.043,.005,.007),smoothstep(.18,.212,distance));
+        pupil=mix(pupil,ember,fury);
+        float glint=1.-smoothstep(.044,.058,length(iris-vec2(-side*.078,.078-.038*focus)));
         glint+=.88*(1.-smoothstep(.013,.025,length(iris-vec2(side*.057,.018))));
         pupil+=vec3(1.42,1.65,1.86)*glint;
         vec3 white=mix(vec3(.43,.59,.8),vec3(1.,.99,.98),smoothstep(.33,.78,ao)*(1.-.73*smoothstep(.61,1.05,oval)));
@@ -128,6 +143,8 @@ export function portrait(T,mesh){
         vec3 eye=mix(pupil,white,smoothstep(.222,.24,distance));
         vec3 eyelid=mix(vec3(.004,.082,.31),vec3(.001,.305,.81),smoothstep(-.37,.35,dy));
         float weight=.029*smoothstep(.12,.8,lid);
+        vec3 brow=mix(vec3(.001,.033,.205),vec3(.002,.2,.68),smoothstep(0.,.26,ridge-upper));
+        eyelid=mix(eyelid,brow,focus);
         float line=(1.-smoothstep(weight,weight+.013,abs(ridge-upper)))*smoothstep(.1,.55,lid);
         eyelid=mix(eyelid,vec3(.0,.009,.057),line);
         eyelid+=vec3(.01,.12,.25)*exp(-900.*pow(abs(ridge-upper-.082),2.));
@@ -135,12 +152,22 @@ export function portrait(T,mesh){
         vec3 trim=mix(vec3(.001,.025,.132),vec3(.0,.12,.49),smoothstep(-.14,.38,-dy));
         vec3 clean=mix(trim,eye,arch);
         outgoingLight=mix(outgoingLight,clean,socket*max(1.-smoothstep(1.018,1.12,oval),fill));
+        // Follow the skin through the wind-up and lunge. The crease tapers
+        // into the cheek rather than floating above the moving eye.
+        float span=smoothstep(.74,.988,x)*(1.-smoothstep(1.395,1.67,x))*region;
+        float h=ridge-upper;
+        float width=.082*span*focus;
+        float stroke=1.-smoothstep(width,width+.016,abs(h-.032));
+        float archLight=exp(-112.*(h-.20)*(h-.20));
+        outgoingLight+=vec3(.014,.17,.28)*archLight*span*focus;
+        outgoingLight=mix(outgoingLight,vec3(.002,.013,.073),span*stroke*focus);
+        outgoingLight+=fury*vec3(.17,.031,.003)*exp(-27.*dot(iris,iris))*smoothstep(.15,.25,distance);
       }
       #include <opaque_fragment>
     `)
   }
-  return (x,y,left,right,up,cross)=>{
+  return (x,y,left,right,up,cross,focus,fury)=>{
     eyes.value.set(x,y,left,right)
-    affect.value.set(up,cross)
+    affect.value.set(up,cross,focus,fury)
   }
 }

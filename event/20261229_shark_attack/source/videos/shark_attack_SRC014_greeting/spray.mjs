@@ -51,6 +51,9 @@ function emitters(near){
       if(!side||side===sign)fan(sign,at,near?9:14,height*(near?.83:1),near?95:81,.392)
     }
   }
+  // A separate fan for the double fin strike. The seeded greeting upstream
+  // remains identical, including the splash on the nose-bubble rebound.
+  for(const side of [-1,1])fan(side,6.38,near?12:18,near?385:464,near?88:77,.255)
   return jets
 }
 // Advect a repeatable, band-limited foam texture with the outward current.

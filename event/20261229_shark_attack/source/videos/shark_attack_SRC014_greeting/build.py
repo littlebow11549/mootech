@@ -46,7 +46,11 @@ def frames(out, isolate, sample):
           const {setup} = await import(path);
           window.render = await setup(4);
         }""", './' + (SOURCE / 'studio.mjs').relative_to(EVENT).as_posix())
-        for i in ([0, 24, 75, 101, 125, 136, 150, 169, 239, COUNT] if sample else range(COUNT + 1)):
+        if not isolate:
+            vista = page.evaluate("render(0,'bay').toDataURL('image/png').split(',')[1]")
+            (out / 'harbor.png').write_bytes(base64.b64decode(vista))
+        keys = [0, 24, 75, 101, 125, 138, 150, 169, 184, 196, 209, 224, 239, COUNT]
+        for i in (keys if sample else range(COUNT + 1)):
             encoded = page.evaluate("""([t,plane]) =>
               render(t,plane).toDataURL('image/png').split(',')[1]""",
                                     [i / FPS, 'fish' if isolate else 'composite'])
@@ -60,6 +64,7 @@ def frames(out, isolate, sample):
 def package(out):
     movie = out / 'shark_attack_VID001_greeting.mp4'
     still = out / 'shark_attack_IMG012_greeting.webp'
+    harbor = out / 'shark_attack_IMG013_harbor.webp'
     ffmpeg = ['ffmpeg', '-v', 'error', '-y']
     # 0240 is only for QA. Do not play the neutral pose twice.
     subprocess.run(ffmpeg + [
@@ -71,13 +76,15 @@ def package(out):
     ], check=True)
     subprocess.run(ffmpeg + ['-i', movie, '-frames:v', '1', '-c:v', 'libwebp',
                               '-quality', '93', '-compression_level', '6', still], check=True)
+    subprocess.run(ffmpeg + ['-i', out / 'harbor.png', '-frames:v', '1', '-c:v', 'libwebp',
+                              '-quality', '89', '-compression_level', '6', harbor], check=True)
     probe = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_streams',
                                                  '-of', 'json', movie]))
     stream, = probe['streams']
     assert stream['codec_name'] == 'h264' and stream['pix_fmt'] == 'yuv420p'
     assert (stream['width'], stream['height']) == (1440, 900)
     assert int(stream['nb_frames']) == COUNT and float(stream['duration']) == COUNT / FPS
-    for f in [movie, still]:
+    for f in [movie, still, harbor]:
         print(f.name, f.stat().st_size, hashlib.sha256(f.read_bytes()).hexdigest())
 
 

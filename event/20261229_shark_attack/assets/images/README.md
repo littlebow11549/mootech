@@ -13,4 +13,5 @@
 - `IMG009` — `shark_attack_IMG009_crest-ko.webp`：韓文笑鯊字標；1024×512。
 - `IMG010` — `shark_attack_IMG010_crest-th.webp`：泰文笑鯊字標；1024×512。
 - `IMG011` — `shark_attack_IMG011_race-bay.webp`：陽光島構圖與色彩參考，追逐場景不載入；1942×809。
-- `IMG012` — `shark_attack_IMG012_greeting.webp`：主選單胖鯊待機首幀，減少動態效果與無法播放時使用；1440×900。
+- `IMG012` — `shark_attack_IMG012_greeting.webp`：主選單胖鯊與陽光島首幀，減少動態效果、載入中與無法播放時使用；1440×900。
+- `IMG013` — `shark_attack_IMG013_harbor.webp`：主選單陽光島寬景，沿相同機位延伸桌機與橫式畫面兩側；3600×1120。

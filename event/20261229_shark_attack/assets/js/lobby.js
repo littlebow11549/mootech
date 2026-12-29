@@ -45,6 +45,9 @@ function bindGreeting(lobby,panel){
   const video=lobby.querySelector('.greeting video')
   const air=lobby.querySelector('.reef-air')
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+  // Resolve here because CSS variables otherwise use the stylesheet's directory.
+  const harbor=new URL(EVENT_CONFIG.images.harbor,document.baseURI)
+  lobby.style.setProperty('--panorama','url("'+harbor.href+'")')
   lobby.querySelector('.greeting img').src=EVENT_CONFIG.images.greeting
   video.muted=true
   video.addEventListener('playing',()=>video.classList.add('ready'))
@@ -60,8 +63,11 @@ function bindGreeting(lobby,panel){
       air.append(bead)
     }
   }
+  function isActive(){
+    return !lobby.hidden&&!panel.open&&!document.hidden&&!reduce.matches
+  }
   function sync(){
-    const active=!lobby.hidden&&!panel.open&&!document.hidden&&!reduce.matches
+    const active=isActive()
     air.classList.toggle('moving',active)
     if(!active){
       video.pause()
@@ -73,6 +79,20 @@ function bindGreeting(lobby,panel){
   const state=new MutationObserver(sync)
   state.observe(lobby,{attributes:true,attributeFilter:['hidden']})
   state.observe(panel,{attributes:true,attributeFilter:['open']})
+  // Native looping on WebKit/GStreamer can seek before the final lunge.
+  // Replay only after the full clip and only if the menu is still active.
+  video.addEventListener('ended',sync)
+  // Some players stall after the first decoded frame of a range request.
+  // Leave slow starts alone and allow only one recovery per page.
+  let retried=false
+  video.addEventListener('stalled',()=>{
+    if(retried||video.paused||video.error||video.readyState>=video.HAVE_FUTURE_DATA)return
+    if(video.currentTime<=0||video.currentTime>=.5||!isActive())return
+    retried=true
+    video.pause()
+    video.currentTime=0
+    sync()
+  })
   reduce.addEventListener('change',sync)
   document.addEventListener('visibilitychange',sync)
   addEventListener('pagehide',()=>video.pause())

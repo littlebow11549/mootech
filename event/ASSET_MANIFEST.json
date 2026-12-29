@@ -14747,9 +14747,9 @@
       "id": "IMG012",
       "category": "images",
       "path": "assets/images/shark_attack_IMG012_greeting.webp",
-      "purpose": "主選單胖鯊待機首幀，減少動態效果與無法播放時使用",
-      "bytes": 98254,
-      "sha256": "44ddcfdb98d6b6fd1b5746b9420942b21329117875acd375b2b6ba6a9fb99ea4",
+      "purpose": "主選單胖鯊與陽光島首幀，減少動態效果、載入中與無法播放時使用",
+      "bytes": 170162,
+      "sha256": "0eacfc14354f2ceddee838e79b370005b00613d9633c848d012ae98be5b7159a",
       "width": 1440,
       "height": 900,
       "transparency": "不透明",
@@ -14759,12 +14759,27 @@
     },
     {
       "event": "20261229_shark_attack",
+      "id": "IMG013",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG013_harbor.webp",
+      "purpose": "主選單陽光島寬景，沿相同機位延伸桌機與橫式畫面兩側",
+      "bytes": 303914,
+      "sha256": "b9713c9fd48036e9f06f535163781f5c23b24c8b812a1ee39e40437af6488645",
+      "width": 3600,
+      "height": 1120,
+      "transparency": "不透明",
+      "slots": [
+        "images.harbor"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
       "id": "VID001",
       "category": "videos",
       "path": "assets/videos/shark_attack_VID001_greeting.mp4",
-      "purpose": "主選單胖鯊眨眼、追泡泡、回彈和拍鰭濺水，30 fps",
-      "bytes": 2301224,
-      "sha256": "a4f945e025923a19ac05e76fff03681a73b29a5332a0bf0cfcb573b02e55a76b",
+      "purpose": "主選單胖鯊揮鰭眨眼、追泡、怒氣前撲與陽光島動態海面，30 fps",
+      "bytes": 2832196,
+      "sha256": "e1bb09cfa548f839759b35d979538bf9d11be47e81359e33d88e71ae5b073461",
       "width": 1440,
       "height": 900,
       "transparency": "不透明 H.264，無音軌",
@@ -15851,8 +15866,8 @@
       "event": "20261229_shark_attack",
       "category": "videos",
       "path": "source/videos/shark_attack_SRC014_greeting",
-      "purpose": "以 3D001 製作主選單待機，骨架、燈光、表情、水花、泡泡、影片和首幀的重建原稿",
-      "files": 7
+      "purpose": "以 3D001、3D003 製作主選單待機的骨架、表情、海島、光照、水花、泡泡、影片、首幀與寬景原稿",
+      "files": 8
     }
   ],
   "cleanup": {
