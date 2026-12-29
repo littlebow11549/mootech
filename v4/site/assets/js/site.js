@@ -799,52 +799,31 @@
   }
 
   function evSchedule(e) { return e.preview ? tx('evp.porterPreview') : e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing'); }
-  /* Drag bar under a horizontal rail. Native scrollbars stay hidden on phones, so the thumb is drawn here. A mouse can also drag the cards. */
-  function bindXbar(bar) {
-    var rail = $(bar.getAttribute('data-xbar')), thumb = bar.firstElementChild, moved = false;
-    function sync() {
-      var w = rail.clientWidth, s = rail.scrollWidth, max = s - w;
-      bar.hidden = max <= 2;
-      if (bar.hidden) return;
-      var track = bar.clientWidth, size = Math.max(48, track * w / s);
-      thumb.style.width = size + 'px';
-      thumb.style.transform = 'translateX(' + (track - size) * Math.min(1, Math.max(0, rail.scrollLeft / max)) + 'px)';
-    }
-    function drag(el, down, move) {
-      el.addEventListener('pointerdown', function (e) {
-        if (e.button !== 0 || down(e) === false) return;
-        var x = e.clientX, left = rail.scrollLeft;
-        moved = false;
-        function mv(ev) {
-          if (!moved && Math.abs(ev.clientX - x) < 5) return;
-          moved = true;
-          rail.classList.add('is-dragging');
-          rail.scrollLeft = left + move(ev.clientX - x);
-        }
-        function up() {
-          window.removeEventListener('pointermove', mv);
-          window.removeEventListener('pointerup', up);
-          window.removeEventListener('pointercancel', up);
-          rail.classList.remove('is-dragging');
-        }
-        window.addEventListener('pointermove', mv);
-        window.addEventListener('pointerup', up);
-        window.addEventListener('pointercancel', up);
-      });
-    }
-    drag(bar, function (e) {
-      if (e.target === thumb) return;
-      /* A press on the track moves the thumb there first. */
-      var size = thumb.offsetWidth, r = bar.getBoundingClientRect();
-      rail.classList.add('is-dragging');
-      rail.scrollLeft = (e.clientX - r.left - size / 2) / (r.width - size) * (rail.scrollWidth - rail.clientWidth);
-    }, function (dx) { return dx * (rail.scrollWidth - rail.clientWidth) / (bar.clientWidth - thumb.offsetWidth); });
-    drag(rail, function (e) { return e.pointerType === 'mouse'; }, function (dx) { return -dx; });
+  /* The scrollbar is hidden, so a mouse drags the cards themselves. Touch keeps native scrolling. */
+  function bindDragScroll(rail) {
+    var moved = false;
+    rail.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || e.pointerType !== 'mouse') return;
+      var x = e.clientX, left = rail.scrollLeft;
+      moved = false;
+      function mv(ev) {
+        if (!moved && Math.abs(ev.clientX - x) < 5) return;
+        moved = true;
+        rail.classList.add('is-dragging');
+        rail.scrollLeft = left - (ev.clientX - x);
+      }
+      function up() {
+        window.removeEventListener('pointermove', mv);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        rail.classList.remove('is-dragging');
+      }
+      window.addEventListener('pointermove', mv);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    });
     rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
     rail.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-    rail.addEventListener('scroll', sync, { passive: true });
-    if (window.ResizeObserver) new ResizeObserver(sync).observe(rail); else window.addEventListener('resize', sync);
-    sync();
   }
   function eventCard(e) {
     var badge = e.badge ? '<span class="badge absolute left-2 top-2 z-10 ' + (e.badge === 'new' ? 'badge-new' : 'badge-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '';
@@ -1081,7 +1060,7 @@
       });
     });
 
-    if (!again) $$('[data-xbar]').forEach(bindXbar);
+    if (!again) $$('[data-drag-scroll]').forEach(bindDragScroll);
 
     var mbox = $('[data-matches]');
     if (mbox) {
