@@ -15,6 +15,7 @@
 | IMG003 | [shark_attack_IMG003_ambush.webp](../assets/images/shark_attack_IMG003_ambush.webp) | 深淵巨口水下近景 | 1254×1254 | 不透明 · webp | `images.reef` |
 | IMG004 | [shark_attack_IMG004_storyboard.webp](../assets/images/shark_attack_IMG004_storyboard.webp) | 出航、俯視、躍出與爆炸分鏡 | 1254×1254 | 不透明 · webp | `images.stills` |
 | IMG005 | [shark_attack_IMG005_rescue.webp](../assets/images/shark_attack_IMG005_rescue.webp) | 遊艇救援與橘色快艇 | 1254×1254 | 不透明 · webp | `images.rescue` |
+| IMG006 | [shark_attack_IMG006_underwater.webp](../assets/images/shark_attack_IMG006_underwater.webp) | 直式倍率與進度條下方的水下光束、氣泡與礁石 | 1931×814 | 不透明 · webp | `images.underwater` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -62,6 +63,7 @@
 | 圖片 | [source/images/shark_attack_SRC003_ambush.png](../source/images/shark_attack_SRC003_ambush.png) | 深淵巨口水下近景 PNG 原稿 | 1 |
 | 圖片 | [source/images/shark_attack_SRC004_storyboard.png](../source/images/shark_attack_SRC004_storyboard.png) | 出航、俯視、躍出與爆炸分鏡 PNG 原稿 | 1 |
 | 圖片 | [source/images/shark_attack_SRC005_rescue.png](../source/images/shark_attack_SRC005_rescue.png) | 遊艇救援與橘色快艇 PNG 原稿 | 1 |
+| 圖片 | [source/images/shark_attack_SRC006_underwater.png](../source/images/shark_attack_SRC006_underwater.png) | 直式倍率與進度條下方的水下光束、氣泡與礁石 PNG 原稿 | 1 |
 
 ## 製作／替換驗收
 

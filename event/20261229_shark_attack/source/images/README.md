@@ -7,3 +7,4 @@
 - `shark_attack_SRC003_ambush.png`：深淵巨口水下近景 PNG 原稿。
 - `shark_attack_SRC004_storyboard.png`：出航、俯視、躍出與爆炸分鏡 PNG 原稿。
 - `shark_attack_SRC005_rescue.png`：遊艇救援與橘色快艇 PNG 原稿。
+- `shark_attack_SRC006_underwater.png`：直式倍率與進度條下方的水下光束、氣泡與礁石 PNG 原稿。

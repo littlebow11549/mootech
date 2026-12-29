@@ -14368,6 +14368,22 @@
       "slots": [
         "images.rescue"
       ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG006",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG006_underwater.webp",
+      "purpose": "直式倍率與進度條下方的水下光束、氣泡與礁石",
+      "bytes": 153362,
+      "sha256": "8117c7d30536cfb1d24d464c196a0ea831d263bbf3aaeef6633df266bb091e82",
+      "width": 1931,
+      "height": 814,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "images.underwater"
+      ]
     }
   ],
   "sources": [
@@ -15314,6 +15330,13 @@
       "category": "images",
       "path": "source/images/shark_attack_SRC005_rescue.png",
       "purpose": "遊艇救援與橘色快艇 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC006_underwater.png",
+      "purpose": "直式倍率與進度條下方的水下光束、氣泡與礁石 PNG 原稿",
       "files": 1
     }
   ],

@@ -24,12 +24,11 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 #splash .cta{flex:none;padding:0 25px}
 #game[data-screen="00"] :is(#ocean,#deck){visibility:hidden}
 #ocean,#stage{isolation:isolate;position:relative;overflow:hidden;background:#073298}
-#stage,#art,#stage:after{position:absolute;inset:0}
+#stage,#art{position:absolute;inset:0}
 #stage{z-index:-1;container-type:size}
 #art{bottom:auto;height:max(81%,81cqw);max-height:100%;mask-image:linear-gradient(black 80%,transparent 100%);background-repeat:no-repeat}
 #art.chase{height:max(75%,76cqw);background-position:96% top}
-#stage:after{content:"";background:linear-gradient(transparent 46%,#02479544 55%,#043499 75%,#031e72)}
-#stage:not([data-view=chase]):after{background:linear-gradient(transparent 44%,#0025736e 61%,#023692 81%,#031e72)}
+#stage:after{height:clamp(32%,44cqw,45%)}
 #art.port,#art.sky,#art.jump,#art.fire{height:100cqw;max-height:none}
 #art.abyss,#art.rescue{height:max(86%,100cqw);max-height:none}
 #toolbar{display:flex;align-items:center;gap:clamp(4px,1.6vw,10px);padding:max(5px,env(safe-area-inset-top)) 3.2% 0;position:relative;z-index:2}
@@ -103,7 +102,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
  #splash{background-position:center,center;background-size:cover,cover;align-items:start;justify-content:center;padding:0 0 0 6%;background-image:linear-gradient(90deg,#064498ac,transparent 60%),url(../images/shark_attack_IMG002_pursuit.webp)}
  #splash .brand,#splash p,#loadbar{width:38%;text-align:center}
  #art,#art.chase{height:100%;background-position:89% 40%;mask-image:none}
- #stage:after{background:linear-gradient(transparent 65%,#0019689e)}
+ #stage:after{inset:0;height:auto;mask-image:none;background:linear-gradient(transparent 65%,#0019689e)}
  #stage:not([data-view=chase]){background:linear-gradient(155deg,#047ce7,#39c8fc 52%,#007acd 72%,#03195b)}
  #stage:not([data-view=chase]):after{background:linear-gradient(transparent 60%,#00297eae)}
  #art:is(.port,.sky,.jump,.fire,.abyss,.rescue){height:100%;width:100cqh;left:auto;right:0;mask-image:linear-gradient(90deg,transparent,#000 19%)}

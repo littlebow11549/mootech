@@ -7,3 +7,4 @@
 - `IMG003` — `shark_attack_IMG003_ambush.webp`：深淵巨口水下近景；1254×1254。
 - `IMG004` — `shark_attack_IMG004_storyboard.webp`：出航、俯視、躍出與爆炸分鏡；1254×1254。
 - `IMG005` — `shark_attack_IMG005_rescue.webp`：遊艇救援與橘色快艇；1254×1254。
+- `IMG006` — `shark_attack_IMG006_underwater.webp`：直式倍率與進度條下方的水下光束、氣泡與礁石；1931×814。

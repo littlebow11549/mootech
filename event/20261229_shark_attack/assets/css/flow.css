@@ -60,6 +60,14 @@ button:hover .caption{color:var(--deep)}
 .sTop>i{width:30px;line-height:1;font-size:18px}
 .sTop div{padding:0 10px 0 5px;gap:5px}
 .coin{display:inline-grid;place-items:center;background:linear-gradient(#fff27b,#ffab12);border:1px solid #ffaf0a;box-shadow:inset 0 0 0 1px #ffea55,0 1px #9a5202;border-radius:50%;font-size:10px;color:#e87800;width:16px;height:16px;line-height:1;text-shadow:0 1px #fff98e}
+/* Blend the rippled waterline over the bottom of the portrait scene. */
+.phone:not(.pc) .scene:after,#stage:after{
+ content:"";position:absolute;inset:auto 0 0;height:138px;pointer-events:none;
+ background:linear-gradient(180deg,#003d7800 0%,#00194d36 25%,transparent 66%,#00134973),url(../images/shark_attack_IMG006_underwater.webp) center top/cover no-repeat;
+ mask-image:linear-gradient(transparent,#000 13%)
+}
+.phone:not(.pc) .scene:after{z-index:-1}
+.phone:not(.pc) .track p,#scoreboard .track p{text-shadow:0 1px 3px #001855}
 .score{position:absolute;bottom:48px;left:0;width:100%;color:white;font-size:13px;letter-spacing:.11em;text-shadow:0 2px 5px #023785}
 .score span,.score b{display:inline-flex;align-items:center;gap:.45em;line-height:1.6}
 .score span:before{content:'';width:.55em;height:.55em;border-radius:50%;background:#69ffed;box-shadow:0 0 9px #35fffc}
