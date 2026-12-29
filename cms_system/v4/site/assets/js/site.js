@@ -888,6 +888,8 @@
     ['Andre D.', '$27,181', 'winners.poker', 'Mad Monday Tournament']
   ];
   var VENDORS = 'EVO WE BG PP BBIN AB YB SA WM PT DG AG SG EZ VR GD JDB KM OG MG PGS JILI CQ9 HB RT NE PNG BNG SPG FC YGG FKG'.split(' ');
+  /* Shown instead of the code. The code stays the key for the logo and the mock game count. */
+  var VENDOR_NAME = { AG: 'PlayAce' };
   /* [file, width, height]; a provider without an entry falls back to its code. */
   var VENDOR_LOGO = {
     EVO: ['cms_v7_IMG1717_evolution', 170, 33],
@@ -980,7 +982,7 @@
       var thumbs = '';
       for (var j = 0; j < 4; j++) thumbs += '<img src="' + coverN(COVER_OK[(i + j * 3) % COVER_OK.length]) + '" alt="" width="480" height="640" loading="lazy" />';
       return '<li><a class="vd-card" href="slot.html"><span class="vd-head"><span class="vd-logo num" aria-hidden="true">' + (lg ? '<img src="' + IMG + 'providers/' + lg[0] + '.webp" alt="" width="' + lg[1] + '" height="' + lg[2] + '" loading="lazy" />' : v) + '</span>' +
-        '<span class="min-w-0 flex-1"><b class="block truncate text-sm">' + v + '</b><small class="block text-xs text-text-dim">' + txn('unit.games', 12 + h % 280) + '</small></span>' + icon('right', 'size-4 text-text-dim') + '</span>' +
+        '<span class="min-w-0 flex-1"><b class="block truncate text-sm">' + (VENDOR_NAME[v] || v) + '</b><small class="block text-xs text-text-dim">' + txn('unit.games', 12 + h % 280) + '</small></span>' + icon('right', 'size-4 text-text-dim') + '</span>' +
         '<span class="vd-thumbs" aria-hidden="true">' + thumbs + '</span></a></li>';
     }).join('');
   }
