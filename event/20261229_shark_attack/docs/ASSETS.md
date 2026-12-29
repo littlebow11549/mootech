@@ -33,8 +33,10 @@
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-
-目前採程式合成／未配置背景曲；不建立假的音檔。
+| SFX001 | [shark_attack_SFX001_wake.mp3](../assets/sounds/shark_attack_SFX001_wake.mp3) | 海浪與風聲循環，航行中作為環境音 | 13.88 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.wake` |
+| SFX002 | [shark_attack_SFX002_actions.mp3](../assets/sounds/shark_attack_SFX002_actions.mp3) | 動作音效 8 段，撲咬、閃躲、落水、爆炸、倒數、達標、下潛、加速 | 13.47 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.fx` |
+| SFX003 | [shark_attack_SFX003_captain-zh.mp3](../assets/sounds/shark_attack_SFX003_captain-zh.mp3) | 台灣華語男船長 17 句，6 段海域導航與 11 段局內反應 | 35.32 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.captain` |
+| SFX004 | [shark_attack_SFX004_engine.mp3](../assets/sounds/shark_attack_SFX004_engine.mp3) | 快艇引擎循環，模擬出航到停船 | 7.22 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.engine` |
 
 ### 視覺特效 — `assets/effects/`
 
@@ -57,6 +59,9 @@
 
 | 編號 | 程式來源 | 用途 |
 |---|---|---|
+| GEN001 | [assets/js/free/world.js](../assets/js/free/world.js) | 雙模式共用的即時水面、航道浮標、尾流與三段骨架動畫 |
+| GEN002 | [assets/js/free/circuit.js](../assets/js/free/circuit.js) | 五個海域的環狀航道、地標、天空與氣候過渡 |
+| GEN003 | [assets/js/bonus-effects.js](../assets/js/bonus-effects.js) | 獎金事件的救援艇、警示燈、船側水花與爆炸粒子 |
 
 ## 製作原稿
 
@@ -76,6 +81,7 @@
 | 圖片 | [source/images/shark_attack_SRC010_crest-th.png](../source/images/shark_attack_SRC010_crest-th.png) | 泰文笑鯊字標 原稿 | 1 |
 | 圖片 | [source/images/shark_attack_SRC011_race-bay.png](../source/images/shark_attack_SRC011_race-bay.png) | 海灣賽道遠景原稿 | 1 |
 | 3D 物件與貼圖 | [source/3d/shark_attack_SRC012_bay](../source/3d/shark_attack_SRC012_bay) | 陽光島海灣場景可重建原稿 | 2 |
+| 音效 | [source/sounds/shark_attack_SRC013_mix](../source/sounds/shark_attack_SRC013_mix) | 台灣男船長、動作音效與兩段環境循環的 PCM 母帶、剪輯時間和用途 | 6 |
 
 ## 製作／替換驗收
 

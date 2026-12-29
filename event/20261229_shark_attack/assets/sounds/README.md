@@ -2,5 +2,7 @@
 
 完整編號、用途、尺寸與程式引用見 [素材製作清單](../../docs/ASSETS.md)。
 
-
-目前不適用；不放佔位圖、靜音音檔或空模型。新增需求先登記 ASSET_MANIFEST.json，再製作交付檔。
+- `SFX001` — `shark_attack_SFX001_wake.mp3`：海浪與風聲循環，航行中作為環境音；13.88 秒。
+- `SFX002` — `shark_attack_SFX002_actions.mp3`：動作音效 8 段，撲咬、閃躲、落水、爆炸、倒數、達標、下潛、加速；13.47 秒。
+- `SFX003` — `shark_attack_SFX003_captain-zh.mp3`：台灣華語男船長 17 句，6 段海域導航與 11 段局內反應；35.32 秒。
+- `SFX004` — `shark_attack_SFX004_engine.mp3`：快艇引擎循環，模擬出航到停船；7.22 秒。

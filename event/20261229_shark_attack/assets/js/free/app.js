@@ -1,8 +1,9 @@
 import {Race,names,zones,lapLength} from './race.mjs'
-import {createWorld} from './world.js?v=sr09b'
+import {createWorld} from './world.js?v=sr10'
 import {smooth} from './sea.js?v=sr09'
 
 const $=s=>document.querySelector(s), race=$('#race'),canvas=$('#water'),overlay=$('#overlay')
+const audio=window.SharkAudio
 const g=new Race()
 const txt=(sel,value)=>{const e=$(sel);if(e.textContent!==value)e.textContent=value}
 const show=(sel,visible)=>{$(sel).hidden=!visible}
@@ -30,11 +31,12 @@ function scores(value){
   }catch{return []}
 }
 function dismiss(){
-  overlay.hidden=true;last=performance.now()
+  audio.pause(false);overlay.hidden=true;last=performance.now()
   for(const el of race.children)el.inert=false
   returnFocus?.focus({preventScroll:true})
 }
 function sheet(title,body,label,callback,exit=false){
+  if(state()!=='end')audio.pause(true)
   pointer=null;returnFocus=document.activeElement
   txt('#heading',title);$('#content').innerHTML=body
   txt('#confirm',label);show('#exit',exit)
@@ -47,12 +49,12 @@ function pause(){
   sheet('暫停追逐','<strong>'+Math.floor(g.distance)+' m</strong>航行 '+clock(g.time)+' · 連擊 '+g.combo,'繼續追逐',null,true)
 }
 function home(){
-  touring=false;show('#nextArea',false)
+  audio.reset();touring=false;show('#nextArea',false)
   dismiss();g.reset();preview=crash=0;setState('ready');hud()
   $('#go').focus({preventScroll:true})
 }
 function start(){
-  crash=0;g.reset();last=performance.now()
+  audio.launch();crash=0;g.reset();last=performance.now()
   setState('play');hud();document.activeElement.blur()
 }
 function finish(){
@@ -80,19 +82,19 @@ $('#back').onclick=home
 // Jump to views with the landmark in frame behind the boat. No race ticks or score writes.
 const viewpoints=[0,950,1600,2375,3065]
 $('#tour').onclick=()=>{
-  g.reset();touring=true;setState('demo');hud()
+  audio.launch();g.reset();touring=true;setState('demo');hud()
   txt('#demo b',zones[0]);show('#nextArea',true)
 }
 $('#nextArea').onclick=()=>{
   g.distance=viewpoints[(g.zone+1)%zones.length]
-  txt('#demo b',zones[g.zone])
+  audio.area(g.zone);txt('#demo b',zones[g.zone])
 }
 $('#showcase').onclick=()=>{g.reset();preview=0;setState('demo');hud()}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();last=performance.now()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();audio.pause(document.hidden||!overlay.hidden);last=performance.now()})
 window.addEventListener('blur',pause)
 function input(dir){
   if(!overlay.hidden||state()!=='play')return
-  if(g.input(dir))hud()
+  if(g.input(dir)){audio.steer(dir);hud()}
 }
 for(const [id,d] of [['#left',-1],['#right',1],['#boost',0]]){
   $(id).onpointerdown=e=>{if(e.button===0){e.preventDefault();input(d)}}
@@ -172,7 +174,7 @@ function loop(now){
     let review=null
     if(state()==='play'){
       if(g.slow>0){g.slow=Math.max(0,g.slow-dt);dt*=.42}
-      g.tick(dt)
+      g.tick(dt);audio.chase(g)
       if(g.ended)setState('crash')
       hud()
     }else if(state()==='crash'){
@@ -181,7 +183,7 @@ function loop(now){
     }else if(state()==='demo'){
       if(touring){
         g.distance=(g.distance+dt*25)%lapLength
-        txt('#demo b',zones[g.zone])
+        audio.area(g.zone);txt('#demo b',zones[g.zone])
       }else{
         preview=(preview+dt)%12;review=showcase(preview)
       }
@@ -192,7 +194,7 @@ function loop(now){
 }
 bindGameView(wide=>{setHome(wide);pointer=null;world?.size()})
 function failed(){
-  setState('loading')
+  audio.reset();setState('loading')
   txt('#tip','無法啟動 3D，請確認連線及 WebGL 2 支援')
   txt('#go','重新載入');$('#go').disabled=false;$('#go').onclick=()=>location.reload()
 }

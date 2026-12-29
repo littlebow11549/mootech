@@ -3,7 +3,8 @@
   const $$=q=>document.querySelectorAll(q)
   const panel=$('#panel'), game=$('#game')
   let landscape=false
-  const lobby=$('#lobby')
+  const lobby=$('#lobby'),canvas=$('#bonusWater'),audio=window.SharkAudio
+  let theatre,loading=false,heard='',fallback=false
   const {s,account,action,tick,reset,stop,save,interrupt,resume,emit}=Voyage.create(render)
   const fmt=v=>v.toLocaleString('en-US')
   const mult=x=>(x/100).toFixed(2)+'×'
@@ -61,10 +62,15 @@
     if(booting)return
     const r=s.round, a=account(), p=s.phase, ready=p==='ready',done=!!r?.finished
     const active=p==='run',stopVisible=s.auto && !ready && (s.remaining>0 || p==='between')
+    if(p!==heard){
+      if(heard&&heard!=='offline'&&p!=='offline')audio.prize(p,r)
+      heard=p
+    }
     const entry=screen()
     game.dataset.screen=entry;game.dataset.phase=p
     game.dataset.result=done?(r.win?'won':'lost'):''
     $('#balance').textContent=fmt(a.points)
+    $('#toolbar').classList.toggle('large-balance',a.points>=100000)
     $('#mode').textContent=s.trial?'試玩積分':'模擬積分'
     $('#mode').setAttribute('aria-label','遊戲選單 · '+$('#mode').textContent)
     $('#mode').title=s.trial?'試玩模式':'本機模擬，無金流'
@@ -155,10 +161,11 @@
   }
   function hide(){
     if(blocked.includes(s.phase))return
+    audio.pause(false,['run','abyss','rescue','escape'].includes(s.phase))
     openPage='';panel.close();lastTime=performance.now()
   }
   function show(key){
-    openPage=key
+    audio.pause(key!=='pending');openPage=key
     panel.dataset.screen=shots[key]||screen()
     panel.className=blocked.includes(key)?'system':''
     const noClose=blocked.includes(key)
@@ -186,11 +193,7 @@
     if(!btn || btn.disabled || booting || game.hidden)return
     const k=btn.dataset.do
     if(k==='close')return hide()
-    if(k==='lobby'){
-      hide()
-      history.replaceState(null,'',location.pathname+location.search)
-      return selectPage()
-    }
+    if(k==='lobby')return backToLobby()
     if(k==='record'||k==='last'){
       selected=k==='last'?demoRecord():account().history.find(h=>h.id===Number(btn.dataset.id))
       return show('detail')
@@ -208,6 +211,7 @@
       return
     }
     if(k==='action'){
+      audio.unlock()
       $('#notice').hidden=true
       if(s.phase==='ready'&&s.stake>account().points)return show('replenish')
       if(s.phase==='countdown')return reset()
@@ -233,46 +237,67 @@
     const b=panel.getBoundingClientRect()
     if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)hide()
   }}
-  bindGameView(wide=>{landscape=wide;game.dataset.screen=screen()})
+  function paint(dt=0,force=true){
+    if(!theatre||game.hidden)return
+    try{theatre.frame(s.phase,s.rate,landscape,dt,force)}catch{useFallback()}
+  }
+  bindGameView(wide=>{
+    landscape=wide
+    if(!booting){game.dataset.screen=screen();paint()}
+  })
+  addEventListener('resize',()=>paint())
   const review=new URLSearchParams(location.search).get('review')==='1'
-  const orientation=$('#orientation')
+  const orientation=$('#orientation'),sound=$('#sound')
+  function backToLobby(){
+    history.replaceState(null,'',location.pathname+location.search)
+    selectPage()
+  }
+  $('#loadBack').onclick=backToLobby
   function selectPage(){
     const inGame=location.hash==='#bonus'
     if(panel.open){panel.close();openPage=''}
     if(!inGame){
-      save()
-      $('#viewTools').append(orientation)
+      audio.pause(true);theatre?.save();save()
+      $('#viewTools').append(sound,orientation)
       $('#prizeHint').textContent=during()?'繼續上次航程':'設定倍率，適時兌現'
     }else{
+      $('#toolbar').insertBefore(sound,$('[data-do=help]'))
       $('#toolbar').insertBefore(orientation,$('[data-do=help]'))
     }
     lobby.hidden=inGame;game.hidden=!inGame
     lastTime=performance.now()
+    if(inGame&&booting&&!loading)loadStage()
     if(inGame&&!booting){
-      render()
+      if(!during())audio.pause(false)
+      render();paint()
       if(!panel.open&&during())show('pause')
     }
   }
   // Every entry starts on the picker. Only an explicit choice resumes a saved voyage.
   if(location.hash==='#bonus')history.replaceState(null,'',location.pathname+location.search)
   addEventListener('hashchange',selectPage)
+  $('#prizeLink').addEventListener('click',()=>audio.unlock())
   selectPage()
   setupLobby(account,()=>landscape)
   function frame(now){
     const elapsed=Math.min(250,Math.max(0,now-lastTime));lastTime=now
-    if(!game.hidden&&!document.hidden && (!panel.open||openPage==='pending') && during()){
-      tick(elapsed)
-      if(['countdown','run','between'].includes(s.phase))live()
+    if(!game.hidden&&!document.hidden&&(!panel.open||openPage==='pending')){
+      if(during()){
+        tick(elapsed)
+        if(['countdown','run','between'].includes(s.phase))live()
+      }
+      paint(elapsed/1000,false)
     }
     requestAnimationFrame(frame)
   }
-  addEventListener('pagehide',save)
+  addEventListener('pagehide',()=>{save();theatre?.save()})
   addEventListener('offline',()=>{if(!booting&&!game.hidden)interrupt()})
   document.addEventListener('visibilitychange',()=>{
     lastTime=performance.now()
-    if(document.hidden){save();if(!booting&&!game.hidden&&!panel.open&&during())show('pause')}
+    audio.pause(document.hidden||game.hidden||(panel.open&&openPage!=='pending'))
+    if(document.hidden){theatre?.save();save();if(!booting&&!game.hidden&&!panel.open&&during())show('pause')}
   })
-  async function load(){
+  function loadLogo(){
     let lang=new URLSearchParams(location.search).get('lang')
     try {
       if(!lang) lang=sessionStorage.getItem('cms-zh-preview')==='1'?'zh':localStorage.getItem('v7.locale')
@@ -283,24 +308,41 @@
       img.src=logo
       img.alt=({en:'Shark Rush',ko:'샤크 러시',th:'ชาร์ก รัช'})[lang]||'巨鯊狂襲'
     }
-    let count=0
-    const list=Object.values({...EVENT_CONFIG.images,logo})
-    await Promise.all(list.map(async url=>{
-      const img=new Image()
-      img.src=url;await img.decode()
-      const progress=Math.round(++count/list.length*100)
-      $('#loadbar div').style.width=progress+'%';$('#loading').textContent='快艇整備中　'+progress+'%'
-    }))
-    await new Promise(resolve=>setTimeout(resolve,850))
-    booting=false;if(!game.hidden)render()
+  }
+  function useFallback(){
+    if(fallback)return
+    fallback=true;theatre=null
+    $('#stage').dataset.renderer='stills'
+    toast('3D 暫時無法載入，已切換為插畫模式')
+  }
+  canvas.addEventListener('webglcontextlost',useFallback)
+  async function loadStage(){
+    loading=true
+    function progress(n){
+      $('#loadbar div').style.width=n+'%'
+      $('#loading').textContent='3D 快艇整備中　'+n+'%'
+    }
+    const started=performance.now()
+    progress(5)
+    try{
+      const {createBonus}=await import('./bonus.js?v=sr10')
+      progress(24)
+      const ready=await createBonus(canvas,progress)
+      if(!fallback){
+        theatre=ready
+        $('#stage').dataset.renderer='webgl'
+        paint()
+      }
+    }catch{useFallback()}
+    progress(100)
+    await new Promise(resolve=>setTimeout(resolve,Math.max(0,560-(performance.now()-started))))
+    booting=false
     $('#splash').remove()
-    if(!game.hidden&&!panel.open&&during())show('pause')
+    if(!game.hidden){
+      audio.pause(false);render();paint()
+      if(!panel.open&&during())show('pause')
+    }
     lastTime=performance.now();requestAnimationFrame(frame)
   }
-  load().catch(()=>{
-    $('#loading').textContent='場景載入失敗，請重新載入。'
-    const retry=document.createElement('button')
-    retry.textContent='重新載入';retry.className='cta';retry.onclick=()=>location.reload()
-    $('#splash').append(retry)
-  })
+  loadLogo()
 })()

@@ -4,13 +4,26 @@
 
 ### 互動試玩
 
-從 CMS 首頁或 V4 活動卡進入 play.html 時先選模式，預設直式。遊戲入口沿用 CMS 的語系字標。兩個模式左上角是「主選單」。重新載入會回到模式選擇。
+從 CMS 首頁或 V4 活動卡進入 play.html 時先選模式，預設直式。遊戲入口沿用 CMS 的語系字標。Logo、模式選擇及說明置中。兩個模式左上角是「主選單」。重新載入會回到模式選擇。
 
 - 追逐模式使用 WebGL 2。按「開始追逐」，按方向鍵、點按或滑動閃躲。能量滿時可加速。進行中可從暫停選單離開，當日最佳存在本機。
-- 獎金模式使用原有的倍率分鏡，含 19 幕手機與 1 幕桌機。點數字可改倍率和投入，追逐時可以提前兌現。手動或自動航程在回選單後暫停，同分頁選回獎金模式再繼續。沒有現金收付。
+- 獎金模式沿用倍率面板，上半部共用追逐模式的 WebGL 2 航道、快艇及胖鯊。按倍率和已觸發事件演出。3D 無法啟用時會提示改用插畫。點數字可改倍率和投入，追逐時可以提前兌現。手動或自動航程在回選單後暫停，同分頁選回獎金模式再繼續。沒有現金收付。
 - 本機走查用隨機局停止門檻最高 3.95×，較高目標可在 play.html?review=1 進入獎金模式，從右上選單的「試看情境」選擇「順利達標」測試。深淵事件示例固定在 1.58×。玩法與機率未定。
 
-在本目錄啟動 python3 -m http.server 3124，使用已安裝 Playwright 和 Chromium 的環境執行專案根目錄 scripts/verify-shark-rush.py。SHARK_URL 可指定其他試玩網址。
+兩個模式共用台灣華語虛構男船長及環境音。按喇叭可靜音，偏好留在目前瀏覽器。進入主選單時不下載 GLB 或音訊。語音和音效使用 `assets/js/config.js` 內的秒數，圖像分鏡仍可從流程圖檢視。
+
+### 本機驗收
+
+從 cms_system 根目錄啟動 `python3 -m http.server 3215 --bind 127.0.0.1`。兩個模式都會從另一個活動共用 Three.js，需保留完整的 event 路徑。開啟 [本機選單](http://127.0.0.1:3215/event/20261229_shark_attack/play.html)。
+
+使用 Playwright 和 Chromium，從根目錄執行以下指令。SHARK_URL 可指定其他試玩網址。預設會確認 WebGL 畫布可見，插畫降級另外跑。
+
+```sh
+python3 scripts/verify-shark-rush.py
+SHARK_RENDERER=stills python3 scripts/verify-shark-rush.py
+node event/20261229_shark_attack/qa/bay-r2/route-check.mjs
+node event/20261229_shark_attack/qa/circuit-r3/circuit-check.mjs
+```
 
 ### 初版流程圖基準
 
