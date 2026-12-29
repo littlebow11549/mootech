@@ -20,9 +20,9 @@
     { id: 'th', label: 'ไทย' }
   ];
   var SKINS = [
-    { id: 'sapphire', label: '藍寶', desc: '深海軍藍＋電光藍主強調（預設）' },
+    { id: 'platinum', label: '白金黑', desc: '中性黑底＋白金主強調（預設）' },
+    { id: 'sapphire', label: '藍寶', desc: '深海軍藍＋電光藍主強調' },
     { id: 'amethyst', label: '紫晶', desc: '紫黑底＋紫色主強調' },
-    { id: 'platinum', label: '白金黑', desc: '中性黑底＋白金主強調' },
     { id: 'rose', label: '玫瑰紅', desc: '酒黑底＋玫瑰紅主強調' },
     { id: 'teal', label: '青綠', desc: '墨綠底＋青綠主強調' }
   ];
