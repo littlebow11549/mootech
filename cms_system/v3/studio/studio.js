@@ -792,7 +792,12 @@
     try {
       var win = frame.contentWindow;
       if (win && typeof win.__cmsApplyChrome === 'function') win.__cmsApplyChrome(normalizeChrome(draft.chrome));
-      if (win && typeof win.__cmsApplyHeroBanners === 'function') win.__cmsApplyHeroBanners(normalizeBanners(draft.banners));
+      /* Until the set is edited, every page keeps the banner it ships with. */
+      var bannersEdited = JSON.stringify(normalizeBanners(draft.banners)) !== JSON.stringify(defaultBanners());
+      if (win && typeof win.__cmsApplyHeroBanners === 'function' && (bannersEdited || win.__cmsBannersEdited)) {
+        win.__cmsBannersEdited = true;
+        win.__cmsApplyHeroBanners(normalizeBanners(draft.banners));
+      }
       if (win && typeof win.__cmsApplySectionVariants === 'function') win.__cmsApplySectionVariants(normalizeSectionVariants(draft.sectionVariants));
     } catch (e) {}
   }

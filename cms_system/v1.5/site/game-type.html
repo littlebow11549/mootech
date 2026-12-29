@@ -14,9 +14,9 @@
 
       <main class="bg-navy min-h-[60vh]">
         <section class="relative bg-navy overflow-hidden">
-          <!-- TODO: 暫用首頁 banner 素材佔位,待各分類正式 banner 到位後替換 -->
+          <!-- TODO: 體育以外的分類暫用首頁 banner 素材佔位,待正式 banner 到位後替換 -->
           <div class="relative w-full">
-            <div class="w-full block"><img src="assets/images/banner/banner.jpg" alt="banner" class="w-full block" /></div>
+            <div class="w-full block"><img src="assets/images/banner/banner.jpg" alt="banner" class="w-full block" data-type-banner /></div>
           </div>
         </section>
 
@@ -93,6 +93,10 @@
         var ALL_GAMES_TYPES = ['slot', 'mini_game', 'fish'];
 
         var type = new URLSearchParams(location.search).get('type') || 'hotgames';
+        if (type === 'sports') {
+          W.qs('[data-type-banner]').src = 'assets/images/banner/cms_system_IMG1947_sports.webp';
+          W.qs('[data-type-banner]').alt = 'WIN100% SPORTS';
+        }
         var showOptions = type !== 'hotgames';
         var showAllGamesTab = ALL_GAMES_TYPES.indexOf(type) !== -1;
         var activeOption = type === 'hotgames' ? 'hotgames' : showAllGamesTab ? 'allGames' : 'vendor';

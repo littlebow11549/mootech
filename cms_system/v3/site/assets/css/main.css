@@ -799,6 +799,11 @@ img { display: block; }
   pointer-events: none;
 }
 .hero-slide.active { opacity: 1; pointer-events: auto; }
+/* 圖文合一的橫幅:依圖片比例撐高,文字才不會被裁掉 */
+.hero.hero-photo { height: auto; aspect-ratio: 1958 / 466; }
+.hero-photo .hero-bg { --hero-overlay: linear-gradient(transparent, transparent); }
+.hero-photo-link { position: absolute; inset: 0; border-radius: inherit; }
+.hero-photo-link:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 .hero-bg {
   position: absolute; inset: 0;
   background-color: var(--preview-neutral-900);
