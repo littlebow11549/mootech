@@ -1,3 +1,9 @@
+## UI-05　活動封面語系和巨鯊橫直切換
+
+V4 [活動總覽](v4/site/events.html)、首頁及活動詳情採底圖和獨立 Logo，英、韓、泰隨選單切換，繁中沿用 Ctrl+Alt+L 預覽。CMS 首頁試玩捷徑沿用本機語系。九款活動預設直式。[巨鯊試玩](event/20261229_shark_attack/play.html) 右上角積分和教學之間的旋轉鍵只切換遊玩版面，直握手機切橫式會旋轉遊戲和彈窗，橫握時自動對齊。重載恢復直式，局內存檔沿用原規則。遊戲內文仍為繁中，僅模擬積分。分支 event/localized-covers，隨 main 發布，部署與實機確認分開記錄。
+
+Chromium 模擬測試。scripts/verify-event-covers.py 驗證 9 款 × 4 語系各自載入不同 Logo、首頁進入韓文巨鯊、8 個詳情頁直式容器與韓泰切換。scripts/verify-shark-rush.py 覆蓋 20 幕、8 組尺寸，在 390×844 和 1440×900 追逐中切換並比對積分、即時和目標倍率，重載後回到直式。另測 390×844 轉 844×390 及 CMS 首頁入口。npm run build、活動和全站素材檢查通過。尚未在實體裝置驗收。
+
 ## 巨鯊狂襲 ｜ UI-04 CMS 可點擊試玩入口
 
 依「我要在cms_system裡可以點開來」，CMS 首頁 V4 區塊、V4 首頁活動列、活動總覽第一張與活動導覽接到 [巨鯊狂襲試玩](event/20261229_shark_attack/play.html)。IMG007 沿用 SRC001、SRC002。活動根目錄自動進入試玩，原稿移至 [flow.html](event/20261229_shark_attack/flow.html)。試玩以繁中提供，獨立模擬積分，不收費、不動 CMS 帳戶。

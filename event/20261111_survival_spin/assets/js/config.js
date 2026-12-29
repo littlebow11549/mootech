@@ -7,6 +7,7 @@
  * 第 1 個獎項的扇區中心對準正上方指針，其餘順時針排列。
  */
 window.EVENT_CONFIG = {
+  "coverScene": "assets/images/share/survival_spin_IMG077_cover-scene.webp",
   mallProducts: {
     single: 'assets/images/mall/survival_spin_IMG033_mall-single.webp',
     ten: 'assets/images/mall/survival_spin_IMG034_mall-ten.webp',
@@ -56,7 +57,7 @@ window.EVENT_CONFIG = {
           en: 'assets/images/title/survival_spin_IMG028_title-en.webp',
           ko: 'assets/images/title/survival_spin_IMG029_title-ko.webp?v=20261118-perf1',
           th: 'assets/images/title/survival_spin_IMG030_title-th.webp?v=20261118-perf1',
-          zh: 'assets/images/title/survival_spin_IMG028_title-en.webp'
+          zh: 'assets/images/title/survival_spin_IMG078_title-zh.webp'
         },
         stageBg: 'assets/images/scene/survival_spin_IMG025_stage-bg.webp',
         infoBg: 'assets/images/scene/survival_spin_IMG015_info-bg.webp',

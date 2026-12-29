@@ -71,6 +71,7 @@
 | IMG059 | [card_pack_IMG059_ui-icon-sound-off-pressed.webp](../assets/images/ui/card_pack_IMG059_ui-icon-sound-off-pressed.webp) | 音效關，按下（AR-084 預覽） | 172×172 | 保留 alpha · webp | `ui.images.icon_sound_off_pressed` |
 | IMG060 | [card_pack_IMG060_ui-icon-tap.webp](../assets/images/ui/card_pack_IMG060_ui-icon-tap.webp) | 點選圖示（AR-084 預覽） | 172×172 | 保留 alpha · webp | `ui.images.icon_tap` |
 | IMG061 | [card_pack_IMG061_ui-icon-step-medallion.webp](../assets/images/ui/card_pack_IMG061_ui-icon-step-medallion.webp) | 規則序號圓章（AR-084 預覽） | 172×172 | 保留 alpha · webp | `ui.images.icon_step_medallion` |
+| IMG062 | [card_pack_IMG062_cover-scene.webp](../assets/images/share/card_pack_IMG062_cover-scene.webp) | CMS 活動卡無字場景，左側疊加各語系標題 | 1024×504 | 不透明 · webp | `coverScene` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -143,6 +144,7 @@
 | 圖片 | [source/images/card_pack_SRC006_title](../source/images/card_pack_SRC006_title) | 可編輯原稿／製作來源：title | 11 |
 | 圖片 | [source/images/card_pack_SRC007_ui](../source/images/card_pack_SRC007_ui) | 可編輯原稿／製作來源：ui | 11 |
 | 圖片 | [source/images/card_pack_SRC004_mall-products.png](../source/images/card_pack_SRC004_mall-products.png) | 商城四款商品宣傳圖母稿；2×2 等分，對應 single／ten／value／vip；影像生成，以現行卡包素材為視覺參考 | 1 |
+| 圖片 | [source/images/card_pack_SRC008_cover-scene.png](../source/images/card_pack_SRC008_cover-scene.png) | CMS 活動卡無字場景，左側疊加各語系標題 原稿 | 1 |
 
 ## 製作／替換驗收
 

@@ -1,7 +1,8 @@
 (() => {
   const $=q=>document.querySelector(q)
   const $$=q=>document.querySelectorAll(q)
-  const panel=$('#panel'), game=$('#game'), wide=matchMedia('(min-aspect-ratio: 6/5) and (min-width: 600px)')
+  const panel=$('#panel'), game=$('#game'), viewport=$('#viewport'), orientation=$('#orientation')
+  let landscape=false
   const {s,account,action,tick,reset,stop,save,interrupt,resume,emit}=Voyage.create(render)
   const fmt=v=>v.toLocaleString('en-US')
   const mult=x=>(x/100).toFixed(2)+'×'
@@ -42,7 +43,7 @@
   })[s.phase]||'chase'
   function screen(){
     const ids={ready:s.trial?'10':'01',countdown:'01',pending:s.auto?'20-A':'21-M',
-      timeout:'21-F',offline:'09',run:s.auto?'14':wide.matches?'20-PC':'02',
+      timeout:'21-F',offline:'09',run:s.auto?'14':landscape?'20-PC':'02',
       abyss:'03',blast:'04',escape:'05',rescue:'06',won:'07',lost:'08',between:'15'}
     return ids[s.phase]
   }
@@ -226,7 +227,30 @@
     const b=panel.getBoundingClientRect()
     if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)hide()
   }}
-  wide.addEventListener('change',()=>{game.dataset.screen=screen()})
+  // Layout only. Keep the same voyage, inputs, and clock when switching.
+  function fitView(){
+    const turned=landscape && innerHeight>innerWidth
+    const w=turned?innerHeight:innerWidth, h=turned?innerWidth:innerHeight
+    const width=landscape?Math.min(w,h*2.2,1920):Math.min(w,h*.58,520)
+    const height=landscape?Math.min(h,width/1.5,1080):Math.min(h,width*2.35)
+    const scale=Math.min(1,width/(landscape?600:320),height/(landscape?350:590))
+    viewport.dataset.wide=landscape
+    document.body.dataset.turned=turned
+    viewport.style.width=width/scale+'px'
+    viewport.style.height=height/scale+'px'
+    viewport.style.setProperty('--scale',scale)
+    viewport.style.setProperty('--turn',turned?'90deg':'0deg')
+  }
+  orientation.onclick=()=>{
+    landscape=!landscape
+    orientation.setAttribute('aria-pressed',String(landscape))
+    orientation.title=landscape?'切換直式':'切換橫式'
+    orientation.setAttribute('aria-label',orientation.title)
+    fitView()
+    game.dataset.screen=screen()
+  }
+  addEventListener('resize',fitView)
+  fitView()
   function frame(now){
     const elapsed=Math.min(250,Math.max(0,now-lastTime));lastTime=now
     if(!document.hidden && (!panel.open||openPage==='pending') && during()){
@@ -242,9 +266,18 @@
     if(document.hidden){save();if(!booting&&!panel.open&&during())show('pause')}
   })
   async function load(){
-    for(const img of $$('.brand'))img.src=EVENT_CONFIG.images.logo
+    let lang=new URLSearchParams(location.search).get('lang')
+    try {
+      if(!lang) lang=sessionStorage.getItem('cms-zh-preview')==='1'?'zh':localStorage.getItem('v7.locale')
+    } catch {}
+    if(!Object.hasOwn(EVENT_CONFIG.logos,lang))lang='zh'
+    const logo=EVENT_CONFIG.logos[lang]
+    for(const img of $$('.brand')){
+      img.src=logo
+      img.alt=({en:'Shark Rush',ko:'샤크 러시',th:'ชาร์ก รัช'})[lang]||'巨鯊狂襲'
+    }
     let count=0
-    const list=Object.values(EVENT_CONFIG.images)
+    const list=Object.values({...EVENT_CONFIG.images,logo})
     await Promise.all(list.map(async url=>{
       const img=new Image()
       img.src=url;await img.decode()

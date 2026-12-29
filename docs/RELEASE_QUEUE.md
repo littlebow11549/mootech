@@ -263,3 +263,5 @@ Chromium 音訊驗證含 22 個短音、循環背景曲、靜音與恢復。Thre
 「這裡做成水下」 · event/20261229_shark_attack/play.html 直式水下倍率區與流程圖。工作分支供試玩，未部署。
 
 「該建立在cms的圖先做好」「我要在cms_system裡可以點開來」 · UI-04 CMS 首頁和 V4 活動圖卡新增巨鯊狂襲試玩，使用 event/20261229_shark_attack/play.html。隨 main 發布，僅模擬積分。
+
+「所有的活動圖 都要放logo 參考巨鯊 而且要跟隨語系切換。所以巨鯊也要做多語系logo」「活動預設都是直式遊玩」「巨鯊設計一個按鈕可以改成橫式」 · UI-05 event/localized-covers，V4 九款四語封面及巨鯊手動橫直切換。兩套 Chromium 測試、建置與素材檢查通過，隨 main 發布。

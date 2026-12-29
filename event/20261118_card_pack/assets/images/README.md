@@ -63,3 +63,4 @@
 - `IMG059` — `card_pack_IMG059_ui-icon-sound-off-pressed.webp`：音效關，按下（AR-084 預覽）；172×172。
 - `IMG060` — `card_pack_IMG060_ui-icon-tap.webp`：點選圖示（AR-084 預覽）；172×172。
 - `IMG061` — `card_pack_IMG061_ui-icon-step-medallion.webp`：規則序號圓章（AR-084 預覽）；172×172。
+- `IMG062` — `card_pack_IMG062_cover-scene.webp`：CMS 活動卡無字場景，左側疊加各語系標題；1024×504。

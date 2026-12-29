@@ -4,6 +4,7 @@
  * 程式本體在 ../shared/unbox-3d/（與拆盲盒共用）；色票在 assets/css/theme.css。
  */
 window.EVENT_CONFIG = {
+  "coverScene": "assets/images/share/card_pack_IMG062_cover-scene.webp",
   type: 'card-pack',
   storageKey: 'event_20261118_card_pack',
   openMs: 1700,

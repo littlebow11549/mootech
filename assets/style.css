@@ -36,13 +36,14 @@ body { margin: 0; background: var(--bg-0); color: var(--text); }
 .hub-card-feature .hub-card-actions { margin-top: 24px; }
 
 .hub-trial { display:flex; align-items:center; gap:12px; padding:8px; margin-top:20px; background:var(--bg-2); border:1px solid var(--line); border-radius:var(--r-md); color:var(--text); text-decoration:none; }
-.hub-trial img { display:block; width:40%; height:auto; border-radius:var(--r-sm); }
+.hub-trial-art { display:flex; align-items:center; width:40%; aspect-ratio:40 / 21; border-radius:var(--r-sm); background:center 34% / cover url("../event/20261229_shark_attack/assets/images/shark_attack_IMG002_pursuit.webp"); }
+.hub-trial-art img { width:53%; margin-left:2%; }
 .hub-trial small { display:block; font-size:var(--fs-xs); color:var(--text-mid); }
 .hub-trial .btn { margin-left:auto; }
 .hub-trial:is(:hover,:focus-visible) { border-color:var(--gold); }
 @media (max-width:400px) {
   .hub-trial { gap:8px; }
-  .hub-trial img { width:36%; }
+  .hub-trial-art { width:36%; }
   .hub-trial .btn { padding-inline:8px; }
 }
 

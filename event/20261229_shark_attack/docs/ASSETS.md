@@ -10,13 +10,16 @@
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-| IMG001 | [shark_attack_IMG001_crest.webp](../assets/images/shark_attack_IMG001_crest.webp) | 巨鯊狂襲與 Shark Rush 雙語浪花字標、圓胖笑鯊 | 960×480 | 保留 alpha · webp | `images.logo` |
+| IMG001 | [shark_attack_IMG001_crest.webp](../assets/images/shark_attack_IMG001_crest.webp) | 巨鯊狂襲與 Shark Rush 雙語浪花字標、圓胖笑鯊 | 960×480 | 保留 alpha · webp | `logos.zh`、`images.logo` |
 | IMG002 | [shark_attack_IMG002_pursuit.webp](../assets/images/shark_attack_IMG002_pursuit.webp) | 海面破浪追逐、開場與桌機橫幅 | 1859×846 | 不透明 · webp | `images.chase` |
 | IMG003 | [shark_attack_IMG003_ambush.webp](../assets/images/shark_attack_IMG003_ambush.webp) | 深淵巨口水下近景 | 1254×1254 | 不透明 · webp | `images.reef` |
 | IMG004 | [shark_attack_IMG004_storyboard.webp](../assets/images/shark_attack_IMG004_storyboard.webp) | 出航、俯視、躍出與爆炸分鏡 | 1254×1254 | 不透明 · webp | `images.stills` |
 | IMG005 | [shark_attack_IMG005_rescue.webp](../assets/images/shark_attack_IMG005_rescue.webp) | 遊艇救援與橘色快艇 | 1254×1254 | 不透明 · webp | `images.rescue` |
 | IMG006 | [shark_attack_IMG006_underwater.webp](../assets/images/shark_attack_IMG006_underwater.webp) | 直式倍率與進度條下方的水下光束、氣泡與礁石 | 1931×814 | 不透明 · webp | `images.underwater` |
 | IMG007 | [shark_attack_IMG007_cover.webp](../assets/images/share/shark_attack_IMG007_cover.webp) | CMS 首頁捷徑、V4 活動圖卡與分享封面 | 1200×630 | 不透明 · webp | 共用 CSS／社群 metadata 引用 |
+| IMG008 | [shark_attack_IMG008_crest-en.webp](../assets/images/title/shark_attack_IMG008_crest-en.webp) | 英文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.en` |
+| IMG009 | [shark_attack_IMG009_crest-ko.webp](../assets/images/title/shark_attack_IMG009_crest-ko.webp) | 韓文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.ko` |
+| IMG010 | [shark_attack_IMG010_crest-th.webp](../assets/images/title/shark_attack_IMG010_crest-th.webp) | 泰文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.th` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -66,6 +69,9 @@
 | 圖片 | [source/images/shark_attack_SRC005_rescue.png](../source/images/shark_attack_SRC005_rescue.png) | 遊艇救援與橘色快艇 PNG 原稿 | 1 |
 | 圖片 | [source/images/shark_attack_SRC006_underwater.png](../source/images/shark_attack_SRC006_underwater.png) | 直式倍率與進度條下方的水下光束、氣泡與礁石 PNG 原稿 | 1 |
 | 圖片 | [source/images/shark_attack_SRC007_cover.html](../source/images/shark_attack_SRC007_cover.html) | CMS 首頁捷徑、V4 活動圖卡與分享封面 版面原稿，使用 SRC001、SRC002 | 1 |
+| 圖片 | [source/images/shark_attack_SRC008_crest-en.png](../source/images/shark_attack_SRC008_crest-en.png) | 英文笑鯊字標 原稿 | 1 |
+| 圖片 | [source/images/shark_attack_SRC009_crest-ko.png](../source/images/shark_attack_SRC009_crest-ko.png) | 韓文笑鯊字標 原稿 | 1 |
+| 圖片 | [source/images/shark_attack_SRC010_crest-th.png](../source/images/shark_attack_SRC010_crest-th.png) | 泰文笑鯊字標 原稿 | 1 |
 
 ## 製作／替換驗收
 

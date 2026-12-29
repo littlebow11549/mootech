@@ -13,3 +13,5 @@
 - `christmas_star_SRC011_rabbit-anticipation`：兔比式雙向光流開獎期待，六個完整關鍵姿勢、三段時間軸、遮擋定位與無損逐格指紋。
 - `christmas_star_SRC012_hq-atlases`：現役人物動作的高畫質圖集，網頁版由此縮至 600×750 一格再壓縮。
 - `christmas_star_SRC013_jiyoon-fullpose-2d-v4`：AR-066 聖誕妹 2D 12段高畫質全身原生姿勢、PNG母帶、提示詞與驗證候選。
+- `christmas_star_SRC014_cover-scene.png`：CMS 活動卡無字場景，左側疊加各語系標題 原稿。
+- `christmas_star_SRC015_title-zh.png`：繁體中文活動字標 原稿。

@@ -623,8 +623,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "slots": [
-        "images.title.en",
-        "images.title.zh"
+        "images.title.en"
       ]
     },
     {
@@ -1333,8 +1332,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "slots": [
-        "skins.survival.images.title.en",
-        "skins.survival.images.title.zh"
+        "skins.survival.images.title.en"
       ]
     },
     {
@@ -5891,8 +5889,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "slots": [
-        "images.title.en",
-        "images.title.zh"
+        "images.title.en"
       ],
       "status": "已交付",
       "bytes": 156364,
@@ -10750,9 +10747,7 @@
       "height": 360,
       "transparency": "保留 alpha",
       "slots": [
-        "art.title.file.en",
-        "art.title.file.ko",
-        "art.title.file.th"
+        "art.title.file.en"
       ]
     },
     {
@@ -14302,6 +14297,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "slots": [
+        "logos.zh",
         "images.logo"
       ]
     },
@@ -14398,6 +14394,246 @@
       "frames": 1,
       "transparency": "不透明",
       "slots": []
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG077",
+      "category": "images",
+      "path": "assets/images/share/lucky_wheel_IMG077_cover-scene.webp",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題",
+      "bytes": 146122,
+      "sha256": "bff24fc4fb726c94439e7fdd9a9ba019e85c156709773a9811b5ca2ecb30dc51",
+      "width": 1024,
+      "height": 504,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "coverScene"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG077",
+      "category": "images",
+      "path": "assets/images/share/survival_spin_IMG077_cover-scene.webp",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題",
+      "bytes": 96590,
+      "sha256": "d3729ef2cf1281fa92e082c1cadae90cbfb48fe8a9709343b56d3f847b1ae253",
+      "width": 1024,
+      "height": 504,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "coverScene"
+      ]
+    },
+    {
+      "event": "20261118_blind_box",
+      "id": "IMG064",
+      "category": "images",
+      "path": "assets/images/share/blind_box_IMG064_cover-scene.webp",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題",
+      "bytes": 221480,
+      "sha256": "bef64a2d9bf4c88a0a302e425089df5d29b1541757cef50673c911fefcff25ed",
+      "width": 1024,
+      "height": 504,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "coverScene"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG062",
+      "category": "images",
+      "path": "assets/images/share/card_pack_IMG062_cover-scene.webp",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題",
+      "bytes": 161150,
+      "sha256": "1835bf0d29f021cd67b860390529574a725d831f24b21d202483d1ee2729e47b",
+      "width": 1024,
+      "height": 504,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "coverScene"
+      ]
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "id": "IMG049",
+      "category": "images",
+      "path": "assets/images/share/sweet_kingdom_IMG049_cover-scene.webp",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題",
+      "bytes": 127676,
+      "sha256": "fb85241651fedc51a369c49feba509b091a6e662074ff20b5aeb162f145ecbc1",
+      "width": 1024,
+      "height": 504,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "coverScene"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG158",
+      "category": "images",
+      "path": "assets/images/share/christmas_star_IMG158_cover-scene.webp",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題",
+      "bytes": 157720,
+      "sha256": "0d8cbde4eea2029f02c61d24b722352c0873e21da42a9ae3b5ef62d45baa726f",
+      "width": 1024,
+      "height": 504,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "coverScene"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG078",
+      "category": "images",
+      "path": "assets/images/title/lucky_wheel_IMG078_title-zh.webp",
+      "purpose": "繁體中文活動字標",
+      "bytes": 92836,
+      "sha256": "9dd5b7647d69abf1e2d5f83c8d7e38f745a6202e2afeb9531d70455d42f245c6",
+      "width": 1024,
+      "height": 387,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.title.zh"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG078",
+      "category": "images",
+      "path": "assets/images/title/survival_spin_IMG078_title-zh.webp",
+      "purpose": "繁體中文活動字標",
+      "bytes": 82380,
+      "sha256": "2240f898b4ea69c3822261b247c631c92d7324be78723c0faf797d189ccdb2bb",
+      "width": 1024,
+      "height": 376,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "skins.survival.images.title.zh"
+      ]
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "id": "IMG050",
+      "category": "images",
+      "path": "assets/images/title/sweet_kingdom_IMG050_title-zh.webp",
+      "purpose": "繁體中文活動字標",
+      "bytes": 98612,
+      "sha256": "f60deadded584ba3932d0948a83384f32c385d5970cf6685b5e2a8d9f5bed405",
+      "width": 1024,
+      "height": 364,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.title.zh"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG159",
+      "category": "images",
+      "path": "assets/images/title/christmas_star_IMG159_title-zh.webp",
+      "purpose": "繁體中文活動字標",
+      "bytes": 105728,
+      "sha256": "5c29a93abb6aae60e22d4c6b9fa8f1766510cae317be6eaa25ee63c70a547ca6",
+      "width": 1024,
+      "height": 409,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.title.zh"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG161",
+      "category": "images",
+      "path": "assets/images/title/meow_palm_IMG161_title-ko.webp",
+      "purpose": "韓文活動字標",
+      "bytes": 105410,
+      "sha256": "012dff50ff94966641ba014425b9826cb2c4bd75e634fe7f7d0914911b248a49",
+      "width": 834,
+      "height": 360,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.title.file.ko"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG162",
+      "category": "images",
+      "path": "assets/images/title/meow_palm_IMG162_title-th.webp",
+      "purpose": "泰文活動字標",
+      "bytes": 108722,
+      "sha256": "99b028f2428c5e1165c12bb29b644ea12ff1ff700c3aad0f00dccb099fc069e7",
+      "width": 834,
+      "height": 360,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.title.file.th"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG008",
+      "category": "images",
+      "path": "assets/images/title/shark_attack_IMG008_crest-en.webp",
+      "purpose": "英文笑鯊字標",
+      "bytes": 127010,
+      "sha256": "86787759a76105bd186fe3eb624395c4c9f420293692b1e58be8ce1f543383a2",
+      "width": 1024,
+      "height": 512,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.en"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG009",
+      "category": "images",
+      "path": "assets/images/title/shark_attack_IMG009_crest-ko.webp",
+      "purpose": "韓文笑鯊字標",
+      "bytes": 131634,
+      "sha256": "ff8b98020450ed5449d3b5f9cb1d7d00404f19028a92aee9340ae8fdd53daf25",
+      "width": 1024,
+      "height": 512,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.ko"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG010",
+      "category": "images",
+      "path": "assets/images/title/shark_attack_IMG010_crest-th.webp",
+      "purpose": "泰文笑鯊字標",
+      "bytes": 135720,
+      "sha256": "b1c6b1778a2a0feeebf08a456f5963f2513823e749ef97038ead7fb6fbd8d3a9",
+      "width": 1024,
+      "height": 512,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.th"
+      ]
     }
   ],
   "sources": [
@@ -15358,6 +15594,97 @@
       "category": "images",
       "path": "source/images/shark_attack_SRC007_cover.html",
       "purpose": "CMS 首頁捷徑、V4 活動圖卡與分享封面 版面原稿，使用 SRC001、SRC002",
+      "files": 1
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "category": "images",
+      "path": "source/images/lucky_wheel_SRC011_cover-scene.png",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261111_survival_spin",
+      "category": "images",
+      "path": "source/images/survival_spin_SRC008_cover-scene.png",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261118_blind_box",
+      "category": "images",
+      "path": "source/images/blind_box_SRC009_cover-scene.png",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261118_card_pack",
+      "category": "images",
+      "path": "source/images/card_pack_SRC008_cover-scene.png",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "category": "images",
+      "path": "source/images/sweet_kingdom_SRC005_cover-scene.png",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261204_christmas_star",
+      "category": "images",
+      "path": "source/images/christmas_star_SRC014_cover-scene.png",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "category": "images",
+      "path": "source/images/lucky_wheel_SRC012_title-zh.png",
+      "purpose": "繁體中文活動字標 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261111_survival_spin",
+      "category": "images",
+      "path": "source/images/survival_spin_SRC009_title-zh.png",
+      "purpose": "繁體中文活動字標 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "category": "images",
+      "path": "source/images/sweet_kingdom_SRC006_title-zh.png",
+      "purpose": "繁體中文活動字標 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261204_christmas_star",
+      "category": "images",
+      "path": "source/images/christmas_star_SRC015_title-zh.png",
+      "purpose": "繁體中文活動字標 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC008_crest-en.png",
+      "purpose": "英文笑鯊字標 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC009_crest-ko.png",
+      "purpose": "韓文笑鯊字標 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC010_crest-th.png",
+      "purpose": "泰文笑鯊字標 原稿",
       "files": 1
     }
   ],

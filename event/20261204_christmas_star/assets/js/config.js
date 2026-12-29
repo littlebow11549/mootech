@@ -1,4 +1,5 @@
 window.EVENT_CONFIG = {
+  "coverScene": "assets/images/share/christmas_star_IMG158_cover-scene.webp",
   "host3dV3": {"model": "assets/3d/models/christmas_star_3D003_host-preview-v3.glb?v=ar066v3"},
   "host3dV2": {"model": "assets/3d/models/christmas_star_3D002_host-preview-v2.glb?v=ar066v2"},
   "host3d": {"model": "assets/3d/models/christmas_star_3D001_host-preview-v1.glb?v=ar066preview1"},
@@ -81,6 +82,7 @@ window.EVENT_CONFIG = {
     "stageBg": "assets/images/scene/christmas_star_IMG026_stage-bg.webp?v=20261204-art1",
     "infoBg": "../20261111_lucky_wheel/assets/images/scene/lucky_wheel_IMG015_info-bg.webp?v=20261118-perf1",
     "title": {
+      "zh": "assets/images/title/christmas_star_IMG159_title-zh.webp",
       "en": "assets/images/title/christmas_star_IMG029_title-en.webp?v=20261204-art1",
       "ko": "assets/images/title/christmas_star_IMG030_title-ko.webp?v=20261204-art1",
       "th": "assets/images/title/christmas_star_IMG031_title-th.webp?v=20261204-art1"

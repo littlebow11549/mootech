@@ -56,6 +56,18 @@ def check(page, width, height):
     page.goto(URL)
     screen('00',True)
     screen('01',True);points(10000);fits()
+    # Portrait on every device. A rotated viewport must still accept taps.
+    orientation=page.locator('#orientation')
+    def toggle():
+        if width<1000: orientation.tap()
+        else: orientation.click()
+        fits()
+    assert orientation.get_attribute('aria-pressed')=='false'
+    assert page.locator('#game').evaluate('g=>g.clientWidth<g.clientHeight')
+    toggle()
+    assert orientation.get_attribute('aria-pressed')=='true'
+    assert page.locator('#game').evaluate('g=>g.clientWidth>g.clientHeight')
+    if not (width>=600 and width/height>=1.2): toggle()
     click('targetUp')
     assert page.input_value('#target')=='2.10×'
     click('stakeUp');assert page.input_value('#stake')=='110'
@@ -75,6 +87,13 @@ def check(page, width, height):
     assert not page.locator('dialog').is_visible()
     launch('safe');run();points(9900);advance(3000)
     screen('20-PC' if width>900 else '02',True)
+    value=page.locator('#readout').text_content()
+    target=page.input_value('#target')
+    toggle();points(9900)
+    screen('02' if width>900 else '20-PC')
+    assert value==page.locator('#readout').text_content()
+    assert page.input_value('#target')==target
+    toggle();run()
     click('menu');value=page.locator('#readout').text_content();advance(3200)
     assert value==page.locator('#readout').text_content()
     click('close');advance(3200);screen('07',True);points(10100)
@@ -107,7 +126,7 @@ def check(page, width, height):
     click('action');click('refill');points(10000)
     launch('safe');advance(1200);points(0)
     page.reload();page.wait_for_selector('[data-do=close]')
-    click('close');run();advance(6000);screen('07');points(20000)
+    click('close');screen('02');advance(6000);screen('07');points(20000)
     click('action');fits()
     page.evaluate("dispatchEvent(new Event('offline'))");screen('09');click('connect');screen('10')
     print(width,'full flow OK',flush=True)

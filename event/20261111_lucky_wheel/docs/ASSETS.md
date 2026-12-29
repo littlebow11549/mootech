@@ -38,7 +38,7 @@
 | IMG026 | [lucky_wheel_IMG026_stage-bg.webp](../assets/images/scene/lucky_wheel_IMG026_stage-bg.webp) | 主舞台背景 | 750×1000 | 不透明 · webp | `images.stageBg` |
 | IMG027 | [lucky_wheel_IMG027_stage-floor.webp](../assets/images/scene/lucky_wheel_IMG027_stage-floor.webp) | 舞台地板 | 750×140 | 保留 alpha · webp | `images.stageFloor` |
 | IMG028 | [lucky_wheel_IMG028_ticker-bar.webp](../assets/images/ui/lucky_wheel_IMG028_ticker-bar.webp) | 中獎跑馬燈底圖 | 690×64 | 保留 alpha · webp | `images.tickerBar` |
-| IMG029 | [lucky_wheel_IMG029_title-en.webp](../assets/images/title/lucky_wheel_IMG029_title-en.webp) | 英文活動主標 | 690×240 | 保留 alpha · webp | `images.title.en`、`images.title.zh` |
+| IMG029 | [lucky_wheel_IMG029_title-en.webp](../assets/images/title/lucky_wheel_IMG029_title-en.webp) | 英文活動主標 | 690×240 | 保留 alpha · webp | `images.title.en` |
 | IMG030 | [lucky_wheel_IMG030_title-ko.webp](../assets/images/title/lucky_wheel_IMG030_title-ko.webp) | 韓文活動主標 | 690×240 | 保留 alpha · webp | `images.title.ko` |
 | IMG031 | [lucky_wheel_IMG031_title-th.webp](../assets/images/title/lucky_wheel_IMG031_title-th.webp) | 泰文活動主標 | 690×240 | 保留 alpha · webp | `images.title.th` |
 | IMG033 | [lucky_wheel_IMG033_wheel-frame.webp](../assets/images/ui/lucky_wheel_IMG033_wheel-frame.webp) | 轉盤外框 | 680×680 | 保留 alpha · webp | `images.wheelFrame` |
@@ -85,6 +85,8 @@
 | IMG074 | [lucky_wheel_IMG074_mascot-lose-2d-v5.webp](../assets/images/mascot/lucky_wheel_IMG074_mascot-lose-2d-v5.webp) | 未中獎回復 2D 高畫質動畫（獨立候選 ?host=2d-v5） | 480×600；46 幀／2000ms 無縫循環 | 保留 alpha · webp | `mascot2dV5.lose` |
 | IMG075 | [lucky_wheel_IMG075_mascot-spinning-2d-v6.webp](../assets/images/mascot/lucky_wheel_IMG075_mascot-spinning-2d-v6.webp) | AR-066 V6 兔比無眉毛 spinning（候選） | 480×600；41 幀／2000ms 無縫循環 | 保留 alpha · webp | `mascot2dV6.spinning` |
 | IMG076 | [lucky_wheel_IMG076_mascot-lose-2d-v6.webp](../assets/images/mascot/lucky_wheel_IMG076_mascot-lose-2d-v6.webp) | AR-066 V6 兔比無眉毛 lose（候選） | 480×600；46 幀／2000ms 無縫循環 | 保留 alpha · webp | `mascot2dV6.lose` |
+| IMG077 | [lucky_wheel_IMG077_cover-scene.webp](../assets/images/share/lucky_wheel_IMG077_cover-scene.webp) | CMS 活動卡無字場景，左側疊加各語系標題 | 1024×504 | 不透明 · webp | `coverScene` |
+| IMG078 | [lucky_wheel_IMG078_title-zh.webp](../assets/images/title/lucky_wheel_IMG078_title-zh.webp) | 繁體中文活動字標 | 1024×387 | 保留 alpha · webp | `images.title.zh` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -145,6 +147,8 @@
 | 圖片 | [source/images/lucky_wheel_SRC008_mall-products.png](../source/images/lucky_wheel_SRC008_mall-products.png) | 四方案商城宣傳圖母稿；2×2 等分，左上／右上／左下／右下為 single／ten／value／vip，影像生成，依現行活動美術製作 | 1 |
 | 圖片 | [source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5](../source/images/lucky_wheel_SRC009_rabbit-fullpose-2d-v5) | AR-066 兔比 2D 高畫質四動作母稿、原生姿勢/完整無損PNG序列/提示詞/QA候選可重建 | 86 |
 | 圖片 | [source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6](../source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6) | AR-066 兔比無眉毛 V6 兩段重製動作母稿與96張PNG幀、提示詞、QA | 39 |
+| 圖片 | [source/images/lucky_wheel_SRC011_cover-scene.png](../source/images/lucky_wheel_SRC011_cover-scene.png) | CMS 活動卡無字場景，左側疊加各語系標題 原稿 | 1 |
+| 圖片 | [source/images/lucky_wheel_SRC012_title-zh.png](../source/images/lucky_wheel_SRC012_title-zh.png) | 繁體中文活動字標 原稿 | 1 |
 
 ## 製作／替換驗收
 

@@ -36,15 +36,15 @@
   var HOME_HOT = window.CMS_GAMES.hot;
 
   var EVENTS = [
-    { href: '../../event/20261229_shark_attack/play.html', ico: 'shark', key: 'nav.SharkRush', img: '20261229_shark_attack/assets/images/share/shark_attack_IMG007_cover.webp', preview: true, badge: 'new' },
-    { href: 'meow-palm.html', ico: 'cat', key: 'nav.MeowPalm', img: '20261223_meow_palm/assets/images/share/meow_palm_IMG068_cover.webp', preview: true, badge: 'new' },
-    { href: 'porter.html', ico: 'paw', key: 'nav.Porter', img: '20261222_porters_surprise/assets/images/share/porters_surprise_IMG032_porter-garden.webp', preview: true, badge: 'new' },
-    { href: 'christmas-star.html', ico: 'star', key: 'nav.ChristmasStar', img: '20261204_christmas_star/assets/images/share/christmas_star_IMG025_share-preview.jpg', badge: 'new', left: ['ev.leftTimes', 3], end: ['ev.endsOn', '12/31'] },
-    { href: 'sweet-kingdom.html', ico: 'candy', key: 'nav.SweetKingdom', img: '20261202_sweet_kingdom/assets/images/share/sweet_kingdom_IMG010_share-preview.jpg', badge: 'hot', left: ['ev.leftTimes', 2], end: ['ev.endsOn', '12/24'] },
-    { href: 'card-pack.html', ico: 'cards', key: 'nav.CardPack', img: '20261118_card_pack/assets/images/share/card_pack_IMG010_share-preview.jpg', left: ['ev.leftPacks', 5] },
-    { href: 'blind-box.html', ico: 'chest', key: 'nav.BlindBox', img: '20261118_blind_box/assets/images/share/blind_box_IMG012_share-preview.jpg', left: ['ev.leftBoxes', 1] },
-    { href: 'survival-spin.html', ico: 'spin', key: 'nav.SurvivalSpin', img: '20261111_survival_spin/assets/images/share/survival_spin_IMG024_share-preview.jpg', left: ['ev.leftSpins', 4] },
-    { href: 'lucky-wheel.html', ico: 'wheel', key: 'nav.LuckyWheel', img: '20261111_lucky_wheel/assets/images/share/lucky_wheel_IMG025_share-preview.jpg', left: ['ev.leftSpins', 2] }
+    { href: '../../event/20261229_shark_attack/play.html', ico: 'shark', key: 'nav.SharkRush', preview: true, badge: 'new' },
+    { href: 'meow-palm.html', ico: 'cat', key: 'nav.MeowPalm', preview: true, badge: 'new' },
+    { href: 'porter.html', ico: 'paw', key: 'nav.Porter', preview: true, badge: 'new' },
+    { href: 'christmas-star.html', ico: 'star', key: 'nav.ChristmasStar', badge: 'new', left: ['ev.leftTimes', 3], end: ['ev.endsOn', '12/31'] },
+    { href: 'sweet-kingdom.html', ico: 'candy', key: 'nav.SweetKingdom', badge: 'hot', left: ['ev.leftTimes', 2], end: ['ev.endsOn', '12/24'] },
+    { href: 'card-pack.html', ico: 'cards', key: 'nav.CardPack', left: ['ev.leftPacks', 5] },
+    { href: 'blind-box.html', ico: 'chest', key: 'nav.BlindBox', left: ['ev.leftBoxes', 1] },
+    { href: 'survival-spin.html', ico: 'spin', key: 'nav.SurvivalSpin', left: ['ev.leftSpins', 4] },
+    { href: 'lucky-wheel.html', ico: 'wheel', key: 'nav.LuckyWheel', left: ['ev.leftSpins', 2] }
   ];
 
   /* ── 圖示（24 格線稿，currentColor） ── */
@@ -180,7 +180,7 @@
 
   function navItem(it) {
     var on = it.href === navPage;
-    return '<a class="nav-link" href="' + it.href + '"' + (on ? ' aria-current="page"' : '') + '><span class="ico">' + icon(it.ico, 'size-5') + '</span>' +
+    return '<a class="nav-link" href="' + eventHref(it) + '"' + (on ? ' aria-current="page"' : '') + '><span class="ico">' + icon(it.ico, 'size-5') + '</span>' +
       '<span class="min-w-0 truncate" data-i18n="' + it.key + '">' + esc(t(it.key)) + '</span>' +
       (it.tag ? '<span class="badge ' + it.tag[0] + '">' + it.tag[1] + '</span>' : '') + icon('right', 'nav-chev size-3.5') + '</a>';
   }
@@ -364,7 +364,7 @@
   function rail() {
     var evs = '<section class="rail-card"><h2>' + tx('rail.myEvents') + '<a class="text-xs font-bold text-text-mid hover:text-text" href="events.html">' + tx('ui.viewAll') + '</a></h2><ul class="rail-list">' +
       EVENTS.map(function (e) {
-        return '<li><a href="' + e.href + '"><span class="ico">' + icon(e.ico, 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b><small class="num font-bold text-gold-hi">' + (e.preview || !authed() ? evSchedule(e) : txn(e.left[0], e.left[1])) + '</small></span></a></li>';
+        return '<li><a href="' + eventHref(e) + '"><span class="ico">' + icon(e.ico, 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b><small class="num font-bold text-gold-hi">' + (e.preview || !authed() ? evSchedule(e) : txn(e.left[0], e.left[1])) + '</small></span></a></li>';
       }).join('') +
       '<li><a href="check-in.html"><span class="ico">' + icon('cal', 'size-5') + '</span><span class="min-w-0 flex-1"><b data-i18n="nav.Check-in">' + esc(t('nav.Check-in')) + '</b><small>' + txn('checkin.streak', CI_STREAK) + '</small></span></a></li></ul></section>';
     var tiles = '<div class="grid gap-3">' + RAIL_TILES.map(function (o) { return promoTile(o, true); }).join('') + '</div>';
@@ -899,10 +899,131 @@
     view.addEventListener('dragstart', function (e) { e.preventDefault(); });
     view.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
+  // The cover and wordmark share one layout across the rail, grid and event detail.
+  var EVENT_ART = {
+    'nav.LuckyWheel': {
+      dir: '../../event/20261111_lucky_wheel/', scene: 'assets/images/share/lucky_wheel_IMG077_cover-scene.webp',
+      width: 54, left: 3, mid: 51,
+      logo: {
+        en: 'assets/images/title/lucky_wheel_IMG029_title-en.webp',
+        ko: 'assets/images/title/lucky_wheel_IMG030_title-ko.webp',
+        th: 'assets/images/title/lucky_wheel_IMG031_title-th.webp',
+        zh: 'assets/images/title/lucky_wheel_IMG078_title-zh.webp'
+      }
+    },
+    'nav.SurvivalSpin': {
+      dir: '../../event/20261111_survival_spin/', scene: 'assets/images/share/survival_spin_IMG077_cover-scene.webp',
+      width: 53, left: 2, mid: 51,
+      logo: {
+        en: 'assets/images/title/survival_spin_IMG028_title-en.webp',
+        ko: 'assets/images/title/survival_spin_IMG029_title-ko.webp',
+        th: 'assets/images/title/survival_spin_IMG030_title-th.webp',
+        zh: 'assets/images/title/survival_spin_IMG078_title-zh.webp'
+      }
+    },
+    'nav.BlindBox': {
+      dir: '../../event/20261118_blind_box/', scene: 'assets/images/share/blind_box_IMG064_cover-scene.webp',
+      width: 52, left: 2, mid: 45,
+      logo: {
+        en: 'assets/images/title/blind_box_IMG013_title-en.webp',
+        ko: 'assets/images/title/blind_box_IMG014_title-ko.webp',
+        th: 'assets/images/title/blind_box_IMG016_title-th.webp',
+        zh: 'assets/images/title/blind_box_IMG015_title-main.webp'
+      }
+    },
+    'nav.CardPack': {
+      dir: '../../event/20261118_card_pack/', scene: 'assets/images/share/card_pack_IMG062_cover-scene.webp',
+      width: 51, left: 1, mid: 39,
+      logo: {
+        en: 'assets/images/title/card_pack_IMG011_title-en.webp',
+        ko: 'assets/images/title/card_pack_IMG012_title-ko.webp',
+        th: 'assets/images/title/card_pack_IMG014_title-th.webp',
+        zh: 'assets/images/title/card_pack_IMG013_title-main.webp'
+      }
+    },
+    'nav.SweetKingdom': {
+      dir: '../../event/20261202_sweet_kingdom/', scene: 'assets/images/share/sweet_kingdom_IMG049_cover-scene.webp',
+      width: 48, left: 1, mid: 51,
+      logo: {
+        en: 'assets/images/title/sweet_kingdom_IMG011_title-en.webp',
+        ko: 'assets/images/title/sweet_kingdom_IMG012_title-ko.webp',
+        th: 'assets/images/title/sweet_kingdom_IMG014_title-th.webp',
+        zh: 'assets/images/title/sweet_kingdom_IMG050_title-zh.webp'
+      }
+    },
+    'nav.ChristmasStar': {
+      dir: '../../event/20261204_christmas_star/', scene: 'assets/images/share/christmas_star_IMG158_cover-scene.webp',
+      width: 53, left: 2, mid: 50,
+      logo: {
+        en: 'assets/images/title/christmas_star_IMG029_title-en.webp',
+        ko: 'assets/images/title/christmas_star_IMG030_title-ko.webp',
+        th: 'assets/images/title/christmas_star_IMG031_title-th.webp',
+        zh: 'assets/images/title/christmas_star_IMG159_title-zh.webp'
+      }
+    },
+    'nav.Porter': {
+      dir: '../../event/20261222_porters_surprise/', scene: 'assets/images/share/porters_surprise_IMG032_porter-garden.webp',
+      width: 51, left: 1, mid: 58,
+      logo: {
+        en: 'assets/3d/porter/porters_surprise_IMG031_title.webp',
+        ko: 'assets/images/ui/porters_surprise_IMG037_title-ko.webp',
+        th: 'assets/images/ui/porters_surprise_IMG038_title-th.webp',
+        zh: 'assets/images/ui/porters_surprise_IMG036_title-zh.webp'
+      }
+    },
+    'nav.MeowPalm': {
+      dir: '../../event/20261223_meow_palm/', scene: 'assets/images/share/meow_palm_IMG068_cover.webp',
+      width: 54, left: 1, mid: 61,
+      logo: {
+        en: 'assets/images/title/meow_palm_IMG043_title-en.webp',
+        ko: 'assets/images/title/meow_palm_IMG161_title-ko.webp',
+        th: 'assets/images/title/meow_palm_IMG162_title-th.webp',
+        zh: 'assets/images/title/meow_palm_IMG046_title-zh.webp'
+      }
+    },
+    'nav.SharkRush': {
+      dir: '../../event/20261229_shark_attack/', scene: 'assets/images/shark_attack_IMG002_pursuit.webp',
+      width: 53, left: 1, mid: 51,
+      logo: {
+        en: 'assets/images/title/shark_attack_IMG008_crest-en.webp',
+        ko: 'assets/images/title/shark_attack_IMG009_crest-ko.webp',
+        th: 'assets/images/title/shark_attack_IMG010_crest-th.webp',
+        zh: 'assets/images/shark_attack_IMG001_crest.webp'
+      }
+    },
+  };
+
+  function eventHref(e) {
+    return e.key === 'nav.SharkRush' ? e.href + '?lang=' + I.current() : e.href;
+  }
+  function eventArt(e, hero) {
+    var a = EVENT_ART[e.key], lang = I.current();
+    var style = '--mark-width:' + a.width + '%;--mark-left:' + a.left + '%;--mark-mid:' + a.mid + '%';
+    var loading = hero ? 'fetchpriority="high"' : 'loading="lazy"';
+    return '<span class="ev-art ev-local" style="' + style + '">' +
+      '<img src="' + a.dir + a.scene + '" alt="" ' + loading + '>' +
+      '<img class="ev-mark" data-event-mark="' + e.key + '" src="' + a.dir + (a.logo[lang] || a.logo.en) + '" alt="" ' + loading + '></span>';
+  }
+  function syncEventArt() {
+    var lang = I.current();
+    $$('[data-event-mark]').forEach(function (img) {
+      var a = EVENT_ART[img.dataset.eventMark], src = a.dir + (a.logo[lang] || a.logo.en);
+      if (img.getAttribute('src') !== src) img.src = src;
+    });
+    // Carry the current Studio locale even when browser storage is unavailable.
+    $$('a[href*="/20261229_shark_attack/play.html"]').forEach(function (link) {
+      var url = new URL(link.href);
+      url.searchParams.set('lang', lang);
+      link.href = url.href;
+    });
+  }
+  document.addEventListener('v7:locale', syncEventArt);
+  window.addEventListener('pageshow', syncEventArt);
+
   function eventCard(e) {
     var badge = e.badge ? '<span class="badge absolute left-2 top-2 z-10 ' + (e.badge === 'new' ? 'badge-new' : 'badge-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '';
-    var art = '<span class="ev-art" style="margin-top:0;aspect-ratio:40/21;overflow:hidden;border-radius:var(--r-lg) var(--r-lg) 0 0"><img style="mask:none;object-position:50% 30%" src="../../event/' + e.img + '" width="1280" height="832" alt="" loading="lazy" /></span>';
-    return '<a class="lift ev-card relative flex flex-col rounded-lg border border-line bg-bg-1" href="' + e.href + '">' +
+    var art = eventArt(e, false);
+    return '<a class="lift ev-card relative flex flex-col rounded-lg border border-line bg-bg-1" href="' + eventHref(e) + '">' +
       art + badge +
       '<div class="flex flex-1 flex-col p-(--pad-card) pt-2.5"><b class="ev-title block" data-i18n="' + e.key + '">' + esc(t(e.key)) + '</b>' +
       '<div class="mt-auto flex items-center pt-1 justify-between gap-2 text-xs text-text-dim">' + (!e.preview && authed()
@@ -2192,7 +2313,10 @@
   function eventHero() {
     var e = EVENTS.filter(function (x) { return x.href === page; })[0];
     var meta = $('[data-ev-meta]');
-    if (!e || !meta) return;
+    if (!e) return;
+    var slot = $('.ev-hero [data-cover]');
+    if (slot) slot.outerHTML = eventArt(e, true);
+    if (!meta) return;
     meta.innerHTML = (e.badge ? '<span class="badge w-fit ' + (e.badge === 'new' ? 'badge-new' : 'badge-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '') +
       // Remaining chances live inside the H5 game (its own saved state), so the banner shows only the schedule.
       '<span class="num text-h3 text-gold-hi">' + (e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing')) + '</span>';
@@ -2218,7 +2342,7 @@
       // Stacked layout: size the game as if it started where the hero banner starts, so the banner does not shrink the H5 scene.
       var side = document.querySelector('.ev-side');
       if (side) { var sr = side.getBoundingClientRect(); if (sr.bottom <= frame.getBoundingClientRect().top + 1) top = sr.top + window.pageYOffset; }
-      frame.style.height = Math.max(520, window.innerHeight - top - bottom - 12) + 'px';
+      frame.style.height = Math.max(520, frame.clientWidth * 1.45, window.innerHeight - top - bottom - 12) + 'px';
     }
     load();
     fit();
@@ -2705,6 +2829,7 @@
   renderShell();
   I.apply();
   pageInit(false);
+  syncEventArt();
   applyStored();
   initReveal();
   initOffline();

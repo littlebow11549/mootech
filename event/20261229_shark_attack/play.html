@@ -11,15 +11,19 @@
 <title>巨鯊狂襲 · Shark Rush</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/css/flow.css">
-<link rel="stylesheet" href="assets/css/play.css">
+<link rel="stylesheet" href="assets/css/play.css?v=20261229-view">
 </head>
 <body>
+<div id="viewport">
 <div id="game" data-screen="00">
   <div id="ocean">
     <div id="stage" data-view="chase" aria-hidden="true"><div id="art" class="chase"></div></div>
     <div id="toolbar">
       <img class="brand" alt="巨鯊狂襲 Shark Rush">
       <div class="wallet"><i class="coin">◆</i><output id="balance" aria-label="剩餘積分" aria-live="off"></output></div>
+      <button id="orientation" type="button" aria-label="切換橫式" title="切換橫式" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9" width="20" height="12" rx="3"/><path d="M18.5 13.5v3M6 6a7 7 0 0 1 11-1m-4 0h4V1"/></svg>
+      </button>
       <button data-do="help" aria-label="遊戲教學">?</button>
       <button data-do="menu" aria-label="遊戲選單"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
@@ -73,9 +77,10 @@
   </div>
   <div id="notice" role="status" hidden></div>
 </div>
+</div>
 <dialog id="panel" aria-labelledby="heading"></dialog>
 <noscript>請啟用 JavaScript 以開始遊戲。</noscript>
-<script src="assets/js/config.js"></script>
+<script src="assets/js/config.js?v=20261229-view"></script>
 <script src="assets/js/voyage.js"></script>
-<script src="assets/js/play.js"></script>
+<script src="assets/js/play.js?v=20261229-view"></script>
 </body></html>

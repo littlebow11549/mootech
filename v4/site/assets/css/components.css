@@ -405,6 +405,17 @@ dialog.v7-drawer { transform: translateX(-16px); }
   .ev-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 }
 
+/* Keep the logo inside the artwork, clear of the upper left status badge. */
+.ev-art.ev-local { margin: 0; aspect-ratio: 40 / 21; overflow: hidden; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.ev-art.ev-local img { mask: none; object-position: 50% 34%; }
+.ev-art.ev-local .ev-mark {
+  width: var(--mark-width); height: 60%; object-fit: contain; object-position: center;
+  inset: calc(var(--mark-mid) - 30%) auto auto var(--mark-left); z-index: 1;
+  filter: drop-shadow(0 2px 3px rgb(7 11 33 / .5));
+}
+.ev-hero .ev-local::after { inset: 0; border-radius: 0; background: linear-gradient(transparent 65%, var(--img-fade)); }
+.ev-hero .ev-local .ev-mark { top: 16%; height: 55%; }
+.ev-hero:has(.ev-local) { margin-top: 0; overflow: hidden; }
 /* Interaction layer */
 .ev-art img, .ev-hero .ev-art::after { transition: transform 260ms cubic-bezier(.23,1,.32,1), filter 200ms; transform-origin: 60% 100%; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

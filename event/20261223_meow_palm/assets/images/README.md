@@ -158,3 +158,5 @@
 - `IMG158` — `meow_palm_IMG158_ui-glyph-calendar.webp`：日期圖示（AR-088 預覽）；72×70。
 - `IMG159` — `meow_palm_IMG159_ui-switch-off.webp`：設定開關，關（AR-088 預覽）；220×78。
 - `IMG160` — `meow_palm_IMG160_ui-switch-on.webp`：設定開關，開（AR-088 預覽）；220×78。
+- `IMG161` — `meow_palm_IMG161_title-ko.webp`：韓文活動字標；834×360。
+- `IMG162` — `meow_palm_IMG162_title-th.webp`：泰文活動字標；834×360。

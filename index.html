@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="CMS System unified preview hub: CMS_Frontend_v1.5, CMS_Frontend_v2, CMS_Frontend_v3 and CMS_Frontend_v4 with their design studios, plus the archived designs Archived_Design_01 to 03." />
     <link rel="stylesheet" href="v4/site/assets/css/tailwind.css?v=20261229-four" />
-    <link rel="stylesheet" href="assets/style.css?v=20261229-shark" />
+    <link rel="stylesheet" href="assets/style.css?v=20261229-art05" />
   </head>
   <body>
     <header class="hub-bar">
@@ -34,7 +34,7 @@
               <a class="btn btn-dark" href="v4/studio/index.html" target="_blank" rel="noopener">Design Studio</a>
             </div>
             <a class="hub-trial" href="event/20261229_shark_attack/play.html">
-              <img src="event/20261229_shark_attack/assets/images/share/shark_attack_IMG007_cover.webp" width="1200" height="630" alt="">
+              <span class="hub-trial-art"><img src="event/20261229_shark_attack/assets/images/shark_attack_IMG001_crest.webp" alt=""></span>
               <span><strong lang="zh-Hant">巨鯊狂襲</strong><small>Shark Rush</small></span>
               <span class="btn btn-dark btn-sm" lang="zh-Hant">試玩 →</span>
             </a>
@@ -141,5 +141,22 @@
     <footer class="hub-wrap hub-footer">
       <a href="https://github.com/mootech-asia/cms_system">mootech-asia/cms_system</a>
     </footer>
+    <script src="event/20261229_shark_attack/assets/js/config.js?v=20261229-view"></script>
+    <script>
+      function syncTrial() {
+        const link = document.querySelector('.hub-trial');
+        const url = new URL(link.href);
+        let lang = 'zh';
+        try {
+          if (sessionStorage.getItem('cms-zh-preview') !== '1') lang = localStorage.getItem('v7.locale') || 'zh';
+        } catch {}
+        if (!Object.hasOwn(EVENT_CONFIG.logos, lang)) lang = 'zh';
+        link.querySelector('img').src = new URL(EVENT_CONFIG.logos[lang], url);
+        url.searchParams.set('lang', lang);
+        link.href = url.href;
+      }
+      window.addEventListener('pageshow', syncTrial);
+      window.addEventListener('storage', syncTrial);
+    </script>
   </body>
 </html>
