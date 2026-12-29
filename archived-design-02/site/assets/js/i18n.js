@@ -220,12 +220,11 @@
       th: 'การเข้าถึง ใช้งานต่อ หรือเข้าชมเว็บไซต์นี้ ถือว่าคุณยินยอมให้เราใช้คุกกี้บางส่วนของเบราว์เซอร์เพื่อปรับปรุงประสบการณ์การใช้งานของคุณ',
     },
     'footer.copyright': {
-      zh: '© 2026 IGNITE100 版權所有，受法律保護。本站僅供介面展示，不涉及任何實際投注行為。',
-      en: '© 2026 IGNITE100. All rights reserved. This site is for interface demonstration purposes only and does not involve any real wagering.',
-      ko: '© 2026 IGNITE100. 모든 권리 보유. 본 사이트는 인터페이스 시연 용도로만 제공되며, 실제 베팅 행위와는 무관합니다.',
-      th: '© 2026 IGNITE100 สงวนสิทธิ์ทุกประการ เว็บไซต์นี้ใช้เพื่อสาธิตอินเทอร์เฟซเท่านั้น ไม่มีการพนันจริงเกิดขึ้น',
+      zh: '© 2026 IGNITE100 版權所有，受法律保護。',
+      en: '© 2026 IGNITE100. All rights reserved.',
+      ko: '© 2026 IGNITE100. 모든 권리 보유.',
+      th: '© 2026 IGNITE100 สงวนสิทธิ์ทุกประการ',
     },
-    'footer.backToHub': { zh: '回到 CMS 統一預覽', en: 'Back to CMS Overview', ko: 'CMS 통합 미리보기로 돌아가기', th: 'กลับไปที่ภาพรวม CMS' },
 
     'vendor.title': { zh: '合作廠商', en: 'Our Partners', ko: '제휴 파트너', th: 'พันธมิตรของเรา' },
 

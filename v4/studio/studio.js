@@ -20,12 +20,13 @@
     { id: 'th', label: 'ไทย' }
   ];
   var SKINS = [
-    { id: 'platinum', label: '白金黑', desc: '中性黑底＋白金主強調（預設）' },
     { id: 'sapphire', label: '藍寶', desc: '深海軍藍＋電光藍主強調' },
     { id: 'amethyst', label: '紫晶', desc: '紫黑底＋紫色主強調' },
-    { id: 'rose', label: '玫瑰紅', desc: '酒黑底＋玫瑰紅主強調' },
-    { id: 'teal', label: '青綠', desc: '墨綠底＋青綠主強調' }
+    { id: 'teal', label: '青綠', desc: '墨綠底＋青綠主強調' },
+    { id: 'platinum', label: '白金黑', desc: '中性黑底＋白金主強調（預設）' },
+    { id: 'rose', label: '玫瑰紅', desc: '酒黑底＋玫瑰紅主強調' }
   ];
+  var SKIN_DEFAULT = 'platinum';
   /* 順序＝首頁 index.html 的 [data-section] 預設順序 */
   var SECTIONS = [
     ['hero', '主視覺與累積獎池'],
@@ -101,7 +102,7 @@
       layout: normLayout(getJSON(K.layout)),
       sitename: get(K.sitename) || '',
       locales: normLocales(getJSON(K.locales)),
-      skin: SKINS.some(function (s) { return s.id === skin; }) ? skin : SKINS[0].id
+      skin: SKINS.some(function (s) { return s.id === skin; }) ? skin : SKIN_DEFAULT
     };
   }
   function isApplied() { return [K.sections, K.layout, K.sitename, K.locales, K.skin].some(function (k) { return get(k) != null; }); }
@@ -129,7 +130,7 @@
     $('st-sum-skin').textContent = SKINS.filter(function (s) { return s.id === draft.skin; })[0].label;
   }
   function setStudioSkin() {
-    if (draft.skin !== SKINS[0].id) document.documentElement.setAttribute('data-skin', draft.skin); else document.documentElement.removeAttribute('data-skin');
+    if (draft.skin !== SKIN_DEFAULT) document.documentElement.setAttribute('data-skin', draft.skin); else document.documentElement.removeAttribute('data-skin');
   }
 
   function renderLocales() {

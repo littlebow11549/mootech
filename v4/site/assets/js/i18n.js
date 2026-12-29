@@ -54,8 +54,7 @@
     'ui.prev': { zh: '上一組', en: 'Previous', ko: '이전', th: 'ก่อนหน้า' },
     'ui.next': { zh: '下一組', en: 'Next', ko: '다음', th: 'ถัดไป' },
 
-    'footer.copy': { zh: '© 2026 Bet100 版權所有。本站僅供介面展示，所有金額與紀錄皆為示意資料，不涉及任何實際投注行為。', en: '© 2026 Bet100. All rights reserved. This site is an interface preview; all amounts and records are sample data and no real betting takes place.', ko: '© 2026 Bet100. 모든 권리 보유. 이 사이트는 인터페이스 미리보기이며 모든 금액과 기록은 예시 데이터로, 실제 베팅은 이루어지지 않습니다.', th: '© 2026 Bet100 สงวนลิขสิทธิ์ เว็บไซต์นี้เป็นตัวอย่างอินเทอร์เฟซ ยอดเงินและบันทึกทั้งหมดเป็นข้อมูลตัวอย่าง ไม่มีการเดิมพันจริง' },
-    'footer.hub': { zh: '回到 CMS 統一預覽', en: 'Back to CMS preview hub', ko: 'CMS 통합 미리보기로 돌아가기', th: 'กลับไปหน้ารวมตัวอย่าง CMS' },
+    'footer.copy': { zh: '© 2026 Bet100 版權所有。', en: '© 2026 Bet100. All rights reserved.', ko: '© 2026 Bet100. 모든 권리 보유.', th: '© 2026 Bet100 สงวนลิขสิทธิ์' },
 
     'home.depositNow': { zh: '立即儲值', en: 'Deposit now', ko: '지금 충전', th: 'เติมเงินตอนนี้' },
     'col.game': { zh: '遊戲', en: 'Game', ko: '게임', th: 'เกม' },

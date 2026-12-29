@@ -6,7 +6,7 @@
   <title data-i18n-title>CMS_Frontend_v4</title>
   <meta name="theme-color" content="#0A0E16" />
   <script>try{var k=localStorage.getItem('v7.skin')||'';if(/^(sapphire|amethyst|rose|teal)$/.test(k))document.documentElement.setAttribute('data-skin',k);if(localStorage.getItem('v7.sb')==='mini')document.documentElement.setAttribute('data-sb','mini');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
-  <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-jackpot2" />
+  <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-rail" />
 </head>
 <body>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-gold-ink" data-i18n="ui.skip">跳到主要內容</a>
@@ -60,8 +60,9 @@
           <ul data-winners class="hscroll hs-wins m-0 list-none p-0" tabindex="0" aria-labelledby="winners-title"></ul>
         </section>
         <section data-section="events" aria-labelledby="events-title">
-          <div class="sec-head"><h2 id="events-title" class="sec-title" data-i18n="home.events">進行中活動</h2><a class="sec-more" href="events.html"><span data-i18n="home.allEvents" data-i18n-n="7">全部 7 檔</span><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
-          <div data-events class="rail rail-wide grid gap-(--gap-inner) dt:grid-cols-3 wide:grid-cols-6"></div>
+          <div class="sec-head"><h2 id="events-title" class="sec-title" data-i18n="home.events">進行中活動</h2><a class="sec-more" href="events.html"><span data-i18n="home.allEvents" data-i18n-n="8">全部 8 檔</span><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
+          <div data-events class="hscroll hs-events" tabindex="0" role="group" aria-labelledby="events-title"></div>
+          <div class="xbar" data-xbar="[data-events]" aria-hidden="true"><i></i></div>
         </section>
         <section data-section="sports-wins" class="grid grid-cols-[minmax(0,1fr)] gap-(--gap-inner) wide:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]" aria-labelledby="sports-title">
           <div class="sec-head col-span-full mb-0"><div><p class="sec-kicker" data-i18n="grp.sport">體育</p><h2 id="sports-title" class="sec-title" data-i18n="home.sportsLive">體育直播</h2></div><a class="sec-more" href="sport.html"><span data-i18n="home.liveCount" data-i18n-n="32">32 場進行中</span><svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
@@ -131,7 +132,7 @@
     </div>
   </div>
   <div id="v7-tabbar" class="fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))] border-t border-line bg-bg-1 pb-[env(safe-area-inset-bottom)] dt:hidden"></div>
-  <script src="assets/js/i18n.js?v=20261229-jackpot2"></script>
-  <script src="assets/js/site.js?v=20261229-jackpot2"></script>
+  <script src="assets/js/i18n.js?v=20261229-rail"></script>
+  <script src="assets/js/site.js?v=20261229-rail"></script>
 </body>
 </html>
