@@ -14288,6 +14288,70 @@
       "slots": [
         "mascot2dV6.lose"
       ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG001",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG001_crest.webp",
+      "purpose": "繁中鯊魚盾徽字標",
+      "bytes": 154212,
+      "sha256": "d6af867c44f29700bf0d87d919780bb419870d223ea836af33f71f5aa23779e5",
+      "width": 960,
+      "height": 480,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.logo"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG002",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG002_pursuit.webp",
+      "purpose": "海面追逐、標題與開場畫面",
+      "bytes": 424852,
+      "sha256": "ad50179ab727756435f5ce3137b79f3a6a639709e85d23f850df29c8d4dcc9c8",
+      "width": 1860,
+      "height": 846,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "images.chase"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG003",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG003_ambush.webp",
+      "purpose": "深淵巨口水下鏡位",
+      "bytes": 404822,
+      "sha256": "5e397495b3118357061afdc9bc373a78bd41f4e85cb153cacda7620e7306a3da",
+      "width": 1859,
+      "height": 846,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "images.reef"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG004",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG004_storyboard.webp",
+      "purpose": "船尾、俯視、逃生、爆炸四鏡分鏡",
+      "bytes": 610686,
+      "sha256": "8e242c3149a6c32786ed1cc3903aca1422bf37825c82156de24aa250e7298da2",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "images.stills"
+      ]
     }
   ],
   "sources": [
@@ -15200,6 +15264,34 @@
       "path": "source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6",
       "purpose": "AR-066 兔比無眉毛 V6 兩段重製動作母稿與96張PNG幀、提示詞、QA",
       "files": 39
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC001_crest.png",
+      "purpose": "繁中鯊魚盾徽字標 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC002_pursuit.png",
+      "purpose": "海面追逐、標題與開場畫面 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC003_ambush.png",
+      "purpose": "深淵巨口水下鏡位 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC004_storyboard.png",
+      "purpose": "船尾、俯視、逃生、爆炸四鏡分鏡 PNG 原稿",
+      "files": 1
     }
   ],
   "cleanup": {
