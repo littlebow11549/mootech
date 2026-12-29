@@ -1,10 +1,29 @@
-#lobby{height:100%;position:relative;isolation:isolate;overflow:hidden;color:white;background:#02307b url(../images/shark_attack_IMG006_underwater.webp) center bottom/auto 72% no-repeat;box-shadow:0 10px 50px #01327161}
-#lobby .wave-cover{position:absolute;inset:0 0 auto;height:42%;background:radial-gradient(ellipse at center top,#6ad2ff,#007ced 55%,#0542b7);mask-image:linear-gradient(black 75%,transparent);z-index:-2}
-#lobby .wave-cover:before{content:'';position:absolute;inset:0;background:url(../images/shark_attack_IMG002_pursuit.webp) calc(50% - 21.6cqh) top/auto 100% no-repeat;mask-image:linear-gradient(90deg,transparent calc(50% - 24.5cqh),black calc(50% - 16cqh),black calc(50% + 16cqh),transparent calc(50% + 24.5cqh))}
-#lobby:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 25%,#003c9c52 46%,#0019533d 88%)}
+/* Split the room outside the controls into four equal parts. The shark
+   starts after one part, the logo after three, leaving one below the footer. */
+#lobby{height:100%;position:relative;display:grid;grid-template-rows:1fr 2fr auto 1fr;isolation:isolate;overflow:hidden;color:white;background:#02307b url(../images/shark_attack_IMG006_underwater.webp) center bottom/auto 72% no-repeat;box-shadow:0 10px 50px #01327161}
+#lobby .wave-cover{position:absolute;grid-row:2;inset:0 0 auto;height:42cqh;z-index:-2}
+/* Extend the sky behind the fixed corner tools without stretching the shark. */
+#lobby .wave-cover:after{
+ content:'';position:absolute;inset:-25cqh 0 0;z-index:-1;
+ background:
+  radial-gradient(ellipse 29cqh 25cqh at calc(50% + 23.5cqh) 23.5cqh,#fff9d8,#adc0f5 22%,#55a8fa 46%,transparent 90%),
+  radial-gradient(ellipse at 50% 25cqh,#118ff7,#007ced 54%,#0542b7);
+ mask-image:linear-gradient(black calc(100% - 10.5cqh),transparent)
+}
+#lobby .wave-cover:before{
+ content:'';position:absolute;inset:0;
+ background:url(../images/shark_attack_IMG002_pursuit.webp) calc(50% - 21.6cqh) top/auto 100% no-repeat;
+ /* Preserve the dorsal fin inside the soft blend with the sky. */
+ mask-image:
+  linear-gradient(90deg,transparent calc(50% - 24.5cqh),black calc(50% - 16cqh),black calc(50% + 16cqh),transparent calc(50% + 24.5cqh)),
+  radial-gradient(ellipse 9cqh 5cqh at calc(50% + 8cqh) 5cqh,black 88%,transparent),
+  linear-gradient(transparent,black 6cqh,black 75%,transparent);
+ mask-composite:intersect,add
+}
+#lobby:after{content:'';position:absolute;grid-row:2 / -1;inset:0;z-index:-1;background:linear-gradient(transparent 25cqh,#003c9c52 46cqh,#0019533d 88cqh)}
 #viewTools{position:absolute;display:flex;gap:8px;top:max(1.6cqh,env(safe-area-inset-top));left:4%;right:4%;justify-content:space-between;z-index:1}
 #viewTools button{width:44px;height:44px;border-radius:50%;border:1px solid #b8eaff;display:grid;place-items:center;color:white;background:var(--navy);box-shadow:var(--rim)}
-#choices{position:absolute;width:100%;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:1.6cqh}
+#choices{grid-row:3;justify-self:center;width:100%;display:grid;justify-items:center;gap:1.6cqh}
 #choices .brand{width:91%;height:20cqh;object-fit:contain;filter:drop-shadow(0 5px 4px #00246870)}
 #choices nav{display:grid;background:none;justify-content:stretch;margin:0;padding:0;width:88%;gap:1.6cqh}
 .route span:not(.emblem){display:block}
