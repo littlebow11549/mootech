@@ -2,8 +2,8 @@
    示意資料沿用 v6 對應頁；登入、儲值、提款、收藏、改密碼只寫 localStorage，不連後端。 */
 (function () {
   /* The first skin is the default: it sets no data-skin, and saved ids that no longer exist fall back to it. */
-  var SKINS = ['azure', 'amethyst', 'teal', 'platinum', 'rose'];
-  var SKIN_DEFAULT = 'platinum';
+  var SKINS = ['azure', 'amethyst', 'teal', 'rose'];
+  var SKIN_DEFAULT = 'azure';
   var I = window.V7I18N;
   var t = I.t;
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/\?.*$/, '') || 'index.html';
@@ -825,8 +825,6 @@
     rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
     rail.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
-  /* Jelly chips: crossing one with the pointer (or tapping it) sets off a damped squash and stretch leaning
-     the way the pointer travels; scrolling the row drags every chip on its own spring. */
   /* Providers run as an endless marquee. Arrows and drag move the same animation clock, so they never jump.
      With reduced motion the row stays a plain scroll rail. */
   function bindVendorMarquee(track) {
@@ -1096,7 +1094,7 @@
         return '<a class="pill chip" href="' + c[0] + '"><img src="' + ic((Number(c[1].slice(0, 4)) - 1) + c[1].slice(4).replace('-192', '-96')) + '" alt="" width="28" height="28" class="size-7" />' +
           '<span data-i18n="' + c[2] + '">' + esc(t(c[2])) + '</span><small class="num text-xs font-semibold text-text-dim">' + esc(c[4]) + '</small></a>';
       }).join('') + '</div>';
-      if (window.CmsJelly) window.CmsJelly(cats, { item: '.chip', parts: [{ sel: 'img', spin: 16, x: .12, y: .24 }] });
+      if (window.CmsDock) window.CmsDock(cats.firstElementChild, { item: '.chip', view: cats, room: 20, peak: .3 });
     }
     var ev = $('[data-events]');
     if (ev) {

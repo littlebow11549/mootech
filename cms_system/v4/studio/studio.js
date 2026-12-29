@@ -20,13 +20,12 @@
     { id: 'th', label: 'ไทย' }
   ];
   var SKINS = [
-    { id: 'azure', label: '湛藍', desc: '深藍黑底＋亮藍主強調（v3 預設配色）' },
-    { id: 'amethyst', label: '紫晶', desc: '紫黑底＋紫色主強調' },
-    { id: 'teal', label: '青綠', desc: '墨綠底＋青綠主強調' },
-    { id: 'platinum', label: '白金黑', desc: '中性黑底＋白金主強調（預設）' },
+    { id: 'azure', label: '深海藍', desc: '深藍黑底＋亮藍主強調（預設）' },
+    { id: 'amethyst', label: '紫水晶', desc: '紫黑底＋紫色主強調' },
+    { id: 'teal', label: '電競綠', desc: '黑綠底＋螢光綠主強調' },
     { id: 'rose', label: '玫瑰紅', desc: '酒黑底＋玫瑰紅主強調' }
   ];
-  var SKIN_DEFAULT = 'platinum';
+  var SKIN_DEFAULT = 'azure';
   /* 順序＝首頁 index.html 的 [data-section] 預設順序 */
   var SECTIONS = [
     ['hero', '主視覺橫幅'],
