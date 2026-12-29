@@ -1,3 +1,9 @@
+## VPN 簡約版｜W 頁籤圖示
+
+總監指派②版面頁面／VPN 簡約版，中央代辦。技能庫已查，依 ui-craft 的實際尺寸驗收方式，沿用指定的黑底青綠 W。以 32×32 PNG 內嵌於 `prototypes/power-switch-simple/index.html` 與 `prototypes/downloads/vpn-page.zip` 的 HTML，深淺色共用，離線不依賴外部圖檔。
+
+已檢視 16、32 像素，解析兩份 HTML 比對圖檔一致，移除新增的 link 後與原版逐位元相同。ZIP 其餘檔案比對和 CRC 通過。隨 main 發布，部署以本次 Pages 工作結果為準，實體裝置未驗。
+
 ## UI-05　活動封面語系和巨鯊橫直切換
 
 V4 [活動總覽](v4/site/events.html)、首頁及活動詳情採底圖和獨立 Logo，英、韓、泰隨選單切換，繁中沿用 Ctrl+Alt+L 預覽。CMS 首頁試玩捷徑沿用本機語系。九款活動預設直式。[巨鯊試玩](event/20261229_shark_attack/play.html) 右上角積分和教學之間的旋轉鍵只切換遊玩版面，直握手機切橫式會旋轉遊戲和彈窗，橫握時自動對齊。重載恢復直式，局內存檔沿用原規則。遊戲內文仍為繁中，僅模擬積分。分支 event/localized-covers，隨 main 發布，部署與實機確認分開記錄。
