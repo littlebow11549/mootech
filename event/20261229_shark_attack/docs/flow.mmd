@@ -36,11 +36,10 @@ offline -->|"同步局號"| checked
 end
 subgraph guide["05　選單與紀錄"]
 menu["遊戲選單"] --> learn["B18　遊戲教學"]
-menu --> verify["B16　立即驗證"]
-menu --> results["B17　公平結果"]
+menu --> results["B17　航程紀錄"]
 results -->|"選擇局號"| detail["B19　結果詳情"]
-detail --> verify
-learn & verify & results -->|"關閉"| previous(["回原畫面"])
+detail --> results
+learn & results -->|"關閉"| previous(["回原畫面"])
 end
 classDef pass fill:#D6F7E7,stroke:#198563
 classDef warning fill:#FFE1D6,stroke:#CD5530
