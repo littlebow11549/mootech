@@ -1023,6 +1023,10 @@
   function applyHeroBanners(banners) {
     var hero = document.querySelector('.hero');
     if (!hero || !Array.isArray(banners) || !banners.length) return;
+    /* A set edited in the studio takes over from the video banner. */
+    var live = hero.querySelector('.live-bn');
+    if (live) live.parentNode.removeChild(live);
+    hero.removeAttribute('data-live-banner');
     var slides = Array.prototype.slice.call(hero.querySelectorAll('.hero-slide'));
     var baseCount = slides.length;
     if (!baseCount) return;

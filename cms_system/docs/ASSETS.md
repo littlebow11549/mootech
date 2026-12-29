@@ -1676,12 +1676,13 @@
 | IMG1939 | 遊戲廠商 Winfinity 標誌（v4 首頁合作廠商，與正式站同款）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1939_winfinity.webp](../v4/site/assets/images/providers/cms_v7_IMG1939_winfinity.webp) | 100×60；透明 | 標準前綴編號 |
 | IMG1940 | 遊戲廠商 YeeBet 標誌（v4 首頁合作廠商，與正式站同款）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1940_yeebet.webp](../v4/site/assets/images/providers/cms_v7_IMG1940_yeebet.webp) | 100×60；透明 | 標準前綴編號 |
 | IMG1941 | 遊戲廠商 Yellow Bat 標誌（v4 首頁合作廠商，與正式站同款）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1941_yellow-bat.webp](../v4/site/assets/images/providers/cms_v7_IMG1941_yellow-bat.webp) | 100×60；透明 | 標準前綴編號 |
-| IMG1942 | 首頁橫幅「신규 첫입금」（v1.5、v3 共用；與正式站同款，取自正式站畫面截圖）（runtime） | [v1.5/site/assets/images/banner/cms_system_IMG1942_home-first-deposit.webp](../v1.5/site/assets/images/banner/cms_system_IMG1942_home-first-deposit.webp) | 1958×466；不透明 | 標準前綴編號 |
+| IMG1942 | 首頁動態橫幅「신규 첫입금（新註冊首儲）」的靜態畫面（載入前、減少動態時顯示；取自 VID028 第 7.4 秒）（runtime） | [v1.5/site/assets/images/banner/cms_system_IMG1942_home-first-deposit.webp](../v1.5/site/assets/images/banner/cms_system_IMG1942_home-first-deposit.webp) | 1920×460；不透明 | 標準前綴編號 |
 | IMG1943 | v3 優惠卡「신규가입 첫충 이벤트」（與正式站同款，取自正式站畫面截圖）（runtime） | [v3/site/assets/images/promotions/cms_system_IMG1943_first-deposit.webp](../v3/site/assets/images/promotions/cms_system_IMG1943_first-deposit.webp) | 430×107；不透明 | 標準前綴編號 |
 | IMG1944 | v3 優惠卡「무제한 매입금 보너스」（與正式站同款，取自正式站畫面截圖）（runtime） | [v3/site/assets/images/promotions/cms_system_IMG1944_unlimited-deposit.webp](../v3/site/assets/images/promotions/cms_system_IMG1944_unlimited-deposit.webp) | 430×107；不透明 | 標準前綴編號 |
 | IMG1945 | v3 優惠卡「캐시백 10%」（與正式站同款，取自正式站畫面截圖）（runtime） | [v3/site/assets/images/promotions/cms_system_IMG1945_cashback.webp](../v3/site/assets/images/promotions/cms_system_IMG1945_cashback.webp) | 430×107；不透明 | 標準前綴編號 |
 | IMG1946 | v3 優惠卡「매일 첫입금」（與正式站同款，取自正式站畫面截圖）（runtime） | [v3/site/assets/images/promotions/cms_system_IMG1946_daily-first-deposit.webp](../v3/site/assets/images/promotions/cms_system_IMG1946_daily-first-deposit.webp) | 430×107；不透明 | 標準前綴編號 |
 | IMG1947 | 體育頁橫幅「SPORTS」（v1.5、v3 共用；與正式站同款，取自正式站畫面截圖）（runtime） | [v1.5/site/assets/images/banner/cms_system_IMG1947_sports.webp](../v1.5/site/assets/images/banner/cms_system_IMG1947_sports.webp) | 1963×467；不透明 | 標準前綴編號 |
+| IMG1948 | 首頁動態橫幅「평생 주소（永久網址）」的靜態畫面（載入前、減少動態時顯示；取自 VID029 第 6.0 秒）（runtime） | [v1.5/site/assets/images/banner/cms_system_IMG1948_home-lifetime-address.webp](../v1.5/site/assets/images/banner/cms_system_IMG1948_home-lifetime-address.webp) | 1920×460；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 
@@ -1758,6 +1759,10 @@
 | VID021 | 連線中循環原片（使用者 2026-12-24 上傳，720×1280、含聲音）（source） | [prototypes/power-switch-ui/source/videos/cms_system_VID021_psw-connected-loop-source.mp4](../prototypes/power-switch-ui/source/videos/cms_system_VID021_psw-connected-loop-source.mp4) | 720×1280；10.027 秒； | 標準前綴編號 |
 | VID024 | 青藍電源開關原型：關閉中循環（以待機格為底，疊上原片的動態光；首尾同為待機格，1080×1912、24fps、無聲）（runtime） | [prototypes/power-switch-ui/assets/videos/cms_system_VID024_psw-off-loop.mp4](../prototypes/power-switch-ui/assets/videos/cms_system_VID024_psw-off-loop.mp4) | 1080×1912；9.0 秒； | 標準前綴編號 |
 | VID025 | 關閉中循環原片（使用者 2026-12-24 上傳，720×1280、含聲音）（source） | [prototypes/power-switch-ui/source/videos/cms_system_VID025_psw-off-loop-source.mp4](../prototypes/power-switch-ui/source/videos/cms_system_VID025_psw-off-loop-source.mp4) | 720×1280；10.027 秒； | 標準前綴編號 |
+| VID026 | 首頁動態橫幅「신규 첫입금（新註冊首儲）」（各版首頁共用；無聲、H.264，壓自正式站原檔 VID028）（runtime） | [v1.5/site/assets/videos/cms_system_VID026_home-first-deposit.mp4](../v1.5/site/assets/videos/cms_system_VID026_home-first-deposit.mp4) | 1920×460；8.0 秒； | 標準前綴編號 |
+| VID028 | 首頁動態橫幅「신규 첫입금（新註冊首儲）」正式站原檔（含聲音），取自 https://static.vskylab.net/branda/videos/1786523501_Main5Mb.mp4（source） | [v1.5/source/videos/cms_system_VID028_home-first-deposit-source.mp4](../v1.5/source/videos/cms_system_VID028_home-first-deposit-source.mp4) | 1920×460；8.0 秒； | 標準前綴編號 |
+| VID027 | 首頁動態橫幅「평생 주소（永久網址）」（各版首頁共用；無聲、H.264，壓自正式站原檔 VID029）（runtime） | [v1.5/site/assets/videos/cms_system_VID027_home-lifetime-address.mp4](../v1.5/site/assets/videos/cms_system_VID027_home-lifetime-address.mp4) | 1920×460；8.0 秒； | 標準前綴編號 |
+| VID029 | 首頁動態橫幅「평생 주소（永久網址）」正式站原檔（含聲音），取自 https://static.vskylab.net/branda/videos/1781618958_1781613425_Invite.mp4（source） | [v1.5/source/videos/cms_system_VID029_home-lifetime-address-source.mp4](../v1.5/source/videos/cms_system_VID029_home-lifetime-address-source.mp4) | 1920×460；8.0 秒； | 標準前綴編號 |
 
 ## 字型
 

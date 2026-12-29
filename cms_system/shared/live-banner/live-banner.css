@@ -1,0 +1,20 @@
+/* Video banners: a layer laid over the page's own still, which stays as the fallback. */
+[data-live-banner] { position: relative; }
+.live-bn { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: inherit; touch-action: pan-y; }
+.live-bn-slide { position: absolute; inset: 0; display: block; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s .45s; }
+.live-bn-slide.is-on { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+.live-bn-slide > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.live-bn-slide > video { opacity: 0; transition: opacity .2s ease; }
+.live-bn-slide > video.is-playing { opacity: 1; }
+.live-bn-slide:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.live-bn-dots { position: absolute; z-index: 1; left: 50%; bottom: 0; display: flex; transform: translateX(-50%); }
+.live-bn-dots button { padding: 8px 4px; border: 0; background: none; cursor: pointer; }
+.live-bn-dots i { display: block; width: 7px; height: 7px; border-radius: 99px; background: rgb(255 255 255 / .6); box-shadow: 0 0 3px rgb(0 0 0 / .45); transition: width .25s ease, background-color .25s ease; }
+.live-bn-dots [aria-current] i { width: 20px; background: #fff; }
+.live-bn-dots button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; border-radius: 6px; }
+@media (max-width: 600px) {
+  .live-bn-dots button { padding: 6px 3px 5px; }
+  .live-bn-dots i { width: 5px; height: 5px; }
+  .live-bn-dots [aria-current] i { width: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .live-bn-slide, .live-bn-dots i { transition: none !important; } }
