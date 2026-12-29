@@ -1170,7 +1170,24 @@
     window.addEventListener('resize', function () { if (!panel.hidden) positionPanel(); }, { passive: true });
   }
 
+  /* 廠商卡（素底、置中 logo、立即遊戲）：首頁真人／體育列與分類頁的廠商分頁共用 */
+  var VENDOR_CARD_CLS = 'flex flex-col items-center justify-center rounded-2xl bg-navy-soft cursor-pointer ';
+  function vendorCardHtml(v, layout) {
+    return (
+      '<div class="' + VENDOR_CARD_CLS + layout + '" data-vendor-card>' +
+      '<div class="w-full h-12 flex items-center justify-center"><img class="!max-w-[70%] max-h-12 object-contain" src="' + (v.logoUrl || 'assets/images/index/mainGame/live/' + encodeURIComponent(v.logo)) + '" alt="' + v.vendor + '"></div>' +
+      '<span class="py-2 px-3 rounded-[10px] bg-[image:var(--g-primary)] text-navy text-[12px] font-bold whitespace-nowrap md:px-6 md:text-[length:inherit]" data-i18n="hotGame.playNow">' + t('hotGame.playNow') + '</span>' +
+      '</div>'
+    );
+  }
+  /* 滑入、點按與左右捲動時的果凍效果 */
+  function vendorJelly(row) {
+    if (window.CmsJelly) window.CmsJelly(row, { item: '[data-vendor-card]', parts: [{ sel: 'img', spin: 6, x: .1, y: .2 }, { sel: 'span', spin: 2, x: -.12, y: -.22 }] });
+  }
+
   window.WIN15 = {
+    vendorCardHtml: vendorCardHtml,
+    vendorJelly: vendorJelly,
     t: t,
     currentLocale: currentLocale,
     setLocale: setLocale,

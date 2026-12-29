@@ -1550,8 +1550,8 @@
       { vendor: 'WMLIVE', logo: 'WMLIVE.png' },
       { vendor: 'PrettyGaming', logo: 'PrettyGaming.png' },
       { vendor: 'HoGaming', logo: 'HoGaming.png' },
-      { vendor: 'VivoGaming', logo: 'VivoGaming.png' },
-      { vendor: 'BigGaming', logo: 'BigGaming.png' },
+      { vendor: 'VivoGaming', logo: 'VivoGaming.png', logoUrl: 'assets/images/providers/cms_system_IMG1968_vivo-gaming-on-dark.webp' },
+      { vendor: 'BigGaming', logo: 'BigGaming.png', logoUrl: 'assets/images/providers/cms_system_IMG1970_big-gaming-on-dark.webp' },
     ],
     sports: [
       { vendor: 'SPORTS 100%', logo: 'PINGAPI.png' },
@@ -1561,14 +1561,14 @@
     slot: [
       { vendor: 'PP', logo: 'PP.png' },
       { vendor: 'MG', logo: 'MG.png' },
-      { vendor: 'PT', logo: 'PT.png' },
+      { vendor: 'PT', logo: 'PT.png', logoUrl: 'assets/images/providers/cms_system_IMG1967_playtech-on-dark.webp' },
       { vendor: 'JDB', logo: 'JDB.png' },
-      { vendor: 'CQ9', logo: 'CQ9.png' },
+      { vendor: 'CQ9', logo: 'CQ9.png', logoUrl: 'assets/images/providers/cms_system_IMG1971_cq9-on-dark.webp' },
       { vendor: 'Joker', logo: 'Joker.png' },
       { vendor: 'RelaxGaming', logo: 'RelaxGaming.png' },
       { vendor: 'NoLimitCity', logo: 'NoLimitCity.png' },
       { vendor: 'Skywind', logo: 'Skywind.png' },
-      { vendor: 'YGGDrasil', logo: 'YGGDrasil.png' },
+      { vendor: 'YGGDrasil', logo: 'YGGDrasil.png', logoUrl: 'assets/images/providers/cms_system_IMG1969_yggdrasil-on-dark.webp' },
     ],
     mini_game: [
       { vendor: 'JDB', logo: 'JDB.png' },
@@ -1580,7 +1580,7 @@
     ],
     fish: [
       { vendor: 'JDB', logo: 'JDB.png' },
-      { vendor: 'CQ9', logo: 'CQ9.png' },
+      { vendor: 'CQ9', logo: 'CQ9.png', logoUrl: 'assets/images/providers/cms_system_IMG1971_cq9-on-dark.webp' },
       { vendor: 'GameArt', logo: 'GameArt.png' },
       { vendor: 'FastSpin', logo: 'FastSpin.png' },
       { vendor: 'KingMidas', logo: 'KingMidas.png' },

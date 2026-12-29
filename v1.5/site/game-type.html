@@ -6,7 +6,7 @@
     <title>CMS_Frontend_v1.5</title>
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/main.css?v=15" />
-    <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-1g" />
+    <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-jelly" />
     <link rel="stylesheet" href="../../shared/live-banner/live-banner.css?v=20261229-2" />
 </head>
   <body>
@@ -44,7 +44,7 @@
           <div class="flex flex-col gap-4 justify-between mt-4 md:flex-row md:items-end">
             <div class="flex md:flex-none" data-gf-tabs></div>
             <form class="flex items-center gap-2 md:ml-auto" data-gf-search-form>
-              <input type="text" class="flex-1 h-10 rounded-lg bg-[#1e1e1e] border border-white/10 text-white px-4 !text-[14px] placeholder:text-[#e7e7e7] md:w-72" data-gf-search-input />
+              <input type="text" class="flex-1 min-w-0 h-10 rounded-lg bg-[#1e1e1e] border border-white/10 text-white px-4 !text-[14px] placeholder:text-[#e7e7e7] md:w-72" data-gf-search-input />
               <button type="submit" class="border-gradient-mask shrink-0 flex items-center !py-2 !px-3 !font-bold">
                 <img src="assets/images/icon/search-gradient.svg" alt="search" class="w-[18px] h-[18px] mr-1" />
                 <span class="text-gradient" data-i18n="common.search">검색</span>
@@ -62,8 +62,9 @@
     </div>
 
     <script src="../../shared/games/catalog.js?v=20261229-1"></script>
-    <script src="assets/js/data.js?v=20261229-1g"></script>
-    <script src="assets/js/site.js?v=meow1"></script>
+    <script src="assets/js/data.js?v=20261229-jelly"></script>
+    <script src="../../shared/jelly/jelly.js?v=20261229-1"></script>
+    <script src="assets/js/site.js?v=20261229-jelly"></script>
     <script>
       window.WIN15_PAGE_INIT = function () {
         var D = window.WIN15_DATA;
@@ -161,22 +162,13 @@
             bodyEl.innerHTML = '<div class="py-16 text-center text-white/60 text-[14px]" data-i18n="common.noData">' + W.t('common.noData') + '</div>';
             return;
           }
-          bodyEl.innerHTML = '<div class="grid grid-cols-[repeat(3,1fr)] gap-4 mt-7 md:grid-cols-[repeat(4,1fr)] xl:gap-7">' + vendors.map(function (v, idx) {
-            var bg = type === 'live'
-              ? 'assets/images/index/mainGame/live/live_' + (idx % 33) + '.webp'
-              : type === 'sports'
-              ? 'assets/images/index/mainGame/img-livegame-bg.webp'
-              : 'assets/images/' + D.GAME_THUMB_POOL[idx % D.GAME_THUMB_POOL.length];
-            return (
-              '<div class="relative h-40 rounded-3xl overflow-hidden bg-[#0b1733] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] cursor-pointer" data-gf-vendor="' + idx + '">' +
-              '<img class="absolute inset-0 w-full h-full object-cover" src="' + bg + '" alt="">' +
-              '<img class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 !max-w-[55%] max-h-[55%] object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" src="' + (v.logoUrl || 'assets/images/index/mainGame/live/' + encodeURIComponent(v.logo)) + '" alt="' + v.vendor + '">' +
-              '</div>'
-            );
+          bodyEl.innerHTML = '<div class="grid grid-cols-[repeat(3,1fr)] gap-4 mt-7 md:grid-cols-[repeat(4,1fr)] xl:gap-7">' + vendors.map(function (v) {
+            return W.vendorCardHtml(v, 'h-40 gap-3 p-2 md:gap-4 md:p-4');
           }).join('') + '</div>';
-          W.qsa('[data-gf-vendor]', bodyEl).forEach(function (el) {
-            W.on(el, 'click', function () { goToGame(vendors[Number(el.getAttribute('data-gf-vendor'))]); });
+          W.qsa('[data-vendor-card]', bodyEl).forEach(function (el, idx) {
+            W.on(el, 'click', function () { goToGame(vendors[idx]); });
           });
+          W.vendorJelly(bodyEl.firstElementChild);
         }
 
         function renderGameGrid(games) {

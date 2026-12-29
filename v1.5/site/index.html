@@ -6,7 +6,7 @@
     <title>CMS_Frontend_v1.5</title>
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/main.css?v=15" />
-    <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-live2" />
+    <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-jelly" />
     <link rel="stylesheet" href="../../shared/live-banner/live-banner.css?v=20261229-2" />
 </head>
   <body>
@@ -56,7 +56,7 @@
               <button type="button" data-live-casino-next><img class="w-5 h-5" src="assets/images/icon/arrow-right2.svg" alt="next" /></button>
             </div>
           </div>
-          <div class="overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden"><div class="flex gap-4" data-live-casino-grid></div></div>
+          <div class="overflow-x-auto -mx-3 px-3 -mt-3 pt-3 -mb-2 pb-3 [&::-webkit-scrollbar]:hidden"><div class="flex gap-4" data-live-casino-grid></div></div>
         </section>
 
         <section class="px-5 py-6 xl:px-24">
@@ -71,7 +71,7 @@
               <button type="button" data-live-sports-next><img class="w-5 h-5" src="assets/images/icon/arrow-right2.svg" alt="next" /></button>
             </div>
           </div>
-          <div class="overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden"><div class="flex gap-4" data-live-sports-grid></div></div>
+          <div class="overflow-x-auto -mx-3 px-3 -mt-3 pt-3 -mb-2 pb-3 [&::-webkit-scrollbar]:hidden"><div class="flex gap-4" data-live-sports-grid></div></div>
         </section>
 
         <section class="px-5 py-6 xl:px-24">
@@ -108,8 +108,9 @@
     </div>
 
     <script src="../../shared/games/catalog.js?v=20261229-1"></script>
-    <script src="assets/js/data.js?v=20261229-2"></script>
-    <script src="assets/js/site.js?v=meow1"></script>
+    <script src="assets/js/data.js?v=20261229-jelly"></script>
+    <script src="../../shared/jelly/jelly.js?v=20261229-1"></script>
+    <script src="assets/js/site.js?v=20261229-jelly"></script>
     <script>
       window.WIN15_PAGE_INIT = function () {
         var D = window.WIN15_DATA;
@@ -164,17 +165,13 @@
         /* ---- Live Casino / Live Sports(等大卡片,深底置中 logo + Play Now;
            直接吃 GAME_VENDORS(跟 game-type.html 內頁同一份廠商清單),數量
            跟內頁完全一致,不再另外維護一份會兜不齊的清單) ---- */
-        var VENDOR_CARD_CLS = 'flex-[1_1_220px] min-w-[220px] flex flex-col items-center justify-center gap-4 h-[180px] rounded-2xl bg-navy-soft cursor-pointer p-4 md:flex-[1_1_260px] md:min-w-[260px] xl:flex-[1_1_311px] xl:min-w-[311px] xl:h-[220px]';
-        function vendorCardHtml(v) {
-          return (
-            '<div class="' + VENDOR_CARD_CLS + '" data-vendor-card>' +
-            '<img class="!max-w-[70%] max-h-12 object-contain" src="assets/images/index/mainGame/live/' + encodeURIComponent(v.logo) + '" alt="' + v.vendor + '">' +
-            '<span class="py-2 px-6 rounded-[10px] bg-[image:var(--g-primary)] text-navy font-bold" data-i18n="hotGame.playNow">' + W.t('hotGame.playNow') + '</span>' +
-            '</div>'
-          );
-        }
+        var VENDOR_LAYOUT = 'flex-[1_1_220px] min-w-[220px] gap-4 h-[180px] p-4 md:flex-[1_1_260px] md:min-w-[260px] xl:flex-[1_1_311px] xl:min-w-[311px] xl:h-[220px]';
+        function vendorCardHtml(v) { return W.vendorCardHtml(v, VENDOR_LAYOUT); }
         W.qs('[data-live-casino-grid]').innerHTML = D.GAME_VENDORS.live.map(vendorCardHtml).join('');
         W.qs('[data-live-sports-grid]').innerHTML = D.GAME_VENDORS.sports.map(vendorCardHtml).join('');
+        W.qsa('[data-live-casino-grid], [data-live-sports-grid]').forEach(function (grid) {
+          W.vendorJelly(grid.parentElement);
+        });
         W.qsa('[data-vendor-card]').forEach(function (el) {
           W.on(el, 'click', function () { W.showAlert({ type: 'success', message: W.t('common.openingGame') }); });
         });
