@@ -608,11 +608,11 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .promo-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; min-height: 176px; padding: 16px 18px; border: 1px solid var(--line-hi); border-radius: var(--r-lg); background: var(--tone, var(--bg-2)); scroll-snap-align: start; container: pc / inline-size; }
 @media (min-width: 861px) { .promo-card { min-height: 224px; } }
 .promo-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(0deg, color-mix(in srgb, var(--bg-1) 70%, transparent), transparent 40%), linear-gradient(90deg, color-mix(in srgb, var(--bg-1) 90%, transparent) 0%, color-mix(in srgb, var(--bg-1) 62%, transparent) 42%, transparent 74%); }
-.promo-card-art { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; transition: transform 300ms cubic-bezier(.23,1,.32,1); }
+.promo-card-art { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 0; transition: transform 300ms cubic-bezier(.23,1,.32,1); }
 .promo-card > :not(img) { max-width: 64%; }
 .promo-card > .promo-card-s { max-width: 54%; }
 /* The Christmas art has Tubi in the middle of the frame; show its left side so he sits right of the copy. */
-.promo-card-art-left { object-position: 18% 100%; }
+.promo-card-art-left { object-position: 18% 0; }
 .promo-card-t { margin: 2px 0 0; font-size: var(--fs-h3); font-weight: 900; line-height: 1.2; text-wrap: balance; text-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 60%, transparent); }
 :lang(ko) .promo-card-t { word-break: keep-all; }
 :lang(th) .promo-card-t { word-break: keep-all; text-wrap: wrap; }
@@ -621,15 +621,9 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .promo-card > .jp-amt { max-width: none; white-space: nowrap; }
 .promo-card-link { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--fs-xs); font-weight: 700; color: var(--text); text-shadow: 0 1px 3px var(--shade); text-decoration: underline; text-underline-offset: 3px; }
 .promo-card-link:hover { color: var(--text); }
-/* Jackpot tiers: a plain list in the copy column; the art shifts so Tubi stands clear of it, pointing at the list. */
-.promo-card > .jp-tiers { max-width: none; display: grid; grid-template-columns: repeat(2, max-content); gap: 3px 10px; margin: 10px 0 0; font-size: var(--fs-xs); line-height: var(--lh-xs); text-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 60%, transparent); }
-.promo-card .jp-tiers > div { display: contents; }
-.promo-card .jp-tiers dt { color: var(--text-mid); font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
-.promo-card .jp-tiers dd { margin: 0; font-weight: 800; white-space: nowrap; }
-.promo-card:has(.jp-tiers) .promo-card-art { object-position: 50% 100%; }
-@container pc (max-width: 250px) { .promo-card:has(.jp-tiers) .promo-card-art { object-position: 36% 100%; } .promo-card-art-left { object-position: 55% 100%; } }
-/* Wide cards crop the art top or bottom: keep the top, where the faces are. */
-@container pc (min-width: 380px) { .promo-card .promo-card-art, .promo-card:has(.jp-tiers) .promo-card-art { object-position: 50% 0; } }
+/* The jackpot art shifts so Tubi stands clear of the amount. Art is always top aligned: a wide card crops the bottom, not the faces. */
+.promo-card:has(.jp-amt) .promo-card-art { object-position: 50% 0; }
+@container pc (max-width: 250px) { .promo-card:has(.jp-amt) .promo-card-art { object-position: 36% 0; } .promo-card-art-left { object-position: 55% 0; } }
 .promo-card > .promo-card-cta { position: relative; }
 @container pc (min-width: 300px) { .promo-card-t { font-size: var(--fs-h2); line-height: var(--lh-h2); } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .promo-card:hover .promo-card-art { transform: scale(1.03); } }
