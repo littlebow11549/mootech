@@ -2395,8 +2395,8 @@
     ]
   };
   var SUP_EXCLUSION = [
-    { name: 'Sicbo', type: 'Slot', vendor: 'AG', pct: '100%' },
-    { name: 'Ema Black Jack D21', type: 'Live', vendor: 'AG', pct: '100%' },
+    { name: 'Sicbo', type: 'Slot', vendor: 'PlayAce', pct: '100%' },
+    { name: 'Ema Black Jack D21', type: 'Live', vendor: 'PlayAce', pct: '100%' },
     { name: '1000 Diamond Bet Roulette', type: 'Slot', vendor: 'PT', pct: '100%' },
     { name: 'Lightning Roulette', type: 'Live', vendor: 'EVO', pct: '100%' },
     { name: 'Crazy Time', type: 'Live', vendor: 'EVO', pct: '100%' },

@@ -619,8 +619,6 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .promo-card-s { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--text-mid); text-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 60%, transparent); }
 .promo-card > .promo-card-cta { max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: auto; padding-top: 10px; }
 .promo-card > .jp-amt { max-width: none; white-space: nowrap; }
-.promo-card-link { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--fs-xs); font-weight: 700; color: var(--text); text-shadow: 0 1px 3px var(--shade); text-decoration: underline; text-underline-offset: 3px; }
-.promo-card-link:hover { color: var(--text); }
 /* The jackpot art shifts so Tubi stands clear of the amount. Art is always top aligned: a wide card crops the bottom, not the faces. */
 .promo-card:has(.jp-amt) .promo-card-art { object-position: 50% 0; }
 @container pc (max-width: 250px) { .promo-card:has(.jp-amt) .promo-card-art { object-position: 36% 0; } .promo-card-art-left { object-position: 55% 0; } }
