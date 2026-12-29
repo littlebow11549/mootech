@@ -1,3 +1,11 @@
+## 2026-12-29｜v4：補齊最後 6 家廠商 logo
+
+- 需求：「你自己上網找啊」（WE、BBIN、AG、VR、GD、KM）；「藍寶保留」。技能庫：小修，沿用 `.vd-logo`，無新設計、不生圖。④美術，中央代辦。
+- 來源：WE＝World Entertainment（gamingsoft.vip 供應商頁）；BBIN、Gold Deluxe（lcb.org 軟體商目錄）；Asia Gaming（softgamings.com，裁去深色底上看不見的黑字）；VR＝Venus Casino 金星娛樂城（venuscasino.online，與該站賭場大門照片的招牌一致）；KM＝Kingmaker，已改名 KingMidas（v1.5 圖庫既有檔）。皆非廠商直接提供。
+- 原檔 IMG1750～1754、交付檔 IMG1744～1749 已登錄。BBIN、Gold Deluxe 原檔僅 115px，高解析螢幕略軟，取得大圖可直接替換。
+- 藍寶主題保留，主題維持 7 個。
+- 驗證（桌面 Chromium 模擬）：1440 中文鈷藍、393 韓文白金黑、320 泰文玫瑰紅，32/32 logo 載入、無橫向溢出、console 0；素材檢查 PASS。實體裝置未驗。
+
 ## 2026-12-29｜v4：預設主題改鈷藍（參考 MetaWin），新增四個主題
 
 - 需求：珊瑚橘「還是不適合」；「https://metawin.com/。參考這個網站的用色」；看過 A～D 四色對照圖後「這4個都行」。①設計系統，中央代辦。

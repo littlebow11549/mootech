@@ -915,7 +915,13 @@
     SPG: ['cms_v7_IMG1739_spadegaming', 83, 96],
     FC: ['cms_v7_IMG1740_fa-chai', 133, 96],
     YGG: ['cms_v7_IMG1741_yggdrasil', 96, 96],
-    FKG: ['cms_v7_IMG1742_funky-games', 239, 96]
+    FKG: ['cms_v7_IMG1742_funky-games', 239, 96],
+    WE: ['cms_v7_IMG1744_world-entertainment', 240, 85],
+    BBIN: ['cms_v7_IMG1745_bbin', 95, 37],
+    AG: ['cms_v7_IMG1746_asia-gaming', 166, 96],
+    VR: ['cms_v7_IMG1747_venus-casino', 184, 96],
+    GD: ['cms_v7_IMG1748_gold-deluxe', 111, 46],
+    KM: ['cms_v7_IMG1749_kingmidas', 240, 34]
   };
   var POPUPS = [
     { id: 1, img: IMG + 'announcements/cms_v7_IMG1565_announcement-deposit.webp' },
