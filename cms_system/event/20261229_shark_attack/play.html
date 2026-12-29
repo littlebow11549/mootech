@@ -12,12 +12,18 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/css/flow.css">
 <link rel="stylesheet" href="assets/css/play.css?v=sr10">
-<link rel="stylesheet" href="assets/css/lobby.css?v=sr11">
+<link rel="stylesheet" href="assets/css/lobby.css?v=sr12">
 </head>
 <body>
 <div id="viewport">
 <main id="lobby" aria-label="主選單">
-  <div class="wave-cover"></div>
+  <div class="wave-cover" aria-hidden="true">
+    <div class="greeting">
+      <img alt="" fetchpriority="high">
+      <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video>
+    </div>
+  </div>
+  <div class="reef-air" aria-hidden="true"></div>
   <div id="viewTools"></div>
   <div id="choices">
     <img class="brand" alt="巨鯊狂襲">
@@ -102,10 +108,10 @@
 </div>
 <dialog id="panel" aria-labelledby="heading"></dialog>
 <noscript>請啟用 JavaScript 以開始遊戲。</noscript>
-<script src="assets/js/config.js?v=sr10"></script>
+<script src="assets/js/config.js?v=sr12"></script>
 <script src="assets/js/voyage.js"></script>
 <script src="assets/js/sound.js?v=sr10"></script>
 <script src="assets/js/view.js"></script>
-<script src="assets/js/lobby.js"></script>
+<script src="assets/js/lobby.js?v=sr12"></script>
 <script src="assets/js/play.js?v=sr10"></script>
 </body></html>

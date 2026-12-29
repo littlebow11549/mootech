@@ -14,6 +14,12 @@ MANIFEST = ROOT / 'event/ASSET_MANIFEST.json'
 CATEGORIES = {'images': '圖片', 'music': '背景音樂', 'sounds': '音效', 'effects': '視覺特效', '3d': '3D 物件與貼圖'}
 MEDIA = {'.webp', '.png', '.svg', '.jpg', '.jpeg', '.gif', '.mp3', '.wav', '.ogg', '.mp4', '.mov', '.glb', '.gltf', '.fbx', '.blend'}
 
+def categories(rows):
+    # Video is opt-in. Do not create empty media or source folders for other games.
+    if any(a['category'] == 'videos' for a in rows):
+        return {**CATEGORIES, 'videos': '影片'}
+    return CATEGORIES
+
 def load():
     return json.loads(MANIFEST.read_text())
 
@@ -52,7 +58,8 @@ def render(data):
         root = ROOT / 'event' / event
         rows = [a for a in data['assets'] if a['event'] == event]
         lines = [f'# {event} 素材製作與用途清單', '', '> 本表由 `python3 scripts/event-assets.py catalog` 產生；資料來源為 `event/ASSET_MANIFEST.json`。編號固定，新增素材接續編號，不重排既有編號。', '', '檔名規則：`活動名稱_類別編號_用途描述.副檔名`。表內尺寸是目前實際交付尺寸；未標示可變更前請維持比例、透明區與錨點。按鈕、日期、次數、獎品文字保留程式疊字，活動主標分 en／ko／th 製作。', '', '## 正式交付素材', '']
-        for c, title in CATEGORIES.items():
+        titles = categories(rows)
+        for c, title in titles.items():
             lines.extend([f'### {title} — `assets/{c}/`', '', '| 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |', '|---|---|---|---|---|---|'])
             subset = [a for a in rows if a['category'] == c]
             for a in subset:
@@ -91,7 +98,7 @@ def render(data):
         lines += ['## 製作原稿', '', '原稿與正式交付分離；序列幀／分層檔內部名稱保留，外層套用活動前綴與來源編號，避免破壞關鍵幀對應。字型授權與角色設定說明隨原稿保留。', '', '| 分類 | 原稿包 | 用途 | 檔案數 |', '|---|---|---|---|']
         for g in data['sources']:
             if g['event'] == event:
-                lines.append(f"| {CATEGORIES[g['category']]} | [{g['path']}](../{g['path']}) | {g['purpose']} | {g['files']} |")
+                lines.append(f"| {titles[g['category']]} | [{g['path']}](../{g['path']}) | {g['purpose']} | {g['files']} |")
         lines += ['', '## 製作／替換驗收', '', '1. 依本表逐項製作，三語主標不可漏交；同槽位換圖保持檔名、尺寸、透明與定位。', '2. 可編輯原稿放 `source/<分類>/`；網頁檔放 `assets/<分類>/`，不可把原稿加入首屏。', '3. 圖片維持透明邊緣與主題材質；動畫維持畫布、循環時間、腳底基準與安全邊界；音樂可循環、音效依事件觸發。', '4. 共用按鈕與借用的獎項圖示／音效見下表，不複製成另一份。新主題可改 config 槽位為自己的素材。', '5. 執行 `python3 scripts/event-assets.py check`、交付檢查及實際手機／桌機流程驗證；更新 JS／CSS 版本碼後發布。', '', '## 跨活動／共用引用', '', '| 槽位 | 所屬素材 |', '|---|---|']
         for eventname, refs in configs().items():
             if eventname == event:
@@ -117,7 +124,20 @@ def check(data):
         if not a.get('purpose'):errors.append(f'缺用途：{p}')
         if not p.is_file():errors.append(f'缺少交付檔：{p}');continue
         if a.get('sha256') and hashlib.sha256(p.read_bytes()).hexdigest()!=a['sha256']:errors.append(f'素材已變更，請更新規格與指紋：{p}')
-        if a.get('width') and p.suffix!='.svg':
+        if a['category'] == 'videos':
+            # Hash verification also runs on CI hosts without FFmpeg.
+            if not a.get('sha256'):errors.append(f'影片缺少指紋：{p}')
+            if shutil.which('ffprobe'):
+                try:
+                    probe=subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
+                        '-show_entries','stream=width,height,nb_frames,duration','-of','json',str(p)])
+                    track=json.loads(probe)['streams'][0]
+                    if (track['width'],track['height']) != (a['width'],a['height']):errors.append(f'影片尺寸不符：{p}')
+                    if int(track['nb_frames']) != a['frames']:errors.append(f'影片幀數不符：{p}')
+                    if round(float(track['duration'])*1000) != a['durationMs']:errors.append(f'影片長度不符：{p}')
+                except (subprocess.CalledProcessError, KeyError, IndexError, ValueError):
+                    errors.append(f'無法核對影片規格：{p}')
+        elif a.get('width') and p.suffix!='.svg':
             from PIL import Image
             with Image.open(p) as im:
                 if (im.width,im.height)!=(a['width'],a['height']):errors.append(f'尺寸不符：{p}')
@@ -134,7 +154,7 @@ def check(data):
     for event in {a['event'] for a in data['assets']}:
         root=ROOT/'event'/event
         if not (root/'docs/ASSETS.md').is_file():errors.append(f'缺少素材清單：{event}')
-        for c in CATEGORIES:
+        for c in categories(a for a in data['assets'] if a['event'] == event):
             if not (root/'assets'/c/'README.md').is_file():errors.append(f'缺少分類製作說明：{event}/{c}')
         for p in (root/'assets').rglob('*'):
             if p.is_file() and p.suffix in MEDIA and p not in paths:errors.append(f'未列入素材表的檔案：{p}')
@@ -188,7 +208,7 @@ def init(data, source, name, destination=None):
             clone=dict(item);clone['event']=name;code_items.append(clone)
             lines.append(f"| {clone['id']} | `{clone['path']}` | {clone['purpose']} |")
     (docs/'ASSETS.md').write_text('\n'.join(lines)+'\n')
-    for c,title in CATEGORIES.items():
+    for c,title in categories(cloned).items():
         (dest/'assets'/c).mkdir(exist_ok=True)
         (dest/'assets'/c/'README.md').write_text(f'# {title}\n\n依 ../../docs/ASSETS.md 的槽位逐項製作，保持尺寸、錨點與透明區。\n')
         (dest/'source'/c).mkdir(parents=True,exist_ok=True)

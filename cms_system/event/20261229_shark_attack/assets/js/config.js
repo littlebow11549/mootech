@@ -7,7 +7,11 @@ window.EVENT_CONFIG = {
     "ko": "assets/images/title/shark_attack_IMG009_crest-ko.webp",
     "th": "assets/images/title/shark_attack_IMG010_crest-th.webp"
   },
+  "videos": {
+    "greeting": "assets/videos/shark_attack_VID001_greeting.mp4"
+  },
   "images": {
+    "greeting": "assets/images/shark_attack_IMG012_greeting.webp",
     "logo": "assets/images/shark_attack_IMG001_crest.webp",
     "chase": "assets/images/shark_attack_IMG002_pursuit.webp",
     "reef": "assets/images/shark_attack_IMG003_ambush.webp",

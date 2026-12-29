@@ -1,7 +1,7 @@
 /* Split the room outside the controls into four equal parts. The shark
    starts after one part, the logo after three, leaving one below the footer. */
 #lobby{height:100%;position:relative;display:grid;grid-template-rows:1fr 2fr auto 1fr;isolation:isolate;overflow:hidden;color:white;background:#02307b url(../images/shark_attack_IMG006_underwater.webp) center bottom/auto 72% no-repeat;box-shadow:0 10px 50px #01327161}
-#lobby .wave-cover{position:absolute;grid-row:2;inset:0 0 auto;height:42cqh;z-index:-2}
+#lobby .wave-cover{position:absolute;grid-row:2;inset:0 0 auto;height:42cqh;z-index:-2;pointer-events:none}
 /* Extend the sky behind the fixed corner tools without stretching the shark. */
 #lobby .wave-cover:after{
  content:'';position:absolute;inset:-25cqh 0 0;z-index:-1;
@@ -10,15 +10,41 @@
   radial-gradient(ellipse at 50% 25cqh,#118ff7,#007ced 54%,#0542b7);
  mask-image:linear-gradient(black calc(100% - 10.5cqh),transparent)
 }
-#lobby .wave-cover:before{
- content:'';position:absolute;inset:0;
- background:url(../images/shark_attack_IMG002_pursuit.webp) calc(50% - 21.6cqh) top/auto 100% no-repeat;
- /* Preserve the dorsal fin inside the soft blend with the sky. */
+/* Fade the empty perimeter only. Both the still and the moving first
+   frame share a 512 x 320 crop, centred on the rig's nose. */
+#lobby .greeting{
+ position:absolute;left:50%;top:-4.95cqh;transform:translateX(-50%);width:64cqh;aspect-ratio:8/5;
  mask-image:
-  linear-gradient(90deg,transparent calc(50% - 24.5cqh),black calc(50% - 16cqh),black calc(50% + 16cqh),transparent calc(50% + 24.5cqh)),
-  radial-gradient(ellipse 9cqh 5cqh at calc(50% + 8cqh) 5cqh,black 88%,transparent),
-  linear-gradient(transparent,black 6cqh,black 75%,transparent);
- mask-composite:intersect,add
+  linear-gradient(90deg,transparent,#0003 6%,black 19%,black 81%,#0003 94%,transparent),
+  linear-gradient(transparent,black 7%,black 65%,transparent);
+ mask-composite:intersect
+}
+.greeting img,.greeting video{display:block;position:absolute;inset:0;width:100%;height:100%}
+.greeting video{opacity:0}
+.greeting video.ready{opacity:1}
+@container portrait (max-height:660px){
+ #lobby .greeting{top:-5.55cqh}
+}
+.reef-air{position:absolute;inset:auto 0 0;height:57%;z-index:-1;pointer-events:none}
+.reef-air i{
+ position:absolute;bottom:7%;width:1.24cqh;aspect-ratio:1;border-radius:50%;opacity:0;
+ background:radial-gradient(circle at 30% 23%,white 5%,transparent 19%),
+   radial-gradient(circle at 54% 59%,transparent 43%,#46bfff94 53%,#dcfcff 66%,transparent 72%);
+ box-shadow:inset 0 -1px 1px #9dfaff;
+ animation:reef-rise 8s linear infinite paused
+}
+.reef-air i:nth-child(3n){width:.77cqh;animation-duration:4s}
+.reef-air i:nth-child(4n){width:1.91cqh}
+.reef-air.moving i{animation-play-state:running}
+@keyframes reef-rise{
+ 0%{transform:translate(0,0) scale(.65);opacity:0}
+ 18%{transform:translate(.8cqh,-8cqh) scale(.88);opacity:.42}
+ 50%{transform:translate(-.6cqh,-22cqh);opacity:.75}
+ 78%{transform:translate(.5cqh,-34cqh) scale(1.08);opacity:.45}
+ 100%{transform:translate(-.1cqh,-44cqh) scale(1.25);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .greeting video.ready,.reef-air{display:none}
 }
 #lobby:after{content:'';position:absolute;grid-row:2 / -1;inset:0;z-index:-1;background:linear-gradient(transparent 25cqh,#003c9c52 46cqh,#0019533d 88cqh)}
 #viewTools{position:absolute;display:flex;gap:8px;top:max(1.6cqh,env(safe-area-inset-top));left:4%;right:4%;justify-content:space-between;z-index:1}

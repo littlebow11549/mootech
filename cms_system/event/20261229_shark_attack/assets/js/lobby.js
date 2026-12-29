@@ -2,6 +2,7 @@
 function setupLobby(account,isWide){
   const get=id=>document.getElementById(id)
   const link=get('freeLink'),panel=get('panel')
+  bindGreeting(get('lobby'),panel)
   function route(){
     const url=new URL('free.html#chase',location.href)
     const lang=new URLSearchParams(location.search).get('lang')
@@ -35,4 +36,46 @@ function setupLobby(account,isWide){
       (records.length?'<dl>'+records.slice(0,5).map(r=>'<div><dt>#'+Number(r.id)+'　'+(r.rate/100).toFixed(2)+'×</dt><dd>'+(r.win?'+':'')+fmt(r.returned-r.stake)+' 點</dd></div>').join('')+'</dl>':'<p>還沒有完成的航程。</p>')+
       '<p class="fine">追逐成績存在本機，獎金紀錄保留在目前分頁。</p>')
   }
+}
+
+// The greeting is a silent 3D render. One decoder only, independent of the
+// in-game mixer and audio. The first frame stays underneath for slow starts,
+// reduced motion, blocked autoplay and devices without H.264 support.
+function bindGreeting(lobby,panel){
+  const video=lobby.querySelector('.greeting video')
+  const air=lobby.querySelector('.reef-air')
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+  lobby.querySelector('.greeting img').src=EVENT_CONFIG.images.greeting
+  video.muted=true
+  video.addEventListener('playing',()=>video.classList.add('ready'))
+  video.addEventListener('error',()=>video.classList.remove('ready'))
+
+  // Low-contrast trails behind the controls. Their height follows the game
+  // viewport, including the 90-degree phone layout.
+  for(let side of ['left','right']){
+    for(const [i,offset] of [2.5,4.5,3.6,7.6,6.2,8.3].entries()){
+      const bead=document.createElement('i')
+      bead.style[side]=offset+'%'
+      bead.style.animationDelay=-(i*1.47+(side==='right'?2.38:0))+'s'
+      air.append(bead)
+    }
+  }
+  function sync(){
+    const active=!lobby.hidden&&!panel.open&&!document.hidden&&!reduce.matches
+    air.classList.toggle('moving',active)
+    if(!active){
+      video.pause()
+      return
+    }
+    if(!video.src)video.src=EVENT_CONFIG.videos.greeting
+    if(video.paused&&!video.error)video.play().catch(()=>{})
+  }
+  const state=new MutationObserver(sync)
+  state.observe(lobby,{attributes:true,attributeFilter:['hidden']})
+  state.observe(panel,{attributes:true,attributeFilter:['open']})
+  reduce.addEventListener('change',sync)
+  document.addEventListener('visibilitychange',sync)
+  addEventListener('pagehide',()=>video.pause())
+  addEventListener('pageshow',sync)
+  sync()
 }
