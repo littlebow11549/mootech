@@ -11,7 +11,7 @@ if (location.hash !== '#chase' || performance.getEntriesByType('navigation')[0]?
 </script>
 <title>追逐模式 · 巨鯊狂襲</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/css/free.css">
+<link rel="stylesheet" href="assets/css/free.css?v=sr09">
 </head>
 <body>
 <div id="viewport">
@@ -37,7 +37,7 @@ if (location.hash !== '#chase' || performance.getEntriesByType('navigation')[0]?
     <h1>追逐模式</h1>
     <p id="tip">正在準備胖鯊和快艇…</p>
     <button id="go" class="primary" disabled>載入中</button>
-    <div id="more" hidden><button id="showcase">動作預覽</button><button id="records">今日最佳</button></div>
+    <div id="more" hidden><button id="tour">環島預覽</button><button id="showcase">動作預覽</button><button id="records">今日最佳</button></div>
   </section>
   <section id="controls">
     <div id="charge"><span>BOOST</span><div><i></i></div><b>0%</b></div>
@@ -47,7 +47,7 @@ if (location.hash !== '#chase' || performance.getEntriesByType('navigation')[0]?
       <button id="right" aria-label="右閃">右閃<svg viewBox="0 0 40 28"><path d="m7 4 11 10L7 24M21 4l11 10-11 10"/></svg></button>
     </div>
   </section>
-  <section id="demo"><b></b><button id="back">結束預演</button></section>
+  <section id="demo"><b></b><button id="nextArea" hidden>下一區　›</button><button id="back">結束預演</button></section>
   <section id="overlay" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
     <article><h2 id="heading"></h2><div id="content"></div><button id="confirm" class="primary"></button><button id="exit">返回主選單</button></article>
   </section>
@@ -55,5 +55,5 @@ if (location.hash !== '#chase' || performance.getEntriesByType('navigation')[0]?
 </div>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/view.js"></script>
-<script type="module" src="assets/js/free/app.js"></script>
+<script type="module" src="assets/js/free/app.js?v=sr09"></script>
 </body></html>

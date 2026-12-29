@@ -1,0 +1,28 @@
+// Run with node from the activity folder. No WebGL context or graphics driver needed.
+import assert from 'node:assert/strict'
+import * as T from '../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
+import {makeCircuit} from '../../assets/js/free/circuit.js'
+import {Race, zones, lapLength, sectorLength} from '../../assets/js/free/race.mjs'
+const scene=new T.Scene(),bay=new T.Group(),race=new Race()
+bay.userData.visibility={value:1}
+const shared={tint:{value:new T.Vector3()},haze:{value:new T.Vector3()},climate:{value:new T.Vector4()},flash:{value:0},seconds:{value:0}}
+const update=makeCircuit(scene,bay,shared)
+const meshes=scene.children.filter(m=>m.isMesh)
+function snapshot(distance,wide){
+  race.distance=distance
+  update(race,wide,new T.PerspectiveCamera(),3)
+  return [shared.climate.value.toArray(),shared.tint.value.toArray(),shared.haze.value.toArray(),
+    ...meshes.concat(bay).filter(m=>m.visible).map(m=>[m.name,...m.position.toArray(),...m.scale.toArray(),m.rotation.y])]
+}
+for(const wide of [false,true]){
+  for(let d=0;d<lapLength;d+=5){
+    const current=snapshot(d,wide)
+    assert.deepEqual(current,snapshot(d+lapLength,wide))
+    assert.ok(current.length>3)
+  }
+  for(let i=1;i<=zones.length;i++){
+    const edge=sectorLength*i,pre=snapshot(edge-.01,wide),post=snapshot(edge,wide)
+    for(let j=0;j<3;j++)pre[j].forEach((x,k)=>assert.ok(Math.abs(x-post[j][k])<1e-6))
+  }
+  console.log(wide?'Landscape':'Portrait',meshes.length,'stations, lap transforms and environment boundaries OK')
+}

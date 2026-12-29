@@ -1,10 +1,10 @@
-import {makeCircuit} from './circuit.js'
+import {makeCircuit} from './circuit.js?v=sr09'
 import {loadBay} from './bay.js'
-import {createExpression,expressionAt} from './expression.js'
+import {createExpression,expressionAt} from './expression.js?v=sr09'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 import {GLTFLoader} from '../../../../20261222_porters_surprise/assets/js/vendor/GLTFLoader.js'
 import {mergeGeometries} from '../../../../20261222_porters_surprise/assets/js/vendor/BufferGeometryUtils.js'
-import {makeWater,dice,smooth,clamp} from './sea.js'
+import {makeWater,dice,smooth,clamp} from './sea.js?v=sr09'
 
 const {sin,cos,PI}=Math
 // Paired floating course markers recede into the wake in world space.
@@ -147,10 +147,13 @@ export async function createWorld(canvas){
       camera.position.z=cos(arc)*16
     }
     camera.lookAt(turn*.38,wide?3.16:1.56,0)
-    const zone=g.zone
-    circuit(g,wide,camera)
+    circuit(g,wide,camera,time)
     buoys(water,wide)
-    sky.intensity=1.52*(.45+.55*uniforms.tint.value.z)
+    const {y:heat,z:storm,w:night}=uniforms.climate.value
+    sky.intensity=1.52-.39*night-.3*storm+uniforms.flash.value
+    sun.color.setRGB(1,.88-.41*heat,.66-.46*heat)
+    rim.color.setRGB(.52+.44*heat-.26*night,.86-.44*heat,1-.63*heat)
+    rim.intensity=2.8+1.1*night+uniforms.flash.value
     sea(water,camera,boat,fish,clamp(sy+1),hit,canvas)
     foam(water,Object.assign(boat.position,{yaw:boat.rotation.y}),fish.position,hit,boost,canvas.height)
     renderer.render(scene,camera)
