@@ -21,6 +21,7 @@ def check(browser, case):
         page.add_init_script("HTMLVideoElement.prototype.play = () => Promise.reject(new DOMException('Blocked','NotAllowedError'))")
     page.goto(URL, wait_until='domcontentloaded')
     page.locator('.greeting img').evaluate('img => img.decode()')
+    assert page.locator('.greeting img').evaluate('img=>img.naturalWidth===1440&&img.naturalHeight===900')
     video = page.locator('.greeting video')
     page.evaluate('() => { window.clip = document.querySelector(".greeting video") }')
     assert video.evaluate('v=>v.muted&&v.loop&&v.playsInline&&!v.controls')
@@ -48,7 +49,8 @@ def check(browser, case):
         assert page.locator('#freeLink').is_visible() and page.locator('#prizeLink').is_visible()
     else:
         page.wait_for_function('clip.currentTime>.09 && clip.classList.contains("ready")')
-        assert video.evaluate('v=>v.duration===8&&v.videoWidth===896&&v.videoHeight===560')
+        assert video.evaluate('v=>v.duration===8&&v.videoWidth===1440&&v.videoHeight===900')
+        assert video.bounding_box() == page.locator('.greeting img').bounding_box()
         assert page.locator('.reef-air i').evaluate_all("els=>els.length>0&&els.every(e=>getComputedStyle(e).animationPlayState==='running')")
         if case == 'reduced':
             page.emulate_media(reduced_motion='reduce')

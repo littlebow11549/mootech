@@ -21,7 +21,7 @@
 | IMG009 | [shark_attack_IMG009_crest-ko.webp](../assets/images/title/shark_attack_IMG009_crest-ko.webp) | 韓文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.ko` |
 | IMG010 | [shark_attack_IMG010_crest-th.webp](../assets/images/title/shark_attack_IMG010_crest-th.webp) | 泰文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.th` |
 | IMG011 | [shark_attack_IMG011_race-bay.webp](../assets/images/shark_attack_IMG011_race-bay.webp) | 陽光島構圖與色彩參考，追逐場景不載入 | 1942×809 | 不透明 · webp | `bay` |
-| IMG012 | [shark_attack_IMG012_greeting.webp](../assets/images/shark_attack_IMG012_greeting.webp) | 主選單胖鯊待機首幀，減少動態效果與無法播放時使用 | 896×560 | 不透明 · webp | `images.greeting` |
+| IMG012 | [shark_attack_IMG012_greeting.webp](../assets/images/shark_attack_IMG012_greeting.webp) | 主選單胖鯊待機首幀，減少動態效果與無法播放時使用 | 1440×900 | 不透明 · webp | `images.greeting` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -58,7 +58,7 @@
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-| VID001 | [shark_attack_VID001_greeting.mp4](../assets/videos/shark_attack_VID001_greeting.mp4) | 主選單胖鯊眨眼、追泡泡、回彈和拍鰭濺水，30 fps | 896×560；240 幀／8000ms 無縫循環 | 不透明 H.264，無音軌 · mp4 | `videos.greeting` |
+| VID001 | [shark_attack_VID001_greeting.mp4](../assets/videos/shark_attack_VID001_greeting.mp4) | 主選單胖鯊眨眼、追泡泡、回彈和拍鰭濺水，30 fps | 1440×900；240 幀／8000ms 無縫循環 | 不透明 H.264，無音軌 · mp4 | `videos.greeting` |
 
 ## 程式生成的動態／3D 物件
 

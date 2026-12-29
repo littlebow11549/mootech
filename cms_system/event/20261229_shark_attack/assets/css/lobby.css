@@ -1,19 +1,19 @@
-/* Split the room outside the controls into four equal parts. The shark
-   starts after one part, the logo after three, leaving one below the footer. */
+/* The logo starts after three parts of the available space. Leave one
+   below the footer and anchor the artwork to the top of the game. */
 #lobby{height:100%;position:relative;display:grid;grid-template-rows:1fr 2fr auto 1fr;isolation:isolate;overflow:hidden;color:white;background:#02307b url(../images/shark_attack_IMG006_underwater.webp) center bottom/auto 72% no-repeat;box-shadow:0 10px 50px #01327161}
-#lobby .wave-cover{position:absolute;grid-row:2;inset:0 0 auto;height:42cqh;z-index:-2;pointer-events:none}
-/* Extend the sky behind the fixed corner tools without stretching the shark. */
+#lobby .wave-cover{position:absolute;grid-row:1 / 2;inset:0;z-index:-2;pointer-events:none}
+/* Keep the sky 25cqh above and 42cqh below the end of the first row. */
 #lobby .wave-cover:after{
- content:'';position:absolute;inset:-25cqh 0 0;z-index:-1;
+ content:'';position:absolute;inset:auto 0 -42cqh;height:67cqh;z-index:-1;
  background:
   radial-gradient(ellipse 29cqh 25cqh at calc(50% + 23.5cqh) 23.5cqh,#fff9d8,#adc0f5 22%,#55a8fa 46%,transparent 90%),
   radial-gradient(ellipse at 50% 25cqh,#118ff7,#007ced 54%,#0542b7);
  mask-image:linear-gradient(black calc(100% - 10.5cqh),transparent)
 }
-/* Fade the empty perimeter only. Both the still and the moving first
-   frame share a 512 x 320 crop, centred on the rig's nose. */
+/* 2x close-up reduced by 20%: 40cqh × 1.6 = 64cqh. The fin reaches
+   5.7cqh from the image top at the peak of the bounce. */
 #lobby .greeting{
- position:absolute;left:50%;top:-4.95cqh;transform:translateX(-50%);width:64cqh;aspect-ratio:8/5;
+ position:absolute;left:50%;top:-4.7cqh;transform:translateX(-50%);height:64cqh;aspect-ratio:8/5;
  mask-image:
   linear-gradient(90deg,transparent,#0003 6%,black 19%,black 81%,#0003 94%,transparent),
   linear-gradient(transparent,black 7%,black 65%,transparent);
@@ -22,9 +22,6 @@
 .greeting img,.greeting video{display:block;position:absolute;inset:0;width:100%;height:100%}
 .greeting video{opacity:0}
 .greeting video.ready{opacity:1}
-@container portrait (max-height:660px){
- #lobby .greeting{top:-5.55cqh}
-}
 .reef-air{position:absolute;inset:auto 0 0;height:57%;z-index:-1;pointer-events:none}
 .reef-air i{
  position:absolute;bottom:7%;width:1.24cqh;aspect-ratio:1;border-radius:50%;opacity:0;

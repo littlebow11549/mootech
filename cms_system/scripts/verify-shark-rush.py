@@ -60,17 +60,22 @@ def check(page, width, height):
     assert page.locator('#pickMode').is_visible() and page.locator('#freeLink').is_visible()
     assert page.locator('#game').is_hidden()
     def check_menu():
-        # The top of the shark artwork and bottom of the footer bound the whole
-        # composition. Measure on the game axis even when it is rotated on a phone.
+        # Read the game's own axes even when the phone rotates it 90 degrees.
+        # Check the close-up independently of the unchanged controls.
         assert page.evaluate('''() => {
           const rect = q => document.querySelector(q).getBoundingClientRect()
-          const frame = rect('#lobby'), shark = rect('.wave-cover'), group = rect('#choices')
+          const frame = rect('#lobby'), shark = rect('.greeting'), group = rect('#choices')
           const turned = document.body.dataset.turned === 'true'
-          const top = turned ? frame.right - shark.right : shark.top - frame.top
+          const top = r => turned ? frame.right - r.right : r.top - frame.top
           const bottom = turned ? group.left - frame.left : frame.bottom - group.bottom
           const height = turned ? frame.width : frame.height
+          const sky = rect('.wave-cover')
           const mid = r => turned ? r.top + r.height/2 : r.left + r.width/2
-          return top > height*.07 && Math.abs(top - bottom) < .5 &&
+          return bottom > height*.07 && Math.abs(top(group) - 3*bottom) < .5 &&
+            Math.abs(top(sky)) < .5 && Math.abs((turned ? sky.width : sky.height) - bottom) < .5 &&
+            Math.abs((turned ? shark.width : shark.height) - height*.64) < .5 &&
+            Math.abs((turned ? shark.height : shark.width) - height*1.024) < .5 &&
+            Math.abs(top(shark) + height*.047) < .5 &&
             [shark, group, rect('.brand'), rect('#choices nav')].every(r =>
               Math.abs(mid(r) - mid(frame)) < .5)
         }'''), (width, height)
