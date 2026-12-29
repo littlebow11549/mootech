@@ -81,13 +81,15 @@ export function makeCircuit(scene,coast,shared){
       mesh.scale.y*=Math.max(.001,smooth(-397,-319,arc))
     }
     const journey=relativeArc(d,0)
-    const a=journey/radius
     coast.visible=journey>=-207&&journey<294
     if(coast.visible){
       coast.userData.visibility.value=smooth(-207,-145,journey)*(1-smooth(185,294,journey))
       const z=wide?13:-83
       coast.scale.setScalar(1.55)
-      coast.position.set(radius*(cos(a)-1)+z*sin(a),0,-radius*sin(a)+z*cos(a))
+      // Align the quay with the inbound channel, then ease into the turn
+      // once the stern clears the docks. A fixed yaw offset clips palms on phones.
+      const a=journey/radius*smooth(0,72,journey)
+      coast.position.set(radius*(cos(a)-1)+z*sin(a),0,-radius*sin(journey/radius)+z*cos(a))
       coast.rotation.y=a
     }
     camera.rotateZ(.018*sin(tau*d/lapLength*5))

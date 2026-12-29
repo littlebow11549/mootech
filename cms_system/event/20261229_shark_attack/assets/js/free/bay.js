@@ -10,7 +10,11 @@ export async function loadBay(loader){
     coast.traverse(mesh=>{
       if(!mesh.isMesh)return
       mesh.material.dispose()
+      // Draw the harbor before the transparent wake and weather. Keep depth
+      // testing/writes for self-occlusion and fade continuously at both ends.
+      mesh.renderOrder=-10
       mesh.material=new T.ShaderMaterial({
+        transparent:true,forceSinglePass:true,
         side:T.DoubleSide,uniforms:{tint,t,noiseTex,visibility},
         defines:{ROCK:+['Headlands','Vault'].includes(mesh.name),FALL:+(mesh.name==='Cascades'),CLOUD:+(mesh.name==='Cumulus'),FAR:+(mesh.name==='Horizon')},
         vertexShader:`
@@ -26,7 +30,6 @@ export async function loadBay(loader){
           uniform vec3 tint;uniform float t,visibility;uniform sampler2D noiseTex;
           varying vec3 C,P;varying float depth;
           void main(){
-            if(visibility<1.&&fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))>visibility)discard;
             vec3 col=pow(max(C,vec3(0.)),vec3(.4545));
             vec3 p=P*.29;
             vec2 n=texture2D(noiseTex,p.xy+p.zy*.61).rg;
@@ -64,7 +67,7 @@ export async function loadBay(loader){
             #if CLOUD
               fog*=.25;
             #endif
-            gl_FragColor=vec4(mix(col,vec3(.49,.83,1.),fog)*tint,1.);
+            gl_FragColor=vec4(mix(col,vec3(.49,.83,1.),fog)*tint,visibility*visibility);
           }`
       })
     })

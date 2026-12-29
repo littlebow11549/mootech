@@ -1,5 +1,5 @@
 import {Race,names,zones,lapLength} from './race.mjs'
-import {createWorld} from './world.js?v=sr09'
+import {createWorld} from './world.js?v=sr09b'
 import {smooth} from './sea.js?v=sr09'
 
 const $=s=>document.querySelector(s), race=$('#race'),canvas=$('#water'),overlay=$('#overlay')
