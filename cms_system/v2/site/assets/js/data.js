@@ -251,7 +251,7 @@
 
   // ---- VendorBrowser (frontend/app/components/VendorBrowser.vue) -------------
   var SLOT_VENDORS = ['Pragmatic Play', 'PG Soft', 'CQ9 Gaming', 'Hacksaw Gaming', 'NetEnt', 'Nolimit City', 'Big Time Gaming', 'Booongo', 'JILI', 'PlayStar', 'Yggdrasil', 'Evoplay', 'Skywind', 'Spadegaming', "Play'n GO", 'Microgaming', 'Habanero', 'Playtech', 'Red Tiger', 'Relax Gaming', 'Push Gaming', 'Wazdan', 'Blueprint', 'Quickspin', 'Thunderkick', 'ELK Studios', 'Playson', 'Kalamba', 'Fantasma', 'Dragoon Soft'];
-  var LIVE_VENDORS = ['Evolution Gaming', 'Pragmatic Play Live', 'Sexy Gaming', 'Yeebet Live', 'WM Casino', 'Dream Gaming', 'SA Gaming', 'Ezugi', 'Playtech Live', 'BG Big Gaming', 'Allbet', 'Asia Gaming', 'eBET', 'VIVO Gaming', 'Microgaming Live', 'AE Sexy', 'OG Casino', 'Green Dragon', 'N2 Live', 'Ho Gaming', 'Bet Games', 'Skywind Live', 'CQ9 Live', 'PP Live Deluxe', 'Royal Gaming', 'Lucky Streak', 'Betradar Live', 'Xpro Gaming', 'Winfinity', 'Atmosfera'];
+  var LIVE_VENDORS = ['Evolution Gaming', 'Pragmatic Play Live', 'Sexy Gaming', 'Yeebet Live', 'WM Casino', 'Dream Gaming', 'SA Gaming', 'Ezugi', 'Playtech Live', 'BG Big Gaming', 'Allbet', 'PlayAce', 'eBET', 'VIVO Gaming', 'Microgaming Live', 'AE Sexy', 'OG Casino', 'Green Dragon', 'N2 Live', 'Ho Gaming', 'Bet Games', 'Skywind Live', 'CQ9 Live', 'PP Live Deluxe', 'Royal Gaming', 'Lucky Streak', 'Betradar Live', 'Xpro Gaming', 'Winfinity', 'Atmosfera'];
   var LIVE_GAME_NAMES = ['Lightning Roulette', 'VIP Baccarat', 'Speed Blackjack', 'Dragon Tiger', 'Casino Hold’em', 'Immersive Roulette', 'No Commission Baccarat', 'Sic Bo Live', 'Power Blackjack', 'Golden Roulette', 'Baccarat Control Squeeze', 'Three Card Poker'];
   var VENDOR_MEDIA = {
     live: LIVE_TABLES,

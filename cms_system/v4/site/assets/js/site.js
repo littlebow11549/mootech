@@ -1,8 +1,8 @@
 /* v7 方向 A：共用外框（側欄、頁首、頁尾、手機 tabbar、抽屜、登入）與各頁互動。
    示意資料沿用 v6 對應頁；登入、儲值、提款、收藏、改密碼只寫 localStorage，不連後端。 */
 (function () {
-  var SKINS = ['amber', 'amethyst', 'sapphire', 'platinum', 'rose', 'teal', 'lime'];
-  try { ['v7.skin', 'v7.studio.skin'].forEach(function (k) { if (localStorage.getItem(k) === 'jade') localStorage.setItem(k, 'sapphire'); }); } catch (e) {}
+  /* The first skin is the default: it sets no data-skin, and saved ids that no longer exist fall back to it. */
+  var SKINS = ['sapphire', 'amethyst', 'platinum', 'rose', 'teal'];
   var I = window.V7I18N;
   var t = I.t;
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/\?.*$/, '') || 'index.html';
@@ -269,8 +269,8 @@
     }).join('');
     var loc = I.current();
     var names = { zh: '中文', en: 'English', ko: '한국어', th: 'ไทย' };
-    var skin = shownSkin || load('v7.skin', 'amber');
-    if (SKINS.indexOf(skin) < 0) skin = 'amber';
+    var skin = shownSkin || load('v7.skin', SKINS[0]);
+    if (SKINS.indexOf(skin) < 0) skin = SKINS[0];
     return '<div class="flex min-h-full flex-col">' +
       '<div data-sb-top class="flex items-center justify-between gap-2 pb-3"><div data-sb-full>' + logo('-my-1 -ml-1 h-10') + '</div>' + (prefix === 'sb' ? sbToggle() : '') + '</div>' +
       (prefix === 'dr' && !authed() ? '<div class="mb-2.5 grid grid-cols-2 gap-2"><button type="button" data-open-login class="btn btn-dark btn-sm">' + tx('auth.login') + '</button><button type="button" data-open-register class="btn btn-gold btn-sm">' + tx('auth.register') + '</button></div>' : '') +
@@ -2459,9 +2459,9 @@
   var ST_LAYOUT = 'v7.studio.layout';
   var shownSkin = null;
   function showSkin(next) {
-    if (SKINS.indexOf(next) < 0) next = 'amber';
+    if (SKINS.indexOf(next) < 0) next = SKINS[0];
     shownSkin = next;
-    if (next !== 'amber') document.documentElement.setAttribute('data-skin', next); else document.documentElement.removeAttribute('data-skin');
+    if (next !== SKINS[0]) document.documentElement.setAttribute('data-skin', next); else document.documentElement.removeAttribute('data-skin');
     $$('[data-skin-select]').forEach(function (s) { s.value = next; });
     $$('[data-skin-name]').forEach(function (lab) {
       lab.setAttribute('data-i18n', 'skin.' + next);

@@ -1,3 +1,11 @@
+## 2026-12-29｜v4 移除萊姆綠、鈷藍；v2 與封存區 AG 改名 PlayAce
+
+- 需求：「v2 和封存版本的 AG 也改成 PlayAce」；「藍姆綠。估藍。移除」（萊姆綠、鈷藍）；先前「藍寶保留」。技能庫：小修，無新設計、不生圖。①⑤，中央代辦。
+- v4 主題剩 5 個：藍寶（預設）、紫晶、白金黑、玫瑰紅、青綠。預設主題不設 `data-skin`，數值在 `:root:not([data-skin])`；site.js／studio.js 以 `SKINS` 第一項為預設，存過 `amber`、`lime`、`jade` 的訪客會顯示藍寶。取代本日稍早「預設鈷藍、共 7 個」的紀錄。
+- PlayAce：v2 `data.js`、`live.html`（桌機與 site-mobile 共用）；archived-design-01～03 全部頁尾，與 01 首頁真人館廠商按鈕。皆為文字，未加 logo。
+- 未改：v3 `site.js` 與 v1.5 `Nuxt/locales` 的優惠排除遊戲範例仍寫 vendor「AG」，不在本次指定範圍。
+- 驗證（桌面 Chromium 模擬）：v4 9 種儲存值、下拉選單 1440 與 393、重新整理、studio 套用到預覽；v2、v2 site-mobile、封存 01～03 首頁在 1440／393／320 無橫向溢出，01 廠商按鈕可選取；console 無程式錯誤。封存版其他頁只以字串檢查。實體裝置未驗。
+
 ## 2026-12-29｜v4：AG 廠商 logo 換成 PlayAce
 
 - 需求：「AG 換成 PlayAce 的新 logo」。技能庫：小修，沿用 `.vd-logo`，無新設計、不生圖。④美術，中央代辦。
