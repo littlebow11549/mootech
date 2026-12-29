@@ -1687,6 +1687,20 @@
 | IMG1950 | 老虎機頁動態橫幅的靜態畫面（載入前、減少動態時顯示；取自 VID031 第一格）（runtime） | [v1.5/site/assets/images/banner/cms_system_IMG1950_slots.webp](../v1.5/site/assets/images/banner/cms_system_IMG1950_slots.webp) | 1920×460；不透明 | 標準前綴編號 |
 | IMG1951 | 真人頁動態橫幅的靜態畫面（載入前、減少動態時顯示；取自 VID033 第一格）（runtime） | [v1.5/site/assets/images/banner/cms_system_IMG1951_live.webp](../v1.5/site/assets/images/banner/cms_system_IMG1951_live.webp) | 1920×460；不透明 | 標準前綴編號 |
 | IMG1952 | 小遊戲頁動態橫幅的靜態畫面（載入前、減少動態時顯示；取自 VID034 第一格）（runtime） | [v1.5/site/assets/images/banner/cms_system_IMG1952_mini-games.webp](../v1.5/site/assets/images/banner/cms_system_IMG1952_mini-games.webp) | 1920×460；不透明 | 標準前綴編號 |
+| IMG1953 | 遊戲廠商 Nolimit City 標誌（v2 分類頁廠商卡；取自 v1.5 圖庫）（delivery） | [v2/site/assets/images/providers/cms_system_IMG1953_nolimit-city.webp](../v2/site/assets/images/providers/cms_system_IMG1953_nolimit-city.webp) | 320×86；透明 | 標準前綴編號 |
+| IMG1954 | 遊戲廠商 Big Time Gaming 標誌（v2 分類頁廠商卡；取自 v1.5 圖庫）（delivery） | [v2/site/assets/images/providers/cms_system_IMG1954_big-time-gaming.webp](../v2/site/assets/images/providers/cms_system_IMG1954_big-time-gaming.webp) | 118×120；透明 | 標準前綴編號 |
+| IMG1955 | 遊戲廠商 PlayStar 標誌（v2 分類頁廠商卡；取自 v1.5 圖庫）（delivery） | [v2/site/assets/images/providers/cms_system_IMG1955_playstar.webp](../v2/site/assets/images/providers/cms_system_IMG1955_playstar.webp) | 229×120；透明 | 標準前綴編號 |
+| IMG1956 | 遊戲廠商 Evoplay 標誌（v2 分類頁廠商卡；取自 v1.5 圖庫）（delivery） | [v2/site/assets/images/providers/cms_system_IMG1956_evoplay.webp](../v2/site/assets/images/providers/cms_system_IMG1956_evoplay.webp) | 124×120；透明 | 標準前綴編號 |
+| IMG1957 | 遊戲廠商 Skywind 標誌（v2 分類頁廠商卡；取自 v1.5 圖庫）（delivery） | [v2/site/assets/images/providers/cms_system_IMG1957_skywind.webp](../v2/site/assets/images/providers/cms_system_IMG1957_skywind.webp) | 320×70；透明 | 標準前綴編號 |
+| IMG1958 | 遊戲廠商 Relax Gaming 標誌（v2 分類頁廠商卡；取自 v1.5 圖庫）（delivery） | [v2/site/assets/images/providers/cms_system_IMG1958_relax-gaming.webp](../v2/site/assets/images/providers/cms_system_IMG1958_relax-gaming.webp) | 320×102；透明 | 標準前綴編號 |
+| IMG1959 | 遊戲廠商 Wazdan 標誌（v2 分類頁廠商卡；取自 v1.5 圖庫）（delivery） | [v2/site/assets/images/providers/cms_system_IMG1959_wazdan.webp](../v2/site/assets/images/providers/cms_system_IMG1959_wazdan.webp) | 320×36；透明 | 標準前綴編號 |
+| IMG1960 | 遊戲廠商 Blueprint 標誌（v2 分類頁廠商卡；取自 v1.5 圖庫）（delivery） | [v2/site/assets/images/providers/cms_system_IMG1960_blueprint.webp](../v2/site/assets/images/providers/cms_system_IMG1960_blueprint.webp) | 320×75；透明 | 標準前綴編號 |
+| IMG1961 | 遊戲廠商 Quickspin 標誌（v2 分類頁廠商卡；取自 v1.5 圖庫）（delivery） | [v2/site/assets/images/providers/cms_system_IMG1961_quickspin.webp](../v2/site/assets/images/providers/cms_system_IMG1961_quickspin.webp) | 320×90；透明 | 標準前綴編號 |
+| IMG1962 | 遊戲廠商 Thunderkick 標誌（v2 分類頁廠商卡；取自 v1.5 圖庫）（delivery） | [v2/site/assets/images/providers/cms_system_IMG1962_thunderkick.webp](../v2/site/assets/images/providers/cms_system_IMG1962_thunderkick.webp) | 88×120；透明 | 標準前綴編號 |
+| IMG1963 | 遊戲廠商 Dragoon Soft 標誌（v2 分類頁廠商卡；取自 v1.5 圖庫）（delivery） | [v2/site/assets/images/providers/cms_system_IMG1963_dragoon-soft.webp](../v2/site/assets/images/providers/cms_system_IMG1963_dragoon-soft.webp) | 115×120；透明 | 標準前綴編號 |
+| IMG1964 | 遊戲廠商 Ho Gaming 標誌（v2 分類頁廠商卡；取自 v1.5 圖庫）（delivery） | [v2/site/assets/images/providers/cms_system_IMG1964_ho-gaming.webp](../v2/site/assets/images/providers/cms_system_IMG1964_ho-gaming.webp) | 216×79；透明 | 標準前綴編號 |
+| IMG1965 | 遊戲廠商 Bet Games 標誌（v2 分類頁廠商卡；取自 v1.5 圖庫）（delivery） | [v2/site/assets/images/providers/cms_system_IMG1965_bet-games.webp](../v2/site/assets/images/providers/cms_system_IMG1965_bet-games.webp) | 201×120；透明 | 標準前綴編號 |
+| IMG1966 | 遊戲廠商 Xpro Gaming 標誌（v2 分類頁廠商卡；取自 v1.5 圖庫）（delivery） | [v2/site/assets/images/providers/cms_system_IMG1966_xpro-gaming.webp](../v2/site/assets/images/providers/cms_system_IMG1966_xpro-gaming.webp) | 302×120；透明 | 標準前綴編號 |
 
 ## 背景音樂
 

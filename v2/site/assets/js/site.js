@@ -1546,11 +1546,12 @@
     var m = operationalMedia(kind, i);
     var isLive = kind === 'live';
     var T = D.T || {};
+    var logo = (D.VENDOR_LOGOS || {})[name];
     return '<button type="button" class="vnd-card">' +
       '<img src="' + m.image + '" alt="" aria-hidden="true" class="vnd-card-media" style="object-position:' + m.focalPoint + ';" loading="lazy">' +
       '<div class="vnd-card-scrim"></div>' +
       '<span class="vnd-card-body">' +
-      '<span class="vnd-name">' + escapeHtml(name) + '</span>' +
+      (logo ? '<img src="' + logo + '" alt="" class="vnd-logo" loading="lazy"><span class="sr-only"><span class="vnd-name">' + escapeHtml(name) + '</span></span>' : '<span class="vnd-name">' + escapeHtml(name) + '</span>') +
       (isLive ? '<span class="vnd-card-live-badge"><span class="vnd-card-live-dot"></span>' + escapeHtml(T.liveStudio) + '</span>' : '') +
       '</span></button>';
   }
@@ -1883,14 +1884,14 @@
       '<div class="promotion-detail-body">' +
       '<h2 class="promotion-detail-title">Promotion</h2>' +
       '<div class="promotion-detail-poster-bg">' +
-      '<img src="' + p.img + '" alt="" aria-hidden="true" class="operation-promo-poster-media" style="object-position:' + p.focalPoint + ';">' +
+      '<img src="' + p.img + '" alt="" aria-hidden="true" class="operation-promo-poster-media">' +
       '<div class="operation-promo-poster-scrim"></div>' +
       '<div class="promotion-detail-poster-content">' +
-      '<img class="promotion-detail-logo" src="logo.png" alt="WIN100%">' +
+      '<img class="promotion-detail-offer" src="' + p.img + '" alt="" width="430" height="107">' +
       '<div>' +
       '<p class="promotion-detail-eyebrow">Special Offer</p>' +
-      '<h3 class="text-gradient-primary promotion-detail-headline">' + escapeHtml(p.headline) + '</h3>' +
-      '<p class="promotion-detail-subtitle">' + escapeHtml(p.title) + '</p>' +
+      '<h3 class="text-gradient-primary promotion-detail-headline">' + escapeHtml(p.title) + '</h3>' +
+      '<p class="promotion-detail-subtitle">' + escapeHtml(p.sub) + '</p>' +
       '</div>' +
       '<div class="promotion-detail-grid">' +
       '<div class="promotion-detail-stat-card">' +

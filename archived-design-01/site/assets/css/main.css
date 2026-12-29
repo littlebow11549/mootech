@@ -21,6 +21,7 @@
   --panel-glass: rgba(255, 255, 255, 0.85);
   --logo-filter: brightness(0) invert(1);
   --footer-logo-filter: brightness(0);
+  --logo-plate: #1d1815; /* provider logos are drawn for dark backgrounds */
   --gold: #f2a924;
   --gold-hi: #ffd452;
   --gold-deep: #b87a0a;
