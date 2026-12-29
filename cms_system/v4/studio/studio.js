@@ -20,7 +20,6 @@
     { id: 'th', label: 'ไทย' }
   ];
   var SKINS = [
-    { id: 'sapphire', label: '藍寶', desc: '深海軍藍＋電光藍主強調' },
     { id: 'azure', label: '湛藍', desc: '深藍黑底＋亮藍主強調（v3 預設配色）' },
     { id: 'amethyst', label: '紫晶', desc: '紫黑底＋紫色主強調' },
     { id: 'teal', label: '青綠', desc: '墨綠底＋青綠主強調' },

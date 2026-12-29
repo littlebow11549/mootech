@@ -7,7 +7,6 @@
   var MEDIA = ROOT + 'v1.5/site/assets/';
   var SETS = {
     home: [
-      { img: 'images/banner/cms_system_IMG1949_fish.webp', video: 'videos/cms_system_VID030_fish.mp4', alt: 'WIN100% FISHING GAME' },
       { img: 'images/banner/cms_system_IMG1942_home-first-deposit.webp', video: 'videos/cms_system_VID026_home-first-deposit.mp4', alt: 'WIN100% 신규 첫입금', link: true },
       { img: 'images/banner/cms_system_IMG1948_home-lifetime-address.webp', video: 'videos/cms_system_VID027_home-lifetime-address.mp4', alt: 'WIN100% 평생 주소 윈백퍼센트.COM' }
     ],
