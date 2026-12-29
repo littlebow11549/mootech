@@ -449,6 +449,17 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .hscroll > * { scroll-snap-align: start; }
 .hscroll:focus-visible { outline-offset: 3px; }
 @media (max-width: 860px) { .hscroll { margin-inline: -12px; padding-inline: 12px; scroll-padding-inline: 12px; border-radius: 0; } }
+.hscroll.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.hs-events { --hs-w: 62%; }
+@media (min-width: 600px) { .hs-events { --hs-w: 38%; } }
+@media (min-width: 861px) { .hs-events { --hs-w: clamp(210px, calc((100% - 60px) / 5.4), 320px); } }
+/* Thin track with a taller hit area; site.js (bindXbar) sizes and moves the thumb. */
+.xbar { position: relative; height: 24px; margin-top: 4px; cursor: pointer; touch-action: none; }
+.xbar::before { content: ''; position: absolute; inset: 9px 0; border-radius: var(--r-full); background: var(--bg-3); }
+.xbar > i { position: absolute; inset: 0 auto 0 0; cursor: grab; }
+.xbar > i::before { content: ''; position: absolute; inset: 9px 0; border-radius: var(--r-full); background: var(--text-dim); transition: background-color 120ms, inset 120ms; }
+.xbar > i:hover::before, .xbar > i:active::before { inset-block: 8px; background: var(--text-mid); }
+.xbar > i:active { cursor: grabbing; }
 .hs-poker { --hs-w: 62%; }
 .hs-reviews { --hs-w: 84%; }
 @media (min-width: 861px) { .hs-poker { --hs-w: calc((100% - 36px) / 3.3); } .hs-reviews { --hs-w: calc((100% - 12px) / 2.15); } }

@@ -2,7 +2,8 @@
    示意資料沿用 v6 對應頁；登入、儲值、提款、收藏、改密碼只寫 localStorage，不連後端。 */
 (function () {
   /* The first skin is the default: it sets no data-skin, and saved ids that no longer exist fall back to it. */
-  var SKINS = ['platinum', 'sapphire', 'amethyst', 'rose', 'teal'];
+  var SKINS = ['sapphire', 'amethyst', 'teal', 'platinum', 'rose'];
+  var SKIN_DEFAULT = 'platinum';
   var I = window.V7I18N;
   var t = I.t;
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/\?.*$/, '') || 'index.html';
@@ -269,8 +270,8 @@
     }).join('');
     var loc = I.current();
     var names = { zh: '中文', en: 'English', ko: '한국어', th: 'ไทย' };
-    var skin = shownSkin || load('v7.skin', SKINS[0]);
-    if (SKINS.indexOf(skin) < 0) skin = SKINS[0];
+    var skin = shownSkin || load('v7.skin', SKIN_DEFAULT);
+    if (SKINS.indexOf(skin) < 0) skin = SKIN_DEFAULT;
     return '<div class="flex min-h-full flex-col">' +
       '<div data-sb-top class="flex items-center justify-between gap-2 pb-3"><div data-sb-full>' + logo('-my-1 -ml-1 h-10') + '</div>' + (prefix === 'sb' ? sbToggle() : '') + '</div>' +
       (prefix === 'dr' && !authed() ? '<div class="mb-2.5 grid grid-cols-2 gap-2"><button type="button" data-open-login class="btn btn-dark btn-sm">' + tx('auth.login') + '</button><button type="button" data-open-register class="btn btn-gold btn-sm">' + tx('auth.register') + '</button></div>' : '') +
@@ -353,8 +354,7 @@
       '<a class="inline-flex min-h-11 items-center hover:text-text" href="about.html">' + tx('about.title') + '</a>' +
       '<a class="inline-flex min-h-11 items-center hover:text-text" href="referral.html">' + tx('nav.Referral') + '</a>' +
       '<a class="inline-flex min-h-11 items-center hover:text-text" href="security.html">' + tx('sidebar.security') + '</a>' +
-      '<button type="button" data-cs class="inline-flex min-h-11 items-center border-0 bg-transparent p-0 hover:text-text">' + tx('notice.liveChat') + '</button>' +
-      '<a class="inline-flex min-h-11 items-center hover:text-text" href="../../index.html">' + tx('footer.hub') + '</a></nav>' +
+      '<button type="button" data-cs class="inline-flex min-h-11 items-center border-0 bg-transparent p-0 hover:text-text">' + tx('notice.liveChat') + '</button></nav>' +
       '<p>' + tx('footer.copy') + '</p></div>';
   }
 
@@ -818,6 +818,53 @@
   }
 
   function evSchedule(e) { return e.preview ? tx('evp.porterPreview') : e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing'); }
+  /* Drag bar under a horizontal rail. Native scrollbars stay hidden on phones, so the thumb is drawn here. A mouse can also drag the cards. */
+  function bindXbar(bar) {
+    var rail = $(bar.getAttribute('data-xbar')), thumb = bar.firstElementChild, moved = false;
+    function sync() {
+      var w = rail.clientWidth, s = rail.scrollWidth, max = s - w;
+      bar.hidden = max <= 2;
+      if (bar.hidden) return;
+      var track = bar.clientWidth, size = Math.max(48, track * w / s);
+      thumb.style.width = size + 'px';
+      thumb.style.transform = 'translateX(' + (track - size) * Math.min(1, Math.max(0, rail.scrollLeft / max)) + 'px)';
+    }
+    function drag(el, down, move) {
+      el.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0 || down(e) === false) return;
+        var x = e.clientX, left = rail.scrollLeft;
+        moved = false;
+        function mv(ev) {
+          if (!moved && Math.abs(ev.clientX - x) < 5) return;
+          moved = true;
+          rail.classList.add('is-dragging');
+          rail.scrollLeft = left + move(ev.clientX - x);
+        }
+        function up() {
+          window.removeEventListener('pointermove', mv);
+          window.removeEventListener('pointerup', up);
+          window.removeEventListener('pointercancel', up);
+          rail.classList.remove('is-dragging');
+        }
+        window.addEventListener('pointermove', mv);
+        window.addEventListener('pointerup', up);
+        window.addEventListener('pointercancel', up);
+      });
+    }
+    drag(bar, function (e) {
+      if (e.target === thumb) return;
+      /* A press on the track moves the thumb there first. */
+      var size = thumb.offsetWidth, r = bar.getBoundingClientRect();
+      rail.classList.add('is-dragging');
+      rail.scrollLeft = (e.clientX - r.left - size / 2) / (r.width - size) * (rail.scrollWidth - rail.clientWidth);
+    }, function (dx) { return dx * (rail.scrollWidth - rail.clientWidth) / (bar.clientWidth - thumb.offsetWidth); });
+    drag(rail, function (e) { return e.pointerType === 'mouse'; }, function (dx) { return -dx; });
+    rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    rail.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    rail.addEventListener('scroll', sync, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(sync).observe(rail); else window.addEventListener('resize', sync);
+    sync();
+  }
   function eventCard(e) {
     var badge = e.badge ? '<span class="badge absolute left-2 top-2 z-10 ' + (e.badge === 'new' ? 'badge-new' : 'badge-live') + '">' + (e.badge === 'new' ? 'NEW' : 'HOT') + '</span>' : '';
     var art = '<span class="ev-art" style="margin-top:0;aspect-ratio:40/21;overflow:hidden;border-radius:var(--r-lg) var(--r-lg) 0 0"><img style="mask:none;object-position:50% 30%" src="../../event/' + e.img + '" width="1280" height="832" alt="" loading="lazy" /></span>';
@@ -1089,6 +1136,8 @@
         else toast(t('ui.allShown'));
       });
     });
+
+    if (!again) $$('[data-xbar]').forEach(bindXbar);
 
     var mbox = $('[data-matches]');
     if (mbox) {
@@ -2459,9 +2508,9 @@
   var ST_LAYOUT = 'v7.studio.layout';
   var shownSkin = null;
   function showSkin(next) {
-    if (SKINS.indexOf(next) < 0) next = SKINS[0];
+    if (SKINS.indexOf(next) < 0) next = SKIN_DEFAULT;
     shownSkin = next;
-    if (next !== SKINS[0]) document.documentElement.setAttribute('data-skin', next); else document.documentElement.removeAttribute('data-skin');
+    if (next !== SKIN_DEFAULT) document.documentElement.setAttribute('data-skin', next); else document.documentElement.removeAttribute('data-skin');
     $$('[data-skin-select]').forEach(function (s) { s.value = next; });
     $$('[data-skin-name]').forEach(function (lab) {
       lab.setAttribute('data-i18n', 'skin.' + next);
