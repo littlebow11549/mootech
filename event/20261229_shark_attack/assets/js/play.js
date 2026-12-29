@@ -1,7 +1,7 @@
 (() => {
   const $=q=>document.querySelector(q)
   const $$=q=>document.querySelectorAll(q)
-  const panel=$('#panel'), game=$('#game'), viewport=$('#viewport'), orientation=$('#orientation')
+  const panel=$('#panel'), game=$('#game')
   let landscape=false
   const {s,account,action,tick,reset,stop,save,interrupt,resume,emit}=Voyage.create(render)
   const fmt=v=>v.toLocaleString('en-US')
@@ -227,30 +227,8 @@
     const b=panel.getBoundingClientRect()
     if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)hide()
   }}
-  // Layout only. Keep the same voyage, inputs, and clock when switching.
-  function fitView(){
-    const turned=landscape && innerHeight>innerWidth
-    const w=turned?innerHeight:innerWidth, h=turned?innerWidth:innerHeight
-    const width=landscape?Math.min(w,h*2.2,1920):Math.min(w,h*.58,520)
-    const height=landscape?Math.min(h,width/1.5,1080):Math.min(h,width*2.35)
-    const scale=Math.min(1,width/(landscape?600:320),height/(landscape?350:590))
-    viewport.dataset.wide=landscape
-    document.body.dataset.turned=turned
-    viewport.style.width=width/scale+'px'
-    viewport.style.height=height/scale+'px'
-    viewport.style.setProperty('--scale',scale)
-    viewport.style.setProperty('--turn',turned?'90deg':'0deg')
-  }
-  orientation.onclick=()=>{
-    landscape=!landscape
-    orientation.setAttribute('aria-pressed',String(landscape))
-    orientation.title=landscape?'切換直式':'切換橫式'
-    orientation.setAttribute('aria-label',orientation.title)
-    fitView()
-    game.dataset.screen=screen()
-  }
-  addEventListener('resize',fitView)
-  fitView()
+  bindGameView(wide=>{landscape=wide;game.dataset.screen=screen()})
+  $('#freeLink').href='free.html'+location.search
   function frame(now){
     const elapsed=Math.min(250,Math.max(0,now-lastTime));lastTime=now
     if(!document.hidden && (!panel.open||openPage==='pending') && during()){

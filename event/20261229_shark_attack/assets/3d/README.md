@@ -2,5 +2,5 @@
 
 完整編號、用途、尺寸與程式引用見 [素材製作清單](../../docs/ASSETS.md)。
 
-
-目前不適用；不放佔位圖、靜音音檔或空模型。新增需求先登記 ASSET_MANIFEST.json，再製作交付檔。
+- `3D001` — `shark_attack_3D001_shark_runtime.glb`：胖鯊 · 8.50m · 18 骨 · 三動作 · V2 games ea3072d；依原交付規格。
+- `3D002` — `shark_attack_3D002_boat_runtime.glb`：雙白條快艇 · 5.00m · 獨立引擎蓋 · V2 games ea3072d；依原交付規格。

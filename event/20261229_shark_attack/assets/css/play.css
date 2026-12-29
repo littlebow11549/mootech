@@ -211,3 +211,7 @@ body[data-turned=true] #panel{transform:rotate(90deg);width:min(92dvh,410px);max
 @container (max-width:225px){#recent button:nth-child(5){display:none}}
 #mode{position:relative;min-height:40px}
 #game[data-phase=ready] #tabs #auto.sel:after{content:'⌄';position:static;margin-left:6px;font-size:.85em}
+#freeLink{display:none;position:absolute;top:calc(1% + 15cqw);left:2.5%;padding:0 .68em;min-height:40px;align-items:center;gap:.55em;background:var(--navy);color:white;text-decoration:none;border-radius:32px;border:1px solid #a0f6ff;box-shadow:var(--rim);font-size:.87em;z-index:2}
+#freeLink b{font-size:1.5em;line-height:1}
+#game[data-phase=ready] #freeLink{display:flex}
+@container wide (min-width:0px){#freeLink{left:22%;top:5%;padding:0 1em}}

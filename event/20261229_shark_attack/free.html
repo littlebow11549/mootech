@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04245e">
+<title>自由追逐 · 巨鯊狂襲</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/free.css">
+</head>
+<body>
+<div id="viewport">
+<main id="race" data-state="loading">
+  <canvas id="water" aria-label="胖鯊在海上追逐快艇"></canvas>
+  <header>
+    <img id="logo" alt="Shark Rush">
+    <a id="classic" href="play.html">經典模式</a>
+      <button id="orientation" type="button" aria-label="切換橫式" title="切換橫式" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9" width="20" height="12" rx="3"/><path d="M18.5 13.5v3M6 6a7 7 0 0 1 11-1m-4 0h4V1"/></svg>
+      </button>
+    <button id="help" aria-label="遊戲說明">?</button>
+    <button id="pause" aria-label="暫停"><svg viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="4"/></svg></button>
+  </header>
+  <section id="stats">
+    <div id="zone"></div>
+    <strong><span id="distance">0</span><small> m</small></strong>
+    <div class="sub"><span id="score"></span><span id="combo"></span></div>
+  </section>
+  <div id="signal" role="status" hidden><div id="cue"></div><i></i></div>
+  <div id="flash" hidden></div>
+  <section id="start">
+    <div class="overline">FREE CHASE</div>
+    <h1>自由追逐</h1>
+    <p id="tip">正在準備胖鯊和快艇…</p>
+    <button id="go" class="primary" disabled>載入中</button>
+    <div id="more" hidden><button id="showcase">模型預演</button><button id="records">今日最佳</button></div>
+  </section>
+  <section id="controls">
+    <div id="charge"><span>BOOST</span><div><i></i></div><b>0%</b></div>
+    <div class="row">
+      <button id="left" aria-label="左閃"><svg viewBox="0 0 40 28"><path d="M19 4 8 14l11 10M33 4 22 14l11 10"/></svg>左閃</button>
+      <button id="boost" aria-label="加速"><svg viewBox="0 0 24 24"><path d="M14 1 3 14h8l-2 9 12-14h-8z"/></svg><span>加速</span></button>
+      <button id="right" aria-label="右閃">右閃<svg viewBox="0 0 40 28"><path d="m7 4 11 10L7 24M21 4l11 10-11 10"/></svg></button>
+    </div>
+  </section>
+  <section id="demo"><b></b><button id="back">結束預演</button></section>
+  <section id="overlay" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
+    <article><h2 id="heading"></h2><div id="content"></div><button id="confirm" class="primary"></button><button id="exit">返回主畫面</button></article>
+  </section>
+</main>
+</div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/view.js"></script>
+<script type="module" src="assets/js/free/app.js"></script>
+</body></html>

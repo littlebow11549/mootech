@@ -1,3 +1,7 @@
+## UI-06　巨鯊狂襲自由追逐 · 畫面審核
+
+event/shark-free-chase 基準 8071e32，未發布。依「你原來的ＵＩ介面很ok。我要的是你把3D做精緻一點」「至於新加的功能。先做畫面預覽圖」，預覽沿用藍色玻璃介面。從 [經典模式](event/20261229_shark_attack/play.html) 進 [自由追逐](event/20261229_shark_attack/free.html)，模型採 games ea3072d 的原比例胖鯊、快艇及原骨架，未重新生成。首輪僅提交畫面供審核。請見 [測試與限制](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。尚待實體手機檢查與美術確認。
+
 ## UI-05　活動封面語系和巨鯊橫直切換
 
 V4 [活動總覽](v4/site/events.html)、首頁及活動詳情採底圖和獨立 Logo，英、韓、泰隨選單切換，繁中沿用 Ctrl+Alt+L 預覽。CMS 首頁試玩捷徑沿用本機語系。九款活動預設直式。[巨鯊試玩](event/20261229_shark_attack/play.html) 右上角積分和教學之間的旋轉鍵只切換遊玩版面，直握手機切橫式會旋轉遊戲和彈窗，橫握時自動對齊。重載恢復直式，局內存檔沿用原規則。遊戲內文仍為繁中，僅模擬積分。分支 event/localized-covers，隨 main 發布，部署與實機確認分開記錄。
