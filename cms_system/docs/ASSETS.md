@@ -1480,6 +1480,17 @@
 | IMG1741 | 遊戲廠商 YGG 真實標誌（v4 首頁合作廠商），裁取主圖形（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1741_yggdrasil.webp](../v4/site/assets/images/providers/cms_v7_IMG1741_yggdrasil.webp) | 96×96；透明 | 標準前綴編號 |
 | IMG1743 | 遊戲廠商 Funky Games 標誌原檔，取自官方網站 funkygames.co（source） | [v4/source/images/providers/cms_v7_IMG1743_funky-games.png](../v4/source/images/providers/cms_v7_IMG1743_funky-games.png) | 574×231；透明 | 標準前綴編號 |
 | IMG1742 | 遊戲廠商 FKG 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1742_funky-games.webp](../v4/site/assets/images/providers/cms_v7_IMG1742_funky-games.webp) | 239×96；透明 | 標準前綴編號 |
+| IMG1744 | 遊戲廠商 WE 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1744_world-entertainment.webp](../v4/site/assets/images/providers/cms_v7_IMG1744_world-entertainment.webp) | 240×85；透明 | 標準前綴編號 |
+| IMG1745 | 遊戲廠商 BBIN 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1745_bbin.webp](../v4/site/assets/images/providers/cms_v7_IMG1745_bbin.webp) | 95×37；透明 | 標準前綴編號 |
+| IMG1746 | 遊戲廠商 AG 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1746_asia-gaming.webp](../v4/site/assets/images/providers/cms_v7_IMG1746_asia-gaming.webp) | 166×96；透明 | 標準前綴編號 |
+| IMG1747 | 遊戲廠商 VR 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1747_venus-casino.webp](../v4/site/assets/images/providers/cms_v7_IMG1747_venus-casino.webp) | 184×96；透明 | 標準前綴編號 |
+| IMG1748 | 遊戲廠商 GD 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1748_gold-deluxe.webp](../v4/site/assets/images/providers/cms_v7_IMG1748_gold-deluxe.webp) | 111×46；透明 | 標準前綴編號 |
+| IMG1749 | 遊戲廠商 KM 真實標誌（v4 首頁合作廠商）（delivery） | [v4/site/assets/images/providers/cms_v7_IMG1749_kingmidas.webp](../v4/site/assets/images/providers/cms_v7_IMG1749_kingmidas.webp) | 240×34；透明 | 標準前綴編號 |
+| IMG1750 | 遊戲廠商 World Entertainment（WE）標誌原檔，取自 gamingsoft.vip 供應商頁（source） | [v4/source/images/providers/cms_v7_IMG1750_world-entertainment.png](../v4/source/images/providers/cms_v7_IMG1750_world-entertainment.png) | 2168×764；透明 | 標準前綴編號 |
+| IMG1751 | 遊戲廠商 BBIN 標誌原檔，取自 lcb.org 軟體商目錄（source） | [v4/source/images/providers/cms_v7_IMG1751_bbin.png](../v4/source/images/providers/cms_v7_IMG1751_bbin.png) | 115×115；透明 | 標準前綴編號 |
+| IMG1752 | 遊戲廠商 Asia Gaming 標誌原檔，取自 softgamings.com（source） | [v4/source/images/providers/cms_v7_IMG1752_asia-gaming.png](../v4/source/images/providers/cms_v7_IMG1752_asia-gaming.png) | 300×100；透明 | 標準前綴編號 |
+| IMG1753 | 遊戲廠商 Venus Casino（金星娛樂城）標誌原檔，取自 venuscasino.online（source） | [v4/source/images/providers/cms_v7_IMG1753_venus-casino.png](../v4/source/images/providers/cms_v7_IMG1753_venus-casino.png) | 260×136；透明 | 標準前綴編號 |
+| IMG1754 | 遊戲廠商 Gold Deluxe 標誌原檔，取自 lcb.org 軟體商目錄（source） | [v4/source/images/providers/cms_v7_IMG1754_gold-deluxe.png](../v4/source/images/providers/cms_v7_IMG1754_gold-deluxe.png) | 115×115；透明 | 標準前綴編號 |
 
 ## 背景音樂
 
