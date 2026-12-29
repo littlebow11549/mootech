@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#0A0E16" />
   <script>try{var k=localStorage.getItem('v7.skin')||'';if(/^(azure|amethyst|rose|teal)$/.test(k))document.documentElement.setAttribute('data-skin',k);if(localStorage.getItem('v7.sb')==='mini')document.documentElement.setAttribute('data-sb','mini');var l=localStorage.getItem('v7.locale');if(l)document.documentElement.lang={zh:'zh-Hant',en:'en',ko:'ko',th:'th'}[l]||'zh-Hant';}catch(e){}</script>
   <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-tile" />
+  <link rel="stylesheet" href="../../shared/live-banner/live-banner.css?v=20261229-2" />
 </head>
 <body>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-gold-ink" data-i18n="ui.skip">跳到主要內容</a>
@@ -20,6 +21,7 @@
             <div class="min-w-0"><h1 data-i18n="cat.promo">優惠活動</h1><p class="page-sub" data-i18n="hero.promotionSub">最新加碼、返水與回饋活動，天天都有新驚喜。</p></div></div>
           <p class="num text-sm font-bold text-text-mid" data-count aria-live="polite"></p>
         </div>
+        <div class="block aspect-[1920/460] overflow-hidden rounded-xl" data-live-banner="home"><img class="block size-full object-cover" src="../../v1.5/site/assets/images/banner/cms_system_IMG1942_home-first-deposit.webp" alt="WIN100% 신규 첫입금" width="1920" height="460" fetchpriority="high" decoding="async" /></div>
         <div class="-mx-3 flex gap-2 overflow-x-auto px-3 [scrollbar-width:none] dt:mx-0 dt:flex-wrap dt:px-0"><button type="button" class="pill shrink-0" data-promo-cat="all" aria-pressed="true" data-i18n="promo.tabAll">全部活動</button><button type="button" class="pill shrink-0" data-promo-cat="deposit" aria-pressed="false" data-i18n="promo.tabDeposit">儲值優惠</button><button type="button" class="pill shrink-0" data-promo-cat="rebate" aria-pressed="false" data-i18n="promo.tabRebate">返水回饋</button><button type="button" class="pill shrink-0" data-promo-cat="vip" aria-pressed="false" data-i18n="promo.tabVip">VIP 專屬</button></div>
         <div data-promos class="grid grid-cols-[minmax(0,1fr)] gap-(--gap-inner) min-[720px]:grid-cols-2 wide:grid-cols-3"></div>
         <p data-promo-empty hidden class="panel panel-empty text-sm text-text-mid" data-i18n="promo.empty">這個分類目前沒有優惠。</p>
@@ -31,5 +33,6 @@
   <script src="../../shared/games/catalog.js?v=20261229-1"></script>
   <script src="assets/js/i18n.js?v=20261229-fill"></script>
   <script src="assets/js/site.js?v=20261229-fill"></script>
+  <script src="../../shared/live-banner/live-banner.js?v=20261229-3"></script>
 </body>
 </html>

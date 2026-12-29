@@ -1931,7 +1931,7 @@
     if (!PROMOS.length) return;
 
     var listSection = null;
-    var heroSection = document.querySelector('.category-hero-media');
+    var heroSection = document.querySelector('[data-category-banner]');
     var mount = null;
     var detailRoot = null;
 

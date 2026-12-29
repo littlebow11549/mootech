@@ -15,16 +15,17 @@
 
       <main class="bg-navy min-h-[60vh]">
         <section class="relative bg-navy overflow-hidden">
-          <!-- TODO: 熱門、撲克、電競、彩票沿用占位圖,待正式 banner 到位後補進下方對照表 -->
+          <!-- TODO: 撲克、電競、彩票沿用占位圖,待正式 banner 到位後補進下方對照表 -->
           <div class="relative w-full" data-type-banner></div>
           <script>
             (function () {
               var box = document.querySelector('[data-type-banner]');
-              var b = { mini_game: ['mini', 'IMG1952_mini-games', 'WIN100% MINI GAMES'], slot: ['slot', 'IMG1950_slots', 'WIN100% SLOTS'], sports: ['sport', 'IMG1947_sports', 'WIN100% SPORTS'], live: ['live', 'IMG1951_live', 'WIN100% CASINO'], fish: ['fish', 'IMG1949_fish', 'WIN100% FISHING GAME'] }[new URLSearchParams(location.search).get('type')];
+              var b = { hotgames: ['home', 'IMG1942_home-first-deposit', 'WIN100% 신규 첫입금'], mini_game: ['mini', 'IMG1952_mini-games', 'WIN100% MINI GAMES'], slot: ['slot', 'IMG1950_slots', 'WIN100% SLOTS'], sports: ['sport', 'IMG1947_sports', 'WIN100% SPORTS'], live: ['live', 'IMG1951_live', 'WIN100% CASINO'], fish: ['fish', 'IMG1949_fish', 'WIN100% FISHING GAME'] }[new URLSearchParams(location.search).get('type')];
               if (b) box.setAttribute('data-live-banner', b[0]);
-              box.innerHTML = b
+              var img = b
                 ? '<img src="assets/images/banner/cms_system_' + b[1] + '.webp" alt="' + b[2] + '" width="1920" height="460" class="block w-full h-auto" />'
                 : '<img src="assets/images/banner/banner.jpg" alt="banner" class="w-full block" />';
+              box.innerHTML = b && b[0] === 'home' ? '<a href="promotion-list.html" class="block w-full">' + img + '</a>' : img;
             })();
           </script>
         </section>

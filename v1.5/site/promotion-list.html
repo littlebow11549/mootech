@@ -7,6 +7,7 @@
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/main.css?v=15" />
     <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-1g" />
+    <link rel="stylesheet" href="../../shared/live-banner/live-banner.css?v=20261229-2" />
   </head>
   <body>
     <div class="min-h-screen pt-[var(--header-h-mobile)] pb-24 xl:pt-[var(--header-h-desktop)] xl:pb-0">
@@ -14,14 +15,7 @@
 
       <main class="bg-navy">
         <section class="relative bg-navy overflow-hidden">
-          <div class="relative w-full" data-banner-slides>
-            <div class="w-full hidden [&.is-active]:block is-active" data-banner-slide><img src="assets/images/banner/banner.jpg" alt="banner" class="w-full block" /></div>
-            <div class="w-full hidden [&.is-active]:block" data-banner-slide><img src="assets/images/banner/banner-2.jpg" alt="banner" class="w-full block" /></div>
-          </div>
-          <div class="absolute left-1/2 bottom-2 -translate-x-1/2 z-20 flex items-center gap-3" data-banner-dots>
-            <button type="button" class="w-3 h-3 rounded-full !bg-white/95 [&.is-active]:w-6 [&.is-active]:h-6 [&.is-active]:!bg-transparent [&.is-active]:!border-[3px] [&.is-active]:!border-white/95 is-active" data-dot-index="0" aria-label="Go to slide 1"></button>
-            <button type="button" class="w-3 h-3 rounded-full !bg-white/95 [&.is-active]:w-6 [&.is-active]:h-6 [&.is-active]:!bg-transparent [&.is-active]:!border-[3px] [&.is-active]:!border-white/95" data-dot-index="1" aria-label="Go to slide 2"></button>
-          </div>
+          <div data-live-banner="home"><img src="assets/images/banner/cms_system_IMG1942_home-first-deposit.webp" alt="WIN100% 신규 첫입금" width="1920" height="460" fetchpriority="high" class="block w-full h-auto" /></div>
         </section>
 
         <div class="pt-4 px-5 pb-12 xl:py-16 xl:px-24">
@@ -46,20 +40,6 @@
         var D = window.WIN15_DATA;
         var W = window.WIN15;
         var PAGE_SIZE = 8;
-
-        /* ---- Banner(對照 components/Banner.vue,與首頁共用同一組輪播圖) ---- */
-        var slides = W.qsa('[data-banner-slide]');
-        var dots = W.qsa('[data-dot-index]');
-        var bannerActive = 0;
-        function showBanner(i) {
-          bannerActive = i;
-          slides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === i); });
-          dots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === i); });
-        }
-        dots.forEach(function (d, i) { W.on(d, 'click', function () { showBanner(i); }); });
-        if (slides.length > 1) {
-          setInterval(function () { showBanner((bannerActive + 1) % slides.length); }, 6000);
-        }
 
         /* ---- 分類頁籤 + 卡片清單(對照 pages/promotionList.vue) ---- */
         var CATEGORIES = ['all', 'new', 'slot', 'live', 'sports'];
@@ -126,5 +106,6 @@
         renderGrid();
       };
     </script>
+    <script src="../../shared/live-banner/live-banner.js?v=20261229-3"></script>
   </body>
 </html>
