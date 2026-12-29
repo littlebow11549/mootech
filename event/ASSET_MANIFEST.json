@@ -14741,6 +14741,38 @@
       "slots": [
         "sounds.engine"
       ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG012",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG012_greeting.webp",
+      "purpose": "主選單胖鯊待機首幀，減少動態效果與無法播放時使用",
+      "bytes": 56566,
+      "sha256": "e8cc11c5a153db49ba66d3273c1c243c6a4aa4f3eb577639577adb76ce46c7c7",
+      "width": 896,
+      "height": 560,
+      "transparency": "不透明",
+      "slots": [
+        "images.greeting"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "VID001",
+      "category": "videos",
+      "path": "assets/videos/shark_attack_VID001_greeting.mp4",
+      "purpose": "主選單胖鯊眨眼、追泡泡、回彈和拍鰭濺水，30 fps",
+      "bytes": 1798889,
+      "sha256": "2d9092f2d41a3ceed5178134147f9a797ebfd42cabb3dc7ff9d2894997ad0c74",
+      "width": 896,
+      "height": 560,
+      "transparency": "不透明 H.264，無音軌",
+      "frames": 240,
+      "durationMs": 8000,
+      "slots": [
+        "videos.greeting"
+      ]
     }
   ],
   "sources": [
@@ -15814,6 +15846,13 @@
       "path": "source/sounds/shark_attack_SRC013_mix",
       "purpose": "台灣男船長、動作音效與兩段環境循環的 PCM 母帶、剪輯時間和用途",
       "files": 6
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "videos",
+      "path": "source/videos/shark_attack_SRC014_greeting",
+      "purpose": "以 3D001 製作主選單待機，骨架、燈光、表情、水花、泡泡、影片和首幀的重建原稿",
+      "files": 7
     }
   ],
   "cleanup": {
@@ -16002,6 +16041,12 @@
       "id": "GEN003",
       "path": "assets/js/bonus-effects.js",
       "purpose": "獎金事件的救援艇、警示燈、船側水花與爆炸粒子"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN004",
+      "path": "assets/css/lobby.css",
+      "purpose": "主選單珊瑚旁的上浮氣泡及暫停樣式，由 lobby.js 控制播放"
     }
   ]
 }

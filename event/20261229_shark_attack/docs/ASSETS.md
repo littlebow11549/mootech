@@ -21,6 +21,7 @@
 | IMG009 | [shark_attack_IMG009_crest-ko.webp](../assets/images/title/shark_attack_IMG009_crest-ko.webp) | 韓文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.ko` |
 | IMG010 | [shark_attack_IMG010_crest-th.webp](../assets/images/title/shark_attack_IMG010_crest-th.webp) | 泰文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.th` |
 | IMG011 | [shark_attack_IMG011_race-bay.webp](../assets/images/shark_attack_IMG011_race-bay.webp) | 陽光島構圖與色彩參考，追逐場景不載入 | 1942×809 | 不透明 · webp | `bay` |
+| IMG012 | [shark_attack_IMG012_greeting.webp](../assets/images/shark_attack_IMG012_greeting.webp) | 主選單胖鯊待機首幀，減少動態效果與無法播放時使用 | 896×560 | 不透明 · webp | `images.greeting` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -53,6 +54,12 @@
 | 3D002 | [shark_attack_3D002_boat_runtime.glb](../assets/3d/models/shark_attack_3D002_boat_runtime.glb) | 雙白條快艇 · 5.00m · 獨立引擎蓋 · V2 games ea3072d | 依原交付規格 | 2K PBR · glb | `models.boat` |
 | 3D003 | [shark_attack_3D003_sunshine-bay.glb](../assets/3d/models/shark_attack_3D003_sunshine-bay.glb) | 陽光島立體環港、燈塔、棕櫚、碼頭、石拱及雙瀑布 · 11 組網格 · 344,882 三角面 | 依原交付規格 | 不透明，頂點色與烘焙光照，無 UV 或圖片 · glb | `models.coast` |
 
+### 影片 — `assets/videos/`
+
+| 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
+|---|---|---|---|---|---|
+| VID001 | [shark_attack_VID001_greeting.mp4](../assets/videos/shark_attack_VID001_greeting.mp4) | 主選單胖鯊眨眼、追泡泡、回彈和拍鰭濺水，30 fps | 896×560；240 幀／8000ms 無縫循環 | 不透明 H.264，無音軌 · mp4 | `videos.greeting` |
+
 ## 程式生成的動態／3D 物件
 
 以下不是遺漏的模型或影片檔；圖檔控制視覺材質，程式控制幾何與動態。換造型、UV 或骨架時需工程配合。
@@ -62,6 +69,7 @@
 | GEN001 | [assets/js/free/world.js](../assets/js/free/world.js) | 雙模式共用的即時水面、航道浮標、尾流與三段骨架動畫 |
 | GEN002 | [assets/js/free/circuit.js](../assets/js/free/circuit.js) | 五個海域的環狀航道、地標、天空與氣候過渡 |
 | GEN003 | [assets/js/bonus-effects.js](../assets/js/bonus-effects.js) | 獎金事件的救援艇、警示燈、船側水花與爆炸粒子 |
+| GEN004 | [assets/css/lobby.css](../assets/css/lobby.css) | 主選單珊瑚旁的上浮氣泡及暫停樣式，由 lobby.js 控制播放 |
 
 ## 製作原稿
 
@@ -82,6 +90,7 @@
 | 圖片 | [source/images/shark_attack_SRC011_race-bay.png](../source/images/shark_attack_SRC011_race-bay.png) | 海灣賽道遠景原稿 | 1 |
 | 3D 物件與貼圖 | [source/3d/shark_attack_SRC012_bay](../source/3d/shark_attack_SRC012_bay) | 陽光島海灣場景可重建原稿 | 2 |
 | 音效 | [source/sounds/shark_attack_SRC013_mix](../source/sounds/shark_attack_SRC013_mix) | 台灣男船長、動作音效與兩段環境循環的 PCM 母帶、剪輯時間和用途 | 6 |
+| 影片 | [source/videos/shark_attack_SRC014_greeting](../source/videos/shark_attack_SRC014_greeting) | 以 3D001 製作主選單待機，骨架、燈光、表情、水花、泡泡、影片和首幀的重建原稿 | 7 |
 
 ## 製作／替換驗收
 

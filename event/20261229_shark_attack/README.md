@@ -12,6 +12,12 @@
 
 兩個模式共用台灣華語虛構男船長及環境音。按喇叭可靜音，偏好留在目前瀏覽器。進入主選單時不下載 GLB 或音訊。語音和音效使用 `assets/js/config.js` 內的秒數，圖像分鏡仍可從流程圖檢視。
 
+### 主選單待機
+
+胖鯊先揮鰭眨眼，再歪頭追著泡泡，鼻尖的泡泡破掉後瞇眼回彈。背景海面與拍鰭水花一起渲染，按鈕後方的氣泡獨立上浮。動畫沿用核定的 V2 骨架，輸出為 8 秒無聲循環影片。切往其他分頁、開啟說明或紀錄、進入遊戲會暫停。開啟裝置的「減少動態效果」時只載入首幀。瀏覽器拒絕自動播放或影片讀取失敗也保留首幀。
+
+可編輯的 [3D 待機與特效原稿](source/videos/shark_attack_SRC014_greeting/README.md) 在 Git 保存，發布時排除。字標、按鈕、語系、音效與遊戲流程獨立於影片。
+
 ### 本機驗收
 
 從 cms_system 根目錄啟動 `python3 -m http.server 3215 --bind 127.0.0.1`。兩個模式都會從另一個活動共用 Three.js，需保留完整的 event 路徑。開啟 [本機選單](http://127.0.0.1:3215/event/20261229_shark_attack/play.html)。
@@ -19,6 +25,7 @@
 使用 Playwright 和 Chromium，從根目錄執行以下指令。SHARK_URL 可指定其他試玩網址。預設會確認 WebGL 畫布可見，插畫降級另外跑。
 
 ```sh
+python3 scripts/verify-shark-greeting.py
 python3 scripts/verify-shark-rush.py
 SHARK_RENDERER=stills python3 scripts/verify-shark-rush.py
 node event/20261229_shark_attack/qa/bay-r2/route-check.mjs

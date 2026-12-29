@@ -1,3 +1,7 @@
+## UI-12　巨鯊狂襲｜主選單胖鯊待機
+
+基準 eaf032c，event/shark-free-chase。依「主選單的鯊魚也讓牠動起來。做個可愛一點的待機動畫。水花跟泡泡也要有動態」，[主選單](event/20261229_shark_attack/play.html) 加入 V2 骨架製作的 8 秒無聲循環、首幀和兩側上浮氣泡。維持前一版構圖，無玩法或音訊變更。選單樣式、腳本及設定使用 sr12。原稿見 SRC014，影片加入可選素材分類。瀏覽器直橫畫面、跨模式、背景暫停、減少動態、慢載與失敗情境見 [UI-12 驗收紀錄](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。隨 main 發布並同步備份，實體裝置與使用者觀感尚待確認。
+
 ## UI-11　巨鯊狂襲｜鯊魚與選單一同下移
 
 基準 3931c5f，event/shark-free-chase。依使用者回饋修正 [play.html](event/20261229_shark_attack/play.html) 首屏。從鯊魚圖層起點到功能列分配上下空間，兩顆角落按鈕不移動。390 × 844 直式下移約 100 px，1280 × 720 橫式約 94 px。僅更新 lobby.css 至 sr11，其餘遊戲模組與素材沿用 UI-10。驗收腳本改以整組為基準。見 [UI-11 量測與驗收](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。接續正式發布，Pages 與備份依本次提交核對。手機實機與使用者觀感待確認。
