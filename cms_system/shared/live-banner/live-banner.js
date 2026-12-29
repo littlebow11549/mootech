@@ -7,8 +7,8 @@
   var MEDIA = ROOT + 'v1.5/site/assets/';
   var SETS = {
     home: [
-      { img: 'images/banner/cms_system_IMG1942_home-first-deposit.webp', video: 'videos/cms_system_VID026_home-first-deposit.mp4', alt: 'WIN100% 신규 첫입금', link: true },
-      { img: 'images/banner/cms_system_IMG1948_home-lifetime-address.webp', video: 'videos/cms_system_VID027_home-lifetime-address.mp4', alt: 'WIN100% 평생 주소 윈백퍼센트.COM' }
+      { img: 'images/banner/cms_system_IMG1942_home-first-deposit.webp', video: 'videos/cms_system_VID026_home-first-deposit.mp4', alt: 'WIN100% 신규 첫입금', link: 'offer' },
+      { img: 'images/banner/cms_system_IMG1948_home-lifetime-address.webp', video: 'videos/cms_system_VID027_home-lifetime-address.mp4', alt: 'WIN100% 평생 주소 윈백퍼센트.COM', link: 'list' }
     ],
     mini: [{ img: 'images/banner/cms_system_IMG1952_mini-games.webp', video: 'videos/cms_system_VID034_mini-games.mp4', alt: 'WIN100% MINI GAMES' }],
     slot: [{ img: 'images/banner/cms_system_IMG1950_slots.webp', video: 'videos/cms_system_VID031_slots.mp4', alt: 'WIN100% SLOTS' }],
@@ -27,11 +27,19 @@
     layer.className = 'live-bn';
     layer.setAttribute('role', 'group');
     layer.setAttribute('aria-roledescription', 'carousel');
+    /* 'offer' keeps the page's own link; 'list' is the promotion list behind it, unless already there. */
+    function hrefOf(kind) {
+      if (!kind || !link) return '';
+      if (kind === 'offer') return link.getAttribute('href');
+      var u = new URL(link.getAttribute('href').replace('promotion-detail.html', 'promotion.html'), location.href);
+      u.search = u.hash = '';
+      return u.pathname === location.pathname ? '' : u.href;
+    }
     var idx = 0, timer = null, visible = true, ready = false;
 
     var slides = set.map(function (s, i) {
-      var el = document.createElement(s.link && link ? 'a' : 'div');
-      if (el.tagName === 'A') el.href = link.getAttribute('href');
+      var el = document.createElement(hrefOf(s.link) ? 'a' : 'div');
+      if (el.tagName === 'A') el.href = hrefOf(s.link);
       el.className = 'live-bn-slide' + (i ? '' : ' is-on');
       var img = document.createElement('img');
       img.alt = s.alt;
