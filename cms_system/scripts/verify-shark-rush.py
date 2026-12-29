@@ -1,4 +1,4 @@
-"""Exercise Shark Rush UI states against a local play.html. No game debug flags."""
+"""Exercise Shark Rush UI states against a local play.html. Uses review scenarios."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -53,7 +53,10 @@ def check(page, width, height):
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight'),width
         for e in ['#toolbar','#controls','#historyBar','.step','#tabs','#recent']:
             assert page.locator(e).evaluate_all('els=>els.every(e=>e.scrollWidth<=e.clientWidth+3)'),(width,e)
-    page.goto(URL)
+    page.goto(URL + ('&' if '?' in URL else '?') + 'review=1')
+    assert page.locator('#pickMode').is_visible() and page.locator('#freeLink').is_visible()
+    assert page.locator('#game').is_hidden()
+    page.locator('#prizeLink').click()
     screen('00',True)
     screen('01',True);points(10000);fits()
     # Portrait on every device. A rotated viewport must still accept taps.
@@ -125,7 +128,10 @@ def check(page, width, height):
     launch('caught');advance(2600);screen('08');points(0);click('action')
     click('action');click('refill');points(10000)
     launch('safe');advance(1200);points(0)
-    page.reload();page.wait_for_selector('[data-do=close]')
+    page.reload()
+    assert page.locator('#lobby').is_visible() and page.locator('#game').is_hidden()
+    page.locator('#prizeLink').click()
+    page.wait_for_selector('[data-do=close]')
     click('close');screen('02');advance(6000);screen('07');points(20000)
     click('action');fits()
     page.evaluate("dispatchEvent(new Event('offline'))");screen('09');click('connect');screen('10')

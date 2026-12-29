@@ -1,0 +1,7 @@
+750 boost OK 1 1 3 0
+1500 boost OK 1 2 3 0
+2250 boost OK 1 3 3 0
+3000 boost OK 1 4 3 0
+3750 boost OK 2 0 3 0
+7500 boost OK 3 0 3 0
+750 samples × 5 landmarks. Reset and protected hit OK.

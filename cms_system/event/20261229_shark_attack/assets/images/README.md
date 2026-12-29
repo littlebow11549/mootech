@@ -12,3 +12,4 @@
 - `IMG008` — `shark_attack_IMG008_crest-en.webp`：英文笑鯊字標；1024×512。
 - `IMG009` — `shark_attack_IMG009_crest-ko.webp`：韓文笑鯊字標；1024×512。
 - `IMG010` — `shark_attack_IMG010_crest-th.webp`：泰文笑鯊字標；1024×512。
+- `IMG011` — `shark_attack_IMG011_race-bay.webp`：陽光島構圖與色彩參考，追逐場景不載入；1942×809。

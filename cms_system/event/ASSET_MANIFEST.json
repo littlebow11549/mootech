@@ -14634,6 +14634,61 @@
       "slots": [
         "logos.th"
       ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "3D001",
+      "category": "3d",
+      "path": "assets/3d/models/shark_attack_3D001_shark_runtime.glb",
+      "purpose": "胖鯊 · 8.50m · 18 骨 · 三動作 · V2 games ea3072d",
+      "bytes": 6219564,
+      "sha256": "0e92d8fffe5d42919b96232db253058a8488bc742c2be097594320a18855d524",
+      "transparency": "2K PBR",
+      "slots": [
+        "models.shark"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "3D002",
+      "category": "3d",
+      "path": "assets/3d/models/shark_attack_3D002_boat_runtime.glb",
+      "purpose": "雙白條快艇 · 5.00m · 獨立引擎蓋 · V2 games ea3072d",
+      "bytes": 4182360,
+      "sha256": "29d5c62f8fcceec879f5bacadde5ecf7ae120247edc4ccc8378749dbfadbaa0b",
+      "transparency": "2K PBR",
+      "slots": [
+        "models.boat"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG011",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG011_race-bay.webp",
+      "purpose": "陽光島構圖與色彩參考，追逐場景不載入",
+      "width": 1942,
+      "height": 809,
+      "bytes": 598314,
+      "sha256": "61bad8cb703625050577a7bf8f286fcbc4a54ca0773fdef66599c6847087b906",
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "bay"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "3D003",
+      "category": "3d",
+      "path": "assets/3d/models/shark_attack_3D003_sunshine-bay.glb",
+      "purpose": "陽光島立體環港、燈塔、棕櫚、碼頭、石拱及雙瀑布 · 11 組網格 · 344,882 三角面",
+      "bytes": 7223564,
+      "sha256": "5f20dae9e02a8acb9e5d19c827762c1c410da07b0caa0f64473b18946ef6d41f",
+      "transparency": "不透明，頂點色與烘焙光照，無 UV 或圖片",
+      "slots": [
+        "models.coast"
+      ]
     }
   ],
   "sources": [
@@ -15686,6 +15741,20 @@
       "path": "source/images/shark_attack_SRC010_crest-th.png",
       "purpose": "泰文笑鯊字標 原稿",
       "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC011_race-bay.png",
+      "purpose": "海灣賽道遠景原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "3d",
+      "path": "source/3d/shark_attack_SRC012_bay",
+      "purpose": "陽光島海灣場景可重建原稿",
+      "files": 2
     }
   ],
   "cleanup": {

@@ -20,6 +20,7 @@
 | IMG008 | [shark_attack_IMG008_crest-en.webp](../assets/images/title/shark_attack_IMG008_crest-en.webp) | 英文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.en` |
 | IMG009 | [shark_attack_IMG009_crest-ko.webp](../assets/images/title/shark_attack_IMG009_crest-ko.webp) | 韓文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.ko` |
 | IMG010 | [shark_attack_IMG010_crest-th.webp](../assets/images/title/shark_attack_IMG010_crest-th.webp) | 泰文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.th` |
+| IMG011 | [shark_attack_IMG011_race-bay.webp](../assets/images/shark_attack_IMG011_race-bay.webp) | 陽光島構圖與色彩參考，追逐場景不載入 | 1942×809 | 不透明 · webp | `bay` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -46,8 +47,9 @@
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-
-此活動目前未使用此類素材；新主題有需要時新增正式槽位。
+| 3D001 | [shark_attack_3D001_shark_runtime.glb](../assets/3d/models/shark_attack_3D001_shark_runtime.glb) | 胖鯊 · 8.50m · 18 骨 · 三動作 · V2 games ea3072d | 依原交付規格 | 2K PBR · glb | `models.shark` |
+| 3D002 | [shark_attack_3D002_boat_runtime.glb](../assets/3d/models/shark_attack_3D002_boat_runtime.glb) | 雙白條快艇 · 5.00m · 獨立引擎蓋 · V2 games ea3072d | 依原交付規格 | 2K PBR · glb | `models.boat` |
+| 3D003 | [shark_attack_3D003_sunshine-bay.glb](../assets/3d/models/shark_attack_3D003_sunshine-bay.glb) | 陽光島立體環港、燈塔、棕櫚、碼頭、石拱及雙瀑布 · 11 組網格 · 344,882 三角面 | 依原交付規格 | 不透明，頂點色與烘焙光照，無 UV 或圖片 · glb | `models.coast` |
 
 ## 程式生成的動態／3D 物件
 
@@ -72,6 +74,8 @@
 | 圖片 | [source/images/shark_attack_SRC008_crest-en.png](../source/images/shark_attack_SRC008_crest-en.png) | 英文笑鯊字標 原稿 | 1 |
 | 圖片 | [source/images/shark_attack_SRC009_crest-ko.png](../source/images/shark_attack_SRC009_crest-ko.png) | 韓文笑鯊字標 原稿 | 1 |
 | 圖片 | [source/images/shark_attack_SRC010_crest-th.png](../source/images/shark_attack_SRC010_crest-th.png) | 泰文笑鯊字標 原稿 | 1 |
+| 圖片 | [source/images/shark_attack_SRC011_race-bay.png](../source/images/shark_attack_SRC011_race-bay.png) | 海灣賽道遠景原稿 | 1 |
+| 3D 物件與貼圖 | [source/3d/shark_attack_SRC012_bay](../source/3d/shark_attack_SRC012_bay) | 陽光島海灣場景可重建原稿 | 2 |
 
 ## 製作／替換驗收
 

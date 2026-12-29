@@ -1,10 +1,23 @@
 flowchart LR
+subgraph picker["主選單"]
+entry["CMS 試玩或重新整理"] --> pick{"請選擇遊戲模式"}
+pick -->|"追逐模式"| free["開始追逐"]
+free --> race["左右閃躲，蓄滿加速"]
+race -->|"閃躲成功"| race
+race -->|"被咬中或逾時"| stats["結算"]
+stats -->|"再來一局"| race
+race -->|"暫停"| paused["保留本局"]
+paused -->|"繼續"| race
+stats & paused & free -->|"主選單"| pick
+end
+pick -->|"獎金模式"| loadGame
+lobby & lost & paid -->|"主選單"| pick
 subgraph voyage["01　出航與追擊"]
 loadGame(["B00　載入巨鯊狂襲"]) --> lobby["B01　倒數與設定"]
 loadGame -->|"試玩"| trial["B10　試玩模式"]
 trial -->|"虛擬積分"| lobby
 lobby -->|"手動開始"| manual["B21-M　等待確認"]
-manual -->|"已確認"| chase["B02　3D 快艇追逐"]
+manual -->|"已確認"| chase["B02　倍率追擊"]
 chase -->|"達標或提前兌現"| paid["B07　兌現成功"]
 chase -->|"遭追上"| lost["B08　遊戲結束"]
 paid & lost -->|"手動下一局"| again(["回 B01"])

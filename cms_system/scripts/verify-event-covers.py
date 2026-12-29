@@ -37,8 +37,13 @@ with sync_playwright() as pw:
     assert covers(page, '[data-events]', 9) == versions['ko']
     page.evaluate('document.querySelector("#v7-popup[open]")?.close()')
     page.locator('[data-events] .ev-card').first.click()
+    page.locator('#pickMode').wait_for()
+    assert page.locator('#game').is_hidden()
+    assert page.locator('#choices .brand').evaluate('async img=>{await img.decode();return img.currentSrc}') == versions['ko'][0]
+    page.locator('#prizeLink').click()
     page.locator('#game[data-phase=ready]').wait_for()
-    assert page.locator('#toolbar img').evaluate('img=>img.currentSrc') == versions['ko'][0]
+    assert page.locator('#toolbar > :first-child').get_attribute('id') == 'toLobby'
+    assert not page.locator('#toolbar img').count()
     assert page.locator('#game').evaluate('g=>g.clientHeight>g.clientWidth')
     page.locator('#orientation').click()
     assert page.locator('#game').evaluate('g=>g.clientHeight<g.clientWidth')
