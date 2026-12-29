@@ -59,9 +59,26 @@ def check(page, width, height):
     page.goto(URL + ('&' if '?' in URL else '?') + 'review=1')
     assert page.locator('#pickMode').is_visible() and page.locator('#freeLink').is_visible()
     assert page.locator('#game').is_hidden()
-    centre = page.locator('#choices').bounding_box()
-    assert abs(centre['x'] + centre['width']/2 - width/2) < .5
-    assert abs(centre['y'] + centre['height']/2 - height/2) < .5
+    def check_menu():
+        # The top of the shark artwork and bottom of the footer bound the whole
+        # composition. Measure on the game axis even when it is rotated on a phone.
+        assert page.evaluate('''() => {
+          const rect = q => document.querySelector(q).getBoundingClientRect()
+          const frame = rect('#lobby'), shark = rect('.wave-cover'), group = rect('#choices')
+          const turned = document.body.dataset.turned === 'true'
+          const top = turned ? frame.right - shark.right : shark.top - frame.top
+          const bottom = turned ? group.left - frame.left : frame.bottom - group.bottom
+          const height = turned ? frame.width : frame.height
+          const mid = r => turned ? r.top + r.height/2 : r.left + r.width/2
+          return top > height*.07 && Math.abs(top - bottom) < .5 &&
+            [shark, group, rect('.brand'), rect('#choices nav')].every(r =>
+              Math.abs(mid(r) - mid(frame)) < .5)
+        }'''), (width, height)
+    check_menu()
+    page.locator('#orientation').click()
+    check_menu()
+    page.locator('#orientation').click()
+    check_menu()
     assert not page.evaluate('performance.getEntriesByType("resource").some(r=>r.name.includes(".glb"))')
     sound = page.locator('#sound')
     sound.click()

@@ -1,3 +1,7 @@
+## UI-11　巨鯊狂襲｜鯊魚與選單一同下移
+
+基準 3931c5f，event/shark-free-chase。依使用者回饋修正 [play.html](event/20261229_shark_attack/play.html) 首屏。從鯊魚圖層起點到功能列分配上下空間，兩顆角落按鈕不移動。390 × 844 直式下移約 100 px，1280 × 720 橫式約 94 px。僅更新 lobby.css 至 sr11，其餘遊戲模組與素材沿用 UI-10。驗收腳本改以整組為基準。見 [UI-11 量測與驗收](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。接續正式發布，Pages 與備份依本次提交核對。手機實機與使用者觀感待確認。
+
 ## UI-10　巨鯊狂襲｜置中主選單、兩種 3D 航行、台灣華語船長
 
 基準 0da3214，event/shark-free-chase，接續「上去正式」。[遊戲入口](event/20261229_shark_attack/play.html) 先選模式，Logo 與入口群組置中。共用 V2 模型和五區環線，獎金使用已公開的倍率和事件狀態驅動 3D，未更改兩套玩法及積分。17 句男船長配音、環境及動作音效共用喇叭鍵。四組 PCM 母帶保留在 source/sounds，私人聲線資料不入庫。錄影獨立交付。見 [UI-10 驗收](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md) 和[本機驗證](event/20261229_shark_attack/README.md)。發布進度以 main 的 Pages 與資產工作為準。瀏覽器驗證與實體手機效能、使用者美術確認分開，後兩項待補。
