@@ -62,6 +62,7 @@
   --color-text-mid: var(--text-mid);
   --color-text-dim: var(--text-dim);
   --color-gold: var(--gold);
+  --text-color-gold: var(--gold-fg);
   --color-gold-hi: var(--gold-hi);
   --color-gold-deep: var(--gold-deep);
   --color-gold-ink: var(--gold-ink);

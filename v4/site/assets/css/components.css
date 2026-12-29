@@ -111,7 +111,7 @@
 /* A straight bar inside the rounded item; an inset shadow would bend along the corner radius. */
 .nav-link:is([aria-current="page"], [data-current])::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 3px; border-radius: 9999px; background: var(--gold); }
 .nav-link .ico { display: grid; place-items: center; width: 22px; height: 22px; flex: none; color: var(--text-dim); }
-.nav-link:is([aria-current="page"], [data-current]) .ico { color: var(--gold); }
+.nav-link:is([aria-current="page"], [data-current]) .ico { color: var(--gold-fg); }
 .nav-link > :is(.badge, .tag) { margin-left: auto; }
 
 /* ── 徽章：高 22、fs-xs、r-sm。.tag／.st 是舊名，對應到同一元件（處理中 .st-wait = info） ── */
@@ -136,7 +136,7 @@
 
 /* ── 底部 tabbar（≤860px），儲值鍵凸起 ── */
 .tab-item { display: grid; justify-items: center; align-content: center; gap: 2px; font-size: var(--fs-xs); font-weight: 700; line-height: var(--lh-xs); color: var(--text-dim); min-width: 0; text-align: center; }
-.tab-item[aria-current="page"] { color: var(--gold); }
+.tab-item[aria-current="page"] { color: var(--gold-fg); }
 .tab-dep { position: relative; top: -14px; }
 .tab-dep .c { width: 52px; height: 52px; border-radius: var(--r-lg); background: var(--gold); color: var(--gold-ink); display: grid; place-items: center; box-shadow: 0 6px 16px -6px var(--gold); }
 .tab-dep[aria-current="page"] .c { background: var(--gold-hi); }
@@ -274,7 +274,7 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .rail-list a, .rail-list li > div { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 6px; border-radius: var(--r-md); color: var(--text); }
 .rail-list a:hover { background: var(--bg-3); }
 .rail-list img { width: 36px; height: 36px; flex: none; border-radius: var(--r-sm); object-fit: cover; }
-.rail-list .ico { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--r-sm); background: var(--bg-3); color: var(--gold); }
+.rail-list .ico { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--r-sm); background: var(--bg-3); color: var(--gold-fg); }
 .rail-list b { display: block; overflow: hidden; font-size: var(--fs-sm); text-overflow: ellipsis; white-space: nowrap; }
 .rail-list small { font-size: var(--fs-xs); color: var(--text-dim); }
 

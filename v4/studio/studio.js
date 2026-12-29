@@ -20,9 +20,13 @@
     { id: 'th', label: 'ไทย' }
   ];
   var SKINS = [
-    { id: 'amber', label: '珊瑚', desc: '珊瑚橘主強調（預設）' },
+    { id: 'amber', label: '鈷藍', desc: '炭黑底、寶藍主強調（預設）' },
     { id: 'amethyst', label: '紫晶', desc: '紫黑底＋紫色主強調' },
-    { id: 'sapphire', label: '藍寶', desc: '深海軍藍＋電光藍主強調' }
+    { id: 'sapphire', label: '藍寶', desc: '深海軍藍＋電光藍主強調' },
+    { id: 'platinum', label: '白金黑', desc: '中性黑底＋白金主強調' },
+    { id: 'rose', label: '玫瑰紅', desc: '酒黑底＋玫瑰紅主強調' },
+    { id: 'teal', label: '青綠', desc: '墨綠底＋青綠主強調' },
+    { id: 'lime', label: '萊姆綠', desc: '綠黑底＋萊姆綠主強調' }
   ];
   /* 順序＝首頁 index.html 的 [data-section] 預設順序 */
   var SECTIONS = [
