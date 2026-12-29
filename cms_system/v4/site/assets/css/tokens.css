@@ -122,11 +122,12 @@
   --line-hi: #553549;
   --text-mid: #C6AFBB;
   --text-dim: #A08896;
-  --gold: #FF5C8F;
+  --gold: #D42E68;
+  --gold-fg: #FF5C8F;
   --gold-hi: #FFB3CB;
-  --gold-hover: #FF7BA5;
+  --gold-hover: #BD2459;
   --gold-deep: #8A1F4C;
-  --gold-ink: #22040F;
+  --gold-ink: #FFFFFF;
   --tag-new: #D42E68;
   --gold-glow: #441529;
   --loss: #FF9A5C;
@@ -135,7 +136,7 @@
 }
 
 :root[data-skin="azure"] {
-  /* Azure: the default palette of v3. #2473FF is too dark for small text on these surfaces, so text and icons use v3's lighter --accent-text. */
+  /* Azure: based on the default palette of v3, with the fills a step deeper so white labels stay readable. Accent text and icons use the lighter --gold-fg. */
   --bg-0: #05080F;
   --bg-1: #0A0F1A;
   --bg-2: #0F1623;
@@ -146,13 +147,13 @@
   --text: #EAF5FF;
   --text-mid: #A8B3BE;
   --text-dim: #8290A3;
-  --gold: #2473FF;
+  --gold: #1F6BF2;
   --gold-fg: #38BDF8;
-  --gold-fill: linear-gradient(180deg, #38BDF8, #2473FF);
+  --gold-fill: linear-gradient(180deg, #2A78FA, #1D62E8);
   --gold-hi: #9ADDFB;
-  --gold-hover: linear-gradient(180deg, #55C8FA, #3B82FF);
+  --gold-hover: linear-gradient(180deg, #236CEB, #1857D3);
   --gold-deep: #143F8F;
-  --gold-ink: #04101A;
+  --gold-ink: #FFFFFF;
   --tag-new: #1F6BF2;
   --gold-glow: #0B234F;
   --live: #FF3B3B;
@@ -170,11 +171,12 @@
   --line-hi: #2F565C;
   --text-mid: #A6BEC0;
   --text-dim: #7F9A9D;
-  --gold: #2EDDC4;
+  --gold: #0C8274;
+  --gold-fg: #2EDDC4;
   --gold-hi: #A8F5E9;
-  --gold-hover: #5FE8D4;
+  --gold-hover: #0A7165;
   --gold-deep: #0D6B63;
-  --gold-ink: #02201C;
+  --gold-ink: #FFFFFF;
   --tag-new: #0C8274;
   --gold-glow: #0D3C3A;
   --win: #8BE04E;
