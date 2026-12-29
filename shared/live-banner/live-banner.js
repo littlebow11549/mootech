@@ -7,9 +7,15 @@
   var MEDIA = ROOT + 'v1.5/site/assets/';
   var SETS = {
     home: [
+      { img: 'images/banner/cms_system_IMG1949_fish.webp', video: 'videos/cms_system_VID030_fish.mp4', alt: 'WIN100% FISHING GAME' },
       { img: 'images/banner/cms_system_IMG1942_home-first-deposit.webp', video: 'videos/cms_system_VID026_home-first-deposit.mp4', alt: 'WIN100% 신규 첫입금', link: true },
       { img: 'images/banner/cms_system_IMG1948_home-lifetime-address.webp', video: 'videos/cms_system_VID027_home-lifetime-address.mp4', alt: 'WIN100% 평생 주소 윈백퍼센트.COM' }
-    ]
+    ],
+    mini: [{ img: 'images/banner/cms_system_IMG1952_mini-games.webp', video: 'videos/cms_system_VID034_mini-games.mp4', alt: 'WIN100% MINI GAMES' }],
+    slot: [{ img: 'images/banner/cms_system_IMG1950_slots.webp', video: 'videos/cms_system_VID031_slots.mp4', alt: 'WIN100% SLOTS' }],
+    sport: [{ img: 'images/banner/cms_system_IMG1947_sports.webp', video: 'videos/cms_system_VID032_sports.mp4', alt: 'WIN100% SPORTS' }],
+    live: [{ img: 'images/banner/cms_system_IMG1951_live.webp', video: 'videos/cms_system_VID033_live.mp4', alt: 'WIN100% CASINO' }],
+    fish: [{ img: 'images/banner/cms_system_IMG1949_fish.webp', video: 'videos/cms_system_VID030_fish.mp4', alt: 'WIN100% FISHING GAME' }]
   };
   var STILL_MS = 6000;
 

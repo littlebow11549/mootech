@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Archived_Design_03</title>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-live" />
+  <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-cat" />
+  <link rel="stylesheet" href="../../shared/live-banner/live-banner.css?v=20261229-2" />
 </head>
 <body>
 <header class="bg-header-bg sticky top-0 z-[800] site-header">
@@ -31,18 +32,7 @@
 
   <main>
     <div class="max-w-none m-0 pt-4.5 pr-[max(20px,calc((100%_-_1320px)/2))] pl-[max(20px,calc((100%_-_1320px)/2))] hero-wrap">
-      <div class="relative rounded-lg overflow-hidden min-h-[320px] isolate hero" id="categoryHero">
-        <div class="hero-slide active">
-          <div class="absolute inset-0 -z-[1] hero-bg" style="--hero-image: url(../mock/game-02.webp); --hero-position: center;"></div>
-          <div class="relative flex items-center justify-between gap-10 min-h-[320px] py-8 px-14 max-[900px]:flex-col max-[900px]:items-stretch max-[900px]:justify-start max-[900px]:p-6 max-[900px]:gap-5 hero-duo">
-            <div class="p-0 max-w-[560px] text-text-on-header max-[520px]:max-w-full hero-content">
-            <span class="inline-flex items-center gap-2 py-1 px-3 rounded-full border border-accent bg-black/30 text-accent-hi text-[11.5px] font-extrabold uppercase tracking-[0.08em] mb-3.5 max-[520px]:text-[10.5px] max-[520px]:py-1 max-[520px]:px-2.5 max-[520px]:mb-2.5 hero-eyebrow">SLOTS</span>
-            <h1 class="text-[42px] font-black leading-[1.12] mt-0 mr-0 mb-2.5 ml-0 uppercase tracking-[-0.01em] [text-shadow:0_3px_14px_rgba(0,0,0,0.5)] [&_em]:not-italic [&_em]:text-accent-hi max-[720px]:text-[27px] max-[520px]:text-[21px] hero-title" data-i18n="nav.slots">老虎機</h1>
-            <p class="text-[14.5px] text-[rgba(245,242,236,0.82)] m-0 normal-case max-[520px]:text-[12.5px] hero-sub" data-i18n="hero.slotSub">上千款經典與最新老虎機，隨時開轉。</p>
-          </div>
-          </div>
-        </div>
-      </div>
+      <div class="block aspect-[1920/460] overflow-hidden rounded-lg" data-live-banner="slot" id="categoryHero"><h1 class="sr-only" data-i18n="nav.slots">老虎機</h1><img class="block size-full object-cover" src="../../v1.5/site/assets/images/banner/cms_system_IMG1950_slots.webp" alt="WIN100% SLOTS" width="1920" height="460" fetchpriority="high" decoding="async" /></div>
     </div>
 
     <div class="max-w-[1360px] mx-auto pt-5 px-5 pb-10 listing-wrap">
@@ -362,5 +352,6 @@
 
   <script src="assets/js/i18n.js?v=20261229-1g"></script>
   <script src="assets/js/site.js?v=meow1"></script>
+  <script src="../../shared/live-banner/live-banner.js?v=20261229-2"></script>
 </body>
 </html>

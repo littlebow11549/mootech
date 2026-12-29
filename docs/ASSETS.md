@@ -1681,8 +1681,12 @@
 | IMG1944 | v3 優惠卡「무제한 매입금 보너스」（與正式站同款，取自正式站畫面截圖）（runtime） | [v3/site/assets/images/promotions/cms_system_IMG1944_unlimited-deposit.webp](../v3/site/assets/images/promotions/cms_system_IMG1944_unlimited-deposit.webp) | 430×107；不透明 | 標準前綴編號 |
 | IMG1945 | v3 優惠卡「캐시백 10%」（與正式站同款，取自正式站畫面截圖）（runtime） | [v3/site/assets/images/promotions/cms_system_IMG1945_cashback.webp](../v3/site/assets/images/promotions/cms_system_IMG1945_cashback.webp) | 430×107；不透明 | 標準前綴編號 |
 | IMG1946 | v3 優惠卡「매일 첫입금」（與正式站同款，取自正式站畫面截圖）（runtime） | [v3/site/assets/images/promotions/cms_system_IMG1946_daily-first-deposit.webp](../v3/site/assets/images/promotions/cms_system_IMG1946_daily-first-deposit.webp) | 430×107；不透明 | 標準前綴編號 |
-| IMG1947 | 體育頁橫幅「SPORTS」（v1.5、v3 共用；與正式站同款，取自正式站畫面截圖）（runtime） | [v1.5/site/assets/images/banner/cms_system_IMG1947_sports.webp](../v1.5/site/assets/images/banner/cms_system_IMG1947_sports.webp) | 1963×467；不透明 | 標準前綴編號 |
+| IMG1947 | 體育頁動態橫幅的靜態畫面（載入前、減少動態時顯示；取自 VID032 第一格）（runtime） | [v1.5/site/assets/images/banner/cms_system_IMG1947_sports.webp](../v1.5/site/assets/images/banner/cms_system_IMG1947_sports.webp) | 1920×460；不透明 | 標準前綴編號 |
 | IMG1948 | 首頁動態橫幅「평생 주소（永久網址）」的靜態畫面（載入前、減少動態時顯示；取自 VID029 第 6.0 秒）（runtime） | [v1.5/site/assets/images/banner/cms_system_IMG1948_home-lifetime-address.webp](../v1.5/site/assets/images/banner/cms_system_IMG1948_home-lifetime-address.webp) | 1920×460；不透明 | 標準前綴編號 |
+| IMG1949 | 捕魚頁與首頁第一支動態橫幅的靜態畫面（載入前、減少動態時顯示；取自 VID030 第一格）（runtime） | [v1.5/site/assets/images/banner/cms_system_IMG1949_fish.webp](../v1.5/site/assets/images/banner/cms_system_IMG1949_fish.webp) | 1920×460；不透明 | 標準前綴編號 |
+| IMG1950 | 老虎機頁動態橫幅的靜態畫面（載入前、減少動態時顯示；取自 VID031 第一格）（runtime） | [v1.5/site/assets/images/banner/cms_system_IMG1950_slots.webp](../v1.5/site/assets/images/banner/cms_system_IMG1950_slots.webp) | 1920×460；不透明 | 標準前綴編號 |
+| IMG1951 | 真人頁動態橫幅的靜態畫面（載入前、減少動態時顯示；取自 VID033 第一格）（runtime） | [v1.5/site/assets/images/banner/cms_system_IMG1951_live.webp](../v1.5/site/assets/images/banner/cms_system_IMG1951_live.webp) | 1920×460；不透明 | 標準前綴編號 |
+| IMG1952 | 小遊戲頁動態橫幅的靜態畫面（載入前、減少動態時顯示；取自 VID034 第一格）（runtime） | [v1.5/site/assets/images/banner/cms_system_IMG1952_mini-games.webp](../v1.5/site/assets/images/banner/cms_system_IMG1952_mini-games.webp) | 1920×460；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 
@@ -1763,6 +1767,11 @@
 | VID028 | 首頁動態橫幅「신규 첫입금（新註冊首儲）」正式站原檔（含聲音），取自 https://static.vskylab.net/branda/videos/1786523501_Main5Mb.mp4（source） | [v1.5/source/videos/cms_system_VID028_home-first-deposit-source.mp4](../v1.5/source/videos/cms_system_VID028_home-first-deposit-source.mp4) | 1920×460；8.0 秒； | 標準前綴編號 |
 | VID027 | 首頁動態橫幅「평생 주소（永久網址）」（各版首頁共用；無聲、H.264，壓自正式站原檔 VID029）（runtime） | [v1.5/site/assets/videos/cms_system_VID027_home-lifetime-address.mp4](../v1.5/site/assets/videos/cms_system_VID027_home-lifetime-address.mp4) | 1920×460；8.0 秒； | 標準前綴編號 |
 | VID029 | 首頁動態橫幅「평생 주소（永久網址）」正式站原檔（含聲音），取自 https://static.vskylab.net/branda/videos/1781618958_1781613425_Invite.mp4（source） | [v1.5/source/videos/cms_system_VID029_home-lifetime-address-source.mp4](../v1.5/source/videos/cms_system_VID029_home-lifetime-address-source.mp4) | 1920×460；8.0 秒； | 標準前綴編號 |
+| VID030 | 捕魚頁與首頁第一支動態橫幅（各版共用；無聲，畫面未重新壓縮），取自 https://static.vskylab.net/branda/videos/1780057464_Fish3.mp4（runtime） | [v1.5/site/assets/videos/cms_system_VID030_fish.mp4](../v1.5/site/assets/videos/cms_system_VID030_fish.mp4) | 1920×460；8.0 秒； | 標準前綴編號 |
+| VID031 | 老虎機頁動態橫幅（各版共用；無聲，畫面未重新壓縮），取自 https://static.vskylab.net/branda/videos/1780057429_Slots1.mp4（runtime） | [v1.5/site/assets/videos/cms_system_VID031_slots.mp4](../v1.5/site/assets/videos/cms_system_VID031_slots.mp4) | 1920×460；8.0 秒； | 標準前綴編號 |
+| VID032 | 體育頁動態橫幅（各版共用；無聲，畫面未重新壓縮），取自 https://static.vskylab.net/branda/videos/1780057239_Sports-1.mp4（runtime） | [v1.5/site/assets/videos/cms_system_VID032_sports.mp4](../v1.5/site/assets/videos/cms_system_VID032_sports.mp4) | 1920×460；5.0 秒； | 標準前綴編號 |
+| VID033 | 真人頁動態橫幅（各版共用；無聲，畫面未重新壓縮），取自 https://static.vskylab.net/branda/videos/1780289298_Casino1.mp4（runtime） | [v1.5/site/assets/videos/cms_system_VID033_live.mp4](../v1.5/site/assets/videos/cms_system_VID033_live.mp4) | 1920×460；5.333 秒； | 標準前綴編號 |
+| VID034 | 小遊戲頁動態橫幅（各版共用；無聲，畫面未重新壓縮），取自 https://static.vskylab.net/branda/videos/1780057333_Mini_Games2.mp4（runtime） | [v1.5/site/assets/videos/cms_system_VID034_mini-games.mp4](../v1.5/site/assets/videos/cms_system_VID034_mini-games.mp4) | 1920×460；8.0 秒； | 標準前綴編號 |
 
 ## 字型
 
