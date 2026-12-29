@@ -276,7 +276,7 @@
       (prefix === 'dr' && !authed() ? '<div class="mb-2.5 grid grid-cols-2 gap-2"><button type="button" data-open-login class="btn btn-dark btn-sm">' + tx('auth.login') + '</button><button type="button" data-open-register class="btn btn-gold btn-sm">' + tx('auth.register') + '</button></div>' : '') +
       sideTiles() +
       '<nav class="mt-2.5 grid gap-2.5" data-i18n-aria="nav.main" aria-label="' + esc(t('nav.main')) + '">' + groups + '</nav>' +
-      '<div class="mt-auto grid gap-1 border-t border-line pt-3.5">' +
+      '<div data-sb-foot class="mt-auto grid gap-1 border-t border-line bg-bg-1">' +
       '<label class="nav-link ring-within relative cursor-pointer"><span class="ico">' + icon('globe') + '</span><span class="sr-only" data-i18n="ui.lang">' + esc(t('ui.lang')) + '</span>' +
       '<select data-locale class="absolute inset-0 cursor-pointer opacity-0">' + (I.visible().indexOf(loc) < 0 ? '<option value="" disabled selected hidden></option>' : '') + I.visible().map(function (l) { return '<option value="' + l + '"' + (l === loc ? ' selected' : '') + '>' + names[l] + '</option>'; }).join('') + '</select>' +
       '<span>' + names[loc] + '</span>' + icon('chev', 'ml-auto size-3.5 text-text-dim') + '</label>' +

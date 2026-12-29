@@ -421,6 +421,13 @@ dialog.v7-drawer { transform: translateX(-16px); }
 /* Sidebar collapse/expand: --sidebar-w is a registered length, so the grid column animates */
 @property --sidebar-w { syntax: '<length>'; inherits: true; initial-value: 248px; }
 #v7-sidebar { overflow-x: hidden; }
+/* Sidebar footer (language, skin, support) stays at the bottom while the menu scrolls. The negative margins cancel the scroller's padding so nothing shows beside or below it. */
+[data-sb-foot] { position: relative; margin: 14px -12px -24px; padding: 8px 12px max(12px, env(safe-area-inset-bottom)); }
+@media (min-height: 481px) {
+  [data-sb-foot] { position: sticky; z-index: 2; bottom: -24px; }
+  /* Keeps a keyboard-focused menu item clear of the footer. On the items, not scroll-padding, which would scroll the menu whenever the footer itself takes focus. */
+  :is(#v7-sidebar, #v7-drawer) nav :is(a, button) { scroll-margin-bottom: 168px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   :root[data-sb-anim] { transition: --sidebar-w 300ms cubic-bezier(.23,1,.32,1); }
   :root[data-sb-anim] #v7-sidebar { white-space: nowrap; }
