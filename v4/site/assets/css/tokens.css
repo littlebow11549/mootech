@@ -86,8 +86,8 @@
   --gold-glow: #2A1C52;
 }
 
-:root:not([data-skin]) {
-  /* 藍寶（預設，不設 data-skin）：深海軍藍表面配電光藍主色、深色字；資訊色改紫避免與主色混淆。 */
+:root[data-skin="sapphire"] {
+  /* 藍寶：深海軍藍表面配電光藍主色、深色字；資訊色改紫避免與主色混淆。 */
   --bg-0: #060B17;
   --bg-1: #0B1428;
   --bg-2: #122040;
@@ -106,8 +106,8 @@
   --info: #B49BFF;
 }
 
-:root[data-skin="platinum"] {
-  /* Platinum: neutral black surfaces, near-white accent with dark ink. */
+:root:not([data-skin]) {
+  /* Platinum, the default (no data-skin): neutral black surfaces, near-white accent with dark ink. */
   --bg-0: #0A0B0E;
   --bg-1: #111216;
   --bg-2: #191B20;
