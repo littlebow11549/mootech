@@ -9,22 +9,22 @@ function glow(c,x,y,r,colors){
   for(const [o,col] of colors)g.addColorStop(o,col)
   c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
 }
-export function sky(c,a){
-  const gradient=c.createLinearGradient(0,0,0,352)
-  for(const [at,color] of [[0,'#0b85ef'],[.27,'#008afa'],[.55,'#3bb6ff'],[.72,'#92e2ff'],[.84,'#0869df'],[1,'#0344af']])
-    gradient.addColorStop(at,color)
-  c.fillStyle=gradient;c.fillRect(0,0,560,352)
-  glow(c,305,197,177,[[0,'#cbfaffaa'],[.57,'#9ce7ff39'],[1,'#9ce7ff00']])
-  glow(c,497,12,213,[[0,'#fffde0'],[.19,'#c7ceffef'],[.49,'#7fb3ff9d'],[1,'#66a3fb00']])
+export function sun(c,a){
+  // Glints at the revolving lamp and a wash of sunlight over the spray.
+  const sweep=Math.pow(.5+.5*cos(a.phase*3-.41),13)
+  glow(c,216,51,7+9*sweep,[[0,'#fffde3'],[.26,'#ffca4c70'],[1,'#ff8f1400']])
+  if(sweep>.04)sparkle(c,216,51,6*sweep,.14*sin(a.phase))
+  glow(c,400,18,134,[[0,'#fff5c6a6'],[.25,'#ffefd454'],[1,'#ffcaae00']])
   c.save()
-  c.translate(496,12)
-  for(let j=0;j<11;j++){
+  c.filter='blur('+(c.canvas.width/560*2.1)+'px)'
+  c.translate(396,8)
+  for(let j=0;j<10;j++){
     c.save()
-    c.rotate(1.67+j*.152+.009*sin(a.phase+j))
-    const g=c.createLinearGradient(0,0,246,0)
-    g.addColorStop(0,'#fffbea27');g.addColorStop(.46,j%3?'#fffeff0a':'#fff7e716');g.addColorStop(1,'#86def900')
+    c.rotate(1.28+j*.168+.009*sin(a.phase+j))
+    const g=c.createLinearGradient(0,0,185,0)
+    g.addColorStop(0,'#fffbea2d');g.addColorStop(.46,j%3?'#fffeff0c':'#fff7e71d');g.addColorStop(1,'#86def900')
     c.fillStyle=g
-    c.beginPath();c.moveTo(0,0);c.lineTo(248,-2-j*.31);c.lineTo(248,4+j*1.2);c.fill()
+    c.beginPath();c.moveTo(0,0);c.lineTo(185,-3-j*.31);c.lineTo(185,4+j*1.2);c.fill()
     c.restore()
   }
   c.restore()

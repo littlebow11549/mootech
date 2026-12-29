@@ -21,7 +21,8 @@
 | IMG009 | [shark_attack_IMG009_crest-ko.webp](../assets/images/title/shark_attack_IMG009_crest-ko.webp) | 韓文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.ko` |
 | IMG010 | [shark_attack_IMG010_crest-th.webp](../assets/images/title/shark_attack_IMG010_crest-th.webp) | 泰文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.th` |
 | IMG011 | [shark_attack_IMG011_race-bay.webp](../assets/images/shark_attack_IMG011_race-bay.webp) | 陽光島構圖與色彩參考，追逐場景不載入 | 1942×809 | 不透明 · webp | `bay` |
-| IMG012 | [shark_attack_IMG012_greeting.webp](../assets/images/shark_attack_IMG012_greeting.webp) | 主選單胖鯊待機首幀，減少動態效果與無法播放時使用 | 1440×900 | 不透明 · webp | `images.greeting` |
+| IMG012 | [shark_attack_IMG012_greeting.webp](../assets/images/shark_attack_IMG012_greeting.webp) | 主選單胖鯊與陽光島首幀，減少動態效果、載入中與無法播放時使用 | 1440×900 | 不透明 · webp | `images.greeting` |
+| IMG013 | [shark_attack_IMG013_harbor.webp](../assets/images/shark_attack_IMG013_harbor.webp) | 主選單陽光島寬景，沿相同機位延伸桌機與橫式畫面兩側 | 3600×1120 | 不透明 · webp | `images.harbor` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -58,7 +59,7 @@
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-| VID001 | [shark_attack_VID001_greeting.mp4](../assets/videos/shark_attack_VID001_greeting.mp4) | 主選單胖鯊眨眼、追泡泡、回彈和拍鰭濺水，30 fps | 1440×900；240 幀／8000ms 無縫循環 | 不透明 H.264，無音軌 · mp4 | `videos.greeting` |
+| VID001 | [shark_attack_VID001_greeting.mp4](../assets/videos/shark_attack_VID001_greeting.mp4) | 主選單胖鯊揮鰭眨眼、追泡、怒氣前撲與陽光島動態海面，30 fps | 1440×900；240 幀／8000ms 無縫循環 | 不透明 H.264，無音軌 · mp4 | `videos.greeting` |
 
 ## 程式生成的動態／3D 物件
 
@@ -90,7 +91,7 @@
 | 圖片 | [source/images/shark_attack_SRC011_race-bay.png](../source/images/shark_attack_SRC011_race-bay.png) | 海灣賽道遠景原稿 | 1 |
 | 3D 物件與貼圖 | [source/3d/shark_attack_SRC012_bay](../source/3d/shark_attack_SRC012_bay) | 陽光島海灣場景可重建原稿 | 2 |
 | 音效 | [source/sounds/shark_attack_SRC013_mix](../source/sounds/shark_attack_SRC013_mix) | 台灣男船長、動作音效與兩段環境循環的 PCM 母帶、剪輯時間和用途 | 6 |
-| 影片 | [source/videos/shark_attack_SRC014_greeting](../source/videos/shark_attack_SRC014_greeting) | 以 3D001 製作主選單待機，骨架、燈光、表情、水花、泡泡、影片和首幀的重建原稿 | 7 |
+| 影片 | [source/videos/shark_attack_SRC014_greeting](../source/videos/shark_attack_SRC014_greeting) | 以 3D001、3D003 製作主選單待機的骨架、表情、海島、光照、水花、泡泡、影片、首幀與寬景原稿 | 8 |
 
 ## 製作／替換驗收
 

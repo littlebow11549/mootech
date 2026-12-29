@@ -1,23 +1,53 @@
-/* The logo starts after three parts of the available space. Leave one
-   below the footer and anchor the artwork to the top of the game. */
-#lobby{height:100%;position:relative;display:grid;grid-template-rows:1fr 2fr auto 1fr;isolation:isolate;overflow:hidden;color:white;background:#02307b url(../images/shark_attack_IMG006_underwater.webp) center bottom/auto 72% no-repeat;box-shadow:0 10px 50px #01327161}
-#lobby .wave-cover{position:absolute;grid-row:1 / 2;inset:0;z-index:-2;pointer-events:none}
-/* Keep the sky 25cqh above and 42cqh below the end of the first row. */
-#lobby .wave-cover:after{
- content:'';position:absolute;inset:auto 0 -42cqh;height:67cqh;z-index:-1;
- background:
-  radial-gradient(ellipse 29cqh 25cqh at calc(50% + 23.5cqh) 23.5cqh,#fff9d8,#adc0f5 22%,#55a8fa 46%,transparent 90%),
-  radial-gradient(ellipse at 50% 25cqh,#118ff7,#007ced 54%,#0542b7);
- mask-image:linear-gradient(black calc(100% - 10.5cqh),transparent)
+/* Reserve the full idle silhouette down to the lowest open jaw. Keep the
+   actor on the game axis even when the view is turned on a phone. */
+#lobby{
+ --water:url(../images/shark_attack_IMG006_underwater.webp);
+ --safe:max(2cqh,env(safe-area-inset-bottom) / var(--scale));
+ --squeeze:min(.55cqh,(var(--safe) - 2cqh) / 4);--gap:calc(1.4cqh - var(--squeeze));
+ --span:max(100%,100vw / var(--scale));--depth:max(100%,100dvh / var(--scale));
+ height:100%;position:relative;display:grid;grid-template-rows:45.2cqh minmax(0,1fr) var(--safe);
+ isolation:isolate;overflow:visible;color:white
 }
-/* 2x close-up reduced by 20%: 40cqh × 1.6 = 64cqh. The fin reaches
-   5.7cqh from the image top at the peak of the bounce. */
+body[data-turned=true] #lobby{--span:max(100%,100dvh / var(--scale));--depth:max(100%,100vw / var(--scale));--safe:max(2cqh,env(safe-area-inset-left) / var(--scale))}
+/* Only the scenery extends beyond the portrait game on desktop. The two
+   crops share a horizon and focal length, including the still first frame. */
+#lobby .wave-cover{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:var(--span);height:var(--depth);z-index:-2;pointer-events:none;overflow:hidden;
+ background:linear-gradient(#0a66df,#47caff 41%,#0045b2 54%,#001251)
+}
+#lobby .wave-cover:before,#lobby .wave-cover:after{
+ content:'';position:absolute;left:50%;transform:translateX(-50%);z-index:-1
+}
+#lobby .wave-cover:before{
+ top:calc(50% - 9cqh);bottom:0;width:100%;
+ background:#001251 var(--water) center top/100% 100% no-repeat
+}
+#lobby .wave-cover:after{
+ top:calc(50% - 102.7cqh);height:112cqh;width:max(100%,360cqh);
+ background:var(--panorama) center/100% 100% no-repeat;
+ mask-image:linear-gradient(black 94cqh,transparent 99cqh)
+}
 #lobby .greeting{
- position:absolute;left:50%;top:-4.7cqh;transform:translateX(-50%);height:64cqh;aspect-ratio:8/5;
+ position:absolute;left:50%;top:calc(50% - 54.7cqh);transform:translateX(-50%);height:64cqh;aspect-ratio:8/5;
  mask-image:
-  linear-gradient(90deg,transparent,#0003 6%,black 19%,black 81%,#0003 94%,transparent),
-  linear-gradient(transparent,black 7%,black 65%,transparent);
+  linear-gradient(90deg,transparent 1%,black 17%,black 83%,transparent 99%),
+  linear-gradient(transparent,black 5%,black 79%,transparent 98%);
  mask-composite:intersect
+}
+/* The portrait crop already fills phones. Skip the large desktop extension.
+   Preserve the round bubbles by fitting the waterline and reef separately. */
+@media(max-width:520px) and (min-aspect-ratio:20/47) and (max-aspect-ratio:29/50){
+ #viewport[data-wide=false] #lobby .wave-cover:after{display:none}
+}
+@media(max-aspect-ratio:1/1){
+ #viewport[data-wide=false] #lobby .wave-cover:before{background-size:max(100%,68cqh) 100%}
+ #viewport[data-wide=false] #lobby:before{
+  content:'';position:absolute;left:50%;transform:translateX(-50%);width:var(--span);
+  top:calc(50% + 10cqh);height:calc(var(--depth) / 2 - 10cqh);z-index:-1;pointer-events:none;
+  background:var(--water) center bottom/100% 100% no-repeat;
+  mask-image:linear-gradient(transparent 26%,black 72%)
+ }
 }
 .greeting img,.greeting video{display:block;position:absolute;inset:0;width:100%;height:100%}
 .greeting video{opacity:0}
@@ -43,14 +73,22 @@
 @media(prefers-reduced-motion:reduce){
  .greeting video.ready,.reef-air{display:none}
 }
-#lobby:after{content:'';position:absolute;grid-row:2 / -1;inset:0;z-index:-1;background:linear-gradient(transparent 25cqh,#003c9c52 46cqh,#0019533d 88cqh)}
-#viewTools{position:absolute;display:flex;gap:8px;top:max(1.6cqh,env(safe-area-inset-top));left:4%;right:4%;justify-content:space-between;z-index:1}
+
+#viewTools{position:absolute;display:flex;gap:8px;justify-content:space-between;z-index:1;
+ top:max(1.6cqh,env(safe-area-inset-top) / var(--scale));
+ left:max(4%,env(safe-area-inset-left) / var(--scale));right:max(4%,env(safe-area-inset-right) / var(--scale))
+}
+body[data-turned=true] #viewTools{
+ top:max(1.6cqh,env(safe-area-inset-right) / var(--scale));
+ left:max(4%,env(safe-area-inset-top) / var(--scale));right:max(4%,env(safe-area-inset-bottom) / var(--scale))
+}
 #viewTools button{width:44px;height:44px;border-radius:50%;border:1px solid #b8eaff;display:grid;place-items:center;color:white;background:var(--navy);box-shadow:var(--rim)}
-#choices{grid-row:3;justify-self:center;width:100%;display:grid;justify-items:center;gap:1.6cqh}
-#choices .brand{width:91%;height:20cqh;object-fit:contain;filter:drop-shadow(0 5px 4px #00246870)}
-#choices nav{display:grid;background:none;justify-content:stretch;margin:0;padding:0;width:88%;gap:1.6cqh}
+#choices{grid-row:2;justify-self:center;width:100%;display:flex;flex-direction:column;align-items:center;gap:var(--gap)}
+#choices>:not(.brand){flex:none}
+#choices .brand{width:91%;height:20cqh;min-height:0;object-fit:contain;filter:drop-shadow(0 5px 4px #00246870)}
+#choices nav{display:grid;background:none;justify-content:stretch;margin:0;padding:0;width:88%;gap:var(--gap)}
 .route span:not(.emblem){display:block}
-.route{margin:0;display:flex;align-items:center;color:white;text-decoration:none;font-size:clamp(20px,2.92cqh,29px);letter-spacing:.06em;line-height:1.32;height:clamp(66px,9.3cqh,99px);padding:0 9% 0 4%;gap:6%;border:1px solid #dbefff;border-radius:70px;box-shadow:var(--rim),0 5px 15px #000f5099;background:var(--glass);transition:filter .18s,transform .18s}
+.route{margin:0;display:flex;align-items:center;color:white;text-decoration:none;font-size:clamp(20px,2.92cqh,29px);letter-spacing:.06em;line-height:1.32;height:clamp(55px,9.3cqh,99px);padding:0 9% 0 4%;gap:6%;border:1px solid #dbefff;border-radius:70px;box-shadow:var(--rim),0 5px 15px #000f5099;background:var(--glass);transition:filter .18s,transform .18s}
 .route:hover{filter:brightness(1.1);transform:translateY(-2px)}
 .route:active{transform:scale(.975)}
 .route:focus-visible{outline:3px solid #ffe95d;outline-offset:3px}
@@ -71,8 +109,7 @@
 #pickMode:after{transform:rotate(180deg)}
 
 @container wide (min-width:0px){
- #lobby{background-size:100% 79%}
- #choices{width:min(75%,112cqh);gap:1.75cqh}
+ #choices{width:min(75%,112cqh);gap:1.5cqh}
  #choices .brand{height:21cqh;width:100%}
  #choices nav{width:100%;grid-template-columns:1fr 1fr;gap:2.5cqh}
  .route{height:clamp(60px,13.2cqh,108px);font-size:clamp(16px,3.5cqh,31px);gap:4%}
@@ -80,6 +117,12 @@
  #lobby footer,#lobby footer button{font-size:clamp(13px,2.6cqh,19px)}
 }
 
-@container portrait (min-width:0px){
- #lobby:before{content:'';position:absolute;inset:auto 0 0;height:32%;z-index:-1;background:url(../images/shark_attack_IMG006_underwater.webp) center bottom/100% 100% no-repeat;mask-image:linear-gradient(transparent 24%,black 73%)}
+@container portrait (max-height:720px){
+ #lobby{--gap:calc(1.15cqh - var(--squeeze))}
+ #choices .brand{height:18.6cqh}
+}
+@container wide (max-height:490px){
+ #choices{gap:.9cqh}
+ #choices .brand{height:18cqh}
+ .route{height:max(50px,13.2cqh)}
 }

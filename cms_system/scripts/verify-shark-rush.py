@@ -61,7 +61,7 @@ def check(page, width, height):
     assert page.locator('#game').is_hidden()
     def check_menu():
         # Read the game's own axes even when the phone rotates it 90 degrees.
-        # Check the close-up independently of the unchanged controls.
+        # Retain the close-up and test the reserved range through the entire jaw dip.
         assert page.evaluate('''() => {
           const rect = q => document.querySelector(q).getBoundingClientRect()
           const frame = rect('#lobby'), shark = rect('.greeting'), group = rect('#choices')
@@ -71,8 +71,10 @@ def check(page, width, height):
           const height = turned ? frame.width : frame.height
           const sky = rect('.wave-cover')
           const mid = r => turned ? r.top + r.height/2 : r.left + r.width/2
-          return bottom > height*.07 && Math.abs(top(group) - 3*bottom) < .5 &&
-            Math.abs(top(sky)) < .5 && Math.abs((turned ? sky.width : sky.height) - bottom) < .5 &&
+          return bottom > 0 && Math.abs(top(group) - height*.452) < .5 &&
+            top(rect('.brand')) >= height*.45 && top(rect('#freeLink')) > top(rect('.brand')) &&
+            Math.abs(sky.width - innerWidth) < .5 && Math.abs(sky.height - innerHeight) < .5 &&
+            Math.abs(sky.x) < .5 && Math.abs(sky.y) < .5 &&
             Math.abs((turned ? shark.width : shark.height) - height*.64) < .5 &&
             Math.abs((turned ? shark.height : shark.width) - height*1.024) < .5 &&
             Math.abs(top(shark) + height*.047) < .5 &&

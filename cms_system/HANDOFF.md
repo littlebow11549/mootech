@@ -1,3 +1,9 @@
+## UI-14　巨鯊狂襲｜陽光島主選單、怒氣動作與嘴部留白
+
+基準 fd5745f，event/shark-free-chase。依三項主選單回饋修改 [play.html](event/20261229_shark_attack/play.html)。首幀優先顯示陽光島，燈塔、海浪與瀑布隨待機動作播放。寬螢幕以相同機位延伸港灣。約第 6 秒轉入金眼怒氣，前撲後恢復笑臉。維持 1.6 倍取景，字標上緣改從畫面高度 45.2% 開始，連同兩個模式按鈕下移。兩個模式的玩法、積分、音效和賽道皆沿用前版。
+
+選單樣式、設定、控制、首幀與影片使用 sr14，新增 IMG013。可從 [SRC014](event/20261229_shark_attack/source/videos/shark_attack_SRC014_greeting/README.md) 重建。見 [UI-14 驗收紀錄](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。隨 main 發布後核對正式站及備份。實體手機效能與使用者觀感待確認。
+
 ## UI-13　巨鯊狂襲｜主選單 1.6 倍近景
 
 基準 a8969f2，event/shark-free-chase。[主選單](event/20261229_shark_attack/play.html) 依「主視覺圖放大2x」展示近景，再依「再縮小20%」將寬高各調至原版的 1.6 倍。保留四語字標、操作區、V2 模型及動作。使用原稿提高待機影片與首幀至 1440 × 900。選單樣式、設定與這兩個媒體引用使用 sr13。見 [UI-13 驗收紀錄](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。隨 main 發布後同步備份，實體手機與使用者觀感待確認。
