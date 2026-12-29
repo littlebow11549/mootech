@@ -24,6 +24,7 @@ window.bindGameView=function(changed){
     fitView()
     changed(landscape)
   }
+  if(new URLSearchParams(location.search).get('wide')==='1')orientation.click()
   addEventListener('resize',fitView)
   fitView()
 }

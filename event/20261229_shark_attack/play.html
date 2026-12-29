@@ -11,15 +11,35 @@
 <title>巨鯊狂襲 · Shark Rush</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/css/flow.css">
-<link rel="stylesheet" href="assets/css/play.css?v=20261229-free">
+<link rel="stylesheet" href="assets/css/play.css?v=sr09">
+<link rel="stylesheet" href="assets/css/lobby.css">
 </head>
 <body>
 <div id="viewport">
-<div id="game" data-screen="00">
+<main id="lobby" aria-label="主選單">
+  <div class="wave-cover"></div>
+  <div id="viewTools"></div>
+  <div id="choices">
+    <img class="brand" alt="巨鯊狂襲">
+    <h1 id="pickMode">請選擇遊戲模式</h1>
+    <nav aria-labelledby="pickMode">
+      <a class="route" id="freeLink" href="free.html#chase">
+        <span class="emblem"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 28l5-10 13-3 13 3 5 10-18 9zM14 17l4-8h12l4 8M24 16v20M6 38q4 4 9 1t9 0 9 0 9-1"/></svg></span>
+        <span>追逐模式<small>左右閃躲，蓄力加速</small></span><i></i>
+      </a>
+      <a class="route" id="prizeLink" href="#bonus">
+        <span class="emblem"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 7h22v9q0 12-11 15-11-3-11-15zM13 11H5q0 12 11 12m19-12h8q0 12-11 12M24 31v8M15 40h18"/><path fill="currentColor" stroke="none" d="m24 11 2.2 4.2 4.7.7-3.5 3.4.8 4.7-4.2-2.3-4.2 2.3.8-4.7-3.5-3.4 4.7-.7z"/></svg></span>
+        <span>獎金模式<small id="prizeHint">設定倍率，適時兌現</small></span><i></i>
+      </a>
+    </nav>
+    <footer><button id="guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17h.01"/></svg>遊戲說明</button><span></span><button id="logbook"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l4 2"/></svg>我的紀錄</button></footer>
+  </div>
+</main>
+<div id="game" data-screen="00" hidden>
   <div id="ocean">
     <div id="stage" data-view="chase" aria-hidden="true"><div id="art" class="chase"></div></div>
     <div id="toolbar">
-      <img class="brand" alt="巨鯊狂襲 Shark Rush">
+      <button id="toLobby" data-do="lobby" aria-label="返回主選單"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8M5 10v10h5v-6h4v6h5V10"/></svg>主選單</button>
       <div class="wallet"><i class="coin">◆</i><output id="balance" aria-label="剩餘積分" aria-live="off"></output></div>
       <button id="orientation" type="button" aria-label="切換橫式" title="切換橫式" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9" width="20" height="12" rx="3"/><path d="M18.5 13.5v3M6 6a7 7 0 0 1 11-1m-4 0h4V1"/></svg>
@@ -27,7 +47,6 @@
       <button data-do="help" aria-label="遊戲教學">?</button>
       <button data-do="menu" aria-label="遊戲選單"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
-    <a id="freeLink" href="free.html">自由追逐 <b>›</b></a>
     <div id="scoreboard">
       <div class="score">
         <div id="call" role="status"><span id="phase"></span><b id="reward"></b></div>
@@ -81,8 +100,9 @@
 </div>
 <dialog id="panel" aria-labelledby="heading"></dialog>
 <noscript>請啟用 JavaScript 以開始遊戲。</noscript>
-<script src="assets/js/config.js?v=20261229-free"></script>
+<script src="assets/js/config.js?v=sr09"></script>
 <script src="assets/js/voyage.js"></script>
 <script src="assets/js/view.js"></script>
-<script src="assets/js/play.js?v=20261229-free"></script>
+<script src="assets/js/lobby.js"></script>
+<script src="assets/js/play.js?v=sr09"></script>
 </body></html>

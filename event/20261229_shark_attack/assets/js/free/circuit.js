@@ -23,17 +23,13 @@ export function makeCircuit(scene,coast,shared){
     varying vec3 P,N,C;
     uniform vec3 tint;
     uniform float t;
-    uniform sampler2D noiseTex,atlas;
+    uniform sampler2D noiseTex;
     void main(){
       vec3 n=normalize(N);
       vec2 uv=(abs(n.x)>abs(n.z)?P.zy:P.xy)*.063;
       float rock=texture2D(noiseTex,uv).g;
       float a=.55+.57*max(0.,dot(n,normalize(vec3(.76,.79,.38))));
       vec3 c=C*a*(.59+.8*rock);
-      vec2 tile=abs(fract(uv*.61)*2.-1.);
-      vec3 cliff=texture2D(atlas,vec2(.344,.501)+vec2(.031,.069)*tile).rgb;
-      c*=.51+.71*cliff;
-      if(C.g>C.r&&C.g<1.)c*=.5+texture2D(atlas,vec2(.708,.337)+tile*.021).rgb;
       if(C.r<.4&&C.g<C.r&&rock>.57)c+=vec3(1.,.26,.01)*smoothstep(.57,.75,rock)*max(0.,tint.x-1.)*6.;
       if(C.r>1.)c+=C*(.72+.17*sin(3.*t+P.x));
       else c=mix(c,vec3(.73,.98,1.),.57*(1.-smoothstep(.0,.75,P.y)));
@@ -125,16 +121,13 @@ export function makeCircuit(scene,coast,shared){
     }
     const journey=relativeArc(d,0)
     const a=journey/radius
-    coast.visible=journey>=-93&&journey<231
+    coast.visible=journey>=-207&&journey<294
     if(coast.visible){
-      const scale=wide?4.78:7.84
-      const z=16-16*scale
-      const lift=smooth(-93,-31,journey)*(1-smooth(32,168,journey))
-      coast.scale.set((wide?1.045:.515)*scale,(wide?2.875:3.2),scale)
+      coast.userData.visibility.value=smooth(-207,-145,journey)*(1-smooth(185,294,journey))
+      const z=wide?13:-83
+      coast.scale.setScalar(1.55)
       coast.position.set(radius*(cos(a)-1)+z*sin(a),0,-radius*sin(a)+z*cos(a))
       coast.rotation.y=a
-      coast.userData.strength.value=lift
-      coast.worldToLocal(coast.userData.eye.copy(camera.position))
     }
     // A mild turn into the bend as the chase camera trails the boat.
     camera.rotateZ(.018*sin(tau*d/lapLength*5))

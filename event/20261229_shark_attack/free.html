@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#04245e">
-<title>自由追逐 · 巨鯊狂襲</title>
+<script>
+if (location.hash !== '#chase' || performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  location.replace('play.html' + location.search)
+}
+</script>
+<title>追逐模式 · 巨鯊狂襲</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/css/free.css">
 </head>
@@ -13,8 +18,7 @@
 <main id="race" data-state="loading">
   <canvas id="water" aria-label="胖鯊在海上追逐快艇"></canvas>
   <header>
-    <img id="logo" alt="Shark Rush">
-    <a id="classic" href="play.html">經典模式</a>
+    <a id="classic" href="play.html"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8M5 10v10h5v-6h4v6h5V10"/></svg>主選單</a>
       <button id="orientation" type="button" aria-label="切換橫式" title="切換橫式" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9" width="20" height="12" rx="3"/><path d="M18.5 13.5v3M6 6a7 7 0 0 1 11-1m-4 0h4V1"/></svg>
       </button>
@@ -30,10 +34,10 @@
   <div id="flash" hidden></div>
   <section id="start">
     <div class="overline">FREE CHASE</div>
-    <h1>自由追逐</h1>
+    <h1>追逐模式</h1>
     <p id="tip">正在準備胖鯊和快艇…</p>
     <button id="go" class="primary" disabled>載入中</button>
-    <div id="more" hidden><button id="showcase">模型預演</button><button id="records">今日最佳</button></div>
+    <div id="more" hidden><button id="showcase">動作預覽</button><button id="records">今日最佳</button></div>
   </section>
   <section id="controls">
     <div id="charge"><span>BOOST</span><div><i></i></div><b>0%</b></div>
@@ -45,7 +49,7 @@
   </section>
   <section id="demo"><b></b><button id="back">結束預演</button></section>
   <section id="overlay" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
-    <article><h2 id="heading"></h2><div id="content"></div><button id="confirm" class="primary"></button><button id="exit">返回主畫面</button></article>
+    <article><h2 id="heading"></h2><div id="content"></div><button id="confirm" class="primary"></button><button id="exit">返回主選單</button></article>
   </section>
 </main>
 </div>

@@ -1,3 +1,7 @@
+## UI-08　巨鯊狂襲｜先選模式、陽光島 3D 樣板
+
+event/shark-free-chase，以 64aad8f 為基準，僅本機。CMS 進入 [play.html](event/20261229_shark_attack/play.html) 必先選追逐或獎金。遊玩頁首「主選單」取代 Logo。獎金沿用本機模擬，確認後才續局。追逐使用無原畫投影的陽光島 GLB，保留兩款 V2 主角。見[測試與重建紀錄](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。已測 CMS 入口、重新整理、暫停返回、三段動畫、20 個倍率畫面與環線接合。尚待實機效能、獨立驗收及使用者看圖，未推正式。
+
 ## UI-07　巨鯊狂襲｜環島與表情審圖
 
 event/shark-free-chase，基準 a576153，僅本機未發布。依「給我照設計圖做」「你可以做一個圈圈循環」在[自由追逐](event/20261229_shark_attack/free.html)接出發港及環線樣板。五段合計 3.75 km，第三次閃躲進兇狠模式。場景採指定追逐鏡位的分層投影，其他海域仍是路線草稿。依使用者上傳的 game-3d-scene-qa 查驗，[驗收報告](event/20261229_shark_attack/qa/bay-r2/report.md)待補。先查 K02 岸邊與 K08 塔頂，再測手機和長時間運行。參考[交付紀錄](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。

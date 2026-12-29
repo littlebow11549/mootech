@@ -3,6 +3,7 @@
   const $$=q=>document.querySelectorAll(q)
   const panel=$('#panel'), game=$('#game')
   let landscape=false
+  const lobby=$('#lobby')
   const {s,account,action,tick,reset,stop,save,interrupt,resume,emit}=Voyage.create(render)
   const fmt=v=>v.toLocaleString('en-US')
   const mult=x=>(x/100).toFixed(2)+'×'
@@ -116,15 +117,15 @@
   function panelBody(key){
     const r=s.round,a=account(),locked=during()
     switch(key){
-      case 'menu':return '<div class="menu-list">'+row('help','info',pages.help)+row('history','log','航程紀錄')+
+      case 'menu':return '<div class="menu-list">'+row('lobby','log','返回主選單',locked?'保留進度':'')+row('help','info',pages.help)+row('history','log','航程紀錄')+
         row('trial','trial',s.trial?'切回模擬模式':'切換試玩模式',s.trial?'模擬積分':'獨立積分',locked)+
-        row('scenario','preview','試看情境',Voyage.scenarios[s.scenario],locked)+row('replenish','reset','重設積分','',locked)+
+        (review?row('scenario','preview','試看情境',Voyage.scenarios[s.scenario],locked):'')+row('replenish','reset','重設積分','',locked)+
         '</div><p class="fine">'+(locked?'已暫停，關閉後繼續本局。':'兩種模式皆為本機模擬，積分無現金價值。')+'</p>'
       case 'help':return tabs(key)+'<div class="lesson chase"></div>'+
         '<h4>01　設定航程</h4><p>點數字可直接輸入。選擇 1.10× 到 10.00× 的目標，每局投入 10 到 10,000 點。自動模式可設定局數。</p>'+
         '<h4>02　甩開巨鯊</h4><p>倍率會隨時間上升。可提前兌現，或等達標自動兌現。深淵巨口期間暫停操作，脫險或獲救後繼續，爆炸則結束。</p>'+
         '<h4>03　查看結果</h4><p>達標時領回投入積分乘以兌現倍率，無條件捨去小數。被追上會失去本局投入。停止自動只取消後續航程。</p>'+
-        '<p class="fine">選單可切換試玩及指定下一局情境。本機示範使用虛擬積分。</p>'
+        '<p class="fine">本機試玩，積分沒有現金價值。</p>'
       case 'history':return tabs(key)+'<h4>近期航程</h4><p class="fine">本分頁最多保留 30 局。點選紀錄查看細節。</p>'+
         '<div class="records">'+a.history.map(h=>'<button data-do="record" data-id="'+h.id+'"><span>#'+h.id+
         '</span><small class="'+(h.example?'':h.win?'plus':'minus')+'">'+(h.example?'範例':diff(h)+' 點')+'</small><b>'+mult(h.rate)+'</b> ›</button>').join('')+'</div>'
@@ -182,9 +183,14 @@
   }
   document.addEventListener('click',e=>{
     const btn=e.target.closest('button[data-do]')
-    if(!btn || btn.disabled || booting)return
+    if(!btn || btn.disabled || booting || game.hidden)return
     const k=btn.dataset.do
     if(k==='close')return hide()
+    if(k==='lobby'){
+      hide()
+      history.replaceState(null,'',location.pathname+location.search)
+      return selectPage()
+    }
     if(k==='record'||k==='last'){
       selected=k==='last'?demoRecord():account().history.find(h=>h.id===Number(btn.dataset.id))
       return show('detail')
@@ -222,26 +228,49 @@
     if(panel.open)hide()
     emit()
   })
-  panel.oncancel=e=>{e.preventDefault();hide()}
-  panel.onclick=e=>{if(e.target===panel){
+  panel.oncancel=e=>{if(!game.hidden){e.preventDefault();hide()}}
+  panel.onclick=e=>{if(e.target===panel&&!game.hidden){
     const b=panel.getBoundingClientRect()
     if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)hide()
   }}
   bindGameView(wide=>{landscape=wide;game.dataset.screen=screen()})
-  $('#freeLink').href='free.html'+location.search
+  const review=new URLSearchParams(location.search).get('review')==='1'
+  const orientation=$('#orientation')
+  function selectPage(){
+    const inGame=location.hash==='#bonus'
+    if(panel.open){panel.close();openPage=''}
+    if(!inGame){
+      save()
+      $('#viewTools').append(orientation)
+      $('#prizeHint').textContent=during()?'繼續上次航程':'設定倍率，適時兌現'
+    }else{
+      $('#toolbar').insertBefore(orientation,$('[data-do=help]'))
+    }
+    lobby.hidden=inGame;game.hidden=!inGame
+    lastTime=performance.now()
+    if(inGame&&!booting){
+      render()
+      if(!panel.open&&during())show('pause')
+    }
+  }
+  // Every entry starts on the picker. Only an explicit choice resumes a saved voyage.
+  if(location.hash==='#bonus')history.replaceState(null,'',location.pathname+location.search)
+  addEventListener('hashchange',selectPage)
+  selectPage()
+  setupLobby(account,()=>landscape)
   function frame(now){
     const elapsed=Math.min(250,Math.max(0,now-lastTime));lastTime=now
-    if(!document.hidden && (!panel.open||openPage==='pending') && during()){
+    if(!game.hidden&&!document.hidden && (!panel.open||openPage==='pending') && during()){
       tick(elapsed)
       if(['countdown','run','between'].includes(s.phase))live()
     }
     requestAnimationFrame(frame)
   }
   addEventListener('pagehide',save)
-  addEventListener('offline',()=>{if(!booting)interrupt()})
+  addEventListener('offline',()=>{if(!booting&&!game.hidden)interrupt()})
   document.addEventListener('visibilitychange',()=>{
     lastTime=performance.now()
-    if(document.hidden){save();if(!booting&&!panel.open&&during())show('pause')}
+    if(document.hidden){save();if(!booting&&!game.hidden&&!panel.open&&during())show('pause')}
   })
   async function load(){
     let lang=new URLSearchParams(location.search).get('lang')
@@ -263,9 +292,9 @@
       $('#loadbar div').style.width=progress+'%';$('#loading').textContent='快艇整備中　'+progress+'%'
     }))
     await new Promise(resolve=>setTimeout(resolve,850))
-    booting=false;render()
+    booting=false;if(!game.hidden)render()
     $('#splash').remove()
-    if(!panel.open&&during())show('pause')
+    if(!game.hidden&&!panel.open&&during())show('pause')
     lastTime=performance.now();requestAnimationFrame(frame)
   }
   load().catch(()=>{

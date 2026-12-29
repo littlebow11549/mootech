@@ -31,7 +31,6 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #race:after{opacity:0;background:radial-gradient(ellipse,transparent 56%,#0df6ff87);transition:opacity .2s}
 #race.boosting:after{opacity:1}
 header{position:absolute;inset:max(env(safe-area-inset-top),1.4cqh) 3% auto;display:flex;align-items:center;gap:.48em;z-index:1}
-#logo{width:31%;max-height:8cqh;object-fit:contain;object-position:left;margin-right:auto;filter:drop-shadow(0 3px 2px #05266f5c)}
 header button,header a,#demo button,#more button{border:1px solid #cef8ffc4;display:flex;align-items:center;justify-content:center;color:white;min-height:42px;padding:0 1em;border-radius:40px;font-size:.9em;background:linear-gradient(155deg,#096ce4ed,#042370e8);box-shadow:inset 0 1px 4px #8ddcff90,0 3px 8px #00235f31}
 header button{width:42px;padding:0;font-size:1.3em}
 #orientation[aria-pressed=true] svg{transform:rotate(-90deg)}
@@ -89,7 +88,6 @@ article{width:min(91%,390px);border-radius:28px;background:var(--wash);color:var
  #race{font-size:clamp(14px,2.25cqh,20px)}
  #start{left:3%;bottom:22%;width:28%;padding:1em .55em .2em;border-radius:1.7em;background:linear-gradient(155deg,#026eddb3,#03195bd9);border:1px solid #bde7ffb5}
  #tip{font-size:.84em;text-align:center;margin:0 0 .3em}#more{gap:.25em}
- #logo{width:16%;max-height:12cqh}
  #stats{top:25%;left:16%;font-size:.95em}
  .row{justify-content:space-between}.row button{width:18%;height:clamp(52px,12cqh,80px)}
  .row #boost{position:absolute;right:2%;bottom:clamp(64px,15cqh,96px)}
@@ -104,3 +102,6 @@ article{width:min(91%,390px);border-radius:28px;background:var(--wash);color:var
 #race[data-state=play].boosting:after{background:radial-gradient(ellipse,transparent 55%,#32f8ffab 99%),repeating-conic-gradient(from 5deg at 50% 52%,transparent 0deg 6deg,#b2ffffb0 6.4deg,transparent 6.55deg 9deg);mask-image:radial-gradient(ellipse,transparent 46%,black 78%)}
 @container wide (min-width:0px){#stats{padding:.5em .85em;background:linear-gradient(140deg,#073d9bc9,#07245d91);border:1px solid #abcfff8a;border-radius:22px}}
 #race.fierce #zone{color:#fff4c5;text-shadow:0 1px 3px #6d1004;background:linear-gradient(#ff723b,#be2a19);border:1px solid #ffcf89;border-radius:22px;padding:.18em .75em;width:max-content;margin:0 auto;box-shadow:0 2px 6px #80300360}
+header{justify-content:flex-end}
+#classic{margin-right:auto;gap:.45em;padding-inline:.8em}
+#classic svg{width:1.36em;height:1.36em}

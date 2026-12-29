@@ -14666,7 +14666,7 @@
       "id": "IMG011",
       "category": "images",
       "path": "assets/images/shark_attack_IMG011_race-bay.webp",
-      "purpose": "海灣賽道遠景，海面、快艇與胖鯊分層即時渲染",
+      "purpose": "陽光島構圖與色彩參考，追逐場景不載入",
       "width": 1942,
       "height": 809,
       "bytes": 598314,
@@ -14682,10 +14682,10 @@
       "id": "3D003",
       "category": "3d",
       "path": "assets/3d/models/shark_attack_3D003_sunshine-bay.glb",
-      "purpose": "陽光島環線出發港 · 圖一校準，燈塔、雙瀑布、石拱及碼頭 · 11 組網格",
-      "bytes": 2454284,
-      "sha256": "e106a212e0ef886c152df349321fd3d73a6cb3df7e8fa7f6849059c2bf942264",
-      "transparency": "投影用 UV，色稿 IMG011 由 bay.js 套用",
+      "purpose": "陽光島立體環港、燈塔、棕櫚、碼頭、石拱及雙瀑布 · 11 組網格 · 344,882 三角面",
+      "bytes": 7223564,
+      "sha256": "5f20dae9e02a8acb9e5d19c827762c1c410da07b0caa0f64473b18946ef6d41f",
+      "transparency": "不透明，頂點色與烘焙光照，無 UV 或圖片",
       "slots": [
         "models.coast"
       ]
@@ -15754,7 +15754,7 @@
       "category": "3d",
       "path": "source/3d/shark_attack_SRC012_bay",
       "purpose": "陽光島海灣場景可重建原稿",
-      "files": 1
+      "files": 2
     }
   ],
   "cleanup": {

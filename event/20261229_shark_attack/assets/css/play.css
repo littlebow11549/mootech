@@ -38,7 +38,6 @@ html,body{overflow:hidden}
 #art.port,#art.sky,#art.jump,#art.fire{height:100cqw;max-height:none}
 #art.abyss,#art.rescue{height:max(86%,100cqw);max-height:none}
 #toolbar{display:flex;align-items:center;gap:clamp(4px,1.6cqw,10px);padding:max(5px,env(safe-area-inset-top)) 3.2% 0;position:relative;z-index:2}
-#toolbar .brand{width:30%;min-width:0;max-height:90px;object-fit:contain;object-position:left;margin-right:auto;filter:drop-shadow(0 2px 2px #0758a7aa)}
 #toolbar button,.wallet{border:1px solid #cbe9fdbc;border-radius:50px;display:flex;align-items:center;justify-content:center;height:clamp(34px,9.8cqw,46px);color:white;background:linear-gradient(135deg,#0053bddd,#03195be6);backdrop-filter:blur(9px);box-shadow:inset 0 1px 4px #9be5ff99,0 3px 8px #003b8e45}
 #toolbar button{flex:none;aspect-ratio:1;font-size:1.35em;position:relative}
 #toolbar button:after,.step button:after,#tabs button:after{content:"";position:absolute;inset:-3px}
@@ -91,7 +90,6 @@ html,body{overflow:hidden}
 @container portrait (max-width:379px){
   #recent button{font-size:.81em;padding:.38em .44em}
   #historyBar{gap:5px}
-  #toolbar .brand{width:30%}
   #mode{font-size:11px}
 }
 @container portrait (max-width:350px){#recent button:nth-child(5){display:none}}
@@ -100,7 +98,6 @@ html,body{overflow:hidden}
   --tap:clamp(39px,5.55cqh,55px);--cta:clamp(58px,8.9cqh,86px);--gutter:clamp(19px,2.9cqw,56px);--pad:clamp(12px,2.7cqh,30px);
   font-size:clamp(14px,min(1.5cqw,2.11cqh),22px)}
  #toolbar{padding:1.45% var(--gutter) 0;gap:.7em}
- #toolbar .brand{width:16%;max-height:12cqh}
  #toolbar button,.wallet{height:clamp(37px,5.7cqh,55px)}
  #splash{background-position:center,center;background-size:cover,cover;align-items:start;justify-content:center;padding:0 0 0 6%;background-image:linear-gradient(90deg,#064498ac,transparent 60%),url(../images/shark_attack_IMG002_pursuit.webp)}
  #splash .brand,#splash p,#loadbar{width:38%;text-align:center}
@@ -211,7 +208,9 @@ body[data-turned=true] #panel{transform:rotate(90deg);width:min(92dvh,410px);max
 @container (max-width:225px){#recent button:nth-child(5){display:none}}
 #mode{position:relative;min-height:40px}
 #game[data-phase=ready] #tabs #auto.sel:after{content:'⌄';position:static;margin-left:6px;font-size:.85em}
-#freeLink{display:none;position:absolute;top:calc(1% + 15cqw);left:2.5%;padding:0 .68em;min-height:40px;align-items:center;gap:.55em;background:var(--navy);color:white;text-decoration:none;border-radius:32px;border:1px solid #a0f6ff;box-shadow:var(--rim);font-size:.87em;z-index:2}
-#freeLink b{font-size:1.5em;line-height:1}
-#game[data-phase=ready] #freeLink{display:flex}
-@container wide (min-width:0px){#freeLink{left:22%;top:5%;padding:0 1em}}
+#toolbar #toLobby{margin-right:auto;aspect-ratio:auto;padding:0 .8em;gap:.45em;background:var(--navy);box-shadow:var(--rim);font-size:.94em;white-space:nowrap}
+#toLobby svg,#classic svg{height:1.36em;width:1.36em}
+@container portrait (max-width:360px){
+ #toolbar{gap:4px;padding-inline:2%}
+ #toolbar #toLobby,.wallet{padding-inline:.52em;font-size:.91em}
+}

@@ -1,0 +1,38 @@
+#lobby{height:100%;position:relative;isolation:isolate;overflow:hidden;color:white;background:#02307b url(../images/shark_attack_IMG006_underwater.webp) center bottom/cover;box-shadow:0 10px 50px #01327161}
+#lobby .wave-cover{position:absolute;inset:0 0 33%;background:#189ff0 url(../images/shark_attack_IMG002_pursuit.webp) 84% top/cover;mask-image:linear-gradient(black 76%,transparent);z-index:-2}
+#lobby:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 46%,#0044a54a 66%,#00195391 100%)}
+#viewTools{position:absolute;top:max(1.6cqh,env(safe-area-inset-top));right:4%}
+#viewTools button{width:44px;height:44px;border-radius:50%;border:1px solid #b8eaff;display:grid;place-items:center;color:white;background:var(--navy);box-shadow:var(--rim)}
+#choices{position:absolute;width:100%;bottom:max(1.5cqh,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:1.6cqh}
+#choices .brand{width:91%;height:20cqh;object-fit:contain;filter:drop-shadow(0 5px 4px #00246870)}
+#choices nav{display:grid;background:none;justify-content:stretch;margin:0;padding:0;
+width:88%;gap:1.6cqh}
+.route span:not(.emblem){display:block}
+.route{margin:0;display:flex;align-items:center;color:white;text-decoration:none;font-size:clamp(20px,2.92cqh,29px);letter-spacing:.06em;line-height:1.32;height:clamp(66px,9.3cqh,99px);padding:0 9% 0 4%;gap:6%;border:1px solid #dbefff;border-radius:70px;box-shadow:var(--rim),0 5px 15px #000f5099;background:var(--glass);transition:filter .18s,transform .18s}
+.route:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.route:active{transform:scale(.975)}
+.route:focus-visible{outline:3px solid #ffe95d;outline-offset:3px}
+.route small{display:block;font-size:.56em;font-weight:500;letter-spacing:.05em;color:#d9f7ff}
+.route i{border-top:3px solid;border-right:3px solid;width:.5em;height:.5em;transform:rotate(45deg);margin-left:auto}
+.emblem{width:2.24em;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(#0043b8,#1c82fd);box-shadow:inset 0 2px 6px #002680a1,0 1px 2px white;border-radius:50%}
+.emblem svg{width:71%;height:71%;stroke-width:2.8}
+#prizeLink{background:var(--light);color:#073584}
+#prizeLink small{color:#254f8e}
+#prizeLink .emblem{background:linear-gradient(#0348cd,#119bee);color:#ffde68}
+#prizeLink svg{filter:drop-shadow(0 2px 1px #072c8255)}
+#lobby footer,#lobby footer button{display:flex;align-items:center;gap:1.4em;color:#e5f6ff;font-size:clamp(13px,1.85cqh,17px)}
+#lobby footer button{gap:.42em;min-height:40px}
+#lobby footer span{width:1px;height:1em;background:#c1e7ff88}
+#lobby footer svg{width:1.3em;height:1.3em}
+@container wide (min-width:0px){
+ #lobby .wave-cover{inset:0;mask-image:none;background-position:80% center}
+ #lobby:after{background:linear-gradient(90deg,#011556d1,#00319f77 39%,transparent 72%)}
+ #choices{inset:0 auto 0 3%;width:42%;align-content:center;gap:2.3cqh}
+ #choices .brand{height:28cqh;width:100%}
+ #choices nav{width:95%;gap:3cqh}
+ .route{height:16cqh;font-size:clamp(17px,4.5cqh,32px)}
+}
+
+#pickMode{display:flex;align-items:center;justify-content:center;width:82%;gap:.9em;white-space:nowrap;letter-spacing:.14em;font-size:clamp(15px,2.1cqh,22px);text-shadow:0 1px 5px #002170}
+#pickMode:before,#pickMode:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,#93eaff)}
+#pickMode:after{transform:rotate(180deg)}

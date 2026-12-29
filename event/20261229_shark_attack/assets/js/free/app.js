@@ -12,8 +12,10 @@ let world,last=0,crash=0,preview=0,pointer,returnFocus
 let lang=new URLSearchParams(location.search).get('lang')
 try{if(!lang)lang=sessionStorage.getItem('cms-zh-preview')==='1'?'zh':localStorage.getItem('v7.locale')}catch{}
 if(!Object.hasOwn(EVENT_CONFIG.logos,lang))lang='zh'
-$('#logo').src=EVENT_CONFIG.logos[lang]
-$('#classic').href='play.html?lang='+lang
+function setHome(wide){
+  $('#classic').href='play.html?lang='+lang+(wide?'&wide=1':'')
+}
+setHome(false)
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 const result=(label,value)=>'<div>'+label+'<b>'+value+'</b></div>'
 const key=()=> 'shark.free.'+new Date().toLocaleDateString('sv-SE')
@@ -65,13 +67,13 @@ function finish(){
 $('#help').onclick=()=>sheet('甩開巨鯊',
   '<p><b>01　看準提示</b><br>出現閃躲提示後，點左閃、右閃，或在海面左右滑。側咬往反方向躲，正面突襲兩側都能躲。每次只能選一次。</p>'+
   '<p><b>02　越晚閃，得分越高</b><br>閃躲 +100 分，最後 0.35 秒 +150，最後 0.15 秒 PERFECT +200。每公尺另加 1 分。小心假動作和連咬！</p>'+
-  '<p><b>03　蓄滿加速</b><br>閃躲 +20%，完美 +35%，每三連擊再加 15%。正面突襲時往 ⚡ 側閃可多得 25%。滿格啟動後無敵 3 秒，距離加倍。</p>'+
-  '<p>鍵盤 ← → 閃躲、空白鍵加速、Esc 暫停。成績只存本機，與經典積分分開。</p>','知道了')
+  '<p><b>03　蓄滿加速</b><br>閃躲 +20%，完美 +35%，每三連擊再加 15%。正面突襲時往 ⚡ 側閃可多得 25%。滿格啟動後無敵 3 秒，距離加倍。成功閃過三次，巨鯊會進入兇狠模式。每圈 3,750 公尺，過圈保留成績。</p>'+
+  '<p>鍵盤 ← → 閃躲、空白鍵加速、Esc 暫停。成績只存本機，與獎金模式積分分開。</p>','知道了')
 $('#records').onclick=()=>{
   const rows=scores()
   sheet('今日最佳',rows.length?rows.map((r,i)=>result((i+1)+'　'+r.dist+' m',r.score+' 分')).join('')+'<small>本機前五名</small>':'還沒有紀錄，開始第一場追逐吧！','返回')
 }
-$('#pause').onclick=pause;$('#exit').onclick=home
+$('#pause').onclick=pause;$('#exit').onclick=()=>location.assign($('#classic').href)
 $('#go').onclick=start
 $('#back').onclick=home
 $('#showcase').onclick=()=>{g.reset();preview=0;setState('demo');hud()}
@@ -172,7 +174,7 @@ function loop(now){
   }
   requestAnimationFrame(loop)
 }
-bindGameView(()=>{pointer=null;world?.size()})
+bindGameView(wide=>{setHome(wide);pointer=null;world?.size()})
 function failed(){
   setState('loading')
   txt('#tip','無法啟動 3D，請確認連線及 WebGL 2 支援')

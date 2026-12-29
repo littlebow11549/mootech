@@ -93,7 +93,7 @@ export async function createWorld(canvas){
     quality=q;width=canvas.clientWidth;height=canvas.clientHeight
     const ratio=Math.min(devicePixelRatio,2,Math.sqrt(1550000/(width*height)))*quality
     renderer.setSize(Math.round(width*ratio),Math.round(height*ratio),false)
-    camera.aspect=width/height;camera.fov=camera.aspect>1?44:51
+    camera.aspect=width/height;camera.fov=camera.aspect>1?50:51
     camera.updateProjectionMatrix()
   }
   function draw(g,dt,crash=0,review=null){
@@ -146,7 +146,7 @@ export async function createWorld(canvas){
       camera.position.x=sin(arc)*16
       camera.position.z=cos(arc)*16
     }
-    camera.lookAt(turn*.38,wide?2.41:1.56,0)
+    camera.lookAt(turn*.38,wide?3.16:1.56,0)
     const zone=g.zone
     circuit(g,wide,camera)
     buoys(water,wide)

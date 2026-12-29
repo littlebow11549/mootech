@@ -26,13 +26,13 @@ function noiseMap(){
  return tex
 }
 export function makeWater(scene){
- const uniforms={atlas:{value:null},resolution:{value:new T.Vector2()},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
+ const uniforms={resolution:{value:new T.Vector2()},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
  const sky=mesh(scene,new T.SphereGeometry(1220,32,20),new T.ShaderMaterial({
   uniforms,side:T.BackSide,depthWrite:false,
   vertexShader:`varying vec3 V;
     void main(){V=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`
-    varying vec3 V;uniform vec3 tint;uniform sampler2D noiseTex,atlas;
+    varying vec3 V;uniform vec3 tint;uniform sampler2D noiseTex;
     void main(){
       vec3 v=normalize(V);
       vec3 col=mix(vec3(.86,.985,1.),vec3(.075,.63,1.),smoothstep(-.10,.10,v.y));
@@ -45,9 +45,9 @@ export function makeWater(scene){
       col+=vec3(1.,.91,.61)*pow(max(dot(v,sun),0.),260.)*.7;
       col+=vec3(1.,.94,.65)*pow(max(dot(v,sun),0.),10.)*.38;
       col+=vec3(.25,.31,.36)*smoothstep(.5,.76,texture2D(noiseTex,v.xy*vec2(.8,5.)).r)*.38;
-      vec2 cumulus=vec2(.458+.089*(.5+.5*sin(v.x*12.)),.46-.63*max(.0,v.y));
-      vec3 cumulusColor=texture2D(atlas,cumulus).rgb;
-      col=mix(col,cumulusColor,.54*smoothstep(.01,.14,v.y)*(1.-smoothstep(.18,.29,v.y)));
+      float heading=atan(v.x-.77,v.y-.54);
+      float shafts=texture2D(noiseTex,vec2(heading*.62,.12)).g;
+      col+=vec3(.99,.81,.44)*smoothstep(.3,.82,shafts)*smoothstep(.33,.9,v.x+v.y*.63)*.38;
       gl_FragColor=vec4(col*tint,1.);
     }`
  }))
@@ -68,7 +68,7 @@ export function makeWater(scene){
     gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
    }`,
   fragmentShader:`
-   uniform vec3 tint;uniform vec2 resolution;uniform sampler2D atlas;
+   uniform vec3 tint;uniform vec2 resolution;
    varying vec3 P;varying vec2 slope;
    uniform vec3 boat,fish;uniform float t,hit;uniform sampler2D noiseTex;
    void main(){
@@ -86,17 +86,8 @@ export function makeWater(scene){
     float spec=max(0.,dot(R,normalize(vec3(.47,.47,-.84))));
     c+=vec3(1.,.98,.91)*(pow(spec,265.)*1.65+pow(spec,28.)*.14);
     c+=vec3(.7,.99,1.)*smoothstep(.75,.89,m.y+P.y*.76)*.48;
-    // The channel is continuous geometry. Sample the original sea palette
-    // along the reflected sightline for continuity at the waterline.
     float near=clamp(10./max(7.,16.-P.z),0.,1.);
-    float u=.5+(P.x-.2)*.56/max(9.,16.-P.z);
-    u=1.-abs(mod(u,2.)-1.);
-    float band=mix(.728,.803,smoothstep(.045,.39,abs(u-.50)));
-    vec2 wave=(n.xy-.5)*vec2(.036,.028)+(m.xy-.5)*.026;
-    vec2 lookup=vec2(u,mix(band,.992,near))+wave;
-    lookup.y=clamp(lookup.y,band,.997);
-    vec3 lagoon=texture2D(atlas,lookup).rgb;
-    c=mix(c*vec3(.64,.95,.85),lagoon,.54);
+    c=mix(c*vec3(.74,.99,.92),mix(vec3(.01,.67,.8),vec3(.0,.83,.79),m.y),.18+.14*near);
     vec2 q=P.xz-boat.xz,h=P.xz-fish.xz;
     vec2 detail=texture2D(noiseTex,uv*vec2(.49,1.4)+m*.35).rg;
     c+=.145*(detail.x-.52)+.22*(detail.y-.52);
@@ -116,6 +107,11 @@ export function makeWater(scene){
     c=mix(c,mix(vec3(.34,.89,.99),vec3(1.),.5+m.x*.52),foam);
     c=mix(c,vec3(.01,.59,.76)+vec3(.13,.39,.36)*m.x,smoothstep(25.,96.,dist)*.51);
     c+=vec3(.35,.82,.99)*smoothstep(.58,.74,texture2D(noiseTex,vec2(P.x*.086,P.z*.38+t*.11)).g)*.65;
+    vec2 ripple=texture2D(noiseTex,P.xz*vec2(.048,.36)+.23*n+t*.071).rg;
+    vec2 chop=texture2D(noiseTex,P.xz*vec2(.011,.025)+vec2(.02*t,0.)).rg;
+    c+=vec3(.35,.7,.63)*(chop.g-.5)*smoothstep(16.,65.,dist);
+    c+=vec3(.52,1.,.93)*(ripple.g-.52)*.55;
+    c+=vec3(.81,.98,.95)*smoothstep(.67,.79,ripple.g+.082*N.z);
     float v=gl_FragCoord.y/resolution.y;
     c+=vec3(.28,.5,.65)*smoothstep(.65,.94,n.y)*smoothstep(.36,.65,v);
     c=mix(c,c*vec3(.77,1.08,1.04),smoothstep(.27,.6,v));

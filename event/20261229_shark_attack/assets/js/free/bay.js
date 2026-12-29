@@ -1,94 +1,73 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 
-// Off-axis perspective for the 1942 × 809 colour key. These UVs belong to
-// individual meshes, so the structures and water keep separate parallax.
+// Each solid carries its daylight and contact shadows in COLOR_0. No image or UV sampling.
 export async function loadBay(loader){
-  const [bay,atlas]=await Promise.all([
-    loader.loadAsync(EVENT_CONFIG.models.coast),new T.TextureLoader().loadAsync(EVENT_CONFIG.bay)
-  ])
-  atlas.flipY=false;atlas.anisotropy=4
-  return (scene,uniforms)=>{
-    const coast=bay.scene
-    const eye=new T.Vector3(0,1.6,16)
-    const strength={value:1}
-    coast.userData.eye=eye
-    coast.userData.strength=strength
+  const {scene:coast}=await loader.loadAsync(EVENT_CONFIG.models.coast)
+  return (scene,{tint,t,noiseTex})=>{
     coast.name='Sunshine Bay'
+    const visibility=coast.userData.visibility={value:1}
     scene.add(coast)
-    uniforms.atlas.value=atlas
     coast.traverse(mesh=>{
       if(!mesh.isMesh)return
-      const kind=mesh.userData.kind
       mesh.material.dispose()
       mesh.material=new T.ShaderMaterial({
-        uniforms:{...uniforms,eye:{value:eye},strength,kind:{value:kind}},
-        transparent:true,side:T.DoubleSide,forceSinglePass:true,vertexShader:vertex,fragmentShader:fragment
+        side:T.DoubleSide,uniforms:{tint,t,noiseTex,visibility},
+        defines:{ROCK:+['Headlands','Vault'].includes(mesh.name),FALL:+(mesh.name==='Cascades'),CLOUD:+(mesh.name==='Cumulus'),FAR:+(mesh.name==='Horizon')},
+        vertexShader:`
+          attribute vec3 color;
+          varying vec3 C,P;varying float depth;
+          void main(){
+            P=position;C=color;
+            vec4 view=modelViewMatrix*vec4(P,1.);
+            depth=-view.z;
+            gl_Position=projectionMatrix*view;
+          }`,
+        fragmentShader:`
+          uniform vec3 tint;uniform float t,visibility;uniform sampler2D noiseTex;
+          varying vec3 C,P;varying float depth;
+          void main(){
+            if(visibility<1.&&fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))>visibility)discard;
+            vec3 col=pow(max(C,vec3(0.)),vec3(.4545));
+            vec3 p=P*.29;
+            vec2 n=texture2D(noiseTex,p.xy+p.zy*.61).rg;
+            vec2 f=texture2D(noiseTex,p.xy*5.2+p.zy*2.3).rg;
+            #if FALL
+              float rushing=texture2D(noiseTex,vec2(P.x*.55,P.y*.064+t*.64)).g;
+              col=mix(vec3(.29,.72,.92),vec3(1.),smoothstep(.1,.81,rushing+C.g*.32));
+            #elif CLOUD
+              vec2 cloud=texture2D(noiseTex,P.xy*.026+P.zy*.008).rg;
+              col=mix(vec3(.27,.58,.94),vec3(1.,.975,.88),smoothstep(.17,.94,C.g+.63*(cloud.y-.49)+.24*(n.r-.5)));
+              col=mix(col,vec3(.52,.8,1.),1.-smoothstep(16.,34.,P.y));
+            #elif FAR
+              col=vec3(.16,.53,.81)+vec3(.25)*C.r;
+            #else
+              col*=.69+.32*n.x+.25*f.r;
+              #if ROCK
+                vec2 uv=vec2(P.x-P.z*.63,P.y*.54);
+                vec2 cell=uv*.64+.17*vec2(n.y,f.x);
+                vec2 g=fract(cell);
+                float line=min(min(g.x,1.-g.x),min(g.y,1.-g.y));
+                float cracks=(1.-smoothstep(.0,.035,line))*smoothstep(.26,.53,n.r);
+                if(col.r>col.g){
+                  col*=.76+.31*f.g+.22*n.r-.27*cracks;
+                  col*=vec3(1.09,1.02,.94);
+                  col+=vec3(.15,.105,.072)*smoothstep(.57,.8,f.g);
+                }
+              #endif
+              if(col.g>col.r*1.08&&col.g>col.b){
+                col*=.46+.84*f.y+.46*n.y;
+                col+=vec3(.23,.19,.0)*smoothstep(.54,.74,f.y);
+              }
+              col=mix(col,vec3(.8,.99,1.),.78*(1.-smoothstep(.0,.28,P.y+.21*f.y)));
+            #endif
+            float fog=smoothstep(63.,265.,depth)*.23+.77*smoothstep(265.,445.,depth);
+            #if CLOUD
+              fog*=.25;
+            #endif
+            gl_FragColor=vec4(mix(col,vec3(.49,.83,1.),fog)*tint,1.);
+          }`
       })
     })
     return coast
   }
 }
-const vertex=`
- uniform float t,kind;
- varying vec2 st;
- varying vec3 P;
- void main(){
-   vec3 p=position;
-   st=uv;P=p;
-   if(kind==3.)p.z+=.095*sin(uv.x*124.-t*2.2);
-   gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
- }`
-const fragment=`
- uniform float kind,t,strength;
- uniform vec3 eye;
- uniform sampler2D atlas,noiseTex;
- uniform vec3 tint;
- varying vec2 st;
- varying vec3 P;
- void main(){
-   // Reproject against a continuous reference depth near occlusion edges.
-   // This prevents the same tower or rooftop appearing on the far horizon
-   // after the camera has travelled beyond the original vantage point.
-   vec2 slope=(P.xy-eye.xy)/max(.05,eye.z-P.z);
-   vec2 base=vec2(971.,550.);
-   vec2 f=vec2(1300.,-1300.);
-   vec2 origin=eye.xy-vec2(0.,1.6)+slope*(eye.z-16.);
-   vec2 ref=base+f*(slope+origin/54.);
-   float nearPier=smoothstep(405.,640.,ref.y)*smoothstep(260.,780.,abs(ref.x-971.));
-   float headland=1.-smoothstep(90.,285.,abs(ref.x-675.));
-   float reference=57.-nearPier*6.-headland*4.;
-   vec2 uv=(base+f*(slope+origin/reference))/vec2(1942.,809.);
-   float edge=min(uv.x,1.-uv.x);
-   if(edge<0.||uv.y<-.23||uv.y>.805)discard;
-   float m=kind;
-   vec2 px=uv*vec2(1942.,809.);
-   float sky=max(0.,-uv.y);
-   uv.y=max(0.,uv.y);
-   if(sky>0.)uv.y=sky*.54;
-   if(px.x>680.&&px.x<818.&&px.y>40.&&px.y<82.)uv.y+=.0032*sin(uv.x*170.-t*2.57)*smoothstep(680.,785.,px.x);
-   vec3 c=texture2D(atlas,uv).rgb;
-   if(m==0.){
-     c=mix(c,vec3(.012,.348,.722),smoothstep(.0,.09,sky));
-   }else if(m==6.){
-     float mask=smoothstep(.55,.92,c.b)*smoothstep(.43,.89,c.g);
-     float r=texture2D(noiseTex,vec2(px.x*.008,px.y*.0016-t*.54)).g;
-     float f=texture2D(noiseTex,vec2(px.x*.016,px.y*.003-t*.9)).g;
-     c+=mask*((r+f)*.39-.368);
-   }else if(m==2.){
-     c+=vec3(1.,.69,.12)*(.18+.15*sin(t*2.))*exp(-length(px-vec2(672.,137.))*.068);
-   }else{
-     float d=texture2D(noiseTex,P.xy*.27).g;
-     c*=1.+(d-.49)*.09;
-   }
-
-   float haze=1.-strength;
-   vec3 air=mix(vec3(.15,.64,1.),vec3(.63,.91,1.),smoothstep(.18,.71,uv.y));
-   c=mix(c,air,haze*.72);
-   float passage=smoothstep(.4,17.,abs(eye.z-16.));
-   float margin=mix(.001,.27,passage);
-   float fade=smoothstep(0.,margin,edge)*smoothstep(-.205,-.01,-sky);
-   float cloud=(1.-smoothstep(.24,.52,uv.y))*smoothstep(.04,.31,c.b-c.r);
-   fade*=1.-passage*cloud*.51;
-   gl_FragColor=vec4(c*tint,fade*strength);
-
- }`
