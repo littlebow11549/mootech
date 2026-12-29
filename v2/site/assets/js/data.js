@@ -197,31 +197,8 @@
     { id: 'd', methodCount: 1 },
   ];
 
-  // ---- AppBanner (frontend/app/config/mock/home.ts + useLocale.ts bannerCopy.zh) ----
-  // Order matches the source `banners` array (id 2, 4, 1, 3) — index 0 is what
-  // the SSR snapshot shows by default (data-campaign="2").
-  var BANNERS = [
-    {
-      id: 2, badge: '首存禮遇', title: '儲值狂熱', highlight: '100%',
-      sub: '迎新加碼 · 快速出款 · 限時開放', cta: '立即儲值',
-      img: pexels(32100316), focalPoint: '76% 28%',
-    },
-    {
-      id: 4, badge: '2026 世界足球', title: '榮耀之路', highlight: '2026',
-      sub: '即時賠率 · 賽事中心 · 每球必爭', cta: '查看賽事',
-      img: pexels(30651230), focalPoint: '60% 52%',
-    },
-    {
-      id: 1, badge: '電競週', title: '戰力升級', highlight: '30%',
-      sub: '每週遊戲返水 · 限時開放', cta: '進入競技場',
-      img: pexels(7862503), focalPoint: '68% 50%',
-    },
-    {
-      id: 3, badge: '智慧錢包', title: 'USDT', highlight: '+8%',
-      sub: '快速入金 · 安全結算 · 24/7 存取', cta: '立即儲值',
-      img: pexels(36755611), focalPoint: '70% 48%',
-    },
-  ];
+  // ---- AppBanner：四張首頁橫幅，圖文與連結取自 shared/games/catalog.js -------
+  var BANNERS = window.CMS_BANNERS || [];
 
   // ---- MiniGamesGrid (homepage rail tabs) — frontend/app/stores/content.ts catalogSeed --
   // mini/slot share the same 6-file local image pool cycling by index;
@@ -247,6 +224,26 @@
     slot: ['Gates of Olympus', 'Sweet Bonanza', 'Book of Dead', 'Starburst', 'Wolf Gold', 'Mega Moolah', 'Gonzo Quest', 'Dead or Alive', 'Sugar Rush', 'Big Bass', 'Money Train', 'Wild West Gold', 'Gates of Valhalla', 'Big Bass Bonanza', 'Sugar Rush 1000', 'Fruit Party', 'The Dog House', 'Madame Destiny', 'Wild Wild Riches', 'Floating Dragon', 'Buffalo King', 'Great Rhino', 'John Hunter', 'Aztec Gems', 'Fire Strike', 'Chilli Heat', 'Mustang Gold', 'Wolf Legend', 'Book of Ra', 'Legacy of Dead', 'Rise of Olympus', 'Moon Princess', 'Reactoonz', 'Fire Joker', 'Golden Ticket', 'Honey Rush', 'Gemix', 'Jammin Jars', 'Razor Shark', 'Wild Flower', 'Money Cart', 'Stormforged', 'Book of Shadows', 'San Quentin', 'Mental', 'Tombstone', 'Fire in the Hole', 'Punk Rocker', 'Warrior Graveyard', 'Das xBoot'],
     live: ['Lightning Roulette', 'Crazy Time', 'Mega Wheel', 'Baccarat', 'Dragon Tiger', 'Monopoly Live', 'Blackjack VIP', 'Sic Bo', 'Dream Catcher', 'Speed Roulette', 'Football Studio', 'Andar Bahar', 'Crazy Coin Flip', 'XXXtreme Lightning', 'Gold Bar Roulette', 'Red Door Roulette', 'Funky Time', 'Video Poker Live', 'Bac Bo', 'Super Sic Bo', 'Cash or Crash', 'Gonzo Treasure Hunt', 'Deal or No Deal', 'Monopoly Big Baller', 'Sweet Bonanza CandyLand', 'Adventures Beyond', 'Immersive Roulette', 'Auto Roulette', 'Speed Baccarat', 'No Commission Bac', 'Dragon Roulette', 'Emperor Baccarat', 'Golden Wealth', 'Lightning Baccarat', 'Lightning Dice', 'Lightning Storm', 'Peek Baccarat', 'Prosperity Tree', 'Fortune Baccarat', 'Super Andar Bahar', 'Teen Patti Live', "Casino Hold'em", 'Three Card Poker', 'Ultimate Texas', 'Caribbean Stud', 'Side Bet City', 'Football Studio Dice', 'Fan Tan Live', 'Extreme Texas', 'Power Blackjack'],
   };
+  /* 真實遊戲（shared/games/catalog.js，各版共用）：mini／slot／live／fish 對應各分類頁，
+     hot-games／casino 用穿插清單。載不到共用檔時退回上面的佔位名稱與圖庫。 */
+  var REAL = window.CMS_GAMES || null;
+  function realGames(kind) {
+    if (!REAL) return [];
+    if (kind === 'mini' || kind === 'mini-games') return REAL.mini;
+    if (kind === 'hot-games' || kind === 'casino') return REAL.mix;
+    return REAL[kind] || [];
+  }
+  function realStudio(g) { return g.studio === 'Evolution' ? 'Evolution Gaming' : g.studio; }
+  function realById(id) {
+    return (REAL ? REAL.all : []).filter(function (g) { return g.id === id; })[0] || null;
+  }
+  /* 有真實遊戲的廠商排在前面，其餘維持原清單順序 */
+  function vendorsFor(kind) {
+    var base = kind === 'live' ? LIVE_VENDORS : SLOT_VENDORS;
+    var first = [];
+    realGames(kind).forEach(function (g) { var s = realStudio(g); if (first.indexOf(s) === -1) first.push(s); });
+    return first.concat(base.filter(function (v) { return first.indexOf(v) === -1; }));
+  }
   var MINI_ROUTES = { mini: 'mini-games.html', slot: 'slot.html', live: 'live.html' };
 
   // ---- VendorBrowser (frontend/app/components/VendorBrowser.vue) -------------
@@ -2104,6 +2101,10 @@
     SLOT_VENDORS: SLOT_VENDORS,
     LIVE_VENDORS: LIVE_VENDORS,
     LIVE_GAME_NAMES: LIVE_GAME_NAMES,
+    realGames: realGames,
+    realStudio: realStudio,
+    realById: realById,
+    vendorsFor: vendorsFor,
     VENDOR_MEDIA: VENDOR_MEDIA,
     SPORT_MATCHES: SPORT_MATCHES,
     DEMO_BANKS: DEMO_BANKS,

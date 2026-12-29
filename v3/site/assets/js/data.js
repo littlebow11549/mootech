@@ -29,16 +29,6 @@ const assetPath = (path) => path;
 
 function makeGames(category, count, hueBase, imagePrefix = 'game') {
   const titles = {
-    slots: ['Neon Vault', 'Cosmic Drift', 'Sugar Rush 9000', 'Golden Hex', 'Wild Riders',
-            'Volt Strike', 'Hyper Reels', 'Crown of Aether', 'Pixel Pirates', 'Mega Moon',
-            'Inferno Coins', 'Polar Quest', 'Atlantic Loot', 'Skyline Spin', 'Zen Garden',
-            'Phantom Cash', 'Diamond Forge', 'Bull Rush', 'Tiki Tides', 'Ronin Reels'],
-    live: ['Lightning Roulette', 'Crazy Time Live', 'Blackjack VIP A', 'Mega Wheel', 'Baccarat Squeeze',
-           'Speed Roulette', 'Dragon Tiger', 'Monopoly Live', 'Sic Bo', 'Hold\'em Royale',
-           'Auto Roulette', 'XXXtreme Lightning'],
-    originals: ['Crash 100', 'Mines', 'Plinko', 'Dice', 'Limbo',
-                'Hilo', 'Keno', 'Wheel', 'Tower', 'Diamonds',
-                'Roulette X', 'Coin Flip'],
     table: ['European Roulette', 'Single Deck Blackjack', 'Pai Gow', 'Texas Hold\'em',
             'Caribbean Stud', 'Three Card Poker', 'Casino War', 'Punto Banco',
             'Red Dog', 'High Card Flush', 'Let It Ride', 'Pontoon']
@@ -64,56 +54,43 @@ function makeGames(category, count, hueBase, imagePrefix = 'game') {
   return arr;
 }
 
-const GAMES = {
-  slots:     makeGames('slots',     30, 280),
-  live:      makeGames('live',      30,  10, 'live'),
-  originals: makeGames('originals', 30, 200),
-  table:     makeGames('table',     30, 130),
-};
+// Titles, studios and covers come from shared/games/catalog.js. RTP is filled only where the studio publishes one.
+const fromCatalog = (key, category) => window.CMS_GAMES[key].map((g, i) => ({
+  id: g.id,
+  title: g.name,
+  category,
+  provider: g.studio,
+  tag: i % 3 === 0 ? GAME_TAGS[i % GAME_TAGS.length] : null,
+  players: 80 + ((i * 137) % 4200),
+  rtp: g.rtp,
+  maxWin: '',
+  image: g.img,
+}));
 
-const HERO_SLIDES = [
-  { eyebrow: 'WEEKLY DROP',  title: '$250,000 Vault\nUnlock Saturday',  sub: 'Spin any qualifying slot to enter. The bigger you bet, the bigger your slice.', hue: 290, badge: 'LIVE NOW', image: assetPath('assets/mock/hero-1.webp'), position: 'center', mobilePosition: '68% center' },
-  { eyebrow: 'NEW ORIGINAL', title: 'Crash 100 is\nlive in beta',       sub: 'Our flagship original — provably fair multipliers up to 1,000,000×.',           hue: 200, badge: 'BETA', image: assetPath('assets/mock/hero-2.webp'), position: 'center', mobilePosition: '70% center' },
-  { eyebrow: 'TOURNAMENT',   title: 'Race for $50K\nin 72 hours',        sub: 'Top 100 players split the prize pool. Climb the leaderboard live.',              hue: 340, badge: 'ENDS 2D 14H', image: assetPath('assets/mock/hero-3.webp'), position: 'center', mobilePosition: '72% center' },
-  {
-    eyebrow: 'PRIVATE ACCESS',
-    title: 'Private tables.\nPriority rewards.',
-    sub: 'A premium gaming experience backed by fast settlement and transparent account controls.',
-    hue: 42,
-    badge: 'INVITATION',
-    image: assetPath('assets/mock/hero-4-v2.jpg'),
-    position: 'center',
-    size: 'cover',
-    mobilePosition: '82% center',
-    mobileSize: 'cover',
-    overlay: 'linear-gradient(90deg, rgba(5, 6, 7, .92) 0%, rgba(8, 8, 8, .72) 24%, rgba(13, 11, 9, .38) 44%, rgba(24, 17, 11, .12) 62%, rgba(5, 7, 10, 0) 82%)',
-  },
-  {
-    eyebrow: 'GLOBAL FOOTBALL',
-    title: 'The world plays.\nYou set the odds.',
-    sub: 'Follow marquee matches, live markets, and championship moments from one secure account.',
-    hue: 48,
-    badge: 'MATCHDAY',
-    image: assetPath('assets/mock/hero-5-v2.jpg'),
-    position: 'right center',
-    size: 'cover',
-    mobilePosition: 'right center',
-    mobileSize: 'cover',
-    overlay: 'linear-gradient(90deg, rgba(4, 7, 9, .94) 0%, rgba(6, 10, 13, .74) 24%, rgba(8, 14, 17, .40) 44%, rgba(17, 19, 18, .12) 62%, rgba(5, 7, 10, 0) 82%)',
-  }
-];
+const GAMES = {
+  slots:     fromCatalog('slot', 'slots'),
+  live:      fromCatalog('live', 'live'),
+  originals: fromCatalog('mini', 'originals'),
+  fish:      fromCatalog('fish', 'slots'),
+  table:     makeGames('table', 30, 130),
+};
+const gameNamed = (name) => Object.values(GAMES).flat().find((g) => g.title === name);
+
+const HERO_SLIDES = window.CMS_BANNERS.map((b) => ({
+  title: b.title.zh, sub: b.sub ? b.sub.zh : '', image: b.img, position: '80% 6%', mobilePosition: '88% 6%'
+}));
 
 const SPOTLIGHT_GAMES = [
-  { tag: '獨家', title: 'Sugar Rush 9000', sub: 'Evolution', cta: '馬上遊戲', image: assetPath('assets/mock/game-01.webp') },
-  { tag: '熱門', title: 'Crash 100', sub: '公平驗證 · 最高 1,000,000×', cta: '查看更多', image: assetPath('assets/mock/game-02.webp') },
-  { tag: '新遊戲', title: 'Volt Strike', sub: 'Microgaming', cta: '馬上遊戲', image: assetPath('assets/mock/game-03.webp') },
+  { tag: '獨家', title: 'Sugar Crush 1000', sub: 'Yellow Bat', cta: '馬上遊戲', image: gameNamed('Sugar Crush 1000').image },
+  { tag: '熱門', title: 'Crash X', sub: 'Turbo Games', cta: '查看更多', image: gameNamed('Crash X').image },
+  { tag: '新遊戲', title: 'Le Zeus', sub: 'Hacksaw Gaming', cta: '馬上遊戲', image: gameNamed('Le Zeus').image },
   { tag: '限時活動', title: '每日競賽 · 瓜分 $100,000', sub: '天天投注天天贏', cta: '立即競賽', image: assetPath('assets/mock/game-04.webp') },
-  { tag: '獨家', title: 'Golden Hex', sub: 'Pragmatic Play', cta: '馬上遊戲', image: assetPath('assets/mock/game-05.webp') },
-  { tag: 'VIP', title: 'Crown of Aether', sub: 'NetEnt', cta: '馬上遊戲', image: assetPath('assets/mock/game-06.webp') },
-  { tag: '熱門', title: 'Lightning Roulette', sub: 'Evolution', cta: '查看更多', image: assetPath('assets/mock/game-07.webp') },
-  { tag: '新遊戲', title: 'Plinko', sub: '原創遊戲', cta: '馬上遊戲', image: assetPath('assets/mock/game-08.webp') },
+  { tag: '獨家', title: 'Golden Ace', sub: 'Yellow Bat', cta: '馬上遊戲', image: gameNamed('Golden Ace').image },
+  { tag: 'VIP', title: 'The Beat of Olympus 1000', sub: 'Askmeslot', cta: '馬上遊戲', image: gameNamed('The Beat of Olympus 1000').image },
+  { tag: '熱門', title: 'Lightning Roulette', sub: 'Evolution', cta: '查看更多', image: gameNamed('Lightning Roulette').image },
+  { tag: '新遊戲', title: 'Plinko 3000', sub: 'Turbo Games', cta: '馬上遊戲', image: gameNamed('Plinko 3000').image },
   { tag: '限時活動', title: '新會員迎新加碼', sub: '首存 100% 上不封頂', cta: '立即領取', image: assetPath('assets/mock/game-09.webp') },
-  { tag: '獨家', title: 'Cosmic Drift', sub: 'Bti', cta: '馬上遊戲', image: assetPath('assets/mock/game-10.webp') },
+  { tag: '獨家', title: 'Fortune Rabbit', sub: 'PG Soft', cta: '馬上遊戲', image: gameNamed('Fortune Rabbit').image },
 ];
 
 const PROMOS = [
@@ -174,9 +151,9 @@ const WINNERS = Array.from({ length: 18 }, (_, i) => ({
   id: i,
   user: ['CryptoKing','Nova','Blackbird','Mira','V0idR4t','Hydra','Lupin','Aki','Echo','Kade',
          'Sable','Ronin','Qüip','Ferro','Zen0','Dax','Hush','Vex'][i],
-  game: ['Sugar Rush 9000','Crash 100','Mega Moon','Lightning Roulette','Wild Riders','Mines',
-         'Golden Hex','Plinko','Crazy Time Live','Volt Strike','Inferno Coins','Crown of Aether',
-         'Sugar Rush 9000','Crash 100','Pixel Pirates','Phantom Cash','Diamond Forge','Hyper Reels'][i],
+  game: ['Sugar Crush 1000','Crash X','Mega Bandit','Lightning Roulette','Wild Bandito','Mines',
+         'Golden Ace','Plinko','Crazy Time','Le Zeus','Fortune Tiger','The Beat of Olympus 1000',
+         'Sugar Crush 1000','Crash X','Pirate Legends','Cash Mania','Dragon Hatch','Chaos Crew'][i],
   bet:    (10 + (i * 7)  % 200).toFixed(2),
   mult:   (2  + (i * 13) % 480).toFixed(2),
   payout: ((10 + (i * 7) % 200) * (2 + (i * 13) % 480)).toFixed(2),
@@ -194,11 +171,7 @@ const TOURNAMENTS = [
 // artwork as the "GLOBAL FOOTBALL" hero slide.
 const TOURNAMENT_HERO_IMAGE = assetPath('assets/mock/hero-5-v2.jpg');
 
-const RECENTLY_PLAYED = [
-  GAMES.slots[2], GAMES.originals[0], GAMES.slots[5],
-  GAMES.live[0],  GAMES.slots[1],     GAMES.originals[2],
-  GAMES.slots[7], GAMES.table[0]
-];
+const RECENTLY_PLAYED = window.CMS_GAMES.hot.slice(0, 8).map(gameNamed);
 
 window.CMS_DATA = { PROVIDERS, GAMES, HERO_SLIDES, SPOTLIGHT_GAMES, PROMOS, PROMO_POPUP, WINNERS, TOURNAMENTS, TOURNAMENT_HERO_IMAGE, RECENTLY_PLAYED };
 })();

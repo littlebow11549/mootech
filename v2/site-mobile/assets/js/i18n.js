@@ -14,6 +14,17 @@
   var DEFAULT_LOCALE = 'en';
 
   var STRINGS = {
+    'banner.0.title': { zh: '全站累積獎池', en: 'Site-wide jackpot', ko: '전체 누적 잭팟', th: 'แจ็กพอตสะสมทั้งเว็บ' },
+    'banner.0.cta': { zh: '立即遊戲', en: 'Play now', ko: '지금 플레이', th: 'เล่นเลย' },
+    'banner.1.title': { zh: '聖誕星願：每天 3 次免費許願', en: 'Christmas Star: 3 free wishes every day', ko: '크리스마스 스타: 매일 무료 소원 3회', th: 'คริสต์มาส\u00A0ส\u2060ตาร์: อธิษฐานฟรีวันละ 3 ครั้ง' },
+    'banner.1.sub': { zh: '集滿星光開出 EPIC 以上的隱藏獎品。', en: 'Collect starlight to unlock hidden prizes of EPIC and above.', ko: '별빛을 모아 EPIC 이상의 숨은 상품을 여세요.', th: 'สะสมแสงดาวเพื่อเปิดรางวัลลับระดับ EPIC ขึ้นไป' },
+    'banner.1.cta': { zh: '參加活動', en: 'Join event', ko: '이벤트 참여', th: 'เข้าร่วมกิจกรรม' },
+    'banner.2.title': { zh: '每週加碼優惠', en: 'Weekly bonus offers', ko: '주간 보너스 혜택', th: 'โบนัส\u200Bประจำสัปดาห์' },
+    'banner.2.sub': { zh: '儲值紅利、返水與免費旋轉', en: 'Deposit bonuses, cashback and free spins', ko: '충전 보너스, 캐시백, 무료 스핀', th: 'โบนัสเติมเงิน เงินคืน และฟรีสปิน' },
+    'banner.2.cta': { zh: '查看獎勵', en: 'View Bonuses', ko: '보너스 보기', th: 'ดูโบนัส' },
+    'banner.3.title': { zh: '點數商城：加購抽獎', en: 'Points Mall: extra draws', ko: '포인트 몰: 추가 뽑기', th: 'ร้านแต้ม: ซื้อสิทธิ์สุ่มเพิ่ม' },
+    'banner.3.sub': { zh: '用點數換抽獎次數，加購越多送越多', en: 'Trade points for draws. The more you buy, the more you get.', ko: '포인트로 뽑기 횟수를 교환하세요. 많이 살수록 더 드려요.', th: 'แลกแต้มเป็นสิทธิ์จับรางวัล ซื้อมากยิ่งได้มาก' },
+    'banner.3.cta': { zh: '進入商城', en: 'Go to mall', ko: '몰 입장', th: 'เข้าร้านค้า' },
     'nav.home': { zh: '首頁', en: 'Home', ko: '홈', th: 'หน้าแรก' },
     'nav.sport': { zh: '體育', en: 'Sports', ko: '스포츠', th: 'กีฬา' },
     'nav.casino': { zh: '娛樂城', en: 'Casino', ko: '카지노', th: 'คาสิโน' },
@@ -309,14 +320,6 @@
 
     /* Hero 輪播 4 張 slide 的文案，內容直接對齊 v2/site/assets/js/data.js
        的 BANNERS + I18N banner.* 那組既有翻譯，不是自己另外編。 */
-    'banner.welcomeTitle': { zh: '儲值狂熱', en: 'Deposit Fever', ko: '충전 열풍', th: 'ฝากเงินสุดคุ้ม' },
-    'banner.welcomeSub': { zh: '迎新加碼 · 快速出款 · 限時開放', en: 'New Member Bonus · Fast Withdrawals · Limited Time', ko: '신규 회원 보너스 · 빠른 출금 · 한정 기간', th: 'โบนัสสมาชิกใหม่ · ถอนเงินไว · จำกัดเวลา' },
-    'banner.worldCupTitle': { zh: '榮耀之路', en: 'Road to Glory', ko: '영광의 길', th: 'เส้นทางสู่ชัยชนะ' },
-    'banner.worldCupSub': { zh: '即時賠率 · 賽事中心 · 每球必爭', en: 'Live Odds · Match Center · Every Goal Counts', ko: '실시간 배당률 · 경기 센터 · 매 골이 중요합니다', th: 'อัตราต่อรองสด · ศูนย์การแข่งขัน · ทุกประตูมีความหมาย' },
-    'banner.esportsTitle': { zh: '戰力升級', en: 'Power Up', ko: '전투력 업그레이드', th: 'อัปเกรดพลังการต่อสู้' },
-    'banner.esportsSub': { zh: '每週遊戲返水 · 限時開放', en: 'Weekly Game Cashback · Limited Time', ko: '주간 게임 캐시백 · 한정 기간', th: 'แคชแบ็กเกมรายสัปดาห์ · จำกัดเวลา' },
-    'banner.walletTitle': { zh: 'USDT 智慧錢包', en: 'USDT Smart Wallet', ko: 'USDT 스마트 지갑', th: 'กระเป๋าเงินอัจฉริยะ USDT' },
-    'banner.walletSub': { zh: '快速入金 · 安全結算 · 24/7 存取', en: 'Fast Deposits · Secure Settlement · 24/7 Access', ko: '빠른 입금 · 안전한 정산 · 24/7 이용 가능', th: 'ฝากเงินไว · ชำระเงินปลอดภัย · เข้าถึงได้ตลอด 24/7' },
     'hero.prev': { zh: '上一則', en: 'Previous', ko: '이전', th: 'ก่อนหน้า' },
     'hero.next': { zh: '下一則', en: 'Next', ko: '다음', th: 'ถัดไป' },
 

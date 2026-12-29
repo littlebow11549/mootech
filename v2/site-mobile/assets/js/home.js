@@ -1,7 +1,5 @@
-/* 首頁「熱門遊戲」橫向捲動列、hero 輪播與進站公告彈窗。遊戲名稱沿用 v2/site
-   既有頁面（如 hot-games.html）的慣例——都是「遊戲名稱」佔位字＋
-   pexels 圖庫圖，本站本來就是預覽用系統，不是真的遊戲資料庫，這裡
-   不無中生有造新名字，維持跟桌機版一致的內容基準。圖片直接讀 ../site/assets/js/data.js 的 WIN100_DATA，不重複維護一份。 */
+/* 首頁「熱門遊戲」橫向捲動列、hero 輪播與進站公告彈窗。遊戲名稱與封面讀
+   WIN100_DATA.realGames（來源 shared/games/catalog.js，與桌機版同一份）。 */
 (function () {
   'use strict';
   var D = window.WIN100_DATA || {};
@@ -14,12 +12,13 @@
   /* 熱門遊戲卡片跟下方遊戲分頁輪播（minigames.js）同一種樣式：方形圖＋下方名稱。
      寬 100px：390px 寬時一屏放 3 張再露出第 4 張約 22px，提示可以左右滑。 */
   function cardHTML(i) {
-    var m = media[i % media.length] || {};
+    var g = D.realGames ? D.realGames('hot-games')[i] : null;
+    var m = g ? { image: g.img } : media[i % media.length] || {};
     return '<a href="hot-games.html" class="w-25 flex-none">' +
-      '<div class="aspect-square overflow-hidden rounded-xl bg-surface-2 ring-1 ring-border">' +
+      '<div class="aspect-[3/4] overflow-hidden rounded-xl bg-surface-2 ring-1 ring-border">' +
         '<img src="' + esc(m.image || '') + '" alt="" class="h-full w-full object-cover" style="object-position:' + esc(m.focalPoint || '50% 50%') + '" loading="lazy">' +
       '</div>' +
-      '<p class="mt-1.5 truncate text-center text-[12px] font-semibold text-text">' + esc(t('game.placeholder')) + '</p>' +
+      '<p class="mt-1.5 truncate text-center text-[12px] font-semibold text-text">' + esc(g ? g.name : t('game.placeholder')) + '</p>' +
     '</a>';
   }
 
@@ -63,6 +62,19 @@
     if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current - 1); });
     if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current + 1); });
     dots.forEach(function (el, idx) { el.addEventListener('click', function () { goTo(idx); }); });
+    /* 左右滑動切換；滑動後要擋掉連結的點擊 */
+    var startX = null;
+    var swiped = false;
+    root.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; swiped = false; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      startX = null;
+      if (Math.abs(dx) < 40) return;
+      swiped = true;
+      goTo(current + (dx < 0 ? 1 : -1));
+    });
+    root.addEventListener('click', function (e) { if (swiped && e.target.closest('.hero-slide')) { e.preventDefault(); swiped = false; } });
   }
 
   /* 進站公告彈窗（比照 v1.5 components/PromotionModal.vue）：手機版永遠是

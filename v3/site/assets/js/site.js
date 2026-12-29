@@ -290,7 +290,7 @@
   var GAME_INDEX = null;
   function buildGameIndex() {
     var map = {};
-    ['slots', 'live', 'originals', 'table'].forEach(function (cat) {
+    ['slots', 'live', 'originals', 'fish', 'table'].forEach(function (cat) {
       (GAMES[cat] || []).forEach(function (g) {
         var base = (g.image || '').split('/').pop();
         map[g.title + '|' + g.provider + '|' + base] = g;
@@ -359,16 +359,16 @@
    *   (b) Promos 分類 tab 點擊時的動態重繪
    * ========================================================== */
   var CATEGORY_PARAMS = {
-    'Hot Games': { title: tr('t.nav.Hot Games', '熱門遊戲'), icon: 'fire', games: GAMES.slots.concat(GAMES.live, GAMES.originals), showFilterTabs: false, showProviderTabs: false, showFavorites: true, enableLoadMore: false, pageSize: 10 },
+    'Hot Games': { title: tr('t.nav.Hot Games', '熱門遊戲'), icon: 'fire', games: [GAMES.slots, GAMES.live, GAMES.originals, GAMES.fish].reduce(function (all, list) { return all.concat(list.slice(0, 12)); }, []), showFilterTabs: false, showProviderTabs: false, showFavorites: true, enableLoadMore: false, pageSize: 10 },
     'Mini Games': { title: tr('t.nav.Mini Games', '小遊戲'), icon: 'star', games: GAMES.originals, showFilterTabs: true, showProviderTabs: true, showFavorites: true, enableLoadMore: true, pageSize: 10 },
     'Slots': { title: tr('t.nav.Slots', '老虎機'), icon: 'fire', games: GAMES.slots, showFilterTabs: true, showProviderTabs: true, showFavorites: true, enableLoadMore: true, pageSize: 10 },
     'Live': { title: tr('t.nav.Live', '真人'), icon: 'bolt', games: GAMES.live, showFilterTabs: true, showProviderTabs: true, showFavorites: true, enableLoadMore: true, pageSize: 10 },
-    'Fish': { title: tr('t.nav.Fish', '捕魚'), icon: null, games: GAMES.slots, showFilterTabs: true, showProviderTabs: true, showFavorites: true, enableLoadMore: true, pageSize: 10 },
+    'Fish': { title: tr('t.nav.Fish', '捕魚'), icon: null, games: GAMES.fish, showFilterTabs: true, showProviderTabs: true, showFavorites: true, enableLoadMore: true, pageSize: 10 },
     /* 我的最愛（.cat-tabs 在 Lobby 右邊新增的入口，對照手機版
        favorites.html 的做法）：橫跨全部分類(不像其他分類只服務單一
        games 陣列)，favoritesOnly 讓 renderCategoryView 一律套用收藏
        篩選，不受 state.filter 影響，也不顯示 All/Favorites/廠商頁籤。 */
-    'Favorites': { title: STR.favorites, icon: 'heart', games: GAMES.slots.concat(GAMES.live, GAMES.originals, GAMES.table), showFilterTabs: false, showProviderTabs: false, showFavorites: true, favoritesOnly: true, enableLoadMore: true, pageSize: 20 }
+    'Favorites': { title: STR.favorites, icon: 'heart', games: GAMES.slots.concat(GAMES.live, GAMES.originals, GAMES.fish, GAMES.table), showFilterTabs: false, showProviderTabs: false, showFavorites: true, favoritesOnly: true, enableLoadMore: true, pageSize: 20 }
   };
 
   function renderCategoryView(section) {
@@ -395,7 +395,7 @@
           CV_HEART + STR.favorites + (favCount > 0 ? '<span class="cv-tab-count">' + favCount + '</span>' : '') + '</button>';
       }
       if (params.showProviderTabs) {
-        PROVIDERS.forEach(function (p) {
+        params.games.map(function (g) { return g.provider; }).filter(function (p, i, a) { return a.indexOf(p) === i; }).forEach(function (p) {
           tabBtns += '<button type="button" class="cv-tab' + (state.filter === p ? ' active' : '') + '" data-filter="' + escapeAttr(p) + '">' + escapeHtml(p) + '</button>';
         });
       }
@@ -441,7 +441,7 @@
     var empty = section.querySelector('.cv-empty');
     var countEl = section.querySelector('.count');
     function render() {
-      var all = GAMES.slots.concat(GAMES.live, GAMES.originals, GAMES.table);
+      var all = GAMES.slots.concat(GAMES.live, GAMES.originals, GAMES.fish, GAMES.table);
       var list = all.filter(function (g) { return favs.has(g.id); });
       if (countEl) countEl.textContent = list.length;
       if (!list.length) {
@@ -699,8 +699,8 @@
         '<div class="game-modal-art">[ ' + escapeHtml(String(game.title).toUpperCase()) + ' ' + escapeHtml(tr('t.modal.game.previewSuffix', 'GAMEPLAY PREVIEW')) + ' ]</div>' +
         '<div style="color:var(--text-mid);font-size:13.5px;line-height:1.6">' + desc + '</div>' +
         '<div class="game-modal-stats">' +
-          '<div class="game-modal-stat"><div class="game-modal-stat-label">' + escapeHtml(tr('t.modal.game.rtp', 'RTP')) + '</div><div class="game-modal-stat-val">' + escapeHtml(game.rtp) + '%</div></div>' +
-          '<div class="game-modal-stat"><div class="game-modal-stat-label">' + escapeHtml(tr('t.modal.game.maxWin', 'Max win')) + '</div><div class="game-modal-stat-val">' + escapeHtml(game.maxWin) + '</div></div>' +
+          (game.rtp ? '<div class="game-modal-stat"><div class="game-modal-stat-label">' + escapeHtml(tr('t.modal.game.rtp', 'RTP')) + '</div><div class="game-modal-stat-val">' + escapeHtml(game.rtp) + '%</div></div>' : '') +
+          (game.maxWin ? '<div class="game-modal-stat"><div class="game-modal-stat-label">' + escapeHtml(tr('t.modal.game.maxWin', 'Max win')) + '</div><div class="game-modal-stat-val">' + escapeHtml(game.maxWin) + '</div></div>' : '') +
           '<div class="game-modal-stat"><div class="game-modal-stat-label">' + escapeHtml(tr('t.modal.game.volatility', 'Volatility')) + '</div><div class="game-modal-stat-val">' + escapeHtml(tr('t.modal.game.volatilityHigh', 'High')) + '</div></div>' +
         '</div>' +
       '</div>';
@@ -889,10 +889,8 @@
     } catch (e) {}
     if (saved && findSkin(saved)) applySkin(saved, true);
     else currentSkinId = document.documentElement.getAttribute('data-skin') || 'blue';
-    /* useTweaks.js applies TWEAK_DEFAULTS.aspect (1.1) as --card-aspect on every
-       boot; without it the cards fall back to main.css's 0.74 and render ~75px
-       taller than intended. */
-    document.documentElement.style.setProperty('--card-aspect', '1.1');
+    /* 3:4, the shape of the game covers. */
+    document.documentElement.style.setProperty('--card-aspect', '0.75');
   }
 
   /* ============================================================
@@ -1014,6 +1012,7 @@
        leaves the slide's existing background alone instead of going blank. */
     var probe = new Image();
     probe.onload = function () {
+      bg.classList.toggle('cms-bn', (window.CMS_BANNERS || []).some(function (b) { return b.img === resolvedImage; }));
       bg.style.removeProperty('background-image');
       bg.style.setProperty('--hero-image', 'url(' + resolvedImage + ')');
       bg.style.setProperty('--hero-position', banner.position || 'center');
@@ -1060,6 +1059,8 @@
     if (!raw) return;
     var parsed = null;
     try { parsed = JSON.parse(raw); } catch (e) { return; }
+    /* A saved set made only of the retired placeholder pictures is an untouched copy of the old defaults. */
+    if (Array.isArray(parsed) && parsed.every(function (b) { return /assets\/mock\/hero-\d/.test(b && b.image); })) return;
     applyHeroBanners(parsed);
   }
   window.__cmsApplyHeroBanners = applyHeroBanners;

@@ -30,25 +30,10 @@
   /* 目前連續簽到天數（含今天）；簽到頁示意資料、右側欄與首頁卡片共用 */
   var CI_STREAK = 4;
   var USER = { name: 'meqomcao', balance: 1284500, points: '0.00', turnover: '16,517.41', card: '**** **** **** 1234' };
-  /* category: [number of the first cover, 'name~studio~rtp|…']; covers are numbered in list order and named after the game. */
-  var CATALOG = {
-    slot: [1757, "Mahjong Ways~pg~96.92|Dragon Gems Mega Wheel~yb|Fortune Tiger~pg~96.81|Wanted Dead or a Wild~hs|Mahjong Ways 2~pg~96.95|Mahjong Legend~am|Fortune Ox~pg~96.75|Bone Bone Fiesta~yb|Fortune Rabbit~pg~96.75|Le Bandit~hs|Fortune Dragon~pg~96.74|Subway Runner~am|Fortune Snake~pg~96.76|Matsing Fortuna~yb|Wild Bounty Showdown~pg~96.75|Chaos Crew~hs|Wild Bandito~pg~96.73|Aztec Empire 1000~am|Fortune Mouse~pg~96.96|Super Tiger~yb|Fortune Horse~pg~96.76|Hand of Anubis~hs|Ganesha Gold~pg~96.08|The Beat of Olympus 1000~am|Dragon Hatch~pg~96.83|Sugar Crush 1000~yb|Captain's Bounty~pg~96.15|Le Pharaoh~hs|Candy Burst~pg~96.95|Neko Reborn~am|Cash Mania~pg~96.75|Pirate Legends~yb|Shark Bounty~pg~96.75|RIP City~hs|Queen of Bounty~pg~96.74|The Monkey King~am|Phoenix Rises~pg~96.7|Light of Apollo~yb|Mermaid Riches~pg~96.71|Le Viking~hs|Medusa II~pg~94.96|Supermarket Spree~pg~96.71|Happy Dragon~yb|Pinata Wins~pg~96.76|Le Zeus~hs|The Great Icescape~pg~96.33|Golden Ace~yb|Royal Hunter~yb|Lucky Meow~yb|Mega Bandit~yb"],
-    live: [1807, "Crazy Time~ev|Lightning Roulette~ev|MONOPOLY Live~ev|XXXtreme Lightning Roulette~ev|Funky Time~ev|Super Sic Bo~ev|Dragon Tiger~ev|Lightning Blackjack~ev|Mega Ball~ev|Immersive Roulette~ev|Speed Roulette~ev|Golden Wealth Baccarat~ev|Dream Catcher~ev|Bac Bo~ev|Infinite Blackjack~ev|Crazy Coin Flip~ev|Arcade Roulette~ev|American Roulette~ev|Gold Vault Roulette~ev|Auto Roulette~ev|Double Ball Roulette~ev|Instant Roulette~ev|Game Night~ev|Big Cock Knockout~ev|Disco Balls~ev|MONOPOLY Roll 'em~ev|Ride Free Blackjack~ev|MONOPOLY Roulette~ev|Dragon Dragon~ev|Always 6 Blackjack~ev|Teen Patti 3 Card~ev|Insurance Baccarat~ev|Super Speed Baccarat~ev|Lightning Sic Bo~ev|Prosperity Tree Baccarat~ev|XXXtreme Lightning Baccarat~ev|Peek Baccarat~ev|Fan Tan~ev|Easy Blackjack~ev|Infinite Bet Stacker Blackjack~ev|Infinite Fun Fun 21 Blackjack~ev|Blackjack Party~ev|Football Studio Dice~ev|Extra Chilli Epic Spins~ev|MONOPOLY Big Baller~ev|Lightning Dice~ev|Live Craps~ev"],
-    fish: [1854, "Jackpot Fishing~ji|Royal Fishing~ji|Cai Shen Fishing Jackpot~jd|Mega Fishing~ji|Happy Fishing~ji|Cai Shen Fishing~jd|Ocean King Jackpot~ji|Bombing Fishing~ji|Dragon of Demons~jd|All-Star Fishing~ji|Jackpot Fishing 2~ji|Fishing Disco~jd|Dragon Fortune~ji|Boom Legend~ji|Shade Dragons Fishing~jd|Dinosaur Tycoon~ji|Dinosaur Tycoon II~ji|Fishing Yilufa~jd|Dragon Treasure~ji|Secret Treasure~ji|Fighter Fire~jd|Fortune King Jackpot~ji|Fortune Zombie~ji|Spirit Tide Legend~jd|Circus Jackpot~ji|Dragon Master~jd"],
-    mini: [1880, "Crash X~tg|Go Rush~ji|Mines~tg|Crash Bonus~ji|Vortex~tg|Plinko~ji|AeroMasters~tg|Tower~ji|Plinko 3000~tg|HiLo~ji|Thimbles 10000~tg|Limbo~ji|Coin Prime XXL~tg|Wheel~ji|Chicken Pirate Route~tg|Mines Gold~ji|Kitty Rush~tg|Color Game~ji|Vault Express~tg|Crash Goal~ji|Turbo Keno~tg|Chicken Dash 10000~ji|Chicken Zap!~tg|Keno~ji|Chicken Goal~tg|Frog Dash~ji|Vortex Power Kick~tg|Crash Cricket~ji|Tiki Coins~tg|Mines Grand~ji|Pinata Mines~tg|Plinko Football~ji|Teen Patti 20-20~tg|Crash Touchdown~ji|Chu Wow 1000~tg|Cash Stack~ji|Cloud Piggies~tg|Thai Hilo~ji|Lucky Mango Mama~tg|Crash Trader~ji|Jewel Clicker: Rockageddon~tg|Crash Fruit~ji|Coin Prime Lucky Stepper~tg|Mines Football~ji|Vortex 2 Xmas~tg"]
-  };
-  var STUDIOS = { pg: 'PG Soft', yb: 'Yellow Bat', am: 'Askmeslot', hs: 'Hacksaw Gaming', ev: 'Evolution', tg: 'Turbo Games', ji: 'JILI', jd: 'JDB' };
-  var GAMES = [], GAME_BY_NAME = {};
-  Object.keys(CATALOG).forEach(function (cat) {
-    CATALOG[cat][1].split('|').forEach(function (row, i) {
-      var f = row.split('~'), slug = f[0].toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      var g = { id: cat + '-' + slug, name: f[0], studio: STUDIOS[f[1]], rtp: f[2] || '', cat: cat, img: IMG + 'games/cms_v7_IMG' + (CATALOG[cat][0] + i) + '_' + slug + '.webp' };
-      GAMES.push(g);
-      GAME_BY_NAME[g.name] = g;
-    });
-  });
+  /* The list lives in shared/games/catalog.js, which every version loads. */
+  var GAMES = window.CMS_GAMES.all, GAME_BY_NAME = window.CMS_GAMES.byName;
   function gamesIn(cat) { return GAMES.filter(function (g) { return g.cat === cat; }); }
-  var HOME_HOT = ['Mahjong Ways', 'Dragon Gems Mega Wheel', 'Fortune Tiger', 'Crazy Time', 'Sugar Crush 1000', 'Mega Fishing', 'Le Bandit', 'Lightning Roulette', 'Fortune Rabbit', 'Chicken Pirate Route'];
+  var HOME_HOT = window.CMS_GAMES.hot;
 
   var EVENTS = [
     { href: 'meow-palm.html', ico: 'cat', key: 'nav.MeowPalm', img: '20261223_meow_palm/assets/images/share/meow_palm_IMG068_cover.webp', preview: true, badge: 'new' },

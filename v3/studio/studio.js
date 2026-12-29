@@ -273,6 +273,8 @@
   }
   function normalizeBanners(value) {
     var list = Array.isArray(value) ? value : [];
+    /* Only the retired placeholder pictures: an untouched copy of the old defaults. */
+    if (list.every(function (b) { return /assets\/mock\/hero-\d/.test(b && b.image); })) return defaultBanners();
     var out = list.filter(function (b) { return b && typeof b.image === 'string' && b.image; }).map(function (b, i) {
       return {
         id: (typeof b.id === 'string' && b.id) ? b.id : ('banner-' + (i + 1)),

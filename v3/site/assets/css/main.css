@@ -844,6 +844,8 @@ img { display: block; }
   white-space: pre-line;
   margin: 0 0 16px;
 }
+.cms-bn ~ .hero-content .hero-title { font-size: clamp(28px, 3.4vw, 50px); line-height: 1.12; text-wrap: balance; }
+.cms-bn ~ .hero-content .hero-sub { margin-bottom: 22px; }
 .hero-sub {
   color: var(--text-mid);
   font-size: 15px;

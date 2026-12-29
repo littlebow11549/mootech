@@ -1364,28 +1364,19 @@
     { title: 'Nimofish won the 1,000,000!' },
   ];
 
-  /* ---- 首頁 Banner(對照真實網站首頁截圖,單張主視覺,無輪播) ---- */
-  var BANNER_SLIDES_DESKTOP = ['banner.jpg'];
-  var BANNER_SLIDES_MOBILE = ['banner-mobile.png'];
+  /* ---- 真實遊戲與首頁橫幅(shared/games/catalog.js,各版共用) ---- */
+  var REAL = window.CMS_GAMES || { slot: [], live: [], fish: [], mini: [], mix: [] };
+  var BANNERS = window.CMS_BANNERS || [];
+  /* 圖片路徑:共用清單給的是完整網址,其餘是相對 assets/images/ 的檔名 */
+  function gameImg(path) { return /^\w+:/.test(path) ? path : 'assets/images/' + path; }
 
-  /* ---- Hot Game 卡片(對照真實網站首頁截圖,目前線上尚未上架真實遊戲,
-     全部顯示「COMING SOON」佔位圖 + 「Game Name」占位文案,逐字保留) ---- */
-  var HOT_GAMES = [
-    { id: 1, name: 'Game Name', subtitle: 'Win a shore of #100,000! $40,000 to the winner', image: null },
-    { id: 2, name: 'Game Name', subtitle: 'Win a shore of #100,000! $40,000 to the winner', image: null },
-    { id: 3, name: 'Game Name', subtitle: 'Win a shore of #100,000! $40,000 to the winner', image: null },
-    { id: 4, name: 'Game Name', subtitle: 'Win a shore of #100,000! $40,000 to the winner', image: null },
-    { id: 5, name: 'Game Name', subtitle: 'Win a shore of #100,000! $40,000 to the winner', image: null },
-    { id: 6, name: 'Game Name', subtitle: 'Win a shore of #100,000! $40,000 to the winner', image: null },
-  ];
+  /* ---- Hot Game 卡片 ---- */
+  var HOT_GAMES = REAL.mix.slice(0, 12).map(function (g) {
+    return { id: g.id, name: g.name, subtitle: g.studio, image: g.img };
+  });
 
-  /* ---- Slot Games(首頁橫向卡片,對照真實網站首頁截圖「Game Name / Creative Gaming」占位文案);
-     mainGame/img1~4 原始檔只有 80x80,放大顯示會糊,已移除;hotGame/img2 是他牌 IP 素材
-     (League of Legends 角色圖),不適合當 slot key-art,一併排除,只留清晰且合適的兩張循環 ---- */
-  var SLOT_STRIP_IMAGES = [];
-  for (var slotImgI = 0; slotImgI < 30; slotImgI++) {
-    SLOT_STRIP_IMAGES.push(slotImgI % 2 === 0 ? 'index/hotGame/img1.png' : 'index/hotGame/img3.png');
-  }
+  /* ---- Slot Games(首頁橫向卡片) ---- */
+  var SLOT_STRIP_GAMES = REAL.slot.slice(0, 30);
 
   /* ---- 遊戲卡片/廠商卡片共用占位縮圖(通用 slot key-art,非特定廠商素材);理由同上,只留清晰素材 ---- */
   var GAME_THUMB_POOL = [
@@ -1511,8 +1502,8 @@
 
   /* ---- 各紀錄頁假資料 ---- */
   var BETTING_RECORDS = [
-    { id: 1, order_no: 'BT20260812001', game: 'Gates of Olympus', time: '2026-08-12 15:48:00', bet_amount: 50000, valid_bet: 50000, win_amount: 92500, result: 'WIN', pl: 42500 },
-    { id: 2, order_no: 'BT20260812002', game: 'Sweet Bonanza', time: '2026-08-12 14:30:00', bet_amount: 20000, valid_bet: 20000, win_amount: 0, result: 'LOSE', pl: -20000 },
+    { id: 1, order_no: 'BT20260812001', game: 'Fortune Tiger', time: '2026-08-12 15:48:00', bet_amount: 50000, valid_bet: 50000, win_amount: 92500, result: 'WIN', pl: 42500 },
+    { id: 2, order_no: 'BT20260812002', game: 'Sugar Crush 1000', time: '2026-08-12 14:30:00', bet_amount: 20000, valid_bet: 20000, win_amount: 0, result: 'LOSE', pl: -20000 },
     { id: 3, order_no: 'BT20260811007', game: 'Crazy Time', time: '2026-08-11 18:20:00', bet_amount: 35000, valid_bet: 35000, win_amount: 78000, result: 'WIN', pl: 43000 },
     { id: 4, order_no: 'BT20260811003', game: 'Baccarat', time: '2026-08-11 12:15:00', bet_amount: 10000, valid_bet: 10000, win_amount: 8500, result: 'LOSE', pl: -1500 },
     /* 體育串關展開列示範資料（對照 Nuxt bettingRecord.vue 的 r.details，
@@ -1619,30 +1610,50 @@
     }
     return list;
   }
-  function buildFlatGames(type, perVendor) {
-    var vendors = GAME_VENDORS[type] || [];
-    var out = [];
-    vendors.forEach(function (v, idx) {
-      out = out.concat(buildGames(type, v.vendor, perVendor, idx * perVendor));
+  /* ---- 真實遊戲轉成 GameList 欄位;有真實遊戲的廠商排在廠商頁籤最前面 ---- */
+  var REAL_LOGO_DIR = '../../v4/site/assets/images/providers/';
+  var REAL_VENDOR_LOGOS = {
+    'PG Soft': 'cms_v7_IMG1934_pg-soft', 'Yellow Bat': 'cms_v7_IMG1941_yellow-bat', 'Hacksaw Gaming': 'cms_v7_IMG1930_hacksaw-gaming',
+    'Askmeslot': 'cms_v7_IMG1929_askmeslot', 'JILI': 'cms_v7_IMG1732_jili', 'Turbo Games': 'cms_v7_IMG1937_turbo-games',
+  };
+  function realList(list, prefix) {
+    return list.map(function (g) {
+      return {
+        game_id: prefix + g.id,
+        display_name: g.name,
+        provider: g.studio,
+        gateway: g.studio.toLowerCase().replace(/\s+/g, ''),
+        desktop_icon_url: g.img,
+        isFavorite: false,
+      };
     });
-    return out;
   }
   /* ---- 各分類的完整遊戲清單(GameList.vue「全部遊戲」/「我的最愛」頁籤共用) ---- */
   var FLAT_GAMES = {
-    slot: buildFlatGames('slot', 4),
-    mini_game: buildFlatGames('mini_game', 4),
-    fish: buildFlatGames('fish', 4),
-    hotgames: HOT_GAMES.map(function (g) {
-      return {
-        game_id: 'hotgames-' + g.id,
-        display_name: g.name,
-        provider: 'PP',
-        gateway: 'pp',
-        desktop_icon_url: g.image,
-        isFavorite: false,
-      };
-    }),
+    slot: realList(REAL.slot, ''),
+    mini_game: realList(REAL.mini, ''),
+    fish: realList(REAL.fish, ''),
+    live: realList(REAL.live, ''),
+    hotgames: realList(REAL.mix, 'hot-'),
   };
+  ['slot', 'mini_game', 'fish'].forEach(function (type) {
+    var known = {};
+    GAME_VENDORS[type].forEach(function (v) { known[v.vendor] = v; });
+    var first = [];
+    FLAT_GAMES[type].forEach(function (g) {
+      if (first.some(function (v) { return v.vendor === g.provider; })) return;
+      first.push(known[g.provider] || { vendor: g.provider, logoUrl: REAL_LOGO_DIR + REAL_VENDOR_LOGOS[g.provider] + '.webp' });
+    });
+    GAME_VENDORS[type] = first.concat(GAME_VENDORS[type].filter(function (v) { return first.indexOf(v) === -1; }));
+  });
+  /* 單一廠商的遊戲:沒有真實遊戲的廠商沿用佔位清單 */
+  function vendorGames(type, vendor) {
+    var real = (FLAT_GAMES[type] || []).filter(function (g) { return g.provider === vendor; });
+    if (real.length) return real;
+    var names = (GAME_VENDORS[type] || []).map(function (v) { return v.vendor; });
+    var idx = names.indexOf(vendor);
+    return idx === -1 ? [] : buildGames(type, vendor, 4, idx * 4);
+  }
 
   /* ---- 促銷活動假資料(promotionList.vue/promotionDetail.vue,圖片重複使用 index/promotion 靜態圖) ---- */
   var PROMOTIONS = [
@@ -2057,10 +2068,11 @@
     FOOTER_PARTNERS: FOOTER_PARTNERS,
     LANGUAGES: LANGUAGES,
     MARQUEE_ITEMS: MARQUEE_ITEMS,
-    BANNER_SLIDES_DESKTOP: BANNER_SLIDES_DESKTOP,
-    BANNER_SLIDES_MOBILE: BANNER_SLIDES_MOBILE,
+    BANNERS: BANNERS,
+    gameImg: gameImg,
+    vendorGames: vendorGames,
     HOT_GAMES: HOT_GAMES,
-    SLOT_STRIP_IMAGES: SLOT_STRIP_IMAGES,
+    SLOT_STRIP_GAMES: SLOT_STRIP_GAMES,
     GAME_THUMB_POOL: GAME_THUMB_POOL,
     PROMO_HOME_CARDS: PROMO_HOME_CARDS,
     GAME_TYPES: GAME_TYPES,

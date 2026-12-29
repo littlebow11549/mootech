@@ -15,7 +15,8 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function t(key) { return window.__v2mT ? window.__v2mT(key) : key; }
 
-  function cardHTML(kind, provider, i) {
+  function cardHTML(kind, provider, i, game) {
+    if (game) return window.__v2mGameCard(game, { 'slot': 'slot.html', live: 'live.html', fish: 'fish.html', mini: 'mini-games.html' }[game.cat] || 'hot-games.html');
     var mediaList = MEDIA[MEDIA_KEY_BY_KIND[kind]] || MEDIA.slot || [];
     var m = mediaList[i % mediaList.length] || {};
     var isLive = kind === 'live';
@@ -43,14 +44,14 @@
     var empty = document.getElementById('favorites-empty');
     var fav = window.__v2mFav;
     if (!grid || !fav) return;
-    var list = fav.favoriteIds().map(fav.parseFavId).filter(function (p) { return p.kind !== 'live' || p.i !== -1; });
+    var list = fav.favoriteIds().map(fav.parseFavId).filter(function (p) { return p.kind === 'game' ? !!p.game : p.kind !== 'live' || p.i !== -1; });
     if (!list.length) {
       grid.innerHTML = '';
       if (empty) empty.classList.remove('hidden');
       return;
     }
     if (empty) empty.classList.add('hidden');
-    grid.innerHTML = list.map(function (p) { return cardHTML(p.kind, p.provider, p.i); }).join('');
+    grid.innerHTML = list.map(function (p) { return cardHTML(p.kind, p.provider, p.i, p.game); }).join('');
   }
 
   document.addEventListener('DOMContentLoaded', render);

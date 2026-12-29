@@ -1,7 +1,7 @@
 /* 收藏功能，port 自 v2/site 桌機版 site.js 的 favoriteIds/toggleFavorite/
    favIdFor/favToggleHtml/initFavorites()（見該檔 89-157 行一帶）。localStorage
    key（win100-static-favorites）跟 id 組成規則（kind|provider|i，live 用
-   kind|<桌名>）都刻意跟桌機版共用同一套，同一使用者在桌機/手機收藏同一張
+   kind|<桌名>，真實遊戲用 game|<id>）都刻意跟桌機版共用同一套，同一使用者在桌機/手機收藏同一張
    卡，兩邊狀態互通。home.js/category.js/live.js 產生卡片時呼叫
    window.__v2mFav.favToggleHtml() 取得按鈕 markup，實際的點擊切換靠這裡
    掛在 document 的委派事件處理（卡片本身是動態塞入/會整批重繪，委派在
@@ -40,6 +40,7 @@
   }
   function parseFavId(id) {
     var sep = id.indexOf('|');
+    if (id.slice(0, sep) === 'game') return { kind: 'game', provider: '', i: 0, game: D.realById ? D.realById(id.slice(sep + 1)) : null };
     var kind = id.slice(0, sep);
     var rest = id.slice(sep + 1);
     if (kind === 'live') return { kind: kind, provider: '', i: (D.LIVE_GAME_NAMES || []).indexOf(rest) };
@@ -95,6 +96,38 @@
   }
 
   document.addEventListener('DOMContentLoaded', initFavoritesToggle);
+
+  /* 真實遊戲卡片：分類頁、真人頁與收藏頁共用 */
+  window.__v2mGameCard = function (g, href) {
+    var live = g.cat === 'live';
+    var studio = D.realStudio(g);
+    return '<a href="' + esc(href || '#') + '" class="rounded-2xl overflow-hidden bg-surface border border-border-soft" data-vendor="' + esc(studio) + '">' +
+      '<div class="relative aspect-[3/4] overflow-hidden bg-surface">' +
+        '<img src="' + esc(g.img) + '" alt="" class="h-full w-full object-cover" loading="lazy">' +
+        (live
+          ? '<span class="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-bold text-white">' +
+            '<span class="h-1.5 w-1.5 rounded-full" style="background:rgb(var(--c-danger))"></span>LIVE</span>'
+          : '') +
+        favToggleHtml('game|' + g.id, live ? 'right-2 top-2' : 'right-2 bottom-2') +
+      '</div>' +
+      '<div class="p-2.5">' +
+        '<p class="text-[12.5px] font-bold text-text truncate">' + esc(g.name) + '</p>' +
+        '<p class="text-[10.5px] text-text-3 truncate">' + esc(studio) + '</p>' +
+      '</div>' +
+    '</a>';
+  };
+  /* 用真實遊戲填滿網格並建立對應的廠商標籤；沒有資料時回傳 false，由各頁沿用佔位卡片 */
+  window.__v2mRealGrid = function (grid, kind, tags) {
+    var list = D.realGames ? D.realGames(kind) : [];
+    if (!list.length) return false;
+    grid.innerHTML = list.map(function (g) { return window.__v2mGameCard(g); }).join('');
+    if (tags) {
+      var vendors = [];
+      list.forEach(function (g) { var s = D.realStudio(g); if (vendors.indexOf(s) === -1) vendors.push(s); });
+      window.__v2mVendorTags(grid, vendors);
+    }
+    return true;
+  };
 
   window.__v2mFav = {
     favoriteIds: favoriteIds,

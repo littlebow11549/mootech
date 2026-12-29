@@ -14,6 +14,8 @@
   function src(path) { return /^(https?:)?\/\//.test(path || '') ? path : '../site/' + path; }
 
   function gamesFor(key) {
+    var real = D.realGames ? D.realGames(key) : [];
+    if (real.length) return real.map(function (g) { return { title: g.name, img: g.img, focalPoint: 'center' }; });
     var names = (D.MINI_NAMES || {})[key] || [];
     if (key === 'live') {
       var tables = D.LIVE_TABLES || [];
@@ -27,7 +29,7 @@
   }
   function cardHtml(g) {
     return '<div class="w-25 flex-none" data-game-card>' +
-      '<div class="aspect-square overflow-hidden rounded-xl bg-surface-2 ring-1 ring-border">' +
+      '<div class="aspect-[3/4] overflow-hidden rounded-xl bg-surface-2 ring-1 ring-border">' +
       '<img src="' + esc(g.img) + '" alt="' + esc(g.title) + '" class="h-full w-full object-cover" style="object-position:' + esc(g.focalPoint) + '" loading="lazy"></div>' +
       '<p class="mt-1.5 truncate text-center text-[12px] font-semibold text-text">' + esc(g.title) + '</p></div>';
   }

@@ -6,7 +6,7 @@
     <title>CMS_Frontend_v1.5</title>
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/main.css?v=15" />
-    <link rel="stylesheet" href="assets/css/tailwind.css" />
+    <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-1g" />
   </head>
   <body>
     <div class="min-h-screen pt-[var(--header-h-mobile)] pb-24 xl:pt-[var(--header-h-desktop)] xl:pb-0">
@@ -42,7 +42,8 @@
       <div data-mount="quick-sidebar"></div>
     </div>
 
-    <script src="assets/js/data.js?v=meow1"></script>
+    <script src="../../shared/games/catalog.js?v=20261229-1"></script>
+    <script src="assets/js/data.js?v=20261229-1g"></script>
     <script src="assets/js/site.js?v=meow1"></script>
     <script>
       window.WIN15_PAGE_INIT = function () {
@@ -76,8 +77,9 @@
         var searchInput = W.qs('[data-gl-search-input]');
         searchInput.placeholder = W.t('common.gameName');
 
+        var vendorPool = D.vendorGames(type, vendor);
         function pool() {
-          return (D.FLAT_GAMES[type] || []).filter(function (g) { return g.provider === vendor; });
+          return vendorPool;
         }
 
         function renderTabs() {
@@ -112,8 +114,8 @@
           var visible = games.slice(0, visibleCount);
           bodyEl.innerHTML = '<div class="grid grid-cols-[repeat(3,1fr)] gap-4 mt-7 md:grid-cols-[repeat(6,1fr)] 2xl:grid-cols-[repeat(7,1fr)]">' + visible.map(function (g, idx) {
             return (
-              '<div class="group cursor-pointer" data-gl-game="' + idx + '">' +
-              '<div class="relative rounded-2xl overflow-hidden shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] bg-[#0b1733]"><img src="assets/images/' + g.desktop_icon_url + '" alt="' + g.display_name + '" class="w-full aspect-square object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.15]"></div>' +
+              '<div class="group min-w-0 cursor-pointer" data-gl-game="' + idx + '">' +
+              '<div class="relative rounded-2xl overflow-hidden shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] bg-[#0b1733]"><img src="' + D.gameImg(g.desktop_icon_url) + '" alt="' + g.display_name + '" class="w-full aspect-[3/4] object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.15]"></div>' +
               '<div class="pt-2 px-1 pb-0"><p class="text-white font-bold text-[13px] whitespace-nowrap overflow-hidden text-ellipsis xl:text-[18px]">' + g.display_name + '</p>' +
               '<div class="flex items-center justify-between mt-0.5"><span class="text-white/60 text-[12px] whitespace-nowrap overflow-hidden text-ellipsis">' + g.provider + '</span>' +
               '<button type="button" class="shrink-0 w-4 h-4" data-gl-fav="' + idx + '"><img src="assets/images/icon/' + (g.isFavorite ? 'like-fill.svg' : 'like.svg') + '" alt="fav" class="w-full h-full"></button>' +

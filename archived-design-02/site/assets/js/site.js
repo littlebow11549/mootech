@@ -168,6 +168,30 @@
     if (gridEditModeOn) safe(initGrid12DragEdit); // layout 套用後可能重新排過 DOM,把手要重新確保存在
   };
 
+  /* 首頁 hero 輪播：固定 interval 換頁 + 手動箭頭/圓點,沒有 slide 就
+     直接跳過（分類頁 hero 只有單一版面，不需要輪播控制項）。 */
+  function initHeroCarousel() {
+    var root = document.querySelector('[data-hero-carousel]');
+    if (!root) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll('[data-hero-slide]'));
+    if (slides.length < 2) return;
+    var dots = Array.prototype.slice.call(root.querySelectorAll('[data-hero-dot]'));
+    var idx = 0;
+    var timer = null;
+    function show(i) {
+      idx = (i + slides.length) % slides.length;
+      slides.forEach(function (s, n) { s.classList.toggle('active', n === idx); });
+      dots.forEach(function (d, n) { d.classList.toggle('active', n === idx); });
+    }
+    function restart() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(function () { show(idx + 1); }, 6000);
+    }
+    on(root.querySelector('[data-hero-prev]'), 'click', function () { show(idx - 1); restart(); });
+    on(root.querySelector('[data-hero-next]'), 'click', function () { show(idx + 1); restart(); });
+    dots.forEach(function (d, n) { on(d, 'click', function () { show(n); restart(); }); });
+    restart();
+  }
   /* 首頁 hero 內嵌快速註冊卡：只收名字/姓氏/生日三欄（真正的帳密輸入
      仍在既有的登入註冊彈窗完成），必填由原生 required 屬性把關,送出後
      直接呼叫 openAuthModal('register') 接續同一套註冊流程,不另外做一套
@@ -1892,6 +1916,7 @@
     safe(initAuthGuard);
     safe(renderHeaderAuth);
     safe(initPersonalInfoNickname);
+    safe(initHeroCarousel);
     safe(initHeroSignup);
     safe(initPromoPopup);
     safe(initBottomPromoStack);

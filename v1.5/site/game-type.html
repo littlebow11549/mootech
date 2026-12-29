@@ -6,7 +6,7 @@
     <title>CMS_Frontend_v1.5</title>
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/main.css?v=15" />
-    <link rel="stylesheet" href="assets/css/tailwind.css" />
+    <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-1g" />
   </head>
   <body>
     <div class="min-h-screen pt-[var(--header-h-mobile)] pb-24 xl:pt-[var(--header-h-desktop)] xl:pb-0">
@@ -51,7 +51,8 @@
       <div data-mount="quick-sidebar"></div>
     </div>
 
-    <script src="assets/js/data.js?v=meow1"></script>
+    <script src="../../shared/games/catalog.js?v=20261229-1"></script>
+    <script src="assets/js/data.js?v=20261229-1g"></script>
     <script src="assets/js/site.js?v=meow1"></script>
     <script>
       window.WIN15_PAGE_INIT = function () {
@@ -159,7 +160,7 @@
             return (
               '<div class="relative h-40 rounded-3xl overflow-hidden bg-[#0b1733] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] cursor-pointer" data-gf-vendor="' + idx + '">' +
               '<img class="absolute inset-0 w-full h-full object-cover" src="' + bg + '" alt="">' +
-              '<img class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 !max-w-[55%] max-h-[55%] object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" src="assets/images/index/mainGame/live/' + encodeURIComponent(v.logo) + '" alt="' + v.vendor + '">' +
+              '<img class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 !max-w-[55%] max-h-[55%] object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" src="' + (v.logoUrl || 'assets/images/index/mainGame/live/' + encodeURIComponent(v.logo)) + '" alt="' + v.vendor + '">' +
               '</div>'
             );
           }).join('') + '</div>';
@@ -180,9 +181,9 @@
           bodyEl.innerHTML = '<div class="grid grid-cols-[repeat(3,1fr)] gap-4 mt-7 md:grid-cols-[repeat(6,1fr)] 2xl:grid-cols-[repeat(7,1fr)]">' + visible.map(function (g, idx) {
             var thumbCls = 'relative rounded-2xl overflow-hidden shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] bg-[#0b1733]';
             return (
-              '<div class="group cursor-pointer" data-gf-game="' + idx + '">' +
+              '<div class="group min-w-0 cursor-pointer" data-gf-game="' + idx + '">' +
               (g.desktop_icon_url
-                ? '<div class="' + thumbCls + '"><img src="assets/images/' + g.desktop_icon_url + '" alt="' + g.display_name + '" class="w-full aspect-square object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.15]"></div>'
+                ? '<div class="' + thumbCls + '"><img src="' + D.gameImg(g.desktop_icon_url) + '" alt="' + g.display_name + '" class="w-full aspect-[3/4] object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.15]"></div>'
                 : '<div class="' + thumbCls + '"><img src="assets/images/img-comingsoon-game.png" alt="coming soon" class="w-full aspect-square object-contain p-[16%] transition-transform duration-1000 ease-out group-hover:scale-[1.15]"></div>') +
               '<div class="pt-2 px-1 pb-0"><p class="text-white font-bold text-[13px] whitespace-nowrap overflow-hidden text-ellipsis xl:text-[18px]">' + g.display_name + '</p>' +
               '<div class="flex items-center justify-between mt-0.5"><span class="text-white/60 text-[12px] whitespace-nowrap overflow-hidden text-ellipsis">' + g.provider + '</span>' +

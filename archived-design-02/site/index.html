@@ -6,6 +6,7 @@
   <title>Archived_Design_02</title>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <link rel="stylesheet" href="../../shared/games/banners.css?v=20261229-1" />
 </head>
 <body>
   <header class="relative bg-header-bg site-header">
@@ -44,14 +45,43 @@
   <main class="content-light">
     <div class="max-w-none mx-0 pt-[18px] px-[max(20px,calc((100%-1320px)/2))] hero-wrap">
       <div class="relative rounded-lg overflow-hidden min-h-[320px] isolate hero hero-promo" id="hero">
-        <div class="absolute inset-0 bg-[image:linear-gradient(100deg,rgba(10,8,7,0.94)_0%,color-mix(in_oklch,var(--badge)_46%,rgba(10,8,7,0.85))_42%,color-mix(in_oklch,var(--badge)_10%,transparent)_78%),var(--hero-image)] bg-cover bg-[position:var(--hero-position,center)] z-[-1] hero-bg" style="--hero-image: url(../mock/hero-1.webp); --hero-position: center;"></div>
-        <div class="relative flex items-center justify-between gap-10 min-h-[320px] p-8 max-[900px]:flex-col max-[900px]:items-stretch max-[900px]:justify-start max-[900px]:p-6 max-[900px]:gap-5 max-[720px]:pr-16 hero-duo">
-          <div class="p-0 max-w-[560px] text-text-on-header max-[520px]:max-w-full hero-content">
-            <span class="inline-flex items-center gap-2 py-1 px-3 rounded-full border border-accent bg-black/30 text-accent-hi text-[11.5px] font-extrabold uppercase tracking-[0.08em] mb-3.5 max-[520px]:text-[10.5px] max-[520px]:py-0.75 max-[520px]:px-2.5 max-[520px]:mb-2.5 hero-eyebrow" data-i18n="hero.eyebrow">新會員專屬</span>
-            <h1 class="text-[32px] font-black leading-[1.12] m-0 mb-2.5 uppercase tracking-[-0.01em] [text-shadow:0_3px_14px_rgba(0,0,0,0.5)] max-[720px]:text-[27px] max-[520px]:text-[21px] hero-title" data-i18n-html="hero.titleHtml">首存 <em class="not-italic text-accent-hi block text-[88px] leading-none mb-1.5 max-[720px]:text-[56px] max-[520px]:text-[42px]">300%</em> 加碼<br />最高送 $3,000</h1>
-            <p class="text-[14.5px] text-[rgba(245,242,236,0.82)] m-0 normal-case max-[520px]:text-[12.5px] hero-sub" data-i18n="hero.sub">即日起完成首次儲值，即可領取加碼金，撲克與賭場遊戲皆適用。</p>
+        <div class="relative flex items-stretch min-h-[320px] max-[900px]:flex-col">
+          <div class="relative flex-1 min-w-0 overflow-hidden max-[900px]:flex-none max-[900px]:h-[220px] max-[520px]:h-[180px]" data-hero-carousel>
+        <div class="absolute inset-0 flex items-center opacity-0 pointer-events-none transition-opacity duration-500 [&.active]:opacity-100 [&.active]:pointer-events-auto hero-slide active" data-hero-slide>
+          <div class="cms-bn" style="background-image: url(../../v4/site/assets/images/tubi/cms_v7_IMG1453_jackpot-v2.webp);"></div>
+          <div class="relative px-10 max-[900px]:px-6 max-[520px]:px-5 text-text-on-header">
+            <h1 class="text-[30px] font-black leading-[1.12] m-0 mb-2.5 uppercase tracking-[-0.01em] [text-shadow:0_3px_14px_rgba(0,0,0,0.5)] text-balance [&_em]:whitespace-nowrap [&_em]:not-italic [&_em]:text-accent-hi [&_em]:block max-[720px]:text-[24px] max-[520px]:text-[18px]"><span data-i18n="bn0.title">全站累積獎池</span><em>₩ 3,284,917,402</em></h1>
+            <a href="hot-games.html" class="inline-block py-2.25 px-5 rounded-full bg-[image:var(--accent-grad)] text-accent-ink font-extrabold text-[13px] uppercase whitespace-nowrap shadow-accent hover:brightness-[1.06]" data-i18n="bn0.cta">立即遊戲</a>
           </div>
-          <form class="flex-none max-[900px]:flex-none [--bg:#ffffff] [--bg-panel:#ffffff] [--line:#ded6c4] [--line-hi:#e7c99a] [--text:#201d18] [--text-mid:#5b564c] [--text-dim:#8b8578] shrink-0 basis-80 bg-bg text-text rounded-lg p-5.5 shadow-card hero-signup" data-hero-signup>
+        </div>
+        <div class="absolute inset-0 flex items-center opacity-0 pointer-events-none transition-opacity duration-500 [&.active]:opacity-100 [&.active]:pointer-events-auto hero-slide" data-hero-slide>
+          <div class="cms-bn" style="background-image: url(../../v4/site/assets/images/tubi/cms_v7_IMG1714_christmas-wish-full.webp);"></div>
+          <div class="relative px-10 max-[900px]:px-6 max-[520px]:px-5 text-text-on-header">
+            <span class="inline-flex items-center gap-2 py-1 px-3 rounded-full border border-accent bg-black/30 text-accent-hi text-[11.5px] font-extrabold uppercase tracking-[0.08em] mb-3.5 max-[520px]:text-[10.5px] max-[520px]:py-0.75 max-[520px]:px-2.5 max-[520px]:mb-2.5 hero-eyebrow max-[520px]:hidden" data-i18n="bn1.eyebrow">限時活動</span>
+            <h1 class="text-[30px] font-black leading-[1.12] m-0 mb-2.5 uppercase tracking-[-0.01em] [text-shadow:0_3px_14px_rgba(0,0,0,0.5)] text-balance [&_em]:whitespace-nowrap max-[520px]:[&_em]:text-[17px] [&_em]:not-italic [&_em]:text-accent-hi [&_em]:block max-[720px]:text-[24px] max-[520px]:text-[18px]"><span data-i18n="bn1.title">聖誕星願：每天 3 次免費許願</span></h1>
+            <p class="text-[14.5px] text-[rgba(245,242,236,0.82)] m-0 normal-case max-[520px]:text-[12.5px] hero-sub mb-4 max-[520px]:hidden" data-i18n="bn1.sub">集滿星光開出 EPIC 以上的隱藏獎品。</p>
+            <a href="christmas-star.html" class="inline-block py-2.25 px-5 rounded-full bg-[image:var(--accent-grad)] text-accent-ink font-extrabold text-[13px] uppercase whitespace-nowrap shadow-accent hover:brightness-[1.06]" data-i18n="bn1.cta">參加活動</a>
+          </div>
+        </div>
+        <div class="absolute inset-0 flex items-center opacity-0 pointer-events-none transition-opacity duration-500 [&.active]:opacity-100 [&.active]:pointer-events-auto hero-slide" data-hero-slide>
+          <div class="cms-bn" style="background-image: url(../../v4/site/assets/images/tubi/cms_v7_IMG1715_desert-genie-gift-full.webp);"></div>
+          <div class="relative px-10 max-[900px]:px-6 max-[520px]:px-5 text-text-on-header">
+            <h1 class="text-[30px] font-black leading-[1.12] m-0 mb-2.5 uppercase tracking-[-0.01em] [text-shadow:0_3px_14px_rgba(0,0,0,0.5)] text-balance [&_em]:whitespace-nowrap max-[520px]:[&_em]:text-[17px] [&_em]:not-italic [&_em]:text-accent-hi [&_em]:block max-[720px]:text-[24px] max-[520px]:text-[18px]"><span data-i18n="bn2.title">每週加碼優惠</span></h1>
+            <p class="text-[14.5px] text-[rgba(245,242,236,0.82)] m-0 normal-case max-[520px]:text-[12.5px] hero-sub mb-4 max-[520px]:hidden" data-i18n="bn2.sub">儲值紅利、返水與免費旋轉</p>
+            <a href="promotion.html" class="inline-block py-2.25 px-5 rounded-full bg-[image:var(--accent-grad)] text-accent-ink font-extrabold text-[13px] uppercase whitespace-nowrap shadow-accent hover:brightness-[1.06]" data-i18n="bn2.cta">查看獎勵</a>
+          </div>
+        </div>
+        <div class="absolute inset-0 flex items-center opacity-0 pointer-events-none transition-opacity duration-500 [&.active]:opacity-100 [&.active]:pointer-events-auto hero-slide" data-hero-slide>
+          <div class="cms-bn" style="background-image: url(../../v4/site/assets/images/tubi/cms_v7_IMG1716_cosmic-card-pack-full.webp);"></div>
+          <div class="relative px-10 max-[900px]:px-6 max-[520px]:px-5 text-text-on-header">
+            <h1 class="text-[30px] font-black leading-[1.12] m-0 mb-2.5 uppercase tracking-[-0.01em] [text-shadow:0_3px_14px_rgba(0,0,0,0.5)] text-balance [&_em]:whitespace-nowrap max-[520px]:[&_em]:text-[17px] [&_em]:not-italic [&_em]:text-accent-hi [&_em]:block max-[720px]:text-[24px] max-[520px]:text-[18px]"><span data-i18n="bn3.title">點數商城：加購抽獎</span></h1>
+            <p class="text-[14.5px] text-[rgba(245,242,236,0.82)] m-0 normal-case max-[520px]:text-[12.5px] hero-sub mb-4 max-[520px]:hidden" data-i18n="bn3.sub">用點數換抽獎次數，加購越多送越多</p>
+            <a href="mall.html" class="inline-block py-2.25 px-5 rounded-full bg-[image:var(--accent-grad)] text-accent-ink font-extrabold text-[13px] uppercase whitespace-nowrap shadow-accent hover:brightness-[1.06]" data-i18n="bn3.cta">進入商城</a>
+          </div>
+        </div>
+            <div class="absolute bottom-3.5 left-1/2 -translate-x-1/2 flex gap-1.5 z-[5] hero-dots" data-hero-dots><button type="button" class="w-2 h-2 p-0 border-0 rounded-full bg-white/40 transition-[background-color,width] duration-150 [&.active]:w-5 [&.active]:rounded [&.active]:bg-white hero-dot active" data-hero-dot="0" aria-label="Slide 1"></button><button type="button" class="w-2 h-2 p-0 border-0 rounded-full bg-white/40 transition-[background-color,width] duration-150 [&.active]:w-5 [&.active]:rounded [&.active]:bg-white hero-dot" data-hero-dot="1" aria-label="Slide 2"></button><button type="button" class="w-2 h-2 p-0 border-0 rounded-full bg-white/40 transition-[background-color,width] duration-150 [&.active]:w-5 [&.active]:rounded [&.active]:bg-white hero-dot" data-hero-dot="2" aria-label="Slide 3"></button><button type="button" class="w-2 h-2 p-0 border-0 rounded-full bg-white/40 transition-[background-color,width] duration-150 [&.active]:w-5 [&.active]:rounded [&.active]:bg-white hero-dot" data-hero-dot="3" aria-label="Slide 4"></button></div>
+          </div>
+          <form class="self-center m-6 max-[900px]:self-stretch flex-none max-[900px]:flex-none [--bg:#ffffff] [--bg-panel:#ffffff] [--line:#ded6c4] [--line-hi:#e7c99a] [--text:#201d18] [--text-mid:#5b564c] [--text-dim:#8b8578] shrink-0 basis-80 bg-bg text-text rounded-lg p-5.5 shadow-card hero-signup" data-hero-signup>
             <p class="m-0 mb-3.5 text-[15px] font-black text-center uppercase tracking-[0.02em] text-accent-deep hero-signup-title" data-i18n="signup.title">立即開始</p>
             <div class="h-1 mb-5 border-0 rounded-full overflow-hidden bg-line acct-level-track"><div class="h-full rounded-[inherit] bg-[image:var(--accent-grad)] transition-[width] duration-300 ease-in-out acct-level-fill" style="width: 18%"></div></div>
             <div class="grid grid-cols-2 gap-3 hero-signup-row">
@@ -137,23 +167,23 @@
         </div>
         <div class="relative rail-wrap">
           <div class="grid grid-flow-col auto-cols-[210px] overflow-x-auto [scroll-snap-type:x_proximity] scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden py-1.5 px-0.5 -mx-0.5 -my-1.5 cursor-grab select-none [&.dragging]:cursor-grabbing [&.dragging]:[scroll-snap-type:none] [&.dragging]:scroll-auto tile-grid rail compact wide">
-            <article class="relative aspect-square rounded-md overflow-hidden border border-line bg-bg-panel transition-[transform,box-shadow] duration-150 hover:-translate-y-0.75 hover:shadow-card hover:border-line-hi game-tile art-only">
-              <div class="absolute inset-0 bg-line overflow-hidden game-tile-art"><img class="w-full h-full object-cover" src="assets/mock/game-07.webp" alt="" loading="lazy" /></div>
+            <article class="relative aspect-[3/4] rounded-md overflow-hidden border border-line bg-bg-panel transition-[transform,box-shadow] duration-150 hover:-translate-y-0.75 hover:shadow-card hover:border-line-hi game-tile art-only">
+              <div class="absolute inset-0 bg-line overflow-hidden game-tile-art"><img class="w-full h-full object-cover" src="../../v4/site/assets/images/games/cms_v7_IMG1757_mahjong-ways.webp" alt="Mahjong Ways" loading="lazy" /></div>
             </article>
-            <article class="relative aspect-square rounded-md overflow-hidden border border-line bg-bg-panel transition-[transform,box-shadow] duration-150 hover:-translate-y-0.75 hover:shadow-card hover:border-line-hi game-tile art-only">
-              <div class="absolute inset-0 bg-line overflow-hidden game-tile-art"><span class="absolute top-1.5 left-1.5 z-[2] py-0.5 px-2 rounded-full bg-badge text-white text-[10px] font-extrabold uppercase game-tile-tag">TBK Jackpot</span><img class="w-full h-full object-cover" src="assets/mock/game-08.webp" alt="" loading="lazy" /></div>
+            <article class="relative aspect-[3/4] rounded-md overflow-hidden border border-line bg-bg-panel transition-[transform,box-shadow] duration-150 hover:-translate-y-0.75 hover:shadow-card hover:border-line-hi game-tile art-only">
+              <div class="absolute inset-0 bg-line overflow-hidden game-tile-art"><img class="w-full h-full object-cover" src="../../v4/site/assets/images/games/cms_v7_IMG1758_dragon-gems-mega-wheel.webp" alt="Dragon Gems Mega Wheel" loading="lazy" /></div>
             </article>
-            <article class="relative aspect-square rounded-md overflow-hidden border border-line bg-bg-panel transition-[transform,box-shadow] duration-150 hover:-translate-y-0.75 hover:shadow-card hover:border-line-hi game-tile art-only">
-              <div class="absolute inset-0 bg-line overflow-hidden game-tile-art"><span class="absolute top-1.5 left-1.5 z-[2] py-0.5 px-2 rounded-full bg-badge text-white text-[10px] font-extrabold uppercase game-tile-tag">Bonus Buy</span><img class="w-full h-full object-cover" src="assets/mock/game-09.webp" alt="" loading="lazy" /></div>
+            <article class="relative aspect-[3/4] rounded-md overflow-hidden border border-line bg-bg-panel transition-[transform,box-shadow] duration-150 hover:-translate-y-0.75 hover:shadow-card hover:border-line-hi game-tile art-only">
+              <div class="absolute inset-0 bg-line overflow-hidden game-tile-art"><img class="w-full h-full object-cover" src="../../v4/site/assets/images/games/cms_v7_IMG1759_fortune-tiger.webp" alt="Fortune Tiger" loading="lazy" /></div>
             </article>
-            <article class="relative aspect-square rounded-md overflow-hidden border border-line bg-bg-panel transition-[transform,box-shadow] duration-150 hover:-translate-y-0.75 hover:shadow-card hover:border-line-hi game-tile art-only">
-              <div class="absolute inset-0 bg-line overflow-hidden game-tile-art"><span class="absolute top-1.5 left-1.5 z-[2] py-0.5 px-2 rounded-full bg-badge text-white text-[10px] font-extrabold uppercase game-tile-tag">Bonus Buy</span><img class="w-full h-full object-cover" src="assets/mock/game-10.webp" alt="" loading="lazy" /></div>
+            <article class="relative aspect-[3/4] rounded-md overflow-hidden border border-line bg-bg-panel transition-[transform,box-shadow] duration-150 hover:-translate-y-0.75 hover:shadow-card hover:border-line-hi game-tile art-only">
+              <div class="absolute inset-0 bg-line overflow-hidden game-tile-art"><img class="w-full h-full object-cover" src="../../v4/site/assets/images/games/cms_v7_IMG1760_wanted-dead-or-a-wild.webp" alt="Wanted Dead or a Wild" loading="lazy" /></div>
             </article>
-            <article class="relative aspect-square rounded-md overflow-hidden border border-line bg-bg-panel transition-[transform,box-shadow] duration-150 hover:-translate-y-0.75 hover:shadow-card hover:border-line-hi game-tile art-only">
-              <div class="absolute inset-0 bg-line overflow-hidden game-tile-art"><img class="w-full h-full object-cover" src="assets/mock/game-11.webp" alt="" loading="lazy" /></div>
+            <article class="relative aspect-[3/4] rounded-md overflow-hidden border border-line bg-bg-panel transition-[transform,box-shadow] duration-150 hover:-translate-y-0.75 hover:shadow-card hover:border-line-hi game-tile art-only">
+              <div class="absolute inset-0 bg-line overflow-hidden game-tile-art"><img class="w-full h-full object-cover" src="../../v4/site/assets/images/games/cms_v7_IMG1761_mahjong-ways-2.webp" alt="Mahjong Ways 2" loading="lazy" /></div>
             </article>
-            <article class="relative aspect-square rounded-md overflow-hidden border border-line bg-bg-panel transition-[transform,box-shadow] duration-150 hover:-translate-y-0.75 hover:shadow-card hover:border-line-hi game-tile art-only">
-              <div class="absolute inset-0 bg-line overflow-hidden game-tile-art"><img class="w-full h-full object-cover" src="assets/mock/game-12.webp" alt="" loading="lazy" /></div>
+            <article class="relative aspect-[3/4] rounded-md overflow-hidden border border-line bg-bg-panel transition-[transform,box-shadow] duration-150 hover:-translate-y-0.75 hover:shadow-card hover:border-line-hi game-tile art-only">
+              <div class="absolute inset-0 bg-line overflow-hidden game-tile-art"><img class="w-full h-full object-cover" src="../../v4/site/assets/images/games/cms_v7_IMG1762_mahjong-legend.webp" alt="Mahjong Legend" loading="lazy" /></div>
             </article>
           </div>
         </div>
@@ -261,11 +291,11 @@
           Join Our List of Recent Winners
         </h2>
         <div class="grid grid-cols-6 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1 gap-3 jackpot-grid cols-6">
-          <div class="py-3 px-3.5 rounded-md bg-black/22 border border-white/16 jackpot-pill"><p class="text-[11px] font-extrabold uppercase tracking-[0.04em] text-white/78 m-0 mb-1 jackpot-pill-label">Bryan F. Won</p><p class="text-[19px] font-black text-white m-0 mb-1 [font-variant-numeric:tabular-nums] jackpot-pill-value">$293,909</p><p class="text-[11px] text-white/65 m-0 jackpot-pill-note">In Casino from Live Blackjack - 777 Jackpot</p></div>
+          <div class="py-3 px-3.5 rounded-md bg-black/22 border border-white/16 jackpot-pill"><p class="text-[11px] font-extrabold uppercase tracking-[0.04em] text-white/78 m-0 mb-1 jackpot-pill-label">Bryan F. Won</p><p class="text-[19px] font-black text-white m-0 mb-1 [font-variant-numeric:tabular-nums] jackpot-pill-value">$293,909</p><p class="text-[11px] text-white/65 m-0 jackpot-pill-note">In Casino from Infinite Blackjack</p></div>
           <div class="py-3 px-3.5 rounded-md bg-black/22 border border-white/16 jackpot-pill"><p class="text-[11px] font-extrabold uppercase tracking-[0.04em] text-white/78 m-0 mb-1 jackpot-pill-label">Michael W. Won</p><p class="text-[19px] font-black text-white m-0 mb-1 [font-variant-numeric:tabular-nums] jackpot-pill-value">$31,964</p><p class="text-[11px] text-white/65 m-0 jackpot-pill-note">In Poker from Super Saturday Series</p></div>
-          <div class="py-3 px-3.5 rounded-md bg-black/22 border border-white/16 jackpot-pill"><p class="text-[11px] font-extrabold uppercase tracking-[0.04em] text-white/78 m-0 mb-1 jackpot-pill-label">Kris L. Won</p><p class="text-[19px] font-black text-white m-0 mb-1 [font-variant-numeric:tabular-nums] jackpot-pill-value">$373,018</p><p class="text-[11px] text-white/65 m-0 jackpot-pill-note">In Casino from A Night with Cleo</p></div>
+          <div class="py-3 px-3.5 rounded-md bg-black/22 border border-white/16 jackpot-pill"><p class="text-[11px] font-extrabold uppercase tracking-[0.04em] text-white/78 m-0 mb-1 jackpot-pill-label">Kris L. Won</p><p class="text-[19px] font-black text-white m-0 mb-1 [font-variant-numeric:tabular-nums] jackpot-pill-value">$373,018</p><p class="text-[11px] text-white/65 m-0 jackpot-pill-note">In Casino from Fortune Tiger</p></div>
           <div class="py-3 px-3.5 rounded-md bg-black/22 border border-white/16 jackpot-pill"><p class="text-[11px] font-extrabold uppercase tracking-[0.04em] text-white/78 m-0 mb-1 jackpot-pill-label">Sarah G. Won</p><p class="text-[19px] font-black text-white m-0 mb-1 [font-variant-numeric:tabular-nums] jackpot-pill-value">$28,627</p><p class="text-[11px] text-white/65 m-0 jackpot-pill-note">In Poker from Black Diamond Poker Open</p></div>
-          <div class="py-3 px-3.5 rounded-md bg-black/22 border border-white/16 jackpot-pill"><p class="text-[11px] font-extrabold uppercase tracking-[0.04em] text-white/78 m-0 mb-1 jackpot-pill-label">Shawn S. Won</p><p class="text-[19px] font-black text-white m-0 mb-1 [font-variant-numeric:tabular-nums] jackpot-pill-value">$146,521</p><p class="text-[11px] text-white/65 m-0 jackpot-pill-note">In Casino from Mystic Elements</p></div>
+          <div class="py-3 px-3.5 rounded-md bg-black/22 border border-white/16 jackpot-pill"><p class="text-[11px] font-extrabold uppercase tracking-[0.04em] text-white/78 m-0 mb-1 jackpot-pill-label">Shawn S. Won</p><p class="text-[19px] font-black text-white m-0 mb-1 [font-variant-numeric:tabular-nums] jackpot-pill-value">$146,521</p><p class="text-[11px] text-white/65 m-0 jackpot-pill-note">In Casino from Mahjong Ways</p></div>
           <div class="py-3 px-3.5 rounded-md bg-black/22 border border-white/16 jackpot-pill"><p class="text-[11px] font-extrabold uppercase tracking-[0.04em] text-white/78 m-0 mb-1 jackpot-pill-label">Andre D. Won</p><p class="text-[19px] font-black text-white m-0 mb-1 [font-variant-numeric:tabular-nums] jackpot-pill-value">$27,181</p><p class="text-[11px] text-white/65 m-0 jackpot-pill-note">In Poker from Mad Monday Tournament</p></div>
         </div>
         <div class="flex justify-end mt-3.5 jackpot-panel-foot"><a href="promotion.html" class="py-2.25 px-5 border border-white/60 rounded-full bg-transparent text-white font-extrabold text-[13px] uppercase tracking-[0.02em] whitespace-nowrap shadow-none transition-[filter,transform] duration-150 hover:bg-white/12 btn-accent outline">View More</a></div>
@@ -375,7 +405,7 @@
     </div>
   </div>
 
-  <script src="assets/js/i18n.js?v=20261229-foot"></script>
-  <script src="assets/js/site.js?v=meow1"></script>
+  <script src="assets/js/i18n.js?v=20261229-1g"></script>
+  <script src="assets/js/site.js?v=20261229-1g"></script>
 </body>
 </html>
