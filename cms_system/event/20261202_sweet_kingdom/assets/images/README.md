@@ -44,3 +44,5 @@
 - `IMG046` — `sweet_kingdom_IMG046_next-arrow-left-pressed.webp`：左箭頭，按下（AR-090 補狀態）；112×112。
 - `IMG047` — `sweet_kingdom_IMG047_next-arrow-right-pressed.webp`：右箭頭，按下（AR-090 補狀態）；112×112。
 - `IMG048` — `sweet_kingdom_IMG048_next-utility-pressed.webp`：工具鍵，按下（AR-090 補狀態）；112×112。
+- `IMG049` — `sweet_kingdom_IMG049_cover-scene.webp`：CMS 活動卡無字場景，左側疊加各語系標題；1024×504。
+- `IMG050` — `sweet_kingdom_IMG050_title-zh.webp`：繁體中文活動字標；1024×364。

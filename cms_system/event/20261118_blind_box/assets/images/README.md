@@ -65,3 +65,4 @@
 - `IMG061` — `blind_box_IMG061_ui-icon-right-pressed.webp`：右箭頭，按下（AR-089）；112×112。
 - `IMG062` — `blind_box_IMG062_ui-icon-up-normal.webp`：回頂端，一般（AR-089）；112×112。
 - `IMG063` — `blind_box_IMG063_ui-icon-up-pressed.webp`：回頂端，按下（AR-089）；112×112。
+- `IMG064` — `blind_box_IMG064_cover-scene.webp`：CMS 活動卡無字場景，左側疊加各語系標題；1024×504。

@@ -5,3 +5,5 @@
 - `sweet_kingdom_SRC001_art`：Approved references and native image-generation masters; alpha and resolution retained.。
 - `sweet_kingdom_SRC003_locked-art`：Native masters exported against SPEC_LOCK.json; no native detail enlargement.。
 - `sweet_kingdom_SRC004_localized-motion`：Native localized logos, arrows, same-color foil and 24 direct hug poses; PNG frames timing authority.。
+- `sweet_kingdom_SRC005_cover-scene.png`：CMS 活動卡無字場景，左側疊加各語系標題 原稿。
+- `sweet_kingdom_SRC006_title-zh.png`：繁體中文活動字標 原稿。

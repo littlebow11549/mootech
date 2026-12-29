@@ -78,3 +78,5 @@
 - `IMG074` — `survival_spin_IMG074_ui-icon-sound-on-pressed.webp`：音效開，按下（AR-086 預覽）；172×172。
 - `IMG075` — `survival_spin_IMG075_ui-icon-sound-off-normal.webp`：音效關，一般（AR-086 預覽）；172×172。
 - `IMG076` — `survival_spin_IMG076_ui-icon-sound-off-pressed.webp`：音效關，按下（AR-086 預覽）；172×172。
+- `IMG077` — `survival_spin_IMG077_cover-scene.webp`：CMS 活動卡無字場景，左側疊加各語系標題；1024×504。
+- `IMG078` — `survival_spin_IMG078_title-zh.webp`：繁體中文活動字標；1024×376。

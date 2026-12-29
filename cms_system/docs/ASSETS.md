@@ -1706,6 +1706,8 @@
 | IMG1969 | 遊戲廠商 yggdrasil 標誌，深色字改白供深底使用（v1.5 廠商卡；由同版圖庫轉製）（runtime） | [v1.5/site/assets/images/providers/cms_system_IMG1969_yggdrasil-on-dark.webp](../v1.5/site/assets/images/providers/cms_system_IMG1969_yggdrasil-on-dark.webp) | 300×144；透明 | 標準前綴編號 |
 | IMG1970 | 遊戲廠商 big-gaming 標誌，深色字改白供深底使用（v1.5 廠商卡；由同版圖庫轉製）（runtime） | [v1.5/site/assets/images/providers/cms_system_IMG1970_big-gaming-on-dark.webp](../v1.5/site/assets/images/providers/cms_system_IMG1970_big-gaming-on-dark.webp) | 226×144；透明 | 標準前綴編號 |
 | IMG1971 | 遊戲廠商 cq9 標誌，深色字改白供深底使用（v1.5 廠商卡；由同版圖庫轉製）（runtime） | [v1.5/site/assets/images/providers/cms_system_IMG1971_cq9-on-dark.webp](../v1.5/site/assets/images/providers/cms_system_IMG1971_cq9-on-dark.webp) | 297×144；透明 | 標準前綴編號 |
+| IMG1972 | 巨鯊狂襲建模交接用胖鯊三視圖（reference） | [docs/art-requests/previews/shark-rush-turnaround.png](../docs/art-requests/previews/shark-rush-turnaround.png) | 2022×778；不透明 | 相容路徑：交接單 docs/art-requests/shark-rush-3d.md 連結此圖。 |
+| IMG1973 | 巨鯊狂襲建模交接用橘色快艇三視圖（reference） | [docs/art-requests/previews/shark-rush-speedboat.png](../docs/art-requests/previews/shark-rush-speedboat.png) | 2172×724；不透明 | 相容路徑：交接單 docs/art-requests/shark-rush-3d.md 連結此圖。 |
 
 ## 背景音樂
 

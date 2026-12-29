@@ -73,6 +73,7 @@
 | IMG061 | [blind_box_IMG061_ui-icon-right-pressed.webp](../assets/images/ui/blind_box_IMG061_ui-icon-right-pressed.webp) | 右箭頭，按下（AR-089） | 112×112 | 保留 alpha · webp | `ui.images.icon_right_pressed` |
 | IMG062 | [blind_box_IMG062_ui-icon-up-normal.webp](../assets/images/ui/blind_box_IMG062_ui-icon-up-normal.webp) | 回頂端，一般（AR-089） | 112×112 | 保留 alpha · webp | `ui.images.icon_up_normal` |
 | IMG063 | [blind_box_IMG063_ui-icon-up-pressed.webp](../assets/images/ui/blind_box_IMG063_ui-icon-up-pressed.webp) | 回頂端，按下（AR-089） | 112×112 | 保留 alpha · webp | `ui.images.icon_up_pressed` |
+| IMG064 | [blind_box_IMG064_cover-scene.webp](../assets/images/share/blind_box_IMG064_cover-scene.webp) | CMS 活動卡無字場景，左側疊加各語系標題 | 1024×504 | 不透明 · webp | `coverScene` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -136,6 +137,7 @@
 | 圖片 | [source/images/blind_box_SRC006_title](../source/images/blind_box_SRC006_title) | 可編輯原稿／製作來源：title | 11 |
 | 圖片 | [source/images/blind_box_SRC007_ui](../source/images/blind_box_SRC007_ui) | 可編輯原稿／製作來源：ui | 9 |
 | 圖片 | [source/images/blind_box_SRC008_mall-products.png](../source/images/blind_box_SRC008_mall-products.png) | 四方案商城宣傳圖母稿；2×2 等分，左上／右上／左下／右下為 single／ten／value／vip，影像生成，依現行活動美術製作 | 1 |
+| 圖片 | [source/images/blind_box_SRC009_cover-scene.png](../source/images/blind_box_SRC009_cover-scene.png) | CMS 活動卡無字場景，左側疊加各語系標題 原稿 | 1 |
 
 ## 製作／替換驗收
 

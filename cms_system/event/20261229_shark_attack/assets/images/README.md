@@ -1,0 +1,14 @@
+# 20261229_shark_attack · 圖片
+
+完整編號、用途、尺寸與程式引用見 [素材製作清單](../../docs/ASSETS.md)。
+
+- `IMG001` — `shark_attack_IMG001_crest.webp`：巨鯊狂襲與 Shark Rush 雙語浪花字標、圓胖笑鯊；960×480。
+- `IMG002` — `shark_attack_IMG002_pursuit.webp`：海面破浪追逐、開場與桌機橫幅；1859×846。
+- `IMG003` — `shark_attack_IMG003_ambush.webp`：深淵巨口水下近景；1254×1254。
+- `IMG004` — `shark_attack_IMG004_storyboard.webp`：出航、俯視、躍出與爆炸分鏡；1254×1254。
+- `IMG005` — `shark_attack_IMG005_rescue.webp`：遊艇救援與橘色快艇；1254×1254。
+- `IMG006` — `shark_attack_IMG006_underwater.webp`：直式倍率與進度條下方的水下光束、氣泡與礁石；1931×814。
+- `IMG007` — `shark_attack_IMG007_cover.webp`：CMS 首頁捷徑、V4 活動圖卡與分享封面；1200×630。
+- `IMG008` — `shark_attack_IMG008_crest-en.webp`：英文笑鯊字標；1024×512。
+- `IMG009` — `shark_attack_IMG009_crest-ko.webp`：韓文笑鯊字標；1024×512。
+- `IMG010` — `shark_attack_IMG010_crest-th.webp`：泰文笑鯊字標；1024×512。

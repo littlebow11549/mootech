@@ -37,7 +37,7 @@
 | IMG025 | [survival_spin_IMG025_stage-bg.webp](../assets/images/scene/survival_spin_IMG025_stage-bg.webp) | 主舞台背景 | 750×1000 | 不透明 · webp | `skins.survival.images.stageBg` |
 | IMG026 | [survival_spin_IMG026_stage-floor.webp](../assets/images/scene/survival_spin_IMG026_stage-floor.webp) | 舞台地板 | 750×140 | 保留 alpha · webp | `skins.survival.images.stageFloor` |
 | IMG027 | [survival_spin_IMG027_ticker-bar.webp](../assets/images/ui/survival_spin_IMG027_ticker-bar.webp) | 中獎跑馬燈底圖 | 690×64 | 保留 alpha · webp | `skins.survival.images.tickerBar` |
-| IMG028 | [survival_spin_IMG028_title-en.webp](../assets/images/title/survival_spin_IMG028_title-en.webp) | 英文活動主標 | 690×240 | 保留 alpha · webp | `skins.survival.images.title.en`、`skins.survival.images.title.zh` |
+| IMG028 | [survival_spin_IMG028_title-en.webp](../assets/images/title/survival_spin_IMG028_title-en.webp) | 英文活動主標 | 690×240 | 保留 alpha · webp | `skins.survival.images.title.en` |
 | IMG029 | [survival_spin_IMG029_title-ko.webp](../assets/images/title/survival_spin_IMG029_title-ko.webp) | 韓文活動主標 | 690×240 | 保留 alpha · webp | `skins.survival.images.title.ko` |
 | IMG030 | [survival_spin_IMG030_title-th.webp](../assets/images/title/survival_spin_IMG030_title-th.webp) | 泰文活動主標 | 690×240 | 保留 alpha · webp | `skins.survival.images.title.th` |
 | IMG031 | [survival_spin_IMG031_wheel-frame.webp](../assets/images/ui/survival_spin_IMG031_wheel-frame.webp) | 轉盤外框 | 680×680 | 保留 alpha · webp | `skins.survival.images.wheelFrame` |
@@ -86,6 +86,8 @@
 | IMG074 | [survival_spin_IMG074_ui-icon-sound-on-pressed.webp](../assets/images/ui/survival_spin_IMG074_ui-icon-sound-on-pressed.webp) | 音效開，按下（AR-086 預覽） | 172×172 | 保留 alpha · webp | `ui.images.icon_sound_on_pressed` |
 | IMG075 | [survival_spin_IMG075_ui-icon-sound-off-normal.webp](../assets/images/ui/survival_spin_IMG075_ui-icon-sound-off-normal.webp) | 音效關，一般（AR-086 預覽） | 172×172 | 保留 alpha · webp | `ui.images.icon_sound_off_normal` |
 | IMG076 | [survival_spin_IMG076_ui-icon-sound-off-pressed.webp](../assets/images/ui/survival_spin_IMG076_ui-icon-sound-off-pressed.webp) | 音效關，按下（AR-086 預覽） | 172×172 | 保留 alpha · webp | `ui.images.icon_sound_off_pressed` |
+| IMG077 | [survival_spin_IMG077_cover-scene.webp](../assets/images/share/survival_spin_IMG077_cover-scene.webp) | CMS 活動卡無字場景，左側疊加各語系標題 | 1024×504 | 不透明 · webp | `coverScene` |
+| IMG078 | [survival_spin_IMG078_title-zh.webp](../assets/images/title/survival_spin_IMG078_title-zh.webp) | 繁體中文活動字標 | 1024×376 | 保留 alpha · webp | `skins.survival.images.title.zh` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -144,6 +146,8 @@
 | 圖片 | [source/images/survival_spin_SRC005_social-promo](../source/images/survival_spin_SRC005_social-promo) | 可編輯原稿／製作來源：social-promo | 3 |
 | 圖片 | [source/images/survival_spin_SRC006_ui](../source/images/survival_spin_SRC006_ui) | 可編輯原稿／製作來源：ui | 14 |
 | 圖片 | [source/images/survival_spin_SRC007_mall-products.png](../source/images/survival_spin_SRC007_mall-products.png) | 四方案商城宣傳圖母稿；2×2 等分，左上／右上／左下／右下為 single／ten／value／vip，影像生成，依現行活動美術製作 | 1 |
+| 圖片 | [source/images/survival_spin_SRC008_cover-scene.png](../source/images/survival_spin_SRC008_cover-scene.png) | CMS 活動卡無字場景，左側疊加各語系標題 原稿 | 1 |
+| 圖片 | [source/images/survival_spin_SRC009_title-zh.png](../source/images/survival_spin_SRC009_title-zh.png) | 繁體中文活動字標 原稿 | 1 |
 
 ## 製作／替換驗收
 

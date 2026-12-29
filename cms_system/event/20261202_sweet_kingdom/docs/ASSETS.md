@@ -16,7 +16,7 @@
 | IMG008 | [sweet_kingdom_IMG008_info-bg.webp](../assets/images/scene/sweet_kingdom_IMG008_info-bg.webp) | 規則與紀錄區底圖 | 750×750 | 保留 alpha · webp | `images.infoBg` |
 | IMG009 | [sweet_kingdom_IMG009_stage-bg.webp](../assets/images/scene/sweet_kingdom_IMG009_stage-bg.webp) | 主舞台背景 | 750×1000 | 不透明 · webp | `images.stageBg` |
 | IMG010 | [sweet_kingdom_IMG010_share-preview.jpg](../assets/images/share/sweet_kingdom_IMG010_share-preview.jpg) | 社群分享預覽圖 | 1200×630 | 不透明 · jpg | 共用 CSS／社群 metadata 引用 |
-| IMG011 | [sweet_kingdom_IMG011_title-en.webp](../assets/images/title/sweet_kingdom_IMG011_title-en.webp) | 英文活動主標 | 690×240 | 保留 alpha · webp | `images.title.en`、`images.title.zh` |
+| IMG011 | [sweet_kingdom_IMG011_title-en.webp](../assets/images/title/sweet_kingdom_IMG011_title-en.webp) | 英文活動主標 | 690×240 | 保留 alpha · webp | `images.title.en` |
 | IMG015 | [sweet_kingdom_IMG015_btn-primary.webp](../assets/images/ui/sweet_kingdom_IMG015_btn-primary.webp) | 主要操作、領獎及商城導引按鈕底圖 | 900×270 | 保留 alpha · webp | `images.btnPrimary` |
 | IMG016 | [sweet_kingdom_IMG016_card-frame.webp](../assets/images/ui/sweet_kingdom_IMG016_card-frame.webp) | 資訊卡外框 | 120×120 | 保留 alpha · webp | `images.cardFrame` |
 | IMG017 | [sweet_kingdom_IMG017_card-title.webp](../assets/images/ui/sweet_kingdom_IMG017_card-title.webp) | 規則／紀錄標題底圖 | 400×72 | 保留 alpha · webp | `images.cardTitle` |
@@ -52,6 +52,8 @@
 | IMG046 | [sweet_kingdom_IMG046_next-arrow-left-pressed.webp](../assets/images/ui/sweet_kingdom_IMG046_next-arrow-left-pressed.webp) | 左箭頭，按下（AR-090 補狀態） | 112×112 | 保留 alpha · webp | `ui.next.images.arrow_left_pressed` |
 | IMG047 | [sweet_kingdom_IMG047_next-arrow-right-pressed.webp](../assets/images/ui/sweet_kingdom_IMG047_next-arrow-right-pressed.webp) | 右箭頭，按下（AR-090 補狀態） | 112×112 | 保留 alpha · webp | `ui.next.images.arrow_right_pressed` |
 | IMG048 | [sweet_kingdom_IMG048_next-utility-pressed.webp](../assets/images/ui/sweet_kingdom_IMG048_next-utility-pressed.webp) | 工具鍵，按下（AR-090 補狀態） | 112×112 | 保留 alpha · webp | `ui.next.images.utility_pressed` |
+| IMG049 | [sweet_kingdom_IMG049_cover-scene.webp](../assets/images/share/sweet_kingdom_IMG049_cover-scene.webp) | CMS 活動卡無字場景，左側疊加各語系標題 | 1024×504 | 不透明 · webp | `coverScene` |
+| IMG050 | [sweet_kingdom_IMG050_title-zh.webp](../assets/images/title/sweet_kingdom_IMG050_title-zh.webp) | 繁體中文活動字標 | 1024×364 | 保留 alpha · webp | `images.title.zh` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -125,6 +127,8 @@
 | 3D 物件與貼圖 | [source/3d/sweet_kingdom_SRC003_locked-art](../source/3d/sweet_kingdom_SRC003_locked-art) | Native masters exported against SPEC_LOCK.json; no native detail enlargement. | 4 |
 | 視覺特效 | [source/effects/sweet_kingdom_SRC003_locked-art](../source/effects/sweet_kingdom_SRC003_locked-art) | Native masters exported against SPEC_LOCK.json; no native detail enlargement. | 1 |
 | 圖片 | [source/images/sweet_kingdom_SRC004_localized-motion](../source/images/sweet_kingdom_SRC004_localized-motion) | Native localized logos, arrows, same-color foil and 24 direct hug poses; PNG frames timing authority. | 42 |
+| 圖片 | [source/images/sweet_kingdom_SRC005_cover-scene.png](../source/images/sweet_kingdom_SRC005_cover-scene.png) | CMS 活動卡無字場景，左側疊加各語系標題 原稿 | 1 |
+| 圖片 | [source/images/sweet_kingdom_SRC006_title-zh.png](../source/images/sweet_kingdom_SRC006_title-zh.png) | 繁體中文活動字標 原稿 | 1 |
 
 ## 製作／替換驗收
 

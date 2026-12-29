@@ -136,6 +136,8 @@
 | IMG155 | [christmas_star_IMG155_2d-v4-lose-atlas-01.webp](../assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp) | AR-066 Christmas 2D remaster atlas page, opt-in | 2400×3000 | 保留 alpha · webp | `mascot2dV5.clips.assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4.images.0`、`mascot2dV5.lose`、`mascot2dV6.clips.assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4.images.0`、`mascot2dV6.lose` |
 | IMG156 | [christmas_star_IMG156_2d-v4-lose-atlas-02.webp](../assets/images/mascot/christmas_star_IMG156_2d-v4-lose-atlas-02.webp) | AR-066 Christmas 2D remaster atlas page, opt-in | 2400×3000 | 保留 alpha · webp | `mascot2dV5.clips.assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4.images.1`、`mascot2dV6.clips.assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4.images.1` |
 | IMG157 | [christmas_star_IMG157_2d-v4-lose-atlas-03.webp](../assets/images/mascot/christmas_star_IMG157_2d-v4-lose-atlas-03.webp) | AR-066 Christmas 2D remaster atlas page, opt-in | 2400×3000 | 保留 alpha · webp | `mascot2dV5.clips.assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4.images.2`、`mascot2dV6.clips.assets/images/mascot/christmas_star_IMG155_2d-v4-lose-atlas-01.webp?v=ar066-2dv4.images.2` |
+| IMG158 | [christmas_star_IMG158_cover-scene.webp](../assets/images/share/christmas_star_IMG158_cover-scene.webp) | CMS 活動卡無字場景，左側疊加各語系標題 | 1024×504 | 不透明 · webp | `coverScene` |
+| IMG159 | [christmas_star_IMG159_title-zh.webp](../assets/images/title/christmas_star_IMG159_title-zh.webp) | 繁體中文活動字標 | 1024×409 | 保留 alpha · webp | `images.title.zh` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -196,6 +198,8 @@
 | 圖片 | [source/images/christmas_star_SRC011_rabbit-anticipation](../source/images/christmas_star_SRC011_rabbit-anticipation) | 兔比式雙向光流開獎期待，六個完整關鍵姿勢、三段時間軸、遮擋定位與無損逐格指紋 | 6 |
 | 圖片 | [source/images/christmas_star_SRC012_hq-atlases](../source/images/christmas_star_SRC012_hq-atlases) | 現役人物動作的高畫質圖集，網頁版由此縮至 600×750 一格再壓縮 | 19 |
 | 圖片 | [source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4](../source/images/christmas_star_SRC013_jiyoon-fullpose-2d-v4) | AR-066 聖誕妹 2D 12段高畫質全身原生姿勢、PNG母帶、提示詞與驗證候選 | 170 |
+| 圖片 | [source/images/christmas_star_SRC014_cover-scene.png](../source/images/christmas_star_SRC014_cover-scene.png) | CMS 活動卡無字場景，左側疊加各語系標題 原稿 | 1 |
+| 圖片 | [source/images/christmas_star_SRC015_title-zh.png](../source/images/christmas_star_SRC015_title-zh.png) | 繁體中文活動字標 原稿 | 1 |
 
 ## 製作／替換驗收
 

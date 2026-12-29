@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0535a0">
+<meta property="og:title" content="巨鯊狂襲 · Shark Rush">
+<meta property="og:image" content="https://mootech-asia.github.io/cms_system/event/20261229_shark_attack/assets/images/share/shark_attack_IMG007_cover.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<title>巨鯊狂襲 · Shark Rush</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/flow.css">
+<link rel="stylesheet" href="assets/css/play.css?v=20261229-view">
+</head>
+<body>
+<div id="viewport">
+<div id="game" data-screen="00">
+  <div id="ocean">
+    <div id="stage" data-view="chase" aria-hidden="true"><div id="art" class="chase"></div></div>
+    <div id="toolbar">
+      <img class="brand" alt="巨鯊狂襲 Shark Rush">
+      <div class="wallet"><i class="coin">◆</i><output id="balance" aria-label="剩餘積分" aria-live="off"></output></div>
+      <button id="orientation" type="button" aria-label="切換橫式" title="切換橫式" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9" width="20" height="12" rx="3"/><path d="M18.5 13.5v3M6 6a7 7 0 0 1 11-1m-4 0h4V1"/></svg>
+      </button>
+      <button data-do="help" aria-label="遊戲教學">?</button>
+      <button data-do="menu" aria-label="遊戲選單"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+    <div id="scoreboard">
+      <div class="score">
+        <div id="call" role="status"><span id="phase"></span><b id="reward"></b></div>
+        <strong><output id="readout" aria-live="off"></output><i id="times">×</i></strong>
+        <button data-do="last" id="receipt">查看結果 <span aria-hidden="true">›</span></button>
+      </div>
+      <div class="track"><div id="fill"></div><p>1.00×<b id="goal"></b></p></div>
+    </div>
+  </div>
+  <div id="deck">
+    <div id="historyBar">
+      <button data-do="history" aria-label="近期航程" id="clock"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l4 2"/></svg></button>
+      <div id="recent"></div>
+      <button data-do="history" class="all">全部紀錄 ›</button>
+      <button data-do="menu" id="mode"></button>
+    </div>
+    <div id="controls">
+      <div class="tabs" id="tabs">
+        <button data-do="manual">手動</button><button data-do="auto" id="auto">自動</button>
+      </div>
+      <div class="setting">
+        <label for="target">目標倍率</label>
+        <div class="step">
+          <button data-do="targetDown" aria-label="降低倍率">−</button>
+          <input inputmode="decimal" id="target" maxlength="6" value="2.00×" autocomplete="off">
+          <button data-do="targetUp" aria-label="提高倍率">+</button>
+        </div>
+      </div>
+      <div class="setting">
+        <label for="stake">投入積分</label>
+        <div class="step">
+          <button data-do="stakeDown" aria-label="減少積分">−</button>
+          <label class="amount" for="stake"><i class="coin">◆</i><input inputmode="numeric" id="stake" maxlength="5" value="100" autocomplete="off"></label>
+          <button data-do="stakeUp" aria-label="增加積分">+</button>
+        </div>
+      </div>
+      <div class="buttons">
+        <button data-do="stop" class="stop" hidden>停止</button>
+        <button data-do="action" class="cta" id="action">開始逃生</button>
+      </div>
+    </div>
+  </div>
+  <div id="splash">
+    <img class="brand" alt="巨鯊狂襲">
+    <p>油門到底，甩開巨鯊！</p>
+    <div id="loadbar"><div></div></div>
+    <p id="loading" role="status">快艇整備中</p>
+  </div>
+  <div id="notice" role="status" hidden></div>
+</div>
+</div>
+<dialog id="panel" aria-labelledby="heading"></dialog>
+<noscript>請啟用 JavaScript 以開始遊戲。</noscript>
+<script src="assets/js/config.js?v=20261229-view"></script>
+<script src="assets/js/voyage.js"></script>
+<script src="assets/js/play.js?v=20261229-view"></script>
+</body></html>

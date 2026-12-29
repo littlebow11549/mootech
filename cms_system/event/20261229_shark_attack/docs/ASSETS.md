@@ -1,0 +1,87 @@
+# 20261229_shark_attack 素材製作與用途清單
+
+> 本表由 `python3 scripts/event-assets.py catalog` 產生；資料來源為 `event/ASSET_MANIFEST.json`。編號固定，新增素材接續編號，不重排既有編號。
+
+檔名規則：`活動名稱_類別編號_用途描述.副檔名`。表內尺寸是目前實際交付尺寸；未標示可變更前請維持比例、透明區與錨點。按鈕、日期、次數、獎品文字保留程式疊字，活動主標分 en／ko／th 製作。
+
+## 正式交付素材
+
+### 圖片 — `assets/images/`
+
+| 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
+|---|---|---|---|---|---|
+| IMG001 | [shark_attack_IMG001_crest.webp](../assets/images/shark_attack_IMG001_crest.webp) | 巨鯊狂襲與 Shark Rush 雙語浪花字標、圓胖笑鯊 | 960×480 | 保留 alpha · webp | `logos.zh`、`images.logo` |
+| IMG002 | [shark_attack_IMG002_pursuit.webp](../assets/images/shark_attack_IMG002_pursuit.webp) | 海面破浪追逐、開場與桌機橫幅 | 1859×846 | 不透明 · webp | `images.chase` |
+| IMG003 | [shark_attack_IMG003_ambush.webp](../assets/images/shark_attack_IMG003_ambush.webp) | 深淵巨口水下近景 | 1254×1254 | 不透明 · webp | `images.reef` |
+| IMG004 | [shark_attack_IMG004_storyboard.webp](../assets/images/shark_attack_IMG004_storyboard.webp) | 出航、俯視、躍出與爆炸分鏡 | 1254×1254 | 不透明 · webp | `images.stills` |
+| IMG005 | [shark_attack_IMG005_rescue.webp](../assets/images/shark_attack_IMG005_rescue.webp) | 遊艇救援與橘色快艇 | 1254×1254 | 不透明 · webp | `images.rescue` |
+| IMG006 | [shark_attack_IMG006_underwater.webp](../assets/images/shark_attack_IMG006_underwater.webp) | 直式倍率與進度條下方的水下光束、氣泡與礁石 | 1931×814 | 不透明 · webp | `images.underwater` |
+| IMG007 | [shark_attack_IMG007_cover.webp](../assets/images/share/shark_attack_IMG007_cover.webp) | CMS 首頁捷徑、V4 活動圖卡與分享封面 | 1200×630 | 不透明 · webp | 共用 CSS／社群 metadata 引用 |
+| IMG008 | [shark_attack_IMG008_crest-en.webp](../assets/images/title/shark_attack_IMG008_crest-en.webp) | 英文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.en` |
+| IMG009 | [shark_attack_IMG009_crest-ko.webp](../assets/images/title/shark_attack_IMG009_crest-ko.webp) | 韓文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.ko` |
+| IMG010 | [shark_attack_IMG010_crest-th.webp](../assets/images/title/shark_attack_IMG010_crest-th.webp) | 泰文笑鯊字標 | 1024×512 | 保留 alpha · webp | `logos.th` |
+
+### 背景音樂 — `assets/music/`
+
+| 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
+|---|---|---|---|---|---|
+
+目前採程式合成／未配置背景曲；不建立假的音檔。
+
+### 音效 — `assets/sounds/`
+
+| 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
+|---|---|---|---|---|---|
+
+目前採程式合成／未配置背景曲；不建立假的音檔。
+
+### 視覺特效 — `assets/effects/`
+
+| 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
+|---|---|---|---|---|---|
+
+此活動目前未使用此類素材；新主題有需要時新增正式槽位。
+
+### 3D 物件與貼圖 — `assets/3d/`
+
+| 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
+|---|---|---|---|---|---|
+
+此活動目前未使用此類素材；新主題有需要時新增正式槽位。
+
+## 程式生成的動態／3D 物件
+
+以下不是遺漏的模型或影片檔；圖檔控制視覺材質，程式控制幾何與動態。換造型、UV 或骨架時需工程配合。
+
+| 編號 | 程式來源 | 用途 |
+|---|---|---|
+
+## 製作原稿
+
+原稿與正式交付分離；序列幀／分層檔內部名稱保留，外層套用活動前綴與來源編號，避免破壞關鍵幀對應。字型授權與角色設定說明隨原稿保留。
+
+| 分類 | 原稿包 | 用途 | 檔案數 |
+|---|---|---|---|
+| 圖片 | [source/images/shark_attack_SRC001_crest.png](../source/images/shark_attack_SRC001_crest.png) | 巨鯊狂襲與 Shark Rush 雙語浪花字標、圓胖笑鯊 PNG 原稿 | 1 |
+| 圖片 | [source/images/shark_attack_SRC002_pursuit.png](../source/images/shark_attack_SRC002_pursuit.png) | 海面破浪追逐、開場與桌機橫幅 PNG 原稿 | 1 |
+| 圖片 | [source/images/shark_attack_SRC003_ambush.png](../source/images/shark_attack_SRC003_ambush.png) | 深淵巨口水下近景 PNG 原稿 | 1 |
+| 圖片 | [source/images/shark_attack_SRC004_storyboard.png](../source/images/shark_attack_SRC004_storyboard.png) | 出航、俯視、躍出與爆炸分鏡 PNG 原稿 | 1 |
+| 圖片 | [source/images/shark_attack_SRC005_rescue.png](../source/images/shark_attack_SRC005_rescue.png) | 遊艇救援與橘色快艇 PNG 原稿 | 1 |
+| 圖片 | [source/images/shark_attack_SRC006_underwater.png](../source/images/shark_attack_SRC006_underwater.png) | 直式倍率與進度條下方的水下光束、氣泡與礁石 PNG 原稿 | 1 |
+| 圖片 | [source/images/shark_attack_SRC007_cover.html](../source/images/shark_attack_SRC007_cover.html) | CMS 首頁捷徑、V4 活動圖卡與分享封面 版面原稿，使用 SRC001、SRC002 | 1 |
+| 圖片 | [source/images/shark_attack_SRC008_crest-en.png](../source/images/shark_attack_SRC008_crest-en.png) | 英文笑鯊字標 原稿 | 1 |
+| 圖片 | [source/images/shark_attack_SRC009_crest-ko.png](../source/images/shark_attack_SRC009_crest-ko.png) | 韓文笑鯊字標 原稿 | 1 |
+| 圖片 | [source/images/shark_attack_SRC010_crest-th.png](../source/images/shark_attack_SRC010_crest-th.png) | 泰文笑鯊字標 原稿 | 1 |
+
+## 製作／替換驗收
+
+1. 依本表逐項製作，三語主標不可漏交；同槽位換圖保持檔名、尺寸、透明與定位。
+2. 可編輯原稿放 `source/<分類>/`；網頁檔放 `assets/<分類>/`，不可把原稿加入首屏。
+3. 圖片維持透明邊緣與主題材質；動畫維持畫布、循環時間、腳底基準與安全邊界；音樂可循環、音效依事件觸發。
+4. 共用按鈕與借用的獎項圖示／音效見下表，不複製成另一份。新主題可改 config 槽位為自己的素材。
+5. 執行 `python3 scripts/event-assets.py check`、交付檢查及實際手機／桌機流程驗證；更新 JS／CSS 版本碼後發布。
+
+## 跨活動／共用引用
+
+| 槽位 | 所屬素材 |
+|---|---|

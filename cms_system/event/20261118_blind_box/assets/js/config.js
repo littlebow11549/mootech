@@ -4,6 +4,7 @@
  * 程式本體在 ../shared/unbox-3d/（與拆卡包共用）；色票在 assets/css/theme.css。
  */
 window.EVENT_CONFIG = {
+  "coverScene": "assets/images/share/blind_box_IMG064_cover-scene.webp",
   mallProducts: {
     single: 'assets/images/mall/blind_box_IMG027_mall-single.webp',
     ten: 'assets/images/mall/blind_box_IMG028_mall-ten.webp',

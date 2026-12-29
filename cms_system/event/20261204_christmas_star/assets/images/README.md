@@ -128,3 +128,5 @@
 - `IMG155` — `christmas_star_IMG155_2d-v4-lose-atlas-01.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
 - `IMG156` — `christmas_star_IMG156_2d-v4-lose-atlas-02.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
 - `IMG157` — `christmas_star_IMG157_2d-v4-lose-atlas-03.webp`：AR-066 Christmas 2D remaster atlas page, opt-in；2400×3000。
+- `IMG158` — `christmas_star_IMG158_cover-scene.webp`：CMS 活動卡無字場景，左側疊加各語系標題；1024×504。
+- `IMG159` — `christmas_star_IMG159_title-zh.webp`：繁體中文活動字標；1024×409。
