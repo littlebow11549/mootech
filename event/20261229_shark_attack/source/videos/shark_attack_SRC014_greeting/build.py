@@ -44,7 +44,7 @@ def frames(out, isolate, sample):
         page.goto(f'http://localhost/{EVENT.name}/render')
         page.evaluate("""async path => {
           const {setup} = await import(path);
-          window.render = await setup(2);
+          window.render = await setup(4);
         }""", './' + (SOURCE / 'studio.mjs').relative_to(EVENT).as_posix())
         for i in ([0, 24, 75, 101, 125, 136, 150, 169, 239, COUNT] if sample else range(COUNT + 1)):
             encoded = page.evaluate("""([t,plane]) =>
@@ -64,9 +64,9 @@ def package(out):
     # 0240 is only for QA. Do not play the neutral pose twice.
     subprocess.run(ffmpeg + [
         '-framerate', str(FPS), '-i', out / 'frames/%04d.png', '-frames:v', str(COUNT),
-        '-vf', 'crop=1024:640:48:0,scale=896:-2:flags=lanczos:out_color_matrix=bt709,format=yuv420p',
-        '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-g', '120', '-keyint_min', '30',
-        '-profile:v', 'high', '-level', '3.1', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+        '-vf', 'crop=2048:1280:96:0,scale=1440:-2:flags=lanczos:out_color_matrix=bt709,format=yuv420p',
+        '-c:v', 'libx264', '-preset', 'slow', '-threads', '3', '-crf', '28', '-g', '120', '-keyint_min', '30',
+        '-profile:v', 'high', '-level', '4.0', '-color_primaries', 'bt709', '-color_trc', 'bt709',
         '-colorspace', 'bt709', '-an', '-movflags', '+faststart', movie
     ], check=True)
     subprocess.run(ffmpeg + ['-i', movie, '-frames:v', '1', '-c:v', 'libwebp',
@@ -75,7 +75,7 @@ def package(out):
                                                  '-of', 'json', movie]))
     stream, = probe['streams']
     assert stream['codec_name'] == 'h264' and stream['pix_fmt'] == 'yuv420p'
-    assert (stream['width'], stream['height']) == (896, 560)
+    assert (stream['width'], stream['height']) == (1440, 900)
     assert int(stream['nb_frames']) == COUNT and float(stream['duration']) == COUNT / FPS
     for f in [movie, still]:
         print(f.name, f.stat().st_size, hashlib.sha256(f.read_bytes()).hexdigest())
