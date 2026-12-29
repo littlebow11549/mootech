@@ -120,8 +120,8 @@
   border: 0; border-radius: var(--r-sm); background: var(--bg-3); color: var(--text-mid);
   font-size: var(--fs-xs); font-weight: var(--fw-xs); line-height: 1; white-space: nowrap;
 }
-.badge-live, .tag-live { background: var(--live); color: var(--on-live); }
-.badge-new, .tag-new { background: var(--gold); color: var(--gold-ink); }
+.badge-live, .tag-live { background: var(--tag-live); color: var(--on-tag); }
+.badge-new, .tag-new { background: var(--tag-new); color: var(--on-tag); }
 .badge-win, .tag-win { background: var(--win); color: var(--on-win); }
 .badge-success, .st-ok { background: var(--win-bg); color: var(--win); box-shadow: inset 0 0 0 1px var(--win-line); }
 .badge-warn { background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 40%, transparent); }
@@ -578,15 +578,15 @@ dialog.v7-drawer { transform: translateX(-16px); }
 .nav-link > .badge + .nav-chev { display: none; }
 @media (min-width: 861px) { :root[data-sb="mini"] #v7-sidebar .nav-panel { padding: 2px; } }
 
-/* Accent tones for promo tiles and banners: only skin tokens, so each skin recolours them. */
-:is(.promo-tile, .promo-card)[data-tone="1"] { --tone: linear-gradient(105deg, var(--gold-deep) 30%, color-mix(in srgb, var(--gold) 62%, var(--gold-deep))); }
-:is(.promo-tile, .promo-card)[data-tone="2"] { --tone: linear-gradient(105deg, color-mix(in srgb, var(--gold-deep) 55%, var(--bg-1)) 20%, var(--gold-deep) 65%, color-mix(in srgb, var(--gold-hi) 35%, var(--gold-deep))); }
-:is(.promo-tile, .promo-card)[data-tone="3"] { --tone: radial-gradient(130% 150% at 88% 10%, color-mix(in srgb, var(--gold) 58%, var(--gold-deep)), var(--gold-deep) 48%, color-mix(in srgb, var(--gold-deep) 45%, var(--bg-0))); }
-:is(.promo-tile, .promo-card)[data-tone="4"] { --tone: linear-gradient(160deg, color-mix(in srgb, var(--gold-deep) 45%, var(--bg-2)), var(--gold-deep) 70%, color-mix(in srgb, var(--gold) 40%, var(--gold-deep))); }
+/* Accent tones for promo banners: only skin tokens, so each skin recolours them. */
+.promo-card[data-tone="1"] { --tone: linear-gradient(105deg, var(--gold-deep) 30%, color-mix(in srgb, var(--gold) 62%, var(--gold-deep))); }
+.promo-card[data-tone="2"] { --tone: linear-gradient(105deg, color-mix(in srgb, var(--gold-deep) 55%, var(--bg-1)) 20%, var(--gold-deep) 65%, color-mix(in srgb, var(--gold-hi) 35%, var(--gold-deep))); }
+.promo-card[data-tone="3"] { --tone: radial-gradient(130% 150% at 88% 10%, color-mix(in srgb, var(--gold) 58%, var(--gold-deep)), var(--gold-deep) 48%, color-mix(in srgb, var(--gold-deep) 45%, var(--bg-0))); }
+.promo-card[data-tone="4"] { --tone: linear-gradient(160deg, color-mix(in srgb, var(--gold-deep) 45%, var(--bg-2)), var(--gold-deep) 70%, color-mix(in srgb, var(--gold) 40%, var(--gold-deep))); }
 
 /* Promo tile: bold uppercase title, small subtitle, Tubi art bleeding off the right edge. */
-.promo-tile { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; min-height: 56px; padding: 8px 12px; border-radius: var(--r-md); background: var(--tile-fill, var(--tone, var(--bg-3))); color: var(--text);
-  box-shadow: var(--tile-edge, inset 0 1px 0 var(--hi-gold), inset 0 0 0 1px color-mix(in srgb, var(--gold-hi) 16%, transparent)); text-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 60%, transparent); transition: filter 160ms, transform 160ms cubic-bezier(.23,1,.32,1); }
+.promo-tile { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; min-height: 56px; padding: 8px 12px; border-radius: var(--r-md); background: var(--bg-2); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line); text-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 60%, transparent); transition: filter 160ms, transform 160ms cubic-bezier(.23,1,.32,1); }
 .promo-tile:hover { filter: brightness(1.08); }
 .promo-tile:active { transform: scale(.985); }
 .promo-tile-t { max-width: 64%; font-size: var(--fs-sm); font-weight: 900; line-height: 1.1; letter-spacing: .02em; text-transform: uppercase; text-wrap: balance; }

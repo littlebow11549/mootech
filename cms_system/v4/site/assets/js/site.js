@@ -185,16 +185,16 @@
 
   /* Promo tiles: accent gradient from skin tokens with Tubi art bleeding off the right edge. */
   function promoTile(o, lg) {
-    return '<a class="promo-tile' + (lg ? ' promo-tile-lg' : '') + '" data-tone="' + o.tone + '" href="' + o.href + '">' +
+    return '<a class="promo-tile' + (lg ? ' promo-tile-lg' : '') + '" href="' + o.href + '">' +
       '<img class="promo-tile-art" src="' + IMG + 'tubi/' + o.art + '" alt="" width="' + o.w + '" height="' + o.h + '" loading="lazy" decoding="async" />' +
       '<b class="promo-tile-t" data-i18n="' + o.title + '">' + esc(t(o.title)) + '</b>' +
       (o.sub ? '<small class="promo-tile-s" data-i18n="' + o.sub + '">' + esc(t(o.sub)) + '</small>' : '') +
       (o.cta ? '<span class="btn btn-dark btn-sm promo-tile-cta" data-i18n="' + o.cta + '">' + esc(t(o.cta)) + '</span>' : '') + '</a>';
   }
   var SIDE_TILES = [
-    { href: 'check-in.html', tone: 1, title: 'nav.Check-in', sub: 'tile.checkinSub', art: 'cms_v7_IMG1444_login-welcome.webp', w: 360, h: 280 },
-    { href: 'mall.html', tone: 2, title: 'sidebar.bonusShop', sub: 'sidebar.viewBonuses', art: 'cms_v7_IMG1439_avatar-coins.webp', w: 192, h: 192 },
-    { href: 'account.html', tone: 3, title: 'nav.vip', sub: 'tile.vipSub', art: 'cms_v7_IMG1443_avatar-crown.webp', w: 192, h: 192 }
+    { href: 'check-in.html', title: 'nav.Check-in', sub: 'tile.checkinSub', art: 'cms_v7_IMG1444_login-welcome.webp', w: 360, h: 280 },
+    { href: 'mall.html', title: 'sidebar.bonusShop', sub: 'sidebar.viewBonuses', art: 'cms_v7_IMG1439_avatar-coins.webp', w: 192, h: 192 },
+    { href: 'account.html', title: 'nav.vip', sub: 'tile.vipSub', art: 'cms_v7_IMG1443_avatar-crown.webp', w: 192, h: 192 }
   ];
   function sideTiles() {
     return '<div data-sb-full class="mb-1 grid gap-2">' + SIDE_TILES.map(function (o) { return promoTile(o); }).join('') + '</div>';
@@ -354,10 +354,10 @@
   }
 
   var RAIL_TILES = [
-    { href: 'slot.html', tone: 1, title: 'tile.topSlots', cta: 'home.playNow', art: 'cms_v7_IMG1450_jackpot.webp', w: 448, h: 560 },
-    { href: 'live.html', tone: 4, title: 'tile.liveTables', cta: 'tile.joinAction', art: 'cms_v7_IMG1445_vip-toast.webp', w: 240, h: 240 },
-    { href: 'account.html', tone: 3, title: 'tile.loyalty', cta: 'tile.benefits', art: 'cms_v7_IMG1443_avatar-crown.webp', w: 192, h: 192 },
-    { href: 'sport.html', tone: 2, title: 'nav.sportBet', cta: 'tile.betNow', art: 'cms_v7_IMG1438_avatar-whistle.webp', w: 192, h: 192 }
+    { href: 'slot.html', title: 'tile.topSlots', cta: 'home.playNow', art: 'cms_v7_IMG1450_jackpot.webp', w: 448, h: 560 },
+    { href: 'live.html', title: 'tile.liveTables', cta: 'tile.joinAction', art: 'cms_v7_IMG1445_vip-toast.webp', w: 240, h: 240 },
+    { href: 'account.html', title: 'tile.loyalty', cta: 'tile.benefits', art: 'cms_v7_IMG1443_avatar-crown.webp', w: 192, h: 192 },
+    { href: 'sport.html', title: 'nav.sportBet', cta: 'tile.betNow', art: 'cms_v7_IMG1438_avatar-whistle.webp', w: 192, h: 192 }
   ];
   function rail() {
     var evs = '<section class="rail-card"><h2>' + tx('rail.myEvents') + '<a class="text-xs font-bold text-text-mid hover:text-text" href="events.html">' + tx('ui.viewAll') + '</a></h2><ul class="rail-list">' +

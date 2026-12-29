@@ -16,6 +16,9 @@
   --loss-bg: #34141A;
   --live: #FF4D5E;
   --on-live: #1A0507;
+  --tag-live: #DB2B3A; /* solid tags carry white text, so their fills are a step deeper than the accents */
+  --tag-new: #8657F2;
+  --on-tag: #FFFFFF;
   --info: #5AA9FF;
   --warn: #FF9F43;
   --danger: var(--loss);
@@ -104,6 +107,7 @@
   --gold-hover: #FFFFFF;
   --gold-deep: #3A3F4B;
   --gold-ink: #0E1014;
+  --tag-new: #566074;
   --gold-glow: #2C3038;
 }
 
@@ -123,6 +127,7 @@
   --gold-hover: #FF7BA5;
   --gold-deep: #8A1F4C;
   --gold-ink: #22040F;
+  --tag-new: #D42E68;
   --gold-glow: #441529;
   --loss: #FF9A5C;
   --loss-bg: #3A2012;
@@ -144,12 +149,11 @@
   --gold: #2473FF;
   --gold-fg: #38BDF8;
   --gold-fill: linear-gradient(180deg, #38BDF8, #2473FF);
-  --tile-fill: var(--bg-2); /* promo tiles match the category chips */
-  --tile-edge: inset 0 0 0 1px var(--line);
   --gold-hi: #9ADDFB;
   --gold-hover: #38BDF8;
   --gold-deep: #143F8F;
   --gold-ink: #04101A;
+  --tag-new: #1F6BF2;
   --gold-glow: #0B234F;
   --live: #FF3B3B;
   --info: #B49BFF;
@@ -171,6 +175,7 @@
   --gold-hover: #5FE8D4;
   --gold-deep: #0D6B63;
   --gold-ink: #02201C;
+  --tag-new: #0C8274;
   --gold-glow: #0D3C3A;
   --win: #8BE04E;
   --win-bg: #1D3010;
