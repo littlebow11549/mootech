@@ -22,6 +22,7 @@ html,body{overflow:hidden}
  background:var(--ink);box-shadow:0 10px 50px #01327161;overflow:hidden;font-size:clamp(14px,3.9cqw,18px)
 }
 #splash{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:12px;padding-bottom:8%;color:white;background:linear-gradient(0deg,#03195b 0%,#0756d9da 20%,transparent 44%),url(../images/shark_attack_IMG002_pursuit.webp) 82% center/cover}
+#loadBack{position:absolute;top:max(8px,env(safe-area-inset-top));left:3%;display:flex;align-items:center;gap:.42em;height:40px;padding:0 .9em;background:var(--navy);border:1px solid #c5f2ff;border-radius:24px;color:white;box-shadow:var(--rim);font-size:.94em}
 #splash .brand{width:92%;filter:drop-shadow(0 4px 5px #08255855)}
 #splash p{text-shadow:0 2px 4px #012762;font-size:1.14em;letter-spacing:.12em}
 #loadbar{width:76%;height:9px;background:#03195b;outline:1px solid #fff9;border-radius:16px;margin-top:18px}
@@ -210,7 +211,28 @@ body[data-turned=true] #panel{transform:rotate(90deg);width:min(92dvh,410px);max
 #game[data-phase=ready] #tabs #auto.sel:after{content:'⌄';position:static;margin-left:6px;font-size:.85em}
 #toolbar #toLobby{margin-right:auto;aspect-ratio:auto;padding:0 .8em;gap:.45em;background:var(--navy);box-shadow:var(--rim);font-size:.94em;white-space:nowrap}
 #toLobby svg,#classic svg{height:1.36em;width:1.36em}
-@container portrait (max-width:360px){
- #toolbar{gap:4px;padding-inline:2%}
- #toolbar #toLobby,.wallet{padding-inline:.52em;font-size:.91em}
+/* The waterline separates the live 3D camera from the multiplier. */
+#bonusWater{display:none;position:absolute;inset:0 auto auto 0;width:100%;height:min(72%,calc(100% - 119px));pointer-events:none}
+#stage[data-renderer=webgl] #bonusWater{display:block}
+#stage[data-renderer=webgl] #art{display:none}
+#stage[data-renderer=webgl]:after{height:max(34%,144px);mask-image:linear-gradient(transparent,#000 17%)}
+@container portrait (max-width:389px){
+ #toolbar{padding-inline:2%;gap:4px}
+ #toolbar #toLobby,.wallet{padding-inline:.5em;font-size:.91em}
+}
+@container portrait (min-width:390px){
+ #toolbar.large-balance{padding-inline:2%;gap:4px}
+ #toolbar.large-balance #toLobby,#toolbar.large-balance .wallet{padding-inline:.5em;font-size:.91em}
+}
+@container portrait (max-width:342px){
+ #toolbar [data-do=help]{display:none}
+}
+@container wide (min-width:0px){
+ #bonusWater{height:100%}
+ #stage[data-renderer=webgl]:after{height:100%;mask-image:none;background:linear-gradient(90deg,#001649ca,#0027758c 32%,transparent 56%),linear-gradient(0deg,#011c694f,transparent 45%)}
+}
+@container portrait (min-width:0px){
+ #game:is([data-result=won],[data-result=lost]) #scoreboard .score{bottom:clamp(43px,5.7cqh,64px)}
+ #game:is([data-result=won],[data-result=lost]) #scoreboard strong{font-size:clamp(35px,6.45cqh,65px)}
+ #receipt{padding-block:3px;margin-top:2px}
 }

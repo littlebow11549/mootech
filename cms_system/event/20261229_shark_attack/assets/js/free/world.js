@@ -56,7 +56,7 @@ function spray(scene){
     pos.needsUpdate=true
   }
 }
-export async function createWorld(canvas){
+export async function createWorld(canvas,buildEffects,progress){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(48,1,.15,1400)
   const sun=new T.DirectionalLight(0xfff1d4,1.84);sun.position.set(5,9,6)
@@ -64,10 +64,11 @@ export async function createWorld(canvas){
   const sky=new T.HemisphereLight(0xeeffff,0xb6e8ff,1.52)
   scene.add(sun,sky,rim);scene.fog=new T.FogExp2(0x8fddff,.012)
   const loader=new GLTFLoader()
+  let loaded=0
   const [buildBay,sharkGLB,boatGLB]=await Promise.all([
     loadBay(loader),
     loader.loadAsync(EVENT_CONFIG.models.shark),loader.loadAsync(EVENT_CONFIG.models.boat)
-  ])
+  ].map(asset=>asset.then(data=>{progress?.(24+20*++loaded);return data})))
   const fish=sharkGLB.scene,boat=boatGLB.scene
   scene.add(fish,boat)
   const mixer=new T.AnimationMixer(fish)
@@ -88,19 +89,23 @@ export async function createWorld(canvas){
   const {update:sea,uniforms}=makeWater(scene),foam=spray(scene),buoys=markers(scene)
   const coast=buildBay(scene,uniforms)
   const circuit=makeCircuit(scene,coast,uniforms)
+  const effects=buildEffects?.(scene)
   let time=0,water=0,quality=1,width=0,height=0
   function size(q=quality){
+    if(!canvas.clientWidth||!canvas.clientHeight)return
     quality=q;width=canvas.clientWidth;height=canvas.clientHeight
     const ratio=Math.min(devicePixelRatio,2,Math.sqrt(1550000/(width*height)))*quality
     renderer.setSize(Math.round(width*ratio),Math.round(height*ratio),false)
     camera.aspect=width/height;camera.fov=camera.aspect>1?50:51
+    if(effects){
+      const wide=canvas.dataset.wide==='true'
+      camera.clearViewOffset()
+      camera.fov=wide?35:Math.max(36,32/camera.aspect)
+      if(wide)camera.setViewOffset(width,height,-width*.17,0,width,height)
+    }
     camera.updateProjectionMatrix()
   }
-  function draw(g,dt,crash=0,review=null){
-    if(width!==canvas.clientWidth||height!==canvas.clientHeight)size()
-    const wide=width>height
-    const boost=g.boost>0?Math.min(1,5*g.boost,5*(3-g.boost)):0
-    time+=dt;water+=dt*(1+boost)
+  function chasePose(g,crash,review){
     const a=g.attack,u=g.left,age=g.last?g.time-g.last.at:99
     const fake=a.type==='fake'?smooth(1.7,1.28,u)*smooth(.88,1.18,u):0
     const dive=a.type==='dive'?smooth(2,1.37,u)*smooth(.1,.9,u):0
@@ -112,22 +117,30 @@ export async function createWorld(canvas){
     const lunge=g.ended?1-smooth(.22,.65,crash):Math.max(bite,1-smooth(0,.26,age))
     const miss=review?review.miss:g.ended?0:recovery*(1-lunge)
     const snap=review?review.bite:lunge
+    const turn=g.choice?smooth(0,.18,g.early-u)*g.choice:(g.last?.d||0)*(1-smooth(.16,.68,age))
+    const side=g.ended?a.side*hit:(a.side*(bite-fake)+(g.last?.side||0)*follow)
+    return {turn,side,hit,dive,miss,snap,flip:g.ended?smooth(.04,1.18,crash):0,
+      bt:review?review.bt:active>0&&!g.ended?active*1.16:1.16+elapsed,mt:review?review.mt:age,
+      pose:expressionAt(g,time,review,crash)}
+  }
+  function draw(g,dt,crash=0,review=null,shot=null){
+    if(width!==canvas.clientWidth||height!==canvas.clientHeight)size()
+    const wide=shot?g.wide:width>height
+    const boost=shot?shot.boost:g.boost>0?Math.min(1,5*g.boost,5*(3-g.boost)):0
+    time+=dt;water+=dt*(shot?shot.swell:1+boost)
+    const {turn,side,hit,dive,miss,snap,flip,bt,mt,pose}=shot||chasePose(g,crash,review)
+    const air=shot?shot.air:sin(PI*flip)
     // The race clock owns contact, even at low FPS. Sample clamped single shots with mixer weights.
     const weights=[(1-snap)*(1-miss),snap,miss*(1-snap)]
-    const times=[time%2,review?review.bt:active>0&&!g.ended?active*1.16:1.16+elapsed,review?review.mt:age]
+    const times=[time%2,bt,mt]
     actions.forEach((act,i)=>{act.time=Math.min(act.getClip().duration,Math.max(0,times[i]));act.setEffectiveWeight(weights[i])})
     mixer.update(0)
-    const pose=expressionAt(g,time,review,crash)
     express(...pose)
     const dominant=actions[weights.indexOf(Math.max(...weights))].getClip().name
     if(canvas.dataset.clip!==dominant)canvas.dataset.clip=dominant
-    const turn=g.choice?smooth(0,.18,g.early-u)*g.choice:(g.last?.d||0)*(1-smooth(.16,.68,age))
-    const side=g.ended?a.side*hit:(a.side*(bite-fake)+(g.last?.side||0)*follow)
     const sy=1.27+sin(time*3.3)*.155+hit*.82-dive*3.98-boost*.66
     fish.position.set(side*.99+.33*sin(time*1.57),sy,-4.35+hit*3.26-boost*4)
     fish.rotation.set(-.13-hit*.16+.04*sin(time*2),side*.115+.09*cos(time*1.57),-.11*side+.055*sin(2*time))
-    const flip=g.ended?smooth(.04,1.18,crash):0
-    const air=Math.sin(PI*flip)
     boat.position.set(1.31*turn,.295+.085*sin(time*6)+air*2.25+boost*.24,4.25+.16*sin(time*3)+boost*.8)
     boat.rotation.set(-.062+.047*sin(time*6+.9)+.99*air-.12*boost,turn*.23-.12*sin(time*1.5)+.65*air,turn*-.29+sin(time*3)*.043+flip*2*PI)
     if(review){
@@ -147,6 +160,14 @@ export async function createWorld(canvas){
       camera.position.z=cos(arc)*16
     }
     camera.lookAt(turn*.38,wide?3.16:1.56,0)
+    if(shot){
+      fish.position.z+=shot.close
+      boat.rotation.x-=shot.lift
+      camera.position.set(.22*sin(.64*time)+turn*.44,4.1+shot.rise,15.65+pull-shot.zoom)
+      camera.lookAt(turn*.41,1.78+shot.rise*.44,0)
+      camera.rotateZ(shot.roll)
+      effects(shot,time,boat.position)
+    }
     circuit(g,wide,camera,time)
     buoys(water,wide)
     const {y:heat,z:storm,w:night}=uniforms.climate.value

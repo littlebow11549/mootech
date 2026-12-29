@@ -3,13 +3,16 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-URL = os.getenv('SHARK_URL','http://127.0.0.1:3124/play.html')
+URL = os.getenv('SHARK_URL','http://127.0.0.1:3215/event/20261229_shark_attack/play.html')
+RENDERER = os.getenv('SHARK_RENDERER', 'webgl')
+assert RENDERER in ('webgl','stills')
 OUT = Path(os.environ['SHARK_SHOTS']) if 'SHARK_SHOTS' in os.environ else None
 seen = set()
 issues = []
 
 def check(page, width, height):
-    page.set_default_timeout(4500)
+    # First use decodes three GLBs and compiles the WebGL programs.
+    page.set_default_timeout(60000)
     page.on('pageerror', lambda e: issues.append(str(e)))
     page.on('response',lambda r: issues.append(str(r.status)+' '+r.url[:80]) if r.status>=400 else None)
     # Only advance the game's frame clock when requested. Image decoding and clicks use real time.
@@ -56,9 +59,24 @@ def check(page, width, height):
     page.goto(URL + ('&' if '?' in URL else '?') + 'review=1')
     assert page.locator('#pickMode').is_visible() and page.locator('#freeLink').is_visible()
     assert page.locator('#game').is_hidden()
+    centre = page.locator('#choices').bounding_box()
+    assert abs(centre['x'] + centre['width']/2 - width/2) < .5
+    assert abs(centre['y'] + centre['height']/2 - height/2) < .5
+    assert not page.evaluate('performance.getEntriesByType("resource").some(r=>r.name.includes(".glb"))')
+    sound = page.locator('#sound')
+    sound.click()
+    assert sound.get_attribute('aria-pressed') == 'false'
     page.locator('#prizeLink').click()
     screen('00',True)
     screen('01',True);points(10000);fits()
+    assert page.locator('#stage').get_attribute('data-renderer') == RENDERER
+    assert page.locator('#bonusWater').is_visible() == (RENDERER=='webgl')
+    assert page.locator('#art').is_visible() == (RENDERER=='stills')
+    if RENDERER == 'webgl':
+        assert page.locator('#bonusWater').get_attribute('data-clip') == 'chase_swim'
+    assert sound.get_attribute('aria-pressed') == 'false'
+    sound.click()
+    assert sound.get_attribute('aria-pressed') == 'true'
     # Portrait on every device. A rotated viewport must still accept taps.
     orientation=page.locator('#orientation')
     def toggle():
@@ -139,7 +157,9 @@ def check(page, width, height):
 
 if __name__ == '__main__':
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+        args=['--no-sandbox','--disable-dev-shm-usage']
+        if RENDERER=='stills': args.append('--disable-webgl')
+        browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=args)
         for w,h in [(390,844),(1440,900),(320,640),(360,800),(768,1024),(844,390),(600,400),(1024,768)]:
             page=browser.new_page(viewport={'width':w,'height':h},has_touch=w<1000,is_mobile=w<1000)
             check(page,w,h)

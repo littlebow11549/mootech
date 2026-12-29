@@ -14689,6 +14689,58 @@
       "slots": [
         "models.coast"
       ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "SFX001",
+      "category": "sounds",
+      "path": "assets/sounds/shark_attack_SFX001_wake.mp3",
+      "purpose": "海浪與風聲循環，航行中作為環境音",
+      "bytes": 167372,
+      "sha256": "ae46b2d9e89c8c0d8e3cbc45a3bbf094efabca311abb0256fdf9bc52b0723649",
+      "durationSeconds": 13.88,
+      "slots": [
+        "sounds.wake"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "SFX002",
+      "category": "sounds",
+      "path": "assets/sounds/shark_attack_SFX002_actions.mp3",
+      "purpose": "動作音效 8 段，撲咬、閃躲、落水、爆炸、倒數、達標、下潛、加速",
+      "bytes": 189548,
+      "sha256": "38f62b092da6e38fc28830368b66154e46ed0d9a7b931c3dc9fe97e26347b3ab",
+      "durationSeconds": 13.47,
+      "slots": [
+        "sounds.fx"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "SFX003",
+      "category": "sounds",
+      "path": "assets/sounds/shark_attack_SFX003_captain-zh.mp3",
+      "purpose": "台灣華語男船長 17 句，6 段海域導航與 11 段局內反應",
+      "bytes": 566060,
+      "sha256": "8ca246dbd7ce355afc4614a182377d42bf3d4e0b7b3d12baa142d65652ed4280",
+      "durationSeconds": 35.32,
+      "slots": [
+        "sounds.captain"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "SFX004",
+      "category": "sounds",
+      "path": "assets/sounds/shark_attack_SFX004_engine.mp3",
+      "purpose": "快艇引擎循環，模擬出航到停船",
+      "bytes": 87308,
+      "sha256": "1fc1f315c61f960a1986b0d19ca3b68b44b8cf908d9a192fe5aea8ddcde93b2b",
+      "durationSeconds": 7.22,
+      "slots": [
+        "sounds.engine"
+      ]
     }
   ],
   "sources": [
@@ -15755,6 +15807,13 @@
       "path": "source/3d/shark_attack_SRC012_bay",
       "purpose": "陽光島海灣場景可重建原稿",
       "files": 2
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "sounds",
+      "path": "source/sounds/shark_attack_SRC013_mix",
+      "purpose": "台灣男船長、動作音效與兩段環境循環的 PCM 母帶、剪輯時間和用途",
+      "files": 6
     }
   ],
   "cleanup": {
@@ -15925,6 +15984,24 @@
       "id": "CODE001",
       "path": "glow/glow.js",
       "purpose": "開獎光效，依主題各自演出：舞台燈、霓虹○△□、寶箱漏光、聖誕星塵、泡泡虹彩"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN001",
+      "path": "assets/js/free/world.js",
+      "purpose": "雙模式共用的即時水面、航道浮標、尾流與三段骨架動畫"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN002",
+      "path": "assets/js/free/circuit.js",
+      "purpose": "五個海域的環狀航道、地標、天空與氣候過渡"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN003",
+      "path": "assets/js/bonus-effects.js",
+      "purpose": "獎金事件的救援艇、警示燈、船側水花與爆炸粒子"
     }
   ]
 }
