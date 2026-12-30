@@ -1,20 +1,27 @@
+import {showPose} from './ascent.js'
 import {iceFilm as film,drawIceFrame} from './ice-art.js'
 import {effect,speak} from './sound.js'
 import {reduced,relativeRect,position} from './effects.js'
 
-const atlas=new Image(), block=new Image(), tumble=new Image()
-let decoded=false
-export function loadShatter(){
-  if(reduced.matches||atlas.src) return
+const block=new Image(),tumble=new Image()
+let atlas,loading=false
+export async function loadShatter(){
+  if(reduced.matches||loading||atlas) return
+  loading=true
   const {images,shatter}=window.EVENT_CONFIG
   block.src=images.ice
   tumble.src=images.tumble
-  atlas.decoding='async'
-  atlas.src=shatter
-  atlas.decode().then(()=>{
-    decoded=atlas.naturalWidth===film.width*film.cols &&
-      atlas.naturalHeight===film.height*film.count/film.cols
-  }).catch(()=>{}) // The original vector timeline is playable while offline or loading.
+  try{
+    // Decode off the animation path. An <img> can incur a second full WebP
+    // decode on the first drawImage, delaying the very first crack.
+    const response=await fetch(shatter)
+    if(!response.ok||!window.createImageBitmap)return
+    const bitmap=await createImageBitmap(await response.blob())
+    if(bitmap.width===film.width*film.cols && bitmap.height===film.height*film.count/film.cols){
+      atlas=bitmap
+    }else bitmap.close()
+  }catch{ /* The original vector timeline remains playable. */ }
+  finally{loading=false}
 }
 
 // Advance at most one cel per refresh. A delayed tab never jumps over the impact.
@@ -59,16 +66,17 @@ export async function shatter(tile){
   canvas.id='fracture'
   canvas.setAttribute('aria-hidden','true')
   const pen=canvas.getContext('2d')
-  const sheetReady=decoded, posesReady=tumble.naturalWidth>0
+  const sheetReady=!!atlas, posesReady=tumble.naturalWidth>0
   canvas.dataset.source=sheetReady?'atlas':'vector'
   scene.append(canvas)
   scene.classList.add('impact')
   hero.classList.add('falling')
-  if(posesReady) hero.classList.add('moving')
+  const turn=posesReady&&scene.classList.contains('equipped')
+  if(posesReady&&!turn) hero.classList.add('moving')
   let lift
   function align(){
     board.style.translate=''
-    position(tile,true)
+    position(tile)
     const box=relativeRect(tile)
     const sx=box.width*.98/120,sy=box.height*.94/80
     const x=box.x+box.width/2,y=box.y+box.height/2
@@ -82,20 +90,24 @@ export async function shatter(tile){
     window.addEventListener('resize',align)
     await playFrames(f=>{
       if(f===0) effect('crack')
-      if(f===impact) effect('break')
+      if(f===impact)effect('break')
+      // Solid ice goes behind the climber. Only the flying chips pass in front.
+      if(f===impact+2)canvas.classList.add('spill')
       if(f===impact+6) speak('fall')
       if(sheetReady){
         pen.clearRect(0,0,width,height)
         pen.drawImage(atlas,(f%cols)*width,Math.floor(f/cols)*height,width,height,0,0,width,height)
       }else drawIceFrame(pen,block,f)
       canvas.dataset.frame=f
-      if(posesReady){
-        const i=f<4?0:f<8?1:f<12?2:f<16?3:f<20?4:5
+      if(turn&&f<6)showPose(29-f)
+      else if(posesReady){
+        hero.classList.add('moving')
+        const i=f<7?0:f<10?1:f<13?2:f<16?3:f<20?4:5
         sprite.style.backgroundPosition=(i%3)*50+'% '+Math.floor(i/3)*100+'%'
       }
       const t=Math.max(0,f-impact)
       // Rising recoil followed by a gravity-driven fall, in ledge heights.
-      hero.style.translate='0 '+((.023*t*t-.19*t)*lift)+'px'
+      hero.style.translate='0 '+((.023*t*t-.19*t-Math.min(f/8,1)*.28)*lift)+'px'
       hero.style.opacity=Math.max(0,Math.min(1,(19-t)/6))
       if(f>=impact&&t<=5) board.style.translate=[3,-3,2,-1,1,0][t]+'px 0'
     })
@@ -107,6 +119,7 @@ export async function shatter(tile){
     hero.style.opacity=0
     hero.style.translate=''
     sprite.style.backgroundPosition=''
+    delete hero.dataset.frame
     canvas.remove()
   }
 }

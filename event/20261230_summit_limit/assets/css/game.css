@@ -31,6 +31,15 @@ button:disabled{cursor:default}
 @media(hover:hover){button:enabled:hover{filter:brightness(1.12);transform:translateY(-2px)}}
 button:enabled:active{transform:translateY(3px) scale(.96)}
 body{background:var(--night)}
+#stage[inert]{visibility:hidden}
+#ascent{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  background:radial-gradient(ellipse at 50% 39%,#238defaa,transparent 56%),linear-gradient(#073473,#1664b7 48%,#061f46);color:white}
+#ascent img{border:3px solid #beedff;border-radius:30px;box-shadow:0 5px 0 #072963,0 9px 24px #001e5a88}
+#loadTitle{font-size:25px;font-weight:500;letter-spacing:.06em;text-shadow:0 2px #002960}
+.load-track{width:min(205px,60vw);height:10px;border:1px solid #a3e7ff;background:#082e60;border-radius:12px;overflow:hidden}
+.load-track::after{display:block;content:"";width:55%;height:100%;background:linear-gradient(#d8ffff,#2be6fa);border-radius:inherit;animation:traverse 1s ease-in-out infinite alternate}
+@keyframes traverse{to{transform:translateX(83%)}}
+#loadRetry{font-size:32px;width:56px;background:#0b4080;border:2px solid #c2f3ff;border-radius:15px}
 @media(min-width:507px){
   body{background:linear-gradient(0deg,#153a7194,transparent 50%,#10499a30),var(--mountain) center top/cover fixed no-repeat}
 }
@@ -44,7 +53,6 @@ body{background:var(--night)}
 .ev-topbar{display:flex;position:absolute;top:env(safe-area-inset-top,0px);width:100%;pointer-events:none;z-index:6}
 .ev-sound-wrap{pointer-events:auto;align-items:center;width:100%}
 body[data-event-controls=alpine]{--ev-control-tint:hue-rotate(-128deg) saturate(1.5) brightness(1.5)}
-body .ev-topbar{padding:9px 10px 0}
 #brand{position:absolute;left:2.3%;width:min(43%,calc((var(--top) - var(--inset) - 47px)*1.7));height:calc(var(--top) - var(--inset) - 51px);top:48px;filter:drop-shadow(0 3px 0 #003a853f)}
 #brand img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
 #wallet{display:flex;align-items:center;gap:5px;height:34px;min-width:106px;border:2px solid var(--rim);padding:0 12px 0 6px;background:linear-gradient(var(--night),var(--panel));border-radius:24px;box-shadow:0 3px 0 var(--ink),inset 0 2px 4px var(--night);font-size:16px;margin-right:auto;text-shadow:0 2px var(--ink)}
@@ -92,7 +100,7 @@ label{font-size:13px;color:var(--muted);letter-spacing:.06em;display:block}
 .field button{height:100%;aspect-ratio:1;border-radius:10px;font:bold 27px/1 Arial}
 .field button:disabled,#secondary:disabled{filter:grayscale(.7);opacity:.62}
 #mode{font-size:16px;justify-content:space-around}
-#mode span{width:10px;height:10px;transform:translateY(-3px) rotate(45deg);border:solid var(--muted);border-width:0 3px 3px 0}
+#mode span:not(.tap-wave){width:10px;height:10px;transform:translateY(-3px) rotate(45deg);border:solid var(--muted);border-width:0 3px 3px 0}
 #mode i{width:26px;height:22px;display:flex;align-items:flex-end;gap:3px}
 #mode em{height:48%;width:6px;background:#4273a6;border-radius:2px}
 #mode em:nth-child(2){height:74%}
@@ -124,8 +132,7 @@ dialog .cta{font-size:22px;width:100%;height:56px;margin:20px 0 2px}
 .log{background:#06235099;font-size:15px;text-align:left}
 .log b,.big{color:var(--gold)}
 .big{font-size:38px;display:block;text-shadow:0 3px 0 #7c300b}
-select,input{font:inherit;color:white;background:var(--night);border:2px solid var(--edge);border-radius:10px;padding:10px 12px;min-width:0}
-input{width:100%;font-size:14px;user-select:all}
+select{font:inherit;color:white;background:var(--night);border:2px solid var(--edge);border-radius:10px;padding:10px 12px;min-width:0}
 select{margin-left:12px}
 .scene{width:100%;aspect-ratio:2.04;background:var(--outcomes) center/100% 306%;border:2px solid var(--rim);border-radius:16px;box-shadow:0 4px 0 var(--night);margin-bottom:15px}
 .scene.win{background-position:center top}
@@ -156,10 +163,9 @@ body:not([data-lang=zh]) .cta{font-size:clamp(16px,calc(var(--width)*.05),22px);
  .blue{font-size:12px}
 }
 @media(max-width:355px),(max-height:600px){
- body .ev-topbar{padding:6px 7px 0}
- .ev-sound-wrap{gap:5px!important}
  #wallet{font-size:14px;min-width:90px;padding-right:8px}
  #wallet svg{width:24px;height:24px}
+ #coins{font-size:clamp(11px,4vw,14px)}
  #mode{font-size:13px}
  #mode i{width:20px;height:16px}
  #brand{top:43px;height:calc(var(--top) - var(--inset) - 45px)}
@@ -181,3 +187,16 @@ body:not([data-lang=zh]) .cta{font-size:clamp(16px,calc(var(--width)*.05),22px);
 .tap-wave{position:absolute;z-index:2;pointer-events:none;inset:0;border-radius:inherit;background:radial-gradient(circle farthest-side at var(--x) var(--y),#fff9,#fff3 50%,transparent 98%);animation:push-light 310ms ease-out forwards}
 @keyframes push-light{0%{opacity:.88;box-shadow:inset 0 3px 8px #03153866}100%{opacity:0}}
 #controls button:enabled:active{transform:translateY(3px) scale(.97);filter:brightness(1.15)}
+/* IMG016 · 24 climbing cells followed by the six-cell turn. */
+#stage.equipped #hero.landed:not(.moving){width:min(17.8%,calc(var(--row)*1.09));aspect-ratio:1}
+#stage.equipped #hero.landed:not(.moving) #sprite{background:var(--climb) 0 0/600% 500% no-repeat}
+#hero.ascending:before,#stage:has(.ascending) .status{visibility:hidden}
+#stage.crest #brand,#stage.crest #gauge{visibility:hidden}
+#stage.equipped #hero.celebrate:not(.moving) #sprite{background-position:0 100%}
+#stage.impact #hero.falling{z-index:5}
+#stage.impact #fracture.spill{z-index:6}
+#stage.equipped.has-cheer #hero.celebrate:not(.moving) #sprite{background:var(--jump) 100% 100%/300% 200% no-repeat;animation:cheer .52s steps(1) both}
+@keyframes cheer{0%{background-position:0 0}18%{background-position:50% 0}35%{background-position:100% 0}50%{background-position:0 100%}78%{background-position:50% 100%}100%{background-position:100% 100%}}
+.ice-hit,.ice-chip{position:absolute;pointer-events:none;z-index:4}
+.ice-hit{width:25px;height:25px;margin:-12px;background:white;clip-path:polygon(50% 0,60% 38%,85% 14%,67% 44%,100% 50%,64% 59%,82% 87%,58% 68%,50% 100%,42% 63%,0 50%,38% 39%)}
+.ice-chip{width:6px;height:9px;background:linear-gradient(60deg,#56d9ff 45%,#fff 48%);clip-path:polygon(60% 0,100% 60%,64% 100%,0 85%,6% 32%)}

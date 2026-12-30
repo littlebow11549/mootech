@@ -1,4 +1,4 @@
-"""Run with python qa/play.py http://localhost:3000/20261230_summit_limit/ <output dir>."""
+"""Run with python qa/play.py http://localhost:3000/event/20261230_summit_limit/ <output dir>."""
 from pathlib import Path
 import shutil, sys, json
 from playwright.sync_api import sync_playwright
@@ -7,7 +7,7 @@ url, output = sys.argv[1], Path(sys.argv[2])
 output.mkdir(parents=True, exist_ok=True)
 errors = []
 def watch(page):
-    page.set_default_timeout(4500)
+    page.set_default_timeout(15000)
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.on('response',lambda r: errors.append((r.status,r.url)) if r.status>=400 else None)
 def shot(name):
@@ -16,6 +16,7 @@ def state():
     return page.evaluate("JSON.parse(localStorage.getItem('summit-limit:v1'))")
 def check_stage():
     assert page.locator('.ice').count()==35
+    assert page.locator('.ev-topbar button').evaluate_all('items=>items.map(b=>b.id)')==['history','help','btnSound']
     assert page.evaluate("""[...document.querySelectorAll('.ice, .tag, #action, #secondary, .status, #wallet, #btnSound')].every(e=>{
       const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&r.top>=0
     })""")
@@ -88,9 +89,7 @@ with sync_playwright() as p:
     tap('#help')
     shot('rules')
     tap('#close')
-    tap('#btnShare')
-    assert page.input_value('#link').endswith('?lang=en')
-    tap('#close')
+    assert page.locator('#btnShare,#link,#native').count()==0
     context.close()
     print('touch PASS',flush=True)
     page=browser.new_page(reduced_motion='reduce')

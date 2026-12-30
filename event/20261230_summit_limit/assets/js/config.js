@@ -31,6 +31,7 @@ window.EVENT_CONFIG = {
     slope: 'assets/images/summit_limit_IMG007_slope.webp',
     tumble: 'assets/images/summit_limit_IMG015_tumble.webp',
     climber: 'assets/images/summit_limit_IMG003_cub.webp',
+    climb: 'assets/images/summit_limit_IMG016_climb.webp',
     jump: 'assets/images/summit_limit_IMG004_jump.webp',
     outcomes: 'assets/images/summit_limit_IMG006_outcomes.webp',
     ice: 'assets/images/summit_limit_IMG005_ice.svg'

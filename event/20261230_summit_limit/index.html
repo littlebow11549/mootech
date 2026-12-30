@@ -15,11 +15,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A snow leopard climber catches a green gem on a snowy peak.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/images/summit_limit_IMG007_slope.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/summit_limit_FNT001_round.woff2" crossorigin>
 <link rel="stylesheet" href="../shared/buttons/buttons.css">
 <link rel="stylesheet" href="assets/css/game.css">
 <script src="assets/js/config.js"></script>
-<script type="module" src="assets/js/game.js"></script>
+<script type="module" src="assets/js/game.js" onerror="document.getElementById('loadRetry').hidden=false"></script>
 </head>
 <body data-event-controls="alpine">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -35,7 +36,13 @@
   <symbol id="flag" viewBox="0 0 90 90"><path stroke="#1c3660" stroke-width="6" d="M12 85V9"/><path stroke="white" stroke-width="2" d="M11 85V8"/><circle cx="12" cy="7" r="5" fill="url(#gold)" stroke="#633e33" stroke-width="2"/><path fill="url(#red)" stroke="#8c1430" stroke-linejoin="round" stroke-width="2" d="M15 12Q32 2 46 12T84 13L73 27 85 39Q65 51 48 42T15 45Z"/><path fill="#fff" d="M34 15l3.5 7 8 1-6 5 1.6 8-7-4-7 4 1.5-8-5.8-5 8-1Z"/><path d="M16 14Q31 6 46 15T80 16" fill="none" stroke="#ffad71" stroke-width="2"/></symbol>
  </defs>
 </svg>
-<main id="stage">
+<div id="ascent" role="status" aria-label="Loading">
+ <img width="136" height="136" src="assets/images/summit_limit_IMG013_icon.webp" alt="">
+ <div id="loadTitle">Summit Limit</div>
+ <div class="load-track"></div>
+ <button type="button" hidden id="loadRetry" onclick="location.reload()">↻</button>
+</div>
+<main id="stage" aria-busy="true" inert>
  <div id="scenery"></div>
  <div class="summit"><svg><use href="#flag"/></svg></div>
  <canvas id="snow" aria-hidden="true"></canvas>
@@ -45,7 +52,6 @@
    <div id="wallet"><svg><use href="#coin"/></svg><b id="coins"></b></div>
    <button id="history" data-label="history"><svg viewBox="0 0 32 32"><path d="M5 14a11.5 11.5 0 1 1 2.5 10M4 7v8h8M16 9v8l5 3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
    <button id="help" data-label="help">?</button>
-   <button id="btnShare" data-label="share"></button>
    <button id="btnSound" data-label="sound" aria-pressed="true"></button>
   </div>
  </header>

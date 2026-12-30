@@ -15,10 +15,10 @@ CATEGORIES = {'images': '圖片', 'music': '背景音樂', 'sounds': '音效', '
 MEDIA = {'.webp', '.png', '.svg', '.jpg', '.jpeg', '.gif', '.mp3', '.wav', '.ogg', '.mp4', '.mov', '.glb', '.gltf', '.fbx', '.blend'}
 
 def categories(rows):
-    # Video is opt-in. Do not create empty media or source folders for other games.
-    if any(a['category'] == 'videos' for a in rows):
-        return {**CATEGORIES, 'videos': '影片'}
-    return CATEGORIES
+    # Only events explicitly tracking these assets receive extra folders.
+    used = {a['category'] for a in rows}
+    optional = {'videos': '影片', 'fonts': '字型'}
+    return {**CATEGORIES, **{k:v for k,v in optional.items() if k in used}}
 
 def load():
     return json.loads(MANIFEST.read_text())
@@ -27,6 +27,10 @@ def describe(a):
     size = f"{a['width']}×{a['height']}" if 'width' in a else ''
     if a.get('frames', 1) > 1:
         size += f"；{a['frames']} 幀／{a.get('durationMs', '?')}ms 無縫循環"
+    if a.get('atlasFrames'):
+        size += f" · {a['atlasFrames']} 格／{a['durationMs']}ms 單次"
+    if a.get('category') == 'fonts':
+        return f"{a['bytes']:,} bytes"
     if 'durationSeconds' in a:
         size += f"{a['durationSeconds']} 秒"
     return size or '依原交付規格'
@@ -144,7 +148,7 @@ def check(data):
                 if getattr(im, 'n_frames', 1) != a.get('frames', 1):errors.append(f'動畫幀數不符：{p}')
                 if a.get('transparency') == '保留 alpha' and 'A' not in im.getbands():errors.append(f'缺少透明通道：{p}')
         if str(p) not in slots and a['event']!='shared':
-            # Metadata references (social image) are the only non-config runtime media.
+            # Document-level references include metadata, icons and font preloads.
             if p.name not in (root/'index.html').read_text():errors.append(f'無程式引用的素材：{p}')
     for event,refs in configs().items():
         root=ROOT/'event'/event
@@ -154,10 +158,11 @@ def check(data):
     for event in {a['event'] for a in data['assets']}:
         root=ROOT/'event'/event
         if not (root/'docs/ASSETS.md').is_file():errors.append(f'缺少素材清單：{event}')
-        for c in categories(a for a in data['assets'] if a['event'] == event):
+        titles = categories(a for a in data['assets'] if a['event'] == event)
+        for c in titles:
             if not (root/'assets'/c/'README.md').is_file():errors.append(f'缺少分類製作說明：{event}/{c}')
         for p in (root/'assets').rglob('*'):
-            if p.is_file() and p.suffix in MEDIA and p not in paths:errors.append(f'未列入素材表的檔案：{p}')
+            if p.is_file() and (p.suffix in MEDIA or ('fonts' in titles and p.suffix == '.woff2')) and p not in paths:errors.append(f'未列入素材表的檔案：{p}')
         if (root/'alternatives').exists():errors.append(f'不應保留淘汰素材目錄：{event}')
     for item in data.get('procedural', []):
         if not (ROOT/'event'/item['event']/item['path']).is_file():errors.append(f'程式來源缺少：{item}')

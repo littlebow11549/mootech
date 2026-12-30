@@ -18,11 +18,12 @@ def check(page,lang):
     frame.locator('#brand img').wait_for()
     assert frame.locator('body').get_attribute('data-lang')==lang
     assert frame.locator('.ice').count()==35
+    assert frame.locator('.ev-topbar button').evaluate_all('bs=>bs.map(b=>b.id)')==['history','help','btnSound']
     frame.locator('#brand img').evaluate('async i=>{await i.decode();await document.fonts.ready}')
     assert frame.locator('#stage').evaluate('''s=>{
         const box=s.getBoundingClientRect()
         return box.height>box.width && box.width<=innerWidth+1 &&
-        [...document.querySelectorAll('#action,#secondary,#mode,.ice,.tag,#history,#help,#btnShare,#btnSound')].every(el=>{
+        [...document.querySelectorAll('#action,#secondary,#mode,.ice,.tag,#history,#help,#btnSound')].every(el=>{
            const b=el.getBoundingClientRect()
            return b.left>=box.left-1&&b.right<=box.right+1&&b.top>=box.top-1&&b.bottom<=box.bottom+1
         })
@@ -96,6 +97,7 @@ with sync_playwright() as pw:
         print('Testing', path,flush=True)
         page.goto(BASE+str(path.parent)+'/'+start,wait_until='domcontentloaded')
         if mobile and edition=='v2':
+            page.keyboard.press('Escape')  # Close home promotions before opening Menu.
             page.locator('[data-tabbar-menu]').click()
         link=page.locator('a[href*="summit-limit.html"],button[data-nav-href*="summit-limit.html"]').first
         link.wait_for(state='attached')

@@ -38,7 +38,7 @@ export function burst(tile, broken=false){
   }
 }
 
-const hero=document.querySelector('#hero'),sprite=document.querySelector('#sprite')
+const hero=document.querySelector('#hero')
 const stage=document.querySelector('#stage')
 export function relativeRect(tile){
   const target=tile.getBoundingClientRect(), frame=stage.getBoundingClientRect()
@@ -46,28 +46,13 @@ export function relativeRect(tile){
 }
 export function position(tile,edge=false) {
   hero.classList.toggle('landed',!!tile)
-  if(!tile){hero.style.cssText='';return}
+  if(!tile){
+    hero.style.cssText=''
+    hero.classList.remove('celebrate')
+    stage.classList.remove('crest')
+    return
+  }
   const box=relativeRect(tile)
   hero.style.left=box.x+box.width/2+'px'
   hero.style.top=box.y+box.height*(edge ? .19 : .85)+'px'
-}
-export async function leap(tile,edge=false) {
-  const start=hero.getBoundingClientRect()
-  position(tile,edge)
-  if(reduced.matches) return
-  const end=hero.getBoundingClientRect()
-  const dx=start.x+start.width/2-end.x-end.width/2,dy=start.bottom-end.bottom
-  const scale=start.height/end.height
-  const height=Math.min(Math.max(end.height*1.2,Math.abs(dx)*.22),Math.max(8,Math.min(start.top,end.top)*.85))
-  const path=Array.from({length:21},(_,i)=>{
-    const t=i/20, p=Math.max(0,Math.min(1,(t-.15)/.65))
-    const x=dx*(1-p), y=dy*(1-p)-height*4*p*(1-p)
-    return {transform:'translate(-50%,-100%) translate('+x+'px,'+y+'px) scale('+(1+(scale-1)*(1-p))+')'}
-  })
-  hero.classList.add('moving')
-  const duration=560
-  const poses=['0 0','50% 0','100% 0','0 100%','50% 100%','100% 100%','0 0']
-  sprite.animate(poses.map((backgroundPosition,i)=>({backgroundPosition,offset:[0,.04,.17,.37,.78,.9,1][i],easing:'steps(1,end)'})),duration)
-  await hero.animate(path,{duration}).finished
-  hero.classList.remove('moving')
 }

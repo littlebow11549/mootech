@@ -27,3 +27,15 @@ for (let level=0;level<3;level++) {
   assert(!game.start())
 }
 console.log('PASS start / scout / duplicate / restore / cash / fall / restart / summit / empty')
+
+const config=window.EVENT_CONFIG
+for(const invalid of [{},{level:2,coins:1000,stake:100,run:{steps:[2]}},{level:-1,coins:35,stake:10}]) {
+  const reset=new Climb(config,invalid,()=>0)
+  assert.equal(reset.state.run,null)
+  assert(reset.start())
+  assert.equal(reset.jump(0,4).kind,'safe')
+}
+const broken=new Climb(config,{level:1,coins:30,stake:10,logs:[null,{kind:'cash',steps:'?'},5]})
+assert.deepEqual(broken.state.logs,[])
+assert.equal(broken.state.coins,30)
+console.log('PASS corrupt saved round / invalid history / preserved valid coins')

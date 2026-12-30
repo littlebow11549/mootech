@@ -2,7 +2,8 @@ import {shatter,loadShatter} from './shatter.js'
 import {Climb} from './climb.js'
 import {levels,params,lang,t} from './words.js'
 import {effect,speak} from './sound.js'
-import {burst,reduced,position,leap} from './effects.js'
+import {ascend} from './ascent.js'
+import {burst,reduced,position} from './effects.js'
 
 const cfg=window.EVENT_CONFIG, $=id=>document.getElementById(id)
 const icon=(id,cls='')=>'<svg class="'+cls+'" aria-hidden="true"><use href="#'+id+'"/></svg>'
@@ -19,12 +20,16 @@ document.documentElement.lang=lang==='zh'?'zh-Hant':lang
 document.documentElement.dataset.skin=params.get('skin')||'sapphire'
 document.body.dataset.lang=lang
 document.title=t('title')
+$('loadTitle').textContent=document.title
+// Prepare the on-screen images only. Missing artwork must not strand the player.
+function prepare(src){
+  const image=new Image()
+  image.src=src
+  return image.decode()
+}
 for(const [id,src] of Object.entries(cfg.images)) {
   document.documentElement.style.setProperty('--'+(id==='climber'?'cub':id),'url("'+new URL(src,document.baseURI).href+'")')
 }
-if(location.protocol==='file:') $('btnShare').hidden=true
-const sheet=new Image()
-sheet.src=cfg.images.jump
 $('brand').innerHTML='<img src="'+cfg.logos[lang]+'" alt="'+t('title')+'">'
 for(const el of document.querySelectorAll('[data-text]')) el.textContent=t(el.dataset.text)
 for(const el of document.querySelectorAll('[data-label]')) el.title=el.ariaLabel=t(el.dataset.label)
@@ -90,7 +95,7 @@ function hud(run=s.run){
   secondary.innerHTML=auto?icon('auto')+t('stop'):active?icon('pick')+t(run.scout?'used':'scout'):icon('auto')+t('auto')
   secondary.disabled=active&&!auto&&!!run.scout
 
-  for(const id of ['help','history','btnShare','mode']) $(id).disabled=busy
+  for(const id of ['help','history','mode']) $(id).disabled=busy
 }
 function render(){
   save()
@@ -111,17 +116,6 @@ $('help').onclick=()=>{
   $('confirm').onclick=()=>dialog.close()
 }
 $('history').onclick=()=>panel('history',s.logs.length?s.logs.map(l=>'<div class="log"><span>'+t(l.kind)+' · '+l.steps+'/7<small>'+new Date(l.at).toLocaleString(lang)+' · '+t(levels[l.level])+'</small></span><b>'+fmt(l.stake)+' → '+fmt(l.paid)+'</b></div>').join(''):'<p>'+t('empty')+'</p>')
-$('btnShare').onclick=()=>{
-  const url=new URL(location.href)
-  url.search='?lang='+(lang==='zh'?'en':lang)
-  panel('share','<input id="link" aria-label="URL" readonly>'+button('copy')+(navigator.share?'<button class="option" id="native">'+t('share')+'</button>':''))
-  $('link').value=url.href
-  $('confirm').onclick=async()=>{
-    $('link').select()
-    try{await navigator.clipboard.writeText(url.href);$('confirm').textContent=t('copied')}catch{$('link').focus();$('link').select()}
-  }
-  if($('native')) $('native').onclick=()=>navigator.share({url:url.href}).catch(()=>{})
-}
 $('mode').onclick=()=>{
   panel('difficulty',levels.map((k,i)=>'<button class="option '+(s.level===i?'active':'')+'"><span>'+t(k)+'<small>'+t('danger')+' '+(i+1)+' / 5</small></span><b>'+cfg.rates[i].at(-1)+'x</b></button>').join(''))
   $('content').querySelectorAll('button').forEach((el,i)=>el.onclick=()=>{s.level=i;dialog.close()})
@@ -179,12 +173,12 @@ async function move(row,i){
   busy=true
   save()
   old.classList.add('pressed')
-  for(const b of document.querySelectorAll('.ice,#help,#history,#btnShare,#action')) b.disabled=true
+  for(const b of document.querySelectorAll('.ice,#help,#history,#action')) b.disabled=true
   secondary.disabled=!auto
   effect('jump')
   const failed=result.kind==='fall'
-  if(sheet.naturalWidth) await leap(old,failed)
-  else {position(old); await delay(150)}
+  $('hint').textContent=t('climbing')
+  await ascend(old)
   if(failed){
     old.classList.remove('pressed')
     await shatter(old)
@@ -212,14 +206,16 @@ async function finish(result){
   clearTimeout(timer)
   hud(result.run)
   secondary.disabled=true
+  $('hint').textContent=t(result.kind)
+  action.textContent=t(result.kind)
   draw(result.run,true)
   if(result.kind==='fall') tileAt(result.steps,result.broken).classList.add('broken')
   if(result.kind==='win'){
     const flag=document.querySelector('.summit svg')
-    await leap(flag)
+    await ascend(flag,true)
     burst(flag)
   }
-  await delay(reduced.matches?40:result.kind==='fall'?95:420)
+  await delay(reduced.matches?40:result.kind==='fall'?95:result.kind==='win'?650:420)
   if(result.paid){
     effect('cash')
     speak(result.kind)
@@ -233,3 +229,12 @@ document.addEventListener('visibilitychange',schedule)
 window.addEventListener('resize',()=>{if(!busy) place()})
 render()
 if(s.run) loadShatter()
+const initialArt=Promise.allSettled([
+  $('brand').querySelector('img').decode(),prepare(cfg.images.slope),prepare(cfg.images.climber),
+  prepare(cfg.images.ice),document.fonts.ready
+])
+Promise.race([initialArt,delay(4500)]).then(()=>{
+  $('stage').inert=false
+  $('stage').removeAttribute('aria-busy')
+  $('ascent').remove()
+})

@@ -4,7 +4,7 @@ import {lang} from './words.js'
 
 const soundToggle=document.querySelector('#btnSound')
 const media=window.EVENT_CONFIG.sounds
-const cache=new Map()
+const cache=new Map(),oneShots=new Set()
 const levelsByTrack={wind:.32,guide:.81,actions:.69}
 const cues={
   tap:[0,.34,.74],release:[.55,.31,.72],pick:[1.1,.37,.95],jump:[1.7,.43,1],
@@ -19,7 +19,7 @@ soundToggle.ariaPressed=String(enabled)
 function fetchTrack(src){
   if(!cache.has(src)){
     const item={}
-    item.file=fetch(src).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null)
+    item.file=fetch(src,{priority:src===media.wind?'low':'auto'}).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null)
     cache.set(src,item)
   }
   return cache.get(src)
@@ -36,9 +36,10 @@ function preloadSound(){
   if(enabled&&!document.hidden){
     fetchTrack(media.actions)
     fetchTrack(media.guide[lang])
-    fetchTrack(media.wind)
+    if(document.readyState==='complete')fetchTrack(media.wind)
   }
 }
+preloadSound()
 window.addEventListener('load',preloadSound,{once:true})
 function canPlay(){return enabled&&started&&!document.hidden&&!!mixer}
 function fadeGain(node,value,duration){
@@ -53,6 +54,10 @@ function playClip(buffer,gain,time=0,duration=0,rate=1,loop=false){
   node.playbackRate.value=rate
   volume.gain.value=gain
   node.connect(volume).connect(output)
+  if(!loop){
+    oneShots.add(node)
+    node.addEventListener('ended',()=>oneShots.delete(node),{once:true})
+  }
   if(duration) node.start(0,time,duration)
   else node.start()
   return {node,volume}
@@ -72,7 +77,7 @@ export function startSound(){
   if(!enabled||document.hidden)return
   try{
     if(!mixer){
-      mixer=new AudioContext({latencyHint:'interactive'})
+      mixer=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'})
       output=mixer.createGain()
       output.connect(mixer.destination)
       decoded(media.actions)
@@ -100,7 +105,7 @@ export async function speak(line){
   if(voice&&['steady','near'].includes(line))return
   const n=++request,asked=performance.now()
   const buffer=await decoded(media.guide[lang])
-  if(!buffer||n!==request||!canPlay()||performance.now()-asked>1200)return
+  if(!buffer||n!==request||!canPlay()||performance.now()-asked>(line==='start'?2600:1200))return
   endVoice()
   if(wind)fadeGain(wind.volume,.085,.025)
   const call=playClip(buffer,levelsByTrack.guide,offset,1.98)
@@ -123,16 +128,22 @@ function tick(low){
   o.start()
   o.stop(now+.065)
 }
-export function effect(name,rate=1){
+export function effect(name,rate=1,volume=1){
   if(!canPlay()) return
   const buffer=cache.get(media.actions)?.audio
   if(!buffer){tick(name==='tap');return}
   const [time,duration,gain]=cues[name]
-  playClip(buffer,levelsByTrack.actions*gain,time,duration,rate)
+  playClip(buffer,levelsByTrack.actions*gain*volume,time,duration,rate)
 }
 function quiet(){
+  if(!mixer)return
   endVoice()
-  if(mixer)fadeGain(output,0,.007)
+  fadeGain(output,0,.006)
+  for(const node of oneShots)node.stop(mixer.currentTime+.03)
+  // A fast second tap must leave audio running. A muted tab can sleep.
+  setTimeout(()=>{
+    if(!enabled||document.hidden)mixer.suspend().catch(()=>{})
+  },45)
 }
 soundToggle.addEventListener('click',()=>{
   enabled=!enabled
@@ -147,9 +158,11 @@ soundToggle.addEventListener('click',()=>{
 document.addEventListener('visibilitychange',()=>{
   if(!mixer)return
   if(document.hidden){
-    endVoice()
-    mixer.suspend().catch(()=>{})
-  }else if(enabled&&started)startSound()
+    quiet()
+  }else if(enabled&&started){
+    startSound()
+    fadeGain(output,1,.013)
+  }
 })
 
 // Sound on actual button activation, tactile press highlight on contact.
@@ -159,7 +172,7 @@ document.addEventListener('pointerdown',e=>{
   if(button!==soundToggle)startSound()
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||button.classList.contains('ice'))return
   const r=button.getBoundingClientRect()
-  const pulse=document.createElement('i')
+  const pulse=document.createElement('span')
   pulse.className='tap-wave'
   pulse.style.setProperty('--x',e.clientX-r.x+'px')
   pulse.style.setProperty('--y',e.clientY-r.y+'px')
