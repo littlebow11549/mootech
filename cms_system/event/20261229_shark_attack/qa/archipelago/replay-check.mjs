@@ -30,11 +30,11 @@ for(const bonus of [false,true])for(const full of [false,true]){
   assert.equal(track.zones.join(),cues.join())
   assert.equal(actions.size,bonus?10:12)
   if(!bonus)assert.equal(loot.size,14)
-  for(let i=30;i>0;i--){
+  for(let i=zones.length;i>0;i--){
     const target=track.cue(i)
     assert.ok(target<track.zones[i]/hz)
     assert.equal(track.at(target).run.zone,i-1)
-    assert.equal(track.at(track.zones[i]/hz).run.zone,i%30)
+    assert.equal(track.at(track.zones[i]/hz).run.zone,i%zones.length)
   }
   const first=track.at(0)
   assert.equal(first.distance,0)

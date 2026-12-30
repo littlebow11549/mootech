@@ -1,4 +1,4 @@
-import {M} from './mesh.js?v=sr35'
+import {M} from './mesh.js?v=sr36'
 
 // Consolidate subpixel details on each physical component, independently
 // for each paint. Work in model units and leave rigged or moving seams alone.
@@ -14,6 +14,7 @@ bins[M.elm]=.451;bins[M.lattice]=.27;bins[M.ricePaper]=.28;bins[M.ironstone]=.61
 bins[M.clapboard]=.51;bins[M.carpet]=.81;bins[M.tulip]=.41;bins[M.course]=0
 bins[M.royal]=.29;bins[M.lapis]=.17;bins[M.dune]=.77
 bins[M.celadon]=.45;bins[M.ormolu]=.39;bins[M.bamboo]=.38;bins[M.planks]=.53
+bins[M.sienna]=.417;bins[M.butte]=.291;bins[M.corroded]=.31;bins[M.gilt]=.29
 bins[M.snow]=.71;bins[M.ice]=.43
 function collapse(mesh,distance){
   const {positions:p,colors:c,faces:f}=mesh

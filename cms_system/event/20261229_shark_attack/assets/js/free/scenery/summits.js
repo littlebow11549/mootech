@@ -1,8 +1,9 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr35'
+import {centreAt} from '../course.mjs?v=sr36'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr36'
 
 // Radiating spurs share a summit and narrow as they climb. Cross ridges
 // accumulate drift snow on the lee side of the peak. The channel remains
-// open through the lower valley, including the 30 -> 01 return bend.
+// open through the lower valley, including the 20 -> 01 return bend.
 export function massif(b){
   const {grid,range,random,pick}=b
   function peak(x,z,r,d,h,shear=0,twist=.17,ice=.51,detail=1){
@@ -19,7 +20,7 @@ export function massif(b){
       const w=(1-v)**.921*(.89+.66*blade+range(-.044,.046))
       const q=shear*v+1.36*sin(v*11.1+seed)
       const X=x+r*cos(az)*w+q,Z=z+d*sin(az)*w+2.61*sin(7.44*v+seed)
-      const track=-Z*Z/7162
+      const track=centreAt(Z)
       const span=(X-track)*axis-8.61
       const half=8.61+.5*(span+sqrt(span*span+121.))
       const Y=h*clamp(v+(.043*sin(a*19.13+v*16.41)+range(-.019,.017))*(1-v)**.67)*smooth(-3.,30.,span)-2.13
@@ -79,7 +80,7 @@ export function backwall(b,knots,front=-159,thickness=123,ripples=1){
     const x=X+driftX
     const z=front-thickness*(.803*v+.018*fold)-6.61*cos(X*.074)
       +funnel*(7.11*fold+4.11*facet)+.86*sin(X*.39+28.41*v)
-    const side=x+z*z/7162.
+    const side=x-centreAt(z)
     const y=(high+7.41*cos(v*15.46+X*.016)*funnel+3.11*fold)*rise
     // The low foothills part at the channel. They never pinch the ridgeline.
     const margin=smooth(7.41,31.47,abs(side))

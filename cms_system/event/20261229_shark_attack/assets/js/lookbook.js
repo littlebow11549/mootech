@@ -11,7 +11,7 @@
   tryArt:["試玩新版 ↗","Try the build ↗","체험하기 ↗","ทดลองเล่น ↗","試遊する ↗"],
   waitScene:["正在準備 3D 場景","Loading 3D scene","3D 장면 준비 중","กำลังโหลดฉาก 3D","3D シーンの準備中"],
   noScene:["無法顯示 3D。請開啟 WebGL 2 後重新整理，或先看設計圖。","3D unavailable. Enable WebGL 2 and reload, or switch to Concept.","WebGL 2를 켜고 새로 고침하거나 시안을 확인하세요.","เปิด WebGL 2 แล้วโหลดใหม่ หรือดูภาพร่าง","WebGL 2 を有効にして再読み込みするか、デザインをご覧ください。"],
-  loopDone:["已繞行 30 個海域，回到陽光島","All 30 seas, back at Sunshine Island","30개 구역을 돌아 출발지에 도착했습니다","ครบทั้ง 30 เขต กลับสู่จุดเริ่มต้นแล้ว","30 海域を通り出発地に戻りました"],
+  loopDone:["已繞行 20 個海域，回到陽光島","All 20 seas, back at Sunshine Island","20개 구역을 돌아 출발지에 도착했습니다","ครบทั้ง 20 เขต กลับสู่จุดเริ่มต้นแล้ว","20 海域を通り出発地に戻りました"],
   "book": [
     "美術預覽",
     "Art book",
@@ -217,7 +217,7 @@
   ]
 })
   const chapters = [
-    ["bookOcean",[["sun","sun"],["reef","reef"],["volcano","volcano"],["storm","storm"],["stars","stars"],["ice","ice"],["whale","whale"],["fjord","fjord"],["falls","falls"],["shrine","shrine"],["sakura","sakura"],["lantern","lantern"],["junk","junk"],["dragon","dragon"],["mills","mills"],["aegean","aegean"],["dunes","dunes"],["mesa","mesa"],["rail","rail"],["ruins","ruins"],["temple","temple"],["pirate","pirate"],["skull","skull"],["foundry","foundry"],["docks","docks"],["city","city"],["wheel","wheel"],["balloon","balloon"],["prism","prism"],["regatta","regatta"]]],
+    ["bookOcean",EVENT_CONFIG.zoneIds.map(id=>[id,id])],
     ["bookItems",[["item-turbo","turbo"],["item-fuel","fuel"],["item-shield","shield"],["item-magnet","magnet"],["item-clock","clock"],["item-treasure","treasure"],["item-bait","bait"],["item-reverse","reverse"]]],
     ["bookMoves",[["move-side","side"],["move-front","front"],["move-dive","dive"],["move-wave","wave"],["move-fake","fake"],["move-breach","breach"],["move-tail","tail"],["move-double","double"],["move-spiral","spiral"],["move-jaw","jaw"],["move-cross","cross"],["move-ram","ram"]]],
     ["bookEvents",[["event-shoal","shoal"],["event-pod","pod"],["event-maelstrom","maelstrom"],["event-wreck","wreck"],["event-jet","jet"],["event-meteor","meteor"]]],
@@ -270,7 +270,7 @@
       loading=true
       el('hold').hidden=true
       note('waitScene')
-      import('./free/study.js?v=sr35').then(mod=>mod.openStudy(el('realtime'),problem,()=>{
+      import('./free/study.js?v=sr36').then(mod=>mod.openStudy(el('realtime'),problem,()=>{
         note('loopDone');pause(true)
       },next==='asLap'?'lap':target)).then(ready=>{loading=false;stage=ready;display()}).catch(problem)
     }

@@ -102,7 +102,7 @@ for(const lang of ['zh','en','ja','ko','th'])for(const art of [false,true])for(c
   pending[0]()
   await settle()
   assert.equal(nodes.artbar['aria-valuenow'],'100')
-  assert.equal(urls.length,40)
+  assert.equal(urls.length,zones.length+10)
   cases++
 }
 {

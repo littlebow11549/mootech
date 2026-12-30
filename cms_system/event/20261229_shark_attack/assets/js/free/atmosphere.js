@@ -1,7 +1,7 @@
 import {cumulusGLSL} from './scenery/cumulus.js?v=sr28'
-// The direction, size and exposure of the key light follow the thirty harbours.
+// The direction, size and exposure of the key light follow the twenty harbours.
 // These colours describe air, not bitmaps. Sky, water, reflections and distant
-// terrain share the same continuously interpolated lighting, including 30 → 01.
+// terrain share the same continuously interpolated lighting, including 20 → 01.
 // x, y, disc radius, radiance, horizon, cloud light, cloud cover, low fog, event
 const keys={
   trade:     [.852,.623,.033,.88,0xaff1ff,0xfff9e7,.44,.21],
@@ -21,8 +21,8 @@ const keys={
   gusts:     [.537,.83,.033,.73,0x9cdbff,0xffffee,.66,.16],
   noon:      [.62,.53,.032,.82,0xd4edff,0xfffffd,.34,.23],
   dust:      [-.316,.393,.036,.957,0xffbf87,0xffd999,.48,.61],
-  heat:      [.38,.5,.028,.81,0xffd8bf,0xffebd1,.54,.37],
-  dusk:      [.09,.071,.021,1,0xff9128,0xff8f64,.63,.37],
+  heat:      [.619,.611,.028,.68,0xffe1c2,0xfff5ee,.43,.34],
+  dusk:      [.13,.106,.023,1,0xff8631,0xff845d,.61,.36],
   haze:      [-.6,.58,.027,.77,0xc9eeff,0xfff4e6,.43,.44],
   monsoon:   [.27,.4,.022,.74,0xa1e3d5,0xe6f2c5,.87,.67],
   squall:    [-.11,.1,.036,.71,0xff814b,0xffb583,.94,.32],
@@ -43,7 +43,7 @@ for(const [name,row] of Object.entries(keys)){
     [+(id===1),+(id===2),+(id===3),+(name==='aurora')],
     [+(name==='mist'),+(name==='sunrise'),+(name==='petals'),+(name==='lanterns')],
     [+(name==='shower'),+(name==='jade'),+(name==='gusts'),+(name==='noon')],
-    [+(name==='dust'),+(name==='heat'),+(name==='dusk'),+(name==='haze')]]
+    [+(name==='dust'),+(name==='heat'),+(name==='dusk'),+(name==='rainbow')]]
 }
 export function skyKeys(weather){return keys[weather]}
 
@@ -54,7 +54,7 @@ export const atmosphereGLSL=`
   uniform vec2 resolution;
   uniform vec4 climate,optics,air;
   uniform vec3 haze,zenith;
-  uniform float seconds,flash;
+  uniform float seconds,flash,bonusLens;
   float hash(vec2 q){return fract(52.982*fract(dot(q,vec2(.06711,.005837))));}
   ${cumulusGLSL}
   float puff(vec2 p){
@@ -173,7 +173,7 @@ export const atmosphereGLSL=`
           (tail+exp(-166.*length(f)));
       }
     }
-    float cumulus=(1.-smoothstep(.01,.57,max(max(climate.z,climate.w),climate.y)))*(1.-.921*estuary.w);
+    float cumulus=(1.-smoothstep(.01,.57,max(max(climate.z,climate.w),climate.y)))*(1.-.921*estuary.w-.37*terrainLight.y);
     if(cumulus<.998)c=mix(c,clouds(c,q,h,light,1.-.76*phenomena.w),1.-cumulus);
     if(cumulus>.002&&q.y>-.01&&q.y<.69)c=cloudBank(c,q,cloudTop.xyz,cumulus);
 
@@ -182,6 +182,19 @@ export const atmosphereGLSL=`
       vec2 plume=vec2(q.x*.72-.29,.77*q.y-.059);
       vec3 banks=cloudBank(c,plume,vec3(1.,.896,.668),1.);
       c=mix(c,banks,(1.-smoothstep(.17,.51,q.y))*.84*volcanic);
+    }
+    if(terrainLight.z>.001){
+      float v=max(.0,q.y);
+      vec2 wind=vec2(.0021*seconds,-.017);
+      vec2 cap=vec2(q.x*.79+.513,v*1.77+.367)+wind;
+      float billow=puff(cap)+.417*puff(2.41*cap)+.114*puff(7.3*cap);
+      float lightEdge=puff(cap+vec2(.016,-.011))+.471*puff(2.41*cap+vec2(.021,-.014))+.137*puff(7.3*cap);
+      vec3 fire=mix(vec3(1.,.593,.179),vec3(.913,.347,.321),smoothstep(.091,.257,v));
+      fire=mix(fire,vec3(.347,.22,.586),smoothstep(.213,.714,v));
+      vec3 duskCloud=mix(vec3(.78,.311,.381),vec3(1.11,.751,.391),smoothstep(.114,.71,lightEdge-billow+.291));
+      fire=mix(fire,duskCloud,smoothstep(-.291,.231,billow)*smoothstep(.121,.246,v));
+      fire+=vec3(.73,.361,.039)*exp(-14.79*r)+vec3(.273,.083,.061)*exp(-6.61*abs(.137-v));
+      c=mix(c,fire,terrainLight.z*.913);
     }
     if(terrainLight.x>.001){
       vec2 sweep=vec2(q.x+.187*q.y,q.y-.111*q.x);
@@ -229,7 +242,7 @@ export const atmosphereGLSL=`
     float shafts=.62*smoothstep(.41,.716,rays)*(1.-smoothstep(.47,.92,r));
     c+=(1.-.89*terrainLight.x)*sourceLight.w*(1.-moon)*(1.-phenomena.w)*(.48+.9*storm)*(.24+falloff)*shafts*vec3(1.,.736,.38)*smoothstep(.065,.31,s.y);
     float sunny=(1.-.63*storm)*(1.-.56*climate.w)*(1.-phenomena.w);
-    c+=fire*(.82*sunny+.32*umbra)*exp(-r*9.4)*sourceLight.w;
+    c+=(1.-.71*terrainLight.z)*fire*(.82*sunny+.32*umbra)*exp(-r*9.4)*sourceLight.w;
     if(harborLight.y>.01){
       // Luminous apricot horizon with filaments of backlit cirrus.
       float z=clamp(q.y,0.,1.);
@@ -256,10 +269,11 @@ export const atmosphereGLSL=`
     c+=vec3(1.,.8,.46)*(.19*moon*exp(-12.*r)+.42*sunny*light*exp(-18.*r));
     c-=moon*vec3(.18,.127,.011)*exp(-15.*r)*(1.-cut);
     if(optics.x>.001){
-      float arc=length(q-vec2(.013,-.21));
-      float band=(arc-mix(.532,.392,mobile))/.047;
-      vec3 ribbon=.55+.45*cos(6.28*(vec3(.02,.31,.62)-band*.68));
-      float b=smoothstep(-.16,.09,band)*(1.-smoothstep(.84,1.13,band));
+      float arc=length(q-vec2(.0,-.21));
+      float arch=mix(mix(.678,.403,mobile),.586,bonusLens);
+      float band=(arc-arch)/.051;
+      vec3 ribbon=.55+.45*cos(6.28*(vec3(.02,.31,.62)-(1.-band)*.72));
+      float b=smoothstep(-.21,.24,band)*(1.-smoothstep(.72,1.13,band));
       c=mix(c,ribbon+.24,optics.x*.69*b);
     }
     return mix(haze,c,smoothstep(-.041,.04,q.y));

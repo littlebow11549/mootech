@@ -1,9 +1,9 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr35'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr36'
 
-import {sanctuary} from './bastet.js?v=sr35'
-import {riverWorks} from './papyrus.js?v=sr35'
-import {gardenCourt} from './garden.js?v=sr35'
-import {quays} from './masonry.js?v=sr35'
+import {sanctuary} from './bastet.js?v=sr36'
+import {riverWorks} from './papyrus.js?v=sr36'
+import {gardenCourt} from './garden.js?v=sr36'
+import {quays} from './masonry.js?v=sr36'
 const ashlar=[0xf5c98c,0xd29657,0xf0b872,0xecbd79,0xe9b273,0xf1ad65]
 const bed=[0x765235,0x9f7247,0xa8683e,0xc4863e,0xc18b5c]
 const green=[0x355519,0x567623,0x648921,0x9b9d21,0x738c26]

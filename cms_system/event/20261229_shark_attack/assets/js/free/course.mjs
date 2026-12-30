@@ -1,7 +1,7 @@
 // A sector spans 30 seconds at cruising speed. The order also defines the
 // weather crossfade and the port that follows a complete circuit.
 // id, silhouette, local shoreline, vista, far relief, weather, width in m.
-export const route=[
+const presets=[
   ['sun',     'beacon', 'palm',  'sail',  'ridge',   'trade',   39],
   ['reef',    'fan',    'garden','atoll', 'lagoon',  'reef',    34],
   ['volcano', 'peak',   'basalt','crater','caldera', 'ash',     65],
@@ -32,13 +32,24 @@ export const route=[
   ['balloon', 'flotilla','globe','pine',  'alps',    'dawn',    38],
   ['prism',   'prism',  'crystal','spires','lunar',   'sunshower',0],
   ['regatta', 'finish', 'sail',  'palm',  'lagoon',  'rainbow',  0]
-].map(([id,landmark,shore,accent,horizon,weather,offset],index)=>
-  Object.freeze({id,landmark,shore,accent,horizon,weather,offset,index}))
+]
+// Keep the original artwork and mesh preset numbers stable. Playable
+// indices are contiguous, so the finish follows the trestle directly.
+export const route=presets.map(([id,landmark,shore,accent,horizon,weather,offset],preset)=>
+  ({id,landmark,shore,accent,horizon,weather,offset,preset}))
+  .filter(port=>port.preset<19||port.id==='regatta')
+  .map((port,index)=>Object.freeze({...port,index}))
 export const zones=route.map(s=>s.id)
 export const sectorLength=750
 export const lapLength=sectorLength*zones.length
+// Centreline at a given local depth. Use the physical radius for mountain
+// clearance as well as the camera. A shorter circuit turns more tightly.
+export function centreAt(z){
+  const r=lapLength/(2*Math.PI)
+  return Math.sqrt(Math.max(0,r*r-z*z))-r
+}
 // The focal survey is in the first few seconds of each crossing.
-export const detailedCount=17
+export const detailedCount=route.length
 export const focusAt=(i,wide=false)=>i*sectorLength+(i===0?0:i<detailedCount?93:wide?251:309)
 export function relativeArc(s,d){
   return ((s-d)%lapLength+1.5*lapLength)%lapLength-.5*lapLength

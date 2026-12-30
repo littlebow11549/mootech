@@ -1,4 +1,4 @@
-import {atmosphere,skyKeys} from './atmosphere.js?v=sr35'
+import {atmosphere,skyKeys} from './atmosphere.js?v=sr36'
 // Reflected light, haze, zenith, reef/heat/rain/night, snow/petals/dust/wind,
 // rainbow, aurora, lightning and mist. Adjacent keys blend over 180 metres.
 const palettes={
@@ -19,7 +19,7 @@ const palettes={
   gusts:    [0xffe8c5,0x95d3ed,0x0e77d9,[.15,0,.12,0],[0,0,.12,2.25],[0,0,0,.09]],
   noon:     [0xfff7e4,0x8bdafe,0x0553c7,[.04,0,0,0],[0,0,0,1],[0,0,0,0]],
   dust:     [0xffca88,0xf3bd8c,0x4874a7,[0,.18,0,0],[0,0,.13,1.16],[0,0,0,.75]],
-  heat:     [0xffdd91,0xe19474,0x126de4,[0,.25,0,0],[0,0,.33,.49],[0,0,0,.2]],
+  heat:     [0xffebc3,0xf1b39e,0x126de4,[.11,.112,0,0],[0,0,.07,.49],[0,0,0,.2]],
   dusk:     [0xffac73,0xff745e,0x451f77,[0,.73,0,.17],[0,0,.08,.62],[0,0,0,.11]],
   haze:     [0xffe6cd,0xffdec5,0x678ad1,[0,.14,0,.03],[0,0,.15,.78],[0,0,0,.66]],
   monsoon:  [0xaadeb8,0x63b4a7,0x20577a,[.48,0,.65,0],[0,0,0,1.1],[0,0,.36,.71]],

@@ -1,7 +1,7 @@
-import {createWorld} from './world.js?v=sr35'
-import {playback} from './playback.js?v=sr35'
-import {makeEffects} from '../bonus-effects.js?v=sr35'
-import {zones,lapLength} from './course.mjs?v=sr35'
+import {createWorld} from './world.js?v=sr36'
+import {playback} from './playback.js?v=sr36'
+import {makeEffects} from '../bonus-effects.js?v=sr36'
+import {zones,lapLength} from './course.mjs?v=sr36'
 import {capture,canFilm} from './film.js?v=sr24'
 
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search)
@@ -9,7 +9,7 @@ const bonus=window.reelBonus,full=params.get('pace')==='full',t=SharkText.t
 const game=playback(bonus,full),canvas=$('route'),stage=$('study')
 const time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
 const pad=n=>String(n).padStart(2,'0')
-const sectorName=i=>i===30?t('homePort'):pad(i+1)+' · '+t(zones[i])
+const sectorName=i=>i===zones.length?t('homePort'):pad(i+1)+' · '+t(zones[i])
 const notes=()=>t(full?'normalNote':'quickNote')
 const button=$('film'),save=$('download'),picker=$('area'),seek=$('seek')
 let world,rec=null,url='',writing=false,active=false,fatal=false,id=0,prev=0,pos=0
@@ -90,7 +90,7 @@ function paint(now,dt){
   const run=frame.run
   run.wide=canvas.clientWidth>canvas.clientHeight
   world.draw(run,dt,0,null,frame.shot)
-  const index=frame.distance>=lapLength?30:run.zone
+  const index=frame.distance>=lapLength?zones.length:run.zone
   if(grab!==null&&index===grab)grab=null
   if(index!==where){
     where=index
@@ -171,7 +171,7 @@ function progress(n){
 language()
 $('toggle').onclick=()=>setActive(!active)
 button.onclick=startCapture
-const jump=i=>{const chapter=(i+31)%31;change(game.cue(chapter),true,chapter)}
+const jump=i=>{const chapter=(i+game.zones.length)%game.zones.length;change(game.cue(chapter),true,chapter)}
 picker.onchange=()=>jump(Number(picker.value))
 $('prev').onclick=()=>jump(Number(picker.value)-1)
 $('next').onclick=()=>jump(Number(picker.value)+1)
@@ -212,7 +212,7 @@ async function start(){
   if(!await art||fatal)throw Error('Missing imagery')
   progress(96)
   const key=params.get('at')
-  const first=key==='home'?30:Math.max(0,zones.indexOf(key))
+  const first=key==='home'?zones.length:Math.max(0,zones.indexOf(key))
   $('transport').hidden=false
   $('hud').hidden=false
   change(game.cue(first),true,first)

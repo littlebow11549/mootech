@@ -1,10 +1,10 @@
 import {aureole} from './aureole.js?v=sr29'
 import {exhaust} from './exhaust.js?v=sr33'
 import * as T from '../../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {vertex,fragment} from './materials.js?v=sr35'
-import {supply} from './supply.js?v=sr35'
-import {anchor,authored} from './navigation.js?v=sr35'
-import {route,lapLength} from '../course.mjs?v=sr35'
+import {vertex,fragment} from './materials.js?v=sr36'
+import {supply} from './supply.js?v=sr36'
+import {anchor,authored,finishPort} from './navigation.js?v=sr36'
+import {route,lapLength} from '../course.mjs?v=sr36'
 
 const radius=lapLength/(Math.PI*2)
 function createPort(data,index,shared,visibility){
@@ -19,7 +19,7 @@ function createPort(data,index,shared,visibility){
   const field=new T.DataTexture(pixels,size,size)
   field.magFilter=T.LinearFilter;field.minFilter=T.LinearFilter;field.needsUpdate=true
   const material=new T.ShaderMaterial({
-    uniforms:{...shared,exposure:visibility,field:{value:field}},side:T.DoubleSide,
+    uniforms:{...shared,railTravel:{value:0},exposure:visibility,field:{value:field}},side:T.DoubleSide,
     alphaToCoverage:true,vertexShader:vertex,fragmentShader:fragment
   })
   const mesh=new T.Mesh(geometry,material)
@@ -71,7 +71,7 @@ export async function loadPorts(start=0){
       })
       return request
     }
-    let warm=-1
+    let warm=-1,lastYard=null,heldAt=0
     function update(distance,halfWidth){
       const {area,arc,light,harbor,next,toNext}=anchor(distance)
       if(next!==warm&&next!==area&&next<authored&&toNext<574){
@@ -83,9 +83,20 @@ export async function loadPorts(start=0){
       bay.visible=current&&light>.001
       if(!bay.visible)return 0
       visibility.value=light
+      // The bridge crossing follows the actual run. A view held open in
+      // the 3D gallery keeps the train, wheels and stack moving in real time.
+      if(area===18){
+        const time=shared.seconds.value
+        if(lastYard!==arc)heldAt=time
+        port.material.uniforms.railTravel.value=arc*.264+(time-heldAt)*4.53
+        lastYard=arc
+      }else lastYard=null
       const squeeze=Math.min(1,Math.max(0,(.58-halfWidth)/.37))
       const narrow=squeeze*squeeze*(3-2*squeeze)
-      const depth=-(area===2?111:area===6?116:area===8?61:area===11?46:area===13?57:area===16?81:93)*narrow
+      // The Bonus camera looks down toward the bow. Recess the grandstand
+      // to leave the double pennant and the entire star inside that frame.
+      const finishInset=area===finishPort?shared.bonusLens.value*17.3*(1-narrow):0
+      const depth=-finishInset-(area===2?111:area===6?116:area===8?61:area===11?46:area===13?57:area===16?81:area===finishPort?53:93)*narrow
       const travel=arc*.708
       const a=travel/radius
       bay.position.set(radius*(Math.cos(a)-1)+depth*Math.sin(a),0,-radius*Math.sin(a)+depth*Math.cos(a))

@@ -1,10 +1,10 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr35'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr36'
 
-import {quays} from './masonry.js?v=sr35'
-import {millwright} from './polder.js?v=sr35'
-import {lowlands} from './tulips.js?v=sr35'
-import {fishing} from './lobster.js?v=sr35'
-import {escarpment} from './glacial.js?v=sr35'
+import {quays} from './masonry.js?v=sr36'
+import {millwright} from './polder.js?v=sr36'
+import {lowlands} from './tulips.js?v=sr36'
+import {fishing} from './lobster.js?v=sr36'
+import {escarpment} from './glacial.js?v=sr36'
 
 export function windmillCoast(raw){
   const b=lowlands(quays(millwright(fishing(escarpment(raw)))))

@@ -1,4 +1,5 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr35'
+import {centreAt} from '../course.mjs?v=sr36'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr36'
 
 const drift=0xf7fbff
 const palette=[0x1c5da7,0x2177b9,0x338ad3,0x54a1da,0x378ccb]
@@ -87,7 +88,7 @@ export function cryosphere(b){
       const white=jolt>(glacial?.21:.62)
       // The two banks curve with the sailing line. Taper into a trough
       // below the summit rather than blocking the channel with a peak.
-      const s=x<0?-1:1,axis=-Z*Z/7162,span=(X-axis)*s-9
+      const s=x<0?-1:1,axis=centreAt(Z),span=(X-axis)*s-9
       const width=9+.5*(span+sqrt(span*span+121.0))
       const bank=.036+.964*smooth(-10,15,span)
       return [[axis+s*width,y+h*Y*bank,Z],white?drift:rock,M.snow,white?.89+range(-.041,.091):range(.68,1.21)]

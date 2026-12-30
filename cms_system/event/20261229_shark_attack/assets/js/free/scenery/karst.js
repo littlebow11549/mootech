@@ -1,4 +1,5 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr35'
+import {centreAt} from '../course.mjs?v=sr36'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr36'
 
 // Eroded limestone towers. Strata and vegetation are carried along the
 // base, tall fluted faces, crown and side spurs in the same local frame.
@@ -14,7 +15,11 @@ export function karsts(b){
       const incise=.131*cos(theta*3+a+v*b)+.147*sin(5*theta-b+v*1.31)+.071*cos(theta*11.1+a-v)
       const width=(1.32-.471*smooth(.0,.41,v)+.139*boulder)*(1-v**5)**.419
       const size=width*(1+incise+.079*sin(v*21.63+theta*3+a)+.064*sin(v*18.71+theta*6.31))
-      return [x+cos(theta)*r*size+v*lean,h*v+2.63*v-2.83+(1-v)*v*9.144*incise,z+sin(theta)*d*size-v*v*.17*r]
+      const Z=z+sin(theta)*d*size-v*v*.17*r
+      const X=x+cos(theta)*r*size+v*lean
+      const bank=centreAt(Z)
+      const edge=x<0?min(X,bank-6.64):max(X,bank+6.64)
+      return [mix(edge,X,smooth(6.61,11.71,h*v)),h*v+2.63*v-2.83+(1-v)*v*9.144*incise,Z]
     }
     grid(sides,n,(u,v,i,j)=>{
       const h=.316+.327*v+.18*cos(7*v+u*tau*3)

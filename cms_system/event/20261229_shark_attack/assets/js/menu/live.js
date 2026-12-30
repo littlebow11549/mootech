@@ -3,8 +3,8 @@ import {GLTFLoader} from '../../../../20261222_porters_surprise/assets/js/vendor
 import {performanceAt} from './cues.js?v=sr16'
 import {actor} from './actor.js?v=sr16'
 import {trick,airy,sun} from './air.js?v=sr16'
-import {shore} from './shore.js?v=sr35'
-import {surf} from './surf.js?v=sr35'
+import {shore} from './shore.js?v=sr36'
+import {surf} from './surf.js?v=sr36'
 
 // The same 560 × 352 virtual lens used in SRC014 is extended on each side,
 // so rotating a phone preserves the shark's size, smile and logo clearance.

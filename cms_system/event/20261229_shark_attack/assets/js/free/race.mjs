@@ -1,6 +1,6 @@
-import {lapLength,sectorLength} from './course.mjs?v=sr35'
+import {lapLength,sectorLength} from './course.mjs?v=sr36'
 import {attacks,items,events,bad,hazards,restSeconds,nextFrom,planAttack} from './challenge.mjs?v=sr16'
-export {zones,lapLength,sectorLength} from './course.mjs?v=sr35'
+export {zones,lapLength,sectorLength} from './course.mjs?v=sr36'
 export {names,items,events} from './challenge.mjs?v=sr16'
 
 const eps=1e-8

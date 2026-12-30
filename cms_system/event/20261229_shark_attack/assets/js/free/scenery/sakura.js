@@ -1,12 +1,12 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr35'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr36'
 
-import {halls} from './eaves.js?v=sr35'
-import {sanctuary} from './sanctuary.js?v=sr35'
-import {gardenCourt} from './garden.js?v=sr35'
-import {niwaki} from './niwaki.js?v=sr35'
-import {cherries} from './blossom.js?v=sr35'
-import {pagoda} from './pagoda.js?v=sr35'
-import {escarpment} from './glacial.js?v=sr35'
+import {halls} from './eaves.js?v=sr36'
+import {sanctuary} from './sanctuary.js?v=sr36'
+import {gardenCourt} from './garden.js?v=sr36'
+import {niwaki} from './niwaki.js?v=sr36'
+import {cherries} from './blossom.js?v=sr36'
+import {pagoda} from './pagoda.js?v=sr36'
+import {escarpment} from './glacial.js?v=sr36'
 
 export function blossomBay(raw){
   const b=cherries(sanctuary(halls(gardenCourt(niwaki(escarpment(raw))))))

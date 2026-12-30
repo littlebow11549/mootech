@@ -1,8 +1,8 @@
-import {hz,chase,bonus} from './run-log.js?v=sr24'
-import {Race} from './race.mjs?v=sr35'
-import {sectorLength,lapLength} from './course.mjs?v=sr35'
-import {dice} from './sea.js?v=sr35'
-import {direct} from '../bonus.js?v=sr35'
+import {hz,chase,bonus} from './run-log.js?v=sr36'
+import {Race} from './race.mjs?v=sr36'
+import {sectorLength,lapLength} from './course.mjs?v=sr36'
+import {dice} from './sea.js?v=sr36'
+import {direct} from '../bonus.js?v=sr36'
 
 // A recording of accepted input drives the same fixed-step Race. Seeking
 // never writes to a player's wallet, bonus route or high scores.
@@ -51,12 +51,12 @@ function voyage(){
 export function playback(isBonus=false,full=false){
   const track=isBonus?bonus:chase,read=isBonus?voyage():driver()
   const zones=track[full?'full':'tour']
-  const frames=zones[30]+hz*(isBonus&&!full?2:3)
-  const cue=i=>Math.max(0,zones[Math.max(0,Math.min(30,i))]/hz-1.4)
+  const frames=zones.at(-1)+hz*(isBonus&&!full?2:3)
+  const cue=i=>Math.max(0,zones[Math.max(0,Math.min(zones.length-1,i))]/hz-1.4)
   const at=time=>{
     const frame=Math.round(Math.min(frames,Math.max(0,time*hz)))
     const shot=read(frame)
-    const distance=shot.meters*(full?1:4)
+    const distance=shot.meters*(full?1:3)
     shot.run.distance=distance%lapLength
     return {...shot,frame,seconds:frame/hz,distance,done:frame===frames}
   }

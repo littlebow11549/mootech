@@ -1,3 +1,6 @@
+import {festival,foilMotion} from './laurel.js?v=sr36'
+import {runningGear,rollingStock} from './running.js?v=sr36'
+import {washes} from './canyons.js?v=sr36'
 import {alluvial} from './sandstone.js?v=sr35'
 import {littoral,meadowMotion} from './lime.js?v=sr35'
 import {waterside,watersideMotion} from './lacquer.js?v=sr34'
@@ -10,7 +13,7 @@ import {finish} from './finish.js?v=sr30'
 export const vertex=`
 attribute vec4 paint;
 attribute vec3 local;
-uniform float seconds;
+uniform float seconds,railTravel;
 varying vec3 P,W,N,C,A;
 varying float kind;
 void main(){
@@ -53,6 +56,8 @@ void main(){
   ${shrineMotion}
   ${watersideMotion}
   ${meadowMotion}
+  ${runningGear}
+  ${foilMotion}
   P=p;
   W=(modelMatrix*vec4(p,1.)).xyz;
   N=mat3(modelMatrix)*n;C=paint.rgb;
@@ -212,6 +217,9 @@ void main(){
     ${waterside}
     ${littoral}
     ${alluvial}
+    ${washes}
+    ${festival}
+    ${rollingStock}
     if(k==41.){
       float glitter=.5+.5*sin(39.*P.x+4.*sin(28.*P.z)+3.*seconds);
       col=mix(col+C*.27*tint,vec3(.21,.86,.91),.175+.21*glitter);

@@ -1,16 +1,16 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr35'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr36'
 
-import {halls} from './eaves.js?v=sr35'
-import {niwaki} from './niwaki.js?v=sr35'
-import {lanterns} from './lanterns.js?v=sr35'
-import {guild} from './guild.js?v=sr35'
-import {watergate} from './watergate.js?v=sr35'
-import {karsts} from './karst.js?v=sr35'
-import {escarpment} from './glacial.js?v=sr35'
-import {rigging} from './rigging.js?v=sr35'
-import {barque} from './barque.js?v=sr35'
-import {riverwood} from './riverwood.js?v=sr35'
-import {sampan} from './sampan.js?v=sr35'
+import {halls} from './eaves.js?v=sr36'
+import {niwaki} from './niwaki.js?v=sr36'
+import {lanterns} from './lanterns.js?v=sr36'
+import {guild} from './guild.js?v=sr36'
+import {watergate} from './watergate.js?v=sr36'
+import {karsts} from './karst.js?v=sr36'
+import {escarpment} from './glacial.js?v=sr36'
+import {rigging} from './rigging.js?v=sr36'
+import {barque} from './barque.js?v=sr36'
+import {riverwood} from './riverwood.js?v=sr36'
+import {sampan} from './sampan.js?v=sr36'
 
 export function jadeSails(raw){
   const b=riverwood(rigging(karsts(watergate(guild(lanterns(niwaki(halls(escarpment(raw)))))))))

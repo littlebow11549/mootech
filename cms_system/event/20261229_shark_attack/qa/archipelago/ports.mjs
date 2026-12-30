@@ -4,9 +4,25 @@ import assert from 'node:assert/strict'
 import {forge} from '../../assets/js/free/scenery/forge.js'
 import {anchor,authored,cameraPlan} from '../../assets/js/free/scenery/navigation.js'
 import {M} from '../../assets/js/free/scenery/mesh.js'
-import {focusAt,lapLength,route} from '../../assets/js/free/course.mjs'
+import {focusAt,lapLength,sectorLength,route} from '../../assets/js/free/course.mjs'
 const skip=new Set([M.falls,M.foam,M.mist,M.spray,M.gull,M.feather,M.fish,M.rapids,M.glow,M.plume,M.ember,M.runoff])
 const reports=[]
+assert.equal(authored,20)
+assert.equal(lapLength,15000)
+assert.deepEqual(route.slice(-3).map(port=>port.id),['mesa','rail','regatta'])
+assert.equal(route.at(-1).preset,29)
+assert.equal(route[0].id,'sun')
+for(let d=lapLength-sectorLength;d<=lapLength;d++){
+  const a=anchor(d),b=anchor(d+1)
+  assert.deepEqual(a,anchor(d-lapLength))
+  if(a.area!==b.area){
+    assert.equal(b.area,0)
+    assert.equal(a.light,0)
+    assert.equal(b.light,0)
+  }
+  assert.ok(Math.abs(b.lens-a.lens)<.05,'camera jump at '+d)
+}
+assert.deepEqual(anchor(0),anchor(lapLength))
 const indexes=process.argv.slice(2).map(i=>Number(i)-1)
 for(let index=0;index<authored;index++){
   if(indexes.length&&!indexes.includes(index))continue
@@ -18,6 +34,21 @@ for(let index=0;index<authored;index++){
   const {positions:p,colors:c,params:a,faces:f,normals:n,clouds}=await forge(index)
   assert.ok(p.every(Number.isFinite)&&a.every(Number.isFinite)&&n.every(Number.isFinite))
   assert.ok(f.every(x=>x<p.length/3))
+  if(route[index].id==='regatta'){
+    // Check both drum towers, both sides of the lintel and animated foil.
+    const count=(kind,sign=0)=>{
+      let found=0
+      for(let i=0;i<c.length;i+=4)if(c[i+3]===kind&&sign*p[i/4*3]>=0)found++
+      return found
+    }
+    for(const side of [-1,1]){
+      assert.ok(count(M.pavilion,side)>250)
+      assert.ok(count(M.marquee,side)>700)
+      assert.ok(count(M.gilt,side)>1000)
+    }
+    assert.ok(count(M.confetti)>500)
+    assert.equal(s.next,0)
+  }
   if(route[index].id==='dragon'){
     // Validate the perforated cave roof itself, independent of the rock
     // walls, hanging ornaments and other detached geometry.

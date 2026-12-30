@@ -1,12 +1,12 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr35'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr36'
 
-import {cyclades} from './cyclades.js?v=sr35'
-import {seaside} from './taverna.js?v=sr35'
-import {quays} from './masonry.js?v=sr35'
-import {fishing} from './lobster.js?v=sr35'
-import {escarpment} from './glacial.js?v=sr35'
-import {gardenCourt} from './garden.js?v=sr35'
-import {divide} from './peaks.js?v=sr35'
+import {cyclades} from './cyclades.js?v=sr36'
+import {seaside} from './taverna.js?v=sr36'
+import {quays} from './masonry.js?v=sr36'
+import {fishing} from './lobster.js?v=sr36'
+import {escarpment} from './glacial.js?v=sr36'
+import {gardenCourt} from './garden.js?v=sr36'
+import {divide} from './peaks.js?v=sr36'
 
 const white=0xfff8ef,cream=0xffe6c1,marble=0xe8d4ae,cobalt=0x035abf,blue=0x094998
 const bedrock=[0xb28b63,0x9b7652,0xd39e68,0xaa7753,0x956846]

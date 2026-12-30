@@ -1,4 +1,4 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr35'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr36'
 
 const clay=0xd38242,baked=0xa45023,gold=0xffb824,brass=0xc2802b,blue=0x105293,azurite=0x124795
 const bronze=0x734021,cedar=0x754020,oak=0xa85d23,cream=0xffdd97,teal=0x02b7bf

@@ -8,7 +8,7 @@ import {items,events,attacks} from '../../assets/js/free/challenge.mjs'
 
 const keys=[...zones,...items.map(k=>'item-'+k),...events.map(k=>'event-'+k),...Object.keys(attacks).map(k=>'move-'+k),
   'boost','boat-turn','expressions','menu-run','landfall','fin-only']
-assert.equal(keys.length,62)
+assert.equal(keys.length,52)
 for(const phase of ['ready','pending','between','countdown']){
   for(let i=0;i<90;i++)assert.equal(direct(phase,i/10,100,i/10,false).patrol,1)
 }
@@ -60,4 +60,4 @@ for(const hz of [10,24,60]){
   assert.equal(moves.size,Object.keys(attacks).length)
   assert.equal(offers.size,items.length+events.length)
 }
-console.log('62 studies, three frame rates, all 30 sectors and the finish seam passed')
+console.log('52 studies, three frame rates, all 20 sectors and the finish seam passed')

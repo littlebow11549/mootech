@@ -1,4 +1,5 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr35'
+import {lapLength} from '../course.mjs?v=sr36'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr36'
 
 // An extended summit and its lateral ridges, behind the navigable valley.
 // The range folds around a pass. The foot of the main ridge is completely
@@ -27,7 +28,7 @@ export function divide(b,knots,z,depth,stone=M.alps,seed=.7,relief=1,rows=26){
     const y=-4+(h+4+7.41*relief*fold+3.41*relief*crease*hill)*rise**1.3
     // Cut the foot along the actual curved shipping lane. The shoulders
     // are gentler in the foothills than on the high face of the cirque.
-    const r=22500/tau,lateral=Math.hypot(r+x,Z)-r
+    const r=lapLength/tau,lateral=Math.hypot(r+x,Z)-r
     const grade=stone===M.alps?(z<-386?13.87:3.14):1.41
     const Y=min(y,-3.11+grade*max(0,abs(lateral)-6.37))
     const drift=clamp(.386+.494*rise-.118*spur+.11*crease+.13*fold)

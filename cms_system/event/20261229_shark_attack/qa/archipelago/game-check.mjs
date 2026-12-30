@@ -81,8 +81,14 @@ for(const [ua,n,mobile,wide] of profiles){
   assert.equal(viewport.dataset.wide,'false')
 }
 
-assert.equal(new Set(zones).size,30)
-assert.equal(lapLength,22500)
+assert.equal(new Set(zones).size,20)
+assert.equal(lapLength,15000)
+assert.deepEqual(zones.slice(-3),['mesa','rail','regatta'])
+assert.deepEqual(route.map(x=>x.index),[...zones.keys()])
+assert.equal(route.at(-1).landmark,'finish')
+assert.equal(route.at(-1).weather,'rainbow')
+assert.equal(route.at(-1).preset,29)
+assert.equal(route.filter(port=>port.landmark==='finish').length,1)
 assert.equal(relativeArc(0,lapLength-1),1)
 for(let i=0;i<route.length;i++)for(const wide of [false,true]){
   first.distance=focusAt(i,wide)
@@ -107,10 +113,10 @@ for(const hz of [24,60,120]){
   }
   assert.equal(g.zone,0)
   assert.ok(g.lap===2&&g.rests>0&&g.dodges>0&&g.collected>0&&g.cleared>0)
-  assert.equal(ports.size,30)
+  assert.equal(ports.size,zones.length)
   assert.equal(moves.size,12)
   for(const name of Object.keys(attacks))assert.ok(moves.has(name),name)
   for(const id of [...items,...events])assert.ok(seen.has(id),id)
   assert.equal(seen.size,14)
 }
-console.log('Shark Rush · wallet, controls, 30 areas, 12 attacks, 8 items, 6 encounters OK')
+console.log('Shark Rush · wallet, controls, 20 areas, 12 attacks, 8 items, 6 encounters OK')

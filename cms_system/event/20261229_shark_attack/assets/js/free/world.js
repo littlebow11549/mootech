@@ -1,21 +1,21 @@
-import {loadPorts} from './scenery/stage.js?v=sr35'
-import {anchor,cameraPlan} from './scenery/navigation.js?v=sr35'
-import {supply} from './scenery/supply.js?v=sr35'
-import {makeScreenFX} from './screen-fx.js?v=sr35'
+import {loadPorts} from './scenery/stage.js?v=sr36'
+import {anchor,cameraPlan,finishPort} from './scenery/navigation.js?v=sr36'
+import {supply} from './scenery/supply.js?v=sr36'
+import {makeScreenFX} from './screen-fx.js?v=sr36'
 import {mapFinishes} from './finishes.js?v=sr23'
 import {waterMirror} from './reflections.js?v=sr28'
-import {makeCircuit} from './circuit.js?v=sr35'
+import {makeCircuit} from './circuit.js?v=sr36'
 import {loadBay} from './bay.js?v=sr23'
-import {createExpression,expressionAt} from './expression.js?v=sr35'
+import {createExpression,expressionAt} from './expression.js?v=sr36'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 import {GLTFLoader} from '../../../../20261222_porters_surprise/assets/js/vendor/GLTFLoader.js'
-import {makeWater,dice,smooth,clamp} from './sea.js?v=sr35'
+import {makeWater,dice,smooth,clamp} from './sea.js?v=sr36'
 
-import {choreography} from './choreography.js?v=sr35'
-import {actionPose,steerOffset} from './motion.js?v=sr35'
-import {makeCollectibles} from './collectibles.js?v=sr35'
-import {makePickups} from './pickups.js?v=sr35'
-import {burst} from './blast.js?v=sr35'
+import {choreography} from './choreography.js?v=sr36'
+import {actionPose,steerOffset} from './motion.js?v=sr36'
+import {makeCollectibles} from './collectibles.js?v=sr36'
+import {makePickups} from './pickups.js?v=sr36'
+import {burst} from './blast.js?v=sr36'
 
 const {sin,cos,PI}=Math
 function spray(scene){
@@ -54,7 +54,7 @@ export async function createWorld(canvas,buildEffects,progress,startDistance=0){
   const revised=canvas.dataset.art==='1'||(typeof SharkText!=='undefined'&&SharkText.art===true)
   const parade=canvas.dataset.role==='menu'
   const study=canvas.dataset.role==='study'
-  let lensMode=''
+  let lensMode='',nativeFov=48
   const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:parade?'low-power':'high-performance'})
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(48,1,.15,1400)
   const sun=new T.DirectionalLight(0xfff1d4,1.84);sun.position.set(5,9,6)
@@ -112,6 +112,7 @@ export async function createWorld(canvas,buildEffects,progress,startDistance=0){
       camera.fov=wide?35:Math.max(36,32/camera.aspect)
       if(wide)camera.setViewOffset(width,height,-width*.17,0,width,height)
     }
+    nativeFov=camera.fov
     camera.updateProjectionMatrix()
   }
   function chasePose(g,crash,review){
@@ -141,6 +142,7 @@ export async function createWorld(canvas,buildEffects,progress,startDistance=0){
       if(lens!==lensMode){
         lensMode=lens
         camera.fov=lens==='menu'?Math.max(32,23/camera.aspect):lens==='bonus'?36:camera.aspect>1?50:51
+        nativeFov=camera.fov
         camera.updateProjectionMatrix()
       }
       if(shot){
@@ -209,7 +211,19 @@ export async function createWorld(canvas,buildEffects,progress,startDistance=0){
     const e=revised&&!wide&&!shot?g.supply:null
     const framing=e?smooth(0,.29,g.time-e.from)*(1-smooth(.36,0,e.at-g.time)):0
     const pull=boost*1.6+air*1.7+framing*(1-smooth(.43,.58,camera.aspect))*1.05
-    const port=revised&&wide?anchor(g.distance):null
+    const port=revised&&(wide||shot)?anchor(g.distance):null
+    const bonusView=shot&&!shot.actor
+    uniforms.bonusLens.value=bonusView?1:0
+    // Open up the Bonus lens only on the last harbour. Derive the pose
+    // from the course so seeking, pausing and rotating yield the same framing.
+    const reveal=bonusView&&port?.area===finishPort?port.lens:0
+    if(bonusView){
+      const fov=nativeFov+Math.max(0,51-nativeFov)*reveal
+      if(camera.fov!==fov){
+        camera.fov=fov
+        camera.updateProjectionMatrix()
+      }
+    }
     const [horizon,altitude]=cameraPlan(port?.area)
     const lensShift=port?.lens||0
     const shoreTilt=(horizon-.5)*Math.tan(camera.fov*PI/360)*2
@@ -258,7 +272,7 @@ export async function createWorld(canvas,buildEffects,progress,startDistance=0){
       fish.position.z+=shot.close
       boat.rotation.x-=shot.lift
       camera.position.set(.22*sin(.64*time)+turn*.44,4.1+shot.rise,15.65+pull-shot.zoom)
-      camera.lookAt(turn*.41,1.78+shot.rise*.44,0)
+      camera.lookAt(turn*.41,1.78+shot.rise*.44+1.617*reveal,0)
       if(!reduced)camera.rotateZ(shot.roll)
       effects?.(shot,time)
     }

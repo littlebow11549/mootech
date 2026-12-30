@@ -1,15 +1,15 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr35'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr36'
 
-import {halls} from './eaves.js?v=sr35'
-import {niwaki} from './niwaki.js?v=sr35'
-import {lanterns} from './lanterns.js?v=sr35'
-import {karsts} from './karst.js?v=sr35'
-import {escarpment} from './glacial.js?v=sr35'
-import {riverwood} from './riverwood.js?v=sr35'
-import {lightworks} from './lightworks.js?v=sr35'
-import {gardenCourt} from './garden.js?v=sr35'
-import {relics} from './reliquary.js?v=sr35'
-import {guardian} from './serpent.js?v=sr35'
+import {halls} from './eaves.js?v=sr36'
+import {niwaki} from './niwaki.js?v=sr36'
+import {lanterns} from './lanterns.js?v=sr36'
+import {karsts} from './karst.js?v=sr36'
+import {escarpment} from './glacial.js?v=sr36'
+import {riverwood} from './riverwood.js?v=sr36'
+import {lightworks} from './lightworks.js?v=sr36'
+import {gardenCourt} from './garden.js?v=sr36'
+import {relics} from './reliquary.js?v=sr36'
+import {guardian} from './serpent.js?v=sr36'
 
 export function pearlCave(raw){
   const b=relics(gardenCourt(lightworks(riverwood(karsts(lanterns(niwaki(halls(escarpment(raw)))))))))

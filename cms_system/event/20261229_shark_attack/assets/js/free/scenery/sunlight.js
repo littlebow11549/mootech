@@ -1,7 +1,7 @@
 // Two local depth fields: sky occlusion (vertical) and sunlight. Rasterized
 // from the same triangles as the visible models. The field moves with the
 // harbour, so it never swims on a rock or a wall while the boat is in motion.
-import {M,max,min} from './mesh.js?v=sr35'
+import {M,max,min} from './mesh.js?v=sr36'
 const {ceil,floor}=Math
 export const sunlight=[.84,.354]
 export function bakeShade(model,size=1024){
@@ -20,6 +20,7 @@ export function bakeShade(model,size=1024){
     }
     for(let j=0;j<t.length;j+=3){
       const a=t[j],b=t[j+1],d=t[j+2],m=c[a*4+3]
+      if((m>=M.tread&&m<=M.railway)||m===M.stack||m===M.confetti)continue
       if(m>=M.falls&&m<=M.vista||m===M.light||m===M.plume||m===M.glow||m===M.rotor||m===M.twinkle||m===M.beam||m===M.darter||m===M.wing)continue
       const x=u[a],z=v[a],i=u[b]-x,k=u[d]-x,l=v[b]-z,r=v[d]-z
       const det=i*r-l*k

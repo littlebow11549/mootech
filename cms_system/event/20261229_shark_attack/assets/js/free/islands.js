@@ -1,8 +1,9 @@
+import {route,lapLength} from './course.mjs?v=sr36'
 // Solid scenery in metres. Local +Z faces the chase lens. Each reusable
 // island kit is one indexed geometry, including its motion anchors.
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {dice,tau} from './sea.js?v=sr35'
-import {district} from './districts.js?v=sr35'
+import {dice,tau} from './sea.js?v=sr36'
+import {district} from './districts.js?v=sr36'
 import {visibility} from './relief.js?v=sr28'
 import {destination} from './landmarks.js?v=sr16'
 const {sin,cos,PI,pow}=Math
@@ -362,9 +363,9 @@ export function island(kind,seed,area=-1){
   // Districts with a bespoke primary replace the older generic massing.
   const reach=kind.startsWith('reach-')
   if(!pos.length&&!reach&&![1,4,5,6,7,8,10,11,12,13,15,17,18,19,21,23,25,27,28,29].includes(area))destination(kind,{surface,rod,dome,ring,rock,shoal,palm,crystals,rng,range,pick,solid,lit,flow,foam})
-  if(area>=0&&area<30)district(area,kind.startsWith('bank-'),{surface,rod,dome,ring,rock,shoal,palm,crystals,rng,range,pick,solid,lit,flow,foam},reach?Number(kind.slice(6)):-1)
+  if(area>=0&&area<route.length)district(area,kind.startsWith('bank-'),{surface,rod,dome,ring,rock,shoal,palm,crystals,rng,range,pick,solid,lit,flow,foam},reach?Number(kind.slice(6)):-1)
   if(reach){
-    const radius=22500/(Math.PI*2)
+    const radius=lapLength/(Math.PI*2)
     for(let i=0;i<pos.length;i+=3){
       const r=radius+pos[i],theta=pos[i+2]/radius
       pos[i]=r*Math.cos(theta)-radius

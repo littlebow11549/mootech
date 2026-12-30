@@ -1,11 +1,12 @@
+import {route,lapLength} from './course.mjs?v=sr36'
 // Continuous paired shores. Heights/colours are sampled in route metres, so
 // consecutive pieces have the same cross-section at their common boundary.
 // Markers name the vegetation and the architectural use of each landing.
-import {smooth,mix,tau} from './sea.js?v=sr35'
+import {smooth,mix,tau} from './sea.js?v=sr36'
 
 const {sin,cos,floor,abs,max,min,pow,PI}=Math
 // channel half-width, lateral relief, crest altitude, cliff, top, foliage, port
-export const profiles=[
+const shores=[
   [49,10,21,0xb57944,0x70ac28,'palm','riviera'],
   [46,11,14,0x865947,0x4f9b32,'coral','thatch'],
   [52,11,33,0x472b3c,0x355422,'lava','station'],
@@ -37,6 +38,7 @@ export const profiles=[
   [46,11,38,0x333354,0x527341,'geode','grotto'],
   [48, 9,19,0xb67242,0x4e9739,'bunting','regatta']
 ]
+export const profiles=route.map(port=>shores[port.preset])
 const tint=(a,b,t)=>[16,8,0].reduce((c,n)=>c<<8|Math.round(mix(a>>n&255,b>>n&255,t)),0)
 const rockProfile=[
   // ridge depth, height, rock exposure
@@ -58,12 +60,12 @@ export function buildReach(index,part,b){
   function sample(u,sign){
     const local=125*(part+u),d=local+750*index,t=smooth(565,750,local)
     const v=i=>mix(record[i],next[i],t)
-    const a=d/22500*tau,phase=1.85*sign
+    const a=d/lapLength*tau,phase=1.85*sign
     const inlet=sin(a*74+phase)+.46*cos(a*137+phase*2)+.17*sin(a*356)
     const shelter=1-smooth(80,175,abs(local-188))
     const peak=.52+.27*cos(99*a+phase)+.13*sin(a*213)+.19*cos(45*a)+.075*sin(a*586+phase)
     const height=v(2)*(.36+max(.06,peak))*(1-.44*shelter)*mix(city?.43:1,index>=22&&index<26?.43:1,t)
-    const edge=v(0)+v(1)*inlet+7*shelter+71*(1-smooth(94,291,min(d,22500-d)))
+    const edge=v(0)+v(1)*inlet+7*shelter+71*(1-smooth(94,291,min(d,lapLength-d)))
     return {edge,height,a,t,cliff:tint(cliff,next[3],t),cap:tint(cap,next[4],t)}
   }
   for(const side of sides){
@@ -97,7 +99,7 @@ export function buildReach(index,part,b){
       b.crag(x,-1.4,z,r,1.38+h,r*range(.79,1.63),[shade(cliff,range(.73,1.32))],shelf,range(.29,.81),-side*r*.29,6)
       if(polar&&j%2===0)b.crag(x,h-.6,z,r*.87,1.1,r*.86,[0xe1f6ff],snow,.63,-side*r*.26,6)
     })
-    populate(index,part,side,flora,port,b,u=>sample(u,side))
+    populate(route[index].preset,part,side,flora,port,b,u=>sample(u,side))
   }
 }
 

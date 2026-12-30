@@ -1,6 +1,6 @@
-import {createWorld} from './world.js?v=sr35'
-import {smooth} from './sea.js?v=sr35'
-import {route,lapLength,sectorLength,focusAt} from './course.mjs?v=sr35'
+import {createWorld} from './world.js?v=sr36'
+import {smooth} from './sea.js?v=sr36'
+import {route,lapLength,sectorLength,focusAt} from './course.mjs?v=sr36'
 
 const {sin,cos,PI}=Math
 const key='shark.parade.start'

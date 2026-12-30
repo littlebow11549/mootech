@@ -1,5 +1,6 @@
+import {route} from './course.mjs?v=sr36'
 import {artisan} from './artisan.js?v=sr28'
-import {buildReach} from './shoreline.js?v=sr35'
+import {buildReach} from './shoreline.js?v=sr36'
 import {inlets} from './inlets.js?v=sr28'
 import {orient} from './orient.js?v=sr20'
 import {classics} from './classics.js?v=sr20'
@@ -22,6 +23,7 @@ const plans=[
 export function district(i,bank,b,part=-1){
   const tools=artisan(nature(craft(b)))
   if(part>=0)return buildReach(i,part,tools)
+  i=route[i].preset
   if(i<5)tropics(i,bank,tools)
   else if(i<10)inlets(i,bank,tools)
   else if(i<15)orient(i,bank,tools)
@@ -31,7 +33,7 @@ export function district(i,bank,b,part=-1){
 }
 export function arrange(area,start,station){
   const {index:i,landmark}=area
-  const [x,scale,bank,shift]=plans[i]
+  const [x,scale,bank,shift]=plans[area.preset]
   const sign=bank<0?-1:1
   // Frame one large landmark and one closer working waterfront. A silhouette
   // crosses once, then recedes. Houses never occupy the clear navigation lane.

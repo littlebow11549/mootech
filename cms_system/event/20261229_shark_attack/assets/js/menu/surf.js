@@ -1,5 +1,5 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {dice} from '../free/sea.js?v=sr35'
+import {dice} from '../free/sea.js?v=sr36'
 
 // Two curved sheets and ballistic spray. The front ribbon hides the body's
 // waterline while droplets in the back pass behind the waving fins.

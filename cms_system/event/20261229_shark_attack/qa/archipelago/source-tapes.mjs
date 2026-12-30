@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Race} from '../../assets/js/free/race.mjs'
 import {dice} from '../../assets/js/free/sea.js'
-import {sectorLength} from '../../assets/js/free/course.mjs'
+import {sectorLength,zones} from '../../assets/js/free/course.mjs'
 import {direct} from '../../assets/js/bonus.js'
 import * as log from '../../assets/js/free/run-log.js'
 
@@ -16,9 +16,9 @@ function record(seed){
  const entry=()=>({tour:[0],full:[0]})
  const chase=entry(),bonus=entry(),g=new Race(rand)
  const update=(tape,d,i)=>{
-   for(const [k,r] of [['tour',4],['full',1]]){
+   for(const [k,r] of [['tour',3],['full',1]]){
      let list=tape[k]
-     if(list.length<31&&d*r>=sectorLength*list.length)list.push(i)
+     if(list.length<=zones.length&&d*r>=sectorLength*list.length)list.push(i)
    }
  }
  let ix=0
@@ -26,7 +26,7 @@ function record(seed){
  const send=d=>{if(!g.input(d))throw Error("bad input");data.push(ix,d)}
 
  for(;ix<60*960;ix++){
-   if(chase.full.length===31&&ix>chase.full[30]+3*hz)break
+   if(chase.full.length===zones.length+1&&ix>chase.full[zones.length]+3*hz)break
    const e=g.supply
    if(e&&g.canSteer&&e.at-g.time<.65){
       send(e.bad&&e.kind!=='reverse'?-e.side:e.side)
@@ -49,7 +49,7 @@ function record(seed){
  const a=['safe','rescue','blast','escape','caught','safe']
  let step=0,born=0,dist=0,prev='',past=false
  for(let i=0;i<60*1200;i++){
-    if(bonus.full.length===31&&i>bonus.full[30]+3*hz)break
+    if(bonus.full.length===zones.length+1&&i>bonus.full[zones.length]+3*hz)break
     let {s}=v
     if(s.phase==='ready'&&i-born>=(i<3*hz?2*hz:hz)){
       s.scenario=a[step++%a.length];s.target=s.scenario==='safe'?515:286

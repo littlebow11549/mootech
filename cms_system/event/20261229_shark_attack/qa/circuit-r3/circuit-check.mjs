@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import * as T from '../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 import {makeCircuit} from '../../assets/js/free/circuit.js'
+import {route} from '../../assets/js/free/course.mjs'
 import {Race, zones, lapLength, sectorLength} from '../../assets/js/free/race.mjs'
 const scene=new T.Scene(),bay=new T.Group(),race=new Race()
 bay.userData.visibility={value:1}
@@ -43,7 +44,9 @@ for(const wide of [false,true]){
 }
 console.log('Inbound quay aligned in both orientations')
 
-assert.equal(zones.length,30)
-assert.equal(lapLength,22500)
-assert.equal(found.size,72)
+assert.equal(zones.length,20)
+assert.equal(lapLength,15000)
+const expected=new Set(route.flatMap(r=>[r.landmark,r.shore,r.accent,r.horizon]))
+assert.deepEqual(found,expected)
+assert.equal(found.size,52)
 assert(maxVisible<=16)

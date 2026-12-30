@@ -116,9 +116,9 @@ window.SharkAudio=(()=>{
     lastCall=name;nextCall=now+cues[pack][name][1]+1.2
     clip(pack,name,.92,1,priority)
   }
-  const places=['lap','reef','volcano','storm','stars']
-  const skies={5:'snow',6:'night',7:'snow',8:'mist',11:'night',12:'rain',16:'mist',19:'mist',
-    20:'rain',23:'mist',24:'rain',25:'rain',26:'night',28:'night'}
+  // Bind calls to ports. The finish replaces the old foggy ruins at slot 20.
+  const places={sun:'lap',reef:'reef',volcano:'volcano',storm:'storm',stars:'stars'}
+  const skies={ice:'snow',whale:'night',fjord:'snow',falls:'mist',lantern:'night',junk:'rain',dunes:'mist'}
   const warnings={fake:'fake',double:'double',cross:'double',spiral:'spiral',tail:'tail'}
   const pickupSounds={
     turbo:['rev',1.2,'turbo'],fuel:['bubbles',1.19,'pickup'],shield:['reward',.86,'shield'],
@@ -135,8 +135,9 @@ window.SharkAudio=(()=>{
   function area(next){
     if(next===zone)return
     zone=next
-    if(places[next])say(places[next],true)
-    else say(null,false,skies[next])
+    const port=EVENT_CONFIG.zoneIds[next]
+    if(places[port])say(places[port],true)
+    else if(skies[port])say(null,false,skies[port])
   }
   function collect(p){
     if(!p||p.id===pickup)return

@@ -168,6 +168,34 @@ export const reflection=`
       canal+=vec3(.02,.05,.11)*smoothstep(12.,57.,d);
       painted=mix(painted,canal,harborLight.w);
     }
+    if(terrainLight.w>.0){
+      float u=-ray.x+.171*(glint-.51);
+      float glimmer=smoothstep(.61,.773,glint+.131*sin(77.1*height+.37*d));
+      vec3 bay=base*vec3(.57,.843,1.03)+vec3(.011,.067,.075);
+      bay+=vec3(.191,.371,.417)*glimmer*.841;
+      float reef=smoothstep(.493,.83,abs(u))*(1.-smoothstep(9.,27.,d));
+      bay=mix(bay,bay*vec3(.71,1.16,.67)+vec3(.069,.187,.11),reef*.811);
+      bay+=vec3(.93,.541,.367)*exp(-14.61*abs(abs(u)-.637))*(.061+.347*glare+.63*glimmer);
+      painted=mix(painted,bay,terrainLight.w);
+    }
+    if(terrainLight.z>.0){
+      float v=abs(ray.x+.127);
+      float line=smoothstep(.58,.731,glint+.191*cos(67.21*height+.41*d));
+      vec3 river=base*vec3(.547,.731,.791)+vec3(.043,.053,.047);
+      river+=vec3(1.,.391,.081)*(.691*path+(.094+line*.611)*exp(-v*3.73));
+      river+=vec3(.741,.183,.097)*(.139+.451*line)*exp(-13.41*abs(v-.629));
+      river+=vec3(.283,.174,.177)*line;
+      painted=mix(painted,river,terrainLight.z);
+    }
+    if(terrainLight.y>.0){
+      float u=abs(-ray.x+.224*(glint-.51));
+      float hot=exp(-9.71*abs(u-.519));
+      float fleck=smoothstep(.571,.736,glint+.157*sin(77.17*height+.319*d));
+      vec3 river=base*vec3(.647,.876,.883)+vec3(.016,.089,.083);
+      river+=vec3(.973,.331,.131)*hot*(.11+.59*glare+.56*fleck);
+      river+=vec3(.391,.249,.216)*fleck;
+      painted=mix(painted,river,terrainLight.y);
+    }
     if(terrainLight.x>.0){
       float u=-ray.x+.227*(glint-.51);
       float lamp=exp(-12.61*abs(u-.646))+.67*exp(-9.61*abs(u+.477));

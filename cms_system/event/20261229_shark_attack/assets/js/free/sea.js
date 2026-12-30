@@ -2,8 +2,8 @@ import {waves} from './scenery/ocean.js?v=sr29'
 import {cloudDensity} from './scenery/cumulus.js?v=sr28'
 import {wavePattern} from './surface-patterns.js?v=sr23'
 import {mirrorGLSL} from './reflections.js?v=sr28'
-import {atmosphere,atmosphereGLSL} from './atmosphere.js?v=sr35'
-import {reflection} from './weather.js?v=sr35'
+import {atmosphere,atmosphereGLSL} from './atmosphere.js?v=sr36'
+import {reflection} from './weather.js?v=sr36'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 export const {sin,cos,PI,sqrt,pow,abs,max,min}=Math, tau=PI*2
 export const clamp=x=>min(1,max(0,x)), mix=(a,b,t)=>a+(b-a)*t
@@ -29,6 +29,7 @@ export function makeWater(scene,revised=false,clouds=null){
  volume.minFilter=T.LinearFilter;volume.magFilter=T.LinearFilter
  volume.unpackAlignment=1;volume.needsUpdate=true
  uniforms.cloudVolume={value:volume}
+ uniforms.bonusLens={value:0}
  for(const name of atmosphere)uniforms[name]={value:new T.Vector4()}
  if(revised)Object.assign(uniforms,{vortex:{value:new T.Vector3()},mirrorMix:{value:0},mirrorMap:{value:null},mirrorClip:{value:new T.Matrix4()}})
  const sky=mesh(scene,new T.SphereGeometry(1220,32,20),new T.ShaderMaterial({

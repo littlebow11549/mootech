@@ -1,5 +1,6 @@
+import {route} from './course.mjs?v=sr36'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {mix,smooth,tau} from './sea.js?v=sr35'
+import {mix,smooth,tau} from './sea.js?v=sr36'
 
 // A continuous mountain belt beyond the individual coastal sets. Three rows of
 // folded ridges move at different apparent speeds in the plane of the shore.
@@ -50,6 +51,11 @@ function rangeAt(area){
         const inlet=.23+.77*smooth(.018,.17,abs(t+.04*sin(phase)))
         h=3.81+l*4.96+(.413+.17*l)*height*pow(max(.001,crest),1.27)*inlet
         h+=2.13*sin(a*3.51)+1.37*cos(a*6.53)
+      }
+      if(area.id==='regatta'){
+        const rim=42.71*exp(-21*abs(t-.164))+27.67*exp(-17*abs(t+.117))
+        h=l===2?14+22*crest+rim:l===1?6.831+crest*16+rim*.391:2.37+(.511+crest)*13.14*gap+rim*.13
+        h+=1.939*sin(5.92*a)+.717*sin(14*a)
       }
       if(index===18)h*=.23+.77*smooth(.047,.35,abs(t))
       if(index===7||index===8||index===27)h*=.89+.13*gap
@@ -111,7 +117,7 @@ function rangeAt(area){
           for(let k=0;k<3;k++)mass[pt++]=c[k]*(.84+.32*e+.083*cos(17*a+v*4))
           continue
         }
-        if(index===0||index===1){
+        if(index===0||index===1||area.id==='regatta'){
           const c=l===2?[.16,.44,.84]:l===1?[.14,.53,.78]:[.28,.59,.34]
           const lit=e*(.93+.15*cos(a*3.2+5*v)+.049*sin(9*a+v*4))
           mass[pt++]=y-.64
@@ -189,6 +195,20 @@ export function distantShore(scene,uniforms){
           float belt=(1.-smoothstep(.0,41.,point.y+17.13*(n.g-.46)))*.59+.174;
           result=mix(result,vec3(.761,.871,.96),belt*harborLight.x);
         }
+        if(terrainLight.w>.001){
+          float top=smoothstep(.0,62.,point.y+15.1*(n.r-.5));
+          vec3 shelf=mix(vec3(.453,.773,.964),vec3(.117,.436,.841),top);
+          vec3 shadow=mix(ridge,shelf,.57+.21*mist);
+          result=mix(result,shadow+.073*f+.044*rock.y,terrainLight.w);
+        }
+        if(terrainLight.y+terrainLight.z+terrainLight.x>.001){
+          float rise=smoothstep(.0,87.,point.y+6.11*(n.g-.61));
+          vec3 dusk=mix(vec3(.957,.693,.641),vec3(.419,.419,.673),rise);
+          vec3 heat=mix(vec3(.933,.768,.811),vec3(.569,.494,.767),rise);
+          vec3 sand=mix(vec3(.957,.746,.511),vec3(.611,.476,.483),rise);
+          vec3 back=mix(mix(heat,dusk,terrainLight.z),sand,terrainLight.x);
+          result=mix(result,back*(.941+.093*f),min(1.,terrainLight.y+terrainLight.z+terrainLight.x));
+        }
         if(estuary.z+estuary.w>.0){
           vec3 backdrop=mix(vec3(.169,.343,.643),vec3(.667,.769,.926),.16+.81*mist);
           float cliff=smoothstep(.0,27.,point.y+6.17*(n.r-.61));
@@ -224,7 +244,7 @@ export function distantShore(scene,uniforms){
   let a,b,current=null,p=-1
   return (area,next,blend,lap)=>{
     if(current!==area.index){
-      a=current!==null&&area.index===(current+1)%30?b:rangeAt(area)
+      a=current!==null&&area.index===(current+1)%route.length?b:rangeAt(area)
       b=rangeAt(next);current=area.index;p=-1
     }
     mountains.position.x=31*sin(lap*tau*12)+9*sin(lap*tau*37)

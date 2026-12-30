@@ -1,13 +1,13 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {lapLength,sectorLength,route,relativeArc} from './course.mjs?v=sr35'
-import {dice,smooth,tau} from './sea.js?v=sr35'
-import {distantShore} from './hinterland.js?v=sr35'
-import {arrange} from './districts.js?v=sr35'
-import {island} from './islands.js?v=sr35'
+import {lapLength,sectorLength,route,relativeArc} from './course.mjs?v=sr36'
+import {dice,smooth,tau} from './sea.js?v=sr36'
+import {distantShore} from './hinterland.js?v=sr36'
+import {arrange} from './districts.js?v=sr36'
+import {island} from './islands.js?v=sr36'
 import {coastalMaterial} from './coastal-material.js?v=sr28'
-import {weather} from './weather.js?v=sr35'
-import {authored} from './scenery/navigation.js?v=sr35'
-import {blendWeather} from './climates.js?v=sr35'
+import {weather} from './weather.js?v=sr36'
+import {authored} from './scenery/navigation.js?v=sr36'
+import {blendWeather} from './climates.js?v=sr36'
 
 export {relativeArc}
 const {sin,cos}=Math
@@ -27,7 +27,7 @@ export function makeCircuit(scene,coast,shared,revised=false){
   for(const area of route){
     const {index:i,offset,landmark,accent,shore,horizon}=area
     const start=i*sectorLength,sign=i%2?-1:1
-    if(revised&&i<30){arrange(area,start,station,rand);continue}
+    if(revised){arrange(area,start,station,rand);continue}
     station(start+180,sign*offset,landmark,1,0,'sight')
     // A single finish line leaves the view into Sunshine Bay unobstructed.
     if(!offset&&landmark!=='finish')station(start+543,0,landmark,.86,0,'sight')
