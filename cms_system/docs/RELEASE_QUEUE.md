@@ -1,5 +1,7 @@
 # 發布佇列
 
+- ENV-34-QA　巨鯊狂襲，第 12 至 14 區的水岸、帆船與石窟。[工單](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。CMS 與遊戲中心同步相同活動內容。實機和玩家確認待驗。
+
 - ENV-33-QA　巨鯊狂襲，千瀑谷、潮汐鳥居、櫻花浮塔及兩模式撞擊。[工單](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。CMS 與遊戲中心同步相同活動內容。實機和玩家確認待驗。
 
 - MENU-32-QA　巨鯊狂襲，舊版直式主選單與手機遊玩轉向。[工單](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。CMS 與遊戲中心同步相同活動內容。實機和玩家確認待驗。

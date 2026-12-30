@@ -1,4 +1,4 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr33'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr34'
 
 const chestnut=[0x9b572e,0x83512f,0xa97441,0x88502a,0x713615,0xb8783f]
 const slate=[0x706659,0x918379,0x5e605b,0x656160]

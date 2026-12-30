@@ -1,10 +1,10 @@
-import {detailedCount,sectorLength,route,focusAt,relativeArc,lapLength} from '../course.mjs?v=sr33'
+import {detailedCount,sectorLength,route,focusAt,relativeArc,lapLength} from '../course.mjs?v=sr34'
 
 // The camera points astern. By the time the bow crosses the sector line,
 // it must already be possible to see the far bank through the channel.
 export const authored=detailedCount
 const smooth=(a,b,t)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)}
-const views=[[.601,2.7],[0.477,2.7],[0.55,2.7],[0.642,2.43],[0.59,2.63],[0.572,2.7],[0.474,2.71],[0.565,2.71],[0.639,2.7],[0.605,2.7],[0.614,3.039]]
+const views=[[.601,2.7],[0.477,2.7],[0.55,2.7],[0.642,2.43],[0.59,2.63],[0.572,2.7],[0.474,2.71],[0.565,2.71],[0.639,2.7],[0.605,2.7],[0.614,3.039],[0.493,2.39],[0.57,2.49],[0.618,2.73]]
 export function cameraPlan(i){return views[i]||views[0]}
 export function anchor(distance){
   const d=(distance%lapLength+lapLength)%lapLength

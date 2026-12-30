@@ -1,4 +1,4 @@
-import {M,sin,cos,tau,PI,abs,min,max,mix,color,scale,times,sides} from './mesh.js?v=sr33'
+import {M,sin,cos,tau,PI,abs,min,max,mix,color,scale,times,sides} from './mesh.js?v=sr34'
 const cream=0xffe7bf,plaster=0xffdb9d,ochre=0xf2a041
 const white=0xfff9df,blue=0x155996,navy=0x08254a,brass=0xe29127
 export function architecture(b){

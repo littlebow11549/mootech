@@ -24,7 +24,8 @@ export const M={
   glow:37,crystal:38,ice:39,snow:40,fish:41,black:42,spiral:43,mortar:44,beam:45,steel:46,twinkle:47,
   skin:48,runoff:49,barnacle:50,pelt:51,gondola:52,dust:53,slate:54,alps:55,timberline:56,emberPane:57,
   moss:58,darter:59,wing:60,fern:61,floret:62,ridge:63,
-  lacquer:64,kawara:65,shintai:66,straw:67,andong:68,footing:69,pineBark:70,needles:71,blossom:72
+  lacquer:64,kawara:65,shintai:66,straw:67,andong:68,footing:69,pineBark:70,needles:71,blossom:72,
+  ricePaper:73,elm:74,plaster:75,ironstone:76,lattice:77,streamer:78,mat:79,karst:80,canvas:81,planks:82,bamboo:83,celadon:84,ormolu:85,eye:86,sunwell:87
 }
 export function workshop(seed=16373){
   const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)

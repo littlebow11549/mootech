@@ -1,7 +1,7 @@
 // Continuous paired shores. Heights/colours are sampled in route metres, so
 // consecutive pieces have the same cross-section at their common boundary.
 // Markers name the vegetation and the architectural use of each landing.
-import {smooth,mix,tau} from './sea.js?v=sr33'
+import {smooth,mix,tau} from './sea.js?v=sr34'
 
 const {sin,cos,floor,abs,max,min,pow,PI}=Math
 // channel half-width, lateral relief, crest altitude, cliff, top, foliage, port

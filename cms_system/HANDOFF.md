@@ -1,3 +1,7 @@
+## ENV-34-QA　巨鯊狂襲｜第 12 至 14 區的水岸、帆船與石窟
+
+[遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [即時取景](event/20261229_shark_attack/lookbook.html?view=3d&lang=zh#sun)。延續 ENV-33（CMS 2df6ed4、遊戲中心 7d89f81），新增燈籠水巷、竹帆漁港與雙龍石窟。主景建模至 14／30，雙模式沿用定版角色。遊玩與圖鑑共用資源。後續處理第 15～17 區及接段，實機幀率與使用者驗收待確認。
+
 ## ENV-33-QA　巨鯊狂襲｜千瀑谷、潮汐鳥居、櫻花浮塔及兩模式撞擊
 
 [遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [即時取景](event/20261229_shark_attack/lookbook.html?view=3d&lang=zh#sun)。沿用已發布的直式選單。依既定分批發布授權追加 09 至 11 實體模型及兩模式火光、煙和衝擊波。首區按需載入、11 區航道、兩種 Worker 路徑、遊戲流程和 30 區計時通過。接續 12 至 14，實機及玩家美術確認待驗。

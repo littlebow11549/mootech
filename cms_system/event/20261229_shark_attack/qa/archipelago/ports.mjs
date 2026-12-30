@@ -18,6 +18,17 @@ for(let index=0;index<authored;index++){
   const {positions:p,colors:c,params:a,faces:f,normals:n,clouds}=await forge(index)
   assert.ok(p.every(Number.isFinite)&&a.every(Number.isFinite)&&n.every(Number.isFinite))
   assert.ok(f.every(x=>x<p.length/3))
+  if(route[index].id==='dragon'){
+    // Validate the perforated cave roof itself, independent of the rock
+    // walls, hanging ornaments and other detached geometry.
+    let ceiling=0
+    for(let i=0;i<f.length;i+=3){
+      const j=f[i]
+      if(c[4*j+3]!==M.sunwell||p[j*3+1]<23||Math.abs(p[j*3])>11)continue
+      if(p[j*3+2]<-25&&p[j*3+2]>-67&&a[j*3+2]>1)ceiling++
+    }
+    assert.ok(ceiling>340,'sunwell has lost its ceiling '+ceiling)
+  }
   assert.equal(c.length,p.length/3*4)
   assert.ok(f.length/3<350000,route[index].id+' geometry '+f.length/3)
   for(const v of clouds)assert.equal(v.pixels.length,v.nx*v.ny*v.nz*4)

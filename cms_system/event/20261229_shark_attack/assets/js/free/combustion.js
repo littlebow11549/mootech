@@ -1,5 +1,5 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {dice} from './sea.js?v=sr33'
+import {dice} from './sea.js?v=sr34'
 
 // One small, tileable field: two decorrelated turbulence channels, coarse
 // billows and their sun-facing gradient. No images or per-frame texture uploads.

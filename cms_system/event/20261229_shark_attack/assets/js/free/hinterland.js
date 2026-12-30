@@ -1,5 +1,5 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {mix,smooth,tau} from './sea.js?v=sr33'
+import {mix,smooth,tau} from './sea.js?v=sr34'
 
 // A continuous mountain belt beyond the individual coastal sets. Three rows of
 // folded ridges move at different apparent speeds in the plane of the shore.
@@ -45,6 +45,11 @@ function rangeAt(area){
       if(index===9){
         h=2.13+l*5.31+(.191+.101*l)*height*crest+(.71+.39*l)*height*smooth(.114,.453,abs(t-.027))
         h+=sin(43*t+3.11*l)*1.84+sin(91*t*2+phase)*.83
+      }
+      if(index>=11&&index<=13){
+        const inlet=.23+.77*smooth(.018,.17,abs(t+.04*sin(phase)))
+        h=3.81+l*4.96+(.413+.17*l)*height*pow(max(.001,crest),1.27)*inlet
+        h+=2.13*sin(a*3.51)+1.37*cos(a*6.53)
       }
       if(index===18)h*=.23+.77*smooth(.047,.35,abs(t))
       if(index===7||index===8||index===27)h*=.89+.13*gap
@@ -159,7 +164,7 @@ export function distantShore(scene,uniforms){
       varying vec3 col,point,rock;
       varying float mist;
       uniform vec3 haze,tint;
-      uniform vec4 cloudTop,harborLight;
+      uniform vec4 cloudTop,harborLight,estuary;
       uniform sampler2D noiseTex;
       uniform float seconds;
       void main(){
@@ -183,6 +188,11 @@ export function distantShore(scene,uniforms){
         if(harborLight.x>.01){
           float belt=(1.-smoothstep(.0,41.,point.y+17.13*(n.g-.46)))*.59+.174;
           result=mix(result,vec3(.761,.871,.96),belt*harborLight.x);
+        }
+        if(estuary.x+estuary.y>.0){
+          vec3 range=mix(vec3(.221,.376,.461),vec3(.69,.851,.974),.41+.53*mist);
+          float sea=1.-smoothstep(-.3,24.,point.y+13.*(n.g-.51));
+          result=mix(result,mix(range,vec3(.763,.926,1.),sea*.63),min(1.,estuary.x+estuary.y));
         }
         if(harborLight.z>.0){
           vec3 foothills=mix(ridge,vec3(.511,.766,1.),mist*.76);

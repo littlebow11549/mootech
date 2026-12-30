@@ -2,8 +2,8 @@ import {waves} from './scenery/ocean.js?v=sr29'
 import {cloudDensity} from './scenery/cumulus.js?v=sr28'
 import {wavePattern} from './surface-patterns.js?v=sr23'
 import {mirrorGLSL} from './reflections.js?v=sr28'
-import {atmosphere,atmosphereGLSL} from './atmosphere.js?v=sr33'
-import {reflection} from './weather.js?v=sr33'
+import {atmosphere,atmosphereGLSL} from './atmosphere.js?v=sr34'
+import {reflection} from './weather.js?v=sr34'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 export const {sin,cos,PI,sqrt,pow,abs,max,min}=Math, tau=PI*2
 export const clamp=x=>min(1,max(0,x)), mix=(a,b,t)=>a+(b-a)*t

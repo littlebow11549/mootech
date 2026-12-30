@@ -110,7 +110,7 @@ export const reflection=`
   uniform float flash;
   uniform vec3 haze,zenith;
   uniform vec4 optics,air;
-  uniform vec4 sourceLight,phenomena,skyline,cloudTop,harborLight;
+  uniform vec4 sourceLight,phenomena,skyline,cloudTop,harborLight,estuary;
   vec3 reflectSky(vec3 c,vec3 ray,float glint,float height,float d){
     float strength=sourceLight.w;
     float mobile=1.-smoothstep(.46,1.13,resolution.x/max(1.,resolution.y));
@@ -151,6 +151,42 @@ export const reflection=`
       dusk+=vec3(.98,.117,.016)*gate*(.57+.43*smoothstep(9.,63.,d));
       dusk+=vec3(.199,.097,.071)*smoothstep(41.,143.,d);
       painted=mix(painted,dusk,harborLight.y);
+    }
+    if(harborLight.w>.001){
+      // The quayside lamps break into short, moving streaks at grazing angles.
+      float narrow=mix(1.,.37,mobile);
+      float u=(-ray.x+.223*(glint-.51)+.057*sin(2.31*height+.13*t))/narrow;
+      float r=abs(u-.026);
+      float amber=exp(-36.1*abs(r-.293))+.93*exp(-32.4*abs(r-.492))+.63*exp(-47.*abs(r-.162));
+      float crimson=.71*exp(-35.*abs(r-.453))+.84*exp(-31.*abs(r-.354));
+      float edge=.44*sin(73.*height+.417*d)+.21*cos(21.*height+.773*d+.143*t);
+      float flashLight=smoothstep(.52,.73,glint+.217*edge);
+      float light=.083+.573*glare+1.817*flashLight;
+      vec3 canal=base*vec3(.241,.319,.404)+vec3(.011,.047,.094);
+      canal+=vec3(.026,.094,.169)*glare;
+      canal+=light*(vec3(1.,.421,.054)*amber+vec3(.99,.136,.014)*crimson)*(.43+.582*smoothstep(4.,27.,d));
+      canal+=vec3(.02,.05,.11)*smoothstep(12.,57.,d);
+      painted=mix(painted,canal,harborLight.w);
+    }
+    if(estuary.y>.0){
+      float gleam=smoothstep(.54,.703,glint+.13*sin(73.*height+.711*d));
+      float lane=-ray.x+.143*(glint-.53)+.039*sin(.91*d+.33*t);
+      float lamp=exp(-22.31*abs(abs(lane+.05)-.49));
+      float jade=exp(-12.17*abs(lane-.23));
+      vec3 bay=base*vec3(.621,.534,.433)+vec3(.006,.111,.093);
+      bay+=vec3(.273,.689,.281)*jade*(.083+.283*glare+.871*gleam);
+      bay+=vec3(1.,.53,.116)*lamp*(.057+.29*glare+.941*gleam);
+      bay+=vec3(.231,.37,.49)*smoothstep(10.,63.,d);
+      painted=mix(painted,bay,estuary.y);
+    }
+    if(estuary.x>.0){
+      float reflection=exp(-18.*abs(-ray.x+.437+.23*(glint-.5)));
+      float breakLight=smoothstep(.54,.73,glint+.187*sin(31.*height+.671*d));
+      vec3 gulf=base*vec3(.71,.778,.719)+vec3(.021,.079,.071);
+      gulf*=.63+.229*smoothstep(3.,21.,d)+.19*glare;
+      gulf+=vec3(.756,.327,.053)*reflection*(.061+.813*breakLight);
+      gulf+=smoothstep(27.,112.,d)*vec3(.17,.16,.19);
+      painted=mix(painted,gulf,estuary.x);
     }
     if(phenomena.x>.001){
       float spread=mix(1.,.46,mobile);

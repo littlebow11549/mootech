@@ -15,7 +15,7 @@ const keys={
   mist:      [.553,.551,.042,.853,0xbcdfff,0xffffee,.46,.83],
   sunrise:   [.029,.091,.022,1,0xff983f,0xffb071,.6,.18],
   petals:    [-.59,.56,.032,.877,0x8dcfff,0xfff8fa,.27,.29],
-  lanterns:  [-.12,.043,.015,.07,0xd8819e,0x665da5,.53,.4],
+  lanterns:  [-.12,.043,.015,.07,0x9b8fce,0x354e89,.32,.36],
   shower:    [.29,.27,.028,.74,0xc1e8ff,0xffefce,.81,.66],
   jade:      [-.19,.48,.045,.64,0xaff1ff,0xfff9d8,.57,.51],
   gusts:     [.25,.46,.03,.84,0x9cdbff,0xffffee,.66,.16],
@@ -36,19 +36,20 @@ const keys={
   rainbow:   [.75,.51,.032,.79,0xddf2ff,0xfffeeb,.57,.21]
 }
 const rgb=x=>[(x>>16)/255,(x>>8&255)/255,(x&255)/255]
-export const atmosphere=['sourceLight','skyline','cloudTop','phenomena','harborLight']
+export const atmosphere=['sourceLight','skyline','cloudTop','phenomena','harborLight','estuary']
 for(const [name,row] of Object.entries(keys)){
   const [, , , ,low,light,cover,fog,id]=row
   keys[name]=[row.slice(0,4),[...rgb(low),cover],[...rgb(light),fog],
     [+(id===1),+(id===2),+(id===3),+(name==='aurora')],
-    [+(name==='mist'),+(name==='sunrise'),+(name==='petals'),+(name==='lanterns')]]
+    [+(name==='mist'),+(name==='sunrise'),+(name==='petals'),+(name==='lanterns')],
+    [+(name==='shower'),+(name==='jade'),+(name==='gusts'),+(name==='noon')]]
 }
 export function skyKeys(weather){return keys[weather]}
 
 // The sky is evaluated in view rays. Drift varies by height. A second, smaller
 // cloud sample above the ray is used to shade its sunward rim and shadow.
 export const atmosphereGLSL=`
-  uniform vec4 sourceLight,skyline,cloudTop,phenomena,harborLight;
+  uniform vec4 sourceLight,skyline,cloudTop,phenomena,harborLight,estuary;
   uniform vec2 resolution;
   uniform vec4 climate,optics,air;
   uniform vec3 haze,zenith;

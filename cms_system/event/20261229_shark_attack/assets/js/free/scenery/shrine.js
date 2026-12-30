@@ -1,11 +1,11 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr33'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr34'
 
-import {torii} from './torii.js?v=sr33'
-import {halls} from './eaves.js?v=sr33'
-import {sanctuary} from './sanctuary.js?v=sr33'
-import {gardenCourt} from './garden.js?v=sr33'
-import {niwaki} from './niwaki.js?v=sr33'
-import {escarpment} from './glacial.js?v=sr33'
+import {torii} from './torii.js?v=sr34'
+import {halls} from './eaves.js?v=sr34'
+import {sanctuary} from './sanctuary.js?v=sr34'
+import {gardenCourt} from './garden.js?v=sr34'
+import {niwaki} from './niwaki.js?v=sr34'
+import {escarpment} from './glacial.js?v=sr34'
 
 export function shrineInlet(raw){
   const b=sanctuary(halls(gardenCourt(niwaki(escarpment(raw)))))

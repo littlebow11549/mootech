@@ -1,13 +1,13 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr33'
-import {lightworks} from './lightworks.js?v=sr33'
-import {cryosphere} from './icefield.js?v=sr33'
-import {arcticCarpentry} from './outpost.js?v=sr33'
-import {escarpment} from './glacial.js?v=sr33'
-import {massif,backwall,treeLine} from './summits.js?v=sr33'
-import {conifers} from './pines.js?v=sr33'
-import {cableway} from './cableway.js?v=sr33'
-import {timberHall} from './lodge.js?v=sr33'
-import {fishing} from './lobster.js?v=sr33'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr34'
+import {lightworks} from './lightworks.js?v=sr34'
+import {cryosphere} from './icefield.js?v=sr34'
+import {arcticCarpentry} from './outpost.js?v=sr34'
+import {escarpment} from './glacial.js?v=sr34'
+import {massif,backwall,treeLine} from './summits.js?v=sr34'
+import {conifers} from './pines.js?v=sr34'
+import {cableway} from './cableway.js?v=sr34'
+import {timberHall} from './lodge.js?v=sr34'
+import {fishing} from './lobster.js?v=sr34'
 
 const slate=[0x756854,0x867062,0x605451,0x86796a,0x675951]
 const wood=[0x96512b,0x6d3b20,0xa9663c,0x542f18]

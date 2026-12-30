@@ -1,4 +1,4 @@
-import {forge} from './forge.js?v=sr33'
+import {forge} from './forge.js?v=sr34'
 
 self.onmessage=async({data:key})=>{
   try{

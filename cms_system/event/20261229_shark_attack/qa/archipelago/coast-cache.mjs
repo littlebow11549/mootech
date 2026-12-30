@@ -36,7 +36,7 @@ try{
     assert.ok(first[3]>1000)
     assert.equal(files.includes('worker.js'),!fallback)
     assert.equal(files.filter(f=>f==='sun.js').length,1)
-    assert.equal(files.filter(f=>['waterfalls.js','shrine.js','sakura.js','reef.js'].includes(f)).length,0)
+    assert.equal(files.filter(f=>['waterfalls.js','shrine.js','sakura.js','reef.js','lantern.js','junk.js','rigging.js','dragon.js','serpent.js'].includes(f)).length,0)
     const initial=files.length
     const revisit=await p.evaluate(async()=>{
       const at=window.supply(10)
@@ -44,13 +44,19 @@ try{
       const port=await at
       const reuse=at===window.supply(10)
       await window.supply(9)
+      // Late ports share helpers. Revisiting one while the cache evicts the
+      // earlier mesh must not re-fetch the builders or lose the newest job.
+      for(const index of [11,12,13,11]){
+        const {faces}=await window.supply(index)
+        if(!faces.length||faces.length/3>=350000)throw Error('Port mesh budget fired at '+(index+1))
+      }
       const other=window.supply(0)
       await other
       return [same===at,reuse,port.faces.length/3,window.supply(0)===other]
     })
     assert.ok(revisit[0]&&revisit[1]&&revisit[3])
     assert.ok(revisit[2]<350000&&revisit[2]>1000)
-    for(const name of ['sakura.js','shrine.js','sun.js'])assert.equal(files.filter(f=>f===name).length,1,name)
+    for(const name of ['sakura.js','shrine.js','sun.js','lantern.js','junk.js','dragon.js','serpent.js','riverwood.js','karst.js'])assert.equal(files.filter(f=>f===name).length,1,name)
     assert.deepEqual(failures,[])
     console.log(fallback?'Main-thread fallback':'Worker',initial,'startup modules;',files.length-initial,'deferred; shared mesh, revisit and chart order PASS')
     await p.close()

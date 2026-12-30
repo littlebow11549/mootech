@@ -1,9 +1,9 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr33'
-import {observatory} from './station.js?v=sr33'
-import {astronomy} from './astronomy.js?v=sr33'
-import {armillary} from './orrery.js?v=sr33'
-import {lightworks} from './lightworks.js?v=sr33'
-import {quartz} from './quartz.js?v=sr33'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr34'
+import {observatory} from './station.js?v=sr34'
+import {astronomy} from './astronomy.js?v=sr34'
+import {armillary} from './orrery.js?v=sr34'
+import {lightworks} from './lightworks.js?v=sr34'
+import {quartz} from './quartz.js?v=sr34'
 export function astrolabe(tools){
   const b=astronomy(quartz(lightworks(observatory(tools))))
   const {range,pick,random,grid,group,tube,rod,lathe,loop,orb,block,beam,post,quad,add,face,hawser,

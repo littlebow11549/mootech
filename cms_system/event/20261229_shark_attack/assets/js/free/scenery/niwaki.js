@@ -1,4 +1,4 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr33'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr34'
 
 const pine=[0x223525,0x273b2a,0x214225,0x354821,0x576023,0x676c23,0x877c34]
 const russet=[0x7b180e,0x8c1c08,0xcc2012,0xe12c09,0xf4451b,0xff6c22,0xffac41]
