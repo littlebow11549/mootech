@@ -5,6 +5,7 @@ window.EVENT_CONFIG = {
   "logos": {
     "zh": "assets/images/shark_attack_IMG001_crest.webp",
     "en": "assets/images/title/shark_attack_IMG008_crest-en.webp",
+    "ja": "assets/images/title/shark_attack_IMG016_crest-ja.png",
     "ko": "assets/images/title/shark_attack_IMG009_crest-ko.webp",
     "th": "assets/images/title/shark_attack_IMG010_crest-th.webp"
   },

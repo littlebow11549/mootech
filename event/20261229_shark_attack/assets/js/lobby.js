@@ -5,11 +5,7 @@ function setupLobby(account){
   const link=get('freeLink'),panel=get('panel')
   bindGreeting(get('lobby'),panel)
   function route(){
-    const url=new URL('free.html#chase',location.href)
-    const params=new URLSearchParams(location.search)
-    url.searchParams.set('lang',SharkText.lang)
-    for(const key of ['standalone','review'])if(params.get(key)==='1')url.searchParams.set(key,'1')
-    link.href=url.href
+    link.href=SharkText.gameLink('free.html#chase')
   }
   route()
   let page=''

@@ -31,11 +31,7 @@ function bank(){
 }
 const moveList=[...Object.keys(attacks),'tired']
 function setHome(){
-  const url=new URL('play.html',location.href)
-  const params=new URLSearchParams(location.search)
-  url.searchParams.set('lang',SharkText.lang)
-  for(const k of ['standalone','review'])if(params.get(k)==='1')url.searchParams.set(k,'1')
-  $('#classic').href=url.href
+  $('#classic').href=SharkText.gameLink('play.html')
 }
 setHome()
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')

@@ -15,3 +15,4 @@
 - `shark_attack_SRC011_race-bay.png`：海灣賽道遠景原稿。
 - `shark_attack_SRC015_chase-loading.png`：追逐模式陽光島讀取圖原稿，1024×1536，無字 PNG。
 - `shark_attack_SRC016_bonus-loading.png`：獎金模式夕陽寶藏洞讀取圖原稿，1024×1536，無字 PNG。
+- `shark_attack_SRC017_crest-ja.png`：遊戲中心日文笑鯊字標原稿，1774×887，透明 PNG。

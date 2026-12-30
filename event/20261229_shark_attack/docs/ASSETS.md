@@ -25,6 +25,7 @@
 | IMG013 | [shark_attack_IMG013_harbor.webp](../assets/images/shark_attack_IMG013_harbor.webp) | 主選單陽光島寬景，沿相同機位延伸桌機與橫式畫面兩側 | 3600×1120 | 不透明 · webp | `images.harbor` |
 | IMG014 | [shark_attack_IMG014_chase-loading.jpg](../assets/images/shark_attack_IMG014_chase-loading.jpg) | 追逐模式讀取圖，胖鯊與快艇衝出陽光島，底部保留語系與進度條空間 | 1024×1536 | 不透明 · jpg | `images.chaseLoading` |
 | IMG015 | [shark_attack_IMG015_bonus-loading.jpg](../assets/images/shark_attack_IMG015_bonus-loading.jpg) | 獎金模式讀取圖，夕陽寶藏洞與胖鯊，底部保留語系與進度條空間 | 1024×1536 | 不透明 · jpg | `images.bonusLoading` |
+| IMG016 | [shark_attack_IMG016_crest-ja.png](../assets/images/title/shark_attack_IMG016_crest-ja.png) | 遊戲中心日文笑鯊字標 | 840×420 | 保留 alpha · png | `logos.ja` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -102,6 +103,7 @@
 | 影片 | [source/videos/shark_attack_SRC014_greeting](../source/videos/shark_attack_SRC014_greeting) | 以 3D001、3D003 製作主選單待機的骨架、表情、海島、光照、水花、泡泡、影片、首幀與寬景原稿 | 8 |
 | 圖片 | [source/images/shark_attack_SRC015_chase-loading.png](../source/images/shark_attack_SRC015_chase-loading.png) | 追逐模式陽光島讀取圖原稿，1024×1536，無字 PNG | 1 |
 | 圖片 | [source/images/shark_attack_SRC016_bonus-loading.png](../source/images/shark_attack_SRC016_bonus-loading.png) | 獎金模式夕陽寶藏洞讀取圖原稿，1024×1536，無字 PNG | 1 |
+| 圖片 | [source/images/shark_attack_SRC017_crest-ja.png](../source/images/shark_attack_SRC017_crest-ja.png) | 遊戲中心日文笑鯊字標原稿，1774×887，透明 PNG | 1 |
 
 ## 製作／替換驗收
 

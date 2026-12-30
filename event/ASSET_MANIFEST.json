@@ -14817,6 +14817,22 @@
     },
     {
       "event": "20261229_shark_attack",
+      "id": "IMG016",
+      "category": "images",
+      "path": "assets/images/title/shark_attack_IMG016_crest-ja.png",
+      "purpose": "遊戲中心日文笑鯊字標",
+      "bytes": 416797,
+      "sha256": "5f08c26e6c64fa2bc125dd7b5e21cfffd199fb1c016600034dc935fea902e009",
+      "width": 840,
+      "height": 420,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.ja"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
       "id": "VID001",
       "category": "videos",
       "path": "assets/videos/shark_attack_VID001_greeting.mp4",
@@ -15924,6 +15940,13 @@
       "category": "images",
       "path": "source/images/shark_attack_SRC016_bonus-loading.png",
       "purpose": "獎金模式夕陽寶藏洞讀取圖原稿，1024×1536，無字 PNG",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC017_crest-ja.png",
+      "purpose": "遊戲中心日文笑鯊字標原稿，1774×887，透明 PNG",
       "files": 1
     }
   ],

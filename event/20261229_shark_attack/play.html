@@ -13,7 +13,8 @@
   // Old CMS shortcuts opened the player directly. Only wrap top-level public visits.
   if (window === window.top && location.protocol !== 'file:') {
     const params = new URLSearchParams(location.search);
-    if (params.get('review') !== '1' && params.get('standalone') !== '1') {
+    if (params.get('review') !== '1' && params.get('standalone') !== '1' &&
+        params.get('from') !== 'game-center' && !location.pathname.startsWith('/mootech/cms_system/')) {
       location.replace('../../v4/site/shark-rush.html' + location.search + location.hash);
     }
   }
@@ -116,6 +117,7 @@
 </div>
 <dialog id="panel" aria-labelledby="heading"></dialog>
 <noscript>請啟用 JavaScript 以開始遊戲。</noscript>
+<script src="../shared/fullscreen.js" data-from="game-center"></script>
 <script src="assets/js/config.js?v=sr16"></script>
 <script src="assets/js/locale.js?v=sr16"></script>
 <script src="assets/js/text-bonus.js?v=sr16"></script>
