@@ -1,6 +1,17 @@
 // Geometry-driven motion. Positions in local are barycentrically coherent
 // across adjacent triangles of the part, even after a camera turn.
 export const motion=`
+  if(k==52.){
+    float side=local.z;
+    float u=.348+side*.241*cos(.186*t);
+    float c=fract(4.*u),sag=4.16*c*(1.-c);
+    float origin=side<0.?.107:.589;
+    float m=.037*sin(1.937*t+side);
+    mat2 roll=mat2(cos(m),sin(m),-sin(m),cos(m));
+    p.xy=vec2(33.24+18.71*u+side*1.83,21.16+23.41*u-sag)+roll*local.xy;
+    p.z-=127.1*(u-origin);
+    n.xy=roll*n.xy;
+  }
   if(k==31.){
     float u=fract(local.x+.13*t);
     p+=vec3(sin(6.*local.x+u*3.14)*local.z,local.y*u,.83*u);
@@ -24,6 +35,7 @@ export const motion=`
   }
 `
 export const hotRock=`
+    if(k==52.)col=col*(1.32+.16*tex.g)+.041+.27*spec;
     if(k==27.){
       float veining=sin(7.81*(P.y+.41*P.x)+4.4*tex.r+.84*fine.g);
       float marble=.91+.26*tex.y+.17*fine.g-.084*pow(.5+.5*veining,17.);

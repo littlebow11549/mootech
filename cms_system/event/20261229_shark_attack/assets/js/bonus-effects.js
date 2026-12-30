@@ -1,8 +1,8 @@
 // Short-lived geometry in the same lit scene as the runtime boat and shark.
 import * as T from '../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 import {mergeGeometries} from '../../../20261222_porters_surprise/assets/js/vendor/BufferGeometryUtils.js'
-import {sin,cos,PI,smooth,dice} from './free/sea.js?v=sr29'
-import {burst} from './free/blast.js?v=sr29'
+import {sin,cos,PI,smooth,dice} from './free/sea.js?v=sr30'
+import {burst} from './free/blast.js?v=sr30'
 
 // Loft the keel, gunwale and cabin between transverse sections, stern to bow.
 function loft(sections){

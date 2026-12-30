@@ -1,3 +1,7 @@
+## ENV-30　巨鯊狂襲｜固定主視覺、清晰地名、極光鯨灣與松林峽灣
+
+[遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [即時取景](event/20261229_shark_attack/lookbook.html?view=3d&lang=zh#sun)。選單固定一張 IMG012、語系字標保留。修正地區深藍字與尺寸，移動情緒顯示。追逐、獎金和圖鑑精修至第 08 區。地名 600 組、主場景 8 區、五語開場與建置已測。09 至 30、過渡岸線、快艇爆炸、實機及玩家確認待續。
+
 ## ENV-29　巨鯊狂襲｜暴風海峽、星夜群島與冰川之門
 
 [遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [即時取景](event/20261229_shark_attack/lookbook.html?view=3d&lang=zh#sun)。第二批 sr29 對應設計圖 IMG020 至 022。前 6 區可實景試玩，保留 art=0 回退。上批 44454f3、備份 e1c9891 已在兩個正式入口以瀏覽器實測。後續精修 07 至 30、沿途銜接與行動端效能。

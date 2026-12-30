@@ -1,4 +1,4 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr29'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr30'
 
 // Weather station on the windward face of the lava field.
 export function observatory(b){
@@ -18,6 +18,7 @@ export function observatory(b){
         for(const [X,r] of [[-1.36,.41],[-.96,.34],[-.6,.48],[.69,.53],[.82,.52],[1.14,.64],[2.13,.68],[2.28,.66]]){
           shaft(X-.058,X+.061,r,r,X===.69?tar:gold)
         }
+        shaft(2.337,2.35,.546,.537,0x0a3457,M.window)
         for(const s of sides){
           rod([0,0,.23*s],[0,0,.68*s],.43,pewter,M.brass,16,.43,true)
           rod([0,0,.67*s],[0,0,.73*s],.34,gold,M.brass,16,.33,true)

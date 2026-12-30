@@ -1,4 +1,4 @@
-import {M,PI,tau,sin,cos,sqrt,hypot,min,max,pow,abs,mix,scale,lerp,color,times,sides} from './mesh.js?v=sr29'
+import {M,PI,tau,sin,cos,sqrt,hypot,min,max,pow,abs,mix,scale,lerp,color,times,sides} from './mesh.js?v=sr30'
 
 export function foliage(b){
   const {range,pick,grid,face,add,rod,orb,tube,block,post}=b

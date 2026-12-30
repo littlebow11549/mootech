@@ -52,7 +52,7 @@ export function exhaust(spec,shared,visibility){
           firelit+=vec3(.44,.37,.14)*smoothstep(.37,.71,heat);
           vec3 cool=mix(vec3(.435,.297,.42),vec3(1.,.931,.83),sun);
           cool=mix(vec3(.24,.187,.263)+sun*vec3(.36,.251,.263),cool,max(0.,steam));
-          cool+=max(0.,steam)*vec3(1.,.41,.071)*exp(-5.*p.y);
+          cool=mix(cool,vec3(.693,.773,.843)+.234*sun,max(0.,steam)*.84);
           if(steam<-.5)cool=vec3(.49,.57,.64)+sun*.27;
           float alpha=(1.-sum.a)*clamp((14.+15.*fire)*dl*w,0.,.93);
           sum.rgb+=mix(cool,firelit,fire)*alpha;

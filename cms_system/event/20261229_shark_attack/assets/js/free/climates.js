@@ -1,4 +1,4 @@
-import {atmosphere,skyKeys} from './atmosphere.js?v=sr29'
+import {atmosphere,skyKeys} from './atmosphere.js?v=sr30'
 // Reflected light, haze, zenith, reef/heat/rain/night, snow/petals/dust/wind,
 // rainbow, aurora, lightning and mist. Adjacent keys blend over 180 metres.
 const palettes={

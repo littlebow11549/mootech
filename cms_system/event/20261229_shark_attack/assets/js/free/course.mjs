@@ -38,7 +38,7 @@ export const zones=route.map(s=>s.id)
 export const sectorLength=750
 export const lapLength=sectorLength*zones.length
 // The focal survey is in the first few seconds of each crossing.
-export const detailedCount=6
+export const detailedCount=8
 export const focusAt=(i,wide=false)=>i*sectorLength+(i===0?0:i<detailedCount?93:wide?251:309)
 export function relativeArc(s,d){
   return ((s-d)%lapLength+1.5*lapLength)%lapLength-.5*lapLength

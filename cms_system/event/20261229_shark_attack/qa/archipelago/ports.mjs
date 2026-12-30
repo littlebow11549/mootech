@@ -5,7 +5,7 @@ import {forge} from '../../assets/js/free/scenery/forge.js'
 import {anchor,authored,cameraPlan} from '../../assets/js/free/scenery/navigation.js'
 import {M} from '../../assets/js/free/scenery/mesh.js'
 import {focusAt,lapLength,route} from '../../assets/js/free/course.mjs'
-const skip=new Set([M.falls,M.foam,M.mist,M.spray,M.gull,M.feather,M.fish,M.rapids,M.glow,M.plume,M.ember])
+const skip=new Set([M.falls,M.foam,M.mist,M.spray,M.gull,M.feather,M.fish,M.rapids,M.glow,M.plume,M.ember,M.runoff])
 const reports=[]
 const indexes=process.argv.slice(2).map(i=>Number(i)-1)
 for(let index=0;index<authored;index++){

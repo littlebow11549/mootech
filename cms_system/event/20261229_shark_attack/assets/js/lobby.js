@@ -3,7 +3,6 @@ function setupLobby(account){
   const {t,number:fmt}=SharkText
   const get=id=>document.getElementById(id)
   const link=get('freeLink'),panel=get('panel')
-  bindGreeting(get('lobby'),panel)
   function route(){
     link.href=SharkText.gameLink('free.html#chase')
   }
@@ -35,87 +34,4 @@ function setupLobby(account){
     route()
     if(panel.open&&!get('lobby').hidden)get(page==='log'?'logbook':'guide').onclick()
   })
-}
-
-// The authored render is the first paint and fallback for limited devices.
-// Switch to the live 3D layers only after the first successful frame.
-function bindGreeting(lobby,panel){
-  const video=lobby.querySelector('.greeting video')
-  const air=lobby.querySelector('.reef-air')
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-  // Resolve here because CSS variables otherwise use the stylesheet's directory.
-  const harbor=new URL(EVENT_CONFIG.images.harbor,document.baseURI)
-  lobby.style.setProperty('--panorama','url("'+harbor.href+'")')
-  const cover=lobby.querySelector('.greeting img')
-  if(cover.getAttribute('src')!==EVENT_CONFIG.images.greeting)cover.src=EVENT_CONFIG.images.greeting
-  video.muted=true
-  video.addEventListener('playing',()=>video.classList.add('ready'))
-  video.addEventListener('error',()=>video.classList.remove('ready'))
-
-  // Low-contrast trails behind the controls. Their height follows the game
-  // viewport, including the landscape phone layout.
-  for(let side of ['left','right']){
-    for(const [i,offset] of [2.5,4.5,3.6,7.6,6.2,8.3].entries()){
-      const bead=document.createElement('i')
-      bead.style[side]=offset+'%'
-      bead.style.animationDelay=-(i*1.47+(side==='right'?2.38:0))+'s'
-      air.append(bead)
-    }
-  }
-  function isActive(){
-    return !lobby.hidden&&!panel.open&&!document.hidden&&!reduce.matches
-  }
-  let live,requested=false,unavailable=!window.WebGL2RenderingContext
-  let artReady=!window.SharkAssets||window.SharkAssets.complete
-  const backdrop=lobby.querySelector('.wave-cover')
-  function fallback(){
-    unavailable=true;live=null
-    backdrop.classList.remove('live')
-    backdrop.querySelector('.live-harbor')?.remove()
-    sync()
-  }
-  function sync(){
-    const active=artReady&&isActive()
-    const save=navigator.connection?.saveData
-    live?.setRunning(active)
-    if(active&&!requested&&!unavailable&&!save){
-      requested=true
-      const entry=SharkText.art?'./free/parade.js?v=sr29':'./menu/live.js?v=sr29'
-      import(entry)
-        .then(m=>m.liveMenu(backdrop,()=>video.currentTime||0,fallback))
-        .then(r=>{live=r;sync()}).catch(fallback)
-    }
-    air.classList.toggle('moving',active)
-    // While the first 3D frame is being built the still is already painted.
-    // The film is only a fallback after a real failure, never a racing request.
-    if(!active||!unavailable||live||save){
-      video.pause()
-      return
-    }
-    if(!video.src)video.src=EVENT_CONFIG.videos.greeting
-    if(video.paused&&!video.error)video.play().catch(()=>{})
-  }
-  const state=new MutationObserver(sync)
-  state.observe(lobby,{attributes:true,attributeFilter:['hidden']})
-  state.observe(panel,{attributes:true,attributeFilter:['open']})
-  // Native looping on WebKit/GStreamer can seek before the final lunge.
-  // Replay only after the full clip and only if the menu is still active.
-  video.addEventListener('ended',sync)
-  // Some players stall after the first decoded frame of a range request.
-  // Leave slow starts alone and allow only one recovery per page.
-  let retried=false
-  video.addEventListener('stalled',()=>{
-    if(retried||video.paused||video.error||video.readyState>=video.HAVE_FUTURE_DATA)return
-    if(video.currentTime<=0||video.currentTime>=.5||!isActive())return
-    retried=true
-    video.pause()
-    video.currentTime=0
-    sync()
-  })
-  reduce.addEventListener('change',sync)
-  document.addEventListener('visibilitychange',sync)
-  addEventListener('pagehide',()=>{live?.setRunning(false);video.pause()})
-  addEventListener('pageshow',sync)
-  if(!artReady)window.SharkAssets.ready.then(ok=>{artReady=ok;sync()})
-  sync()
 }

@@ -17,9 +17,9 @@ if (location.hash === '#retry') {
 <link rel="modulepreload" href="../20261222_porters_surprise/assets/js/vendor/three.module.min.js" fetchpriority="auto">
 <link rel="modulepreload" href="../20261222_porters_surprise/assets/js/vendor/GLTFLoader.js" fetchpriority="auto">
 <link rel="modulepreload" href="../20261222_porters_surprise/assets/js/vendor/BufferGeometryUtils.js" fetchpriority="auto">
-<link rel="modulepreload" href="assets/js/free/world.js?v=sr29" fetchpriority="auto">
-<link rel="stylesheet" href="assets/css/free.css?v=sr16">
-<link rel="stylesheet" href="assets/css/arrival.css?v=sr19">
+<link rel="modulepreload" href="assets/js/free/world.js?v=sr30" fetchpriority="auto">
+<link rel="stylesheet" href="assets/css/free.css?v=sr30">
+<link rel="stylesheet" href="assets/css/arrival.css?v=sr30">
 <link rel="stylesheet" href="assets/css/loading.css?v=sr25">
 </head>
 <body>
@@ -34,10 +34,10 @@ if (location.hash === '#retry') {
     <button id="pause" data-label="pause" aria-label="暫停"><svg viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="4"/></svg></button>
   </header>
   <section id="stats">
-    <div id="zone"></div>
+    <div id="zone"><span id="leg"></span><b id="zoneName"></b></div>
     <strong><span id="distance">0</span><small> m</small></strong>
     <div class="sub"><span id="score"></span><span id="combo"></span></div>
-    <div id="stamina"><span></span><div><i></i></div></div>
+    <div id="stamina"><span></span><div><i></i></div><b id="mood"></b></div>
   </section>
   <div id="statusRack" role="status" hidden></div>
   <div id="signal" role="status" hidden><div id="cue"></div><i></i></div>
@@ -74,12 +74,12 @@ if (location.hash === '#retry') {
 <script src="../shared/fullscreen.js" data-from="game-center"></script>
 <script src="assets/js/config.js?v=sr22"></script>
 <script src="assets/js/locale.js?v=sr28"></script>
-<script src="assets/js/startup.js?v=sr29"></script>
+<script src="assets/js/startup.js?v=sr30"></script>
 <script src="assets/js/text-chase.js?v=sr16"></script>
 <script>SharkText.paint()</script>
 <script src="assets/js/view.js?v=sr16"></script>
 <script src="assets/js/loading.js?v=sr22"></script>
 <script src="assets/js/coins.js?v=sr16"></script>
 <script src="assets/js/sound.js?v=sr16"></script>
-<script type="module" src="assets/js/free/app.js?v=sr29" onerror="SharkLoading.failed()"></script>
+<script type="module" src="assets/js/free/app.js?v=sr30" onerror="SharkLoading.failed()"></script>
 </body></html>

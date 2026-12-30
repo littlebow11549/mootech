@@ -114,6 +114,13 @@ export const reflection=`
     night+=phenomena.w*vec3(.062,.28,.22)*(.29+.56*glare+.13*cos(13.*x));
     night=mix(night,base*vec3(.28,.54,.46)+vec3(.01,.11,.065),phenomena.y);
     painted=mix(painted,night,climate.w);
+    float fjord=smoothstep(.32,.44,air.x)*(1.-smoothstep(.5,.66,air.x));
+    if(fjord>.01){
+      float window=exp(-15.*abs(ray.x-.317+.22*(glint-.521)))+exp(-13.*abs(ray.x+.567+.27*(glint-.51)));
+      vec3 inlet=min(base*vec3(.63,.737,.764),vec3(.691,.827,1.));
+      inlet+=vec3(1.,.46,.103)*window*(.184+1.416*glare);
+      painted=mix(painted,inlet,fjord);
+    }
     float floe=smoothstep(.51,.96,air.x);
     float station=exp(-11.*abs(ray.x-.474+.26*(glint-.52)));
     painted=mix(painted,min(base,vec3(.54,.81,1.092))*vec3(.733,.563,.657)+vec3(.007,.026,.087),floe);
@@ -130,6 +137,18 @@ export const reflection=`
       painted=mix(painted,painted*vec3(.74,.89,.71)+vec3(.021,.046,.061),.84*phenomena.x);
       painted+=vec3(1.,.567,.126)*tower*(.138+.49*glare+1.93*high)*smoothstep(4.4,10.5,d)*phenomena.x;
       painted+=vec3(.89,.906,.998)*path*(.179+1.61*high+.78*glare)*smoothstep(4.7,17.,d)*phenomena.x;
+    }
+    if(phenomena.w>.01){
+      float w=smoothstep(.51,.671,glint+.179*cos(height*32.+.72*d));
+      float gleam=.12+.75*w+.67*glare;
+      float u=-ray.x+.19*(glint-.5)+.061*sin(2.9*height+.167*t);
+      float green=exp(-11.9*abs(u))+.59*exp(-18.3*abs(u-.26));
+      float violet=exp(-17.*abs(u+.18))+.81*exp(-19.9*abs(u-.226));
+      float copper=exp(-13.8*abs(u+.49));
+      vec3 trail=green*vec3(.086,.796,.397)+violet*vec3(.413,.056,.49)+copper*vec3(.91,.46,.09);
+      vec3 bay=min(vec3(.413,.561,.74),base*vec3(.191,.424,.435)+vec3(.011,.047,.053));
+      bay+=gleam*trail+vec3(.038,.196,.151)*glare;
+      painted=mix(painted,bay,.93*phenomena.w);
     }
     float blazing=smoothstep(.79,.96,climate.y);
     float lava=exp(-8.3*abs(-ray.x-.46+.17*(glint-.5)))*(.24+.91*glare)*smoothstep(7.,33.,d);

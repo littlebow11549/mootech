@@ -1,10 +1,10 @@
 import {aureole} from './aureole.js?v=sr29'
-import {exhaust} from './exhaust.js?v=sr29'
+import {exhaust} from './exhaust.js?v=sr30'
 import * as T from '../../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {vertex,fragment} from './materials.js?v=sr29'
-import {supply} from './supply.js?v=sr29'
-import {anchor,authored} from './navigation.js?v=sr29'
-import {route,lapLength} from '../course.mjs?v=sr29'
+import {vertex,fragment} from './materials.js?v=sr30'
+import {supply} from './supply.js?v=sr30'
+import {anchor,authored} from './navigation.js?v=sr30'
+import {route,lapLength} from '../course.mjs?v=sr30'
 
 const radius=lapLength/(Math.PI*2)
 function createPort(data,index,shared,visibility){
@@ -85,7 +85,7 @@ export async function loadPorts(start=0){
       visibility.value=light
       const squeeze=Math.min(1,Math.max(0,(.58-halfWidth)/.37))
       const narrow=squeeze*squeeze*(3-2*squeeze)
-      const depth=-(area===2?111:93)*narrow
+      const depth=-(area===2?111:area===6?116:93)*narrow
       const travel=arc*.708
       const a=travel/radius
       bay.position.set(radius*(Math.cos(a)-1)+depth*Math.sin(a),0,-radius*Math.sin(a)+depth*Math.cos(a))

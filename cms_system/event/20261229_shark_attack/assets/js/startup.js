@@ -6,7 +6,7 @@ window.SharkAssets=(()=>{
   const {images,logos,thumbs,models,packedCoast}=EVENT_CONFIG
   const art=new Map(),buffers=new Map()
   const translated=()=>logos[SharkText.lang]||logos.zh
-  const pictureKeys=['greeting','harbor','underwater','chaseLoading','bonusLoading',
+  const pictureKeys=['greeting','underwater','chaseLoading','bonusLoading',
     'chase','reef','stills','rescue']
   // Only the location badges are rendered in play. Artwork from the external
   // design gallery is never required for a game.
@@ -177,7 +177,6 @@ window.SharkAssets=(()=>{
     if(modeCover)modeCover.src=images.bonusLoading
     retry.onclick=prepare
     get('artstatus').removeAttribute('data-text')
-    lobby.style.setProperty('--panorama','url("'+new URL(images.harbor,document.baseURI).href+'")')
     for(const img of lobby.querySelectorAll('img.brand'))img.src=translated()
     addEventListener('shark:locale',()=>{
       if(done)picture(translated(),'high').catch(()=>{})
@@ -189,7 +188,7 @@ window.SharkAssets=(()=>{
   // Fonts and 3D can overlap decoding, but must not block a usable menu.
   for(const font of ['H','B'])document.fonts?.load('16px '+font,'0123456789').catch(()=>{})
   if(window.WebGL2RenderingContext&&(!opening||!navigator.connection?.saveData)){
-    primePatterns()
+    if(!opening)primePatterns()
     if(opening){
       // Warm the shared dependency graph once without evaluating the menu.
       for(const file of ['three.module.min.js','GLTFLoader.js','BufferGeometryUtils.js']){
@@ -200,8 +199,8 @@ window.SharkAssets=(()=>{
         document.head.append(tag)
       }
     }
-    if(SharkText.art&&document.currentScript){
-      import('./free/scenery/supply.js?v=sr29').then(m=>m.prime()).catch(()=>{})
+    if(!opening&&SharkText.art&&document.currentScript){
+      import('./free/scenery/supply.js?v=sr30').then(m=>m.prime()).catch(()=>{})
     }
     for(const path of SharkText.art?[models.shark,models.boat]:[models.shark,models.coast,models.boat]){
       model(path,opening?'low':'auto').catch(()=>{})

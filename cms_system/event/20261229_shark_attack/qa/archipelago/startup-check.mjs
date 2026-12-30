@@ -58,7 +58,7 @@ for(const lang of ['zh','en','ja','ko','th'])for(const art of [false,true])for(c
   assert.equal(pending.length,1)
   assert.equal(cfg.zoneIds.join(','),zones.join(','))
   const expected=chase?[cfg.images.chaseLoading]:
-    [cfg.logos[lang],...Object.entries(cfg.images).filter(([k])=>k!=='logo').map(([,v])=>v)]
+    [cfg.logos[lang],...Object.entries(cfg.images).filter(([k])=>k!=='logo'&&k!=='harbor').map(([,v])=>v)]
   if(art)expected.push(...zones.map(id=>cfg.thumbs[id]))
   assert.equal(urls.slice().sort().join('|'),expected.slice().sort().join('|'))
   assert.ok(chase||!nodes.opening.hidden)
@@ -80,14 +80,14 @@ for(const lang of ['zh','en','ja','ko','th'])for(const art of [false,true])for(c
   const {api,cfg,nodes,urls}=launch('en',false,false,opt)
   await settle()
   assert.ok(!api.complete&&!nodes.artretry.hidden&&!nodes.opening.hidden)
-  assert.equal(nodes.artbar['aria-valuenow'],'90')
+  assert.equal(nodes.artbar['aria-valuenow'],'88')
   opt.fail=null
   nodes.artretry.onclick()
   assert.ok(await api.ready)
   assert.ok(!nodes.opening.hidden)
   api.attachMenu()
   assert.ok(nodes.opening.hidden)
-  assert.equal(urls.length,11)
+  assert.equal(urls.length,10)
   assert.equal(urls.at(-1),cfg.images.rescue)
   cases++
 }
@@ -102,7 +102,7 @@ for(const lang of ['zh','en','ja','ko','th'])for(const art of [false,true])for(c
   pending[0]()
   await settle()
   assert.equal(nodes.artbar['aria-valuenow'],'100')
-  assert.equal(urls.length,41)
+  assert.equal(urls.length,40)
   cases++
 }
 {
@@ -120,7 +120,7 @@ for(const lang of ['zh','en','ja','ko','th'])for(const art of [false,true])for(c
   assert.equal(loads.length,0)
   cases++
 }
-for(const mode of ['ready','slow','denied','error','corrupt','save']){
+for(const mode of ['ready','slow','denied','error','corrupt','save','lobby']){
   let started=0,stopped=0
   class Worker{
     constructor(){
@@ -135,12 +135,12 @@ for(const mode of ['ready','slow','denied','error','corrupt','save']){
     }
     terminate(){stopped++}
   }
-  const {api}=launch('zh',true,false,{gpu:true,Worker,save:mode==='save'})
+  const {api}=launch('zh',true,!['save','lobby'].includes(mode),{gpu:true,Worker,save:mode==='save'})
   assert.ok(await api.ready)
   assert.equal(!!api.pattern('wave'),mode==='ready')
   assert.equal(!!api.pattern('surface'),mode==='ready')
-  assert.equal(started,mode==='save'?0:1)
-  assert.equal(stopped,['denied','save'].includes(mode)?0:1)
+  assert.equal(started,['save','lobby'].includes(mode)?0:1)
+  assert.equal(stopped,['denied','save','lobby'].includes(mode)?0:1)
   cases++
 }
 console.log('Startup image/cache cases passed',cases)

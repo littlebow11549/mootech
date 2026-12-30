@@ -1,6 +1,7 @@
-import {frozen} from './frozen.js?v=sr29'
-import {motion,hotRock} from './phenomena.js?v=sr29'
-import {finish} from './finish.js?v=sr28'
+import {flukeMotion,marine} from './marine.js?v=sr30'
+import {frozen} from './frozen.js?v=sr30'
+import {motion,hotRock} from './phenomena.js?v=sr30'
+import {finish} from './finish.js?v=sr30'
 export const vertex=`
 attribute vec4 paint;
 attribute vec3 local;
@@ -42,6 +43,7 @@ void main(){
     p.z+=.43*cos(a)+local.z*(.48-local.x)*.27*sin(9.*t-local.x*6.+local.y*3.);
   }
   ${motion}
+  ${flukeMotion}
   P=p;
   W=(modelMatrix*vec4(p,1.)).xyz;
   N=mat3(modelMatrix)*n;C=paint.rgb;
@@ -195,6 +197,7 @@ void main(){
     }
     ${hotRock}
     ${frozen}
+    ${marine}
     if(k==41.){
       float glitter=.5+.5*sin(39.*P.x+4.*sin(28.*P.z)+3.*seconds);
       col=mix(col+C*.27*tint,vec3(.21,.86,.91),.175+.21*glitter);
@@ -206,6 +209,7 @@ void main(){
   fog+=.238*smoothstep(105.,251.,dist);
   if(k==31.||k==32.||k==33.||k==37.)fog*=.19;
   if(k==42.)fog*=.53;
+  if(k==55.)fog*=.53;
   col=mix(col,mix(haze,vec3(.32,.58,.94),.33),clamp(fog,.0,.93));
   if(opacity*exposure<.015)discard;
   gl_FragColor=vec4(col,opacity*exposure);

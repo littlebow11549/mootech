@@ -10,8 +10,8 @@ const keys={
   thunder:   [.02,.027,.012,.27,0xffa77e,0x94b8e0,1,.39],
   night:     [-.394,.414,.039,1,0x6b8de4,0x6869b8,.21,.13,1],
   snow:      [.808,.56,.032,.88,0xdbedff,0xfffffc,.47,.35],
-  aurora:    [-.67,.18,.02,.045,0x64bcff,0x93affd,.13,.1],
-  frost:     [-.53,.36,.024,.66,0xffdedc,0xffe2e5,.58,.65],
+  aurora:    [0,.093,.01,.918,0x64bcff,0x93affd,.13,.1],
+  frost:     [-.893,.63,.024,.57,0xffdedc,0xffe2e5,.58,.65],
   mist:      [.67,.52,.042,.54,0xbcdfff,0xffffee,.68,.94],
   sunrise:   [.0,.079,.024,1,0xff983f,0xffb071,.6,.18],
   petals:    [.65,.53,.032,.71,0xc6ebff,0xfff8fa,.31,.29],
@@ -101,17 +101,32 @@ export const atmosphereGLSL=`
     float wisps=puff(q*vec2(.58,4.3)+vec2(.577,.33)-drift*.44);
     return mix(result,cloudTop.xyz,smoothstep(.07,.69,wisps)*(.09+.153*cover)*(.35+top));
   }
+  // Three sheared curtains overlap. Every fold is sampled at an
+  // independent drift velocity along its lower emission edge.
+  vec3 ribbon(vec2 q,float cut,float shift,float t,float h){
+    float p=q.x+.073*q.y+.021*sin(2.3*q.y+2.11*t);
+    float trail=.5+.5*sin(5.71*p-2.71*cut+.613*t);
+    float b=q.y-cut;
+    float z=p*1.37+shift;
+    vec2 r=texture2D(noiseTex,vec2(z,.057*t+q.y*.109)).rg;
+    float e=texture2D(noiseTex,vec2(4.97*z,.163*q.y+.21*t)).g;
+    float i=texture2D(noiseTex,vec2(11.41*z-.13*t,.27*t)).g;
+    float fine=.81*r.r+.58*e+.29*i+.18*r.g-.43;
+    float haze=(.691+.43*trail)*smoothstep(-.043,.024,b)*exp(-max(0.,b)/h);
+    float purple=smoothstep(.009,.135,b+.07*cos(p*16.+t));
+    vec3 col=mix(vec3(.017,1.12,.587),vec3(.726,.079,1.03),purple);
+    return haze*max(.026,fine+.16)*col+vec3(.019,.174,.112)*exp(-abs(b-.021)*36.);
+  }
   vec3 aurora(vec2 q,float t){
-    float x=q.x+.013*cos(6.*t);
-    float b=q.y-.203-.064*sin(x*8.+t)-.068*cos(x*14.-t*1.6);
-    float k=texture2D(noiseTex,vec2(x*2.43+t*.41,.01+t*.1)).g;
-    float c=texture2D(noiseTex,vec2(x*7.7-.13*t,q.y*.18)).g;
-    float veil=exp(-max(0.,b)*13.)*smoothstep(-.04,.028,b);
-    float beams=.79*k+.8*c+.082*sin(287.*x+4.*t);
-    vec3 edge=vec3(.027,1.,.77)*veil*(.38+beams);
-    edge+=vec3(.56,.09,1.)*exp(-abs(b-.081)*15.)*beams;
-    edge+=vec3(.14,.87,.54)*exp(-abs(b+.056)*36.)*k;
-    return edge*.81;
+    float x=q.x+.031*sin(t*.74);
+    float a=.229-.179*sin(x*6.77+.47*t)+.058*sin(x*19.21+t-.039);
+    float b=.31+.161*sin(8.*x-.94+.68*t)+.053*cos(19.47*x+1.096);
+    float hide=1.-smoothstep(-.271,.213,x);
+    vec3 curtain=ribbon(q,a,.276+.024*t,t,.133)*(.39+.79*hide);
+    curtain+=ribbon(q,b,.771-.028*t,.89*t,.176)*(.36+.69*(1.-hide));
+    float deep=.217-.081*sin(8.01*x+1.87+.32*t)+.041*sin(21.13*x-1.);
+    curtain+=ribbon(q,deep,.181-.017*t,.684*t,.083)*.51;
+    return curtain*.88;
   }
   vec3 weatherSky(vec2 q){
     float mobile=1.-smoothstep(.46,1.13,resolution.x/max(1.,resolution.y));
@@ -183,7 +198,7 @@ export const atmosphereGLSL=`
       vec3 layer=cloudBank(c,vec2(q.x*1.23,.03+q.y*1.42),vec3(.69,.574,.91),.78);
       c=mix(c,layer*vec3(.66,.64,.86),moon*(1.-smoothstep(.06,.36,q.y))*.63);
     }
-    if(phenomena.w>.005)c+=phenomena.w*aurora(q,seconds*.1);
+    if(phenomena.w>.005)c=c*mix(vec3(1.),vec3(.61,.548,.741),phenomena.w)+phenomena.w*aurora(q,seconds*.1);
     float R=sourceLight.z;
     vec3 fire=mix(vec3(1.,.671,.326),vec3(1.,.934,.76),moon);
     if(storm>.15){
@@ -201,8 +216,8 @@ export const atmosphereGLSL=`
     float rays=texture2D(noiseTex,vec2(angle*.446,.72+.006*seconds)).g;
     float falloff=exp(-r*5.);
     float shafts=.62*smoothstep(.41,.716,rays)*(1.-smoothstep(.47,.92,r));
-    c+=sourceLight.w*(1.-moon)*(.48+.9*storm)*(.24+falloff)*shafts*vec3(1.,.736,.38)*smoothstep(.065,.31,s.y);
-    float sunny=(1.-.63*storm)*(1.-.56*climate.w);
+    c+=sourceLight.w*(1.-moon)*(1.-phenomena.w)*(.48+.9*storm)*(.24+falloff)*shafts*vec3(1.,.736,.38)*smoothstep(.065,.31,s.y);
+    float sunny=(1.-.63*storm)*(1.-.56*climate.w)*(1.-phenomena.w);
     c+=fire*(.82*sunny+.32*umbra)*exp(-r*9.4)*sourceLight.w;
     float lunar=length(delta-vec2(.019,.008));
     vec3 disc=vec3(1.,.973,.787)+light*.55;

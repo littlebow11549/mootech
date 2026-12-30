@@ -37,8 +37,7 @@ header button{width:42px;padding:0;font-size:1.3em}
 #stats{position:absolute;top:10.6%;left:50%;transform:translateX(-50%);min-width:11em;text-align:center;text-shadow:0 2px 7px #004288b3}
 #stats strong{font:normal clamp(42px,7cqh,75px)/1 H;color:#072978;text-shadow:0 2px white,0 0 15px #fff}
 #stats small{font-size:.53em;color:#0056bd}
-#zone,.sub{display:flex;align-items:center;justify-content:center;gap:1em;font-size:.85em}
-#zone{color:#043282;text-shadow:0 1px 2px white;letter-spacing:.12em}
+.sub{display:flex;align-items:center;justify-content:center;gap:1em;font-size:.85em}
 .sub{background:#052469bf;border:1px solid #98e4ff8f;border-radius:3em;padding:.33em .85em;font-family:B;white-space:nowrap}
 #combo{color:#8efff1}
 #start{position:absolute;bottom:0;left:0;width:100%;padding:0 5% max(env(safe-area-inset-bottom),1cqh);display:grid;justify-items:center;gap:.6cqh;background:linear-gradient(transparent,#012a8296 18%,#021955e6)}
@@ -97,13 +96,11 @@ article{width:min(91%,390px);border-radius:28px;background:var(--wash);color:var
  #flash,#signal{bottom:12%}
  #demo{bottom:2%}#overlay article{padding:.9em 1.45em}
 }
-#zone{color:white;text-shadow:0 1px 3px #00296f,0 2px 7px #003570}
 #stats strong{color:white;text-shadow:0 2px 0 #115aa2,0 3px 10px #07398a99}
 #stats small{color:#b1f7ff}
 #race[data-state=play]:before{background:linear-gradient(#00398c80,transparent 31%,transparent 63%,#001346be)}
 #race[data-state=play].boosting:after{background:radial-gradient(ellipse,transparent 55%,#32f8ffab 99%),repeating-conic-gradient(from 5deg at 50% 52%,transparent 0deg 6deg,#b2ffffb0 6.4deg,transparent 6.55deg 9deg);mask-image:radial-gradient(ellipse,transparent 46%,black 78%)}
 @container wide (min-width:0px){#stats{padding:.5em .85em;background:linear-gradient(140deg,#073d9bc9,#07245d91);border:1px solid #abcfff8a;border-radius:22px}}
-#race.fierce #zone{color:#fff4c5;text-shadow:0 1px 3px #6d1004;background:linear-gradient(#ff723b,#be2a19);border:1px solid #ffcf89;border-radius:22px;padding:.18em .75em;width:max-content;margin:0 auto;box-shadow:0 2px 6px #80300360}
 header{justify-content:flex-end}
 #classic{margin-right:auto;gap:.45em;padding-inline:.8em}
 #classic svg{width:1.36em;height:1.36em}
@@ -112,10 +109,29 @@ header{justify-content:flex-end}
 #race:not([data-state=play]) .purse{display:none}
 #race .purse{margin-right:auto;font-size:.97em}
 #stats{max-width:94%;min-width:0;width:max-content;top:max(62px,9cqh);pointer-events:none}
-#stats #zone{width:fit-content;max-width:100%;margin:auto;padding:.18em .72em;background:#002661b8;border:1px solid #bfeeff63;border-radius:18px;letter-spacing:.03em}
-#stamina{display:flex;align-items:center;justify-content:center;gap:.55em;max-width:15em;width:max-content;
-  margin:.4em auto 0;padding:.27em .8em;background:#011843bd;border-radius:30px;box-shadow:inset 0 1px #c3efff55;font-size:.77em}
-#stamina div{width:6em;height:.49em;background:#001434;border-radius:1em}
+/* The place is stable even when Shark B changes temperament. */
+#zone{
+  display:flex;align-items:center;justify-content:center;gap:.54em;width:fit-content;max-width:100%;
+  margin:0 auto .22em;padding:.29em .82em .32em .69em;color:white;
+  background:linear-gradient(#0b4294f7,#02174efc);border:1px solid #9feaffda;
+  box-shadow:inset 0 1px 2px #63ccff73,0 2px 5px #0018405c;border-radius:2em;
+  font:800 clamp(16px,4.7cqw,22px)/1.18 system-ui,"Noto Sans CJK TC","PingFang TC",sans-serif;
+  text-shadow:0 1px 2px #000e32
+}
+#leg{
+  flex:none;display:block;padding-right:.57em;border-right:1px solid #97e6f696;color:#ffe377;
+  font:italic 900 .92em/1.05 system-ui,sans-serif;font-variant-numeric:tabular-nums
+}
+#zoneName{font-weight:850;letter-spacing:.05em;text-wrap:balance}
+#zoneName:not(:lang(zh)){letter-spacing:0}
+#zoneName:lang(th){line-height:1.36}
+#stamina{display:flex;align-items:center;justify-content:center;gap:.55em;max-width:100%;width:max-content;
+  margin:.4em auto 0;padding:.28em .8em;background:#011843eb;border-radius:30px;box-shadow:inset 0 1px #c3efff55;font-size:.77em}
+#mood{color:#a5f9ff;line-height:1.35}
+#race.fierce #mood{color:#ffe980}
+#race.fierce #stamina{background:linear-gradient(#aa2717,#6f110e);box-shadow:inset 0 1px #ffca94}
+#race.resting #mood{color:#98ffdf}
+#stamina div{width:5em;min-width:2.68em;height:.49em;background:#001434;border-radius:1em}
 #stamina i{display:block;height:100%;border-radius:inherit;width:var(--stamina);background:linear-gradient(0deg,#25a0ff,#b0f5ff)}
 #race.fierce #stamina i{background:linear-gradient(0deg,#ff632f,#ffda71)}
 #race.resting #stamina i{background:linear-gradient(0deg,#15d1ad,#a6ffdd)}
@@ -123,7 +139,7 @@ header{justify-content:flex-end}
   font-size:clamp(11px,2.9cqw,14px);pointer-events:none}
 #statusRack span{border-radius:1em;line-height:1.25;padding:.36em .63em;color:#a9fff6;background:#001858df;border:1px solid #52ffe189}
 #statusRack [data-kind=reverse]{color:white;background:#a01861f0;border-color:#ffbde8}
-#signal,#flash{max-width:95%;white-space:normal;line-height:1.26;pointer-events:none}
+#signal,#flash{width:max-content;max-width:95%;white-space:normal;text-wrap:balance;line-height:1.26;pointer-events:none}
 #signal[data-kind=pickup]{background:linear-gradient(150deg,#075199,#003780);border-color:#7affee}
 #signal[data-kind=pickup] i{background:#48ffde}
 #signal[data-kind=hazard],.reversed #signal[data-kind=attack]{background:#7b1254f7;border-color:#ffacdd}
@@ -149,7 +165,6 @@ header{justify-content:flex-end}
 @container portrait (max-width:375px){
   #stats strong{font-size:min(6cqh,41px)}
   #stats .sub{font-size:.77em}
-  #stats #zone{font-size:.76em;max-width:15em}
   #statusRack{top:calc(max(63px,9cqh) + 2em);width:23%}
   #statusRack span{padding:.24em .45em;font-size:.95em}
   #demo{bottom:3%}
@@ -160,6 +175,9 @@ header{justify-content:flex-end}
 @container wide (min-width:0px){
   #stats{left:3%;transform:none;top:21%;max-width:29%;font-size:.91em}
   #stats strong{font-size:clamp(32px,9cqh,57px)}
+  #zone{font-size:clamp(14px,3.9cqh,21px);padding:.23em .58em;gap:.45em}
+  #leg{padding-right:.43em}
+  #stamina{font-size:clamp(11px,2.61cqh,15px)}
   #statusRack{top:19%;left:auto;right:3%;justify-items:end;display:flex;justify-content:end;flex-wrap:wrap;max-width:32%;width:auto;font-size:clamp(11px,3.1cqh,14px)}
   #signal,#flash{bottom:10%;max-width:51%}
   #more button{font-size:12px}

@@ -1,5 +1,7 @@
 # 發布佇列
 
+- ENV-30　巨鯊狂襲，固定主視覺、清晰地名、極光鯨灣與松林峽灣。[工單](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。CMS 與遊戲中心同步相同活動內容。實機和玩家確認待驗。
+
 - ENV-29　巨鯊狂襲，暴風海峽、星夜群島與冰川之門。[工單](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。CMS 與遊戲中心同步相同活動內容。實機和玩家確認待驗。
 
 - ENV-28　巨鯊狂襲，第一批實景精修，陽光島、珊瑚灣與火山區。[工單](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。CMS 與遊戲中心同步相同活動內容。實機和玩家確認待驗。

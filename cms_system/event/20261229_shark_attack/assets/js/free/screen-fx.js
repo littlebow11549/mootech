@@ -1,4 +1,4 @@
-import {zones} from './course.mjs?v=sr29'
+import {zones} from './course.mjs?v=sr30'
 
 // Points of interest in the small, two-dimensional compass face only.
 // The navigable coastline has no backdrop or concept-image planes.
@@ -35,6 +35,15 @@ export function makeScreenFX(canvas,reduce){
   const medal=flag.querySelector('.compass i'),number=flag.querySelector('strong'),label=flag.querySelector('em')
   const fans=race&&!reduce?makeRays(race):null
   let last=-1,locale='',mode='',age=0
+  // Fit only when the name, language or viewport actually changes. Measuring
+  // from the CSS baseline also works after fonts and orientation changes.
+  function fit(){
+    if(flag.hidden)return
+    label.style.fontSize=''
+    const {clientWidth:w,scrollWidth:ink}=label
+    if(w&&ink>w)label.style.fontSize=(parseFloat(getComputedStyle(label).fontSize)*(w-1)/ink)+'px'
+  }
+  let sizeX=0,sizeY=0
   function hide(){
     flag.hidden=true
     parent.classList.remove('show-port')
@@ -59,14 +68,16 @@ export function makeScreenFX(canvas,reduce){
       flag.hidden=false
       parent.classList.add('show-port')
       // Size the translated name to the measured space between divider and fin.
-      label.style.fontSize=''
-      if(label.scrollWidth>label.clientWidth&&label.clientWidth>0){
-        label.style.fontSize=(locale==='zh'?1.72:1.23)*label.clientWidth/label.scrollWidth+'em'
-      }
+      fit()
+      sizeX=canvas.width;sizeY=canvas.height
       flag.getAnimations?.({subtree:true}).forEach(animation=>{animation.currentTime=0})
     }else if(!flag.hidden){
       age+=dt
-      if(age>=2.65)hide()
+      if(age>=3.32)hide()
+      else if(sizeX!==canvas.width||sizeY!==canvas.height){
+        sizeX=canvas.width;sizeY=canvas.height
+        fit()
+      }
     }
   }
 }

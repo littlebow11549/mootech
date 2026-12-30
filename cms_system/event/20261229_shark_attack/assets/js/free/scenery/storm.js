@@ -1,7 +1,7 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr29'
-import {lightworks} from './lightworks.js?v=sr29'
-import {suspension} from './suspension.js?v=sr29'
-import {signalStation} from './siren.js?v=sr29'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr30'
+import {lightworks} from './lightworks.js?v=sr30'
+import {suspension} from './suspension.js?v=sr30'
+import {signalStation} from './siren.js?v=sr30'
 
 export function squallInlet(tools){
   const b=lightworks(tools)

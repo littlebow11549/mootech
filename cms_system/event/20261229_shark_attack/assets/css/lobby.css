@@ -1,76 +1,43 @@
-/* Reserve the full idle silhouette down to the lowest open jaw. Keep the
-   actor on the game axis even when a phone is in landscape. */
+/* One static menu illustration. The title stays independent for localisation. */
 #lobby{
- --water:url(../images/shark_attack_IMG006_underwater.webp);
  --safe:max(2cqh,env(safe-area-inset-bottom) / var(--scale));
  --squeeze:min(.55cqh,(var(--safe) - 2cqh) / 4);--gap:calc(1.4cqh - var(--squeeze));
  --span:max(100%,100vw / var(--scale));--depth:max(100%,100dvh / var(--scale));
  height:100%;position:relative;display:grid;grid-template-rows:45.2cqh minmax(0,1fr) var(--safe);
  isolation:isolate;overflow:visible;color:white
 }
-/* Only the scenery extends beyond the portrait game on desktop. The two
-   crops share a horizon and focal length, including the still first frame. */
 #lobby .wave-cover{
  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
  width:var(--span);height:var(--depth);z-index:-2;pointer-events:none;overflow:hidden;
- background:linear-gradient(#0a66df,#47caff 41%,#0045b2 54%,#001251)
+ background:
+  radial-gradient(ellipse 88cqh 67cqh at 50% 27%,#3feeff 0%,#0086f8 38%,transparent 78%),
+  linear-gradient(#116bcf,#0998ed 30%,#0063dc 49%,#0445b9 63%,#001466)
 }
-#lobby .wave-cover:before,#lobby .wave-cover:after{
- content:'';position:absolute;left:50%;transform:translateX(-50%);z-index:-1
-}
-#lobby .wave-cover:before{
- top:calc(50% - 9cqh);bottom:0;width:100%;
- background:#001251 var(--water) center top/100% 100% no-repeat
-}
-#lobby .wave-cover:after{
- top:calc(50% - 102.7cqh);height:112cqh;width:max(100%,360cqh);
- background:var(--panorama) center/100% 100% no-repeat;
- mask-image:linear-gradient(black 94cqh,transparent 99cqh)
-}
-#lobby .greeting{
- position:absolute;left:50%;top:calc(50% - 54.7cqh);transform:translateX(-50%);height:64cqh;aspect-ratio:8/5;
- mask-image:
-  linear-gradient(90deg,transparent 1%,black 17%,black 83%,transparent 99%),
-  linear-gradient(transparent,black 5%,black 79%,transparent 98%);
- mask-composite:intersect
-}
-/* The portrait crop already fills phones. Skip the large desktop extension.
-   Preserve the round bubbles by fitting the waterline and reef separately. */
-@media(max-width:520px) and (min-aspect-ratio:20/47) and (max-aspect-ratio:29/50){
- #viewport[data-wide=false] #lobby .wave-cover:after{display:none}
-}
-@media(max-aspect-ratio:1/1){
- #viewport[data-wide=false] #lobby .wave-cover:before{background-size:max(100%,68cqh) 100%}
- #viewport[data-wide=false] #lobby:before{
-  content:'';position:absolute;left:50%;transform:translateX(-50%);width:var(--span);
-  top:calc(50% + 10cqh);height:calc(var(--depth) / 2 - 10cqh);z-index:-1;pointer-events:none;
-  background:var(--water) center bottom/100% 100% no-repeat;
-  mask-image:linear-gradient(transparent 26%,black 72%)
+/* Continue the edges of the same still, softened to keep focus on the face.
+   No extra image request, movie, panorama, animation or WebGL layer. */
+@media(min-aspect-ratio:3/5){
+ #lobby .wave-cover:before{
+  content:"";position:absolute;inset:calc(50% - 56cqh) -7cqh auto;height:61cqh;
+  background:url(../images/shark_attack_IMG012_greeting.webp?v=sr14) center/100% 100% no-repeat;
+  filter:blur(3.55cqh) saturate(1.31);opacity:.83;
+  mask-image:linear-gradient(black 32%,transparent 79%)
  }
 }
-.greeting img,.greeting video{display:block;position:absolute;inset:0;width:100%;height:100%}
-.greeting video{opacity:0}
-.greeting video.ready{opacity:1}
-.reef-air{position:absolute;inset:auto 0 0;height:57%;z-index:-1;pointer-events:none}
-.reef-air i{
- position:absolute;bottom:7%;width:1.24cqh;aspect-ratio:1;border-radius:50%;opacity:0;
- background:radial-gradient(circle at 30% 23%,white 5%,transparent 19%),
-   radial-gradient(circle at 54% 59%,transparent 43%,#46bfff94 53%,#dcfcff 66%,transparent 72%);
- box-shadow:inset 0 -1px 1px #9dfaff;
- animation:reef-rise 8s linear infinite paused
+#lobby .wave-cover:after{
+ content:"";position:absolute;inset:45% 0 0;
+ background:radial-gradient(ellipse at center top,#078dff60,transparent 64%),
+  repeating-conic-gradient(from 145deg at 50% -34%,#164cc000 0deg 3deg,#3baeff30 5deg,#2ec6ff00 10deg 15deg);
+ mask-image:linear-gradient(transparent,#000 23%,transparent 97%)
 }
-.reef-air i:nth-child(3n){width:.77cqh;animation-duration:4s}
-.reef-air i:nth-child(4n){width:1.91cqh}
-.reef-air.moving i{animation-play-state:running}
-@keyframes reef-rise{
- 0%{transform:translate(0,0) scale(.65);opacity:0}
- 18%{transform:translate(.8cqh,-8cqh) scale(.88);opacity:.42}
- 50%{transform:translate(-.6cqh,-22cqh);opacity:.75}
- 78%{transform:translate(.5cqh,-34cqh) scale(1.08);opacity:.45}
- 100%{transform:translate(-.1cqh,-44cqh) scale(1.25);opacity:0}
+#lobby .greeting{
+ display:block;position:absolute;left:50%;top:calc(50% - 52.4cqh);transform:translateX(-50%);
+ height:56.2cqh;width:auto;max-width:none;
+ mask-image:radial-gradient(ellipse 49% 80% at 50% 38%,black 59%,transparent 99%),
+  linear-gradient(transparent,black 4.2%,black 81%,transparent 99%);
+ mask-composite:intersect
 }
-@media(prefers-reduced-motion:reduce){
- .greeting video.ready,.reef-air{display:none}
+@media(max-aspect-ratio:3/5){
+ #lobby .greeting{mask-image:linear-gradient(black 81%,transparent 99%)}
 }
 
 #viewTools{position:absolute;display:flex;gap:8px;justify-content:space-between;z-index:1;
@@ -139,18 +106,4 @@
  .route{padding-right:6%}
  .route span:not(.emblem){min-width:0}
  .route small{font-size:clamp(11px,2.45cqh,16px)}
-}
-
-/* The sea continues past the portrait-safe framing. The upper boundary
-   matches the original lens, the lower edge blends into the underwater UI. */
-.live-harbor{
-  position:absolute;left:0;top:calc(50% - 54.7cqh);height:64cqh;width:100%;
-  mask-image:linear-gradient(transparent,black 5%,black 78%,transparent 98%);
-  opacity:0;pointer-events:none
-}
-.live-harbor canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-@media(prefers-reduced-motion:no-preference){
-  .wave-cover.live .live-harbor{opacity:1}
-  .wave-cover.live .greeting{visibility:hidden}
-  #lobby .wave-cover.live:after{display:none}
 }

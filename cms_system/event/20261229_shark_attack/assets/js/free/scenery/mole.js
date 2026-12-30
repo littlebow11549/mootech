@@ -1,4 +1,4 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,times,sides,scale,lerp} from './mesh.js?v=sr29'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,times,sides,scale,lerp} from './mesh.js?v=sr30'
 const gold=0xe49933,ivory=0xfff1ce,postOak=0xb47d46,rope=0xffe7b2,red=0xf52826,teal=0x229bc2
 
 export function carpentry(b){
@@ -8,7 +8,7 @@ export function carpentry(b){
     tube(t=>[mix(a[0],b[0],t)+twist*sin(t*PI),mix(a[1],b[1],t)-4*drop*t*(1-t),
       mix(a[2],b[2],t),r],n,5,rope,M.rope)
   }
-  function wharf(a,end,width,height,count,palette=[0x935731,0xb27742,0xcc9656],parapet=false){
+  function wharf(a,end,width,height,count,palette=[0x935731,0xb27742,0xcc9656],parapet=false,flowers=true){
     const X=end[0]-a[0],Z=end[1]-a[1],L=Math.hypot(X,Z),cx=Z/L,cz=-X/L
     const position=(t,u,y)=>[a[0]+t*X+cx*u,y,a[1]+t*Z+cz*u]
     const m=parapet?M.stucco:M.wood,H=height
@@ -49,7 +49,7 @@ export function carpentry(b){
         if(last)hawser(last,top,.066,.365,11)
         last=top
         times(i<7?3:1,j=>loop(x,h-.21-.071*j,z,r*1.029,.036,rope,M.rope,9))
-        if(i===2||i===4||i===6)flowerPot(x+cx*.82,H+.03,z+cz*.82,1.09)
+        if(flowers&&(i===2||i===4||i===6))flowerPot(x+cx*.82,H+.03,z+cz*.82,1.09)
       }
     })
     return position

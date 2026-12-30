@@ -1,4 +1,4 @@
-import {M} from './mesh.js?v=sr29'
+import {M} from './mesh.js?v=sr30'
 
 // Consolidate subpixel details on each physical component, independently
 // for each paint. Work in model units and leave rigged or moving seams alone.

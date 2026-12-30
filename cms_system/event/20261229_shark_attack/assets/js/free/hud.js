@@ -1,4 +1,4 @@
-import {zones} from './course.mjs?v=sr29'
+import {zones} from './course.mjs?v=sr30'
 
 const {t,number}=SharkText
 const $=selector=>document.querySelector(selector)
@@ -76,11 +76,13 @@ export function renderHud(g){
 
   set('#earned',number(g.coins))
   set('#distance',number(Math.floor(g.distance)))
-  set('#zone',(g.lap>1?t('lap',g.lap)+' · ':'')+t(zones[g.zone])+' · '+t(moods[g.mood]))
+  set('#leg',g.lap>1?t('lap',g.lap):String(g.zone+1).padStart(2,'0'))
+  set('#zoneName',t(zones[g.zone]))
+  set('#mood',t(moods[g.mood]))
   set('#score',t('score',number(g.score)));set('#combo',t('combo')+' × '+g.combo)
   set('#stamina span',t('shark'))
   bar.style.setProperty('--stamina',Math.round(g.stamina)+'%')
-  setAttr(bar,'aria-label',t('sharkStamina')+' '+Math.round(g.stamina)+'%')
+  setAttr(bar,'aria-label',t('sharkStamina')+' '+Math.round(g.stamina)+'% · '+t(moods[g.mood]))
   $('#charge').style.setProperty('--fill',(g.boost?g.boost/3*100:g.energy)+'%')
   set('#charge b',g.boost?g.boost.toFixed(1)+'s':g.energy+'%')
   $('#boost').disabled=g.energy<100||g.boost>0

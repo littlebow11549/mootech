@@ -1,6 +1,22 @@
 // Object-space grain and painted finishes for the detailed harbour sets.
 // All coordinates below are in model metres. No screen-space decals.
 export const finish=`
+// Lattice noise from the small, tileable blue channel. This deliberate
+// mip bias lets distant crags retain material detail on a narrow screen.
+float grainAt(vec2 p){
+  vec2 f=fract(p);
+  vec2 uv=(floor(p)+f*f*(3.-2.*f)+.5)/512.;
+  return texture2D(noiseTex,uv,-5.).b;
+}
+float rockVeins(vec2 p){
+  const mat2 turn=mat2(1.81,-.91,.91,1.81);
+  float h=.52*grainAt(p);
+  p=turn*p+13.71;
+  h+=.249*grainAt(p);
+  p=turn*p-131.43;
+  h+=.149*grainAt(p);
+  return h+.082*grainAt(turn*p);
+}
 float web(vec2 p){
   vec2 a=floor(p),q=fract(p);
   float low=10.,high=10.;
