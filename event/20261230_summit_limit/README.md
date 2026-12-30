@@ -20,6 +20,10 @@
 
 雪豹先轉身，兩手交替揮鎬，雙腳輪流蹬上冰面。每層會向上移動，遠距離跨欄會多做幾次換手。登頂後轉身歡呼，踩到碎冰則先出現裂紋，接著冰台爆開、雪豹翻落。完整姿勢與輸出方式見 [SRC021](source/images/summit_limit_SRC021_climbing/README.md) 和 [碎冰製作說明](source/effects/summit_limit_SRC013_shatter/)。
 
+山腳有小雪。雪豹每多站穩一層，遠景吹雪、近景雪粒、側風、旗速和冰川風聲逐步增強。第七層攻頂時的風雪最強。重新整理沿用本局落點，重新開始回到小雪。每次嚮導說話時，山風會自動降低。說明頁可暫停或恢復風雪動畫，偏好記在 `summit-limit:pause-snow`。系統若要求減少動態，保留當層靜態雪景。
+
+開局後，在可選的冰格之間移動滑鼠或橫向滑動手指可試聽冰晶聲。每格有輕微音高差，短時間內不重複疊加。滑過不選格，再點擊才攀登。已知裂冰、其他層、自動攀登與靜音時不播放滑入聲。
+
 首次操作才啟動聲音。右上角喇叭控制冰川環境聲、按鈕與登山動作、成年嚮導三層音訊，偏好記在 `summit-limit:sound`。只載入當前語言。換頁籤時暫停聲音和自動行動。支援減少動態偏好。圖集未就緒時可即時繪製碎冰。
 
 修改圖像及字型後請執行以下檢查。使用 Node 22.13+、Python 3、Playwright 及 Chromium，先在倉庫根目錄啟動靜態站台，再從此活動目錄執行。
@@ -30,6 +34,8 @@ base=http://localhost:3000/event/20261230_summit_limit/
 python3 qa/play.py "$base" /tmp/summit-play
 python3 qa/ascent.py "$base" /tmp/summit-ascent
 python3 qa/sound.py "$base"
+python3 qa/weather.py "$base" /tmp/summit-weather
+python3 qa/glide.py "$base" /tmp/summit-glide
 python3 qa/fracture.py "$base" /tmp/summit-ice
 ```
 

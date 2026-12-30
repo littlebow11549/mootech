@@ -1,7 +1,7 @@
-import {showPose} from './ascent.js'
+import {showPose} from './ascent.js?v=sl03'
 import {iceFilm as film,drawIceFrame} from './ice-art.js'
-import {effect,speak} from './sound.js'
-import {reduced,relativeRect,position} from './effects.js'
+import {effect,speak} from './sound.js?v=sl03'
+import {reduced,relativeRect,position} from './effects.js?v=sl03'
 
 const block=new Image(),tumble=new Image()
 let atlas,loading=false

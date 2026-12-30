@@ -63,7 +63,7 @@
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-| FNT001 | [summit_limit_FNT001_round.woff2](../assets/fonts/summit_limit_FNT001_round.woff2) | 源泉圓體 GenSenRounded2 TW Medium 繁中、日文及拉丁子集，見 LICENSES.txt | 92,232 bytes | OFL 1.1 · woff2 | 共用 CSS／社群 metadata 引用 |
+| FNT001 | [summit_limit_FNT001_round.woff2](../assets/fonts/summit_limit_FNT001_round.woff2) | 源泉圓體 GenSenRounded2 TW Medium 繁中、日文及拉丁子集，見 LICENSES.txt | 93,596 bytes | OFL 1.1 · woff2 | 共用 CSS／社群 metadata 引用 |
 
 ## 程式生成的動態／3D 物件
 
@@ -71,13 +71,14 @@
 
 | 編號 | 程式來源 | 用途 |
 |---|---|---|
-| GEN001 | [assets/js/effects.js](../assets/js/effects.js) | 雪花、寶石光點與腳底定位 |
+| GEN001 | [assets/js/effects.js](../assets/js/effects.js) | 寶石光點與腳底定位 |
 | GEN002 | [index.html](../index.html) | 旗、寶石、金幣、冰鎬、雪花與警告圖案 |
 | GEN003 | [assets/css/game.css](../assets/css/game.css) | 冰面反光、旗幟與按壓回饋 |
 | GEN004 | [assets/js/ice-art.js](../assets/js/ice-art.js) | 碎冰原生時間軸，素材未就緒時直接繪製 |
 | GEN005 | [assets/js/shatter.js](../assets/js/shatter.js) | 逐幀播放，對齊雪豹翻落及碎裂音效 |
-| GEN006 | [assets/js/sound.js](../assets/js/sound.js) | 嚮導音量避讓、山風、分段音效與點按回饋 |
+| GEN006 | [assets/js/sound.js](../assets/js/sound.js) | 嚮導音量避讓、山風、冰面滑入聲與點按回饋 |
 | GEN007 | [assets/js/ascent.js](../assets/js/ascent.js) | 揮鎬、蹬腿、向上攀登、轉身及入冰時的冰晶與音效 |
+| GEN008 | [assets/js/weather.js](../assets/js/weather.js) | 逐層增強的風雪、遠景吹雪、冰面近雪與旗幟風速 |
 
 ## 製作原稿
 

@@ -1,9 +1,10 @@
-import {shatter,loadShatter} from './shatter.js'
+import {shatter,loadShatter} from './shatter.js?v=sl03'
+import {weatherAt,toggleSnow,snowPaused} from './weather.js?v=sl03'
 import {Climb} from './climb.js'
-import {levels,params,lang,t} from './words.js'
-import {effect,speak} from './sound.js'
-import {ascend} from './ascent.js'
-import {burst,reduced,position} from './effects.js'
+import {levels,params,lang,t} from './words.js?v=sl03'
+import {effect,speak} from './sound.js?v=sl03'
+import {ascend} from './ascent.js?v=sl03'
+import {burst,reduced,position} from './effects.js?v=sl03'
 
 const cfg=window.EVENT_CONFIG, $=id=>document.getElementById(id)
 const icon=(id,cls='')=>'<svg class="'+cls+'" aria-hidden="true"><use href="#'+id+'"/></svg>'
@@ -73,6 +74,7 @@ function place(){
 }
 function hud(run=s.run){
   const step=run?.steps.length||0, active=!!run, scouted=run?.scout?.row===step
+  weatherAt(step,game.rates.length)
   $('stage').classList.toggle('live',active)
   $('coins').textContent=fmt(s.coins)
   $('amount').textContent=fmt(s.stake)
@@ -112,7 +114,13 @@ function button(label){return '<button id="confirm" class="cta">'+t(label)+'</bu
 $('close').onclick=()=>dialog.close()
 dialog.onclose=()=>{if(!busy) render(); schedule()}
 $('help').onclick=()=>{
-  panel('help',['flake','pick','gem'].map((name,i)=>'<p class="rule">'+icon(name)+t('rules'+(i+1))+'</p>').join('')+'<p>'+t('demo')+'</p>'+button('ok'))
+  const label=()=>t(snowPaused()?'resumeSnow':'pauseSnow')
+  const control=reduced.matches?'':'<button class="snow-control">'+label()+'</button>'
+  panel('help',['flake','pick','gem'].map((name,i)=>'<p class="rule">'+icon(name)+t('rules'+(i+1))+'</p>').join('')+'<p>'+t('demo')+'</p>'+control+button('ok'))
+  if(control)dialog.querySelector('.snow-control').onclick=e=>{
+    toggleSnow()
+    e.currentTarget.textContent=label()
+  }
   $('confirm').onclick=()=>dialog.close()
 }
 $('history').onclick=()=>panel('history',s.logs.length?s.logs.map(l=>'<div class="log"><span>'+t(l.kind)+' · '+l.steps+'/7<small>'+new Date(l.at).toLocaleString(lang)+' · '+t(levels[l.level])+'</small></span><b>'+fmt(l.stake)+' → '+fmt(l.paid)+'</b></div>').join(''):'<p>'+t('empty')+'</p>')
@@ -183,6 +191,7 @@ async function move(row,i){
     old.classList.remove('pressed')
     await shatter(old)
   } else {
+    weatherAt(run.steps.length,game.rates.length)
     draw(run)
     const tile=tileAt(row,i)
     position(tile)

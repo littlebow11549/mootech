@@ -17058,8 +17058,8 @@
       "category": "fonts",
       "path": "assets/fonts/summit_limit_FNT001_round.woff2",
       "purpose": "源泉圓體 GenSenRounded2 TW Medium 繁中、日文及拉丁子集，見 LICENSES.txt",
-      "bytes": 92232,
-      "sha256": "cd9c235bf4f06a53c6811e2de3c7558d3b54f09851b7c9c8434dad5f9d897eda",
+      "bytes": 93596,
+      "sha256": "97289dca154e92cf93245823a9ec4143708266486cbef9c94a8d40c6fe408328",
       "transparency": "OFL 1.1",
       "slots": []
     }
@@ -18973,7 +18973,7 @@
       "event": "20261230_summit_limit",
       "id": "GEN001",
       "path": "assets/js/effects.js",
-      "purpose": "雪花、寶石光點與腳底定位"
+      "purpose": "寶石光點與腳底定位"
     },
     {
       "event": "20261230_summit_limit",
@@ -19003,13 +19003,19 @@
       "event": "20261230_summit_limit",
       "id": "GEN006",
       "path": "assets/js/sound.js",
-      "purpose": "嚮導音量避讓、山風、分段音效與點按回饋"
+      "purpose": "嚮導音量避讓、山風、冰面滑入聲與點按回饋"
     },
     {
       "event": "20261230_summit_limit",
       "id": "GEN007",
       "path": "assets/js/ascent.js",
       "purpose": "揮鎬、蹬腿、向上攀登、轉身及入冰時的冰晶與音效"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN008",
+      "path": "assets/js/weather.js",
+      "purpose": "逐層增強的風雪、遠景吹雪、冰面近雪與旗幟風速"
     }
   ]
 }

@@ -1,6 +1,6 @@
 @font-face{
   font-family:"Summit Round";font-weight:500;font-style:normal;font-display:swap;
-  src:url("../fonts/summit_limit_FNT001_round.woff2") format("woff2");
+  src:url("../fonts/summit_limit_FNT001_round.woff2?v=sl03") format("woff2");
 }
 :root {
   --ink:#09234c;--night:#071f43;--rim:#82dcff;--panel:#164e91;--white:#fff;
@@ -46,9 +46,23 @@ body{background:var(--night)}
 #stage{width:var(--width);margin-inline:auto;height:var(--height);overflow:hidden;position:relative;isolation:isolate;background:#177ae6;box-shadow:0 0 0 2px #b7f3ff6e,0 0 54px #02194f9e}
 #scenery{position:absolute;inset:0 0 auto;height:var(--scene);background:var(--slope) center/100% 100% no-repeat;z-index:-4}
 #stage::before{content:'';position:absolute;inset:0;background:linear-gradient(#0754b343,transparent 13%,#0959b222 32%,#12336833 73%,var(--night) 92%);z-index:-3}
-#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-.summit{position:absolute;top:calc(var(--scene)*.092 + var(--inset) + 30px);left:50%;pointer-events:none;z-index:-2}
-.summit svg{position:absolute;bottom:0;left:-.135em;font-size:clamp(25px,6dvh,56px);filter:drop-shadow(1px 2px 1px #13408d70);transform-origin:15% 95%;animation:breeze 3s ease-in-out infinite}
+/* Keep weather independent of the filtered board and below the hero and text. */
+@media(min-width:507px){body::before{content:'';position:fixed;inset:0;pointer-events:none}}
+body::before,#scenery::after{
+  background:linear-gradient(158deg,#0a2246 4%,#41608a 47%,#cadee8 84%);
+  opacity:calc(var(--storm,0)*.72);transition:opacity .58s ease
+}
+#scenery::after{content:'';position:absolute;inset:0}
+#snow,#flurry{pointer-events:none;will-change:transform;contain:strict}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#flurry{position:absolute;left:0;top:var(--top);width:100%;height:calc(7 * var(--row));z-index:1}
+.snow-control{font-weight:500;font-size:15px;color:#c4eeff;min-height:38px;padding:5px 14px;border:1px solid #74bfff;border-radius:12px}
+#stage.resting .summit,#stage.resting .ice::after{animation-play-state:paused}
+#stage.still-weather .ice::after{display:none}
+#stage.still-weather #scenery::after{transition:none}
+@media(prefers-reduced-motion:reduce){body::before{transition:none}}
+.summit{position:absolute;top:calc(var(--scene)*.092 + var(--inset) + 30px);left:50%;pointer-events:none;z-index:-2;will-change:transform;animation:breeze 3s ease-in-out infinite}
+.summit svg{position:absolute;bottom:0;left:-.135em;font-size:clamp(25px,6dvh,56px);filter:drop-shadow(1px 2px 1px #13408d70);transform-origin:15% 95%}
 @keyframes breeze{50%{transform:skewX(-4deg) scaleX(.95)}}
 .ev-topbar{display:flex;position:absolute;top:env(safe-area-inset-top,0px);width:100%;pointer-events:none;z-index:6}
 .ev-sound-wrap{pointer-events:auto;align-items:center;width:100%}
@@ -60,9 +74,9 @@ body[data-event-controls=alpine]{--ev-control-tint:hue-rotate(-128deg) saturate(
 #history,#help,.blue,.field button,#close,.option{background:linear-gradient(#68d4ff 0%,#309afb 47%,#1c7ce8 50%,#1655ba);box-shadow:inset 0 2px 0 #b3f9ff,inset 0 -3px 0 #104693,0 3px 0 var(--ink);border:2px solid #113673;text-shadow:0 2px #103979}
 #history,#help{height:36px;width:36px;border-radius:11px;font:bold 25px Arial;box-shadow:inset 0 1px 0 #acfbff,inset 0 -3px 0 #104693,0 2px 0 #092d68}
 #history svg{width:24px;height:24px}
-#board{position:absolute;left:42%;top:var(--top);width:var(--wide);height:calc(7 * var(--row));transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center}
+#board{will-change:transform;position:absolute;left:42%;top:var(--top);width:var(--wide);height:calc(7 * var(--row));transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center}
 .ledge{position:relative;display:flex;height:var(--row);width:calc(100% - var(--n) * 2.6%);align-items:center;justify-content:space-between}
-.ice{position:relative;width:20%;height:100%;isolation:isolate;display:grid;place-items:center;color:#e6ffffbf}
+.ice{touch-action:pan-y;position:relative;width:20%;height:100%;isolation:isolate;display:grid;place-items:center;color:#e6ffffbf}
 .ice::before,.ice::after{content:'';position:absolute;inset:3% 1%;background:var(--ice) center/100% 100% no-repeat;z-index:-1;filter:drop-shadow(0 3px 1px #052f695c);transition:filter .24s}
 .ice::after{display:none}
 .ice svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:43%;width:50%;filter:drop-shadow(0 2px 0 #1263aa8c)}
@@ -70,9 +84,10 @@ body[data-event-controls=alpine]{--ev-control-tint:hue-rotate(-128deg) saturate(
 .current .ice{color:#fff}
 .current .ice:not(.trap)::before{filter:brightness(1.10) saturate(1.15) drop-shadow(0 0 6px #89ffff) drop-shadow(0 3px 1px #0067aa)}
 .current .ice svg{height:48%;filter:drop-shadow(0 2px 0 #027ac8)}
-.live .current .ice:not(:disabled)::after{display:block;background:linear-gradient(120deg,transparent 30%,#ffffff9e 48%,transparent 60%) 130% 0/300% 100% no-repeat;inset:19% 6% 23%;border-radius:12%;animation:gleam 3.4s calc(var(--i)*.15s) infinite}
-@keyframes gleam{40%,100%{background-position:-40% 0}}
-.ice:enabled:hover{transform:translateY(-5%) scale(1.06);z-index:2}
+.live .current .ice:not(:disabled)::after{display:block;background:linear-gradient(120deg,transparent 28%,#ffffffa8 48%,transparent 70%);inset:19% 19% 23%;border-radius:18%;animation:gleam 3.4s calc(var(--i)*.15s) infinite}
+@keyframes gleam{0%{opacity:0;transform:translateX(-45%)}18%{opacity:1}39%,100%{opacity:0;transform:translateX(45%)}}
+.ice:enabled:is(:hover,.gliding){transform:translateY(-5%) scale(1.06);z-index:2}
+.ice.gliding:enabled::before{filter:brightness(1.22) drop-shadow(0 0 7px #fff)}
 .ice:enabled:active,.ice.pressed{transform:translateY(4%) scale(.91)}
 .ice.pressed::before{filter:brightness(1.5)}
 .tag{position:absolute;left:101%;background:linear-gradient(#245899ef,#0b326de6);border:2px solid #acf1ff;border-radius:10px;padding:.33em .28em;box-shadow:0 3px 0 #123770b0,inset 0 1px 0 #fff5;color:white;font:italic 1000 clamp(11px,calc(var(--width)*.0335),17px)/1.08 Arial,sans-serif;min-width:4.25em;text-shadow:0 2px 0 var(--ink);white-space:nowrap;text-align:center}

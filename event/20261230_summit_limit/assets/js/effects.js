@@ -1,31 +1,4 @@
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const canvas = document.querySelector('#snow'), ctx = canvas.getContext('2d')
-let w,h,frame,last
-const flakes = Array.from({length:85},()=>[Math.random(),Math.random(),Math.random()])
-function snow(now){
-  if(document.hidden || reduced.matches) return
-  frame = requestAnimationFrame(snow)
-  if(now - last < 32) return
-  last = now
-  ctx.clearRect(0,0,w,h)
-  ctx.fillStyle = 'white'
-  for (const [x,y,d] of flakes) {
-    ctx.beginPath()
-    ctx.globalAlpha = .35 + .54*d
-    ctx.arc(((x+now*.000024*d)%1)*w+9*Math.sin(now*.001+x*60),((y+now*.000062*(d+.24))%1)*h,.65+d*1.9,0,2*Math.PI)
-    ctx.fill()
-  }
-}
-function refresh(){
-  cancelAnimationFrame(frame)
-  w = canvas.width = canvas.clientWidth
-  h = canvas.height = canvas.clientHeight
-  snow(performance.now())
-}
-window.addEventListener('resize',refresh)
-document.addEventListener('visibilitychange',refresh)
-reduced.addEventListener('change',refresh)
-refresh()
 
 export function burst(tile, broken=false){
   if(reduced.matches) return

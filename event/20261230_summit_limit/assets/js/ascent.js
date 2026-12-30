@@ -1,7 +1,7 @@
 // All cells are whole poses. The 24-frame climb loops at cell 0.
 // Cells 24–29 turn from the camera toward the wall, or back on the summit.
-import {relativeRect,position,reduced} from './effects.js'
-import {effect} from './sound.js'
+import {relativeRect,position,reduced} from './effects.js?v=sl03'
+import {effect} from './sound.js?v=sl03'
 
 const actor=document.getElementById('hero')
 const bodyArt=document.getElementById('sprite')

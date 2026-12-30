@@ -1,11 +1,11 @@
 // The wind, close-up foley and localized guide have independent levels.
 // Only fetch the selected language. Decode after an actual input unlocks Web Audio.
-import {lang} from './words.js'
+import {lang} from './words.js?v=sl03'
 
 const soundToggle=document.querySelector('#btnSound')
 const media=window.EVENT_CONFIG.sounds
 const cache=new Map(),oneShots=new Set()
-const levelsByTrack={wind:.32,guide:.81,actions:.69}
+const levelsByTrack={wind:.23,guide:.81,actions:.69}
 const cues={
   tap:[0,.34,.74],release:[.55,.31,.72],pick:[1.1,.37,.95],jump:[1.7,.43,1],
   land:[2.3,.54,.66],gem:[3,.79,.62],cash:[3.9,.9,1],crack:[4.9,.41,.86],break:[5.52,1.25,1]
@@ -61,6 +61,12 @@ function playClip(buffer,gain,time=0,duration=0,rate=1,loop=false){
   if(duration) node.start(0,time,duration)
   else node.start()
   return {node,volume}
+}
+// Keep one glacier loop throughout a climb. Even during a radio call the
+// next return to full volume should reflect the most recent landing.
+export function setWind(height){
+  levelsByTrack.wind=.23+.38*height
+  if(wind&&!voice)fadeGain(wind.volume,levelsByTrack.wind,.21)
 }
 function atmosphere(){
   if(!canPlay()||wind||bedPending)return
@@ -135,6 +141,23 @@ export function effect(name,rate=1,volume=1){
   const [time,duration,gain]=cues[name]
   playClip(buffer,levelsByTrack.actions*gain*volume,time,duration,rate)
 }
+// One brief, dry ice tick with a glass tail. Share the existing action
+// reel so moving across a ledge requires no downloads or new audio context.
+let lastGlide=-Infinity
+function glide(column){
+  if(!canPlay()||mixer.state!=='running'||mixer.currentTime-lastGlide<.055)return
+  lastGlide=mixer.currentTime
+  const audio=cache.get(media.actions)?.audio
+  if(!audio){tick(false);return}
+  const speed=1.3+.045*column, gain=voice ? .65 : 1
+  for(const [cue,rate,level] of [['pick',speed,.21],['gem',speed+.13,.34]]){
+    const [offset]=cues[cue]
+    const clip=playClip(audio,gain*level,offset,.26,rate)
+    const now=mixer.currentTime
+    clip.volume.gain.setValueAtTime(gain*level,now+.058)
+    clip.volume.gain.exponentialRampToValueAtTime(.0001,now+.16)
+  }
+}
 function quiet(){
   if(!mixer)return
   endVoice()
@@ -166,9 +189,17 @@ document.addEventListener('visibilitychange',()=>{
 })
 
 // Sound on actual button activation, tactile press highlight on contact.
+const iceBoard=document.querySelector('#board')
+let underPointer, finger, swiped=false
 document.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return
+  swiped=false
+  finger=null
+  if(e.pointerType!=='mouse'&&iceBoard.contains(e.target)){
+    finger={id:e.pointerId,x:e.clientX,y:e.clientY}
+  }
   const button=e.target.closest('button:enabled')
-  if(!button||!e.isPrimary||e.button!==0)return
+  if(!button)return
   if(button!==soundToggle)startSound()
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||button.classList.contains('ice'))return
   const r=button.getBoundingClientRect()
@@ -183,6 +214,44 @@ document.addEventListener('pointerdown',e=>{
 document.addEventListener('click',e=>{
   const b=e.target.closest('button:enabled')
   if(!b||b===soundToggle)return
+  if(swiped&&e.detail&&b.classList.contains('ice')){
+    e.preventDefault()
+    e.stopImmediatePropagation()
+    swiped=false
+    return
+  }
   startSound()
   if(!b.classList.contains('ice'))effect(b.classList.contains('cta')?'release':'tap')
 },true)
+
+// A touch pointer is implicitly captured by its first tile. Hit test the
+// fingertip instead, and never spend a move on the synthetic click of a swipe.
+function highlightIce(button){
+  if(button===underPointer)return
+  underPointer?.classList.remove('gliding')
+  underPointer=button
+  if(button){
+    button.classList.add('gliding')
+    glide(button.cellIndex)
+  }
+}
+iceBoard.addEventListener('pointermove',e=>{
+  if(!e.isPrimary||(e.pointerType==='touch'&&finger?.id!==e.pointerId))return
+  const hit=(e.pointerType==='mouse'?e.target:document.elementFromPoint(e.clientX,e.clientY))?.closest('.ice:enabled')
+  if(finger?.id===e.pointerId){
+    if(!swiped && Math.hypot(e.clientX-finger.x,e.clientY-finger.y)<8)return
+    swiped=true
+  }
+  highlightIce(hit)
+})
+function leaveIce(){highlightIce(null)}
+function releaseIce(e){
+  if(finger?.id===e.pointerId){
+    finger=null
+    leaveIce()
+  }
+}
+iceBoard.addEventListener('pointerleave',leaveIce)
+document.addEventListener('pointerup',releaseIce,true)
+document.addEventListener('pointercancel',releaseIce,true)
+window.addEventListener('blur',()=>{finger=null;leaveIce()})
