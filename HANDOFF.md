@@ -1,3 +1,11 @@
+## SL04.3 · 巔峰極限｜低幀率點擊回彈
+
+基準 b315dfe，保留上游 be19b05，實作 b78d336。中央依原要求交③動效、②介面及⑥重驗，Codex 分階段承辦。[工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md) · [核對](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md) · [活動](event/20261230_summit_limit/index.html?lang=zh)。
+
+- 前版 [Pages](https://github.com/mootech-asia/cms_system/actions/runs/52688639390) 及素材驗證成功。線上 39 份遊戲檔案相符。v4 及其他八個入口可領 120 枚。遊戲中心以空白狀態開首頁，390、1440 寬均首張並可玩。實機與玩家終審待驗。
+- 同一套 WebKit 26.5 模擬視窗曾跳過 420 毫秒動畫。GEN001 依實際更新逐次呈現下壓和彈高，再追上時間，GEN003 僅預備當排。正常時長、事件機率、混音、碎冰和結算未改。[qa/rebound.py](event/20261230_summit_limit/qa/rebound.py) 在 Chromium 加 500 毫秒延遲、WebKit 原生時序、三層試玩及兩種天氣均通過。版本 sl043 只改動所需模組與樣式，原圖、音檔和字型沿用。
+- 以本次 main 的 Pages 及兩站公開路徑重驗為準。這是開發中的新活動，待玩家回覆 OK 再按規定備份。未做實體手機與母語口音驗證。
+
 ## LOAD-25　巨鯊狂襲｜首次載入白色底板
 
 [CMS](v4/site/shark-rush.html) · [工單及重現](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。b315dfe 基準。共用文件樣式套到進度外層。②③⑥ 依既有分工，在 event/shark-ports-loading 將開場與獎金載入層獨立，沿用圖片解碼及重試策略。五語 Chromium 載入失敗重試、直橫版及桌面通過。待實體手機複驗。場景另單追蹤。

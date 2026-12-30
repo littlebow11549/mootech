@@ -1,5 +1,7 @@
 # 發布佇列
 
+- SL04.3　巔峰極限｜b78d336 補強「點擊冰塊的時候。也要有往下壓再回彈的動態效果」。低幀率保持壓下、彈起兩個動作。Chromium 延後 500 毫秒與 WebKit 26.5 同樣通過。詳見[回歸](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。由 CMS 及遊戲中心共用。
+
 - LOAD-25　巨鯊狂襲「進遊戲的讀取畫面為什麼會白一塊」。[重現及驗收](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。開場狀態浮於海水，保持真實圖片就緒判斷。
 
 - SL04　巔峰極限｜「點擊冰塊的時候。也要有往下壓再回彈的動態效果」「增加事件。雪崩。 暴風雪 這些也有觸發機率」「事件都要有動態展演效果」「登頂 以及成功攀升的時候都要有音效」「失敗的時候也要有冰塊碎裂的聲音」。實作 3e19a52。七層機率表、雪崩與風雪、紀錄、原創動作音效及回彈已通過本機驗證。保持原結算、直向舞台與同一個 [活動](../event/20261230_summit_limit/index.html?lang=zh)。[驗證及待驗](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md) · [CMS](../v4/site/events.html) · [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant)。發布後依確認清單逐站試玩。
