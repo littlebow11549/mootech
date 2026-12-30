@@ -1,3 +1,7 @@
+## ART-18　巨鯊狂襲｜環島美術預覽
+
+[圖鑑](event/20261229_shark_attack/lookbook.html) · [工作單](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [來源與動作取樣](event/20261229_shark_attack/source/images/lookbook/plates.json)。接 UI-17.1。30 區、8 種補給、12 招、6 種事件和 6 組演出。可用網址片段直接選圖，包含 #sun、#move-tail、#boost、#menu-run、#landfall、#fin-only。離線程式取樣保留 V2 鯊 B 與快艇比例，角色圖不納入先前造型不符的版本。只新增預覽路徑，不將原畫當場景。五語切換、開啟原尺寸、循環翻頁與圖檔對應以 V8 模擬驗證。遊戲內重製、瀏覽器錄影、手機與使用者驗收另追。
+
 ## UI-17.1　巨鯊讀取圖
 
 接 UI-16 326c391，分支 event/shark-rush-archipelago。先建立追逐遊戲畫框並使用 [追逐圖](event/20261229_shark_attack/assets/images/shark_attack_IMG014_chase-loading.jpg)，兩種模式待圖片解碼與繪製後計算顯示時間。最短顯示 1.2 秒，缺圖或逾時不阻塞遊戲。V8 模擬 30 組讀圖時間、33 個跨模式斷言和五語畫面。測試見 [loading-check](event/20261229_shark_attack/qa/archipelago/loading-check.mjs)。Pages 部署與備份依本次提交的 Actions 記錄，仍待瀏覽器與真機。後續 30 張場景圖與立體重製另見 [工作單](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。

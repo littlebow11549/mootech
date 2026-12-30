@@ -18,3 +18,127 @@
 - `IMG014` — `shark_attack_IMG014_chase-loading.jpg`：追逐模式讀取圖，胖鯊與快艇衝出陽光島，底部保留語系與進度條空間；1024×1536。
 - `IMG015` — `shark_attack_IMG015_bonus-loading.jpg`：獎金模式讀取圖，夕陽寶藏洞與胖鯊，底部保留語系與進度條空間；1024×1536。
 - `IMG016` — `shark_attack_IMG016_crest-ja.png`：遊戲中心日文笑鯊字標；840×420。
+- `IMG017` — `shark_attack_IMG017_sun.jpg`：ENV-01 環島海域・陽光島 概念圖；1672×941。
+- `IMG018` — `shark_attack_IMG018_reef.jpg`：ENV-02 環島海域・珊瑚礁 概念圖；1672×941。
+- `IMG019` — `shark_attack_IMG019_volcano.jpg`：ENV-03 環島海域・火山灣 概念圖；1672×941。
+- `IMG020` — `shark_attack_IMG020_storm.jpg`：ENV-04 環島海域・暴風海峽 概念圖；1672×941。
+- `IMG021` — `shark_attack_IMG021_stars.jpg`：ENV-05 環島海域・星夜群島 概念圖；1672×941。
+- `IMG022` — `shark_attack_IMG022_ice.jpg`：ENV-06 環島海域・冰川之門 概念圖；1672×941。
+- `IMG023` — `shark_attack_IMG023_whale.jpg`：ENV-07 環島海域・極光鯨灣 概念圖；1672×941。
+- `IMG024` — `shark_attack_IMG024_fjord.jpg`：ENV-08 環島海域・松林峽灣 概念圖；1672×941。
+- `IMG025` — `shark_attack_IMG025_falls.jpg`：ENV-09 環島海域・千瀑谷 概念圖；1672×941。
+- `IMG026` — `shark_attack_IMG026_shrine.jpg`：ENV-10 環島海域・潮汐鳥居 概念圖；1672×941。
+- `IMG027` — `shark_attack_IMG027_sakura.jpg`：ENV-11 環島海域・櫻花浮塔 概念圖；1672×941。
+- `IMG028` — `shark_attack_IMG028_lantern.jpg`：ENV-12 環島海域・燈籠水巷 概念圖；1672×941。
+- `IMG029` — `shark_attack_IMG029_junk.jpg`：ENV-13 環島海域・竹帆漁港 概念圖；1672×941。
+- `IMG030` — `shark_attack_IMG030_dragon.jpg`：ENV-14 環島海域・雙龍石窟 概念圖；1672×941。
+- `IMG031` — `shark_attack_IMG031_mills.jpg`：ENV-15 環島海域・風車海岸 概念圖；1672×941。
+- `IMG032` — `shark_attack_IMG032_aegean.jpg`：ENV-16 環島海域・藍頂山城 概念圖；1672×941。
+- `IMG033` — `shark_attack_IMG033_dunes.jpg`：ENV-17 環島海域・金字塔沙海 概念圖；1672×941。
+- `IMG034` — `shark_attack_IMG034_mesa.jpg`：ENV-18 環島海域・赤岩峽谷 概念圖；1672×941。
+- `IMG035` — `shark_attack_IMG035_rail.jpg`：ENV-19 環島海域・仙人掌鐵橋 概念圖；1672×941。
+- `IMG036` — `shark_attack_IMG036_ruins.jpg`：ENV-20 環島海域・海神遺跡 概念圖；1672×941。
+- `IMG037` — `shark_attack_IMG037_temple.jpg`：ENV-21 環島海域・雨林神殿 概念圖；1672×941。
+- `IMG038` — `shark_attack_IMG038_pirate.jpg`：ENV-22 環島海域・黑帆灣 概念圖；1672×941。
+- `IMG039` — `shark_attack_IMG039_skull.jpg`：ENV-23 環島海域・骷髏島 概念圖；1672×941。
+- `IMG040` — `shark_attack_IMG040_foundry.jpg`：ENV-24 環島海域・蒸汽港 概念圖；1672×941。
+- `IMG041` — `shark_attack_IMG041_docks.jpg`：ENV-25 環島海域・貨櫃港 概念圖；1672×941。
+- `IMG042` — `shark_attack_IMG042_city.jpg`：ENV-26 環島海域・霓虹都市 概念圖；1672×941。
+- `IMG043` — `shark_attack_IMG043_wheel.jpg`：ENV-27 環島海域・星光樂園 概念圖；1672×941。
+- `IMG044` — `shark_attack_IMG044_balloon.jpg`：ENV-28 環島海域・熱氣球谷 概念圖；1672×941。
+- `IMG045` — `shark_attack_IMG045_prism.jpg`：ENV-29 環島海域・水晶瀑布 概念圖；1672×941。
+- `IMG046` — `shark_attack_IMG046_regatta.jpg`：ENV-30 環島海域・彩虹帆船節 概念圖；1672×941。
+- `IMG047` — `shark_attack_IMG047_item-turbo.jpg`：PROP-01 海上補給・噴射渦輪 概念圖；1672×941。
+- `IMG048` — `shark_attack_IMG048_item-fuel.jpg`：PROP-02 海上補給・燃油桶 概念圖；1672×941。
+- `IMG049` — `shark_attack_IMG049_item-shield.jpg`：PROP-03 海上補給・護盾 概念圖；1672×941。
+- `IMG050` — `shark_attack_IMG050_item-magnet.jpg`：PROP-04 海上補給・磁鐵 概念圖；1672×941。
+- `IMG051` — `shark_attack_IMG051_item-clock.jpg`：PROP-05 海上補給・慢速沙漏 概念圖；1672×941。
+- `IMG052` — `shark_attack_IMG052_item-treasure.jpg`：PROP-06 海上補給・寶箱 概念圖；1672×941。
+- `IMG053` — `shark_attack_IMG053_item-bait.jpg`：PROP-07 海上補給・魚餌 概念圖；1672×941。
+- `IMG054` — `shark_attack_IMG054_item-reverse.jpg`：PROP-08 海上補給・左右混亂 概念圖；1672×941。
+- `IMG055` — `shark_attack_IMG055_move-side.jpg`：MOVE-01 攻擊分鏡・側翼撲咬 V2 模型取景；1592×580。
+- `IMG056` — `shark_attack_IMG056_move-front.jpg`：MOVE-02 攻擊分鏡・正面突襲 V2 模型取景；1592×580。
+- `IMG057` — `shark_attack_IMG057_move-dive.jpg`：MOVE-03 攻擊分鏡・潛水突襲 V2 模型取景；1592×580。
+- `IMG058` — `shark_attack_IMG058_move-wave.jpg`：MOVE-04 攻擊分鏡・巨浪衝擊 V2 模型取景；1592×580。
+- `IMG059` — `shark_attack_IMG059_move-fake.jpg`：MOVE-05 攻擊分鏡・假動作 V2 模型取景；1592×580。
+- `IMG060` — `shark_attack_IMG060_move-breach.jpg`：MOVE-06 攻擊分鏡・飛身重咬 V2 模型取景；1592×580。
+- `IMG061` — `shark_attack_IMG061_move-tail.jpg`：MOVE-07 攻擊分鏡・甩尾橫掃 V2 模型取景；1592×580。
+- `IMG062` — `shark_attack_IMG062_move-double.jpg`：MOVE-08 攻擊分鏡・狂暴連咬 V2 模型取景；1592×580。
+- `IMG063` — `shark_attack_IMG063_move-spiral.jpg`：MOVE-09 攻擊分鏡・螺旋鑽擊 V2 模型取景；1592×580。
+- `IMG064` — `shark_attack_IMG064_move-jaw.jpg`：MOVE-10 攻擊分鏡・深淵巨口 V2 模型取景；1592×580。
+- `IMG065` — `shark_attack_IMG065_move-cross.jpg`：MOVE-11 攻擊分鏡・交叉追擊 V2 模型取景；1592×580。
+- `IMG066` — `shark_attack_IMG066_move-ram.jpg`：MOVE-12 攻擊分鏡・鐵頭衝撞 V2 模型取景；1592×580。
+- `IMG067` — `shark_attack_IMG067_boost.jpg`：FX-01 演出設計・加速・放射速度線 V2 模型取景；1592×580。
+- `IMG068` — `shark_attack_IMG068_boat-turn.jpg`：FX-02 演出設計・快艇・左右壓彎 V2 模型取景；1592×580。
+- `IMG069` — `shark_attack_IMG069_expressions.jpg`：FX-03 演出設計・鯊 B・追游與撲空 V2 模型取景；1592×580。
+- `IMG070` — `shark_attack_IMG070_event-shoal.jpg`：EVT-01 航程事件・飛魚群 概念圖；1672×941。
+- `IMG071` — `shark_attack_IMG071_event-pod.jpg`：EVT-02 航程事件・鯨魚躍水 概念圖；1672×941。
+- `IMG072` — `shark_attack_IMG072_event-maelstrom.jpg`：EVT-03 航程事件・漩渦 概念圖；1672×941。
+- `IMG073` — `shark_attack_IMG073_event-wreck.jpg`：EVT-04 航程事件・漂流木 概念圖；1672×941。
+- `IMG074` — `shark_attack_IMG074_event-jet.jpg`：EVT-05 航程事件・跳浪板 概念圖；1672×941。
+- `IMG075` — `shark_attack_IMG075_event-meteor.jpg`：EVT-06 航程事件・流星雨 概念圖；1672×941。
+- `IMG076` — `shark_attack_IMG076_menu-run.jpg`：FX-04 演出設計・主選單・環島追逐 V2 模型取景；1592×580。
+- `IMG077` — `shark_attack_IMG077_landfall.jpg`：FX-05 演出設計・地區登場・航海名牌 概念圖；1672×941。
+- `IMG078` — `shark_attack_IMG078_fin-only.jpg`：FX-06 演出設計・獎金模式・背鰭待機 概念圖；1672×941。
+- `IMG079` — `shark_attack_IMG079_sun-sm.jpg`：ENV-01 環島海域・陽光島 縮圖；418×235。
+- `IMG080` — `shark_attack_IMG080_reef-sm.jpg`：ENV-02 環島海域・珊瑚礁 縮圖；418×235。
+- `IMG081` — `shark_attack_IMG081_volcano-sm.jpg`：ENV-03 環島海域・火山灣 縮圖；418×235。
+- `IMG082` — `shark_attack_IMG082_storm-sm.jpg`：ENV-04 環島海域・暴風海峽 縮圖；418×235。
+- `IMG083` — `shark_attack_IMG083_stars-sm.jpg`：ENV-05 環島海域・星夜群島 縮圖；418×235。
+- `IMG084` — `shark_attack_IMG084_ice-sm.jpg`：ENV-06 環島海域・冰川之門 縮圖；418×235。
+- `IMG085` — `shark_attack_IMG085_whale-sm.jpg`：ENV-07 環島海域・極光鯨灣 縮圖；418×235。
+- `IMG086` — `shark_attack_IMG086_fjord-sm.jpg`：ENV-08 環島海域・松林峽灣 縮圖；418×235。
+- `IMG087` — `shark_attack_IMG087_falls-sm.jpg`：ENV-09 環島海域・千瀑谷 縮圖；418×235。
+- `IMG088` — `shark_attack_IMG088_shrine-sm.jpg`：ENV-10 環島海域・潮汐鳥居 縮圖；418×235。
+- `IMG089` — `shark_attack_IMG089_sakura-sm.jpg`：ENV-11 環島海域・櫻花浮塔 縮圖；418×235。
+- `IMG090` — `shark_attack_IMG090_lantern-sm.jpg`：ENV-12 環島海域・燈籠水巷 縮圖；418×235。
+- `IMG091` — `shark_attack_IMG091_junk-sm.jpg`：ENV-13 環島海域・竹帆漁港 縮圖；418×235。
+- `IMG092` — `shark_attack_IMG092_dragon-sm.jpg`：ENV-14 環島海域・雙龍石窟 縮圖；418×235。
+- `IMG093` — `shark_attack_IMG093_mills-sm.jpg`：ENV-15 環島海域・風車海岸 縮圖；418×235。
+- `IMG094` — `shark_attack_IMG094_aegean-sm.jpg`：ENV-16 環島海域・藍頂山城 縮圖；418×235。
+- `IMG095` — `shark_attack_IMG095_dunes-sm.jpg`：ENV-17 環島海域・金字塔沙海 縮圖；418×235。
+- `IMG096` — `shark_attack_IMG096_mesa-sm.jpg`：ENV-18 環島海域・赤岩峽谷 縮圖；418×235。
+- `IMG097` — `shark_attack_IMG097_rail-sm.jpg`：ENV-19 環島海域・仙人掌鐵橋 縮圖；418×235。
+- `IMG098` — `shark_attack_IMG098_ruins-sm.jpg`：ENV-20 環島海域・海神遺跡 縮圖；418×235。
+- `IMG099` — `shark_attack_IMG099_temple-sm.jpg`：ENV-21 環島海域・雨林神殿 縮圖；418×235。
+- `IMG100` — `shark_attack_IMG100_pirate-sm.jpg`：ENV-22 環島海域・黑帆灣 縮圖；418×235。
+- `IMG101` — `shark_attack_IMG101_skull-sm.jpg`：ENV-23 環島海域・骷髏島 縮圖；418×235。
+- `IMG102` — `shark_attack_IMG102_foundry-sm.jpg`：ENV-24 環島海域・蒸汽港 縮圖；418×235。
+- `IMG103` — `shark_attack_IMG103_docks-sm.jpg`：ENV-25 環島海域・貨櫃港 縮圖；418×235。
+- `IMG104` — `shark_attack_IMG104_city-sm.jpg`：ENV-26 環島海域・霓虹都市 縮圖；418×235。
+- `IMG105` — `shark_attack_IMG105_wheel-sm.jpg`：ENV-27 環島海域・星光樂園 縮圖；418×235。
+- `IMG106` — `shark_attack_IMG106_balloon-sm.jpg`：ENV-28 環島海域・熱氣球谷 縮圖；418×235。
+- `IMG107` — `shark_attack_IMG107_prism-sm.jpg`：ENV-29 環島海域・水晶瀑布 縮圖；418×235。
+- `IMG108` — `shark_attack_IMG108_regatta-sm.jpg`：ENV-30 環島海域・彩虹帆船節 縮圖；418×235。
+- `IMG109` — `shark_attack_IMG109_item-turbo-sm.jpg`：PROP-01 海上補給・噴射渦輪 縮圖；418×235。
+- `IMG110` — `shark_attack_IMG110_item-fuel-sm.jpg`：PROP-02 海上補給・燃油桶 縮圖；418×235。
+- `IMG111` — `shark_attack_IMG111_item-shield-sm.jpg`：PROP-03 海上補給・護盾 縮圖；418×235。
+- `IMG112` — `shark_attack_IMG112_item-magnet-sm.jpg`：PROP-04 海上補給・磁鐵 縮圖；418×235。
+- `IMG113` — `shark_attack_IMG113_item-clock-sm.jpg`：PROP-05 海上補給・慢速沙漏 縮圖；418×235。
+- `IMG114` — `shark_attack_IMG114_item-treasure-sm.jpg`：PROP-06 海上補給・寶箱 縮圖；418×235。
+- `IMG115` — `shark_attack_IMG115_item-bait-sm.jpg`：PROP-07 海上補給・魚餌 縮圖；418×235。
+- `IMG116` — `shark_attack_IMG116_item-reverse-sm.jpg`：PROP-08 海上補給・左右混亂 縮圖；418×235。
+- `IMG117` — `shark_attack_IMG117_move-side-sm.jpg`：MOVE-01 攻擊分鏡・側翼撲咬 縮圖；398×145。
+- `IMG118` — `shark_attack_IMG118_move-front-sm.jpg`：MOVE-02 攻擊分鏡・正面突襲 縮圖；398×145。
+- `IMG119` — `shark_attack_IMG119_move-dive-sm.jpg`：MOVE-03 攻擊分鏡・潛水突襲 縮圖；398×145。
+- `IMG120` — `shark_attack_IMG120_move-wave-sm.jpg`：MOVE-04 攻擊分鏡・巨浪衝擊 縮圖；398×145。
+- `IMG121` — `shark_attack_IMG121_move-fake-sm.jpg`：MOVE-05 攻擊分鏡・假動作 縮圖；398×145。
+- `IMG122` — `shark_attack_IMG122_move-breach-sm.jpg`：MOVE-06 攻擊分鏡・飛身重咬 縮圖；398×145。
+- `IMG123` — `shark_attack_IMG123_move-tail-sm.jpg`：MOVE-07 攻擊分鏡・甩尾橫掃 縮圖；398×145。
+- `IMG124` — `shark_attack_IMG124_move-double-sm.jpg`：MOVE-08 攻擊分鏡・狂暴連咬 縮圖；398×145。
+- `IMG125` — `shark_attack_IMG125_move-spiral-sm.jpg`：MOVE-09 攻擊分鏡・螺旋鑽擊 縮圖；398×145。
+- `IMG126` — `shark_attack_IMG126_move-jaw-sm.jpg`：MOVE-10 攻擊分鏡・深淵巨口 縮圖；398×145。
+- `IMG127` — `shark_attack_IMG127_move-cross-sm.jpg`：MOVE-11 攻擊分鏡・交叉追擊 縮圖；398×145。
+- `IMG128` — `shark_attack_IMG128_move-ram-sm.jpg`：MOVE-12 攻擊分鏡・鐵頭衝撞 縮圖；398×145。
+- `IMG129` — `shark_attack_IMG129_boost-sm.jpg`：FX-01 演出設計・加速・放射速度線 縮圖；398×145。
+- `IMG130` — `shark_attack_IMG130_boat-turn-sm.jpg`：FX-02 演出設計・快艇・左右壓彎 縮圖；398×145。
+- `IMG131` — `shark_attack_IMG131_expressions-sm.jpg`：FX-03 演出設計・鯊 B・追游與撲空 縮圖；398×145。
+- `IMG132` — `shark_attack_IMG132_event-shoal-sm.jpg`：EVT-01 航程事件・飛魚群 縮圖；418×235。
+- `IMG133` — `shark_attack_IMG133_event-pod-sm.jpg`：EVT-02 航程事件・鯨魚躍水 縮圖；418×235。
+- `IMG134` — `shark_attack_IMG134_event-maelstrom-sm.jpg`：EVT-03 航程事件・漩渦 縮圖；418×235。
+- `IMG135` — `shark_attack_IMG135_event-wreck-sm.jpg`：EVT-04 航程事件・漂流木 縮圖；418×235。
+- `IMG136` — `shark_attack_IMG136_event-jet-sm.jpg`：EVT-05 航程事件・跳浪板 縮圖；418×235。
+- `IMG137` — `shark_attack_IMG137_event-meteor-sm.jpg`：EVT-06 航程事件・流星雨 縮圖；418×235。
+- `IMG138` — `shark_attack_IMG138_menu-run-sm.jpg`：FX-04 演出設計・主選單・環島追逐 縮圖；398×145。
+- `IMG139` — `shark_attack_IMG139_landfall-sm.jpg`：FX-05 演出設計・地區登場・航海名牌 縮圖；418×235。
+- `IMG140` — `shark_attack_IMG140_fin-only-sm.jpg`：FX-06 演出設計・獎金模式・背鰭待機 縮圖；418×235。
