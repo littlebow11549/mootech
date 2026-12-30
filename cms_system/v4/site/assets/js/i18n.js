@@ -300,6 +300,7 @@
     'nav.BlindBox': { zh: '沙漠精靈的贈禮', en: 'Genie’s Gift', ko: '사막 정령의 선물', th: 'ของขวัญจากภูตทะเลทราย' },
     'nav.CardPack': { zh: '宇宙神奇魔幻卡包', en: 'Magic Card Pack', ko: '신비한 우주 마법 카드팩', th: 'ซองการ์ดเวทมนตร์มหัศจรรย์จักรวาล' },
     'nav.Check-in': { zh: '每日簽到', en: 'Daily Check-in', ko: '출석 체크', th: 'เช็คอินรายวัน' },
+    'nav.SummitLimit': { zh: '巔峰極限', en: 'Summit Limit', ko: '정상 도전', th: 'พิชิตยอดเขา' },
     'nav.SharkRush': { zh: '巨鯊狂襲', en: 'Shark Rush', ko: '샤크 러시', th: 'ชาร์ก รัช' },
     'nav.MeowPalm': { zh: '喵來神掌', en: 'Meow Fu Master', ko: '냥냥펀치마스터', th: 'เหมียวฟูมือเทพ' },
     'nav.Porter': { zh: '狗狗波特的驚喜', en: 'Porter’s Surprise', ko: '포터의 깜짝 선물', th: 'เซอร์ไพรส์ของพอร์เตอร์' },

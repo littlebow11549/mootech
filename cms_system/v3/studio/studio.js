@@ -132,6 +132,7 @@
     { label: 'Personal Info', file: 'personal-info.html' },
     { label: 'Security Center', file: 'security-center.html' },
     { label: 'Referral', file: 'referral.html' },
+    { label: 'Summit Limit', file: 'summit-limit.html' },
     { label: 'Meow Fu Master', file: 'meow-palm.html' },
     { label: 'Porter’s Surprise', file: 'porter.html' },
     { label: 'Christmas Star', file: 'christmas-star.html' },

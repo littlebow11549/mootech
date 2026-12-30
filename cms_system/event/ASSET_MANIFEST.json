@@ -16720,6 +16720,361 @@
       "slots": [
         "videos.greeting"
       ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG001",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG001_summit.webp",
+      "purpose": "桌機場外的雪山與營地全景",
+      "bytes": 317068,
+      "sha256": "19dc003557750c4076260dd3a08e7ed21b5143ad319785087543cde37cc452ca",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "images.mountain"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG002",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG002_zh.webp",
+      "purpose": "繁體中文巔峰極限透明字標",
+      "bytes": 105270,
+      "sha256": "c5909cf4273d320159abe041e3b21ab81b4cf96d1b4e533e0945ecbd75304c00",
+      "width": 860,
+      "height": 484,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.zh"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG003",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG003_cub.webp",
+      "purpose": "雪豹站姿，以腳底定位",
+      "bytes": 78004,
+      "sha256": "8321b13624ed4536f519cb9dd6d9767843d33fdb5bf316ec8116c011ca815354",
+      "width": 360,
+      "height": 535,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.climber"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG004",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG004_jump.webp",
+      "purpose": "登頂慶祝 3×2 全身姿勢，每格 256×256，520ms 單次",
+      "bytes": 120162,
+      "sha256": "964773fae06d8ee726f133336c6f23310aae587a2b0b6b8d8ed21908e40da283",
+      "width": 768,
+      "height": 512,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.jump"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG005",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG005_ice.svg",
+      "purpose": "雪花冰階基底，依螢幕高度延展",
+      "bytes": 2189,
+      "sha256": "3ead502dc8a991a2aaeca143fc261df8c2acee50224f406287d2cef4ed4508e8",
+      "width": 120,
+      "height": 80,
+      "transparency": "向量透明",
+      "slots": [
+        "images.ice"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG006",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG006_outcomes.webp",
+      "purpose": "登頂、收取、失足結果插畫，三張直排",
+      "bytes": 286186,
+      "sha256": "9e0d560d1893991ca5ada458456375570e4dc11df53e359710e728a3895447c4",
+      "width": 820,
+      "height": 1230,
+      "transparency": "不透明",
+      "slots": [
+        "images.outcomes"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG007",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG007_slope.webp",
+      "purpose": "直式山峰、營地與起點平台，旗幟另繪",
+      "bytes": 277146,
+      "sha256": "9f8218b38fc161647c683865559360e79af31e3256d709418d36f7c0b5f414a7",
+      "width": 941,
+      "height": 1672,
+      "transparency": "不透明",
+      "slots": [
+        "images.slope"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG008",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG008_cover.webp",
+      "purpose": "CMS 活動卡無字背景，左側疊語系字標",
+      "bytes": 158956,
+      "sha256": "9c7ca73441bcb759f68311f403264ead11a475955bc38d38da47cdd62257de00",
+      "width": 1260,
+      "height": 630,
+      "transparency": "不透明",
+      "slots": [
+        "cover"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG009",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG009_en.webp",
+      "purpose": "英文透明字標",
+      "bytes": 110796,
+      "sha256": "aa20c9959b90a173456b1900b8179a3d4069753c41fdfba25942ae4544673581",
+      "width": 860,
+      "height": 406,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.en"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG010",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG010_ja.webp",
+      "purpose": "日文透明字標",
+      "bytes": 128144,
+      "sha256": "07d6597630a20c7f809c159f0941820b7e69435d9ee8135836a3cac7365dae1e",
+      "width": 860,
+      "height": 526,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.ja"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG011",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG011_ko.webp",
+      "purpose": "韓文透明字標",
+      "bytes": 117512,
+      "sha256": "d64877e3104b7fc80317b9ba458422a623f44527ca1e314554aa695bfd1dea72",
+      "width": 860,
+      "height": 569,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.ko"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG012",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG012_th.webp",
+      "purpose": "泰文透明字標",
+      "bytes": 119246,
+      "sha256": "77c89779a3d65ad4f18eb23604a39a62016f8d02b28a753e624aeba8983357b1",
+      "width": 860,
+      "height": 556,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.th"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG013",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG013_icon.webp",
+      "purpose": "網頁小圖示，無字版雪豹",
+      "bytes": 53158,
+      "sha256": "94727b1fadd4a876a91bd7b3e33cd3533238b0a5f8971c0fdeefec2d75885ef8",
+      "width": 420,
+      "height": 420,
+      "transparency": "不透明",
+      "slots": []
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG014",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG014_share.jpg",
+      "purpose": "社群預覽圖，英文標題",
+      "bytes": 345369,
+      "sha256": "6b8976cb405b4ac4f29ebce57558ad47f9cd1faafa2917926e0c5eef81f0a15e",
+      "width": 1200,
+      "height": 630,
+      "transparency": "不透明",
+      "slots": []
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG015",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG015_tumble.webp",
+      "purpose": "雪豹失衡與翻落，3×2 六個完整姿勢",
+      "bytes": 141502,
+      "sha256": "046b44e2dbf5ca5e2d2d1dd6ed2c0c55f6824e1eac429ce67c478441f98979e4",
+      "width": 768,
+      "height": 512,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.tumble"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG016",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG016_climb.webp",
+      "purpose": "雪豹持鎬攀登 24 格和轉身 6 格，6×5 圖集，每格 192×192，時序見 SRC021",
+      "bytes": 370318,
+      "sha256": "513fc601ab2b996208f8eb509fe207b08a957a05c22da5a942731b0323ad9e5f",
+      "width": 1152,
+      "height": 960,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.climb"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "VFX001",
+      "category": "effects",
+      "path": "assets/effects/summit_limit_VFX001_shatter.webp",
+      "purpose": "碎冰 6×6 圖集，每格 432×384，錨點 216,156，24 fps，第 8 格炸裂",
+      "bytes": 885302,
+      "sha256": "1d588cb4b42e1ca641e4d727c76f79fe24d038031687300bc62df59bf8db4096",
+      "width": 2592,
+      "height": 2304,
+      "transparency": "保留 alpha",
+      "atlasFrames": 36,
+      "durationMs": 1500,
+      "slots": [
+        "shatter"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "SFX001",
+      "category": "sounds",
+      "path": "assets/sounds/summit_limit_SFX001_glacier.mp3",
+      "purpose": "冰川、遠方冰鳴與山風，無縫循環",
+      "bytes": 391670,
+      "sha256": "9bfc4b0a6a58e56f28cdc909722a17637eabd5a887955c1cd79c55e34248960a",
+      "durationSeconds": 18.0,
+      "slots": [
+        "sounds.wind"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "SFX002",
+      "category": "sounds",
+      "path": "assets/sounds/summit_limit_SFX002_actions.mp3",
+      "purpose": "按鈕、冰鎬、移動、踏雪、寶石、收取、裂紋、碎冰、按壓、攀升、登頂、雪崩與暴風雪共 14 段音效",
+      "bytes": 170861,
+      "sha256": "4d624ab11cfb1c52fdca2f1c64c03c341cf1e8c1da58082dee5e28975bf39eed",
+      "durationSeconds": 15,
+      "slots": [
+        "sounds.actions"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "SFX003",
+      "category": "sounds",
+      "path": "assets/sounds/summit_limit_SFX003_guide-zh.mp3",
+      "purpose": "台灣華語成年嚮導，出發、探路、鼓勵、近頂、碎冰、收取、登頂七個提示點",
+      "bytes": 109124,
+      "sha256": "3a61a171fc5d8aa0c8cf02de37d655692b3f56482748636461ee7401e89974fa",
+      "durationSeconds": 14.0,
+      "slots": [
+        "sounds.guide.zh"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "SFX004",
+      "category": "sounds",
+      "path": "assets/sounds/summit_limit_SFX004_guide-en.mp3",
+      "purpose": "英語成年嚮導，出發、探路、鼓勵、近頂、碎冰、收取、登頂七個提示點",
+      "bytes": 103292,
+      "sha256": "19d206f46591ae55fe0fb81040767dc3ff1a60c24da07df85ebcc0c81a47abe6",
+      "durationSeconds": 14.0,
+      "slots": [
+        "sounds.guide.en"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "SFX005",
+      "category": "sounds",
+      "path": "assets/sounds/summit_limit_SFX005_guide-ja.mp3",
+      "purpose": "日語成年嚮導，出發、探路、鼓勵、近頂、碎冰、收取、登頂七個提示點",
+      "bytes": 113192,
+      "sha256": "b867521000ca5109549a29688d30c4ae753be30bacbbfb6ceab9c5b3869dc279",
+      "durationSeconds": 14.0,
+      "slots": [
+        "sounds.guide.ja"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "SFX006",
+      "category": "sounds",
+      "path": "assets/sounds/summit_limit_SFX006_guide-ko.mp3",
+      "purpose": "韓語成年嚮導，出發、探路、鼓勵、近頂、碎冰、收取、登頂七個提示點",
+      "bytes": 111536,
+      "sha256": "f163cdaa776b944e8d0397982dba18672494047011c76526efab85b787a203d4",
+      "durationSeconds": 14.0,
+      "slots": [
+        "sounds.guide.ko"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "SFX007",
+      "category": "sounds",
+      "path": "assets/sounds/summit_limit_SFX007_guide-th.mp3",
+      "purpose": "泰語成年嚮導，出發、探路、鼓勵、近頂、碎冰、收取、登頂七個提示點",
+      "bytes": 101096,
+      "sha256": "4c417d206e8b2ff3c593123d9fedf50bbef36e4e9d9316eb1d5f2d7a81624674",
+      "durationSeconds": 14.0,
+      "slots": [
+        "sounds.guide.th"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "FNT001",
+      "category": "fonts",
+      "path": "assets/fonts/summit_limit_FNT001_round.woff2",
+      "purpose": "源泉圓體 GenSenRounded2 TW Medium 繁中、日文及拉丁子集，見 LICENSES.txt",
+      "bytes": 101960,
+      "sha256": "6e69e6e5dac6087f7cce48add5eafe968f7c6f92a5c8e39f0001f53ec922f6ed",
+      "transparency": "OFL 1.1",
+      "slots": []
     }
   ],
   "sources": [
@@ -18255,6 +18610,160 @@
       "path": "source/images/lookbook/shark_attack_SRC079_fin-only.png",
       "purpose": "FX-06 獎金模式・背鰭待機，1672×941，美術預覽 PNG 原稿",
       "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC001_summit.png",
+      "purpose": "雪峰營地全景原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC002_leopard.png",
+      "purpose": "雪豹登山裝備三視圖",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC003_zh.png",
+      "purpose": "首版標題與登頂旗幟構圖參考，成品採 SRC017",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC004_jump.png",
+      "purpose": "跳躍六個原生姿勢",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC005_outcomes.png",
+      "purpose": "登頂、收取、失足插畫原稿",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC006_crest.png",
+      "purpose": "覆雪山脊與旗幟透明素材",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC007_slope.png",
+      "purpose": "直式雪峰原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC008_cover.png",
+      "purpose": "側邊留空的活動卡橫幅原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC009_en.png",
+      "purpose": "英文標題原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC010_ja.png",
+      "purpose": "日文標題原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC011_ko.png",
+      "purpose": "韓文標題原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC012_th.png",
+      "purpose": "泰文標題原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "effects",
+      "path": "source/effects/summit_limit_SRC013_shatter",
+      "purpose": "碎冰 25 關鍵格與 11 格雙向光流補間，含匯出程式及時序表",
+      "files": 27
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC014_icon.png",
+      "purpose": "無字方形雪豹圖示原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC015_title.html",
+      "purpose": "可編輯繁中字標分層繪製稿",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC016_share.html",
+      "purpose": "可編輯分享卡組版",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC017_zh-final.png",
+      "purpose": "覆雪山脊與巔峰極限繁中字標定稿",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC018_tumble.png",
+      "purpose": "雪豹失衡到翻落完整姿勢原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "sounds",
+      "path": "source/sounds/summit_limit_SRC019_radio",
+      "purpose": "山風、動作及五語成年嚮導混音母帶與切段規格",
+      "files": 8
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "fonts",
+      "path": "source/fonts/summit_limit_SRC020_font.py",
+      "purpose": "從 OFL 授權原始字型重建 WOFF2 子集的腳本",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC021_climbing",
+      "purpose": "雪豹攀登 12 個完整原畫及 12 格雙向 DIS 補間，轉身另 6 個完整原畫，含匯出腳本與時序",
+      "files": 6
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "sounds",
+      "path": "source/sounds/summit_limit_SRC022_mountain",
+      "purpose": "冰層破裂、按壓、攀升、登頂、雪崩與暴風雪的原始音效、混音母帶、重建腳本與切段規格",
+      "files": 6
     }
   ],
   "cleanup": {
@@ -18509,6 +19018,66 @@
       "id": "GEN014",
       "path": "assets/js/free/encounters.js",
       "purpose": "飛魚群、鯨魚、漩渦、漂流木、跳浪板與流星的立體造型及分段運動"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN001",
+      "path": "assets/js/effects.js",
+      "purpose": "寶石光點、冰面下壓與回彈、腳底定位"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN002",
+      "path": "index.html",
+      "purpose": "旗、寶石、金幣、冰鎬、雪花、警告、冰稜光邊、星芒、雪崩及暴風雪圖示"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN003",
+      "path": "assets/css/game.css",
+      "purpose": "冰面反光、滑入光暈、按下形變、天氣通知與旗幟"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN004",
+      "path": "assets/js/ice-art.js",
+      "purpose": "碎冰原生時間軸，素材未就緒時直接繪製"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN005",
+      "path": "assets/js/shatter.js",
+      "purpose": "逐幀播放，對齊雪豹翻落及碎裂音效"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN006",
+      "path": "assets/js/sound.js",
+      "purpose": "嚮導避讓山風、冰面滑入、按壓、結果及天氣音效"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN007",
+      "path": "assets/js/ascent.js",
+      "purpose": "揮鎬、蹬腿、向上攀登、轉身及入冰時的冰晶與音效"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN008",
+      "path": "assets/js/weather.js",
+      "purpose": "逐層增強的風雪、遠景吹雪、冰面近雪與旗幟風速"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN009",
+      "path": "assets/js/incidents.js",
+      "purpose": "事件展演與通知計時、背景繪製、暫停與 2D 備援"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN010",
+      "path": "assets/js/incident-painter.js",
+      "purpose": "從山頂崩落的雪團、翻滾冰石、雪粉及橫掃的暴風雪、冰晶與風帶"
     }
   ]
 }

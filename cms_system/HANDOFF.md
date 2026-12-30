@@ -1,6 +1,29 @@
+## 2026-12-30｜Dock 效果加強彈性與放大縮小
+
+- 需求：「果凍效果不夠彈還要有放大縮小的感覺」。技能庫：沿用同一元件，調動效參數，無新設計。③互動動效，中央代辦。
+- `shared/dock/dock.js`：彈簧放鬆，進入時衝過頭再縮回、彈一兩下定住；速度帶動壓扁／拉長；按下縮小、放開彈起；圖示與 logo 慢半拍晃動。v4 分類列與 v1.5 首頁、分類頁廠商卡一起生效。v1.5 首頁兩排標題與卡片間距加 12px，留給彈高的空間。
+- 驗證（桌面 Chromium 模擬）：v4 1920／1440／1280／390／360，v1.5 首頁 1980；間距不變、不裁切、離開後復原、減少動態不播、62fps。未驗證：實體手機、Safari。
+- 前一版 `7615cf9` 已部署（Deploy 1203），13 個檔案一致。
+
+## SL04.3 · 巔峰極限｜低幀率點擊回彈
+
+基準 b315dfe，保留上游 be19b05，實作 b78d336。中央依原要求交③動效、②介面及⑥重驗，Codex 分階段承辦。[工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md) · [核對](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md) · [活動](event/20261230_summit_limit/index.html?lang=zh)。
+
+- 前版 [Pages](https://github.com/mootech-asia/cms_system/actions/runs/52688639390) 及素材驗證成功。線上 39 份遊戲檔案相符。v4 及其他八個入口可領 120 枚。遊戲中心以空白狀態開首頁，390、1440 寬均首張並可玩。實機與玩家終審待驗。
+- 同一套 WebKit 26.5 模擬視窗曾跳過 420 毫秒動畫。GEN001 依實際更新逐次呈現下壓和彈高，再追上時間，GEN003 僅預備當排。正常時長、事件機率、混音、碎冰和結算未改。[qa/rebound.py](event/20261230_summit_limit/qa/rebound.py) 在 Chromium 加 500 毫秒延遲、WebKit 原生時序、三層試玩及兩種天氣均通過。版本 sl043 只改動所需模組與樣式，原圖、音檔和字型沿用。
+- 以本次 main 的 Pages 及兩站公開路徑重驗為準。這是開發中的新活動，待玩家回覆 OK 再按規定備份。未做實體手機與母語口音驗證。
+
 ## LOAD-25　巨鯊狂襲｜首次載入白色底板
 
 [CMS](v4/site/shark-rush.html) · [工單及重現](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。b315dfe 基準。共用文件樣式套到進度外層。②③⑥ 依既有分工，在 event/shark-ports-loading 將開場與獎金載入層獨立，沿用圖片解碼及重試策略。五語 Chromium 載入失敗重試、直橫版及桌面通過。待實體手機複驗。場景另單追蹤。
+
+## SL04 · 巔峰極限｜冰塊回彈、機率天氣展演與登山音效
+
+延續 SL03.2（2948f6f），實作 3e19a52，合併上游至 989ba60。中央交總監指派③互動與動畫、②版面、④美術、⑤多語與音效、⑥回歸。Codex 依 [工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md) 分段承辦。[遊玩](event/20261230_summit_limit/index.html?lang=zh) · [v4 Events](v4/site/events.html) · [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant) · [驗證範圍](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)
+
+- 每次有效攀登抽一次。雪崩 8–20%，暴風雪 12–24%，各逐層增加 2 個百分點，不重疊，不改碎冰位置、通過率、金幣及倍率。說明可查七層機率，攀登紀錄可查事件。設定集中在 mountainEvents。共用 H5 已升至 sl04，兩站入口及卡圖不用重複替換。
+- 冰面下壓、回彈、復位。GEN009／010 以獨立 2D 繪製處理翻滾冰石、粉雪及橫向風帶，有主執行緒備援。SFX002 採 SRC022 的 15 秒母帶，選格、成功落腳、登頂、破裂及兩種天氣各自對時。重建 SRC019 後需再執行 SRC022/mix.py。沿用既有五語嚮導。
+- 本機 Chromium 模擬通過手勢、七層氣候、觸發範圍、靜音與背景、備援、三難度、七次連續事件、攻頂、失敗、兩站入口與離線版。未用實體手機，未作母語口音覆核或玩家終審。發布以 main 的 Pages 及雙站公開路徑實測為準。新活動依 CLAUDE.md 第 6 條，待玩家明說 OK 再整包備份。
 
 ## REPLAY-24　巨鯊狂襲｜環島回放及本機錄影
 
@@ -14,9 +37,24 @@
 
 [正式入口](v4/site/shark-rush.html) · [30 區入口](event/20261229_shark_attack/play.html?art=1&standalone=1) · [工單及驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。現有玩法和 3D 預覽共用首屏圖片進度。按目前語系載入 10 張，art=1 增加 30 張地區章，缺圖可重試。同頁共用 GLB 位元組，解碼後逐一建場，3D005 無損還原 3D003。取消切換模式最低停留和正常 3D 同時播放備援影片。保留原檔與獨立圖鑑。真機耗時待驗收。
 
+## SL03.2 · 巔峰極限｜滑入時冰稜發光與微放大
+
+接 SL03.1，實作 a5ee5d0，基準 0f3a390，已保留上游 ENV-20。中央交總監指派③冰格互動、②固定命中區、⑥獨立回歸，Codex 分段承辦。[工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md) · [驗證與範圍](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md) · [滑入測試](event/20261230_summit_limit/qa/glide.py)。
+
+- 使用同一個可操作冰塊的滑入事件。只放大內層圖面及雪花，金白邊沿冰稜亮起，星芒單次閃動。靜音可見，減少動態保留靜態亮邊。滑過不會選格。未改遊戲中心、聲音、倍率或結算。
+- [v4 Events](v4/site/events.html)、[遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant) 共用 [H5](event/20261230_summit_limit/index.html?lang=zh)。入口只更新 CSS 與遊戲模組版本 sl032。小心不要將音訊模組拆成兩個版本，否則重複掛載手勢。已在本機 Chromium 以桌機、觸控模擬及減少動態驗證，五語、三套配色與離線玩法通過。實際公開狀態以本次 main 的 Pages 結論及兩站重驗為準。實機、玩家美術終審及首次完整備份待確認，沿用新活動的 OK 條件。
+
 ## ENV-20　巨鯊狂襲｜三十區地景與水面
 
 [全程巡覽](event/20261229_shark_attack/lookbook.html?view=lap) · [設計圖對照](event/20261229_shark_attack/lookbook.html?view=3d#sun) · [雙模式](event/20261229_shark_attack/play.html?art=1&standalone=1) · [設計與收件](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。依 SR-19、ART-18 和既有 3D003。各區主地標、對岸、遠山、局部動態與 16 類材質。高畫質使用岸景的低解析度反射，負載上升時可降級。雙視角 6,002 次幾何取樣及鏡面狀態檢查見 qa/archipelago/coasts.mjs。預設入口仍保留原版。未宣稱手機幀率、美術定版或遊戲實錄。
+
+## SL03・巔峰極限｜七層風雪和冰格滑入聲
+
+玩家新增「爬得越高。風雪要越大」「滑入冰塊時要有音效」。接 SL02.2，上游 9ab68de。實作與測試 753f763。中央交總監指定③海拔風雪及滑入手勢分支，④雪絲與飛粉、②直式和桌機兩側、⑤風聲避讓、⑥獨立跨尺寸操作，由 Codex 分段承辦。詳見 [工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md)、[驗收](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md) 和 [執行方式](event/20261230_summit_limit/README.md)。
+
+- [遊戲中心直達](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant) 在 games 的 e7975945 及合併 c9712906 [部署成功](https://github.com/littlebow11549/games/actions/runs/52676248351)。玩家回報看不到時首頁仍為舊版。正式首頁 04:11 UTC 已能以首張遊戲卡進入繁中，手機和電腦各驗收到 120 枚。CMS 與遊戲中心共用同一遊戲，風雪更新僅由 CMS main 發布。
+- [GEN008](event/20261230_summit_limit/assets/js/weather.js) 依已站穩層數連續增加雪量與側風。錄得遠景 71→353 粒，旗速 1→5.9 倍，山風音量遇嚮導自動降低。說明可暫停，背景、彈窗、離屏、減少動態均停止重畫。滑入聲取 SFX002，手指橫滑經過 5 格不落子。 [天氣](event/20261230_summit_limit/qa/weather.py)、[手勢](event/20261230_summit_limit/qa/glide.py)、攀登、碎冰、五語配音與一般流程由 Chromium 模擬。遊戲設定和圖集未改。
+- 公開版本以此提交的 Pages 結論與正式站操作為準。未接金流，未驗實體手機、母語口音及玩家最終美術。新活動待玩家明說 OK 才依規則備份，勿備份私人聲線或金鑰。
 
 ## SR-19　巨鯊狂襲｜圖鑑對照與環島巡覽
 
@@ -25,6 +63,21 @@
 ## ART-18　巨鯊狂襲｜環島美術預覽
 
 [圖鑑](event/20261229_shark_attack/lookbook.html) · [工作單](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [來源與動作取樣](event/20261229_shark_attack/source/images/lookbook/plates.json)。接 UI-17.1。30 區、8 種補給、12 招、6 種事件和 6 組演出。可用網址片段直接選圖，包含 #sun、#move-tail、#boost、#menu-run、#landfall、#fin-only。離線程式取樣保留 V2 鯊 B 與快艇比例，角色圖不納入先前造型不符的版本。只新增預覽路徑，不將原畫當場景。五語切換、開啟原尺寸、循環翻頁與圖檔對應以 V8 模擬驗證。遊戲內重製、瀏覽器錄影、手機與使用者驗收另追。
+
+## SL02 · 巔峰極限｜直式 2D 攀冰、嚮導配音、CMS 與遊戲中心
+
+使用者指定直接更新。接 SL01，入口及直式遊戲 5ad9124，完整攀冰、圓體與配音、移除分享鍵及退修 db28e6e。合併 UI-16、UI-17.1，保留巨鯊導覽及兩個試玩鍵。中央交總監指派③持鎬動畫與碎冰、④全身原畫和雙站主圖、②手機與 CMS、①字型、⑤五語與單一成年嚮導、⑥獨立實玩驗收，Codex 分段承辦。詳細見 [SL02 工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md) 和 [逐項驗收](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。
+
+- [v4 Events](v4/site/events.html) 第一張及[總覽](index.html)可開啟[直式巔峰極限](v4/site/summit-limit.html)。遊戲中心使用 [AR-SL02](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant)，由 games 預設分支獨立發版，指向這裡的 [共用遊戲](event/20261230_summit_limit/index.html?lang=zh)。更動維持雙站共用一套玩法。只用試玩金幣。
+- 轉身試稿 R1 第六格頭身方向有誤，整張已排除。替代的 [SRC021](event/20261230_summit_limit/source/images/summit_limit_SRC021_climbing/README.md) 使用 6 格轉身、12 個原生攀登姿勢加 12 格對位補間。揮鎬、承重和向上位移依序配合。依玩家「傳錯了」撤回速度線，無遊戲內分享鍵。碎冰 25 個原生格加 11 格補間，裂痕、碎片、翻落和音效同步。
+- CMS 版面與預設可點入口為使用者指定範圍。v4 繁中、英文、韓文、泰文，v1.5、v2/v3 桌機及手機、封存 01–03 共九個站點都已在本機 Chromium 模擬驗過進入、選冰與領取。六個 Studio 頁清單、154 個選單、素材、建置和遊戲流程獨立驗證。重測用 [CMS 腳本](scripts/verify-summit-entry.py) 及 [遊戲測試](event/20261230_summit_limit/README.md)。預設英文，Ctrl+Alt+L 繁中預覽。遊戲另有日文，遊戲中心繁英日的語系和標題一一對應。
+- 發布走 origin/main 的 Pages，先核對 CMS 正式入口再發布遊戲中心。部署狀態以對應的 Actions 及線上操作結果為準。待實體手機、語音母語覆核及玩家最終美術認可。依 CLAUDE.md 第 6 條，這是新活動，玩家明說 OK 後再備份到 littlebow11549/mootech。禁止同步個人聲線資源或任何帳密。
+
+## SL01　巔峰極限｜全 2D 獨立活動試玩
+
+基準 44e3848，程式與素材 7aac870。中央交總監指派③攀登互動主責，①②④⑤協作，⑥另行複核，由 Codex 在同一對話分階段承辦。[試玩](event/20261230_summit_limit/index.html?lang=zh) 可由[預覽總覽](index.html?review=1)進入，未切換正式預設。五選一、逐層選路、一次探路、三難度、手動或自動收取。前端試玩金幣，不可用於交易。
+
+見[設計調用紀錄](event/20261230_summit_limit/docs/DESIGN_TASKS.md)、[驗收與未驗項](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。已測手機觸控模擬與桌機，未測真機。僅本機提交與私人預覽。待使用者檢視玩法和美術後再安排正式上架素材、產品介接及備份。
 
 ## UI-17.1　巨鯊讀取圖
 

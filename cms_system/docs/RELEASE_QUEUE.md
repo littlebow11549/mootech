@@ -1,6 +1,10 @@
 # 發布佇列
 
+- SL04.3　巔峰極限｜b78d336 補強「點擊冰塊的時候。也要有往下壓再回彈的動態效果」。低幀率保持壓下、彈起兩個動作。Chromium 延後 500 毫秒與 WebKit 26.5 同樣通過。詳見[回歸](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。由 CMS 及遊戲中心共用。
+
 - LOAD-25　巨鯊狂襲「進遊戲的讀取畫面為什麼會白一塊」。[重現及驗收](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。開場狀態浮於海水，保持真實圖片就緒判斷。
+
+- SL04　巔峰極限｜「點擊冰塊的時候。也要有往下壓再回彈的動態效果」「增加事件。雪崩。 暴風雪 這些也有觸發機率」「事件都要有動態展演效果」「登頂 以及成功攀升的時候都要有音效」「失敗的時候也要有冰塊碎裂的聲音」。實作 3e19a52。七層機率表、雪崩與風雪、紀錄、原創動作音效及回彈已通過本機驗證。保持原結算、直向舞台與同一個 [活動](../event/20261230_summit_limit/index.html?lang=zh)。[驗證及待驗](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md) · [CMS](../v4/site/events.html) · [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant)。發布後依確認清單逐站試玩。
 
 - REPLAY-24　巨鯊狂襲｜[回看 30 區](../event/20261229_shark_attack/replay.html) · [獎金示範](../event/20261229_shark_attack/replay.html?mode=bonus)。錄影在本機按需執行。接 PERF-23，未改玩家錢包與遊戲規則。
 
@@ -8,11 +12,17 @@
 
 - PERF-22　巨鯊狂襲｜進入時一次準備遊玩圖片，語系字標、模式圖和地區章就緒才開放選擇。3D005 壓縮傳輸，正常 3D 不要求備援影片。接 ENV-20，保留既有設計與預覽分流。[CMS](../v4/site/shark-rush.html) · [驗收](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。
 
+- SL03.2　「滑入冰塊時除了音效。冰塊也要有發光跟微微放大的動態效果」｜a5ee5d0。冰面跟隨手指或滑鼠，單格金白亮邊與 1.085 倍圖面。沿用 [CMS 活動](../event/20261230_summit_limit/index.html?lang=zh) 及 [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant) 共用入口。[交付核對](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。
+
 - ENV-20　「每一個場景都畫一個預覽圖。然後照著圖做」「不要用原畫投影」｜接 SR-19。30 個主景和 30 個對岸組件。[巡覽](../event/20261229_shark_attack/lookbook.html?view=lap) · [取樣腳本](../event/20261229_shark_attack/qa/archipelago/coasts.mjs)。真機及視覺確認待收。
+
+- SL03／SL03.1　「爬得越高。風雪要越大」「滑入冰塊時要有音效」｜753f763。依已站穩層數控制遠近雪和山風，滑過發光冰格有音效，橫向手勢不代替點擊。沿用 [CMS 活動](../event/20261230_summit_limit/index.html?lang=zh) 及 [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant)，[驗收表](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。
 
 - SR-19　「主選單也要有鯊魚在跑的畫面」「每到一個場景。就要有地區顯示」「boost時 速度線特效」「鯊Ｂ只露出魚鰭」｜[預覽](../event/20261229_shark_attack/play.html?art=1&standalone=1) · [全程巡覽](../event/20261229_shark_attack/lookbook.html?view=lap) · [檢查](../event/20261229_shark_attack/qa/archipelago/visual-cues.mjs)。沿用 2b7327a，未切換預設遊戲。實機與美術複核待收。
 
 - ART-18　「先出預覽圖。再做3D」「鯊魚風格 跟鯊B不同」｜[環島圖鑑](../event/20261229_shark_attack/lookbook.html) · 62 張。主角與船以 V2 原始模型取景，場景和道具概念圖分開標示。接續 UI-17.1，不改預設遊戲畫面。
+
+- SL02／SL02.1／SL02.2　巔峰極限｜[Events](../v4/site/events.html) · [繁中試玩](../event/20261230_summit_limit/index.html?lang=zh) · 5ad9124、db28e6e。依使用者指示直接發布。雙站圖、直式攀冰、冰鎬與蹬腿、退修轉身、碎冰、圓體、成年嚮導與音效，移除分享鍵。接替 SL01 預覽 7aac870。見 [驗收表](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。
 
 - UI-17.1　「追逐模式讀取中的圖呢」｜基準 326c391。追逐先顯示 IMG014，獎金用 IMG015。兩種畫面以 HTML 圖片顯示，等待圖片解碼與繪製，保留失敗和超時處理。見 [30 組載入時序測試](../event/20261229_shark_attack/qa/archipelago/loading-check.mjs)。ENV-01 至 30 另行製作。
 

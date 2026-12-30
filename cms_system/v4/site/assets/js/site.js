@@ -7,7 +7,8 @@
   var I = window.V7I18N;
   var t = I.t;
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/\?.*$/, '') || 'index.html';
-  if (page === 'shark-rush.html') {
+  var portraitEvent = page === 'summit-limit.html' || page === 'shark-rush.html';
+  if (portraitEvent) {
     var entryLang = new URLSearchParams(location.search).get('lang');
     if (entryLang && I.current() !== 'zh' && entryLang !== I.current()) I.set(entryLang);
     // Consume the entry locale once so a later reload keeps the player's latest choice.
@@ -46,6 +47,7 @@
   var HOME_HOT = window.CMS_GAMES.hot;
 
   var EVENTS = [
+    { href: 'summit-limit.html', ico: 'summit', key: 'nav.SummitLimit', preview: true, badge: 'new' },
     { href: 'shark-rush.html', ico: 'shark', key: 'nav.SharkRush', preview: true, badge: 'new' },
     { href: 'meow-palm.html', ico: 'cat', key: 'nav.MeowPalm', preview: true, badge: 'new' },
     { href: 'porter.html', ico: 'paw', key: 'nav.Porter', preview: true, badge: 'new' },
@@ -59,6 +61,7 @@
 
   /* ── 圖示（24 格線稿，currentColor） ── */
   var ICON = {
+    summit: '<path d="M2 20 10 6l4 7 2-3 6 10ZM7 12l3 1.5L13 12M10 6V2h6l-2 1.5L16 5h-6"/>',
     shark: '<path d="M4 16C11 13 8 7 18 3c-2 4-2 9 1 13M2 17q2.5-2 5 0t5 0 5 0 5 0M2 21q2.5-2 5 0t5 0 5 0 5 0"/>',
     cat: '<path d="M4.2 11V4.2l4.3 2.5a9.6 9.6 0 0 1 7 0l4.3-2.5V11a7.8 8.3 0 1 1-15.6 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 11.4v.9M15 11.4v.9M9.8 15.2c.8.9 1.6.9 2.2 0 .6.9 1.4.9 2.2 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
     paw: '<path fill="currentColor" stroke="none" d="M6.2 13.9C8 12 9 9.8 12 9.8s4 2.2 5.8 4.1c3.7 3.8 1.9 8.1-1.9 7.5-1.4-.2-2.4-.9-3.9-.9s-2.5.7-3.9.9c-3.8.6-5.6-3.7-1.9-7.5Z"/><ellipse fill="currentColor" stroke="none" cx="3.3" cy="9" rx="2.15" ry="3" transform="rotate(-23 3.3 9)"/><ellipse fill="currentColor" stroke="none" cx="9" cy="5" rx="2.15" ry="3" transform="rotate(-9 9 5)"/><ellipse fill="currentColor" stroke="none" cx="15" cy="5" rx="2.15" ry="3" transform="rotate(9 15 5)"/><ellipse fill="currentColor" stroke="none" cx="20.7" cy="9" rx="2.15" ry="3" transform="rotate(23 20.7 9)"/>',
@@ -991,6 +994,16 @@
         zh: 'assets/images/title/meow_palm_IMG046_title-zh.webp'
       }
     },
+    'nav.SummitLimit': {
+      dir: '../../event/20261230_summit_limit/', scene: 'assets/images/summit_limit_IMG008_cover.webp',
+      width: 39, left: 2, mid: 48,
+      logo: {
+        en: 'assets/images/summit_limit_IMG009_en.webp',
+        ko: 'assets/images/summit_limit_IMG011_ko.webp',
+        th: 'assets/images/summit_limit_IMG012_th.webp',
+        zh: 'assets/images/summit_limit_IMG002_zh.webp'
+      }
+    },
     'nav.SharkRush': {
       dir: '../../event/20261229_shark_attack/', scene: 'assets/images/shark_attack_IMG002_pursuit.webp',
       width: 53, left: 1, mid: 51,
@@ -1004,7 +1017,7 @@
   };
 
   function eventHref(e) {
-    return e.key === 'nav.SharkRush' ? e.href + '?lang=' + I.current() : e.href;
+    return (e.key === 'nav.SharkRush' || e.key === 'nav.SummitLimit') ? e.href + '?lang=' + I.current() : e.href;
   }
   function eventArt(e, hero) {
     var a = EVENT_ART[e.key], lang = I.current();
@@ -1021,7 +1034,7 @@
       if (img.getAttribute('src') !== src) img.src = src;
     });
     // Carry the current Studio locale even when browser storage is unavailable.
-    $$('a[href*="shark-rush.html"]').forEach(function (link) {
+    $$('a[href*="shark-rush.html"], a[href*="summit-limit.html"]').forEach(function (link) {
       var url = new URL(link.href);
       url.searchParams.set('lang', lang);
       link.href = url.href;
@@ -1227,7 +1240,7 @@
         return '<a class="pill chip" href="' + c[0] + '"><img src="' + ic((Number(c[1].slice(0, 4)) - 1) + c[1].slice(4).replace('-192', '-96')) + '" alt="" width="28" height="28" class="size-7" />' +
           '<span data-i18n="' + c[2] + '">' + esc(t(c[2])) + '</span><small class="num text-xs font-semibold text-text-dim">' + esc(c[4]) + '</small></a>';
       }).join('') + '</div>';
-      if (window.CmsDock) window.CmsDock(cats.firstElementChild, { item: '.chip', view: cats, room: 20, peak: .3 });
+      if (window.CmsDock) window.CmsDock(cats.firstElementChild, { item: '.chip', view: cats, room: 34, peak: .28, part: 'img' });
     }
     var ev = $('[data-events]');
     if (ev) {
@@ -2332,7 +2345,7 @@
       '<span class="num text-h3 text-gold-hi">' + (e.end ? txn(e.end[0], e.end[1]) : tx('ev.ongoing')) + '</span>';
   }
 
-  /* ── 活動頁：沿用 v6 以 H5 寬 iframe 嵌入 event/，語系帶 ?lang=（巨鯊另支援中文預覽），高度填滿視窗 ── */
+  /* ── 活動頁：沿用 v6 以 H5 寬 iframe 嵌入 event/，語系帶 ?lang=（巨鯊、巔峰另支援中文預覽），高度填滿視窗 ── */
   function initEventFrame(again) {
     var frame = document.getElementById('luckyWheelFrame');
     if (!frame || again) return;
@@ -2340,7 +2353,7 @@
     var base = frame.getAttribute('data-src');
     function lang() {
       var l = I.current();
-      return l === 'zh' && page !== 'shark-rush.html' ? 'en' : l;
+      return l === 'zh' && !portraitEvent ? 'en' : l;
     }
     function load() {
       try { if (frame.contentWindow && frame.contentWindow.EventI18n && frame.getAttribute('src')) { frame.contentWindow.EventI18n.applyLocale(); if (frame.hasAttribute('data-sync-locale')) return; } } catch (e) { /* 跨來源時改用重新載入 */ }
@@ -2352,9 +2365,9 @@
       var tb = document.getElementById('v7-tabbar');
       var bottom = tb && tb.offsetHeight && getComputedStyle(tb).display !== 'none' ? tb.offsetHeight : 0;
       var top = frame.getBoundingClientRect().top + window.pageYOffset;
-      // Shark Rush scales to its viewport. Keep the return row and game visible together.
-      if (page === 'shark-rush.html') {
-        frame.style.height = Math.max(360, window.innerHeight - top - bottom - 12) + 'px';
+      // Size these players to the space below the return row.
+      if (portraitEvent) {
+        frame.style.height = Math.max(page === 'summit-limit.html' ? 492 : 360, window.innerHeight - top - bottom - 12) + 'px';
         return;
       }
       // Stacked layout: size the game as if it started where the hero banner starts, so the banner does not shrink the H5 scene.
