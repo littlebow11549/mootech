@@ -1,3 +1,10 @@
+## SL03.2 · 巔峰極限｜滑入時冰稜發光與微放大
+
+接 SL03.1，實作 a5ee5d0，基準 0f3a390，已保留上游 ENV-20。中央交總監指派③冰格互動、②固定命中區、⑥獨立回歸，Codex 分段承辦。[工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md) · [驗證與範圍](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md) · [滑入測試](event/20261230_summit_limit/qa/glide.py)。
+
+- 使用同一個可操作冰塊的滑入事件。只放大內層圖面及雪花，金白邊沿冰稜亮起，星芒單次閃動。靜音可見，減少動態保留靜態亮邊。滑過不會選格。未改遊戲中心、聲音、倍率或結算。
+- [v4 Events](v4/site/events.html)、[遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant) 共用 [H5](event/20261230_summit_limit/index.html?lang=zh)。入口只更新 CSS 與遊戲模組版本 sl032。小心不要將音訊模組拆成兩個版本，否則重複掛載手勢。已在本機 Chromium 以桌機、觸控模擬及減少動態驗證，五語、三套配色與離線玩法通過。實際公開狀態以本次 main 的 Pages 結論及兩站重驗為準。實機、玩家美術終審及首次完整備份待確認，沿用新活動的 OK 條件。
+
 ## ENV-20　巨鯊狂襲｜三十區地景與水面
 
 [全程巡覽](event/20261229_shark_attack/lookbook.html?view=lap) · [設計圖對照](event/20261229_shark_attack/lookbook.html?view=3d#sun) · [雙模式](event/20261229_shark_attack/play.html?art=1&standalone=1) · [設計與收件](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。依 SR-19、ART-18 和既有 3D003。各區主地標、對岸、遠山、局部動態與 16 類材質。高畫質使用岸景的低解析度反射，負載上升時可降級。雙視角 6,002 次幾何取樣及鏡面狀態檢查見 qa/archipelago/coasts.mjs。預設入口仍保留原版。未宣稱手機幀率、美術定版或遊戲實錄。
