@@ -15,7 +15,7 @@ if (location.hash === '#retry') {
 <link rel="preload" as="image" fetchpriority="high" href="assets/images/shark_attack_IMG014_chase-loading.jpg">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/css/free.css?v=sr16">
-<link rel="stylesheet" href="assets/css/loading.css?v=sr16">
+<link rel="stylesheet" href="assets/css/loading.css?v=sr17a">
 </head>
 <body>
 <div id="viewport">
@@ -37,7 +37,8 @@ if (location.hash === '#retry') {
   <div id="statusRack" role="status" hidden></div>
   <div id="signal" role="status" hidden><div id="cue"></div><i></i></div>
   <div id="flash" hidden></div>
-  <section id="splash" data-mode="chase" hidden>
+  <section id="splash" data-mode="chase">
+    <img id="loadingScene" src="assets/images/shark_attack_IMG014_chase-loading.jpg" width="1024" height="1536" alt="" fetchpriority="high">
     <div class="load-copy">
       <h2 data-text="chase">追逐模式</h2>
       <div id="loadbar" role="progressbar" data-label="loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
@@ -70,9 +71,9 @@ if (location.hash === '#retry') {
 <script src="assets/js/locale.js?v=sr16"></script>
 <script src="assets/js/text-chase.js?v=sr16"></script>
 <script>SharkText.paint()</script>
-<script src="assets/js/loading.js?v=sr16"></script>
+<script src="assets/js/view.js?v=sr16"></script>
+<script src="assets/js/loading.js?v=sr17a"></script>
 <script src="assets/js/coins.js?v=sr16"></script>
 <script src="assets/js/sound.js?v=sr16"></script>
-<script src="assets/js/view.js?v=sr16"></script>
-<script type="module" src="assets/js/free/app.js?v=sr16" onerror="bindGameView(()=>{});SharkLoading.failed()"></script>
+<script type="module" src="assets/js/free/app.js?v=sr17a" onerror="SharkLoading.failed()"></script>
 </body></html>

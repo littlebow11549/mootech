@@ -239,7 +239,7 @@ function loop(now){
   }
   requestAnimationFrame(loop)
 }
-bindGameView(()=>{pointer=null;world?.size()})
+addEventListener('shark:rotate',()=>{pointer=null;world?.size()})
 function instructions(){
   if(broken){txt('#tip',t('failed'));txt('#go',t('restart'))}
   else if(world){txt('#go',t('go'));txt('#tip',t('tip'))}
