@@ -2,6 +2,15 @@
 ;(() => {
   const {t} = SharkText
   SharkText.add({
+  asImage:["設計圖","Concept","시안","ภาพร่าง","デザイン"],
+  asModel:["3D 預覽","3D view","3D 보기","ดู 3D","3D 表示"],
+  asLap:["環島一圈","Full lap","한 바퀴","ครบรอบ","一周する"],
+  hold:["暫停","Pause","일시 정지","หยุด","一時停止"],
+  resumeFilm:["繼續","Resume","재생","เล่นต่อ","再生"],
+  tryArt:["試玩新版 ↗","Try the build ↗","체험하기 ↗","ทดลองเล่น ↗","試遊する ↗"],
+  waitScene:["正在準備 3D 場景","Loading 3D scene","3D 장면 준비 중","กำลังโหลดฉาก 3D","3D シーンの準備中"],
+  noScene:["無法顯示 3D。請開啟 WebGL 2 後重新整理，或先看設計圖。","3D unavailable. Enable WebGL 2 and reload, or switch to Concept.","WebGL 2를 켜고 새로 고침하거나 시안을 확인하세요.","เปิด WebGL 2 แล้วโหลดใหม่ หรือดูภาพร่าง","WebGL 2 を有効にして再読み込みするか、デザインをご覧ください。"],
+  loopDone:["已繞行 30 個海域，回到陽光島","All 30 seas, back at Sunshine Island","30개 구역을 돌아 출발지에 도착했습니다","ครบทั้ง 30 เขต กลับสู่จุดเริ่มต้นแล้ว","30 海域を通り出発地に戻りました"],
   "book": [
     "美術預覽",
     "Art book",
@@ -218,6 +227,53 @@
   const board = el('board')
   const gallery = el('grid')
   const index = new Map()
+  let target='sun',mode='asImage',stage,loading=false,failed=false,paused=false
+  const status = el('studyStatus')
+  function note(id='') {
+    status.hidden=!id
+    status.textContent=id?t(id):''
+  }
+  function pause(value) {
+    paused=value
+    el('hold').textContent=t(value?'resumeFilm':'hold')
+    stage?.pause(value)
+  }
+  function problem(){
+    failed=true
+    note('noScene')
+    el('hold').hidden=true
+  }
+  function display(next=mode) {
+    mode=next
+    const flat=next==='asImage'
+    el('zoom').hidden=!flat
+    el('study').hidden=flat
+    board.dataset.live=String(!flat)
+    el('hold').hidden=flat||failed||loading
+    for(const id of ['asImage','asModel','asLap'])el(id).setAttribute('aria-pressed',String(id===next))
+    if(flat){stage?.stop();return}
+    if(failed){problem();return}
+    if(stage){
+      pause(false)
+      note()
+      stage.start(next==='asLap'?'lap':target)
+    }else if(!loading){
+      loading=true
+      el('hold').hidden=true
+      note('waitScene')
+      import('./free/study.js?v=sr19').then(mod=>mod.openStudy(el('realtime'),problem,()=>{
+        note('loopDone');pause(true)
+      })).then(ready=>{loading=false;stage=ready;display()}).catch(problem)
+    }
+  }
+  for(const id of ['asImage','asModel','asLap'])el(id).onclick=()=>display(id)
+  el('hold').onclick=()=>pause(!paused)
+  el('realtime').addEventListener('webglcontextlost',problem)
+  document.addEventListener('visibilitychange',()=>{
+    if(mode!=='asImage'&&stage)stage.pause(document.hidden||paused)
+  })
+  addEventListener('pagehide',()=>stage?.pause(true))
+  addEventListener('pageshow',()=>{if(mode!=='asImage')stage?.pause(paused)})
   let section = -1, selected = -1
   chapters.forEach(([,rows],i)=>rows.forEach(([slug],j)=>index.set(slug,[i,j])))
   const num = n => String(n).padStart(2,'0')
@@ -261,6 +317,8 @@
       })
     }
     selected = n
+    target=slug
+    if(mode!=='asImage')display('asModel')
     const image = el('focusArt')
     const source = EVENT_CONFIG.lookbook[slug]
     board.dataset.strip = String(strip)
@@ -295,6 +353,7 @@
     const current = section < 0 ? index.get(location.hash.slice(1)) || [0,0] : [section, selected]
     SharkText.paint()
     el('play').href = SharkText.gameLink('play.html')
+    el('tryArt').href = 'play.html?art=1&standalone=1&lang='+SharkText.lang
     el('lang').value = SharkText.lang
     el('tabs').replaceChildren()
     chapters.forEach(([label,rows], i) => {
@@ -353,4 +412,6 @@
     region.addEventListener('touchcancel', () => { start = null })
   }
   paint()
+  const view=new URLSearchParams(location.search).get('view')
+  if(view==='3d'||view==='lap')display(view==='lap'?'asLap':'asModel')
 })()

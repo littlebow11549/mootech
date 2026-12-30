@@ -1,5 +1,7 @@
 # 發布佇列
 
+- SR-19　「主選單也要有鯊魚在跑的畫面」「每到一個場景。就要有地區顯示」「boost時 速度線特效」「鯊Ｂ只露出魚鰭」｜[預覽](../event/20261229_shark_attack/play.html?art=1&standalone=1) · [全程巡覽](../event/20261229_shark_attack/lookbook.html?view=lap) · [檢查](../event/20261229_shark_attack/qa/archipelago/visual-cues.mjs)。沿用 2b7327a，未切換預設遊戲。實機與美術複核待收。
+
 - ART-18　「先出預覽圖。再做3D」「鯊魚風格 跟鯊B不同」｜[環島圖鑑](../event/20261229_shark_attack/lookbook.html) · 62 張。主角與船以 V2 原始模型取景，場景和道具概念圖分開標示。接續 UI-17.1，不改預設遊戲畫面。
 
 - SL02／SL02.1／SL02.2　巔峰極限｜[Events](../v4/site/events.html) · [繁中試玩](../event/20261230_summit_limit/index.html?lang=zh) · 5ad9124、db28e6e。依使用者指示直接發布。雙站圖、直式攀冰、冰鎬與蹬腿、退修轉身、碎冰、圓體、成年嚮導與音效，移除分享鍵。接替 SL01 預覽 7aac870。見 [驗收表](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。

@@ -38,7 +38,7 @@ function noiseMap(){
  return tex
 }
 export function makeWater(scene){
- const uniforms={optics:{value:new T.Vector4()},air:{value:new T.Vector4()},zenith:{value:new T.Vector3()},seconds:{value:0},climate:{value:new T.Vector4()},haze:{value:new T.Vector3()},flash:{value:0},resolution:{value:new T.Vector2()},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
+ const uniforms={finTrack:{value:new T.Vector3()},optics:{value:new T.Vector4()},air:{value:new T.Vector4()},zenith:{value:new T.Vector3()},seconds:{value:0},climate:{value:new T.Vector4()},haze:{value:new T.Vector3()},flash:{value:0},resolution:{value:new T.Vector2()},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
  const sky=mesh(scene,new T.SphereGeometry(1220,32,20),new T.ShaderMaterial({
   uniforms,side:T.BackSide,depthWrite:false,
   vertexShader:`varying vec3 V;
@@ -84,7 +84,7 @@ export function makeWater(scene){
   fragmentShader:`
    uniform vec3 tint;uniform vec2 resolution;
    varying vec3 P;varying vec2 slope;
-   uniform vec3 boat,fish;uniform float t,hit;uniform sampler2D noiseTex;
+   uniform vec3 boat,fish,finTrack;uniform float t,hit;uniform sampler2D noiseTex;
    ${reflection}
    void main(){
     vec3 E=cameraPosition-P;float dist=length(E);E/=dist;
@@ -107,7 +107,7 @@ export function makeWater(scene){
     vec2 detail=texture2D(noiseTex,uv*vec2(.49,1.4)+m*.35).rg;
     c+=.145*(detail.x-.52)+.22*(detail.y-.52);
     c+=vec3(.8,.95,1.)*smoothstep(.69,.87,detail.y+.29*(N.z-.1));
-    c*=1.-.81*exp(-dot(q*q,vec2(.57,.15)))-.58*exp(-dot(h*h,vec2(.157,.095)));
+    c*=1.-.81*exp(-dot(q*q,vec2(.57,.15)))-mix(.58,.17,finTrack.x)*exp(-dot(h*h,vec2(.157,.095)));
     vec2 streak=q-vec2(.11*sin(q.y*14.),3.12);
     c+=vec3(.84,.33,.04)*exp(-dot(streak*streak,vec2(1.2,.84)))*smoothstep(.25,.73,detail.y);
     vec2 back=mat2(cos(boat.y),sin(boat.y),-sin(boat.y),cos(boat.y))*q;
@@ -118,6 +118,17 @@ export function makeWater(scene){
     wake*=.73*smoothstep(-.52,.86,trail)*(1.-smoothstep(6.,21.,trail));
     float crest=abs(length(h*vec2(1.,.81))-2.04-hit*1.45);
     float foam=wake+exp(-crest*1.42)*fish.y*(1.12+hit);
+    if(finTrack.x>0.){
+      // Calm engine, twin crests diverging from the moving blade and a filament of bubbles.
+      vec2 local=mat2(finTrack.z,finTrack.y,-finTrack.y,finTrack.z)*h;
+      float d=.38-local.y;
+      float e=abs(abs(local.x)-(.09+.234*d+.033*sin(13.*d-17.*t)));
+      float ribbon=exp(-e/(.06+.048*max(0.,d)))*(1.-smoothstep(.6,4.1,d));
+      float plume=exp(-abs(local.x)*3.1)*smoothstep(.5,1.35,d)*(1.-smoothstep(1.,6.3,d));
+      float line=(ribbon*1.89+plume*.68)*smoothstep(-.27,.25,d);
+      float hull=.44*exp(-abs(length(back*vec2(1.,.46))-1.12)*8.);
+      foam=mix(foam,hull+line,finTrack.x);
+    }
     foam=smoothstep(.12,.98,foam+(m.y-.5)*2.1+(n.y-.5)*1.1+(detail.y-.5)*2.7-.23);
     c=mix(c,mix(vec3(.34,.89,.99),vec3(1.),.5+m.x*.52),foam);
     c=mix(c,vec3(.01,.59,.76)+vec3(.13,.39,.36)*m.x,smoothstep(25.,96.,dist)*.51);
@@ -164,13 +175,15 @@ export function makeWater(scene){
    curls.push({node:mesh(scene,new T.PlaneGeometry(1,1,44,9),mat),hull})
  }
  sea.frustumCulled=false
- function update(time,camera,boat,fish,contact,impact,canvas){
+ function update(time,camera,boat,fish,contact,impact,canvas,patrol=0){
+  uniforms.finTrack.value.set(patrol,sin(fish.rotation.y),cos(fish.rotation.y))
   for(const {node,hull} of curls){
     const target=hull?boat:fish
     node.position.set(target.position.x,hull?0:Math.min(0,fish.position.y),target.position.z)
     node.rotation.y=target.rotation.y
     node.material.uniforms.force.value=hull?boat.position.y:1+impact
-    node.visible=hull?boat.position.y<1:contact>0
+    node.visible=hull?boat.position.y<1&&patrol<.93:contact>0
+    if(hull)node.scale.y=1-.92*patrol
   }
   uniforms.resolution.value.set(canvas.width,canvas.height)
 

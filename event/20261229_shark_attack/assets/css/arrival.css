@@ -1,0 +1,100 @@
+/* A rotating compass rose and a bevelled enamel nameplate. The icon is a
+   small crop of the same sea in the atlas. The HUD never receives input. */
+.landfall[hidden],.rush-lines[hidden]{display:none}
+.landfall,.rush-lines{position:absolute;pointer-events:none;user-select:none}
+.landfall{
+  --gold:linear-gradient(#fff 5%,#fff29f 29%,#ffd527 47%,#f78300 77%,#fff870 94%);
+  isolation:isolate;z-index:1;top:max(67px,9.2cqh);left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;box-sizing:border-box;width:19.8em;height:3.02em;
+  padding:.19em 1.98em .19em 5.1em;border-radius:3em;white-space:nowrap;
+  font:800 min(4.09cqw,1.87cqh,17px)/1.16 system-ui,sans-serif;color:white;
+  background:linear-gradient(178deg,#baf6ff,#49b8ff 9%,#fbffff 20%,#007ddd 34%,#082272 69%,#ddfeff 85%,#0877c5);
+  box-shadow:0 0 0 .065em #1b498f,0 .21em .18em #0023688f,0 .42em 1.08em #00154666;
+  text-shadow:0 .1em .11em #001449
+}
+.landfall:before,.landfall:after{content:"";position:absolute;pointer-events:none}
+.landfall:before{
+  z-index:-1;inset:.159em;border-radius:3em;
+  background:radial-gradient(70% 42% at 60% 0,#00affa77,transparent),
+    linear-gradient(159deg,transparent 67%,#255bd43b 70%,transparent 76%),
+    linear-gradient(#003791 0%,#00123f 42%,#051a54 63%,#003995 91%,#008bea);
+  box-shadow:inset 0 .09em .17em #a6f8ff,inset 0 -.12em .2em #24ddff
+}
+.landfall:after{
+  z-index:-1;left:24%;top:.08em;width:29%;height:.28em;border-radius:50%;
+  background:radial-gradient(closest-side,white 0 14%,#40ddffbb 52%,transparent);
+  filter:drop-shadow(0 0 .24em #3de8ff)
+}
+.landfall .compass{
+  position:absolute;left:-.04em;width:4.39em;height:4.39em;box-sizing:border-box;padding:.185em;
+  border-radius:50%;border:.08em solid #004397;box-shadow:0 0 .1em #fff,0 .14em .31em #001149;
+  background:linear-gradient(137deg,#aaecff 5%,#2a77e4 28%,#fff 41%,#3f72bc 65%,#c4f9ff)
+}
+.compass i{
+  display:block;width:100%;height:100%;border-radius:50%;background-color:#186acf;
+  background-size:230% auto;box-shadow:0 0 0 .09em #062b73,inset 0 0 .48em .05em #002377
+}
+.compass b{
+  position:absolute;top:-.35em;left:calc(50% - .21em);width:.42em;height:1.2em;
+  background:linear-gradient(90deg,#ffd138,#fff893 49%,#cd6802 50%,#faba20);
+  clip-path:polygon(50% 0,100% 49%,50% 100%,0 49%);transform-origin:50% 2.47em
+}
+.compass b:nth-of-type(2){transform:rotate(90deg)}
+.compass b:nth-of-type(3){transform:rotate(180deg)}
+.compass b:nth-of-type(4){transform:rotate(270deg)}
+.landfall strong{
+  font:italic 900 1.69em/.98 Georgia,serif;transform:skewX(-6deg);min-width:1.34em;
+  background:var(--gold);background-clip:text;color:transparent;text-shadow:none;
+  filter:drop-shadow(0 .061em .023em #713205) drop-shadow(0 .081em .035em #001036)
+}
+.landfall span{flex:none;display:block;height:1.48em;width:1px;background:#b8eaffb0;transform:skewX(-18deg);margin-right:.85em}
+.landfall em{width:100%;min-width:0;font-style:normal;font-size:1.72em;letter-spacing:.08em;text-align:center}
+.landfall em:not(:lang(zh)){font-size:1.23em;letter-spacing:0}
+.landfall svg{position:absolute;overflow:visible;fill:none;stroke:none;width:auto;height:auto}
+.landfall .curl{width:6.45em;bottom:-.67em;left:3.22em}
+.landfall .fin{width:1.8em;bottom:.16em;right:.28em}
+#race.show-port #zone{visibility:hidden}
+#stats{transition:top .24s ease-out}
+#lobby .landfall{top:max(63px,7.2cqh);font-size:min(3.42cqw,1.53cqh,16px)}
+#ocean .landfall{top:max(62px,8.3cqh);font-size:min(3.52cqw,1.56cqh,16px)}
+@container portrait (min-width:0px){
+  #race.show-port #stats{top:calc(max(67px,9.2cqh) + 4.9cqh)}
+  #race.show-port #statusRack{top:calc(max(67px,9.2cqh) + 7.6cqh)}
+}
+@container wide (min-width:0px){
+  #race .landfall,#lobby .landfall,#ocean .landfall{top:4.2cqh;font-size:min(2.1cqw,2.85cqh,17px)}
+  #race .landfall{top:max(35px,6cqh);font-size:min(1.87cqw,2.95cqh,17px)}
+  #ocean .landfall{top:max(58px,8.7cqh);left:67%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .landfall{animation:srArrive 2.62s both}
+  .landfall .compass{animation:srCompass .6s both}
+  .landfall:after{animation:srShine 1.18s .18s both}
+  @keyframes srArrive{
+    0%{transform:translate(-67%,.6em) scale(.72);opacity:0}
+    12%{transform:translate(-49%,0) scale(1.035);opacity:1}
+    19%,82%{transform:translate(-50%,0);opacity:1}
+    100%{transform:translate(-48%,-.72em) scale(.94);opacity:0}
+  }
+  @keyframes srCompass{0%{transform:rotate(-42deg) scale(.65)}68%{transform:rotate(5deg) scale(1.05)}100%{transform:none}}
+  @keyframes srShine{0%{opacity:0}42%{opacity:1}100%{transform:translateX(150%);opacity:.2}}
+}
+@media(prefers-reduced-motion:reduce){
+  #race #stats{transition:none}
+  html[data-art] #race[data-state=play].boosting:after{animation:none}
+}
+html[data-art] #race[data-state=play].boosting:after{background:radial-gradient(ellipse,transparent 52%,#35fbff91)}
+.rush-lines{inset:0;width:100%;height:100%;z-index:-1}
+/* WebGL-unavailable idle fallback: an independent fin and twin bow waves. */
+html[data-art] #game:is([data-phase=ready],[data-phase=countdown],[data-phase=pending],[data-phase=between]) #art{
+  background:radial-gradient(ellipse at 73% 43%,#baf3ff99,transparent 39%),
+    linear-gradient(#0686e3,#84e4ff 48%,#067bba 49%,#00abbe 61%,#005fac 84%,#023478) !important
+}
+html[data-art] #game:is([data-phase=ready],[data-phase=countdown],[data-phase=pending],[data-phase=between]) #art:after{
+  content:"";position:absolute;left:42%;top:45%;height:18%;width:16%;border-radius:95% 4% 15% 3%;
+  background:linear-gradient(107deg,#0ae8f2,#0876db 28%,#043877 83%);box-shadow:inset 2px 0 3px #d6ffff,0 3px 2px white
+}
+html[data-art] #game:is([data-phase=ready],[data-phase=countdown],[data-phase=pending],[data-phase=between]) #art:before{
+  content:"";position:absolute;top:60%;left:34%;height:5%;width:32%;border-radius:50%;
+  box-shadow:0 1px 1px #bfffff,0 4px 3px #004795,0 -2px 4px #bfffff
+}
