@@ -1,10 +1,10 @@
-import {createWorld} from './world.js?v=sr19'
+import {createWorld} from './world.js?v=sr20'
 import {Race} from './race.mjs?v=sr16'
 import {attacks,events,items,bad} from './challenge.mjs?v=sr16'
 import {focusAt,zones,sectorLength,lapLength} from './course.mjs?v=sr16'
-import {paradeShot} from './parade.js?v=sr19'
-import {direct} from '../bonus.js?v=sr19'
-import {smooth,dice} from './sea.js?v=sr19'
+import {paradeShot} from './parade.js?v=sr20'
+import {direct} from '../bonus.js?v=sr20'
+import {smooth,dice} from './sea.js?v=sr20'
 
 // Read-only, local race. Preview never imports the account, storage or sound.
 export const secondsPerSea=7.5

@@ -1,3 +1,7 @@
+## ENV-20　巨鯊狂襲｜三十區地景與水面
+
+[全程巡覽](event/20261229_shark_attack/lookbook.html?view=lap) · [設計圖對照](event/20261229_shark_attack/lookbook.html?view=3d#sun) · [雙模式](event/20261229_shark_attack/play.html?art=1&standalone=1) · [設計與收件](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。依 SR-19、ART-18 和既有 3D003。各區主地標、對岸、遠山、局部動態與 16 類材質。高畫質使用岸景的低解析度反射，負載上升時可降級。雙視角 6,002 次幾何取樣及鏡面狀態檢查見 qa/archipelago/coasts.mjs。預設入口仍保留原版。未宣稱手機幀率、美術定版或遊戲實錄。
+
 ## SR-19　巨鯊狂襲｜圖鑑對照與環島巡覽
 
 [圖鑑對照](event/20261229_shark_attack/lookbook.html?view=3d#sun) · [一圈](event/20261229_shark_attack/lookbook.html?view=lap) · [雙模式預覽](event/20261229_shark_attack/play.html?art=1&standalone=1) · [工單](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。沿用 ART-18 和 Kevin V2 模型。選單加入連續追逐、換景與表情，進區時顯示五語羅盤地名，衝刺配放射網點速度線，開獎金局前僅露背鰭。圖鑑的動態對照使用遊戲模型與程式，不連帳戶。預設正式入口保留既有 UI。30 區、道具與動作的進一步精修、WebGL 瀏覽器與實機錄影待收。

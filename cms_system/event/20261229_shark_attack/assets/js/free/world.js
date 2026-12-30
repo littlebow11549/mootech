@@ -1,10 +1,12 @@
 import {makeScreenFX} from './screen-fx.js?v=sr19'
-import {makeCircuit} from './circuit.js?v=sr16'
-import {loadBay} from './bay.js?v=sr16'
+import {mapFinishes} from './finishes.js?v=sr20'
+import {waterMirror} from './reflections.js?v=sr20'
+import {makeCircuit} from './circuit.js?v=sr20'
+import {loadBay} from './bay.js?v=sr20'
 import {createExpression,expressionAt} from './expression.js?v=sr16'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 import {GLTFLoader} from '../../../../20261222_porters_surprise/assets/js/vendor/GLTFLoader.js'
-import {makeWater,dice,smooth,clamp} from './sea.js?v=sr19'
+import {makeWater,dice,smooth,clamp} from './sea.js?v=sr20'
 
 import {actionPose,steerOffset} from './motion.js?v=sr16'
 import {makePickups} from './pickups.js?v=sr16'
@@ -77,9 +79,11 @@ export async function createWorld(canvas,buildEffects,progress){
     action.clampWhenFinished=true;action.paused=true;action.play()
     return action
   })
-  const {update:sea,uniforms}=makeWater(scene),foam=spray(scene)
+  const {update:sea,uniforms}=makeWater(scene,revised),foam=spray(scene)
+  if(revised)uniforms.surfaceMap={value:mapFinishes(uniforms.noiseTex.value)}
+  const mirror=revised?waterMirror(renderer,scene,uniforms):null
   const coast=buildBay(scene,uniforms)
-  const circuit=makeCircuit(scene,coast,uniforms)
+  const circuit=makeCircuit(scene,coast,uniforms,revised)
   const effects=buildEffects?.(scene)
   const pickups=effects?null:makePickups(scene),impact=effects?null:burst(scene)
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -224,6 +228,7 @@ export async function createWorld(canvas,buildEffects,progress){
     const splash=Math.max(hit,move?.spray||0)
     sea(water,camera,boat,fish,clamp(fish.position.y+1),splash,canvas,patrol)
     foam(water,Object.assign(boat.position,{yaw:boat.rotation.y}),fish.position,splash,boost,canvas.height,patrol,fish.rotation.y)
+    mirror?.(camera,time,quality)
     renderer.render(scene,camera)
     screenFX?.(g,dt,time,boost,review)
   }

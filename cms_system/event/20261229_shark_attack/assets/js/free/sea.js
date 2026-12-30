@@ -1,3 +1,4 @@
+import {mirrorGLSL} from './reflections.js?v=sr20'
 import {skyEffects,reflection} from './weather.js?v=sr16'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 export const {sin,cos,PI,sqrt,pow,abs,max,min}=Math, tau=PI*2
@@ -37,8 +38,9 @@ function noiseMap(){
  tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearMipmapLinearFilter;tex.needsUpdate=true
  return tex
 }
-export function makeWater(scene){
+export function makeWater(scene,revised=false){
  const uniforms={finTrack:{value:new T.Vector3()},optics:{value:new T.Vector4()},air:{value:new T.Vector4()},zenith:{value:new T.Vector3()},seconds:{value:0},climate:{value:new T.Vector4()},haze:{value:new T.Vector3()},flash:{value:0},resolution:{value:new T.Vector2()},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
+ if(revised)Object.assign(uniforms,{mirrorMix:{value:0},mirrorMap:{value:null},mirrorClip:{value:new T.Matrix4()}})
  const sky=mesh(scene,new T.SphereGeometry(1220,32,20),new T.ShaderMaterial({
   uniforms,side:T.BackSide,depthWrite:false,
   vertexShader:`varying vec3 V;
@@ -86,6 +88,7 @@ export function makeWater(scene){
    varying vec3 P;varying vec2 slope;
    uniform vec3 boat,fish,finTrack;uniform float t,hit;uniform sampler2D noiseTex;
    ${reflection}
+   ${revised?mirrorGLSL:''}
    void main(){
     vec3 E=cameraPosition-P;float dist=length(E);E/=dist;
 
@@ -142,6 +145,7 @@ export function makeWater(scene){
     c+=vec3(.28,.5,.65)*smoothstep(.65,.94,n.y)*smoothstep(.36,.65,v);
     c=mix(c,c*vec3(.77,1.08,1.04),smoothstep(.27,.6,v));
     vec3 seaColor=reflectSky(c,E,ripple.g,P.y,dist);
+    ${revised?'seaColor=coastReflection(seaColor,P,N,dist,detail.g);':''}
     gl_FragColor=vec4(mix(seaColor,c,foam*.84),1.);
    }`
  }))
