@@ -59,7 +59,10 @@ function draw(run=s.run, ending=false){
       tile.className='ice'+(visited?' visited':trap?' trap':'')
       tile.style.setProperty('--i',i)
       tile.ariaLabel=(trap?t('danger'):t('ice'))+' '+(row+1)+'-'+(i+1)+'  '+rate+'x'
-      tile.innerHTML=visited&&row===step-1&&!ending?'':icon(visited?'gem':trap?'hazard':'flake')
+      // Keep the button and the climber's landing point fixed while the ice grows.
+      const mark=visited&&row===step-1&&!ending?'':icon(visited?'gem':trap?'hazard':'flake','ice-mark')
+      const light=tile.disabled?'':icon('ice-rim','ice-rim')+icon('ice-glint','ice-glint')
+      tile.innerHTML='<span class="ice-face">'+mark+light+'</span>'
       tile.onclick=()=>move(row,i)
       ledge.append(tile)
     }

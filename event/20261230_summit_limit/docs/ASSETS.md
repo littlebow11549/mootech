@@ -72,8 +72,8 @@
 | 編號 | 程式來源 | 用途 |
 |---|---|---|
 | GEN001 | [assets/js/effects.js](../assets/js/effects.js) | 寶石光點與腳底定位 |
-| GEN002 | [index.html](../index.html) | 旗、寶石、金幣、冰鎬、雪花與警告圖案 |
-| GEN003 | [assets/css/game.css](../assets/css/game.css) | 冰面反光、旗幟與按壓回饋 |
+| GEN002 | [index.html](../index.html) | 旗、寶石、金幣、冰鎬、雪花、警告、冰稜光邊與星芒 |
+| GEN003 | [assets/css/game.css](../assets/css/game.css) | 冰面反光、滑入光暈和放大、旗幟與按壓回饋 |
 | GEN004 | [assets/js/ice-art.js](../assets/js/ice-art.js) | 碎冰原生時間軸，素材未就緒時直接繪製 |
 | GEN005 | [assets/js/shatter.js](../assets/js/shatter.js) | 逐幀播放，對齊雪豹翻落及碎裂音效 |
 | GEN006 | [assets/js/sound.js](../assets/js/sound.js) | 嚮導音量避讓、山風、冰面滑入聲與點按回饋 |

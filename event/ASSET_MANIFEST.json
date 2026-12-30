@@ -18979,13 +18979,13 @@
       "event": "20261230_summit_limit",
       "id": "GEN002",
       "path": "index.html",
-      "purpose": "旗、寶石、金幣、冰鎬、雪花與警告圖案"
+      "purpose": "旗、寶石、金幣、冰鎬、雪花、警告、冰稜光邊與星芒"
     },
     {
       "event": "20261230_summit_limit",
       "id": "GEN003",
       "path": "assets/css/game.css",
-      "purpose": "冰面反光、旗幟與按壓回饋"
+      "purpose": "冰面反光、滑入光暈和放大、旗幟與按壓回饋"
     },
     {
       "event": "20261230_summit_limit",

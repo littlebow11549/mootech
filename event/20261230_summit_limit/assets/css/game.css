@@ -28,8 +28,8 @@ button b,.group b,dialog h2{font-weight:500}
 #amount,#coins,.big{font-family:Arial,sans-serif;font-weight:700}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button:disabled{cursor:default}
-@media(hover:hover){button:enabled:hover{filter:brightness(1.12);transform:translateY(-2px)}}
-button:enabled:active{transform:translateY(3px) scale(.96)}
+@media(hover:hover){button:enabled:where(:not(.ice)):hover{filter:brightness(1.12);transform:translateY(-2px)}}
+button:enabled:where(:not(.ice)):active{transform:translateY(3px) scale(.96)}
 body{background:var(--night)}
 #stage[inert]{visibility:hidden}
 #ascent{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
@@ -57,8 +57,8 @@ body::before,#scenery::after{
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 #flurry{position:absolute;left:0;top:var(--top);width:100%;height:calc(7 * var(--row));z-index:1}
 .snow-control{font-weight:500;font-size:15px;color:#c4eeff;min-height:38px;padding:5px 14px;border:1px solid #74bfff;border-radius:12px}
-#stage.resting .summit,#stage.resting .ice::after{animation-play-state:paused}
-#stage.still-weather .ice::after{display:none}
+#stage.resting .summit,#stage.resting .ice-face::after{animation-play-state:paused}
+#stage.still-weather .ice-face::after{display:none}
 #stage.still-weather #scenery::after{transition:none}
 @media(prefers-reduced-motion:reduce){body::before{transition:none}}
 .summit{position:absolute;top:calc(var(--scene)*.092 + var(--inset) + 30px);left:50%;pointer-events:none;z-index:-2;will-change:transform;animation:breeze 3s ease-in-out infinite}
@@ -77,29 +77,48 @@ body[data-event-controls=alpine]{--ev-control-tint:hue-rotate(-128deg) saturate(
 #board{will-change:transform;position:absolute;left:42%;top:var(--top);width:var(--wide);height:calc(7 * var(--row));transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center}
 .ledge{position:relative;display:flex;height:var(--row);width:calc(100% - var(--n) * 2.6%);align-items:center;justify-content:space-between}
 .ice{touch-action:pan-y;position:relative;width:20%;height:100%;isolation:isolate;display:grid;place-items:center;color:#e6ffffbf}
-.ice::before,.ice::after{content:'';position:absolute;inset:3% 1%;background:var(--ice) center/100% 100% no-repeat;z-index:-1;filter:drop-shadow(0 3px 1px #052f695c);transition:filter .24s}
-.ice::after{display:none}
-.ice svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:43%;width:50%;filter:drop-shadow(0 2px 0 #1263aa8c)}
-.ledge:not(.current,.done) .ice::before{filter:brightness(.96) saturate(.83) drop-shadow(0 3px 1px #052f694d)}
+.ice-face{position:absolute;inset:0;isolation:isolate;pointer-events:none;transition:transform .15s ease-out}
+.ice-face::before,.ice-face::after{content:'';position:absolute;inset:3% 1%;background:var(--ice) center/100% 100% no-repeat;z-index:-1;filter:drop-shadow(0 3px 1px #052f695c);transition:filter .24s}
+.ice-face::after{display:none}
+.ice .ice-mark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:43%;width:50%;filter:drop-shadow(0 2px 0 #1263aa8c)}
+.ledge:not(.current,.done) .ice-face::before{filter:brightness(.96) saturate(.83) drop-shadow(0 3px 1px #052f694d)}
 .current .ice{color:#fff}
-.current .ice:not(.trap)::before{filter:brightness(1.10) saturate(1.15) drop-shadow(0 0 6px #89ffff) drop-shadow(0 3px 1px #0067aa)}
-.current .ice svg{height:48%;filter:drop-shadow(0 2px 0 #027ac8)}
-.live .current .ice:not(:disabled)::after{display:block;background:linear-gradient(120deg,transparent 28%,#ffffffa8 48%,transparent 70%);inset:19% 19% 23%;border-radius:18%;animation:gleam 3.4s calc(var(--i)*.15s) infinite}
+.current .ice:not(.trap) .ice-face::before{filter:brightness(1.10) saturate(1.15) drop-shadow(0 0 6px #89ffff) drop-shadow(0 3px 1px #0067aa)}
+.current .ice .ice-mark{height:48%;filter:drop-shadow(0 2px 0 #027ac8)}
+.live .current .ice:enabled .ice-face::after{display:block;background:linear-gradient(120deg,transparent 28%,#ffffffa8 48%,transparent 70%);inset:19% 19% 23%;border-radius:18%;animation:gleam 3.4s calc(var(--i)*.15s) infinite}
 @keyframes gleam{0%{opacity:0;transform:translateX(-45%)}18%{opacity:1}39%,100%{opacity:0;transform:translateX(45%)}}
-.ice:enabled:is(:hover,.gliding){transform:translateY(-5%) scale(1.06);z-index:2}
-.ice.gliding:enabled::before{filter:brightness(1.22) drop-shadow(0 0 7px #fff)}
-.ice:enabled:active,.ice.pressed{transform:translateY(4%) scale(.91)}
-.ice.pressed::before{filter:brightness(1.5)}
+/* The rim follows the ice, not its rectangular hit area. Only the sound's
+   current target gets a glint, even while touch capture stays on the first tile. */
+.ice-rim,.ice-glint{position:absolute;opacity:0;color:var(--gold);transition:opacity .14s ease-out}
+.ice-rim{inset:3% 1%;width:98%;height:94%;filter:drop-shadow(0 0 2px #ffb71c) drop-shadow(0 0 5px #fff69d)}
+.ice-glint{top:-9%;right:-3%;width:35%;height:auto;aspect-ratio:1;filter:drop-shadow(0 0 3px var(--gold))}
+.ice.gliding:enabled{z-index:2}
+.ice.gliding:enabled .ice-rim{opacity:1;transition-duration:.065s}
+.ice.gliding:enabled .ice-face::after{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .ice.gliding:enabled .ice-face{transform:translateY(-4%) scale(1.085);transition:transform .135s cubic-bezier(.18,.86,.28,1.28)}
+  .ice.gliding:enabled .ice-glint{animation:ice-glint .36s ease-out both}
+  @keyframes ice-glint{
+    0%{opacity:.45;transform:scale(.4) rotate(-24deg)}
+    32%{opacity:1;transform:scale(1.18) rotate(0deg)}
+    100%{opacity:0;transform:scale(.48) rotate(24deg)}
+  }
+}
+@media(hover:hover) and (pointer:fine){
+  .ice:enabled:active .ice-face{transform:translateY(4%) scale(.91)}
+}
+.ice.pressed .ice-face{transform:translateY(4%) scale(.91)}
+.ice.pressed .ice-face::before{filter:brightness(1.5)}
 .tag{position:absolute;left:101%;background:linear-gradient(#245899ef,#0b326de6);border:2px solid #acf1ff;border-radius:10px;padding:.33em .28em;box-shadow:0 3px 0 #123770b0,inset 0 1px 0 #fff5;color:white;font:italic 1000 clamp(11px,calc(var(--width)*.0335),17px)/1.08 Arial,sans-serif;min-width:4.25em;text-shadow:0 2px 0 var(--ink);white-space:nowrap;text-align:center}
 .tag small{font-size:.79em;margin-left:.07em}
 .current .tag,.ledge:last-child .tag{background:linear-gradient(#fff993,#ffd239 48%,#ffac0b);border-color:#fffab1;color:#633108;text-shadow:0 1px 0 #fff9bc;box-shadow:0 3px #be5509,0 0 0 2px #d87508}
 .current .tag:before{content:'';position:absolute;right:103%;top:50%;transform:translateY(-50%);border:4px solid transparent;border-right-color:#ffde36}
 .ledge:last-child .tag svg{position:absolute;left:95%;top:-45%;font-size:1.3em;transform:rotate(12deg)}
 .done .ice:not(.visited,.trap){opacity:.56;filter:saturate(.35)}
-.visited::before{filter:hue-rotate(-45deg) brightness(1.12)}
-.ice.visited svg,.ice.trap svg{height:62%;width:72%}
-.trap::before{filter:hue-rotate(142deg) saturate(.65) brightness(.85)}
-.broken::before{display:none}
+.visited .ice-face::before{filter:hue-rotate(-45deg) brightness(1.12)}
+.ice.visited .ice-mark,.ice.trap .ice-mark{height:62%;width:72%}
+.trap .ice-face::before{filter:hue-rotate(142deg) saturate(.65) brightness(.85)}
+.broken .ice-face{display:none}
 #hero{position:absolute;left:13%;top:calc(100% - var(--bottom) - .01*var(--height));width:min(18%,calc(var(--footroom)*.58));aspect-ratio:505/750;transform:translate(-50%,-100%);transform-origin:50% 100%;pointer-events:none;z-index:3}
 #hero:before{content:"";position:absolute;left:8%;right:-10%;height:9%;bottom:0;border-radius:100%;background:radial-gradient(#1d3c7ebd,transparent 72%)}
 #sprite{position:absolute;inset:0;background:var(--cub) center/contain no-repeat}
