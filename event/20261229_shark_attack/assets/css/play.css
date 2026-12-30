@@ -240,3 +240,9 @@ html,body{overflow:hidden}
   #toolbar #toLobby{font-size:.82em;padding-inline:.57em}
   #recent button{font-size:.76em}
 }
+
+/* Only the lower water column receives the moving reef layer. Keep the
+   receipt, labels and input hit areas in front. Wide mode has no reef. */
+#reefLife{position:absolute;inset:auto 0 0;width:100%;height:max(34%,144px);pointer-events:none}
+@container wide (min-width:0px){#reefLife{display:none}}
+@media(prefers-reduced-motion:reduce){#reefLife{display:none}}

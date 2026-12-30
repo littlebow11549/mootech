@@ -4,6 +4,7 @@
   const panel=$('#panel'), game=$('#game')
   let landscape=false
   const lobby=$('#lobby'),canvas=$('#bonusWater'),audio=window.SharkAudio
+  const reef=window.makeReefLife?.($('#reefLife'))
   let theatre,loading=false,heard='',fallback=false
   const {s,account,action,tick,reset,stop,save,interrupt,resume,emit}=Voyage.create(render)
   const {t,number:fmt}=SharkText
@@ -237,7 +238,9 @@
     if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)hide()
   }}
   function paint(dt=0,force=true){
-    if(!theatre||game.hidden)return
+    if(game.hidden)return
+    reef?.(dt,landscape,force)
+    if(!theatre)return
     try{theatre.frame(s.phase,s.rate,landscape,dt,force)}catch{useFallback()}
   }
   bindGameView(wide=>{
