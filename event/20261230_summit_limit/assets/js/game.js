@@ -1,6 +1,8 @@
+import {shatter,loadShatter} from './shatter.js'
 import {Climb} from './climb.js'
 import {levels,params,lang,t} from './words.js'
-import {tone,burst,reduced,position,leap} from './effects.js'
+import {effect,speak} from './sound.js'
+import {burst,reduced,position,leap} from './effects.js'
 
 const cfg=window.EVENT_CONFIG, $=id=>document.getElementById(id)
 const icon=(id,cls='')=>'<svg class="'+cls+'" aria-hidden="true"><use href="#'+id+'"/></svg>'
@@ -16,13 +18,14 @@ function save(){try {localStorage.setItem(key,JSON.stringify(s))} catch {}}
 document.documentElement.lang=lang==='zh'?'zh-Hant':lang
 document.documentElement.dataset.skin=params.get('skin')||'sapphire'
 document.body.dataset.lang=lang
+document.title=t('title')
 for(const [id,src] of Object.entries(cfg.images)) {
   document.documentElement.style.setProperty('--'+(id==='climber'?'cub':id),'url("'+new URL(src,document.baseURI).href+'")')
 }
 if(location.protocol==='file:') $('btnShare').hidden=true
 const sheet=new Image()
 sheet.src=cfg.images.jump
-$('brand').innerHTML=lang==='zh'?'<img src="'+cfg.images.logo+'" alt="'+t('title')+'">':'<span>'+t('title').toUpperCase().replace(' ','<br>')+'</span>'
+$('brand').innerHTML='<img src="'+cfg.logos[lang]+'" alt="'+t('title')+'">'
 for(const el of document.querySelectorAll('[data-text]')) el.textContent=t(el.dataset.text)
 for(const el of document.querySelectorAll('[data-label]')) el.title=el.ariaLabel=t(el.dataset.label)
 document.addEventListener('keydown',event=>{
@@ -79,7 +82,6 @@ function hud(run=s.run){
   $('rate').textContent=(game.rates[step-1]||1).toFixed(2)+'x'
   $('chance').textContent=(4-s.level)*100/(scouted?4:5)+'%'
   $('gauge').innerHTML=icon('gem')+'<b>'+step+' / 7</b><div>'+Array.from({length:7},(_,i)=>'<i class="'+(i<step?'full':'')+'"></i>').join('')+'</div>'
-  $('progress').innerHTML=icon('gem')+step+' / 7'
   $('hint').textContent=t(!active?'ready':auto?'running':scouted?'avoid':'choose')
   action.classList.toggle('collect',active&&step>0)
   action.innerHTML=!active ? icon('pick')+t('start') : auto ? t('running') :
@@ -120,17 +122,12 @@ $('btnShare').onclick=()=>{
   }
   if($('native')) $('native').onclick=()=>navigator.share({url:url.href}).catch(()=>{})
 }
-$('btnSound').onclick=()=>{
-  $('btnSound').ariaPressed=$('btnSound').ariaPressed==='true'?'false':'true'
-  tone()
-}
 $('mode').onclick=()=>{
   panel('difficulty',levels.map((k,i)=>'<button class="option '+(s.level===i?'active':'')+'"><span>'+t(k)+'<small>'+t('danger')+' '+(i+1)+' / 5</small></span><b>'+cfg.rates[i].at(-1)+'x</b></button>').join(''))
-  $('content').querySelectorAll('button').forEach((el,i)=>el.onclick=()=>{s.level=i;tone();dialog.close()})
+  $('content').querySelectorAll('button').forEach((el,i)=>el.onclick=()=>{s.level=i;dialog.close()})
 }
 for(const [id,n] of [['minus',-1],['plus',1]]) $(id).onclick=()=>{
   s.stake=cfg.stakes[cfg.stakes.indexOf(s.stake)+n]||s.stake
-  tone()
   render()
 }
 function start(goal=0){
@@ -141,7 +138,8 @@ function start(goal=0){
     return
   }
   auto=goal
-  tone(310,820,.23)
+  loadShatter()
+  speak('start')
   render()
   schedule()
 }
@@ -167,7 +165,7 @@ secondary.onclick=()=>{
   if(auto){auto=0;clearTimeout(timer);if(!busy) render();return}
   if(busy) return
   if(s.run){
-    if(game.scout()){tone(1200,155,.19);render();burst(tileAt(s.run.scout.row,s.run.scout.column),true)}
+    if(game.scout()){effect('pick');speak('scout');render();burst(tileAt(s.run.scout.row,s.run.scout.column),true)}
     return
   }
   panel('auto','<p>'+t('rules3')+'</p><label>'+t('target')+'<select id="goal">'+game.rates.map((r,i)=>'<option value="'+(i+1)+'" '+(i===2?'selected':'')+'>'+(i+1)+' · '+r.toFixed(2)+'x</option>').join('')+'</select></label>'+button('start'))
@@ -183,20 +181,22 @@ async function move(row,i){
   old.classList.add('pressed')
   for(const b of document.querySelectorAll('.ice,#help,#history,#btnShare,#action')) b.disabled=true
   secondary.disabled=!auto
-  tone(215,570,.28)
-  if(sheet.naturalWidth) await leap(old)
-  else {position(old); await delay(150)}
+  effect('jump')
   const failed=result.kind==='fall'
-  draw(run,failed)
-  const tile=tileAt(row,i)
-  position(tile)
-  burst(tile,failed)
+  if(sheet.naturalWidth) await leap(old,failed)
+  else {position(old); await delay(150)}
   if(failed){
-    tile.classList.add('broken')
-    tone(170,35,.5)
-    if(!reduced.matches) await $('hero').animate([{opacity:1},{translate:'0 100px',opacity:0}],{duration:410,easing:'ease-in',fill:'forwards'}).finished
+    old.classList.remove('pressed')
+    await shatter(old)
   } else {
-    tone(760+row*100,1480+row*95,.3)
+    draw(run)
+    const tile=tileAt(row,i)
+    position(tile)
+    burst(tile)
+    effect('land')
+    effect('gem',1+row*.054)
+    if(row===2)speak('steady')
+    if(row===5)speak('near')
     await delay(reduced.matches?50:140)
   }
   if(result.kind!=='safe') return finish(result)
@@ -219,13 +219,17 @@ async function finish(result){
     await leap(flag)
     burst(flag)
   }
-  await delay(reduced.matches?40:420)
-  if(result.paid) tone(460,1840,.48)
+  await delay(reduced.matches?40:result.kind==='fall'?95:420)
+  if(result.paid){
+    effect('cash')
+    speak(result.kind)
+  }
   panel(result.kind,'<div class="scene '+result.kind+'"></div>'+'<b class="big">'+icon('coin')+' '+fmt(result.paid)+'</b><p>'+icon('gem')+' '+result.steps+' / 7　·　'+fmt(result.stake)+' × '+(result.paid/result.stake).toFixed(2)+'</p>'+button('retry'))
-  for(const anim of $('hero').getAnimations()) anim.cancel()
+  $('hero').style.opacity=''
   busy=false
   $('confirm').onclick=()=>{dialog.close();start()}
 }
 document.addEventListener('visibilitychange',schedule)
 window.addEventListener('resize',()=>{if(!busy) place()})
 render()
+if(s.run) loadShatter()

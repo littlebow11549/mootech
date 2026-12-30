@@ -1,23 +1,4 @@
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-let context
-export function tone(from=600,to=420,duration=.09) {
-  if(document.hidden || document.querySelector('#btnSound').ariaPressed==='false') return
-  try {
-    context ??= new AudioContext()
-    if(context.state==='suspended') context.resume().catch(()=>{})
-    const osc = context.createOscillator(), env = context.createGain(), now = context.currentTime
-    osc.type = from < 220 ? 'triangle' : 'sine'
-    osc.frequency.setValueAtTime(from,now)
-    osc.frequency.exponentialRampToValueAtTime(to,now+duration)
-    env.gain.setValueAtTime(.001,now)
-    env.gain.linearRampToValueAtTime(.14,now+.009)
-    env.gain.exponentialRampToValueAtTime(.001,now+duration)
-    osc.connect(env).connect(context.destination)
-    osc.start()
-    osc.stop(now+duration)
-  } catch {}
-}
-
 const canvas = document.querySelector('#snow'), ctx = canvas.getContext('2d')
 let w,h,frame,last
 const flakes = Array.from({length:85},()=>[Math.random(),Math.random(),Math.random()])
@@ -48,26 +29,31 @@ refresh()
 
 export function burst(tile, broken=false){
   if(reduced.matches) return
-  const r=tile.getBoundingClientRect()
+  const r=relativeRect(tile)
   for(let i=0;i<16;i++){
     const a=i*2*Math.PI/16, el=document.createElement('i'), dist=32+Math.random()*48
-    el.style.cssText='position:absolute;pointer-events:none;z-index:4;top:'+(r.y+scrollY+r.height/2)+'px;left:'+(r.x+r.width/2)+'px;background:'+(i%2?'white':broken?'#86eaff':'#ffe039')+';width:7px;height:12px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)'
+    el.style.cssText='position:absolute;pointer-events:none;z-index:4;top:'+(r.y+r.height/2)+'px;left:'+(r.x+r.width/2)+'px;background:'+(i%2?'white':broken?'#86eaff':'#ffe039')+';width:7px;height:12px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)'
     document.querySelector('#stage').append(el)
     el.animate([{transform:'scale(1.4)'},{transform:'translate('+Math.cos(a)*dist+'px,'+(Math.sin(a)*dist+20)+'px) rotate(160deg) scale(.2)',opacity:0}],{duration:470,easing:'ease-out'}).onfinish=()=>el.remove()
   }
 }
 
 const hero=document.querySelector('#hero'),sprite=document.querySelector('#sprite')
-export function position(tile) {
+const stage=document.querySelector('#stage')
+export function relativeRect(tile){
+  const target=tile.getBoundingClientRect(), frame=stage.getBoundingClientRect()
+  return {x:target.x-frame.x,y:target.y-frame.y,width:target.width,height:target.height}
+}
+export function position(tile,edge=false) {
   hero.classList.toggle('landed',!!tile)
   if(!tile){hero.style.cssText='';return}
-  const box=tile.getBoundingClientRect()
+  const box=relativeRect(tile)
   hero.style.left=box.x+box.width/2+'px'
-  hero.style.top=box.y+scrollY+box.height*.85+'px'
+  hero.style.top=box.y+box.height*(edge ? .19 : .85)+'px'
 }
-export async function leap(tile) {
+export async function leap(tile,edge=false) {
   const start=hero.getBoundingClientRect()
-  position(tile)
+  position(tile,edge)
   if(reduced.matches) return
   const end=hero.getBoundingClientRect()
   const dx=start.x+start.width/2-end.x-end.width/2,dy=start.bottom-end.bottom

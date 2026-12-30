@@ -39,6 +39,8 @@ with sync_playwright() as p:
     page.goto(url+'?lang=zh')
     check_stage()
     tap=page.tap
+    page.evaluate('document.fonts.ready')
+    assert page.evaluate("""document.fonts.check('500 23px "Summit Round"', '開始攀登')""")
     shot('ready')
     tap('#plus')
     tap('#minus')
@@ -93,7 +95,7 @@ with sync_playwright() as p:
     print('touch PASS',flush=True)
     page=browser.new_page(reduced_motion='reduce')
     watch(page)
-    for lang in ['zh','en','ko','th']:
+    for lang in ['zh','en','ko','th','ja']:
         for w,h,skin in [(360,640,'sapphire'),(430,932,'amber'),(1440,900,'amethyst')]:
             page.set_viewport_size(dict(width=w,height=h))
             page.goto(url+'?lang='+lang+'&skin='+skin)
@@ -121,7 +123,7 @@ with sync_playwright() as p:
     page.click('#action')
     page.wait_for_selector('dialog[open] .big')
     page.wait_for_timeout(320)
-    print('keyboard / 4 languages / 3 themes / storage denied PASS')
+    print('keyboard / 5 languages / 3 themes / storage denied PASS')
     print('errors',errors)
     assert not errors
     browser.close()

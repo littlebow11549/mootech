@@ -1,0 +1,112 @@
+import {iceFilm as film,drawIceFrame} from './ice-art.js'
+import {effect,speak} from './sound.js'
+import {reduced,relativeRect,position} from './effects.js'
+
+const atlas=new Image(), block=new Image(), tumble=new Image()
+let decoded=false
+export function loadShatter(){
+  if(reduced.matches||atlas.src) return
+  const {images,shatter}=window.EVENT_CONFIG
+  block.src=images.ice
+  tumble.src=images.tumble
+  atlas.decoding='async'
+  atlas.src=shatter
+  atlas.decode().then(()=>{
+    decoded=atlas.naturalWidth===film.width*film.cols &&
+      atlas.naturalHeight===film.height*film.count/film.cols
+  }).catch(()=>{}) // The original vector timeline is playable while offline or loading.
+}
+
+// Advance at most one cel per refresh. A delayed tab never jumps over the impact.
+function playFrames(paint){
+  return new Promise((resolve,reject)=>{
+    let frame=0,last=0,id,accumulated=0
+    const interval=1000/film.fps
+    function clean(){
+      cancelAnimationFrame(id)
+      document.removeEventListener('visibilitychange',resume)
+    }
+    function tick(time){
+      if(document.hidden) return
+      accumulated+=last?Math.min(time-last,2*interval):0
+      last=time
+      if(frame===0||accumulated>=interval){
+        if(frame===film.count||reduced.matches){clean();resolve();return}
+        if(frame>0) accumulated=Math.min(interval,accumulated-interval)
+        try {paint(frame++)}catch(e){clean();reject(e);return}
+      }
+      id=requestAnimationFrame(tick)
+    }
+    function resume(){
+      cancelAnimationFrame(id)
+      last=0
+      if(!document.hidden) id=requestAnimationFrame(tick)
+    }
+    document.addEventListener('visibilitychange',resume)
+    resume()
+  })
+}
+
+export async function shatter(tile){
+  tile.classList.add('broken')
+  if(reduced.matches){effect('break');speak('fall');return}
+  const scene=document.querySelector('#stage'),hero=document.querySelector('#hero')
+  const sprite=document.querySelector('#sprite'), board=document.querySelector('#board')
+  const canvas=document.createElement('canvas')
+  const {width,height,cols,impact}=film
+  canvas.width=width
+  canvas.height=height
+  canvas.id='fracture'
+  canvas.setAttribute('aria-hidden','true')
+  const pen=canvas.getContext('2d')
+  const sheetReady=decoded, posesReady=tumble.naturalWidth>0
+  canvas.dataset.source=sheetReady?'atlas':'vector'
+  scene.append(canvas)
+  scene.classList.add('impact')
+  hero.classList.add('falling')
+  if(posesReady) hero.classList.add('moving')
+  let lift
+  function align(){
+    board.style.translate=''
+    position(tile,true)
+    const box=relativeRect(tile)
+    const sx=box.width*.98/120,sy=box.height*.94/80
+    const x=box.x+box.width/2,y=box.y+box.height/2
+    scene.style.setProperty('--hit-x',x+'px')
+    scene.style.setProperty('--hit-y',y+'px')
+    canvas.style.cssText='width:'+width*sx+'px;height:'+height*sy+'px;left:'+(x-film.x*sx)+'px;top:'+(y-film.y*sy)+'px'
+    lift=box.height
+  }
+  try {
+    align()
+    window.addEventListener('resize',align)
+    await playFrames(f=>{
+      if(f===0) effect('crack')
+      if(f===impact) effect('break')
+      if(f===impact+6) speak('fall')
+      if(sheetReady){
+        pen.clearRect(0,0,width,height)
+        pen.drawImage(atlas,(f%cols)*width,Math.floor(f/cols)*height,width,height,0,0,width,height)
+      }else drawIceFrame(pen,block,f)
+      canvas.dataset.frame=f
+      if(posesReady){
+        const i=f<4?0:f<8?1:f<12?2:f<16?3:f<20?4:5
+        sprite.style.backgroundPosition=(i%3)*50+'% '+Math.floor(i/3)*100+'%'
+      }
+      const t=Math.max(0,f-impact)
+      // Rising recoil followed by a gravity-driven fall, in ledge heights.
+      hero.style.translate='0 '+((.023*t*t-.19*t)*lift)+'px'
+      hero.style.opacity=Math.max(0,Math.min(1,(19-t)/6))
+      if(f>=impact&&t<=5) board.style.translate=[3,-3,2,-1,1,0][t]+'px 0'
+    })
+  }finally{
+    window.removeEventListener('resize',align)
+    board.style.translate=''
+    scene.classList.remove('impact')
+    hero.classList.remove('falling','moving')
+    hero.style.opacity=0
+    hero.style.translate=''
+    sprite.style.backgroundPosition=''
+    canvas.remove()
+  }
+}
