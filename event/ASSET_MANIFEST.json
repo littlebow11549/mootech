@@ -14692,6 +14692,19 @@
     },
     {
       "event": "20261229_shark_attack",
+      "id": "3D004",
+      "category": "3d",
+      "path": "assets/3d/models/shark_attack_3D004_shark-visibility.bin",
+      "purpose": "胖鯊主選單環境遮蔽，依 V2 原始頂點順序從 SRC014 以 160 個方向計算",
+      "bytes": 16787,
+      "sha256": "bfb88174fccd20b3435aaf09b536cd667c18b40f429d790aed6afda66b2bd630",
+      "transparency": "每頂點一個正規化無號位元組",
+      "slots": [
+        "sharkLight"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
       "id": "SFX001",
       "category": "sounds",
       "path": "assets/sounds/shark_attack_SFX001_wake.mp3",
@@ -16106,6 +16119,36 @@
       "id": "GEN004",
       "path": "assets/css/lobby.css",
       "purpose": "主選單珊瑚旁的上浮氣泡及暫停樣式，由 lobby.js 控制播放"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN005",
+      "path": "assets/js/free/landmarks.js",
+      "purpose": "30 區航線的建築、船艦、山脈與自然地標，與 islands.js 共用網格製作方式"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN006",
+      "path": "assets/js/free/pickups.js",
+      "purpose": "八種追逐道具、六種航行事件、護盾與拾取碎光"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN007",
+      "path": "assets/js/free/blast.js",
+      "purpose": "快艇中彈的水面衝擊波、火焰、煙團、水霧和餘燼"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN008",
+      "path": "assets/js/free/climates.js",
+      "purpose": "30 組天色、海水反光和天候混合參數，與 weather.js 共用"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN009",
+      "path": "assets/js/menu/live.js",
+      "purpose": "主選單以 3D001、3D003 和 3D004 即時呈現胖鯊、海浪、瀑布、移雲與輪換港灣"
     }
   ]
 }

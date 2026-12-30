@@ -1,5 +1,6 @@
 window.EVENT_CONFIG = {
   "bay": "assets/images/shark_attack_IMG011_race-bay.webp",
+  "sharkLight": "assets/3d/models/shark_attack_3D004_shark-visibility.bin",
   "models": {"coast": "assets/3d/models/shark_attack_3D003_sunshine-bay.glb", "shark": "assets/3d/models/shark_attack_3D001_shark_runtime.glb", "boat": "assets/3d/models/shark_attack_3D002_boat_runtime.glb"},
   "logos": {
     "zh": "assets/images/shark_attack_IMG001_crest.webp",

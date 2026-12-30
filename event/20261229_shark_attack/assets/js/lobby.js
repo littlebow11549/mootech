@@ -40,9 +40,8 @@ function setupLobby(account){
   })
 }
 
-// The greeting is a silent 3D render. One decoder only, independent of the
-// in-game mixer and audio. The first frame stays underneath for slow starts,
-// reduced motion, blocked autoplay and devices without H.264 support.
+// The authored render is the first paint and fallback for limited devices.
+// Switch to the live 3D layers only after the first successful frame.
 function bindGreeting(lobby,panel){
   const video=lobby.querySelector('.greeting video')
   const air=lobby.querySelector('.reef-air')
@@ -68,10 +67,25 @@ function bindGreeting(lobby,panel){
   function isActive(){
     return !lobby.hidden&&!panel.open&&!document.hidden&&!reduce.matches
   }
+  let live,requested=false
+  const backdrop=lobby.querySelector('.wave-cover')
+  function fallback(){
+    live=null
+    backdrop.classList.remove('live')
+    backdrop.querySelector('.live-harbor')?.remove()
+    sync()
+  }
   function sync(){
     const active=isActive()
+    live?.setRunning(active)
+    if(active&&!requested&&window.WebGL2RenderingContext&&!navigator.connection?.saveData){
+      requested=true
+      import('./menu/live.js?v=sr16')
+        .then(m=>m.liveMenu(backdrop,()=>video.currentTime||0,fallback))
+        .then(r=>{live=r;sync()}).catch(fallback)
+    }
     air.classList.toggle('moving',active)
-    if(!active){
+    if(!active||live){
       video.pause()
       return
     }
@@ -97,7 +111,7 @@ function bindGreeting(lobby,panel){
   })
   reduce.addEventListener('change',sync)
   document.addEventListener('visibilitychange',sync)
-  addEventListener('pagehide',()=>video.pause())
+  addEventListener('pagehide',()=>{live?.setRunning(false);video.pause()})
   addEventListener('pageshow',sync)
   sync()
 }

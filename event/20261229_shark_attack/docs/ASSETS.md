@@ -56,6 +56,7 @@
 | 3D001 | [shark_attack_3D001_shark_runtime.glb](../assets/3d/models/shark_attack_3D001_shark_runtime.glb) | 胖鯊 · 8.50m · 18 骨 · 三動作 · V2 games ea3072d | 依原交付規格 | 2K PBR · glb | `models.shark` |
 | 3D002 | [shark_attack_3D002_boat_runtime.glb](../assets/3d/models/shark_attack_3D002_boat_runtime.glb) | 雙白條快艇 · 5.00m · 獨立引擎蓋 · V2 games ea3072d | 依原交付規格 | 2K PBR · glb | `models.boat` |
 | 3D003 | [shark_attack_3D003_sunshine-bay.glb](../assets/3d/models/shark_attack_3D003_sunshine-bay.glb) | 陽光島立體環港、燈塔、棕櫚、碼頭、石拱及雙瀑布 · 11 組網格 · 344,882 三角面 | 依原交付規格 | 不透明，頂點色與烘焙光照，無 UV 或圖片 · glb | `models.coast` |
+| 3D004 | [shark_attack_3D004_shark-visibility.bin](../assets/3d/models/shark_attack_3D004_shark-visibility.bin) | 胖鯊主選單環境遮蔽，依 V2 原始頂點順序從 SRC014 以 160 個方向計算 | 依原交付規格 | 每頂點一個正規化無號位元組 · bin | `sharkLight` |
 
 ### 影片 — `assets/videos/`
 
@@ -73,6 +74,11 @@
 | GEN002 | [assets/js/free/circuit.js](../assets/js/free/circuit.js) | 五個海域的環狀航道、地標、天空與氣候過渡 |
 | GEN003 | [assets/js/bonus-effects.js](../assets/js/bonus-effects.js) | 獎金事件的救援艇、警示燈、船側水花與爆炸粒子 |
 | GEN004 | [assets/css/lobby.css](../assets/css/lobby.css) | 主選單珊瑚旁的上浮氣泡及暫停樣式，由 lobby.js 控制播放 |
+| GEN005 | [assets/js/free/landmarks.js](../assets/js/free/landmarks.js) | 30 區航線的建築、船艦、山脈與自然地標，與 islands.js 共用網格製作方式 |
+| GEN006 | [assets/js/free/pickups.js](../assets/js/free/pickups.js) | 八種追逐道具、六種航行事件、護盾與拾取碎光 |
+| GEN007 | [assets/js/free/blast.js](../assets/js/free/blast.js) | 快艇中彈的水面衝擊波、火焰、煙團、水霧和餘燼 |
+| GEN008 | [assets/js/free/climates.js](../assets/js/free/climates.js) | 30 組天色、海水反光和天候混合參數，與 weather.js 共用 |
+| GEN009 | [assets/js/menu/live.js](../assets/js/menu/live.js) | 主選單以 3D001、3D003 和 3D004 即時呈現胖鯊、海浪、瀑布、移雲與輪換港灣 |
 
 ## 製作原稿
 
