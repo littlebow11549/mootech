@@ -1,6 +1,9 @@
+import {waves} from './scenery/ocean.js?v=sr28'
+import {cloudDensity} from './scenery/cumulus.js?v=sr28'
 import {wavePattern} from './surface-patterns.js?v=sr23'
-import {mirrorGLSL} from './reflections.js?v=sr20'
-import {skyEffects,reflection} from './weather.js?v=sr16'
+import {mirrorGLSL} from './reflections.js?v=sr28'
+import {atmosphere,atmosphereGLSL} from './atmosphere.js?v=sr28'
+import {reflection} from './weather.js?v=sr28'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 export const {sin,cos,PI,sqrt,pow,abs,max,min}=Math, tau=PI*2
 export const clamp=x=>min(1,max(0,x)), mix=(a,b,t)=>a+(b-a)*t
@@ -18,8 +21,15 @@ function noiseMap(){
  tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearMipmapLinearFilter;tex.needsUpdate=true
  return tex
 }
-export function makeWater(scene,revised=false){
+export function makeWater(scene,revised=false,clouds=null){
  const uniforms={finTrack:{value:new T.Vector3()},optics:{value:new T.Vector4()},air:{value:new T.Vector4()},zenith:{value:new T.Vector3()},seconds:{value:0},climate:{value:new T.Vector4()},haze:{value:new T.Vector3()},flash:{value:0},resolution:{value:new T.Vector2()},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
+ const {data,nx,ny,nz}=clouds||cloudDensity()
+ const volume=new T.Data3DTexture(data,nx,ny,nz)
+ volume.format=T.RGFormat
+ volume.minFilter=T.LinearFilter;volume.magFilter=T.LinearFilter
+ volume.unpackAlignment=1;volume.needsUpdate=true
+ uniforms.cloudVolume={value:volume}
+ for(const name of atmosphere)uniforms[name]={value:new T.Vector4()}
  if(revised)Object.assign(uniforms,{vortex:{value:new T.Vector3()},mirrorMix:{value:0},mirrorMap:{value:null},mirrorClip:{value:new T.Matrix4()}})
  const sky=mesh(scene,new T.SphereGeometry(1220,32,20),new T.ShaderMaterial({
   uniforms,side:T.BackSide,depthWrite:false,
@@ -27,40 +37,28 @@ export function makeWater(scene,revised=false){
     void main(){V=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`
     varying vec3 V;uniform vec3 tint;uniform sampler2D noiseTex;
-    ${skyEffects}
+    ${atmosphereGLSL}
     void main(){
       vec3 v=normalize(V);
-      vec3 col=mix(vec3(.86,.985,1.),vec3(.075,.63,1.),smoothstep(-.10,.10,v.y));
-      col=mix(col,vec3(.018,.31,.78),smoothstep(.05,.34,v.y));
-      vec3 sun=normalize(vec3(.39,.21,-1.));
-      vec2 u=v.xy/vec2(1.,.65)+vec2(seconds*.009,0.);
-      float a=texture2D(noiseTex,u*.77).r+.36*texture2D(noiseTex,u*2.1).r+.11*texture2D(noiseTex,u*5.5).g;
-      float cloud=smoothstep(.69,.79,a+.01)*(1.-smoothstep(.065,.218,v.y));
-      col=mix(col,mix(vec3(.59,.83,1.),vec3(1.,.99,.93),smoothstep(.68,.825,a)),cloud);
-      col+=vec3(1.,.91,.61)*pow(max(dot(v,sun),0.),260.)*.7;
-      col+=vec3(1.,.94,.65)*pow(max(dot(v,sun),0.),10.)*.38;
-      col+=vec3(.25,.31,.36)*smoothstep(.5,.76,texture2D(noiseTex,v.xy*vec2(.8,5.)+vec2(seconds*.007,0.)).r)*.38;
-      float heading=atan(v.x-.77,v.y-.54);
-      float shafts=texture2D(noiseTex,vec2(heading*.62,.12)).g;
-      col+=vec3(.99,.81,.44)*smoothstep(.3,.82,shafts)*smoothstep(.33,.9,v.x+v.y*.63)*.38;
-      gl_FragColor=vec4(weatherSky(col,v),1.);
+      gl_FragColor=vec4(weatherSky(v.xy/max(.35,-v.z)),1.);
     }`
  }))
- const grid=new T.PlaneGeometry(2,2,108,96),attr=grid.attributes.position
+ const grid=new T.PlaneGeometry(2,2,176,152),attr=grid.attributes.position
  for(let i=0;i<attr.count;i++){
   const x=attr.getX(i),z=attr.getY(i)
-  attr.setXYZ(i,17*x+890*x**7,0,18*z+815*z**7-3)
+  attr.setXYZ(i,14*x+7*x**3+880*x**9,0,18*z+5*z**3+815*z**9-3)
  }
  const sea=mesh(scene,grid,new T.ShaderMaterial({
   side:T.DoubleSide,uniforms,
   vertexShader:`
    uniform float t;uniform vec4 climate;varying vec3 P;varying vec2 slope;
    void main(){
-    P=position;float x=P.x,z=P.z+10.*t;
+    P=position;float x=P.x,z=P.z+7.7*t;
     float a=x*.87+z*1.25663706,b=-x*1.8+z*.81681409,c=x*2.8+z*2.07345115;
-    P.y=(.084*sin(a)+.072*sin(b)+.034*sin(c))*(1.-smoothstep(18.,74.,-P.z));
+    P.y=(.068*sin(a)+.06*sin(b)+.027*sin(c))*(1.-smoothstep(16.,82.,-P.z));
     P.y+=climate.z*.46*sin(.55*x+.7*z)*smoothstep(6.,25.,-P.z)*(1.-smoothstep(69.,142.,-P.z));
-    slope=vec2(.073*cos(a)-.13*cos(b)+.095*cos(c),.106*cos(a)+.059*cos(b)+.07*cos(c));
+    P.y+=.033*cos(.291*x+.53*z-1.1*t)+.014*sin(3.6*z+1.6*x);
+    slope=vec2(.061*cos(a)-.108*cos(b)+.072*cos(c),.085*cos(a)+.044*cos(b)+.056*cos(c));
     gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
    }`,
   fragmentShader:`
@@ -68,6 +66,7 @@ export function makeWater(scene,revised=false){
    varying vec3 P;varying vec2 slope;
    uniform vec3 boat,fish,finTrack;uniform float t,hit;uniform sampler2D noiseTex;
    ${reflection}
+   ${waves}
    ${revised?mirrorGLSL+'uniform vec3 vortex;':''}
    void main(){
     ${revised?`
@@ -75,24 +74,15 @@ export function makeWater(scene,revised=false){
     `:''}
     vec3 E=cameraPosition-P;float dist=length(E);E/=dist;
 
-    vec2 uv=vec2(P.x,P.z+10.*t);
+    vec2 uv=vec2(P.x,P.z+7.7*t);
     vec2 n=texture2D(noiseTex,uv*vec2(.057,.10)).rg;
     vec2 m=texture2D(noiseTex,uv*vec2(.135,.32)+n*.049+vec2(.1*t,0.)).rg;
-    vec3 N=normalize(vec3(-slope.x+(n.y-.5)*.6+(m.y-.5)*.44,1.,-slope.y+(m.x-.5)*.8+(n.x-.5)*.4));
-    vec3 R=reflect(-E,N);
-    float fres=pow(1.-clamp(dot(E,N),0.,1.),3.);
-    vec3 c=mix(vec3(.0,.19,.51),vec3(.0,.77,.826),clamp(.45+P.y*1.5+1.12*(m.x-.48)+.65*N.z,0.,1.));
-    c=mix(c,vec3(.15,.6,.904),fres*.8);
-    c+=vec3(.54,.94,1.)*smoothstep(.29,.71,R.y)*.225;
-    float spec=max(0.,dot(R,normalize(vec3(.47,.47,-.84))));
-    c+=vec3(1.,.98,.91)*(pow(spec,265.)*1.65+pow(spec,28.)*.14);
-    c+=vec3(.7,.99,1.)*smoothstep(.75,.89,m.y+P.y*.76)*.48;
-    float near=clamp(10./max(7.,16.-P.z),0.,1.);
-    c=mix(c*vec3(.74,.99,.92),mix(vec3(.01,.67,.8),vec3(.0,.83,.79),m.y),.18+.14*near);
+    vec2 ripple=texture2D(noiseTex,P.xz*vec2(.048,.36)+.23*n+t*.071).rg;
+    vec2 gradient=slope*.81+normalWaves(uv,t,dist)*(.94+.19*climate.z);
+    vec3 N=normalize(vec3(-gradient.x,1.,-gradient.y));
+    vec3 c=offshore(uv,t,E,N,dist,P.y,m,ripple);
     vec2 q=P.xz-boat.xz,h=P.xz-fish.xz;
     vec2 detail=texture2D(noiseTex,uv*vec2(.49,1.4)+m*.35).rg;
-    c+=.145*(detail.x-.52)+.22*(detail.y-.52);
-    c+=vec3(.8,.95,1.)*smoothstep(.69,.87,detail.y+.29*(N.z-.1));
     c*=1.-.81*exp(-dot(q*q,vec2(.57,.15)))-mix(.58,.17,finTrack.x)*exp(-dot(h*h,vec2(.157,.095)));
     vec2 streak=q-vec2(.11*sin(q.y*14.),3.12);
     c+=vec3(.84,.33,.04)*exp(-dot(streak*streak,vec2(1.2,.84)))*smoothstep(.25,.73,detail.y);
@@ -115,19 +105,9 @@ export function makeWater(scene,revised=false){
       float hull=.44*exp(-abs(length(back*vec2(1.,.46))-1.12)*8.);
       foam=mix(foam,hull+line,finTrack.x);
     }
-    foam=smoothstep(.12,.98,foam+(m.y-.5)*2.1+(n.y-.5)*1.1+(detail.y-.5)*2.7-.23);
+    foam=smoothstep(.097,1.,foam+(.35+.65*min(1.,foam*1.8))*((m.y-.5)*1.68+(n.y-.5)*.95+(detail.y-.5)*3.7)-.172);
     c=mix(c,mix(vec3(.34,.89,.99),vec3(1.),.5+m.x*.52),foam);
-    c=mix(c,vec3(.01,.59,.76)+vec3(.13,.39,.36)*m.x,smoothstep(25.,96.,dist)*.51);
-    c+=vec3(.35,.82,.99)*smoothstep(.58,.74,texture2D(noiseTex,vec2(P.x*.086,P.z*.38+t*.11)).g)*.65;
-    vec2 ripple=texture2D(noiseTex,P.xz*vec2(.048,.36)+.23*n+t*.071).rg;
-    vec2 chop=texture2D(noiseTex,P.xz*vec2(.011,.025)+vec2(.02*t,0.)).rg;
-    c+=vec3(.35,.7,.63)*(chop.g-.5)*smoothstep(16.,65.,dist);
-    c+=vec3(.52,1.,.93)*(ripple.g-.52)*.55;
-    c+=vec3(.81,.98,.95)*smoothstep(.67,.79,ripple.g+.082*N.z);
-    float v=gl_FragCoord.y/resolution.y;
-    c+=vec3(.28,.5,.65)*smoothstep(.65,.94,n.y)*smoothstep(.36,.65,v);
-    c=mix(c,c*vec3(.77,1.08,1.04),smoothstep(.27,.6,v));
-    vec3 seaColor=reflectSky(c,E,ripple.g,P.y,dist);
+    vec3 seaColor=reflectSky(c,E,ripple.g+.092*(detail.x-.5),P.y,dist);
     ${revised?'seaColor=coastReflection(seaColor,P,N,dist,detail.g);':''}
     gl_FragColor=vec4(mix(seaColor,c,foam*.84),1.);
    }`

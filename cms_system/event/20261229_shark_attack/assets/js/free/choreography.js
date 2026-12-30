@@ -1,4 +1,4 @@
-import {sin,cos,smooth,clamp,PI} from './sea.js?v=sr23'
+import {sin,cos,smooth,clamp,PI} from './sea.js?v=sr28'
 import {restSeconds} from './challenge.mjs?v=sr16'
 
 // Relative timing is driven only by the race clock. Approach and recovery are

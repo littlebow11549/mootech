@@ -1,4 +1,4 @@
-import {zones} from './course.mjs?v=sr16'
+import {zones} from './course.mjs?v=sr28'
 
 const {t,number}=SharkText
 const $=selector=>document.querySelector(selector)

@@ -1,6 +1,6 @@
-import {createWorld} from './world.js?v=sr23'
-import {smooth} from './sea.js?v=sr23'
-import {route,lapLength,sectorLength,focusAt} from './course.mjs?v=sr16'
+import {createWorld} from './world.js?v=sr28'
+import {smooth} from './sea.js?v=sr28'
+import {route,lapLength,sectorLength,focusAt} from './course.mjs?v=sr28'
 
 const {sin,cos,PI}=Math
 const key='shark.parade.start'
@@ -46,13 +46,13 @@ export async function liveMenu(container,startTime,onLost){
   canvas.dataset.role='menu';canvas.dataset.art='1'
   layer.className='live-harbor'
   layer.append(canvas);container.append(layer)
-  const world=await createWorld(canvas,()=>()=>{})
   const course={
     distance:focusAt(firstStop(),canvas.clientWidth>canvas.clientHeight),
     get sector(){return this.distance/sectorLength},
     get zone(){return Math.floor(this.sector)},
     get wide(){return canvas.clientWidth>canvas.clientHeight}
   }
+  const world=await createWorld(canvas,()=>()=>{},null,course.distance)
   let playing=false,dead=false,id=0,last=0,t=Math.min(1,startTime()||0),quality=1,frames=0,sum=0
   function frame(now){
     if(!playing||dead)return

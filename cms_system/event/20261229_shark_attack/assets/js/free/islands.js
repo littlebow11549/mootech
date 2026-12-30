@@ -1,8 +1,9 @@
 // Solid scenery in metres. Local +Z faces the chase lens. Each reusable
 // island kit is one indexed geometry, including its motion anchors.
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {dice,tau} from './sea.js?v=sr23'
-import {district} from './districts.js?v=sr20'
+import {dice,tau} from './sea.js?v=sr28'
+import {district} from './districts.js?v=sr28'
+import {visibility} from './relief.js?v=sr28'
 import {destination} from './landmarks.js?v=sr16'
 const {sin,cos,PI,pow}=Math
 const V=(x,y,z)=>new T.Vector3(x,y,z)
@@ -153,25 +154,25 @@ export function island(kind,seed,area=-1){
     for(let j=0;j<9;j++)dome(7*cos(j*.39),5.8,7+4*sin(j*.39),.78,.78,.78,white,[5,0,0,0],10)
   }
   function volcano(){
-    const R=33,H=34,crater=6.4
-    const radius=(a,v)=>crater+(R-crater)*pow(1-v,1.34)*(1+.078*sin(5*a+2*v)+.036*cos(15*a))
+    const R=35,H=32,crater=7.7
+    const radius=(a,v)=>crater+(R-crater)*pow(1-v,1.42)*(1+.087*sin(5*a+2*v)+.036*cos(15*a)+.061*cos(23*a-3*v)+.042*sin(41*a-v*6))
     surface(100,21,(u,v)=>{
       const a=u*tau,r=radius(a,v)
-      return [[r*cos(a),H*v-.3+.72*sin(8*a)*v,r*sin(a)],0x4b2936,solid,.66+.38*v]
+      return [[r*cos(a),H*v-.3+.71*sin(8*a)*v+.47*cos(31*a+v*9),r*sin(a)],0x65394b,[34,0,0,0],.77+.19*v+.15*sin(33*a+v*3)]
     })
     dome(0,H,0,crater,.84,crater,0xffb73c,flow,20)
     for(let j=0;j<13;j++){
       const phase=tau*j/13
       for(let l=0;l<2;l++)surface(4,39,(u,v)=>{
         const a=phase+.065*sin(12*v+j)+.011*cos(41*v)+(.53-u)*(.052+.093*v)*(l?.5:1)
-        const r=radius(a,v)+.18+l*.21
-        return [[r*cos(a),H*v+.16+.74*sin(phase*8)*v,r*sin(a)],l?0xffb522:0xff3510,flow]
+        const r=radius(a,v)+.43+l*.41
+        return [[r*cos(a),H*v+.29+.74*sin(phase*8)*v,r*sin(a)],l?0xffb522:0xff3510,flow]
       })
       rock(28*sin(phase),-.5,28*cos(phase),8,range(5,10),dark,.2,range(-3,3))
     }
     for(let i=0;i<64;i++){
       const a=range(0,tau),s=range(.11,.56)
-      dome(0,34,0,s,s*1.4,s,0xff8128,[6,a,rng(),range(5,18)],5)
+      dome(0,32,0,s,s*1.4,s,0xff8128,[6,a,rng(),range(5,18)],5)
     }
     for(let j=0;j<42;j++){
       const a=j*2.4
@@ -181,7 +182,7 @@ export function island(kind,seed,area=-1){
     }
     for(let i=0;i<34;i++){
       const r=range(1.5,4.2)
-      dome(i*.68+range(-3,3),37+i*.51,range(-5,4),r*1.4,r,r,0x784452,[7,i,0,0])
+      dome(-i*.56+range(-3,3),33.3+i*.37,range(-5,4),r*1.4,r,r,0x784452,[7,i,0,0])
     }
   }
   function bridge(){
@@ -283,10 +284,10 @@ export function island(kind,seed,area=-1){
     }
   }
   if(kind==='bridge')bridge()
-  if(kind==='fan')pearl()
+  if(kind==='fan'&&area<0)pearl()
   if(kind==='peak')volcano()
   if(kind==='wind')turbine()
-  if(kind==='orbit')observatory()
+  if(kind==='orbit'&&area<0)observatory()
   if(kind==='atoll'){
     for(let k of [-1,1]){
       shoal(k*21,0,10,4,reef)
@@ -359,13 +360,23 @@ export function island(kind,seed,area=-1){
     rod([0,11,0],[2,11,0],.53,coral,.016,hull)
   }
   // Districts with a bespoke primary replace the older generic massing.
-  if(!pos.length&&![10,11,12,13,15,17,18,19,21,23,25,27,28,29].includes(area))destination(kind,{surface,rod,dome,ring,rock,shoal,palm,crystals,rng,range,pick,solid,lit,flow,foam})
-  if(area>=0&&area<30)district(area,kind.startsWith('bank-'),{surface,rod,dome,ring,rock,shoal,palm,crystals,rng,range,pick,solid,lit,flow,foam})
+  const reach=kind.startsWith('reach-')
+  if(!pos.length&&!reach&&![1,4,5,6,7,8,10,11,12,13,15,17,18,19,21,23,25,27,28,29].includes(area))destination(kind,{surface,rod,dome,ring,rock,shoal,palm,crystals,rng,range,pick,solid,lit,flow,foam})
+  if(area>=0&&area<30)district(area,kind.startsWith('bank-'),{surface,rod,dome,ring,rock,shoal,palm,crystals,rng,range,pick,solid,lit,flow,foam},reach?Number(kind.slice(6)):-1)
+  if(reach){
+    const radius=22500/(Math.PI*2)
+    for(let i=0;i<pos.length;i+=3){
+      const r=radius+pos[i],theta=pos[i+2]/radius
+      pos[i]=r*Math.cos(theta)-radius
+      pos[i+2]=r*Math.sin(theta)
+    }
+  }
   if(!pos.length)throw Error('Missing island geometry: '+kind)
   const geo=new T.BufferGeometry()
   geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
   geo.setAttribute('pigment',new T.Float32BufferAttribute(pigment,3))
   geo.setAttribute('motion',new T.Float32BufferAttribute(motion,4))
+  geo.setAttribute('occlusion',new T.Uint8BufferAttribute(area<0?new Uint8Array(pos.length/3*2):visibility(pos,indices,motion,reach),2,true))
   geo.setIndex(indices);geo.computeVertexNormals();geo.computeBoundingSphere()
   if(kind==='peak')geo.boundingSphere.radius+=18
   geo.boundingSphere.radius+=kind==='trestle'?42:3

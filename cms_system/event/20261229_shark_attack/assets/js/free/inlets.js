@@ -1,3 +1,4 @@
+import {glacier,sounding} from './arctic.js?v=sr28'
 // ENV 06–10. Glacial shelves, a whale observatory, fjord village, stair falls and shrine.
 export function inlets(i,bank,b){
   const {box,pipe,line,chain,bead,arch,roof,house,spindle,windowFrame,pier,parasol,bunting,flag,gallery,
@@ -41,7 +42,13 @@ export function inlets(i,bank,b){
     if(bank){
       shelf(-4,3.05,-6,16.42)
       pier(-.57,2.19,4.3,23,6.5)
-      shack(-6,3.42,-2,0xe3381c,10.24)
+      shack(-3.97,3.42,-1.11,0xe3381c,10.24)
+      gallery(-3.9,2.19,6.93,14.65,11,1.29,0xe68d3a,wood)
+      b.birds(5.19,25.6,-16,1.28,3)
+      times(5,j=>{
+        const X=-11.3+j*4
+        for(const d of sides)line([X,0,7.48],[X+d*2,.92+1.25,7.48],.23,0xa9663b,wood)
+      })
       const x=1.3
       for(const s of sides)line([x+1.28*s,3,1],[x+.41*s,21,1],.17,navy,iron)
       times(10,j=>{
@@ -60,21 +67,8 @@ export function inlets(i,bank,b){
         line([X,4.16,Z+.21],[X+.05,4.12,Z+.74],.17,gold,metal,.026)
       }
     }else{
-      // A second vault of clear blue ice. Crevasses and icicles follow its curve.
-      surface(67,13,(u,v)=>{
-        const a=PI*u,r=19+6.68*cos(v*tau)+.5*cos(25*a)+.49*cos(57*a+3*v)
-        return [[1.25+r*cos(a),12+sin(a)*r*.71+.91*sin(a*4),8.54*sin(tau*v)],0x34aedf,ice,.73+v*.27]
-      })
-      times(32,j=>{
-        const a=(j+.5)*PI/32
-        const x=1.25+19*cos(a),y=13+sin(a)*17.44
-        shag(x,y,.7,2.05+sin(a),.9+.42*sin(a*23),4.73,frost,snow,8)
-        line([1.3+14*cos(a),y-6.4,4.7],[1.84+14*cos(a),y-6.56-range(1.2,4.8),4.55],.24,0xc2ffff,ice,.014,5)
-      })
-      for(const s of sides){
-        crag(s*29,-1,-7,12,26,10,cold,ice,.79,-4*s,19)
-        shelf(s*24,2,4,8.36)
-      }
+      glacier(b,shelf)
+
     }
   }
   if(i===6){
@@ -92,23 +86,22 @@ export function inlets(i,bank,b){
       line([4.34,20.13,1],[4.93,20.42,1.31],1.33,gold,metal,1.32,14)
       line([4.9,20.42,1.31],[5.1,20.48,1.4],1.13,teal,glass,1.15,14)
       times(8,j=>bead(-5+2*j,4.28,8.7,.231,lamp))
-    }else{
-      // Irregular pale ventral margin, barnacle rosettes and hanging strands of water.
-      for(let s of sides){
-        surface(28,7,(u,v)=>{
-          const q=sin(PI*u),d=.14+.52*v
-          return [[s*(17*u+.64*sin(d*PI)),6+3.8*u+6.8*u*u+q*(d*9-3.4)+.16*sin(38*u),
-            2*q+2.9*sin(d*PI)*q+.18],0xb9ddf7,glass,.61+.41*v]
-        })
-        times(32,j=>{
-          const u=(j+.5)/32,x=s*17*u,y=6+3.8*u+6.8*u*u-3.41*sin(PI*u)
-          const len=range(.56,y*.66),z=2*sin(PI*u)
-          line([x,y+.17,z],[x-.16*s,y-len,z+.28],range(.032,.097),0xd6ffff,[12,0,0,0],.017)
-          bead(x,y-len-.11,z+.33,.133,0xd6ffff,foam)
-          if(j%3===1)bead(x,y+.26,z+.05,range(.125,.38),0xb9a679,stone)
-        })
+      gallery(2,3.52,8.48,20,12,1.12,0xb9876c,wood)
+      b.garland(3,5.59,4.6,9,.74,[milk,0x4c9bca],11)
+      for(let j=0;j<3;j++){
+        const X=j*2.52-9.1,Y=2.67,Z=8.87-j*.51
+        dome(X,Y,Z,1.58,.68,.68,0x737377,stone,9)
+        bead(X+.99,Y+.72,Z,.57,0xb1ac9e,stone)
+        for(const side of sides)bead(X+1.04+side*.24,Y+.86,Z+.46,.083,navy,glass,5)
       }
-      wash(0,0,10,7.63,0,1.7)
+      const x=-9.1
+      pipe(x,4.71,5.11,5.8,.72,0xeabe76,wood,.42,8)
+      for(const s of sides)b.carve(t=>[x+s*2.73*t,9.17+2.86*t**2+.76*sin(PI*t),5.11,.13+1.15*sin(PI*t)**.7,.54],8,0xce7b39,wood,6)
+      ring(x,6.8,5.76,.61,.103,navy,0,wood)
+      ring(x,6.8,5.76,.35,.055,teal,0,wood)
+    }else{
+      sounding(b)
+
     }
   }
   if(i===7){

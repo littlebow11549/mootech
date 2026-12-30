@@ -1,5 +1,5 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {mix,smooth,tau} from './sea.js?v=sr23'
+import {mix,smooth,tau} from './sea.js?v=sr28'
 
 // A continuous mountain belt beyond the individual coastal sets. Three rows of
 // folded ridges move at different apparent speeds in the plane of the shore.
@@ -7,14 +7,14 @@ import {mix,smooth,tau} from './sea.js?v=sr23'
 // Height fields overlap during the final bend. Nothing is mapped from a picture.
 const {sin,cos,abs,pow,floor,exp,min,max}=Math
 const land={
-  ridge:[33,2.1,0x327d76,.61], lagoon:[21,2.4,0x249876,.54],
+  ridge:[52,2.1,0x359478,.61], lagoon:[42,2.97,0x249876,.54],
   caldera:[71,1.4,0x764046,.91], lunar:[64,2.3,0x563982,.88],
-  glacier:[79,3.1,0x5db7d7,.58], alps:[95,1.9,0x3e688b,.74],
-  karst:[62,3.7,0x186e53,.5], limestone:[37,2.51,0x767f70,.67],
+  glacier:[96,1.88,0x5db7d7,.58], alps:[113,1.47,0x3e688b,.74],
+  karst:[71,2.93,0x186e53,.5], limestone:[37,2.51,0x767f70,.67],
   desert:[57,2.1,0xbf6240,.61],jungle:[76,3.94,0x126853,.64],
-  skyline:[44,2.44,0x3c5d83,.68]
+  skyline:[68,2.44,0x3c5d83,.68]
 }
-const nx=176,nz=10,layers=3
+const nx=298,nz=16,layers=3
 function rangeAt(area){
   const {horizon:kind,index}=area,[height,count,color,profile]=land[kind]
   const r=(color>>16)/255,g=(color>>8&255)/255,b=(color&255)/255
@@ -24,19 +24,55 @@ function rangeAt(area){
     const phase=2.36*l+index*.57
     for(let i=0;i<=nx;i++){
       const t=(i/nx-.5)*2,a=t*count*8.03+phase
-      const crest=.42+.16*sin(a*.49)+.23*cos(a*1.73)+.123*sin(3.51*a)+.056*cos(7.1*a)
+      let crest=.42+.16*sin(a*.49)+.23*cos(a*1.73)+.123*sin(3.51*a)+.056*cos(7.1*a)
+      crest+=.028*sin(a*13.3+.6*cos(a))+.014*cos(a*29.6-phase)+.008*sin(a*56.8+phase)
+      if(glacier)crest+=.029*sin(a*6.73)+.016*cos(a*14.13)+.01*cos(a*29.7)
+      if(strata)crest=.08+.175*floor(crest*5.4)+.007*sin(23*a)
       // Near hills peel away at the centre to reveal much farther silhouettes.
       const gap=smooth(.017,.25+.019*l,abs(t-.03*sin(phase)))
       const gully=l===2?.92-.31*(1-gap):l?.33+.55*gap:.12+.64*gap
       let h=height*(.81+.36*l)*pow(max(.032,crest),profile)*gully
-      if(index===10&&l===2)h+=48*exp(-92*t*t)
+      // A single isolated summit rises beyond the cherry terraces. The
+      // foothills open out to a much wider inlet under the kitsune gate.
+      if(index===10&&l===2){
+        const r=abs(t+.013)
+        h=23*crest+100*exp(-9.7*r**1.27)+6*cos(81*t)*min(1,r*21)
+      }
+      if(index===9||index===18)h*=.23+.77*smooth(.047,.35,abs(t))
+      if(index===7||index===8||index===27)h*=.89+.13*gap
+      if(index===0){
+        // A volcanic ridge beyond the channel, with low terraced islets below it.
+        const x=t*(344+139*l)
+        const q=x/(323+l*119)
+        const ridgeline=exp(-16*abs(q+.013))*34+13*exp(-4*abs(q+.013))
+        const A=40*exp(-(((q-.364)*12)**2))+21*exp(-(((q+.27)*11)**2))
+        h=l===2?12+ridgeline+.108*A+crest*8:l===1?7+crest*18+.21*ridgeline+.26*A:1.51+(.36+crest)*.58*A+11*exp(-155*(q+.14)*(q+.14))
+        h+=1.96*sin(a*3.47)+.78*sin(22*a)
+      }
+      if(index===1){
+        const peak=exp(-15*abs(t-.076))
+        h=l===2?26+crest*16+26*peak:l===1?10+21*crest+8*peak:1.31+crest*16*gap
+      }
+      if(index===16)h*=.45
+      if(kind==='skyline')h*=.51
+      if(index===6)h*=.68
       for(let j=0;j<=nz;j++){
         const v=j/nz
         const rise=pow(sin(Math.PI*v),1.16+.47*cos(phase+t*52))
-        const fold=.88+.118*sin(a*3.7+v*6)+.133*cos(a*2.2-12*v)+.052*sin(a*8+v*44)
-        const y=rise*h*fold
+        const fold=.94+.061*sin(a*3.7+v*6)+.076*cos(a*2.2-12*v)+.019*sin(a*8+v*44)
+        const rough=1+.032*cos(a*9.62+v*5)+.023*sin(15*a-12*v+sin(a*23))
+        const fuji=index===10&&l===2
+        const y=rise*h*(fuji?.991+.021*sin(a*7.8+v*2.6):fold*rough)
         let e=strata?.61+.055*floor(y*.143)+.1*sin(2.84*y):.65+.38*rise
-        const snow=(glacier||index===10&&l===2)?smooth(.58,.7,y/max(23,h)+.12*sin(5*a)-.19*(l===0)):0
+        const snow=(glacier||index===10&&l===2)?smooth(.54,.69,y/max(46,fuji?100:h)+.096*sin(5*a)-.18*(l===0)):0
+        e*=.93+.079*sin(a*7.88+v*2.1)+.041*sin(a*16+22*v)
+        if(index===0||index===1){
+          const c=l===2?[.16,.44,.84]:l===1?[.14,.53,.78]:[.28,.59,.34]
+          const lit=e*(.93+.15*cos(a*3.2+5*v)+.049*sin(9*a+v*4))
+          mass[pt++]=y-.64
+          for(let i=0;i<3;i++)mass[pt++]=c[i]*lit
+          continue
+        }
         mass[pt++]=y-1.58
         mass[pt++]=mix(r*e,.89,snow)
         mass[pt++]=mix(g*e,.97,snow)
@@ -53,7 +89,7 @@ export function distantShore(scene,uniforms){
   for(let l=0,n=0;l<layers;l++){
     for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++,n++){
       const x=i/nx*2-1
-      pos.setXYZ(n,x*(336+139*l)+4.63*sin(j*1.6+l+i),0,-274-l*123-9.6*j+11*sin(i*.34+l*.68+j*1.44))
+      pos.setXYZ(n,x*(344+139*l)+1.43*sin(j*1.28+l+i*.92),0,-276-l*119-6.1*j+5*sin(i*.34+l*.68+j*.74))
       if(i*j)indices.push(n-nz-2,n-nz-1,n,n-nz-2,n,n-1)
     }
   }
@@ -63,19 +99,43 @@ export function distantShore(scene,uniforms){
     vertexShader:`
       attribute vec3 pigment;
       uniform vec3 haze,tint;
-      uniform vec4 optics;
+      uniform vec4 optics,cloudTop;
       uniform float flash;
-      varying vec3 col;
+      varying vec3 col,point,rock;
+      varying float mist;
       void main(){
         vec3 n=normalize(normal);
-        float sun=.56+.61*max(0.,dot(n,normalize(vec3(.61,.88,.23))));
+        point=position;rock=n;
+        n*=n.y<0.?-1.:1.;rock=n;
+        float sun=.73+.66*max(0.,dot(n,normalize(vec3(.61,.74,.28))));
         float d=-position.z;
-        float fog=clamp(.27+.41*smoothstep(282.,615.,d)+.23*optics.w
+        float fog=clamp(.23+.28*smoothstep(282.,615.,d)+.11*optics.w
           +.17*(1.-smoothstep(0.,36.,position.y)),0.,.93);
-        col=mix(pigment*tint*sun+flash*.23,haze,fog);
+        mist=fog;
+        col=pigment*tint*sun+flash*.23;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
       }`,
-    fragmentShader:`varying vec3 col;void main(){gl_FragColor=vec4(col,1.);}`
+    fragmentShader:`
+      varying vec3 col,point,rock;
+      varying float mist;
+      uniform vec3 haze,tint;
+      uniform vec4 cloudTop;
+      uniform sampler2D noiseTex;
+      uniform float seconds;
+      void main(){
+        vec2 p=point.xy+.39*point.zy;
+        vec2 n=texture2D(noiseTex,p*vec2(.017,.041)+vec2(seconds*.0012,0.)).rg;
+        float f=texture2D(noiseTex,p*vec2(.032,.009)+n*.091).g;
+        float drift=texture2D(noiseTex,p*vec2(.003,.012)+vec2(.0015*seconds,0.)).r;
+        float belt=(1.-smoothstep(31.,113.,point.y))*smoothstep(.41,.76,.61*drift+.39*n.y);
+        vec3 ridge=col*(.72+.53*f+.54*(n.y-.5));
+        ridge+=vec3(.21,.25,.33)*max(0.,rock.y-.57)*max(0.,n.r-.36);
+        vec3 result=mix(ridge,haze,mist);
+        result=mix(result,haze*.79+tint*.21,belt*.96*cloudTop.w);
+        float mistLight=(1.-smoothstep(.0,71.,point.y))*.23;
+        result=mix(result,haze*.55+tint*.45,mistLight*(.81+.27*n.r));
+        gl_FragColor=vec4(result,1.);
+      }`
   })
   geo.boundingSphere=new T.Sphere(new T.Vector3(0,50,-430),778)
   const mountains=new T.Mesh(geo,material)

@@ -80,7 +80,7 @@ function bindGreeting(lobby,panel){
     live?.setRunning(active)
     if(active&&!requested&&!unavailable&&!save){
       requested=true
-      const entry=SharkText.art?'./free/parade.js?v=sr23':'./menu/live.js?v=sr23'
+      const entry=SharkText.art?'./free/parade.js?v=sr28':'./menu/live.js?v=sr28'
       import(entry)
         .then(m=>m.liveMenu(backdrop,()=>video.currentTime||0,fallback))
         .then(r=>{live=r;sync()}).catch(fallback)

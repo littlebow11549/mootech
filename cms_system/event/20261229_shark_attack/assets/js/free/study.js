@@ -1,10 +1,10 @@
-import {createWorld} from './world.js?v=sr23'
-import {Race} from './race.mjs?v=sr16'
+import {createWorld} from './world.js?v=sr28'
+import {Race} from './race.mjs?v=sr28'
 import {attacks,events,items,bad} from './challenge.mjs?v=sr16'
-import {focusAt,zones,sectorLength,lapLength} from './course.mjs?v=sr16'
-import {paradeShot} from './parade.js?v=sr23'
-import {direct} from '../bonus.js?v=sr23'
-import {smooth,dice} from './sea.js?v=sr23'
+import {focusAt,zones,sectorLength,lapLength} from './course.mjs?v=sr28'
+import {paradeShot} from './parade.js?v=sr28'
+import {direct} from '../bonus.js?v=sr28'
+import {smooth,dice} from './sea.js?v=sr28'
 
 // Read-only, local race. Preview never imports the account, storage or sound.
 export const secondsPerSea=7.5
@@ -83,6 +83,7 @@ export function take(key,wide){
 
 export async function openStudy(canvas,onError,onEnd){
   const world=await createWorld(canvas,null)
+  let ticket=0
   let request=0,previous=0,frozen=false,action,ended=false,selected='',quality=1,windowTime=0,frames=0
   const wide=()=>canvas.clientWidth>canvas.clientHeight
   function step(now){
@@ -116,10 +117,17 @@ export async function openStudy(canvas,onError,onEnd){
   function start(key){
     stop()
     selected=key
-    action=take(key,wide())
-    world.size(quality)
-    pause(false)
+    const serial=++ticket,index=zones.indexOf(key)
+    const begin=()=>{
+      if(serial!==ticket)return
+      action=take(key,wide())
+      world.size(quality)
+      pause(false)
+    }
+    const pending=world.prepare?.(index<0?0:focusAt(index))
+    if(pending)pending.then(begin,onError)
+    else begin()
   }
-  function stop(){pause(true);action=null;ended=false}
+  function stop(){ticket++;pause(true);action=null;ended=false}
   return {start,pause,stop}
 }

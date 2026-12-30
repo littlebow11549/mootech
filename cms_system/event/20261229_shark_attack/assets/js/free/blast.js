@@ -1,5 +1,5 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {sin,cos,tau,smooth,dice} from './sea.js?v=sr23'
+import {sin,cos,tau,smooth,dice} from './sea.js?v=sr28'
 
 // A single impact envelope drives the light, pressure front and debris. A
 // late plume follows the bow without moving the blast centre with the flip.

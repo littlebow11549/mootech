@@ -1,7 +1,7 @@
-import {createWorld} from './world.js?v=sr23'
-import {playback} from './playback.js?v=sr24'
-import {makeEffects} from '../bonus-effects.js?v=sr23'
-import {zones,lapLength} from './course.mjs?v=sr16'
+import {createWorld} from './world.js?v=sr28'
+import {playback} from './playback.js?v=sr28'
+import {makeEffects} from '../bonus-effects.js?v=sr28'
+import {zones,lapLength} from './course.mjs?v=sr28'
 import {capture,canFilm} from './film.js?v=sr24'
 
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search)
@@ -71,6 +71,17 @@ function change(at,resume=true,area=null){
   grab=area
   where=-1
   if(area!==null)picker.value=String(area)
+  const here=pos
+  const pending=world.prepare?.(game.at(pos).run.distance)
+  if(pending){
+    setActive(false)
+    pending.then(()=>{
+      if(pos!==here||fatal)return
+      paint(performance.now(),0)
+      setActive(resume&&pos<game.duration)
+    },fail)
+    return
+  }
   paint(performance.now(),0)
   setActive(resume&&pos<game.duration)
 }

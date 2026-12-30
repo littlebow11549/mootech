@@ -1,0 +1,37 @@
+// Run from the event with Node 22+. Exercise the same worker data and
+// orientation as the chase view; no GL context, fixture or artwork needed.
+import assert from 'node:assert/strict'
+import {forge} from '../../assets/js/free/scenery/forge.js'
+import {anchor,authored,cameraPlan} from '../../assets/js/free/scenery/navigation.js'
+import {M} from '../../assets/js/free/scenery/mesh.js'
+import {focusAt,lapLength,route} from '../../assets/js/free/course.mjs'
+const skip=new Set([M.falls,M.foam,M.mist,M.spray,M.gull,M.feather,M.fish,M.rapids,M.glow,M.plume,M.ember])
+const reports=[]
+const indexes=process.argv.slice(2).map(i=>Number(i)-1)
+for(let index=0;index<authored;index++){
+  if(indexes.length&&!indexes.includes(index))continue
+  const d=focusAt(index),s=anchor(d)
+  assert.equal(s.area,index)
+  assert.equal(s.harbor,1)
+  assert.deepEqual(s,anchor(d+lapLength))
+  assert.ok(cameraPlan(index).every(Number.isFinite))
+  const {positions:p,colors:c,params:a,faces:f,normals:n,clouds}=await forge(index)
+  assert.ok(p.every(Number.isFinite)&&a.every(Number.isFinite)&&n.every(Number.isFinite))
+  assert.ok(f.every(x=>x<p.length/3))
+  assert.equal(c.length,p.length/3*4)
+  assert.ok(f.length/3<350000,route[index].id+' geometry '+f.length/3)
+  for(const v of clouds)assert.equal(v.pixels.length,v.nx*v.ny*v.nz*4)
+  let min=Infinity,kind
+  for(let i=0;i<p.length;i+=3){
+    const [x,y,z]=[p[i],p[i+1],p[i+2]]
+    const id=c[i/3*4+3]
+    if(y<-.3||y>6||skip.has(id))continue
+    const radius=lapLength/(Math.PI*2)
+    // Radial distance of the point to the centre line of the circular lap.
+    const clearance=Math.abs(Math.hypot(radius+x,z)-radius)
+    if(clearance<min){min=clearance;kind=Object.keys(M)[id]}
+  }
+  reports.push({zone:route[index].id,triangles:f.length/3,clearance:min.toFixed(2),kind})
+}
+console.table(reports)
+for(const row of reports)assert.ok(row.clearance>=5.65,row.zone+' '+row.kind+' '+row.clearance)

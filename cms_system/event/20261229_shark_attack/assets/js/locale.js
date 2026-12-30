@@ -61,13 +61,14 @@ window.SharkText=(()=>{
     return text.replace(/\{(\d+)\}/g,(_,i)=>String(args[i]))
   }
   const api={
-    art:new URLSearchParams(location.search).get('art')==='1',
+    art:new URLSearchParams(location.search).get('art')!=='0',
     t,get lang(){return columns[index]},get locale(){return tags[index]},
     gameLink(page){
       const url=new URL(page,location.href)
       const params=new URLSearchParams(location.search)
       url.searchParams.set('lang',api.lang)
       for(const key of ['standalone','review','art'])if(params.get(key)==='1')url.searchParams.set(key,'1')
+      if(!api.art)url.searchParams.set('art','0')
       if(params.get('from')==='game-center'){
         url.searchParams.set('from','game-center')
         url.searchParams.set('hub_lang',api.locale)

@@ -1,3 +1,7 @@
+## ENV-28　巨鯊狂襲｜第一批實景精修，陽光島、珊瑚灣與火山區
+
+[遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [即時取景](event/20261229_shark_attack/lookbook.html?view=3d&lang=zh#sun)。依玩家「目前做好的能上先上」分批正式發布。④③⑥ 在 event/shark-ports-loading 首批替換前三區的 3D 地標，保留鯊 B、橘艇和玩法。主選單、追逐、獎金、重播和圖鑑共用。其餘 27 區延續可玩版本，持續精修。建置與瀏覽器模擬已測，待實機、整圈和玩家驗收。
+
 ## 2026-12-30｜v3 移除三個 skin；v2 移除 Fashion Blue、分類與換主題動態
 
 - 需求：「v3這3個skin移除」（Obsidian Copper、Jade Jackpot、Sage Atelier）、「v2移除這個」（Fashion Blue）、「v2你切換的時候要有動態。不要直接切換。很沒sense」。

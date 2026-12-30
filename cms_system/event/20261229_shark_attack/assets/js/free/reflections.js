@@ -44,15 +44,24 @@ export const mirrorGLSL=`
   uniform mat4 mirrorClip;
   uniform float mirrorMix;
   vec3 coastReflection(vec3 c,vec3 p,vec3 n,float d,float m){
-    if(mirrorMix<=.01||d<17.)return c;
+    if(mirrorMix<=.01||d<3.2)return c;
     vec4 point=mirrorClip*vec4(p,1.);
     if(point.w<=.05)return c;
     vec2 q=.5*point.xy/point.w+.5;
-    q+=vec2(n.x*.018,n.z*.061)*(1.-smoothstep(38.,155.,d));
+    q+=vec2(n.x*.078,n.z*.161)*(1.-smoothstep(67.,186.,d))
+      +vec2((m-.5)*.059,(m-.5)*.159);
     vec2 edges=min(q,1.-q);
     float mask=smoothstep(.0,.061,min(edges.x,edges.y));
     vec4 reflected=texture2D(mirrorMap,q);
-    float w=mirrorMix*mask*smoothstep(17.,35.,d)*(.45+.23*m)*reflected.a;
-    return mix(c,reflected.rgb*vec3(.76,.92,1.)+vec3(.0,.06,.1),w);
+    float grazing=smoothstep(4.2,8.2,d)*(1.-smoothstep(22.,122.,d));
+    float ripple=smoothstep(-.16,.26,n.z+.64*(m-.49));
+    float w=mirrorMix*mask*reflected.a*smoothstep(3.6,7.,d)*
+      mix(.24+.31*m,.051+.66*ripple,grazing);
+    // The amber of a roof and an open doorway ripple differently. Retain
+    // cool sky scatter in the darker bands, warm pigments in the bright ones.
+    float energy=max(reflected.r,max(reflected.g,reflected.b));
+    vec3 delta=reflected.rgb-vec3(dot(reflected.rgb,vec3(.29,.59,.12)));
+    reflected.rgb+=.24*delta+.082*energy;
+    return mix(c,reflected.rgb*vec3(.96,.95,1.)+vec3(.0,.06,.083),w);
   }
 `

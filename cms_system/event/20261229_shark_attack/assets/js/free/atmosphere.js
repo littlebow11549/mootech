@@ -1,0 +1,179 @@
+import {cumulusGLSL} from './scenery/cumulus.js?v=sr28'
+// The direction, size and exposure of the key light follow the thirty harbours.
+// These colours describe air, not bitmaps. Sky, water, reflections and distant
+// terrain share the same continuously interpolated lighting, including 30 → 01.
+// x, y, disc radius, radiance, horizon, cloud light, cloud cover, low fog, event
+const keys={
+  trade:     [.852,.623,.033,.88,0xaff1ff,0xfff9e7,.44,.21],
+  reef:      [.64,.45,.029,.61,0xafeaff,0xfffded,.45,.18],
+  ash:       [-.768,.267,.018,.92,0xffceb7,0xffae70,.57,.34],
+  thunder:   [.02,.027,.012,.27,0xffa77e,0x94b8e0,1,.39],
+  night:     [-.25,.235,.039,1,0x7283db,0x7777ba,.22,.16,1],
+  snow:      [.65,.39,.03,.78,0xdbedff,0xfffffc,.47,.35],
+  aurora:    [-.67,.18,.02,.045,0x64bcff,0x93affd,.13,.1],
+  frost:     [-.53,.36,.024,.66,0xffdedc,0xffe2e5,.58,.65],
+  mist:      [.67,.52,.042,.54,0xbcdfff,0xffffee,.68,.94],
+  sunrise:   [.0,.079,.024,1,0xff983f,0xffb071,.6,.18],
+  petals:    [.65,.53,.032,.71,0xc6ebff,0xfff8fa,.31,.29],
+  lanterns:  [-.12,.043,.015,.07,0xd8819e,0x665da5,.53,.4],
+  shower:    [.29,.27,.028,.74,0xc1e8ff,0xffefce,.81,.66],
+  jade:      [-.19,.48,.045,.64,0xaff1ff,0xfff9d8,.57,.51],
+  gusts:     [.25,.46,.03,.84,0x9cdbff,0xffffee,.66,.16],
+  noon:      [.62,.53,.032,.82,0xd4edff,0xfffffd,.34,.23],
+  dust:      [-.31,.219,.042,.94,0xffc370,0xffe1b7,.49,.69],
+  heat:      [.38,.5,.028,.81,0xffd8bf,0xffebd1,.54,.37],
+  dusk:      [.09,.071,.021,1,0xff9128,0xff8f64,.63,.37],
+  haze:      [-.6,.58,.027,.77,0xc9eeff,0xfff4e6,.43,.44],
+  monsoon:   [.27,.4,.022,.74,0xa1e3d5,0xe6f2c5,.87,.67],
+  squall:    [-.11,.1,.036,.71,0xff814b,0xffb583,.94,.32],
+  eclipse:   [-.064,.24,.057,1,0x4fba98,0xbdcb91,.74,.65,2],
+  smoke:     [.28,.16,.036,.86,0xffbb7f,0xffd5a3,.72,.76],
+  drizzle:   [-.08,.229,.019,.79,0xffddad,0xfff4d5,.98,.57],
+  neonRain:  [.5,.08,.035,.04,0x8278ff,0x475fa3,.87,.66],
+  festive:   [-.05,.055,.03,.064,0xff606e,0xfc78a3,.54,.23,3],
+  dawn:      [-.46,.11,.024,1,0xffbd7c,0xffadb6,.52,.62],
+  sunshower: [-.53,.4,.026,.97,0xcfebff,0xfff1ca,.51,.4],
+  rainbow:   [.75,.51,.032,.79,0xddf2ff,0xfffeeb,.57,.21]
+}
+const rgb=x=>[(x>>16)/255,(x>>8&255)/255,(x&255)/255]
+export const atmosphere=['sourceLight','skyline','cloudTop','phenomena']
+for(const [name,row] of Object.entries(keys)){
+  const [, , , ,low,light,cover,fog,id]=row
+  keys[name]=[row.slice(0,4),[...rgb(low),cover],[...rgb(light),fog],
+    [+(id===1),+(id===2),+(id===3),+(name==='aurora')]]
+}
+export function skyKeys(weather){return keys[weather]}
+
+// The sky is evaluated in view rays. Drift varies by height. A second, smaller
+// cloud sample above the ray is used to shade its sunward rim and shadow.
+export const atmosphereGLSL=`
+  uniform vec4 sourceLight,skyline,cloudTop,phenomena;
+  uniform vec2 resolution;
+  uniform vec4 climate,optics,air;
+  uniform vec3 haze,zenith;
+  uniform float seconds,flash;
+  float hash(vec2 q){return fract(52.982*fract(dot(q,vec2(.06711,.005837))));}
+  ${cumulusGLSL}
+  float puff(vec2 p){
+    vec2 uv=p+vec2(.019,.036);
+    vec2 a=texture2D(noiseTex,uv).rg;
+    vec2 b=texture2D(noiseTex,mat2(1.71,1.08,-1.08,1.71)*uv+.134*a).rg;
+    vec2 f=texture2D(noiseTex,uv*6.4-.056*b).rg;
+    return (a.x*.49+a.y*.15+.218*b.x+.082*b.y+.043*f.x+.017*f.y-.489)*5.2;
+  }
+  float fork(vec2 q,float seed){
+    float y=q.y;
+    float fuzz=texture2D(noiseTex,vec2(.27*seed,y*1.97)).g-.54;
+    float zig=.014*sin(44.*y+seed)+.007*sin(121.*y+seed)+.0026*sin(387.*y);
+    float x=abs(q.x+zig+.094*fuzz);
+    return .33*exp(-37.*x)+.7*exp(-131.*x)+1.38*exp(-1103.*x);
+  }
+  vec3 clouds(vec3 base,vec2 q,float h,float warmth,float occlusion){
+    vec2 drift=vec2(seconds*(.005+.0046*air.w),0.);
+    float cover=skyline.w;
+    float shag=1.-smoothstep(.0,.55,climate.w);
+    vec2 uv=q*vec2(.76,1.81)+drift+vec2(.13,climate.y*.13);
+    float top=smoothstep(.05,.277,q.y);
+    float low=.15+.85*smoothstep(-.032,.12,q.y);
+    float band=(1.-smoothstep(.045,.32,abs(q.y-.151)))*.22;
+    float density=puff(uv)+cover*1.06+band-.76-.21*top;
+    float exposed=puff(uv+vec2(.016,.065));
+    float depth=clamp(.47+exposed-.45*density,0.,1.);
+    float fringe=clamp(.39+.54*(density-exposed)+.24*top-.13*cover,0.,1.);
+    float halo=exp(-5.9*abs(density))*(.33+warmth);
+    float envelope=smoothstep(-.049,.128,density);
+    vec3 shadow=mix(haze*.76+zenith*.22,zenith*.59+haze*.19,max(climate.z,climate.w));
+    vec3 albedo=mix(shadow,cloudTop.xyz,pow(fringe,1.3));
+    float roll=puff(uv*2.71+vec2(.014,.43));
+    albedo*=.97+.13*roll-.08*depth;
+    albedo+=cloudTop.xyz*(.3*halo+.15*warmth);
+    albedo=mix(albedo,albedo*(.41+.45*fringe),climate.z*.89+climate.w*.41);
+    albedo=mix(albedo,albedo*(.37+.5*fringe),phenomena.y);
+    // Rain banks fill the upper hemisphere, leaving a lit slit on the horizon.
+    float grey=clamp(climate.z*1.28,0.,1.)*smoothstep(.013,.17,q.y);
+    vec3 squall=mix(zenith*.53+.07,cloudTop.xyz*.81,
+      clamp(.17+.51*fringe-.18*depth+.32*roll,.01,1.));
+    base=mix(base,squall,grey);
+    albedo=mix(albedo,squall*.91,grey*.74);
+    float a=envelope*low*mix(.41,.94,shag)*occlusion;
+    vec3 result=mix(base,albedo,a);
+    // Thin, stretched layer of high cirrus with differently advected edges.
+    float wisps=puff(q*vec2(.58,4.3)+vec2(.577,.33)-drift*.44);
+    return mix(result,cloudTop.xyz,smoothstep(.07,.69,wisps)*(.09+.153*cover)*(.35+top));
+  }
+  vec3 aurora(vec2 q,float t){
+    float x=q.x+.013*cos(6.*t);
+    float b=q.y-.203-.064*sin(x*8.+t)-.068*cos(x*14.-t*1.6);
+    float k=texture2D(noiseTex,vec2(x*2.43+t*.41,.01+t*.1)).g;
+    float c=texture2D(noiseTex,vec2(x*7.7-.13*t,q.y*.18)).g;
+    float veil=exp(-max(0.,b)*13.)*smoothstep(-.04,.028,b);
+    float beams=.79*k+.8*c+.082*sin(287.*x+4.*t);
+    vec3 edge=vec3(.027,1.,.77)*veil*(.38+beams);
+    edge+=vec3(.56,.09,1.)*exp(-abs(b-.081)*15.)*beams;
+    edge+=vec3(.14,.87,.54)*exp(-abs(b+.056)*36.)*k;
+    return edge*.81;
+  }
+  vec3 weatherSky(vec2 q){
+    float mobile=1.-smoothstep(.46,1.13,resolution.x/max(1.,resolution.y));
+    float stars=climate.w*(1.-climate.z)*(1.-phenomena.y);
+    float storm=climate.z;
+    vec2 s=sourceLight.xy*mix(vec2(1.),vec2(.64,.81),mobile);
+    vec2 delta=q-s;
+    float r=length(delta);
+    float h=smoothstep(-.057,.434,q.y);
+    float light=exp(-5.7*r)*sourceLight.w;
+    vec3 c=mix(skyline.xyz,zenith,pow(h,.54));
+    c+=cloudTop.xyz*.34*light;
+    float moon=phenomena.x,umbra=phenomena.y;
+    if(stars>.002){
+      vec2 p=q*84.;
+      float k=hash(floor(p));
+      float sparkle=smoothstep(.919,.998,k)*(1.-smoothstep(.018,.164,length(fract(p)-.49)));
+      vec2 uv=mat2(.85,.5,-.5,.85)*q;
+      float galaxy=exp(-21.*abs(uv.y-.328))*(puff(uv*.96)*.41+.71);
+      c+=stars*(vec3(.31,.226,.42)*galaxy+sparkle*(.64+.36*sin(31.*k+seconds)));
+    }
+    float cumulus=1.-smoothstep(.01,.57,max(max(climate.z,climate.w),climate.y));
+    if(cumulus<.998)c=mix(c,clouds(c,q,h,light,1.-.76*phenomena.w),1.-cumulus);
+    if(cumulus>.002&&q.y>-.01&&q.y<.69)c=cloudBank(c,q,cloudTop.xyz,cumulus);
+
+    float volcanic=smoothstep(.76,.98,climate.y);
+    if(volcanic>.002&&q.y>-.01&&q.y<.64){
+      vec2 plume=vec2(q.x*.72-.29,.77*q.y-.059);
+      vec3 banks=cloudBank(c,plume,vec3(1.,.896,.668),1.);
+      c=mix(c,banks,(1.-smoothstep(.17,.51,q.y))*.84*volcanic);
+    }
+    if(phenomena.w>.005)c+=phenomena.w*aurora(q,seconds*.1);
+    float R=sourceLight.z;
+    vec3 fire=mix(vec3(1.,.671,.326),vec3(1.,.934,.76),moon);
+    if(storm>.15){
+      float ray=fork(vec2(q.x-.024-.22*q.y,q.y),seconds*.071);
+      ray+=.58*fork(vec2(q.x-.048+.31*(q.y-.117),q.y),1.03)*smoothstep(.076,.24,q.y);
+      ray+=.34*fork(vec2(q.x-.051-.67*(q.y-.137),q.y),2.05)*smoothstep(.125,.27,q.y);
+      c+=vec3(.61,.82,1.)*flash*(.42+ray);
+    }
+    float angle=atan(delta.x,delta.y);
+    float rays=texture2D(noiseTex,vec2(angle*.446,.72+.006*seconds)).g;
+    float falloff=exp(-r*5.);
+    float shafts=.62*smoothstep(.41,.716,rays)*(1.-smoothstep(.47,.92,r));
+    c+=sourceLight.w*(1.-moon)*(.48+.9*storm)*(.24+falloff)*shafts*vec3(1.,.736,.38)*smoothstep(.065,.31,s.y);
+    float sunny=(1.-.63*storm)*(1.-.56*climate.w);
+    c+=fire*(.82*sunny+.32*umbra)*exp(-r*9.4)*sourceLight.w;
+    float lunar=length(delta-vec2(.014,.007));
+    vec3 disc=vec3(1.,.973,.787)+light*.55;
+    float mask=(1.-smoothstep(R-.0016,R+.0016,r))*sourceLight.w;
+    float cut=smoothstep(.039,.041,lunar);
+    mask*=1.-.81*storm;
+    c+=vec3(1.,.69,.19)*exp(-abs(r-R)*177.)*umbra*1.97;
+    c=mix(c,mix(disc,vec3(.091,.094,.125),umbra),mask*mix(1.,cut,moon));
+    c+=vec3(1.,.8,.46)*(.35*moon*exp(-12.*r)+.42*sunny*light*exp(-18.*r));
+    if(optics.x>.001){
+      float arc=length(q-vec2(.013,-.21));
+      float band=(arc-mix(.532,.392,mobile))/.047;
+      vec3 ribbon=.55+.45*cos(6.28*(vec3(.02,.31,.62)-band*.68));
+      float b=smoothstep(-.16,.09,band)*(1.-smoothstep(.84,1.13,band));
+      c=mix(c,ribbon+.24,optics.x*.69*b);
+    }
+    return mix(haze,c,smoothstep(-.041,.04,q.y));
+  }
+`

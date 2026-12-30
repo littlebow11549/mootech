@@ -93,81 +93,35 @@ export function weather(scene,shared,rand){
   }
 }
 
-export const skyEffects=`
-  uniform float seconds,flash;
-  uniform vec4 climate;
-  uniform vec3 haze,zenith;
-  uniform vec4 optics,air;
-  float hash(vec2 p){return fract(sin(dot(p,vec2(41.61,27.34)))*13758.542);}
-  vec3 weatherSky(vec3 c,vec3 v){
-    vec2 q=v.xy/max(.35,-v.z);
-    float h=smoothstep(-.04,.39,v.y);
-    vec2 drift=vec2(seconds*(.008+.006*air.w),0.);
-    vec2 skyUV=q*vec2(.54,1.65)+drift;
-    float clouds=texture2D(noiseTex,skyUV).r*.72+texture2D(noiseTex,skyUV*1.9).g*.28;
-    float mask=smoothstep(.45,.65,clouds);
-    vec3 reef=mix(vec3(.62,.99,.95),vec3(.04,.44,.96),h);
-    reef=mix(reef,vec3(1.,.95,.91),mask*.89);
-    c=mix(c,reef,climate.x);
-    if(climate.y>0.){
-      vec3 dusk=mix(vec3(1.,.61,.31),vec3(.36,.12,.44),h);
-      dusk=mix(dusk,mix(vec3(1.,.34,.13),vec3(.32,.1,.24),h),mask*.79);
-      float sun=length(q-vec2(-.105,.163));
-      dusk+=vec3(1.,.72,.23)*(.89*exp(-11.*sun)+1.-smoothstep(.049,.052,sun));
-      c=mix(c,dusk,climate.y);
-    }
-    if(climate.z>0.){
-      vec3 storm=mix(vec3(.5,.67,.77),vec3(.032,.067,.18),sqrt(h));
-      storm+=vec3(.17,.24,.33)*(clouds-.32)+vec3(.13,.16,.2)*mask;
-      float zig=texture2D(noiseTex,vec2(.1,q.y*.5)).g;
-      float bolt=abs(q.x-.13-.053*(zig-.46)+.21*q.y);
-      storm+=flash*vec3(.58,.78,1.)*(.55+exp(-bolt*21.)+2.2*exp(-bolt*598.));
-      c=mix(c,storm,climate.z);
-    }
-    if(climate.w>0.){
-      vec3 night=mix(vec3(.13,.2,.53),vec3(.014,.016,.12),h);
-      vec2 star=q*83.;
-      float grain=hash(floor(star));
-      float dotSize=length(fract(star)-.5);
-      night+=smoothstep(.894,1.,grain)*(1.-smoothstep(.01,.14,dotSize));
-      float ribbon=q.y-.195-.068*sin(q.x*6.+seconds*.18)-.039*cos(q.x*14.);
-      night+=optics.y*vec3(.03,.67,.59)*exp(-abs(ribbon)*16.)*(.18+.7*clouds);
-      night+=optics.y*vec3(.41,.08,.51)*exp(-abs(ribbon+.055)*15.)*.72;
-      float moon=length(q-vec2(-.089,.152));
-      night+=vec3(.67,.93,1.)*(.54*exp(-moon*16.)+1.-smoothstep(.041,.043,moon));
-      c=mix(c,night,climate.w);
-    }
-    float daylight=1.-max(climate.w,climate.z);
-    float cumulus=smoothstep(.51,.68,clouds)*daylight;
-    c=mix(c,zenith,clamp(.14+.34*h,0.,.46)*(1.-.84*cumulus));
-    c=mix(c,vec3(1.,.98,.94)*(.97+.12*clouds),.57*cumulus);
-    c=mix(c,haze,optics.w*(1.-.63*h)*(.48+.26*mask));
-    if(optics.x>.01){
-      float arc=length(q-vec2(.02,-.137));
-      float band=(arc-.309)*30.;
-      vec3 rainbow=.56+.44*cos(6.28*(vec3(.02,.30,.63)+band*.67));
-      c=mix(c,rainbow+.24,optics.x*.67*smoothstep(0.,.15,band)*(1.-smoothstep(.85,1.,band)));
-    }
-    return mix(haze,c,smoothstep(-.018,.062+optics.w*.073,v.y));
-  }
-`
-
 export const reflection=`
   uniform vec4 climate;
   uniform float flash;
   uniform vec3 haze,zenith;
   uniform vec4 optics,air;
+  uniform vec4 sourceLight,phenomena,skyline,cloudTop;
   vec3 reflectSky(vec3 c,vec3 ray,float glint,float height,float d){
-    vec3 painted=c;
-    vec3 base=c*vec3(.82,1.,.97);
-    float glitter=smoothstep(.45,.83,glint+height*.74);
-    float streak=exp(-abs(ray.x-.10+.071*(glint-.5))*12.)*(.18+glitter);
-    painted=mix(painted,base*vec3(.62,1.,.93)+vec3(.02,.069,.038),climate.x);
-    painted=mix(painted,vec3(.19,.066,.19)+base*vec3(.46,.23,.33)+vec3(1.,.46,.12)*(streak+.38*glitter),climate.y);
-    painted=mix(painted,base*vec3(.48,.55,.73)+vec3(.04,.08,.11)+vec3(.57,.8,1.)*flash*(glitter+.16),climate.z);
-    painted=mix(painted,base*vec3(.33,.25,.66)+vec3(.032,.028,.15)+vec3(.26,.58,.96)*streak+vec3(.1,.47,.53)*glitter,climate.w);
-    painted+=vec3(.15,.26,.33)*air.x+vec3(.015,.11,.08)*optics.y;
-    painted=mix(painted,painted*(.62+.43*zenith)+haze*.15,.52);
-    return mix(painted,haze,smoothstep(165.-optics.w*83.,520.-optics.w*302.,d));
+    float strength=sourceLight.w;
+    float mobile=1.-smoothstep(.46,1.13,resolution.x/max(1.,resolution.y));
+    float x=ray.x+sourceLight.x*mix(1.,.64,mobile)+.137*(glint-.5);
+    float glare=smoothstep(.47,.77,glint+height*.51);
+    float low=1.-smoothstep(.071,.27,sourceLight.y);
+    float path=exp(-abs(x)*(8.+11.*low))*(.078+glare*.96+1.47*pow(glare,4.));
+    vec3 base=c*vec3(.84,.94,.91);
+    vec3 painted=mix(base,base*vec3(.7,1.09,.98)+vec3(.0,.023,.014),climate.x);
+    painted=mix(painted,base*vec3(.71,.65,.68)+vec3(.06,.029,.054)+skyline.xyz*glare*.23,climate.y);
+    painted=mix(painted,base*vec3(.67,.691,.79)+vec3(.012,.05,.092)+vec3(.57,.8,1.)*flash*(glare+.12),climate.z);
+    vec3 night=base*vec3(.41,.33,.65)+vec3(.018,.02,.093)+vec3(.02,.16,.18)*glare;
+    night+=phenomena.w*vec3(.062,.28,.22)*(.29+.56*glare+.13*cos(13.*x));
+    night=mix(night,base*vec3(.28,.54,.46)+vec3(.01,.11,.065),phenomena.y);
+    painted=mix(painted,night,climate.w);
+    painted+=.066*air.x*vec3(.38,.66,1.);
+    float mist=smoothstep(43.,181.,d);
+    painted=mix(painted,painted*(.69+.38*zenith)+haze*.21,mist*.74+.074);
+    vec3 column=mix(vec3(.73,.98,1.),vec3(1.,.53,.17),max(low,phenomena.y));
+    painted+=column*strength*path*(.17+.81*low+.29*phenomena.y)*(.46+.54*smoothstep(14.,47.,d));
+    float blazing=smoothstep(.79,.96,climate.y);
+    float lava=exp(-8.3*abs(-ray.x-.46+.17*(glint-.5)))*(.24+.91*glare)*smoothstep(7.,33.,d);
+    painted+=vec3(1.,.25,.042)*lava*blazing;
+    return mix(painted,haze,smoothstep(175.-optics.w*75.,489.-optics.w*245.,d));
   }
 `

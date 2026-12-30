@@ -1,12 +1,13 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {lapLength,sectorLength,route,relativeArc} from './course.mjs?v=sr16'
-import {dice,smooth,tau} from './sea.js?v=sr23'
-import {distantShore} from './hinterland.js?v=sr23'
-import {arrange} from './districts.js?v=sr20'
-import {island} from './islands.js?v=sr23'
-import {coastalMaterial} from './coastal-material.js?v=sr23'
-import {weather} from './weather.js?v=sr16'
-import {blendWeather} from './climates.js?v=sr16'
+import {lapLength,sectorLength,route,relativeArc} from './course.mjs?v=sr28'
+import {dice,smooth,tau} from './sea.js?v=sr28'
+import {distantShore} from './hinterland.js?v=sr28'
+import {arrange} from './districts.js?v=sr28'
+import {island} from './islands.js?v=sr28'
+import {coastalMaterial} from './coastal-material.js?v=sr28'
+import {weather} from './weather.js?v=sr28'
+import {authored} from './scenery/navigation.js?v=sr28'
+import {blendWeather} from './climates.js?v=sr28'
 
 export {relativeArc}
 const {sin,cos}=Math
@@ -18,6 +19,7 @@ export function makeCircuit(scene,coast,shared,revised=false){
   const mountains=revised?distantShore(scene,shared):null
   const surf=coastalMaterial(shared),sky=weather(scene,shared,dice(901))
   function station(distance,offset,type,scale=1,spin=0,layer="shore",area=-1){
+    if(coast.userData.detailed&&area>=0&&area<authored&&layer!=='reach')return
     if(revised&&type==='atoll'){offset=0;spin=0;scale=Math.max(.97,scale)}
     if(revised&&type==='torii'&&offset){offset=Math.sign(offset)*Math.max(49,Math.abs(offset));scale=Math.min(.91,scale)}
     stations.push({distance,offset,type,scale,spin,layer,area})
@@ -57,7 +59,7 @@ export function makeCircuit(scene,coast,shared,revised=false){
     if(!kit){
       // Stable seed even if the user enters via Preview or a saved Bonus run.
       const seed=Array.from(kind).reduce((h,c)=>Math.imul(h,31)+c.charCodeAt(0)|0,279)
-      kit=island(kind,seed,area);kits.set(key,kit)
+      kit=island(kind,seed+(kind.startsWith('reach-')?area*1373:0),area);kits.set(key,kit)
       if(revised)kit.userData.last=0
     }
     return kit
@@ -70,13 +72,17 @@ export function makeCircuit(scene,coast,shared,revised=false){
     blendWeather(shared,area.weather,next.weather,blend)
     mountains?.(area,next,blend,d/lapLength)
     sky(time)
+    const journey=relativeArc(d,0)
     let count=0,warm=null
     const halfWidth=Math.tan(camera.fov*Math.PI/360)*camera.aspect
+    const bayWeight=coast.userData.update?.(d,halfWidth)||0
     const narrow=wide?0:1-smooth(.23,.59,halfWidth)
     for(const {distance,offset,type,scale,spin,layer,area} of stations){
       const arc=relativeArc(distance,d)
-      if(arc>=18&&arc<(revised?115:167)&&!kits.has(cacheKey(type,area)))warm=[type,area]
-      if(arc< -407||arc>=18)continue
+      const reach=layer==='reach',near=reach?89:18,far=reach?-465:-407
+      if(arc>=near&&arc<near+(revised?111:149)&&!kits.has(cacheKey(type,area)))warm=[type,area]
+      if(arc<far||arc>=near)continue
+      if(bayWeight>=1)continue
       const geo=build(type,area)
       if(revised)geo.userData.last=time
       let mesh=pool[count++]
@@ -96,20 +102,22 @@ export function makeCircuit(scene,coast,shared,revised=false){
       const inset=narrowLens*smooth(-9,-114,arc)
       const center=layer==='sight'?Math.sign(offset)*Math.min(Math.abs(offset),14.5):
         offset*(layer==='far'?.91:.68)
-      const framed=revised&&area>=0
+      const framed=revised&&area>=0&&!reach
       const frameEdge=layer==='bank'?18.4:16.8
       const target=framed?Math.sign(offset)*frameEdge:center
       const lateral=offset+(target-offset)*inset
       mesh.position.set((radius+lateral)*cos(a)-radius,0,(radius+lateral)*sin(a))
       mesh.rotation.y=spin-a
       mesh.scale.setScalar(scale)
+      if(reach)mesh.scale.x=1-.51*narrowLens
       if(framed){
         const zoom=(1-smooth(.22,.62,halfWidth))*smooth(-12,-104,arc)
         const relief=layer==='bank'?.53:offset===0?.33:.42
         mesh.scale.x*=1-relief*zoom
         mesh.scale.z*=1-.28*zoom
       }
-      mesh.scale.y*=Math.max(.001,smooth(-407,-321,arc))
+      if(!reach)mesh.scale.y*=Math.max(.001,smooth(far,-321,arc))
+      mesh.scale.y*=1-bayWeight
       mesh.updateMatrix()
     }
     for(let j=count;j<pool.length;j++)pool[j].visible=false
@@ -127,15 +135,16 @@ export function makeCircuit(scene,coast,shared,revised=false){
         geo.dispose();kits.delete(key)
       }
     }
-    const journey=relativeArc(d,0)
-    coast.visible=journey>=-207&&journey<294
-    if(coast.visible){
-      coast.userData.visibility.value=smooth(-207,-145,journey)*(1-smooth(185,294,journey))
-      const z=wide?13:-83
-      coast.scale.setScalar(1.55)
-      const a=journey/radius*smooth(0,72,journey)
-      coast.position.set(radius*(cos(a)-1)+z*sin(a),0,-radius*sin(journey/radius)+z*cos(a))
-      coast.rotation.y=a
+    if(!coast.userData.detailed){
+      coast.visible=journey>=-207&&journey<294
+      if(coast.visible){
+        coast.userData.visibility.value=smooth(-207,-145,journey)*(1-smooth(185,294,journey))
+        const z=wide?13:-83
+        coast.scale.setScalar(1.55)
+        const a=journey/radius*smooth(0,72,journey)
+        coast.position.set(radius*(cos(a)-1)+z*sin(a),0,-radius*sin(journey/radius)+z*cos(a))
+        coast.rotation.y=a
+      }
     }
     camera.rotateZ(.015*sin(tau*d/lapLength*9))
   }

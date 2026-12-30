@@ -1,9 +1,9 @@
 // A visual client of Voyage. It receives only the announced phase and displayed rate.
 // Distances are independent of the account and never determine a result.
-import {createWorld} from './free/world.js?v=sr23'
-import {clamp,smooth,sin,PI} from './free/sea.js?v=sr23'
-import {lapLength,sectorLength} from './free/course.mjs?v=sr16'
-import {makeEffects} from './bonus-effects.js?v=sr23'
+import {createWorld} from './free/world.js?v=sr28'
+import {clamp,smooth,sin,PI} from './free/sea.js?v=sr28'
+import {lapLength,sectorLength} from './free/course.mjs?v=sr28'
+import {makeEffects} from './bonus-effects.js?v=sr28'
 
 const trackKey='shark.bonus.route.v2'
 const stationary=['ready','won','lost','between']
@@ -42,12 +42,12 @@ export function direct(phase,t,rate,clock,afterBlast){
   }
 }
 export async function createBonus(canvas,progress){
-  const world=await createWorld(canvas,makeEffects,progress)
   const route={distance:0,get sector(){return this.distance/sectorLength},get zone(){return Math.floor(this.sector)}}
   try{
     const saved=Number(sessionStorage.getItem(trackKey))
     if(Number.isFinite(saved)&&saved>=0)route.distance=saved%lapLength
   }catch{}
+  const world=await createWorld(canvas,makeEffects,progress,route.distance)
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   let clock=0,phase='',time=0,wait=0,prior,current,afterBlast=false
   let quality=1,frames=0,total=0

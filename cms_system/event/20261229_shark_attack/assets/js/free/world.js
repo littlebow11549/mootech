@@ -1,18 +1,21 @@
-import {makeScreenFX} from './screen-fx.js?v=sr19'
+import {loadPorts} from './scenery/stage.js?v=sr28'
+import {anchor,cameraPlan} from './scenery/navigation.js?v=sr28'
+import {supply} from './scenery/supply.js?v=sr28'
+import {makeScreenFX} from './screen-fx.js?v=sr28'
 import {mapFinishes} from './finishes.js?v=sr23'
-import {waterMirror} from './reflections.js?v=sr20'
-import {makeCircuit} from './circuit.js?v=sr23'
+import {waterMirror} from './reflections.js?v=sr28'
+import {makeCircuit} from './circuit.js?v=sr28'
 import {loadBay} from './bay.js?v=sr23'
-import {createExpression,expressionAt} from './expression.js?v=sr23'
+import {createExpression,expressionAt} from './expression.js?v=sr28'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 import {GLTFLoader} from '../../../../20261222_porters_surprise/assets/js/vendor/GLTFLoader.js'
-import {makeWater,dice,smooth,clamp} from './sea.js?v=sr23'
+import {makeWater,dice,smooth,clamp} from './sea.js?v=sr28'
 
-import {choreography} from './choreography.js?v=sr23'
-import {actionPose,steerOffset} from './motion.js?v=sr23'
-import {makeCollectibles} from './collectibles.js?v=sr23'
-import {makePickups} from './pickups.js?v=sr23'
-import {burst} from './blast.js?v=sr23'
+import {choreography} from './choreography.js?v=sr28'
+import {actionPose,steerOffset} from './motion.js?v=sr28'
+import {makeCollectibles} from './collectibles.js?v=sr28'
+import {makePickups} from './pickups.js?v=sr28'
+import {burst} from './blast.js?v=sr28'
 
 const {sin,cos,PI}=Math
 function spray(scene){
@@ -47,7 +50,7 @@ function spray(scene){
     pos.needsUpdate=true
   }
 }
-export async function createWorld(canvas,buildEffects,progress){
+export async function createWorld(canvas,buildEffects,progress,startDistance=0){
   const revised=canvas.dataset.art==='1'||(typeof SharkText!=='undefined'&&SharkText.art===true)
   const parade=canvas.dataset.role==='menu'
   const study=canvas.dataset.role==='study'
@@ -61,8 +64,9 @@ export async function createWorld(canvas,buildEffects,progress){
   const gltf=new GLTFLoader()
   const loader=globalThis.SharkAssets?.wrap(gltf)??gltf
   let loaded=0
+  const clouds=revised?supply('cloud'):null
   const [buildBay,sharkGLB,boatGLB]=await Promise.all([
-    loadBay(loader),
+    revised?loadPorts(startDistance):loadBay(loader),
     loader.loadAsync(EVENT_CONFIG.models.shark),loader.loadAsync(EVENT_CONFIG.models.boat)
   ].map(asset=>asset.then(data=>{progress?.(24+20*++loaded);return data})))
   const fish=sharkGLB.scene,boat=boatGLB.scene
@@ -82,7 +86,7 @@ export async function createWorld(canvas,buildEffects,progress){
     action.clampWhenFinished=true;action.paused=true;action.play()
     return action
   })
-  const {update:sea,uniforms}=makeWater(scene,revised),foam=spray(scene)
+  const {update:sea,uniforms}=makeWater(scene,revised,await clouds),foam=spray(scene)
   if(revised)uniforms.surfaceMap={value:mapFinishes(uniforms.noiseTex.value)}
   const mirror=revised?waterMirror(renderer,scene,uniforms):null
   const coast=buildBay(scene,uniforms)
@@ -97,7 +101,7 @@ export async function createWorld(canvas,buildEffects,progress){
   function size(q=quality){
     if(!canvas.clientWidth||!canvas.clientHeight)return
     quality=q;width=canvas.clientWidth;height=canvas.clientHeight
-    const ratio=Math.min(devicePixelRatio,2,Math.sqrt((parade?1080000:1550000)/(width*height)))*quality
+    const ratio=Math.min(devicePixelRatio,2,Math.sqrt((parade?1080000:revised?2160000:1550000)/(width*height)))*quality
     renderer.setSize(Math.round(width*ratio),Math.round(height*ratio),false)
     camera.aspect=width/height;camera.fov=camera.aspect>1?50:51
     if(parade)camera.fov=Math.max(32,23/camera.aspect)
@@ -206,7 +210,12 @@ export async function createWorld(canvas,buildEffects,progress){
     const e=revised&&!wide&&!shot?g.supply:null
     const framing=e?smooth(0,.29,g.time-e.from)*(1-smooth(.36,0,e.at-g.time)):0
     const pull=boost*1.6+air*1.7+framing*(1-smooth(.43,.58,camera.aspect))*1.05
-    camera.position.set(.29*sin(.64*time)+turn*.42,wide?4.6:5.15,(wide?16:16.3)+pull)
+    const port=revised&&wide?anchor(g.distance):null
+    const [horizon,altitude]=cameraPlan(port?.area)
+    const lensShift=port?.lens||0
+    const shoreTilt=(horizon-.5)*Math.tan(camera.fov*PI/360)*2
+    const focalY=altitude+16*shoreTilt
+    camera.position.set(.29*sin(.64*time)+turn*.42,wide?4.6+(altitude-4.6)*lensShift:5.15,(wide?16:16.3)+pull)
     camera.position.x*=1-.68*framing
     // Orbit around the chase so near piers and distant cliffs separate in the model viewer.
     if(review){
@@ -230,7 +239,7 @@ export async function createWorld(canvas,buildEffects,progress){
       camera.position.y+=act.up*.41
       camera.position.x+=.135*act.side
     }
-    camera.lookAt(center,(wide?3.16:1.56)+(act?.up||0)*.69,0)
+    camera.lookAt(center,(wide?3.16+(focalY-3.16)*lensShift:1.56)+(act?.up||0)*.69,0)
     if(act)camera.rotateZ(act.stageRoll)
     if(!shot&&g.ended&&!reduced){
       const pulse=1-smooth(.05,.79,crash)
@@ -267,5 +276,5 @@ export async function createWorld(canvas,buildEffects,progress){
     renderer.render(scene,camera)
     screenFX?.(g,dt,time,boost,review)
   }
-  return {draw,size,renderer,actions,boat,fish}
+  return {draw,size,renderer,actions,boat,fish,prepare:coast.userData.prepare}
 }

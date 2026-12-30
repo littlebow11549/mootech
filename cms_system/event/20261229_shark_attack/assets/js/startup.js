@@ -200,7 +200,10 @@ window.SharkAssets=(()=>{
         document.head.append(tag)
       }
     }
-    for(const path of [models.shark,models.coast,models.boat]){
+    if(SharkText.art&&document.currentScript){
+      import('./free/scenery/supply.js?v=sr28').then(m=>m.prime()).catch(()=>{})
+    }
+    for(const path of SharkText.art?[models.shark,models.boat]:[models.shark,models.coast,models.boat]){
       model(path,opening?'low':'auto').catch(()=>{})
     }
   }
