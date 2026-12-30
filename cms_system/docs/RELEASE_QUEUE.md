@@ -1,5 +1,7 @@
 # 發布佇列
 
+- SR-19　「主選單也要有鯊魚在跑的畫面」「每到一個場景。就要有地區顯示」「boost時 速度線特效」「鯊Ｂ只露出魚鰭」｜[預覽](../event/20261229_shark_attack/play.html?art=1&standalone=1) · [全程巡覽](../event/20261229_shark_attack/lookbook.html?view=lap) · [檢查](../event/20261229_shark_attack/qa/archipelago/visual-cues.mjs)。沿用 2b7327a，未切換預設遊戲。實機與美術複核待收。
+
 - ART-18　「先出預覽圖。再做3D」「鯊魚風格 跟鯊B不同」｜[環島圖鑑](../event/20261229_shark_attack/lookbook.html) · 62 張。主角與船以 V2 原始模型取景，場景和道具概念圖分開標示。接續 UI-17.1，不改預設遊戲畫面。
 
 - UI-17.1　「追逐模式讀取中的圖呢」｜基準 326c391。追逐先顯示 IMG014，獎金用 IMG015。兩種畫面以 HTML 圖片顯示，等待圖片解碼與繪製，保留失敗和超時處理。見 [30 組載入時序測試](../event/20261229_shark_attack/qa/archipelago/loading-check.mjs)。ENV-01 至 30 另行製作。

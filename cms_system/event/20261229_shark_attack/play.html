@@ -14,7 +14,7 @@
   if (window === window.top && location.protocol !== 'file:') {
     const params = new URLSearchParams(location.search);
     if (params.get('review') !== '1' && params.get('standalone') !== '1' &&
-        params.get('from') !== 'game-center' && !location.pathname.startsWith('/mootech/cms_system/')) {
+        params.get('art') !== '1' && params.get('from') !== 'game-center' && !location.pathname.startsWith('/mootech/cms_system/')) {
       location.replace('../../v4/site/shark-rush.html' + location.search + location.hash);
     }
   }
@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="assets/css/flow.css">
 <link rel="stylesheet" href="assets/css/play.css?v=sr16">
 <link rel="stylesheet" href="assets/css/lobby.css?v=sr16">
+<link rel="stylesheet" href="assets/css/arrival.css?v=sr19">
 <link rel="stylesheet" href="assets/css/loading.css?v=sr17a">
 </head>
 <body>
@@ -120,7 +121,8 @@
 <noscript>請啟用 JavaScript 以開始遊戲。</noscript>
 <script src="../shared/fullscreen.js" data-from="game-center"></script>
 <script src="assets/js/config.js?v=sr16"></script>
-<script src="assets/js/locale.js?v=sr16"></script>
+<script src="assets/js/locale.js?v=sr19"></script>
+<script src="assets/js/text-chase.js?v=sr16"></script>
 <script src="assets/js/text-bonus.js?v=sr16"></script>
 <script>SharkText.paint()</script>
 <script src="assets/js/loading.js?v=sr17a"></script>
@@ -128,6 +130,6 @@
 <script src="assets/js/voyage.js?v=sr16"></script>
 <script src="assets/js/sound.js?v=sr16"></script>
 <script src="assets/js/view.js?v=sr16"></script>
-<script src="assets/js/lobby.js?v=sr16"></script>
-<script src="assets/js/play.js?v=sr16"></script>
+<script src="assets/js/lobby.js?v=sr19"></script>
+<script src="assets/js/play.js?v=sr19"></script>
 </body></html>

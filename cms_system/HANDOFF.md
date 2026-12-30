@@ -1,3 +1,7 @@
+## SR-19　巨鯊狂襲｜圖鑑對照與環島巡覽
+
+[圖鑑對照](event/20261229_shark_attack/lookbook.html?view=3d#sun) · [一圈](event/20261229_shark_attack/lookbook.html?view=lap) · [雙模式預覽](event/20261229_shark_attack/play.html?art=1&standalone=1) · [工單](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。沿用 ART-18 和 Kevin V2 模型。選單加入連續追逐、換景與表情，進區時顯示五語羅盤地名，衝刺配放射網點速度線，開獎金局前僅露背鰭。圖鑑的動態對照使用遊戲模型與程式，不連帳戶。預設正式入口保留既有 UI。30 區、道具與動作的進一步精修、WebGL 瀏覽器與實機錄影待收。
+
 ## ART-18　巨鯊狂襲｜環島美術預覽
 
 [圖鑑](event/20261229_shark_attack/lookbook.html) · [工作單](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [來源與動作取樣](event/20261229_shark_attack/source/images/lookbook/plates.json)。接 UI-17.1。30 區、8 種補給、12 招、6 種事件和 6 組演出。可用網址片段直接選圖，包含 #sun、#move-tail、#boost、#menu-run、#landfall、#fin-only。離線程式取樣保留 V2 鯊 B 與快艇比例，角色圖不納入先前造型不符的版本。只新增預覽路徑，不將原畫當場景。五語切換、開啟原尺寸、循環翻頁與圖檔對應以 V8 模擬驗證。遊戲內重製、瀏覽器錄影、手機與使用者驗收另追。

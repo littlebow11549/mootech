@@ -1,13 +1,13 @@
 // A visual client of Voyage. It receives only the announced phase and displayed rate.
 // Distances are independent of the account and never determine a result.
-import {createWorld} from './free/world.js?v=sr16'
-import {clamp,smooth,sin,PI} from './free/sea.js?v=sr16'
+import {createWorld} from './free/world.js?v=sr19'
+import {clamp,smooth,sin,PI} from './free/sea.js?v=sr19'
 import {lapLength,sectorLength} from './free/course.mjs?v=sr16'
 import {makeEffects} from './bonus-effects.js?v=sr16'
 
 const trackKey='shark.bonus.route.v2'
 const stationary=['ready','won','lost','between']
-function direct(phase,t,rate,clock,afterBlast){
+export function direct(phase,t,rate,clock,afterBlast){
   const speed=clamp((rate-100)/100),drive=phase==='run'
   const wave=(t+.52)%4.5
   // A feint in open water. Nothing here reads the next event or the stop multiplier.
@@ -26,6 +26,8 @@ function direct(phase,t,rate,clock,afterBlast){
   const afloat=drive||crisis||saved
   const surge=drive?sin(clock*2.1)*.49:0
   return {
+    // Break the surface only once the round actually advances.
+    patrol:drive?1-smooth(0,.76,t):['ready','countdown','pending','between'].includes(phase)?1:0,
     hit:Math.max(strike,attack*.7),snap:Math.max(strike,attack),miss:recover,
     bt:crisis?t*.88:caught||blast?1.1+t:Math.max(0,wave-.47),mt:t,
     pose:[focus,fury,recover*smooth(0,.45,t),(1-focus)*(1-smooth(.02,.12,Math.abs(clock%4.6-1.4)))],
@@ -85,6 +87,7 @@ export async function createBonus(canvas,progress){
       }
       shot.pose=shot.pose.map((v,i)=>prior.pose[i]+(v-prior.pose[i])*blend)
     }
+    if(phase==='run'&&prior&&prior.patrol===0)shot.patrol=0
     if(reduced.matches)shot.roll=shot.zoom=0
     current=shot
     route.distance=(route.distance+shot.speed*wait)%lapLength

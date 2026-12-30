@@ -7,11 +7,12 @@
 <meta name="robots" content="noindex">
 <title>巨鯊狂襲 · 美術預覽</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/css/lookbook.css?v=art18">
+<link rel="stylesheet" href="assets/css/arrival.css?v=sr19">
+<link rel="stylesheet" href="assets/css/lookbook.css?v=art19">
 <script defer src="assets/js/config.js?v=art18"></script>
-<script defer src="assets/js/locale.js?v=sr16"></script>
+<script defer src="assets/js/locale.js?v=sr19"></script>
 <script defer src="assets/js/text-chase.js?v=sr16"></script>
-<script defer src="assets/js/lookbook.js?v=art18"></script>
+<script defer src="assets/js/lookbook.js?v=art19"></script>
 </head>
 <body>
   <header>
@@ -28,10 +29,23 @@
     <article>
       <figure id="board" class="frame">
         <button id="zoom" data-label="bookOpen"><img alt="" id="focusArt" fetchpriority="high" decoding="async"></button>
+        <div id="study" data-state="play" hidden>
+          <canvas id="realtime" data-role="study" data-art="1"></canvas>
+          <output id="studyStatus"></output>
+        </div>
         <button class="prev" data-shift="-1" data-label="bookPrev"></button>
         <button class="next" data-shift="1" data-label="bookNext"></button>
         <span id="missing" data-text="bookError" hidden></span>
       </figure>
+      <div id="switches">
+        <div>
+          <button id="asImage" aria-pressed="true" data-text="asImage"></button>
+          <button id="asModel" aria-pressed="false" data-text="asModel"></button>
+          <button id="asLap" aria-pressed="false" data-text="asLap"></button>
+        </div>
+        <button id="hold" hidden data-text="hold"></button>
+        <a id="tryArt" data-text="tryArt"></a>
+      </div>
       <section id="details" aria-live="polite">
         <div>
           <div class="legend"><span id="plate"></span><span id="mediaKind"></span></div>

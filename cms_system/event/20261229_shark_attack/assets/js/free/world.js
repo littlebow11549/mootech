@@ -1,9 +1,10 @@
+import {makeScreenFX} from './screen-fx.js?v=sr19'
 import {makeCircuit} from './circuit.js?v=sr16'
 import {loadBay} from './bay.js?v=sr16'
 import {createExpression,expressionAt} from './expression.js?v=sr16'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 import {GLTFLoader} from '../../../../20261222_porters_surprise/assets/js/vendor/GLTFLoader.js'
-import {makeWater,dice,smooth,clamp} from './sea.js?v=sr16'
+import {makeWater,dice,smooth,clamp} from './sea.js?v=sr19'
 
 import {actionPose,steerOffset} from './motion.js?v=sr16'
 import {makePickups} from './pickups.js?v=sr16'
@@ -21,21 +22,33 @@ function spray(scene){
     fragmentShader:'void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(.86,.99,1.,.84*(1.-smoothstep(.19,.5,r)));}'
   }))
   foam.frustumCulled=false;scene.add(foam)
-  return (t,boat,fish,impact,boost,height)=>{
-    foam.material.uniforms.size.value=height*.082
-    for(let i=0;i<count;i++){
+  return (t,boat,fish,impact,boost,height,patrol=0,yaw=0)=>{
+    foam.material.uniforms.size.value=height*.082*(1-.76*patrol)
+    const drops=Math.ceil(count*(1-.93*patrol))
+    foam.geometry.setDrawRange(0,drops)
+    const dx=sin(yaw),dz=cos(yaw)
+    for(let i=0;i<drops;i++){
       const k=i*4, aft=i<690,base=aft?boat:fish,side=i%2?1:-1
       const f=(seeds[k]+t*(1.2+seeds[k+1]))%1
       const y=4*f*(1-f)*seeds[k+2]
+      if(i<80&&patrol>.67){
+        const along=.35-f*(1.1+seeds[k+3]),across=side*(.07+.13*seeds[k+1]+f*.47)
+        pos.setXYZ(i,fish.x+dx*along+dz*across,.04+y*.21,fish.z+dz*along-dx*across)
+        continue
+      }
       const z=aft?1.87-seeds[k+3]*3-f*2.3:3-seeds[k+3]*4-f*3
       pos.setXYZ(i,base.x+side*((aft?.8:2.05)+f*(.72+seeds[k+1]*1.9))+z*(aft?boat.yaw:0),
-        (aft?.04:Math.min(0,fish.y+.3))+y*(aft?(boost?1.6:.88):1+impact*1.9),base.z+z)
+        (aft?.04:Math.min(0,fish.y+.3))+y*(1-patrol)*(aft?(boost?1.6:.88):1+impact*1.9),base.z+z)
     }
     pos.needsUpdate=true
   }
 }
 export async function createWorld(canvas,buildEffects,progress){
-  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
+  const revised=canvas.dataset.art==='1'||(typeof SharkText!=='undefined'&&SharkText.art===true)
+  const parade=canvas.dataset.role==='menu'
+  const study=canvas.dataset.role==='study'
+  let lensMode=''
+  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:parade?'low-power':'high-performance'})
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(48,1,.15,1400)
   const sun=new T.DirectionalLight(0xfff1d4,1.84);sun.position.set(5,9,6)
   const rim=new T.DirectionalLight(0xc1efff,2.8);rim.position.set(-3,5,-6)
@@ -70,15 +83,18 @@ export async function createWorld(canvas,buildEffects,progress){
   const effects=buildEffects?.(scene)
   const pickups=effects?null:makePickups(scene),impact=effects?null:burst(scene)
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  const screenFX=revised&&canvas.closest&&typeof document!=='undefined'?makeScreenFX(canvas,reduced):null
+  const patrolPoint=new T.Vector3()
   let swimClock=0
   let time=0,water=0,quality=1,width=0,height=0
   function size(q=quality){
     if(!canvas.clientWidth||!canvas.clientHeight)return
     quality=q;width=canvas.clientWidth;height=canvas.clientHeight
-    const ratio=Math.min(devicePixelRatio,2,Math.sqrt(1550000/(width*height)))*quality
+    const ratio=Math.min(devicePixelRatio,2,Math.sqrt((parade?1080000:1550000)/(width*height)))*quality
     renderer.setSize(Math.round(width*ratio),Math.round(height*ratio),false)
     camera.aspect=width/height;camera.fov=camera.aspect>1?50:51
-    if(effects){
+    if(parade)camera.fov=Math.max(32,23/camera.aspect)
+    else if(effects){
       const wide=canvas.dataset.wide==='true'
       camera.clearViewOffset()
       camera.fov=wide?35:Math.max(36,32/camera.aspect)
@@ -106,7 +122,19 @@ export async function createWorld(canvas,buildEffects,progress){
       pose:expressionAt(g,time,review,crash)}
   }
   function draw(g,dt,crash=0,review=null,shot=null){
-    if(width!==canvas.clientWidth||height!==canvas.clientHeight)size()
+    if(width!==canvas.clientWidth||height!==canvas.clientHeight){size();lensMode=''}
+    if(study){
+      const lens=shot?.actor?'menu':shot?'bonus':'chase'
+      if(lens!==lensMode){
+        lensMode=lens
+        camera.fov=lens==='menu'?Math.max(32,23/camera.aspect):lens==='bonus'?36:camera.aspect>1?50:51
+        camera.updateProjectionMatrix()
+      }
+      if(shot){
+        pickups({ended:true},time,boat,g.wide)
+        impact(-1,boat.position)
+      }
+    }
     const wide=shot?g.wide:width>height
     const boost=shot?shot.boost:g.boost>0?Math.min(1,5*g.boost,5*(3-g.boost)):0
     time+=dt;water+=dt*(shot?shot.swell:1+boost)
@@ -144,6 +172,17 @@ export async function createWorld(canvas,buildEffects,progress){
       boat.rotation.set(-.15+1.08*sin(PI*review.flip),.18,review.flip*2*PI)
     }
     fish.rotation.z+=pose[2]*.16
+    const patrol=revised&&shot?shot.patrol||0:0
+    if(patrol){
+      // A level keel keeps the tail submerged. V2 in swim has a 3.078 m fin tip,
+      // a 1.82 m crown and a 1.2 m tail. Local water travel is less than .20 m.
+      const u=time*.73
+      fish.position.lerp(patrolPoint.set(2.19*sin(u),-2.25+.04*sin(u*3.1),-5.55+.51*cos(u)),patrol)
+      fish.rotation.set(fish.rotation.x*(1-patrol),
+        fish.rotation.y*(1-patrol)+.98*cos(u)*patrol,fish.rotation.z*(1-patrol))
+      boat.rotation.y*=1-.87*patrol
+      boat.rotation.z*=1-.48*patrol
+    }
     const pull=boost*1.6+air*1.7
     camera.position.set(.29*sin(.64*time)+turn*.42,wide?4.6:5.15,(wide?16:16.3)+pull)
     // Orbit around the chase so near piers and distant cliffs separate in the model viewer.
@@ -159,13 +198,22 @@ export async function createWorld(canvas,buildEffects,progress){
       camera.rotateZ(sin(32*crash)*.063*pulse)
       camera.position.y+=.18*sin(25*crash)*pulse
     }
-    if(shot){
+    if(shot?.actor){
+      const p=shot.actor,b=shot.hull
+      fish.position.set(p[0],p[1],p[2])
+      fish.rotation.set(p[3],p[4],p[5])
+      boat.position.set(b[0],b[1],b[2])
+      boat.rotation.set(b[3],b[4],b[5])
+      camera.position.set(.34*turn,4.95+shot.rise,19.1-shot.zoom)
+      camera.lookAt(.48*turn,1.28+shot.rise*.18,0)
+      camera.rotateZ(shot.roll)
+    }else if(shot){
       fish.position.z+=shot.close
       boat.rotation.x-=shot.lift
       camera.position.set(.22*sin(.64*time)+turn*.44,4.1+shot.rise,15.65+pull-shot.zoom)
       camera.lookAt(turn*.41,1.78+shot.rise*.44,0)
       camera.rotateZ(shot.roll)
-      effects(shot,time,boat.position)
+      effects?.(shot,time,boat.position)
     }
     circuit(g,wide,camera,time)
     const {y:heat,z:storm,w:night}=uniforms.climate.value
@@ -174,9 +222,10 @@ export async function createWorld(canvas,buildEffects,progress){
     rim.color.setRGB(.52+.44*heat-.26*night,.86-.44*heat,1-.63*heat)
     rim.intensity=2.8+1.1*night+uniforms.flash.value
     const splash=Math.max(hit,move?.spray||0)
-    sea(water,camera,boat,fish,clamp(sy+1),splash,canvas)
-    foam(water,Object.assign(boat.position,{yaw:boat.rotation.y}),fish.position,splash,boost,canvas.height)
+    sea(water,camera,boat,fish,clamp(fish.position.y+1),splash,canvas,patrol)
+    foam(water,Object.assign(boat.position,{yaw:boat.rotation.y}),fish.position,splash,boost,canvas.height,patrol,fish.rotation.y)
     renderer.render(scene,camera)
+    screenFX?.(g,dt,time,boost,review)
   }
   return {draw,size,renderer,actions,boat,fish}
 }
