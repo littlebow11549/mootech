@@ -2,8 +2,8 @@ import {waves} from './scenery/ocean.js?v=sr29'
 import {cloudDensity} from './scenery/cumulus.js?v=sr28'
 import {wavePattern} from './surface-patterns.js?v=sr23'
 import {mirrorGLSL} from './reflections.js?v=sr28'
-import {atmosphere,atmosphereGLSL} from './atmosphere.js?v=sr30'
-import {reflection} from './weather.js?v=sr30'
+import {atmosphere,atmosphereGLSL} from './atmosphere.js?v=sr33'
+import {reflection} from './weather.js?v=sr33'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 export const {sin,cos,PI,sqrt,pow,abs,max,min}=Math, tau=PI*2
 export const clamp=x=>min(1,max(0,x)), mix=(a,b,t)=>a+(b-a)*t
@@ -22,7 +22,7 @@ function noiseMap(){
  return tex
 }
 export function makeWater(scene,revised=false,clouds=null){
- const uniforms={finTrack:{value:new T.Vector3()},optics:{value:new T.Vector4()},air:{value:new T.Vector4()},zenith:{value:new T.Vector3()},seconds:{value:0},climate:{value:new T.Vector4()},haze:{value:new T.Vector3()},flash:{value:0},resolution:{value:new T.Vector2()},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
+ const uniforms={strike:{value:new T.Vector4(0,0,-1,0)},finTrack:{value:new T.Vector3()},optics:{value:new T.Vector4()},air:{value:new T.Vector4()},zenith:{value:new T.Vector3()},seconds:{value:0},climate:{value:new T.Vector4()},haze:{value:new T.Vector3()},flash:{value:0},resolution:{value:new T.Vector2()},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
  const {data,nx,ny,nz}=clouds||cloudDensity()
  const volume=new T.Data3DTexture(data,nx,ny,nz)
  volume.format=T.RGFormat
@@ -51,7 +51,7 @@ export function makeWater(scene,revised=false,clouds=null){
  const sea=mesh(scene,grid,new T.ShaderMaterial({
   side:T.DoubleSide,uniforms,
   vertexShader:`
-   uniform float t;uniform vec4 climate;varying vec3 P;varying vec2 slope;
+   uniform float t;uniform vec4 climate,strike;varying vec3 P;varying vec2 slope;
    void main(){
     P=position;float x=P.x,z=P.z+7.7*t;
     float a=x*.87+z*1.25663706,b=-x*1.8+z*.81681409,c=x*2.8+z*2.07345115;
@@ -59,12 +59,22 @@ export function makeWater(scene,revised=false,clouds=null){
     P.y+=climate.z*.46*sin(.55*x+.7*z)*smoothstep(6.,25.,-P.z)*(1.-smoothstep(69.,142.,-P.z));
     P.y+=.033*cos(.291*x+.53*z-1.1*t)+.014*sin(3.6*z+1.6*x);
     slope=vec2(.061*cos(a)-.108*cos(b)+.072*cos(c),.085*cos(a)+.044*cos(b)+.056*cos(c));
+    if(strike.z>=.0){
+      float age=strike.z;
+      float front=1.11+10.46*(1.-exp(-2.43*max(.0,age-.052)));
+      vec2 q=P.xz-strike.xy;
+      float d=length(q)-front;
+      float a=smoothstep(.009,.137,age)*(1.-smoothstep(.23,1.16,age))*strike.w;
+      float crest=exp(-d*d*2.41);
+      P.y+=a*(crest*.397-.183*exp(-.69*(d+.848)*(d+.848)));
+      slope-=.919*a*d*crest*q/max(.004,length(q));
+    }
     gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
    }`,
   fragmentShader:`
    uniform vec3 tint;uniform vec2 resolution;
    varying vec3 P;varying vec2 slope;
-   uniform vec3 boat,fish,finTrack;uniform float t,hit;uniform sampler2D noiseTex;
+   uniform vec4 strike;uniform vec3 boat,fish,finTrack;uniform float t,hit;uniform sampler2D noiseTex;
    ${reflection}
    ${waves}
    ${revised?mirrorGLSL+'uniform vec3 vortex;':''}
@@ -83,7 +93,8 @@ export function makeWater(scene,revised=false,clouds=null){
     vec3 c=offshore(uv,t,E,N,dist,P.y,m,ripple);
     vec2 q=P.xz-boat.xz,h=P.xz-fish.xz;
     vec2 detail=texture2D(noiseTex,uv*vec2(.49,1.4)+m*.35).rg;
-    c*=1.-.81*exp(-dot(q*q,vec2(.57,.15)))-mix(.58,.17,finTrack.x)*exp(-dot(h*h,vec2(.157,.095)));
+    float air=smoothstep(.167,.461,strike.z)*(1.-smoothstep(.758,1.051,strike.z));
+    c*=1.-(.81-.514*air)*exp(-dot(q*q,vec2(.57,.15))*(1.-air*.27))-mix(.58,.17,finTrack.x)*exp(-dot(h*h,vec2(.157,.095)));
     vec2 streak=q-vec2(.11*sin(q.y*14.),3.12);
     c+=vec3(.84,.33,.04)*exp(-dot(streak*streak,vec2(1.2,.84)))*smoothstep(.25,.73,detail.y);
     vec2 back=mat2(cos(boat.y),sin(boat.y),-sin(boat.y),cos(boat.y))*q;
@@ -91,7 +102,7 @@ export function makeWater(scene,revised=false,clouds=null){
     float edge=abs(back.x)-.43-.31*trail;
     float wake=exp(-abs(edge)/(.16+.126*max(0.,trail)))*1.75;
     wake+=.72*exp(-back.x*back.x/(1.+abs(trail)))*smoothstep(2.,4.,trail);
-    wake*=.73*smoothstep(-.52,.86,trail)*(1.-smoothstep(6.,21.,trail));
+    wake*=(.73-.57*air)*smoothstep(-.52,.86,trail)*(1.-smoothstep(6.,21.,trail));
     float crest=abs(length(h*vec2(1.,.81))-2.04-hit*1.45);
     float foam=wake+exp(-crest*1.42)*fish.y*(1.12+hit);
     if(finTrack.x>0.){
@@ -109,7 +120,36 @@ export function makeWater(scene,revised=false,clouds=null){
     c=mix(c,mix(vec3(.34,.89,.99),vec3(1.),.5+m.x*.52),foam);
     vec3 seaColor=reflectSky(c,E,ripple.g+.092*(detail.x-.5),P.y,dist);
     ${revised?'seaColor=coastReflection(seaColor,P,N,dist,detail.g);':''}
-    gl_FragColor=vec4(mix(seaColor,c,foam*.84),1.);
+    seaColor=mix(seaColor,c,foam*.84);
+    // Dark jade, cooler reflections and a scattering veil at the plunge pools.
+    float fresh=smoothstep(.77,1.,optics.w);
+    if(fresh>.0){
+      float froth=smoothstep(.64,.98,seaColor.r);
+      seaColor*=mix(vec3(1.),vec3(.69,.71,.666),fresh*(1.-froth)*.97);
+      seaColor+=fresh*vec3(.041,.063,.036)*(.7+.63*m.r);
+      seaColor=mix(seaColor,vec3(.76,.842,.939),fresh*smoothstep(31.,88.,dist+4.71*(m.g-.5))*.93);
+    }
+    if(strike.z>=.0){
+      vec2 s=P.xz-strike.xy;
+      float age=strike.z;
+      float range=length(s);
+      float phase=range-1.11-10.46*(1.-exp(-2.43*max(.0,age-.052)));
+      float lace=detail.r*.63+detail.g*.37;
+      float foamFront=1.-smoothstep(.0,.21+1.11*age,abs(phase+(lace-.5)*1.23));
+      float wash=smoothstep(.145,.76,m.x+lace-.49)*smoothstep(.0,1.,-phase)*(1.-smoothstep(.06,4.,-phase));
+      float white=smoothstep(.0,.12,age)*(1.-smoothstep(.42,1.24,age))*strike.w;
+      seaColor=mix(seaColor,vec3(.76,1.,1.),.91*white*clamp(foamFront*(.26+lace)+wash,.0,1.));
+      float reflected=abs(s.x+1.62*N.x+.83*(m.g-.5));
+      float spread=exp(-.716*reflected*reflected/(1.+.28*max(.0,s.y)));
+      float column=spread*smoothstep(-.54,.73,s.y)*exp(-.18*abs(s.y));
+      float ripples=smoothstep(.23,.83,lace+.53*N.z+.36*detail.r);
+      float nearGlow=exp(-.151*range*range);
+      float flash=smoothstep(.0,.096,age)*(1.-smoothstep(.141,.831,age))*strike.w;
+      seaColor*=1.-flash*column*.51;
+      seaColor+=mix(vec3(1.61,.799,.147),vec3(1.14,.257,.033),smoothstep(.13,.54,age))*
+        flash*(nearGlow*.47+column*(.12+2.13*ripples));
+    }
+    gl_FragColor=vec4(seaColor,1.);
    }`
  }))
  // Curled bow waves with a broken lip. Kept in the same water plane as the hull.

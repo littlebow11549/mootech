@@ -1,8 +1,8 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr30'
-import {cryosphere} from './icefield.js?v=sr30'
-import {lightworks} from './lightworks.js?v=sr30'
-import {outpost} from './outpost.js?v=sr30'
-import {penguins} from './polar.js?v=sr30'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr33'
+import {cryosphere} from './icefield.js?v=sr33'
+import {lightworks} from './lightworks.js?v=sr33'
+import {outpost} from './outpost.js?v=sr33'
+import {penguins} from './polar.js?v=sr33'
 
 // A tunnel through a shelf glacier. The intrados runs all the way through
 // to the back of the ice and has a separate, irregular fracture at each end.

@@ -270,7 +270,7 @@
       loading=true
       el('hold').hidden=true
       note('waitScene')
-      import('./free/study.js?v=sr30').then(mod=>mod.openStudy(el('realtime'),problem,()=>{
+      import('./free/study.js?v=sr33').then(mod=>mod.openStudy(el('realtime'),problem,()=>{
         note('loopDone');pause(true)
       },next==='asLap'?'lap':target)).then(ready=>{loading=false;stage=ready;display()}).catch(problem)
     }

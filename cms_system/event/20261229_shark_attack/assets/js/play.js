@@ -347,7 +347,7 @@
     SharkLoading.begin()
     const progress=SharkLoading.update
     try{
-      const {createBonus}=await import('./bonus.js?v=sr30')
+      const {createBonus}=await import('./bonus.js?v=sr33')
       progress(24)
       const ready=await createBonus(canvas,progress)
       if(!fallback){

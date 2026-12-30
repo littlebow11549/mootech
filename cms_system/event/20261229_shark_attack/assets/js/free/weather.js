@@ -66,7 +66,11 @@ export function weather(scene,shared,rand){
         p.z=mod(p.z+seconds*3.82+30.,38.)-30.;
         vec4 eye=viewMatrix*vec4(p,1.);
         gl_Position=projectionMatrix*eye;
-        gl_PointSize=clamp(resolution.y*(.09+.06*air.y)/max(.5,-eye.z),1.25,16.);
+        // Keep a sparse set of petals distinct from the paired rain
+        // vertices. Phase is tied to the simulation, even in Bonus replays.
+        float seed=fract(position.x*.427+position.z*.191+position.y*.719);
+        gl_PointSize=clamp(resolution.y*(.09+.169*air.y)/max(.5,-eye.z),1.25,15.);
+        if(seed<.69*air.y)gl_Position=vec4(2.,2.,2.,1.);
       }`,
     fragmentShader:`
       uniform vec4 air;varying float phase;
@@ -75,6 +79,14 @@ export function weather(scene,shared,rand){
         float s=sin(phase),c=cos(phase);
         p=mat2(c,s,-s,c)*p;
         float a=length(p*vec2(1.+1.31*air.y,1.));
+        float petal=air.y;
+        if(petal>.01){
+          vec2 g=p;
+          g.x+=g.y*.37;
+          g.x*=1.46+.34*cos(phase*2.);
+          float shape=length(g)+smoothstep(.256,.39,g.y)*(1.-smoothstep(.01,.13,abs(g.x)))*.096;
+          a=mix(a,shape,petal);
+        }
         vec3 col=vec3(.9,.99,1.)*air.x+vec3(1.,.59+.19*c,.82)*air.y+vec3(1.,.78,.44)*air.z;
         float w=air.x+air.y+air.z;
         gl_FragColor=vec4(col/max(.001,w),(.78+.17*s)*min(1.,w)*(1.-smoothstep(.17,.5,a)));
@@ -98,7 +110,7 @@ export const reflection=`
   uniform float flash;
   uniform vec3 haze,zenith;
   uniform vec4 optics,air;
-  uniform vec4 sourceLight,phenomena,skyline,cloudTop;
+  uniform vec4 sourceLight,phenomena,skyline,cloudTop,harborLight;
   vec3 reflectSky(vec3 c,vec3 ray,float glint,float height,float d){
     float strength=sourceLight.w;
     float mobile=1.-smoothstep(.46,1.13,resolution.x/max(1.,resolution.y));
@@ -129,6 +141,17 @@ export const reflection=`
     painted=mix(painted,painted*(.69+.38*zenith)+haze*.21,mist*.74+.074);
     vec3 column=mix(vec3(.73,.98,1.),vec3(1.,.53,.17),max(low,phenomena.y));
     painted+=column*strength*path*(.17+.81*low+.29*phenomena.y)*(.46+.54*smoothstep(14.,47.,d));
+    if(harborLight.y>.0){
+      float gate=exp(-13.8*abs(abs(x)-.24))*(.061+.147*glare);
+      float sunBeam=exp(-15.1*abs(x))*(.47+.37*glare+2.04*pow(glare,3.));
+      vec3 dusk=min(base,vec3(.76,.991,1.11))*vec3(.723,.697,.59)+vec3(.041,.014,.021);
+      dusk*=1.-.647*exp(-11.*abs(x));
+      dusk+=vec3(.47,.128,.019)*exp(-12.7*abs(x))*(.21+.76*glare);
+      dusk+=vec3(1.,.387,.061)*sunBeam*(.47+1.031*smoothstep(8.,51.,d));
+      dusk+=vec3(.98,.117,.016)*gate*(.57+.43*smoothstep(9.,63.,d));
+      dusk+=vec3(.199,.097,.071)*smoothstep(41.,143.,d);
+      painted=mix(painted,dusk,harborLight.y);
+    }
     if(phenomena.x>.001){
       float spread=mix(1.,.46,mobile);
       float tower=exp(-10.81*abs(-ray.x-.421*spread+.174*(glint-.5)));

@@ -1,5 +1,5 @@
 import {artisan} from './artisan.js?v=sr28'
-import {buildReach} from './shoreline.js?v=sr30'
+import {buildReach} from './shoreline.js?v=sr33'
 import {inlets} from './inlets.js?v=sr28'
 import {orient} from './orient.js?v=sr20'
 import {classics} from './classics.js?v=sr20'

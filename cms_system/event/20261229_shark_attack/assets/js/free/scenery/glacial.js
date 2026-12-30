@@ -1,4 +1,4 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr30'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr33'
 
 const gray=[0x544853,0x695d56,0x695e64,0x584d56,0x393841]
 const white=0xffffff
@@ -6,7 +6,7 @@ const white=0xffffff
 // independently tilted summit traces a wind-sculpted fringe of snow.
 export function escarpment(b){
   const {range,random,pick,group,grid,icicle,rod,froth,wash}=b
-  function spur(x,y,z,w,h,d,azimuth=.18,slope=.16,cap=.47,tilt=.42,n=14,palette=gray){
+  function spur(x,y,z,w,h,d,azimuth=.18,slope=.16,cap=.47,tilt=.42,n=14,palette=gray,mat=M.slate){
     const stone=pick(palette),seed=range(1.86,7.11),e=range(.36,.81)
     const outline=Array.from({length:n},(_,i)=>{
       const a=tau*(i+range(-.17,.18))/n
@@ -25,7 +25,7 @@ export function escarpment(b){
       const cuts=[[0,1.08],[.19,1.11],[.371,1.023],[.417,.99],[.734,.97],[.833,.914],[.962,.871],[1,.719],[1.02,.56],[1.06,0]]
       grid(n,cuts.length-1,(u,v,i,j)=>{
         const [a,r]=cuts[j],S=outline[i][3]
-        return [rim(i,r,a,r>0?range(-.147,.091):0,range(-.073,.04)),stone,M.slate,range(.83,1.06)*S]
+        return [rim(i,r,a,r>0?range(-.147,.091):0,range(-.073,.04)),stone,mat,range(.83,1.06)*S]
       },true)
       if(cap<=0)return
       const veil=[[.781,.94,-.37],[.91,.956,-.27],[.94,.979,.31],[.871,1,.68],[.73,1.02,.873],[.514,1.038,.99],[.267,1.057,1.06],[0,1.076,1.12]]

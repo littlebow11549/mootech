@@ -1,8 +1,7 @@
 // Short-lived geometry in the same lit scene as the runtime boat and shark.
 import * as T from '../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 import {mergeGeometries} from '../../../20261222_porters_surprise/assets/js/vendor/BufferGeometryUtils.js'
-import {sin,cos,PI,smooth,dice} from './free/sea.js?v=sr30'
-import {burst} from './free/blast.js?v=sr30'
+import {sin,cos,PI,smooth,dice} from './free/sea.js?v=sr33'
 
 // Loft the keel, gunwale and cabin between transverse sections, stern to bow.
 function loft(sections){
@@ -85,6 +84,6 @@ function rescueCraft(scene){
   }
 }
 export function makeEffects(scene){
-  const assist=rescueCraft(scene),fire=burst(scene,typeof SharkText!=='undefined'&&SharkText.art===true)
-  return (shot,time,boat)=>{assist(shot.rescue,time);fire(shot.burst,boat)}
+  const assist=rescueCraft(scene)
+  return (shot,time)=>assist(shot.rescue,time)
 }

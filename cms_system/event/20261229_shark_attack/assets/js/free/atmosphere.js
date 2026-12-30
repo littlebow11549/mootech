@@ -12,9 +12,9 @@ const keys={
   snow:      [.808,.56,.032,.88,0xdbedff,0xfffffc,.47,.35],
   aurora:    [0,.093,.01,.918,0x64bcff,0x93affd,.13,.1],
   frost:     [-.893,.63,.024,.57,0xffdedc,0xffe2e5,.58,.65],
-  mist:      [.67,.52,.042,.54,0xbcdfff,0xffffee,.68,.94],
-  sunrise:   [.0,.079,.024,1,0xff983f,0xffb071,.6,.18],
-  petals:    [.65,.53,.032,.71,0xc6ebff,0xfff8fa,.31,.29],
+  mist:      [.553,.551,.042,.853,0xbcdfff,0xffffee,.46,.83],
+  sunrise:   [.029,.091,.022,1,0xff983f,0xffb071,.6,.18],
+  petals:    [-.59,.56,.032,.877,0x8dcfff,0xfff8fa,.27,.29],
   lanterns:  [-.12,.043,.015,.07,0xd8819e,0x665da5,.53,.4],
   shower:    [.29,.27,.028,.74,0xc1e8ff,0xffefce,.81,.66],
   jade:      [-.19,.48,.045,.64,0xaff1ff,0xfff9d8,.57,.51],
@@ -36,18 +36,19 @@ const keys={
   rainbow:   [.75,.51,.032,.79,0xddf2ff,0xfffeeb,.57,.21]
 }
 const rgb=x=>[(x>>16)/255,(x>>8&255)/255,(x&255)/255]
-export const atmosphere=['sourceLight','skyline','cloudTop','phenomena']
+export const atmosphere=['sourceLight','skyline','cloudTop','phenomena','harborLight']
 for(const [name,row] of Object.entries(keys)){
   const [, , , ,low,light,cover,fog,id]=row
   keys[name]=[row.slice(0,4),[...rgb(low),cover],[...rgb(light),fog],
-    [+(id===1),+(id===2),+(id===3),+(name==='aurora')]]
+    [+(id===1),+(id===2),+(id===3),+(name==='aurora')],
+    [+(name==='mist'),+(name==='sunrise'),+(name==='petals'),+(name==='lanterns')]]
 }
 export function skyKeys(weather){return keys[weather]}
 
 // The sky is evaluated in view rays. Drift varies by height. A second, smaller
 // cloud sample above the ray is used to shade its sunward rim and shadow.
 export const atmosphereGLSL=`
-  uniform vec4 sourceLight,skyline,cloudTop,phenomena;
+  uniform vec4 sourceLight,skyline,cloudTop,phenomena,harborLight;
   uniform vec2 resolution;
   uniform vec4 climate,optics,air;
   uniform vec3 haze,zenith;
@@ -219,6 +220,20 @@ export const atmosphereGLSL=`
     c+=sourceLight.w*(1.-moon)*(1.-phenomena.w)*(.48+.9*storm)*(.24+falloff)*shafts*vec3(1.,.736,.38)*smoothstep(.065,.31,s.y);
     float sunny=(1.-.63*storm)*(1.-.56*climate.w)*(1.-phenomena.w);
     c+=fire*(.82*sunny+.32*umbra)*exp(-r*9.4)*sourceLight.w;
+    if(harborLight.y>.01){
+      // Luminous apricot horizon with filaments of backlit cirrus.
+      float z=clamp(q.y,0.,1.);
+      vec2 cirrus=q*vec2(.71,2.87)+vec2(seconds*.0018,0.);
+      float line=puff(cirrus+vec2(.34,.01))+.38*puff(cirrus*vec2(1.27,3.96));
+      vec3 base=mix(vec3(1.,.51,.349),vec3(.988,.674,.681),smoothstep(.01,.214,z));
+      base=mix(base,vec3(.443,.536,.797),smoothstep(.131,.518,z));
+      base+=vec3(.377,.246,.056)*smoothstep(.52,.876,line);
+      float haloCloud=puff(cirrus*vec2(1.27,.691)+vec2(-.391,.043))+.47*puff(cirrus*vec2(1.19,3.1)+.11);
+      float d=smoothstep(.48,.73,haloCloud);
+      base+=vec3(.239,.143,.073)*d*(.3+.7*smoothstep(.114,.41,q.y));
+      c=mix(c,base,.58*harborLight.y);
+      c+=harborLight.y*exp(-9.17*r)*vec3(.421,.254,.043);
+    }
     float lunar=length(delta-vec2(.019,.008));
     vec3 disc=vec3(1.,.973,.787)+light*.55;
     float mask=(1.-smoothstep(R-.0016,R+.0016,r))*sourceLight.w;

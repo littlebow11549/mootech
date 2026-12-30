@@ -1,3 +1,7 @@
+## ENV-33-QA　巨鯊狂襲｜千瀑谷、潮汐鳥居、櫻花浮塔及兩模式撞擊
+
+[遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [即時取景](event/20261229_shark_attack/lookbook.html?view=3d&lang=zh#sun)。沿用已發布的直式選單。依既定分批發布授權追加 09 至 11 實體模型及兩模式火光、煙和衝擊波。首區按需載入、11 區航道、兩種 Worker 路徑、遊戲流程和 30 區計時通過。接續 12 至 14，實機及玩家美術確認待驗。
+
 ## MENU-32-QA　巨鯊狂襲｜舊版直式主選單與手機遊玩轉向
 
 [遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [即時取景](event/20261229_shark_attack/lookbook.html?view=3d&lang=zh#sun)。主選單固定直式，選定遊戲並載入完畢後，僅手機能隨方向轉橫式。返回立即恢復直式。4cbb804 原封面、原主視覺與玩法不變，6b02908 草圖已撤回。兩模式返回、延後載入、五語與建置已測。3D 精修 09 至 30 和撞擊另批處理。

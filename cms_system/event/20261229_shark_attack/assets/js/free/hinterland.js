@@ -1,5 +1,5 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {mix,smooth,tau} from './sea.js?v=sr30'
+import {mix,smooth,tau} from './sea.js?v=sr33'
 
 // A continuous mountain belt beyond the individual coastal sets. Three rows of
 // folded ridges move at different apparent speeds in the plane of the shore.
@@ -34,11 +34,19 @@ function rangeAt(area){
       let h=height*(.81+.36*l)*pow(max(.032,crest),profile)*gully
       // A single isolated summit rises beyond the cherry terraces. The
       // foothills open out to a much wider inlet under the kitsune gate.
-      if(index===10&&l===2){
-        const r=abs(t+.013)
-        h=23*crest+100*exp(-9.7*r**1.27)+6*cos(81*t)*min(1,r*21)
+      if(index===10){
+        h=5.81+l*5.61+height*crest*(.21+.13*l)+(.14+.39*l)*height*smooth(.14,.49,abs(t))
       }
-      if(index===9||index===18)h*=.23+.77*smooth(.047,.35,abs(t))
+      if(index===8){
+        const x=t*(344+139*l),q=x/(323+l*119)
+        h=6.73+(.13+.051*l)*height*crest+(35.91+27.41*l)*smooth(.017,.151+.047*l,abs(q-.058*sin(phase)))
+        h+=sin(24*t+.1*l)*4.31+cos(157*t)*1.31
+      }
+      if(index===9){
+        h=2.13+l*5.31+(.191+.101*l)*height*crest+(.71+.39*l)*height*smooth(.114,.453,abs(t-.027))
+        h+=sin(43*t+3.11*l)*1.84+sin(91*t*2+phase)*.83
+      }
+      if(index===18)h*=.23+.77*smooth(.047,.35,abs(t))
       if(index===7||index===8||index===27)h*=.89+.13*gap
       if(index===0){
         // A volcanic ridge beyond the channel, with low terraced islets below it.
@@ -63,11 +71,41 @@ function rangeAt(area){
         const rise=pow(sin(Math.PI*v),1.16+.47*cos(phase+t*52))
         const fold=.94+.061*sin(a*3.7+v*6)+.076*cos(a*2.2-12*v)+.019*sin(a*8+v*44)
         const rough=1+.032*cos(a*9.62+v*5)+.023*sin(15*a-12*v+sin(a*23))
-        const fuji=index===10&&l===2
-        const y=rise*h*(fuji?.991+.021*sin(a*7.8+v*2.6):fold*rough)
+        // The cone has a low crater rim with radial snow gullies and
+        // exposed dark basalt. The two lower ridges hide its broad foot.
+        if(index===10&&l===2){
+          const x=(t+.176)*622,z=(v-.531)*391
+          const distance=Math.hypot(x,z)
+          const phi=Math.atan2(x,z)
+          const gorge=.47*cos(31*phi+.37*t)+.26*cos(67*phi-.311*z)+.271*sin(53*phi+.13*z)
+          const height=11.1+max(0,1-max(0,distance-15)/216)**1.74*91.17
+          const y=height+(2.41*gorge+.74*sin(phi*14))*smooth(0,28,distance)
+          const rock=.713+.241*gorge-.071*sin(phi*21)+.149*x/(distance+1)
+          const snow=smooth(63,83,y+21*gorge+3.91*cos(phi*13))
+          const brightness=1.13+.169*gorge
+          mass[pt++]=y
+          mass[pt++]=mix(.16*rock,.91*brightness,snow)
+          mass[pt++]=mix(.436*rock,.981*brightness,snow)
+          mass[pt++]=mix(.881*rock,1,snow)
+          continue
+        }
+        const y=rise*h*fold*rough
         let e=strata?.61+.055*floor(y*.143)+.1*sin(2.84*y):.65+.38*rise
-        const snow=(glacier||index===10&&l===2)?smooth(.54,.69,y/max(46,fuji?100:h)+.096*sin(5*a)-.18*(l===0)):0
+        const snow=glacier?smooth(.54,.69,y/max(46,h)+.096*sin(5*a)-.18*(l===0)):0
         e*=.93+.079*sin(a*7.88+v*2.1)+.041*sin(a*16+22*v)
+        if(index===10){
+          const c=l===1?[.213,.48,.71]:[.077,.33,.473]
+          mass[pt++]=y-1.41
+          for(let k=0;k<3;k++)mass[pt++]=c[k]*(.94+.27*e+.096*cos(21*a+v*4))
+          continue
+        }
+        if(index===8||index===9){
+          const c=index===8?(l===2?[.299,.53,.69]:l===1?[.144,.371,.49]:[.162,.314,.353]):
+            (l===2?[.701,.531,.722]:l===1?[.48,.353,.507]:[.266,.241,.317])
+          mass[pt++]=y-.57
+          for(let k=0;k<3;k++)mass[pt++]=c[k]*(.84+.32*e+.083*cos(17*a+v*4))
+          continue
+        }
         if(index===0||index===1){
           const c=l===2?[.16,.44,.84]:l===1?[.14,.53,.78]:[.28,.59,.34]
           const lit=e*(.93+.15*cos(a*3.2+5*v)+.049*sin(9*a+v*4))
@@ -121,7 +159,7 @@ export function distantShore(scene,uniforms){
       varying vec3 col,point,rock;
       varying float mist;
       uniform vec3 haze,tint;
-      uniform vec4 cloudTop;
+      uniform vec4 cloudTop,harborLight;
       uniform sampler2D noiseTex;
       uniform float seconds;
       void main(){
@@ -136,6 +174,32 @@ export function distantShore(scene,uniforms){
         result=mix(result,haze*.79+tint*.21,belt*.96*cloudTop.w);
         float mistLight=(1.-smoothstep(.0,71.,point.y))*.23;
         result=mix(result,haze*.55+tint*.45,mistLight*(.81+.27*n.r));
+        if(harborLight.y>.01){
+          float bank=1.-smoothstep(-.3,31.,point.y+.71*(n.g-.45));
+          vec3 evening=mix(ridge,vec3(.884,.637,.763),mist*.98);
+          evening=mix(evening,vec3(.967,.804,.836),bank*.791);
+          result=mix(result,evening,harborLight.y);
+        }
+        if(harborLight.x>.01){
+          float belt=(1.-smoothstep(.0,41.,point.y+17.13*(n.g-.46)))*.59+.174;
+          result=mix(result,vec3(.761,.871,.96),belt*harborLight.x);
+        }
+        if(harborLight.z>.0){
+          vec3 foothills=mix(ridge,vec3(.511,.766,1.),mist*.76);
+          float high=smoothstep(491.,511.,-point.z);
+          if(high>.1){
+            vec2 cone=vec2(point.x+109.,(point.z+563.)*3.96);
+            float a=atan(cone.x,cone.y);
+            float g=.34*sin(31.*a+.41*n.x)+.26*cos(56.*a+.029*point.y)+.13*sin(71.*a)+.288*f;
+            g+=.87*(texture2D(noiseTex,vec2(a*1.31,.024*point.y)).r-.5);
+            float cap=smoothstep(69.,93.,point.y+23.3*g+2.13*sin(17.*a));
+            vec3 side=mix(vec3(.189,.424,.786),vec3(.443,.647,.874),.51+.31*g);
+            foothills=mix(side,vec3(.923,.968,1.)+.061*g,cap);
+          }
+          float remnant=1.-smoothstep(38.,77.,point.y+(drift-.5)*27.+(n.r-.5)*19.);
+          foothills=mix(foothills,vec3(.781,.886,1.),(.441+.39*high)*remnant);
+          result=mix(result,foothills,harborLight.z);
+        }
         gl_FragColor=vec4(result,1.);
       }`
   })

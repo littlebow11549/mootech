@@ -1,13 +1,13 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {lapLength,sectorLength,route,relativeArc} from './course.mjs?v=sr30'
-import {dice,smooth,tau} from './sea.js?v=sr30'
-import {distantShore} from './hinterland.js?v=sr30'
-import {arrange} from './districts.js?v=sr30'
-import {island} from './islands.js?v=sr30'
+import {lapLength,sectorLength,route,relativeArc} from './course.mjs?v=sr33'
+import {dice,smooth,tau} from './sea.js?v=sr33'
+import {distantShore} from './hinterland.js?v=sr33'
+import {arrange} from './districts.js?v=sr33'
+import {island} from './islands.js?v=sr33'
 import {coastalMaterial} from './coastal-material.js?v=sr28'
-import {weather} from './weather.js?v=sr30'
-import {authored} from './scenery/navigation.js?v=sr30'
-import {blendWeather} from './climates.js?v=sr30'
+import {weather} from './weather.js?v=sr33'
+import {authored} from './scenery/navigation.js?v=sr33'
+import {blendWeather} from './climates.js?v=sr33'
 
 export {relativeArc}
 const {sin,cos}=Math

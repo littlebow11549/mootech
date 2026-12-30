@@ -1,3 +1,5 @@
+import {shrineFinish,shrineMotion} from './varnish.js?v=sr33'
+import {riverbank,riparianMotion} from './gorge.js?v=sr33'
 import {flukeMotion,marine} from './marine.js?v=sr30'
 import {frozen} from './frozen.js?v=sr30'
 import {motion,hotRock} from './phenomena.js?v=sr30'
@@ -44,6 +46,8 @@ void main(){
   }
   ${motion}
   ${flukeMotion}
+  ${riparianMotion}
+  ${shrineMotion}
   P=p;
   W=(modelMatrix*vec4(p,1.)).xyz;
   N=mat3(modelMatrix)*n;C=paint.rgb;
@@ -54,7 +58,7 @@ export const fragment=`
 uniform sampler2D field,noiseTex;
 uniform float seconds,exposure,flash;
 uniform vec3 tint,haze,zenith;
-uniform vec4 climate,sourceLight;
+uniform vec4 climate,sourceLight,optics;
 varying vec3 P,W,N,C,A;
 varying float kind;
 ${finish}
@@ -116,7 +120,7 @@ void main(){
   vec3 col;
   if(k==17.||k==18.||k==19.||k==20.||k==23.){
     vec4 foam=whitewater(k,P);
-    opacity=foam.a;col=foam.rgb*(.33+.67*tint);
+    opacity=foam.a;col=foam.rgb*(.33+.67*tint)+vec3(.151,.116,.091)*smoothstep(.8,1.,optics.w)*float(k==17.||k==18.);
   }else{
     vec3 n=normalize(N+vec3(.00001));n*=dot(n,E)<0.?-1.:1.;
     vec2 q=vec2(P.x-P.z*.68,P.y+.47*P.z);
@@ -198,6 +202,8 @@ void main(){
     ${hotRock}
     ${frozen}
     ${marine}
+    ${riverbank}
+    ${shrineFinish}
     if(k==41.){
       float glitter=.5+.5*sin(39.*P.x+4.*sin(28.*P.z)+3.*seconds);
       col=mix(col+C*.27*tint,vec3(.21,.86,.91),.175+.21*glitter);
@@ -205,11 +211,31 @@ void main(){
 
   }
   col+=vec3(.12,.18,.23)*flash;
+  float mist=smoothstep(.77,1.,optics.w);
+  if(mist>.0){
+    float depth=smoothstep(24.,132.,dist);
+    float slope=1.-smoothstep(.0,42.+.14*dist,P.y);
+    float stratum=.5+.5*sin(.74*P.y+.11*P.x+.34*seconds);
+    float pale=mist*depth*slope*(.33+.271*slope+.056*stratum);
+    if(k==63.)pale*=.39;
+    if(k==55.){
+      vec3 baseRock=mix(vec3(.071,.238,.38),vec3(.41,.637,.76),.61+C.r*.39);
+      col=mix(col,baseRock,mist*(1.-smoothstep(92.,135.,P.y))*.89);
+      float farGlacier=smoothstep(338.,971.,dist);
+      col=mix(col,vec3(.441,.662,.886)+vec3(.412,.324,.212)*smoothstep(.55,1.62,col.r),farGlacier*.844);
+      // Distant snow falls into the same blue air as the tree line.
+      float shoulder=(1.-smoothstep(101.,434.,P.y+14.*sin(.039*P.x)))*farGlacier;
+      col=mix(col,vec3(.469,.667,.828),shoulder*.84);
+      pale*=.28;
+    }
+    float low=smoothstep(41.,95.,dist)*(1.-smoothstep(.0,17.,P.y+2.11*sin(P.x*.36)+3.41*(texture2D(noiseTex,.031*P.xz).g-.5)));
+    col=mix(col,vec3(.777,.882,.993),min(.98,pale+low*mist*.412));
+  }
   float fog=1.-exp(-max(0.,dist-32.)*.0011);
   fog+=.238*smoothstep(105.,251.,dist);
   if(k==31.||k==32.||k==33.||k==37.)fog*=.19;
   if(k==42.)fog*=.53;
-  if(k==55.)fog*=.53;
+  if(k==55.)fog*=.53-.331*mist;
   col=mix(col,mix(haze,vec3(.32,.58,.94),.33),clamp(fog,.0,.93));
   if(opacity*exposure<.015)discard;
   gl_FragColor=vec4(col,opacity*exposure);

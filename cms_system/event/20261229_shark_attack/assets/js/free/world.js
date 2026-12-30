@@ -1,21 +1,21 @@
-import {loadPorts} from './scenery/stage.js?v=sr30'
-import {anchor,cameraPlan} from './scenery/navigation.js?v=sr30'
-import {supply} from './scenery/supply.js?v=sr30'
-import {makeScreenFX} from './screen-fx.js?v=sr30'
+import {loadPorts} from './scenery/stage.js?v=sr33'
+import {anchor,cameraPlan} from './scenery/navigation.js?v=sr33'
+import {supply} from './scenery/supply.js?v=sr33'
+import {makeScreenFX} from './screen-fx.js?v=sr33'
 import {mapFinishes} from './finishes.js?v=sr23'
 import {waterMirror} from './reflections.js?v=sr28'
-import {makeCircuit} from './circuit.js?v=sr30'
+import {makeCircuit} from './circuit.js?v=sr33'
 import {loadBay} from './bay.js?v=sr23'
-import {createExpression,expressionAt} from './expression.js?v=sr30'
+import {createExpression,expressionAt} from './expression.js?v=sr33'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 import {GLTFLoader} from '../../../../20261222_porters_surprise/assets/js/vendor/GLTFLoader.js'
-import {makeWater,dice,smooth,clamp} from './sea.js?v=sr30'
+import {makeWater,dice,smooth,clamp} from './sea.js?v=sr33'
 
-import {choreography} from './choreography.js?v=sr30'
-import {actionPose,steerOffset} from './motion.js?v=sr30'
-import {makeCollectibles} from './collectibles.js?v=sr30'
-import {makePickups} from './pickups.js?v=sr30'
-import {burst} from './blast.js?v=sr30'
+import {choreography} from './choreography.js?v=sr33'
+import {actionPose,steerOffset} from './motion.js?v=sr33'
+import {makeCollectibles} from './collectibles.js?v=sr33'
+import {makePickups} from './pickups.js?v=sr33'
+import {burst} from './blast.js?v=sr33'
 
 const {sin,cos,PI}=Math
 function spray(scene){
@@ -92,9 +92,10 @@ export async function createWorld(canvas,buildEffects,progress,startDistance=0){
   const coast=buildBay(scene,uniforms)
   const circuit=makeCircuit(scene,coast,uniforms,revised)
   const effects=buildEffects?.(scene)
-  const pickups=effects?null:revised?makeCollectibles(scene,uniforms):makePickups(scene),impact=effects?null:burst(scene,revised)
+  const pickups=effects?null:revised?makeCollectibles(scene,uniforms):makePickups(scene)
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
   const screenFX=revised&&canvas.closest&&typeof document!=='undefined'?makeScreenFX(canvas,reduced):null
+  const impact=burst(scene,renderer,uniforms,boat,fish,reduced)
   const patrolPoint=new T.Vector3()
   let swimClock=0
   let time=0,water=0,quality=1,width=0,height=0
@@ -144,7 +145,6 @@ export async function createWorld(canvas,buildEffects,progress,startDistance=0){
       }
       if(shot){
         pickups({ended:true},time,boat,g.wide)
-        impact(-1,boat.position)
       }
     }
     const wide=shot?g.wide:width>height
@@ -185,9 +185,8 @@ export async function createWorld(canvas,buildEffects,progress,startDistance=0){
       boat.rotation.z+=move.sway*.42
       boat.position.y+=.21*Math.abs(move.sway)
       pickups(g,time,boat,wide,camera.aspect)
-      impact(g.ended?crash:-1,boat.position)
     }else if(review){
-      pickups(g,time,boat,wide,camera.aspect);impact(-1,boat.position)
+      pickups(g,time,boat,wide,camera.aspect)
     }
     if(review){
       fish.position.set(0,1.28+review.bite,-4.4+review.bite*2.55)
@@ -260,9 +259,11 @@ export async function createWorld(canvas,buildEffects,progress,startDistance=0){
       boat.rotation.x-=shot.lift
       camera.position.set(.22*sin(.64*time)+turn*.44,4.1+shot.rise,15.65+pull-shot.zoom)
       camera.lookAt(turn*.41,1.78+shot.rise*.44,0)
-      camera.rotateZ(shot.roll)
-      effects?.(shot,time,boat.position)
+      if(!reduced)camera.rotateZ(shot.roll)
+      effects?.(shot,time)
     }
+    if(progress&&!study&&!parade)impact.warm(camera)
+    impact.update(shot?shot.burst:!review&&g.ended?crash:-1)
     circuit(g,wide,camera,time)
     const {y:heat,z:storm,w:night}=uniforms.climate.value
     sky.intensity=1.52-.39*night-.3*storm+uniforms.flash.value
@@ -274,6 +275,7 @@ export async function createWorld(canvas,buildEffects,progress,startDistance=0){
     foam(water,Object.assign(boat.position,{yaw:boat.rotation.y}),fish.position,splash,boost,canvas.height,patrol,fish.rotation.y)
     mirror?.(camera,time,quality)
     renderer.render(scene,camera)
+    impact.composite(camera,quality)
     screenFX?.(g,dt,time,boost,review)
   }
   return {draw,size,renderer,actions,boat,fish,prepare:coast.userData.prepare}
