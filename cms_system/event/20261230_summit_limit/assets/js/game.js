@@ -1,11 +1,11 @@
-import {shatter,loadShatter} from './shatter.js?v=sl05'
+import {shatter,loadShatter} from './shatter.js?v=sl10'
 import {weatherAt,toggleSnow,snowPaused} from './weather.js?v=sl05'
 import {Climb,weatherChances} from './climb.js?v=sl05'
-import {levels,params,lang,t} from './words.js?v=sl09'
+import {levels,params,lang,t} from './words.js?v=sl10'
 import {effect,speak} from './sound.js?v=sl05'
-import {ascend,slideBack} from './ascent.js?v=sl05'
-import {showIncident} from './incidents.js?v=sl05'
-import {burst,reduced,position,pressIce} from './effects.js?v=sl043'
+import {ascend,slideBack} from './ascent.js?v=sl10'
+import {showIncident} from './incidents.js?v=sl10'
+import {setPace,paceClock,burst,reduced,position,pressIce} from './effects.js?v=sl10'
 
 const cfg=window.EVENT_CONFIG, $=id=>document.getElementById(id)
 const icon=(id,cls='')=>'<svg class="'+cls+'" aria-hidden="true"><use href="#'+id+'"/></svg>'
@@ -17,6 +17,21 @@ let previous
 try {previous=JSON.parse(localStorage.getItem(key))} catch {}
 const game=new Climb(cfg,previous), s=game.state
 let busy=false,auto=null,timer,hintTimer
+const takeover=$('takeover'), pace=$('pace')
+function displaySpeed(){
+  const rate=auto?.speed||1
+  setPace(rate)
+  $('stage').style.setProperty('--pace',rate)
+  pace.hidden=!auto
+  pace.querySelector('span').textContent=rate+'×'
+  pace.ariaLabel=pace.title=t('speed')+' '+rate+'×'
+}
+pace.onclick=()=>{
+  if(!auto)return
+  auto.speed=auto.speed%3+1
+  displaySpeed()
+}
+takeover.onclick=()=>{if(s.run&&!busy&&!auto)autoSetup()}
 function save(){try {localStorage.setItem(key,JSON.stringify(s))} catch {}}
 document.documentElement.lang=lang==='zh'?'zh-Hant':lang
 document.documentElement.dataset.skin=params.get('skin')||'sapphire'
@@ -102,6 +117,9 @@ function hud(run=s.run){
     $('hint').textContent=t('avalanche')+' · '+slideLabel(last)
     hintTimer=setTimeout(()=>{if(!busy&&!auto)$('hint').textContent=t(hint)},1800)
   }
+  takeover.hidden=!active||!!auto
+  takeover.disabled=busy
+  displaySpeed()
   action.classList.toggle('collect',!auto&&active&&step>0)
   action.classList.toggle('auto-progress',!!auto)
   secondary.classList.toggle('stop-auto',!!auto)
@@ -110,7 +128,7 @@ function hud(run=s.run){
   action.innerHTML=!active ? icon('pick')+t('start') : auto ? icon('auto')+t('progress').replace('{n}',(auto.done+1)+' / '+auto.total) :
     step ? t('collect')+' '+fmt(Math.round(s.stake*game.rates[step-1])) : icon('pick')+t('random')
   action.disabled=busy||!!auto
-  secondary.innerHTML=auto?'<i aria-hidden="true"></i>'+t('stop'):active?icon('pick')+t(run.scout?'used':'scout'):icon('auto')+t('auto')
+  secondary.innerHTML=auto?'<i aria-hidden="true"></i>'+t('stop'):active?icon('pick')+t(run.scout?'used':'scout'):icon('auto')+t(lang==='zh'?'autoTitle':'auto')
   secondary.disabled=active&&!auto&&!!run.scout
 
   for(const id of ['help','history','mode']) $(id).disabled=busy
@@ -122,7 +140,7 @@ function render(){
   place()
 }
 function panel(title,html){
-  clearTimeout(timer)
+  timer?.()
   if(title==='help'||title==='history')html='<div class="scroll">'+html+'</div>'
   $('content').innerHTML='<h2>'+t(title)+'</h2>'+html
   dialog.showModal()
@@ -157,7 +175,7 @@ function trailText(event){
 $('help').onclick=()=>{
   const label=()=>t(snowPaused()?'resumeSnow':'pauseSnow')
   const control=reduced.matches?'':'<button class="snow-control">'+label()+'</button>'
-  panel('help',['flake','pick','gem'].map((name,i)=>'<p class="rule">'+icon(name)+t('rules'+(i+1))+'</p>').join('')+forecast()+'<h3>'+t('autoTitle')+'</h3><p>'+t('autoRule')+' '+t('autoHelp')+'</p><p>'+t('demo')+'</p>'+control+button('ok'))
+  panel('help',['flake','pick','gem'].map((name,i)=>'<p class="rule">'+icon(name)+t('rules'+(i+1))+'</p>').join('')+forecast()+'<h3>'+t('autoTitle')+'</h3><p>'+t('speedHelp')+' '+t('autoRule')+' '+t('autoHelp')+'</p><p>'+t('demo')+'</p>'+control+button('ok'))
   if(control)dialog.querySelector('.snow-control').onclick=e=>{
     toggleSnow()
     e.currentTarget.textContent=label()
@@ -193,10 +211,10 @@ function start(plan=null){
 }
 // Keep the series in memory only. Reloading never authorizes another entry.
 function schedule(){
-  clearTimeout(timer)
+  timer?.()
   if(!auto||document.hidden||dialog.open) return
   if(auto.between){
-    timer=setTimeout(()=>{
+    timer=paceClock(()=>{
       if(document.hidden||dialog.open||!auto?.between)return
       auto.between=false
       busy=false
@@ -205,7 +223,7 @@ function schedule(){
     return
   }
   if(busy||!s.run)return
-  timer=setTimeout(()=>{
+  timer=paceClock(()=>{
     if(!auto||document.hidden||dialog.open||busy||!s.run)return
     if(s.run.steps.length>=auto.goal) return finish(game.cash())
     randomStep()
@@ -224,12 +242,16 @@ function seriesResult(title){
 }
 function autoSetup(){
   const choices=[1,5,10,20]
-  const options=game.rates.map((r,i)=>'<option value="'+(i+1)+'" '+(i===2?'selected':'')+'>'+(i+1)+' · '+r.toFixed(2)+'x</option>')
+  const target=Math.max(3,s.run?.steps.length||0)
+  const options=game.rates.map((r,i)=>'<option value="'+(i+1)+'" '+(i+1===target?'selected':'')+'>'+(i+1)+' · '+r.toFixed(2)+'x</option>')
   const counts=choices.map(n=>'<label><input type="radio" name="rounds" value="'+n+'" '+(n===20?'checked':'')+'><span>'+n+'</span></label>')
+  const speeds=[1,2,3].map(n=>'<label><input type="radio" name="speed" value="'+n+'" '+(n===1?'checked':'')+'><span>'+n+'×</span></label>')
   panel('autoTitle','<div class="auto-setup"><div class="entry-line">'+icon('coin')+fmt(s.stake)+' · '+t(levels[s.level])+'</div>'+
     '<fieldset><legend>'+t('rounds')+'</legend>'+counts.join('')+'</fieldset>'+
+    '<fieldset class="speed-options"><legend>'+t('speed')+'</legend>'+speeds.join('')+'</fieldset>'+
     '<label class="goal-line">'+t('target')+'<select id="goal">'+options.join('')+'</select></label>'+
     '<div class="budget"><span>'+t('totalEntry')+'</span><b id="budget"></b></div>'+
+    (s.run?'<strong class="takeover-note">'+t('takeover')+'</strong>':'')+
     '<p>'+t('autoRule')+'</p>'+button('start')+'</div>')
   const count=()=>Number(dialog.querySelector('input[name=rounds]:checked').value)
   function update(){
@@ -240,9 +262,15 @@ function autoSetup(){
   update()
   $('confirm').onclick=()=>{
     const total=count(),goal=Number($('goal').value)
-    if(!choices.includes(total)||!game.rates[goal-1])return
+    const speed=Number(dialog.querySelector('input[name=speed]:checked').value)
+    if(!choices.includes(total)||!game.rates[goal-1]||![1,2,3].includes(speed))return
     dialog.close()
-    start({goal,total,done:0,paid:0,between:false})
+    const plan={goal,total,speed,done:0,paid:0,between:false}
+    if(!s.run)return start(plan)
+    // The restored wall, scout and entry already belong to round one.
+    auto=plan
+    render()
+    schedule()
   }
 }
 function randomStep(){
@@ -257,9 +285,10 @@ action.onclick=()=>{
 }
 secondary.onclick=()=>{
   if(auto){
-    clearTimeout(timer)
+    timer?.()
     if(auto.between)return seriesResult('stopped')
     auto=null
+    displaySpeed()
     if(busy)secondary.disabled=true
     else render()
     return
@@ -281,6 +310,7 @@ async function move(row,i){
   pressIce(old)
   effect('press')
   for(const b of document.querySelectorAll('.ice,#help,#history,#action')) b.disabled=true
+  takeover.disabled=true
   secondary.disabled=!auto
   effect('jump')
   const failed=result.kind==='fall'
@@ -321,7 +351,7 @@ async function move(row,i){
     effect('step',1+row*.039)
     if(row===2)speak('steady')
     if(row===5)speak('near')
-    await delay(reduced.matches?50:140)
+    await paceClock.wait(reduced.matches?50:140)
   }
   if(result.kind!=='safe') return finish(result)
   busy=false
@@ -332,8 +362,7 @@ async function finish(result){
   if(!result) return
   busy=true
   save()
-  if(auto?.total===1)auto=null
-  clearTimeout(timer)
+  timer?.()
   hud(result.run)
   secondary.disabled=!auto
   $('hint').textContent=t(result.kind)
@@ -346,11 +375,12 @@ async function finish(result){
     effect('summit')
     burst(flag)
   }
-  await delay(reduced.matches?40:result.kind==='fall'?95:result.kind==='win'?650:420)
+  await paceClock.wait(reduced.matches?40:result.kind==='fall'?95:result.kind==='win'?650:420)
   if(result.paid){
     if(result.kind==='cash')effect('cash')
     speak(result.kind)
   }
+  if(auto?.total===1){auto=null;displaySpeed()}
   if(auto){
     auto.done++
     auto.paid+=result.paid

@@ -1,9 +1,9 @@
 // Two short 2D scenes. Prepaint the illustrated shapes once, then move them in
 // mountain coordinates. The particles do not consume the game's random draws.
-import {reduced} from './effects.js?v=sl043'
+import {playRate,paceClock,reduced} from './effects.js?v=sl10'
 import {snowPaused} from './weather.js?v=sl05'
 import {effect} from './sound.js?v=sl05'
-import {t} from './words.js?v=sl05'
+import {t} from './words.js?v=sl10'
 import {incidentPainter} from './incident-painter.js?v=sl04'
 
 // On double-density screens a full storm can take several display frames on
@@ -102,13 +102,13 @@ export async function showIncident(event){
   let scene
   try{
     if(quiet()){
-      await new Promise(resolve=>setTimeout(resolve,reduced.matches?1040:1260))
+      await paceClock.wait(reduced.matches?1040:1260)
       return
     }
     canvas.hidden=false
     scene=incidentScene(canvas,kind)
     if(!scene){
-      await new Promise(resolve=>setTimeout(resolve,1100))
+      await paceClock.wait(1100)
       return
     }
     window.addEventListener('resize',scene.resize)
@@ -120,7 +120,7 @@ export async function showIncident(event){
       }
       function frame(now){
         if(document.hidden)return
-        if(previous!=null)elapsed+=Math.min(84,now-previous)
+        if(previous!=null)elapsed+=Math.min(84,now-previous)*playRate
         previous=now
         if(elapsed>=duration||quiet()){end();return}
         if(elapsed-painted>=30){
@@ -143,7 +143,7 @@ export async function showIncident(event){
     })
   }catch{
     // A lost graphics context should never prevent settling this move.
-    await new Promise(resolve=>setTimeout(resolve,600))
+    await paceClock.wait(600)
   }finally{
     if(scene){
       window.removeEventListener('resize',scene.resize)

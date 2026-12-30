@@ -1,3 +1,9 @@
+## SL10 · 巔峰極限局中接手與倍速
+
+[活動](event/20261230_summit_limit/index.html?lang=zh) · [工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md) · [速度測試](event/20261230_summit_limit/qa/speed.py)。舊版重整後會回到手動局，原入口被「冰鎬探路」取代。手動局現在可在探路鍵上方選「自動攀登」。沿用當局進度與投入，計為第 1 局。預設 20 局、1×，可選 2× 或 3×，途中按停止鍵正上方可切速。重整後仍需手動選擇是否連玩。
+
+CMS main 與遊戲中心使用的 littlebow11549/mootech 同步同一活動。已檢查直式觸控模擬、五種語言、重整與接手、探路、停止、風雪和結算。實機與玩家驗收待確認。
+
 ## ENV-36-QA　巨鯊狂襲｜20 區環島航線與彩虹帆船節終點
 
 [遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [即時取景](event/20261229_shark_attack/lookbook.html?view=3d&lang=zh#sun)。依本次範圍收在 20 區。第 18 區赤岩峽谷、第 19 區仙人掌鐵橋，再接原第 30 區彩虹帆船節為最後一站，一圈 15 公里。[追逐終點](event/20261229_shark_attack/replay.html?lang=zh&at=regatta) · [獎金終點](event/20261229_shark_attack/replay.html?lang=zh&mode=bonus&at=regatta)。已驗本機遊戲、場景幾何、航道、雙模式 21 個回放節點、五語、載入與建置。基準為 CMS c867a23、遊戲中心鏡像 053af7c。依既有雙站流程發布，保留同時進行的其他活動修改。實機與玩家確認待驗。

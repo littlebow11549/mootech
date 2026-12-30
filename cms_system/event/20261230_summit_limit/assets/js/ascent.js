@@ -1,6 +1,6 @@
 // All cells are whole poses. The 24-frame climb loops at cell 0.
 // Cells 24–29 turn from the camera toward the wall, or back on the summit.
-import {relativeRect,position,reduced} from './effects.js?v=sl043'
+import {playRate,relativeRect,position,reduced} from './effects.js?v=sl10'
 import {effect} from './sound.js?v=sl05'
 
 const actor=document.getElementById('hero')
@@ -32,7 +32,7 @@ function chip(x,y,side){
   impact.style.left=x+'px'
   impact.style.top=y+'px'
   mountain.append(impact)
-  impact.animate([{scale:'.25'},{scale:'1.3',offset:.22},{scale:'.7',opacity:0}],{duration:220})
+  impact.animate([{scale:'.25'},{scale:'1.3',offset:.22},{scale:'.7',opacity:0}],{duration:220/playRate})
     .onfinish=()=>impact.remove()
   for(let i=0;i<5;i++){
     const shard=document.createElement('i')
@@ -45,7 +45,7 @@ function chip(x,y,side){
       {transform:'translate(0,0) scale(.9)'},
       {transform:'translate('+vx*.52+'px,'+(-vy)+'px) rotate(80deg)',offset:.38},
       {transform:'translate('+vx+'px,'+(vy+14)+'px) rotate(175deg) scale(.3)',opacity:0}
-    ],{duration:330+i*17}).onfinish=()=>shard.remove()
+    ],{duration:(330+i*17)/playRate}).onfinish=()=>shard.remove()
   }
 }
 
@@ -56,9 +56,12 @@ function animateCells(count,interval,paint){
     let elapsed=0,last,tickId,cell=-1
     function tick(now){
       if(document.hidden)return
-      if(last!=null)elapsed+=Math.min(now-last,interval*1.6)
+      if(last!=null)elapsed+=playRate===1?Math.min(now-last,interval*1.6):Math.min(now-last,100)*playRate
       last=now
-      const next=Math.min(cell+1,Math.floor(elapsed/interval))
+      // At 3× multiple poses can fall within one refresh. Deliver the
+      // crossed contact frames in sequence so neither pick loses its cue.
+      const next=Math.min(playRate===1?cell+1:count,Math.floor(elapsed/interval))
+      if(!reduced.matches)for(let i=cell+1;i<next;i++)paint(i,i,true)
       if(next>=count||reduced.matches){
         document.removeEventListener('visibilitychange',resume)
         resolve()

@@ -16,11 +16,11 @@
 <meta property="og:image:alt" content="A snow leopard climber catches a green gem on a snowy peak.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/images/summit_limit_IMG007_slope.webp" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/summit_limit_FNT001_round.woff2?v=sl09" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/summit_limit_FNT001_round.woff2?v=sl10" crossorigin>
 <link rel="stylesheet" href="../shared/buttons/buttons.css">
-<link rel="stylesheet" href="assets/css/game.css?v=sl09">
+<link rel="stylesheet" href="assets/css/game.css?v=sl10">
 <script src="assets/js/config.js?v=sl04"></script>
-<script type="module" src="assets/js/game.js?v=sl09" onerror="document.getElementById('loadRetry').hidden=false"></script>
+<script type="module" src="assets/js/game.js?v=sl10" onerror="document.getElementById('loadRetry').hidden=false"></script>
 </head>
 <body data-event-controls="alpine">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -108,6 +108,8 @@
    <div class="group bet"><label data-text="bet"></label><div class="field"><button id="minus" data-label="less">−</button><b id="amount"></b><button id="plus" data-label="more">+</button></div></div>
    <div class="group mode"><label data-text="difficulty"></label><button id="mode" class="field"><i></i><b></b><span></span></button></div>
    <div id="stats" hidden><div><label data-text="mult"></label><b id="rate"></b></div><div><label data-text="next"></label><b id="chance"></b></div></div>
+   <button id="takeover" class="blue" hidden><svg aria-hidden="true"><use href="#auto"/></svg><span data-text="autoTitle"></span></button>
+   <button id="pace" class="blue" hidden><span></span></button>
    <button id="action" class="cta"></button>
    <button id="secondary" class="blue"></button>
   </div>

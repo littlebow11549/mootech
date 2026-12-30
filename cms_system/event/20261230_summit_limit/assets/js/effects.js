@@ -1,5 +1,34 @@
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 
+// Virtual milliseconds for automatic play only. Rescale the remaining
+// duration of any live wait when the player taps the speed control.
+export let playRate=1
+const pendingWaits=new Set()
+export function setPace(rate){
+  if(rate===playRate)return
+  const old=playRate
+  playRate=rate
+  for(const rescale of pendingWaits)rescale(old)
+}
+export function paceClock(callback,remaining){
+  let id,start
+  function cancel(){
+    clearTimeout(id)
+    pendingWaits.delete(rescale)
+  }
+  function rescale(old){
+    const now=performance.now()
+    if(old)remaining-=(now-start)*old
+    clearTimeout(id)
+    start=now
+    id=setTimeout(()=>{cancel();callback()},Math.max(0,remaining)/playRate)
+  }
+  pendingWaits.add(rescale)
+  rescale()
+  return cancel
+}
+paceClock.wait=ms=>new Promise(resolve=>paceClock(resolve,ms))
+
 // The button, its neighbors and the climber's target never move. Continue from
 // the actual position under a held finger, a hover or a keyboard activation.
 export function pressIce(tile){
@@ -9,7 +38,7 @@ export function pressIce(tile){
   tile.classList.add('pressed')
   if(reduced.matches||!face.animate)return
   const compressed='translateY(16%) scale(1.055,.82)'
-  const duration=held?345:420
+  const duration=(held?345:420)/playRate
   const down=held ? .035 : .17,release=held ? .08 : .26
   const bounce=face.animate([
     {transform:start,easing:'ease-out'},
@@ -45,7 +74,7 @@ export function burst(tile, broken=false){
     const a=i*2*Math.PI/16, el=document.createElement('i'), dist=32+Math.random()*48
     el.style.cssText='position:absolute;pointer-events:none;z-index:4;top:'+(r.y+r.height/2)+'px;left:'+(r.x+r.width/2)+'px;background:'+(i%2?'white':broken?'#86eaff':'#ffe039')+';width:7px;height:12px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)'
     document.querySelector('#stage').append(el)
-    el.animate([{transform:'scale(1.4)'},{transform:'translate('+Math.cos(a)*dist+'px,'+(Math.sin(a)*dist+20)+'px) rotate(160deg) scale(.2)',opacity:0}],{duration:470,easing:'ease-out'}).onfinish=()=>el.remove()
+    el.animate([{transform:'scale(1.4)'},{transform:'translate('+Math.cos(a)*dist+'px,'+(Math.sin(a)*dist+20)+'px) rotate(160deg) scale(.2)',opacity:0}],{duration:470/playRate,easing:'ease-out'}).onfinish=()=>el.remove()
   }
 }
 

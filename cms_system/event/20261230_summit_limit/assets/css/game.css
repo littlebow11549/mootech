@@ -1,6 +1,6 @@
 @font-face{
   font-family:"Summit Round";font-weight:500;font-style:normal;font-display:swap;
-  src:url("../fonts/summit_limit_FNT001_round.woff2?v=sl09") format("woff2");
+  src:url("../fonts/summit_limit_FNT001_round.woff2?v=sl10") format("woff2");
 }
 :root {
   --ink:#09234c;--night:#071f43;--rim:#82dcff;--panel:#164e91;--white:#fff;
@@ -264,7 +264,7 @@ body:not([data-lang=zh]) .cta{font-size:clamp(16px,calc(var(--width)*.05),22px);
 #stage.equipped #hero.celebrate:not(.moving) #sprite{background-position:0 100%}
 #stage.impact #hero.falling{z-index:5}
 #stage.impact #fracture.spill{z-index:6}
-#stage.equipped.has-cheer #hero.celebrate:not(.moving) #sprite{background:var(--jump) 100% 100%/300% 200% no-repeat;animation:cheer .52s steps(1) both}
+#stage.equipped.has-cheer #hero.celebrate:not(.moving) #sprite{background:var(--jump) 100% 100%/300% 200% no-repeat;animation:cheer calc(.52s / var(--pace,1)) steps(1) both}
 @keyframes cheer{0%{background-position:0 0}18%{background-position:50% 0}35%{background-position:100% 0}50%{background-position:0 100%}78%{background-position:50% 100%}100%{background-position:100% 100%}}
 .ice-hit,.ice-chip{position:absolute;pointer-events:none;z-index:4}
 .ice-hit{width:25px;height:25px;margin:-12px;background:white;clip-path:polygon(50% 0,60% 38%,85% 14%,67% 44%,100% 50%,64% 59%,82% 87%,58% 68%,50% 100%,42% 63%,0 50%,38% 39%)}
@@ -327,7 +327,7 @@ body:not([data-lang=zh]) .cta{font-size:clamp(16px,calc(var(--width)*.05),22px);
 #stage:not(.still-weather) .summit svg{transition:scale .22s ease-out}
 #stage[data-wind=left] #notice svg{transform:scaleX(-1)}
 @media(prefers-reduced-motion:no-preference){
-  #stage[data-wind]:not(.still-weather) #windCue{animation:blow .58s ease-in-out infinite}
+  #stage[data-wind]:not(.still-weather) #windCue{animation:blow calc(.58s / var(--pace,1)) ease-in-out infinite}
   #stage[data-wind=left] #windCue{--offset:-1}
   @keyframes blow{
     0%{translate:calc(-23% * var(--offset,1));opacity:.69}
@@ -392,10 +392,36 @@ body[data-lang=en] .forecast thead th{white-space:nowrap}
 #action.auto-progress:after{left:0;bottom:0;top:auto;width:var(--progress);background:var(--gold);transform:none;transition:width .28s}
 #secondary.stop-auto{background:linear-gradient(#ff7852,#d33133 60%,#aa182a);border-color:#71152c;box-shadow:0 3px #520e24,0 0 0 2px #ffa887,inset 0 2px #ffb9a5,inset 0 -4px #861427;gap:2px}
 .stop-auto i{width:12px;height:12px;border-radius:3px;background:white}
-@media(max-width:355px),(max-height:620px){
+@media(max-width:355px),(max-height:700px){
  #popup:has(.auto-setup){padding:16px}
  .auto-setup{gap:9px}
  .auto-setup p{font-size:13px}
  .entry-line{margin-top:0}
  #popup:has(.auto-setup) h2{margin-bottom:9px;font-size:22px}
+}
+
+/* Reserve the same slot above Scout / Stop after restoring a climb. */
+#controls:has(:is(#takeover,#pace):not([hidden])) #stats{grid-column:1/3}
+#stats label{letter-spacing:0;font-size:clamp(11px,calc(var(--width)*.033),14px);line-height:1.12}
+#takeover,#pace{grid-column:3;grid-row:1;align-self:center;height:min(100%,54px);padding:2px;line-height:1.15}
+#takeover{font-size:clamp(12px,calc(var(--width)*.034),15px);gap:2px}
+#takeover svg{font-size:19px}
+#takeover:disabled{filter:saturate(.5)}
+#pace{flex-direction:row;gap:4px;font:700 clamp(17px,calc(var(--width)*.05),23px) Arial}
+#pace::before,.speed-options input+span::before{content:"";width:.72em;height:.65em;background:currentColor;clip-path:polygon(0 0,50% 38%,50% 0,100% 50%,50% 100%,50% 62%,0 100%)}
+.auto-setup .speed-options{grid-template-columns:repeat(3,1fr)}
+.speed-options input+span{display:flex;justify-content:center;align-items:center;gap:.32em;font-size:18px}
+.speed-options input+span::before{font-size:.82em}
+.takeover-note{color:var(--gold);font-size:14px;font-weight:500}
+@media(max-width:355px),(max-height:700px){
+ #takeover svg{font-size:16px}
+ #popup:has(.auto-setup){padding:13px 15px}
+ .auto-setup{gap:7px}
+ .auto-setup legend{margin-bottom:4px;font-size:14px}
+ .auto-setup input+span{height:39px;font-size:16px}
+ .goal-line select{min-height:39px}
+ .budget{padding-top:6px}
+ .auto-setup .cta{height:46px;font-size:19px}
+ .takeover-note,.auto-setup p{font-size:12px;line-height:1.35}
+ #popup:has(.auto-setup) h2{margin-bottom:3px}
 }

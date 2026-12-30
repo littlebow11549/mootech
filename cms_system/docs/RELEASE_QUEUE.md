@@ -1,5 +1,7 @@
 # 發布佇列
 
+- SL10　巔峰極限｜[局中接手與倍速](../event/20261230_summit_limit/docs/DESIGN_TASKS.md)。手動局及重整後可接手連玩，支援 1×、2×、3×。同步 CMS 與遊戲中心的 11549 版本。
+
 - ENV-36-QA　巨鯊狂襲，20 區環島航線與彩虹帆船節終點。[工單](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。CMS 與遊戲中心同步相同活動內容。實機和玩家確認待驗。
 
 - SL09　巔峰極限｜[自動連玩 20 局](../event/20261230_summit_limit/docs/DESIGN_TASKS.md)。可選 1、5、10、20 局，預設第 3 層收取，結束時計算收支。同步 CMS 與 11549。

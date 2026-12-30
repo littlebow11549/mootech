@@ -1,7 +1,7 @@
-import {showPose} from './ascent.js?v=sl05'
+import {showPose} from './ascent.js?v=sl10'
 import {iceFilm as film,drawIceFrame} from './ice-art.js'
 import {effect,speak} from './sound.js?v=sl05'
-import {reduced,relativeRect,position} from './effects.js?v=sl043'
+import {playRate,reduced,relativeRect,position} from './effects.js?v=sl10'
 
 const block=new Image(),tumble=new Image()
 let atlas,loading=false
@@ -24,7 +24,7 @@ export async function loadShatter(){
   finally{loading=false}
 }
 
-// Advance at most one cel per refresh. A delayed tab never jumps over the impact.
+// At normal speed show every cel. At higher rates, process every impact cue.
 function playFrames(paint){
   return new Promise((resolve,reject)=>{
     let frame=0,last=0,id,accumulated=0
@@ -35,12 +35,13 @@ function playFrames(paint){
     }
     function tick(time){
       if(document.hidden) return
-      accumulated+=last?Math.min(time-last,2*interval):0
+      if(last)accumulated+=playRate===1?Math.min(time-last,2*interval):Math.min(time-last,100)*playRate
       last=time
-      if(frame===0||accumulated>=interval){
+      while(frame===0||accumulated>=interval){
         if(frame===film.count||reduced.matches){clean();resolve();return}
-        if(frame>0) accumulated=Math.min(interval,accumulated-interval)
+        if(frame>0) accumulated-=interval
         try {paint(frame++)}catch(e){clean();reject(e);return}
+        if(playRate===1){accumulated=Math.min(interval,accumulated);break}
       }
       id=requestAnimationFrame(tick)
     }
