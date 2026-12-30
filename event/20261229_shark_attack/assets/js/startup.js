@@ -12,6 +12,7 @@ window.SharkAssets=(()=>{
   // design gallery is never required for a game.
   const badges=SharkText.art?EVENT_CONFIG.zoneIds.map(id=>thumbs[id]):[]
   function manifest(){
+    if(get('replay'))return [translated(),get('poster').getAttribute('src'),...badges]
     const urls=opening?[translated(),...pictureKeys.map(k=>images[k])]:[images.chaseLoading]
     return [...new Set([...urls,...badges])]
   }

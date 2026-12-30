@@ -1,5 +1,7 @@
 # 發布佇列
 
+- REPLAY-24　巨鯊狂襲｜[回看 30 區](../event/20261229_shark_attack/replay.html) · [獎金示範](../event/20261229_shark_attack/replay.html?mode=bonus)。錄影在本機按需執行。接 PERF-23，未改玩家錢包與遊戲規則。
+
 - PERF-23　巨鯊狂襲海面貼圖。接 PERF-22，開場提前製作同一份海面紋理，主選單及獎金模式重用。[遊戲](../v4/site/shark-rush.html) · [預覽 ACT-21 道具動作](../event/20261229_shark_attack/lookbook.html?view=3d#item-turbo) · [驗收](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。
 
 - PERF-22　巨鯊狂襲｜進入時一次準備遊玩圖片，語系字標、模式圖和地區章就緒才開放選擇。3D005 壓縮傳輸，正常 3D 不要求備援影片。接 ENV-20，保留既有設計與預覽分流。[CMS](../v4/site/shark-rush.html) · [驗收](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。

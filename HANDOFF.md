@@ -1,3 +1,7 @@
+## REPLAY-24　巨鯊狂襲｜環島回放及本機錄影
+
+[完整追逐](event/20261229_shark_attack/replay.html?pace=full) · [快速巡覽](event/20261229_shark_attack/replay.html) · [獎金回放](event/20261229_shark_attack/replay.html?mode=bonus) · [工單](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。接 1968e64。輸入和階段切點在 V2 遊戲場景重放。跳至任何區域前 1.4 秒，含第 30 區回到起點。本機可用錄影的瀏覽器能匯出無聲影片。未交付預先編碼影片，真機測速與錄影驗收仍待執行。
+
 ## PERF-23　巨鯊狂襲｜共用海面貼圖及 ACT-21 預覽
 
 延續 166a75b。海面和材質提前運算並重用，程序貼圖與既有輸出一致。[CMS 入口](v4/site/shark-rush.html) 使用原定版。另在 [預覽](event/20261229_shark_attack/play.html?art=1&standalone=1) 及 [動作圖鑑](event/20261229_shark_attack/lookbook.html?view=3d#move-side) 以既有 V2 模型呈現 12 招、8 補給、6 事件。見 [測試範圍](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。待測實機首屏時序、著色與裝置效能。

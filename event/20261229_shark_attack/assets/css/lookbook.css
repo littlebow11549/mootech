@@ -79,3 +79,5 @@ p{font-size:.95rem;color:#b2cdeb;text-wrap:pretty}
   #study{height:min(58svh,110vw)}
   #study .landfall{font-size:min(3.65cqw,4cqh)}
 }
+
+#openReel{border-radius:99px;padding:.52em 1.14em;background:#e8fbff;color:#093d85;min-height:41px;display:inline-flex;align-items:center}
