@@ -1387,7 +1387,7 @@
 
   /* ---- 首頁促銷卡片(對照真實網站首頁截圖「SPECIAL OFFER / PROMOTION」樣式) ---- */
   var PROMO_HOME_CARDS = [];
-  for (var promoCardI = 0; promoCardI < 20; promoCardI++) {
+  for (var promoCardI = 0; promoCardI < 10; promoCardI++) {
     PROMO_HOME_CARDS.push({ label: 'Promotion 1' });
   }
 

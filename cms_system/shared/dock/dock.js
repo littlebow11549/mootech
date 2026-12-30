@@ -3,8 +3,8 @@
    Mouse: while hovering. Touch: while a finger rests on or drags the row.
    A row that fits its view takes the growth from the items further away, so it keeps its width; a row that
    scrolls grows outwards instead, pinned left at the start of the scroll and right at the end.
-   Every item rides a loose spring: it shoots past its size, shrinks back and settles, squashing and
-   stretching with its speed. Entering an item adds a kick; pressing squeezes it and letting go pops it back.
+   Every item rides a loose spring: it goes a little past its size, shrinks back and settles, squashing and
+   stretching slightly with its speed. Entering an item adds a kick; pressing squeezes it and letting go pops it back.
    CmsDock(track, { item: selector, view: scroller, room: free px above the items, peak: settled growth, part: selector })
    `part` (an icon or logo) sits on a looser spring of its own. The scroller must hold `room` px of top
    padding, or its overflow clips the raised item; the spring peaks at about OVER times the settled growth. */
@@ -12,7 +12,7 @@
   'use strict';
   window.CmsDock = function (track, opt) {
     if (!track || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var PEAK = opt.peak || .14, K = 400, C = 7.5, KICK = 4, OVER = 1.8;
+    var PEAK = opt.peak || .14, K = 300, C = 18, KICK = 1, OVER = 1.8;
     var view = opt.view || track, items = [], raf = 0, prev = 0, mx = null, my = 0, down = false, over = 0, at = null;
 
     function measure() {
@@ -47,7 +47,7 @@
       var peak = Math.min(PEAK, (opt.room || 1e4) / set[0].h / OVER), amp = peak / Math.max(.4, 1 - mean);
       var top = set.reduce(function (m, o) { return o.f > m.f ? o : m; });
       set.forEach(function (o) { o.t = amp * (o.f - mean); });
-      if (down) top.t = -peak * .35;
+      if (down) top.t = -peak * .2;
       if (at !== top) { at = top; top.v += peak * KICK; }
     }
     function tick(now) {
@@ -57,17 +57,17 @@
       items.forEach(function (o) {
         for (var n = 0; n < 2; n++) { o.v += (K * (o.t - o.s) - C * o.v) * dt / 2; o.s += o.v * dt / 2; }
         if (Math.abs(o.t - o.s) > .001 || Math.abs(o.v) > .02) live = true; else { o.s = o.t; o.v = 0; }
-        o.q += (300 * (o.s - o.p) - 9 * o.q) * dt; o.p += o.q * dt;
+        o.q += (300 * (o.s - o.p) - 16 * o.q) * dt; o.p += o.q * dt;
         if (Math.abs(o.s - o.p) > .001 || Math.abs(o.q) > .02) live = true; else { o.p = o.s; o.q = 0; }
-        o.sx = Math.max(.7, 1 + o.s - o.v * .014);
+        o.sx = Math.max(.7, 1 + o.s - o.v * .008);
         grown += (o.sx - 1) * o.w;
       });
       var start = over > 1 ? -grown * Math.max(0, Math.min(1, view.scrollLeft / over)) : 0;
       items.forEach(function (o) {
         if (row !== o.y) { row = o.y; shift = start; }
         o.el.style.transformOrigin = '0 100%';
-        o.el.style.transform = 'translateX(' + shift.toFixed(2) + 'px) scale(' + o.sx.toFixed(4) + ',' + Math.max(.7, 1 + o.s + o.v * .014).toFixed(4) + ')';
-        if (o.part) o.part.style.transform = 'rotate(' + (o.q * 2.4).toFixed(2) + 'deg) scale(' + Math.max(.75, 1 + (o.p - o.s) * 1.6 + Math.max(0, o.p) * .25).toFixed(4) + ')';
+        o.el.style.transform = 'translateX(' + shift.toFixed(2) + 'px) scale(' + o.sx.toFixed(4) + ',' + Math.max(.7, 1 + o.s + o.v * .008).toFixed(4) + ')';
+        if (o.part) o.part.style.transform = 'rotate(' + (o.q * 1).toFixed(2) + 'deg) scale(' + Math.max(.75, 1 + (o.p - o.s) * .8 + Math.max(0, o.p) * .15).toFixed(4) + ')';
         o.el.style.zIndex = o.t > 0 ? 1 : '';
         shift += (o.sx - 1) * o.w;
       });
