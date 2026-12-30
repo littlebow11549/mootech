@@ -4,6 +4,7 @@
   SharkText.add({
   asImage:["設計圖","Concept","시안","ภาพร่าง","デザイン"],
   asModel:["3D 預覽","3D view","3D 보기","ดู 3D","3D 表示"],
+  openReel:["逐區回放與錄影 ↗","Replay & record ↗","구간 재생 및 녹화 ↗","ดูย้อนหลังและบันทึก ↗","区間再生・録画 ↗"],
   asLap:["環島一圈","Full lap","한 바퀴","ครบรอบ","一周する"],
   hold:["暫停","Pause","일시 정지","หยุด","一時停止"],
   resumeFilm:["繼續","Resume","재생","เล่นต่อ","再生"],
@@ -353,6 +354,7 @@
     const current = section < 0 ? index.get(location.hash.slice(1)) || [0,0] : [section, selected]
     SharkText.paint()
     el('play').href = SharkText.gameLink('play.html')
+    el('openReel').href='replay.html?lang='+SharkText.lang
     el('tryArt').href = 'play.html?art=1&standalone=1&lang='+SharkText.lang
     el('lang').value = SharkText.lang
     el('tabs').replaceChildren()
