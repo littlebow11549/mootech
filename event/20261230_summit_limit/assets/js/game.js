@@ -1,10 +1,10 @@
-import {shatter,loadShatter} from './shatter.js?v=sl043'
-import {weatherAt,toggleSnow,snowPaused} from './weather.js?v=sl043'
-import {Climb} from './climb.js?v=sl04'
-import {levels,params,lang,t} from './words.js?v=sl04'
-import {effect,speak} from './sound.js?v=sl04'
-import {ascend} from './ascent.js?v=sl043'
-import {showIncident} from './incidents.js?v=sl043'
+import {shatter,loadShatter} from './shatter.js?v=sl05'
+import {weatherAt,toggleSnow,snowPaused} from './weather.js?v=sl05'
+import {Climb,weatherChances} from './climb.js?v=sl05'
+import {levels,params,lang,t} from './words.js?v=sl05'
+import {effect,speak} from './sound.js?v=sl05'
+import {ascend,slideBack} from './ascent.js?v=sl05'
+import {showIncident} from './incidents.js?v=sl05'
 import {burst,reduced,position,pressIce} from './effects.js?v=sl043'
 
 const cfg=window.EVENT_CONFIG, $=id=>document.getElementById(id)
@@ -16,7 +16,7 @@ const key='summit-limit:v1'
 let previous
 try {previous=JSON.parse(localStorage.getItem(key))} catch {}
 const game=new Climb(cfg,previous), s=game.state
-let busy=false,auto=0,timer
+let busy=false,auto=0,timer,hintTimer
 function save(){try {localStorage.setItem(key,JSON.stringify(s))} catch {}}
 document.documentElement.lang=lang==='zh'?'zh-Hant':lang
 document.documentElement.dataset.skin=params.get('skin')||'sapphire'
@@ -93,7 +93,15 @@ function hud(run=s.run){
   $('rate').textContent=(game.rates[step-1]||1).toFixed(2)+'x'
   $('chance').textContent=(4-s.level)*100/(scouted?4:5)+'%'
   $('gauge').innerHTML=icon('gem')+'<b>'+step+' / 7</b><div>'+Array.from({length:7},(_,i)=>'<i class="'+(i<step?'full':'')+'"></i>').join('')+'</div>'
-  $('hint').textContent=t(!active?'ready':auto?'running':scouted?'avoid':'choose')
+  const last=run?.events.at(-1)
+  const slid=last?.kind==='avalanche'&&!last.legacy
+  const hint=!active?'ready':auto?'running':scouted?'avoid':'choose'
+  clearTimeout(hintTimer)
+  $('hint').textContent=t(hint)
+  if(slid&&!auto&&!busy&&!scouted){
+    $('hint').textContent=t('avalanche')+' · '+slideLabel(last)
+    hintTimer=setTimeout(()=>{if(!busy&&!auto)$('hint').textContent=t(hint)},1800)
+  }
   action.classList.toggle('collect',active&&step>0)
   action.innerHTML=!active ? icon('pick')+t('start') : auto ? t('running') :
     step ? t('collect')+' '+fmt(Math.round(s.stake*game.rates[step-1])) : icon('pick')+t('random')
@@ -118,14 +126,29 @@ function panel(title,html){
 function button(label){return '<button id="confirm" class="cta">'+t(label)+'</button>'}
 $('close').onclick=()=>dialog.close()
 dialog.onclose=()=>{if(!busy) render(); schedule()}
+function slideLabel(event){
+  return t(event.row===0?'stay':event.row===1?'backToBase':'drop')
+}
 function forecast(){
-  const {avalanche,blizzard}=cfg.mountainEvents
-  const rows=avalanche.map((chance,i)=>
-    '<tr'+(i===(s.run?.steps.length||0)?' class="next"':'')+'><th scope="row">'+(i+1)+
-    '</th><td>'+chance+'%</td><td>'+blizzard[i]+'%</td></tr>').join('')
-  const heading=['layer','avalanche','blizzard'].map(k=>'<th scope="col">'+t(k)+'</th>').join('')
-  return '<details class="forecast"><summary>'+t('forecast')+'</summary><p>'+t('weatherRules')+
-    '</p><table><thead><tr>'+heading+'</tr></thead><tbody>'+rows+'</tbody></table></details>'
+  const rows=game.rates.map((_,i)=>{
+    const {slide,left,right}=weatherChances(cfg,i)
+    const next=i===(s.run?.steps.length||0)
+    return '<tr'+(next?' class="next"':'')+'><th scope="row">'+(i+1)+'</th>'+
+      [slide,left,right,100-slide-left-right].map(v=>'<td>'+v+'%</td>').join('')+'</tr>'
+  }).join('')
+  const heading=['targetRow','avalanche','left','right','plain'].map(k=>'<th scope="col">'+t(k)+'</th>').join('')
+  const rule=(mark,title,key)=>'<div class="event-rule">'+icon(mark)+'<div><strong>'+t(title)+'</strong><p>'+t(key)+'</p></div></div>'
+  return '<section class="event-guide"><h3>'+t('randomEvents')+'</h3><p>'+t('weatherRules')+'</p>'+
+    rule('snow-slide','avalanche','slideRule')+rule('snow-wind','blizzard','windRule')+'<p>'+t('edgeRule')+'</p>'+
+    '<details class="forecast"><summary>'+t('forecast')+'</summary>'+
+    '<table><thead><tr>'+heading+'</tr></thead><tbody>'+rows+'</tbody></table></details></section>'
+}
+function trailText(event){
+  if(!event)return ''
+  const {kind,row,from,to,legacy}=event
+  if(legacy)return (row+1)+' · '+t(kind)
+  if(kind==='avalanche')return t(kind)+' · '+(row||t('base'))+' → '+(row>1?row-1:t('base'))
+  return t('layer')+' '+(row+1)+' · '+t(kind)+' '+t(to<from?'left':'right')+' · '+t('pickRoute')+' '+(from+1)+' → '+(to+1)
 }
 $('help').onclick=()=>{
   const label=()=>t(snowPaused()?'resumeSnow':'pauseSnow')
@@ -138,7 +161,7 @@ $('help').onclick=()=>{
   $('confirm').onclick=()=>dialog.close()
 }
 $('history').onclick=()=>panel('history',s.logs.length?s.logs.map(l=>{
-  const trail=l.events.map((name,i)=>name?'<span>'+(i+1)+' · '+t(name)+'</span>':'').join('')
+  const trail=l.events.filter(Boolean).map(event=>'<span>'+trailText(event)+'</span>').join('')
   return '<div class="log"><span>'+t(l.kind)+' · '+l.steps+'/7<small>'+new Date(l.at).toLocaleString(lang)+
     ' · '+t(levels[l.level])+'</small></span><b>'+fmt(l.stake)+' → '+fmt(l.paid)+'</b>'+
     (trail?'<div class="trail">'+trail+'</div>':'')+'</div>'
@@ -206,15 +229,37 @@ async function move(row,i){
   effect('jump')
   const failed=result.kind==='fall'
   $('hint').textContent=t('climbing')
-  const incident=run.events[row]
-  await Promise.all([ascend(old,false,!!incident&&!snowPaused()),showIncident(incident)])
+  const event=result.event
+  const landing=event?.to??i
+  const dest=tileAt(row,landing)
+  const base=run.steps.length
+  const retreat=result.kind==='slide'&&base?tileAt(base-1,run.steps.at(-1)):null
+  if(event?.kind==='blizzard'){
+    old.classList.add('wind-origin')
+    dest.classList.add('wind-target')
+  }
+  if(result.kind==='slide'&&retreat)retreat.classList.add('slide-target')
+  await Promise.all([
+    result.kind==='slide'?slideBack(old,retreat,row,snowPaused()):
+      ascend(old,false,event?dest:null,snowPaused()),
+    showIncident(event)
+  ])
+  old.classList.remove('wind-origin')
+  dest.classList.remove('wind-target')
+  if(result.kind==='slide'){
+    if(reduced.matches||!$('stage').classList.contains('equipped'))effect('land',.75,.84)
+    busy=false
+    render()
+    schedule()
+    return
+  }
   if(failed){
     old.classList.remove('pressed')
-    await shatter(old)
+    await shatter(dest)
   } else {
     weatherAt(run.steps.length,game.rates.length)
     draw(run)
-    const tile=tileAt(row,i)
+    const tile=tileAt(row,landing)
     position(tile)
     burst(tile)
     effect('step',1+row*.039)

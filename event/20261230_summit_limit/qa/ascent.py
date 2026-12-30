@@ -40,6 +40,8 @@ def trial(resolution, steps, goal, fault=None):
     page.set_default_timeout(15000)
     page.add_init_script("localStorage.setItem('summit-limit:v1',JSON.stringify("+json.dumps(save)+"))")
     page.goto(base+'?lang=zh')
+    # Hold weather clear for this isolated route. incidents.py covers random displacement.
+    page.evaluate("Object.values(EVENT_CONFIG.mountainEvents).forEach(rows=>rows.fill(0))")
     page.wait_for_selector('.current .ice:enabled')
     if fault != 'missing':
         page.wait_for_selector('#stage.equipped')

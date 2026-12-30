@@ -1,6 +1,6 @@
-import {showPose} from './ascent.js?v=sl043'
+import {showPose} from './ascent.js?v=sl05'
 import {iceFilm as film,drawIceFrame} from './ice-art.js'
-import {effect,speak} from './sound.js?v=sl04'
+import {effect,speak} from './sound.js?v=sl05'
 import {reduced,relativeRect,position} from './effects.js?v=sl043'
 
 const block=new Image(),tumble=new Image()

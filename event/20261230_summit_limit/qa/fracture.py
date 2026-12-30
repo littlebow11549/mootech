@@ -39,6 +39,8 @@ def trial(size,steps,column,mode):
     save=dict(coins=9900,level=0,stake=100,logs=[],run=dict(steps=[1,3,0,2,1,3][:steps],scout=None,hazards=[[column if i==steps else 4] for i in range(7)]))
     page.add_init_script("localStorage.setItem('summit-limit:v1',JSON.stringify("+json.dumps(save)+"))")
     page.goto(url+'?lang=zh')
+    # Hold weather clear for this isolated route. incidents.py covers random displacement.
+    page.evaluate("Object.values(EVENT_CONFIG.mountainEvents).forEach(rows=>rows.fill(0))")
     page.wait_for_selector('.current .ice:enabled')
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.fonts.check('500 23px \"Summit Round\"','開始攀登')")

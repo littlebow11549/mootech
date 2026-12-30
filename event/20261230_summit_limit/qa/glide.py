@@ -93,6 +93,8 @@ with sync_playwright() as pw:
         page.set_default_timeout(22000)
         page.add_init_script('('+probe+')()')
         page.goto(base+'?lang=zh')
+        # Hold weather clear for this isolated route. incidents.py covers random displacement.
+        page.evaluate("Object.values(EVENT_CONFIG.mountainEvents).forEach(rows=>rows.fill(0))")
         page.wait_for_selector('#stage.equipped')
         page.wait_for_function('performance.getEntriesByType("resource").filter(e=>e.name.includes(".mp3")).length===3')
         row = page.locator('.current .ice')

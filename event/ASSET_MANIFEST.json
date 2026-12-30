@@ -17071,8 +17071,8 @@
       "category": "fonts",
       "path": "assets/fonts/summit_limit_FNT001_round.woff2",
       "purpose": "源泉圓體 GenSenRounded2 TW Medium 繁中、日文及拉丁子集，見 LICENSES.txt",
-      "bytes": 101960,
-      "sha256": "6e69e6e5dac6087f7cce48add5eafe968f7c6f92a5c8e39f0001f53ec922f6ed",
+      "bytes": 114416,
+      "sha256": "3e954d4629f2c53bc19ac47ac23def0e5e0cebd23ea86c03afccf76897c6eaa9",
       "transparency": "OFL 1.1",
       "slots": []
     }
@@ -19029,13 +19029,13 @@
       "event": "20261230_summit_limit",
       "id": "GEN002",
       "path": "index.html",
-      "purpose": "旗、寶石、金幣、冰鎬、雪花、警告、冰稜光邊、星芒、雪崩及暴風雪圖示"
+      "purpose": "旗、寶石、金幣、冰鎬、雪花、警告、冰稜光邊、星芒、雪崩、暴風雪及偏移箭頭"
     },
     {
       "event": "20261230_summit_limit",
       "id": "GEN003",
       "path": "assets/css/game.css",
-      "purpose": "冰面反光、滑入光暈、按下形變、天氣通知與旗幟"
+      "purpose": "冰面反光、滑入光暈、按下形變、置中提示、天氣通知、風向標記與旗幟"
     },
     {
       "event": "20261230_summit_limit",
@@ -19053,31 +19053,37 @@
       "event": "20261230_summit_limit",
       "id": "GEN006",
       "path": "assets/js/sound.js",
-      "purpose": "嚮導避讓山風、冰面滑入、按壓、結果及天氣音效"
+      "purpose": "嚮導避讓山風、冰面滑入、按壓、結算、陣風與暴風雪左右聲像"
     },
     {
       "event": "20261230_summit_limit",
       "id": "GEN007",
       "path": "assets/js/ascent.js",
-      "purpose": "揮鎬、蹬腿、向上攀登、轉身及入冰時的冰晶與音效"
+      "purpose": "揮鎬、蹬腿、向上攀登、轉身、吹偏、退層及入冰時的冰晶與音效"
     },
     {
       "event": "20261230_summit_limit",
       "id": "GEN008",
       "path": "assets/js/weather.js",
-      "purpose": "逐層增強的風雪、遠景吹雪、冰面近雪與旗幟風速"
+      "purpose": "逐層增強的風雪、隨風向移動的遠近景雪粒、旗幟風速及背景更新排程"
     },
     {
       "event": "20261230_summit_limit",
       "id": "GEN009",
       "path": "assets/js/incidents.js",
-      "purpose": "事件展演與通知計時、背景繪製、暫停與 2D 備援"
+      "purpose": "天氣通知及風向箭頭定位、演出計時、背景繪製、暫停與 2D 備援"
     },
     {
       "event": "20261230_summit_limit",
       "id": "GEN010",
       "path": "assets/js/incident-painter.js",
       "purpose": "從山頂崩落的雪團、翻滾冰石、雪粉及橫掃的暴風雪、冰晶與風帶"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN011",
+      "path": "assets/js/alpine.js",
+      "purpose": "雙層日光、移雲、兩群拍翅與滑翔的飛鳥、雪脊揚雪、陣風、營火與炊煙"
     }
   ]
 }
