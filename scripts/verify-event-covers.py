@@ -57,13 +57,20 @@ with sync_playwright() as pw:
     game.locator('#pickMode').wait_for()
     assert game.locator('#game').is_hidden()
     assert game.locator('#choices .brand').evaluate('async img=>{await img.decode();return img.currentSrc}') == versions['ko'][1]
+    assert game.locator('#orientation').count() == 0
+    assert game.locator('#prizeLink').get_attribute('aria-disabled') == 'true'
+    game.locator('#lobby').evaluate("() => new Promise(resolve => SharkCoins.earn('cover-test',10,resolve))")
     game.locator('#prizeLink').click()
     game.locator('#game[data-phase=ready]').wait_for(timeout=90000)
     assert game.locator('#toolbar > :first-child').get_attribute('id') == 'toLobby'
     assert not game.locator('#toolbar img').count()
     assert game.locator('#game').evaluate('g=>g.clientHeight>g.clientWidth')
-    game.locator('#orientation').click()
-    assert game.locator('#game').evaluate('g=>g.clientHeight<g.clientWidth')
+    assert game.locator('#orientation,#mode').count() == 0
+    page.evaluate('V7I18N.set("en")')
+    page.wait_for_function("luckyWheelFrame.contentDocument.documentElement.lang==='en'")
+    assert game.locator('#game').get_attribute('data-phase') == 'ready'
+    assert game.locator('#balance').inner_text() == '10'
+    page.evaluate('V7I18N.set("ko")')
     back.click()
     page.wait_for_url(base+'events.html',wait_until='domcontentloaded')
     print('Shark Rush, desktop gameplay + return ok', flush=True)

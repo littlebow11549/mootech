@@ -1,22 +1,39 @@
-import {Race,names,zones,lapLength} from './race.mjs'
-import {createWorld} from './world.js?v=sr10'
-import {smooth} from './sea.js?v=sr09'
+import {Race} from './race.mjs?v=sr16'
+import {zones,lapLength,focusAt} from './course.mjs?v=sr16'
+import {items,attacks} from './challenge.mjs?v=sr16'
+import {renderHud} from './hud.js?v=sr16'
+import {createWorld} from './world.js?v=sr16'
+import {smooth} from './sea.js?v=sr16'
 
-const $=s=>document.querySelector(s), race=$('#race'),canvas=$('#water'),overlay=$('#overlay')
+const $=s=>document.querySelector(s),race=$('#race'),canvas=$('#water'),overlay=$('#overlay')
 const audio=window.SharkAudio
+const {t,number}=SharkText
 const g=new Race()
 const txt=(sel,value)=>{const e=$(sel);if(e.textContent!==value)e.textContent=value}
 const show=(sel,visible)=>{$(sel).hidden=!visible}
 const state=()=>race.dataset.state
 const setState=v=>{race.dataset.state=v}
-let world,last=0,crash=0,preview=0,touring=false,pointer,returnFocus
-let lang=new URLSearchParams(location.search).get('lang')
-try{if(!lang)lang=sessionStorage.getItem('cms-zh-preview')==='1'?'zh':localStorage.getItem('v7.locale')}catch{}
-if(!Object.hasOwn(EVENT_CONFIG.logos,lang))lang='zh'
-function setHome(wide){
-  $('#classic').href='play.html?lang='+lang+(wide?'&wide=1':'')
+const hud=()=>renderHud(g)
+let world,last=0,crash=0,preview=0,touring=false,pointer,returnFocus,refreshSheet
+let broken=false,move=-1,advance=0
+let runId='',credited=0,savePending=0,coinError=false,newlyUnlocked=false,hadAccess=false
+function bank(){
+  if(!runId||g.coins<=credited)return
+  const id=runId,total=credited=g.coins
+  savePending++
+  SharkCoins.earn(id,total,(ok,balance)=>{
+    if(id!==runId)return
+    savePending--;coinError=!ok
+    if(ok&&!hadAccess&&balance>=SharkCoins.minimum)newlyUnlocked=true
+    if(!ok)credited=0
+    if(!overlay.hidden)refreshSheet?.()
+  })
 }
-setHome(false)
+const moveList=[...Object.keys(attacks),'tired']
+function setHome(){
+  $('#classic').href=SharkText.gameLink('play.html')
+}
+setHome()
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 const result=(label,value)=>'<div>'+label+'<b>'+value+'</b></div>'
 const key=()=> 'shark.free.'+new Date().toLocaleDateString('sv-SE')
@@ -34,67 +51,129 @@ function dismiss(){
   audio.pause(false);overlay.hidden=true;last=performance.now()
   for(const el of race.children)el.inert=false
   returnFocus?.focus({preventScroll:true})
+  refreshSheet=null
 }
-function sheet(title,body,label,callback,exit=false){
+function sheet(content,callback,exit=false){
   if(state()!=='end')audio.pause(true)
   pointer=null;returnFocus=document.activeElement
-  txt('#heading',title);$('#content').innerHTML=body
-  txt('#confirm',label);show('#exit',exit)
+  refreshSheet=()=>{
+    const [title,body,label]=content()
+    txt('#heading',title);$('#content').innerHTML=body
+    txt('#confirm',label);show('#exit',exit)
+  }
+  refreshSheet()
   for(const el of race.children)el.inert=el!==overlay
-  overlay.hidden=false;$('#confirm').onclick=()=>{dismiss();callback?.()}
+  overlay.hidden=false
+  $('#confirm').onclick=()=>{dismiss();callback?.()}
   $('#confirm').focus({preventScroll:true})
+  $('#overlay article').scrollTop=0
 }
 function pause(){
   if(state()!=='play'||!overlay.hidden)return
-  sheet('暫停追逐','<strong>'+Math.floor(g.distance)+' m</strong>航行 '+clock(g.time)+' · 連擊 '+g.combo,'繼續追逐',null,true)
+  sheet(()=>[t('pausedTitle'),'<strong>'+number(Math.floor(g.distance))+' m</strong>'+clock(g.time)+' · '+t('combo')+' '+g.combo,t('resume')],null,true)
 }
 function home(){
-  audio.reset();touring=false;show('#nextArea',false)
+  audio.reset();touring=false;move=-1
+  for(const el of ['#prevArea','#nextArea','#scenes','#nextMove'])show(el,false)
   dismiss();g.reset();preview=crash=0;setState('ready');hud()
   $('#go').focus({preventScroll:true})
 }
 function start(){
-  audio.launch();crash=0;g.reset();last=performance.now()
+  pointer=null;audio.launch();crash=0;g.reset();last=performance.now()
+  runId=SharkCoins.token();credited=savePending=0;coinError=false;newlyUnlocked=false;hadAccess=SharkCoins.unlocked()
   setState('play');hud();document.activeElement.blur()
 }
 function finish(){
+  if(coinError&&savePending===0)bank()
   setState('end')
-  const score=g.score, dist=Math.floor(g.distance)
+  const score=g.score,dist=Math.floor(g.distance)
   const best=scores()[0]?.score||0
   scores({score,dist})
-  sheet(g.notice,'<strong>'+score.toLocaleString()+' 分</strong>'+(score>best?'今日新紀錄！':'')+
-    result('生存距離',dist+' m')+result('生存時間',clock(g.time))+result('成功閃躲',g.dodges)+
-    result('PERFECT',g.perfect)+result('最高連擊',g.bestCombo)+result('加速次數',g.boosts),
-    '再來一局',start,true)
+  sheet(()=>[t(g.notice),'<strong>'+t('score',number(score))+'</strong>'+(score>best?t('newRecord'):'')+
+    result(t('earned'),'+'+number(g.coins))+
+    (coinError?'<p>'+t('notSaved')+'</p>':newlyUnlocked?'<p class="unlocked">'+t('unlocked')+'</p>':'')+
+    result(t('distance'),number(dist)+' m')+result(t('duration'),clock(g.time))+result(t('dodges'),g.dodges)+
+    result(t('perfect'),g.perfect)+result(t('maxCombo'),g.bestCombo)+result(t('boosts'),g.boosts)+
+    result(t('collected'),g.collected)+result(t('events'),g.cleared),t('retry')],start,true)
 }
-$('#help').onclick=()=>sheet('甩開巨鯊',
-  '<p><b>01　看準提示</b><br>出現閃躲提示後，點左閃、右閃，或在海面左右滑。側咬往反方向躲，正面突襲兩側都能躲。每次只能選一次。</p>'+
-  '<p><b>02　越晚閃，得分越高</b><br>閃躲 +100 分，最後 0.35 秒 +150，最後 0.15 秒 PERFECT +200。每公尺另加 1 分。小心假動作和連咬！</p>'+
-  '<p><b>03　蓄滿加速</b><br>閃躲 +20%，完美 +35%，每三連擊再加 15%。正面突襲時往 ⚡ 側閃可多得 25%。滿格啟動後無敵 3 秒，距離加倍。成功閃過三次，巨鯊會進入兇狠模式。每圈 3,750 公尺，過圈保留成績。</p>'+
-  '<p>鍵盤 ← → 閃躲、空白鍵加速、Esc 暫停。成績只存本機，與獎金模式積分分開。</p>','知道了')
+$('#help').onclick=()=>sheet(()=>{
+  const lesson=(n,k,desc)=>'<p><b>'+n+'　'+t(k)+'</b><br>'+t(desc)+'</p>'
+  return [t('outsmart'),lesson('01','timing','guideChase')+lesson('02','scoring','pointsInfo')+'<p>'+t('guideCoins')+'</p>'+
+    lesson('03','fuelTitle','fuelInfo')+lesson('04','items','supplyHint')+
+    '<ul>'+items.map(id=>'<li><b>'+t(id)+'</b> · '+t(id+'Hint')+'</li>').join('')+'</ul>'+
+    lesson('05','events','eventHint')+'<p>'+t('keys',number(lapLength))+'</p>',t('gotIt')]
+})
 $('#records').onclick=()=>{
   const rows=scores()
-  sheet('今日最佳',rows.length?rows.map((r,i)=>result((i+1)+'　'+r.dist+' m',r.score+' 分')).join('')+'<small>本機前五名</small>':'還沒有紀錄，開始第一場追逐吧！','返回')
+  sheet(()=>[t('records'),rows.length?rows.map((r,i)=>result((i+1)+'　'+number(r.dist)+' m',t('score',number(r.score)))).join('')+'<small>'+t('topFive')+'</small>':t('empty'),t('back')])
 }
 $('#pause').onclick=pause;$('#exit').onclick=()=>location.assign($('#classic').href)
 $('#go').onclick=start
 $('#back').onclick=home
-// Jump to views with the landmark in frame behind the boat. No race ticks or score writes.
-const viewpoints=[0,950,1600,2375,3065]
+
+// Previews share the chase camera and exact motion paths. No run is saved.
+function zoneLabel(){
+  txt('#scenes',String(g.zone+1).padStart(2,'0')+' / '+zones.length+'　'+t(zones[g.zone])+' ▾')
+}
+function visit(i){
+  g.distance=focusAt((i+zones.length)%zones.length,canvas.clientWidth>canvas.clientHeight)
+  audio.area(g.zone);zoneLabel()
+}
 $('#tour').onclick=()=>{
   audio.launch();g.reset();touring=true;setState('demo');hud()
-  txt('#demo b',zones[0]);show('#nextArea',true)
+  for(const el of ['#nextArea','#prevArea','#scenes'])show(el,true)
+  show('#demo b',false);zoneLabel()
 }
-$('#nextArea').onclick=()=>{
-  g.distance=viewpoints[(g.zone+1)%zones.length]
-  audio.area(g.zone);txt('#demo b',zones[g.zone])
+$('#prevArea').onclick=()=>visit(g.zone-1)
+$('#nextArea').onclick=()=>visit(g.zone+1)
+$('#scenes').onclick=()=>{
+  sheet(()=>[t('chooseScene'),'<section class="ports">'+zones.map((id,i)=>
+    '<button data-port="'+i+'" aria-pressed="'+(i===g.zone)+'"><b>'+String(i+1).padStart(2,'0')+'</b>'+t(id)+'</button>').join('')+'</section>',t('back')])
 }
-$('#showcase').onclick=()=>{g.reset();preview=0;setState('demo');hud()}
+$('#content').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-port]')
+  if(!btn||!touring)return
+  dismiss();visit(Number(btn.dataset.port))
+})
+function demoMove(i){
+  move=i%moveList.length;advance=0;g.reset()
+  const type=moveList[move],side=move%2?-1:1
+  if(type==='tired'){g.exhaust();g.attack.at=7}
+  else{
+    g.fierceAt=-2
+    const entry=attacks[type]
+    g.attack={type,side:type==='front'?0:side,at:2.15,window:1.19+entry.lead,id:1,chain:false,taps:entry.taps||1,cost:entry.cost}
+  }
+}
+$('#showcase').onclick=()=>{
+  g.reset();move=-1;preview=0;touring=false;setState('demo');hud()
+  show('#demo b',true);show('#nextMove',true)
+}
+$('#nextMove').onclick=()=>demoMove(move+1)
+function demonstrate(dt){
+  if(move===-1){
+    preview+=dt
+    if(preview<12)return showcase(preview)
+    demoMove(0)
+  }
+  advance+=dt
+  const id=moveList[move],duration=id==='tired'?5.85:attacks[id].follow?5.45:3.95
+  txt('#demo b',(move+1)+' / '+moveList.length+'　'+t(id))
+  if(g.canDodge&&g.left<.56){
+    g.input(-g.attack.side||1)
+    if(g.attack.taps===2&&g.left<.29)g.input(-g.attack.side||1)
+  }
+  if(!g.last||g.attack.chain)g.tick(dt)
+  else{g.time+=dt;g.attack.at=g.time+5;g.encounter=null}
+  if(advance>=duration)demoMove(move+1)
+  return null
+}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();audio.pause(document.hidden||!overlay.hidden);last=performance.now()})
 window.addEventListener('blur',pause)
 function input(dir){
   if(!overlay.hidden||state()!=='play')return
-  if(g.input(dir)){audio.steer(dir);hud()}
+  const lane=g.heading(dir)
+  if(g.input(dir)){audio.steer(lane);hud()}
 }
 for(const [id,d] of [['#left',-1],['#right',1],['#boost',0]]){
   $(id).onpointerdown=e=>{if(e.button===0){e.preventDefault();input(d)}}
@@ -106,7 +185,7 @@ race.addEventListener('pointerdown',e=>{
 })
 race.onpointermove=e=>{
   if(pointer?.id!==e.pointerId)return
-  const shift=document.body.dataset.turned==='true'?e.clientY-pointer.y:e.clientX-pointer.x
+  const shift=e.clientX-pointer.x
   if(Math.abs(shift)>24){input(Math.sign(shift));pointer=null}
 }
 race.onpointercancel=race.onpointerup=()=>{pointer=null}
@@ -121,49 +200,17 @@ document.addEventListener('keydown',e=>{
   const dir=({ArrowLeft:-1,ArrowRight:1,Space:0})[e.code]
   if(state()==='play'&&dir!==undefined){e.preventDefault();input(dir)}
 })
-function hud(){
-  const playing=state()==='play',warn=playing&&g.warning&&!g.protectedHit
-  const a=g.attack,side=a.side
-  txt('#distance',Math.floor(g.distance).toLocaleString())
-  txt('#zone',(g.lap>1?'第 '+g.lap+' 圈 · ':'')+zones[g.zone]+' · '+['悠游','警戒','瞄準','兇狠模式'][g.mood])
-  txt('#score',g.score+' 分');txt('#combo','COMBO × '+g.combo)
-  race.classList.toggle('fierce',g.fierce)
-  race.classList.toggle('full',g.energy===100)
-  race.classList.toggle('boosting',g.boost>0)
-  $('#charge').style.setProperty('--fill',(g.boost?g.boost/3*100:g.energy)+'%')
-  txt('#charge b',g.boost?g.boost.toFixed(1)+'s':g.energy+'%')
-  $('#boost').disabled=g.energy<100
-  txt('#boost span',g.boost?'衝刺中':'加速')
-  for(const [id,d] of [['#left',-1],['#right',1]]){
-    const b=$(id)
-    b.disabled=!warn||!!g.choice
-    b.classList.toggle('danger',warn&&side===d)
-    b.classList.toggle('safe',warn&&side!==d)
-    b.classList.toggle('selected',warn&&g.choice===d)
-  }
-  show('#signal',warn);show('#flash',false)
-  if(!playing)return
-  if(warn){
-    const dir=side<0?'左攻　右閃 ▶':side>0?'◀ 左閃　右攻':a.bonus?(a.bonus<0?'⚡ 左':'右 ⚡')+' 加能量':'◀ 任一側 ▶'
-    txt('#cue',g.choice?(g.choice===1?'已選右閃 ▶':'◀ 已選左閃'):names[a.type]+'　'+dir)
-    $('#signal i').style.transform='scaleX('+g.left/a.window+')'
-  }else{
-    const message=g.boost?'⚡ BOOST　無敵衝刺':g.last&&g.time-g.last.at<.82?g.notice:
-      a.type==='fake'&&g.left<1.66?'注意假動作':g.energy===100?'⚡ 加速已就緒':g.serial===1?'等提示出現，再選方向':''
-    if(message){txt('#flash',message);show('#flash',true)}
-  }
-}
-function showcase(t){
-  const bt=Math.max(0,t-4),mt=Math.max(0,t-5.5)
-  const bite=smooth(4,4.15,t)*(1-smooth(5.4,5.55,t)),miss=smooth(5.4,5.55,t)*(1-smooth(7.1,7.25,t))
-  txt('#demo b',t<2?'01　悠游':t<3.65?'02　鎖定快艇':t<5.5?'03　兇狠撲咬':t<7.25?'04　撲空復位':t<9?'05　回到追游':'06　船底翻轉')
-  return {bite,bt,miss,mt,expressionTime:t,flip:smooth(9,11,t)}
+function showcase(time){
+  const bt=Math.max(0,time-4),mt=Math.max(0,time-5.5)
+  const bite=smooth(4,4.15,time)*(1-smooth(5.4,5.55,time)),miss=smooth(5.4,5.55,time)*(1-smooth(7.1,7.25,time))
+  txt('#demo b',time<2?t('calm'):time<3.65?t('locked'):time<5.5?t('lunge'):time<7.25?t('miss'):time<9?t('swim'):t('roll'))
+  return {bite,bt,miss,mt,expressionTime:time,flip:smooth(9,11,time)}
 }
 let count=0,total=0,quality=1
 function loop(now){
   const elapsed=Math.max(0,(now-last)/1000);last=now
   let dt=Math.min(.15,elapsed)
-  if(overlay.hidden&&!document.hidden){
+  if(overlay.hidden&&!document.hidden&&!broken){
     if(elapsed>0&&elapsed<1){
       total+=elapsed;count++
       if(count>=24){
@@ -174,35 +221,47 @@ function loop(now){
     let review=null
     if(state()==='play'){
       if(g.slow>0){g.slow=Math.max(0,g.slow-dt);dt*=.42}
-      g.tick(dt);audio.chase(g)
+      g.tick(dt);if(g.coins>credited&&!coinError)bank();audio.chase(g)
       if(g.ended)setState('crash')
       hud()
     }else if(state()==='crash'){
       crash+=dt
-      if(crash>1.4)finish()
+      if(crash>1.65)finish()
     }else if(state()==='demo'){
       if(touring){
         g.distance=(g.distance+dt*25)%lapLength
-        audio.area(g.zone);txt('#demo b',zones[g.zone])
+        audio.area(g.zone);zoneLabel()
       }else{
-        preview=(preview+dt)%12;review=showcase(preview)
+        review=demonstrate(dt)
       }
     }
     world.draw(g,dt,crash,review)
   }
   requestAnimationFrame(loop)
 }
-bindGameView(wide=>{setHome(wide);pointer=null;world?.size()})
+bindGameView(()=>{pointer=null;world?.size()})
+function instructions(){
+  if(broken){txt('#tip',t('failed'));txt('#go',t('restart'))}
+  else if(world){txt('#go',t('go'));txt('#tip',t('tip'))}
+}
+addEventListener('shark:locale',()=>{
+  setHome()
+  instructions();hud()
+  if(touring)zoneLabel()
+  refreshSheet?.()
+})
 function failed(){
-  audio.reset();setState('loading')
-  txt('#tip','無法啟動 3D，請確認連線及 WebGL 2 支援')
-  txt('#go','重新載入');$('#go').disabled=false;$('#go').onclick=()=>location.reload()
+  broken=true;audio.reset();setState('loading')
+  show('#more',false);SharkLoading.failed()
 }
 canvas.addEventListener('webglcontextlost',()=>{dismiss();failed()})
 try{
-  world=await createWorld(canvas)
+  SharkLoading.update(24)
+  world=await createWorld(canvas,null,SharkLoading.update)
+  SharkLoading.update(92)
   world.draw(g,0)
-  setState('ready');txt('#go','開始追逐　›');$('#go').disabled=false
-  txt('#tip','左右閃躲，蓄滿能量噴射逃生')
+  await SharkLoading.end()
+  if(broken)throw Error('Rendering context lost during start')
+  setState('ready');instructions();$('#go').disabled=false
   show('#more',true);last=performance.now();requestAnimationFrame(loop)
 }catch(error){console.error(error);failed()}

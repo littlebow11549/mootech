@@ -9,11 +9,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffbf23;outline-offse
 @media(hover:hover){button:not(:disabled):hover{filter:brightness(1.08)}}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
 html,body{overflow:hidden}
-#viewport{position:fixed;left:50%;top:50%;container:portrait / size;transform:translate(-50%,-50%) rotate(var(--turn,0deg)) scale(var(--scale,1))}
+#viewport{position:fixed;left:50%;top:50%;container:portrait / size;transform:translate(-50%,-50%) scale(var(--scale,1))}
 #viewport[data-wide=true]{container-name:wide}
-#orientation svg{stroke-width:1.9;width:1.15em;height:1.15em}
-#orientation[aria-pressed=true] svg{transform:rotate(-90deg)}
-#toolbar #orientation{background:linear-gradient(145deg,#368aff,#103bc0 55%,#03195b);box-shadow:inset 0 1px 5px #b8efffcc,0 3px 8px #003b8e45}
+
+
+
 #game{
  --gutter:clamp(14px,4cqw,24px);--pad:max(env(safe-area-inset-bottom),16px);
  --tap:clamp(40px,5.5cqh,51px);--cta:clamp(50px,6.8cqh,65px);
@@ -21,14 +21,7 @@ html,body{overflow:hidden}
  display:grid;grid-template-rows:minmax(0,1fr) auto;position:relative;isolation:isolate;
  background:var(--ink);box-shadow:0 10px 50px #01327161;overflow:hidden;font-size:clamp(14px,3.9cqw,18px)
 }
-#splash{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:12px;padding-bottom:8%;color:white;background:linear-gradient(0deg,#03195b 0%,#0756d9da 20%,transparent 44%),url(../images/shark_attack_IMG002_pursuit.webp) 82% center/cover}
 #loadBack{position:absolute;top:max(8px,env(safe-area-inset-top));left:3%;display:flex;align-items:center;gap:.42em;height:40px;padding:0 .9em;background:var(--navy);border:1px solid #c5f2ff;border-radius:24px;color:white;box-shadow:var(--rim);font-size:.94em}
-#splash .brand{width:92%;filter:drop-shadow(0 4px 5px #08255855)}
-#splash p{text-shadow:0 2px 4px #012762;font-size:1.14em;letter-spacing:.12em}
-#loadbar{width:76%;height:9px;background:#03195b;outline:1px solid #fff9;border-radius:16px;margin-top:18px}
-#loadbar div{height:100%;border-radius:inherit;background:linear-gradient(90deg,#3781fc,#6defff 93%,white);width:0;transition:width .45s ease}
-#splash #loading{font-size:.93em}
-#splash .cta{flex:none;padding:0 25px}
 #game[data-screen="00"] :is(#ocean,#deck){visibility:hidden}
 #ocean,#stage{isolation:isolate;position:relative;overflow:hidden;background:#073298}
 #stage,#art{position:absolute;inset:0}
@@ -66,8 +59,7 @@ html,body{overflow:hidden}
 #recent .latest{background:#aaf0ff;color:#004d77}
 #recent .high{background:#dbe5ff}
 #recent .rare{background:var(--navy);color:white}
-#mode,.all{font-size:.82em;white-space:nowrap}
-#mode{margin-left:auto;color:#1853a4}
+.all{font-size:.82em;white-space:nowrap}
 .all{display:none}
 #controls{flex-direction:column;gap:clamp(8px,1.27cqh,14px);align-items:stretch}
 #tabs,.sub{padding:3px;height:var(--tap);font-weight:700}
@@ -91,7 +83,6 @@ html,body{overflow:hidden}
 @container portrait (max-width:379px){
   #recent button{font-size:.81em;padding:.38em .44em}
   #historyBar{gap:5px}
-  #mode{font-size:11px}
 }
 @container portrait (max-width:350px){#recent button:nth-child(5){display:none}}
 @container wide (min-width:0px){
@@ -100,8 +91,6 @@ html,body{overflow:hidden}
   font-size:clamp(14px,min(1.5cqw,2.11cqh),22px)}
  #toolbar{padding:1.45% var(--gutter) 0;gap:.7em}
  #toolbar button,.wallet{height:clamp(37px,5.7cqh,55px)}
- #splash{background-position:center,center;background-size:cover,cover;align-items:start;justify-content:center;padding:0 0 0 6%;background-image:linear-gradient(90deg,#064498ac,transparent 60%),url(../images/shark_attack_IMG002_pursuit.webp)}
- #splash .brand,#splash p,#loadbar{width:38%;text-align:center}
  #art,#art.chase{height:100%;background-position:89% 40%;mask-image:none}
  #stage:after{inset:0;height:auto;mask-image:none;background:linear-gradient(transparent 65%,#0019689e)}
  #stage:not([data-view=chase]){background:linear-gradient(155deg,#047ce7,#39c8fc 52%,#007acd 72%,#03195b)}
@@ -120,7 +109,7 @@ html,body{overflow:hidden}
  #recent{flex:0;min-width:auto;gap:.8em}
  #recent button{font-size:.96em;padding:.4em 1.16em}
  .all{display:block}
- #mode,.all{font-size:.9em}
+ .all{font-size:.9em}
  #controls{display:grid;grid-template-columns:.84fr 1.15fr 1.15fr 1.61fr;gap:clamp(12px,2.2cqw,48px)}
  #tabs{flex-direction:column;height:100%;border-radius:24px;gap:3px}
  #tabs button{width:100%}
@@ -148,7 +137,7 @@ html,body{overflow:hidden}
  #toolbar{padding-top:5px}
 }
 #panel{width:min(92vw,410px);max-height:90dvh;max-height:min(90dvh,790px);background:linear-gradient(155deg,white,#e3f2ff);box-shadow:0 17px 58px #00154655;font-size:15px;color:var(--text);overscroll-behavior:contain}
-body[data-turned=true] #panel{transform:rotate(90deg);width:min(92dvh,410px);max-width:92dvh;max-height:90vw}
+
 #panel::backdrop{background:#011d5591;backdrop-filter:blur(4px)}
 #panel .sheetname{position:sticky;top:0;margin:0;padding:9px 10px 9px 21px;display:flex;align-items:center;justify-content:space-between;z-index:2;min-height:55px}
 #panel h2{font-size:20px;font-weight:800;letter-spacing:.04em}
@@ -207,7 +196,6 @@ body[data-turned=true] #panel{transform:rotate(90deg);width:min(92dvh,410px);max
 @container wide (min-width:0px){#recent{container-type:normal}}
 @container (max-width:275px){#recent button{padding:.4em .45em;font-size:clamp(10px,4.8cqw,13px)}}
 @container (max-width:225px){#recent button:nth-child(5){display:none}}
-#mode{position:relative;min-height:40px}
 #game[data-phase=ready] #tabs #auto.sel:after{content:'⌄';position:static;margin-left:6px;font-size:.85em}
 #toolbar #toLobby{margin-right:auto;aspect-ratio:auto;padding:0 .8em;gap:.45em;background:var(--navy);box-shadow:var(--rim);font-size:.94em;white-space:nowrap}
 #toLobby svg,#classic svg{height:1.36em;width:1.36em}
@@ -235,4 +223,20 @@ body[data-turned=true] #panel{transform:rotate(90deg);width:min(92dvh,410px);max
  #game:is([data-result=won],[data-result=lost]) #scoreboard .score{bottom:clamp(43px,5.7cqh,64px)}
  #game:is([data-result=won],[data-result=lost]) #scoreboard strong{font-size:clamp(35px,6.45cqh,65px)}
  #receipt{padding-block:3px;margin-top:2px}
+}
+
+#recent{justify-content:space-evenly}
+#recent button{flex:1;text-align:center;min-width:0;padding-inline:.3em}
+#toolbar #toLobby:lang(th),#toolbar #toLobby:lang(ko){font-size:.88em;letter-spacing:0}
+#toolbar .wallet{margin-left:auto}
+#game:not(:lang(zh)) :is(.cta,.setting,.tabs button,#toolbar button){letter-spacing:0}
+#game:lang(th) :is(.cta,.tabs button,.setting){line-height:1.4}
+@container wide (min-width:0px){
+  #recent{flex:1;min-width:0}
+  #recent button{padding:.45em .45em}
+}
+@container portrait (max-width:350px){
+  #recent button:nth-child(5){display:block}
+  #toolbar #toLobby{font-size:.82em;padding-inline:.57em}
+  #recent button{font-size:.76em}
 }

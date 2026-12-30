@@ -1,37 +1,15 @@
-import {makeCircuit} from './circuit.js?v=sr09b'
-import {loadBay} from './bay.js?v=sr09b'
-import {createExpression,expressionAt} from './expression.js?v=sr09'
+import {makeCircuit} from './circuit.js?v=sr16'
+import {loadBay} from './bay.js?v=sr16'
+import {createExpression,expressionAt} from './expression.js?v=sr16'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 import {GLTFLoader} from '../../../../20261222_porters_surprise/assets/js/vendor/GLTFLoader.js'
-import {mergeGeometries} from '../../../../20261222_porters_surprise/assets/js/vendor/BufferGeometryUtils.js'
-import {makeWater,dice,smooth,clamp} from './sea.js?v=sr09'
+import {makeWater,dice,smooth,clamp} from './sea.js?v=sr16'
+
+import {actionPose,steerOffset} from './motion.js?v=sr16'
+import {makePickups} from './pickups.js?v=sr16'
+import {burst} from './blast.js?v=sr16'
 
 const {sin,cos,PI}=Math
-// Paired floating course markers recede into the wake in world space.
-function markers(scene){
-  const pieces=[]
-  function ring(top,bottom,height,y,col){
-    const g=new T.CylinderGeometry(top,bottom,height,24)
-    g.translate(0,y,0)
-    const c=new T.Color(col),attr=new T.BufferAttribute(new Float32Array(g.attributes.position.count*3),3)
-    for(let i=0;i<attr.count;i++)attr.setXYZ(i,c.r,c.g,c.b)
-    g.setAttribute('color',attr);pieces.push(g)
-  }
-  ring(.44,.34,.38,.1,0xff4015);ring(.445,.445,.11,.185,0xfffbd6)
-  ring(.18,.34,.47,.49,0xff6711);ring(.215,.27,.15,.57,0xfffee6)
-  ring(.08,.14,.32,.86,0xc92316);ring(.11,.11,.1,1.03,0xffde45)
-  const mesh=new T.InstancedMesh(mergeGeometries(pieces),new T.MeshStandardMaterial({vertexColors:true}),14)
-  scene.add(mesh);mesh.frustumCulled=false
-  const obj=new T.Object3D()
-  return (t,wide)=>{
-    for(let j=0;j<14;j++){
-      const z=10-((j>>1)*10+t*9)%70
-      obj.position.set((j%2?1:-1)*(wide?5.45:4.2),.12*sin(3*t+j),z)
-      obj.scale.setScalar(smooth(-29,-20,z));obj.rotation.z=.12*cos(t*4+j);obj.updateMatrix();mesh.setMatrixAt(j,obj.matrix)
-    }
-    mesh.instanceMatrix.needsUpdate=true
-  }
-}
 function spray(scene){
   const count=1120, rand=dice(235), points=new T.BufferGeometry()
   const pos=new T.BufferAttribute(new Float32Array(count*3),3)
@@ -86,10 +64,13 @@ export async function createWorld(canvas,buildEffects,progress){
     action.clampWhenFinished=true;action.paused=true;action.play()
     return action
   })
-  const {update:sea,uniforms}=makeWater(scene),foam=spray(scene),buoys=markers(scene)
+  const {update:sea,uniforms}=makeWater(scene),foam=spray(scene)
   const coast=buildBay(scene,uniforms)
   const circuit=makeCircuit(scene,coast,uniforms)
   const effects=buildEffects?.(scene)
+  const pickups=effects?null:makePickups(scene),impact=effects?null:burst(scene)
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  let swimClock=0
   let time=0,water=0,quality=1,width=0,height=0
   function size(q=quality){
     if(!canvas.clientWidth||!canvas.clientHeight)return
@@ -117,7 +98,8 @@ export async function createWorld(canvas,buildEffects,progress){
     const lunge=g.ended?1-smooth(.22,.65,crash):Math.max(bite,1-smooth(0,.26,age))
     const miss=review?review.miss:g.ended?0:recovery*(1-lunge)
     const snap=review?review.bite:lunge
-    const turn=g.choice?smooth(0,.18,g.early-u)*g.choice:(g.last?.d||0)*(1-smooth(.16,.68,age))
+    const steering=steerOffset(g)
+    const turn=g.choice?smooth(0,.18,g.early-u)*g.choice:steering||((g.last?.d||0)*(1-smooth(.16,.68,age)))
     const side=g.ended?a.side*hit:(a.side*(bite-fake)+(g.last?.side||0)*follow)
     return {turn,side,hit,dive,miss,snap,flip:g.ended?smooth(.04,1.18,crash):0,
       bt:review?review.bt:active>0&&!g.ended?active*1.16:1.16+elapsed,mt:review?review.mt:age,
@@ -129,20 +111,32 @@ export async function createWorld(canvas,buildEffects,progress){
     const boost=shot?shot.boost:g.boost>0?Math.min(1,5*g.boost,5*(3-g.boost)):0
     time+=dt;water+=dt*(shot?shot.swell:1+boost)
     const {turn,side,hit,dive,miss,snap,flip,bt,mt,pose}=shot||chasePose(g,crash,review)
-    const air=shot?shot.air:sin(PI*flip)
+    const move=shot||review?null:actionPose(g,crash,time)
+    const air=shot?shot.air:sin(PI*flip)+(move?.air||0)
+    swimClock+=dt*(g.resting?.36:1+boost*.3)
     // The race clock owns contact, even at low FPS. Sample clamped single shots with mixer weights.
     const weights=[(1-snap)*(1-miss),snap,miss*(1-snap)]
-    const times=[time%2,bt,mt]
+    const times=[swimClock%2,bt,mt]
     actions.forEach((act,i)=>{act.time=Math.min(act.getClip().duration,Math.max(0,times[i]));act.setEffectiveWeight(weights[i])})
     mixer.update(0)
     express(...pose)
     const dominant=actions[weights.indexOf(Math.max(...weights))].getClip().name
     if(canvas.dataset.clip!==dominant)canvas.dataset.clip=dominant
-    const sy=1.27+sin(time*3.3)*.155+hit*.82-dive*3.98-boost*.66
+    const sy=1.27+sin(time*3.3)*.155+hit*.82-dive*3.98-boost*.66+(move?.rise||0)
     fish.position.set(side*.99+.33*sin(time*1.57),sy,-4.35+hit*3.26-boost*4)
     fish.rotation.set(-.13-hit*.16+.04*sin(time*2),side*.115+.09*cos(time*1.57),-.11*side+.055*sin(2*time))
     boat.position.set(1.31*turn,.295+.085*sin(time*6)+air*2.25+boost*.24,4.25+.16*sin(time*3)+boost*.8)
     boat.rotation.set(-.062+.047*sin(time*6+.9)+.99*air-.12*boost,turn*.23-.12*sin(time*1.5)+.65*air,turn*-.29+sin(time*3)*.043+flip*2*PI)
+    if(move){
+      fish.position.x+=move.x;fish.position.z+=move.z
+      fish.rotation.x+=move.pitch;fish.rotation.y+=move.yaw;fish.rotation.z+=move.roll
+      boat.rotation.z+=move.sway*.42
+      boat.position.y+=.21*Math.abs(move.sway)
+      pickups(g,time,boat,wide)
+      impact(g.ended?crash:-1,boat.position)
+    }else if(review){
+      pickups(g,time,boat,wide);impact(-1,boat.position)
+    }
     if(review){
       fish.position.set(0,1.28+review.bite,-4.4+review.bite*2.55)
       fish.rotation.set(-.14,0,0)
@@ -160,6 +154,11 @@ export async function createWorld(canvas,buildEffects,progress){
       camera.position.z=cos(arc)*16
     }
     camera.lookAt(turn*.38,wide?3.16:1.56,0)
+    if(!shot&&g.ended&&!reduced){
+      const pulse=1-smooth(.05,.79,crash)
+      camera.rotateZ(sin(32*crash)*.063*pulse)
+      camera.position.y+=.18*sin(25*crash)*pulse
+    }
     if(shot){
       fish.position.z+=shot.close
       boat.rotation.x-=shot.lift
@@ -169,14 +168,14 @@ export async function createWorld(canvas,buildEffects,progress){
       effects(shot,time,boat.position)
     }
     circuit(g,wide,camera,time)
-    buoys(water,wide)
     const {y:heat,z:storm,w:night}=uniforms.climate.value
     sky.intensity=1.52-.39*night-.3*storm+uniforms.flash.value
     sun.color.setRGB(1,.88-.41*heat,.66-.46*heat)
     rim.color.setRGB(.52+.44*heat-.26*night,.86-.44*heat,1-.63*heat)
     rim.intensity=2.8+1.1*night+uniforms.flash.value
-    sea(water,camera,boat,fish,clamp(sy+1),hit,canvas)
-    foam(water,Object.assign(boat.position,{yaw:boat.rotation.y}),fish.position,hit,boost,canvas.height)
+    const splash=Math.max(hit,move?.spray||0)
+    sea(water,camera,boat,fish,clamp(sy+1),splash,canvas)
+    foam(water,Object.assign(boat.position,{yaw:boat.rotation.y}),fish.position,splash,boost,canvas.height)
     renderer.render(scene,camera)
   }
   return {draw,size,renderer,actions,boat,fish}

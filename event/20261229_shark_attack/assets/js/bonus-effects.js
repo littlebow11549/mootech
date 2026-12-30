@@ -1,7 +1,8 @@
 // Short-lived geometry in the same lit scene as the runtime boat and shark.
 import * as T from '../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 import {mergeGeometries} from '../../../20261222_porters_surprise/assets/js/vendor/BufferGeometryUtils.js'
-import {sin,cos,PI,tau,smooth,dice} from './free/sea.js?v=sr09'
+import {sin,cos,PI,smooth,dice} from './free/sea.js?v=sr16'
+import {burst} from './free/blast.js?v=sr16'
 
 // Loft the keel, gunwale and cabin between transverse sections, stern to bow.
 function loft(sections){
@@ -81,33 +82,6 @@ function rescueCraft(scene){
     }
     spray.instanceMatrix.needsUpdate=true
     beacon.material.color.setHex(sin(30*time)>0?0xff2800:0x96faff)
-  }
-}
-function burst(scene){
-  const count=122,rand=dice(432),obj=new T.Object3D(),color=new T.Color()
-  const chips=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshStandardMaterial({roughness:.9,emissive:0x471603}),count)
-  const soot=new T.Color(0x3b4a62),flame=new T.Color(0xff3200)
-  chips.frustumCulled=false
-  const flash=new T.PointLight(0xffa52a,0,11)
-  const seeds=Array.from({length:count},()=>[rand()*tau,rand(),rand(),rand()])
-  scene.add(chips,flash)
-  return (t,boat)=>{
-    flash.visible=chips.visible=t>=0&&t<1.13
-    if(!chips.visible)return
-    flash.position.set(boat.x,1.3,4.5)
-    flash.intensity=64*(1-smooth(.06,.52,t))
-    for(let i=0;i<count;i++){
-      const [a,r,h,spin]=seeds[i],f=Math.max(0,t-.12*r)
-      const smoke=i<26,ember=i>63,speed=(smoke?2.1:ember?6:3.4)*(r+.4)
-      const size=(smoke?.55:ember?.049:.5)*(.57+h)*smooth(0,.084,f)*(1-smooth(smoke?.45:.11,smoke?1.02:ember?.86:.59,f))
-      obj.position.set(boat.x+speed*f*cos(a),.36+(smoke?2.7:7.7)*h*f-(smoke?0:4)*f*f,4.15+speed*f*sin(a))
-      obj.scale.set(size,size*(ember?3:.94),size)
-      obj.rotation.set(a,spin*t*4,-a);obj.updateMatrix();chips.setMatrixAt(i,obj.matrix)
-      color.setHex(smoke?0xffae32:ember?0xfff694:0xffee50)
-      color.lerp(smoke?soot:flame,smooth(.11,.46,f))
-      chips.setColorAt(i,color)
-    }
-    chips.instanceMatrix.needsUpdate=chips.instanceColor.needsUpdate=true
   }
 }
 export function makeEffects(scene){

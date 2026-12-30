@@ -53,24 +53,56 @@ export function weather(scene,shared,rand){
       }`
   }))
   sparks.frustumCulled=false;scene.add(sparks)
+  const flakes=new T.Points(geom,new T.ShaderMaterial({
+    transparent:true,depthWrite:false,uniforms:shared,
+    vertexShader:`
+      uniform float seconds;uniform vec2 resolution;uniform vec4 air;
+      varying float phase;
+      void main(){
+        phase=position.x*2.71+position.z+seconds*1.9;
+        vec3 p=position;
+        p.x=mod(p.x+20.5+seconds*(1.+air.w*1.86)+1.63*sin(phase*.74),41.)-20.5;
+        p.y=mod(p.y+20.-seconds*(1.67+.74*air.x+.63*sin(position.z))+.62*cos(phase),22.)-.7;
+        p.z=mod(p.z+seconds*3.82+30.,38.)-30.;
+        vec4 eye=viewMatrix*vec4(p,1.);
+        gl_Position=projectionMatrix*eye;
+        gl_PointSize=clamp(resolution.y*(.09+.06*air.y)/max(.5,-eye.z),1.25,16.);
+      }`,
+    fragmentShader:`
+      uniform vec4 air;varying float phase;
+      void main(){
+        vec2 p=gl_PointCoord-.5;
+        float s=sin(phase),c=cos(phase);
+        p=mat2(c,s,-s,c)*p;
+        float a=length(p*vec2(1.+1.31*air.y,1.));
+        vec3 col=vec3(.9,.99,1.)*air.x+vec3(1.,.59+.19*c,.82)*air.y+vec3(1.,.78,.44)*air.z;
+        float w=air.x+air.y+air.z;
+        gl_FragColor=vec4(col/max(.001,w),(.78+.17*s)*min(1.,w)*(1.-smoothstep(.17,.5,a)));
+      }`
+  }))
+  flakes.frustumCulled=false;scene.add(flakes)
+  const reduce=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches
   return time=>{
     const {y,z,w}=shared.climate.value
+    const {x:snow,y:petals,z:dust}=shared.air.value
+    flakes.visible=snow+petals+dust>.01
     shared.seconds.value=time
     rain.visible=z>.015;sparks.visible=y+w>.015
     const phase=(time+3.6)%7.35
-    shared.flash.value=z*Math.exp(-(((phase-1.3)/.29)**2))*.57
+    shared.flash.value=(reduce?0:shared.optics.value.z)*Math.exp(-(((phase-1.3)/.29)**2))*.57
   }
 }
 
 export const skyEffects=`
   uniform float seconds,flash;
   uniform vec4 climate;
-  uniform vec3 haze;
+  uniform vec3 haze,zenith;
+  uniform vec4 optics,air;
   float hash(vec2 p){return fract(sin(dot(p,vec2(41.61,27.34)))*13758.542);}
   vec3 weatherSky(vec3 c,vec3 v){
     vec2 q=v.xy/max(.35,-v.z);
     float h=smoothstep(-.04,.39,v.y);
-    vec2 drift=vec2(seconds*.011,0.);
+    vec2 drift=vec2(seconds*(.008+.006*air.w),0.);
     vec2 skyUV=q*vec2(.54,1.65)+drift;
     float clouds=texture2D(noiseTex,skyUV).r*.72+texture2D(noiseTex,skyUV*1.9).g*.28;
     float mask=smoothstep(.45,.65,clouds);
@@ -99,20 +131,32 @@ export const skyEffects=`
       float dotSize=length(fract(star)-.5);
       night+=smoothstep(.894,1.,grain)*(1.-smoothstep(.01,.14,dotSize));
       float ribbon=q.y-.195-.068*sin(q.x*6.+seconds*.18)-.039*cos(q.x*14.);
-      night+=vec3(.03,.67,.59)*exp(-abs(ribbon)*16.)*(.18+.7*clouds);
-      night+=vec3(.41,.08,.51)*exp(-abs(ribbon+.055)*15.)*.72;
+      night+=optics.y*vec3(.03,.67,.59)*exp(-abs(ribbon)*16.)*(.18+.7*clouds);
+      night+=optics.y*vec3(.41,.08,.51)*exp(-abs(ribbon+.055)*15.)*.72;
       float moon=length(q-vec2(-.089,.152));
       night+=vec3(.67,.93,1.)*(.54*exp(-moon*16.)+1.-smoothstep(.041,.043,moon));
       c=mix(c,night,climate.w);
     }
-    return mix(haze,c,smoothstep(-.018,.062,v.y));
+    float daylight=1.-max(climate.w,climate.z);
+    float cumulus=smoothstep(.51,.68,clouds)*daylight;
+    c=mix(c,zenith,clamp(.14+.34*h,0.,.46)*(1.-.84*cumulus));
+    c=mix(c,vec3(1.,.98,.94)*(.97+.12*clouds),.57*cumulus);
+    c=mix(c,haze,optics.w*(1.-.63*h)*(.48+.26*mask));
+    if(optics.x>.01){
+      float arc=length(q-vec2(.02,-.137));
+      float band=(arc-.309)*30.;
+      vec3 rainbow=.56+.44*cos(6.28*(vec3(.02,.30,.63)+band*.67));
+      c=mix(c,rainbow+.24,optics.x*.67*smoothstep(0.,.15,band)*(1.-smoothstep(.85,1.,band)));
+    }
+    return mix(haze,c,smoothstep(-.018,.062+optics.w*.073,v.y));
   }
 `
 
 export const reflection=`
   uniform vec4 climate;
   uniform float flash;
-  uniform vec3 haze;
+  uniform vec3 haze,zenith;
+  uniform vec4 optics,air;
   vec3 reflectSky(vec3 c,vec3 ray,float glint,float height,float d){
     vec3 painted=c;
     vec3 base=c*vec3(.82,1.,.97);
@@ -122,6 +166,8 @@ export const reflection=`
     painted=mix(painted,vec3(.19,.066,.19)+base*vec3(.46,.23,.33)+vec3(1.,.46,.12)*(streak+.38*glitter),climate.y);
     painted=mix(painted,base*vec3(.48,.55,.73)+vec3(.04,.08,.11)+vec3(.57,.8,1.)*flash*(glitter+.16),climate.z);
     painted=mix(painted,base*vec3(.33,.25,.66)+vec3(.032,.028,.15)+vec3(.26,.58,.96)*streak+vec3(.1,.47,.53)*glitter,climate.w);
-    return mix(painted,haze,smoothstep(165.,520.,d));
+    painted+=vec3(.15,.26,.33)*air.x+vec3(.015,.11,.08)*optics.y;
+    painted=mix(painted,painted*(.62+.43*zenith)+haze*.15,.52);
+    return mix(painted,haze,smoothstep(165.-optics.w*83.,520.-optics.w*302.,d));
   }
 `

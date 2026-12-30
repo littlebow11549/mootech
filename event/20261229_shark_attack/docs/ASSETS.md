@@ -23,6 +23,9 @@
 | IMG011 | [shark_attack_IMG011_race-bay.webp](../assets/images/shark_attack_IMG011_race-bay.webp) | 陽光島構圖與色彩參考，追逐場景不載入 | 1942×809 | 不透明 · webp | `bay` |
 | IMG012 | [shark_attack_IMG012_greeting.webp](../assets/images/shark_attack_IMG012_greeting.webp) | 主選單胖鯊與陽光島首幀，減少動態效果、載入中與無法播放時使用 | 1440×900 | 不透明 · webp | `images.greeting` |
 | IMG013 | [shark_attack_IMG013_harbor.webp](../assets/images/shark_attack_IMG013_harbor.webp) | 主選單陽光島寬景，沿相同機位延伸桌機與橫式畫面兩側 | 3600×1120 | 不透明 · webp | `images.harbor` |
+| IMG014 | [shark_attack_IMG014_chase-loading.jpg](../assets/images/shark_attack_IMG014_chase-loading.jpg) | 追逐模式讀取圖，胖鯊與快艇衝出陽光島，底部保留語系與進度條空間 | 1024×1536 | 不透明 · jpg | `images.chaseLoading` |
+| IMG015 | [shark_attack_IMG015_bonus-loading.jpg](../assets/images/shark_attack_IMG015_bonus-loading.jpg) | 獎金模式讀取圖，夕陽寶藏洞與胖鯊，底部保留語系與進度條空間 | 1024×1536 | 不透明 · jpg | `images.bonusLoading` |
+| IMG016 | [shark_attack_IMG016_crest-ja.png](../assets/images/title/shark_attack_IMG016_crest-ja.png) | 遊戲中心日文笑鯊字標 | 840×420 | 保留 alpha · png | `logos.ja` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -54,6 +57,7 @@
 | 3D001 | [shark_attack_3D001_shark_runtime.glb](../assets/3d/models/shark_attack_3D001_shark_runtime.glb) | 胖鯊 · 8.50m · 18 骨 · 三動作 · V2 games ea3072d | 依原交付規格 | 2K PBR · glb | `models.shark` |
 | 3D002 | [shark_attack_3D002_boat_runtime.glb](../assets/3d/models/shark_attack_3D002_boat_runtime.glb) | 雙白條快艇 · 5.00m · 獨立引擎蓋 · V2 games ea3072d | 依原交付規格 | 2K PBR · glb | `models.boat` |
 | 3D003 | [shark_attack_3D003_sunshine-bay.glb](../assets/3d/models/shark_attack_3D003_sunshine-bay.glb) | 陽光島立體環港、燈塔、棕櫚、碼頭、石拱及雙瀑布 · 11 組網格 · 344,882 三角面 | 依原交付規格 | 不透明，頂點色與烘焙光照，無 UV 或圖片 · glb | `models.coast` |
+| 3D004 | [shark_attack_3D004_shark-visibility.bin](../assets/3d/models/shark_attack_3D004_shark-visibility.bin) | 胖鯊主選單環境遮蔽，依 V2 原始頂點順序從 SRC014 以 160 個方向計算 | 依原交付規格 | 每頂點一個正規化無號位元組 · bin | `sharkLight` |
 
 ### 影片 — `assets/videos/`
 
@@ -71,6 +75,11 @@
 | GEN002 | [assets/js/free/circuit.js](../assets/js/free/circuit.js) | 五個海域的環狀航道、地標、天空與氣候過渡 |
 | GEN003 | [assets/js/bonus-effects.js](../assets/js/bonus-effects.js) | 獎金事件的救援艇、警示燈、船側水花與爆炸粒子 |
 | GEN004 | [assets/css/lobby.css](../assets/css/lobby.css) | 主選單珊瑚旁的上浮氣泡及暫停樣式，由 lobby.js 控制播放 |
+| GEN005 | [assets/js/free/landmarks.js](../assets/js/free/landmarks.js) | 30 區航線的建築、船艦、山脈與自然地標，與 islands.js 共用網格製作方式 |
+| GEN006 | [assets/js/free/pickups.js](../assets/js/free/pickups.js) | 八種追逐道具、六種航行事件、護盾與拾取碎光 |
+| GEN007 | [assets/js/free/blast.js](../assets/js/free/blast.js) | 快艇中彈的水面衝擊波、火焰、煙團、水霧和餘燼 |
+| GEN008 | [assets/js/free/climates.js](../assets/js/free/climates.js) | 30 組天色、海水反光和天候混合參數，與 weather.js 共用 |
+| GEN009 | [assets/js/menu/live.js](../assets/js/menu/live.js) | 主選單以 3D001、3D003 和 3D004 即時呈現胖鯊、海浪、瀑布、移雲與輪換港灣 |
 
 ## 製作原稿
 
@@ -92,6 +101,9 @@
 | 3D 物件與貼圖 | [source/3d/shark_attack_SRC012_bay](../source/3d/shark_attack_SRC012_bay) | 陽光島海灣場景可重建原稿 | 2 |
 | 音效 | [source/sounds/shark_attack_SRC013_mix](../source/sounds/shark_attack_SRC013_mix) | 台灣男船長、動作音效與兩段環境循環的 PCM 母帶、剪輯時間和用途 | 6 |
 | 影片 | [source/videos/shark_attack_SRC014_greeting](../source/videos/shark_attack_SRC014_greeting) | 以 3D001、3D003 製作主選單待機的骨架、表情、海島、光照、水花、泡泡、影片、首幀與寬景原稿 | 8 |
+| 圖片 | [source/images/shark_attack_SRC015_chase-loading.png](../source/images/shark_attack_SRC015_chase-loading.png) | 追逐模式陽光島讀取圖原稿，1024×1536，無字 PNG | 1 |
+| 圖片 | [source/images/shark_attack_SRC016_bonus-loading.png](../source/images/shark_attack_SRC016_bonus-loading.png) | 獎金模式夕陽寶藏洞讀取圖原稿，1024×1536，無字 PNG | 1 |
+| 圖片 | [source/images/shark_attack_SRC017_crest-ja.png](../source/images/shark_attack_SRC017_crest-ja.png) | 遊戲中心日文笑鯊字標原稿，1774×887，透明 PNG | 1 |
 
 ## 製作／替換驗收
 

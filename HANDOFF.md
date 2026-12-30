@@ -4,6 +4,14 @@
 
 見[設計調用紀錄](event/20261230_summit_limit/docs/DESIGN_TASKS.md)、[驗收與未驗項](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。已測手機觸控模擬與桌機，未測真機。僅本機提交與私人預覽。待使用者檢視玩法和美術後再安排正式上架素材、產品介接及備份。
 
+## UI-16　巨鯊狂襲｜遠航與遊戲中心同步
+
+2026-12-30　基準 44e3848。遵循原有發布及備份流程，工作分支 `event/shark-rush-archipelago`。bd86334 工單、8714a28 雙讀取圖、13ead8e 遊玩機制及多語、c8f0892 3D 港景、3d3e46a 遊戲中心及日語、cd28529 讀取重試與測試。交付以本次提交及其 GitHub Actions 為準。
+
+[從 CMS 玩](v4/site/shark-rush.html) · [遊戲中心](https://littlebow11549.github.io/games/?game=shark-rush&lang=zh-Hant) · [本體](event/20261229_shark_attack/README.md) · [六項工單、測試證據和待驗](event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)
+
+首次只開追逐，首次成功閃躲可解鎖獎金。遊戲中心 AR-SH16 由 games 的既有首頁進入 mootech 備份的同一路徑，需在 CMS 部署、備份及 Deploy games 成功後同步首頁。兩網域分開儲存遊戲金幣。工作機未就緒，已用 V8 模擬，瀏覽器、手機、聲畫和玩家驗收待補。保留 17 段船長原音，新增候選錄音尚未接入。
+
 ## UI-15.1　巨鯊狂襲｜CMS 總覽的「試玩」入口
 
 基準 dd79877，UI-15 追加。中央交②版面與③互動由 Codex 修正 CMS 總覽與舊連結，⑥品質用手機視窗從總覽實點重驗。查共用 event-workflow、mobile-viewport 及 evidence-method。依使用者提供的 Meow Fu Master 截圖，沿用 v4 的返回列，無新增美術。

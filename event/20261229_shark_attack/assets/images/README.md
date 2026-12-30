@@ -15,3 +15,6 @@
 - `IMG011` — `shark_attack_IMG011_race-bay.webp`：陽光島構圖與色彩參考，追逐場景不載入；1942×809。
 - `IMG012` — `shark_attack_IMG012_greeting.webp`：主選單胖鯊與陽光島首幀，減少動態效果、載入中與無法播放時使用；1440×900。
 - `IMG013` — `shark_attack_IMG013_harbor.webp`：主選單陽光島寬景，沿相同機位延伸桌機與橫式畫面兩側；3600×1120。
+- `IMG014` — `shark_attack_IMG014_chase-loading.jpg`：追逐模式讀取圖，胖鯊與快艇衝出陽光島，底部保留語系與進度條空間；1024×1536。
+- `IMG015` — `shark_attack_IMG015_bonus-loading.jpg`：獎金模式讀取圖，夕陽寶藏洞與胖鯊，底部保留語系與進度條空間；1024×1536。
+- `IMG016` — `shark_attack_IMG016_crest-ja.png`：遊戲中心日文笑鯊字標；840×420。

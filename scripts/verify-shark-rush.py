@@ -11,13 +11,17 @@ seen = set()
 issues = []
 
 def check(page, width, height):
+    phone = min(width,height)<=430
     # First use decodes three GLBs and compiles the WebGL programs.
     page.set_default_timeout(60000)
     page.on('pageerror', lambda e: issues.append(str(e)))
     page.on('response',lambda r: issues.append(str(r.status)+' '+r.url[:80]) if r.status>=400 else None)
+    # The video and 3D menu have dedicated live-clock tests.
+    page.emulate_media(reduced_motion='reduce')
     # Only advance the game's frame clock when requested. Image decoding and clicks use real time.
     page.add_init_script('''(()=>{
       const original=window.requestAnimationFrame.bind(window)
+      // Only the multiplier clock is stepped. Keep the real lobby renderer.
       let next
       window.requestAnimationFrame=fn=>{
         if(fn.name!=='frame')return original(fn)
@@ -50,13 +54,15 @@ def check(page, width, height):
         click('action');screen('01');advance(3000)
         screen('20-A' if auto else '21-M',True)
         advance(900)
+    def is_wide():
+        return page.locator('#viewport').get_attribute('data-wide') == 'true'
     def run():
-        screen('20-PC' if width>=600 and width/height>=1.2 else '02')
+        screen('20-PC' if is_wide() else '02')
     def fits():
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight'),width
         for e in ['#toolbar','#controls','#historyBar','.step','#tabs','#recent']:
             assert page.locator(e).evaluate_all('els=>els.every(e=>e.scrollWidth<=e.clientWidth+3)'),(width,e)
-    page.goto(URL + ('&' if '?' in URL else '?') + 'review=1')
+    page.goto(URL + ('&' if '?' in URL else '?') + 'review=1&lang=zh')
     assert page.locator('#pickMode').is_visible() and page.locator('#freeLink').is_visible()
     assert page.locator('#game').is_hidden()
     def check_menu():
@@ -82,17 +88,22 @@ def check(page, width, height):
               Math.abs(mid(r) - mid(frame)) < .5)
         }'''), (width, height)
     check_menu()
-    page.locator('#orientation').click()
-    check_menu()
-    page.locator('#orientation').click()
-    check_menu()
-    assert not page.evaluate('performance.getEntriesByType("resource").some(r=>r.name.includes(".glb"))')
+    assert page.locator('#orientation,#mode').count()==0
+    assert page.locator('#prizeLink').get_attribute('aria-disabled')=='true'
+    assert not page.locator('#prizeLink').get_attribute('href')
+    assert page.inner_text('#menuCoins')=='0'
+    page.evaluate("location.hash='#bonus'")
+    page.wait_for_function("!location.hash")
+    assert page.locator('#game').is_hidden()
+    # Feed a test chase result through the production wallet, never via a game shortcut.
+    page.evaluate("new Promise(resolve=>SharkCoins.earn('qa-run',100,resolve))")
+    page.wait_for_function("document.querySelector('#prizeLink').getAttribute('href')==='#bonus'")
     sound = page.locator('#sound')
     sound.click()
     assert sound.get_attribute('aria-pressed') == 'false'
     page.locator('#prizeLink').click()
     screen('00',True)
-    screen('01',True);points(10000);fits()
+    screen('01',True);points(100);fits()
     assert page.locator('#stage').get_attribute('data-renderer') == RENDERER
     assert page.locator('#bonusWater').is_visible() == (RENDERER=='webgl')
     assert page.locator('#art').is_visible() == (RENDERER=='stills')
@@ -101,27 +112,24 @@ def check(page, width, height):
     assert sound.get_attribute('aria-pressed') == 'false'
     sound.click()
     assert sound.get_attribute('aria-pressed') == 'true'
-    # Portrait on every device. A rotated viewport must still accept taps.
-    orientation=page.locator('#orientation')
-    def toggle():
-        if width<1000: orientation.tap()
-        else: orientation.click()
+    assert is_wide()==(phone and width>height)
+    def resize(w,h):
+        page.set_viewport_size(dict(width=w,height=h))
+        wide = phone and w>h
+        page.wait_for_function("w=>document.querySelector('#viewport').dataset.wide===String(w)",arg=wide)
+        assert is_wide()==wide
         fits()
-    assert orientation.get_attribute('aria-pressed')=='false'
-    assert page.locator('#game').evaluate('g=>g.clientWidth<g.clientHeight')
-    toggle()
-    assert orientation.get_attribute('aria-pressed')=='true'
-    assert page.locator('#game').evaluate('g=>g.clientWidth>g.clientHeight')
-    if not (width>=600 and width/height>=1.2): toggle()
+    resize(height,width)
+    resize(width,height)
     click('targetUp')
     assert page.input_value('#target')=='2.10×'
-    click('stakeUp');assert page.input_value('#stake')=='110'
+    click('stakeUp');assert page.input_value('#stake')=='20'
     click('stakeDown');click('targetDown')
     page.fill('#target','1.35');page.press('#target','Enter')
     assert page.input_value('#target')=='1.35×'
     page.fill('#stake','0');page.press('#stake','Enter')
-    assert page.input_value('#stake')=='100'
-    click('action');advance(300);click('action');points(10000)
+    assert page.input_value('#stake')=='10'
+    click('action');advance(300);click('action');points(100)
     if width not in (390,1440):
         launch('safe')
         run();advance(1400);click('action');screen('07')
@@ -130,53 +138,60 @@ def check(page, width, height):
     page.locator('#panel .records button').first.click();screen('19')
     click('history');screen('17');page.keyboard.press('Escape')
     assert not page.locator('dialog').is_visible()
-    launch('safe');run();points(9900);advance(3000)
-    screen('20-PC' if width>900 else '02',True)
+    click('menu')
+    assert not page.locator('[data-do=trial],[data-do=replenish],[data-do=refill]').count()
+    click('close')
+    launch('safe');run();points(100);advance(3000)
+    screen('02',True)
     value=page.locator('#readout').text_content()
     target=page.input_value('#target')
-    toggle();points(9900)
-    screen('02' if width>900 else '20-PC')
+    resize(height,width);points(100);run()
+    if phone: screen('20-PC',True)
     assert value==page.locator('#readout').text_content()
     assert page.input_value('#target')==target
-    toggle();run()
+    resize(width,height);run()
     click('menu');value=page.locator('#readout').text_content();advance(3200)
     assert value==page.locator('#readout').text_content()
-    click('close');advance(3200);screen('07',True);points(10100)
-    click('last');screen('19',True)
-    assert '+100 點' in page.locator('#panel').inner_text()
-    assert not page.locator('#panel input').count()
-    click('history');screen('17')
-    click('close');click('action')
+    click('close');advance(3200);screen('07',True);points(100)
+    click('action')
     launch('blast');advance(3500);screen('03',True);advance(1400);screen('04',True)
-    advance(1200);screen('08',True);points(10000);click('action')
+    advance(1200);screen('08',True);points(100);click('action')
     for case,no in [('escape','05'),('rescue','06')]:
         launch(case);advance(4900);screen(no,True);advance(1500);run()
         advance(2000);screen('07');click('action')
-    points(10200)
-    launch('timeout');screen('21-F',True);points(10200)
-    click('query');advance(900);run();points(10100)
+    launch('timeout');screen('21-F',True);points(100)
+    click('query');advance(900);run();points(100)
     advance(600);click('action');screen('07');click('action')
-    click('menu');click('trial');click('toggleTrial');screen('10',True);points(10000)
-    launch('offline');advance(1800);screen('09',True);points(9900);advance(3100)
-    click('connect');run();points(9900);advance(100);click('action');screen('07');click('action')
+    launch('offline');advance(1800);screen('09',True);points(100);advance(3100)
+    click('connect');run();points(100);advance(100);click('action');screen('07');click('action')
+    launch('timeout');click('cancel');screen('01')
+    # The review sheet is balance-neutral. A regular run must charge and settle once.
+    page.evaluate('Math.random=()=>.00052')
     click('auto');click('batch3')
-    launch('safe',True);screen('14',True);advance(5300);screen('07')
-    advance(1400);screen('15',True);advance(4000);advance(3900);screen('14')
+    click('action');advance(3100);screen('20-A',True);advance(900);screen('14',True)
+    points(90);advance(5400);screen('07');points(110)
+    click('last');screen('19',True)
+    assert '+10' in page.locator('#panel').inner_text()
+    click('close');advance(1400);screen('15',True)
+    advance(4000);advance(3900);screen('14')
     click('stop');advance(200);click('action');screen('07');advance(6000);screen('07')
     click('action');click('manual')
-    launch('timeout');click('cancel');screen('10')
-    click('menu');click('replenish');click('refill');points(10000)
     page.fill('#stake','10000');page.press('#stake','Enter')
-    launch('caught');advance(2600);screen('08');points(0);click('action')
-    click('action');click('refill');points(10000)
-    launch('safe');advance(1200);points(0)
+    click('action');click('adjust');points(110)
+    assert page.input_value('#stake')=='110'
+    click('action');advance(3900);run();points(0)
     page.reload()
     assert page.locator('#lobby').is_visible() and page.locator('#game').is_hidden()
     page.locator('#prizeLink').click()
     page.wait_for_selector('[data-do=close]')
-    click('close');screen('02');advance(6000);screen('07');points(20000)
+    click('close');screen('02');advance(6000);screen('07');points(220)
     click('action');fits()
-    page.evaluate("dispatchEvent(new Event('offline'))");screen('09');click('connect');screen('10')
+    page.evaluate("dispatchEvent(new Event('offline'))");screen('09');click('connect');screen('01')
+    page.evaluate('Math.random=()=>0')
+    page.fill('#stake','220');page.press('#stake','Enter')
+    click('action');advance(3900);run();advance(1500);screen('08');points(0)
+    click('lobby')
+    assert page.locator('#prizeLink').get_attribute('aria-disabled')=='true'
     print(width,'full flow OK',flush=True)
 
 if __name__ == '__main__':
@@ -185,10 +200,12 @@ if __name__ == '__main__':
         if RENDERER=='stills': args.append('--disable-webgl')
         browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=args)
         for w,h in [(390,844),(1440,900),(320,640),(360,800),(768,1024),(844,390),(600,400),(1024,768)]:
-            page=browser.new_page(viewport={'width':w,'height':h},has_touch=w<1000,is_mobile=w<1000)
+            phone=min(w,h)<=430
+            opts={'user_agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile Safari'} if phone else {}
+            page=browser.new_page(viewport={'width':w,'height':h},has_touch=w<1000,is_mobile=phone,**opts)
             check(page,w,h)
             page.close()
         browser.close()
     print('States:',sorted(seen),flush=True)
-    assert len(seen)==20
+    assert len(seen)==19
     assert not issues,issues
