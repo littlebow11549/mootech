@@ -1,5 +1,7 @@
 # 發布佇列
 
+- SL04　巔峰極限｜「點擊冰塊的時候。也要有往下壓再回彈的動態效果」「增加事件。雪崩。 暴風雪 這些也有觸發機率」「事件都要有動態展演效果」「登頂 以及成功攀升的時候都要有音效」「失敗的時候也要有冰塊碎裂的聲音」。實作 3e19a52。七層機率表、雪崩與風雪、紀錄、原創動作音效及回彈已通過本機驗證。保持原結算、直向舞台與同一個 [活動](../event/20261230_summit_limit/index.html?lang=zh)。[驗證及待驗](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md) · [CMS](../v4/site/events.html) · [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant)。發布後依確認清單逐站試玩。
+
 - REPLAY-24　巨鯊狂襲｜[回看 30 區](../event/20261229_shark_attack/replay.html) · [獎金示範](../event/20261229_shark_attack/replay.html?mode=bonus)。錄影在本機按需執行。接 PERF-23，未改玩家錢包與遊戲規則。
 
 - PERF-23　巨鯊狂襲海面貼圖。接 PERF-22，開場提前製作同一份海面紋理，主選單及獎金模式重用。[遊戲](../v4/site/shark-rush.html) · [預覽 ACT-21 道具動作](../event/20261229_shark_attack/lookbook.html?view=3d#item-turbo) · [驗收](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。

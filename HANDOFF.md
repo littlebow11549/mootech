@@ -1,3 +1,11 @@
+## SL04 · 巔峰極限｜冰塊回彈、機率天氣展演與登山音效
+
+延續 SL03.2（2948f6f），實作 3e19a52，合併上游至 989ba60。中央交總監指派③互動與動畫、②版面、④美術、⑤多語與音效、⑥回歸。Codex 依 [工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md) 分段承辦。[遊玩](event/20261230_summit_limit/index.html?lang=zh) · [v4 Events](v4/site/events.html) · [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant) · [驗證範圍](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)
+
+- 每次有效攀登抽一次。雪崩 8–20%，暴風雪 12–24%，各逐層增加 2 個百分點，不重疊，不改碎冰位置、通過率、金幣及倍率。說明可查七層機率，攀登紀錄可查事件。設定集中在 mountainEvents。共用 H5 已升至 sl04，兩站入口及卡圖不用重複替換。
+- 冰面下壓、回彈、復位。GEN009／010 以獨立 2D 繪製處理翻滾冰石、粉雪及橫向風帶，有主執行緒備援。SFX002 採 SRC022 的 15 秒母帶，選格、成功落腳、登頂、破裂及兩種天氣各自對時。重建 SRC019 後需再執行 SRC022/mix.py。沿用既有五語嚮導。
+- 本機 Chromium 模擬通過手勢、七層氣候、觸發範圍、靜音與背景、備援、三難度、七次連續事件、攻頂、失敗、兩站入口與離線版。未用實體手機，未作母語口音覆核或玩家終審。發布以 main 的 Pages 及雙站公開路徑實測為準。新活動依 CLAUDE.md 第 6 條，待玩家明說 OK 再整包備份。
+
 ## REPLAY-24　巨鯊狂襲｜環島回放及本機錄影
 
 [完整追逐](event/20261229_shark_attack/replay.html?pace=full) · [快速巡覽](event/20261229_shark_attack/replay.html) · [獎金回放](event/20261229_shark_attack/replay.html?mode=bonus) · [工單](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。接 1968e64。輸入和階段切點在 V2 遊戲場景重放。跳至任何區域前 1.4 秒，含第 30 區回到起點。本機可用錄影的瀏覽器能匯出無聲影片。未交付預先編碼影片，真機測速與錄影驗收仍待執行。
