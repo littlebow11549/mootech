@@ -23,6 +23,8 @@
 | IMG011 | [shark_attack_IMG011_race-bay.webp](../assets/images/shark_attack_IMG011_race-bay.webp) | 陽光島構圖與色彩參考，追逐場景不載入 | 1942×809 | 不透明 · webp | `bay` |
 | IMG012 | [shark_attack_IMG012_greeting.webp](../assets/images/shark_attack_IMG012_greeting.webp) | 主選單胖鯊與陽光島首幀，減少動態效果、載入中與無法播放時使用 | 1440×900 | 不透明 · webp | `images.greeting` |
 | IMG013 | [shark_attack_IMG013_harbor.webp](../assets/images/shark_attack_IMG013_harbor.webp) | 主選單陽光島寬景，沿相同機位延伸桌機與橫式畫面兩側 | 3600×1120 | 不透明 · webp | `images.harbor` |
+| IMG014 | [shark_attack_IMG014_chase-loading.jpg](../assets/images/shark_attack_IMG014_chase-loading.jpg) | 追逐模式讀取圖，胖鯊與快艇衝出陽光島，底部保留語系與進度條空間 | 1024×1536 | 不透明 · jpg | `images.chaseLoading` |
+| IMG015 | [shark_attack_IMG015_bonus-loading.jpg](../assets/images/shark_attack_IMG015_bonus-loading.jpg) | 獎金模式讀取圖，夕陽寶藏洞與胖鯊，底部保留語系與進度條空間 | 1024×1536 | 不透明 · jpg | `images.bonusLoading` |
 
 ### 背景音樂 — `assets/music/`
 
@@ -92,6 +94,8 @@
 | 3D 物件與貼圖 | [source/3d/shark_attack_SRC012_bay](../source/3d/shark_attack_SRC012_bay) | 陽光島海灣場景可重建原稿 | 2 |
 | 音效 | [source/sounds/shark_attack_SRC013_mix](../source/sounds/shark_attack_SRC013_mix) | 台灣男船長、動作音效與兩段環境循環的 PCM 母帶、剪輯時間和用途 | 6 |
 | 影片 | [source/videos/shark_attack_SRC014_greeting](../source/videos/shark_attack_SRC014_greeting) | 以 3D001、3D003 製作主選單待機的骨架、表情、海島、光照、水花、泡泡、影片、首幀與寬景原稿 | 8 |
+| 圖片 | [source/images/shark_attack_SRC015_chase-loading.png](../source/images/shark_attack_SRC015_chase-loading.png) | 追逐模式陽光島讀取圖原稿，1024×1536，無字 PNG | 1 |
+| 圖片 | [source/images/shark_attack_SRC016_bonus-loading.png](../source/images/shark_attack_SRC016_bonus-loading.png) | 獎金模式夕陽寶藏洞讀取圖原稿，1024×1536，無字 PNG | 1 |
 
 ## 製作／替換驗收
 

@@ -11,6 +11,8 @@ window.EVENT_CONFIG = {
     "greeting": "assets/videos/shark_attack_VID001_greeting.mp4?v=sr14"
   },
   "images": {
+    "chaseLoading": "assets/images/shark_attack_IMG014_chase-loading.jpg",
+    "bonusLoading": "assets/images/shark_attack_IMG015_bonus-loading.jpg",
     "harbor": "assets/images/shark_attack_IMG013_harbor.webp",
     "greeting": "assets/images/shark_attack_IMG012_greeting.webp?v=sr14",
     "logo": "assets/images/shark_attack_IMG001_crest.webp",
