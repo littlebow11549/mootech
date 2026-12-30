@@ -14,18 +14,24 @@ const radius=lapLength/tau
 export function makeCircuit(scene,coast,shared){
   const rand=dice(151),stations=[],kits=new Map(),pool=[]
   const surf=coastalMaterial(shared),sky=weather(scene,shared,dice(901))
-  function station(distance,offset,type,scale=1,spin=0){
-    stations.push({distance,offset,type,scale,spin})
+  function station(distance,offset,type,scale=1,spin=0,layer="shore"){
+    stations.push({distance,offset,type,scale,spin,layer})
   }
   for(const area of route){
     const {index:i,offset,landmark,accent,shore,horizon}=area
     const start=i*sectorLength,sign=i%2?-1:1
-    const main=start+180
-    station(main,sign*offset,landmark,1)
-    if(!offset)station(start+543,0,landmark,.86)
-    else if(i!==0)station(start+506,-sign*offset,landmark,.78)
+    station(start+180,sign*offset,landmark,1,0,'sight')
+    // A single finish line leaves the view into Sunshine Bay unobstructed.
+    if(!offset&&landmark!=='finish')station(start+543,0,landmark,.86,0,'sight')
+    else if(offset&&i!==0)station(start+506,-sign*offset,landmark,.82,0,'sight')
+    if(i&&landmark!=='finish'){
+      // Paired coves pass the outside of each turn. Keep the landmark side
+      // clear of the nearest trees, rocks and vessels.
+      station(start+249,-sign*46,shore,.91,.48)
+      station(start+574,sign*54,accent,.84,-.55)
+    }
     for(let j=0;j<9;j++){
-      const side=j%2?-sign:sign
+      const side=(j===2||j%2)?-sign:sign
       const along=32+j*80+rand()*19
       if(!i&&j<2)continue
       if((j===2||j===6)&&!offset)continue
@@ -36,7 +42,7 @@ export function makeCircuit(scene,coast,shared){
       station(start+along,side*(berth+rand()*14),type,scale,(rand()-.5)*.74)
       if(j%3===0)station(start+along+35,-side*(53+rand()*15),shore,1.08+.36*rand(),(rand()-.5)*1.36)
     }
-    for(let j=0;j<7;j++)station(start+12+j*108,(j%2?1:-1)*(108+rand()*38),horizon,.9+rand()*.84,rand()*tau)
+    for(let j=0;j<7;j++)station(start+12+j*108,(j%2?1:-1)*(108+rand()*38),horizon,.9+rand()*.84,rand()*tau,'far')
   }
   function build(kind){
     let kit=kits.get(kind)
@@ -54,7 +60,9 @@ export function makeCircuit(scene,coast,shared){
     blendWeather(shared,area.weather,next.weather,smooth(.76,1,sector-index))
     sky(time)
     let count=0,warm=null
-    for(const {distance,offset,type,scale,spin} of stations){
+    const halfWidth=Math.tan(camera.fov*Math.PI/360)*camera.aspect
+    const narrow=wide?0:1-smooth(.23,.59,halfWidth)
+    for(const {distance,offset,type,scale,spin,layer} of stations){
       const arc=relativeArc(distance,d)
       if(arc>=18&&arc<167&&!kits.has(type))warm=type
       if(arc< -407||arc>=18)continue
@@ -68,8 +76,13 @@ export function makeCircuit(scene,coast,shared){
       if(mesh.geometry!==geo)mesh.geometry=geo
       mesh.name=type
       const a=arc/radius
-      const adjust=wide?0:smooth(-36,-148,arc)*.51
-      const lateral=offset*(1-adjust)
+      // On a phone the horizontal field can be only 23 degrees. Bring the
+      // receding sights into that cone without putting land in the boat lane.
+      // The far mountains stay farther from the route than the local shore.
+      const inset=narrow*smooth(-9,-114,arc)
+      const center=layer==='sight'?Math.sign(offset)*Math.min(Math.abs(offset),14.5):
+        offset*(layer==='far'?.91:.68)
+      const lateral=offset+(center-offset)*inset
       mesh.position.set((radius+lateral)*cos(a)-radius,0,(radius+lateral)*sin(a))
       mesh.rotation.y=spin-a
       mesh.scale.setScalar(scale)

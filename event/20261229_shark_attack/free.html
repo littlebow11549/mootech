@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#04245e">
 <script>
-if (location.hash !== '#chase' || performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+if (location.hash === '#retry') {
+  history.replaceState(null, '', location.pathname + location.search + '#chase')
+} else if (location.hash !== '#chase' || performance.getEntriesByType('navigation')[0]?.type === 'reload') {
   location.replace('play.html' + location.search)
 }
 </script>
@@ -72,5 +74,5 @@ if (location.hash !== '#chase' || performance.getEntriesByType('navigation')[0]?
 <script src="assets/js/coins.js?v=sr16"></script>
 <script src="assets/js/sound.js?v=sr16"></script>
 <script src="assets/js/view.js?v=sr16"></script>
-<script type="module" src="assets/js/free/app.js?v=sr16"></script>
+<script type="module" src="assets/js/free/app.js?v=sr16" onerror="bindGameView(()=>{});SharkLoading.failed()"></script>
 </body></html>

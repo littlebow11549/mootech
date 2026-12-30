@@ -25,7 +25,21 @@ window.SharkLoading=(()=>{
     el.hidden=true;shown=false
   }
   function cancel(){el.hidden=true;shown=false}
+  function failed(){
+    cancel()
+    const go=document.getElementById('go')
+    document.getElementById('classic').href=SharkText.gameLink('play.html')
+    document.getElementById('tip').dataset.text='failed'
+    go.dataset.text='restart'
+    go.disabled=false
+    go.onclick=()=>{
+      // An explicit retry should return to Chase. Ordinary refreshes open the lobby.
+      history.replaceState(null,'',SharkText.gameLink('free.html')+'#retry')
+      location.reload()
+    }
+    SharkText.paint()
+  }
   addEventListener('shark:locale',()=>update(percent))
   if(mode==='chase')begin()
-  return {begin,update,end,cancel}
+  return {begin,update,end,cancel,failed}
 })()

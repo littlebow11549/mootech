@@ -37,7 +37,7 @@ export const route=[
 export const zones=route.map(s=>s.id)
 export const sectorLength=750
 export const lapLength=sectorLength*zones.length
-export const focusAt=i=>i===0?0:i*sectorLength+270
+export const focusAt=(i,wide=false)=>i===0?0:i*sectorLength+(route[i]?.landmark==='peak'?(wide?304:350):(wide?251:309))
 export function relativeArc(s,d){
   return ((s-d)%lapLength+1.5*lapLength)%lapLength-.5*lapLength
 }

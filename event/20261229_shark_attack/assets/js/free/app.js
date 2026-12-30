@@ -116,7 +116,7 @@ function zoneLabel(){
   txt('#scenes',String(g.zone+1).padStart(2,'0')+' / '+zones.length+'　'+t(zones[g.zone])+' ▾')
 }
 function visit(i){
-  g.distance=focusAt((i+zones.length)%zones.length)
+  g.distance=focusAt((i+zones.length)%zones.length,canvas.clientWidth>canvas.clientHeight)
   audio.area(g.zone);zoneLabel()
 }
 $('#tour').onclick=()=>{
@@ -251,9 +251,8 @@ addEventListener('shark:locale',()=>{
   refreshSheet?.()
 })
 function failed(){
-  broken=true;SharkLoading.cancel()
-  audio.reset();setState('loading')
-  instructions();$('#go').disabled=false;$('#go').onclick=()=>location.reload()
+  broken=true;audio.reset();setState('loading')
+  show('#more',false);SharkLoading.failed()
 }
 canvas.addEventListener('webglcontextlost',()=>{dismiss();failed()})
 try{
@@ -262,6 +261,7 @@ try{
   SharkLoading.update(92)
   world.draw(g,0)
   await SharkLoading.end()
+  if(broken)throw Error('Rendering context lost during start')
   setState('ready');instructions();$('#go').disabled=false
   show('#more',true);last=performance.now();requestAnimationFrame(loop)
 }catch(error){console.error(error);failed()}
