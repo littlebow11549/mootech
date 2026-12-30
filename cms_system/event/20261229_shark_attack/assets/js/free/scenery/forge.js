@@ -1,4 +1,5 @@
-import {fit} from './tessellation.js?v=sr28'
+import {M} from './mesh.js?v=sr29'
+import {fit} from './tessellation.js?v=sr29'
 // The same builders run from the geometry worker, tests and the fallback
 // path on browsers where module workers are blocked by the host.
 import {cloudDensity} from './cumulus.js?v=sr28'
@@ -6,9 +7,23 @@ import {shadeNormals} from './normals.js?v=sr28'
 
 export async function forge(key){
   if(key==='cloud')return cloudDensity()
-  const {buildScene}=await import('./build.js?v=sr28')
+  const {buildScene}=await import('./build.js?v=sr29')
   const source=buildScene(Number(key))
-  const mesh=fit(source,[4.4,9.6,1.32][Number(key)]||2.31)
+  const mesh=fit(source,[4.4,9.6,1.32,2.36,5.7][Number(key)]||2.31)
   mesh.normals=shadeNormals(mesh)
+  const c=mesh.colors,f=mesh.faces,spill=[]
+  let at=0
+  for(let i=0;i<f.length;i+=3){
+    const k=c[f[i]*4+3]
+    if(k===M.glow||k===M.beam||k===M.twinkle){
+      spill.push(f[i],f[i+1],f[i+2])
+    }else{
+      f[at++]=f[i];f[at++]=f[i+1];f[at++]=f[i+2]
+    }
+  }
+  if(spill.length){
+    mesh.glare=new f.constructor(spill)
+    mesh.faces=f.subarray(0,at)
+  }
   return mesh
 }

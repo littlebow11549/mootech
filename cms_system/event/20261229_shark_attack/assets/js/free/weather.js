@@ -3,10 +3,10 @@ import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three
 // Rain is inside the camera frustum, clear of the HUD. All particles share
 // the simulation clock so a pause also freezes spray, ash and wind.
 export function weather(scene,shared,rand){
-  const amount=425,data=[]
+  const amount=921,data=[]
   for(let i=0;i<amount;i++){
     const x=rand()*41-20.5,y=rand()*22,z=rand()*38-30
-    data.push(x,y,z,x+.18,y+.76,z-.16)
+    data.push(x,y,z,x+.126,y+.644,z)
   }
   const geom=new T.BufferGeometry()
   geom.setAttribute('position',new T.Float32BufferAttribute(data,3))
@@ -17,11 +17,11 @@ export function weather(scene,shared,rand){
       void main(){
         vec3 p=position;
         float end=mod(float(gl_VertexID),2.);
-        p-=end*vec3(.18,.76,-.16);
+        p-=end*vec3(.126,.644,.0);
         p.y=mod(p.y-23.*seconds,22.)-1.;
         p.x=mod(p.x-5.45*seconds+20.5,41.)-20.5;
         p.z=mod(p.z+4.84*seconds+30.,38.)-30.;
-        p+=end*vec3(.18,.76,-.16);
+        p+=end*vec3(.126,.644,.0);
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
       }`,
     fragmentShader:`
@@ -88,8 +88,8 @@ export function weather(scene,shared,rand){
     flakes.visible=snow+petals+dust>.01
     shared.seconds.value=time
     rain.visible=z>.015;sparks.visible=y+w>.015
-    const phase=(time+3.6)%7.35
-    shared.flash.value=(reduce?0:shared.optics.value.z)*Math.exp(-(((phase-1.3)/.29)**2))*.57
+    const phase=(time+.54)%7.35
+    shared.flash.value=(reduce?0:shared.optics.value.z)*Math.exp(-(((phase-1.3)/.29)**2))*.36
   }
 }
 
@@ -103,25 +103,43 @@ export const reflection=`
     float strength=sourceLight.w;
     float mobile=1.-smoothstep(.46,1.13,resolution.x/max(1.,resolution.y));
     float x=ray.x+sourceLight.x*mix(1.,.64,mobile)+.137*(glint-.5);
-    float glare=smoothstep(.47,.77,glint+height*.51);
+    float glare=smoothstep(.47,.77,glint+clamp(height,-.174,.148)*.51);
     float low=1.-smoothstep(.071,.27,sourceLight.y);
     float path=exp(-abs(x)*(8.+11.*low))*(.078+glare*.96+1.47*pow(glare,4.));
     vec3 base=c*vec3(.84,.94,.91);
     vec3 painted=mix(base,base*vec3(.7,1.09,.98)+vec3(.0,.023,.014),climate.x);
     painted=mix(painted,base*vec3(.71,.65,.68)+vec3(.06,.029,.054)+skyline.xyz*glare*.23,climate.y);
-    painted=mix(painted,base*vec3(.67,.691,.79)+vec3(.012,.05,.092)+vec3(.57,.8,1.)*flash*(glare+.12),climate.z);
+    painted=mix(painted,base*vec3(.67,.691,.79)+vec3(.012,.05,.092)+vec3(.32,.38,.49)*flash*(glare+.12),climate.z);
     vec3 night=base*vec3(.41,.33,.65)+vec3(.018,.02,.093)+vec3(.02,.16,.18)*glare;
     night+=phenomena.w*vec3(.062,.28,.22)*(.29+.56*glare+.13*cos(13.*x));
     night=mix(night,base*vec3(.28,.54,.46)+vec3(.01,.11,.065),phenomena.y);
     painted=mix(painted,night,climate.w);
-    painted+=.066*air.x*vec3(.38,.66,1.);
+    float floe=smoothstep(.51,.96,air.x);
+    float station=exp(-11.*abs(ray.x-.474+.26*(glint-.52)));
+    painted=mix(painted,min(base,vec3(.54,.81,1.092))*vec3(.733,.563,.657)+vec3(.007,.026,.087),floe);
+    painted+=floe*station*vec3(1.,.49,.116)*(.14+glare*.98);
     float mist=smoothstep(43.,181.,d);
     painted=mix(painted,painted*(.69+.38*zenith)+haze*.21,mist*.74+.074);
     vec3 column=mix(vec3(.73,.98,1.),vec3(1.,.53,.17),max(low,phenomena.y));
     painted+=column*strength*path*(.17+.81*low+.29*phenomena.y)*(.46+.54*smoothstep(14.,47.,d));
+    if(phenomena.x>.001){
+      float spread=mix(1.,.46,mobile);
+      float tower=exp(-10.81*abs(-ray.x-.421*spread+.174*(glint-.5)));
+      float high=smoothstep(.534,.694,glint+.133*sin(56.*height+.331*d));
+      float path=exp(-25.6*abs(-ray.x+.191*spread+.132*(glint-.5)));
+      painted=mix(painted,painted*vec3(.74,.89,.71)+vec3(.021,.046,.061),.84*phenomena.x);
+      painted+=vec3(1.,.567,.126)*tower*(.138+.49*glare+1.93*high)*smoothstep(4.4,10.5,d)*phenomena.x;
+      painted+=vec3(.89,.906,.998)*path*(.179+1.61*high+.78*glare)*smoothstep(4.7,17.,d)*phenomena.x;
+    }
     float blazing=smoothstep(.79,.96,climate.y);
     float lava=exp(-8.3*abs(-ray.x-.46+.17*(glint-.5)))*(.24+.91*glare)*smoothstep(7.,33.,d);
     painted+=vec3(1.,.25,.042)*lava*blazing;
+    float windy=optics.z;
+    if(windy>.01){
+      float pole=exp(-14.*abs(abs(ray.x+.036)-.372+.15*(glint-.5)));
+      painted=mix(painted,painted*vec3(.56,.637,.591)+vec3(.013,.084,.083),windy*.87);
+      painted+=vec3(1.,.51,.119)*pole*(.16+glare*1.21)*smoothstep(6.,24.,d)*windy;
+    }
     return mix(painted,haze,smoothstep(175.-optics.w*75.,489.-optics.w*245.,d));
   }
 `

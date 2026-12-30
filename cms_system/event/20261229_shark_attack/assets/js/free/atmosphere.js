@@ -8,8 +8,8 @@ const keys={
   reef:      [.64,.45,.029,.61,0xafeaff,0xfffded,.45,.18],
   ash:       [-.768,.267,.018,.92,0xffceb7,0xffae70,.57,.34],
   thunder:   [.02,.027,.012,.27,0xffa77e,0x94b8e0,1,.39],
-  night:     [-.25,.235,.039,1,0x7283db,0x7777ba,.22,.16,1],
-  snow:      [.65,.39,.03,.78,0xdbedff,0xfffffc,.47,.35],
+  night:     [-.394,.414,.039,1,0x6b8de4,0x6869b8,.21,.13,1],
+  snow:      [.808,.56,.032,.88,0xdbedff,0xfffffc,.47,.35],
   aurora:    [-.67,.18,.02,.045,0x64bcff,0x93affd,.13,.1],
   frost:     [-.53,.36,.024,.66,0xffdedc,0xffe2e5,.58,.65],
   mist:      [.67,.52,.042,.54,0xbcdfff,0xffffee,.68,.94],
@@ -64,9 +64,9 @@ export const atmosphereGLSL=`
   float fork(vec2 q,float seed){
     float y=q.y;
     float fuzz=texture2D(noiseTex,vec2(.27*seed,y*1.97)).g-.54;
-    float zig=.014*sin(44.*y+seed)+.007*sin(121.*y+seed)+.0026*sin(387.*y);
-    float x=abs(q.x+zig+.094*fuzz);
-    return .33*exp(-37.*x)+.7*exp(-131.*x)+1.38*exp(-1103.*x);
+    float zig=.007*sin(44.*y+seed)+.005*sin(121.*y+seed)+.0016*sin(387.*y);
+    float x=abs(q.x+zig+.058*fuzz);
+    return .22*exp(-31.*x)+.51*exp(-168.*x)+1.58*exp(-1321.*x);
   }
   vec3 clouds(vec3 base,vec2 q,float h,float warmth,float occlusion){
     vec2 drift=vec2(seconds*(.005+.0046*air.w),0.);
@@ -118,6 +118,7 @@ export const atmosphereGLSL=`
     float stars=climate.w*(1.-climate.z)*(1.-phenomena.y);
     float storm=climate.z;
     vec2 s=sourceLight.xy*mix(vec2(1.),vec2(.64,.81),mobile);
+    s+=vec2(.101,-.046)*mobile*phenomena.x;
     vec2 delta=q-s;
     float r=length(delta);
     float h=smoothstep(-.057,.434,q.y);
@@ -133,6 +134,27 @@ export const atmosphereGLSL=`
       float galaxy=exp(-21.*abs(uv.y-.328))*(puff(uv*.96)*.41+.71);
       c+=stars*(vec3(.31,.226,.42)*galaxy+sparkle*(.64+.36*sin(31.*k+seconds)));
     }
+    if(moon>.01){
+      vec2 milky=vec2(q.x+.54*q.y,q.y+.69*q.x);
+      vec2 hazePoint=vec2(milky.x*.87,milky.y*4.3);
+      float mass=puff(.57*hazePoint)+.59*puff(1.46*hazePoint)+.29*puff(hazePoint*3.3);
+      float skyway=exp(-12.41*abs(milky.y-.419-.048*mass));
+      vec2 uv=q*201.;
+      vec2 mid=floor(uv);
+      float point=hash(mid);
+      float flare=(1.-smoothstep(.019,.223,length(fract(uv)-.42)))*smoothstep(.52,.99,point);
+      c+=moon*vec3(.17,.139,.329)*(.71+.77*mass)*skyway;
+      c+=moon*flare*vec3(.9,.86,.98)*(.311+.671*skyway);
+      for(int i=0;i<2;i++){
+        float j=float(i);
+        float a=mod(.14*seconds+.51*j,1.);
+        vec2 f=q-vec2(-.13+.083*j,.37-.07*j)+vec2(.381,.257)*(a-.08);
+        float line=abs(f.y-.58*f.x);
+        float tail=exp(-1246.*line-36.*abs(f.x))*smoothstep(-.012,0.,f.x);
+        c+=vec3(.89,.808,1.)*moon*(1.-smoothstep(.134,.46,a))*
+          (tail+exp(-166.*length(f)));
+      }
+    }
     float cumulus=1.-smoothstep(.01,.57,max(max(climate.z,climate.w),climate.y));
     if(cumulus<.998)c=mix(c,clouds(c,q,h,light,1.-.76*phenomena.w),1.-cumulus);
     if(cumulus>.002&&q.y>-.01&&q.y<.69)c=cloudBank(c,q,cloudTop.xyz,cumulus);
@@ -143,14 +165,37 @@ export const atmosphereGLSL=`
       vec3 banks=cloudBank(c,plume,vec3(1.,.896,.668),1.);
       c=mix(c,banks,(1.-smoothstep(.17,.51,q.y))*.84*volcanic);
     }
+    // In the squall the underside of a second, folded cumulus layer is
+    // visible above the deck. A warm gap stays open beyond both piers.
+    if(optics.z>.005){
+      float roll=puff(q*vec2(.49,1.47)+vec2(.11+seconds*.013,.26));
+      float veil=smoothstep(.028,.205,q.y+.033*roll);
+      vec3 bank=cloudBank(c,vec2(.68*q.x+.072,.67-.89*q.y+.09*roll),
+        vec3(.48,.61,.82),.96);
+      vec3 overcast=mix(c,bank*vec3(.61,.68,.81),.61);
+      vec3 stormColor=mix(vec3(.039,.107,.186),overcast,smoothstep(-.32,.43,roll+.2)*.47+.53);
+      vec3 sunset=mix(vec3(1.,.66,.429),vec3(.74,.44,.52),smoothstep(.019,.103,q.y));
+      sunset+=exp(-10.*abs(q.x-.079))*vec3(.38,.35,.274);
+      sunset+=vec3(.29,.142,.111)*puff(vec2(q.x*1.04,7.64*q.y));
+      c=mix(c,mix(sunset,stormColor,veil),optics.z*.86);
+    }
+    if(moon>.001&&q.y>-.001&&q.y<.387){
+      vec3 layer=cloudBank(c,vec2(q.x*1.23,.03+q.y*1.42),vec3(.69,.574,.91),.78);
+      c=mix(c,layer*vec3(.66,.64,.86),moon*(1.-smoothstep(.06,.36,q.y))*.63);
+    }
     if(phenomena.w>.005)c+=phenomena.w*aurora(q,seconds*.1);
     float R=sourceLight.z;
     vec3 fire=mix(vec3(1.,.671,.326),vec3(1.,.934,.76),moon);
     if(storm>.15){
-      float ray=fork(vec2(q.x-.024-.22*q.y,q.y),seconds*.071);
-      ray+=.58*fork(vec2(q.x-.048+.31*(q.y-.117),q.y),1.03)*smoothstep(.076,.24,q.y);
-      ray+=.34*fork(vec2(q.x-.051-.67*(q.y-.137),q.y),2.05)*smoothstep(.125,.27,q.y);
-      c+=vec3(.61,.82,1.)*flash*(.42+ray);
+      float ridge=q.y;
+      float x=q.x-.21-.829*(ridge-.451);
+      float split=q.x-.168+.31*(ridge-.39);
+      float bolt=fork(vec2(x,ridge),seconds*.038)*smoothstep(.273,.34,ridge);
+      bolt+=.71*fork(vec2(split,ridge),.21)*smoothstep(.273,.35,ridge)*(1.-smoothstep(.389,.408,ridge));
+      bolt+=.49*fork(vec2(q.x-.097-1.47*(ridge-.315),ridge),.71)*smoothstep(.234,.316,ridge)*(1.-smoothstep(.312,.349,ridge));
+      bolt+=.36*fork(vec2(q.x-.177+1.31*(ridge-.404),ridge),1.03)*smoothstep(.283,.387,ridge)*(1.-smoothstep(.388,.405,ridge));
+      float arc=exp(-18.*length(q-vec2(.192,.461)));
+      c+=vec3(.76,.84,1.)*flash*(.13+bolt*2.11+2.74*arc);
     }
     float angle=atan(delta.x,delta.y);
     float rays=texture2D(noiseTex,vec2(angle*.446,.72+.006*seconds)).g;
@@ -159,14 +204,16 @@ export const atmosphereGLSL=`
     c+=sourceLight.w*(1.-moon)*(.48+.9*storm)*(.24+falloff)*shafts*vec3(1.,.736,.38)*smoothstep(.065,.31,s.y);
     float sunny=(1.-.63*storm)*(1.-.56*climate.w);
     c+=fire*(.82*sunny+.32*umbra)*exp(-r*9.4)*sourceLight.w;
-    float lunar=length(delta-vec2(.014,.007));
+    float lunar=length(delta-vec2(.019,.008));
     vec3 disc=vec3(1.,.973,.787)+light*.55;
     float mask=(1.-smoothstep(R-.0016,R+.0016,r))*sourceLight.w;
     float cut=smoothstep(.039,.041,lunar);
+    disc*=.89+.28*texture2D(noiseTex,15.*delta+vec2(.813,.433)).g;
     mask*=1.-.81*storm;
     c+=vec3(1.,.69,.19)*exp(-abs(r-R)*177.)*umbra*1.97;
     c=mix(c,mix(disc,vec3(.091,.094,.125),umbra),mask*mix(1.,cut,moon));
-    c+=vec3(1.,.8,.46)*(.35*moon*exp(-12.*r)+.42*sunny*light*exp(-18.*r));
+    c+=vec3(1.,.8,.46)*(.19*moon*exp(-12.*r)+.42*sunny*light*exp(-18.*r));
+    c-=moon*vec3(.18,.127,.011)*exp(-15.*r)*(1.-cut);
     if(optics.x>.001){
       float arc=length(q-vec2(.013,-.21));
       float band=(arc-mix(.532,.392,mobile))/.047;

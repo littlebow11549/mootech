@@ -1,5 +1,7 @@
 # 發布佇列
 
+- ENV-29　巨鯊狂襲，暴風海峽、星夜群島與冰川之門。[工單](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。CMS 與遊戲中心同步相同活動內容。實機和玩家確認待驗。
+
 - ENV-28　巨鯊狂襲，第一批實景精修，陽光島、珊瑚灣與火山區。[工單](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。CMS 與遊戲中心同步相同活動內容。實機和玩家確認待驗。
 
 - SL05、SL06　巔峰極限｜f0583ffe。暴風雪按左右風向實際吹偏一格，雪崩退回一層。新增五語隨機事件說明、分層機率、移動紀錄、日光飛鳥、陣風與置中提示。[玩法](../event/20261230_summit_limit/README.md) · [驗收](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。CMS Events 與遊戲中心沿用同一活動。保留總控台移除試玩卡。新活動等玩家明確 OK 後整包備份。

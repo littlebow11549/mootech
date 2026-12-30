@@ -1,4 +1,4 @@
-import {M} from './mesh.js?v=sr28'
+import {M} from './mesh.js?v=sr29'
 
 // Consolidate subpixel details on each physical component, independently
 // for each paint. Work in model units and leave rigged or moving seams alone.
@@ -7,6 +7,7 @@ for(const m of [M.rock,M.black,M.wood,M.stucco,M.tile,M.paint,M.metal,M.window,M
   M.brass,M.fabric,M.rope,M.leaf,M.flower,M.polyp,M.nacre,M.shell,M.sand,M.ivory])bins[m]=1
 bins[M.rock]=.81;bins[M.wood]=.61;bins[M.paint]=.48;bins[M.metal]=.74
 bins[M.leaf]=1.15;bins[M.shell]=.78;bins[M.nacre]=.62
+bins[M.snow]=.71;bins[M.ice]=.43
 function collapse(mesh,distance){
   const {positions:p,colors:c,faces:f}=mesh
   const remap=new Uint32Array(p.length/3),reached=new Map()

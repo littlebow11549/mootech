@@ -1,7 +1,7 @@
-import {createWorld} from './world.js?v=sr28'
-import {playback} from './playback.js?v=sr28'
-import {makeEffects} from '../bonus-effects.js?v=sr28'
-import {zones,lapLength} from './course.mjs?v=sr28'
+import {createWorld} from './world.js?v=sr29'
+import {playback} from './playback.js?v=sr29'
+import {makeEffects} from '../bonus-effects.js?v=sr29'
+import {zones,lapLength} from './course.mjs?v=sr29'
 import {capture,canFilm} from './film.js?v=sr24'
 
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search)

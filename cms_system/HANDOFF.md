@@ -1,3 +1,7 @@
+## ENV-29　巨鯊狂襲｜暴風海峽、星夜群島與冰川之門
+
+[遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [即時取景](event/20261229_shark_attack/lookbook.html?view=3d&lang=zh#sun)。第二批 sr29 對應設計圖 IMG020 至 022。前 6 區可實景試玩，保留 art=0 回退。上批 44454f3、備份 e1c9891 已在兩個正式入口以瀏覽器實測。後續精修 07 至 30、沿途銜接與行動端效能。
+
 ## ENV-28　巨鯊狂襲｜第一批實景精修，陽光島、珊瑚灣與火山區
 
 [遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [即時取景](event/20261229_shark_attack/lookbook.html?view=3d&lang=zh#sun)。依玩家「目前做好的能上先上」分批正式發布。④③⑥ 在 event/shark-ports-loading 首批替換前三區的 3D 地標，保留鯊 B、橘艇和玩法。主選單、追逐、獎金、重播和圖鑑共用。其餘 27 區延續可玩版本，持續精修。建置與瀏覽器模擬已測，待實機、整圈和玩家驗收。

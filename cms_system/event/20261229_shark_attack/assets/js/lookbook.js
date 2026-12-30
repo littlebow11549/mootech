@@ -255,16 +255,24 @@
     if(flat){stage?.stop();return}
     if(failed){problem();return}
     if(stage){
-      pause(false)
-      note()
-      stage.start(next==='asLap'?'lap':target)
+      paused=false
+      el('hold').textContent=t('hold')
+      el('hold').hidden=true
+      note('waitScene')
+      const canvas=el('realtime')
+      canvas.style.visibility='hidden'
+      stage.start(next==='asLap'?'lap':target,()=>{
+        canvas.style.visibility=''
+        el('hold').hidden=false
+        note()
+      })
     }else if(!loading){
       loading=true
       el('hold').hidden=true
       note('waitScene')
-      import('./free/study.js?v=sr28').then(mod=>mod.openStudy(el('realtime'),problem,()=>{
+      import('./free/study.js?v=sr29').then(mod=>mod.openStudy(el('realtime'),problem,()=>{
         note('loopDone');pause(true)
-      })).then(ready=>{loading=false;stage=ready;display()}).catch(problem)
+      },next==='asLap'?'lap':target)).then(ready=>{loading=false;stage=ready;display()}).catch(problem)
     }
   }
   for(const id of ['asImage','asModel','asLap'])el(id).onclick=()=>display(id)

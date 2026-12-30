@@ -63,7 +63,7 @@ vec3 offshore(vec2 p,float time,vec3 E,vec3 N,float dist,float height,vec2 swell
   sky=mix(sky,vec3(.28,.58,.86),smoothstep(14.,133.,dist));
   water=mix(water,sky,clamp(.035+fresnel*.507-.21*shallow,.0,.67));
   // Thin capillary crests, small glints and foam carried in troughs.
-  float q=ripple.x*.41+wind.y*.31+drift.x*.28+.09*steep*N.x+.51*height;
+  float q=ripple.x*.41+wind.y*.31+drift.x*.28+.09*steep*N.x+.51*clamp(height,-.166,.149);
   float brine=texture2D(noiseTex,p*vec2(.091,.279)+.391*wind).g;
   float spray=1.-smoothstep(.015,.125,abs(N.z-.079-.62*height));
   float breaker=smoothstep(.515,.701,q+.13*(brine-.5)+.07*N.x);

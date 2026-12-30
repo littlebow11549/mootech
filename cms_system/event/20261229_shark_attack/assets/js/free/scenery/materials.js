@@ -1,4 +1,5 @@
-import {motion,hotRock} from './phenomena.js?v=sr28'
+import {frozen} from './frozen.js?v=sr29'
+import {motion,hotRock} from './phenomena.js?v=sr29'
 import {finish} from './finish.js?v=sr28'
 export const vertex=`
 attribute vec4 paint;
@@ -161,6 +162,7 @@ void main(){
     col+=vec3(1.,.96,.78)*d*gloss*(.25*back+1.54*spec);
     col+=vec3(.11,.164,.227)*back*(.19+.68*d);
     col*=tint;
+    if(k==44.||k==46.)col+=vec3(.37,.223,.114)*C;
     if(k==14.){
       col=mix(vec3(.97,.34,.015),vec3(1.,.92,.38),max(0.,n.z))+.64*spec;
       col+=vec3(1.,.68,.38)*pow(max(0.,n.z),13.);
@@ -192,13 +194,14 @@ void main(){
       col=col*(.69+.16*stripe)+tint*C*(.101+.024*max(0.,n.y));
     }
     ${hotRock}
+    ${frozen}
     if(k==41.){
       float glitter=.5+.5*sin(39.*P.x+4.*sin(28.*P.z)+3.*seconds);
       col=mix(col+C*.27*tint,vec3(.21,.86,.91),.175+.21*glitter);
     }
 
   }
-  col+=vec3(.44,.53,.66)*flash;
+  col+=vec3(.12,.18,.23)*flash;
   float fog=1.-exp(-max(0.,dist-32.)*.0011);
   fog+=.238*smoothstep(105.,251.,dist);
   if(k==31.||k==32.||k==33.||k==37.)fog*=.19;

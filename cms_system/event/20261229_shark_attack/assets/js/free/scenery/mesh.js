@@ -21,7 +21,7 @@ export const M={
   ceramic:10,metal:11,fabric:12,rope:13,light:14,palm:15,banner:16,falls:17,rapids:18,
   foam:19,spray:20,gull:21,feather:22,mist:23,deep:24,vista:25,shadow:26,ivory:27,
   nacre:28,polyp:29,shell:30,ember:31,lava:32,plume:33,rotor:34,lens:35,orbit:36,
-  glow:37,crystal:38,ice:39,snow:40,fish:41,black:42,spiral:43
+  glow:37,crystal:38,ice:39,snow:40,fish:41,black:42,spiral:43,mortar:44,beam:45,steel:46,twinkle:47
 }
 export function workshop(seed=16373){
   const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)

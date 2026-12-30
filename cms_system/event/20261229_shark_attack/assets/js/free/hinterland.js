@@ -1,5 +1,5 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {mix,smooth,tau} from './sea.js?v=sr28'
+import {mix,smooth,tau} from './sea.js?v=sr29'
 
 // A continuous mountain belt beyond the individual coastal sets. Three rows of
 // folded ridges move at different apparent speeds in the plane of the shore.
@@ -53,8 +53,10 @@ function rangeAt(area){
         const peak=exp(-15*abs(t-.076))
         h=l===2?26+crest*16+26*peak:l===1?10+21*crest+8*peak:1.31+crest*16*gap
       }
+      if(index===3)h*=smooth(.043,.35,abs(t-.075))*.55
       if(index===16)h*=.45
       if(kind==='skyline')h*=.51
+      if(index===5)h=l===2?12+4.*crest+67*exp(-23*abs(t-.01))+54*exp(-16*abs(t-.149))+8*sin(147*t):3+crest*19+11.*gap
       if(index===6)h*=.68
       for(let j=0;j<=nz;j++){
         const v=j/nz

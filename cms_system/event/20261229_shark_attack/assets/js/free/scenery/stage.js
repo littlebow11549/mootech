@@ -1,9 +1,10 @@
-import {exhaust} from './exhaust.js?v=sr28'
+import {aureole} from './aureole.js?v=sr29'
+import {exhaust} from './exhaust.js?v=sr29'
 import * as T from '../../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {vertex,fragment} from './materials.js?v=sr28'
-import {supply} from './supply.js?v=sr28'
-import {anchor,authored} from './navigation.js?v=sr28'
-import {route,lapLength} from '../course.mjs?v=sr28'
+import {vertex,fragment} from './materials.js?v=sr29'
+import {supply} from './supply.js?v=sr29'
+import {anchor,authored} from './navigation.js?v=sr29'
+import {route,lapLength} from '../course.mjs?v=sr29'
 
 const radius=lapLength/(Math.PI*2)
 function createPort(data,index,shared,visibility){
@@ -25,13 +26,14 @@ function createPort(data,index,shared,visibility){
   mesh.name='Port · '+route[index].id
   mesh.userData.index=index
   mesh.layers.enable(5)
+  aureole(mesh,data.glare,shared,visibility)
   for(const cloud of data.clouds)mesh.add(exhaust(cloud,shared,visibility))
   return mesh
 }
 function release(mesh){
   for(const cloud of mesh.children){
     cloud.geometry.dispose()
-    cloud.material.uniforms.gas.value.dispose()
+    cloud.material.uniforms.gas?.value.dispose()
     cloud.material.dispose()
   }
   mesh.geometry.dispose()

@@ -1,4 +1,4 @@
-import {M,PI,tau,sin,cos,pow,max,min,abs,mix,smooth,color,scale,times,sides} from './mesh.js?v=sr28'
+import {M,PI,tau,sin,cos,pow,max,min,abs,mix,smooth,color,scale,times,sides} from './mesh.js?v=sr29'
 
 export function masonry(b){
   const {range,pick,grid,rod,orb,quad}=b

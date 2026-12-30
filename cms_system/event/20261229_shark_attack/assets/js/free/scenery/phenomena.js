@@ -10,6 +10,12 @@ export const motion=`
     p.xyz+=vec3(.38*cos(f+p.y*.41),.36*sin(f+p.x*.44),.46*cos(f+p.y*.51));
     n+=.18*vec3(sin(p.z*.82+f),cos(p.y*.87-f),cos(p.x*.7+f));
   }
+  if(k==36.&&abs(local.y)>.001){
+    float a=local.y<.1?.31*sin(t*local.y*4.):t*local.y;
+    mat2 spin=mat2(cos(a),sin(a),-sin(a),cos(a));
+    p.xz+=spin*local.xz-local.xz;
+    n.xz=spin*n.xz;
+  }
   if(k==34.){
     float a=t*local.z;
     mat2 R=mat2(cos(a),sin(a),-sin(a),cos(a));
@@ -18,6 +24,33 @@ export const motion=`
   }
 `
 export const hotRock=`
+    if(k==27.){
+      float veining=sin(7.81*(P.y+.41*P.x)+4.4*tex.r+.84*fine.g);
+      float marble=.91+.26*tex.y+.17*fine.g-.084*pow(.5+.5*veining,17.);
+      col=(col*1.11+vec3(.23,.156,.093)*(.33+.73*abs(sin(.871*P.x+.83*P.z))))*marble;
+    }
+    if(k==35.){
+      float shine=pow(max(0.,dot(n,normalize(vec3(-.48,.91,.66)))),7.);
+      vec3 pane=mix(C,vec3(.19,.86,1.),.36)*(.64+.51*tex.r+.17*fine.g);
+      if(A.z>.5)pane*=vec3(.58,.62,.76);
+      col=pane*clamp(.21+.47*n.y+.41*n.z,.18,.97)+shine*vec3(.81,.96,1.)+.117*back;
+    }
+    if(k==36.){
+      float reflection=clamp(.63*n.y-.47*n.x+.39*n.z+.067*(tex.r-.5),-1.,1.);
+      float swath=pow(.51+.49*cos(7.1*reflection+1.8),4.);
+      float edge=pow(max(0.,dot(n,normalize(vec3(-.71,.73,.57)))),15.);
+      col=C*(.71+.37*reflection+.43*swath)*(.86+.21*fine.r);
+      col+=vec3(.58,.39,.16)*swath+vec3(.98,.91,.78)*edge;
+      col+=vec3(.25,.143,.084)*back+.043;
+    }
+    if(k==38.){
+      float face=abs(A.x-.5)*2.,fres=smoothstep(.74,.99,face);
+      float glow=smoothstep(.46,.64,fine.g*.33+.67*tex.x);
+      vec3 transmitted=mix(vec3(.036,.066,.25),C,.43+.34*A.y);
+      col=transmitted*(.421+.62*glow+.194*n.z)+C*(fres*.69+back*.46+.26*A.y);
+      col+=vec3(.51,.71,.974)*pow(.5+.5*sin(27.*A.x+21.*A.y+3.1*tex.g),6.)*glow*.44;
+      col+=C*pow(A.y,6.)+.61*fres;
+    }
     if(k==42.){
       vec2 q=vec2(P.x-.39*P.z,P.y+.37*P.z);
       vec2 w=vec2(q.x*.89,q.y*.63);
@@ -65,9 +98,18 @@ export const hotRock=`
       }
       opacity*=smoothstep(.11,.32,q+.21*(1.-back));
     }
-    if(k==37.){
-      float f=length(A.xy-.5)*2.;
-      opacity*=pow(1.-smoothstep(.04,1.,f),2.)*A.z;
-      col=C*1.34;
+    if(k==44.){
+      float pitted=.61+.51*tex.x+.39*fine.g+.14*(fine.r-.5);
+      float damp=1.-smoothstep(0.,4.,P.y+2.*fine.g);
+      col=col*pitted*(1.-damp*.42)+vec3(.057,.12,.18)*back;
+      col+=vec3(.13,.123,.107)*d*spec+.061*tex.r;
     }
+    if(k==46.){
+      float rust=smoothstep(.5,.81,tex.g+.19*(fine.g-.42));
+      float edge=.21*smoothstep(.82,.99,abs(n.x));
+      col=mix(col*vec3(1.09,.87,.86),col*vec3(.86,.55,.49),rust);
+      col+=vec3(.096,.066,.051)*(edge+spec*1.37);
+      col+=vec3(1.,.38,.044)*A.z;
+    }
+    if(k==34.)col=col*1.27+.071*tint;
 `

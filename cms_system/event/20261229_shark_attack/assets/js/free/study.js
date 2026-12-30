@@ -1,10 +1,10 @@
-import {createWorld} from './world.js?v=sr28'
-import {Race} from './race.mjs?v=sr28'
+import {createWorld} from './world.js?v=sr29'
+import {Race} from './race.mjs?v=sr29'
 import {attacks,events,items,bad} from './challenge.mjs?v=sr16'
-import {focusAt,zones,sectorLength,lapLength} from './course.mjs?v=sr28'
-import {paradeShot} from './parade.js?v=sr28'
-import {direct} from '../bonus.js?v=sr28'
-import {smooth,dice} from './sea.js?v=sr28'
+import {focusAt,zones,sectorLength,lapLength} from './course.mjs?v=sr29'
+import {paradeShot} from './parade.js?v=sr29'
+import {direct} from '../bonus.js?v=sr29'
+import {smooth,dice} from './sea.js?v=sr29'
 
 // Read-only, local race. Preview never imports the account, storage or sound.
 export const secondsPerSea=7.5
@@ -81,8 +81,10 @@ export function take(key,wide){
   return frame
 }
 
-export async function openStudy(canvas,onError,onEnd){
-  const world=await createWorld(canvas,null)
+export async function openStudy(canvas,onError,onEnd,first='sun'){
+  const startIndex=zones.indexOf(first)
+  const entry=startIndex<0?0:focusAt(startIndex,canvas.clientWidth>canvas.clientHeight)
+  const world=await createWorld(canvas,null,undefined,entry)
   let ticket=0
   let request=0,previous=0,frozen=false,action,ended=false,selected='',quality=1,windowTime=0,frames=0
   const wide=()=>canvas.clientWidth>canvas.clientHeight
@@ -114,7 +116,7 @@ export async function openStudy(canvas,onError,onEnd){
     if(active&&request){cancelAnimationFrame(request);request=0}
     if(!active&&action&&!request)request=requestAnimationFrame(step)
   }
-  function start(key){
+  function start(key,onReady){
     stop()
     selected=key
     const serial=++ticket,index=zones.indexOf(key)
@@ -122,11 +124,14 @@ export async function openStudy(canvas,onError,onEnd){
       if(serial!==ticket)return
       action=take(key,wide())
       world.size(quality)
-      pause(false)
+      action(0,wide(),world.draw)
+      canvas.dataset.shot=key
+      onReady?.()
+      pause(document.hidden)
     }
     const pending=world.prepare?.(index<0?0:focusAt(index))
-    if(pending)pending.then(begin,onError)
-    else begin()
+    if(pending)pending.then(begin).catch(e=>{if(serial===ticket)onError(e)})
+    else try{begin()}catch(e){onError(e)}
   }
   function stop(){ticket++;pause(true);action=null;ended=false}
   return {start,pause,stop}

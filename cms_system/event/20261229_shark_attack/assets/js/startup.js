@@ -201,7 +201,7 @@ window.SharkAssets=(()=>{
       }
     }
     if(SharkText.art&&document.currentScript){
-      import('./free/scenery/supply.js?v=sr28').then(m=>m.prime()).catch(()=>{})
+      import('./free/scenery/supply.js?v=sr29').then(m=>m.prime()).catch(()=>{})
     }
     for(const path of SharkText.art?[models.shark,models.boat]:[models.shark,models.coast,models.boat]){
       model(path,opening?'low':'auto').catch(()=>{})

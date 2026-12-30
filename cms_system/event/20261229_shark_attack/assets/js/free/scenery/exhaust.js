@@ -9,7 +9,7 @@ export function exhaust(spec,shared,visibility){
   smoke.unpackAlignment=1;smoke.needsUpdate=true
   const material=new T.ShaderMaterial({
     uniforms:{...shared,gas:{value:smoke},exposure:visibility,seed:{value:seed},
-      fire:{value:mode==='ash'?1:0},steam:{value:mode==='steam'?1:0}},
+      fire:{value:mode==='ash'?1:0},steam:{value:mode==='steam'?1:mode==='fog'?-1:0}},
     transparent:true,depthWrite:false,
     vertexShader:`
       varying vec3 start,view;
@@ -51,15 +51,16 @@ export function exhaust(spec,shared,visibility){
           firelit+=vec3(1.,.661,.181)*pow(sun,3.)*(1.-p.y)*.74;
           firelit+=vec3(.44,.37,.14)*smoothstep(.37,.71,heat);
           vec3 cool=mix(vec3(.435,.297,.42),vec3(1.,.931,.83),sun);
-          cool=mix(vec3(.24,.187,.263)+sun*vec3(.36,.251,.263),cool,steam);
-          cool+=steam*vec3(1.,.41,.071)*exp(-5.*p.y);
+          cool=mix(vec3(.24,.187,.263)+sun*vec3(.36,.251,.263),cool,max(0.,steam));
+          cool+=max(0.,steam)*vec3(1.,.41,.071)*exp(-5.*p.y);
+          if(steam<-.5)cool=vec3(.49,.57,.64)+sun*.27;
           float alpha=(1.-sum.a)*clamp((14.+15.*fire)*dl*w,0.,.93);
           sum.rgb+=mix(cool,firelit,fire)*alpha;
           sum.a+=alpha;
           if(sum.a>.994)break;
         }
         if(sum.a*exposure<.008)discard;
-        gl_FragColor=vec4(sum.rgb/sum.a,sum.a*exposure*(.72+.28*fire));
+        gl_FragColor=vec4(sum.rgb/sum.a,sum.a*exposure*(steam<-.5?.43:.72+.28*fire));
       }`
   })
   const body=new T.Mesh(new T.BoxGeometry(1,1,1),material)

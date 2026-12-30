@@ -1,6 +1,6 @@
 // Sunshine Island. Survey in metres: the main pier runs 91 m, the beacon
 // stands on a terraced headland, and a 39 m void passes through the spur.
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,scale,times,sides} from './mesh.js?v=sr28'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,scale,times,sides} from './mesh.js?v=sr29'
 
 export function sunlightCove(b){
   const {range,pick,grid,block,post,orb,rod,loop,tube,beam,lathe,quad,cliff,seaArch,boulder,

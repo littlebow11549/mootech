@@ -1,9 +1,9 @@
-import {Race} from './race.mjs?v=sr28'
-import {zones,lapLength,focusAt} from './course.mjs?v=sr28'
+import {Race} from './race.mjs?v=sr29'
+import {zones,lapLength,focusAt} from './course.mjs?v=sr29'
 import {items,attacks} from './challenge.mjs?v=sr16'
-import {renderHud} from './hud.js?v=sr28'
-import {createWorld} from './world.js?v=sr28'
-import {smooth} from './sea.js?v=sr28'
+import {renderHud} from './hud.js?v=sr29'
+import {createWorld} from './world.js?v=sr29'
+import {smooth} from './sea.js?v=sr29'
 
 const $=s=>document.querySelector(s),race=$('#race'),canvas=$('#water'),overlay=$('#overlay')
 const audio=window.SharkAudio

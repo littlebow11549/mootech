@@ -1,4 +1,4 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,times,sides,scale,color,lerp} from './mesh.js?v=sr28'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,times,sides,scale,color,lerp} from './mesh.js?v=sr29'
 
 // Reef-building animals. The branch radius, spacing and amount of fork
 // gradually fall off towards the feeding edge of each colony.
