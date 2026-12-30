@@ -56,7 +56,8 @@ export async function createWorld(canvas,buildEffects,progress){
   const rim=new T.DirectionalLight(0xc1efff,2.8);rim.position.set(-3,5,-6)
   const sky=new T.HemisphereLight(0xeeffff,0xb6e8ff,1.52)
   scene.add(sun,sky,rim);scene.fog=new T.FogExp2(0x8fddff,.012)
-  const loader=new GLTFLoader()
+  const gltf=new GLTFLoader()
+  const loader=globalThis.SharkAssets?.wrap(gltf)??gltf
   let loaded=0
   const [buildBay,sharkGLB,boatGLB]=await Promise.all([
     loadBay(loader),

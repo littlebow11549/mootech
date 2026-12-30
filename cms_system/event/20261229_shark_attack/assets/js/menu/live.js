@@ -18,7 +18,8 @@ export async function liveMenu(container,startTime,onLost){
   const c=bubbles.getContext('2d')
   const scene=new T.Scene(),lens=new T.PerspectiveCamera(24,560/352,.01,100)
   lens.position.set(0,-.1,22)
-  const loader=new GLTFLoader()
+  const gltf=new GLTFLoader()
+  const loader=globalThis.SharkAssets?.wrap(gltf)??gltf
   const [bay,model,ao]=await Promise.all([
     shore(loader,canvas),loader.loadAsync(EVENT_CONFIG.models.shark),
     fetch(EVENT_CONFIG.sharkLight).then(r=>{if(!r.ok)throw Error('Light bake');return r.arrayBuffer()})

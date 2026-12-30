@@ -8,6 +8,7 @@ function setupLobby(account){
     link.href=SharkText.gameLink('free.html#chase')
   }
   route()
+  window.SharkAssets?.attachMenu()
   let page=''
   function present(key,content){
     page=key;panel.className=''
@@ -45,7 +46,8 @@ function bindGreeting(lobby,panel){
   // Resolve here because CSS variables otherwise use the stylesheet's directory.
   const harbor=new URL(EVENT_CONFIG.images.harbor,document.baseURI)
   lobby.style.setProperty('--panorama','url("'+harbor.href+'")')
-  lobby.querySelector('.greeting img').src=EVENT_CONFIG.images.greeting
+  const cover=lobby.querySelector('.greeting img')
+  if(cover.getAttribute('src')!==EVENT_CONFIG.images.greeting)cover.src=EVENT_CONFIG.images.greeting
   video.muted=true
   video.addEventListener('playing',()=>video.classList.add('ready'))
   video.addEventListener('error',()=>video.classList.remove('ready'))
@@ -63,26 +65,30 @@ function bindGreeting(lobby,panel){
   function isActive(){
     return !lobby.hidden&&!panel.open&&!document.hidden&&!reduce.matches
   }
-  let live,requested=false
+  let live,requested=false,unavailable=!window.WebGL2RenderingContext
+  let artReady=!window.SharkAssets||window.SharkAssets.complete
   const backdrop=lobby.querySelector('.wave-cover')
   function fallback(){
-    live=null
+    unavailable=true;live=null
     backdrop.classList.remove('live')
     backdrop.querySelector('.live-harbor')?.remove()
     sync()
   }
   function sync(){
-    const active=isActive()
+    const active=artReady&&isActive()
+    const save=navigator.connection?.saveData
     live?.setRunning(active)
-    if(active&&!requested&&window.WebGL2RenderingContext&&!navigator.connection?.saveData){
+    if(active&&!requested&&!unavailable&&!save){
       requested=true
-      const entry=SharkText.art?'./free/parade.js?v=sr20':'./menu/live.js?v=sr16'
+      const entry=SharkText.art?'./free/parade.js?v=sr22':'./menu/live.js?v=sr22'
       import(entry)
         .then(m=>m.liveMenu(backdrop,()=>video.currentTime||0,fallback))
         .then(r=>{live=r;sync()}).catch(fallback)
     }
     air.classList.toggle('moving',active)
-    if(!active||live){
+    // While the first 3D frame is being built the still is already painted.
+    // The film is only a fallback after a real failure, never a racing request.
+    if(!active||!unavailable||live||save){
       video.pause()
       return
     }
@@ -110,5 +116,6 @@ function bindGreeting(lobby,panel){
   document.addEventListener('visibilitychange',sync)
   addEventListener('pagehide',()=>{live?.setRunning(false);video.pause()})
   addEventListener('pageshow',sync)
+  if(!artReady)window.SharkAssets.ready.then(ok=>{artReady=ok;sync()})
   sync()
 }

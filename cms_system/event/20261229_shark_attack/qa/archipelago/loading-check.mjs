@@ -14,7 +14,7 @@ for(const mode of ['bonus','chase'])for(const photo of [0,300,1100,5000,-1])for(
   const scene={getAttribute(){return null},decode(){
     return new Promise((resolve,reject)=>schedule(()=>{
       if(photo<0)reject(Error('lost art'))
-      else{firstPaint=now+32;resolve()}
+      else{firstPaint=now+16;resolve()}
     },Math.max(0,photo)))
   }}
   Object.assign(nodes,{splash:screen,loadingScene:scene,loading:{},
@@ -37,8 +37,8 @@ for(const mode of ['bonus','chase'])for(const photo of [0,300,1100,5000,-1])for(
   }
   assert.ok(screen.hidden&&ended!==undefined)
   assert.equal(events[0],5);assert.equal(events.at(-1),100)
-  assert.ok(ended<=gpu+2450,'an image must never strand a player')
-  if(photo>=0&&photo<=1100)assert.ok(ended-firstPaint>=1200,'dismissed before the first visible frame')
+  assert.equal(ended,Math.max(gpu,Math.max(0,photo))+16)
+  if(photo>=0)assert.ok(ended>=firstPaint,'dismissed before a real frame')
   cases++
 }
 console.log('Loading cases passed',cases)

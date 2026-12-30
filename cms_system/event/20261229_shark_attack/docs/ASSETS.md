@@ -182,6 +182,7 @@
 | 3D002 | [shark_attack_3D002_boat_runtime.glb](../assets/3d/models/shark_attack_3D002_boat_runtime.glb) | 雙白條快艇 · 5.00m · 獨立引擎蓋 · V2 games ea3072d | 依原交付規格 | 2K PBR · glb | `models.boat` |
 | 3D003 | [shark_attack_3D003_sunshine-bay.glb](../assets/3d/models/shark_attack_3D003_sunshine-bay.glb) | 陽光島立體環港、燈塔、棕櫚、碼頭、石拱及雙瀑布 · 11 組網格 · 344,882 三角面 | 依原交付規格 | 不透明，頂點色與烘焙光照，無 UV 或圖片 · glb | `models.coast` |
 | 3D004 | [shark_attack_3D004_shark-visibility.bin](../assets/3d/models/shark_attack_3D004_shark-visibility.bin) | 胖鯊主選單環境遮蔽，依 V2 原始頂點順序從 SRC014 以 160 個方向計算 | 依原交付規格 | 每頂點一個正規化無號位元組 · bin | `sharkLight` |
+| 3D005 | [shark_attack_3D005_sunshine-transfer.bin](../assets/3d/models/shark_attack_3D005_sunshine-transfer.bin) | 陽光島網格傳輸版，解碼後與 3D003 完全相同，保留原模型供相容性回退 | 同 3D003 | 位元組差分及 zlib · bin | `packedCoast` |
 
 ### 影片 — `assets/videos/`
 

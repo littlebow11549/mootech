@@ -25,15 +25,20 @@
 <link rel="stylesheet" href="assets/css/play.css?v=sr16">
 <link rel="stylesheet" href="assets/css/lobby.css?v=sr16">
 <link rel="stylesheet" href="assets/css/arrival.css?v=sr19">
-<link rel="stylesheet" href="assets/css/loading.css?v=sr17a">
+<link rel="stylesheet" href="assets/css/loading.css?v=sr22">
 </head>
 <body>
 <div id="viewport">
-<main id="lobby" data-label="menu" aria-label="主選單">
+<section id="opening" aria-live="polite">
+  <div id="artbar" role="progressbar" data-label="loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+  <p id="artstatus" role="status" data-text="loadingRun">正在準備航程</p>
+  <button type="button" id="artretry" data-text="artworkRetry" hidden>重新載入</button>
+</section>
+<main id="lobby" inert aria-busy="true" data-label="menu" aria-label="主選單">
   <div class="wave-cover" aria-hidden="true">
     <div class="greeting">
-      <img alt="" fetchpriority="high">
-      <video muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+      <img alt="" fetchpriority="high" src="assets/images/shark_attack_IMG012_greeting.webp?v=sr14">
+      <video muted playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
     </div>
   </div>
   <div class="reef-air" aria-hidden="true"></div>
@@ -120,16 +125,17 @@
 <dialog id="panel" aria-labelledby="heading"></dialog>
 <noscript>請啟用 JavaScript 以開始遊戲。</noscript>
 <script src="../shared/fullscreen.js" data-from="game-center"></script>
-<script src="assets/js/config.js?v=sr16"></script>
-<script src="assets/js/locale.js?v=sr19"></script>
+<script src="assets/js/config.js?v=sr22"></script>
+<script src="assets/js/locale.js?v=sr22"></script>
+<script src="assets/js/startup.js?v=sr22" onerror="document.getElementById('artstatus').textContent=SharkText.t('artworkError');const b=document.getElementById('artretry');b.hidden=false;b.onclick=()=>location.reload()"></script>
 <script src="assets/js/text-chase.js?v=sr16"></script>
 <script src="assets/js/text-bonus.js?v=sr16"></script>
 <script>SharkText.paint()</script>
-<script src="assets/js/loading.js?v=sr17a"></script>
+<script src="assets/js/loading.js?v=sr22"></script>
 <script src="assets/js/coins.js?v=sr16"></script>
 <script src="assets/js/voyage.js?v=sr16"></script>
 <script src="assets/js/sound.js?v=sr16"></script>
 <script src="assets/js/view.js?v=sr16"></script>
-<script src="assets/js/lobby.js?v=sr20"></script>
-<script src="assets/js/play.js?v=sr20"></script>
+<script src="assets/js/lobby.js?v=sr22"></script>
+<script src="assets/js/play.js?v=sr22"></script>
 </body></html>

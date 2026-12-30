@@ -14,9 +14,13 @@ if (location.hash === '#retry') {
 <title>追逐模式 · 巨鯊狂襲</title>
 <link rel="preload" as="image" fetchpriority="high" href="assets/images/shark_attack_IMG014_chase-loading.jpg">
 <link rel="icon" href="data:,">
+<link rel="modulepreload" href="../20261222_porters_surprise/assets/js/vendor/three.module.min.js" fetchpriority="auto">
+<link rel="modulepreload" href="../20261222_porters_surprise/assets/js/vendor/GLTFLoader.js" fetchpriority="auto">
+<link rel="modulepreload" href="../20261222_porters_surprise/assets/js/vendor/BufferGeometryUtils.js" fetchpriority="auto">
+<link rel="modulepreload" href="assets/js/free/world.js?v=sr22" fetchpriority="auto">
 <link rel="stylesheet" href="assets/css/free.css?v=sr16">
 <link rel="stylesheet" href="assets/css/arrival.css?v=sr19">
-<link rel="stylesheet" href="assets/css/loading.css?v=sr17a">
+<link rel="stylesheet" href="assets/css/loading.css?v=sr22">
 </head>
 <body>
 <div id="viewport">
@@ -68,13 +72,14 @@ if (location.hash === '#retry') {
 </main>
 </div>
 <script src="../shared/fullscreen.js" data-from="game-center"></script>
-<script src="assets/js/config.js?v=sr16"></script>
-<script src="assets/js/locale.js?v=sr19"></script>
+<script src="assets/js/config.js?v=sr22"></script>
+<script src="assets/js/locale.js?v=sr22"></script>
+<script src="assets/js/startup.js?v=sr22"></script>
 <script src="assets/js/text-chase.js?v=sr16"></script>
 <script>SharkText.paint()</script>
 <script src="assets/js/view.js?v=sr16"></script>
-<script src="assets/js/loading.js?v=sr17a"></script>
+<script src="assets/js/loading.js?v=sr22"></script>
 <script src="assets/js/coins.js?v=sr16"></script>
 <script src="assets/js/sound.js?v=sr16"></script>
-<script type="module" src="assets/js/free/app.js?v=sr20" onerror="SharkLoading.failed()"></script>
+<script type="module" src="assets/js/free/app.js?v=sr22" onerror="SharkLoading.failed()"></script>
 </body></html>

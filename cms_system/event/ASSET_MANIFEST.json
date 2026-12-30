@@ -14705,6 +14705,19 @@
     },
     {
       "event": "20261229_shark_attack",
+      "id": "3D005",
+      "category": "3d",
+      "path": "assets/3d/models/shark_attack_3D005_sunshine-transfer.bin",
+      "purpose": "陽光島網格傳輸版，解碼後與 3D003 完全相同，保留原模型供相容性回退",
+      "bytes": 3107707,
+      "sha256": "7e4f5f7adc8101c540d891e069b503fd067d74e03faa3ea752d9e1241d32bc1e",
+      "transparency": "位元組差分及 zlib",
+      "slots": [
+        "packedCoast"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
       "id": "SFX001",
       "category": "sounds",
       "path": "assets/sounds/shark_attack_SFX001_wake.mp3",

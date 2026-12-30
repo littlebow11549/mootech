@@ -2,7 +2,7 @@ import {Race} from './race.mjs?v=sr16'
 import {zones,lapLength,focusAt} from './course.mjs?v=sr16'
 import {items,attacks} from './challenge.mjs?v=sr16'
 import {renderHud} from './hud.js?v=sr16'
-import {createWorld} from './world.js?v=sr20'
+import {createWorld} from './world.js?v=sr22'
 import {smooth} from './sea.js?v=sr20'
 
 const $=s=>document.querySelector(s),race=$('#race'),canvas=$('#water'),overlay=$('#overlay')

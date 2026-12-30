@@ -1,3 +1,7 @@
+## PERF-22　巨鯊狂襲｜開場解碼與海島傳輸
+
+[正式入口](v4/site/shark-rush.html) · [30 區入口](event/20261229_shark_attack/play.html?art=1&standalone=1) · [工單及驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。現有玩法和 3D 預覽共用首屏圖片進度。按目前語系載入 10 張，art=1 增加 30 張地區章，缺圖可重試。同頁共用 GLB 位元組，解碼後逐一建場，3D005 無損還原 3D003。取消切換模式最低停留和正常 3D 同時播放備援影片。保留原檔與獨立圖鑑。真機耗時待驗收。
+
 ## ENV-20　巨鯊狂襲｜三十區地景與水面
 
 [全程巡覽](event/20261229_shark_attack/lookbook.html?view=lap) · [設計圖對照](event/20261229_shark_attack/lookbook.html?view=3d#sun) · [雙模式](event/20261229_shark_attack/play.html?art=1&standalone=1) · [設計與收件](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。依 SR-19、ART-18 和既有 3D003。各區主地標、對岸、遠山、局部動態與 16 類材質。高畫質使用岸景的低解析度反射，負載上升時可降級。雙視角 6,002 次幾何取樣及鏡面狀態檢查見 qa/archipelago/coasts.mjs。預設入口仍保留原版。未宣稱手機幀率、美術定版或遊戲實錄。
