@@ -48,6 +48,8 @@ def test_voice(browser,lang):
     requests=[]
     page.on('request',lambda r:requests.append(r.url) if '.mp3' in r.url else None)
     page.goto(url+'?lang='+lang)
+    # Hold weather clear for this isolated route. incidents.py covers random displacement.
+    page.evaluate("Object.values(EVENT_CONFIG.mountainEvents).forEach(rows=>rows.fill(0))")
     page.wait_for_function('performance.getEntriesByType("resource").filter(e=>e.name.includes(".mp3")).length===3')
     assert page.evaluate("!window.engine && !window.master && cues.length===0")
     assert len(requests)==3 and sum('guide-'+lang in r for r in requests)==1
@@ -94,6 +96,7 @@ def test_voice(browser,lang):
     ready(page)
     assert page.evaluate('cues.length')==before
     page.reload()
+    page.evaluate("Object.values(EVENT_CONFIG.mountainEvents).forEach(rows=>rows.fill(0))")
     ready(page)
     assert page.locator('#btnSound').get_attribute('aria-pressed')=='false'
     assert len(requests)==3
@@ -116,6 +119,8 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.add_init_script('window.AudioContext=undefined;window.webkitAudioContext=undefined')
     p.goto(url+'?lang=zh')
+    # Hold weather clear for this isolated route. incidents.py covers random displacement.
+    p.evaluate("Object.values(EVENT_CONFIG.mountainEvents).forEach(rows=>rows.fill(0))")
     p.click('#action')
     p.click('#secondary')
     p.locator('.current .ice:enabled').first.click()

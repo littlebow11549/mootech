@@ -35,7 +35,21 @@ def play(frame):
     frame.locator('.current .ice:enabled').first.wait_for()
     frame.locator('#secondary').click()
     assert frame.locator('#chance').inner_text()=='100%'
-    frame.locator('.current .ice:enabled').first.click()
+    # On Easy the single trap is visible after scouting. Pick a distant edge
+    # so both it and its inward neighbor are safe. A slide can still cancel
+    # this attempt. Keep the real draw and check that it never charges twice.
+    trap=frame.locator('.current .trap:disabled').evaluate('el=>el.cellIndex')
+    origin=0 if trap>1 else 4
+    for _ in range(12):
+        frame.locator('.current .ice').nth(origin).click()
+        frame.locator('.current .ice:enabled').first.wait_for()
+        if frame.locator('#action.collect:enabled').count():
+            break
+        assert frame.locator('#coins').inner_text()=='9,900'
+        assert frame.locator('#gauge b').inner_text()=='0 / 7'
+        assert frame.locator('.current .trap:disabled').evaluate('el=>el.cellIndex')==trap
+    assert frame.locator('#gauge b').inner_text()=='1 / 7'
+    assert abs(frame.locator('.visited').evaluate('el=>el.cellIndex')-origin)<=1
     frame.locator('#action.collect:enabled').click()
     frame.locator('dialog[open] .big').wait_for()
     assert frame.locator('.big').inner_text().strip()=='120'

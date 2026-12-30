@@ -1,7 +1,7 @@
 // All cells are whole poses. The 24-frame climb loops at cell 0.
 // Cells 24–29 turn from the camera toward the wall, or back on the summit.
 import {relativeRect,position,reduced} from './effects.js?v=sl043'
-import {effect} from './sound.js?v=sl04'
+import {effect} from './sound.js?v=sl05'
 
 const actor=document.getElementById('hero')
 const bodyArt=document.getElementById('sprite')
@@ -96,13 +96,21 @@ function stepAt(t){
   return [y1+(y2-y1)*f,x1+(x2-x1)*f,dx1+(dx2-dx1)*f]
 }
 
-export async function ascend(tile,summit=false,storm=false){
+function smoothStep(v){
+  v=Math.min(1,Math.max(0,v))
+  return v*v*(3-2*v)
+}
+
+// The approach heads for the selected hold. Only after the wind cue does
+// the climber cross the gap, lean into the gust and plant the second pick.
+export async function ascend(tile,summit=false,divert=null,quiet=false){
+  const target=divert||tile,storm=divert&&!quiet
   const first=!actor.classList.contains('landed')
   if(!available&&!reduced.matches){
     await Promise.race([readyToClimb,new Promise(r=>setTimeout(r,1800))])
   }
   if(!available||reduced.matches){
-    if(!summit)position(tile)
+    if(!summit)position(target)
     return
   }
   if(summit){
@@ -115,7 +123,7 @@ export async function ascend(tile,summit=false,storm=false){
   const startY=(old.y+old.height)/mountain.clientHeight
   actor.classList.add('landed','ascending')
   mountain.classList.toggle('crest',summit)
-  let from,to,size,scale,field,clearance
+  let from,to,size,scale,field,clearance,shiftX=0
   function measure(){
     field=mountain.clientWidth
     const wallet=relativeRect(document.querySelector('#wallet'))
@@ -130,6 +138,10 @@ export async function ascend(tile,summit=false,storm=false){
     }else{
       const ledge=relativeRect(tile.parentElement)
       to={x:goal.x+goal.width/2,y:ledge.y+wall.height/7*.85}
+      if(divert){
+        const end=relativeRect(divert)
+        shiftX=end.x+end.width/2-to.x
+      }
     }
   }
   measure()
@@ -158,10 +170,23 @@ export async function ascend(tile,summit=false,storm=false){
     await animateCells(24*cycles,cycleMs/24,(n,t,changed)=>{
       const lap=Math.floor(n/24),frame=n%24
       const [rise,travel,shift]=stepAt(t-lap*24)
-      const y=from.y+(to.y-from.y)*(lap+rise)/cycles
+      const progress=t/(24*cycles)
+      const blown=divert?smoothStep((progress-.47)/.32):0
+      const arc=Math.sin(blown*Math.PI)
+      const y=from.y+(to.y-from.y)*(lap+rise)/cycles-size*.21*arc
       const grow=Math.min(1,first?1:t/5,(24*cycles-t)/5)
       const s=1+(scale-1)*grow
-      const [x,actualScale]=placeCel(from.x+(to.x-from.x)*(lap+travel)/cycles+shift*size,y,s)
+      const path=(lap+travel)/cycles
+      const toward=divert?path+(1-path)*smoothStep(progress/.62):path
+      const track=from.x+(to.x-from.x)*toward
+      const [x,actualScale]=placeCel(track+shift*size+shiftX*(blown+.085*arc),y,s)
+      if(divert){
+        actor.style.transform+=' rotate('+(Math.sign(shiftX)*arc*17)+'deg)'
+        if(progress>=.47&&!divert.classList.contains('catching')){
+          divert.classList.add('catching')
+          tile.classList.remove('pressed')
+        }
+      }
       if(!changed)return
       showPose(frame)
       if(frame===8||frame===15){
@@ -186,6 +211,81 @@ export async function ascend(tile,summit=false,storm=false){
       actor.style.left=to.x+'px'
       actor.style.top=to.y+'px'
       actor.classList.add('celebrate')
-    }else position(tile)
+    }else position(target)
+  }
+}
+
+
+// Triggered from the last safe altitude, including a failed launch at camp.
+// Reuse whole climb poses. Roll the shoulders away, lose the hold, slide to
+// the preceding foothold with acceleration, then arrest with the upper pick.
+export async function slideBack(tile,landing,row,quiet){
+  if(!available&&!reduced.matches)await Promise.race([readyToClimb,new Promise(r=>setTimeout(r,900))])
+  if(!available||reduced.matches){
+    position(landing)
+    return
+  }
+  const origin=row?document.querySelectorAll('.ledge')[row-1].querySelector('.visited'):null
+  const camp=document.getElementById('camp')
+  actor.classList.add('landed','ascending','sliding')
+  let from,to,aim,span,scale
+  function align(){
+    function anchor(target){
+      const b=relativeRect(target||camp)
+      return {x:b.x+b.width*.5,y:b.y+b.height*.85}
+    }
+    from=anchor(origin)
+    to=anchor(landing)
+    aim=anchor(tile)
+    span=actor.offsetWidth
+    scale=Math.min(1.4,mountain.clientWidth*.223/span)
+  }
+  align()
+  window.addEventListener('resize',align)
+  const sign=aim.x>=from.x?1:-1
+  const catchAt=12+Math.min(9,Math.round(1.43*(6-row)))
+  const motion=quiet?1140:1780
+  try{
+    await animateCells(40,motion/40,(cel,phase,changed)=>{
+      const reach=smoothStep(phase/catchAt)
+      const impact=smoothStep((phase-catchAt)/4)
+      const fall=Math.max(0,Math.min(1,(phase-catchAt-1)/(31-catchAt)))
+      const drop=fall*fall*(2-fall)
+      const recoil=Math.sin(Math.PI*smoothStep((phase-30)/8))
+      const lean=Math.sin(impact*Math.PI)
+      const grabY=from.y+(aim.y-from.y)*.41
+      const grabX=from.x+(aim.x-from.x)*.36
+      const x=from.x+(grabX-from.x)*reach+(to.x-grabX)*smoothStep(fall)-sign*lean*span*.09
+      const y=from.y+(grabY-from.y)*reach+(to.y-grabY)*drop+span*(.076*recoil-.11*lean)
+      const grow=Math.min(1,phase/4,(40-phase)/6)
+      const size=1+(scale-1)*grow
+      actor.style.left=x+'px'
+      actor.style.top=y+'px'
+      const roll=-sign*(lean*9+Math.sin(fall*Math.PI)*21-6*recoil)
+      actor.style.transform='translate(-50%,-100%) rotate('+roll+'deg) scale('+size+')'
+      if(!changed)return
+      if(cel<catchAt){
+        if(!row&&cel<6)showPose(24+cel)
+        else showPose(Math.round(11*smoothStep((cel-(row?0:5))/(catchAt-(row?0:5)))))
+      }else if(cel<31){
+        showPose(Math.round(11+9*fall))
+      }else if(!landing&&cel>=34){
+        showPose(29-(cel-34))
+      }else showPose([19,20,21,21,22,22,23,23,0][cel-31])
+      if(cel===catchAt){
+        chip(x,y-span*.86,sign)
+        effect('pick',.84,.53)
+      }
+      if(cel===31){
+        chip(x-sign*span*.22,y-span*.79,-sign)
+        effect('land',.79,.64)
+      }
+    })
+  }finally{
+    window.removeEventListener('resize',align)
+    actor.style.transform=''
+    actor.classList.remove('ascending','sliding')
+    clearPose()
+    position(landing)
   }
 }

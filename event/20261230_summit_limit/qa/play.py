@@ -38,6 +38,8 @@ with sync_playwright() as p:
     page=context.new_page()
     watch(page)
     page.goto(url+'?lang=zh')
+    # Hold weather clear for this isolated route. incidents.py covers random displacement.
+    page.evaluate("Object.values(EVENT_CONFIG.mountainEvents).forEach(rows=>rows.fill(0))")
     check_stage()
     tap=page.tap
     page.evaluate('document.fonts.ready')
@@ -55,6 +57,7 @@ with sync_playwright() as p:
     ready()
     shot('step')
     page.reload()
+    page.evaluate("Object.values(EVENT_CONFIG.mountainEvents).forEach(rows=>rows.fill(0))")
     ready()
     assert state()['coins']==9900
     tap('#action')
@@ -98,6 +101,8 @@ with sync_playwright() as p:
         for w,h,skin in [(360,640,'sapphire'),(430,932,'amber'),(1440,900,'amethyst')]:
             page.set_viewport_size(dict(width=w,height=h))
             page.goto(url+'?lang='+lang+'&skin='+skin)
+            # Hold weather clear for this isolated route. incidents.py covers random displacement.
+            page.evaluate("Object.values(EVENT_CONFIG.mountainEvents).forEach(rows=>rows.fill(0))")
             check_stage()
             page.click('#mode')
             page.locator('.option').last.click()
@@ -114,6 +119,8 @@ with sync_playwright() as p:
             page.evaluate('localStorage.clear()')
     page.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('no storage')}})")
     page.goto(url+'?lang=zh')
+    # Hold weather clear for this isolated route. incidents.py covers random displacement.
+    page.evaluate("Object.values(EVENT_CONFIG.mountainEvents).forEach(rows=>rows.fill(0))")
     page.click('#action')
     ready()
     page.click('#secondary')
