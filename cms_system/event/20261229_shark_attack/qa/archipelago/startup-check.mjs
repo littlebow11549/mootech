@@ -34,7 +34,7 @@ function launch(lang,art,chase,options={}){
       }
     },
     addEventListener:(k,f)=>listeners[k]=f,
-    WebGL2RenderingContext:options.gpu,
+    WebGL2RenderingContext:options.gpu,Worker:options.Worker,
     fetch:async path=>{
       loads.push(path)
       if(path.endsWith('.bin'))return {ok:false}
@@ -118,6 +118,29 @@ for(const lang of ['zh','en','ja','ko','th'])for(const art of [false,true])for(c
   const {api,loads}=launch('zh',true,false,{gpu:true,save:true})
   await api.ready
   assert.equal(loads.length,0)
+  cases++
+}
+for(const mode of ['ready','slow','denied','error','corrupt','save']){
+  let started=0,stopped=0
+  class Worker{
+    constructor(){
+      started++
+      if(mode==='denied')throw Error('denied')
+    }
+    postMessage({art}){
+      if(mode==='error')return this.onerror({preventDefault(){}})
+      if(mode==='slow')return
+      const bytes=mode==='corrupt'?8:1048576
+      this.onmessage({data:{wave:new Uint8Array(bytes),surface:art?new Uint8Array(bytes):null}})
+    }
+    terminate(){stopped++}
+  }
+  const {api}=launch('zh',true,false,{gpu:true,Worker,save:mode==='save'})
+  assert.ok(await api.ready)
+  assert.equal(!!api.pattern('wave'),mode==='ready')
+  assert.equal(!!api.pattern('surface'),mode==='ready')
+  assert.equal(started,mode==='save'?0:1)
+  assert.equal(stopped,['denied','save'].includes(mode)?0:1)
   cases++
 }
 console.log('Startup image/cache cases passed',cases)

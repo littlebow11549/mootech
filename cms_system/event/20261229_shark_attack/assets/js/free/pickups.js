@@ -1,5 +1,5 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {PI,tau,sin,cos,clamp,smooth} from './sea.js?v=sr16'
+import {PI,tau,sin,cos,clamp,smooth} from './sea.js?v=sr23'
 
 // Collectibles and encounters sit in the same world as the hull. A single
 // pooled group is visible at a time. The simulation decides all contacts.

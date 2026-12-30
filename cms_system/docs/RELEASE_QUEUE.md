@@ -1,5 +1,7 @@
 # 發布佇列
 
+- PERF-23　巨鯊狂襲海面貼圖。接 PERF-22，開場提前製作同一份海面紋理，主選單及獎金模式重用。[遊戲](../v4/site/shark-rush.html) · [預覽 ACT-21 道具動作](../event/20261229_shark_attack/lookbook.html?view=3d#item-turbo) · [驗收](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。
+
 - PERF-22　巨鯊狂襲｜進入時一次準備遊玩圖片，語系字標、模式圖和地區章就緒才開放選擇。3D005 壓縮傳輸，正常 3D 不要求備援影片。接 ENV-20，保留既有設計與預覽分流。[CMS](../v4/site/shark-rush.html) · [驗收](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。
 
 - ENV-20　「每一個場景都畫一個預覽圖。然後照著圖做」「不要用原畫投影」｜接 SR-19。30 個主景和 30 個對岸組件。[巡覽](../event/20261229_shark_attack/lookbook.html?view=lap) · [取樣腳本](../event/20261229_shark_attack/qa/archipelago/coasts.mjs)。真機及視覺確認待收。

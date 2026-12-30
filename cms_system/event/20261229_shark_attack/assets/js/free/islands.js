@@ -1,7 +1,7 @@
 // Solid scenery in metres. Local +Z faces the chase lens. Each reusable
 // island kit is one indexed geometry, including its motion anchors.
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {dice,tau} from './sea.js?v=sr20'
+import {dice,tau} from './sea.js?v=sr23'
 import {district} from './districts.js?v=sr20'
 import {destination} from './landmarks.js?v=sr16'
 const {sin,cos,PI,pow}=Math

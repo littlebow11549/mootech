@@ -1,3 +1,7 @@
+## PERF-23　巨鯊狂襲｜共用海面貼圖及 ACT-21 預覽
+
+延續 166a75b。海面和材質提前運算並重用，程序貼圖與既有輸出一致。[CMS 入口](v4/site/shark-rush.html) 使用原定版。另在 [預覽](event/20261229_shark_attack/play.html?art=1&standalone=1) 及 [動作圖鑑](event/20261229_shark_attack/lookbook.html?view=3d#move-side) 以既有 V2 模型呈現 12 招、8 補給、6 事件。見 [測試範圍](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。待測實機首屏時序、著色與裝置效能。
+
 ## PERF-22　巨鯊狂襲｜開場解碼與海島傳輸
 
 [正式入口](v4/site/shark-rush.html) · [30 區入口](event/20261229_shark_attack/play.html?art=1&standalone=1) · [工單及驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。現有玩法和 3D 預覽共用首屏圖片進度。按目前語系載入 10 張，art=1 增加 30 張地區章，缺圖可重試。同頁共用 GLB 位元組，解碼後逐一建場，3D005 無損還原 3D003。取消切換模式最低停留和正常 3D 同時播放備援影片。保留原檔與獨立圖鑑。真機耗時待驗收。

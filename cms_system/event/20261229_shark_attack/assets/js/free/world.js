@@ -1,16 +1,18 @@
 import {makeScreenFX} from './screen-fx.js?v=sr19'
-import {mapFinishes} from './finishes.js?v=sr20'
+import {mapFinishes} from './finishes.js?v=sr23'
 import {waterMirror} from './reflections.js?v=sr20'
-import {makeCircuit} from './circuit.js?v=sr20'
-import {loadBay} from './bay.js?v=sr20'
-import {createExpression,expressionAt} from './expression.js?v=sr16'
+import {makeCircuit} from './circuit.js?v=sr23'
+import {loadBay} from './bay.js?v=sr23'
+import {createExpression,expressionAt} from './expression.js?v=sr23'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 import {GLTFLoader} from '../../../../20261222_porters_surprise/assets/js/vendor/GLTFLoader.js'
-import {makeWater,dice,smooth,clamp} from './sea.js?v=sr20'
+import {makeWater,dice,smooth,clamp} from './sea.js?v=sr23'
 
-import {actionPose,steerOffset} from './motion.js?v=sr16'
-import {makePickups} from './pickups.js?v=sr16'
-import {burst} from './blast.js?v=sr16'
+import {choreography} from './choreography.js?v=sr23'
+import {actionPose,steerOffset} from './motion.js?v=sr23'
+import {makeCollectibles} from './collectibles.js?v=sr23'
+import {makePickups} from './pickups.js?v=sr23'
+import {burst} from './blast.js?v=sr23'
 
 const {sin,cos,PI}=Math
 function spray(scene){
@@ -86,7 +88,7 @@ export async function createWorld(canvas,buildEffects,progress){
   const coast=buildBay(scene,uniforms)
   const circuit=makeCircuit(scene,coast,uniforms,revised)
   const effects=buildEffects?.(scene)
-  const pickups=effects?null:makePickups(scene),impact=effects?null:burst(scene)
+  const pickups=effects?null:revised?makeCollectibles(scene,uniforms):makePickups(scene),impact=effects?null:burst(scene,revised)
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
   const screenFX=revised&&canvas.closest&&typeof document!=='undefined'?makeScreenFX(canvas,reduced):null
   const patrolPoint=new T.Vector3()
@@ -111,7 +113,8 @@ export async function createWorld(canvas,buildEffects,progress){
     const a=g.attack,u=g.left,age=g.last?g.time-g.last.at:99
     const fake=a.type==='fake'?smooth(1.7,1.28,u)*smooth(.88,1.18,u):0
     const dive=a.type==='dive'?smooth(2,1.37,u)*smooth(.1,.9,u):0
-    const active=Math.max(0,1-u/Math.min(1.2,a.window+.2))
+    const lead=revised?a.window:a.window+.2
+    const active=Math.max(0,1-u/Math.min(1.2,lead))
     const bite=smooth(0,.36,active), recovery=smooth(0,.18,age)*(1-smooth(1.22,1.75,age))
     const elapsed=g.ended?crash:age
     const follow=g.last?smooth(.78,0,elapsed):0
@@ -143,13 +146,25 @@ export async function createWorld(canvas,buildEffects,progress){
     const wide=shot?g.wide:width>height
     const boost=shot?shot.boost:g.boost>0?Math.min(1,5*g.boost,5*(3-g.boost)):0
     time+=dt;water+=dt*(shot?shot.swell:1+boost)
-    const {turn,side,hit,dive,miss,snap,flip,bt,mt,pose}=shot||chasePose(g,crash,review)
-    const move=shot||review?null:actionPose(g,crash,time)
+    const base=shot||chasePose(g,crash,review)
+    const act=revised&&!shot&&!review?choreography(g,time,crash,base,wide,reduced):null
+    const {turn,miss,snap,flip,bt,mt}=base
+    const {side,hit,dive}=act||base
+    const pose=act?act.expression:base.pose
+    const move=shot||review?null:act||actionPose(g,crash,time)
     const air=shot?shot.air:sin(PI*flip)+(move?.air||0)
     swimClock+=dt*(g.resting?.36:1+boost*.3)
     // The race clock owns contact, even at low FPS. Sample clamped single shots with mixer weights.
     const weights=[(1-snap)*(1-miss),snap,miss*(1-snap)]
-    const times=[swimClock%2,bt,mt]
+    // In the V2 bite the jaw is widest just before frame 17. It meets
+    // the bow at frame 19. Sample these from the race clock, not frame rate.
+    let clip=bt
+    if(act){
+      const lead=Math.min(1.2,g.attack.window)
+      const jawAt=t=>t<-.12?.63*clamp((t+lead)/(lead-.12)):.63+1.17*(t+.12)
+      clip=g.ended?jawAt(crash):g.warning?jawAt(-g.left):g.last?jawAt(g.time-g.last.at):0
+    }
+    const times=[swimClock%2,clip,mt]
     actions.forEach((act,i)=>{act.time=Math.min(act.getClip().duration,Math.max(0,times[i]));act.setEffectiveWeight(weights[i])})
     mixer.update(0)
     express(...pose)
@@ -165,10 +180,10 @@ export async function createWorld(canvas,buildEffects,progress){
       fish.rotation.x+=move.pitch;fish.rotation.y+=move.yaw;fish.rotation.z+=move.roll
       boat.rotation.z+=move.sway*.42
       boat.position.y+=.21*Math.abs(move.sway)
-      pickups(g,time,boat,wide)
+      pickups(g,time,boat,wide,camera.aspect)
       impact(g.ended?crash:-1,boat.position)
     }else if(review){
-      pickups(g,time,boat,wide);impact(-1,boat.position)
+      pickups(g,time,boat,wide,camera.aspect);impact(-1,boat.position)
     }
     if(review){
       fish.position.set(0,1.28+review.bite,-4.4+review.bite*2.55)
@@ -188,8 +203,11 @@ export async function createWorld(canvas,buildEffects,progress){
       boat.rotation.y*=1-.87*patrol
       boat.rotation.z*=1-.48*patrol
     }
-    const pull=boost*1.6+air*1.7
+    const e=revised&&!wide&&!shot?g.supply:null
+    const framing=e?smooth(0,.29,g.time-e.from)*(1-smooth(.36,0,e.at-g.time)):0
+    const pull=boost*1.6+air*1.7+framing*(1-smooth(.43,.58,camera.aspect))*1.05
     camera.position.set(.29*sin(.64*time)+turn*.42,wide?4.6:5.15,(wide?16:16.3)+pull)
+    camera.position.x*=1-.68*framing
     // Orbit around the chase so near piers and distant cliffs separate in the model viewer.
     if(review){
       const t=review.expressionTime
@@ -197,7 +215,23 @@ export async function createWorld(canvas,buildEffects,progress){
       camera.position.x=sin(arc)*16
       camera.position.z=cos(arc)*16
     }
-    camera.lookAt(turn*.38,wide?3.16:1.56,0)
+    let center=turn*.38
+    if(act){
+      const phone=1-smooth(.5,.78,camera.aspect)
+      const follow=phone*(1-framing)
+      const sweep=Math.abs(sin(act.sweep))
+      const moveTo=follow*(fish.position.x*.37+boat.position.x*.09+.36*sin(fish.rotation.y))
+      center=center*(1-follow*.87)+moveTo
+      camera.position.x+=.33*moveTo-.25*turn*follow
+      const extra=Math.max(0,.49/Math.max(.35,camera.aspect)-1)
+      const reach=.62+18*extra+1.97*act.hit+2.65*sweep
+      camera.position.z+=follow*reach
+      camera.position.z-=act.surge
+      camera.position.y+=act.up*.41
+      camera.position.x+=.135*act.side
+    }
+    camera.lookAt(center,(wide?3.16:1.56)+(act?.up||0)*.69,0)
+    if(act)camera.rotateZ(act.stageRoll)
     if(!shot&&g.ended&&!reduced){
       const pulse=1-smooth(.05,.79,crash)
       camera.rotateZ(sin(32*crash)*.063*pulse)

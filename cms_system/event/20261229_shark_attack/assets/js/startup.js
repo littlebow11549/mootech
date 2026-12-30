@@ -141,6 +141,36 @@ window.SharkAssets=(()=>{
     }}
   }
 
+  // Generate the 512² ocean noise and optional material atlas while GLBs
+  // are in transit. Hand off their buffers without another network texture.
+  let worker,patterns
+  function stop(){
+    worker?.terminate()
+    worker=null
+  }
+  function primePatterns(){
+    if(typeof Worker!=='function')return
+    try{
+      worker=new Worker('assets/js/free/surface-patterns.js?v=sr23',{type:'module',name:'Shark Rush surfaces'})
+      worker.onerror=event=>{event.preventDefault();stop()}
+      worker.onmessage=event=>{
+        const {wave,surface}=event.data
+        if(worker&&wave?.length===1048576&&(!SharkText.art||surface?.length===1048576)){
+          patterns={wave,surface}
+          performance.mark?.('shark:patterns-ready')
+        }
+        stop()
+      }
+      worker.postMessage({art:SharkText.art})
+    }catch{stop()}
+  }
+  function pattern(key){
+    // A slow or unsupported worker never holds the first frame. If this
+    // call wins, the scene uses the exact same generator on this thread.
+    if(worker)stop()
+    return patterns?.[key]
+  }
+
   if(opening){
     const modeCover=get('loadingScene')
     if(modeCover)modeCover.src=images.bonusLoading
@@ -158,6 +188,7 @@ window.SharkAssets=(()=>{
   // Fonts and 3D can overlap decoding, but must not block a usable menu.
   for(const font of ['H','B'])document.fonts?.load('16px '+font,'0123456789').catch(()=>{})
   if(window.WebGL2RenderingContext&&(!opening||!navigator.connection?.saveData)){
+    primePatterns()
     if(opening){
       // Warm the shared dependency graph once without evaluating the menu.
       for(const file of ['three.module.min.js','GLTFLoader.js','BufferGeometryUtils.js']){
@@ -172,5 +203,5 @@ window.SharkAssets=(()=>{
       model(path,opening?'low':'auto').catch(()=>{})
     }
   }
-  return {attachMenu,wrap,ready,picture,get complete(){return done}}
+  return {attachMenu,wrap,ready,picture,pattern,get complete(){return done}}
 })()

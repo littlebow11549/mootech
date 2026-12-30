@@ -18430,13 +18430,13 @@
       "event": "20261229_shark_attack",
       "id": "GEN001",
       "path": "assets/js/free/world.js",
-      "purpose": "雙模式共用的即時水面、航道浮標、尾流與三段骨架動畫"
+      "purpose": "雙模式共用的即時水面、尾流與三段骨架動畫"
     },
     {
       "event": "20261229_shark_attack",
       "id": "GEN002",
       "path": "assets/js/free/circuit.js",
-      "purpose": "五個海域的環狀航道、地標、天空與氣候過渡"
+      "purpose": "30 個海域的環狀航道、地標、天空與氣候過渡"
     },
     {
       "event": "20261229_shark_attack",
@@ -18479,6 +18479,36 @@
       "id": "GEN009",
       "path": "assets/js/menu/live.js",
       "purpose": "主選單以 3D001、3D003 和 3D004 即時呈現胖鯊、海浪、瀑布、移雲與輪換港灣"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN010",
+      "path": "assets/js/free/surface-patterns.js",
+      "purpose": "開場海面、泡沫和雲層紋理，動態航線另產生十六格地景材質圖"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN011",
+      "path": "assets/js/free/choreography.js",
+      "purpose": "鯊 B 十二種攻勢、撲空、疲累與視線變化，沿用 V2 骨架"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN012",
+      "path": "assets/js/free/collectibles.js",
+      "purpose": "動態航線補給與遭遇，包含接觸水紋、拾取碎光、護罩和漩渦中心"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN013",
+      "path": "assets/js/free/supplies.js",
+      "purpose": "噴射渦輪、油桶、護盾、磁鐵、慢速沙漏、寶箱、魚餌和左右混亂八組立體物件"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN014",
+      "path": "assets/js/free/encounters.js",
+      "purpose": "飛魚群、鯨魚、漩渦、漂流木、跳浪板與流星的立體造型及分段運動"
     }
   ]
 }

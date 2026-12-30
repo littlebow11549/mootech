@@ -196,8 +196,8 @@
 
 | 編號 | 程式來源 | 用途 |
 |---|---|---|
-| GEN001 | [assets/js/free/world.js](../assets/js/free/world.js) | 雙模式共用的即時水面、航道浮標、尾流與三段骨架動畫 |
-| GEN002 | [assets/js/free/circuit.js](../assets/js/free/circuit.js) | 五個海域的環狀航道、地標、天空與氣候過渡 |
+| GEN001 | [assets/js/free/world.js](../assets/js/free/world.js) | 雙模式共用的即時水面、尾流與三段骨架動畫 |
+| GEN002 | [assets/js/free/circuit.js](../assets/js/free/circuit.js) | 30 個海域的環狀航道、地標、天空與氣候過渡 |
 | GEN003 | [assets/js/bonus-effects.js](../assets/js/bonus-effects.js) | 獎金事件的救援艇、警示燈、船側水花與爆炸粒子 |
 | GEN004 | [assets/css/lobby.css](../assets/css/lobby.css) | 主選單珊瑚旁的上浮氣泡及暫停樣式，由 lobby.js 控制播放 |
 | GEN005 | [assets/js/free/landmarks.js](../assets/js/free/landmarks.js) | 30 區航線的建築、船艦、山脈與自然地標，與 islands.js 共用網格製作方式 |
@@ -205,6 +205,11 @@
 | GEN007 | [assets/js/free/blast.js](../assets/js/free/blast.js) | 快艇中彈的水面衝擊波、火焰、煙團、水霧和餘燼 |
 | GEN008 | [assets/js/free/climates.js](../assets/js/free/climates.js) | 30 組天色、海水反光和天候混合參數，與 weather.js 共用 |
 | GEN009 | [assets/js/menu/live.js](../assets/js/menu/live.js) | 主選單以 3D001、3D003 和 3D004 即時呈現胖鯊、海浪、瀑布、移雲與輪換港灣 |
+| GEN010 | [assets/js/free/surface-patterns.js](../assets/js/free/surface-patterns.js) | 開場海面、泡沫和雲層紋理，動態航線另產生十六格地景材質圖 |
+| GEN011 | [assets/js/free/choreography.js](../assets/js/free/choreography.js) | 鯊 B 十二種攻勢、撲空、疲累與視線變化，沿用 V2 骨架 |
+| GEN012 | [assets/js/free/collectibles.js](../assets/js/free/collectibles.js) | 動態航線補給與遭遇，包含接觸水紋、拾取碎光、護罩和漩渦中心 |
+| GEN013 | [assets/js/free/supplies.js](../assets/js/free/supplies.js) | 噴射渦輪、油桶、護盾、磁鐵、慢速沙漏、寶箱、魚餌和左右混亂八組立體物件 |
+| GEN014 | [assets/js/free/encounters.js](../assets/js/free/encounters.js) | 飛魚群、鯨魚、漩渦、漂流木、跳浪板與流星的立體造型及分段運動 |
 
 ## 製作原稿
 

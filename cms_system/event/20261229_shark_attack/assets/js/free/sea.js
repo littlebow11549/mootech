@@ -1,3 +1,4 @@
+import {wavePattern} from './surface-patterns.js?v=sr23'
 import {mirrorGLSL} from './reflections.js?v=sr20'
 import {skyEffects,reflection} from './weather.js?v=sr16'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
@@ -9,30 +10,9 @@ function mesh(parent,geometry,material){const node=new T.Mesh(geometry,material)
 export function dice(seed=7467){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)}
 const textureSize=512
 let wavePixels
-function wavePattern(n){
- const arr=new Uint8Array(n*n*4),rand=dice()
- const layers=[2,4,8,16,32,64,128,256].map(k=>{
-  const a=Float32Array.from({length:k*k},rand)
-  function sample(x,y){return a[(x%k)+k*(y%k)]}
-  return (x,y)=>{
-   x*=k/n;y*=k/n
-   const i=x|0,j=y|0,tx=smooth(0,1,x-i),ty=smooth(0,1,y-j)
-   return mix(mix(sample(i,j),sample(i+1,j),tx),mix(sample(i,j+1),sample(i+1,j+1),tx),ty)
-  }
- })
- const [l0,l1,l2,l3,l4,l5,l6,l7]=layers
- for(let y=0,i=0;y<n;y++)for(let x=0;x<n;x++){
-  const a=l0(x,y),b=l1(x,y),c=l2(x,y),d=l3(x,y),e=l4(x,y),f=l5(x,y),g=l6(x,y),h=l7(x,y)
-  arr[i++]=255*(.35*a+.24*b+.17*c+.115*d+.07*e+.04*f+.015*g)
-  arr[i++]=255*(.31*c+.24*d+.19*e+.16*f+.06*g+.04*h)
-  arr[i++]=255*rand()
-  arr[i++]=255
- }
- return arr
-}
 function noiseMap(){
  // Menu and voyage own their GPU textures but share immutable pixel data.
- if(!wavePixels)wavePixels=wavePattern(textureSize)
+ if(!wavePixels)wavePixels=globalThis.SharkAssets?.pattern?.('wave')||wavePattern(textureSize)
  const tex=new T.DataTexture(wavePixels,textureSize,textureSize)
  tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.generateMipmaps=true
  tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearMipmapLinearFilter;tex.needsUpdate=true
@@ -40,7 +20,7 @@ function noiseMap(){
 }
 export function makeWater(scene,revised=false){
  const uniforms={finTrack:{value:new T.Vector3()},optics:{value:new T.Vector4()},air:{value:new T.Vector4()},zenith:{value:new T.Vector3()},seconds:{value:0},climate:{value:new T.Vector4()},haze:{value:new T.Vector3()},flash:{value:0},resolution:{value:new T.Vector2()},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
- if(revised)Object.assign(uniforms,{mirrorMix:{value:0},mirrorMap:{value:null},mirrorClip:{value:new T.Matrix4()}})
+ if(revised)Object.assign(uniforms,{vortex:{value:new T.Vector3()},mirrorMix:{value:0},mirrorMap:{value:null},mirrorClip:{value:new T.Matrix4()}})
  const sky=mesh(scene,new T.SphereGeometry(1220,32,20),new T.ShaderMaterial({
   uniforms,side:T.BackSide,depthWrite:false,
   vertexShader:`varying vec3 V;
@@ -88,8 +68,11 @@ export function makeWater(scene,revised=false){
    varying vec3 P;varying vec2 slope;
    uniform vec3 boat,fish,finTrack;uniform float t,hit;uniform sampler2D noiseTex;
    ${reflection}
-   ${revised?mirrorGLSL:''}
+   ${revised?mirrorGLSL+'uniform vec3 vortex;':''}
    void main(){
+    ${revised?`
+    if(vortex.z>0.0001&&distance(P.xz,vortex.xy)<vortex.z)discard;
+    `:''}
     vec3 E=cameraPosition-P;float dist=length(E);E/=dist;
 
     vec2 uv=vec2(P.x,P.z+10.*t);

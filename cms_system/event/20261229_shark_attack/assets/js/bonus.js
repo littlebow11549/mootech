@@ -1,9 +1,9 @@
 // A visual client of Voyage. It receives only the announced phase and displayed rate.
 // Distances are independent of the account and never determine a result.
-import {createWorld} from './free/world.js?v=sr22'
-import {clamp,smooth,sin,PI} from './free/sea.js?v=sr20'
+import {createWorld} from './free/world.js?v=sr23'
+import {clamp,smooth,sin,PI} from './free/sea.js?v=sr23'
 import {lapLength,sectorLength} from './free/course.mjs?v=sr16'
-import {makeEffects} from './bonus-effects.js?v=sr16'
+import {makeEffects} from './bonus-effects.js?v=sr23'
 
 const trackKey='shark.bonus.route.v2'
 const stationary=['ready','won','lost','between']
