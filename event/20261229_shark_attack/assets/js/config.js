@@ -1,4 +1,5 @@
 window.EVENT_CONFIG = {
+  "packedCoast": "assets/3d/models/shark_attack_3D005_sunshine-transfer.bin",
   "lookbook": {
     "sun": "assets/images/lookbook/shark_attack_IMG017_sun.jpg",
     "reef": "assets/images/lookbook/shark_attack_IMG018_reef.jpg",
@@ -63,6 +64,7 @@ window.EVENT_CONFIG = {
     "landfall": "assets/images/lookbook/shark_attack_IMG077_landfall.jpg",
     "fin-only": "assets/images/lookbook/shark_attack_IMG078_fin-only.jpg"
   },
+  "zoneIds": ["sun","reef","volcano","storm","stars","ice","whale","fjord","falls","shrine","sakura","lantern","junk","dragon","mills","aegean","dunes","mesa","rail","ruins","temple","pirate","skull","foundry","docks","city","wheel","balloon","prism","regatta"],
   "thumbs": {
     "sun": "assets/images/lookbook/thumbs/shark_attack_IMG079_sun-sm.jpg",
     "reef": "assets/images/lookbook/thumbs/shark_attack_IMG080_reef-sm.jpg",

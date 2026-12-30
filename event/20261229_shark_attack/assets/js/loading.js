@@ -5,7 +5,7 @@ window.SharkLoading=(()=>{
   const mode=el.dataset.mode,bar=document.getElementById('loadbar')
   const label=document.getElementById('loading')
   const scene=document.getElementById('loadingScene')
-  let percent=0,began,shown=false,painted
+  let percent=0,shown=false,serial=0,painted
   function update(value){
     if(!shown)return
     percent=Math.max(percent,Math.min(100,Math.round(value)))
@@ -17,26 +17,25 @@ window.SharkLoading=(()=>{
     if(shown)return
     const path=EVENT_CONFIG.images[mode+'Loading']
     if(scene.getAttribute('src')!==path)scene.src=path
-    shown=true;began=performance.now()
+    shown=true;percent=0;serial++
     el.hidden=false;update(5)
-    // The first visible frame can be later than the initial fetch, especially on a cold cache.
-    painted=scene.decode?scene.decode().then(()=>new Promise(done=>{
-      requestAnimationFrame(()=>requestAnimationFrame(()=>done(performance.now())))
-    })).catch(()=>began):Promise.resolve(began)
+    // Keep the local fallback when this file is embedded without startup.js.
+    // Normal entry has already fetched and decoded the entire image manifest.
+    painted=window.SharkAssets?.ready||(
+      scene.decode?scene.decode().then(()=>true,()=>true):Promise.resolve(true))
   }
   async function end(){
     if(!shown)return
-    let timer
-    // A missing illustration must never block a playable game.
-    const since=await Promise.race([painted,new Promise(done=>{timer=setTimeout(()=>done(began),1200)})])
-    clearTimeout(timer)
-    if(!shown)return
+    const run=serial
+    const ok=await painted
+    if(!shown||run!==serial)return
+    if(!ok)throw Error('Chase art unavailable')
     update(100)
-    const remaining=Math.max(205,1200-(performance.now()-since))
-    await new Promise(resolve=>setTimeout(resolve,remaining))
-    el.hidden=true;shown=false
+    // Draw after the real first frame. No minimum duration on a warm cache.
+    await new Promise(resolve=>requestAnimationFrame(resolve))
+    if(run===serial)cancel()
   }
-  function cancel(){el.hidden=true;shown=false}
+  function cancel(){serial++;el.hidden=true;shown=false}
   function failed(){
     cancel()
     const go=document.getElementById('go')

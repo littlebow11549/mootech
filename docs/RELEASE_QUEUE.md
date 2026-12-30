@@ -1,5 +1,7 @@
 # 發布佇列
 
+- PERF-22　巨鯊狂襲｜進入時一次準備遊玩圖片，語系字標、模式圖和地區章就緒才開放選擇。3D005 壓縮傳輸，正常 3D 不要求備援影片。接 ENV-20，保留既有設計與預覽分流。[CMS](../v4/site/shark-rush.html) · [驗收](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。
+
 - SL03.2　「滑入冰塊時除了音效。冰塊也要有發光跟微微放大的動態效果」｜a5ee5d0。冰面跟隨手指或滑鼠，單格金白亮邊與 1.085 倍圖面。沿用 [CMS 活動](../event/20261230_summit_limit/index.html?lang=zh) 及 [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant) 共用入口。[交付核對](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。
 
 - ENV-20　「每一個場景都畫一個預覽圖。然後照著圖做」「不要用原畫投影」｜接 SR-19。30 個主景和 30 個對岸組件。[巡覽](../event/20261229_shark_attack/lookbook.html?view=lap) · [取樣腳本](../event/20261229_shark_attack/qa/archipelago/coasts.mjs)。真機及視覺確認待收。
