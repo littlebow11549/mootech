@@ -1,3 +1,9 @@
+## SL01　巔峰極限｜全 2D 獨立活動試玩
+
+基準 44e3848，程式與素材 7aac870。中央交總監指派③攀登互動主責，①②④⑤協作，⑥另行複核，由 Codex 在同一對話分階段承辦。[試玩](event/20261230_summit_limit/index.html?lang=zh) 可由[預覽總覽](index.html?review=1)進入，未切換正式預設。五選一、逐層選路、一次探路、三難度、手動或自動收取。前端試玩金幣，不可用於交易。
+
+見[設計調用紀錄](event/20261230_summit_limit/docs/DESIGN_TASKS.md)、[驗收與未驗項](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。已測手機觸控模擬與桌機，未測真機。僅本機提交與私人預覽。待使用者檢視玩法和美術後再安排正式上架素材、產品介接及備份。
+
 ## UI-15.1　巨鯊狂襲｜CMS 總覽的「試玩」入口
 
 基準 dd79877，UI-15 追加。中央交②版面與③互動由 Codex 修正 CMS 總覽與舊連結，⑥品質用手機視窗從總覽實點重驗。查共用 event-workflow、mobile-viewport 及 evidence-method。依使用者提供的 Meow Fu Master 截圖，沿用 v4 的返回列，無新增美術。

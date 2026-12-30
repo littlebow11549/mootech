@@ -1,5 +1,7 @@
 # 發布佇列
 
+- SL01　巔峰極限｜[2D 試玩](../event/20261230_summit_limit/index.html?lang=zh) · 7aac870。僅預覽，待驗收。
+
 - UI-15.1　「我要這個捏 沒看到啊」｜依喵來神掌手機截圖補齊 CMS 總覽試玩和舊連結的 All events 頁首。基準 dd79877。見 [入口驗收](../scripts/verify-shark-hub.py)。
 
 - UI-15　「cms_system v4巨鯊狂襲 的上方要跟其他活動依樣有回到上一頁」｜v4 活動導覽，基準 d7831a8。沿用活動頁上方「全部活動」返回鍵，保留遊戲主選單。見 [交接](../HANDOFF.md) 與 [驗收腳本](../scripts/verify-event-covers.py)。
