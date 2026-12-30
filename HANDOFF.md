@@ -1,3 +1,7 @@
+## ART-18　巨鯊狂襲｜環島美術預覽
+
+[圖鑑](event/20261229_shark_attack/lookbook.html) · [工作單](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [來源與動作取樣](event/20261229_shark_attack/source/images/lookbook/plates.json)。接 UI-17.1。30 區、8 種補給、12 招、6 種事件和 6 組演出。可用網址片段直接選圖，包含 #sun、#move-tail、#boost、#menu-run、#landfall、#fin-only。離線程式取樣保留 V2 鯊 B 與快艇比例，角色圖不納入先前造型不符的版本。只新增預覽路徑，不將原畫當場景。五語切換、開啟原尺寸、循環翻頁與圖檔對應以 V8 模擬驗證。遊戲內重製、瀏覽器錄影、手機與使用者驗收另追。
+
 ## SL02 · 巔峰極限｜直式 2D 攀冰、嚮導配音、CMS 與遊戲中心
 
 使用者指定直接更新。接 SL01，入口及直式遊戲 5ad9124，完整攀冰、圓體與配音、移除分享鍵及退修 db28e6e。合併 UI-16、UI-17.1，保留巨鯊導覽及兩個試玩鍵。中央交總監指派③持鎬動畫與碎冰、④全身原畫和雙站主圖、②手機與 CMS、①字型、⑤五語與單一成年嚮導、⑥獨立實玩驗收，Codex 分段承辦。詳細見 [SL02 工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md) 和 [逐項驗收](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。
