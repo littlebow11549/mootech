@@ -1,6 +1,6 @@
 # 發布佇列
 
-- SL01　巔峰極限｜[2D 試玩](../event/20261230_summit_limit/index.html?lang=zh) · 7aac870。僅預覽，待驗收。
+- SL02／SL02.1／SL02.2　巔峰極限｜[Events](../v4/site/events.html) · [繁中試玩](../event/20261230_summit_limit/index.html?lang=zh) · 5ad9124、db28e6e。依使用者指示直接發布。雙站圖、直式攀冰、冰鎬與蹬腿、退修轉身、碎冰、圓體、成年嚮導與音效，移除分享鍵。接替 SL01 預覽 7aac870。見 [驗收表](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。
 
 - UI-17.1　「追逐模式讀取中的圖呢」｜基準 326c391。追逐先顯示 IMG014，獎金用 IMG015。兩種畫面以 HTML 圖片顯示，等待圖片解碼與繪製，保留失敗和超時處理。見 [30 組載入時序測試](../event/20261229_shark_attack/qa/archipelago/loading-check.mjs)。ENV-01 至 30 另行製作。
 

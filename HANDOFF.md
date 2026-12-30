@@ -1,3 +1,12 @@
+## SL02 · 巔峰極限｜直式 2D 攀冰、嚮導配音、CMS 與遊戲中心
+
+使用者指定直接更新。接 SL01，入口及直式遊戲 5ad9124，完整攀冰、圓體與配音、移除分享鍵及退修 db28e6e。合併 UI-16、UI-17.1，保留巨鯊導覽及兩個試玩鍵。中央交總監指派③持鎬動畫與碎冰、④全身原畫和雙站主圖、②手機與 CMS、①字型、⑤五語與單一成年嚮導、⑥獨立實玩驗收，Codex 分段承辦。詳細見 [SL02 工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md) 和 [逐項驗收](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。
+
+- [v4 Events](v4/site/events.html) 第一張及[總覽](index.html)可開啟[直式巔峰極限](v4/site/summit-limit.html)。遊戲中心使用 [AR-SL02](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant)，由 games 預設分支獨立發版，指向這裡的 [共用遊戲](event/20261230_summit_limit/index.html?lang=zh)。更動維持雙站共用一套玩法。只用試玩金幣。
+- 轉身試稿 R1 第六格頭身方向有誤，整張已排除。替代的 [SRC021](event/20261230_summit_limit/source/images/summit_limit_SRC021_climbing/README.md) 使用 6 格轉身、12 個原生攀登姿勢加 12 格對位補間。揮鎬、承重和向上位移依序配合。依玩家「傳錯了」撤回速度線，無遊戲內分享鍵。碎冰 25 個原生格加 11 格補間，裂痕、碎片、翻落和音效同步。
+- CMS 版面與預設可點入口為使用者指定範圍。v4 繁中、英文、韓文、泰文，v1.5、v2/v3 桌機及手機、封存 01–03 共九個站點都已在本機 Chromium 模擬驗過進入、選冰與領取。六個 Studio 頁清單、154 個選單、素材、建置和遊戲流程獨立驗證。重測用 [CMS 腳本](scripts/verify-summit-entry.py) 及 [遊戲測試](event/20261230_summit_limit/README.md)。預設英文，Ctrl+Alt+L 繁中預覽。遊戲另有日文，遊戲中心繁英日的語系和標題一一對應。
+- 發布走 origin/main 的 Pages，先核對 CMS 正式入口再發布遊戲中心。部署狀態以對應的 Actions 及線上操作結果為準。待實體手機、語音母語覆核及玩家最終美術認可。依 CLAUDE.md 第 6 條，這是新活動，玩家明說 OK 後再備份到 littlebow11549/mootech。禁止同步個人聲線資源或任何帳密。
+
 ## SL01　巔峰極限｜全 2D 獨立活動試玩
 
 基準 44e3848，程式與素材 7aac870。中央交總監指派③攀登互動主責，①②④⑤協作，⑥另行複核，由 Codex 在同一對話分階段承辦。[試玩](event/20261230_summit_limit/index.html?lang=zh) 可由[預覽總覽](index.html?review=1)進入，未切換正式預設。五選一、逐層選路、一次探路、三難度、手動或自動收取。前端試玩金幣，不可用於交易。
