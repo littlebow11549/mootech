@@ -1240,7 +1240,6 @@
         return '<a class="pill chip" href="' + c[0] + '"><img src="' + ic((Number(c[1].slice(0, 4)) - 1) + c[1].slice(4).replace('-192', '-96')) + '" alt="" width="28" height="28" class="size-7" />' +
           '<span data-i18n="' + c[2] + '">' + esc(t(c[2])) + '</span><small class="num text-xs font-semibold text-text-dim">' + esc(c[4]) + '</small></a>';
       }).join('') + '</div>';
-      if (window.CmsDock) window.CmsDock(cats.firstElementChild, { item: '.chip', view: cats, room: 34, peak: .28, part: 'img' });
     }
     var ev = $('[data-events]');
     if (ev) {
