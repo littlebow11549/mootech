@@ -18,10 +18,17 @@ export async function loadBay(loader){
         side:T.DoubleSide,uniforms:{tint,t,noiseTex,visibility},
         defines:{ROCK:+['Headlands','Vault'].includes(mesh.name),FALL:+(mesh.name==='Cascades'),CLOUD:+(mesh.name==='Cumulus'),FAR:+(mesh.name==='Horizon')},
         vertexShader:`
+          uniform float t;
           attribute vec3 color;
           varying vec3 C,P;varying float depth;
           void main(){
             P=position;C=color;
+            #if CLOUD
+              P.x+=5.4*sin(.085*t+.042*position.z)+.48*sin(t*.17+.12*position.x);
+              P.y+=.27*sin(.22*t+.13*position.x);
+            #elif FALL
+              P.z+=.062*sin(P.y*1.47+P.x*.87+t*7.);
+            #endif
             vec4 view=modelViewMatrix*vec4(P,1.);
             depth=-view.z;
             gl_Position=projectionMatrix*view;
@@ -35,10 +42,12 @@ export async function loadBay(loader){
             vec2 n=texture2D(noiseTex,p.xy+p.zy*.61).rg;
             vec2 f=texture2D(noiseTex,p.xy*5.2+p.zy*2.3).rg;
             #if FALL
-              float rushing=texture2D(noiseTex,vec2(P.x*.55,P.y*.064+t*.64)).g;
+              vec2 jet=vec2(P.x*.55,P.y*.064+t*.64);
+              float rushing=texture2D(noiseTex,jet).g*.54+texture2D(noiseTex,jet*vec2(2.21,1.5)+.06*n).r*.46;
+              rushing+=.14*sin(P.x*19.+rushing*6.)+.18*(1.-smoothstep(0.,1.3,P.y));
               col=mix(vec3(.29,.72,.92),vec3(1.),smoothstep(.1,.81,rushing+C.g*.32));
             #elif CLOUD
-              vec2 cloud=texture2D(noiseTex,P.xy*.026+P.zy*.008).rg;
+              vec2 cloud=texture2D(noiseTex,P.xy*.026+P.zy*.008+vec2(.007*t,0.)).rg;
               col=mix(vec3(.27,.58,.94),vec3(1.,.975,.88),smoothstep(.17,.94,C.g+.63*(cloud.y-.49)+.24*(n.r-.5)));
               col=mix(col,vec3(.52,.8,1.),1.-smoothstep(16.,34.,P.y));
             #elif FAR

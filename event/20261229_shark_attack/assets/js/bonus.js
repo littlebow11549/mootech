@@ -1,11 +1,11 @@
 // A visual client of Voyage. It receives only the announced phase and displayed rate.
 // Distances are independent of the account and never determine a result.
-import {createWorld} from './free/world.js?v=sr10'
-import {clamp,smooth,sin,PI} from './free/sea.js?v=sr09'
-import {lapLength,sectorLength} from './free/race.mjs'
-import {makeEffects} from './bonus-effects.js?v=sr10'
+import {createWorld} from './free/world.js?v=sr16'
+import {clamp,smooth,sin,PI} from './free/sea.js?v=sr16'
+import {lapLength,sectorLength} from './free/course.mjs?v=sr16'
+import {makeEffects} from './bonus-effects.js?v=sr16'
 
-const trackKey='shark.bonus.route.v1'
+const trackKey='shark.bonus.route.v2'
 const stationary=['ready','won','lost','between']
 function direct(phase,t,rate,clock,afterBlast){
   const speed=clamp((rate-100)/100),drive=phase==='run'
@@ -33,10 +33,10 @@ function direct(phase,t,rate,clock,afterBlast){
     dive:0,boost:breakaway,flip,air:jump+breakaway*.32,lift:breakaway*.31,
     close:drive?.6+speed:crisis?.1:0,
     zoom:crisis?strike*1.35:blast?-.85:0,rise:jump+.28*breakaway,
-    roll:surge*.04+(blast?.046*sin(39*t)*(1-clamp(t/.65)):0),
+    roll:surge*.04+(blast?.079*sin(35*t)*(1-clamp(t/.79)):0),
     speed:afloat?44+speed*21+breakaway*29:(blast||win||caught)?44*(1-smooth(0,1.2,t)):0,
     swell:afloat?1.1+breakaway:phase==='countdown'?.45:.16,
-    rescue:rescued?t/1.45:-1,burst:blast?t:-1
+    rescue:rescued?t/1.45:-1,burst:blast?t:caught?t:afterBlast&&phase==='lost'?1.2+t:-1
   }
 }
 export async function createBonus(canvas,progress){

@@ -26,6 +26,16 @@ export function coastalMaterial(uniforms){
         mat2 r=turn(.11*sin(t*1.72+modelMatrix[3].x*.05));
         P.xy=r*P.xy;P.y+=.24*sin(t*2.3);n.xy=r*n.xy;
       }
+      if(family==12.)P.z+=.18*sin(t*9.+P.y*1.4+P.x*2.8);
+      if(family==14.)P.x+=.29*sin(t*1.31+P.x*.62+P.y*.18);
+      if(family==16.){
+        P.z+=.14*motion.w*motion.y*sin(5.8*motion.y+motion.z-4.1*t);
+        P.y+=.05*motion.w*motion.y*cos(3.6*motion.y-3.8*t);
+      }
+      if(family==17.)P.y+=sin(t*1.17+motion.y*.87)*motion.w*.09;
+      if(family==18.)P.y+=.79*sin(t*.73+motion.y*.4);
+      if(family==19.)P.x+=31.*sin(.38*t+modelMatrix[3].z*.002);
+      if(family==20.)P.xy+=(turn(t*motion.w)-mat2(1.))*(motion.yz-vec2(0.,18.));
       N=mat3(modelMatrix)*n;W=(modelMatrix*vec4(P,1.)).xyz;
       gl_Position=projectionMatrix*viewMatrix*vec4(W,1.);
     }`,
@@ -33,6 +43,7 @@ export function coastalMaterial(uniforms){
     varying vec3 C,P,N,W;
     varying float family;
     uniform vec3 tint,haze;
+    uniform vec4 optics;
     uniform float t,flash;
     uniform sampler2D noiseTex;
     void main(){
@@ -44,6 +55,9 @@ export function coastalMaterial(uniforms){
       vec2 q=vec2(P.x+.45*P.z,P.y+.27*P.z);
       vec2 grain=texture2D(noiseTex,q*.125).rg;
       float dust=texture2D(noiseTex,q*.73).g;
+      float fine=texture2D(noiseTex,.37*vec2(P.x-P.z,P.y*1.6)+.13*grain).r;
+      float nearby=1.-smoothstep(92.,200.,d);
+      float wet=1.-smoothstep(.0,.84,P.y+grain.y*.47);
       vec3 base=(.53+.61*nl+.12*n.y)*C*(.64+.41*grain.x+.29*dust);
       vec3 c=(base+.16*rim*vec3(.85,.95,1.))*tint;
       float k=floor(family+.5);
@@ -70,8 +84,28 @@ export function coastalMaterial(uniforms){
         c=C*(.42+.6*abs(facet.x)+.31*sin(P.y*.48+t*1.2))+.47*rim*vec3(.38,.78,1.);
         c+=.26*smoothstep(.69,.87,grain.y);
       }
+      if(k==12.){
+        vec2 stream=vec2(.23*P.x,.043*P.y+.76*t);
+        float bands=texture2D(noiseTex,stream).g;
+        float streak=texture2D(noiseTex,stream*vec2(2.9,1.5)+.046*grain).r;
+        c=mix(vec3(.12,.65,.91),vec3(.99,1.,1.),smoothstep(.21,.68,.47*streak+.36*bands+.21*dust+.16*wet));
+        c*=.39+.61*tint;
+      }
+      if(k==13.){
+        float gloss=pow(max(0.,dot(reflect(-E,n),normalize(vec3(.23,.77,.32)))),19.);
+        c=mix(c,(.85*C+.27*haze*rim)*tint,.45)+.66*gloss;
+      }
+      if(k==14.)c*=.72+.49*fine+.14*grain.r;
+      if(k==15.){
+        vec2 wall=vec2(.62*(P.x-P.z),1.42*P.y);
+        wall.x+=.5*mod(floor(wall.y),2.);
+        vec2 tile=abs(fract(wall)-.5);
+        c*=1.-.22*nearby*smoothstep(.445,.498,max(tile.x,tile.y));
+      }
+      if(k==17.)c=C+vec3(.32,.29,.04)*(.37+.31*nl+.09*cos(24.*P.y));
+      c*=1.+nearby*.16*(fine-.47);
       if(k==0.||k==4.)c=mix(c,vec3(.8,.97,1.)*tint,.76*(1.-smoothstep(.05,.73,W.y+grain.y*.36)));
       c+=flash*vec3(.38,.6,.88)*(.4+nl);
-      gl_FragColor=vec4(mix(c,haze,.88*smoothstep(78.,366.,d)),1.);
+      gl_FragColor=vec4(mix(c,haze,smoothstep(78.-optics.w*35.,399.-optics.w*148.,d)),1.);
     }`})
 }

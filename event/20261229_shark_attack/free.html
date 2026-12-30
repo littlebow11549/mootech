@@ -10,52 +10,66 @@ if (location.hash !== '#chase' || performance.getEntriesByType('navigation')[0]?
 }
 </script>
 <title>追逐模式 · 巨鯊狂襲</title>
+<link rel="preload" as="image" fetchpriority="high" href="assets/images/shark_attack_IMG014_chase-loading.jpg">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/css/free.css?v=sr10">
+<link rel="stylesheet" href="assets/css/free.css?v=sr16">
+<link rel="stylesheet" href="assets/css/loading.css?v=sr16">
 </head>
 <body>
 <div id="viewport">
 <main id="race" data-state="loading">
-  <canvas id="water" aria-label="胖鯊在海上追逐快艇"></canvas>
+  <canvas id="water" data-label="canvas" aria-label="胖鯊在海上追逐快艇"></canvas>
   <header>
-    <a id="classic" href="play.html"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8M5 10v10h5v-6h4v6h5V10"/></svg>主選單</a>
-      <button id="sound" type="button" aria-label="配音與音效"></button>
-      <button id="orientation" type="button" aria-label="切換橫式" title="切換橫式" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9" width="20" height="12" rx="3"/><path d="M18.5 13.5v3M6 6a7 7 0 0 1 11-1m-4 0h4V1"/></svg>
-      </button>
-    <button id="help" aria-label="遊戲說明">?</button>
-    <button id="pause" aria-label="暫停"><svg viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="4"/></svg></button>
+    <a id="classic" data-text="menu" href="play.html"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8M5 10v10h5v-6h4v6h5V10"/></svg>主選單</a>
+    <span class="purse" data-label="earned"><i class="coin">◆</i><output id="earned">0</output></span>
+    <button id="sound" type="button" aria-label="配音與音效"></button>
+    <button id="help" data-label="guide" aria-label="遊戲說明">?</button>
+    <button id="pause" data-label="pause" aria-label="暫停"><svg viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="4"/></svg></button>
   </header>
   <section id="stats">
     <div id="zone"></div>
     <strong><span id="distance">0</span><small> m</small></strong>
     <div class="sub"><span id="score"></span><span id="combo"></span></div>
+    <div id="stamina"><span></span><div><i></i></div></div>
   </section>
+  <div id="statusRack" role="status" hidden></div>
   <div id="signal" role="status" hidden><div id="cue"></div><i></i></div>
   <div id="flash" hidden></div>
-  <section id="start">
-    <div class="overline">FREE CHASE</div>
-    <h1>追逐模式</h1>
-    <p id="tip">正在準備胖鯊和快艇…</p>
-    <button id="go" class="primary" disabled>載入中</button>
-    <div id="more" hidden><button id="tour">環島預覽</button><button id="showcase">動作預覽</button><button id="records">今日最佳</button></div>
-  </section>
-  <section id="controls">
-    <div id="charge"><span>BOOST</span><div><i></i></div><b>0%</b></div>
-    <div class="row">
-      <button id="left" aria-label="左閃"><svg viewBox="0 0 40 28"><path d="M19 4 8 14l11 10M33 4 22 14l11 10"/></svg>左閃</button>
-      <button id="boost" aria-label="加速"><svg viewBox="0 0 24 24"><path d="M14 1 3 14h8l-2 9 12-14h-8z"/></svg><span>加速</span></button>
-      <button id="right" aria-label="右閃">右閃<svg viewBox="0 0 40 28"><path d="m7 4 11 10L7 24M21 4l11 10-11 10"/></svg></button>
+  <section id="splash" data-mode="chase" hidden>
+    <div class="load-copy">
+      <h2 data-text="chase">追逐模式</h2>
+      <div id="loadbar" role="progressbar" data-label="loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+      <p id="loading" role="status" data-text="loadingRun">正在準備航程</p>
     </div>
   </section>
-  <section id="demo"><b></b><button id="nextArea" hidden>下一區　›</button><button id="back">結束預演</button></section>
+  <section id="start">
+    <div class="overline" data-text="freeChase">FREE CHASE</div>
+    <h1 data-text="chase">追逐模式</h1>
+    <p id="tip" data-text="preparing">正在準備胖鯊和快艇…</p>
+    <button id="go" class="primary" disabled data-text="loading">載入中</button>
+    <div id="more" hidden><button id="tour" data-text="tour">環島預覽</button><button id="showcase" data-text="showcase">動作預覽</button><button id="records" data-text="records">今日最佳</button></div>
+  </section>
+  <section id="controls">
+    <div id="charge"><span data-text="boostLabel">BOOST</span><div><i></i></div><b>0%</b></div>
+    <div class="row">
+      <button id="left" data-text="leftBtn" data-label="leftBtn" aria-label="左閃"><svg viewBox="0 0 40 28"><path d="M19 4 8 14l11 10M33 4 22 14l11 10"/></svg>左閃</button>
+      <button id="boost" data-label="boostBtn" aria-label="加速"><svg viewBox="0 0 24 24"><path d="M14 1 3 14h8l-2 9 12-14h-8z"/></svg><span data-text="boostBtn">加速</span></button>
+      <button id="right" data-label="rightBtn" aria-label="右閃" data-text="rightBtn">右閃<svg viewBox="0 0 40 28"><path d="m7 4 11 10L7 24M21 4l11 10-11 10"/></svg></button>
+    </div>
+  </section>
+  <section id="demo"><button id="prevArea" aria-label="上一區" data-label="previous" hidden>‹</button><button id="scenes" hidden></button><b></b><button id="nextArea" hidden data-text="nextArea">下一區　›</button><button id="nextMove" data-text="nextMove" hidden>下一招 ›</button><button id="back" data-text="endDemo">結束預演</button></section>
   <section id="overlay" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
-    <article><h2 id="heading"></h2><div id="content"></div><button id="confirm" class="primary"></button><button id="exit">返回主選單</button></article>
+    <article tabindex="-1"><h2 id="heading"></h2><div id="content"></div><button id="confirm" class="primary"></button><button id="exit" data-text="toMenu">返回主選單</button></article>
   </section>
 </main>
 </div>
-<script src="assets/js/config.js?v=sr10"></script>
-<script src="assets/js/sound.js?v=sr10"></script>
-<script src="assets/js/view.js"></script>
-<script type="module" src="assets/js/free/app.js?v=sr10"></script>
+<script src="assets/js/config.js?v=sr16"></script>
+<script src="assets/js/locale.js?v=sr16"></script>
+<script src="assets/js/text-chase.js?v=sr16"></script>
+<script>SharkText.paint()</script>
+<script src="assets/js/loading.js?v=sr16"></script>
+<script src="assets/js/coins.js?v=sr16"></script>
+<script src="assets/js/sound.js?v=sr16"></script>
+<script src="assets/js/view.js?v=sr16"></script>
+<script type="module" src="assets/js/free/app.js?v=sr16"></script>
 </body></html>

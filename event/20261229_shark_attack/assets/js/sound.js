@@ -6,7 +6,7 @@ window.SharkAudio=(()=>{
   const pending=new Map(),beds=new Map(),playing=new Set()
   try{muted=localStorage.getItem(key)==='1'}catch{}
   function paint(){
-    button.title=muted?'開啟配音與音效':'關閉配音與音效'
+    button.title=SharkText.t(muted?'unmute':'mute')
     button.setAttribute('aria-label',button.title)
     button.setAttribute('aria-pressed',String(!muted))
     button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z'+
@@ -148,6 +148,7 @@ window.SharkAudio=(()=>{
     else{unlock();if(active)bed(true);fx('reward',.29)}
   }
   addEventListener('pagehide',reset)
+  addEventListener('shark:locale',paint)
   paint()
   return {unlock,reset,pause,launch,area,chase,steer,prize}
 })()

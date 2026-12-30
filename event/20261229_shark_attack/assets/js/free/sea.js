@@ -1,4 +1,4 @@
-import {skyEffects,reflection} from './weather.js'
+import {skyEffects,reflection} from './weather.js?v=sr16'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 export const {sin,cos,PI,sqrt,pow,abs,max,min}=Math, tau=PI*2
 export const clamp=x=>min(1,max(0,x)), mix=(a,b,t)=>a+(b-a)*t
@@ -7,8 +7,8 @@ function mesh(parent,geometry,material){const node=new T.Mesh(geometry,material)
 // A periodic multi-octave texture for sea chop, sun glints, foam and clouds.
 export function dice(seed=7467){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)}
 function noiseMap(){
- const n=256,arr=new Uint8Array(n*n*4),rand=dice()
- const layers=[2,4,8,16,32,64,128].map(k=>{
+ const n=512,arr=new Uint8Array(n*n*4),rand=dice()
+ const layers=[2,4,8,16,32,64,128,256].map(k=>{
   const a=Float32Array.from({length:k*k},rand)
   function sample(x,y){return a[(x%k)+k*(y%k)]}
   return (x,y)=>{
@@ -18,8 +18,8 @@ function noiseMap(){
   }
  })
  for(let i=0;i<n*n;i++){
-  let [a,b,c,d,e,f,g]=layers.map(fn=>fn(i%n,i/n|0))
-  arr.set([255*(.35*a+.24*b+.17*c+.115*d+.07*e+.04*f+.015*g),255*(.31*c+.24*d+.19*e+.16*f+.10*g),255*rand(),255],4*i)
+  let [a,b,c,d,e,f,g,h]=layers.map(fn=>fn(i%n,i/n|0))
+  arr.set([255*(.35*a+.24*b+.17*c+.115*d+.07*e+.04*f+.015*g),255*(.31*c+.24*d+.19*e+.16*f+.06*g+.04*h),255*rand(),255],4*i)
  }
  const tex=new T.DataTexture(arr,n,n)
  tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.generateMipmaps=true
@@ -27,7 +27,7 @@ function noiseMap(){
  return tex
 }
 export function makeWater(scene){
- const uniforms={seconds:{value:0},climate:{value:new T.Vector4()},haze:{value:new T.Vector3()},flash:{value:0},resolution:{value:new T.Vector2()},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
+ const uniforms={optics:{value:new T.Vector4()},air:{value:new T.Vector4()},zenith:{value:new T.Vector3()},seconds:{value:0},climate:{value:new T.Vector4()},haze:{value:new T.Vector3()},flash:{value:0},resolution:{value:new T.Vector2()},tint:{value:new T.Vector3()},noiseTex:{value:noiseMap()},t:{value:0},boat:{value:new T.Vector3()},fish:{value:new T.Vector3()},hit:{value:0}}
  const sky=mesh(scene,new T.SphereGeometry(1220,32,20),new T.ShaderMaterial({
   uniforms,side:T.BackSide,depthWrite:false,
   vertexShader:`varying vec3 V;
@@ -40,13 +40,13 @@ export function makeWater(scene){
       vec3 col=mix(vec3(.86,.985,1.),vec3(.075,.63,1.),smoothstep(-.10,.10,v.y));
       col=mix(col,vec3(.018,.31,.78),smoothstep(.05,.34,v.y));
       vec3 sun=normalize(vec3(.39,.21,-1.));
-      vec2 u=v.xy/vec2(1.,.65);
+      vec2 u=v.xy/vec2(1.,.65)+vec2(seconds*.009,0.);
       float a=texture2D(noiseTex,u*.77).r+.36*texture2D(noiseTex,u*2.1).r+.11*texture2D(noiseTex,u*5.5).g;
       float cloud=smoothstep(.69,.79,a+.01)*(1.-smoothstep(.065,.218,v.y));
       col=mix(col,mix(vec3(.59,.83,1.),vec3(1.,.99,.93),smoothstep(.68,.825,a)),cloud);
       col+=vec3(1.,.91,.61)*pow(max(dot(v,sun),0.),260.)*.7;
       col+=vec3(1.,.94,.65)*pow(max(dot(v,sun),0.),10.)*.38;
-      col+=vec3(.25,.31,.36)*smoothstep(.5,.76,texture2D(noiseTex,v.xy*vec2(.8,5.)).r)*.38;
+      col+=vec3(.25,.31,.36)*smoothstep(.5,.76,texture2D(noiseTex,v.xy*vec2(.8,5.)+vec2(seconds*.007,0.)).r)*.38;
       float heading=atan(v.x-.77,v.y-.54);
       float shafts=texture2D(noiseTex,vec2(heading*.62,.12)).g;
       col+=vec3(.99,.81,.44)*smoothstep(.3,.82,shafts)*smoothstep(.33,.9,v.x+v.y*.63)*.38;

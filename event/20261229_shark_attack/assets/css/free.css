@@ -23,7 +23,7 @@ button,a{touch-action:manipulation;text-align:center;text-decoration:none;transi
 button:active:not(:disabled),a:active{transform:scale(.94)}
 button:focus-visible,a:focus-visible{outline:3px solid #ffda51;outline-offset:2px}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#viewport{position:fixed;left:50%;top:50%;container:portrait / size;transform:translate(-50%,-50%) rotate(var(--turn,0deg)) scale(var(--scale,1))}
+#viewport{position:fixed;left:50%;top:50%;container:portrait / size;transform:translate(-50%,-50%) scale(var(--scale,1))}
 #viewport[data-wide=true]{container-name:wide}
 #race{position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;user-select:none;touch-action:none;color:white;font-size:clamp(14px,3.9cqw,19px);box-shadow:0 0 72px #03256366;background:linear-gradient(#028dff,#6be1fa 38%,#0252cc)}
 #water,#race:before,#race:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
@@ -33,7 +33,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 header{position:absolute;inset:max(env(safe-area-inset-top),1.4cqh) 3% auto;display:flex;align-items:center;gap:.48em;z-index:1}
 header button,header a,#demo button,#more button{border:1px solid #cef8ffc4;display:flex;align-items:center;justify-content:center;color:white;min-height:42px;padding:0 1em;border-radius:40px;font-size:.9em;background:linear-gradient(155deg,#096ce4ed,#042370e8);box-shadow:inset 0 1px 4px #8ddcff90,0 3px 8px #00235f31}
 header button{width:42px;padding:0;font-size:1.3em}
-#orientation[aria-pressed=true] svg{transform:rotate(-90deg)}
+
 #stats{position:absolute;top:10.6%;left:50%;transform:translateX(-50%);min-width:11em;text-align:center;text-shadow:0 2px 7px #004288b3}
 #stats strong{font:normal clamp(42px,7cqh,75px)/1 H;color:#072978;text-shadow:0 2px white,0 0 15px #fff}
 #stats small{font-size:.53em;color:#0056bd}
@@ -107,3 +107,64 @@ article{width:min(91%,390px);border-radius:28px;background:var(--wash);color:var
 header{justify-content:flex-end}
 #classic{margin-right:auto;gap:.45em;padding-inline:.8em}
 #classic svg{width:1.36em;height:1.36em}
+
+/* A coin is banked on receipt, independent of the distance score. */
+#race:not([data-state=play]) .purse{display:none}
+#race .purse{margin-right:auto;font-size:.97em}
+#stats{max-width:94%;min-width:0;width:max-content;top:max(62px,9cqh);pointer-events:none}
+#stats #zone{width:fit-content;max-width:100%;margin:auto;padding:.18em .72em;background:#002661b8;border:1px solid #bfeeff63;border-radius:18px;letter-spacing:.03em}
+#stamina{display:flex;align-items:center;justify-content:center;gap:.55em;max-width:15em;width:max-content;
+  margin:.4em auto 0;padding:.27em .8em;background:#011843bd;border-radius:30px;box-shadow:inset 0 1px #c3efff55;font-size:.77em}
+#stamina div{width:6em;height:.49em;background:#001434;border-radius:1em}
+#stamina i{display:block;height:100%;border-radius:inherit;width:var(--stamina);background:linear-gradient(0deg,#25a0ff,#b0f5ff)}
+#race.fierce #stamina i{background:linear-gradient(0deg,#ff632f,#ffda71)}
+#race.resting #stamina i{background:linear-gradient(0deg,#15d1ad,#a6ffdd)}
+#statusRack{position:absolute;top:max(62px,9.7cqh);left:2%;width:25%;display:grid;justify-items:start;gap:.28em;
+  font-size:clamp(11px,2.9cqw,14px);pointer-events:none}
+#statusRack span{border-radius:1em;line-height:1.25;padding:.36em .63em;color:#a9fff6;background:#001858df;border:1px solid #52ffe189}
+#statusRack [data-kind=reverse]{color:white;background:#a01861f0;border-color:#ffbde8}
+#signal,#flash{max-width:95%;white-space:normal;line-height:1.26;pointer-events:none}
+#signal[data-kind=pickup]{background:linear-gradient(150deg,#075199,#003780);border-color:#7affee}
+#signal[data-kind=pickup] i{background:#48ffde}
+#signal[data-kind=hazard],.reversed #signal[data-kind=attack]{background:#7b1254f7;border-color:#ffacdd}
+.row button.pickup{background:linear-gradient(#10d2ce,#0363aa)}
+.row button.bonus{box-shadow:inset 0 0 0 3px #ffec71,0 0 12px #ffc13c}
+#race.reversed .row button:not(#boost) svg{transform:rotate(180deg)}
+#demo{padding-inline:3%;gap:.5em;flex-wrap:wrap;justify-content:center}
+#demo button{padding:.6em .85em;font-size:.92em}
+#demo b{font-size:.88em;text-align:center}
+#demo #scenes{max-width:75%}
+#demo #prevArea{font-size:1.4em;padding:0;min-width:42px}
+.ports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em}
+.ports button{display:flex;align-items:center;gap:.55em;padding:.62em .6em;text-align:left;min-height:44px;
+  font-size:.9em;line-height:1.28;background:#fff;border:1px solid #b4d6f5;border-radius:1em;overflow-wrap:anywhere}
+.ports button[aria-pressed=true]{background:#d1edff;box-shadow:inset 0 0 0 2px #087aff}
+#content .unlocked{color:#064eb7;text-align:center;background:#c8edff;padding:.32em;border-radius:1em}
+#more{flex-wrap:wrap;align-items:center}
+#more button{font-size:clamp(11px,3cqw,14px);white-space:normal;line-height:1.2;max-width:35%;padding:0}
+#more button:before{flex:none}
+#tip{text-align:center;line-height:1.35}
+#content,#overlay{touch-action:pan-y}
+#race:lang(th) :is(h1,h2,.row button,.primary){letter-spacing:0;line-height:1.35}
+@container portrait (max-width:375px){
+  #stats strong{font-size:min(6cqh,41px)}
+  #stats .sub{font-size:.77em}
+  #stats #zone{font-size:.76em;max-width:15em}
+  #statusRack{top:calc(max(63px,9cqh) + 2em);width:23%}
+  #statusRack span{padding:.24em .45em;font-size:.95em}
+  #demo{bottom:3%}
+  .row button{gap:.14em;letter-spacing:0}
+  .row button svg{width:1.45em}
+  #demo #scenes{max-width:65%}
+}
+@container wide (min-width:0px){
+  #stats{left:3%;transform:none;top:21%;max-width:29%;font-size:.91em}
+  #stats strong{font-size:clamp(32px,9cqh,57px)}
+  #statusRack{top:19%;left:auto;right:3%;justify-items:end;display:flex;justify-content:end;flex-wrap:wrap;max-width:32%;width:auto;font-size:clamp(11px,3.1cqh,14px)}
+  #signal,#flash{bottom:10%;max-width:51%}
+  #more button{font-size:12px}
+  #demo button{min-height:38px}
+  #demo{padding-inline:1%}
+  #race:lang(th) #go{font-size:1.13em}
+}
+@media(prefers-reduced-motion:no-preference){#stamina i{transition:width .2s ease-out}}
