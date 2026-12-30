@@ -14,9 +14,27 @@ def shot(name):
     page.screenshot(path=output/(name+'.png'))
 def state():
     return page.evaluate("JSON.parse(localStorage.getItem('summit-limit:v1'))")
+def check_toolbar():
+    page.wait_for_selector('#stage:not([inert])')
+    controls=page.locator('.ev-topbar button')
+    assert controls.evaluate_all('items=>items.map(b=>b.id)')==['history','help','btnSound']
+    assert controls.evaluate_all("""items=>{
+      const frames=items.map(b=>getComputedStyle(b,'::before'))
+      return frames[0].backgroundImage!=='none' && items.every((b,i)=>{
+        const icon=b.querySelector('svg')
+        return b.offsetWidth===36 && b.offsetHeight===36 && b.offsetTop===items[0].offsetTop &&
+          (!i || b.offsetLeft-items[i-1].offsetLeft===44) &&
+          icon && icon.getBoundingClientRect().width>0 && b.getAttribute('aria-label') &&
+          frames[i].backgroundImage===frames[0].backgroundImage && frames[i].filter===frames[0].filter
+      })
+    }""")
+    muted=page.locator('#btnSound').get_attribute('aria-pressed')=='false'
+    assert page.locator('#btnSound .sound-on').is_visible()!=muted
+    assert page.locator('#btnSound .sound-off').is_visible()==muted
+
 def check_stage():
     assert page.locator('.ice').count()==35
-    assert page.locator('.ev-topbar button').evaluate_all('items=>items.map(b=>b.id)')==['history','help','btnSound']
+    check_toolbar()
     assert page.evaluate("""[...document.querySelectorAll('.ice, .tag, #action, #secondary, .status, #wallet, #btnSound')].every(e=>{
       const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&r.top>=0
     })""")
@@ -89,6 +107,7 @@ with sync_playwright() as p:
     tap('#close')
     tap('#btnSound')
     assert page.locator('#btnSound').get_attribute('aria-pressed')=='false'
+    check_toolbar()
     tap('#help')
     shot('rules')
     tap('#close')

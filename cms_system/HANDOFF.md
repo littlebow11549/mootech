@@ -1,3 +1,9 @@
+## SL08 · 巔峰極限工具列
+
+[活動](event/20261230_summit_limit/index.html?lang=zh) · [工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md#sl08--頂部按鈕一致性) · [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant)。依玩家截圖，紀錄、說明、音量採共用亮藍方框與同套白色圖示，靜音只換聲波與叉號。三鍵同尺寸、間距、滑入、按壓及焦點。調整僅限本活動，保留 SL07 的 11549 入口和 SL06 備份。
+
+Chromium 模擬 320、390 與 1440，WebKit 模擬手機，確認開關與重整、歷史及規則視窗。五語音效及 CMS 各入口驗證通過。發布依 main → 11549 同步，待實體手機及玩家確認。
+
 ## ENV-34-QA　巨鯊狂襲｜第 12 至 14 區的水岸、帆船與石窟
 
 [遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [即時取景](event/20261229_shark_attack/lookbook.html?view=3d&lang=zh#sun)。延續 ENV-33（CMS 2df6ed4、遊戲中心 7d89f81），新增燈籠水巷、竹帆漁港與雙龍石窟。主景建模至 14／30，雙模式沿用定版角色。遊玩與圖鑑共用資源。後續處理第 15～17 區及接段，實機幀率與使用者驗收待確認。
