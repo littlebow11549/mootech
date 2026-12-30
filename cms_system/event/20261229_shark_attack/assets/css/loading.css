@@ -1,4 +1,5 @@
 /* Keep the chase, shark and treasure visible above an underwater footer. */
+body:has(#lobby:not([hidden]),#splash:not([hidden])){background:radial-gradient(ellipse at center,#0c3067 0%,#06142c 53%,#050d1d 100%)}
 #viewport:not([style]){--scale:1;width:min(100vw,58vh,520px);height:min(100vh,235vw,1222px)}
 #splash{
   position:absolute;inset:0;z-index:6;isolation:isolate;display:flex;align-items:flex-end;
@@ -22,15 +23,6 @@
 #race #splash{z-index:0}
 #race[data-state=loading]:has(#splash:not([hidden])) #start{visibility:hidden}
 #race[data-state=loading] #splash:not([hidden])~#start{display:none}
-@container wide (min-width:1px){
-  #splash{background:radial-gradient(ellipse at 56% 52%,#1265c4 0%,var(--floor) 84%);align-items:center}
-  #splash:before{display:none}
-  #splash #loadingScene{left:39%;width:61%;object-position:center 36%;
-    -webkit-mask-image:linear-gradient(90deg,transparent,black 23%);mask-image:linear-gradient(90deg,transparent,black 23%)}
-  .load-copy{width:37%;padding:0;margin:0 0 0 6%}
-  .load-copy h2{font-size:clamp(24px,7cqh,38px)}
-  :is(#loadbar,#artbar){margin:4cqh 0 2.5cqh}
-}
 .purse{display:inline-flex;align-items:center;justify-content:center;gap:.46em;min-height:40px;
   padding:.5em .95em;border-radius:30px;background:linear-gradient(125deg,#094bc7da,#03195be8);
   border:1px solid #b5eaffb8;color:white;box-shadow:var(--rim);font-variant-numeric:tabular-nums}
@@ -51,9 +43,3 @@
 #lobby[inert]{pointer-events:none}
 #lobby[inert] #viewTools,#lobby[inert] #choices>:not(.brand){visibility:hidden}
 #lobby[inert] img:not([src]){visibility:hidden}
-@container wide (min-width:0px){
-  #opening{inset:70% 20% auto}
-  #opening #artstatus{font-size:clamp(14px,3.4cqh,19px)}
-  #opening #artbar{margin-bottom:1.5cqh}
-  #opening #artretry{margin-top:1cqh}
-}

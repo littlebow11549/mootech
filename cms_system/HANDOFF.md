@@ -1,3 +1,7 @@
+## MENU-32-QA　巨鯊狂襲｜舊版直式主選單與手機遊玩轉向
+
+[遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [即時取景](event/20261229_shark_attack/lookbook.html?view=3d&lang=zh#sun)。主選單固定直式，選定遊戲並載入完畢後，僅手機能隨方向轉橫式。返回立即恢復直式。4cbb804 原封面、原主視覺與玩法不變，6b02908 草圖已撤回。兩模式返回、延後載入、五語與建置已測。3D 精修 09 至 30 和撞擊另批處理。
+
 ## ENV-30　巨鯊狂襲｜固定主視覺、清晰地名、極光鯨灣與松林峽灣
 
 [遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [即時取景](event/20261229_shark_attack/lookbook.html?view=3d&lang=zh#sun)。選單固定一張 IMG012、語系字標保留。修正地區深藍字與尺寸，移動情緒顯示。追逐、獎金和圖鑑精修至第 08 區。地名 600 組、主場景 8 區、五語開場與建置已測。09 至 30、過渡岸線、快艇爆炸、實機及玩家確認待續。

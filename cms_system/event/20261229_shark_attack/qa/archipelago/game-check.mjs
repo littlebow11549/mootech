@@ -61,12 +61,22 @@ for(const [ua,n,mobile,wide] of profiles){
     document:{querySelector:()=>viewport},navigator:{userAgent:ua,maxTouchPoints:n,userAgentData:{mobile}},
     addEventListener:(k,fn)=>listeners[k]=fn,matchMedia:()=>({matches:n>0})}
   loadScript('view.js',ctx)
-  ctx.bindGameView(()=>{})
+  let playing=false
+  const fit=ctx.bindGameView(()=>{},()=>playing)
   assert.equal(viewport.dataset.wide,'false')
   ctx.innerHeight=235;listeners.resize()
   assert.equal(viewport.dataset.wide,'false','soft keyboard')
   ctx.innerWidth=844;ctx.innerHeight=336;ctx.screen.orientation.type='landscape-secondary';listeners.resize()
-  assert.equal(viewport.dataset.wide,String(wide),ua)
+  assert.equal(viewport.dataset.wide,'false',ua+' stays portrait on the picker')
+  playing=true
+  fit()
+  assert.equal(viewport.dataset.wide,String(wide),ua+' enters a game while sideways')
+  playing=false
+  fit()
+  assert.equal(viewport.dataset.wide,'false',ua+' comes back to the picker without resize')
+  playing=true
+  fit()
+  assert.equal(viewport.dataset.wide,String(wide),ua+' enters again')
   ctx.innerWidth=390;ctx.innerHeight=844;ctx.screen.orientation.type='portrait-primary';listeners.pageshow()
   assert.equal(viewport.dataset.wide,'false')
 }

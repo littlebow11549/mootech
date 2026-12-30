@@ -243,10 +243,10 @@
     if(!theatre)return
     try{theatre.frame(s.phase,s.rate,landscape,dt,force)}catch{useFallback()}
   }
-  bindGameView(wide=>{
+  const fitView=bindGameView(wide=>{
     landscape=wide
-    if(!booting){game.dataset.screen=screen();paint()}
-  })
+    if(!booting&&!game.hidden){game.dataset.screen=screen();paint()}
+  },()=>!game.hidden&&!booting)
   addEventListener('resize',()=>paint())
   const review=new URLSearchParams(location.search).get('review')==='1'
   const sound=$('#sound')
@@ -284,11 +284,14 @@
       $('#toolbar').insertBefore(sound,$('[data-do=help]'))
     }
     lobby.hidden=inGame;game.hidden=!inGame
+    const wasWide=landscape
+    fitView()
     lastTime=performance.now()
     if(inGame&&booting&&!loading)loadStage()
     if(inGame&&!booting){
       if(!during())audio.pause(false)
-      render();paint()
+      render()
+      if(wasWide===landscape)paint()
       if(!panel.open&&during())show('pause')
     }
   }
@@ -355,8 +358,11 @@
     }catch{useFallback()}
     await SharkLoading.end()
     booting=false
+    fitView()
     if(!game.hidden){
-      audio.pause(false);render();paint()
+      audio.pause(false);render()
+      // fitView painted already if the viewport just switched to wide.
+      if(!landscape)paint()
       if(!panel.open&&during())show('pause')
     }
     lastTime=performance.now();requestAnimationFrame(frame)

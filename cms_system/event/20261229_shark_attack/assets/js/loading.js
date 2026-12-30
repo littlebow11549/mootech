@@ -5,7 +5,7 @@ window.SharkLoading=(()=>{
   const mode=el.dataset.mode,bar=document.getElementById('loadbar')
   const label=document.getElementById('loading')
   const scene=document.getElementById('loadingScene')
-  let percent=0,shown=false,serial=0,painted
+  let percent=0,shown=false,serial=0,painted,fitChase,playable=false
   function update(value){
     if(!shown)return
     percent=Math.max(percent,Math.min(100,Math.round(value)))
@@ -33,11 +33,17 @@ window.SharkLoading=(()=>{
     update(100)
     // Draw after the real first frame. No minimum duration on a warm cache.
     await new Promise(resolve=>requestAnimationFrame(resolve))
-    if(run===serial)cancel()
+    if(run===serial){
+      cancel()
+      playable=true
+      fitChase?.()
+    }
   }
   function cancel(){serial++;el.hidden=true;shown=false}
   function failed(){
     cancel()
+    playable=false
+    fitChase?.()
     const go=document.getElementById('go')
     document.getElementById('classic').href=SharkText.gameLink('play.html')
     document.getElementById('tip').dataset.text='failed'
@@ -53,7 +59,7 @@ window.SharkLoading=(()=>{
   addEventListener('shark:locale',()=>update(percent))
   if(mode==='chase'){
     // Size the frame before the ES module graph and GLB downloads finish.
-    bindGameView(()=>window.dispatchEvent(new Event('shark:rotate')))
+    fitChase=bindGameView(()=>window.dispatchEvent(new Event('shark:rotate')),()=>playable)
     begin()
   }
   return {begin,update,end,cancel,failed}

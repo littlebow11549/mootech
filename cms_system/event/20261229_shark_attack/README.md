@@ -7,7 +7,7 @@
 - 玩家先選追逐。躲過一次攻擊就拿到 10 枚金幣，回主選單即可開獎金模式。寶箱另加 20 枚。預演、護盾和無敵衝刺本身不給閃躲金幣。分數用於今日最佳，和餘額分開。
 - 獎金模式每次至少投入 10 枚，餘額不足就回追逐賺幣。離開後可從同一分頁接回未結算的航程。只存遊戲金幣，沒有現金交易。正式站與遊戲中心採兩個網域，各自儲存進度，瀏覽器清除網站資料也會清除遊戲存檔。
 - 進追逐後按「環島預覽」可巡航、挑選海域或直接跨區。每區 750 m，一圈 22.5 km。按「動作預覽」看 3 段骨架動作、翻船與逐招展示。玩家可用滑動、按鍵或左右方向鍵轉向，滿格按加速或空白鍵衝刺。
-- 主選單隨機抽取九組 3D 港景。兩模式各有讀取圖與按階段更新的載入進度。手機跟隨系統方向，桌機和平板直向。圖示和舊的手動轉向設定已撤下。
+- 主選單固定直式笑臉鯊 B。兩模式讀取時保留直式插圖和進度條。進入追逐或獎金畫面後手機才跟隨系統方向，返回主選單立即恢復直式。桌機和平板全程直式。圖示和舊的手動轉向設定已撤下。
 - 遊戲內文和字標支援 zh、en、ko、th、ja。v4 使用既有四語，遊戲中心支援 zh-Hant、en、ja。繁中保留台灣男船長，其他語系僅播放環境和效果音。配樂由使用者提供。
 - [交付與驗收](docs/DELIVERY_CHECKLIST.md) · [素材](docs/ASSETS.md) · [設計工單](docs/DESIGN_TASKS.md)
 
@@ -17,6 +17,7 @@
 
 ```sh
 node event/20261229_shark_attack/qa/archipelago/game-check.mjs
+node event/20261229_shark_attack/qa/archipelago/orientation.mjs http://127.0.0.1:3215/event/20261229_shark_attack/
 node event/20261229_shark_attack/qa/bay-r2/route-check.mjs
 node event/20261229_shark_attack/qa/circuit-r3/circuit-check.mjs
 python3 scripts/verify-shark-hub.py

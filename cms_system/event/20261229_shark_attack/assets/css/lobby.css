@@ -1,27 +1,16 @@
-/* One static menu illustration. The title stays independent for localisation. */
+/* The picker is always a single portrait, including in wide host frames.
+   Match the dark CMS surround without stretching or repeating the artwork. */
 #lobby{
  --safe:max(2cqh,env(safe-area-inset-bottom) / var(--scale));
  --squeeze:min(.55cqh,(var(--safe) - 2cqh) / 4);--gap:calc(1.4cqh - var(--squeeze));
- --span:max(100%,100vw / var(--scale));--depth:max(100%,100dvh / var(--scale));
  height:100%;position:relative;display:grid;grid-template-rows:45.2cqh minmax(0,1fr) var(--safe);
- isolation:isolate;overflow:visible;color:white
+ isolation:isolate;overflow:hidden;color:white
 }
 #lobby .wave-cover{
- position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
- width:var(--span);height:var(--depth);z-index:-2;pointer-events:none;overflow:hidden;
+ position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden;
  background:
   radial-gradient(ellipse 88cqh 67cqh at 50% 27%,#3feeff 0%,#0086f8 38%,transparent 78%),
   linear-gradient(#116bcf,#0998ed 30%,#0063dc 49%,#0445b9 63%,#001466)
-}
-/* Continue the edges of the same still, softened to keep focus on the face.
-   No extra image request, movie, panorama, animation or WebGL layer. */
-@media(min-aspect-ratio:3/5){
- #lobby .wave-cover:before{
-  content:"";position:absolute;inset:calc(50% - 56cqh) -7cqh auto;height:61cqh;
-  background:url(../images/shark_attack_IMG012_greeting.webp?v=sr14) center/100% 100% no-repeat;
-  filter:blur(3.55cqh) saturate(1.31);opacity:.83;
-  mask-image:linear-gradient(black 32%,transparent 79%)
- }
 }
 #lobby .wave-cover:after{
  content:"";position:absolute;inset:45% 0 0;
@@ -32,12 +21,7 @@
 #lobby .greeting{
  display:block;position:absolute;left:50%;top:calc(50% - 52.4cqh);transform:translateX(-50%);
  height:56.2cqh;width:auto;max-width:none;
- mask-image:radial-gradient(ellipse 49% 80% at 50% 38%,black 59%,transparent 99%),
-  linear-gradient(transparent,black 4.2%,black 81%,transparent 99%);
- mask-composite:intersect
-}
-@media(max-aspect-ratio:3/5){
- #lobby .greeting{mask-image:linear-gradient(black 81%,transparent 99%)}
+ mask-image:linear-gradient(black 81%,transparent 99%)
 }
 
 #viewTools{position:absolute;display:flex;gap:8px;justify-content:space-between;z-index:1;
@@ -70,23 +54,10 @@
 #pickMode:before,#pickMode:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,#93eaff)}
 #pickMode:after{transform:rotate(180deg)}
 
-@container wide (min-width:0px){
- #choices{width:min(75%,112cqh);gap:1.5cqh}
- #choices .brand{height:21cqh;width:100%}
- #choices nav{width:100%;grid-template-columns:1fr 1fr;gap:2.5cqh}
- .route{height:clamp(60px,13.2cqh,108px);font-size:clamp(16px,3.5cqh,31px);gap:4%}
- #pickMode{width:75%}
- #lobby footer,#lobby footer button{font-size:clamp(13px,2.6cqh,19px)}
-}
 
 @container portrait (max-height:720px){
  #lobby{--gap:calc(1.15cqh - var(--squeeze))}
  #choices .brand{height:18.6cqh}
-}
-@container wide (max-height:490px){
- #choices{gap:.9cqh}
- #choices .brand{height:18cqh}
- .route{height:max(50px,13.2cqh)}
 }
 
 #prizeLink[aria-disabled=true]{cursor:default;transform:none;filter:none;background:var(--glint),linear-gradient(115deg,#ebf6ff,#bbd5ef 75%,#a4c9e8);color:#28496c}
@@ -101,9 +72,3 @@
 #choices :is(.route,.route small):not(:lang(zh)){letter-spacing:0;line-height:1.23}
 #choices :is(.route,.route small):lang(th){line-height:1.35}
 #viewTools .purse{font-size:clamp(14px,2.3cqh,19px)}
-@container wide (min-width:0px){
- #choices nav{width:max(100%,min(91cqw,140cqh));grid-template-columns:repeat(2,minmax(0,1fr))}
- .route{padding-right:6%}
- .route span:not(.emblem){min-width:0}
- .route small{font-size:clamp(11px,2.45cqh,16px)}
-}

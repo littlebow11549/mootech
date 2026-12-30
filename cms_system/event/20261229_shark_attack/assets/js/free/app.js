@@ -239,7 +239,12 @@ function loop(now){
   }
   requestAnimationFrame(loop)
 }
-addEventListener('shark:rotate',()=>{pointer=null;world?.size()})
+addEventListener('shark:rotate',()=>{
+  pointer=null
+  world?.size()
+  // A resize clears the buffer. Present the first wide frame before paint.
+  if(state()==='loading'&&!broken)world?.draw(g,0)
+})
 function instructions(){
   if(broken){txt('#tip',t('failed'));txt('#go',t('restart'))}
   else if(world){txt('#go',t('go'));txt('#tip',t('tip'))}

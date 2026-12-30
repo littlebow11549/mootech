@@ -17,6 +17,8 @@ try{
     await p.goto(base+'play.html?standalone=1&lang=zh')
     await p.waitForSelector('#lobby:not([inert])')
     assert.equal(await p.locator('#lobby .wave-cover img').count(),1)
+    assert.equal(await p.getAttribute('#viewport','data-wide'),'false')
+    assert.equal(await p.locator('#lobby .wave-cover').evaluate(el=>getComputedStyle(el,'::before').backgroundImage),'none')
     assert.equal(await p.locator('#lobby video,#lobby canvas,#lobby .landfall').count(),0)
     assert.equal(await p.locator('#lobby').evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.effect.getTiming().iterations===Infinity).length),0)
     assert.ok(!requests.some(x=>/live\.js|parade\.js|\.mp4|IMG013_|worker\.js|world\.js/.test(x)))
@@ -30,7 +32,7 @@ try{
           const r=e.getBoundingClientRect()
           return r.left>=0&&r.top>=0&&r.bottom<=innerHeight+1&&r.right<=innerWidth+1&&r.height>0&&e.scrollWidth<=e.clientWidth+1
         })
-        return visible&&SharkText.lang===lng&&mark.src.endsWith(EVENT_CONFIG.logos[lng])&&second.getAttribute('aria-disabled')==='true'
+        return visible&&first.getBoundingClientRect().bottom<second.getBoundingClientRect().top&&SharkText.lang===lng&&mark.src.endsWith(EVENT_CONFIG.logos[lng])&&second.getAttribute('aria-disabled')==='true'
       },lang)
       assert.ok(ok,lang+' picker '+width)
     }
