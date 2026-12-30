@@ -2,6 +2,8 @@
 
 - SL01　巔峰極限｜[2D 試玩](../event/20261230_summit_limit/index.html?lang=zh) · 7aac870。僅預覽，待驗收。
 
+- UI-17.1　「追逐模式讀取中的圖呢」｜基準 326c391。追逐先顯示 IMG014，獎金用 IMG015。兩種畫面以 HTML 圖片顯示，等待圖片解碼與繪製，保留失敗和超時處理。見 [30 組載入時序測試](../event/20261229_shark_attack/qa/archipelago/loading-check.mjs)。ENV-01 至 30 另行製作。
+
 - UI-16.1 至 16.6　「場景要增加到30個」「配音的豐富性要增加」「遊戲裡面的文字也要跟著語系切換啊」「一開始遊玩的時候只能先玩追逐模式」「旋轉畫面用偵測的 只開給手機模式。icon刪除」「這個遊戲也要同步到遊戲中心。所以該做的圖也請一起補上」｜基準 44e3848，event/shark-rush-archipelago 至 cd28529。程式模擬結果和未驗項見 [UI-16 驗收](../event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。部署順序依 CMS → mootech 備份 → games 的遊戲中心。配樂由使用者處理，新增錄音待收件。
 
 - UI-15.1　「我要這個捏 沒看到啊」｜依喵來神掌手機截圖補齊 CMS 總覽試玩和舊連結的 All events 頁首。基準 dd79877。見 [入口驗收](../scripts/verify-shark-hub.py)。

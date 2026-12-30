@@ -4,6 +4,10 @@
 
 見[設計調用紀錄](event/20261230_summit_limit/docs/DESIGN_TASKS.md)、[驗收與未驗項](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。已測手機觸控模擬與桌機，未測真機。僅本機提交與私人預覽。待使用者檢視玩法和美術後再安排正式上架素材、產品介接及備份。
 
+## UI-17.1　巨鯊讀取圖
+
+接 UI-16 326c391，分支 event/shark-rush-archipelago。先建立追逐遊戲畫框並使用 [追逐圖](event/20261229_shark_attack/assets/images/shark_attack_IMG014_chase-loading.jpg)，兩種模式待圖片解碼與繪製後計算顯示時間。最短顯示 1.2 秒，缺圖或逾時不阻塞遊戲。V8 模擬 30 組讀圖時間、33 個跨模式斷言和五語畫面。測試見 [loading-check](event/20261229_shark_attack/qa/archipelago/loading-check.mjs)。Pages 部署與備份依本次提交的 Actions 記錄，仍待瀏覽器與真機。後續 30 張場景圖與立體重製另見 [工作單](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。
+
 ## UI-16　巨鯊狂襲｜遠航與遊戲中心同步
 
 2026-12-30　基準 44e3848。遵循原有發布及備份流程，工作分支 `event/shark-rush-archipelago`。bd86334 工單、8714a28 雙讀取圖、13ead8e 遊玩機制及多語、c8f0892 3D 港景、3d3e46a 遊戲中心及日語、cd28529 讀取重試與測試。交付以本次提交及其 GitHub Actions 為準。
