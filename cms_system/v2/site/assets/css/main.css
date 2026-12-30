@@ -2425,6 +2425,11 @@ select.pay-field {
 .game-tab:hover { border-color: rgb(var(--c-border) / 1); background-color: rgb(var(--c-surface) / 1); color: rgb(var(--c-text-2) / 1); }
 .game-tab.is-active { color: rgb(var(--c-text) / 1); background-color: rgb(var(--c-primary) / 0.1); border-color: rgb(var(--c-primary) / 0.3); }
 .game-tab.is-active:hover { border-color: rgb(var(--c-primary) / 0.3); background-color: rgb(var(--c-primary) / 0.1); color: rgb(var(--c-text) / 1); }
+/* Script adds this frame behind the tabs and moves it to the active one; without it the tab keeps its own fill. */
+.game-tabs { position: relative; }
+.game-tabs-glide { position: absolute; top: 0; left: 0; border-radius: 0.5rem; border: 1px solid rgb(var(--c-primary) / 0.3); background-color: rgb(var(--c-primary) / 0.1); pointer-events: none; transition: transform 0.55s cubic-bezier(0.6, 0, 0.15, 1), width 0.55s cubic-bezier(0.6, 0, 0.15, 1); }
+.game-tabs-glide ~ .game-tab.is-active, .game-tabs-glide ~ .game-tab.is-active:hover { border-color: transparent; background-color: transparent; }
+@media (prefers-reduced-motion: reduce) { .game-tabs-glide { transition: none; } }
 .game-tab-icon { width: 1rem; height: 1rem; flex-shrink: 0; }
 .game-tab-label { font-size: 0.75rem; line-height: 1rem; }
 @media (min-width: 768px) { .game-tab-label { font-size: 0.875rem; line-height: 1.25rem; } }
@@ -2446,6 +2451,7 @@ select.pay-field {
 .game-tabs-nav-btn:hover { border-color: rgb(var(--c-primary) / 1); color: rgb(var(--c-text) / 1); }
 .mini-game-panel-wrap { position: relative; overflow: hidden; }
 .mini-game-panel.is-leaving { position: absolute; inset: 0; pointer-events: none; }
+.mini-game-panel:is(.is-leaving, .is-entering) { overflow: hidden; scroll-snap-type: none; }
 .mini-game-panel { display: flex; scroll-snap-type: x mandatory; gap: 0.75rem; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 1rem; }
 .mini-game-card { flex-shrink: 0; width: 7rem; scroll-snap-align: start; cursor: pointer; }
 @media (min-width: 768px) { .mini-game-card { width: 8rem; } }

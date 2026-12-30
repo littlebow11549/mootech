@@ -848,15 +848,12 @@
    * ========================================================== */
   var SKINS = [
     { id: 'white', label: 'Pearl Signature', theme: 'light', swatch: '#4d4941', surface: '#f5f2e9' },
-    { id: 'sage-atelier', label: 'Sage Atelier', theme: 'light', swatch: '#9ab7ac', surface: '#ecefe9' },
     { id: 'night-esports-green', label: 'Emerald Nocturne', theme: 'dark', swatch: '#9fe2d1', surface: '#0d1316' },
     { id: 'arctic-cyan', label: 'Arctic Cyan', theme: 'dark', swatch: '#62c8d8', surface: '#071116' },
     { id: 'midnight-gold', label: 'Midnight Gold', theme: 'dark', swatch: '#d2b465', surface: '#080d16' },
-    { id: 'obsidian-copper', label: 'Obsidian Copper', theme: 'dark', swatch: '#d8a06b', surface: '#0d0e0f' },
     { id: 'crimson-noir', label: 'Crimson Noir', theme: 'dark', swatch: '#df7b89', surface: '#11090d' },
     { id: 'blue', label: 'Sapphire Royale', theme: 'dark', swatch: '#2473ff', surface: '#05080f' },
-    { id: 'cosmic-spectrum-purple', label: 'Cosmic Amethyst', theme: 'dark', swatch: '#6a48ff', surface: '#0b0a25' },
-    { id: 'jade-jackpot', label: 'Jade Jackpot', theme: 'dark', swatch: '#39ff7c', surface: '#050e09' }
+    { id: 'cosmic-spectrum-purple', label: 'Cosmic Amethyst', theme: 'dark', swatch: '#6a48ff', surface: '#0b0a25' }
   ];
   var currentSkinId = 'blue';
 
@@ -887,7 +884,9 @@
         saved = (savedTheme === 'light' && (!savedSkin || savedSkin === 'blue')) ? 'white' : savedSkin;
       }
     } catch (e) {}
-    if (saved && findSkin(saved)) applySkin(saved, true);
+    /* A saved skin that no longer exists falls back to the default of the same light or dark theme. */
+    if (saved && !findSkin(saved)) saved = savedTheme === 'light' ? 'white' : 'blue';
+    if (saved) applySkin(saved, true);
     else currentSkinId = document.documentElement.getAttribute('data-skin') || 'blue';
     /* 3:4, the shape of the game covers. */
     document.documentElement.style.setProperty('--card-aspect', '0.75');

@@ -1,6 +1,6 @@
 /* v3 — 真正的 Tailwind utility class 寫法（取代語意化 class + 手寫 CSS）。
    色彩/結構 token 分兩層：design-system/tokens.css 是不隨換膚變動的
-   結構尺寸(spacing/radius/type)，skins/*.css 才是色彩(6 組同時載入，
+   結構尺寸(spacing/radius/type)，skins/*.css 才是色彩(7 組同時載入，
    用 :root[data-skin=x] 屬性切換，比照 v4~v6 的做法)。@theme 只映射
    純色彩 token（bg/text/accent/primary/...），漸層/陰影/filter 類
    組合值（gradient-primary/shadow-card/calendar-indicator-filter 等）
@@ -35,7 +35,6 @@
 @import '../../v3/site/assets/css/skins/night-esports-green.css' layer(legacy);
 @import '../../v3/site/assets/css/skins/cosmic-spectrum-purple.css' layer(legacy);
 @import '../../v3/site/assets/css/skins/curated-collection.css' layer(legacy);
-@import '../../v3/site/assets/css/skins/jade-jackpot.css' layer(legacy);
 @import '../../v3/site/assets/css/design-system/components.css' layer(legacy);
 @import '../../v3/site/assets/css/load-more.css' layer(legacy);
 @import '../../v3/site/assets/css/design-system/variants.css' layer(legacy);

@@ -201,6 +201,32 @@
     updateSkinUI(key);
   }
 
+  /* A visitor's own choice is animated. The skin file is loaded first, inactive, so the colours change in one frame. */
+  var pendingTheme = null;
+  function switchTheme(key, e) {
+    var link = document.getElementById(THEME_LINK_ID);
+    if (!window.CmsSkinSwitch || !link) { applyTheme(key); return; }
+    if (key === document.documentElement.getAttribute('data-theme')) return;
+    var next = pendingTheme = document.createElement('link');
+    next.rel = 'stylesheet';
+    next.media = 'not all';
+    next.onload = next.onerror = function () {
+      next.onload = next.onerror = null;
+      if (pendingTheme !== next) { next.remove(); return; }
+      window.CmsSkinSwitch(e, function () {
+        var old = document.getElementById(THEME_LINK_ID);
+        next.media = 'all';
+        next.id = THEME_LINK_ID;
+        if (old && old !== next) old.remove();
+        document.documentElement.setAttribute('data-theme', key);
+        updateSkinUI(key);
+      });
+      try { window.localStorage.setItem(THEME_STORAGE_KEY, key); } catch (err) { /* storage unavailable */ }
+    };
+    next.href = 'themes/' + key + '.css';
+    link.after(next);
+  }
+
   function buildSkinPanelHtml() {
     var keys = D.THEME_KEYS || [];
     var labels = D.THEME_LABELS || {};
@@ -208,7 +234,8 @@
     var cfg = null;
     try { cfg = JSON.parse(localStorage.getItem('win100-public-config') || 'null'); } catch (e) {}
     var pub = (cfg && cfg.publicSkins) || [];
-    if (pub.length) keys = keys.filter(function (k) { return pub.indexOf(k) !== -1; });
+    var shown = keys.filter(function (k) { return pub.indexOf(k) !== -1; });
+    if (shown.length) keys = shown;
     return keys.map(function (k) {
       return '<div class="dd-panel-link" data-skin-option="' + k + '">' + escapeHtml(labels[k] || k) + '</div>';
     }).join('');
@@ -233,7 +260,7 @@
         wrap.appendChild(panel);
         updateSkinUI(document.documentElement.getAttribute('data-theme') || 'win100');
         $all('[data-skin-option]', panel).forEach(function (opt) {
-          on(opt, 'click', function () { applyTheme(opt.getAttribute('data-skin-option')); close(); });
+          on(opt, 'click', function (e) { switchTheme(opt.getAttribute('data-skin-option'), { clientX: e.clientX, clientY: e.clientY }); close(); });
         });
       }
       on(btn, 'click', function (e) {
@@ -1328,29 +1355,90 @@
     var remainingMs = INTERVAL;
     var tickHandle = null;
 
-    var SLIDE = { duration: 720, easing: 'cubic-bezier(.65, 0, .2, 1)', fill: 'both' };
-    var leaving = null;
-
     /* The next page is fetched a few seconds early so it slides in with its covers already painted. */
     function preload(key) {
       miniGamesFor(key).slice(0, Math.ceil(railWrap.clientWidth / 124) + 1).forEach(function (g) { new Image().src = g.img; });
     }
+
+    /* Page change: the cards on screen leave one after another and the next page follows in the same order, like
+       carriages. The incoming cards start after the last outgoing one, so the two pages never overlap. */
+    var EASE = 'cubic-bezier(.6, 0, .15, 1)', RUN = 680;
+    var leaving = null;
+    function cardsInView(panel, dir) {
+      var box = railWrap.getBoundingClientRect();
+      var list = $all('[data-game-card]', panel).filter(function (c) {
+        var r = c.getBoundingClientRect();
+        return r.right > box.left && r.left < box.right;
+      });
+      return dir < 0 ? list.reverse() : list;
+    }
+    function finish(old) {
+      if (old !== leaving) return;
+      leaving = null;
+      old.remove();
+      var panel = railWrap.querySelector('[id^="games-panel-"]');
+      if (panel) panel.classList.remove('is-entering');
+    }
     function slidePages(oldPanel, panel, dir) {
-      if (!panel.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { oldPanel.remove(); return; }
-      var gap = parseFloat(getComputedStyle(panel).columnGap) || 12;
-      var shift = (railWrap.clientWidth + gap) * dir;
       oldPanel.removeAttribute('id');
       oldPanel.setAttribute('aria-hidden', 'true');
-      oldPanel.classList.add('is-leaving');
       leaving = oldPanel;
-      panel.animate([{ transform: 'translateX(' + shift + 'px)' }, { transform: 'none' }], SLIDE).onfinish = function () { this.cancel(); };
-      oldPanel.animate([{ transform: 'none' }, { transform: 'translateX(' + -shift + 'px)' }], SLIDE).onfinish = function () {
-        oldPanel.remove();
-        if (leaving === oldPanel) leaving = null;
-      };
+      if (!panel.animate) { finish(oldPanel); return; }
+      var last;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        oldPanel.classList.add('is-leaving');
+        last = panel.animate({ opacity: [0, 1] }, { duration: 320, easing: 'ease' });
+        oldPanel.animate({ opacity: [1, 0] }, { duration: 320, easing: 'ease', fill: 'forwards' });
+      } else {
+        var out = cardsInView(oldPanel, dir);
+        oldPanel.classList.add('is-leaving');
+        panel.classList.add('is-entering');
+        var into = cardsInView(panel, dir);
+        var box = railWrap.getBoundingClientRect();
+        /* Cards cut off by the edge stick out of the box; the pages travel that much further to stay clear. */
+        var spill = out.concat(into).reduce(function (m, c) {
+          var r = c.getBoundingClientRect();
+          return Math.max(m, r.right - box.right, box.left - r.left);
+        }, 0);
+        var shift = (box.width + spill + (parseFloat(getComputedStyle(panel).columnGap) || 12)) * dir;
+        var step = Math.min(48, 200 / Math.max(1, out.length));
+        /* `translate`, not `transform`: a transform would be shrunk by the scale and the two pages would collide. */
+        var run = function (card, delay, frames) {
+          card.animate({ scale: ['1', '.9', '1'] }, { duration: RUN, delay: delay, easing: 'ease-in-out' });
+          return card.animate(frames, { duration: RUN, delay: delay, easing: EASE, fill: 'both' });
+        };
+        out.forEach(function (c, i) { run(c, i * step, { translate: ['0px', -shift + 'px'] }); });
+        into.forEach(function (c, i) {
+          var a = last = run(c, (out.length + i) * step, { translate: [shift + 'px', '0px'] });
+          a.finished.then(function () { a.cancel(); }, function () {});
+        });
+        if (!last) { finish(oldPanel); return; }
+      }
+      last.finished.then(function () { finish(oldPanel); }, function () { finish(oldPanel); });
     }
+
+    /* One frame behind the tabs that travels to the active tab. */
+    var tabBar = tabs[current].parentElement;
+    var glide = document.createElement('span');
+    glide.className = 'game-tabs-glide';
+    glide.setAttribute('aria-hidden', 'true');
+    tabBar.insertBefore(glide, tabBar.firstChild);
+    function placeGlide(still) {
+      var b = tabs[current];
+      if (still) glide.style.transition = 'none';
+      glide.style.width = b.offsetWidth + 'px';
+      glide.style.height = b.offsetHeight + 'px';
+      glide.style.transform = 'translate(' + b.offsetLeft + 'px,' + b.offsetTop + 'px)';
+      if (still) { void glide.offsetWidth; glide.style.transition = ''; }
+    }
+    if (window.ResizeObserver) {
+      var tabSizes = new ResizeObserver(function () { placeGlide(true); });
+      keys.forEach(function (k) { tabSizes.observe(tabs[k]); });
+    }
+    placeGlide(true);
+
     function renderPanel(key, dir) {
-      if (leaving) { leaving.remove(); leaving = null; }
+      if (leaving) finish(leaving);
       var oldPanel = railWrap.querySelector('[id^="games-panel-"]');
       var games = miniGamesFor(key);
       var panel = document.createElement('div');
@@ -1385,6 +1473,7 @@
           if (oldBar) oldBar.remove();
         }
       });
+      placeGlide();
       if (showAllLink && D.MINI_ROUTES) showAllLink.setAttribute('href', D.MINI_ROUTES[key]);
       if (!silent) restart();
     }

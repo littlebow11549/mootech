@@ -11,7 +11,7 @@
   var SKIN_KEY = 'win100-static-skin';
   var SKIN_SWATCH = {
     win100: '#98e7d2', aurora: '#c9a6ff', noir: '#e8c67a',
-    'fashion-blue': '#5da9ff', 'rose-graphite': '#f29ab8', 'cosmic-pink': '#ff8ad6'
+    'rose-graphite': '#f29ab8', 'cosmic-pink': '#ff8ad6'
   };
   var SKINS = (function () {
     var D = window.WIN100_DATA || {};
@@ -39,6 +39,12 @@
     if (persist !== false) {
       try { localStorage.setItem(SKIN_KEY, skin.id); } catch (e) { /* storage unavailable */ }
     }
+  }
+
+  function switchSkin(option, e) {
+    var id = option.getAttribute('data-skin-option');
+    if (id === currentSkinId || !window.CmsSkinSwitch) { applySkin(id); closeSkinMenu(); return; }
+    window.CmsSkinSwitch(e, function () { applySkin(id); closeSkinMenu(); });
   }
 
   function restoreSkin() {
@@ -86,7 +92,7 @@
       var trigger = e.target.closest('.m-skin-trigger');
       if (trigger) { toggleSkinMenu(trigger); return; }
       var option = e.target.closest('[data-skin-option]');
-      if (option) { applySkin(option.getAttribute('data-skin-option')); closeSkinMenu(); return; }
+      if (option) { switchSkin(option, e); return; }
       if (!e.target.closest('.m-skin-wrap')) closeSkinMenu();
     });
   }

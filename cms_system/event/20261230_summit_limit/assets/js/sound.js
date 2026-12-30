@@ -1,6 +1,6 @@
 // The wind, close-up foley and localized guide have independent levels.
 // Only fetch the selected language. Decode after an actual input unlocks Web Audio.
-import {lang} from './words.js?v=sl04'
+import {lang} from './words.js?v=sl05'
 
 const soundToggle=document.querySelector('#btnSound')
 const media=window.EVENT_CONFIG.sounds
@@ -14,6 +14,7 @@ const cues={
 }
 const radio=['start','scout','steady','near','fall','cash','win']
 let mixer,output,wind,voice,started=false,request=0,bedPending=false
+let gustMix, gustLevel=0, elevation=0
 let enabled=true
 try{enabled=localStorage.getItem('summit-limit:sound')!=='off'}catch{}
 soundToggle.ariaPressed=String(enabled)
@@ -49,13 +50,26 @@ function fadeGain(node,value,duration){
   node.gain.cancelScheduledValues(now)
   node.gain.setTargetAtTime(value,now,duration)
 }
-function playClip(buffer,gain,time=0,duration=0,rate=1,loop=false){
+function playClip(buffer,gain,time=0,duration=0,rate=1,loop=false,pan=0){
   const node=mixer.createBufferSource(),volume=mixer.createGain()
   node.buffer=buffer
   node.loop=loop
   node.playbackRate.value=rate
   volume.gain.value=gain
-  node.connect(volume).connect(output)
+  node.connect(volume)
+  if(loop){
+    // A single source keeps the glacier bed phase-continuous. Let the wind
+    // swell downstream of the permanent altitude gain, never over a call.
+    gustMix=mixer.createGain()
+    volume.connect(gustMix).connect(output)
+    balanceGust()
+  }else if(pan&&mixer.createStereoPanner){
+    // Start upwind, cross the player, then tail off on the landing side.
+    const side=mixer.createStereoPanner()
+    side.pan.setValueAtTime(-pan,mixer.currentTime)
+    side.pan.linearRampToValueAtTime(pan,mixer.currentTime+duration*.78)
+    volume.connect(side).connect(output)
+  }else volume.connect(output)
   if(!loop){
     oneShots.add(node)
     node.addEventListener('ended',()=>oneShots.delete(node),{once:true})
@@ -66,7 +80,17 @@ function playClip(buffer,gain,time=0,duration=0,rate=1,loop=false){
 }
 // Keep one glacier loop throughout a climb. Even during a radio call the
 // next return to full volume should reflect the most recent landing.
+function balanceGust(){
+  if(gustMix)fadeGain(gustMix,voice?1:1+gustLevel*(1.45-elevation*1.12),voice ? .024 : .1)
+}
+export function setBreeze(force){
+  if(force===gustLevel)return
+  gustLevel=force
+  balanceGust()
+}
 export function setWind(height){
+  elevation=height
+  balanceGust()
   levelsByTrack.wind=.23+.38*height
   if(wind&&!voice)fadeGain(wind.volume,levelsByTrack.wind,.21)
 }
@@ -101,6 +125,7 @@ function endVoice(){
   if(voice){
     const previous=voice
     voice=null
+    balanceGust()
     fadeGain(previous.volume,0,.009)
     previous.node.stop(mixer.currentTime+.045)
   }
@@ -118,9 +143,11 @@ export async function speak(line){
   if(wind)fadeGain(wind.volume,.085,.025)
   const call=playClip(buffer,levelsByTrack.guide,offset,1.98)
   voice=call
+  balanceGust()
   call.node.onended=()=>{
     if(voice===call){
       voice=null
+      balanceGust()
       if(wind)fadeGain(wind.volume,levelsByTrack.wind,.18)
     }
   }
@@ -136,12 +163,12 @@ function tick(low){
   o.start()
   o.stop(now+.065)
 }
-export function effect(name,rate=1,volume=1){
+export function effect(name,rate=1,volume=1,pan=0){
   if(!canPlay()) return
   const buffer=cache.get(media.actions)?.audio
   if(!buffer){tick(name==='tap');return}
   const [time,duration,gain]=cues[name]
-  playClip(buffer,levelsByTrack.actions*gain*volume,time,duration,rate)
+  playClip(buffer,levelsByTrack.actions*gain*volume,time,duration,rate,false,pan)
 }
 // One brief, dry ice tick with a glass tail. Share the existing action
 // reel so moving across a ledge requires no downloads or new audio context.

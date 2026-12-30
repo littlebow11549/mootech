@@ -16,11 +16,11 @@
 <meta property="og:image:alt" content="A snow leopard climber catches a green gem on a snowy peak.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/images/summit_limit_IMG007_slope.webp" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/summit_limit_FNT001_round.woff2?v=sl04" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/summit_limit_FNT001_round.woff2?v=sl05" crossorigin>
 <link rel="stylesheet" href="../shared/buttons/buttons.css">
-<link rel="stylesheet" href="assets/css/game.css?v=sl043">
+<link rel="stylesheet" href="assets/css/game.css?v=sl05">
 <script src="assets/js/config.js?v=sl04"></script>
-<script type="module" src="assets/js/game.js?v=sl043" onerror="document.getElementById('loadRetry').hidden=false"></script>
+<script type="module" src="assets/js/game.js?v=sl05" onerror="document.getElementById('loadRetry').hidden=false"></script>
 </head>
 <body data-event-controls="alpine">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -63,8 +63,9 @@
  <div class="load-track"></div>
  <button type="button" hidden id="loadRetry" onclick="location.reload()">↻</button>
 </div>
+<canvas id="horizon" aria-hidden="true"></canvas>
 <main id="stage" aria-busy="true" inert>
- <div id="scenery"></div>
+ <div id="scenery" aria-hidden="true"><canvas id="skylight"></canvas></div>
  <div class="summit"><svg><use href="#flag"/></svg></div>
  <canvas id="snow" aria-hidden="true"></canvas>
  <header class="ev-topbar">
@@ -83,8 +84,13 @@
  <div id="notice" role="status" hidden>
   <svg aria-hidden="true"><use href="#snow-slide"/></svg>
   <svg aria-hidden="true"><use href="#snow-wind"/></svg>
-  <span></span>
+  <div><span></span><small></small></div>
  </div>
+ <svg id="windCue" aria-hidden="true" viewBox="0 0 64 40">
+  <path d="M3 13H30V4L61 20 30 36V27H3L11 20Z" fill="url(#gold)" stroke="#583006" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M9 15H32V8L55 20" fill="none" stroke="#ffffe6" stroke-width="3" stroke-linejoin="round"/>
+ </svg>
+ <i id="camp" aria-hidden="true"></i>
  <div id="hero"><div id="sprite"></div></div>
  <div class="status" aria-live="polite"><span id="hint"></span></div>
  <footer>

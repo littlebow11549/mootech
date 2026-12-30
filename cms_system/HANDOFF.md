@@ -1,3 +1,22 @@
+## 2026-12-30｜v3 移除三個 skin；v2 移除 Fashion Blue、分類與換主題動態
+
+- 需求：「v3這3個skin移除」（Obsidian Copper、Jade Jackpot、Sage Atelier）、「v2移除這個」（Fashion Blue）、「v2你切換的時候要有動態。不要直接切換。很沒sense」。
+- 設計調用紀錄：採用 skill-library `ui-craft` 動效原則（位移／縮放、單一緩動、尊重減少動態）；不用 character-motion（非角色）。①設計系統＋③互動動效，中央代辦，未另派代理。
+- v3 剩 7 套：Pearl Signature、Emerald Nocturne、Arctic Cyan、Midnight Gold、Crimson Noir、Sapphire Royale、Cosmic Amethyst。存過已移除 skin 的人：淺色回 `white`，深色回 `blue`（head 腳本與 `restoreSkin` 都處理）。`jade-jackpot.css` 刪除。
+- v2 剩 5 套：Emerald、Aurora、Noir Gold、Rose Graphite、Cosmic Pink；存過 Fashion Blue 或後台只公開它的人回 Emerald／完整清單。
+- v2 首頁分類切換：卡片依序離場、新卡接著進場，位移用 `translate`（用 `transform` 會被 `scale` 一起縮，兩頁會重疊）；分類標籤底框滑到新分類。減少動態時改為淡入淡出。取代 `dd64148` 的整塊滑動。
+- v2 換主題（桌機＋手機版）：`shared/skin-switch/skin-switch.js`，新配色由點擊處圓形展開；不支援 View Transitions 的瀏覽器直接切換。
+- 驗證（桌面 Chromium 模擬）：v3 7 套＋3 個舊 id、換頁、手機版、後台；v2 1440／390 自動輪播、往前往後、快速連點、捲動後切換、減少動態、舊設定；無 404、console 無錯。
+- 未驗證：實體手機、Safari／Firefox。v2 手機版首頁沒有這個分類輪播，未加。
+- 前一版 `abff4e6`：Deploy 1236 success。
+
+## SL05、SL06　巔峰極限｜左右吹偏、雪崩退層、隨機說明、日照飛鳥
+
+- 程式 f0583ffe。[單一活動](event/20261230_summit_limit/index.html?lang=zh) 由 [v4 Events](v4/site/events.html) 等九個活動頁與 [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant) 載入。保留 54675a3e 移除總控台試玩卡的決定。本次沒有異動商城外觀或原上架圖。
+- 中央交總監指派③處理攀登判定與山景，②④⑤協作，⑥分開複驗，Codex 依序承辦。[工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md) · [驗收](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md) · [機率與重現方式](event/20261230_summit_limit/README.md)。
+- 有效選格單抽。中間三格左、右各占一半，兩端往內，碎冰以最後落點為準。雪崩從已站穩高度退一層，寶石和倍率同退，營地不再降。保留冰牆和探路。說明五語標註，紀錄列出實際移動。新增日光、移雲、振翅、陣風和營地炊煙，提示改置中。
+- 本機 3,500 個抽取組合、420 組移動結算，另以瀏覽器原生亂數抽樣 210,000 次及模擬三難度共 15,000 局。觸控、鍵盤、自動、重整、舊檔、靜音、減少動態、Chromium 與 WebKit 26.5 按壓回彈、雙站入口、154 份選單、素材檢查與 npm run build 通過。正式站待推送後複驗。未驗實機及母語人工聽審，使用試玩幣。新活動等玩家明確 OK 再整包備份。
+
 ## 2026-12-30｜v4 新增外觀「極光青」
 
 - 需求：「新增一種skin」（未指定版本與顏色；中央代定為 v4、青色系）。

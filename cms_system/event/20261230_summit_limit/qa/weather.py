@@ -72,6 +72,8 @@ def open_game(width,height,language='zh',steps=0,reduce=False):
                   run=dict(steps=[2]*steps,scout=None,hazards=[[0]]*7))
         p.add_init_script("localStorage.setItem('summit-limit:v1',JSON.stringify("+json.dumps(save)+"))")
     p.goto(base+'?lang='+language)
+    # Hold weather clear for this isolated route. incidents.py covers random displacement.
+    p.evaluate("Object.values(EVENT_CONFIG.mountainEvents).forEach(rows=>rows.fill(0))")
     p.wait_for_selector('#stage.equipped')
     p.wait_for_selector('#snow[data-ledge]')
     return p
@@ -113,6 +115,10 @@ def ascent():
             p.wait_for_timeout(530)
         else:
             p.wait_for_function('windGain.value>.6')
+        if not i:
+            # Compare unperturbed base wind with the summit. alpine.py
+            # measures the increased angle and gain during the wind front.
+            p.wait_for_function("layers.snow.angle>70")
         a=p.evaluate(measure)
         assert a['step']==i and a['hud'].startswith(str(i)+' /') and a['beds']==1,a
         if i<7:assert a['block']==5,a
@@ -158,6 +164,7 @@ def stationary():
     p.tap('#close')
     remaining(p,False)
     p.reload()
+    p.evaluate("Object.values(EVENT_CONFIG.mountainEvents).forEach(rows=>rows.fill(0))")
     p.wait_for_selector('#snow[data-ledge="4"]')
     remaining(p,False)
     p.tap('#help')

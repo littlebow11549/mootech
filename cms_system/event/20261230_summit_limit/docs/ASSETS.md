@@ -63,7 +63,7 @@
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-| FNT001 | [summit_limit_FNT001_round.woff2](../assets/fonts/summit_limit_FNT001_round.woff2) | 源泉圓體 GenSenRounded2 TW Medium 繁中、日文及拉丁子集，見 LICENSES.txt | 101,960 bytes | OFL 1.1 · woff2 | 共用 CSS／社群 metadata 引用 |
+| FNT001 | [summit_limit_FNT001_round.woff2](../assets/fonts/summit_limit_FNT001_round.woff2) | 源泉圓體 GenSenRounded2 TW Medium 繁中、日文及拉丁子集，見 LICENSES.txt | 114,416 bytes | OFL 1.1 · woff2 | 共用 CSS／社群 metadata 引用 |
 
 ## 程式生成的動態／3D 物件
 
@@ -72,15 +72,16 @@
 | 編號 | 程式來源 | 用途 |
 |---|---|---|
 | GEN001 | [assets/js/effects.js](../assets/js/effects.js) | 寶石光點、冰面下壓與回彈、腳底定位 |
-| GEN002 | [index.html](../index.html) | 旗、寶石、金幣、冰鎬、雪花、警告、冰稜光邊、星芒、雪崩及暴風雪圖示 |
-| GEN003 | [assets/css/game.css](../assets/css/game.css) | 冰面反光、滑入光暈、按下形變、天氣通知與旗幟 |
+| GEN002 | [index.html](../index.html) | 旗、寶石、金幣、冰鎬、雪花、警告、冰稜光邊、星芒、雪崩、暴風雪及偏移箭頭 |
+| GEN003 | [assets/css/game.css](../assets/css/game.css) | 冰面反光、滑入光暈、按下形變、置中提示、天氣通知、風向標記與旗幟 |
 | GEN004 | [assets/js/ice-art.js](../assets/js/ice-art.js) | 碎冰原生時間軸，素材未就緒時直接繪製 |
 | GEN005 | [assets/js/shatter.js](../assets/js/shatter.js) | 逐幀播放，對齊雪豹翻落及碎裂音效 |
-| GEN006 | [assets/js/sound.js](../assets/js/sound.js) | 嚮導避讓山風、冰面滑入、按壓、結果及天氣音效 |
-| GEN007 | [assets/js/ascent.js](../assets/js/ascent.js) | 揮鎬、蹬腿、向上攀登、轉身及入冰時的冰晶與音效 |
-| GEN008 | [assets/js/weather.js](../assets/js/weather.js) | 逐層增強的風雪、遠景吹雪、冰面近雪與旗幟風速 |
-| GEN009 | [assets/js/incidents.js](../assets/js/incidents.js) | 事件展演與通知計時、背景繪製、暫停與 2D 備援 |
+| GEN006 | [assets/js/sound.js](../assets/js/sound.js) | 嚮導避讓山風、冰面滑入、按壓、結算、陣風與暴風雪左右聲像 |
+| GEN007 | [assets/js/ascent.js](../assets/js/ascent.js) | 揮鎬、蹬腿、向上攀登、轉身、吹偏、退層及入冰時的冰晶與音效 |
+| GEN008 | [assets/js/weather.js](../assets/js/weather.js) | 逐層增強的風雪、隨風向移動的遠近景雪粒、旗幟風速及背景更新排程 |
+| GEN009 | [assets/js/incidents.js](../assets/js/incidents.js) | 天氣通知及風向箭頭定位、演出計時、背景繪製、暫停與 2D 備援 |
 | GEN010 | [assets/js/incident-painter.js](../assets/js/incident-painter.js) | 從山頂崩落的雪團、翻滾冰石、雪粉及橫掃的暴風雪、冰晶與風帶 |
+| GEN011 | [assets/js/alpine.js](../assets/js/alpine.js) | 雙層日光、移雲、兩群拍翅與滑翔的飛鳥、雪脊揚雪、陣風、營火與炊煙 |
 
 ## 製作原稿
 
