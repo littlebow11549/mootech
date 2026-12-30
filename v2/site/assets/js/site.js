@@ -1328,7 +1328,29 @@
     var remainingMs = INTERVAL;
     var tickHandle = null;
 
-    function renderPanel(key) {
+    var SLIDE = { duration: 720, easing: 'cubic-bezier(.65, 0, .2, 1)', fill: 'both' };
+    var leaving = null;
+
+    /* The next page is fetched a few seconds early so it slides in with its covers already painted. */
+    function preload(key) {
+      miniGamesFor(key).slice(0, Math.ceil(railWrap.clientWidth / 124) + 1).forEach(function (g) { new Image().src = g.img; });
+    }
+    function slidePages(oldPanel, panel, dir) {
+      if (!panel.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { oldPanel.remove(); return; }
+      var gap = parseFloat(getComputedStyle(panel).columnGap) || 12;
+      var shift = (railWrap.clientWidth + gap) * dir;
+      oldPanel.removeAttribute('id');
+      oldPanel.setAttribute('aria-hidden', 'true');
+      oldPanel.classList.add('is-leaving');
+      leaving = oldPanel;
+      panel.animate([{ transform: 'translateX(' + shift + 'px)' }, { transform: 'none' }], SLIDE).onfinish = function () { this.cancel(); };
+      oldPanel.animate([{ transform: 'none' }, { transform: 'translateX(' + -shift + 'px)' }], SLIDE).onfinish = function () {
+        oldPanel.remove();
+        if (leaving === oldPanel) leaving = null;
+      };
+    }
+    function renderPanel(key, dir) {
+      if (leaving) { leaving.remove(); leaving = null; }
       var oldPanel = railWrap.querySelector('[id^="games-panel-"]');
       var games = miniGamesFor(key);
       var panel = document.createElement('div');
@@ -1337,12 +1359,15 @@
       panel.setAttribute('aria-labelledby', 'games-tab-' + key);
       panel.className = 'mini-game-panel';
       panel.innerHTML = games.map(buildMiniCard).join('');
-      if (oldPanel) railWrap.replaceChild(panel, oldPanel); else railWrap.appendChild(panel);
+      railWrap.appendChild(panel);
+      if (!oldPanel) return;
+      if (dir) slidePages(oldPanel, panel, dir); else oldPanel.remove();
     }
 
-    function setActive(key, silent) {
+    function setActive(key, silent, dir) {
+      if (dir === undefined) dir = Math.sign(keys.indexOf(key) - keys.indexOf(current));
+      if (dir || silent) renderPanel(key, dir);
       current = key;
-      renderPanel(key);
       keys.forEach(function (k) {
         var btn = tabs[k];
         var active = k === key;
@@ -1368,11 +1393,12 @@
       remainingMs -= 250;
       var barSpan = tabs[current].querySelector('.mini-countdown-bar > span');
       if (barSpan) barSpan.style.width = Math.max(0, Math.min(100, ((INTERVAL - remainingMs) / INTERVAL) * 100)) + '%';
+      if (remainingMs === 3000) preload(keys[(keys.indexOf(current) + 1) % keys.length]);
       if (remainingMs <= 0) advance();
     }
     function advance() {
       var idx = keys.indexOf(current);
-      setActive(keys[(idx + 1) % keys.length]);
+      setActive(keys[(idx + 1) % keys.length], false, 1);
     }
     function restart() { remainingMs = INTERVAL; }
     function startTimer() {
@@ -1380,7 +1406,10 @@
       tickHandle = setInterval(tick, 250);
     }
 
-    keys.forEach(function (k) { on(tabs[k], 'click', function () { setActive(k); }); });
+    keys.forEach(function (k) {
+      on(tabs[k], 'pointerenter', function () { preload(k); });
+      on(tabs[k], 'click', function () { setActive(k); });
+    });
 
     var prevBtn = document.querySelector('[aria-label="Previous games"]');
     var nextBtn = document.querySelector('[aria-label="Next games"]');

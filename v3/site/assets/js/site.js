@@ -979,6 +979,16 @@
     }
   }
   /* /studio → 'cms-v3:show-skin-button'. Absent key = shown (default). */
+  /* NEW tags on the sidebar event links. Same events as badge: 'new' in v4/site/assets/js/site.js. */
+  var NEW_EVENTS = ['summit-limit.html', 'shark-rush.html', 'meow-palm.html', 'porter.html', 'christmas-star.html'];
+  function markNewEvents() {
+    NEW_EVENTS.forEach(function (href) {
+      document.querySelectorAll('.sb-item[href="' + href + '"]').forEach(function (link) {
+        if (!link.querySelector('.sb-new')) link.insertAdjacentHTML('beforeend', '<span class="sb-new">NEW</span>');
+      });
+    });
+  }
+
   function applySkinButtonVisibility() {
     var raw = null;
     try { raw = localStorage.getItem('cms-v3:show-skin-button'); } catch (e) { return; }
@@ -3635,6 +3645,7 @@
        頭像，看起來像登出後換頁又自動變回登入。 */
     safe(renderAuthSection);
     safe(restoreSkin);
+    safe(markNewEvents);
     safe(applySkinButtonVisibility);
     safe(applySavedSiteName);
     safe(applySbMoneyActiveState);
