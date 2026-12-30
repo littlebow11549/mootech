@@ -1,7 +1,7 @@
 // Two short 2D scenes. Prepaint the illustrated shapes once, then move them in
 // mountain coordinates. The particles do not consume the game's random draws.
-import {reduced} from './effects.js?v=sl04'
-import {snowPaused} from './weather.js?v=sl04'
+import {reduced} from './effects.js?v=sl043'
+import {snowPaused} from './weather.js?v=sl043'
 import {effect} from './sound.js?v=sl04'
 import {t} from './words.js?v=sl04'
 import {incidentPainter} from './incident-painter.js?v=sl04'

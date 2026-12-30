@@ -1,11 +1,11 @@
-import {shatter,loadShatter} from './shatter.js?v=sl04'
-import {weatherAt,toggleSnow,snowPaused} from './weather.js?v=sl04'
+import {shatter,loadShatter} from './shatter.js?v=sl043'
+import {weatherAt,toggleSnow,snowPaused} from './weather.js?v=sl043'
 import {Climb} from './climb.js?v=sl04'
 import {levels,params,lang,t} from './words.js?v=sl04'
 import {effect,speak} from './sound.js?v=sl04'
-import {ascend} from './ascent.js?v=sl04'
-import {showIncident} from './incidents.js?v=sl04'
-import {burst,reduced,position,pressIce} from './effects.js?v=sl04'
+import {ascend} from './ascent.js?v=sl043'
+import {showIncident} from './incidents.js?v=sl043'
+import {burst,reduced,position,pressIce} from './effects.js?v=sl043'
 
 const cfg=window.EVENT_CONFIG, $=id=>document.getElementById(id)
 const icon=(id,cls='')=>'<svg class="'+cls+'" aria-hidden="true"><use href="#'+id+'"/></svg>'

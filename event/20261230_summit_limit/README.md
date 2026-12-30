@@ -52,6 +52,9 @@ python3 qa/weather.py "$base" /tmp/summit-weather
 python3 qa/glide.py "$base" /tmp/summit-glide
 python3 qa/fracture.py "$base" /tmp/summit-ice
 python3 qa/incidents.py "$base" /tmp/summit-events
+python3 qa/rebound.py "$base" /tmp/summit-press
+# 安裝 Playwright WebKit 後，可再測原生畫面更新
+python3 qa/rebound.py "$base" /tmp/summit-press webkit
 ```
 
 ## 試玩範圍

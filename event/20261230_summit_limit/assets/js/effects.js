@@ -9,14 +9,33 @@ export function pressIce(tile){
   tile.classList.add('pressed')
   if(reduced.matches||!face.animate)return
   const compressed='translateY(16%) scale(1.055,.82)'
-  face.animate([
+  const duration=held?345:420
+  const down=held ? .035 : .17,release=held ? .08 : .26
+  const bounce=face.animate([
     {transform:start,easing:'ease-out'},
-    {transform:compressed,offset:held?0.035:0.17},
-    {transform:compressed,offset:held?0.08:0.26,easing:'cubic-bezier(.2,0,.25,1)'},
+    {transform:compressed,offset:down},
+    {transform:compressed,offset:release,easing:'cubic-bezier(.2,0,.25,1)'},
     {transform:'translateY(-10%) scale(.97,1.09)',offset:.53,easing:'ease-in-out'},
     {transform:'translateY(3%) scale(1.014,.965)',offset:.78,easing:'ease-out'},
     {transform:'none'}
-  ],{duration:held?345:420})
+  ],{duration})
+  // On a slow redraw the compositor could finish the entire tween between
+  // two paints. Visit both contact poses, then catch up to the real clock.
+  bounce.pause()
+  bounce.currentTime=0
+  const begin=performance.now()
+  let phase=0
+  function tick(now){
+    if(!face.isConnected||reduced.matches){bounce.cancel();return}
+    const next=Math.max(phase,(now-begin)/duration)
+    if(phase<down)phase=Math.min(next,release)
+    else if(phase<.53)phase=Math.min(next,.53)
+    else phase=next
+    if(phase>=1){bounce.cancel();return}
+    bounce.currentTime=phase*duration
+    requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
 }
 
 export function burst(tile, broken=false){

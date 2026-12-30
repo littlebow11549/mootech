@@ -1,6 +1,6 @@
 // One mountain, two depths. Powder blows past the ridges behind the game,
 // while a few nearby flakes cross the ice below the climber and HUD.
-import {reduced} from './effects.js?v=sl04'
+import {reduced} from './effects.js?v=sl043'
 import {setWind} from './sound.js?v=sl04'
 
 const farSnow=document.querySelector('#snow')

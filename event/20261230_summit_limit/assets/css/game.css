@@ -83,6 +83,7 @@ body[data-event-controls=alpine]{--ev-control-tint:hue-rotate(-128deg) saturate(
 .ice .ice-mark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:43%;width:50%;filter:drop-shadow(0 2px 0 #1263aa8c)}
 .ledge:not(.current,.done) .ice-face::before{filter:brightness(.96) saturate(.83) drop-shadow(0 3px 1px #052f694d)}
 .current .ice{color:#fff}
+.live .current .ice-face{will-change:transform}
 .current .ice:not(.trap) .ice-face::before{filter:brightness(1.10) saturate(1.15) drop-shadow(0 0 6px #89ffff) drop-shadow(0 3px 1px #0067aa)}
 .current .ice .ice-mark{height:48%;filter:drop-shadow(0 2px 0 #027ac8)}
 .live .current .ice:enabled .ice-face::after{display:block;background:linear-gradient(120deg,transparent 28%,#ffffffa8 48%,transparent 70%);inset:19% 19% 23%;border-radius:18%;animation:gleam 3.4s calc(var(--i)*.15s) infinite}
@@ -110,7 +111,7 @@ body[data-event-controls=alpine]{--ev-control-tint:hue-rotate(-128deg) saturate(
 .ice.pressed{z-index:2}
 .ice.pressed .ice-face{transition:none}
 .ice.contact:enabled .ice-rim,.ice.pressed .ice-rim{opacity:1;transition-duration:50ms}
-.current .ice.pressed .ice-face::before{filter:brightness(1.14) saturate(1.3) drop-shadow(0 0 6px #ffe66a) drop-shadow(0 3px 1px #0067aa)}
+.current .ice.pressed .ice-face::before{transition:none;filter:brightness(1.14) saturate(1.3) drop-shadow(0 0 6px #ffe66a) drop-shadow(0 3px 1px #0067aa)}
 .tag{position:absolute;left:101%;background:linear-gradient(#245899ef,#0b326de6);border:2px solid #acf1ff;border-radius:10px;padding:.33em .28em;box-shadow:0 3px 0 #123770b0,inset 0 1px 0 #fff5;color:white;font:italic 1000 clamp(11px,calc(var(--width)*.0335),17px)/1.08 Arial,sans-serif;min-width:4.25em;text-shadow:0 2px 0 var(--ink);white-space:nowrap;text-align:center}
 .tag small{font-size:.79em;margin-left:.07em}
 .current .tag,.ledge:last-child .tag{background:linear-gradient(#fff993,#ffd239 48%,#ffac0b);border-color:#fffab1;color:#633108;text-shadow:0 1px 0 #fff9bc;box-shadow:0 3px #be5509,0 0 0 2px #d87508}
