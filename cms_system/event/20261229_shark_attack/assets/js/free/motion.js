@@ -1,4 +1,4 @@
-import {smooth,clamp,PI,sin} from './sea.js?v=sr34'
+import {smooth,clamp,PI,sin} from './sea.js?v=sr35'
 
 import {restSeconds} from './challenge.mjs?v=sr16'
 

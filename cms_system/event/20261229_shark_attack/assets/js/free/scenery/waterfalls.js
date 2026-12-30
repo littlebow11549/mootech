@@ -1,9 +1,9 @@
-import {divide,woodedSlope} from './peaks.js?v=sr34'
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr34'
-import {escarpment} from './glacial.js?v=sr34'
-import {conifers} from './pines.js?v=sr34'
-import {trail} from './trail.js?v=sr34'
-import {undergrowth} from './undergrowth.js?v=sr34'
+import {divide,woodedSlope} from './peaks.js?v=sr35'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr35'
+import {escarpment} from './glacial.js?v=sr35'
+import {conifers} from './pines.js?v=sr35'
+import {trail} from './trail.js?v=sr35'
+import {undergrowth} from './undergrowth.js?v=sr35'
 
 const basalt=[0x3f4143,0x505456,0x3f3e32,0x51524b,0x545355,0x413c34,0x544f47]
 export function mistValley(raw){

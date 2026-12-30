@@ -18,9 +18,9 @@ const keys={
   lanterns:  [-.12,.043,.015,.07,0x9b8fce,0x354e89,.32,.36],
   shower:    [.29,.27,.028,.74,0xc1e8ff,0xffefce,.81,.66],
   jade:      [-.19,.48,.045,.64,0xaff1ff,0xfff9d8,.57,.51],
-  gusts:     [.25,.46,.03,.84,0x9cdbff,0xffffee,.66,.16],
+  gusts:     [.537,.83,.033,.73,0x9cdbff,0xffffee,.66,.16],
   noon:      [.62,.53,.032,.82,0xd4edff,0xfffffd,.34,.23],
-  dust:      [-.31,.219,.042,.94,0xffc370,0xffe1b7,.49,.69],
+  dust:      [-.316,.393,.036,.957,0xffbf87,0xffd999,.48,.61],
   heat:      [.38,.5,.028,.81,0xffd8bf,0xffebd1,.54,.37],
   dusk:      [.09,.071,.021,1,0xff9128,0xff8f64,.63,.37],
   haze:      [-.6,.58,.027,.77,0xc9eeff,0xfff4e6,.43,.44],
@@ -36,20 +36,21 @@ const keys={
   rainbow:   [.75,.51,.032,.79,0xddf2ff,0xfffeeb,.57,.21]
 }
 const rgb=x=>[(x>>16)/255,(x>>8&255)/255,(x&255)/255]
-export const atmosphere=['sourceLight','skyline','cloudTop','phenomena','harborLight','estuary']
+export const atmosphere=['sourceLight','skyline','cloudTop','phenomena','harborLight','estuary','terrainLight']
 for(const [name,row] of Object.entries(keys)){
   const [, , , ,low,light,cover,fog,id]=row
   keys[name]=[row.slice(0,4),[...rgb(low),cover],[...rgb(light),fog],
     [+(id===1),+(id===2),+(id===3),+(name==='aurora')],
     [+(name==='mist'),+(name==='sunrise'),+(name==='petals'),+(name==='lanterns')],
-    [+(name==='shower'),+(name==='jade'),+(name==='gusts'),+(name==='noon')]]
+    [+(name==='shower'),+(name==='jade'),+(name==='gusts'),+(name==='noon')],
+    [+(name==='dust'),+(name==='heat'),+(name==='dusk'),+(name==='haze')]]
 }
 export function skyKeys(weather){return keys[weather]}
 
 // The sky is evaluated in view rays. Drift varies by height. A second, smaller
 // cloud sample above the ray is used to shade its sunward rim and shadow.
 export const atmosphereGLSL=`
-  uniform vec4 sourceLight,skyline,cloudTop,phenomena,harborLight,estuary;
+  uniform vec4 sourceLight,skyline,cloudTop,phenomena,harborLight,estuary,terrainLight;
   uniform vec2 resolution;
   uniform vec4 climate,optics,air;
   uniform vec3 haze,zenith;
@@ -172,7 +173,7 @@ export const atmosphereGLSL=`
           (tail+exp(-166.*length(f)));
       }
     }
-    float cumulus=1.-smoothstep(.01,.57,max(max(climate.z,climate.w),climate.y));
+    float cumulus=(1.-smoothstep(.01,.57,max(max(climate.z,climate.w),climate.y)))*(1.-.921*estuary.w);
     if(cumulus<.998)c=mix(c,clouds(c,q,h,light,1.-.76*phenomena.w),1.-cumulus);
     if(cumulus>.002&&q.y>-.01&&q.y<.69)c=cloudBank(c,q,cloudTop.xyz,cumulus);
 
@@ -181,6 +182,14 @@ export const atmosphereGLSL=`
       vec2 plume=vec2(q.x*.72-.29,.77*q.y-.059);
       vec3 banks=cloudBank(c,plume,vec3(1.,.896,.668),1.);
       c=mix(c,banks,(1.-smoothstep(.17,.51,q.y))*.84*volcanic);
+    }
+    if(terrainLight.x>.001){
+      vec2 sweep=vec2(q.x+.187*q.y,q.y-.111*q.x);
+      float strata=puff(sweep*vec2(7.1,26.7)+vec2(.0031*seconds,.281));
+      float silk=puff(sweep*vec2(3.13,11.81)+vec2(.0017*seconds,1.31))+.31*strata;
+      vec3 gold=mix(vec3(1.,.703,.46),vec3(.133,.394,.697),smoothstep(.043,.611,q.y+.057*strata));
+      gold+=vec3(1.,.527,.171)*light*.77+vec3(.771,.387,.173)*smoothstep(.56,1.13,silk)*.417;
+      c=mix(c,gold,.883*terrainLight.x);
     }
     // In the squall the underside of a second, folded cumulus layer is
     // visible above the deck. A warm gap stays open beyond both piers.
@@ -218,7 +227,7 @@ export const atmosphereGLSL=`
     float rays=texture2D(noiseTex,vec2(angle*.446,.72+.006*seconds)).g;
     float falloff=exp(-r*5.);
     float shafts=.62*smoothstep(.41,.716,rays)*(1.-smoothstep(.47,.92,r));
-    c+=sourceLight.w*(1.-moon)*(1.-phenomena.w)*(.48+.9*storm)*(.24+falloff)*shafts*vec3(1.,.736,.38)*smoothstep(.065,.31,s.y);
+    c+=(1.-.89*terrainLight.x)*sourceLight.w*(1.-moon)*(1.-phenomena.w)*(.48+.9*storm)*(.24+falloff)*shafts*vec3(1.,.736,.38)*smoothstep(.065,.31,s.y);
     float sunny=(1.-.63*storm)*(1.-.56*climate.w)*(1.-phenomena.w);
     c+=fire*(.82*sunny+.32*umbra)*exp(-r*9.4)*sourceLight.w;
     if(harborLight.y>.01){
@@ -240,6 +249,7 @@ export const atmosphereGLSL=`
     float mask=(1.-smoothstep(R-.0016,R+.0016,r))*sourceLight.w;
     float cut=smoothstep(.039,.041,lunar);
     disc*=.89+.28*texture2D(noiseTex,15.*delta+vec2(.813,.433)).g;
+    disc=mix(disc,vec3(1.,.873,.536),terrainLight.x);
     mask*=1.-.81*storm;
     c+=vec3(1.,.69,.19)*exp(-abs(r-R)*177.)*umbra*1.97;
     c=mix(c,mix(disc,vec3(.091,.094,.125),umbra),mask*mix(1.,cut,moon));

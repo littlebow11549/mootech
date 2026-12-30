@@ -1,12 +1,12 @@
-import {massif} from './summits.js?v=sr34'
-import {escarpment} from './glacial.js?v=sr34'
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr34'
-import {observatory} from './station.js?v=sr34'
-import {lightworks} from './lightworks.js?v=sr34'
-import {cryosphere} from './icefield.js?v=sr34'
-import {arcticCarpentry} from './outpost.js?v=sr34'
-import {sealColony,tailCarving} from './polar.js?v=sr34'
-import {humpback} from './humpback.js?v=sr34'
+import {massif} from './summits.js?v=sr35'
+import {escarpment} from './glacial.js?v=sr35'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr35'
+import {observatory} from './station.js?v=sr35'
+import {lightworks} from './lightworks.js?v=sr35'
+import {cryosphere} from './icefield.js?v=sr35'
+import {arcticCarpentry} from './outpost.js?v=sr35'
+import {sealColony,tailCarving} from './polar.js?v=sr35'
+import {humpback} from './humpback.js?v=sr35'
 
 const stone=[0x484c55,0x3d404d,0x5b5257,0x4d4647,0x614f4b]
 const white=0xffffff

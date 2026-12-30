@@ -1,13 +1,13 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr34'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,smooth,exp,atan2,clamp,times,sides,color,scale,lerp,ease,norm,cross,sub} from './mesh.js?v=sr35'
 
-import {halls} from './eaves.js?v=sr34'
-import {niwaki} from './niwaki.js?v=sr34'
-import {lanterns} from './lanterns.js?v=sr34'
-import {guild} from './guild.js?v=sr34'
-import {sampan} from './sampan.js?v=sr34'
-import {watergate} from './watergate.js?v=sr34'
-import {karsts} from './karst.js?v=sr34'
-import {escarpment} from './glacial.js?v=sr34'
+import {halls} from './eaves.js?v=sr35'
+import {niwaki} from './niwaki.js?v=sr35'
+import {lanterns} from './lanterns.js?v=sr35'
+import {guild} from './guild.js?v=sr35'
+import {sampan} from './sampan.js?v=sr35'
+import {watergate} from './watergate.js?v=sr35'
+import {karsts} from './karst.js?v=sr35'
+import {escarpment} from './glacial.js?v=sr35'
 
 // Streets follow two very different waterlines. At the left a narrow
 // bridge spans a tributary, the right quay has stairs for the boatmen.

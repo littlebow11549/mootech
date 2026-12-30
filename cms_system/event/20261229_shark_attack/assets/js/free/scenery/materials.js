@@ -1,3 +1,5 @@
+import {alluvial} from './sandstone.js?v=sr35'
+import {littoral,meadowMotion} from './lime.js?v=sr35'
 import {waterside,watersideMotion} from './lacquer.js?v=sr34'
 import {shrineFinish,shrineMotion} from './varnish.js?v=sr33'
 import {riverbank,riparianMotion} from './gorge.js?v=sr33'
@@ -50,6 +52,7 @@ void main(){
   ${riparianMotion}
   ${shrineMotion}
   ${watersideMotion}
+  ${meadowMotion}
   P=p;
   W=(modelMatrix*vec4(p,1.)).xyz;
   N=mat3(modelMatrix)*n;C=paint.rgb;
@@ -60,7 +63,7 @@ export const fragment=`
 uniform sampler2D field,noiseTex;
 uniform float seconds,exposure,flash;
 uniform vec3 tint,haze,zenith;
-uniform vec4 climate,sourceLight,optics,harborLight,estuary;
+uniform vec4 climate,sourceLight,optics,harborLight,estuary,terrainLight;
 varying vec3 P,W,N,C,A;
 varying float kind;
 ${finish}
@@ -207,6 +210,8 @@ void main(){
     ${riverbank}
     ${shrineFinish}
     ${waterside}
+    ${littoral}
+    ${alluvial}
     if(k==41.){
       float glitter=.5+.5*sin(39.*P.x+4.*sin(28.*P.z)+3.*seconds);
       col=mix(col+C*.27*tint,vec3(.21,.86,.91),.175+.21*glitter);

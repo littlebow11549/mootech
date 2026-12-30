@@ -1,4 +1,4 @@
-import {zones} from './course.mjs?v=sr34'
+import {zones} from './course.mjs?v=sr35'
 
 // Points of interest in the small, two-dimensional compass face only.
 // The navigable coastline has no backdrop or concept-image planes.

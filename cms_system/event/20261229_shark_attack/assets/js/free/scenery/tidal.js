@@ -1,4 +1,4 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,times,sides,scale,lerp} from './mesh.js?v=sr34'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,times,sides,scale,lerp} from './mesh.js?v=sr35'
 
 // The whitewater is attached to the scene, not the viewport. Long ribbons
 // trace a quay or shoreline and emit ballistic spray at exposed corners.

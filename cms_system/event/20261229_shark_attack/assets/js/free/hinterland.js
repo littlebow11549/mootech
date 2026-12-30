@@ -1,5 +1,5 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {mix,smooth,tau} from './sea.js?v=sr34'
+import {mix,smooth,tau} from './sea.js?v=sr35'
 
 // A continuous mountain belt beyond the individual coastal sets. Three rows of
 // folded ridges move at different apparent speeds in the plane of the shore.
@@ -164,7 +164,7 @@ export function distantShore(scene,uniforms){
       varying vec3 col,point,rock;
       varying float mist;
       uniform vec3 haze,tint;
-      uniform vec4 cloudTop,harborLight,estuary;
+      uniform vec4 cloudTop,harborLight,estuary,terrainLight;
       uniform sampler2D noiseTex;
       uniform float seconds;
       void main(){
@@ -188,6 +188,11 @@ export function distantShore(scene,uniforms){
         if(harborLight.x>.01){
           float belt=(1.-smoothstep(.0,41.,point.y+17.13*(n.g-.46)))*.59+.174;
           result=mix(result,vec3(.761,.871,.96),belt*harborLight.x);
+        }
+        if(estuary.z+estuary.w>.0){
+          vec3 backdrop=mix(vec3(.169,.343,.643),vec3(.667,.769,.926),.16+.81*mist);
+          float cliff=smoothstep(.0,27.,point.y+6.17*(n.r-.61));
+          result=mix(result,backdrop*(1.076-.167*cliff)+.073*f,min(1.,estuary.z+estuary.w));
         }
         if(estuary.x+estuary.y>.0){
           vec3 range=mix(vec3(.221,.376,.461),vec3(.69,.851,.974),.41+.53*mist);

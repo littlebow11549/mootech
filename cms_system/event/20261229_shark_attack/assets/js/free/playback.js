@@ -1,8 +1,8 @@
 import {hz,chase,bonus} from './run-log.js?v=sr24'
-import {Race} from './race.mjs?v=sr34'
-import {sectorLength,lapLength} from './course.mjs?v=sr34'
-import {dice} from './sea.js?v=sr34'
-import {direct} from '../bonus.js?v=sr34'
+import {Race} from './race.mjs?v=sr35'
+import {sectorLength,lapLength} from './course.mjs?v=sr35'
+import {dice} from './sea.js?v=sr35'
+import {direct} from '../bonus.js?v=sr35'
 
 // A recording of accepted input drives the same fixed-step Race. Seeking
 // never writes to a player's wallet, bonus route or high scores.

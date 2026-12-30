@@ -1,4 +1,4 @@
-import {M,PI,tau,sin,cos,abs,max,mix,lerp,times,sides,scale} from './mesh.js?v=sr34'
+import {M,PI,tau,sin,cos,abs,max,mix,lerp,times,sides,scale} from './mesh.js?v=sr35'
 
 // Split cane, bound bundles, woven baskets and palm-thatched vaults.
 export function reedwork(b){

@@ -1,4 +1,4 @@
-import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,times,sides,scale,lerp} from './mesh.js?v=sr34'
+import {M,PI,tau,sin,cos,sqrt,min,max,abs,pow,mix,times,sides,scale,lerp} from './mesh.js?v=sr35'
 const gold=0xe49933,ivory=0xfff1ce,postOak=0xb47d46,rope=0xffe7b2,red=0xf52826,teal=0x229bc2
 
 export function carpentry(b){

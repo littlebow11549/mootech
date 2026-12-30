@@ -1,7 +1,7 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {smooth} from './sea.js?v=sr34'
-import {combustionVertex,combustionFragment,turbulence} from './combustion.js?v=sr34'
-import {pressureSpray} from './surf-burst.js?v=sr34'
+import {smooth} from './sea.js?v=sr35'
+import {combustionVertex,combustionFragment,turbulence} from './combustion.js?v=sr35'
+import {pressureSpray} from './surf-burst.js?v=sr35'
 
 // Render only the local event at a capped resolution. The ordinary game,
 // UI, text, AA and colour output are untouched. The flare samples only

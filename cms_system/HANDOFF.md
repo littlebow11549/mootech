@@ -1,3 +1,7 @@
+## ENV-35-QA　巨鯊狂襲｜第 15 至 17 區的運河、山城與沙漠河岸
+
+[遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md) · [即時取景](event/20261229_shark_attack/lookbook.html?view=3d&lang=zh#sun)。上一版 sr34 已在 CMS f7c7547 及遊戲中心 ab657a4 驗證，這版 sr35 補上風車海岸、藍頂山城及金字塔沙海，17 區主景已作本機鏡頭與航線檢查。選單維持直式，手機進入遊玩才隨裝置旋轉。後續第 18 至 20 區接赤岩、鐵橋和海神遺跡，實體手機與玩家視覺驗收待辦。
+
 ## SL08 · 巔峰極限工具列
 
 [活動](event/20261230_summit_limit/index.html?lang=zh) · [工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md#sl08--頂部按鈕一致性) · [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant)。依玩家截圖，紀錄、說明、音量採共用亮藍方框與同套白色圖示，靜音只換聲波與叉號。三鍵同尺寸、間距、滑入、按壓及焦點。調整僅限本活動，保留 SL07 的 11549 入口和 SL06 備份。

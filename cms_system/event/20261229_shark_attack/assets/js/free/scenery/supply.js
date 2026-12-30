@@ -12,7 +12,7 @@ async function fallback(key){
   if(!job||job.busy)return
   job.busy=true
   try{
-    const {forge}=await import('./forge.js?v=sr34')
+    const {forge}=await import('./forge.js?v=sr35')
     const value=await forge(key)
     complete(key,value)
   }catch(error){
@@ -33,7 +33,7 @@ function request(key){
     if(!blocked){
       try{
         if(!thread){
-          thread=new Worker(new URL('./worker.js?v=sr34',import.meta.url),{type:'module',name:'Shark Rush coast'})
+          thread=new Worker(new URL('./worker.js?v=sr35',import.meta.url),{type:'module',name:'Shark Rush coast'})
           thread.onerror=event=>{event.preventDefault();terminate()}
           thread.onmessageerror=terminate
           thread.onmessage=({data})=>{

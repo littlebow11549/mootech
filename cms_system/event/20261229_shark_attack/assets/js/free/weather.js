@@ -110,7 +110,7 @@ export const reflection=`
   uniform float flash;
   uniform vec3 haze,zenith;
   uniform vec4 optics,air;
-  uniform vec4 sourceLight,phenomena,skyline,cloudTop,harborLight,estuary;
+  uniform vec4 sourceLight,phenomena,skyline,cloudTop,harborLight,estuary,terrainLight;
   vec3 reflectSky(vec3 c,vec3 ray,float glint,float height,float d){
     float strength=sourceLight.w;
     float mobile=1.-smoothstep(.46,1.13,resolution.x/max(1.,resolution.y));
@@ -167,6 +167,36 @@ export const reflection=`
       canal+=light*(vec3(1.,.421,.054)*amber+vec3(.99,.136,.014)*crimson)*(.43+.582*smoothstep(4.,27.,d));
       canal+=vec3(.02,.05,.11)*smoothstep(12.,57.,d);
       painted=mix(painted,canal,harborLight.w);
+    }
+    if(terrainLight.x>.0){
+      float u=-ray.x+.227*(glint-.51);
+      float lamp=exp(-12.61*abs(u-.646))+.67*exp(-9.61*abs(u+.477));
+      float flicker=smoothstep(.579,.736,glint+.129*cos(77.*height+.331*d));
+      vec3 stream=base*vec3(.731,.94,.931)+vec3(.011,.059,.061);
+      stream+=vec3(.991,.464,.17)*(path*.443+lamp*(.077+.63*glare+.741*flicker));
+      stream+=vec3(.29,.236,.163)*flicker;
+      painted=mix(painted,stream,terrainLight.x);
+    }
+    if(estuary.w>.0){
+      float u=-ray.x+.171*(glint-.512);
+      float fuchsia=exp(-23.31*abs(u+.374));
+      float amber=exp(-19.73*abs(u-.551));
+      float highLight=smoothstep(.623,.769,glint+.19*sin(49.*height+.77*d));
+      vec3 sea=base*vec3(.633,.741,.911)+vec3(.011,.029,.111);
+      sea+=vec3(.21,.371,.499)*highLight*.687;
+      sea+=vec3(.973,.11,.311)*fuchsia*(.039+.273*glare+.79*highLight);
+      sea+=amber*vec3(.783,.396,.139)*(.12+.347*glare);
+      painted=mix(painted,sea,estuary.w);
+    }
+    if(estuary.z>.0){
+      float u=-ray.x+.213*(glint-.51);
+      float reflected=exp(-17.*abs(u-.451));
+      float swell=smoothstep(.61,.773,glint+.16*sin(26.*height+1.41*d));
+      vec3 bay=base*vec3(.76,.751,.769)+vec3(.027,.071,.079);
+      bay+=vec3(.543,.663,.794)*swell*.39;
+      bay+=reflected*vec3(.694,.361,.134)*(.146+.463*glare);
+      bay+=vec3(.147,.21,.25)*smoothstep(23.,99.,d);
+      painted=mix(painted,bay,estuary.z);
     }
     if(estuary.y>.0){
       float gleam=smoothstep(.54,.703,glint+.13*sin(73.*height+.711*d));
