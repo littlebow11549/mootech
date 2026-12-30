@@ -1,11 +1,9 @@
 /* CMS v3 curated skin collection.
    Component semantics are declared once; each skin below only supplies a palette. */
 :root:is(
-  [data-skin="obsidian-copper"],
   [data-skin="arctic-cyan"],
   [data-skin="crimson-noir"],
-  [data-skin="midnight-gold"],
-  [data-skin="sage-atelier"]
+  [data-skin="midnight-gold"]
 ) {
   --icon-muted: var(--skin-icon-muted);
   --cal-icon: var(--icon-muted);
@@ -72,39 +70,6 @@
   --shadow-primary-sm: 0 4px 12px var(--skin-shadow);
   --shadow-glow: 0 0 0 1px var(--accent);
   --accent-glow: 0 0 0 1px color-mix(in oklch, var(--accent) 42%, transparent) inset;
-}
-
-:root[data-skin="obsidian-copper"] {
-  color-scheme: dark;
-  --bg: #0d0e0f;
-  --bg-elev: #151719;
-  --bg-card: #1d2022;
-  --bg-card-hi: #272b2d;
-  --line: rgba(222, 171, 122, 0.10);
-  --line-hi: rgba(222, 171, 122, 0.25);
-  --text: #f3eee8;
-  --text-mid: rgba(243, 238, 232, 0.72);
-  --text-dim: rgba(243, 238, 232, 0.45);
-  --text-on-accent: #21150d;
-  --text-on-accent-soft: #fff3e7;
-  --skin-icon-muted: rgba(243, 238, 232, 0.70);
-  --skin-calendar-filter: invert(91%) sepia(8%) saturate(270%) hue-rotate(342deg) brightness(1.05);
-  --skin-calendar-hover-filter: invert(74%) sepia(45%) saturate(620%) hue-rotate(341deg) brightness(1.05);
-  --accent: #d8a06b;
-  --accent-2: #edc49e;
-  --accent-3: #b87545;
-  --accent-ink: #21150d;
-  --accent-shade: #070707;
-  --primary-start: #edc49e;
-  --primary: #d8a06b;
-  --primary-end: #a9663c;
-  --live: #ff565e;
-  --positive: #65d5a1;
-  --negative: #ff7278;
-  --warning: #e8b85d;
-  --tier-next: #d58e45;
-  --skin-shadow: rgba(0, 0, 0, 0.36);
-  --skin-inset: rgba(255, 255, 255, 0.035);
 }
 
 :root[data-skin="arctic-cyan"] {
@@ -204,41 +169,4 @@
   --tier-next: #d79c43;
   --skin-shadow: rgba(0, 0, 0, 0.36);
   --skin-inset: rgba(255, 255, 255, 0.035);
-}
-
-:root[data-skin="sage-atelier"] {
-  color-scheme: light;
-  --bg: #dfe3dc;
-  --bg-elev: #ecefe9;
-  --bg-card: #f4f5ef;
-  --bg-card-hi: #e5e9e2;
-  --line: rgba(43, 62, 55, 0.12);
-  --line-hi: rgba(43, 62, 55, 0.26);
-  --page-background:
-    radial-gradient(ellipse 70% 48% at 0% 0%, rgba(242, 238, 222, 0.52) 0%, transparent 64%),
-    radial-gradient(ellipse 54% 44% at 100% 100%, rgba(78, 112, 99, 0.10) 0%, transparent 66%);
-  --text: #26332e;
-  --text-mid: rgba(38, 51, 46, 0.72);
-  --text-dim: rgba(38, 51, 46, 0.48);
-  --text-on-accent: #26332e;
-  --text-on-accent-soft: #31433c;
-  --skin-icon-muted: rgba(38, 51, 46, 0.62);
-  --skin-calendar-filter: invert(26%) sepia(10%) saturate(525%) hue-rotate(104deg) brightness(0.84);
-  --skin-calendar-hover-filter: invert(34%) sepia(25%) saturate(680%) hue-rotate(103deg) brightness(0.82);
-  --accent: #9ab7ac;
-  --accent-2: #4f695f;
-  --accent-3: #9a7844;
-  --accent-ink: #26332e;
-  --accent-shade: #f4f5ef;
-  --primary-start: #c5d6cf;
-  --primary: #9ab7ac;
-  --primary-end: #82a398;
-  --live: #c83f4d;
-  --positive: #267a57;
-  --negative: #bd3f4b;
-  --warning: #987034;
-  --balance-text: #705022;
-  --tier-next: #7c4b16;
-  --skin-shadow: rgba(43, 62, 55, 0.10);
-  --skin-inset: rgba(255, 255, 255, 0.45);
 }

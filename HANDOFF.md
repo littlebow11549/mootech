@@ -1,3 +1,15 @@
+## 2026-12-30｜v3 移除三個 skin；v2 移除 Fashion Blue、分類與換主題動態
+
+- 需求：「v3這3個skin移除」（Obsidian Copper、Jade Jackpot、Sage Atelier）、「v2移除這個」（Fashion Blue）、「v2你切換的時候要有動態。不要直接切換。很沒sense」。
+- 設計調用紀錄：採用 skill-library `ui-craft` 動效原則（位移／縮放、單一緩動、尊重減少動態）；不用 character-motion（非角色）。①設計系統＋③互動動效，中央代辦，未另派代理。
+- v3 剩 7 套：Pearl Signature、Emerald Nocturne、Arctic Cyan、Midnight Gold、Crimson Noir、Sapphire Royale、Cosmic Amethyst。存過已移除 skin 的人：淺色回 `white`，深色回 `blue`（head 腳本與 `restoreSkin` 都處理）。`jade-jackpot.css` 刪除。
+- v2 剩 5 套：Emerald、Aurora、Noir Gold、Rose Graphite、Cosmic Pink；存過 Fashion Blue 或後台只公開它的人回 Emerald／完整清單。
+- v2 首頁分類切換：卡片依序離場、新卡接著進場，位移用 `translate`（用 `transform` 會被 `scale` 一起縮，兩頁會重疊）；分類標籤底框滑到新分類。減少動態時改為淡入淡出。取代 `dd64148` 的整塊滑動。
+- v2 換主題（桌機＋手機版）：`shared/skin-switch/skin-switch.js`，新配色由點擊處圓形展開；不支援 View Transitions 的瀏覽器直接切換。
+- 驗證（桌面 Chromium 模擬）：v3 7 套＋3 個舊 id、換頁、手機版、後台；v2 1440／390 自動輪播、往前往後、快速連點、捲動後切換、減少動態、舊設定；無 404、console 無錯。
+- 未驗證：實體手機、Safari／Firefox。v2 手機版首頁沒有這個分類輪播，未加。
+- 前一版 `abff4e6`：Deploy 1236 success。
+
 ## 2026-12-30｜v4 新增外觀「極光青」
 
 - 需求：「新增一種skin」（未指定版本與顏色；中央代定為 v4、青色系）。
