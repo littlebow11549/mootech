@@ -1,4 +1,4 @@
-import {finishGLSL} from './finishes.js?v=sr20'
+import {finishGLSL} from './finishes.js?v=sr23'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 
 // Each solid carries its daylight and contact shadows in COLOR_0. No image or UV sampling.

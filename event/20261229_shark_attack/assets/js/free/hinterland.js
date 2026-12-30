@@ -1,5 +1,5 @@
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {mix,smooth,tau} from './sea.js?v=sr20'
+import {mix,smooth,tau} from './sea.js?v=sr23'
 
 // A continuous mountain belt beyond the individual coastal sets. Three rows of
 // folded ridges move at different apparent speeds in the plane of the shore.

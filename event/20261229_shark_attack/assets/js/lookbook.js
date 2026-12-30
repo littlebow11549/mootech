@@ -261,7 +261,7 @@
       loading=true
       el('hold').hidden=true
       note('waitScene')
-      import('./free/study.js?v=sr22').then(mod=>mod.openStudy(el('realtime'),problem,()=>{
+      import('./free/study.js?v=sr23').then(mod=>mod.openStudy(el('realtime'),problem,()=>{
         note('loopDone');pause(true)
       })).then(ready=>{loading=false;stage=ready;display()}).catch(problem)
     }
