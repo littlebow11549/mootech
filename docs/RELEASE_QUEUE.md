@@ -1,5 +1,7 @@
 # 發布佇列
 
+- SL03／SL03.1　「爬得越高。風雪要越大」「滑入冰塊時要有音效」｜753f763。依已站穩層數控制遠近雪和山風，滑過發光冰格有音效，橫向手勢不代替點擊。沿用 [CMS 活動](../event/20261230_summit_limit/index.html?lang=zh) 及 [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant)，[驗收表](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。
+
 - SR-19　「主選單也要有鯊魚在跑的畫面」「每到一個場景。就要有地區顯示」「boost時 速度線特效」「鯊Ｂ只露出魚鰭」｜[預覽](../event/20261229_shark_attack/play.html?art=1&standalone=1) · [全程巡覽](../event/20261229_shark_attack/lookbook.html?view=lap) · [檢查](../event/20261229_shark_attack/qa/archipelago/visual-cues.mjs)。沿用 2b7327a，未切換預設遊戲。實機與美術複核待收。
 
 - ART-18　「先出預覽圖。再做3D」「鯊魚風格 跟鯊B不同」｜[環島圖鑑](../event/20261229_shark_attack/lookbook.html) · 62 張。主角與船以 V2 原始模型取景，場景和道具概念圖分開標示。接續 UI-17.1，不改預設遊戲畫面。

@@ -1,3 +1,11 @@
+## SL03・巔峰極限｜七層風雪和冰格滑入聲
+
+玩家新增「爬得越高。風雪要越大」「滑入冰塊時要有音效」。接 SL02.2，上游 9ab68de。實作與測試 753f763。中央交總監指定③海拔風雪及滑入手勢分支，④雪絲與飛粉、②直式和桌機兩側、⑤風聲避讓、⑥獨立跨尺寸操作，由 Codex 分段承辦。詳見 [工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md)、[驗收](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md) 和 [執行方式](event/20261230_summit_limit/README.md)。
+
+- [遊戲中心直達](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant) 在 games 的 e7975945 及合併 c9712906 [部署成功](https://github.com/littlebow11549/games/actions/runs/52676248351)。玩家回報看不到時首頁仍為舊版。正式首頁 04:11 UTC 已能以首張遊戲卡進入繁中，手機和電腦各驗收到 120 枚。CMS 與遊戲中心共用同一遊戲，風雪更新僅由 CMS main 發布。
+- [GEN008](event/20261230_summit_limit/assets/js/weather.js) 依已站穩層數連續增加雪量與側風。錄得遠景 71→353 粒，旗速 1→5.9 倍，山風音量遇嚮導自動降低。說明可暫停，背景、彈窗、離屏、減少動態均停止重畫。滑入聲取 SFX002，手指橫滑經過 5 格不落子。 [天氣](event/20261230_summit_limit/qa/weather.py)、[手勢](event/20261230_summit_limit/qa/glide.py)、攀登、碎冰、五語配音與一般流程由 Chromium 模擬。遊戲設定和圖集未改。
+- 公開版本以此提交的 Pages 結論與正式站操作為準。未接金流，未驗實體手機、母語口音及玩家最終美術。新活動待玩家明說 OK 才依規則備份，勿備份私人聲線或金鑰。
+
 ## SR-19　巨鯊狂襲｜圖鑑對照與環島巡覽
 
 [圖鑑對照](event/20261229_shark_attack/lookbook.html?view=3d#sun) · [一圈](event/20261229_shark_attack/lookbook.html?view=lap) · [雙模式預覽](event/20261229_shark_attack/play.html?art=1&standalone=1) · [工單](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。沿用 ART-18 和 Kevin V2 模型。選單加入連續追逐、換景與表情，進區時顯示五語羅盤地名，衝刺配放射網點速度線，開獎金局前僅露背鰭。圖鑑的動態對照使用遊戲模型與程式，不連帳戶。預設正式入口保留既有 UI。30 區、道具與動作的進一步精修、WebGL 瀏覽器與實機錄影待收。
