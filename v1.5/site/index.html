@@ -108,9 +108,9 @@
     </div>
 
     <script src="../../shared/games/catalog.js?v=20261229-1"></script>
-    <script src="assets/js/data.js?v=20261230-m"></script>
-    <script src="../../shared/dock/dock.js?v=20261230-m"></script>
-    <script src="assets/js/site.js?v=20261230-m"></script>
+    <script src="assets/js/data.js?v=20261230-p10"></script>
+    <script src="../../shared/dock/dock.js?v=20261230-n"></script>
+    <script src="assets/js/site.js?v=20261230-n"></script>
     <script>
       window.WIN15_PAGE_INIT = function () {
         var D = window.WIN15_DATA;
@@ -230,18 +230,17 @@
         }).join('');
         var promoStrip = W.qs('[data-promo-home-strip]');
         var promoDotEls = W.qsa('[data-promo-dot]', promoDots);
-        function promoCardStep() {
-          var card = promoTrack.querySelector('[data-promo-home-card]');
-          var trackStyle = window.getComputedStyle(promoTrack);
-          return ((card && card.offsetWidth) || 240) + (parseFloat(trackStyle.gap) || 0);
+        /* Dots map to scroll progress: a wide screen shows several cards, so stepping by card would leave the last dots unreachable. */
+        function promoDotStep() {
+          return Math.max(1, promoStrip.scrollWidth - promoStrip.clientWidth) / Math.max(1, promoDotEls.length - 1);
         }
         promoDotEls.forEach(function (dot, i) {
           W.on(dot, 'click', function () {
-            promoStrip.scrollTo({ left: i * promoCardStep(), behavior: 'smooth' });
+            promoStrip.scrollTo({ left: i * promoDotStep(), behavior: 'smooth' });
           });
         });
         W.on(promoStrip, 'scroll', function () {
-          var active = Math.round(promoStrip.scrollLeft / promoCardStep());
+          var active = Math.round(promoStrip.scrollLeft / promoDotStep());
           promoDotEls.forEach(function (dot, i) { dot.classList.toggle('is-active', i === active); });
         });
 
