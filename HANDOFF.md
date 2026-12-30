@@ -12,6 +12,10 @@
 - `scripts/verify-summit-entry.py`、`verify-shark-hub.py` 原本從總控台卡片進入，改由 v4 活動頁進入。本環境沒有 Python Playwright，兩支只做語法檢查，未實跑。
 - 驗證（桌面 Chromium 模擬）：總控台 1440／390 無錯誤、無橫向溢出；v4 活動頁 en／ko 點進兩個遊戲都能開啟。未驗證：實體手機。
 
+## HUD-26　巨鯊狂襲｜獎金模式倍率區的魚群與氣泡
+
+[遊戲](v4/site/shark-rush.html) · [工單與驗收](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。承接 LOAD-25，③④⑥ 依使用者截圖在 event/shark-ports-loading 新增兩側小魚群、尾鰭動作及上升泡泡，沿用遊戲時鐘。出航、航行及停留結算都顯示。橫式與減少動態保留原畫面。未改遊戲規則和 3D 角色。WebGL 瀏覽器截圖、五例介面備援測試通過。尚待實機和玩家確認，三十區場景另外製作。
+
 ## 2026-12-30｜v2 首頁分類輪播整頁切換；v3 側欄新活動 NEW 標籤
 
 - 需求：「v2 進度條到了的時候要有整頁切換的動態」；「v3 新活動要有跟v4一樣的new」。
