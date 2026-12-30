@@ -25,15 +25,15 @@
 <link rel="stylesheet" href="assets/css/play.css?v=sr16">
 <link rel="stylesheet" href="assets/css/lobby.css?v=sr16">
 <link rel="stylesheet" href="assets/css/arrival.css?v=sr19">
-<link rel="stylesheet" href="assets/css/loading.css?v=sr22">
+<link rel="stylesheet" href="assets/css/loading.css?v=sr25">
 </head>
 <body>
 <div id="viewport">
-<section id="opening" aria-live="polite">
+<div id="opening" aria-live="polite">
   <div id="artbar" role="progressbar" data-label="loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
   <p id="artstatus" role="status" data-text="loadingRun">正在準備航程</p>
   <button type="button" id="artretry" data-text="artworkRetry" hidden>重新載入</button>
-</section>
+</div>
 <main id="lobby" inert aria-busy="true" data-label="menu" aria-label="主選單">
   <div class="wave-cover" aria-hidden="true">
     <div class="greeting">
@@ -110,7 +110,7 @@
       </div>
     </div>
   </div>
-  <section id="splash" data-mode="bonus" hidden>
+  <div id="splash" data-mode="bonus" hidden>
     <img id="loadingScene" width="1024" height="1536" alt="" fetchpriority="high">
     <button type="button" id="loadBack" data-text="menu" data-label="toMenu" aria-label="返回主選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 12 4l9 8M5 10v10h5v-6h4v6h5V10"/></svg>主選單</button>
     <div class="load-copy">
@@ -118,7 +118,7 @@
       <div id="loadbar" role="progressbar" data-label="loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
       <p id="loading" role="status" data-text="loadingRun">正在準備航程</p>
     </div>
-  </section>
+  </div>
   <div id="notice" role="status" hidden></div>
 </div>
 </div>

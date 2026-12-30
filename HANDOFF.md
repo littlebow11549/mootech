@@ -1,3 +1,7 @@
+## LOAD-25　巨鯊狂襲｜首次載入白色底板
+
+[CMS](v4/site/shark-rush.html) · [工單及重現](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。b315dfe 基準。共用文件樣式套到進度外層。②③⑥ 依既有分工，在 event/shark-ports-loading 將開場與獎金載入層獨立，沿用圖片解碼及重試策略。五語 Chromium 載入失敗重試、直橫版及桌面通過。待實體手機複驗。場景另單追蹤。
+
 ## SL04 · 巔峰極限｜冰塊回彈、機率天氣展演與登山音效
 
 延續 SL03.2（2948f6f），實作 3e19a52，合併上游至 989ba60。中央交總監指派③互動與動畫、②版面、④美術、⑤多語與音效、⑥回歸。Codex 依 [工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md) 分段承辦。[遊玩](event/20261230_summit_limit/index.html?lang=zh) · [v4 Events](v4/site/events.html) · [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant) · [驗證範圍](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)
