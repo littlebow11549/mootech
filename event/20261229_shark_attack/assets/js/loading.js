@@ -4,7 +4,8 @@ window.SharkLoading=(()=>{
   const el=document.getElementById('splash')
   const mode=el.dataset.mode,bar=document.getElementById('loadbar')
   const label=document.getElementById('loading')
-  let percent=0,began,shown=false
+  const scene=document.getElementById('loadingScene')
+  let percent=0,began,shown=false,painted
   function update(value){
     if(!shown)return
     percent=Math.max(percent,Math.min(100,Math.round(value)))
@@ -14,13 +15,24 @@ window.SharkLoading=(()=>{
   }
   function begin(){
     if(shown)return
-    el.style.setProperty('--loading-scene','url("'+EVENT_CONFIG.images[mode+'Loading']+'")')
+    const path=EVENT_CONFIG.images[mode+'Loading']
+    if(scene.getAttribute('src')!==path)scene.src=path
     shown=true;began=performance.now()
     el.hidden=false;update(5)
+    // The first visible frame can be later than the initial fetch, especially on a cold cache.
+    painted=scene.decode?scene.decode().then(()=>new Promise(done=>{
+      requestAnimationFrame(()=>requestAnimationFrame(()=>done(performance.now())))
+    })).catch(()=>began):Promise.resolve(began)
   }
   async function end(){
+    if(!shown)return
+    let timer
+    // A missing illustration must never block a playable game.
+    const since=await Promise.race([painted,new Promise(done=>{timer=setTimeout(()=>done(began),1200)})])
+    clearTimeout(timer)
+    if(!shown)return
     update(100)
-    const remaining=Math.max(205,860-(performance.now()-began))
+    const remaining=Math.max(205,1200-(performance.now()-since))
     await new Promise(resolve=>setTimeout(resolve,remaining))
     el.hidden=true;shown=false
   }
@@ -40,6 +52,10 @@ window.SharkLoading=(()=>{
     SharkText.paint()
   }
   addEventListener('shark:locale',()=>update(percent))
-  if(mode==='chase')begin()
+  if(mode==='chase'){
+    // Size the frame before the ES module graph and GLB downloads finish.
+    bindGameView(()=>window.dispatchEvent(new Event('shark:rotate')))
+    begin()
+  }
   return {begin,update,end,cancel,failed}
 })()
