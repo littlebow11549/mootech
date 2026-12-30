@@ -41,6 +41,7 @@
     'skin.amethyst': { zh: '紫水晶', en: 'Amethyst', ko: '자수정', th: 'อเมทิสต์' },
     'skin.azure': { zh: '深海藍', en: 'Azure', ko: '애저', th: 'ฟ้าคราม' },
     'skin.rose': { zh: '玫瑰紅', en: 'Rose', ko: '로즈', th: 'โรส' },
+    'skin.aurora': { zh: '極光青', en: 'Aurora', ko: '오로라', th: 'ออโรรา' },
     'skin.teal': { zh: '電競綠', en: 'Esports Green', ko: '게이밍 그린', th: 'เขียวเกมมิ่ง' },
     'ui.skip': { zh: '跳到主要內容', en: 'Skip to content', ko: '본문으로 건너뛰기', th: 'ข้ามไปยังเนื้อหาหลัก' },
     'ui.close': { zh: '關閉', en: 'Close', ko: '닫기', th: 'ปิด' },

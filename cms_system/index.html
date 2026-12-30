@@ -5,8 +5,8 @@
     <title>cms_system</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="CMS System unified preview hub: CMS_Frontend_v1.5, CMS_Frontend_v2, CMS_Frontend_v3 and CMS_Frontend_v4 with their design studios, plus the archived designs Archived_Design_01 to 03." />
-    <link rel="stylesheet" href="v4/site/assets/css/tailwind.css?v=20261230-m" />
-    <link rel="stylesheet" href="assets/style.css?v=20261230-m" />
+    <link rel="stylesheet" href="v4/site/assets/css/tailwind.css?v=20261230-aurora" />
+    <link rel="stylesheet" href="assets/style.css?v=20261230-t" />
   </head>
   <body>
     <header class="hub-bar">
@@ -28,21 +28,11 @@
           <div class="hub-card-body">
             <div class="hub-card-tags"><span class="badge badge-gold">Latest</span><span class="badge">Bet100 Dark Product</span></div>
             <h3 class="hub-card-title">CMS_Frontend_v4</h3>
-            <p class="hub-card-desc">The current design direction: live video banners, a real game catalogue, 36 pages with records, mall and ten events, four skins and a full design studio.</p>
+            <p class="hub-card-desc">The current design direction: live video banners, a real game catalogue, 36 pages with records, mall and ten events, five skins and a full design studio.</p>
             <div class="hub-card-actions">
               <a class="btn btn-gold" href="v4/site/index.html" target="_blank" rel="noopener">Frontend</a>
               <a class="btn btn-dark" href="v4/studio/index.html" target="_blank" rel="noopener">Design Studio</a>
             </div>
-            <a class="hub-trial" data-trial="summit" href="v4/site/summit-limit.html">
-              <span class="hub-trial-art"><img src="event/20261230_summit_limit/assets/images/summit_limit_IMG002_zh.webp" alt=""></span>
-              <span><strong lang="zh-Hant">巔峰極限</strong><small>Summit Limit</small></span>
-              <span class="btn btn-dark btn-sm" lang="zh-Hant">試玩 →</span>
-            </a>
-            <a class="hub-trial" data-trial="shark" href="v4/site/shark-rush.html">
-              <span class="hub-trial-art"><img src="event/20261229_shark_attack/assets/images/shark_attack_IMG001_crest.webp" alt=""></span>
-              <span><strong lang="zh-Hant">巨鯊狂襲</strong><small>Shark Rush</small></span>
-              <span class="btn btn-dark btn-sm" lang="zh-Hant">試玩 →</span>
-            </a>
           </div>
         </article>
 
@@ -146,27 +136,5 @@
     <footer class="hub-wrap hub-footer">
       <a href="https://github.com/mootech-asia/cms_system">mootech-asia/cms_system</a>
     </footer>
-    <script src="v4/site/assets/js/i18n.js?v=20261230-m"></script>
-    <script src="event/20261229_shark_attack/assets/js/config.js?v=20261229-view"></script>
-    <script>const sharkLogos = window.EVENT_CONFIG.logos;</script>
-    <script src="event/20261230_summit_limit/assets/js/config.js?v=20261230-summit02"></script>
-    <script>
-      const trials = {
-        shark: ['event/20261229_shark_attack/', sharkLogos],
-        summit: ['event/20261230_summit_limit/', window.EVENT_CONFIG.logos]
-      };
-      function syncTrial() {
-        const lang = V7I18N.current();
-        for (const link of document.querySelectorAll('[data-trial]')) {
-          const [folder, logos] = trials[link.dataset.trial];
-          link.querySelector('img').src = new URL(folder + logos[lang], document.baseURI);
-          const url = new URL(link.href);
-          url.searchParams.set('lang', lang);
-          link.href = url.href;
-        }
-      }
-      window.addEventListener('pageshow', syncTrial);
-      window.addEventListener('storage', syncTrial);
-    </script>
   </body>
 </html>

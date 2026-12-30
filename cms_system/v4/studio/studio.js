@@ -23,7 +23,8 @@
     { id: 'azure', label: '深海藍', desc: '深藍黑底＋亮藍主強調（預設）' },
     { id: 'amethyst', label: '紫水晶', desc: '紫黑底＋紫色主強調' },
     { id: 'teal', label: '電競綠', desc: '黑綠底＋螢光綠主強調' },
-    { id: 'rose', label: '玫瑰紅', desc: '酒黑底＋玫瑰紅主強調' }
+    { id: 'rose', label: '玫瑰紅', desc: '酒黑底＋玫瑰紅主強調' },
+    { id: 'aurora', label: '極光青', desc: '深海黑底＋青色主強調' }
   ];
   var SKIN_DEFAULT = 'azure';
   /* 順序＝首頁 index.html 的 [data-section] 預設順序 */

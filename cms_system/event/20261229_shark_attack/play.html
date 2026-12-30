@@ -22,7 +22,7 @@
 <link rel="icon" href="data:,">
 <link rel="preload" as="image" fetchpriority="high" href="assets/images/shark_attack_IMG012_greeting.webp?v=sr14">
 <link rel="stylesheet" href="assets/css/flow.css">
-<link rel="stylesheet" href="assets/css/play.css?v=sr16">
+<link rel="stylesheet" href="assets/css/play.css?v=sr27">
 <link rel="stylesheet" href="assets/css/lobby.css?v=sr16">
 <link rel="stylesheet" href="assets/css/arrival.css?v=sr19">
 <link rel="stylesheet" href="assets/css/loading.css?v=sr25">
@@ -62,6 +62,7 @@
 <div id="game" data-screen="00" hidden>
   <div id="ocean">
     <div id="stage" data-view="chase" aria-hidden="true"><canvas id="bonusWater"></canvas><div id="art" class="chase"></div></div>
+    <canvas id="reefLife" aria-hidden="true"></canvas>
     <div id="toolbar">
       <button id="toLobby" data-text="menu" data-do="lobby" data-label="toMenu" aria-label="返回主選單"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8M5 10v10h5v-6h4v6h5V10"/></svg>主選單</button>
       <div class="wallet"><i class="coin">◆</i><output id="balance" data-label="balance" aria-label="剩餘金幣" aria-live="off"></output></div>
@@ -137,5 +138,6 @@
 <script src="assets/js/sound.js?v=sr16"></script>
 <script src="assets/js/view.js?v=sr16"></script>
 <script src="assets/js/lobby.js?v=sr23"></script>
-<script src="assets/js/play.js?v=sr23"></script>
+<script src="assets/js/reef-life.js?v=sr27"></script>
+<script src="assets/js/play.js?v=sr27"></script>
 </body></html>
