@@ -1182,7 +1182,7 @@
   }
   /* 像 macOS Dock 一樣放大並讓位；view 是捲動容器，room 是卡片上方可用的空間 */
   function vendorDock(track, view, room) {
-    if (window.CmsDock) window.CmsDock(track, { item: '[data-vendor-card]', view: view, room: room });
+    if (window.CmsDock) window.CmsDock(track, { item: '[data-vendor-card]', view: view, room: room, peak: .15, part: 'img' });
   }
 
   window.WIN15 = {

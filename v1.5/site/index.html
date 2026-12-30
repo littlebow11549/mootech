@@ -6,7 +6,7 @@
     <title>CMS_Frontend_v1.5</title>
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/main.css?v=15" />
-    <link rel="stylesheet" href="assets/css/tailwind.css?v=20261229-dock" />
+    <link rel="stylesheet" href="assets/css/tailwind.css?v=20261230" />
     <link rel="stylesheet" href="../../shared/live-banner/live-banner.css?v=20261229-2" />
 </head>
   <body>
@@ -45,7 +45,7 @@
         </section>
 
         <section class="px-5 py-6 xl:px-24">
-          <div class="relative z-[1] pointer-events-none [&_button]:pointer-events-auto flex items-end justify-between pb-3 mb-5 border-b border-transparent [border-image:var(--g-primary)] [border-image-slice:1]">
+          <div class="relative z-[1] pointer-events-none [&_button]:pointer-events-auto flex items-end justify-between pb-3 mb-8 border-b border-transparent [border-image:var(--g-primary)] [border-image-slice:1]">
             <div class="flex items-center gap-2 text-[18px] font-bold text-pink xl:text-[24px]">
               <img src="assets/images/icon/liveCasino2.svg" alt="live casino" class="w-6 h-6" />
               <span data-i18n="navbar.top.liveCasino">라이브 카지노</span>
@@ -56,11 +56,11 @@
               <button type="button" data-live-casino-next><img class="w-5 h-5" src="assets/images/icon/arrow-right2.svg" alt="next" /></button>
             </div>
           </div>
-          <div class="overflow-x-auto -mx-3 px-3 -mt-9 pt-9 -mb-2 pb-3 [&::-webkit-scrollbar]:hidden"><div class="flex gap-4" data-live-casino-grid></div></div>
+          <div class="overflow-x-auto -mx-3 px-3 -mt-16 pt-16 -mb-2 pb-3 pointer-events-none [&>*]:pointer-events-auto [&::-webkit-scrollbar]:hidden"><div class="flex gap-4" data-live-casino-grid></div></div>
         </section>
 
         <section class="px-5 py-6 xl:px-24">
-          <div class="relative z-[1] pointer-events-none [&_button]:pointer-events-auto flex items-end justify-between pb-3 mb-5 border-b border-transparent [border-image:var(--g-primary)] [border-image-slice:1]">
+          <div class="relative z-[1] pointer-events-none [&_button]:pointer-events-auto flex items-end justify-between pb-3 mb-8 border-b border-transparent [border-image:var(--g-primary)] [border-image-slice:1]">
             <div class="flex items-center gap-2 text-[18px] font-bold text-pink xl:text-[24px]">
               <img src="assets/images/icon/liveSports.svg" alt="live sports" class="w-6 h-6" />
               <span data-i18n="navbar.top.sports">스포츠</span>
@@ -71,7 +71,7 @@
               <button type="button" data-live-sports-next><img class="w-5 h-5" src="assets/images/icon/arrow-right2.svg" alt="next" /></button>
             </div>
           </div>
-          <div class="overflow-x-auto -mx-3 px-3 -mt-9 pt-9 -mb-2 pb-3 [&::-webkit-scrollbar]:hidden"><div class="flex gap-4" data-live-sports-grid></div></div>
+          <div class="overflow-x-auto -mx-3 px-3 -mt-16 pt-16 -mb-2 pb-3 pointer-events-none [&>*]:pointer-events-auto [&::-webkit-scrollbar]:hidden"><div class="flex gap-4" data-live-sports-grid></div></div>
         </section>
 
         <section class="px-5 py-6 xl:px-24">
@@ -109,8 +109,8 @@
 
     <script src="../../shared/games/catalog.js?v=20261229-1"></script>
     <script src="assets/js/data.js?v=20261229-dg"></script>
-    <script src="../../shared/dock/dock.js?v=20261229-1"></script>
-    <script src="assets/js/site.js?v=20261229-dock"></script>
+    <script src="../../shared/dock/dock.js?v=20261230-1"></script>
+    <script src="assets/js/site.js?v=20261230"></script>
     <script>
       window.WIN15_PAGE_INIT = function () {
         var D = window.WIN15_DATA;
@@ -170,7 +170,7 @@
         W.qs('[data-live-casino-grid]').innerHTML = D.GAME_VENDORS.live.map(vendorCardHtml).join('');
         W.qs('[data-live-sports-grid]').innerHTML = D.GAME_VENDORS.sports.map(vendorCardHtml).join('');
         W.qsa('[data-live-casino-grid], [data-live-sports-grid]').forEach(function (grid) {
-          W.vendorDock(grid, grid.parentElement, 36);
+          W.vendorDock(grid, grid.parentElement, 56);
         });
         W.qsa('[data-vendor-card]').forEach(function (el) {
           W.on(el, 'click', function () { W.showAlert({ type: 'success', message: W.t('common.openingGame') }); });
