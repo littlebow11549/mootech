@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Summit Limit • Link preview</title>
+<style>body{margin:0}canvas{display:block}</style>
+<canvas width="1200" height="630"></canvas>
+<script>
+const c=document.querySelector('canvas').getContext('2d')
+const cover=new Image(),mark=new Image()
+cover.src='summit_limit_SRC008_cover.png'
+mark.src='summit_limit_SRC009_en.png'
+Promise.all([cover.decode(),mark.decode()]).then(()=>{
+  c.imageSmoothingQuality='high'
+  c.drawImage(cover,-30,0,1260,630)
+  c.shadowColor='#061844a6'
+  c.shadowOffsetY=8
+  c.shadowBlur=16
+  c.drawImage(mark,12,166,464,232)
+  document.body.dataset.ready='yes'
+})
+</script>

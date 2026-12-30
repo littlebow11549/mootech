@@ -1,0 +1,101 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>巔峰極限 • 繁體字標母稿</title>
+<style>body{margin:0}canvas{display:block}</style>
+<canvas width="1536" height="1024"></canvas>
+<script>
+const ctx=document.querySelector('canvas').getContext('2d')
+const title='巔峰極限', navy='#050c4b', white='#fff'
+const ridge=new Image()
+ridge.src='summit_limit_SRC006_crest.png'
+function linear(x,y,w,h,colors){
+  const grad=ctx.createLinearGradient(x,y,w,h)
+  colors.forEach(([p,c])=>grad.addColorStop(p,c))
+  return grad
+}
+function shape(d,fill,stroke,width){
+  const p=new Path2D(d)
+  if(width){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke(p)}
+  ctx.fillStyle=fill
+  ctx.fill(p)
+}
+function icicle(x,y,size){
+  ctx.save()
+  ctx.translate(x,y)
+  ctx.scale(size,size)
+  shape('M-25 -15L23 -16 14 50 3 39 -8 112 -17 56Z','#0580ff',navy,13)
+  shape('M-21 -8L19 -12 10 29 6 22 -8 102 -14 28Z','#25faff')
+  shape('M-21 -8L-14 22 -8 102 -6 2 14 11.18 -13Z','#e4feff')
+  ctx.restore()
+}
+function sparkle(x,y,s){
+  ctx.save()
+  ctx.translate(x,y)
+  ctx.scale(s,s)
+  ctx.shadowBlur=11
+  ctx.shadowColor='#1eeaff'
+  shape('M-57 0Q-4 -3 0 -68Q0 -1 57 0Q3 4 0 68Q-4 3 -57 0Z',white)
+  ctx.restore()
+}
+function snow(x,y,w){
+  ctx.save()
+  ctx.translate(x,y)
+  ctx.scale(w,w)
+  const d='M0 18Q-12 -3 9 -18Q24 -35 49 -34Q77 -68 116 -47Q147 -55 168 -30Q194 -29 202 -8Q207 2 191 2Q170 8 153 1Q132 14 107 5Q83 14 76 29Q66 34 68 11Q47 5 31 14Q23 26 15 17Q7 34 0 18Z'
+  shape(d,linear(0,-44,9,29,[[0,white],[.61,'#effaff'],[1,'#67caff']]),navy,10)
+  shape('M-1 4Q12 -21 38 -18Q60 -47 92 -38Q121 -52 153 -19Q128 -23 106 -12Q77 -30 56 -6Q47 -11 20 -2Z',white)
+  ctx.restore()
+}
+async function render(){
+  await ridge.decode()
+  ctx.drawImage(ridge,154,79,1230,411)
+  ctx.save()
+  ctx.translate(768,611)
+  ctx.transform(1,-.038,-.185,1,0,0)
+  ctx.font='700 344px "Noto Sans CJK TC"'
+  ctx.textAlign='center'
+  ctx.lineJoin="bevel"
+  ctx.scale(1,1.18)
+  function letters(fill,stroke,width,x=0,y=120){
+    ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.fillStyle=fill
+    ctx.strokeText(title,x,y);ctx.fillText(title,x,y)
+  }
+  for(const [color,width] of [[navy,84],[white,73],[navy,54]]){
+    letters(color,color,width,10,149)
+    letters(color,color,width)
+  }
+  icicle(-512,148,.79);icicle(-163,165,.54)
+  icicle(168,163,.91);icicle(546,149,.68)
+  const depth=linear(0,0,38,16,[[0,'#005ae1'],[.55,'#16c1ff'],[1,'#0064dc']])
+  for(let i=24;i>0;i--) letters(i>19?'#0747d7':depth,'#1186f6',4,i*.44,120+i)
+  letters(navy,navy,7)
+  const face=linear(0,-155,-7,141,[[0,white],[.33,'#f5feff'],[.5,'#dcfaff'],[.51,'#92f8ff'],[.82,'#0de5ff'],[1,'#21acf5']])
+  letters(face,'#c9ffff',2)
+  const mask=document.createElement('canvas')
+  mask.width=1536;mask.height=1024
+  const m=mask.getContext('2d')
+  m.setTransform(ctx.getTransform())
+  m.fillStyle='#ffffff7a'
+  for(let i=-7;i<=7;i++){
+    const x=i*104
+    m.fill(new Path2D('M'+x+' -156l21 3 -137 255 81 -100 -85 132Z'))
+    m.fill(new Path2D('M'+x+' 138l35 -70 -16 65 66 -12Z'))
+  }
+  m.font=ctx.font;m.textAlign='center'
+  m.globalCompositeOperation='destination-in'
+  m.fillStyle=white;m.fillText(title,0,120)
+  ctx.save()
+  ctx.resetTransform()
+  ctx.drawImage(mask,0,0)
+  ctx.restore()
+  snow(-650,-148,.72)
+  snow(-237,-170,.67)
+  snow(116,-164,.78)
+  snow(454,-164,.9)
+  sparkle(-405,0,.66);sparkle(61,-36,.97)
+  sparkle(619,50,.6);sparkle(299,135,.4)
+  ctx.restore()
+  document.body.dataset.ready='yes'
+}
+render()
+</script>

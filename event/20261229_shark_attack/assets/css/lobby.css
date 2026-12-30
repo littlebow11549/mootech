@@ -1,0 +1,156 @@
+/* Reserve the full idle silhouette down to the lowest open jaw. Keep the
+   actor on the game axis even when a phone is in landscape. */
+#lobby{
+ --water:url(../images/shark_attack_IMG006_underwater.webp);
+ --safe:max(2cqh,env(safe-area-inset-bottom) / var(--scale));
+ --squeeze:min(.55cqh,(var(--safe) - 2cqh) / 4);--gap:calc(1.4cqh - var(--squeeze));
+ --span:max(100%,100vw / var(--scale));--depth:max(100%,100dvh / var(--scale));
+ height:100%;position:relative;display:grid;grid-template-rows:45.2cqh minmax(0,1fr) var(--safe);
+ isolation:isolate;overflow:visible;color:white
+}
+/* Only the scenery extends beyond the portrait game on desktop. The two
+   crops share a horizon and focal length, including the still first frame. */
+#lobby .wave-cover{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:var(--span);height:var(--depth);z-index:-2;pointer-events:none;overflow:hidden;
+ background:linear-gradient(#0a66df,#47caff 41%,#0045b2 54%,#001251)
+}
+#lobby .wave-cover:before,#lobby .wave-cover:after{
+ content:'';position:absolute;left:50%;transform:translateX(-50%);z-index:-1
+}
+#lobby .wave-cover:before{
+ top:calc(50% - 9cqh);bottom:0;width:100%;
+ background:#001251 var(--water) center top/100% 100% no-repeat
+}
+#lobby .wave-cover:after{
+ top:calc(50% - 102.7cqh);height:112cqh;width:max(100%,360cqh);
+ background:var(--panorama) center/100% 100% no-repeat;
+ mask-image:linear-gradient(black 94cqh,transparent 99cqh)
+}
+#lobby .greeting{
+ position:absolute;left:50%;top:calc(50% - 54.7cqh);transform:translateX(-50%);height:64cqh;aspect-ratio:8/5;
+ mask-image:
+  linear-gradient(90deg,transparent 1%,black 17%,black 83%,transparent 99%),
+  linear-gradient(transparent,black 5%,black 79%,transparent 98%);
+ mask-composite:intersect
+}
+/* The portrait crop already fills phones. Skip the large desktop extension.
+   Preserve the round bubbles by fitting the waterline and reef separately. */
+@media(max-width:520px) and (min-aspect-ratio:20/47) and (max-aspect-ratio:29/50){
+ #viewport[data-wide=false] #lobby .wave-cover:after{display:none}
+}
+@media(max-aspect-ratio:1/1){
+ #viewport[data-wide=false] #lobby .wave-cover:before{background-size:max(100%,68cqh) 100%}
+ #viewport[data-wide=false] #lobby:before{
+  content:'';position:absolute;left:50%;transform:translateX(-50%);width:var(--span);
+  top:calc(50% + 10cqh);height:calc(var(--depth) / 2 - 10cqh);z-index:-1;pointer-events:none;
+  background:var(--water) center bottom/100% 100% no-repeat;
+  mask-image:linear-gradient(transparent 26%,black 72%)
+ }
+}
+.greeting img,.greeting video{display:block;position:absolute;inset:0;width:100%;height:100%}
+.greeting video{opacity:0}
+.greeting video.ready{opacity:1}
+.reef-air{position:absolute;inset:auto 0 0;height:57%;z-index:-1;pointer-events:none}
+.reef-air i{
+ position:absolute;bottom:7%;width:1.24cqh;aspect-ratio:1;border-radius:50%;opacity:0;
+ background:radial-gradient(circle at 30% 23%,white 5%,transparent 19%),
+   radial-gradient(circle at 54% 59%,transparent 43%,#46bfff94 53%,#dcfcff 66%,transparent 72%);
+ box-shadow:inset 0 -1px 1px #9dfaff;
+ animation:reef-rise 8s linear infinite paused
+}
+.reef-air i:nth-child(3n){width:.77cqh;animation-duration:4s}
+.reef-air i:nth-child(4n){width:1.91cqh}
+.reef-air.moving i{animation-play-state:running}
+@keyframes reef-rise{
+ 0%{transform:translate(0,0) scale(.65);opacity:0}
+ 18%{transform:translate(.8cqh,-8cqh) scale(.88);opacity:.42}
+ 50%{transform:translate(-.6cqh,-22cqh);opacity:.75}
+ 78%{transform:translate(.5cqh,-34cqh) scale(1.08);opacity:.45}
+ 100%{transform:translate(-.1cqh,-44cqh) scale(1.25);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .greeting video.ready,.reef-air{display:none}
+}
+
+#viewTools{position:absolute;display:flex;gap:8px;justify-content:space-between;z-index:1;
+ top:max(1.6cqh,env(safe-area-inset-top) / var(--scale));
+ left:max(4%,env(safe-area-inset-left) / var(--scale));right:max(4%,env(safe-area-inset-right) / var(--scale))
+}
+#viewTools button{width:44px;height:44px;border-radius:50%;border:1px solid #b8eaff;display:grid;place-items:center;color:white;background:var(--navy);box-shadow:var(--rim)}
+#choices{grid-row:2;justify-self:center;width:100%;display:flex;flex-direction:column;align-items:center;gap:var(--gap)}
+#choices>:not(.brand){flex:none}
+#choices .brand{width:91%;height:20cqh;min-height:0;object-fit:contain;filter:drop-shadow(0 5px 4px #00246870)}
+#choices nav{display:grid;background:none;justify-content:stretch;margin:0;padding:0;width:88%;gap:var(--gap)}
+.route span:not(.emblem){display:block}
+.route{margin:0;display:flex;align-items:center;color:white;text-decoration:none;font-size:clamp(20px,2.92cqh,29px);letter-spacing:.06em;line-height:1.32;height:clamp(55px,9.3cqh,99px);padding:0 9% 0 4%;gap:6%;border:1px solid #dbefff;border-radius:70px;box-shadow:var(--rim),0 5px 15px #000f5099;background:var(--glass);transition:filter .18s,transform .18s}
+.route:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.route:active{transform:scale(.975)}
+.route:focus-visible{outline:3px solid #ffe95d;outline-offset:3px}
+.route small{display:block;font-size:.56em;font-weight:500;letter-spacing:.05em;color:#d9f7ff}
+.route i{border-top:3px solid;border-right:3px solid;width:.5em;height:.5em;transform:rotate(45deg);margin-left:auto}
+.emblem{width:2.24em;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(#0043b8,#1c82fd);box-shadow:inset 0 2px 6px #002680a1,0 1px 2px white;border-radius:50%}
+.emblem svg{width:71%;height:71%;stroke-width:2.8}
+#prizeLink{background:var(--light);color:#073584}
+#prizeLink small{color:#254f8e}
+#prizeLink .emblem{background:linear-gradient(#0348cd,#119bee);color:#ffde68}
+#prizeLink svg{filter:drop-shadow(0 2px 1px #072c8255)}
+#lobby footer,#lobby footer button{display:flex;align-items:center;gap:1.4em;color:#e5f6ff;font-size:clamp(13px,1.85cqh,17px)}
+#lobby footer button{gap:.42em;min-height:40px}
+#lobby footer span{width:1px;height:1em;background:#c1e7ff88}
+#lobby footer svg{width:1.3em;height:1.3em}
+#pickMode{display:flex;align-items:center;justify-content:center;width:82%;gap:.9em;white-space:nowrap;letter-spacing:.14em;font-size:clamp(15px,2.1cqh,22px);text-shadow:0 1px 5px #002170}
+#pickMode:before,#pickMode:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,#93eaff)}
+#pickMode:after{transform:rotate(180deg)}
+
+@container wide (min-width:0px){
+ #choices{width:min(75%,112cqh);gap:1.5cqh}
+ #choices .brand{height:21cqh;width:100%}
+ #choices nav{width:100%;grid-template-columns:1fr 1fr;gap:2.5cqh}
+ .route{height:clamp(60px,13.2cqh,108px);font-size:clamp(16px,3.5cqh,31px);gap:4%}
+ #pickMode{width:75%}
+ #lobby footer,#lobby footer button{font-size:clamp(13px,2.6cqh,19px)}
+}
+
+@container portrait (max-height:720px){
+ #lobby{--gap:calc(1.15cqh - var(--squeeze))}
+ #choices .brand{height:18.6cqh}
+}
+@container wide (max-height:490px){
+ #choices{gap:.9cqh}
+ #choices .brand{height:18cqh}
+ .route{height:max(50px,13.2cqh)}
+}
+
+#prizeLink[aria-disabled=true]{cursor:default;transform:none;filter:none;background:var(--glint),linear-gradient(115deg,#ebf6ff,#bbd5ef 75%,#a4c9e8);color:#28496c}
+#prizeLink[aria-disabled=true] .emblem{background:linear-gradient(#42699a,#7297c2);color:#e7f5ff}
+#prizeLink[aria-disabled=true] i{position:relative;transform:none;width:.84em;height:.68em;flex:none;
+  border:none;background:#244b7e;border-radius:.14em;margin-top:.29em}
+#prizeLink[aria-disabled=true] i:before{content:'';position:absolute;inset:-.42em .13em auto;height:.55em;
+  border:.12em solid #244b7e;border-radius:.5em .5em 0 0;border-bottom:none}
+#prizeLink[aria-disabled=true] i:after{content:'';position:absolute;background:#a6defc;inset:30% 42% 24%;border-radius:1em}
+.route .emblem,.route i{flex:none}
+#choices nav{grid-auto-rows:min-content}
+#choices :is(.route,.route small):not(:lang(zh)){letter-spacing:0;line-height:1.23}
+#choices :is(.route,.route small):lang(th){line-height:1.35}
+#viewTools .purse{font-size:clamp(14px,2.3cqh,19px)}
+@container wide (min-width:0px){
+ #choices nav{width:max(100%,min(91cqw,140cqh));grid-template-columns:repeat(2,minmax(0,1fr))}
+ .route{padding-right:6%}
+ .route span:not(.emblem){min-width:0}
+ .route small{font-size:clamp(11px,2.45cqh,16px)}
+}
+
+/* The sea continues past the portrait-safe framing. The upper boundary
+   matches the original lens, the lower edge blends into the underwater UI. */
+.live-harbor{
+  position:absolute;left:0;top:calc(50% - 54.7cqh);height:64cqh;width:100%;
+  mask-image:linear-gradient(transparent,black 5%,black 78%,transparent 98%);
+  opacity:0;pointer-events:none
+}
+.live-harbor canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:no-preference){
+  .wave-cover.live .live-harbor{opacity:1}
+  .wave-cover.live .greeting{visibility:hidden}
+  #lobby .wave-cover.live:after{display:none}
+}

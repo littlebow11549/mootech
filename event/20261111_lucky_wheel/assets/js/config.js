@@ -7,6 +7,7 @@
  * 第 1 個獎項的扇區中心對準正上方指針，其餘順時針排列。
  */
 window.EVENT_CONFIG = {
+  "coverScene": "assets/images/share/lucky_wheel_IMG077_cover-scene.webp",
   "host3dV3": {"model": "assets/3d/models/lucky_wheel_3D003_host-preview-v3.glb?v=ar066v3"},
   "host3dV2": {"model": "assets/3d/models/lucky_wheel_3D002_host-preview-v2.glb?v=ar066v2"},
   "host3d": {"model": "assets/3d/models/lucky_wheel_3D001_host-preview-v1.glb?v=ar066preview1"},
@@ -83,7 +84,7 @@ window.EVENT_CONFIG = {
       en: 'assets/images/title/lucky_wheel_IMG029_title-en.webp',
       ko: 'assets/images/title/lucky_wheel_IMG030_title-ko.webp?v=20261118-perf1',
       th: 'assets/images/title/lucky_wheel_IMG031_title-th.webp?v=20261118-perf1',
-      zh: 'assets/images/title/lucky_wheel_IMG029_title-en.webp'
+      zh: 'assets/images/title/lucky_wheel_IMG078_title-zh.webp'
     },
     spotlight: 'assets/effects/lucky_wheel_VFX004_spotlight.webp',
     lightPool: 'assets/effects/lucky_wheel_VFX003_light-pool.webp?v=20261118-perf1',

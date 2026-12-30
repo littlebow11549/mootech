@@ -215,7 +215,7 @@ export const CONFIG = {
     'switch-on': 'assets/images/ui/meow_palm_IMG160_ui-switch-on.webp'
   },
   art: {
-    title: { fit: 'contain', box: [278, 120], replacesText: true, file: { en: 'assets/images/title/meow_palm_IMG043_title-en.webp', ko: 'assets/images/title/meow_palm_IMG043_title-en.webp', th: 'assets/images/title/meow_palm_IMG043_title-en.webp', zh: 'assets/images/title/meow_palm_IMG046_title-zh.webp' } },
+    title: { fit: 'contain', box: [278, 120], replacesText: true, file: { en: 'assets/images/title/meow_palm_IMG043_title-en.webp', ko: 'assets/images/title/meow_palm_IMG161_title-ko.webp', th: 'assets/images/title/meow_palm_IMG162_title-th.webp', zh: 'assets/images/title/meow_palm_IMG046_title-zh.webp' } },
     keyart: { fit: 'cover', at: 'center top', box: [390, 780], file: 'assets/images/ui/meow_palm_IMG001_keyart.webp' },
     marquee: { fit: 'slice', box: [390, 143], slice: [24, 40, 24, 40], file: 'assets/images/ui/meow_palm_IMG002_marquee.webp' },
     deck: { fit: 'slice', box: [390, 238], slice: [24, 40, 24, 40], file: 'assets/images/ui/meow_palm_IMG003_deck.webp' },

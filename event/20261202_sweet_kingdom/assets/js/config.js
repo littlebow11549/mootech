@@ -1,5 +1,6 @@
 /* Theme artwork, content slots and mock data. Backend contract is unchanged. */
 window.EVENT_CONFIG = {
+  "coverScene": "assets/images/share/sweet_kingdom_IMG049_cover-scene.webp",
   "type": "card-pack",
   "storageKey": "event_20261202_sweet_kingdom",
   "openMs": 1700,
@@ -81,7 +82,7 @@ window.EVENT_CONFIG = {
       "en": "assets/images/title/sweet_kingdom_IMG011_title-en.webp?v=20261202-hug12-spacing",
       "ko": "assets/images/title/sweet_kingdom_IMG012_title-ko.webp?v=20261202-hug12-spacing",
       "th": "assets/images/title/sweet_kingdom_IMG014_title-th.webp?v=20261202-hug12-spacing",
-      "zh": "assets/images/title/sweet_kingdom_IMG011_title-en.webp?v=20261202-hug12-spacing"
+      "zh": "assets/images/title/sweet_kingdom_IMG050_title-zh.webp"
     },
     "periodBadge": "assets/images/ui/sweet_kingdom_IMG022_period-badge.webp?v=20261202-hug12-spacing",
     "chancesBadge": "assets/images/ui/sweet_kingdom_IMG018_chances-badge.webp?v=20261202-hug12-spacing",

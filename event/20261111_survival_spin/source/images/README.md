@@ -9,3 +9,5 @@
 - `survival_spin_SRC005_social-promo`：可編輯原稿／製作來源：social-promo。
 - `survival_spin_SRC006_ui`：可編輯原稿／製作來源：ui。
 - `survival_spin_SRC007_mall-products.png`：四方案商城宣傳圖母稿；2×2 等分，左上／右上／左下／右下為 single／ten／value／vip，影像生成，依現行活動美術製作。
+- `survival_spin_SRC008_cover-scene.png`：CMS 活動卡無字場景，左側疊加各語系標題 原稿。
+- `survival_spin_SRC009_title-zh.png`：繁體中文活動字標 原稿。

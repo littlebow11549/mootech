@@ -1,0 +1,80 @@
+# 20261229_shark_attack · 圖片原稿
+
+正式交付規格見 [素材清單](../../docs/ASSETS.md)。本目錄放可編輯來源、母帶、授權與關聯序列幀；網頁不可直接引用原稿。
+
+- `shark_attack_SRC001_crest.png`：巨鯊狂襲與 Shark Rush 雙語浪花字標、圓胖笑鯊 PNG 原稿。
+- `shark_attack_SRC002_pursuit.png`：海面破浪追逐、開場與桌機橫幅 PNG 原稿。
+- `shark_attack_SRC003_ambush.png`：深淵巨口水下近景 PNG 原稿。
+- `shark_attack_SRC004_storyboard.png`：出航、俯視、躍出與爆炸分鏡 PNG 原稿。
+- `shark_attack_SRC005_rescue.png`：遊艇救援與橘色快艇 PNG 原稿。
+- `shark_attack_SRC006_underwater.png`：直式倍率與進度條下方的水下光束、氣泡與礁石 PNG 原稿。
+- `shark_attack_SRC007_cover.html`：CMS 首頁捷徑、V4 活動圖卡與分享封面 版面原稿，使用 SRC001、SRC002。
+- `shark_attack_SRC008_crest-en.png`：英文笑鯊字標 原稿。
+- `shark_attack_SRC009_crest-ko.png`：韓文笑鯊字標 原稿。
+- `shark_attack_SRC010_crest-th.png`：泰文笑鯊字標 原稿。
+- `shark_attack_SRC011_race-bay.png`：海灣賽道遠景原稿。
+- `shark_attack_SRC015_chase-loading.png`：追逐模式陽光島讀取圖原稿，1024×1536，無字 PNG。
+- `shark_attack_SRC016_bonus-loading.png`：獎金模式夕陽寶藏洞讀取圖原稿，1024×1536，無字 PNG。
+- `shark_attack_SRC017_crest-ja.png`：遊戲中心日文笑鯊字標原稿，1774×887，透明 PNG。
+- `shark_attack_SRC018_sun.png`：ENV-01 陽光島，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC019_reef.png`：ENV-02 珊瑚礁，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC020_volcano.png`：ENV-03 火山灣，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC021_storm.png`：ENV-04 暴風海峽，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC022_stars.png`：ENV-05 星夜群島，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC023_ice.png`：ENV-06 冰川之門，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC024_whale.png`：ENV-07 極光鯨灣，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC025_fjord.png`：ENV-08 松林峽灣，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC026_falls.png`：ENV-09 千瀑谷，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC027_shrine.png`：ENV-10 潮汐鳥居，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC028_sakura.png`：ENV-11 櫻花浮塔，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC029_lantern.png`：ENV-12 燈籠水巷，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC030_junk.png`：ENV-13 竹帆漁港，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC031_dragon.png`：ENV-14 雙龍石窟，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC032_mills.png`：ENV-15 風車海岸，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC033_aegean.png`：ENV-16 藍頂山城，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC034_dunes.png`：ENV-17 金字塔沙海，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC035_mesa.png`：ENV-18 赤岩峽谷，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC036_rail.png`：ENV-19 仙人掌鐵橋，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC037_ruins.png`：ENV-20 海神遺跡，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC038_temple.png`：ENV-21 雨林神殿，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC039_pirate.png`：ENV-22 黑帆灣，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC040_skull.png`：ENV-23 骷髏島，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC041_foundry.png`：ENV-24 蒸汽港，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC042_docks.png`：ENV-25 貨櫃港，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC043_city.png`：ENV-26 霓虹都市，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC044_wheel.png`：ENV-27 星光樂園，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC045_balloon.png`：ENV-28 熱氣球谷，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC046_prism.png`：ENV-29 水晶瀑布，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC047_regatta.png`：ENV-30 彩虹帆船節，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC048_item-turbo.png`：PROP-01 噴射渦輪，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC049_item-fuel.png`：PROP-02 燃油桶，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC050_item-shield.png`：PROP-03 護盾，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC051_item-magnet.png`：PROP-04 磁鐵，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC052_item-clock.png`：PROP-05 慢速沙漏，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC053_item-treasure.png`：PROP-06 寶箱，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC054_item-bait.png`：PROP-07 魚餌，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC055_item-reverse.png`：PROP-08 左右混亂，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC056_move-side.png`：MOVE-01 側翼撲咬，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC057_move-front.png`：MOVE-02 正面突襲，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC058_move-dive.png`：MOVE-03 潛水突襲，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC059_move-wave.png`：MOVE-04 巨浪衝擊，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC060_move-fake.png`：MOVE-05 假動作，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC061_move-breach.png`：MOVE-06 飛身重咬，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC062_move-tail.png`：MOVE-07 甩尾橫掃，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC063_move-double.png`：MOVE-08 狂暴連咬，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC064_move-spiral.png`：MOVE-09 螺旋鑽擊，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC065_move-jaw.png`：MOVE-10 深淵巨口，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC066_move-cross.png`：MOVE-11 交叉追擊，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC067_move-ram.png`：MOVE-12 鐵頭衝撞，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC068_boost.png`：FX-01 加速・放射速度線，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC069_boat-turn.png`：FX-02 快艇・左右壓彎，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC070_expressions.png`：FX-03 鯊 B・追游與撲空，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC071_event-shoal.png`：EVT-01 飛魚群，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC072_event-pod.png`：EVT-02 鯨魚躍水，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC073_event-maelstrom.png`：EVT-03 漩渦，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC074_event-wreck.png`：EVT-04 漂流木，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC075_event-jet.png`：EVT-05 跳浪板，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC076_event-meteor.png`：EVT-06 流星雨，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC077_menu-run.png`：FX-04 主選單・環島追逐，1592×580，V2 取景 PNG 原稿。
+- `shark_attack_SRC078_landfall.png`：FX-05 地區登場・航海名牌，1672×941，美術預覽 PNG 原稿。
+- `shark_attack_SRC079_fin-only.png`：FX-06 獎金模式・背鰭待機，1672×941，美術預覽 PNG 原稿。

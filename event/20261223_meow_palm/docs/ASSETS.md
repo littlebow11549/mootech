@@ -51,7 +51,7 @@
 | IMG040 | [meow_palm_IMG040_panel.webp](../assets/images/ui/meow_palm_IMG040_panel.webp) | 彈窗底 | 700×840 | 保留 alpha · webp | `art.panel.file` |
 | IMG041 | [meow_palm_IMG041_button.webp](../assets/images/ui/meow_palm_IMG041_button.webp) | 主按鈕底 | 620×104 | 保留 alpha · webp | `art.button.file` |
 | IMG042 | [meow_palm_IMG042_button-quiet.webp](../assets/images/ui/meow_palm_IMG042_button-quiet.webp) | 次按鈕底 | 620×104 | 保留 alpha · webp | `art.button-quiet.file` |
-| IMG043 | [meow_palm_IMG043_title-en.webp](../assets/images/title/meow_palm_IMG043_title-en.webp) | en 遊戲字標（含肉球與底部刀光） | 834×360 | 保留 alpha · webp | `art.title.file.en`、`art.title.file.ko`、`art.title.file.th` |
+| IMG043 | [meow_palm_IMG043_title-en.webp](../assets/images/title/meow_palm_IMG043_title-en.webp) | en 遊戲字標（含肉球與底部刀光） | 834×360 | 保留 alpha · webp | `art.title.file.en` |
 | IMG046 | [meow_palm_IMG046_title-zh.webp](../assets/images/title/meow_palm_IMG046_title-zh.webp) | zh 遊戲字標（含肉球與底部刀光） | 834×360 | 保留 alpha · webp | `art.title.file.zh` |
 | IMG047 | [meow_palm_IMG047_chest-00.webp](../assets/images/chest/meow_palm_IMG047_chest-00.webp) | 開箱序列第 0 格（共 17 格，0 關、16 全開） | 480×480 | 保留 alpha · webp | `art.chest.file.0` |
 | IMG048 | [meow_palm_IMG048_chest-01.webp](../assets/images/chest/meow_palm_IMG048_chest-01.webp) | 開箱序列第 1 格（共 17 格，0 關、16 全開） | 480×480 | 保留 alpha · webp | `art.chest.file.1` |
@@ -166,6 +166,8 @@
 | IMG158 | [meow_palm_IMG158_ui-glyph-calendar.webp](../assets/images/ui/meow_palm_IMG158_ui-glyph-calendar.webp) | 日期圖示（AR-088 預覽） | 72×70 | 保留 alpha · webp | `ui.glyph-calendar` |
 | IMG159 | [meow_palm_IMG159_ui-switch-off.webp](../assets/images/ui/meow_palm_IMG159_ui-switch-off.webp) | 設定開關，關（AR-088 預覽） | 220×78 | 保留 alpha · webp | `ui.switch-off` |
 | IMG160 | [meow_palm_IMG160_ui-switch-on.webp](../assets/images/ui/meow_palm_IMG160_ui-switch-on.webp) | 設定開關，開（AR-088 預覽） | 220×78 | 保留 alpha · webp | `ui.switch-on` |
+| IMG161 | [meow_palm_IMG161_title-ko.webp](../assets/images/title/meow_palm_IMG161_title-ko.webp) | 韓文活動字標 | 834×360 | 保留 alpha · webp | `art.title.file.ko` |
+| IMG162 | [meow_palm_IMG162_title-th.webp](../assets/images/title/meow_palm_IMG162_title-th.webp) | 泰文活動字標 | 834×360 | 保留 alpha · webp | `art.title.file.th` |
 
 ### 背景音樂 — `assets/music/`
 

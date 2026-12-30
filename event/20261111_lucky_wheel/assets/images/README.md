@@ -77,3 +77,5 @@
 - `IMG074` — `lucky_wheel_IMG074_mascot-lose-2d-v5.webp`：未中獎回復 2D 高畫質動畫（獨立候選 ?host=2d-v5）；480×600；46 幀／2000ms 無縫循環。
 - `IMG075` — `lucky_wheel_IMG075_mascot-spinning-2d-v6.webp`：AR-066 V6 兔比無眉毛 spinning（候選）；480×600；41 幀／2000ms 無縫循環。
 - `IMG076` — `lucky_wheel_IMG076_mascot-lose-2d-v6.webp`：AR-066 V6 兔比無眉毛 lose（候選）；480×600；46 幀／2000ms 無縫循環。
+- `IMG077` — `lucky_wheel_IMG077_cover-scene.webp`：CMS 活動卡無字場景，左側疊加各語系標題；1024×504。
+- `IMG078` — `lucky_wheel_IMG078_title-zh.webp`：繁體中文活動字標；1024×387。

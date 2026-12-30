@@ -52,6 +52,8 @@
     ]],
     ['優惠與活動', [
       ['promotion.html', '優惠活動'], ['events.html', '活動'], ['mall.html', '商城'],
+      ['summit-limit.html', '活動 - 巔峰極限'],
+      ['shark-rush.html', '活動 - 巨鯊狂襲'],
       ['meow-palm.html', '活動 - 喵來神掌'],
       ['porter.html', '活動 - 狗狗波特的驚喜'],
       ['christmas-star.html', '活動 - 聖誕星願'], ['sweet-kingdom.html', '活動 - 甜點王國'], ['card-pack.html', '活動 - 宇宙神奇魔幻卡包'],

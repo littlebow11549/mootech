@@ -1,0 +1,62 @@
+flowchart LR
+subgraph picker["主選單"]
+entry["CMS 試玩或重新整理"] --> pick{"請選擇遊戲模式"}
+pick -->|"追逐模式"| free["開始追逐"]
+free --> race["左右閃躲，蓄滿加速"]
+race -->|"閃躲成功"| race
+race -->|"被咬中或逾時"| stats["結算"]
+stats -->|"再來一局"| race
+race -->|"暫停"| paused["保留本局"]
+paused -->|"繼續"| race
+stats & paused & free -->|"主選單"| pick
+end
+pick -->|"獎金模式"| loadGame
+lobby & lost & paid -->|"主選單"| pick
+subgraph voyage["01　出航與追擊"]
+loadGame(["B00　載入巨鯊狂襲"]) --> lobby["B01　倒數與設定"]
+loadGame -->|"試玩"| trial["B10　試玩模式"]
+trial -->|"虛擬積分"| lobby
+lobby -->|"手動開始"| manual["B21-M　等待確認"]
+manual -->|"已確認"| chase["B02　倍率追擊"]
+chase -->|"達標或提前兌現"| paid["B07　兌現成功"]
+chase -->|"遭追上"| lost["B08　遊戲結束"]
+paid & lost -->|"手動下一局"| again(["回 B01"])
+end
+subgraph abyss["02　深淵巨口"]
+chase -->|"事件觸發"| attack{"B03　深淵巨口"}
+attack -->|"爆炸"| blast["B04　快艇爆炸"]
+attack -->|"脫險"| survive["B05　恢復追逐"]
+attack -->|"救援"| yacht["B06　遊艇救援"]
+survive --> resume(["回 B02"])
+yacht -->|"提案"| resume
+blast --> lost
+end
+subgraph batch["03　自動模式"]
+lobby -->|"自動開始"| auto["B20-A　等待確認"]
+auto -->|"已確認"| track["B14　自動追逐"]
+track -->|"共用判定"| same(["沿用 B02 與 B03"])
+paid & lost -->|"自動結算"| interval["B15　局間倒數"]
+interval -->|"尚有局數"| restart(["回 B20-A"])
+interval -->|"停止或完成"| doneBatch(["回 B01"])
+end
+subgraph recovery["04　確認失敗與斷線"]
+manual & auto -->|"未確認"| failed["B21-F　確認失敗"]
+failed -->|"核對本局"| checked{"已成立？"}
+checked -->|"否"| back(["回 B01"])
+checked -->|"是"| restore(["回本局或結算"])
+active["任一連線畫面"] -->|"斷線"| offline["B09　重新連線"]
+offline -->|"同步局號"| checked
+end
+subgraph guide["05　選單與紀錄"]
+menu["遊戲選單"] --> learn["B18　遊戲教學"]
+menu --> results["B17　航程紀錄"]
+results -->|"選擇局號"| detail["B19　結果詳情"]
+detail --> results
+learn & results -->|"關閉"| previous(["回原畫面"])
+end
+classDef pass fill:#D6F7E7,stroke:#198563
+classDef warning fill:#FFE1D6,stroke:#CD5530
+classDef focus fill:#D9F2FF,stroke:#188EBC
+class chase,lobby,attack,track focus
+class paid,yacht,survive pass
+class lost,blast,offline,failed warning

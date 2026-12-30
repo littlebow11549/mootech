@@ -10,3 +10,4 @@
 - `blind_box_SRC006_title`：可編輯原稿／製作來源：title。
 - `blind_box_SRC007_ui`：可編輯原稿／製作來源：ui。
 - `blind_box_SRC008_mall-products.png`：四方案商城宣傳圖母稿；2×2 等分，左上／右上／左下／右下為 single／ten／value／vip，影像生成，依現行活動美術製作。
+- `blind_box_SRC009_cover-scene.png`：CMS 活動卡無字場景，左側疊加各語系標題 原稿。

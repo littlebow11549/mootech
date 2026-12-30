@@ -623,8 +623,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "slots": [
-        "images.title.en",
-        "images.title.zh"
+        "images.title.en"
       ]
     },
     {
@@ -1333,8 +1332,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "slots": [
-        "skins.survival.images.title.en",
-        "skins.survival.images.title.zh"
+        "skins.survival.images.title.en"
       ]
     },
     {
@@ -5891,8 +5889,7 @@
       "frames": 1,
       "transparency": "保留 alpha",
       "slots": [
-        "images.title.en",
-        "images.title.zh"
+        "images.title.en"
       ],
       "status": "已交付",
       "bytes": 156364,
@@ -10750,9 +10747,7 @@
       "height": 360,
       "transparency": "保留 alpha",
       "slots": [
-        "art.title.file.en",
-        "art.title.file.ko",
-        "art.title.file.th"
+        "art.title.file.en"
       ]
     },
     {
@@ -14288,6 +14283,2798 @@
       "slots": [
         "mascot2dV6.lose"
       ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG001",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG001_crest.webp",
+      "purpose": "巨鯊狂襲與 Shark Rush 雙語浪花字標、圓胖笑鯊",
+      "bytes": 179974,
+      "sha256": "8ada6bf228a325a5f7a6326b411aa8ed6f8c773875af94d120f76d277c589a2f",
+      "width": 960,
+      "height": 480,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.zh",
+        "images.logo"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG002",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG002_pursuit.webp",
+      "purpose": "海面破浪追逐、開場與桌機橫幅",
+      "bytes": 302816,
+      "sha256": "ddbd153128e41e9ad6e5a3801df14ebd2ea0a2d27923e1346d3e7b3a4c428245",
+      "width": 1859,
+      "height": 846,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "images.chase"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG003",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG003_ambush.webp",
+      "purpose": "深淵巨口水下近景",
+      "bytes": 440174,
+      "sha256": "a1c2e8358de1a4970ab1aaacf9be69a8f81282ebf981fac10609817c59b43220",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "images.reef"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG004",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG004_storyboard.webp",
+      "purpose": "出航、俯視、躍出與爆炸分鏡",
+      "bytes": 480234,
+      "sha256": "f870dd2c965bdd88561ed945f6290d552d3c646dc059ba33b0c51774db8dc230",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "images.stills"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG005",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG005_rescue.webp",
+      "purpose": "遊艇救援與橘色快艇",
+      "bytes": 437922,
+      "sha256": "03b9b1d8acd8266e2dc7460695cc1c798cea04d6b735cb5e77cd81e83a79ca60",
+      "width": 1254,
+      "height": 1254,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "images.rescue"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG006",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG006_underwater.webp",
+      "purpose": "直式倍率與進度條下方的水下光束、氣泡與礁石",
+      "bytes": 153362,
+      "sha256": "8117c7d30536cfb1d24d464c196a0ea831d263bbf3aaeef6633df266bb091e82",
+      "width": 1931,
+      "height": 814,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "images.underwater"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG007",
+      "category": "images",
+      "path": "assets/images/share/shark_attack_IMG007_cover.webp",
+      "purpose": "CMS 首頁捷徑、V4 活動圖卡與分享封面",
+      "bytes": 223582,
+      "sha256": "3ab2c20cc8b4f9bdb8754c6c50638877d888e30f1545a48d49bc34df36d8cbbd",
+      "width": 1200,
+      "height": 630,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": []
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG077",
+      "category": "images",
+      "path": "assets/images/share/lucky_wheel_IMG077_cover-scene.webp",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題",
+      "bytes": 146122,
+      "sha256": "bff24fc4fb726c94439e7fdd9a9ba019e85c156709773a9811b5ca2ecb30dc51",
+      "width": 1024,
+      "height": 504,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "coverScene"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG077",
+      "category": "images",
+      "path": "assets/images/share/survival_spin_IMG077_cover-scene.webp",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題",
+      "bytes": 96590,
+      "sha256": "d3729ef2cf1281fa92e082c1cadae90cbfb48fe8a9709343b56d3f847b1ae253",
+      "width": 1024,
+      "height": 504,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "coverScene"
+      ]
+    },
+    {
+      "event": "20261118_blind_box",
+      "id": "IMG064",
+      "category": "images",
+      "path": "assets/images/share/blind_box_IMG064_cover-scene.webp",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題",
+      "bytes": 221480,
+      "sha256": "bef64a2d9bf4c88a0a302e425089df5d29b1541757cef50673c911fefcff25ed",
+      "width": 1024,
+      "height": 504,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "coverScene"
+      ]
+    },
+    {
+      "event": "20261118_card_pack",
+      "id": "IMG062",
+      "category": "images",
+      "path": "assets/images/share/card_pack_IMG062_cover-scene.webp",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題",
+      "bytes": 161150,
+      "sha256": "1835bf0d29f021cd67b860390529574a725d831f24b21d202483d1ee2729e47b",
+      "width": 1024,
+      "height": 504,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "coverScene"
+      ]
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "id": "IMG049",
+      "category": "images",
+      "path": "assets/images/share/sweet_kingdom_IMG049_cover-scene.webp",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題",
+      "bytes": 127676,
+      "sha256": "fb85241651fedc51a369c49feba509b091a6e662074ff20b5aeb162f145ecbc1",
+      "width": 1024,
+      "height": 504,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "coverScene"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG158",
+      "category": "images",
+      "path": "assets/images/share/christmas_star_IMG158_cover-scene.webp",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題",
+      "bytes": 157720,
+      "sha256": "0d8cbde4eea2029f02c61d24b722352c0873e21da42a9ae3b5ef62d45baa726f",
+      "width": 1024,
+      "height": 504,
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "coverScene"
+      ]
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "id": "IMG078",
+      "category": "images",
+      "path": "assets/images/title/lucky_wheel_IMG078_title-zh.webp",
+      "purpose": "繁體中文活動字標",
+      "bytes": 92836,
+      "sha256": "9dd5b7647d69abf1e2d5f83c8d7e38f745a6202e2afeb9531d70455d42f245c6",
+      "width": 1024,
+      "height": 387,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.title.zh"
+      ]
+    },
+    {
+      "event": "20261111_survival_spin",
+      "id": "IMG078",
+      "category": "images",
+      "path": "assets/images/title/survival_spin_IMG078_title-zh.webp",
+      "purpose": "繁體中文活動字標",
+      "bytes": 82380,
+      "sha256": "2240f898b4ea69c3822261b247c631c92d7324be78723c0faf797d189ccdb2bb",
+      "width": 1024,
+      "height": 376,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "skins.survival.images.title.zh"
+      ]
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "id": "IMG050",
+      "category": "images",
+      "path": "assets/images/title/sweet_kingdom_IMG050_title-zh.webp",
+      "purpose": "繁體中文活動字標",
+      "bytes": 98612,
+      "sha256": "f60deadded584ba3932d0948a83384f32c385d5970cf6685b5e2a8d9f5bed405",
+      "width": 1024,
+      "height": 364,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.title.zh"
+      ]
+    },
+    {
+      "event": "20261204_christmas_star",
+      "id": "IMG159",
+      "category": "images",
+      "path": "assets/images/title/christmas_star_IMG159_title-zh.webp",
+      "purpose": "繁體中文活動字標",
+      "bytes": 105728,
+      "sha256": "5c29a93abb6aae60e22d4c6b9fa8f1766510cae317be6eaa25ee63c70a547ca6",
+      "width": 1024,
+      "height": 409,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.title.zh"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG161",
+      "category": "images",
+      "path": "assets/images/title/meow_palm_IMG161_title-ko.webp",
+      "purpose": "韓文活動字標",
+      "bytes": 105410,
+      "sha256": "012dff50ff94966641ba014425b9826cb2c4bd75e634fe7f7d0914911b248a49",
+      "width": 834,
+      "height": 360,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.title.file.ko"
+      ]
+    },
+    {
+      "event": "20261223_meow_palm",
+      "id": "IMG162",
+      "category": "images",
+      "path": "assets/images/title/meow_palm_IMG162_title-th.webp",
+      "purpose": "泰文活動字標",
+      "bytes": 108722,
+      "sha256": "99b028f2428c5e1165c12bb29b644ea12ff1ff700c3aad0f00dccb099fc069e7",
+      "width": 834,
+      "height": 360,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "art.title.file.th"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG008",
+      "category": "images",
+      "path": "assets/images/title/shark_attack_IMG008_crest-en.webp",
+      "purpose": "英文笑鯊字標",
+      "bytes": 127010,
+      "sha256": "86787759a76105bd186fe3eb624395c4c9f420293692b1e58be8ce1f543383a2",
+      "width": 1024,
+      "height": 512,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.en"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG009",
+      "category": "images",
+      "path": "assets/images/title/shark_attack_IMG009_crest-ko.webp",
+      "purpose": "韓文笑鯊字標",
+      "bytes": 131634,
+      "sha256": "ff8b98020450ed5449d3b5f9cb1d7d00404f19028a92aee9340ae8fdd53daf25",
+      "width": 1024,
+      "height": 512,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.ko"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG010",
+      "category": "images",
+      "path": "assets/images/title/shark_attack_IMG010_crest-th.webp",
+      "purpose": "泰文笑鯊字標",
+      "bytes": 135720,
+      "sha256": "b1c6b1778a2a0feeebf08a456f5963f2513823e749ef97038ead7fb6fbd8d3a9",
+      "width": 1024,
+      "height": 512,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.th"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "3D001",
+      "category": "3d",
+      "path": "assets/3d/models/shark_attack_3D001_shark_runtime.glb",
+      "purpose": "胖鯊 · 8.50m · 18 骨 · 三動作 · V2 games ea3072d",
+      "bytes": 6219564,
+      "sha256": "0e92d8fffe5d42919b96232db253058a8488bc742c2be097594320a18855d524",
+      "transparency": "2K PBR",
+      "slots": [
+        "models.shark"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "3D002",
+      "category": "3d",
+      "path": "assets/3d/models/shark_attack_3D002_boat_runtime.glb",
+      "purpose": "雙白條快艇 · 5.00m · 獨立引擎蓋 · V2 games ea3072d",
+      "bytes": 4182360,
+      "sha256": "29d5c62f8fcceec879f5bacadde5ecf7ae120247edc4ccc8378749dbfadbaa0b",
+      "transparency": "2K PBR",
+      "slots": [
+        "models.boat"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG011",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG011_race-bay.webp",
+      "purpose": "陽光島構圖與色彩參考，追逐場景不載入",
+      "width": 1942,
+      "height": 809,
+      "bytes": 598314,
+      "sha256": "61bad8cb703625050577a7bf8f286fcbc4a54ca0773fdef66599c6847087b906",
+      "frames": 1,
+      "transparency": "不透明",
+      "slots": [
+        "bay"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "3D003",
+      "category": "3d",
+      "path": "assets/3d/models/shark_attack_3D003_sunshine-bay.glb",
+      "purpose": "陽光島立體環港、燈塔、棕櫚、碼頭、石拱及雙瀑布 · 11 組網格 · 344,882 三角面",
+      "bytes": 7223564,
+      "sha256": "5f20dae9e02a8acb9e5d19c827762c1c410da07b0caa0f64473b18946ef6d41f",
+      "transparency": "不透明，頂點色與烘焙光照，無 UV 或圖片",
+      "slots": [
+        "models.coast"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "3D004",
+      "category": "3d",
+      "path": "assets/3d/models/shark_attack_3D004_shark-visibility.bin",
+      "purpose": "胖鯊主選單環境遮蔽，依 V2 原始頂點順序從 SRC014 以 160 個方向計算",
+      "bytes": 16787,
+      "sha256": "bfb88174fccd20b3435aaf09b536cd667c18b40f429d790aed6afda66b2bd630",
+      "transparency": "每頂點一個正規化無號位元組",
+      "slots": [
+        "sharkLight"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "3D005",
+      "category": "3d",
+      "path": "assets/3d/models/shark_attack_3D005_sunshine-transfer.bin",
+      "purpose": "陽光島網格傳輸版，解碼後與 3D003 完全相同，保留原模型供相容性回退",
+      "bytes": 3107707,
+      "sha256": "7e4f5f7adc8101c540d891e069b503fd067d74e03faa3ea752d9e1241d32bc1e",
+      "transparency": "位元組差分及 zlib",
+      "slots": [
+        "packedCoast"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "SFX001",
+      "category": "sounds",
+      "path": "assets/sounds/shark_attack_SFX001_wake.mp3",
+      "purpose": "海浪與風聲循環，航行中作為環境音",
+      "bytes": 167372,
+      "sha256": "ae46b2d9e89c8c0d8e3cbc45a3bbf094efabca311abb0256fdf9bc52b0723649",
+      "durationSeconds": 13.88,
+      "slots": [
+        "sounds.wake"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "SFX002",
+      "category": "sounds",
+      "path": "assets/sounds/shark_attack_SFX002_actions.mp3",
+      "purpose": "動作音效 8 段，撲咬、閃躲、落水、爆炸、倒數、達標、下潛、加速",
+      "bytes": 189548,
+      "sha256": "38f62b092da6e38fc28830368b66154e46ed0d9a7b931c3dc9fe97e26347b3ab",
+      "durationSeconds": 13.47,
+      "slots": [
+        "sounds.fx"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "SFX003",
+      "category": "sounds",
+      "path": "assets/sounds/shark_attack_SFX003_captain-zh.mp3",
+      "purpose": "台灣華語男船長 17 句，6 段海域導航與 11 段局內反應",
+      "bytes": 566060,
+      "sha256": "8ca246dbd7ce355afc4614a182377d42bf3d4e0b7b3d12baa142d65652ed4280",
+      "durationSeconds": 35.32,
+      "slots": [
+        "sounds.captain"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "SFX004",
+      "category": "sounds",
+      "path": "assets/sounds/shark_attack_SFX004_engine.mp3",
+      "purpose": "快艇引擎循環，模擬出航到停船",
+      "bytes": 87308,
+      "sha256": "1fc1f315c61f960a1986b0d19ca3b68b44b8cf908d9a192fe5aea8ddcde93b2b",
+      "durationSeconds": 7.22,
+      "slots": [
+        "sounds.engine"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG012",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG012_greeting.webp",
+      "purpose": "主選單胖鯊與陽光島首幀，減少動態效果、載入中與無法播放時使用",
+      "bytes": 170162,
+      "sha256": "0eacfc14354f2ceddee838e79b370005b00613d9633c848d012ae98be5b7159a",
+      "width": 1440,
+      "height": 900,
+      "transparency": "不透明",
+      "slots": [
+        "images.greeting"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG013",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG013_harbor.webp",
+      "purpose": "主選單陽光島寬景，沿相同機位延伸桌機與橫式畫面兩側",
+      "bytes": 303914,
+      "sha256": "b9713c9fd48036e9f06f535163781f5c23b24c8b812a1ee39e40437af6488645",
+      "width": 3600,
+      "height": 1120,
+      "transparency": "不透明",
+      "slots": [
+        "images.harbor"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG014",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG014_chase-loading.jpg",
+      "purpose": "追逐模式讀取圖，胖鯊與快艇衝出陽光島，底部保留語系與進度條空間",
+      "bytes": 604223,
+      "sha256": "6d2a4a20fc0a331872181e01a165b2b8aeb008c5cf5614c6f8464dfc69b20872",
+      "width": 1024,
+      "height": 1536,
+      "transparency": "不透明",
+      "slots": [
+        "images.chaseLoading"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG015",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG015_bonus-loading.jpg",
+      "purpose": "獎金模式讀取圖，夕陽寶藏洞與胖鯊，底部保留語系與進度條空間",
+      "bytes": 652679,
+      "sha256": "c37fde02d8480b34e0b0bbb25dc921daeb5beaead93a892e2dd4b6d70ca43aaf",
+      "width": 1024,
+      "height": 1536,
+      "transparency": "不透明",
+      "slots": [
+        "images.bonusLoading"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG016",
+      "category": "images",
+      "path": "assets/images/title/shark_attack_IMG016_crest-ja.png",
+      "purpose": "遊戲中心日文笑鯊字標",
+      "bytes": 416797,
+      "sha256": "5f08c26e6c64fa2bc125dd7b5e21cfffd199fb1c016600034dc935fea902e009",
+      "width": 840,
+      "height": 420,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.ja"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG017",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG017_sun.jpg",
+      "purpose": "ENV-01 環島海域・陽光島 概念圖",
+      "bytes": 809884,
+      "sha256": "e311e51316a4f0fc6b4089a43e6c47cba8411fb716b3a32817cf3b33fa9f86b2",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.sun"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG018",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG018_reef.jpg",
+      "purpose": "ENV-02 環島海域・珊瑚礁 概念圖",
+      "bytes": 842272,
+      "sha256": "a51b330d15a50356ac61249aa150628432d3a478f62cba9d594b3839a6763ba6",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.reef"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG019",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG019_volcano.jpg",
+      "purpose": "ENV-03 環島海域・火山灣 概念圖",
+      "bytes": 804215,
+      "sha256": "9309d1cd5392e2a95e3c87d94daf785b6aac1d9efe6a6be88d942f9276c6af90",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.volcano"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG020",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG020_storm.jpg",
+      "purpose": "ENV-04 環島海域・暴風海峽 概念圖",
+      "bytes": 680993,
+      "sha256": "9e0f34cfddda34f9e1adc37588c61ee063cfb2c253095728a345157251183259",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.storm"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG021",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG021_stars.jpg",
+      "purpose": "ENV-05 環島海域・星夜群島 概念圖",
+      "bytes": 802372,
+      "sha256": "14295692dd7db889ce20ab36865fe63ec0d6072582492e551075406ed22c9188",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.stars"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG022",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG022_ice.jpg",
+      "purpose": "ENV-06 環島海域・冰川之門 概念圖",
+      "bytes": 701029,
+      "sha256": "252a50d9cce0e80201d6a989e1a453ab27ee8b80b48a4f6b5f9a2b7ac8c18ede",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.ice"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG023",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG023_whale.jpg",
+      "purpose": "ENV-07 環島海域・極光鯨灣 概念圖",
+      "bytes": 666313,
+      "sha256": "b2d7ae05d822c5072f799a11729e33fbe39dc608bf9534552a928e8422d89d42",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.whale"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG024",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG024_fjord.jpg",
+      "purpose": "ENV-08 環島海域・松林峽灣 概念圖",
+      "bytes": 856072,
+      "sha256": "04f003750c631919af1e7a77011d002008cd1d88f44eba060c7ec6039a434fe7",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.fjord"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG025",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG025_falls.jpg",
+      "purpose": "ENV-09 環島海域・千瀑谷 概念圖",
+      "bytes": 775638,
+      "sha256": "74322019a7af77888c5114cada42a8071c0a03790c41172ef407385ddeaaeb48",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.falls"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG026",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG026_shrine.jpg",
+      "purpose": "ENV-10 環島海域・潮汐鳥居 概念圖",
+      "bytes": 777999,
+      "sha256": "f52724f362312966176995e6ddce9e4b07266eacba0c6be9e6fbdd6d3768e9f0",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.shrine"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG027",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG027_sakura.jpg",
+      "purpose": "ENV-11 環島海域・櫻花浮塔 概念圖",
+      "bytes": 812447,
+      "sha256": "f68d812a7b5fd889a1a827241145d175622998ed098afdc2c07104902432ea28",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.sakura"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG028",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG028_lantern.jpg",
+      "purpose": "ENV-12 環島海域・燈籠水巷 概念圖",
+      "bytes": 831852,
+      "sha256": "24c7cfe5927156e2ea97bf86f4b4dbd1b995800415c482a835fd7661872ae804",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.lantern"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG029",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG029_junk.jpg",
+      "purpose": "ENV-13 環島海域・竹帆漁港 概念圖",
+      "bytes": 751855,
+      "sha256": "161fd8ac33fd56cd453e2ed25bed4c9bc56fa539490bd7542ab8713ecaa16bc6",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.junk"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG030",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG030_dragon.jpg",
+      "purpose": "ENV-14 環島海域・雙龍石窟 概念圖",
+      "bytes": 788097,
+      "sha256": "a7831ff623780a8c2652bd12678050a04f40bec78863fe1d86889fdfde73aa50",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.dragon"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG031",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG031_mills.jpg",
+      "purpose": "ENV-15 環島海域・風車海岸 概念圖",
+      "bytes": 758128,
+      "sha256": "f61883baffc3bbd9830af71bff9d07e526b3785ff3ccc34e7f0ab586c49a7b76",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.mills"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG032",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG032_aegean.jpg",
+      "purpose": "ENV-16 環島海域・藍頂山城 概念圖",
+      "bytes": 808533,
+      "sha256": "d0182711b05bdb98ed329842cfc447983bac51bf0a98d19e3a934376d7b9f016",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.aegean"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG033",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG033_dunes.jpg",
+      "purpose": "ENV-17 環島海域・金字塔沙海 概念圖",
+      "bytes": 743825,
+      "sha256": "b8bd94c301b43a5ee2d002da7afddc0e0b76a2237313c6a9c44057d8b7f5eee5",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.dunes"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG034",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG034_mesa.jpg",
+      "purpose": "ENV-18 環島海域・赤岩峽谷 概念圖",
+      "bytes": 782140,
+      "sha256": "48cf0557e806501936bd77a929ff3c7e83a0165fc838868f56087b08d1373e04",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.mesa"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG035",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG035_rail.jpg",
+      "purpose": "ENV-19 環島海域・仙人掌鐵橋 概念圖",
+      "bytes": 840513,
+      "sha256": "feb96fa08ea8bdb115e8ef7ec7d26d90bd0bcd69fe98110c15cc4ea64b25a727",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.rail"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG036",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG036_ruins.jpg",
+      "purpose": "ENV-20 環島海域・海神遺跡 概念圖",
+      "bytes": 791543,
+      "sha256": "150da7f02f3e911a7f85cf34df4d943ca39409ccad1c1ca2594d08672b3ad9ef",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.ruins"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG037",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG037_temple.jpg",
+      "purpose": "ENV-21 環島海域・雨林神殿 概念圖",
+      "bytes": 826393,
+      "sha256": "e630a18bea41e06dd52f04264d7d1115e1312136892567bd116f0780989cfc2c",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.temple"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG038",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG038_pirate.jpg",
+      "purpose": "ENV-22 環島海域・黑帆灣 概念圖",
+      "bytes": 803975,
+      "sha256": "3680b1fa1acaa2e878f8b590b0d29992fdd370b992a6d34fd63d7600237b068c",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.pirate"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG039",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG039_skull.jpg",
+      "purpose": "ENV-23 環島海域・骷髏島 概念圖",
+      "bytes": 645116,
+      "sha256": "441cd3b21c85cd955bc01366735d1382dbc21ca8ba29e9e5fcdedff4f675ec53",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.skull"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG040",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG040_foundry.jpg",
+      "purpose": "ENV-24 環島海域・蒸汽港 概念圖",
+      "bytes": 761687,
+      "sha256": "eff8f1407d7ebf5a5f6d65c434ede25eb3ca35d1938fc0d396f79b6a17165283",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.foundry"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG041",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG041_docks.jpg",
+      "purpose": "ENV-25 環島海域・貨櫃港 概念圖",
+      "bytes": 725264,
+      "sha256": "72caa3ba343cbb272f8bca8ba05f874db6079b4094e5fe2683fda46b70f8020f",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.docks"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG042",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG042_city.jpg",
+      "purpose": "ENV-26 環島海域・霓虹都市 概念圖",
+      "bytes": 731475,
+      "sha256": "282147a11911f7055d32a3d3baaf676543281f270dca3fa0bb4340160a9cf64d",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.city"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG043",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG043_wheel.jpg",
+      "purpose": "ENV-27 環島海域・星光樂園 概念圖",
+      "bytes": 841360,
+      "sha256": "3ce1ad62049aa5c701ad92cb1d3c217ac5be290e57de9df200fab354d130bda4",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.wheel"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG044",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG044_balloon.jpg",
+      "purpose": "ENV-28 環島海域・熱氣球谷 概念圖",
+      "bytes": 782891,
+      "sha256": "945f165f133752273fd9e4b9b951a3a5f11f803aa11a605c2f7e12ad10f3baa9",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.balloon"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG045",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG045_prism.jpg",
+      "purpose": "ENV-29 環島海域・水晶瀑布 概念圖",
+      "bytes": 712292,
+      "sha256": "83a1548ef2f638defa92688d46707006030b827cb83d9f6a1f2c6f9e62b8e09b",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.prism"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG046",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG046_regatta.jpg",
+      "purpose": "ENV-30 環島海域・彩虹帆船節 概念圖",
+      "bytes": 858624,
+      "sha256": "3d2505c66e2aa865e8ecf9a5aa72f17869de924d6ff136189a1cfc209a58114d",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.regatta"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG047",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG047_item-turbo.jpg",
+      "purpose": "PROP-01 海上補給・噴射渦輪 概念圖",
+      "bytes": 448110,
+      "sha256": "6c78e8a107048e7bf6cd09f705099999fb78dbef91032a2e287cc78d475678a9",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.item-turbo"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG048",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG048_item-fuel.jpg",
+      "purpose": "PROP-02 海上補給・燃油桶 概念圖",
+      "bytes": 404383,
+      "sha256": "85fde98e8c7dde47a2facaee4a46630189033fdb654e984bc5a46837f65e97e4",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.item-fuel"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG049",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG049_item-shield.jpg",
+      "purpose": "PROP-03 海上補給・護盾 概念圖",
+      "bytes": 435143,
+      "sha256": "6f2e43b69df87e5bb826eb8140a302c0f3fe3ccea6c9fb9d57f9842e08fbb7d7",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.item-shield"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG050",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG050_item-magnet.jpg",
+      "purpose": "PROP-04 海上補給・磁鐵 概念圖",
+      "bytes": 355392,
+      "sha256": "05e8f70dff41f79938efcd8c75119e87e365bc77e1ba7244cb30f33d2734daf5",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.item-magnet"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG051",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG051_item-clock.jpg",
+      "purpose": "PROP-05 海上補給・慢速沙漏 概念圖",
+      "bytes": 461572,
+      "sha256": "d67618e5cfce367a5339d1b7abd3d7bf6db03504f288ba431ff554c472637f19",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.item-clock"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG052",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG052_item-treasure.jpg",
+      "purpose": "PROP-06 海上補給・寶箱 概念圖",
+      "bytes": 493075,
+      "sha256": "6548dcdaa81ea38f072d21d9299e8be90364117fe432bca4134736ac859ecb40",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.item-treasure"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG053",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG053_item-bait.jpg",
+      "purpose": "PROP-07 海上補給・魚餌 概念圖",
+      "bytes": 359945,
+      "sha256": "2b0d20a8ca5ed4e2bdd0e4d517af20f37169caf54b3e02de71300072f6ebef4d",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.item-bait"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG054",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG054_item-reverse.jpg",
+      "purpose": "PROP-08 海上補給・左右混亂 概念圖",
+      "bytes": 412165,
+      "sha256": "68deee2b07cabc07381fb8bd8be4ea62c9639aa229212f28607cff89ed33f706",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.item-reverse"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG055",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG055_move-side.jpg",
+      "purpose": "MOVE-01 攻擊分鏡・側翼撲咬 V2 模型取景",
+      "bytes": 323001,
+      "sha256": "c04707e5655565ca5ac36bd20f105a7ef56c89d8c0f8b490e7887716779a5dc5",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.move-side"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG056",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG056_move-front.jpg",
+      "purpose": "MOVE-02 攻擊分鏡・正面突襲 V2 模型取景",
+      "bytes": 324387,
+      "sha256": "95edd1b5908eb19bdcc7d00543e6efe60a7dae7e4f22895d0cf3ec3d1ae391dd",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.move-front"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG057",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG057_move-dive.jpg",
+      "purpose": "MOVE-03 攻擊分鏡・潛水突襲 V2 模型取景",
+      "bytes": 322558,
+      "sha256": "286c55677a317df21180cbcd976e073cf24ebde97d7be037180ccf71c037e04d",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.move-dive"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG058",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG058_move-wave.jpg",
+      "purpose": "MOVE-04 攻擊分鏡・巨浪衝擊 V2 模型取景",
+      "bytes": 323612,
+      "sha256": "44284809e095d4a5dba3d16170050216150c0922c92c69c544addacd96460174",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.move-wave"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG059",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG059_move-fake.jpg",
+      "purpose": "MOVE-05 攻擊分鏡・假動作 V2 模型取景",
+      "bytes": 321590,
+      "sha256": "265bdb6663b3feac3a09b35eaa4903e6c4e4178b73f0dc249b73ec1f1de19486",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.move-fake"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG060",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG060_move-breach.jpg",
+      "purpose": "MOVE-06 攻擊分鏡・飛身重咬 V2 模型取景",
+      "bytes": 320866,
+      "sha256": "089423cbe5d219229d9c5d0b1b9ce04f6733f4bb437d4ce27b73231e004aaf3c",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.move-breach"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG061",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG061_move-tail.jpg",
+      "purpose": "MOVE-07 攻擊分鏡・甩尾橫掃 V2 模型取景",
+      "bytes": 316111,
+      "sha256": "d826d8a28166fb5832e2d51fe997ffce03f2cb7527168831571c6ff157a64d40",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.move-tail"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG062",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG062_move-double.jpg",
+      "purpose": "MOVE-08 攻擊分鏡・狂暴連咬 V2 模型取景",
+      "bytes": 321791,
+      "sha256": "c715092d8c5822f10c36d9db9233577e30242b071272eda5de4f1458d7ab8a80",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.move-double"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG063",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG063_move-spiral.jpg",
+      "purpose": "MOVE-09 攻擊分鏡・螺旋鑽擊 V2 模型取景",
+      "bytes": 319709,
+      "sha256": "270263ea22519c8061af1135a9671bccce0de1712b71350ae58e26b8ba0c993e",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.move-spiral"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG064",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG064_move-jaw.jpg",
+      "purpose": "MOVE-10 攻擊分鏡・深淵巨口 V2 模型取景",
+      "bytes": 318261,
+      "sha256": "51f9a4cf5898f1e073562c3e9e913e55e10600a80a30872052395f9fbb611a95",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.move-jaw"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG065",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG065_move-cross.jpg",
+      "purpose": "MOVE-11 攻擊分鏡・交叉追擊 V2 模型取景",
+      "bytes": 320484,
+      "sha256": "768cbecb413affb801941d8aaa0b262030640ac6438e148ca7cc7e3694c89f7f",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.move-cross"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG066",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG066_move-ram.jpg",
+      "purpose": "MOVE-12 攻擊分鏡・鐵頭衝撞 V2 模型取景",
+      "bytes": 321117,
+      "sha256": "8a73fc0ea7ccab2750f667613c20769376da4f965b9e5a5b6f79470a6f951ce5",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.move-ram"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG067",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG067_boost.jpg",
+      "purpose": "FX-01 演出設計・加速・放射速度線 V2 模型取景",
+      "bytes": 362594,
+      "sha256": "4c5df9dbe0b78a4e945dbd82bb79fef62cbc3c06d2531c57c3bb51d03276b62a",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.boost"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG068",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG068_boat-turn.jpg",
+      "purpose": "FX-02 演出設計・快艇・左右壓彎 V2 模型取景",
+      "bytes": 324069,
+      "sha256": "67cf328901d5c1f0ba02566fa680e6e34ff27812107e130a6b78e128130d565c",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.boat-turn"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG069",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG069_expressions.jpg",
+      "purpose": "FX-03 演出設計・鯊 B・追游與撲空 V2 模型取景",
+      "bytes": 157039,
+      "sha256": "d893e6a8055bbacc9610bf2728fdda90bb7a4e9ffdbf286832ddaff89fb69e68",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.expressions"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG070",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG070_event-shoal.jpg",
+      "purpose": "EVT-01 航程事件・飛魚群 概念圖",
+      "bytes": 743401,
+      "sha256": "3cbf302046a027da20f26970e5c0e43322542376c82e8ff360f9409107aa6794",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.event-shoal"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG071",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG071_event-pod.jpg",
+      "purpose": "EVT-02 航程事件・鯨魚躍水 概念圖",
+      "bytes": 729471,
+      "sha256": "aa5b2ac774e228bb363f777f43f540e57aee99c759fe11d7931677ae3918ec0d",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.event-pod"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG072",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG072_event-maelstrom.jpg",
+      "purpose": "EVT-03 航程事件・漩渦 概念圖",
+      "bytes": 738147,
+      "sha256": "f9d34a9b7a0fabc8209e5b8fbb9d04c0519911fac6aa8f7c16b4e951ab168b99",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.event-maelstrom"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG073",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG073_event-wreck.jpg",
+      "purpose": "EVT-04 航程事件・漂流木 概念圖",
+      "bytes": 739788,
+      "sha256": "6a789ed9882d17585ffb4349fea7c3388ea4ee271438aee27eef5158937409e7",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.event-wreck"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG074",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG074_event-jet.jpg",
+      "purpose": "EVT-05 航程事件・跳浪板 概念圖",
+      "bytes": 780669,
+      "sha256": "d75787bde8bf7bbd955126f4ad4c1dbc1da8a039fb6b088bdd39201bded388de",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.event-jet"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG075",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG075_event-meteor.jpg",
+      "purpose": "EVT-06 航程事件・流星雨 概念圖",
+      "bytes": 724176,
+      "sha256": "3076d2926fe18f67286b524f15fbb526d4213ae6d48bb7b6e8091d71eb3d43c6",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.event-meteor"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG076",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG076_menu-run.jpg",
+      "purpose": "FX-04 演出設計・主選單・環島追逐 V2 模型取景",
+      "bytes": 321117,
+      "sha256": "08138d105f2831cca7e6cb3363e54c88472838d772191fb3e630b368e7dc9561",
+      "width": 1592,
+      "height": 580,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.menu-run"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG077",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG077_landfall.jpg",
+      "purpose": "FX-05 演出設計・地區登場・航海名牌 概念圖",
+      "bytes": 471747,
+      "sha256": "583b3d9fa07f7419cc31a6b4135bdcdc67880d2d352d266f9e11021e81db4c5f",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.landfall"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG078",
+      "category": "images",
+      "path": "assets/images/lookbook/shark_attack_IMG078_fin-only.jpg",
+      "purpose": "FX-06 演出設計・獎金模式・背鰭待機 概念圖",
+      "bytes": 673108,
+      "sha256": "3a9cf7943d13ebfafb87c5009f4f70a89cd3befc2d7c2219a923ce0504a264d6",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "lookbook.fin-only"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG079",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG079_sun-sm.jpg",
+      "purpose": "ENV-01 環島海域・陽光島 縮圖",
+      "bytes": 58049,
+      "sha256": "9f10584041de05fb785409df5abf09b3d16ad0546b93751558308c96e78a8cb2",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.sun"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG080",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG080_reef-sm.jpg",
+      "purpose": "ENV-02 環島海域・珊瑚礁 縮圖",
+      "bytes": 60046,
+      "sha256": "8c461af8e50522e4f6a5bc839613ac53c844be21f348fbdaa77302d94d27e38a",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.reef"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG081",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG081_volcano-sm.jpg",
+      "purpose": "ENV-03 環島海域・火山灣 縮圖",
+      "bytes": 52690,
+      "sha256": "da3ae36f45873639de2816f96778ec3bec7e48c1526d3f59fd77466f12bceb69",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.volcano"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG082",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG082_storm-sm.jpg",
+      "purpose": "ENV-04 環島海域・暴風海峽 縮圖",
+      "bytes": 45598,
+      "sha256": "6d5798c7956aef690efc97eaa57782c8c6df80ecdfe704d74c8c00bb60de0d90",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.storm"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG083",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG083_stars-sm.jpg",
+      "purpose": "ENV-05 環島海域・星夜群島 縮圖",
+      "bytes": 51865,
+      "sha256": "aec1a94d2ebfd5a56462aa8b812fc6d87b101470d2e0eb32ddc1f02a74a4652b",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.stars"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG084",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG084_ice-sm.jpg",
+      "purpose": "ENV-06 環島海域・冰川之門 縮圖",
+      "bytes": 46946,
+      "sha256": "d7b7e02940b6bdc4ab2a885327dc37444a1a4e4a69bf5a1867155d23ee3be813",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.ice"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG085",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG085_whale-sm.jpg",
+      "purpose": "ENV-07 環島海域・極光鯨灣 縮圖",
+      "bytes": 45584,
+      "sha256": "f0e21fa0537eda9cb6d13d4f55adf401443244394470c0a28b2d211ebfaaf7e4",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.whale"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG086",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG086_fjord-sm.jpg",
+      "purpose": "ENV-08 環島海域・松林峽灣 縮圖",
+      "bytes": 54453,
+      "sha256": "2c9a7360c1541e0b9e922e2261feafcf5a58cfabbfc3666379392baa5f296060",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.fjord"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG087",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG087_falls-sm.jpg",
+      "purpose": "ENV-09 環島海域・千瀑谷 縮圖",
+      "bytes": 50982,
+      "sha256": "d17571d72bc0d39d4104559f65e84fbf109ee7c91aaa5831f7ad8dc10169675e",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.falls"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG088",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG088_shrine-sm.jpg",
+      "purpose": "ENV-10 環島海域・潮汐鳥居 縮圖",
+      "bytes": 51160,
+      "sha256": "5e481bfb5e2c58403a50d386dea2a8bf3c64d53b14974470fed78e7039bd0dad",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.shrine"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG089",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG089_sakura-sm.jpg",
+      "purpose": "ENV-11 環島海域・櫻花浮塔 縮圖",
+      "bytes": 56263,
+      "sha256": "6c168b322240bf9e4a7bc60bb874ec3c31f35a79f7c1091dd19478eb9840f804",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.sakura"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG090",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG090_lantern-sm.jpg",
+      "purpose": "ENV-12 環島海域・燈籠水巷 縮圖",
+      "bytes": 55865,
+      "sha256": "a33a1d2b351c9ce210acda6aa267056e75235f7b99659f86143f49ba0810be5a",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.lantern"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG091",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG091_junk-sm.jpg",
+      "purpose": "ENV-13 環島海域・竹帆漁港 縮圖",
+      "bytes": 51818,
+      "sha256": "33e27a0ea82152fcf8f567a9ab4f903357ac569f77cf1d9357492faa94fbf1f9",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.junk"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG092",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG092_dragon-sm.jpg",
+      "purpose": "ENV-14 環島海域・雙龍石窟 縮圖",
+      "bytes": 54624,
+      "sha256": "1b2bc8b3291158c8f922c0628038c92a4d46bd83be050ab36a82eef023e20b47",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.dragon"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG093",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG093_mills-sm.jpg",
+      "purpose": "ENV-15 環島海域・風車海岸 縮圖",
+      "bytes": 54528,
+      "sha256": "94a543b0d3ead3b31c517c6dd39d5a792728972c9213d375bfdc06febc496088",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.mills"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG094",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG094_aegean-sm.jpg",
+      "purpose": "ENV-16 環島海域・藍頂山城 縮圖",
+      "bytes": 56967,
+      "sha256": "6af9a4fa54130d8fda8f70593fed059e1b48ea25853044ca61019561d5c6f1b0",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.aegean"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG095",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG095_dunes-sm.jpg",
+      "purpose": "ENV-17 環島海域・金字塔沙海 縮圖",
+      "bytes": 48706,
+      "sha256": "53c64982cf2f8f1a1b52012826e21edb82780b3bb4a714c95007ba548a2422b0",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.dunes"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG096",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG096_mesa-sm.jpg",
+      "purpose": "ENV-18 環島海域・赤岩峽谷 縮圖",
+      "bytes": 54371,
+      "sha256": "4d1448dc9ec506fc9866536f51ad98406058d3052006fbd4dfb5ba4fdbeb05b6",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.mesa"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG097",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG097_rail-sm.jpg",
+      "purpose": "ENV-19 環島海域・仙人掌鐵橋 縮圖",
+      "bytes": 55091,
+      "sha256": "1e65382fb57b67a97ac40cd5e9ba1a6bed9721c71df97b7236b7fa175147b550",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.rail"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG098",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG098_ruins-sm.jpg",
+      "purpose": "ENV-20 環島海域・海神遺跡 縮圖",
+      "bytes": 51286,
+      "sha256": "6bed9f7200a0662fff4974f18a32580160b902eed30a9484360461a7730ede75",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.ruins"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG099",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG099_temple-sm.jpg",
+      "purpose": "ENV-21 環島海域・雨林神殿 縮圖",
+      "bytes": 55271,
+      "sha256": "f829cd4fc94185afac16f25fee767ea367eb2ced2ff121fbc7419823e2c78a7b",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.temple"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG100",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG100_pirate-sm.jpg",
+      "purpose": "ENV-22 環島海域・黑帆灣 縮圖",
+      "bytes": 52792,
+      "sha256": "7c6d1aa47ee13129828b1b87061042ab79223fd2266b4f9ed6e43d8c7c849f66",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.pirate"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG101",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG101_skull-sm.jpg",
+      "purpose": "ENV-23 環島海域・骷髏島 縮圖",
+      "bytes": 47822,
+      "sha256": "340813ba10a5665b4fa7052c62b8ae6a0a6ffbf1621831ca284e8417520b378d",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.skull"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG102",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG102_foundry-sm.jpg",
+      "purpose": "ENV-24 環島海域・蒸汽港 縮圖",
+      "bytes": 53135,
+      "sha256": "9ef0745f716c58718a409df42df628943de6c1055e073169e363f328945c813b",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.foundry"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG103",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG103_docks-sm.jpg",
+      "purpose": "ENV-25 環島海域・貨櫃港 縮圖",
+      "bytes": 46550,
+      "sha256": "c1fb53072d9d6a47a5b353b7051813fe7cf5825f425f124df98917bb78ff41eb",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.docks"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG104",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG104_city-sm.jpg",
+      "purpose": "ENV-26 環島海域・霓虹都市 縮圖",
+      "bytes": 45700,
+      "sha256": "ea3d038b55a4cfed5c0476388adbf9e7e6965d6fb9a72be326e965b30fd32566",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.city"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG105",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG105_wheel-sm.jpg",
+      "purpose": "ENV-27 環島海域・星光樂園 縮圖",
+      "bytes": 56817,
+      "sha256": "6187d179c9de711e8bb905cddfe43e3e1c5582da30ff35dc754059acb4e7f18e",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.wheel"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG106",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG106_balloon-sm.jpg",
+      "purpose": "ENV-28 環島海域・熱氣球谷 縮圖",
+      "bytes": 53321,
+      "sha256": "7b4cae4b42695f2eda08c48d3db251552266108c995871ce77769a7723a62b33",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.balloon"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG107",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG107_prism-sm.jpg",
+      "purpose": "ENV-29 環島海域・水晶瀑布 縮圖",
+      "bytes": 51352,
+      "sha256": "0d4b6919d599e30a475445ea5e5b36c3cc1bd9d90fe42822d7e500b80c03c3fd",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.prism"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG108",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG108_regatta-sm.jpg",
+      "purpose": "ENV-30 環島海域・彩虹帆船節 縮圖",
+      "bytes": 61831,
+      "sha256": "4958d306a24b254890962853b26bd345dc530853242f50bc1653b91f50771887",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.regatta"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG109",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG109_item-turbo-sm.jpg",
+      "purpose": "PROP-01 海上補給・噴射渦輪 縮圖",
+      "bytes": 39144,
+      "sha256": "7ee7ef0681a8232ccc891e425c46f27a74e50296c32657868a28ccd6209ae1a2",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.item-turbo"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG110",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG110_item-fuel-sm.jpg",
+      "purpose": "PROP-02 海上補給・燃油桶 縮圖",
+      "bytes": 34908,
+      "sha256": "2595d6754bd70e8b14dd9b6792ed8c7e7936a77ef91ea5f80dba75acae7ba6ee",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.item-fuel"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG111",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG111_item-shield-sm.jpg",
+      "purpose": "PROP-03 海上補給・護盾 縮圖",
+      "bytes": 39276,
+      "sha256": "69f8efa0c11a5ff3cbdc1187bbe0550852298ca193bfa978ff34186848cfa9a9",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.item-shield"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG112",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG112_item-magnet-sm.jpg",
+      "purpose": "PROP-04 海上補給・磁鐵 縮圖",
+      "bytes": 31398,
+      "sha256": "408fdbd543d460f313656190c9544e2ca4b2288c1644546e33ec7e3af23d79f1",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.item-magnet"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG113",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG113_item-clock-sm.jpg",
+      "purpose": "PROP-05 海上補給・慢速沙漏 縮圖",
+      "bytes": 36505,
+      "sha256": "6fe76f6dc6209c2d5cc0166c4750d7b8f6a9d80c03c587dbeda85abb422e4ff3",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.item-clock"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG114",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG114_item-treasure-sm.jpg",
+      "purpose": "PROP-06 海上補給・寶箱 縮圖",
+      "bytes": 41588,
+      "sha256": "2fbbfd69c54712011638ce88bb19fa144a72a150470b2fec9b530ecb3940f23d",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.item-treasure"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG115",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG115_item-bait-sm.jpg",
+      "purpose": "PROP-07 海上補給・魚餌 縮圖",
+      "bytes": 30868,
+      "sha256": "05570beadeb457e5fc2253a26ec1115ae2dee1ac54a0ca0f13e4e5f27fd45add",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.item-bait"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG116",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG116_item-reverse-sm.jpg",
+      "purpose": "PROP-08 海上補給・左右混亂 縮圖",
+      "bytes": 38667,
+      "sha256": "748e4e551230a983ca24c7a7e32c3c18bee7d5fc40a22342072aa1790ff6c2a1",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.item-reverse"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG117",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG117_move-side-sm.jpg",
+      "purpose": "MOVE-01 攻擊分鏡・側翼撲咬 縮圖",
+      "bytes": 24257,
+      "sha256": "df96c3cc5686e488883e979bbc8ebe8194c51ea336be6d8e411b1e5167ef2d99",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.move-side"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG118",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG118_move-front-sm.jpg",
+      "purpose": "MOVE-02 攻擊分鏡・正面突襲 縮圖",
+      "bytes": 24008,
+      "sha256": "b0629dbe7b1347f89e2abb759f4d2470ab54cec909fb950c4bbce2ee9e8419a5",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.move-front"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG119",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG119_move-dive-sm.jpg",
+      "purpose": "MOVE-03 攻擊分鏡・潛水突襲 縮圖",
+      "bytes": 23339,
+      "sha256": "34a203c647cb242a23d96902af8f20a38d16875e15841fee234ae35e035b4412",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.move-dive"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG120",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG120_move-wave-sm.jpg",
+      "purpose": "MOVE-04 攻擊分鏡・巨浪衝擊 縮圖",
+      "bytes": 23746,
+      "sha256": "0e8921e9fc3d66fa8dd717859147892ddf47ceabe56f5db658263dddbd2e7c8a",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.move-wave"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG121",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG121_move-fake-sm.jpg",
+      "purpose": "MOVE-05 攻擊分鏡・假動作 縮圖",
+      "bytes": 23969,
+      "sha256": "0ab0bf3845b65184192a3992ebe35ade080b9f990b7a8aa2ec3f834320307279",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.move-fake"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG122",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG122_move-breach-sm.jpg",
+      "purpose": "MOVE-06 攻擊分鏡・飛身重咬 縮圖",
+      "bytes": 22820,
+      "sha256": "d90c87f9443683e156703ee6ff16dfbd595f1e35ab26d2ec1730a55a5661dd73",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.move-breach"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG123",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG123_move-tail-sm.jpg",
+      "purpose": "MOVE-07 攻擊分鏡・甩尾橫掃 縮圖",
+      "bytes": 22711,
+      "sha256": "bd9c0a575cd33c57023f870ccb52f6dca1b63a69908c368a6f300a5d8ffee867",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.move-tail"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG124",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG124_move-double-sm.jpg",
+      "purpose": "MOVE-08 攻擊分鏡・狂暴連咬 縮圖",
+      "bytes": 24476,
+      "sha256": "6d45831c53ee8520409852bdfe9fa4458182513ca2d6da9974b5317e667cd301",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.move-double"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG125",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG125_move-spiral-sm.jpg",
+      "purpose": "MOVE-09 攻擊分鏡・螺旋鑽擊 縮圖",
+      "bytes": 24466,
+      "sha256": "eb834d4b388bba6378a4bd5af2ebef1b72581ed4f25376bbf37a4c42ca742006",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.move-spiral"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG126",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG126_move-jaw-sm.jpg",
+      "purpose": "MOVE-10 攻擊分鏡・深淵巨口 縮圖",
+      "bytes": 24415,
+      "sha256": "ef621b1d5d9ac2208f2d87041e1c33bc42a73d0f703746b2aaf956c524f89286",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.move-jaw"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG127",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG127_move-cross-sm.jpg",
+      "purpose": "MOVE-11 攻擊分鏡・交叉追擊 縮圖",
+      "bytes": 24556,
+      "sha256": "ba907b5fdc94fafbfe069bd3449614bb30890814ff58caf7398ae69cf3091154",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.move-cross"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG128",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG128_move-ram-sm.jpg",
+      "purpose": "MOVE-12 攻擊分鏡・鐵頭衝撞 縮圖",
+      "bytes": 22803,
+      "sha256": "af8916e095b9b4c0cf770912ce473c173ce0d630dc98e9482ec5816f9c646c36",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.move-ram"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG129",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG129_boost-sm.jpg",
+      "purpose": "FX-01 演出設計・加速・放射速度線 縮圖",
+      "bytes": 26815,
+      "sha256": "acd9b11b11344c4672a0bd8787833af6f6599f5a4ea8a54255b041d30d3d7844",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.boost"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG130",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG130_boat-turn-sm.jpg",
+      "purpose": "FX-02 演出設計・快艇・左右壓彎 縮圖",
+      "bytes": 23998,
+      "sha256": "a8d71e939fcb06a0143576d55aefbb75e492bd923b676385af2a89bf3596e1ae",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.boat-turn"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG131",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG131_expressions-sm.jpg",
+      "purpose": "FX-03 演出設計・鯊 B・追游與撲空 縮圖",
+      "bytes": 17296,
+      "sha256": "299d3543c501ec37371b80be61ac834cd40619585ab40897838eb8224179ef06",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.expressions"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG132",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG132_event-shoal-sm.jpg",
+      "purpose": "EVT-01 航程事件・飛魚群 縮圖",
+      "bytes": 55801,
+      "sha256": "e8ec1ba20ad9dbcf4fed0d37b124f385fdada9c4d4273f3f5911a138148c9f9f",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.event-shoal"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG133",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG133_event-pod-sm.jpg",
+      "purpose": "EVT-02 航程事件・鯨魚躍水 縮圖",
+      "bytes": 51935,
+      "sha256": "0f493d44eff0155b800b93bdc8942576313dfe5d6260d9bb59601b87d015f3fc",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.event-pod"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG134",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG134_event-maelstrom-sm.jpg",
+      "purpose": "EVT-03 航程事件・漩渦 縮圖",
+      "bytes": 48555,
+      "sha256": "14b5b5bd3d03f483b8b73f083d7e33cfe0feb9b6c92b8ebcd997a61c3a95110c",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.event-maelstrom"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG135",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG135_event-wreck-sm.jpg",
+      "purpose": "EVT-04 航程事件・漂流木 縮圖",
+      "bytes": 51440,
+      "sha256": "4980e89fbe674082154e3f42452140367e5aaccc06006efdb5818609eb4440a4",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.event-wreck"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG136",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG136_event-jet-sm.jpg",
+      "purpose": "EVT-05 航程事件・跳浪板 縮圖",
+      "bytes": 56197,
+      "sha256": "8727aa92c85a8562f16281f24af639092df2b6bcef6f02ef3a132e69c32fb23f",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.event-jet"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG137",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG137_event-meteor-sm.jpg",
+      "purpose": "EVT-06 航程事件・流星雨 縮圖",
+      "bytes": 52179,
+      "sha256": "9564367be059d338783b93214b9801b55ca79955ed9d2be3d5cecb8189149a6f",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.event-meteor"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG138",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG138_menu-run-sm.jpg",
+      "purpose": "FX-04 演出設計・主選單・環島追逐 縮圖",
+      "bytes": 24446,
+      "sha256": "d334ed74525742c24bb30551a662e3a6c00db6d6d70f4f5ff2523d2cf0fa30af",
+      "width": 398,
+      "height": 145,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.menu-run"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG139",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG139_landfall-sm.jpg",
+      "purpose": "FX-05 演出設計・地區登場・航海名牌 縮圖",
+      "bytes": 42566,
+      "sha256": "0790d5fb045de59e8c7f01661b0b265d35f90754214bd689c2f83525a3103c52",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.landfall"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG140",
+      "category": "images",
+      "path": "assets/images/lookbook/thumbs/shark_attack_IMG140_fin-only-sm.jpg",
+      "purpose": "FX-06 演出設計・獎金模式・背鰭待機 縮圖",
+      "bytes": 49529,
+      "sha256": "8408045139a3f3a01bc6f3b0b4ce1265921527bc4645157ca463c13222adac42",
+      "width": 418,
+      "height": 235,
+      "transparency": "不透明",
+      "slots": [
+        "thumbs.fin-only"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "VID001",
+      "category": "videos",
+      "path": "assets/videos/shark_attack_VID001_greeting.mp4",
+      "purpose": "主選單胖鯊揮鰭眨眼、追泡、怒氣前撲與陽光島動態海面，30 fps",
+      "bytes": 2832196,
+      "sha256": "e1bb09cfa548f839759b35d979538bf9d11be47e81359e33d88e71ae5b073461",
+      "width": 1440,
+      "height": 900,
+      "transparency": "不透明 H.264，無音軌",
+      "frames": 240,
+      "durationMs": 8000,
+      "slots": [
+        "videos.greeting"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG001",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG001_summit.webp",
+      "purpose": "桌機場外的雪山與營地全景",
+      "bytes": 317068,
+      "sha256": "19dc003557750c4076260dd3a08e7ed21b5143ad319785087543cde37cc452ca",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "images.mountain"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG002",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG002_zh.webp",
+      "purpose": "繁體中文巔峰極限透明字標",
+      "bytes": 105270,
+      "sha256": "c5909cf4273d320159abe041e3b21ab81b4cf96d1b4e533e0945ecbd75304c00",
+      "width": 860,
+      "height": 484,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.zh"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG003",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG003_cub.webp",
+      "purpose": "雪豹站姿，以腳底定位",
+      "bytes": 78004,
+      "sha256": "8321b13624ed4536f519cb9dd6d9767843d33fdb5bf316ec8116c011ca815354",
+      "width": 360,
+      "height": 535,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.climber"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG004",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG004_jump.webp",
+      "purpose": "登頂慶祝 3×2 全身姿勢，每格 256×256，520ms 單次",
+      "bytes": 120162,
+      "sha256": "964773fae06d8ee726f133336c6f23310aae587a2b0b6b8d8ed21908e40da283",
+      "width": 768,
+      "height": 512,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.jump"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG005",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG005_ice.svg",
+      "purpose": "雪花冰階基底，依螢幕高度延展",
+      "bytes": 2189,
+      "sha256": "3ead502dc8a991a2aaeca143fc261df8c2acee50224f406287d2cef4ed4508e8",
+      "width": 120,
+      "height": 80,
+      "transparency": "向量透明",
+      "slots": [
+        "images.ice"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG006",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG006_outcomes.webp",
+      "purpose": "登頂、收取、失足結果插畫，三張直排",
+      "bytes": 286186,
+      "sha256": "9e0d560d1893991ca5ada458456375570e4dc11df53e359710e728a3895447c4",
+      "width": 820,
+      "height": 1230,
+      "transparency": "不透明",
+      "slots": [
+        "images.outcomes"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG007",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG007_slope.webp",
+      "purpose": "直式山峰、營地與起點平台，旗幟另繪",
+      "bytes": 277146,
+      "sha256": "9f8218b38fc161647c683865559360e79af31e3256d709418d36f7c0b5f414a7",
+      "width": 941,
+      "height": 1672,
+      "transparency": "不透明",
+      "slots": [
+        "images.slope"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG008",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG008_cover.webp",
+      "purpose": "CMS 活動卡無字背景，左側疊語系字標",
+      "bytes": 158956,
+      "sha256": "9c7ca73441bcb759f68311f403264ead11a475955bc38d38da47cdd62257de00",
+      "width": 1260,
+      "height": 630,
+      "transparency": "不透明",
+      "slots": [
+        "cover"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG009",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG009_en.webp",
+      "purpose": "英文透明字標",
+      "bytes": 110796,
+      "sha256": "aa20c9959b90a173456b1900b8179a3d4069753c41fdfba25942ae4544673581",
+      "width": 860,
+      "height": 406,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.en"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG010",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG010_ja.webp",
+      "purpose": "日文透明字標",
+      "bytes": 128144,
+      "sha256": "07d6597630a20c7f809c159f0941820b7e69435d9ee8135836a3cac7365dae1e",
+      "width": 860,
+      "height": 526,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.ja"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG011",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG011_ko.webp",
+      "purpose": "韓文透明字標",
+      "bytes": 117512,
+      "sha256": "d64877e3104b7fc80317b9ba458422a623f44527ca1e314554aa695bfd1dea72",
+      "width": 860,
+      "height": 569,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.ko"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG012",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG012_th.webp",
+      "purpose": "泰文透明字標",
+      "bytes": 119246,
+      "sha256": "77c89779a3d65ad4f18eb23604a39a62016f8d02b28a753e624aeba8983357b1",
+      "width": 860,
+      "height": 556,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.th"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG013",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG013_icon.webp",
+      "purpose": "網頁小圖示，無字版雪豹",
+      "bytes": 53158,
+      "sha256": "94727b1fadd4a876a91bd7b3e33cd3533238b0a5f8971c0fdeefec2d75885ef8",
+      "width": 420,
+      "height": 420,
+      "transparency": "不透明",
+      "slots": []
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG014",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG014_share.jpg",
+      "purpose": "社群預覽圖，英文標題",
+      "bytes": 345369,
+      "sha256": "6b8976cb405b4ac4f29ebce57558ad47f9cd1faafa2917926e0c5eef81f0a15e",
+      "width": 1200,
+      "height": 630,
+      "transparency": "不透明",
+      "slots": []
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG015",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG015_tumble.webp",
+      "purpose": "雪豹失衡與翻落，3×2 六個完整姿勢",
+      "bytes": 141502,
+      "sha256": "046b44e2dbf5ca5e2d2d1dd6ed2c0c55f6824e1eac429ce67c478441f98979e4",
+      "width": 768,
+      "height": 512,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.tumble"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG016",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG016_climb.webp",
+      "purpose": "雪豹持鎬攀登 24 格和轉身 6 格，6×5 圖集，每格 192×192，時序見 SRC021",
+      "bytes": 370318,
+      "sha256": "513fc601ab2b996208f8eb509fe207b08a957a05c22da5a942731b0323ad9e5f",
+      "width": 1152,
+      "height": 960,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.climb"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "VFX001",
+      "category": "effects",
+      "path": "assets/effects/summit_limit_VFX001_shatter.webp",
+      "purpose": "碎冰 6×6 圖集，每格 432×384，錨點 216,156，24 fps，第 8 格炸裂",
+      "bytes": 885302,
+      "sha256": "1d588cb4b42e1ca641e4d727c76f79fe24d038031687300bc62df59bf8db4096",
+      "width": 2592,
+      "height": 2304,
+      "transparency": "保留 alpha",
+      "atlasFrames": 36,
+      "durationMs": 1500,
+      "slots": [
+        "shatter"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "SFX001",
+      "category": "sounds",
+      "path": "assets/sounds/summit_limit_SFX001_glacier.mp3",
+      "purpose": "冰川、遠方冰鳴與山風，無縫循環",
+      "bytes": 391670,
+      "sha256": "9bfc4b0a6a58e56f28cdc909722a17637eabd5a887955c1cd79c55e34248960a",
+      "durationSeconds": 18.0,
+      "slots": [
+        "sounds.wind"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "SFX002",
+      "category": "sounds",
+      "path": "assets/sounds/summit_limit_SFX002_actions.mp3",
+      "purpose": "按鈕、冰鎬、移動、踏雪、寶石、收取、裂紋、碎冰、按壓、攀升、登頂、雪崩與暴風雪共 14 段音效",
+      "bytes": 170861,
+      "sha256": "4d624ab11cfb1c52fdca2f1c64c03c341cf1e8c1da58082dee5e28975bf39eed",
+      "durationSeconds": 15,
+      "slots": [
+        "sounds.actions"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "SFX003",
+      "category": "sounds",
+      "path": "assets/sounds/summit_limit_SFX003_guide-zh.mp3",
+      "purpose": "台灣華語成年嚮導，出發、探路、鼓勵、近頂、碎冰、收取、登頂七個提示點",
+      "bytes": 109124,
+      "sha256": "3a61a171fc5d8aa0c8cf02de37d655692b3f56482748636461ee7401e89974fa",
+      "durationSeconds": 14.0,
+      "slots": [
+        "sounds.guide.zh"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "SFX004",
+      "category": "sounds",
+      "path": "assets/sounds/summit_limit_SFX004_guide-en.mp3",
+      "purpose": "英語成年嚮導，出發、探路、鼓勵、近頂、碎冰、收取、登頂七個提示點",
+      "bytes": 103292,
+      "sha256": "19d206f46591ae55fe0fb81040767dc3ff1a60c24da07df85ebcc0c81a47abe6",
+      "durationSeconds": 14.0,
+      "slots": [
+        "sounds.guide.en"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "SFX005",
+      "category": "sounds",
+      "path": "assets/sounds/summit_limit_SFX005_guide-ja.mp3",
+      "purpose": "日語成年嚮導，出發、探路、鼓勵、近頂、碎冰、收取、登頂七個提示點",
+      "bytes": 113192,
+      "sha256": "b867521000ca5109549a29688d30c4ae753be30bacbbfb6ceab9c5b3869dc279",
+      "durationSeconds": 14.0,
+      "slots": [
+        "sounds.guide.ja"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "SFX006",
+      "category": "sounds",
+      "path": "assets/sounds/summit_limit_SFX006_guide-ko.mp3",
+      "purpose": "韓語成年嚮導，出發、探路、鼓勵、近頂、碎冰、收取、登頂七個提示點",
+      "bytes": 111536,
+      "sha256": "f163cdaa776b944e8d0397982dba18672494047011c76526efab85b787a203d4",
+      "durationSeconds": 14.0,
+      "slots": [
+        "sounds.guide.ko"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "SFX007",
+      "category": "sounds",
+      "path": "assets/sounds/summit_limit_SFX007_guide-th.mp3",
+      "purpose": "泰語成年嚮導，出發、探路、鼓勵、近頂、碎冰、收取、登頂七個提示點",
+      "bytes": 101096,
+      "sha256": "4c417d206e8b2ff3c593123d9fedf50bbef36e4e9d9316eb1d5f2d7a81624674",
+      "durationSeconds": 14.0,
+      "slots": [
+        "sounds.guide.th"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "FNT001",
+      "category": "fonts",
+      "path": "assets/fonts/summit_limit_FNT001_round.woff2",
+      "purpose": "源泉圓體 GenSenRounded2 TW Medium 繁中、日文及拉丁子集，見 LICENSES.txt",
+      "bytes": 101960,
+      "sha256": "6e69e6e5dac6087f7cce48add5eafe968f7c6f92a5c8e39f0001f53ec922f6ed",
+      "transparency": "OFL 1.1",
+      "slots": []
     }
   ],
   "sources": [
@@ -15200,6 +17987,783 @@
       "path": "source/images/lucky_wheel_SRC010_rabbit-fullpose-2d-v6",
       "purpose": "AR-066 兔比無眉毛 V6 兩段重製動作母稿與96張PNG幀、提示詞、QA",
       "files": 39
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC001_crest.png",
+      "purpose": "巨鯊狂襲與 Shark Rush 雙語浪花字標、圓胖笑鯊 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC002_pursuit.png",
+      "purpose": "海面破浪追逐、開場與桌機橫幅 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC003_ambush.png",
+      "purpose": "深淵巨口水下近景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC004_storyboard.png",
+      "purpose": "出航、俯視、躍出與爆炸分鏡 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC005_rescue.png",
+      "purpose": "遊艇救援與橘色快艇 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC006_underwater.png",
+      "purpose": "直式倍率與進度條下方的水下光束、氣泡與礁石 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC007_cover.html",
+      "purpose": "CMS 首頁捷徑、V4 活動圖卡與分享封面 版面原稿，使用 SRC001、SRC002",
+      "files": 1
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "category": "images",
+      "path": "source/images/lucky_wheel_SRC011_cover-scene.png",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261111_survival_spin",
+      "category": "images",
+      "path": "source/images/survival_spin_SRC008_cover-scene.png",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261118_blind_box",
+      "category": "images",
+      "path": "source/images/blind_box_SRC009_cover-scene.png",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261118_card_pack",
+      "category": "images",
+      "path": "source/images/card_pack_SRC008_cover-scene.png",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "category": "images",
+      "path": "source/images/sweet_kingdom_SRC005_cover-scene.png",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261204_christmas_star",
+      "category": "images",
+      "path": "source/images/christmas_star_SRC014_cover-scene.png",
+      "purpose": "CMS 活動卡無字場景，左側疊加各語系標題 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261111_lucky_wheel",
+      "category": "images",
+      "path": "source/images/lucky_wheel_SRC012_title-zh.png",
+      "purpose": "繁體中文活動字標 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261111_survival_spin",
+      "category": "images",
+      "path": "source/images/survival_spin_SRC009_title-zh.png",
+      "purpose": "繁體中文活動字標 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261202_sweet_kingdom",
+      "category": "images",
+      "path": "source/images/sweet_kingdom_SRC006_title-zh.png",
+      "purpose": "繁體中文活動字標 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261204_christmas_star",
+      "category": "images",
+      "path": "source/images/christmas_star_SRC015_title-zh.png",
+      "purpose": "繁體中文活動字標 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC008_crest-en.png",
+      "purpose": "英文笑鯊字標 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC009_crest-ko.png",
+      "purpose": "韓文笑鯊字標 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC010_crest-th.png",
+      "purpose": "泰文笑鯊字標 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC011_race-bay.png",
+      "purpose": "海灣賽道遠景原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "3d",
+      "path": "source/3d/shark_attack_SRC012_bay",
+      "purpose": "陽光島海灣場景可重建原稿",
+      "files": 2
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "sounds",
+      "path": "source/sounds/shark_attack_SRC013_mix",
+      "purpose": "台灣男船長、動作音效與兩段環境循環的 PCM 母帶、剪輯時間和用途",
+      "files": 6
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "videos",
+      "path": "source/videos/shark_attack_SRC014_greeting",
+      "purpose": "以 3D001、3D003 製作主選單待機的骨架、表情、海島、光照、水花、泡泡、影片、首幀與寬景原稿",
+      "files": 8
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC015_chase-loading.png",
+      "purpose": "追逐模式陽光島讀取圖原稿，1024×1536，無字 PNG",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC016_bonus-loading.png",
+      "purpose": "獎金模式夕陽寶藏洞讀取圖原稿，1024×1536，無字 PNG",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC017_crest-ja.png",
+      "purpose": "遊戲中心日文笑鯊字標原稿，1774×887，透明 PNG",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC018_sun.png",
+      "purpose": "ENV-01 陽光島，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC019_reef.png",
+      "purpose": "ENV-02 珊瑚礁，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC020_volcano.png",
+      "purpose": "ENV-03 火山灣，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC021_storm.png",
+      "purpose": "ENV-04 暴風海峽，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC022_stars.png",
+      "purpose": "ENV-05 星夜群島，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC023_ice.png",
+      "purpose": "ENV-06 冰川之門，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC024_whale.png",
+      "purpose": "ENV-07 極光鯨灣，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC025_fjord.png",
+      "purpose": "ENV-08 松林峽灣，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC026_falls.png",
+      "purpose": "ENV-09 千瀑谷，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC027_shrine.png",
+      "purpose": "ENV-10 潮汐鳥居，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC028_sakura.png",
+      "purpose": "ENV-11 櫻花浮塔，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC029_lantern.png",
+      "purpose": "ENV-12 燈籠水巷，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC030_junk.png",
+      "purpose": "ENV-13 竹帆漁港，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC031_dragon.png",
+      "purpose": "ENV-14 雙龍石窟，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC032_mills.png",
+      "purpose": "ENV-15 風車海岸，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC033_aegean.png",
+      "purpose": "ENV-16 藍頂山城，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC034_dunes.png",
+      "purpose": "ENV-17 金字塔沙海，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC035_mesa.png",
+      "purpose": "ENV-18 赤岩峽谷，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC036_rail.png",
+      "purpose": "ENV-19 仙人掌鐵橋，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC037_ruins.png",
+      "purpose": "ENV-20 海神遺跡，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC038_temple.png",
+      "purpose": "ENV-21 雨林神殿，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC039_pirate.png",
+      "purpose": "ENV-22 黑帆灣，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC040_skull.png",
+      "purpose": "ENV-23 骷髏島，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC041_foundry.png",
+      "purpose": "ENV-24 蒸汽港，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC042_docks.png",
+      "purpose": "ENV-25 貨櫃港，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC043_city.png",
+      "purpose": "ENV-26 霓虹都市，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC044_wheel.png",
+      "purpose": "ENV-27 星光樂園，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC045_balloon.png",
+      "purpose": "ENV-28 熱氣球谷，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC046_prism.png",
+      "purpose": "ENV-29 水晶瀑布，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC047_regatta.png",
+      "purpose": "ENV-30 彩虹帆船節，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC048_item-turbo.png",
+      "purpose": "PROP-01 噴射渦輪，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC049_item-fuel.png",
+      "purpose": "PROP-02 燃油桶，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC050_item-shield.png",
+      "purpose": "PROP-03 護盾，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC051_item-magnet.png",
+      "purpose": "PROP-04 磁鐵，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC052_item-clock.png",
+      "purpose": "PROP-05 慢速沙漏，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC053_item-treasure.png",
+      "purpose": "PROP-06 寶箱，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC054_item-bait.png",
+      "purpose": "PROP-07 魚餌，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC055_item-reverse.png",
+      "purpose": "PROP-08 左右混亂，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC056_move-side.png",
+      "purpose": "MOVE-01 側翼撲咬，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC057_move-front.png",
+      "purpose": "MOVE-02 正面突襲，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC058_move-dive.png",
+      "purpose": "MOVE-03 潛水突襲，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC059_move-wave.png",
+      "purpose": "MOVE-04 巨浪衝擊，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC060_move-fake.png",
+      "purpose": "MOVE-05 假動作，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC061_move-breach.png",
+      "purpose": "MOVE-06 飛身重咬，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC062_move-tail.png",
+      "purpose": "MOVE-07 甩尾橫掃，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC063_move-double.png",
+      "purpose": "MOVE-08 狂暴連咬，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC064_move-spiral.png",
+      "purpose": "MOVE-09 螺旋鑽擊，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC065_move-jaw.png",
+      "purpose": "MOVE-10 深淵巨口，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC066_move-cross.png",
+      "purpose": "MOVE-11 交叉追擊，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC067_move-ram.png",
+      "purpose": "MOVE-12 鐵頭衝撞，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC068_boost.png",
+      "purpose": "FX-01 加速・放射速度線，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC069_boat-turn.png",
+      "purpose": "FX-02 快艇・左右壓彎，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC070_expressions.png",
+      "purpose": "FX-03 鯊 B・追游與撲空，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC071_event-shoal.png",
+      "purpose": "EVT-01 飛魚群，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC072_event-pod.png",
+      "purpose": "EVT-02 鯨魚躍水，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC073_event-maelstrom.png",
+      "purpose": "EVT-03 漩渦，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC074_event-wreck.png",
+      "purpose": "EVT-04 漂流木，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC075_event-jet.png",
+      "purpose": "EVT-05 跳浪板，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC076_event-meteor.png",
+      "purpose": "EVT-06 流星雨，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC077_menu-run.png",
+      "purpose": "FX-04 主選單・環島追逐，1592×580，V2 取景 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC078_landfall.png",
+      "purpose": "FX-05 地區登場・航海名牌，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/lookbook/shark_attack_SRC079_fin-only.png",
+      "purpose": "FX-06 獎金模式・背鰭待機，1672×941，美術預覽 PNG 原稿",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC001_summit.png",
+      "purpose": "雪峰營地全景原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC002_leopard.png",
+      "purpose": "雪豹登山裝備三視圖",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC003_zh.png",
+      "purpose": "首版標題與登頂旗幟構圖參考，成品採 SRC017",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC004_jump.png",
+      "purpose": "跳躍六個原生姿勢",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC005_outcomes.png",
+      "purpose": "登頂、收取、失足插畫原稿",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC006_crest.png",
+      "purpose": "覆雪山脊與旗幟透明素材",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC007_slope.png",
+      "purpose": "直式雪峰原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC008_cover.png",
+      "purpose": "側邊留空的活動卡橫幅原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC009_en.png",
+      "purpose": "英文標題原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC010_ja.png",
+      "purpose": "日文標題原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC011_ko.png",
+      "purpose": "韓文標題原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC012_th.png",
+      "purpose": "泰文標題原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "effects",
+      "path": "source/effects/summit_limit_SRC013_shatter",
+      "purpose": "碎冰 25 關鍵格與 11 格雙向光流補間，含匯出程式及時序表",
+      "files": 27
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC014_icon.png",
+      "purpose": "無字方形雪豹圖示原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC015_title.html",
+      "purpose": "可編輯繁中字標分層繪製稿",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC016_share.html",
+      "purpose": "可編輯分享卡組版",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC017_zh-final.png",
+      "purpose": "覆雪山脊與巔峰極限繁中字標定稿",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC018_tumble.png",
+      "purpose": "雪豹失衡到翻落完整姿勢原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "sounds",
+      "path": "source/sounds/summit_limit_SRC019_radio",
+      "purpose": "山風、動作及五語成年嚮導混音母帶與切段規格",
+      "files": 8
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "fonts",
+      "path": "source/fonts/summit_limit_SRC020_font.py",
+      "purpose": "從 OFL 授權原始字型重建 WOFF2 子集的腳本",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC021_climbing",
+      "purpose": "雪豹攀登 12 個完整原畫及 12 格雙向 DIS 補間，轉身另 6 個完整原畫，含匯出腳本與時序",
+      "files": 6
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "sounds",
+      "path": "source/sounds/summit_limit_SRC022_mountain",
+      "purpose": "冰層破裂、按壓、攀升、登頂、雪崩與暴風雪的原始音效、混音母帶、重建腳本與切段規格",
+      "files": 6
     }
   ],
   "cleanup": {
@@ -15370,6 +18934,150 @@
       "id": "CODE001",
       "path": "glow/glow.js",
       "purpose": "開獎光效，依主題各自演出：舞台燈、霓虹○△□、寶箱漏光、聖誕星塵、泡泡虹彩"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN001",
+      "path": "assets/js/free/world.js",
+      "purpose": "雙模式共用的即時水面、尾流與三段骨架動畫"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN002",
+      "path": "assets/js/free/circuit.js",
+      "purpose": "30 個海域的環狀航道、地標、天空與氣候過渡"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN003",
+      "path": "assets/js/bonus-effects.js",
+      "purpose": "獎金事件的救援艇、警示燈、船側水花與爆炸粒子"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN004",
+      "path": "assets/css/lobby.css",
+      "purpose": "主選單珊瑚旁的上浮氣泡及暫停樣式，由 lobby.js 控制播放"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN005",
+      "path": "assets/js/free/landmarks.js",
+      "purpose": "30 區航線的建築、船艦、山脈與自然地標，與 islands.js 共用網格製作方式"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN006",
+      "path": "assets/js/free/pickups.js",
+      "purpose": "八種追逐道具、六種航行事件、護盾與拾取碎光"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN007",
+      "path": "assets/js/free/blast.js",
+      "purpose": "快艇中彈的水面衝擊波、火焰、煙團、水霧和餘燼"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN008",
+      "path": "assets/js/free/climates.js",
+      "purpose": "30 組天色、海水反光和天候混合參數，與 weather.js 共用"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN009",
+      "path": "assets/js/menu/live.js",
+      "purpose": "主選單以 3D001、3D003 和 3D004 即時呈現胖鯊、海浪、瀑布、移雲與輪換港灣"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN010",
+      "path": "assets/js/free/surface-patterns.js",
+      "purpose": "開場海面、泡沫和雲層紋理，動態航線另產生十六格地景材質圖"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN011",
+      "path": "assets/js/free/choreography.js",
+      "purpose": "鯊 B 十二種攻勢、撲空、疲累與視線變化，沿用 V2 骨架"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN012",
+      "path": "assets/js/free/collectibles.js",
+      "purpose": "動態航線補給與遭遇，包含接觸水紋、拾取碎光、護罩和漩渦中心"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN013",
+      "path": "assets/js/free/supplies.js",
+      "purpose": "噴射渦輪、油桶、護盾、磁鐵、慢速沙漏、寶箱、魚餌和左右混亂八組立體物件"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN014",
+      "path": "assets/js/free/encounters.js",
+      "purpose": "飛魚群、鯨魚、漩渦、漂流木、跳浪板與流星的立體造型及分段運動"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN001",
+      "path": "assets/js/effects.js",
+      "purpose": "寶石光點、冰面下壓與回彈、腳底定位"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN002",
+      "path": "index.html",
+      "purpose": "旗、寶石、金幣、冰鎬、雪花、警告、冰稜光邊、星芒、雪崩及暴風雪圖示"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN003",
+      "path": "assets/css/game.css",
+      "purpose": "冰面反光、滑入光暈、按下形變、天氣通知與旗幟"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN004",
+      "path": "assets/js/ice-art.js",
+      "purpose": "碎冰原生時間軸，素材未就緒時直接繪製"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN005",
+      "path": "assets/js/shatter.js",
+      "purpose": "逐幀播放，對齊雪豹翻落及碎裂音效"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN006",
+      "path": "assets/js/sound.js",
+      "purpose": "嚮導避讓山風、冰面滑入、按壓、結果及天氣音效"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN007",
+      "path": "assets/js/ascent.js",
+      "purpose": "揮鎬、蹬腿、向上攀登、轉身及入冰時的冰晶與音效"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN008",
+      "path": "assets/js/weather.js",
+      "purpose": "逐層增強的風雪、遠景吹雪、冰面近雪與旗幟風速"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN009",
+      "path": "assets/js/incidents.js",
+      "purpose": "事件展演與通知計時、背景繪製、暫停與 2D 備援"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN010",
+      "path": "assets/js/incident-painter.js",
+      "purpose": "從山頂崩落的雪團、翻滾冰石、雪粉及橫掃的暴風雪、冰晶與風帶"
     }
   ]
 }

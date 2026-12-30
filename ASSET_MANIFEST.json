@@ -30670,6 +30670,42 @@
       "transparency": "透明",
       "bytes": 17134,
       "sha256": "46a976823ee541de5c904c5417fd19b128bf0685f54d0e2e8775dc50d55deb82"
+    },
+    {
+      "category": "images",
+      "id": "IMG1972",
+      "usage": "reference",
+      "purpose": "巨鯊狂襲建模交接用胖鯊三視圖",
+      "prefix": "shark_attack",
+      "path": "docs/art-requests/previews/shark-rush-turnaround.png",
+      "format": "png",
+      "status": "delivered",
+      "pathPolicy": "contract",
+      "width": 2022,
+      "height": 778,
+      "frames": 1,
+      "transparency": "不透明",
+      "preserveReason": "交接單 docs/art-requests/shark-rush-3d.md 連結此圖。",
+      "bytes": 1154426,
+      "sha256": "576c3ac577e531fd4555ae0590b1797af5dc94eb23263ddf2ef957109cc61bd1"
+    },
+    {
+      "category": "images",
+      "id": "IMG1973",
+      "usage": "reference",
+      "purpose": "巨鯊狂襲建模交接用橘色快艇三視圖",
+      "prefix": "shark_attack",
+      "path": "docs/art-requests/previews/shark-rush-speedboat.png",
+      "format": "png",
+      "status": "delivered",
+      "pathPolicy": "contract",
+      "width": 2172,
+      "height": 724,
+      "frames": 1,
+      "transparency": "不透明",
+      "preserveReason": "交接單 docs/art-requests/shark-rush-3d.md 連結此圖。",
+      "bytes": 1107993,
+      "sha256": "0f3de7d465e3ddbd163b9178777595a0944e60f1491a8198daa1ebda7afc73bf"
     }
   ],
   "delegates": [

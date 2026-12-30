@@ -1,5 +1,51 @@
 # 發布佇列
 
+- SL04.3　巔峰極限｜b78d336 補強「點擊冰塊的時候。也要有往下壓再回彈的動態效果」。低幀率保持壓下、彈起兩個動作。Chromium 延後 500 毫秒與 WebKit 26.5 同樣通過。詳見[回歸](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。由 CMS 及遊戲中心共用。
+
+- LOAD-25　巨鯊狂襲「進遊戲的讀取畫面為什麼會白一塊」。[重現及驗收](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。開場狀態浮於海水，保持真實圖片就緒判斷。
+
+- SL04　巔峰極限｜「點擊冰塊的時候。也要有往下壓再回彈的動態效果」「增加事件。雪崩。 暴風雪 這些也有觸發機率」「事件都要有動態展演效果」「登頂 以及成功攀升的時候都要有音效」「失敗的時候也要有冰塊碎裂的聲音」。實作 3e19a52。七層機率表、雪崩與風雪、紀錄、原創動作音效及回彈已通過本機驗證。保持原結算、直向舞台與同一個 [活動](../event/20261230_summit_limit/index.html?lang=zh)。[驗證及待驗](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md) · [CMS](../v4/site/events.html) · [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant)。發布後依確認清單逐站試玩。
+
+- REPLAY-24　巨鯊狂襲｜[回看 30 區](../event/20261229_shark_attack/replay.html) · [獎金示範](../event/20261229_shark_attack/replay.html?mode=bonus)。錄影在本機按需執行。接 PERF-23，未改玩家錢包與遊戲規則。
+
+- PERF-23　巨鯊狂襲海面貼圖。接 PERF-22，開場提前製作同一份海面紋理，主選單及獎金模式重用。[遊戲](../v4/site/shark-rush.html) · [預覽 ACT-21 道具動作](../event/20261229_shark_attack/lookbook.html?view=3d#item-turbo) · [驗收](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。
+
+- PERF-22　巨鯊狂襲｜進入時一次準備遊玩圖片，語系字標、模式圖和地區章就緒才開放選擇。3D005 壓縮傳輸，正常 3D 不要求備援影片。接 ENV-20，保留既有設計與預覽分流。[CMS](../v4/site/shark-rush.html) · [驗收](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。
+
+- SL03.2　「滑入冰塊時除了音效。冰塊也要有發光跟微微放大的動態效果」｜a5ee5d0。冰面跟隨手指或滑鼠，單格金白亮邊與 1.085 倍圖面。沿用 [CMS 活動](../event/20261230_summit_limit/index.html?lang=zh) 及 [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant) 共用入口。[交付核對](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。
+
+- ENV-20　「每一個場景都畫一個預覽圖。然後照著圖做」「不要用原畫投影」｜接 SR-19。30 個主景和 30 個對岸組件。[巡覽](../event/20261229_shark_attack/lookbook.html?view=lap) · [取樣腳本](../event/20261229_shark_attack/qa/archipelago/coasts.mjs)。真機及視覺確認待收。
+
+- SL03／SL03.1　「爬得越高。風雪要越大」「滑入冰塊時要有音效」｜753f763。依已站穩層數控制遠近雪和山風，滑過發光冰格有音效，橫向手勢不代替點擊。沿用 [CMS 活動](../event/20261230_summit_limit/index.html?lang=zh) 及 [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant)，[驗收表](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。
+
+- SR-19　「主選單也要有鯊魚在跑的畫面」「每到一個場景。就要有地區顯示」「boost時 速度線特效」「鯊Ｂ只露出魚鰭」｜[預覽](../event/20261229_shark_attack/play.html?art=1&standalone=1) · [全程巡覽](../event/20261229_shark_attack/lookbook.html?view=lap) · [檢查](../event/20261229_shark_attack/qa/archipelago/visual-cues.mjs)。沿用 2b7327a，未切換預設遊戲。實機與美術複核待收。
+
+- ART-18　「先出預覽圖。再做3D」「鯊魚風格 跟鯊B不同」｜[環島圖鑑](../event/20261229_shark_attack/lookbook.html) · 62 張。主角與船以 V2 原始模型取景，場景和道具概念圖分開標示。接續 UI-17.1，不改預設遊戲畫面。
+
+- SL02／SL02.1／SL02.2　巔峰極限｜[Events](../v4/site/events.html) · [繁中試玩](../event/20261230_summit_limit/index.html?lang=zh) · 5ad9124、db28e6e。依使用者指示直接發布。雙站圖、直式攀冰、冰鎬與蹬腿、退修轉身、碎冰、圓體、成年嚮導與音效，移除分享鍵。接替 SL01 預覽 7aac870。見 [驗收表](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。
+
+- UI-17.1　「追逐模式讀取中的圖呢」｜基準 326c391。追逐先顯示 IMG014，獎金用 IMG015。兩種畫面以 HTML 圖片顯示，等待圖片解碼與繪製，保留失敗和超時處理。見 [30 組載入時序測試](../event/20261229_shark_attack/qa/archipelago/loading-check.mjs)。ENV-01 至 30 另行製作。
+
+- UI-16.1 至 16.6　「場景要增加到30個」「配音的豐富性要增加」「遊戲裡面的文字也要跟著語系切換啊」「一開始遊玩的時候只能先玩追逐模式」「旋轉畫面用偵測的 只開給手機模式。icon刪除」「這個遊戲也要同步到遊戲中心。所以該做的圖也請一起補上」｜基準 44e3848，event/shark-rush-archipelago 至 cd28529。程式模擬結果和未驗項見 [UI-16 驗收](../event/20261229_shark_attack/docs/DELIVERY_CHECKLIST.md)。部署順序依 CMS → mootech 備份 → games 的遊戲中心。配樂由使用者處理，新增錄音待收件。
+
+- UI-15.1　「我要這個捏 沒看到啊」｜依喵來神掌手機截圖補齊 CMS 總覽試玩和舊連結的 All events 頁首。基準 dd79877。見 [入口驗收](../scripts/verify-shark-hub.py)。
+
+- UI-15　「cms_system v4巨鯊狂襲 的上方要跟其他活動依樣有回到上一頁」｜v4 活動導覽，基準 d7831a8。沿用活動頁上方「全部活動」返回鍵，保留遊戲主選單。見 [交接](../HANDOFF.md) 與 [驗收腳本](../scripts/verify-event-covers.py)。
+
+- UI-14　「logo跟兩個模式按鈕再往下移一點。不要擋到鯊魚的嘴巴」「主畫面也要有怒氣型態」「主畫面就要有背景了」｜event/shark-free-chase 基於 fd5745f。主選單首幀與待機帶入陽光島，增加金眼前撲動作，下移字標和操作區。保留 1.6 倍近景及兩模式玩法。見巨鯊 UI-14 驗收紀錄。
+
+- UI-13　「主視覺圖放大2x」「再縮小20%」｜event/shark-free-chase 基於 a8969f2。巨鯊主選單的主視覺為原寬高的 1.6 倍。提升首幀與無聲循環的清晰度，保留四語字標和操作區。見巨鯊 UI-13 驗收紀錄。
+
+- UI-12　「主選單的鯊魚也讓牠動起來。做個可愛一點的待機動畫。水花跟泡泡也要有動態」｜event/shark-free-chase 基於 eaf032c。8 秒 V2 骨架待機、水花與氣泡，保留 UI-11 版面。直橫畫面、返回與播放降級檢查見巨鯊 UI-12 驗收紀錄。
+
+- UI-11　「鯊魚跟logo還有兩個模式按鈕整組往下移」｜event/shark-free-chase 基於 3931c5f。直橫式主視覺下移，保留角落工具列及兩種遊戲流程。見巨鯊 UI-11 記錄。
+
+- UI-10　「主選單的視覺要在正中間」「獎金模式也要用3d模擬來跑」「可以先配音上去了」｜event/shark-free-chase 基於 0da3214。選單四語字標置中、獎金 3D 與男船長。接續正式部署，環島及獎金影片另交。瀏覽器與降級測試詳見 UI-10 驗收紀錄。
+
+- UI-09　「繼續把場景做到最後」｜接續「上去正式」，event/shark-free-chase 基於 7de8dae。環島全程、環島預覽，通過直橫瀏覽器和跨圈回歸，手機待測。
+
+- UI-08　「上去正式」｜巨鯊狂襲雙模式與陽光島，event/shark-free-chase 27cc078，依指示直接合併，部署結果見 main 的 GitHub Pages 工作紀錄。
+
 依 CLAUDE.md「版本批次發布」：新需求做完並驗證後先登錄於此，累積滿 10 項就排定發布下一版；使用者說「插隊」的才立即上線。每項寫明需求原話、分支／提交、驗證狀態。
 
 ## 下一版：v4.1（原 v7.1；10 項中 9 項已發布，1 項等美術）
@@ -251,3 +297,17 @@ Chromium 音訊驗證含 22 個短音、循環背景曲、靜音與恢復。Thre
 「不用show上面那一塊」由②版面與工程處理。主線 `588e193` 移除活動卡片上方可見的標題區及插畫預留間距，保留讀屏標題。建置及三種外觀的桌機與手機寬度檢查通過，發布紀錄見 HANDOFF 的 EV-COVER-02。
 
 後續補充「手機版本的活動頁」。`2f74941` 將上述隱藏範圍限於手機版活動總覽，861px 起恢復原有桌機標題區及卡片間距。已驗 860／861px 分界，詳見 HANDOFF 的 EV-COVER-03。
+
+## 巨鯊狂襲 · UI v1.0 已定稿
+
+「先出全部的遊戲介面流程圖。參考figma」 · `event/20261229_shark_attack` · 21 幕繁中流程設計稿，已做本機走查。未加入正式活動選單或部署。
+
+「整套遊戲ui重出」「要保留這種配色」 · `event/20261229_shark_attack`，基準 `916c58b`。笑鯊字標與藍色玻璃按鈕版已完成 21 幕設計走查與建置，使用者已確認「訂版吧」。畫面基準 `6c79ba3`，標籤 `shark-rush-ui-v1.0`。未部署。
+
+「你先把所有介面都完成」「驗證機制先移除」 · event/20261229_shark_attack 分支 play.html，20 幕互動試玩及流程圖已走查。玩法待討論，僅限本機模擬，未部署。
+
+「這裡做成水下」 · event/20261229_shark_attack/play.html 直式水下倍率區與流程圖。工作分支供試玩，未部署。
+
+「該建立在cms的圖先做好」「我要在cms_system裡可以點開來」 · UI-04 CMS 首頁和 V4 活動圖卡新增巨鯊狂襲試玩，使用 event/20261229_shark_attack/play.html。隨 main 發布，僅模擬積分。
+
+「所有的活動圖 都要放logo 參考巨鯊 而且要跟隨語系切換。所以巨鯊也要做多語系logo」「活動預設都是直式遊玩」「巨鯊設計一個按鈕可以改成橫式」 · UI-05 event/localized-covers，V4 九款四語封面及巨鯊手動橫直切換。兩套 Chromium 測試、建置與素材檢查通過，隨 main 發布。
