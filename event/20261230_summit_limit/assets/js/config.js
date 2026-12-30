@@ -6,9 +6,14 @@ window.EVENT_CONFIG = {
     [1.5, 2.4, 4, 6.5, 11, 18, 30],
     [2, 5, 12, 30, 75, 190, 480]
   ],
+  // Percent per committed step, indexed by the target ledge. One draw, at most one event.
+  mountainEvents: {
+    avalanche: [8, 10, 12, 14, 16, 18, 20],
+    blizzard: [12, 14, 16, 18, 20, 22, 24]
+  },
   sounds: {
     wind:'assets/sounds/summit_limit_SFX001_glacier.mp3',
-    actions:'assets/sounds/summit_limit_SFX002_actions.mp3',
+    actions:'assets/sounds/summit_limit_SFX002_actions.mp3?v=sl04',
     guide:{
       zh:'assets/sounds/summit_limit_SFX003_guide-zh.mp3',
       en:'assets/sounds/summit_limit_SFX004_guide-en.mp3',

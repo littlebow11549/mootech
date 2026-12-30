@@ -39,7 +39,7 @@
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
 | SFX001 | [summit_limit_SFX001_glacier.mp3](../assets/sounds/summit_limit_SFX001_glacier.mp3) | 冰川、遠方冰鳴與山風，無縫循環 | 18.0 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.wind` |
-| SFX002 | [summit_limit_SFX002_actions.mp3](../assets/sounds/summit_limit_SFX002_actions.mp3) | 按下、確認、冰鎬、跳躍、踏雪、寶石、金幣、裂縫與碎冰九段音效 | 6.9 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.actions` |
+| SFX002 | [summit_limit_SFX002_actions.mp3](../assets/sounds/summit_limit_SFX002_actions.mp3) | 按鈕、冰鎬、移動、踏雪、寶石、收取、裂紋、碎冰、按壓、攀升、登頂、雪崩與暴風雪共 14 段音效 | 15 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.actions` |
 | SFX003 | [summit_limit_SFX003_guide-zh.mp3](../assets/sounds/summit_limit_SFX003_guide-zh.mp3) | 台灣華語成年嚮導，出發、探路、鼓勵、近頂、碎冰、收取、登頂七個提示點 | 14.0 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.guide.zh` |
 | SFX004 | [summit_limit_SFX004_guide-en.mp3](../assets/sounds/summit_limit_SFX004_guide-en.mp3) | 英語成年嚮導，出發、探路、鼓勵、近頂、碎冰、收取、登頂七個提示點 | 14.0 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.guide.en` |
 | SFX005 | [summit_limit_SFX005_guide-ja.mp3](../assets/sounds/summit_limit_SFX005_guide-ja.mp3) | 日語成年嚮導，出發、探路、鼓勵、近頂、碎冰、收取、登頂七個提示點 | 14.0 秒 | 音訊依音量配置；不得削波 · mp3 | `sounds.guide.ja` |
@@ -63,7 +63,7 @@
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-| FNT001 | [summit_limit_FNT001_round.woff2](../assets/fonts/summit_limit_FNT001_round.woff2) | 源泉圓體 GenSenRounded2 TW Medium 繁中、日文及拉丁子集，見 LICENSES.txt | 93,596 bytes | OFL 1.1 · woff2 | 共用 CSS／社群 metadata 引用 |
+| FNT001 | [summit_limit_FNT001_round.woff2](../assets/fonts/summit_limit_FNT001_round.woff2) | 源泉圓體 GenSenRounded2 TW Medium 繁中、日文及拉丁子集，見 LICENSES.txt | 101,960 bytes | OFL 1.1 · woff2 | 共用 CSS／社群 metadata 引用 |
 
 ## 程式生成的動態／3D 物件
 
@@ -71,14 +71,16 @@
 
 | 編號 | 程式來源 | 用途 |
 |---|---|---|
-| GEN001 | [assets/js/effects.js](../assets/js/effects.js) | 寶石光點與腳底定位 |
-| GEN002 | [index.html](../index.html) | 旗、寶石、金幣、冰鎬、雪花、警告、冰稜光邊與星芒 |
-| GEN003 | [assets/css/game.css](../assets/css/game.css) | 冰面反光、滑入光暈和放大、旗幟與按壓回饋 |
+| GEN001 | [assets/js/effects.js](../assets/js/effects.js) | 寶石光點、冰面下壓與回彈、腳底定位 |
+| GEN002 | [index.html](../index.html) | 旗、寶石、金幣、冰鎬、雪花、警告、冰稜光邊、星芒、雪崩及暴風雪圖示 |
+| GEN003 | [assets/css/game.css](../assets/css/game.css) | 冰面反光、滑入光暈、按下形變、天氣通知與旗幟 |
 | GEN004 | [assets/js/ice-art.js](../assets/js/ice-art.js) | 碎冰原生時間軸，素材未就緒時直接繪製 |
 | GEN005 | [assets/js/shatter.js](../assets/js/shatter.js) | 逐幀播放，對齊雪豹翻落及碎裂音效 |
-| GEN006 | [assets/js/sound.js](../assets/js/sound.js) | 嚮導音量避讓、山風、冰面滑入聲與點按回饋 |
+| GEN006 | [assets/js/sound.js](../assets/js/sound.js) | 嚮導避讓山風、冰面滑入、按壓、結果及天氣音效 |
 | GEN007 | [assets/js/ascent.js](../assets/js/ascent.js) | 揮鎬、蹬腿、向上攀登、轉身及入冰時的冰晶與音效 |
 | GEN008 | [assets/js/weather.js](../assets/js/weather.js) | 逐層增強的風雪、遠景吹雪、冰面近雪與旗幟風速 |
+| GEN009 | [assets/js/incidents.js](../assets/js/incidents.js) | 事件展演與通知計時、背景繪製、暫停與 2D 備援 |
+| GEN010 | [assets/js/incident-painter.js](../assets/js/incident-painter.js) | 從山頂崩落的雪團、翻滾冰石、雪粉及橫掃的暴風雪、冰晶與風帶 |
 
 ## 製作原稿
 
@@ -107,6 +109,7 @@
 | 音效 | [source/sounds/summit_limit_SRC019_radio](../source/sounds/summit_limit_SRC019_radio) | 山風、動作及五語成年嚮導混音母帶與切段規格 | 8 |
 | 字型 | [source/fonts/summit_limit_SRC020_font.py](../source/fonts/summit_limit_SRC020_font.py) | 從 OFL 授權原始字型重建 WOFF2 子集的腳本 | 1 |
 | 圖片 | [source/images/summit_limit_SRC021_climbing](../source/images/summit_limit_SRC021_climbing) | 雪豹攀登 12 個完整原畫及 12 格雙向 DIS 補間，轉身另 6 個完整原畫，含匯出腳本與時序 | 6 |
+| 音效 | [source/sounds/summit_limit_SRC022_mountain](../source/sounds/summit_limit_SRC022_mountain) | 冰層破裂、按壓、攀升、登頂、雪崩與暴風雪的原始音效、混音母帶、重建腳本與切段規格 | 6 |
 
 ## 製作／替換驗收
 

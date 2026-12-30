@@ -1,7 +1,7 @@
-import {showPose} from './ascent.js?v=sl03'
+import {showPose} from './ascent.js?v=sl04'
 import {iceFilm as film,drawIceFrame} from './ice-art.js'
-import {effect,speak} from './sound.js?v=sl03'
-import {reduced,relativeRect,position} from './effects.js?v=sl03'
+import {effect,speak} from './sound.js?v=sl04'
+import {reduced,relativeRect,position} from './effects.js?v=sl04'
 
 const block=new Image(),tumble=new Image()
 let atlas,loading=false
@@ -93,7 +93,7 @@ export async function shatter(tile){
       if(f===impact)effect('break')
       // Solid ice goes behind the climber. Only the flying chips pass in front.
       if(f===impact+2)canvas.classList.add('spill')
-      if(f===impact+6) speak('fall')
+      if(f===impact+10) speak('fall')
       if(sheetReady){
         pen.clearRect(0,0,width,height)
         pen.drawImage(atlas,(f%cols)*width,Math.floor(f/cols)*height,width,height,0,0,width,height)

@@ -1,6 +1,6 @@
 // The wind, close-up foley and localized guide have independent levels.
 // Only fetch the selected language. Decode after an actual input unlocks Web Audio.
-import {lang} from './words.js?v=sl03'
+import {lang} from './words.js?v=sl04'
 
 const soundToggle=document.querySelector('#btnSound')
 const media=window.EVENT_CONFIG.sounds
@@ -8,7 +8,9 @@ const cache=new Map(),oneShots=new Set()
 const levelsByTrack={wind:.23,guide:.81,actions:.69}
 const cues={
   tap:[0,.34,.74],release:[.55,.31,.72],pick:[1.1,.37,.95],jump:[1.7,.43,1],
-  land:[2.3,.54,.66],gem:[3,.79,.62],cash:[3.9,.9,1],crack:[4.9,.41,.86],break:[5.52,1.25,1]
+  land:[2.3,.54,.66],gem:[3,.79,.62],cash:[3.9,.9,1],crack:[4.9,.41,.86],break:[5.52,1.48,1.06],
+  press:[7.1,.38,.81],step:[7.6,.87,.98],summit:[8.6,1.97,.99],
+  avalanche:[10.7,1.87,.82],blizzard:[12.7,2.01,.79]
 }
 const radio=['start','scout','steady','near','fall','cash','win']
 let mixer,output,wind,voice,started=false,request=0,bedPending=false
@@ -190,9 +192,14 @@ document.addEventListener('visibilitychange',()=>{
 
 // Sound on actual button activation, tactile press highlight on contact.
 const iceBoard=document.querySelector('#board')
-let underPointer, finger, swiped=false
+let underPointer, finger, contact, swiped=false
+function releasePressure(){
+  contact?.classList.remove('contact')
+  contact=null
+}
 document.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0)return
+  releasePressure()
   swiped=false
   finger=null
   if(e.pointerType!=='mouse'&&iceBoard.contains(e.target)){
@@ -201,7 +208,12 @@ document.addEventListener('pointerdown',e=>{
   const button=e.target.closest('button:enabled')
   if(!button)return
   if(button!==soundToggle)startSound()
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||button.classList.contains('ice'))return
+  if(button.classList.contains('ice')){
+    contact=button
+    button.classList.add('contact')
+    return
+  }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
   const r=button.getBoundingClientRect()
   const pulse=document.createElement('span')
   pulse.className='tap-wave'
@@ -242,10 +254,12 @@ iceBoard.addEventListener('pointermove',e=>{
     if(!swiped && Math.hypot(e.clientX-finger.x,e.clientY-finger.y)<8)return
     swiped=true
   }
+  if(swiped||contact!==hit)releasePressure()
   highlightIce(hit)
 })
-function leaveIce(){highlightIce(null)}
+function leaveIce(){releasePressure();highlightIce(null)}
 function releaseIce(e){
+  if(e.isPrimary)releasePressure()
   if(finger?.id===e.pointerId){
     finger=null
     leaveIce()

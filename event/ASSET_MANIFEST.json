@@ -16992,10 +16992,10 @@
       "id": "SFX002",
       "category": "sounds",
       "path": "assets/sounds/summit_limit_SFX002_actions.mp3",
-      "purpose": "按下、確認、冰鎬、跳躍、踏雪、寶石、金幣、裂縫與碎冰九段音效",
-      "bytes": 78024,
-      "sha256": "9bceb43fbec4268c9840cecb6d1e509b8895c61e19296ebd7bb1de408d3b7315",
-      "durationSeconds": 6.9,
+      "purpose": "按鈕、冰鎬、移動、踏雪、寶石、收取、裂紋、碎冰、按壓、攀升、登頂、雪崩與暴風雪共 14 段音效",
+      "bytes": 170861,
+      "sha256": "4d624ab11cfb1c52fdca2f1c64c03c341cf1e8c1da58082dee5e28975bf39eed",
+      "durationSeconds": 15,
       "slots": [
         "sounds.actions"
       ]
@@ -17071,8 +17071,8 @@
       "category": "fonts",
       "path": "assets/fonts/summit_limit_FNT001_round.woff2",
       "purpose": "源泉圓體 GenSenRounded2 TW Medium 繁中、日文及拉丁子集，見 LICENSES.txt",
-      "bytes": 93596,
-      "sha256": "97289dca154e92cf93245823a9ec4143708266486cbef9c94a8d40c6fe408328",
+      "bytes": 101960,
+      "sha256": "6e69e6e5dac6087f7cce48add5eafe968f7c6f92a5c8e39f0001f53ec922f6ed",
       "transparency": "OFL 1.1",
       "slots": []
     }
@@ -18757,6 +18757,13 @@
       "path": "source/images/summit_limit_SRC021_climbing",
       "purpose": "雪豹攀登 12 個完整原畫及 12 格雙向 DIS 補間，轉身另 6 個完整原畫，含匯出腳本與時序",
       "files": 6
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "sounds",
+      "path": "source/sounds/summit_limit_SRC022_mountain",
+      "purpose": "冰層破裂、按壓、攀升、登頂、雪崩與暴風雪的原始音效、混音母帶、重建腳本與切段規格",
+      "files": 6
     }
   ],
   "cleanup": {
@@ -19016,19 +19023,19 @@
       "event": "20261230_summit_limit",
       "id": "GEN001",
       "path": "assets/js/effects.js",
-      "purpose": "寶石光點與腳底定位"
+      "purpose": "寶石光點、冰面下壓與回彈、腳底定位"
     },
     {
       "event": "20261230_summit_limit",
       "id": "GEN002",
       "path": "index.html",
-      "purpose": "旗、寶石、金幣、冰鎬、雪花、警告、冰稜光邊與星芒"
+      "purpose": "旗、寶石、金幣、冰鎬、雪花、警告、冰稜光邊、星芒、雪崩及暴風雪圖示"
     },
     {
       "event": "20261230_summit_limit",
       "id": "GEN003",
       "path": "assets/css/game.css",
-      "purpose": "冰面反光、滑入光暈和放大、旗幟與按壓回饋"
+      "purpose": "冰面反光、滑入光暈、按下形變、天氣通知與旗幟"
     },
     {
       "event": "20261230_summit_limit",
@@ -19046,7 +19053,7 @@
       "event": "20261230_summit_limit",
       "id": "GEN006",
       "path": "assets/js/sound.js",
-      "purpose": "嚮導音量避讓、山風、冰面滑入聲與點按回饋"
+      "purpose": "嚮導避讓山風、冰面滑入、按壓、結果及天氣音效"
     },
     {
       "event": "20261230_summit_limit",
@@ -19059,6 +19066,18 @@
       "id": "GEN008",
       "path": "assets/js/weather.js",
       "purpose": "逐層增強的風雪、遠景吹雪、冰面近雪與旗幟風速"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN009",
+      "path": "assets/js/incidents.js",
+      "purpose": "事件展演與通知計時、背景繪製、暫停與 2D 備援"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN010",
+      "path": "assets/js/incident-painter.js",
+      "purpose": "從山頂崩落的雪團、翻滾冰石、雪粉及橫掃的暴風雪、冰晶與風帶"
     }
   ]
 }

@@ -82,8 +82,11 @@ def test_voice(browser,lang):
     page.tap('#plus')
     page.tap('#minus')
     if lang=='zh':
-        offsets=page.evaluate('cues.filter(c=>c.length<9).map(c=>c.offset)')
-        assert {0,.55,1.1,1.7,2.3,3,3.9,4.9,5.52}.issubset(offsets),offsets
+        offsets=page.evaluate('cues.filter(c=>Math.round(c.length)===15).map(c=>c.offset)')
+        assert {0,.55,1.1,1.7,2.3,3.9,4.9,5.52,7.1,7.6,8.6}.issubset(offsets),offsets
+        assert offsets.count(7.6)==8 and offsets.count(7.1)==9,offsets
+        assert offsets.count(8.6)==offsets.count(3.9)==offsets.count(5.52)==1
+        print('Press x9, success x8, summit, cash and shatter distinct PASS',flush=True)
     page.tap('#btnSound')
     page.wait_for_function("engine.state==='suspended'&&master.gain.value<.05")
     before=page.evaluate('cues.length')

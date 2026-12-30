@@ -1,7 +1,7 @@
 // All cells are whole poses. The 24-frame climb loops at cell 0.
 // Cells 24–29 turn from the camera toward the wall, or back on the summit.
-import {relativeRect,position,reduced} from './effects.js?v=sl03'
-import {effect} from './sound.js?v=sl03'
+import {relativeRect,position,reduced} from './effects.js?v=sl04'
+import {effect} from './sound.js?v=sl04'
 
 const actor=document.getElementById('hero')
 const bodyArt=document.getElementById('sprite')
@@ -96,7 +96,7 @@ function stepAt(t){
   return [y1+(y2-y1)*f,x1+(x2-x1)*f,dx1+(dx2-dx1)*f]
 }
 
-export async function ascend(tile,summit=false){
+export async function ascend(tile,summit=false,storm=false){
   const first=!actor.classList.contains('landed')
   if(!available&&!reduced.matches){
     await Promise.race([readyToClimb,new Promise(r=>setTimeout(r,1800))])
@@ -134,7 +134,8 @@ export async function ascend(tile,summit=false){
   }
   measure()
   window.addEventListener('resize',measure)
-  const cycles=Math.min(3,Math.max(1,Math.ceil(Math.abs(to.x-from.x)/(size*1.64)),
+  // Take two deliberate strokes through a gust, even across a short gap.
+  const cycles=Math.min(3,Math.max(storm?2:1,Math.ceil(Math.abs(to.x-from.x)/(size*1.64)),
     Math.ceil(Math.abs(to.y-from.y)/(size*1.85))))
   function placeCel(x,y,s){
     // Keep the top of each cell clear of the wallet and sound control.
@@ -153,7 +154,8 @@ export async function ascend(tile,summit=false){
         placeCel(from.x,from.y,(old.height/size)*(1-t/6)+scale*t/6)
       })
     }
-    await animateCells(24*cycles,(cycles===1?1000:cycles===2?760:680)/24,(n,t,changed)=>{
+    const cycleMs=[0,1000,storm?960:760,680][cycles]
+    await animateCells(24*cycles,cycleMs/24,(n,t,changed)=>{
       const lap=Math.floor(n/24),frame=n%24
       const [rise,travel,shift]=stepAt(t-lap*24)
       const y=from.y+(to.y-from.y)*(lap+rise)/cycles

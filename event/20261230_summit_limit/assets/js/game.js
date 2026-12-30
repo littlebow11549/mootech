@@ -1,10 +1,11 @@
-import {shatter,loadShatter} from './shatter.js?v=sl03'
-import {weatherAt,toggleSnow,snowPaused} from './weather.js?v=sl03'
-import {Climb} from './climb.js'
-import {levels,params,lang,t} from './words.js?v=sl03'
-import {effect,speak} from './sound.js?v=sl03'
-import {ascend} from './ascent.js?v=sl03'
-import {burst,reduced,position} from './effects.js?v=sl03'
+import {shatter,loadShatter} from './shatter.js?v=sl04'
+import {weatherAt,toggleSnow,snowPaused} from './weather.js?v=sl04'
+import {Climb} from './climb.js?v=sl04'
+import {levels,params,lang,t} from './words.js?v=sl04'
+import {effect,speak} from './sound.js?v=sl04'
+import {ascend} from './ascent.js?v=sl04'
+import {showIncident} from './incidents.js?v=sl04'
+import {burst,reduced,position,pressIce} from './effects.js?v=sl04'
 
 const cfg=window.EVENT_CONFIG, $=id=>document.getElementById(id)
 const icon=(id,cls='')=>'<svg class="'+cls+'" aria-hidden="true"><use href="#'+id+'"/></svg>'
@@ -110,23 +111,38 @@ function render(){
 }
 function panel(title,html){
   clearTimeout(timer)
+  if(title==='help'||title==='history')html='<div class="scroll">'+html+'</div>'
   $('content').innerHTML='<h2>'+t(title)+'</h2>'+html
   dialog.showModal()
 }
 function button(label){return '<button id="confirm" class="cta">'+t(label)+'</button>'}
 $('close').onclick=()=>dialog.close()
 dialog.onclose=()=>{if(!busy) render(); schedule()}
+function forecast(){
+  const {avalanche,blizzard}=cfg.mountainEvents
+  const rows=avalanche.map((chance,i)=>
+    '<tr'+(i===(s.run?.steps.length||0)?' class="next"':'')+'><th scope="row">'+(i+1)+
+    '</th><td>'+chance+'%</td><td>'+blizzard[i]+'%</td></tr>').join('')
+  const heading=['layer','avalanche','blizzard'].map(k=>'<th scope="col">'+t(k)+'</th>').join('')
+  return '<details class="forecast"><summary>'+t('forecast')+'</summary><p>'+t('weatherRules')+
+    '</p><table><thead><tr>'+heading+'</tr></thead><tbody>'+rows+'</tbody></table></details>'
+}
 $('help').onclick=()=>{
   const label=()=>t(snowPaused()?'resumeSnow':'pauseSnow')
   const control=reduced.matches?'':'<button class="snow-control">'+label()+'</button>'
-  panel('help',['flake','pick','gem'].map((name,i)=>'<p class="rule">'+icon(name)+t('rules'+(i+1))+'</p>').join('')+'<p>'+t('demo')+'</p>'+control+button('ok'))
+  panel('help',['flake','pick','gem'].map((name,i)=>'<p class="rule">'+icon(name)+t('rules'+(i+1))+'</p>').join('')+forecast()+'<p>'+t('demo')+'</p>'+control+button('ok'))
   if(control)dialog.querySelector('.snow-control').onclick=e=>{
     toggleSnow()
     e.currentTarget.textContent=label()
   }
   $('confirm').onclick=()=>dialog.close()
 }
-$('history').onclick=()=>panel('history',s.logs.length?s.logs.map(l=>'<div class="log"><span>'+t(l.kind)+' · '+l.steps+'/7<small>'+new Date(l.at).toLocaleString(lang)+' · '+t(levels[l.level])+'</small></span><b>'+fmt(l.stake)+' → '+fmt(l.paid)+'</b></div>').join(''):'<p>'+t('empty')+'</p>')
+$('history').onclick=()=>panel('history',s.logs.length?s.logs.map(l=>{
+  const trail=l.events.map((name,i)=>name?'<span>'+(i+1)+' · '+t(name)+'</span>':'').join('')
+  return '<div class="log"><span>'+t(l.kind)+' · '+l.steps+'/7<small>'+new Date(l.at).toLocaleString(lang)+
+    ' · '+t(levels[l.level])+'</small></span><b>'+fmt(l.stake)+' → '+fmt(l.paid)+'</b>'+
+    (trail?'<div class="trail">'+trail+'</div>':'')+'</div>'
+}).join(''):'<p>'+t('empty')+'</p>')
 $('mode').onclick=()=>{
   panel('difficulty',levels.map((k,i)=>'<button class="option '+(s.level===i?'active':'')+'"><span>'+t(k)+'<small>'+t('danger')+' '+(i+1)+' / 5</small></span><b>'+cfg.rates[i].at(-1)+'x</b></button>').join(''))
   $('content').querySelectorAll('button').forEach((el,i)=>el.onclick=()=>{s.level=i;dialog.close()})
@@ -183,13 +199,15 @@ async function move(row,i){
   if(!result) return
   busy=true
   save()
-  old.classList.add('pressed')
+  pressIce(old)
+  effect('press')
   for(const b of document.querySelectorAll('.ice,#help,#history,#action')) b.disabled=true
   secondary.disabled=!auto
   effect('jump')
   const failed=result.kind==='fall'
   $('hint').textContent=t('climbing')
-  await ascend(old)
+  const incident=run.events[row]
+  await Promise.all([ascend(old,false,!!incident&&!snowPaused()),showIncident(incident)])
   if(failed){
     old.classList.remove('pressed')
     await shatter(old)
@@ -199,8 +217,7 @@ async function move(row,i){
     const tile=tileAt(row,i)
     position(tile)
     burst(tile)
-    effect('land')
-    effect('gem',1+row*.054)
+    effect('step',1+row*.039)
     if(row===2)speak('steady')
     if(row===5)speak('near')
     await delay(reduced.matches?50:140)
@@ -225,11 +242,12 @@ async function finish(result){
   if(result.kind==='win'){
     const flag=document.querySelector('.summit svg')
     await ascend(flag,true)
+    effect('summit')
     burst(flag)
   }
   await delay(reduced.matches?40:result.kind==='fall'?95:result.kind==='win'?650:420)
   if(result.paid){
-    effect('cash')
+    if(result.kind==='cash')effect('cash')
     speak(result.kind)
   }
   panel(result.kind,'<div class="scene '+result.kind+'"></div>'+'<b class="big">'+icon('coin')+' '+fmt(result.paid)+'</b><p>'+icon('gem')+' '+result.steps+' / 7　·　'+fmt(result.stake)+' × '+(result.paid/result.stake).toFixed(2)+'</p>'+button('retry'))

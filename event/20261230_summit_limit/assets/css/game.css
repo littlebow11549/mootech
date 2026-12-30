@@ -1,6 +1,6 @@
 @font-face{
   font-family:"Summit Round";font-weight:500;font-style:normal;font-display:swap;
-  src:url("../fonts/summit_limit_FNT001_round.woff2?v=sl03") format("woff2");
+  src:url("../fonts/summit_limit_FNT001_round.woff2?v=sl04") format("woff2");
 }
 :root {
   --ink:#09234c;--night:#071f43;--rim:#82dcff;--panel:#164e91;--white:#fff;
@@ -104,11 +104,13 @@ body[data-event-controls=alpine]{--ev-control-tint:hue-rotate(-128deg) saturate(
     100%{opacity:0;transform:scale(.48) rotate(24deg)}
   }
 }
-@media(hover:hover) and (pointer:fine){
-  .ice:enabled:active .ice-face{transform:translateY(4%) scale(.91)}
+@media(prefers-reduced-motion:no-preference){
+  .ice.contact:enabled .ice-face{transform:translateY(16%) scale(1.055,.82);transition:transform 90ms ease-out}
 }
-.ice.pressed .ice-face{transform:translateY(4%) scale(.91)}
-.ice.pressed .ice-face::before{filter:brightness(1.5)}
+.ice.pressed{z-index:2}
+.ice.pressed .ice-face{transition:none}
+.ice.contact:enabled .ice-rim,.ice.pressed .ice-rim{opacity:1;transition-duration:50ms}
+.current .ice.pressed .ice-face::before{filter:brightness(1.14) saturate(1.3) drop-shadow(0 0 6px #ffe66a) drop-shadow(0 3px 1px #0067aa)}
 .tag{position:absolute;left:101%;background:linear-gradient(#245899ef,#0b326de6);border:2px solid #acf1ff;border-radius:10px;padding:.33em .28em;box-shadow:0 3px 0 #123770b0,inset 0 1px 0 #fff5;color:white;font:italic 1000 clamp(11px,calc(var(--width)*.0335),17px)/1.08 Arial,sans-serif;min-width:4.25em;text-shadow:0 2px 0 var(--ink);white-space:nowrap;text-align:center}
 .tag small{font-size:.79em;margin-left:.07em}
 .current .tag,.ledge:last-child .tag{background:linear-gradient(#fff993,#ffd239 48%,#ffac0b);border-color:#fffab1;color:#633108;text-shadow:0 1px 0 #fff9bc;box-shadow:0 3px #be5509,0 0 0 2px #d87508}
@@ -234,3 +236,48 @@ body:not([data-lang=zh]) .cta{font-size:clamp(16px,calc(var(--width)*.05),22px);
 .ice-hit,.ice-chip{position:absolute;pointer-events:none;z-index:4}
 .ice-hit{width:25px;height:25px;margin:-12px;background:white;clip-path:polygon(50% 0,60% 38%,85% 14%,67% 44%,100% 50%,64% 59%,82% 87%,58% 68%,50% 100%,42% 63%,0 50%,38% 39%)}
 .ice-chip{width:6px;height:9px;background:linear-gradient(60deg,#56d9ff 45%,#fff 48%);clip-path:polygon(60% 0,100% 60%,64% 100%,0 85%,6% 32%)}
+
+/* Mountain incidents only cover the climb. The hero, top bar, gauge and dock
+   remain unobstructed. The announcement uses the normal status strip. */
+#incident{position:absolute;top:calc(var(--inset) + 42px);left:0;width:100%;height:calc(100% - var(--inset) - var(--bottom) - 42px);z-index:2;pointer-events:none;contain:strict;
+  mask-image:linear-gradient(to right,#000 70%,#0007 81%,#0003 89%,#0007),linear-gradient(to bottom,#0000,#000 9%,#000 87%,#0000);mask-composite:intersect}
+#stage[data-incident] #gauge{z-index:5}
+#stage[data-incident] .status{visibility:hidden}
+#notice{
+  --alert:#ffcf59;--shade:#8e2914;--light:#ff6524;--outline:#50131a;
+  position:absolute;left:53%;bottom:calc(var(--bottom) + var(--footroom)*.5);
+  z-index:4;pointer-events:none;transform:translate(-50%,50%);display:flex;justify-content:center;align-items:center;
+  gap:.42em;width:max-content;max-width:78%;min-width:7.5em;padding:.11em 1.3em .18em;
+  font-size:clamp(17px,calc(var(--width)*.052),25px);line-height:1.25;letter-spacing:.045em;
+  background:linear-gradient(var(--light),var(--shade) 57%,var(--outline));border:2px solid var(--alert);
+  border-radius:.54em;box-shadow:0 0 0 2px var(--outline),0 4px 0 var(--outline),inset 0 2px 0 #ffffff6b,0 4px 17px #021945a8;
+  text-shadow:0 2px 0 var(--outline);white-space:nowrap
+}
+#notice::before,#notice::after{content:"";position:absolute;left:.29em;top:12%;bottom:12%;width:.54em;
+  background:repeating-linear-gradient(116deg,transparent 0 4px,var(--alert) 4px 8px);opacity:.9}
+#notice::after{left:auto;right:.29em;transform:scaleX(-1)}
+#notice svg{font-size:1.44em;filter:drop-shadow(0 1px 0 var(--outline))}
+[data-incident=blizzard] #notice{--alert:#96faff;--shade:#1043a8;--light:#23a0ff;--outline:#081d5a}
+[data-incident=avalanche] #notice svg:nth-child(2),[data-incident=blizzard] #notice svg:first-child{display:none}
+#popup:has(.scroll){overflow:hidden;padding:0}
+#popup #content:has(.scroll){display:flex;flex-direction:column;max-height:calc(88dvh - 7px)}
+#content:has(.scroll) h2{flex:none;padding:17px 48px 11px;border-bottom:1px solid var(--edge);margin:0}
+#popup .scroll{overflow:auto;overscroll-behavior:contain;padding:1px 21px 22px;scrollbar-width:thin}
+#popup #close{z-index:1}
+.forecast{padding:10px 12px;border-radius:13px;background:#041d4499;text-align:left;border:1px solid var(--edge)}
+.forecast summary{color:var(--gold);cursor:pointer;font-size:16px}
+.forecast table{width:100%;font-size:14px;text-align:center;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.forecast th,.forecast td{padding:4px;font-weight:500}
+.forecast thead{color:var(--rim)}
+.forecast tr{border-bottom:1px solid #a9e3ff33}
+.forecast .next{background:var(--panel);color:var(--gold)}
+.log{flex-wrap:wrap;gap:4px}
+.log b{margin-left:auto}
+.trail{display:flex;flex-wrap:wrap;width:100%;gap:5px;margin-top:5px}
+.trail span{border:1px solid var(--edge);border-radius:6px;color:#ecfcff;background:var(--panel);font-size:13px;padding:3px 6px}
+@media(max-height:610px),(max-width:355px){
+  #content:has(.scroll) h2{font-size:19px;padding:17px 41px 14px}
+  #popup .scroll{padding:9px 14px 17px}
+  .forecast{padding:7px 10px}
+  .forecast summary{font-size:15px}
+}
