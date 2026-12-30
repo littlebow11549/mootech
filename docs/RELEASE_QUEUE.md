@@ -1,5 +1,7 @@
 # 發布佇列
 
+- ENV-20　「每一個場景都畫一個預覽圖。然後照著圖做」「不要用原畫投影」｜接 SR-19。30 個主景和 30 個對岸組件。[巡覽](../event/20261229_shark_attack/lookbook.html?view=lap) · [取樣腳本](../event/20261229_shark_attack/qa/archipelago/coasts.mjs)。真機及視覺確認待收。
+
 - SL03／SL03.1　「爬得越高。風雪要越大」「滑入冰塊時要有音效」｜753f763。依已站穩層數控制遠近雪和山風，滑過發光冰格有音效，橫向手勢不代替點擊。沿用 [CMS 活動](../event/20261230_summit_limit/index.html?lang=zh) 及 [遊戲中心](https://littlebow11549.github.io/games/?game=summit-limit&lang=zh-Hant)，[驗收表](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。
 
 - SR-19　「主選單也要有鯊魚在跑的畫面」「每到一個場景。就要有地區顯示」「boost時 速度線特效」「鯊Ｂ只露出魚鰭」｜[預覽](../event/20261229_shark_attack/play.html?art=1&standalone=1) · [全程巡覽](../event/20261229_shark_attack/lookbook.html?view=lap) · [檢查](../event/20261229_shark_attack/qa/archipelago/visual-cues.mjs)。沿用 2b7327a，未切換預設遊戲。實機與美術複核待收。

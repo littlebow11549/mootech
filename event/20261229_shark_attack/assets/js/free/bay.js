@@ -1,21 +1,24 @@
+import {finishGLSL} from './finishes.js?v=sr20'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 
 // Each solid carries its daylight and contact shadows in COLOR_0. No image or UV sampling.
 export async function loadBay(loader){
   const {scene:coast}=await loader.loadAsync(EVENT_CONFIG.models.coast)
-  return (scene,{tint,t,noiseTex})=>{
+  return (scene,{tint,t,noiseTex,surfaceMap})=>{
     coast.name='Sunshine Bay'
     const visibility=coast.userData.visibility={value:1}
     scene.add(coast)
     coast.traverse(mesh=>{
       if(!mesh.isMesh)return
       mesh.material.dispose()
+      const finish=['Wharves','Boathouses','Beacon','Palms','Breakwater','Headlands','Vault'].indexOf(mesh.name)
+      if(surfaceMap&&finish>=0)mesh.layers.enable(5)
       // Draw the harbor before the transparent wake and weather. Keep depth
       // testing/writes for self-occlusion and fade continuously at both ends.
       mesh.renderOrder=-10
       mesh.material=new T.ShaderMaterial({
         transparent:true,forceSinglePass:true,
-        side:T.DoubleSide,uniforms:{tint,t,noiseTex,visibility},
+        side:T.DoubleSide,uniforms:{tint,t,noiseTex,visibility,...(surfaceMap?{surfaceMap}:{})},
         defines:{ROCK:+['Headlands','Vault'].includes(mesh.name),FALL:+(mesh.name==='Cascades'),CLOUD:+(mesh.name==='Cumulus'),FAR:+(mesh.name==='Horizon')},
         vertexShader:`
           uniform float t;
@@ -34,6 +37,7 @@ export async function loadBay(loader){
             gl_Position=projectionMatrix*view;
           }`,
         fragmentShader:`
+          ${surfaceMap&&finish>=0?finishGLSL:''}
           uniform vec3 tint;uniform float t,visibility;uniform sampler2D noiseTex;
           varying vec3 C,P;varying float depth;
           void main(){
@@ -70,6 +74,14 @@ export async function loadBay(loader){
                 col*=.46+.84*f.y+.46*n.y;
                 col+=vec3(.23,.19,.0)*smoothstep(.54,.74,f.y);
               }
+              ${surfaceMap&&finish>=0?`
+              vec3 norm=normalize(cross(dFdx(P),dFdy(P)));
+              bool plant=col.g>1.13*col.r&&col.g>1.06*col.b;
+              float id=plant?2.:${[4,7,7,3,0,1,0][finish]}.;
+              if(col.r>.6&&col.g<.52*col.r&&${finish===1?'true':'false'})id=6.;
+              if(col.r>.65&&col.g>.38&&col.g<.85*col.r&&col.b<.34&&${finish===2?'true':'false'})id=5.;
+              col=materialFinish(col,P,norm,normalize(vec3(-P.x,2.-P.y,-P.z)),id,depth);
+              `:''}
               col=mix(col,vec3(.8,.99,1.),.78*(1.-smoothstep(.0,.28,P.y+.21*f.y)));
             #endif
             float fog=smoothstep(63.,265.,depth)*.23+.77*smoothstep(265.,445.,depth);

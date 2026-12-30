@@ -1,3 +1,7 @@
+## ENV-20　巨鯊狂襲｜三十區地景與水面
+
+[全程巡覽](event/20261229_shark_attack/lookbook.html?view=lap) · [設計圖對照](event/20261229_shark_attack/lookbook.html?view=3d#sun) · [雙模式](event/20261229_shark_attack/play.html?art=1&standalone=1) · [設計與收件](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。依 SR-19、ART-18 和既有 3D003。各區主地標、對岸、遠山、局部動態與 16 類材質。高畫質使用岸景的低解析度反射，負載上升時可降級。雙視角 6,002 次幾何取樣及鏡面狀態檢查見 qa/archipelago/coasts.mjs。預設入口仍保留原版。未宣稱手機幀率、美術定版或遊戲實錄。
+
 ## SL03・巔峰極限｜七層風雪和冰格滑入聲
 
 玩家新增「爬得越高。風雪要越大」「滑入冰塊時要有音效」。接 SL02.2，上游 9ab68de。實作與測試 753f763。中央交總監指定③海拔風雪及滑入手勢分支，④雪絲與飛粉、②直式和桌機兩側、⑤風聲避讓、⑥獨立跨尺寸操作，由 Codex 分段承辦。詳見 [工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md)、[驗收](event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md) 和 [執行方式](event/20261230_summit_limit/README.md)。

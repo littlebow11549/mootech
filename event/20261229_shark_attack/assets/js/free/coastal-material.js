@@ -1,3 +1,4 @@
+import {finishGLSL} from './finishes.js?v=sr20'
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
 
 export function coastalMaterial(uniforms){
@@ -40,6 +41,7 @@ export function coastalMaterial(uniforms){
       gl_Position=projectionMatrix*viewMatrix*vec4(W,1.);
     }`,
     fragmentShader:`
+    ${uniforms.surfaceMap?finishGLSL:''}
     varying vec3 C,P,N,W;
     varying float family;
     uniform vec3 tint,haze;
@@ -105,6 +107,13 @@ export function coastalMaterial(uniforms){
       if(k==17.)c=C+vec3(.32,.29,.04)*(.37+.31*nl+.09*cos(24.*P.y));
       c*=1.+nearby*.16*(fine-.47);
       if(k==0.||k==4.)c=mix(c,vec3(.8,.97,1.)*tint,.76*(1.-smoothstep(.05,.73,W.y+grain.y*.36)));
+      ${uniforms.surfaceMap?`
+      float id=k>=21.?k-21.:k==4.?2.:k==9.?8.:k==11.?4.:k==13.?15.:k==14.?2.:k==15.?7.:k==16.?9.:-1.;
+      if(k==0.)id=(C.g>1.14*C.r&&C.g>C.b)?2.:(C.r>C.b*1.44&&C.r>.76)?1.:0.;
+      c=materialFinish(c,P,n,E,id,d);
+      if(k>=21.)c*=.59+.41*smoothstep(-.04,1.4,W.y+.34*grain.g);
+      if(k==33.)c+=vec3(.07,.11,.16)*rim;
+      `:''}
       c+=flash*vec3(.38,.6,.88)*(.4+nl);
       gl_FragColor=vec4(mix(c,haze,smoothstep(78.-optics.w*35.,399.-optics.w*148.,d)),1.);
     }`})

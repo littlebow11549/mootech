@@ -1,5 +1,5 @@
-import {createWorld} from './world.js?v=sr19'
-import {smooth} from './sea.js?v=sr19'
+import {createWorld} from './world.js?v=sr20'
+import {smooth} from './sea.js?v=sr20'
 import {route,lapLength,sectorLength,focusAt} from './course.mjs?v=sr16'
 
 const {sin,cos,PI}=Math

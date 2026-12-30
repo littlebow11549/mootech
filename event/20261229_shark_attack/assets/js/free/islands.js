@@ -1,26 +1,35 @@
 // Solid scenery in metres. Local +Z faces the chase lens. Each reusable
 // island kit is one indexed geometry, including its motion anchors.
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {dice,tau} from './sea.js?v=sr16'
+import {dice,tau} from './sea.js?v=sr20'
+import {district} from './districts.js?v=sr20'
 import {destination} from './landmarks.js?v=sr16'
 const {sin,cos,PI,pow}=Math
 const V=(x,y,z)=>new T.Vector3(x,y,z)
 const vec=p=>V(...p)
-const rgb=h=>[(h>>16)/255,(h>>8&255)/255,(h&255)/255]
+const angles=new Map()
+function circle(n){
+  if(!angles.has(n))angles.set(n,Array.from({length:n},(_,i)=>[cos(i*tau/n),sin(i*tau/n)]))
+  return angles.get(n)
+}
 const white=0xfff7ce,navy=0x112648,brass=0xffb039,coral=0xfe4553
 const stone=[0x9e633f,0xbe8356,0xe8ac73],dark=[0x282038,0x352946,0x4e3443]
 const reef=[0x155773,0x1a8495,0x5ecdb9],storm=[0x14243a,0x253957,0x3d5574],lunar=[0x342454,0x454483,0x665ca5]
-export function island(kind,seed){
+export function island(kind,seed,area=-1){
   const rng=dice(seed),range=(a,b)=>a+(b-a)*rng(),pick=a=>a[Math.floor(a.length*rng())]
   const pos=[],pigment=[],indices=[],motion=[]
   // motion.x = material family. Other channels hold a local pivot or phase.
   const solid=[0,0,0,0],lit=[1,0,0,0],flow=[2,0,0,0],foam=[3,0,0,0]
+  function vertex(x,y,z,c,k,s){
+    pos.push(x,y,z);motion.push(k[0],k[1],k[2],k[3])
+    pigment.push((c>>16&255)*s/255,(c>>8&255)*s/255,(c&255)*s/255)
+  }
   function surface(n,m,fn){
     const base=pos.length/3
     for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){
       const [p,c,k=solid,shade=1]=fn(i/n,j/m,j,i)
-      pos.push(...p);motion.push(...k)
-      const [r,g,b]=rgb(c);pigment.push(r*shade,g*shade,b*shade)
+      if(p.isVector3)vertex(p.x,p.y,p.z,c,k,shade)
+      else vertex(p[0],p[1],p[2],c,k,shade)
       if(i&&j){
         const a=base+j*(n+1)+i
         indices.push(a-n-2,a-n-1,a,a-n-2,a,a-1)
@@ -31,6 +40,22 @@ export function island(kind,seed){
     const p=vec(a),d=vec(b).sub(p),w=d.clone().normalize()
     const h=w.clone().cross(Math.abs(w.y)<.94?V(0,1,0):V(1,0,0)).normalize()
     const l=w.clone().cross(h)
+    // A shared ring plus a centre vertex per cap. Avoid allocating four
+    // vectors per vertex or degenerate triangles along the axis of a rod.
+    if(area>=0){
+      const first=pos.length/3,table=circle(n)
+      vertex(a[0],a[1],a[2],c,k,.84);vertex(b[0],b[1],b[2],c,k,1)
+      for(let j=0;j<n;j++){
+        const [cs,sn]=table[j]
+        const x=h.x*cs+l.x*sn,y=h.y*cs+l.y*sn,z=h.z*cs+l.z*sn
+        vertex(a[0]+r*x,a[1]+r*y,a[2]+r*z,c,k,.84)
+        vertex(b[0]+end*x,b[1]+end*y,b[2]+end*z,c,k,1)
+        const q=first+2+j*2,t=first+2+(j+1)%n*2
+        if(r)indices.push(first,t,q,q,t,t+1)
+        if(end)indices.push(first+1,q+1,t+1,q,t+1,q+1)
+      }
+      return
+    }
     surface(n,3,(u,v,j)=>{
       const t=j<2?0:1,s=j===1?r:j===2?end:0
       return [p.clone().addScaledVector(d,t).addScaledVector(h,s*cos(u*tau)).addScaledVector(l,s*sin(u*tau)),c,k,.84+.16*t]
@@ -333,7 +358,9 @@ export function island(kind,seed){
     }
     rod([0,11,0],[2,11,0],.53,coral,.016,hull)
   }
-  if(!pos.length)destination(kind,{surface,rod,dome,ring,rock,shoal,palm,crystals,rng,range,pick,solid,lit,flow,foam})
+  // Districts with a bespoke primary replace the older generic massing.
+  if(!pos.length&&![10,11,12,13,15,17,18,19,21,23,25,27,28,29].includes(area))destination(kind,{surface,rod,dome,ring,rock,shoal,palm,crystals,rng,range,pick,solid,lit,flow,foam})
+  if(area>=0&&area<30)district(area,kind.startsWith('bank-'),{surface,rod,dome,ring,rock,shoal,palm,crystals,rng,range,pick,solid,lit,flow,foam})
   if(!pos.length)throw Error('Missing island geometry: '+kind)
   const geo=new T.BufferGeometry()
   geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
