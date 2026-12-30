@@ -1,3 +1,55 @@
+# 巨鯊狂襲　UI-16　2026-12-30
+
+工作分支 `event/shark-rush-archipelago`，基準 44e3848。下方 UI v1.0 至 UI-15 是歷史紀錄，現行驗收依本節。以下程式結果來自 V8 模擬，未將離線計算當作真機截圖或 WebGL 效能量測。
+
+| 工單 | 接入點與交付 | 核對結果 |
+| --- | --- | --- |
+| UI-16.1　金幣與方向 | coins、voyage、view、loading。追逐獲取、餘額門檻、離場恢復、移除補分與手轉。兩張獨立讀取圖 IMG014、015 | 新玩家、舊 10,000 分帳戶、預演、重整、重複入帳和扣款、跨分頁回執、餘額不足與自動停止。9 組裝置條件含鍵盤、桌機、平板及手機 |
+| UI-16.2　語言 | locale、text-bonus、text-chase、v4 iframe、兩入口與字標 | 五語下追逐 135 項，獎金和主選單 169 項。切換語言保留當局和遊戲中心來源 |
+| UI-16.3　3D | menu、free/circuit、free/climates、free/sea、bonus。9 組待機、海面、兩側瀑布、漂雲、三十個天候設定、無左右浮標 | 角色頂點 AO 3D004、72 組幾何、4,501 個距離樣本。載入實際 GLB、動畫和變換矩陣，選單 2,074 幀、追逐 4,883 幀、獎金 3,872 幀。檢查旋轉、三段骨架、所有海域與跨圈 |
+| UI-16.4　玩法 | free/challenge、race、expression、pickups、blast。12 種招式、疲勞、8 道具、6 事件和爆炸 | 固定種子在 24、60、120 Hz 通過整圈和回到陽光島。錯向落敗、夾擊、連擊、反向及充能。QA 核心見 [game-check.mjs](../qa/archipelago/game-check.mjs) |
+| UI-16.5　聲音 | sound.js。事件配對、冷卻、靜音與語系 | 現有男船長 17 段和效果音。防止未知事件播放整條母帶。新增台詞未接入，另列下方 |
+| UI-16.6　遊戲中心 | [AR-SH16](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/docs/art-requests/2026-12-30_shark-rush_hub.md)，同一份遊戲同步至 mootech/cms_system | 繁中、英、日字標及跳轉，兩種版型、收藏、分類和原有遊戲共 354 項。入口與圖檔由 games 維護 |
+
+## 待驗與發布
+
+- 工作機未能啟動，未直接執行 Playwright、Node CLI、npm 建置及 pre-report-check.sh。上表測試是以 V8 載入遊戲程式、Three.js、GLTFLoader 與測試本體，替換瀏覽器、儲存和 GPU 端點。GitHub 素材檢查與部署狀態看提交的 Actions。
+- 以新瀏覽器資料從 CMS 與遊戲中心各進一次，核對圖像、語系、按鈕位置。真機測試 iOS Safari、Android Chrome、鍵盤與橫豎旋轉、背景返回、慢網重試、開啟音效、裝置失去 WebGL 上下文及二次進入。跑一圈與錄影需使用實際 WebGL；另驗收幀率、記憶體、聲畫對時與玩家觀感。
+- 已產生 26 句同聲線候選錄音，未下載、未切點或聽驗。若可取得原音，私下核對後再製成合法交付聲音和原稿，登錄 manifest 和 `EVENT_CONFIG.sounds.radio`、`EVENT_CONFIG.cues.radio`。缺檔時只用原 17 段。不得以預估秒數啟用，勿建立額外聲線或加入配樂。
+
+<details><summary>候選台詞及觸發代號</summary>
+
+- `depart`　船長就位，出發囉！
+- `first`　第一袋金幣，到手！
+- `streak`　連躲三次，漂亮！
+- `perfect`　差一根魚刺啊！
+- `fierce`　喔喔，鯊比火大了！
+- `tired`　牠喘了，快溜！
+- `rest`　休息？誰准你休息啦！
+- `wake`　牠又追上來啦！
+- `fake`　別上當，假動作！
+- `double`　當心，還有第二下！
+- `spiral`　哇，海上洗衣機！
+- `tail`　小心那條尾巴！
+- `pickup`　油箱補好，繼續衝！
+- `shield`　護盾，幫你擋一次！
+- `reverse`　哎呀，左右顛倒啦！
+- `chest`　滿船都是金幣！
+- `turbo`　抓緊囉，衝啊！
+- `jump`　快艇也會飛！
+- `whale`　大傢伙來打招呼啦！
+- `mist`　看不清楚，當心！
+- `snow`　哈啾！好冷啊！
+- `rain`　雨來了，抓穩！
+- `night`　星星都跑出來啦！
+- `won`　漂亮，平安靠岸！
+- `oops`　糟糕，差那麼一點！
+- `bite`　欸！這艘不能吃！
+
+</details>
+
+---
+
 # 介面流程驗收 · UI v1.0
 
 2026-12-29 使用者確認定稿。畫面基準為 `6c79ba3`，標籤為 `shark-rush-ui-v1.0`。

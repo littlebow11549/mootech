@@ -14692,6 +14692,19 @@
     },
     {
       "event": "20261229_shark_attack",
+      "id": "3D004",
+      "category": "3d",
+      "path": "assets/3d/models/shark_attack_3D004_shark-visibility.bin",
+      "purpose": "胖鯊主選單環境遮蔽，依 V2 原始頂點順序從 SRC014 以 160 個方向計算",
+      "bytes": 16787,
+      "sha256": "bfb88174fccd20b3435aaf09b536cd667c18b40f429d790aed6afda66b2bd630",
+      "transparency": "每頂點一個正規化無號位元組",
+      "slots": [
+        "sharkLight"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
       "id": "SFX001",
       "category": "sounds",
       "path": "assets/sounds/shark_attack_SFX001_wake.mp3",
@@ -14770,6 +14783,52 @@
       "transparency": "不透明",
       "slots": [
         "images.harbor"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG014",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG014_chase-loading.jpg",
+      "purpose": "追逐模式讀取圖，胖鯊與快艇衝出陽光島，底部保留語系與進度條空間",
+      "bytes": 604223,
+      "sha256": "6d2a4a20fc0a331872181e01a165b2b8aeb008c5cf5614c6f8464dfc69b20872",
+      "width": 1024,
+      "height": 1536,
+      "transparency": "不透明",
+      "slots": [
+        "images.chaseLoading"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG015",
+      "category": "images",
+      "path": "assets/images/shark_attack_IMG015_bonus-loading.jpg",
+      "purpose": "獎金模式讀取圖，夕陽寶藏洞與胖鯊，底部保留語系與進度條空間",
+      "bytes": 652679,
+      "sha256": "c37fde02d8480b34e0b0bbb25dc921daeb5beaead93a892e2dd4b6d70ca43aaf",
+      "width": 1024,
+      "height": 1536,
+      "transparency": "不透明",
+      "slots": [
+        "images.bonusLoading"
+      ]
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "IMG016",
+      "category": "images",
+      "path": "assets/images/title/shark_attack_IMG016_crest-ja.png",
+      "purpose": "遊戲中心日文笑鯊字標",
+      "bytes": 416797,
+      "sha256": "5f08c26e6c64fa2bc125dd7b5e21cfffd199fb1c016600034dc935fea902e009",
+      "width": 840,
+      "height": 420,
+      "frames": 1,
+      "transparency": "保留 alpha",
+      "slots": [
+        "logos.ja"
       ]
     },
     {
@@ -15868,6 +15927,27 @@
       "path": "source/videos/shark_attack_SRC014_greeting",
       "purpose": "以 3D001、3D003 製作主選單待機的骨架、表情、海島、光照、水花、泡泡、影片、首幀與寬景原稿",
       "files": 8
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC015_chase-loading.png",
+      "purpose": "追逐模式陽光島讀取圖原稿，1024×1536，無字 PNG",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC016_bonus-loading.png",
+      "purpose": "獎金模式夕陽寶藏洞讀取圖原稿，1024×1536，無字 PNG",
+      "files": 1
+    },
+    {
+      "event": "20261229_shark_attack",
+      "category": "images",
+      "path": "source/images/shark_attack_SRC017_crest-ja.png",
+      "purpose": "遊戲中心日文笑鯊字標原稿，1774×887，透明 PNG",
+      "files": 1
     }
   ],
   "cleanup": {
@@ -16062,6 +16142,36 @@
       "id": "GEN004",
       "path": "assets/css/lobby.css",
       "purpose": "主選單珊瑚旁的上浮氣泡及暫停樣式，由 lobby.js 控制播放"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN005",
+      "path": "assets/js/free/landmarks.js",
+      "purpose": "30 區航線的建築、船艦、山脈與自然地標，與 islands.js 共用網格製作方式"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN006",
+      "path": "assets/js/free/pickups.js",
+      "purpose": "八種追逐道具、六種航行事件、護盾與拾取碎光"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN007",
+      "path": "assets/js/free/blast.js",
+      "purpose": "快艇中彈的水面衝擊波、火焰、煙團、水霧和餘燼"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN008",
+      "path": "assets/js/free/climates.js",
+      "purpose": "30 組天色、海水反光和天候混合參數，與 weather.js 共用"
+    },
+    {
+      "event": "20261229_shark_attack",
+      "id": "GEN009",
+      "path": "assets/js/menu/live.js",
+      "purpose": "主選單以 3D001、3D003 和 3D004 即時呈現胖鯊、海浪、瀑布、移雲與輪換港灣"
     }
   ]
 }

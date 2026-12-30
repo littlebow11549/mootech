@@ -5,26 +5,31 @@ import {makeCircuit} from '../../assets/js/free/circuit.js'
 import {Race, zones, lapLength, sectorLength} from '../../assets/js/free/race.mjs'
 const scene=new T.Scene(),bay=new T.Group(),race=new Race()
 bay.userData.visibility={value:1}
-const shared={tint:{value:new T.Vector3()},haze:{value:new T.Vector3()},climate:{value:new T.Vector4()},flash:{value:0},seconds:{value:0}}
+const shared={air:{value:new T.Vector4()},optics:{value:new T.Vector4()},zenith:{value:new T.Vector3()},tint:{value:new T.Vector3()},haze:{value:new T.Vector3()},climate:{value:new T.Vector4()},flash:{value:0},seconds:{value:0}}
 const update=makeCircuit(scene,bay,shared)
-const meshes=scene.children.filter(m=>m.isMesh)
+const found=new Set()
+let maxVisible=0
 function snapshot(distance,wide){
   race.distance=distance
   update(race,wide,new T.PerspectiveCamera(),3)
-  return [shared.climate.value.toArray(),shared.tint.value.toArray(),shared.haze.value.toArray(),
+  const meshes=scene.children.filter(m=>m.isMesh&&m.visible)
+  maxVisible=Math.max(maxVisible,meshes.length)
+  for(const mesh of meshes)found.add(mesh.name)
+  return [shared.air.value.toArray(),shared.optics.value.toArray(),shared.zenith.value.toArray(),
+    shared.climate.value.toArray(),shared.tint.value.toArray(),shared.haze.value.toArray(),
     ...meshes.concat(bay).filter(m=>m.visible).map(m=>[m.name,...m.position.toArray(),...m.scale.toArray(),m.rotation.y])]
 }
 for(const wide of [false,true]){
   for(let d=0;d<lapLength;d+=5){
     const current=snapshot(d,wide)
     assert.deepEqual(current,snapshot(d+lapLength,wide))
-    assert.ok(current.length>3)
+    assert.ok(current.length>6)
   }
   for(let i=1;i<=zones.length;i++){
     const edge=sectorLength*i,pre=snapshot(edge-.01,wide),post=snapshot(edge,wide)
-    for(let j=0;j<3;j++)pre[j].forEach((x,k)=>assert.ok(Math.abs(x-post[j][k])<1e-6))
+    for(let j=0;j<6;j++)pre[j].forEach((x,k)=>assert.ok(Math.abs(x-post[j][k])<1e-6))
   }
-  console.log(wide?'Landscape':'Portrait',meshes.length,'stations, lap transforms and environment boundaries OK')
+  console.log(wide?'Landscape':'Portrait',maxVisible,'visible stations max, lap transforms and environment boundaries OK')
 }
 // The inbound harbor must stay on center. In portrait a curved approach
 // previously brought the camera through the island at 3587 m.
@@ -37,3 +42,8 @@ for(const wide of [false,true]){
   }
 }
 console.log('Inbound quay aligned in both orientations')
+
+assert.equal(zones.length,30)
+assert.equal(lapLength,22500)
+assert.equal(found.size,72)
+assert(maxVisible<=16)

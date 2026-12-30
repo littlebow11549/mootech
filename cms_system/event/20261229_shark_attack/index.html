@@ -7,6 +7,12 @@
 <meta property="og:image" content="https://mootech-asia.github.io/cms_system/event/20261229_shark_attack/assets/images/share/shark_attack_IMG007_cover.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta http-equiv="refresh" content="0;url=../../v4/site/shark-rush.html">
+<script>
+  const params=new URLSearchParams(location.search)
+  const hub=params.get('from')==='game-center'||location.pathname.startsWith('/mootech/cms_system/')
+  const page=hub||params.get('standalone')==='1'?'play.html':'../../v4/site/shark-rush.html'
+  location.replace(page+location.search)
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=../../v4/site/shark-rush.html"></noscript>
 <a href="../../v4/site/shark-rush.html">開始試玩《巨鯊狂襲》</a>
 </html>

@@ -102,7 +102,8 @@ def check(browser, case):
               window.finished = []
               clip.addEventListener('ended', e => { if (e.isTrusted) finished.push(clip.currentTime) }, true)
             }""")
-            page.tap('#orientation')
+            assert not page.locator('#orientation').count()
+            page.set_viewport_size({'width':844, 'height':390})
             page.wait_for_function('''() => getComputedStyle(document.querySelector('.wave-cover'),
               '::after').backgroundImage.includes(new URL(EVENT_CONFIG.images.harbor,document.baseURI).href)''')
             page.wait_for_function("performance.getEntriesByType('resource').some(r=>r.name.includes('IMG013'))")
@@ -112,7 +113,7 @@ def check(browser, case):
               await image.decode()
               if(image.naturalWidth!==3600 || image.naturalHeight!==1120) throw Error('Harbor size')
             }''')
-            page.tap('#orientation')
+            page.set_viewport_size({'width':390, 'height':844})
             for selector in ('#guide', '#logbook'):
                 page.tap(selector)
                 page.wait_for_function('clip.paused')
@@ -129,6 +130,8 @@ def check(browser, case):
             page.wait_for_function('finished.length && clip.currentTime>.06 && clip.currentTime<.6 && !clip.paused')
             assert page.evaluate('finished.every(t => t >= 7.96)')
             assert max(colors(video)['eyes']) < 25
+            assert page.locator('#prizeLink').get_attribute('aria-disabled') == 'true'
+            page.evaluate("new Promise(resolve => SharkCoins.earn('greeting-test',10,resolve))")
             page.tap('#prizeLink')
             page.wait_for_function('clip.paused')
             page.locator('#game[data-phase=ready]').wait_for()

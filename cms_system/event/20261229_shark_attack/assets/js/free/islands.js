@@ -1,7 +1,8 @@
 // Solid scenery in metres. Local +Z faces the chase lens. Each reusable
 // island kit is one indexed geometry, including its motion anchors.
 import * as T from '../../../../20261222_porters_surprise/assets/js/vendor/three.module.min.js'
-import {dice,tau} from './sea.js?v=sr09'
+import {dice,tau} from './sea.js?v=sr16'
+import {destination} from './landmarks.js?v=sr16'
 const {sin,cos,PI,pow}=Math
 const V=(x,y,z)=>new T.Vector3(x,y,z)
 const vec=p=>V(...p)
@@ -332,11 +333,15 @@ export function island(kind,seed){
     }
     rod([0,11,0],[2,11,0],.53,coral,.016,hull)
   }
+  if(!pos.length)destination(kind,{surface,rod,dome,ring,rock,shoal,palm,crystals,rng,range,pick,solid,lit,flow,foam})
+  if(!pos.length)throw Error('Missing island geometry: '+kind)
   const geo=new T.BufferGeometry()
   geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
   geo.setAttribute('pigment',new T.Float32BufferAttribute(pigment,3))
   geo.setAttribute('motion',new T.Float32BufferAttribute(motion,4))
   geo.setIndex(indices);geo.computeVertexNormals();geo.computeBoundingSphere()
   if(kind==='peak')geo.boundingSphere.radius+=18
+  geo.boundingSphere.radius+=kind==='trestle'?42:3
+  geo.name=kind
   return geo
 }

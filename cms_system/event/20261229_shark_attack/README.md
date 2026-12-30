@@ -1,39 +1,29 @@
-# 巨鯊狂襲
+# 巨鯊狂襲 · Shark Rush
 
-[進入遊戲](../../v4/site/shark-rush.html) · [開啟介面流程圖](flow.html) · [可編輯的流程關係](docs/flow.mmd) · [素材表](docs/ASSETS.md)
+## UI-16　鯊 B 遠航
 
-### 互動試玩
+[CMS v4](../../v4/site/shark-rush.html) · [獨立遊戲](play.html?standalone=1&lang=zh) · [遊戲中心](https://littlebow11549.github.io/games/?game=shark-rush&lang=zh-Hant)
 
-CMS 總覽「試玩」、V4 活動卡及舊 play.html 連結都進入 V4 活動頁。頁首可回全部活動，遊戲內主選單供切換模式。單獨檢查遊戲畫面可用 play.html?standalone=1。遊戲入口沿用 CMS 的語系字標。主選單的胖鯊、Logo、模式按鈕、說明和紀錄水平置中。音量與轉向固定在上方兩角。兩個模式左上角是「主選單」。重新載入會回到模式選擇。
+- 玩家先選追逐。躲過一次攻擊就拿到 10 枚金幣，回主選單即可開獎金模式。寶箱另加 20 枚。預演、護盾和無敵衝刺本身不給閃躲金幣。分數用於今日最佳，和餘額分開。
+- 獎金模式每次至少投入 10 枚，餘額不足就回追逐賺幣。離開後可從同一分頁接回未結算的航程。只存遊戲金幣，沒有現金交易。正式站與遊戲中心採兩個網域，各自儲存進度，瀏覽器清除網站資料也會清除遊戲存檔。
+- 進追逐後按「環島預覽」可巡航、挑選海域或直接跨區。每區 750 m，一圈 22.5 km。按「動作預覽」看 3 段骨架動作、翻船與逐招展示。玩家可用滑動、按鍵或左右方向鍵轉向，滿格按加速或空白鍵衝刺。
+- 主選單隨機抽取九組 3D 港景。兩模式各有讀取圖與按階段更新的載入進度。手機跟隨系統方向，桌機和平板直向。圖示和舊的手動轉向設定已撤下。
+- 遊戲內文和字標支援 zh、en、ko、th、ja。v4 使用既有四語，遊戲中心支援 zh-Hant、en、ja。繁中保留台灣男船長，其他語系僅播放環境和效果音。配樂由使用者提供。
+- [交付與驗收](docs/DELIVERY_CHECKLIST.md) · [素材](docs/ASSETS.md) · [設計工單](docs/DESIGN_TASKS.md)
 
-- 追逐模式使用 WebGL 2。按「開始追逐」，按方向鍵、點按或滑動閃躲。能量滿時可加速。進行中可從暫停選單離開，當日最佳存在本機。
-- 獎金模式沿用倍率面板，上半部共用追逐模式的 WebGL 2 航道、快艇及胖鯊。按倍率和已觸發事件演出。3D 無法啟用時會提示改用插畫。點數字可改倍率和投入，追逐時可以提前兌現。手動或自動航程在回選單後暫停，同分頁選回獎金模式再繼續。沒有現金收付。
-- 本機走查用隨機局停止門檻最高 3.95×，較高目標可在 play.html?review=1 進入獎金模式，從右上選單的「試看情境」選擇「順利達標」測試。深淵事件示例固定在 1.58×。玩法與機率未定。
+## 測試
 
-兩個模式共用台灣華語虛構男船長及環境音。按喇叭可靜音，偏好留在目前瀏覽器。進入主選單時不下載 GLB 或音訊。語音和音效使用 `assets/js/config.js` 內的秒數，圖像分鏡仍可從流程圖檢視。
-
-### 主選單待機
-
-進入選單即可看到陽光島的燈塔、瀑布與港岸。首幀 IMG012 和影片 VID001 共用 1440 × 900 的 1.6 倍近景，顯示高度為遊戲視窗的 64%。寬螢幕以同機位的 IMG013 向兩側延伸，水面下為 IMG006。直式手機已由近景覆蓋時省去 IMG013。窄螢幕會裁去部分側鰭與外圍水花，保留背鰭與嘴部。字標從視窗高度的 45.2% 開始，模式提示與兩顆按鈕一同下移。
-
-胖鯊先揮鰭眨眼，再歪頭追泡泡，鼻尖的泡泡破掉後瞇眼回彈。約第 6 秒壓眉、亮起金色眼睛，前撲拍水，眨眼回到笑臉。這段怒氣表演隨 8 秒無聲待機自動出現，和局內的攻擊判定分開。旗幟、瀑布、拍鰭水花隨胖鯊一起渲染，按鈕兩側的氣泡獨立上浮。
-
-影片到結尾後會再確認選單可見才重播，防止部分播放器提前跳過怒氣動作。起播後半秒內若已解出畫面卻無法接續，最多嘗試從頭恢復一次。切往其他分頁、開啟說明或紀錄、進入遊戲時停止待機。開啟裝置的「減少動態效果」時保留海島首幀，不下載影片。瀏覽器拒絕自動播放或影片讀取失敗也保留首幀。
-
-可編輯的 [3D 待機與特效原稿](source/videos/shark_attack_SRC014_greeting/README.md) 在 Git 保存，發布時排除。字標、按鈕、語系、音效與遊戲流程獨立於影片。
-
-### 本機驗收
-
-從 cms_system 根目錄啟動 `python3 -m http.server 3215 --bind 127.0.0.1`。兩個模式都會從另一個活動共用 Three.js，需保留完整的 event 路徑。開啟 [本機選單](http://127.0.0.1:3215/event/20261229_shark_attack/play.html)。
-
-使用 Playwright 和 Chromium，從根目錄執行以下指令。SHARK_URL 可指定其他試玩網址。預設會確認 WebGL 畫布可見，插畫降級另外跑。
+從倉庫根目錄執行。Node 程式不寫入使用者資料。瀏覽器測試用本機 HTTP 服務 3215 和 Playwright Chromium，測試用的 review 情境不發放金幣。
 
 ```sh
+node event/20261229_shark_attack/qa/archipelago/game-check.mjs
+node event/20261229_shark_attack/qa/bay-r2/route-check.mjs
+node event/20261229_shark_attack/qa/circuit-r3/circuit-check.mjs
+python3 scripts/verify-shark-hub.py
+python3 scripts/verify-event-covers.py
 python3 scripts/verify-shark-greeting.py
 python3 scripts/verify-shark-rush.py
 SHARK_RENDERER=stills python3 scripts/verify-shark-rush.py
-node event/20261229_shark_attack/qa/bay-r2/route-check.mjs
-node event/20261229_shark_attack/qa/circuit-r3/circuit-check.mjs
 ```
 
 ### 初版流程圖基準

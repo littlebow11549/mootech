@@ -1,9 +1,11 @@
 window.EVENT_CONFIG = {
   "bay": "assets/images/shark_attack_IMG011_race-bay.webp",
+  "sharkLight": "assets/3d/models/shark_attack_3D004_shark-visibility.bin",
   "models": {"coast": "assets/3d/models/shark_attack_3D003_sunshine-bay.glb", "shark": "assets/3d/models/shark_attack_3D001_shark_runtime.glb", "boat": "assets/3d/models/shark_attack_3D002_boat_runtime.glb"},
   "logos": {
     "zh": "assets/images/shark_attack_IMG001_crest.webp",
     "en": "assets/images/title/shark_attack_IMG008_crest-en.webp",
+    "ja": "assets/images/title/shark_attack_IMG016_crest-ja.png",
     "ko": "assets/images/title/shark_attack_IMG009_crest-ko.webp",
     "th": "assets/images/title/shark_attack_IMG010_crest-th.webp"
   },
@@ -11,6 +13,8 @@ window.EVENT_CONFIG = {
     "greeting": "assets/videos/shark_attack_VID001_greeting.mp4?v=sr14"
   },
   "images": {
+    "chaseLoading": "assets/images/shark_attack_IMG014_chase-loading.jpg",
+    "bonusLoading": "assets/images/shark_attack_IMG015_bonus-loading.jpg",
     "harbor": "assets/images/shark_attack_IMG013_harbor.webp",
     "greeting": "assets/images/shark_attack_IMG012_greeting.webp?v=sr14",
     "logo": "assets/images/shark_attack_IMG001_crest.webp",
