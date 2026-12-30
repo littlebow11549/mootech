@@ -38,6 +38,13 @@
               <span><strong lang="zh-Hant">巨鯊狂襲</strong><small>Shark Rush</small></span>
               <span class="btn btn-dark btn-sm" lang="zh-Hant">試玩 →</span>
             </a>
+            <template id="summit-preview">
+              <a class="hub-trial" href="event/20261230_summit_limit/?lang=zh">
+                <span class="hub-trial-art"><img src="event/20261230_summit_limit/assets/images/summit_limit_IMG002_zh.webp" alt=""></span>
+                <span><strong lang="zh-Hant">巔峰極限</strong><small>Summit Limit</small></span>
+                <span class="btn btn-dark btn-sm" lang="zh-Hant">試玩 →</span>
+              </a>
+            </template>
           </div>
         </article>
 
@@ -144,6 +151,10 @@
     <script src="v4/site/assets/js/i18n.js?v=20261229-art05"></script>
     <script src="event/20261229_shark_attack/assets/js/config.js?v=20261229-view"></script>
     <script>
+      if (new URLSearchParams(location.search).get('review') === '1') {
+        const preview = document.getElementById('summit-preview');
+        preview.replaceWith(preview.content.cloneNode(true));
+      }
       function syncTrial() {
         const link = document.querySelector('.hub-trial');
         const url = new URL(link.href);

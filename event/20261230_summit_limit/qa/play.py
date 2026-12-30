@@ -1,0 +1,127 @@
+"""Run with python qa/play.py http://localhost:3000/20261230_summit_limit/ <output dir>."""
+from pathlib import Path
+import shutil, sys, json
+from playwright.sync_api import sync_playwright
+
+url, output = sys.argv[1], Path(sys.argv[2])
+output.mkdir(parents=True, exist_ok=True)
+errors = []
+def watch(page):
+    page.set_default_timeout(4500)
+    page.on('pageerror',lambda e: errors.append(str(e)))
+    page.on('response',lambda r: errors.append((r.status,r.url)) if r.status>=400 else None)
+def shot(name):
+    page.screenshot(path=output/(name+'.png'))
+def state():
+    return page.evaluate("JSON.parse(localStorage.getItem('summit-limit:v1'))")
+def check_stage():
+    assert page.locator('.ice').count()==35
+    assert page.evaluate("""[...document.querySelectorAll('.ice, .tag, #action, #secondary, .status, #wallet, #btnSound')].every(e=>{
+      const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&r.top>=0
+    })""")
+def next_tile(lose=False):
+    run=state()['run']
+    row=len(run['steps'])
+    col=next(i for i in range(5) if (i in run['hazards'][row])==lose)
+    return page.locator('.current .ice').nth(col)
+def ready():
+    page.wait_for_selector('.current .ice:enabled')
+def result(kind):
+    page.wait_for_selector('dialog[open] .big')
+    page.wait_for_timeout(320)
+    assert state()['logs'][0]['kind']==kind
+    shot(kind)
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=shutil.which('chromium'))
+    context=browser.new_context(has_touch=True,is_mobile=True,viewport=dict(width=390,height=844),record_video_dir=output/'video',record_video_size={'width':390,'height':844})
+    page=context.new_page()
+    watch(page)
+    page.goto(url+'?lang=zh')
+    check_stage()
+    tap=page.tap
+    shot('ready')
+    tap('#plus')
+    tap('#minus')
+    tap('#action')
+    assert state()['coins']==9900
+    tap('#secondary')
+    assert page.locator('.current .trap:disabled').count()==1
+    assert page.locator('#chance').inner_text()=='100%'
+    shot('scout')
+    tap('#action')
+    ready()
+    shot('step')
+    page.reload()
+    ready()
+    assert state()['coins']==9900
+    tap('#action')
+    result('cash')
+    assert state()['coins']==10020
+    tap('#confirm')
+    next_tile(True).tap()
+    result('fall')
+    assert state()['coins']==9920
+    tap('#confirm')
+    for i in range(7):
+        ready()
+        next_tile().tap()
+        if i==3:
+            ready()
+            shot('half')
+    result('win')
+    assert state()['coins']==10320
+    tap('#close')
+    tap('#history')
+    assert page.locator('.log').count()==3
+    tap('#close')
+    tap('#secondary')
+    page.select_option('#goal','1')
+    tap('#confirm')
+    page.wait_for_selector('dialog[open] .big')
+    page.wait_for_timeout(320)
+    assert len(state()['logs'])==4
+    tap('#close')
+    tap('#btnSound')
+    assert page.locator('#btnSound').get_attribute('aria-pressed')=='false'
+    tap('#help')
+    shot('rules')
+    tap('#close')
+    tap('#btnShare')
+    assert page.input_value('#link').endswith('?lang=en')
+    tap('#close')
+    context.close()
+    print('touch PASS',flush=True)
+    page=browser.new_page(reduced_motion='reduce')
+    watch(page)
+    for lang in ['zh','en','ko','th']:
+        for w,h,skin in [(360,640,'sapphire'),(430,932,'amber'),(1440,900,'amethyst')]:
+            page.set_viewport_size(dict(width=w,height=h))
+            page.goto(url+'?lang='+lang+'&skin='+skin)
+            check_stage()
+            page.click('#mode')
+            page.locator('.option').last.click()
+            page.wait_for_selector('dialog',state='hidden')
+            shot(lang+str(w))
+            check_stage()
+            page.focus('#action')
+            page.keyboard.press('Enter')
+            ready()
+            page.evaluate("()=>{let el=document.querySelector('.current button');el.click();el.click()}")
+            page.wait_for_timeout(260)
+            s=state()
+            assert (len(s['run']['steps'])==1 if s['run'] else s['logs'][0]['kind']=='fall')
+            page.evaluate('localStorage.clear()')
+    page.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('no storage')}})")
+    page.goto(url+'?lang=zh')
+    page.click('#action')
+    ready()
+    page.click('#secondary')
+    page.locator('.current button:enabled').first.click()
+    ready()
+    page.click('#action')
+    page.wait_for_selector('dialog[open] .big')
+    page.wait_for_timeout(320)
+    print('keyboard / 4 languages / 3 themes / storage denied PASS')
+    print('errors',errors)
+    assert not errors
+    browser.close()

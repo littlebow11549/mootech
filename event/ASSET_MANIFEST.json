@@ -14788,6 +14788,96 @@
       "slots": [
         "videos.greeting"
       ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG001",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG001_summit.webp",
+      "purpose": "全景雪山、營地及山腳出發平台",
+      "bytes": 317068,
+      "sha256": "19dc003557750c4076260dd3a08e7ed21b5143ad319785087543cde37cc452ca",
+      "width": 1672,
+      "height": 941,
+      "transparency": "不透明",
+      "slots": [
+        "images.mountain"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG002",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG002_zh.webp",
+      "purpose": "巔峰極限繁中字標",
+      "bytes": 86004,
+      "sha256": "38fd36e04bc0ce583e4e6b3037aa2a1ca35a85b7d6e72abbec6658ab38340a98",
+      "width": 720,
+      "height": 360,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.logo"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG003",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG003_cub.webp",
+      "purpose": "雪豹登山站姿，腳底定位",
+      "bytes": 78004,
+      "sha256": "8321b13624ed4536f519cb9dd6d9767843d33fdb5bf316ec8116c011ca815354",
+      "width": 360,
+      "height": 535,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.climber"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG004",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG004_jump.webp",
+      "purpose": "跳躍 3×2 全身姿勢圖集，每格 256×256，560ms 單次",
+      "bytes": 120162,
+      "sha256": "964773fae06d8ee726f133336c6f23310aae587a2b0b6b8d8ed21908e40da283",
+      "width": 768,
+      "height": 512,
+      "transparency": "保留 alpha",
+      "slots": [
+        "images.jump"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG005",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG005_ice.svg",
+      "purpose": "雪花冰階的可伸縮基底",
+      "bytes": 2189,
+      "sha256": "3ead502dc8a991a2aaeca143fc261df8c2acee50224f406287d2cef4ed4508e8",
+      "width": 120,
+      "height": 80,
+      "transparency": "向量透明",
+      "slots": [
+        "images.ice"
+      ]
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "IMG006",
+      "category": "images",
+      "path": "assets/images/summit_limit_IMG006_outcomes.webp",
+      "purpose": "登頂、收取、失足三張結果插畫，上中下排列",
+      "bytes": 286186,
+      "sha256": "9e0d560d1893991ca5ada458456375570e4dc11df53e359710e728a3895447c4",
+      "width": 820,
+      "height": 1230,
+      "transparency": "不透明",
+      "slots": [
+        "images.outcomes"
+      ]
     }
   ],
   "sources": [
@@ -15868,6 +15958,41 @@
       "path": "source/videos/shark_attack_SRC014_greeting",
       "purpose": "以 3D001、3D003 製作主選單待機的骨架、表情、海島、光照、水花、泡泡、影片、首幀與寬景原稿",
       "files": 8
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC001_summit.png",
+      "purpose": "雪峰營地全景原畫",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC002_leopard.png",
+      "purpose": "雪豹登山裝備三視圖",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC003_zh.png",
+      "purpose": "繁體標題及登頂旗幟",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC004_jump.png",
+      "purpose": "跳躍六個原生姿勢",
+      "files": 1
+    },
+    {
+      "event": "20261230_summit_limit",
+      "category": "images",
+      "path": "source/images/summit_limit_SRC005_outcomes.png",
+      "purpose": "登頂、收取、失足插畫原稿",
+      "files": 1
     }
   ],
   "cleanup": {
@@ -16062,6 +16187,24 @@
       "id": "GEN004",
       "path": "assets/css/lobby.css",
       "purpose": "主選單珊瑚旁的上浮氣泡及暫停樣式，由 lobby.js 控制播放"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN001",
+      "path": "assets/js/effects.js",
+      "purpose": "雪花、冰晶飛散、跳躍路徑與音效"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN002",
+      "path": "index.html",
+      "purpose": "旗、寶石、金幣、冰鎬、雪花與警告圖案"
+    },
+    {
+      "event": "20261230_summit_limit",
+      "id": "GEN003",
+      "path": "assets/css/game.css",
+      "purpose": "冰塊反光與旗幟動畫"
     }
   ]
 }

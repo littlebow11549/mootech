@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="f" x2=".16" y2="1">
+  <stop stop-color="#bcffff"/><stop offset=".36" stop-color="#5de5ff"/><stop offset=".83" stop-color="#279af3"/><stop offset="1" stop-color="#1565cc"/>
+ </linearGradient>
+ <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#f2ffff"/><stop offset=".74" stop-color="#9efcff"/><stop offset="1" stop-color="#53cfff"/></linearGradient>
+ <linearGradient id="base"><stop stop-color="#0a97db"/><stop offset=".16" stop-color="#1862bd"/><stop offset=".55" stop-color="#2c8eea"/><stop offset=".8" stop-color="#1861b4"/><stop offset="1" stop-color="#08529d"/></linearGradient>
+ <linearGradient id="s" x2="0" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#b3eaff"/></linearGradient>
+</defs>
+<path d="M5 14L12 7 103 6 115 14 117 59 111 70 99 72 13 72 4 63Z" fill="url(#base)" stroke="#073879" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#47bbff" d="M8 59l8 10h10l-6-7zm19 4 12 7 12-2 3-5zm43 0 17 6 9-6zm31 2 7 2 6-10z"/>
+<path fill="url(#f)" stroke="url(#edge)" stroke-width="3" d="M6 17L13 9 106 10 113 16 114 54 107 62 15 62 6 55Z"/>
+<path fill="#d6ffff" opacity=".54" d="M8 18L26 14 8 42ZM8 49L34 12 47 12 12 57ZM23 60L32 51 30 60ZM78 61L111 24 109 42 92 61Z"/>
+<path fill="#b4fcff" opacity=".73" d="M12 55L25 59 78 60 16 61ZM105 60L110 48 111 54ZM97 15L110 33 110 14ZM48 18L27 45 54 17Z"/>
+<path fill="#126ecb" opacity=".56" d="M10 18L17 34 22 21 33 20 36 25 46 16 89 19 94 25 101 23 105 34 111 20 105 10 16 9Z"/>
+<path fill="url(#s)" stroke="#d7f9ff" stroke-width="1.5" d="M5 17Q6 9 14 10Q20 3 34 6Q42 4 52 7Q72 3 84 7Q95 4 104 9Q115 8 116 17L111 20Q107 17 106 25Q104 31 102 22Q101 16 95 18Q89 21 86 16L68 17Q54 15 47 18L36 17Q30 22 26 19L21 18Q18 20 18 26Q15 30 14 21Q14 17 8 20Z"/>
+<path fill="white" d="M7 22L10 20 10 31 7 38ZM17 60L40 60 18 58ZM94 56L101 56 110 44 108 53 104 57Z"/>
+<g fill="#e8ffff"><circle cx="29" cy="30" r="1.8"/><circle cx="33" cy="26" r=".9"/><circle cx="89" cy="44" r="1.7"/><path d="M97 28l1.6 4.5 4.4 1.2-4.5 1.5L97 40l-1.2-4.9-4.2-1.3 4.4-1.4Z"/></g>
+</svg>
