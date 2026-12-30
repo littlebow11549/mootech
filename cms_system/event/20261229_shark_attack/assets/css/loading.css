@@ -1,5 +1,5 @@
 /* Keep the chase, shark and treasure visible above an underwater footer. */
-#viewport:not([style]){width:min(100vw,58vh,520px);height:min(100vh,235vw,1222px)}
+#viewport:not([style]){--scale:1;width:min(100vw,58vh,520px);height:min(100vh,235vw,1222px)}
 #splash{
   position:absolute;inset:0;z-index:6;isolation:isolate;display:flex;align-items:flex-end;
   color:white;background:linear-gradient(#0374cd,#03215f);overflow:hidden;
@@ -40,10 +40,11 @@
 
 /* First entry shares the approved hero, logo and waterline with the menu.
    Reveal the two controls in place once their complete artwork is decoded. */
-#opening{position:absolute;inset:71% 12% auto;z-index:7;text-align:center;color:white;
+#opening{position:absolute;inset:74% 12% auto;z-index:7;text-align:center;color:white;
   --spark:#5afff4;--core:#00a9ff}
 #opening #artbar{margin:0 0 1.6cqh}
-#opening #artstatus{line-height:1.35;font-weight:700;letter-spacing:.02em}
+#opening #artstatus{line-height:1.35;font-weight:700;letter-spacing:.02em;white-space:normal;
+  text-shadow:0 1px 3px #001644,0 2px 9px #00245a}
 #opening #artretry{min-height:42px;min-width:10em;margin:1.5cqh auto 0;padding:.5em 1.6em;
   border:1px solid #b2f4ff;color:white;background:var(--glass);box-shadow:var(--rim);
   border-radius:32px;font-weight:700}
@@ -51,6 +52,8 @@
 #lobby[inert] #viewTools,#lobby[inert] #choices>:not(.brand){visibility:hidden}
 #lobby[inert] img:not([src]){visibility:hidden}
 @container wide (min-width:0px){
-  #opening{inset:69% 24% auto}
+  #opening{inset:70% 20% auto}
   #opening #artstatus{font-size:clamp(14px,3.4cqh,19px)}
+  #opening #artbar{margin-bottom:1.5cqh}
+  #opening #artretry{margin-top:1cqh}
 }

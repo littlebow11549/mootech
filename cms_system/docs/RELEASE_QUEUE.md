@@ -1,5 +1,7 @@
 # 發布佇列
 
+- LOAD-25　巨鯊狂襲「進遊戲的讀取畫面為什麼會白一塊」。[重現及驗收](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。開場狀態浮於海水，保持真實圖片就緒判斷。
+
 - REPLAY-24　巨鯊狂襲｜[回看 30 區](../event/20261229_shark_attack/replay.html) · [獎金示範](../event/20261229_shark_attack/replay.html?mode=bonus)。錄影在本機按需執行。接 PERF-23，未改玩家錢包與遊戲規則。
 
 - PERF-23　巨鯊狂襲海面貼圖。接 PERF-22，開場提前製作同一份海面紋理，主選單及獎金模式重用。[遊戲](../v4/site/shark-rush.html) · [預覽 ACT-21 道具動作](../event/20261229_shark_attack/lookbook.html?view=3d#item-turbo) · [驗收](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。

@@ -1,3 +1,7 @@
+## LOAD-25　巨鯊狂襲｜首次載入白色底板
+
+[CMS](v4/site/shark-rush.html) · [工單及重現](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。b315dfe 基準。共用文件樣式套到進度外層。②③⑥ 依既有分工，在 event/shark-ports-loading 將開場與獎金載入層獨立，沿用圖片解碼及重試策略。五語 Chromium 載入失敗重試、直橫版及桌面通過。待實體手機複驗。場景另單追蹤。
+
 ## REPLAY-24　巨鯊狂襲｜環島回放及本機錄影
 
 [完整追逐](event/20261229_shark_attack/replay.html?pace=full) · [快速巡覽](event/20261229_shark_attack/replay.html) · [獎金回放](event/20261229_shark_attack/replay.html?mode=bonus) · [工單](event/20261229_shark_attack/docs/DESIGN_TASKS.md)。接 1968e64。輸入和階段切點在 V2 遊戲場景重放。跳至任何區域前 1.4 秒，含第 30 區回到起點。本機可用錄影的瀏覽器能匯出無聲影片。未交付預先編碼影片，真機測速與錄影驗收仍待執行。
