@@ -1,5 +1,7 @@
 # 發布佇列
 
+- SL05、SL06　巔峰極限｜f0583ffe。暴風雪按左右風向實際吹偏一格，雪崩退回一層。新增五語隨機事件說明、分層機率、移動紀錄、日光飛鳥、陣風與置中提示。[玩法](../event/20261230_summit_limit/README.md) · [驗收](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。CMS Events 與遊戲中心沿用同一活動。保留總控台移除試玩卡。新活動等玩家明確 OK 後整包備份。
+
 - HUD-26　巨鯊狂襲，獎金模式水下泡泡與魚群。[工單](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。共用原倍率區，保留中央資訊與按鈕。瀏覽器測試已過，實機和玩家確認待驗。遊戲中心同步同版。場景不併入這一筆。
 
 - SL04.3　巔峰極限｜b78d336 補強「點擊冰塊的時候。也要有往下壓再回彈的動態效果」。低幀率保持壓下、彈起兩個動作。Chromium 延後 500 毫秒與 WebKit 26.5 同樣通過。詳見[回歸](../event/20261230_summit_limit/docs/DELIVERY_CHECKLIST.md)。由 CMS 及遊戲中心共用。
