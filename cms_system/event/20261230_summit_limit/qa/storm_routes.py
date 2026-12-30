@@ -56,6 +56,7 @@ def moves(*sequence):
 def auto(*sequence):
     moves(*sequence)
     page.tap('#secondary')
+    page.check('input[name=rounds][value="1"]')
     page.select_option('#goal','2')
     page.tap('#confirm')
 def pick(x,scene):

@@ -99,6 +99,7 @@ with sync_playwright() as p:
     assert page.locator('.log').count()==3
     tap('#close')
     tap('#secondary')
+    page.check('input[name=rounds][value="1"]')
     page.select_option('#goal','1')
     tap('#confirm')
     page.wait_for_selector('dialog[open] .big')

@@ -1,7 +1,7 @@
 import {shatter,loadShatter} from './shatter.js?v=sl05'
 import {weatherAt,toggleSnow,snowPaused} from './weather.js?v=sl05'
 import {Climb,weatherChances} from './climb.js?v=sl05'
-import {levels,params,lang,t} from './words.js?v=sl05'
+import {levels,params,lang,t} from './words.js?v=sl09'
 import {effect,speak} from './sound.js?v=sl05'
 import {ascend,slideBack} from './ascent.js?v=sl05'
 import {showIncident} from './incidents.js?v=sl05'
@@ -16,7 +16,7 @@ const key='summit-limit:v1'
 let previous
 try {previous=JSON.parse(localStorage.getItem(key))} catch {}
 const game=new Climb(cfg,previous), s=game.state
-let busy=false,auto=0,timer,hintTimer
+let busy=false,auto=null,timer,hintTimer
 function save(){try {localStorage.setItem(key,JSON.stringify(s))} catch {}}
 document.documentElement.lang=lang==='zh'?'zh-Hant':lang
 document.documentElement.dataset.skin=params.get('skin')||'sapphire'
@@ -102,11 +102,15 @@ function hud(run=s.run){
     $('hint').textContent=t('avalanche')+' · '+slideLabel(last)
     hintTimer=setTimeout(()=>{if(!busy&&!auto)$('hint').textContent=t(hint)},1800)
   }
-  action.classList.toggle('collect',active&&step>0)
-  action.innerHTML=!active ? icon('pick')+t('start') : auto ? t('running') :
+  action.classList.toggle('collect',!auto&&active&&step>0)
+  action.classList.toggle('auto-progress',!!auto)
+  secondary.classList.toggle('stop-auto',!!auto)
+  if(auto) action.style.setProperty('--progress',auto.done/auto.total*100+'%')
+  else action.style.removeProperty('--progress')
+  action.innerHTML=!active ? icon('pick')+t('start') : auto ? icon('auto')+t('progress').replace('{n}',(auto.done+1)+' / '+auto.total) :
     step ? t('collect')+' '+fmt(Math.round(s.stake*game.rates[step-1])) : icon('pick')+t('random')
   action.disabled=busy||!!auto
-  secondary.innerHTML=auto?icon('auto')+t('stop'):active?icon('pick')+t(run.scout?'used':'scout'):icon('auto')+t('auto')
+  secondary.innerHTML=auto?'<i aria-hidden="true"></i>'+t('stop'):active?icon('pick')+t(run.scout?'used':'scout'):icon('auto')+t('auto')
   secondary.disabled=active&&!auto&&!!run.scout
 
   for(const id of ['help','history','mode']) $(id).disabled=busy
@@ -153,7 +157,7 @@ function trailText(event){
 $('help').onclick=()=>{
   const label=()=>t(snowPaused()?'resumeSnow':'pauseSnow')
   const control=reduced.matches?'':'<button class="snow-control">'+label()+'</button>'
-  panel('help',['flake','pick','gem'].map((name,i)=>'<p class="rule">'+icon(name)+t('rules'+(i+1))+'</p>').join('')+forecast()+'<p>'+t('demo')+'</p>'+control+button('ok'))
+  panel('help',['flake','pick','gem'].map((name,i)=>'<p class="rule">'+icon(name)+t('rules'+(i+1))+'</p>').join('')+forecast()+'<h3>'+t('autoTitle')+'</h3><p>'+t('autoRule')+' '+t('autoHelp')+'</p><p>'+t('demo')+'</p>'+control+button('ok'))
   if(control)dialog.querySelector('.snow-control').onclick=e=>{
     toggleSnow()
     e.currentTarget.textContent=label()
@@ -174,26 +178,72 @@ for(const [id,n] of [['minus',-1],['plus',1]]) $(id).onclick=()=>{
   s.stake=cfg.stakes[cfg.stakes.indexOf(s.stake)+n]||s.stake
   render()
 }
-function start(goal=0){
+function start(plan=null){
   if(busy||s.run) return
   if(!game.start()){
     panel('low','<p>'+t('demo')+'</p>'+button('reset'))
     $('confirm').onclick=()=>{s.coins=cfg.coins;dialog.close()}
     return
   }
-  auto=goal
+  auto=plan
   loadShatter()
-  speak('start')
+  if(!auto?.done)speak('start')
   render()
   schedule()
 }
+// Keep the series in memory only. Reloading never authorizes another entry.
 function schedule(){
   clearTimeout(timer)
-  if(!auto||busy||!s.run||document.hidden||dialog.open) return
+  if(!auto||document.hidden||dialog.open) return
+  if(auto.between){
+    timer=setTimeout(()=>{
+      if(document.hidden||dialog.open||!auto?.between)return
+      auto.between=false
+      busy=false
+      start(auto)
+    },reduced.matches?500:1400)
+    return
+  }
+  if(busy||!s.run)return
   timer=setTimeout(()=>{
-    if(s.run.steps.length>=auto) return finish(game.cash())
+    if(!auto||document.hidden||dialog.open||busy||!s.run)return
+    if(s.run.steps.length>=auto.goal) return finish(game.cash())
     randomStep()
   },680)
+}
+function seriesResult(title){
+  const {done,total,paid}=auto
+  const spent=done*s.stake, net=paid-spent
+  auto=null
+  busy=false
+  render()
+  const row=(key,value)=>'<div class="total-row"><span>'+t(key)+'</span><b>'+value+'</b></div>'
+  panel(title,'<div class="auto-summary">'+icon('auto')+'<strong>'+done+' / '+total+'</strong></div>'+
+    row('totalEntry',fmt(spent))+row('totalPaid',fmt(paid))+row('net',(net>0?'+':'')+fmt(net))+button('ok'))
+  $('confirm').onclick=()=>dialog.close()
+}
+function autoSetup(){
+  const choices=[1,5,10,20]
+  const options=game.rates.map((r,i)=>'<option value="'+(i+1)+'" '+(i===2?'selected':'')+'>'+(i+1)+' · '+r.toFixed(2)+'x</option>')
+  const counts=choices.map(n=>'<label><input type="radio" name="rounds" value="'+n+'" '+(n===20?'checked':'')+'><span>'+n+'</span></label>')
+  panel('autoTitle','<div class="auto-setup"><div class="entry-line">'+icon('coin')+fmt(s.stake)+' · '+t(levels[s.level])+'</div>'+
+    '<fieldset><legend>'+t('rounds')+'</legend>'+counts.join('')+'</fieldset>'+
+    '<label class="goal-line">'+t('target')+'<select id="goal">'+options.join('')+'</select></label>'+
+    '<div class="budget"><span>'+t('totalEntry')+'</span><b id="budget"></b></div>'+
+    '<p>'+t('autoRule')+'</p>'+button('start')+'</div>')
+  const count=()=>Number(dialog.querySelector('input[name=rounds]:checked').value)
+  function update(){
+    $('budget').textContent=fmt(s.stake)+' × '+count()+' = '+fmt(s.stake*count())
+    $('confirm').textContent=count()===1?t('start'):t('batch').replace('{n}',count())
+  }
+  dialog.querySelector('fieldset').onchange=update
+  update()
+  $('confirm').onclick=()=>{
+    const total=count(),goal=Number($('goal').value)
+    if(!choices.includes(total)||!game.rates[goal-1])return
+    dialog.close()
+    start({goal,total,done:0,paid:0,between:false})
+  }
 }
 function randomStep(){
   const options=game.options()
@@ -206,14 +256,20 @@ action.onclick=()=>{
   else randomStep()
 }
 secondary.onclick=()=>{
-  if(auto){auto=0;clearTimeout(timer);if(!busy) render();return}
+  if(auto){
+    clearTimeout(timer)
+    if(auto.between)return seriesResult('stopped')
+    auto=null
+    if(busy)secondary.disabled=true
+    else render()
+    return
+  }
   if(busy) return
   if(s.run){
     if(game.scout()){effect('pick');speak('scout');render();burst(tileAt(s.run.scout.row,s.run.scout.column),true)}
     return
   }
-  panel('auto','<p>'+t('rules3')+'</p><label>'+t('target')+'<select id="goal">'+game.rates.map((r,i)=>'<option value="'+(i+1)+'" '+(i===2?'selected':'')+'>'+(i+1)+' · '+r.toFixed(2)+'x</option>').join('')+'</select></label>'+button('start'))
-  $('confirm').onclick=()=>{dialog.close();start(+$('goal').value)}
+  autoSetup()
 }
 async function move(row,i){
   if(busy||!s.run||dialog.open||row!==s.run.steps.length) return
@@ -276,12 +332,12 @@ async function finish(result){
   if(!result) return
   busy=true
   save()
-  auto=0
+  if(auto?.total===1)auto=null
   clearTimeout(timer)
   hud(result.run)
-  secondary.disabled=true
+  secondary.disabled=!auto
   $('hint').textContent=t(result.kind)
-  action.textContent=t(result.kind)
+  if(!auto)action.textContent=t(result.kind)
   draw(result.run,true)
   if(result.kind==='fall') tileAt(result.steps,result.broken).classList.add('broken')
   if(result.kind==='win'){
@@ -295,8 +351,19 @@ async function finish(result){
     if(result.kind==='cash')effect('cash')
     speak(result.kind)
   }
-  panel(result.kind,'<div class="scene '+result.kind+'"></div>'+'<b class="big">'+icon('coin')+' '+fmt(result.paid)+'</b><p>'+icon('gem')+' '+result.steps+' / 7　·　'+fmt(result.stake)+' × '+(result.paid/result.stake).toFixed(2)+'</p>'+button('retry'))
+  if(auto){
+    auto.done++
+    auto.paid+=result.paid
+    if(auto.done===auto.total)return seriesResult('completed')
+    if(s.coins<s.stake)return seriesResult('low')
+    auto.between=true
+    $('hint').textContent=t(result.kind)+(result.paid?' +'+fmt(result.paid):'')
+    action.style.setProperty('--progress',auto.done/auto.total*100+'%')
+    schedule()
+    return
+  }
   $('hero').style.opacity=''
+  panel(result.kind,'<div class="scene '+result.kind+'"></div>'+'<b class="big">'+icon('coin')+' '+fmt(result.paid)+'</b><p>'+icon('gem')+' '+result.steps+' / 7　·　'+fmt(result.stake)+' × '+(result.paid/result.stake).toFixed(2)+'</p>'+button('retry'))
   busy=false
   $('confirm').onclick=()=>{dialog.close();start()}
 }

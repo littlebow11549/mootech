@@ -1,6 +1,6 @@
 @font-face{
   font-family:"Summit Round";font-weight:500;font-style:normal;font-display:swap;
-  src:url("../fonts/summit_limit_FNT001_round.woff2?v=sl05") format("woff2");
+  src:url("../fonts/summit_limit_FNT001_round.woff2?v=sl09") format("woff2");
 }
 :root {
   --ink:#09234c;--night:#071f43;--rim:#82dcff;--panel:#164e91;--white:#fff;
@@ -364,4 +364,38 @@ body[data-lang=en] .forecast thead th{white-space:nowrap}
   .event-guide{padding:10px}
   .forecast th,.forecast td{font-size:12px}
   .event-guide .forecast{padding:8px 4px}
+}
+
+/* Auto climb: use the existing action area so the ice and weather stay visible. */
+.auto-setup{display:grid;gap:14px;text-align:left}
+.entry-line,.auto-summary{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--gold)}
+.entry-line{margin-top:-10px;font-size:17px}
+.entry-line svg{font-size:23px}
+.auto-setup fieldset{margin:0;padding:0;border:0;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.auto-setup legend,.auto-setup label,.budget{font-size:15px;color:var(--white);letter-spacing:0}
+.auto-setup legend{padding:0;margin-bottom:8px}
+.auto-setup fieldset label{position:relative;cursor:pointer}
+.auto-setup input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.auto-setup input+span{display:grid;place-items:center;background:var(--night);border:2px solid var(--edge);border-radius:12px;height:44px;font:bold 20px Arial;transition:transform .12s}
+.auto-setup input:checked+span{background:var(--panel);border-color:var(--gold);color:var(--gold);box-shadow:inset 0 -4px 0 var(--ink)}
+.auto-setup input:focus-visible+span{outline:2px solid white;outline-offset:2px}
+.auto-setup input:active+span{transform:translateY(2px)}
+.goal-line,.budget,.total-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.goal-line select{margin:0;min-height:44px;font-size:16px;padding:6px}
+.budget,.total-row{border-top:1px solid var(--edge);padding-top:12px;flex-wrap:wrap}
+.budget b,.total-row b{color:var(--gold);font:bold 16px Arial}
+.auto-setup p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.auto-setup .cta{grid-column:1;margin:4px 0 0;min-height:46px}
+.auto-summary{font:700 30px Arial;margin-bottom:20px}
+.total-row{margin-top:12px}
+#action.auto-progress{font-size:clamp(16px,4.8vw,21px);letter-spacing:0;overflow:hidden;background:linear-gradient(var(--panel),var(--night));box-shadow:inset 0 2px #fff5,0 3px var(--ink);border:2px solid var(--rim);color:white}
+#action.auto-progress:after{left:0;bottom:0;top:auto;width:var(--progress);background:var(--gold);transform:none;transition:width .28s}
+#secondary.stop-auto{background:linear-gradient(#ff7852,#d33133 60%,#aa182a);border-color:#71152c;box-shadow:0 3px #520e24,0 0 0 2px #ffa887,inset 0 2px #ffb9a5,inset 0 -4px #861427;gap:2px}
+.stop-auto i{width:12px;height:12px;border-radius:3px;background:white}
+@media(max-width:355px),(max-height:620px){
+ #popup:has(.auto-setup){padding:16px}
+ .auto-setup{gap:9px}
+ .auto-setup p{font-size:13px}
+ .entry-line{margin-top:0}
+ #popup:has(.auto-setup) h2{margin-bottom:9px;font-size:22px}
 }

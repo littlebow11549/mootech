@@ -63,7 +63,7 @@
 
 | 編號 | 檔案 | 用途 | 尺寸／時間 | 透明／格式 | 引用槽位 |
 |---|---|---|---|---|---|
-| FNT001 | [summit_limit_FNT001_round.woff2](../assets/fonts/summit_limit_FNT001_round.woff2) | 源泉圓體 GenSenRounded2 TW Medium 繁中、日文及拉丁子集，見 LICENSES.txt | 114,416 bytes | OFL 1.1 · woff2 | 共用 CSS／社群 metadata 引用 |
+| FNT001 | [summit_limit_FNT001_round.woff2](../assets/fonts/summit_limit_FNT001_round.woff2) | 源泉圓體 GenSenRounded2 TW Medium 繁中、日文及拉丁子集，見 LICENSES.txt | 121,716 bytes | OFL 1.1 · woff2 | 共用 CSS／社群 metadata 引用 |
 
 ## 程式生成的動態／3D 物件
 

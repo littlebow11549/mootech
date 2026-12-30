@@ -1,5 +1,7 @@
 # 發布佇列
 
+- SL09　巔峰極限｜[自動連玩 20 局](../event/20261230_summit_limit/docs/DESIGN_TASKS.md)。可選 1、5、10、20 局，預設第 3 層收取，結束時計算收支。同步 CMS 與 11549。
+
 - ENV-35-QA　巨鯊狂襲，第 15 至 17 區的運河、山城與沙漠河岸。[工單](../event/20261229_shark_attack/docs/DESIGN_TASKS.md)。CMS 與遊戲中心同步相同活動內容。實機和玩家確認待驗。
 
 - SL08　巔峰極限｜[紀錄、說明與音量共用亮藍按鈕](../event/20261230_summit_limit/docs/DESIGN_TASKS.md)。僅調整本活動顯示與測試，CMS、11549 遊戲中心共用。
