@@ -99,11 +99,11 @@ with sync_playwright() as p:
     assert page.locator('.log').count()==3
     tap('#close')
     tap('#secondary')
-    page.check('input[name=rounds][value="1"]')
     page.select_option('#goal','1')
     tap('#confirm')
-    page.wait_for_selector('dialog[open] .big')
-    page.wait_for_timeout(320)
+    page.wait_for_function("document.querySelector('#action').style.getPropertyValue('--progress')==='5%'")
+    tap('#secondary')
+    page.wait_for_selector('dialog[open] .auto-summary')
     assert len(state()['logs'])==4
     tap('#close')
     tap('#btnSound')

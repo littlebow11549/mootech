@@ -61,12 +61,12 @@ with sync_playwright() as pw:
         page.evaluate("""()=>{
             const t=performance.now()
             const observer=new MutationObserver(()=>{
-                if(JSON.parse(localStorage.getItem('summit-limit:v1')).logs.length&&document.getElementById('hint').textContent.includes('+')){
+                if(document.getElementById('action').style.getPropertyValue('--progress')==='5%'){
                     observer.disconnect()
                     window.cashElapsed=performance.now()-t
                 }
             })
-            observer.observe(document.querySelector('dialog'),{childList:true,subtree:true,attributes:true})
+            observer.observe(document.querySelector('#stage'),{childList:true,subtree:true,attributes:true})
             document.querySelector('#confirm').click()
         }""")
         page.wait_for_function("window.cashElapsed > 0",timeout=15000)

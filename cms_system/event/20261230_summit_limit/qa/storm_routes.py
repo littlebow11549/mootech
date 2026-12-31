@@ -56,7 +56,6 @@ def moves(*sequence):
 def auto(*sequence):
     moves(*sequence)
     page.tap('#secondary')
-    page.check('input[name=rounds][value="1"]')
     page.select_option('#goal','2')
     page.tap('#confirm')
 def pick(x,scene):
@@ -86,7 +85,9 @@ with sync_playwright() as pw:
     callout('avalanche')
     page.wait_for_timeout(650)
     shot('auto-slide')
-    page.wait_for_selector('dialog[open] .cash')
+    page.wait_for_function("document.querySelector('#action').style.getPropertyValue('--progress')==='5%'")
+    page.tap('#secondary')
+    page.wait_for_selector('dialog[open] .auto-summary')
     log=state()['logs'][0]
     assert [a and a['kind'] for a in log['events']]==[None,'avalanche','blizzard','blizzard']
     assert log['paid']==150 and log['steps']==2 and state()['coins']==10050
