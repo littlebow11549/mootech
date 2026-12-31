@@ -1,3 +1,11 @@
+## SR37／SL11 · 自動試玩局數 20／50／100／1,000（2026-12-31）
+
+[巨鯊](event/20261229_shark_attack/play.html?standalone=1&lang=zh) · [巔峰](event/20261230_summit_limit/index.html?lang=zh)。兩個活動沿用既有設計和本機遊戲金幣；新選項預設 20，千分位、預算與進度顯示一致。巨鯊已進行的舊局數批次不擴局，閒置舊設定回 20。保留停止、餘額及巔峰重整/局中接手和倍速機制。
+
+候選 Chrome 隔離測試：19 項選擇、版面和語系檢查；兩款 320／390／1440 px 無截斷，無 JS 例外，未啟動自動遊玩。巨鯊 `node event/20261229_shark_attack/qa/auto-batches.cjs` 以模擬代幣精確驗證 20/50/100/1000 局、停止、餘額不足及舊設定；巔峰 `node event/20261230_summit_limit/qa/logic.cjs` 通過。實體手機未驗。CMS main 與 littlebow11549/mootech 鏡像同步，不改遊戲中心連結。
+
+交接：請 fetch 兩個 repo 最新，勿 force push。保留新選項與快取 sr37-auto、sl11-auto，以及既有遊戲金幣、停止、倍率、存檔和玩法；若再修改先執行上述測試與實際入口驗證。
+
 ## SL10 · 巔峰極限局中接手與倍速
 
 [活動](event/20261230_summit_limit/index.html?lang=zh) · [工單](event/20261230_summit_limit/docs/DESIGN_TASKS.md) · [速度測試](event/20261230_summit_limit/qa/speed.py)。舊版重整後會回到手動局，原入口被「冰鎬探路」取代。手動局現在可在探路鍵上方選「自動攀登」。沿用當局進度與投入，計為第 1 局。預設 20 局、1×，可選 2× 或 3×，途中按停止鍵正上方可切速。重整後仍需手動選擇是否連玩。

@@ -56,13 +56,12 @@ with sync_playwright() as pw:
     for speed in (1,2,3):
         restore([])
         page.tap('#takeover')
-        page.check('input[name=rounds][value="1"]')
         page.check(f'input[name=speed][value="{speed}"]')
         page.select_option('#goal','1')
         page.evaluate("""()=>{
             const t=performance.now()
             const observer=new MutationObserver(()=>{
-                if(document.querySelector('dialog[open] .cash')){
+                if(JSON.parse(localStorage.getItem('summit-limit:v1')).logs.length&&document.getElementById('hint').textContent.includes('+')){
                     observer.disconnect()
                     window.cashElapsed=performance.now()-t
                 }
@@ -71,6 +70,8 @@ with sync_playwright() as pw:
             document.querySelector('#confirm').click()
         }""")
         page.wait_for_function("window.cashElapsed > 0",timeout=15000)
+        page.tap('#secondary')
+        page.wait_for_selector('dialog[open] .auto-summary')
         assert state()["logs"][0]["events"]==[None]
         ms=page.evaluate("window.cashElapsed")
         saved=state()

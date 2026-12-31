@@ -1,5 +1,7 @@
 // Individual voyages are tab-local. The spendable coin balance is shared with Chase.
 const Voyage = (() => {
+  const batchCounts=Object.freeze([20,50,100,1000])
+  const defaultBatch=batchCounts[0]
   const paths={normal:1,blast:1,escape:1,rescue:1}
   const scenarios={random:1,safe:1,caught:1,...paths,timeout:1,offline:1}
   const cap = (n,min,max) => Math.max(min,Math.min(max,n))
@@ -20,7 +22,7 @@ const Voyage = (() => {
       id:6387986-i,rate,example:true
     }))
     return {history:samples,
-      target:200,stake:SharkCoins.minimum,count:5,auto:false,remaining:0,scenario:'random',
+      target:200,stake:SharkCoins.minimum,count:defaultBatch,auto:false,remaining:0,scenario:'random',
       phase:'ready',elapsed:0,rate:100,round:null,serial:6387986}
   }
   const key='shark-rush:voyage:v2'
@@ -29,7 +31,12 @@ const Voyage = (() => {
       const s=JSON.parse(sessionStorage.getItem(key))
       if(s&&Array.isArray(s.history)&&Number.isSafeInteger(s.serial)&&Number.isSafeInteger(s.stake)&&
         s.stake>=SharkCoins.minimum&&s.stake<=10000&&Number.isSafeInteger(s.target)&&s.target>=110&&s.target<=1000&&
-        Object.hasOwn(scenarios,s.scenario)&&['ready','countdown','pending','run','abyss','escape','rescue','blast','won','lost','between','timeout','offline'].includes(s.phase))return s
+        Object.hasOwn(scenarios,s.scenario)&&['ready','countdown','pending','run','abyss','escape','rescue','blast','won','lost','between','timeout','offline'].includes(s.phase)){
+        // Keep the remaining count of an already-authorized legacy series.
+        if(s.phase==='ready'||(['won','lost'].includes(s.phase)&&!s.remaining))
+          s.count=batchCounts.includes(s.count)?s.count:defaultBatch
+        return s
+      }
     }catch{}
     return initial()
   }
@@ -43,12 +50,16 @@ const Voyage = (() => {
     function reset(){
       if(writing||s.round?.paid&&!s.round.finished)return
       s.remaining=0; s.rate=100; s.round=null
+      if(!batchCounts.includes(s.count))s.count=defaultBatch
       go('ready')
     }
     function start(){
       if(!['ready','between'].includes(s.phase)) return
       if(!SharkCoins.unlocked()||account().points<s.stake)return reset()
-      if(s.phase==='ready')s.remaining=s.auto?s.count:1
+      if(s.phase==='ready'){
+        if(!batchCounts.includes(s.count))s.count=defaultBatch
+        s.remaining=s.auto?s.count:1
+      }
       const demo=s.scenario
       s.round={id:++s.serial,token:SharkCoins.token(),demo,preview:demo!=='random',stake:s.stake,target:s.target,auto:s.auto,
         ...plan(demo),event:false,paid:false,baseRate:100,finished:false,interrupted:false}
@@ -155,5 +166,5 @@ const Voyage = (() => {
     }
     return {s,account,action,tick,reset,stop,save,interrupt,resume,emit}
   }
-  return {create,paths,scenarios,cap}
+  return {create,paths,scenarios,cap,batchCounts}
 })()

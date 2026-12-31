@@ -125,7 +125,7 @@ function hud(run=s.run){
   secondary.classList.toggle('stop-auto',!!auto)
   if(auto) action.style.setProperty('--progress',auto.done/auto.total*100+'%')
   else action.style.removeProperty('--progress')
-  action.innerHTML=!active ? icon('pick')+t('start') : auto ? icon('auto')+t('progress').replace('{n}',(auto.done+1)+' / '+auto.total) :
+  action.innerHTML=!active ? icon('pick')+t('start') : auto ? icon('auto')+t('progress').replace('{n}',fmt(auto.done+1)+' / '+fmt(auto.total)) :
     step ? t('collect')+' '+fmt(Math.round(s.stake*game.rates[step-1])) : icon('pick')+t('random')
   action.disabled=busy||!!auto
   secondary.innerHTML=auto?'<i aria-hidden="true"></i>'+t('stop'):active?icon('pick')+t(run.scout?'used':'scout'):icon('auto')+t(lang==='zh'?'autoTitle':'auto')
@@ -236,15 +236,15 @@ function seriesResult(title){
   busy=false
   render()
   const row=(key,value)=>'<div class="total-row"><span>'+t(key)+'</span><b>'+value+'</b></div>'
-  panel(title,'<div class="auto-summary">'+icon('auto')+'<strong>'+done+' / '+total+'</strong></div>'+
+  panel(title,'<div class="auto-summary">'+icon('auto')+'<strong>'+fmt(done)+' / '+fmt(total)+'</strong></div>'+
     row('totalEntry',fmt(spent))+row('totalPaid',fmt(paid))+row('net',(net>0?'+':'')+fmt(net))+button('ok'))
   $('confirm').onclick=()=>dialog.close()
 }
 function autoSetup(){
-  const choices=[1,5,10,20]
+  const choices=[20,50,100,1000]
   const target=Math.max(3,s.run?.steps.length||0)
   const options=game.rates.map((r,i)=>'<option value="'+(i+1)+'" '+(i+1===target?'selected':'')+'>'+(i+1)+' · '+r.toFixed(2)+'x</option>')
-  const counts=choices.map(n=>'<label><input type="radio" name="rounds" value="'+n+'" '+(n===20?'checked':'')+'><span>'+n+'</span></label>')
+  const counts=choices.map(n=>'<label><input type="radio" name="rounds" value="'+n+'" '+(n===20?'checked':'')+'><span>'+fmt(n)+'</span></label>')
   const speeds=[1,2,3].map(n=>'<label><input type="radio" name="speed" value="'+n+'" '+(n===1?'checked':'')+'><span>'+n+'×</span></label>')
   panel('autoTitle','<div class="auto-setup"><div class="entry-line">'+icon('coin')+fmt(s.stake)+' · '+t(levels[s.level])+'</div>'+
     '<fieldset><legend>'+t('rounds')+'</legend>'+counts.join('')+'</fieldset>'+
@@ -255,8 +255,8 @@ function autoSetup(){
     '<p>'+t('autoRule')+'</p>'+button('start')+'</div>')
   const count=()=>Number(dialog.querySelector('input[name=rounds]:checked').value)
   function update(){
-    $('budget').textContent=fmt(s.stake)+' × '+count()+' = '+fmt(s.stake*count())
-    $('confirm').textContent=count()===1?t('start'):t('batch').replace('{n}',count())
+    $('budget').textContent=fmt(s.stake)+' × '+fmt(count())+' = '+fmt(s.stake*count())
+    $('confirm').textContent=t('batch').replace('{n}',fmt(count()))
   }
   dialog.querySelector('fieldset').onchange=update
   update()

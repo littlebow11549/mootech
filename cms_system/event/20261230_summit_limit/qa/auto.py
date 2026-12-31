@@ -39,8 +39,11 @@ with sync_playwright() as pw:
     page.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
     page.goto(url+'?lang=zh')
     open_setup()
-    page.check('input[value="5"]')
-    assert page.inner_text('#budget')=='100 × 5 = 500'
+    assert page.locator('input[name=rounds]').evaluate_all('(nodes)=>nodes.map(n=>Number(n.value))')==[20,50,100,1000]
+    for n in (50,100,1000):
+        page.check(f'input[name=rounds][value="{n}"]')
+        assert page.inner_text('#budget')==f'100 × {n:,} = {100*n:,}'
+        assert f'{n:,}' in page.inner_text('#confirm')
     page.tap('#close')
     assert state()['coins']==10000
     begin()

@@ -77,7 +77,7 @@
       between:r?.win?'cashed':'missed',timeout:'query',offline:'reconnect'}
     $('#phase').textContent=t(title[p]||p)
     $('#times').hidden=['countdown','pending'].includes(p)
-    $('#reward').textContent=done?t('pts',diff(r)):s.auto&&!ready?t('left',s.remaining):''
+    $('#reward').textContent=done?t('pts',diff(r)):s.auto&&!ready?t('left',fmt(s.remaining)):''
     $('#receipt').hidden=!done||!!r?.preview
     if(r?.preview&&p!=='ready')$('#reward').textContent=t('scenario')
     $('.score').classList.toggle('lost',p==='blast'||(done&&!r.win))
@@ -85,7 +85,7 @@
     $('#target').value=mult(s.target)
     $('#stake').value=String(s.stake)
     $('#stake').style.width=(String(s.stake).length+.35)+'ch'
-    $('#auto').textContent=s.auto?t('autoCount',s.count):t('auto')
+    $('#auto').textContent=s.auto?t('autoCount',fmt(s.count)):t('auto')
     $$('#tabs button').forEach((b,i)=>{
       b.classList.toggle('sel',!!i===s.auto);b.setAttribute('aria-pressed',String(!!i===s.auto))
     })
@@ -145,7 +145,7 @@
           button('history',t('backHistory'))
       }
       case 'auto':return '<p>'+t('autoHint',fmt(s.stake),mult(s.target))+'</p>'+
-        '<div class="choices">'+[3,5,10,20].map(n=>button('batch'+n,t('rounds',n),n===s.count?'sel':'')).join('')+'</div>'+button('manual',t('toManual'),'plain')
+        '<div class="choices">'+Voyage.batchCounts.map(n=>button('batch'+n,t('rounds',fmt(n)),n===s.count?'sel':'')).join('')+'</div>'+button('manual',t('toManual'),'plain')
       case 'scenario':return p('scenarioHint')+'<div class="choices">'+
         Object.keys(Voyage.scenarios).filter(k=>k!=='normal').map(k=>button('set-'+k,scenarioName(k),s.scenario===k?'sel':'')).join('')+'</div>'
       case 'short':return (a.points<SharkCoins.minimum?p('needCoins'):button('adjust',t('lowerStake',fmt(Math.min(a.points,10000)))))+button('earn',t('earnCoins'),a.points<SharkCoins.minimum?'cta':'plain')
@@ -221,7 +221,11 @@
     }
     if(during())return
     if(k==='manual')s.auto=false
-    if(k.startsWith('batch')){s.auto=true;s.count=Number(k.slice(5))}
+    if(k.startsWith('batch')){
+      const count=Number(k.slice(5))
+      if(!Voyage.batchCounts.includes(count))return
+      s.auto=true;s.count=count
+    }
     if(review&&k.startsWith('set-')){
       s.scenario=k.slice(4)
       if(s.scenario!=='random')s.target=200
